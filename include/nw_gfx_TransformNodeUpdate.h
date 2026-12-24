@@ -48,13 +48,6 @@ struct Unk_NodeUpdateSignal {
         Unk_NodeUpdateSlot **m_Begin;
         Unk_NodeUpdateSlot **m_End;
     } m_Slots;              // +0x08
-    void operator()(Unk_TransformNodeView *node, Unk_UpdateSceneContext *sceneContext) {
-        Unk_NodeUpdateSlot **it = m_Slots.m_Begin;
-        Unk_NodeUpdateSlot **end = m_Slots.m_End;
-        for (; it != end; ++it) {
-            (*it)->Invoke(node, sceneContext);
-        }
-    }
 };
 
 class Unk_TransformNodeView {
