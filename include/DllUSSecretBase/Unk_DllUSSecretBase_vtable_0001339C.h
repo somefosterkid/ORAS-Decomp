@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_vtable_000123C4.h"
+#include "Unk_main_Member3A7FF0.h"
+#include "Unk_sub_00461B94.h"
 struct Unk_DllUSSecretBase_vtable_0001339C_Poly_4;
 struct Unk_DllUSSecretBase_Manager_0000DF98;
 
@@ -55,7 +57,8 @@ public:
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_18;  // +0x18, 2 fn, slots called 0x4
     Unk_DllUSSecretBase_vtable_000123C4 *m_1c;  // +0x1c, 3 fn, slots called 0x4
     void * m_20;  // +0x20, 2 fn
-    u8 unk_24[0x4];
+    Unk_main_Member3A7FF0 m_24;  // +0x24: member object, the destructor destroys it
+    u8 unk_25[0x3];
     void * m_28;  // +0x28, 2 fn
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_2c;  // +0x2c, 5 fn, slots called 0x4
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_30;  // +0x30, 2 fn, slots called 0x14
@@ -68,8 +71,8 @@ public:
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4
     u32 m_50;  // +0x50, 2 fn
     u32 m_54;  // +0x54, 2 fn
-    u32 m_58;  // +0x58, 1 fn
-    u8 unk_5C[0x4];
+    Unk_sub_00461B94 m_58;  // +0x58: member object, the destructor destroys it
+    u8 unk_59[0x7];
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 1 fn
     u32 m_68;  // +0x68, 1 fn
