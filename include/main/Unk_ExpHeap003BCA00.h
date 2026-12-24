@@ -39,10 +39,21 @@ struct Unk_MemBlock003BCA00 {
     }
 };
 
+extern "C" void sub_main_003BD15C(Unk_DLink *head, Unk_DLink *node);
+
 struct Unk_OffsetList003BCA00 {
     Unk_DLink m_head;
     s32 m_count;
     s32 m_offset;
+
+    // Object pointers are the node address less m_offset; m_head.m_prev is the first node.
+    __forceinline u8 *ToObject(const Unk_DLink *link) const {
+        return reinterpret_cast<u8 *>(const_cast<Unk_DLink *>(link)) - m_offset;
+    }
+    __forceinline void PushBack(u8 *object) {
+        sub_main_003BD15C(&m_head, reinterpret_cast<Unk_DLink *>(object + m_offset));
+        m_count++;
+    }
 };
 
 struct Unk_AllocFailedArg003BCA00 {
@@ -65,7 +76,8 @@ struct Unk_HeapMgr003BCA00 {
 struct Unk_ExpHeap003BCA00 {
     u8 m_0[0x1c];
     u32 m_1c;
-    u8 m_20[0x2c];
+    u8 m_20[0x1c];
+    Unk_OffsetList003BCA00 m_3c;
     s8 m_4c;
     u8 m_4d[3];
     Unk_CritSec003BCA00 m_50;
