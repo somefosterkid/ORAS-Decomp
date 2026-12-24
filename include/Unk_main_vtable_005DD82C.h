@@ -16,7 +16,13 @@ struct Unk_main_vtable_005DD82C_Poly {
 class Unk_main_vtable_005DD82C {
 public:
     Unk_main_vtable_005DD82C();  // ctor code.bin:0010A6EC
+    // inline here so that derived destructors expand it; the file of 0036FF60 defines it out of line
+#ifndef UNK_MAIN_005DD82C_DTOR_OUT_OF_LINE
+    virtual ~Unk_main_vtable_005DD82C() { sub_0036FC64(); }  // slots 0,1
+#else
     virtual ~Unk_main_vtable_005DD82C();  // slots 0,1
+#endif
+    void sub_0036FC64();
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2);  // slot 3
     virtual void vf4(u32 a1);  // slot 4
