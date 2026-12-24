@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLPSSCHARAMENU_VTABLE_000042BC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD490.h"
 struct Unk_DllPssCharaMenu_vtable_000042BC_4;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -37,9 +38,7 @@ public:
     u8 m_8;  // +0x8, 7 fn
     u8 unk_9[0x3];
     u32 m_c;  // +0xc, 7 fn
-    u8 unk_10[0x4];
-    u32 m_14;  // +0x14, 1 fn
-    u8 unk_18[0x10];
+    Unk_main_vtable_005DD490 m_10;  // +0x10, holds its own heaps; destroyed by the destructor (code.bin:003612E8)
     u8 m_28;  // +0x28, 7 fn
     u8 m_29;  // +0x29, 1 fn
     u8 unk_2A[0x2];

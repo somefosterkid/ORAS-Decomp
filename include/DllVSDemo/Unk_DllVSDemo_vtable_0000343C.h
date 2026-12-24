@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLVSDEMO_VTABLE_0000343C_H
 
 #include "types.h"
+#include "Unk_Deletable.h"
 #include "DllGts/Unk_DllGts_vtable_00020780.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -37,7 +38,7 @@ public:
     u32 m_10;  // +0x10, 2 fn
     void * m_14;  // +0x14, 1 fn
     u8 unk_18[0x4];
-    Unk_DllVSDemo_vtable_0000343C_Poly *m_1c;  // +0x1c, 4 fn, slots called 0x4
+    Unk_Deletable *m_1c;  // +0x1c, 4 fn, deleted by the destructor
 };
 
 // 32-bit layout: at least 0x20 bytes (highest member seen); allocation sites disagree or are absent

@@ -32,7 +32,7 @@ extern "C" void sub_DllPssCharaMenu_00000BA8(Unk_DllPssCharaMenu_vtable_000042BC
   else if (param_1->m_c != 0) {
     uVar2 = sub_DllPssCharaMenu_00000248(param_1->m_2c);
     uVar3 = sub_DllPssCharaMenu_00000250(param_1->m_2c);
-    sub_DllPssCharaMenu_00002350(param_1->m_c,param_1->unk_10,uVar3,uVar2);
+    sub_DllPssCharaMenu_00002350(param_1->m_c,&param_1->m_10,uVar3,uVar2);
     iVar1 = sub_DllPssCharaMenu_00000190(param_1->m_2c);
     if (iVar1 == 0) {
       uVar2 = 0x14d;

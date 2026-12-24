@@ -42,6 +42,7 @@ struct Unk_main_0033F8C4_Init {
     Vec4 m_8;
     u8 m_18[8];
     u32 m_20;
+    u8 m_24;
     void Set20(u32 v);
 };
 struct Unk_main_0033F8C4_Player {
