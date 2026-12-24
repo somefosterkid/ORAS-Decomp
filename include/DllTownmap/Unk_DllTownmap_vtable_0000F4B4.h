@@ -63,7 +63,7 @@ public:
     f32 m_e0;  // typeinfer: +0xe0, 1 fn
     f32 m_e4;  // typeinfer: +0xe4, 1 fn
     Unk_DllTownmap_vtable_0000F4B4_Poly *m_e8;  // +0xe8, 1 fn, slots called: 0x4,0x8
-    u32 m_ec;  // +0xec, 1 fn
+    s32 m_ec;  // +0xec spot under the cursor, -1 = none
     u8 unk_F0[0x1];
     u8 m_f1;  // typeinfer: +0xf1, 1 fn
     u8 m_f2;  // +0xf2, 2 fn
