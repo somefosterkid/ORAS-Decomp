@@ -52,9 +52,13 @@ struct Unk_DllBattleVideoSave_Obj {
     void* m_value5C;
     u8 unk_60[0x18];
     u8 m_value78;
-    u8 unk_79[0x17];
+    u8 unk_79[0xF];
+    u32 m_88;  // +0x88: low word of the system tick at the start of the current step
+    u32 m_8c;  // +0x8c: high word
     u8 m_value90;
-    u8 unk_91[0xB];
+    u8 unk_91[3];
+    s32 m_94;
+    s32 m_98;
     u8 m_value9C;
     u8 unk_9D[3];
     void* m_valueA0;

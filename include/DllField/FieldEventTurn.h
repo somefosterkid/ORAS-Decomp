@@ -17,12 +17,8 @@ extern "C" f32 sub_DllField_00001710(f32 x);
 // the model's heading in radians, and its setter
 extern "C" f32 sub_DllField_00002148(void *model);
 extern "C" void sub_DllField_00002150(void *model, f32 angle);
-// motion setters: fill the start position and the two vectors of the move
-extern "C" void sub_DllField_00002140(void *model, const Vec3 *dir, Vec3 *pos, Vec3 *a, Vec3 *b, u8 flag);
-extern "C" void sub_DllField_00002158(void *model, const Vec3 *dir, Vec3 *pos, Vec3 *a, Vec3 *b, u8 flag);
-extern "C" void sub_DllField_000021D0(void *model, const Vec3 *dir, Vec3 *pos, Vec3 *a, Vec3 *b);
-extern "C" void sub_DllField_000814B4(void *model, const Vec3 *target, Vec3 *pos, Vec3 *outPos, Vec3 *dir,
-                                      Vec3 *outDir);
+
+extern "C" void sub_DllField_000021D0(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t);
 
 __forceinline f32 FieldAcos(f32 x)
 {
