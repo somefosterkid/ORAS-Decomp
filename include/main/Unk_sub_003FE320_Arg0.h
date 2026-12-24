@@ -4,9 +4,15 @@
 
 #include "types.h"
 
+struct Unk_sub_003FE320_Entry {
+    s16 m_0;
+    s8 m_2;
+    s8 m_3;
+};
+
 struct Unk_sub_003FE320_Arg0 {
     u8 pad_0[20];
-    u32 m_14;
+    Unk_sub_003FE320_Entry *m_14;
     u16 m_18;
     u16 m_1a;
     u8 pad_1C[4];
