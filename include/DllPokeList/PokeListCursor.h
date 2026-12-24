@@ -17,7 +17,7 @@
 // Unk_DllPokeList_StepMenu (5724/8C88) and Unk_sub_DllPokeList_00007BDC_Arg0 / 00008A40_Arg0)
 struct PokeListCursor {
     u8 m_pad0[0xc];
-    void *m_c;                  // +0xc: the list view (0x38 bytes, owned by the operator)
+    u32 m_c;                    // +0xc: the list view handle
     u8 m_pad10[0xc];
     PokeListPageState *m_1c;    // +0x1c: the page list state
     u8 m_pad20[4];

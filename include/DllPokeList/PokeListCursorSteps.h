@@ -7,8 +7,8 @@
 // the steps every DllPokeList state shares (g6t1276; inlined at each use, names guessed)
 Unk_main_vtable_005DE8D4 *f_DllPokeList_00009A60(PokeListPageState *a0, u32 a1);
 extern "C" bool sub_DllPokeList_0000041C(Unk_main_vtable_005DE8D4 *a0);
-extern "C" void sub_DllPokeList_00000414(void *a0, u32 a1);
-extern "C" void sub_DllPokeList_00000424(void *a0, u32 a1, u32 a2);
+extern "C" void sub_DllPokeList_00000414(u32 a0, u32 a1);
+extern "C" void sub_DllPokeList_00000424(u32 a0, u32 a1, u32 a2);
 
 // the page shown in slot k (+0x40 of the page state); 9 = none
 inline void PokeListSetSlotPage(PokeListCursor *c, u32 k, u8 page)
