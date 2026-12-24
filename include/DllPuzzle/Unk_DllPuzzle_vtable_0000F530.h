@@ -5,6 +5,7 @@
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
 struct Unk_DllPuzzle_vtable_0000F530_C0;
+struct PuzzlePartCC_10;
 
 void sub_003016E0(void* dst, u32 size);  // clears size bytes (code.bin:003016E0)
 
