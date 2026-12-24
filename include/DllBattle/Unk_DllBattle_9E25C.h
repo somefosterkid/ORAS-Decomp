@@ -4,6 +4,7 @@
 #include "HeapNew.h"
 #include "DllBattle/BattleAppCtor.h"
 
+//softfp-evidence: DllBattle 0x0009E028 stores the float at [sp, #0x10] before bl 00057FA8
 extern "C" __softfp void *sub_DllBattle_00057FA8(void *self, void *sys, int a2, int a3, int a4, Unk_DllBattle_PanePos pos, int a7, f32 a8);
 
 // empty first base: runs the out-of-line base constructor before the vtable pointer is stored
@@ -81,6 +82,7 @@ class Unk_DllBattle_9E25C : public Unk_DllBattle_9E25C_Select,
                             public Unk_DllBattle_9E25C_Value,
                             public Unk_DllBattle_9E25C_Listener {
 public:
+    //softfp-evidence: DllBattle 0x0009E004 reads the float from the stack (vldr s16, [sp, #0x38]), not from s0
     __softfp Unk_DllBattle_9E25C(void *sys, int a, int b, f32 f, int g);
     virtual void vf9();
 
