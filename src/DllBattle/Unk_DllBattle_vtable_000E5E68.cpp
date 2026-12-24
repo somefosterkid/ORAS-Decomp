@@ -1,7 +1,7 @@
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 
 //! DllBattle:0x000A017C Unk_DllBattle_vtable_000E5E68::vf4
-void Unk_DllBattle_vtable_000E5E68::vf4(u32 a1) {
+void Unk_DllBattle_vtable_000E5E68::vf4(u8 a1) {
     if (m_d8) {
         m_d8->SetFlag05(a1);
         f_DllBattle_0005BB9C(a1);

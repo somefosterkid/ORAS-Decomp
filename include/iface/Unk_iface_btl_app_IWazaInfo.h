@@ -27,7 +27,7 @@ public:
     virtual ~Unk_iface_btl_app_IWazaInfo() {}  // slots 0,1
     virtual void vf2() = 0;  // slot 2
     virtual void vf3() = 0;  // slot 3
-    virtual void vf4(u32 a1) = 0;  // slot 4
+    virtual void vf4(u8 a1) = 0;  // slot 4
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5
     virtual void vf6(u32 a1) = 0;  // slot 6
     // the constructor of WazaInfo sets these before it stores its own vtable: the base's inlined constructor
