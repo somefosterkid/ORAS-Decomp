@@ -42,15 +42,19 @@ struct Unk_InitMtx34 : public Mtx34 {
 
 // an allocator-first array as the model holds it empty (allocator, elements, end, 30-bit capacity, 2-bit kind):
 // capacity in the initialiser list, kind in the body, so the two bitfield writes stay apart as in the game
-struct Unk_EmptyAllocArray_002F6678 {
-    Unk_EmptyAllocArray_002F6678() : m_Allocator(0), m_Elements(0), m_End(0), m_Capacity(0) {
-        m_Kind = nw::ut::ARRAY_WRAPPER;
-    }
-    nw::os::IAllocator *m_Allocator;
+struct Unk_ArrayRange_002F6678 {
+    Unk_ArrayRange_002F6678() : m_Elements(0), m_End(0), m_Capacity(0) {}
     void **m_Elements;
     void **m_End;
     u32 m_Capacity : 30;
     u32 m_Kind : 2;
+};
+struct Unk_ArrayAllocator_002F6678 {
+    Unk_ArrayAllocator_002F6678() : m_Allocator(0) {}
+    nw::os::IAllocator *m_Allocator;
+};
+struct Unk_EmptyAllocArray_002F6678 : Unk_ArrayAllocator_002F6678, Unk_ArrayRange_002F6678 {
+    Unk_EmptyAllocArray_002F6678() { m_Kind = nw::ut::ARRAY_WRAPPER; }
 };
 
 struct Unk_ResSkeletonData : public Unk_SkeletonRes {
@@ -83,7 +87,7 @@ public:
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9(nw::os::IAllocator *allocator);   // slot 9: allocates what the object needs
+    virtual u32 vf9(nw::os::IAllocator *allocator);    // slot 9: allocates what the object needs; bit 31: failed
     nw::os::IAllocator *m_Allocator;                   // +0x04
     void *m_Res;                                       // +0x08
     Unk_TransformNode_sub_002F7D04 *m_Parent;          // +0x0c
@@ -112,7 +116,7 @@ __forceinline bool Unk_PushChild_002F6678(nw::ut::AllocMoveArray<Unk_TransformNo
 
 class Unk_Model_002F6678 : public Unk_TransformNode_sub_002F7D04 {
 public:
-    Unk_Model_002F6678(nw::os::IAllocator *allocator, const Unk_ResSkeletalModelData *resource,
+    Unk_Model_002F6678(nw::os::IAllocator *allocator, const nw::gfx::ResModelData *resource,
                              const Unk_ModelBuilder_002F6678 *builder)
         : Unk_TransformNode_sub_002F7D04(allocator, resource, builder), m_148(0), m_14c(0), m_150(0), m_154(0),
           m_158(0), m_15c(0), m_170(0), m_174(0), m_188(builder->m_BufferOption), m_1ec(0), m_1f0(1), m_1f4(0),

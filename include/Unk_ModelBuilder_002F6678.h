@@ -15,7 +15,10 @@ struct Unk_ModelBuilder_002F6678 {
     u32 m_BufferOption;
     nw::gfx::SceneObject *m_SharedSkeleton;
     nw::gfx::SceneObject *m_SharedMaterial;
-    Unk_Shared_0038827C *m_1C;
+    union {
+        Unk_Shared_0038827C *m_1C;
+        u32 m_ParticleSetsCount;   // +0x1c, the same word in a particle model's description
+    };
     Unk_ModelBuilder_002F6678()
         : m_IsFixedSizeMemory(true), m_1(true), m_4(0), m_8(0), m_C(1), m_BufferOption(0), m_SharedSkeleton(0),
           m_SharedMaterial(0), m_1C(0) {}
