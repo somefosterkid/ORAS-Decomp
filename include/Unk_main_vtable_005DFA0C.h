@@ -1,13 +1,21 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DFA0C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DFA0C_H
 
 #include "types.h"
+#include "proto/sub_002FFAAC.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
+// helper type of the member only known by its virtual destructor (slot 1 deletes it)
 struct Unk_main_vtable_005DFA0C_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2);
+    virtual ~Unk_main_vtable_005DFA0C_Poly();
+};
+
+// node of the list at +0x8, freed one by one
+struct Unk_main_vtable_005DFA0C_Node {
+    u32 m_0;
+    u32 m_4;
+    Unk_main_vtable_005DFA0C_Node *m_8;
+    static void operator delete(void* p) { sub_002FFAAC(p); }
 };
 
 // module code.bin; vtable of 2 slots
@@ -16,8 +24,9 @@ class Unk_main_vtable_005DFA0C {
 public:
     Unk_main_vtable_005DFA0C(u32 a1, u32 a2);  // ctor code.bin:0041DEBC
     virtual ~Unk_main_vtable_005DFA0C();  // slots 0,1
+    static void operator delete(void* p) { sub_002FFAAC(p); }
     Unk_main_vtable_005DFA0C_Poly *m_4;  // +0x4, 3 fn, slots called 0x4
-    void * m_8;  // +0x8, 3 fn
+    Unk_main_vtable_005DFA0C_Node *m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 1 fn
 };
 
