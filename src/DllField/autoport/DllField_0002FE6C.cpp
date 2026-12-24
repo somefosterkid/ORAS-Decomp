@@ -20,7 +20,7 @@ extern "C" void sub_DllField_0002FEBC(Unk_DllField_vtable_00107898 *param_1)
   Unk_DllField_30670_Model *model = param_1->m_40;
   if (model != 0) {
     model->vf1();
-    param_1->m_40 = (Unk_DllField_vtable_00107898_Poly *)0x0;
+    param_1->m_40 = 0;
   }
   iVar2 = 0;
   do {
