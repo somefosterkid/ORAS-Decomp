@@ -19,6 +19,15 @@ struct Unk_DllPhotoSaverSecretBase_vtable_00003320_Poly {
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 //   base ...::CallBack at +0x74
 // secondary vptr at +0x74 (vtable DllPhotoSaverSecretBase:0000337C, 4 slots)
+// members the destructor deletes: a virtual destructor in slot 1, or a plain one
+struct Unk_DllPhotoSaverSecretBase_vtable_00003320_Part {
+    virtual ~Unk_DllPhotoSaverSecretBase_vtable_00003320_Part();
+};
+class Unk_DllPhotoSaverSecretBase_vtable_00003320_Buf {
+public:
+    ~Unk_DllPhotoSaverSecretBase_vtable_00003320_Buf();
+};
+
 class Unk_DllPhotoSaverSecretBase_vtable_00003320 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_tool_PaneList_CallBack {
 public:
     virtual void vf0();  // slot 0
@@ -44,8 +53,8 @@ public:
     u8 unk_78[0x4];
     s8 m_7c;  // +0x7c, 1 fn
     u8 unk_7D[0x3];
-    void * m_80;  // +0x80, 4 fn
-    Unk_DllPhotoSaverSecretBase_vtable_00003320_Poly *m_84;  // +0x84, 5 fn, slots called 0x4
+    Unk_DllPhotoSaverSecretBase_vtable_00003320_Buf *m_80;  // +0x80, 4 fn
+    Unk_DllPhotoSaverSecretBase_vtable_00003320_Part *m_84;  // +0x84, 5 fn, slots called 0x4
     u8 m_88;  // +0x88, 2 fn
     u8 m_89;  // +0x89, 1 fn
     u8 unk_8A[0x2];
