@@ -28,6 +28,8 @@ struct Unk_main_TaggedRef_0012403C {
 class Unk_main_vtable_005DC58C : public Unk_main_vtable_005DC1FC {
 public:
     virtual ~Unk_main_vtable_005DC58C();  // slots 0,1
+    virtual void vf2(u32 a1);             // slot 2: own override (the base's is pure)
+    virtual void vf3();                   // slot 3: own override
 
     u32 m_11c;                           // +0x11c
     Unk_main_TaggedRef_0012403C m_120;   // +0x120

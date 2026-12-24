@@ -1,6 +1,7 @@
 # main: names for match.py (tools/g6/symbols.py add)
 g_unk_halt_arg = code.bin:0x005A55FC
 g_HmEffectParamTemplate = code.bin:0x005A56DC
+_ZTV24Unk_main_vtable_005D46A4 = code.bin:0x005D469C
 _ZTV27Unk_DllField_Event_00095CE8 = code.bin:0x005D471C
 _ZTV24Unk_main_vtable_005D4C80 = code.bin:0x005D4C78
 _ZTV24Unk_main_vtable_005D7F08 = code.bin:0x005D7F00
@@ -24,6 +25,7 @@ _ZTV24Unk_main_vtable_005DDD98 = code.bin:0x005DDD90
 _ZTV20Unk_main_Tag005DE818 = code.bin:0x005DEA00
 _ZTV24Unk_main_vtable_005DED60 = code.bin:0x005DED58
 _ZTV24Unk_main_vtable_005DED90 = code.bin:0x005DED88
+_ZTV24Unk_main_vtable_005DEFD8 = code.bin:0x005DEFD0
 _ZTV12Unk_003EBE00 = code.bin:0x005DF3AC
 _ZTVN5field7HermiteE = code.bin:0x005DF5E4
 Unk_main_vtable_005E022C = code.bin:0x005E022C

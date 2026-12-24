@@ -11,6 +11,7 @@ g_DllField_DrawCodes = DllField:0x0000087C
 _ZN28Unk_DllField_struct_000881A4D1Ev = DllField:0x000881A4
 data_DllField_000F57F0 = DllField:0x000F57F0
 _ZTV28Unk_DllField_vtable_00106B04 = DllField:0x00106AFC
+_ZTVN5field10GridVectorE = DllField:0x001071D4
 _ZTVN5field12PositionBaseE = DllField:0x00107300
 _ZTVN5field12PositionRailE = DllField:0x00107350
 _ZTVN5field14PositionVectorE = DllField:0x001073E8
