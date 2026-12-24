@@ -3463,7 +3463,7 @@ DllContestPhoto,00000698,code.bin,004EA7B0,004EA9B4,sub_004EA9B4,anon,moved
 DllContestPhoto,000006A0,code.bin,004EA8B0,004EAAB4,sub_004EAAB4,anon,moved
 DllContestPhoto,000006A8,code.bin,004EA7F8,004EA9FC,sub_main_004EA9FC,anon,moved
 DllContestPhoto,000006B0,code.bin,003A7DA8,003A8034,sub_003A8034,anon,moved
-DllContestPhoto,000006B8,code.bin,004C8680,004C8884,sub_004C8884,anon,moved
+DllContestPhoto,000006B8,code.bin,004C8680,004C8884,sub_main_004C8884,anon,moved
 DllContestPhoto,000006C0,code.bin,003A5C10,003A5E9C,sub_003A5E9C,anon,moved
 DllContestPhoto,000006C8,code.bin,0012B624,0012B7B4,Unk_main_vtable_005DE3BC::~Unk_main_vtable_005DE3BC@D1,anon,moved
 DllContestPhoto,000006D0,code.bin,0033A0C0,0033A2A8,sub_main_0033A2A8,anon,moved
@@ -5106,7 +5106,7 @@ DllField,00001C30,code.bin,004D86FC,004D8900,sub_004D8900,anon,moved
 DllField,00001C38,code.bin,004D83EC,004D85F0,sub_004D85F0,anon,moved
 DllField,00001C40,DllUSSecretBase,00008290,00008290,f_DllUSSecretBase_00008290,anon,same
 DllField,00001C48,code.bin,0036F284,0036F510,sub_0036F510,anon,moved
-DllField,00001C50,DllUSR113,00001318,00001318,f_DllUSR113_00001318,anon,edge
+DllField,00001C50,DllUSR113,00001318,00001318,_ZN29Unk_DllUSR113_vtable_00002060C1EP19Unk_DllUSR113_Owner,anon,edge
 DllField,00001C58,DllUSAreaFriendShip,00001330,00001330,f_DllUSAreaFriendShip_00001330,anon,edge
 DllField,00001C60,DllUSAreaWaterSurface,000009C0,000009C0,f_DllUSAreaWaterSurface_000009C0,anon,same
 DllField,00001C68,DllUSAreaTenji,00000344,00000344,Unk_DllUSAreaTenji_vtable_0000108CC2Ej,anon,same
@@ -5305,7 +5305,7 @@ DllField,00002268,code.bin,00459A3C,00459C40,sub_00459C40,anon,moved
 DllField,00002270,code.bin,003B5758,003B59E4,sub_003B59E4,anon,moved
 DllField,00002278,code.bin,00459F00,0045A104,sub_0045A104,anon,moved
 DllField,00002280,code.bin,003FBFF8,003FC364,sub_003FC364,anon,moved
-DllField,00002288,code.bin,003D3FC4,003D4284,sub_003D4284,anon,moved
+DllField,00002288,code.bin,003D3FC4,003D4284,sub_main_003D4284,anon,moved
 DllField,00002290,code.bin,003FC048,003FC3B4,sub_main_003FC3B4,anon,moved
 DllField,00002298,code.bin,00169C0C,00169B88,sub_main_00169B88,anon,moved
 DllField,000022A0,code.bin,0045CCA4,0045CEA8,sub_0045CEA8,anon,moved
@@ -6052,7 +6052,7 @@ DllField,000039C0,code.bin,0041ECF4,0041F064,sub_0041F064,anon,moved
 DllField,000039C8,code.bin,004E8894,004E8A98,sub_004E8A98,anon,moved
 DllField,000039D0,code.bin,004E8900,004E8B04,sub_004E8B04,anon,moved
 DllField,000039D8,code.bin,003670F8,00367330,sub_main_00367330,anon,moved
-DllField,000039E0,code.bin,00367074,003672AC,sub_003672AC,anon,moved
+DllField,000039E0,code.bin,00367074,003672AC,sub_main_003672AC,anon,moved
 DllField,000039E8,code.bin,00466C50,00466E54,sub_00466E54,anon,moved
 DllField,000039F0,code.bin,004667EC,004669F0,sub_004669F0,anon,moved
 DllField,000039F8,code.bin,0034ACF0,0034AF28,SetModeById,anon,moved
@@ -10886,7 +10886,7 @@ DllPhotoSaverSecretBase,00000378,code.bin,00139404,001399F0,sub_001399F0,anon,mo
 DllPhotoSaverSecretBase,00000380,code.bin,0017CAAC,0017CA2C,sub_main_0017CA2C,anon,moved
 DllPhotoSaverSecretBase,00000388,code.bin,00362010,00362248,sub_main_00362248,anon,moved
 DllPhotoSaverSecretBase,00000390,code.bin,00117594,00117514,sub_00117514,anon,moved
-DllPhotoSaverSecretBase,00000398,code.bin,004C8680,004C8884,sub_004C8884,anon,moved
+DllPhotoSaverSecretBase,00000398,code.bin,004C8680,004C8884,sub_main_004C8884,anon,moved
 DllPhotoSaverSecretBase,000003A0,code.bin,00371570,003717FC,sub_003717FC,anon,moved
 DllPhotoSaverSecretBase,000003A8,code.bin,004C8644,004C8848,sub_main_004C8848,anon,moved
 DllPhotoSaverSecretBase,000003B0,code.bin,001E7C0C,001E7D04,sub_001E7D04,anon,moved
@@ -14213,7 +14213,7 @@ DllSecretBaseQR,000003D0,code.bin,0012BB5C,0012BCA4,sub_main_0012BCA4,anon,moved
 DllSecretBaseQR,000003D8,code.bin,003B0208,003B0494,sub_003B0494,anon,moved
 DllSecretBaseQR,000003E0,code.bin,003AFC9C,003AFF28,sub_003AFF28,anon,moved
 DllSecretBaseQR,000003E8,code.bin,003AFE48,003B00D4,sub_003B00D4,anon,moved
-DllSecretBaseQR,000003F0,code.bin,004C8680,004C8884,sub_004C8884,anon,moved
+DllSecretBaseQR,000003F0,code.bin,004C8680,004C8884,sub_main_004C8884,anon,moved
 DllSecretBaseQR,000003F8,code.bin,00371570,003717FC,sub_003717FC,anon,moved
 DllSecretBaseQR,00000400,code.bin,003B0178,003B0404,sub_main_003B0404,anon,moved
 DllSecretBaseQR,00000408,code.bin,0012BB54,0012BC9C,sub_0012BC9C,anon,shifted
