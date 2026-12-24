@@ -47,6 +47,10 @@ template <typename T> struct ResPtr {
     T *Get() { return ResOffset<T>(&m_Offset); }
     T *Ptr() { return ResOffsetOr<T>(&m_Offset, 0); }
     void Set(const T *target) { SetResOffset(&m_Offset, target); }
+    // point at a target known not to be null: no test (code.bin 0x00311858: add rN, rX, #K; sub r0, r0, rN; str)
+    void SetNonNull(const T *target) {
+        m_Offset = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(this));
+    }
 };
 
 // every separately allocated resource object starts with its type bits
