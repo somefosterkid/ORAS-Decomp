@@ -25,4 +25,13 @@ struct Dic {
     }
 };
 
+// 0x004CE868: entry idx of the dictionary at +0x80 of the resource, then a word of its data.
+struct Res80 { u8 m_00[0x80]; Ofs dict; };
+struct Obj80 { u8 m_00[0x20]; Res80 **res; };
+struct DicNode { u8 m_00[0xc]; Ofs data; };
+struct DicBody {
+    u8 m_00[0x1c];
+    DicNode node[1];
+};
+
 #endif
