@@ -13,6 +13,11 @@ struct Unk_main_sub_0035E5D8;
 struct Unk_sub_0041DE4C_List;
 struct Unk_Obj80_0035C680;
 class Unk_sub_0041DE4C_Obj;
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllSecretBaseQR_vtable_00005558_Poly {
+    virtual void vf0();
+    virtual void vf1(u32 a1);
+};
 // +0x1f4: deleted through slot 6 (destructor at slots 5,6)
 class Unk_main_vtable_005DCC80 {
 public:
