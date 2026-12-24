@@ -50,6 +50,8 @@ public:
     void* m_aa4;
     u8 m_unkAA8[0xBC0 - 0xAA8];
     void* m_bc0;
+    u8 m_unkBC4[0xE54 - 0xBC4];
+    s8 m_e54;                   // -1 = none (DllField 0008747C, 00030FE8, 00032824)
 
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp)
     FieldMgrAA0* GetAA0() const;
