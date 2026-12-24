@@ -23,10 +23,13 @@ struct StreamTable {
 
 // one buffered packet of a stream
 struct PacketInfo {
+    __forceinline PacketInfo() : m_size(0), m_total(0), m_11(0) {}
+
     u64 m_time;
     u32 m_size;
     u32 m_total;
     u8 m_kind;
+    u8 m_11;
 };
 
 typedef LinkedPtr<PacketInfo> PacketPtr;
@@ -41,10 +44,10 @@ public:
 
     Allocator *m_alloc;
     RingBuffer<u8> m_4;
-    Vector<u32> m_1C;
+    Vector<PacketPtr> m_1C;
     RingBuffer<PacketPtr> m_2C;
     PacketPtr m_44;  // the packet being filled
-    Vector<u32> m_54;
+    Vector<u8> m_54;
     u32 m_64;
     bool m_68;  // the stream was declared by the packet read last
 };
@@ -113,8 +116,10 @@ extern "C" int sub_DllTitle_0000F8EC(const u8 *from, u32 *value, u32 *pos, u32 e
 extern "C" int sub_DllTitle_0000F860(MoLive::StreamFactory *factory, u32 id, MoLive::Stream **stream, MoLive::StreamBuffer *buffer);
 extern "C" void sub_DllTitle_0000F1E0(MoLive::StreamFactory *factory, MoLive::Stream *to, const MoLive::Stream *from);
 extern "C" int sub_DllTitle_0001BEE0(MoLive::StreamFactory *factory, const MoLive::Stream *a, const MoLive::Stream *b);
-extern "C" void sub_DllTitle_0000F220(MoLive::StreamBuffer *buffer, u32 index, const MoLive::StreamTable *table);
+extern "C" bool sub_DllTitle_0000F220(MoLive::StreamBuffer *buffer, u32 index, const MoLive::StreamTable *table);
 extern "C" MoLive::Pair<MoLive::StreamMap::Node *, bool> sub_DllTitle_0000F0A8(MoLive::StreamMap *map, const MoLive::StreamMap::Value &value);
+extern "C" bool sub_DllTitle_000113F4(MoLive::Vector<MoLive::PacketPtr> *vector, const MoLive::PacketPtr &value);
+extern "C" void sub_DllTitle_000116FC(MoLive::Buffer<MoLive::PacketPtr> *buffer, u32 from, u32 to);
 extern "C" void sub_DllTitle_00010738(MoLive::StreamPtrBuffer *buffer, u32 from, u32 to);
 extern "C" void sub_DllTitle_00010B34(MoLive::StreamTree *tree, MoLive::StreamTree::Node *node);
 extern "C" MoLive::StreamTree::Node *sub_DllTitle_0001B7C0(MoLive::StreamTree::Node *node);
