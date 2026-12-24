@@ -2,6 +2,7 @@
 #define DLLBATTLE_UNK_DLLBATTLE_CTX_00070644_H
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_Bits_00070FD0.h"
+struct Unk_DllBattle_Data_001092B0_00070644_60;
 
 struct Unk_DllBattle_PokeParam;
 struct Unk_main_vtable_005DE89C;
@@ -125,6 +126,7 @@ struct Unk_DllBattle_Data_001092B0_00070644 {
     s32 m_54;
     u8 pad_58[0x4];
     s32 m_5c;  // +0x5c, landlint_m2c owner fold
+    Unk_DllBattle_Data_001092B0_00070644_60 *m_60;  // +0x60, landlint_m2c owner fold
 };
 extern "C" Unk_DllBattle_Data_001092B0_00070644 data_DllBattle_001092B0;
 

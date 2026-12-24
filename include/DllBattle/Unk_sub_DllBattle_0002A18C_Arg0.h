@@ -8,7 +8,7 @@
 
 struct Unk_sub_DllBattle_0002A18C_Arg0 {
     u8 pad_0[4];
-    s32 m_4;
+    void *m_4;
     u8 pad_8[8];
     Unk_sub_DllBattle_0002A18C_temp_r0_2 *m_10;
     Unk_sub_DllBattle_0002A18C_temp_r0 *m_14;

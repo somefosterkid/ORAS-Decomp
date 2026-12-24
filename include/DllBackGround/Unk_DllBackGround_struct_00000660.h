@@ -17,7 +17,9 @@ struct Unk_DllBackGround_struct_00000660 {
     s32 m_ec;
     u8 unk_F0[0x4];
     u32 m_f4;  // +0xf4, classgrow: game access sites
-    u8 unk_F8[0x159];
+    u8 unk_F8[0x10];
+    u8 m_108;  // +0x108, landlint_m2c owner fold
+    u8 unk_109[0x148];
     u8 m_251;
     u8 unk_252[0x2];
 };
