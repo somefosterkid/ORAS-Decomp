@@ -28,6 +28,8 @@ struct BtlTimeDisplay {
     u8 m_unkf0[0xf8 - 0xf0];
     u8 m_f8;
     u8 m_f9;
+    u8 m_unkfa[0x11f - 0xfa];
+    bool m_11f;  // set: no countdown runs out (0x00078FBC)
 };
 
 #endif
