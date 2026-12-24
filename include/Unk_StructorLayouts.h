@@ -248,6 +248,7 @@ struct Unk_main_vtable_005D6C50 : public Unk_main_RootObject {
 
 // 5 slots; m_4 = 0
 struct Unk_main_vtable_005DC5AC {
+    Unk_main_vtable_005DC5AC();
     virtual ~Unk_main_vtable_005DC5AC();
     virtual void vf2();
     virtual void vf3();
