@@ -36,8 +36,16 @@ struct Unk_DrawFilter_005418D4 {
 };
 
 struct Unk_DrawOpts_005418D4 {
-    u32 m_0 : 8;   // force flag of a model
-    u32 m_1 : 8;   // force flag of a particle model
+    union {
+        struct {
+            u32 m_0 : 8;   // force flag of a model
+            u32 m_1 : 8;   // force flag of a particle model
+        };
+        struct {
+            u8 m_Force;          // the same two flags as bytes: 0x00578430, 0x005421A4 and 0x00578EDC read them with
+            u8 m_ParticleForce;  // ldrb (+0x10, +0x11 of the visitor)
+        };
+    };
 };
 
 __forceinline Unk_DrawOpts_005418D4 Unk_MakeDrawOpts_005418D4(u8 force, u8 particleForce) {

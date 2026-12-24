@@ -13,13 +13,13 @@ struct Unk_DllBag_MainSystemWork {
     u16 m_2;
     u8 unk_4[0x20];
     s32 m_24;
-    u8 unk_28[0x4];
+    s32 m_28;
     void *m_2c;
     void *m_30;
     void *m_34;
     void *m_38;
     u32 m_3c;
-    u8 unk_40[0x2];
+    u16 m_40;  // item number handed back
     u16 m_42;
 };
 

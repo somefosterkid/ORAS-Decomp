@@ -3,10 +3,11 @@
 #define INCLUDE_UNK_DLLUSSECRETBASE_VTABLE_00012344_H
 
 #include "types.h"
+#include "Vec3.h"
 struct Unk_DllUSSecretBase_vtable_00012FA4_44;
-struct Vec3;
 struct SBField;
 struct SBSpawn;
+struct SBGroundHit;
 struct SBSoundHandle;
 class Unk_SBPartAnim;
 struct Unk_SBModelSystem;
@@ -42,8 +43,8 @@ public:
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1, u32 a2, u32 a3);  // slot 12 (parameters: lower bound from code)
-    virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13
+    virtual s32 vf12(Vec3 *pos, s32 x, s32 z, SBGroundHit *hit);  // slot 12: ground at a point (0000FC88)
+    virtual s32 vf13(Vec3 *pos, s32 x, s32 z, f32 *pHeight, Vec3 *pNormal);  // slot 13: height and normal (0000F338, 0000FDE8)
     virtual void vf14();  // slot 14
     virtual void vf15(SBField **a1, u32 a2);  // slot 15
     virtual void vf16(const SBSpawn *a1);  // slot 16
@@ -61,14 +62,10 @@ public:
     f32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
     u8 m_18;  // +0x18, 2 fn
     u8 unk_19[0x3];
-    f32 m_1c;  // +0x1c, 1 fn
-    f32 m_20;  // +0x20, 1 fn
-    f32 m_24;  // +0x24, 1 fn
-    f32 m_28;  // +0x28, 2 fn
-    f32 m_2c;  // +0x2c, 2 fn
-    f32 m_30;  // +0x30, 2 fn
-    u16 m_34;  // +0x34, 2 fn
-    u16 m_36;  // +0x36, 2 fn
+    Vec3 m_1c;  // +0x1c: position; 00008FEC adds it as one vector (vldm of three floats)
+    Vec3 m_28;  // +0x28: offset added to the placed position; 0000141C copies it whole
+    u16 m_34;  // +0x34: grid x of m_1c.x (x * 18 + 9)
+    u16 m_36;  // +0x36: grid z of m_1c.z
     u8 m_38;  // +0x38: stored as a byte by 0000B9BC
     u8 unk_39;
     u16 m_3a;  // +0x3a, 3 fn

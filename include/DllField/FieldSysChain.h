@@ -69,7 +69,11 @@ public:
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp);
     // "mov r0, rX; ldr r0, [r0, #0x100]; ldr r0, [r0, #0xaa0]" is Get100()->GetAA0()
     FieldMgr100* Get100() const;
-    u8 m_unk104[0x164 - 0x104];
+    u8 m_unk104[0x14C - 0x104];
+    void* m_14c;                // the input of the move codes (DllField 000E1C38)
+    // armlink inlined and dropped it (src/DllField/removed/FieldSysChain.cpp)
+    void* Get14C() const;
+    u8 m_unk150[0x164 - 0x150];
     struct FieldMgr164* m_164;
     // armlink inlined and dropped it (src/DllField/removed/FieldSysChain.cpp)
     struct FieldMgr164* Get164() const;

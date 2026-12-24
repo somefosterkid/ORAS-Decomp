@@ -4,31 +4,9 @@
 #include "types.h"
 #include "HeapNew.h"
 #include "main/Unk_sub_main_004EBD3C_Arg0.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_WaitFlow.h"
 
 extern "C" void *sub_DllSangoZukan_00000210(u32 size, Unk_main_Heap *heap);
-
-// RTTI: zk_util::WaitFlowBase (vtable of 17 slots)
-class Unk_DllSangoZukan_WaitFlow {
-public:
-    Unk_DllSangoZukan_WaitFlow() : m_4(0) {}
-    virtual ~Unk_DllSangoZukan_WaitFlow();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    u8 m_4;
-};
 
 // the values handed to the ZukanData constructor
 struct Unk_DllSangoZukan_ZukanDataSetup {

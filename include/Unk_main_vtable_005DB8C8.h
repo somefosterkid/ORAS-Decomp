@@ -58,4 +58,9 @@ public:
     bool m_5a;                                    // +0x5a
 };
 
+// opt-in: the destructor inlined into a derived class's (code.bin 0x00306DF4)
+#ifdef UNK_MAIN_005DB8C8_INLINE_DTOR
+__forceinline Unk_main_vtable_005DB8C8::~Unk_main_vtable_005DB8C8() {}
+#endif
+
 #endif

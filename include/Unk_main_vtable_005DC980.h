@@ -50,4 +50,9 @@ public:
     void *m_PolicyArg;                  // +0x20
 };
 
+// opt-in: a file whose destructor inlines the controller's (code.bin 0x002FDFAC, 0x00306DF4)
+#ifdef UNK_MAIN_005DC980_INLINE_DTOR
+inline Unk_main_vtable_005DC980::~Unk_main_vtable_005DC980() {}
+#endif
+
 #endif
