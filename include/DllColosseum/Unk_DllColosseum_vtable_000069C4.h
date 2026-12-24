@@ -4,7 +4,15 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
-struct Unk_DllColosseum_vtable_000069C4_78;
+// the argument pair of the record at +0x78
+struct Unk_DllColosseum_vtable_000069C4_Pair {
+    s32 m_0;
+    s32 m_4;
+};
+struct Unk_DllColosseum_vtable_000069C4_78 {
+    u32 m_0;
+    Unk_DllColosseum_vtable_000069C4_Pair m_4;
+};
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllColosseum_vtable_000069C4_Poly {
@@ -26,6 +34,7 @@ public:
     virtual ~Unk_DllColosseum_vtable_000069C4();  // slots 5,6
     void f_DllColosseum_000022FC();
     void f_DllColosseum_000024D8(int mode);
+    void f_DllColosseum_00002420(s32 a1, s32 a2, s32 a3, s32 a4);
     virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
@@ -51,6 +60,7 @@ public:
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x2a];
     u8 m_e0;  // +0xe0, 1 fn
+    u8 m_e1;
 };
 
 // 32-bit layout: at least 0xe1 bytes (highest member seen); allocation sites disagree or are absent

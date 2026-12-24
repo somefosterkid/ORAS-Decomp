@@ -4,6 +4,9 @@
 #include "Vec3.h"
 #include "HeapNew.h"
 
+// the array form of the heap's new (main 0x00123574, the DllBattle import stub 0x00001C70)
+void *operator new[](size_t size, Unk_main_Heap *heap);
+
 struct Unk_DllBattle_000854F8_Triple {
     s32 m_0;
     s32 m_4;

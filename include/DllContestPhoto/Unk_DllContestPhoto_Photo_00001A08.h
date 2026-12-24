@@ -24,14 +24,16 @@ struct Unk_DllContestPhoto_Record {
     u8 m_29;
     u8 m_2a;
     u32 m_2c;
+    u8 pad_30[8];
     u64 m_38;
+    u8 pad_40[4];
     u8 m_44;
     Unk_DllContestPhoto_Date m_45;
     u8 m_48;
     u8 m_49;
     u8 m_4a;
     u8 m_4b;
-    u8 m_54_pad[8];
+    u8 pad_4c[8];
     u8 m_54[0xE000];
     u32 m_e054;
 };
