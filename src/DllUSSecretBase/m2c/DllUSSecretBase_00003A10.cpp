@@ -88,9 +88,9 @@ extern "C" u8 *sub_DllUSSecretBase_000002A8(...);
 
 
 extern "C" void sub_DllUSSecretBase_00003A10(u8 *arg0, s32 arg1, s32 *arg2) {
-    s32 temp_r5;
+    void *temp_r5;
 
-    temp_r5 = M2C_FIELD(sub_DllUSSecretBase_000002A8(*arg2), s32 *, 0xC);
+    temp_r5 = M2C_FIELD(sub_DllUSSecretBase_000002A8(*arg2), void **, 0xC);
     if (arg1 != 0) {
         M2C_FIELD(arg0, s16 *, 0x58) = 0x21;
         M2C_FIELD(arg0, s8 *, 0x5A) = sub_DllUSSecretBase_000002B0(temp_r5);

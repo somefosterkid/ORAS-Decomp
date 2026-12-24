@@ -17,7 +17,7 @@ extern "C" s32 sub_main_004D2C68(...);
 
 
 
-extern "C" void sub_main_0046E4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void sub_main_0046E4AC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 sp0;
     s32 sp4;
 

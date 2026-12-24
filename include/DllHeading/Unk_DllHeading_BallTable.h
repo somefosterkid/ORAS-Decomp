@@ -21,6 +21,6 @@ struct Unk_DllHeading_BallTable {
     Unk_DllHeading_BallEntry entries[24];
 };
 extern const Unk_DllHeading_BallTable data_DllHeading_00013778;
-extern "C" void sub_DllHeading_00000268(Unk_0014D580* handle, u16 a1, u32 name, u32 a3, Unk_DllHeading_BallPair pair);
+extern "C" void sub_DllHeading_00000268(Unk_0014D580* handle, u16 a1, const void *name, u32 a3, Unk_DllHeading_BallPair pair);
 
 #endif

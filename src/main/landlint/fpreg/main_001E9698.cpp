@@ -7,14 +7,14 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 #include "main/sub_main_0012FD84.h"
-extern "C" s32 sub_main_00153344(s32, u8);
-extern "C" u32 sub_main_004D270C(s32);
+extern "C" s32 sub_main_00153344(void *, u8);
+extern "C" u32 sub_main_004D270C(void *);
 
-extern "C" u32 sub_main_004D2AB4(s32, u8);
-extern "C" u32 sub_main_004D2DB4(s32);
+extern "C" u32 sub_main_004D2AB4(void *, u8);
+extern "C" u32 sub_main_004D2DB4(void *);
 
 //! 0x001E9698 sub_main_001E9698
-extern "C" s32 sub_main_001E9698(s32 arg0, s32 arg1) {
+extern "C" s32 sub_main_001E9698(s32 arg0, u8 *arg1) {
     s32 ids[4];
     s32 var_r4;
     s32 i;

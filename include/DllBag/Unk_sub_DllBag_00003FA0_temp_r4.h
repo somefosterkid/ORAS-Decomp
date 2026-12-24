@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllBag_00003FA0_temp_r4 {
     u8 pad_0[12];
-    s32 m_c;
+    void *m_c;
     s32 m_10;
 };
 

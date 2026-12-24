@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllNuts_00004C80_Arg0_14 {
     u8 pad_0[24];
-    s32 m_18;
+    void *m_18;
     s32 m_1c;
 };
 

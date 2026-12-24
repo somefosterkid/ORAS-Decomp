@@ -9,7 +9,7 @@ struct Unk_DllBag_Res0001025C {
     u8 pad_0[8];
     s32 m_8;
     u8 pad_C[0x4C];
-    s32 m_58;
+    void *m_58;
 };
 
 struct Unk_DllBag_Work0001025C {

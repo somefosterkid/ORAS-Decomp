@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllContest_00000238(s32 a0, s32 a1, s32 a2);
+extern "C" s32 sub_DllContest_00000238(void *a0, s32 a1, void *a2);
 
 #endif
