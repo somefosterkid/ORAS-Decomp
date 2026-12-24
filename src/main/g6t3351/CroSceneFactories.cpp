@@ -11,7 +11,6 @@ extern "C" CroScene* sub_main_0019C038(void* mem);
 extern "C" CroScene* sub_main_0019C0E0(void* mem, u32 arg);
 extern "C" CroScene* sub_main_0019C0F0(void* mem, u32 arg);
 extern "C" CroScene* sub_main_0019C110(void* mem, u32 arg);
-extern "C" CroScene* sub_main_0019C118(void* mem, u32 arg);
 extern "C" CroScene* sub_main_0019C138(void* mem, u32 arg);
 
 //! 0x003681F4 sub_main_003681F4
@@ -113,19 +112,6 @@ extern "C" void sub_main_00369364(CroSceneOwner* owner, u32 arg)
     }
     scene->Cro(0) = first;
     scene->Cro(1) = back;
-}
-
-//! 0x003694BC sub_main_003694BC
-extern "C" void sub_main_003694BC(CroSceneOwner* owner, u32 arg)
-{
-    const void* path = "rom:/DllTradelist.cro";
-    u32 a = arg;
-    u32 cro = sub_main_0036F518(path, 0);
-    void* mem = sub_001235A8(0x2c, owner->m_heap);
-    CroScene* scene = mem ? sub_main_0019C118(mem, a) : 0;
-    scene->m_owner = owner;
-    scene->m_cro = cro;
-    sub_main_003AB610(owner, scene);
 }
 
 //! 0x00369658 sub_main_00369658
