@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/Unk_main_vtable_005DE86C_Item.h"
 
-//!removed _ZNK31Unk_main_vtable_005DE86C_Item5GetM4Ev
+//!removed _ZNK29Unk_main_vtable_005DE86C_Item5GetM4Ev
 u16 Unk_main_vtable_005DE86C_Item::GetM4() const
 {
     return m_4;
