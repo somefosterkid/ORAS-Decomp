@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+#include "DllField/Unk_DllField_this_00032F8C.h"
 
 
 // module DllFieldEventEntranceIn; vtable of 8 slots
@@ -20,7 +21,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
+    Unk_DllField_Sys_00032F8C *m_1c;  // +0x1c, field system
     u8 unk_20[0x1];
     u8 m_21;  // +0x21, 1 fn
     u8 m_22;  // +0x22, 1 fn
