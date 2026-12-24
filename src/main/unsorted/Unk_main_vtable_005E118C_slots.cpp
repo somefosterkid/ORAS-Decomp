@@ -18,8 +18,7 @@ Unk_main_vtable_005E118C* Unk_main_vtable_005E118C::vf5() {
 
 //! 0x004CD070 Unk_main_vtable_005E118C::vf15
 int Unk_main_vtable_005E118C::vf15(F32Blocks* out) {
-    const F32Blocks* blocks = reinterpret_cast<const F32Blocks*>(&m_84);
-    out->a = blocks->a;
-    out->b = blocks->b;
+    out->a = m_block84;
+    out->b = m_blockA4;
     return 1;
 }

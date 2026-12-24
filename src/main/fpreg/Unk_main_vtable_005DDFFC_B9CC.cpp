@@ -34,7 +34,7 @@ void Unk_main_vtable_005DDFFC::sub_0039B9CC() {
     m_158 = 0;
     m_15c = 1;
     {
-        Unk_Mtx34* d = &m_84;
+        Unk_Mtx34* d = reinterpret_cast<Unk_Mtx34*>(&m_block84);
         const Unk_Mtx34* src = sub_0017A428();
         *d = *src;
     }
