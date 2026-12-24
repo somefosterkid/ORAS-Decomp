@@ -2,6 +2,7 @@
 #define DLLFIELD_FIELDCMDSB_H
 
 #include "types.h"
+#include "DllField/Unk_sub_DllField_0006CF10_Arg0.h"
 
 struct FieldCmdsBRes {
     u8 m_pad0[0x36C0];
@@ -57,8 +58,36 @@ struct FieldCmdsBRec20 {
     u8 m_pad0A[20 - 0x0A];
 };
 
+// +0x198 of the object below: slot 6 tells which flag 0x000CF634 sets.
+struct FieldCmdsBObj198 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual u32 vf6();
+};
+struct FieldCmdsBObj1C {
+    u8 m_pad0[0x198];
+    FieldCmdsBObj198 *m_198;
+};
+struct FieldCmdsBObj60 {
+    u8 m_pad0[0x1C];
+    FieldCmdsBObj1C *m_1c;
+};
+struct FieldCmdsBObj {
+    u8 m_pad0[0x60];
+    FieldCmdsBObj60 *m_60;
+};
+
+// The script object of 0x0006A44C and the step handlers around 0x000CF590.
 struct FieldCmdsBLoop {
-    u8 m_pad0[0x74];
+    u8 m_pad0[0x1C];
+    FieldCmdsBObj *m_1c;
+    u8 m_pad20[0x48 - 0x20];
+    Unk_sub_DllField_0006CF10_Arg0 *m_48;
+    u8 m_pad4C[0x74 - 0x4C];
     void *m_74;
     u8 m_pad78[0x9C - 0x78];
     u8 m_9c;
@@ -66,6 +95,9 @@ struct FieldCmdsBLoop {
     u32 m_a0;
     u8 m_padA4[0xB0 - 0xA4];
     u32 m_b0;
+    u32 m_b4;
+    u8 m_padB8[0x11E - 0xB8];
+    s8 m_11e;
 };
 
 struct FieldCmdsB28 {

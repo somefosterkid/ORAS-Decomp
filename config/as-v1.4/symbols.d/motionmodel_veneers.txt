@@ -1,0 +1,4 @@
+# DllField's import veneers the MotionModel destructors call (config/as-rev2/imports.csv: 530 = code.bin operator
+# delete[], 918 = gfl::motion::MotionBase::~MotionBase)
+_ZdaPv = DllField:0x00000530
+_ZN24Unk_main_vtable_005DE798D2Ev = DllField:0x00000918

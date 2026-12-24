@@ -13,6 +13,8 @@ struct Unk_DllPokeListVtable_00012BF4_Poly {
     virtual void vf2(u32 a1);
 };
 
+// the delete of an owned object; the game's store order in the destructors needs it as a function
+static __forceinline void DeletePoly(Unk_DllPokeListVtable_00012BF4_Poly *p) { delete p; }
 // module DllPokeList; vtable of 2 slots
 // base object Unk_main_vtable_005DD470 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::SubDrawer

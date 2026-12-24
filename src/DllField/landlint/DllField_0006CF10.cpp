@@ -26,7 +26,7 @@ extern "C" void sub_DllField_0006CF10(Unk_sub_DllField_0006CF10_Arg0 *arg0, s32 
             sub_DllField_00000858(arg0->m_590);
         }
     }
-    if ((arg0->m_5cc != 0) && ((temp_r0 = (Unk_sub_DllField_0006CF10_temp_r0 *)(arg0->m_510), (temp_r0 == 0)) || (temp_r0->m_0->m_10(temp_r0) == 0))) {
+    if ((arg0->m_5cc != 0) && ((temp_r0 = (Unk_sub_DllField_0006CF10_temp_r0 *)(arg0->m_e0.m_430), (temp_r0 == 0)) || (temp_r0->m_0->m_10(temp_r0) == 0))) {
         sub_DllField_0000D9FC(arg0->m_5cc, arg1_c);
     }
 }
