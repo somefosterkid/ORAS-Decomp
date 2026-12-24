@@ -48,6 +48,21 @@ struct Unk_sub_main_003B2028_Info {
     u32 m_58;
     u8 unk_5c[8];
 
+    // appends id to the history of the last four (003B22F8, 003B23B0)
+    void AddHistory(u16 id) {
+        if (id == 0) return;
+        u32 n = m_38;
+        for (u32 i = 0; i < n; i++) {
+            if (m_3c[i] == id) return;
+        }
+        if (n < 4) {
+            m_3c[n] = id;
+            m_38++;
+        } else {
+            for (u32 i = 0; i < 3; i++) m_3c[i] = m_3c[i + 1];
+            m_3c[3] = id;
+        }
+    }
     void ClearText() {
         m_48 = 0;
         m_4c = 0;

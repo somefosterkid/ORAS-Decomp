@@ -79,6 +79,7 @@ public:
     u8 m_prev;  // +0x15
     u8 m_unk16[0x38 - 0x16];
     bool sub_0034D304(u8 v);
+    void SetPos(u32 pos) { sub_0034D304(pos); }
 };
 
 // a widget-like object with dirty flags at +0x20
