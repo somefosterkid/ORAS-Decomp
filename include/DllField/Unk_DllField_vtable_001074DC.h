@@ -15,6 +15,7 @@ public:
     virtual ~Unk_DllField_vtable_001074DC();  // slots 0,1
     virtual Unk_main_vtable_005E118C* vf5();
     virtual int vf15(F32Blocks* out);
+    u8 unk_180[0xd4];
     void* m_254;  // +0x254
 };
 
