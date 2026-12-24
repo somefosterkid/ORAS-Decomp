@@ -103,6 +103,7 @@ public:
 
 class Unk_DllField_vtable_0010B12C : public Unk_DllField_sub_00071524 {
 public:
+    //softfp-evidence: DllField 0x0006B244 (Rev 2) stores the Vec3 words at [sp], [sp,#4], [sp,#8] before bl D5AA4
     __softfp Unk_DllField_vtable_0010B12C(Unk_DllField_FM_Env *env, Unk_DllField_FM_Owner *owner, u32 a3, Vec3 pos, u32 a5);
     virtual ~Unk_DllField_vtable_0010B12C();
     void ClearSlot(s32 i);
