@@ -2,6 +2,7 @@
 #define DLLFIELD_UNK_DLLFIELD_STRUCT_0003A2E0_H
 #include "types.h"
 #include "HeapNew.h"
+#include "Vec3.h"
 // 8-byte record filled by sub_DllField_00001F20 / sub_DllField_00082FE4; 8-byte aligned in the caller's frame
 union Unk_DllField_Rec_0003A2E0 {
     struct {
@@ -75,10 +76,21 @@ public:
     virtual void vf47();
     virtual void vf48(s32 a, void *p);
     virtual void vf49();
-    virtual void vf50();
+    virtual s32 vf50(s32 a);  // slot 50: is a motion set in slot a
     virtual void vf51(s32 a, f32 v);
-    virtual void vf52();
+    virtual f32 vf52(s32 a);  // slot 52: the frame vf51 sets
     virtual void vf53(s32 a, f32 v);
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59(s32 a, f32 frame, f32 blend);
+    virtual void vf60();
+    virtual s32 vf61(s32 a);  // slot 61: has the motion of slot a ended
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64(s32 loop, s32 a);
     u8 unk_4[0x15C];
 };
 struct Unk_DllField_Anim_0003A2E0 {
@@ -87,9 +99,37 @@ struct Unk_DllField_Anim_0003A2E0 {
 struct Unk_DllField_Self_0003A2E0 {
     Unk_DllField_Model_0003A2E0 *m_0;
     Unk_DllField_Anim_0003A2E0 *m_4;
-    u32 m_8;
+    union {
+        u32 m_8;         // all four states at once
+        u8 m_state[4];   // one per corner, see sub_DllField_0003A500
+    };
     u32 m_c;
     u8 m_10;
     u8 m_11;
+    u8 m_12[8];  // frames added per update, one per motion slot (4 corners, twice)
+
+    __forceinline void Play(u32 slot, void *motion) {
+        Unk_DllField_Model_0003A2E0 *model = m_0;
+        model->vf48(slot, motion);
+        model->vf64(0, slot);
+        model->vf53(slot, 0.0f);
+        m_12[slot] = 1;
+    }
+};
+// 0x10-byte motion resource, four per state change (near, middle, far)
+struct Unk_DllField_Motion_0003A500 {
+    u8 unk_0[0x10];
+};
+// The effect's work: the motions per grass kind, then nine grass objects of 0x1c bytes (sub_DllField_000DC090)
+struct Unk_DllField_Work_0003A500 {
+    Unk_DllField_Motion_0003A500 *m_0[6];
+    void ***m_18;    // per grass kind the motions of slots 4..7, null where a kind has none
+    u8 unk_1c[0x18];
+    Unk_DllField_Self_0003A2E0 m_34[9];
+};
+// a static table's guard word
+struct Unk_DllField_Guard_00142190 {
+    u32 m_0;
+    u32 m_4;
 };
 #endif
