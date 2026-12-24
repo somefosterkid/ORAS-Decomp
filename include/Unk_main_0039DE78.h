@@ -38,6 +38,15 @@ struct Unk_main_Globals0066EBE8 {
     Unk_main_0039D3A8Src *m_0;
     Unk_main_0039D3A8Src *m_4;
     Unk_main_0039D3A8Src *m_8;
+    Unk_main_0039D3A8Src *m_c;
+    Unk_main_0039D3A8Src *m_10;
+    Unk_main_0039D3A8Src *m_14;
+    Unk_main_0039D3A8Src *m_18;
+    Unk_main_0039D3A8Src *m_1c;
+    Unk_main_0039D3A8Src *m_20;
+    Unk_main_0039D3A8Src *m_24;
+    Unk_main_0039D3A8Src *m_28;
+    Unk_main_0039D3A8Src *m_2c;
 };
 extern "C" Unk_main_Globals0066EBE8 data_0066EBE8;
 
