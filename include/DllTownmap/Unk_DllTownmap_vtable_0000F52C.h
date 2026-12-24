@@ -37,6 +37,9 @@ struct Unk_DllTownmap_vtable_0000F52C_Poly {
 // secondary vptr at +0x74 (vtable DllTownmap:0000F57C, 7 slots)
 // secondary vptr at +0x78 (vtable DllTownmap:0000F5A0, 4 slots)
 // secondary vptr at +0x7c (vtable DllTownmap:0000F5B8, 3 slots)
+struct Unk_DllTownmap_vtable_0000F52C_RowSink {
+    virtual void vf0(u16 row);
+};
 class Unk_DllTownmap_vtable_0000F52C : public Unk_main_vtable_005DCCE8, public Unk_DllTownmap_vtable_0000F12C, public Unk_DllTownmap_vtable_0000F150, public Unk_DllTownmap_vtable_0000F518 {
 public:
     virtual void vf0();  // slot 0
@@ -54,7 +57,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14(s32 unused, TownmapEntry *entries, s32 idx, s32 off);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
-    virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
+    virtual void navi2(s32 step);  // slot 16: overrides Unk_DllTownmap_vtable_0000F518 (its slot 2)
     virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
     Unk_DllTownmap_vtable_0000F150 *callBack() { return this; }
     void * m_80;  // +0x80, 2 fn
@@ -83,7 +86,7 @@ public:
     s16 m_6fc;  // +0x6fc, 2 fn
     u8 unk_6FE[0xa];
     Unk_DllTownmap_vtable_0000F52C_Poly *m_708;  // +0x708, 1 fn, slots called 0x0
-    void * m_70c;  // +0x70c, 2 fn
+    Unk_DllTownmap_vtable_0000F52C_RowSink *m_70c;  // +0x70c, 2 fn
 };
 
 // 32-bit layout: at least 0x710 bytes (highest member seen); allocation sites disagree or are absent

@@ -14,7 +14,7 @@ public:
     virtual bool vf3(s32 id) = 0;  // DllField:0x000E8E98
     virtual void vf4() = 0;
     virtual void vf5() = 0;
-    virtual void vf6() = 0;
+    virtual bool Poll(void *src) = 0;  // slot 6
 };
 
 #endif
