@@ -6,6 +6,7 @@
 
 class Unk_main_vtable_005DD4E0 : public Unk_main_TaggedBase {
 public:
+    virtual ~Unk_main_vtable_005DD4E0();
     int Check(u32 arg);
     void Release();
     u8 m_28;  // +0x28, classgrow: game access sites
@@ -21,6 +22,7 @@ public:
 
 class Unk_main_vtable_005DD708 : public Unk_main_TaggedBase {
 public:
+    virtual ~Unk_main_vtable_005DD708();
     void Release();
     u8 unk_28_t_t[0x50];  // typeinfer: highest offset the code touches
 };
