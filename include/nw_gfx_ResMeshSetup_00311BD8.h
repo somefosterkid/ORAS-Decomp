@@ -32,7 +32,7 @@ struct ResInterleavedVertexStream : public ResVertexAttribute {
     s32 m_StreamsCount;                 // +0x28
     s32 m_StreamsOffset;                // +0x2c: table of self-relative attribute pointers
     ResVertexAttribute *Stream(s32 i) {
-        return ResOffsetOr<ResPtr<ResVertexAttribute> >(&m_StreamsOffset, 0)[i].Ptr();
+        return ResOffsetHandle<ResPtr<ResVertexAttribute> >(&m_StreamsOffset).m_Data[i].Handle().m_Data;
     }
 };
 
@@ -43,7 +43,7 @@ struct ResVertexShape {
     s32 m_VertexAttributesCount;        // +0x38
     s32 m_VertexAttributesOffset;       // +0x3c: table of self-relative attribute pointers
     ResVertexAttribute *VertexAttribute(s32 i) {
-        return ResOffsetOr<ResPtr<ResVertexAttribute> >(&m_VertexAttributesOffset, 0)[i].Ptr();
+        return ResOffsetHandle<ResPtr<ResVertexAttribute> >(&m_VertexAttributesOffset).m_Data[i].Handle().m_Data;
     }
 };
 
@@ -97,7 +97,7 @@ struct ResShaderBinary {
     u8 m_Pad00[0x2c];
     s32 m_DescriptionsOffset;           // +0x2c: table of self-relative description pointers
     ResProgramDescription *Description(s32 i) {
-        return ResOffsetOr<ResPtr<ResProgramDescription> >(&m_DescriptionsOffset, 0)[i].Ptr();
+        return ResOffsetHandle<ResPtr<ResProgramDescription> >(&m_DescriptionsOffset).m_Data[i].Handle().m_Data;
     }
 };
 
