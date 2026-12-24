@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF828_H
 
 #include "types.h"
+#define UNK_MAIN_005DF900_CTOR_INLINE
 #include "Unk_main_vtable_005DF900.h"
 #include "Unk_main_ArchiveMounter.h"
 

@@ -2,9 +2,6 @@
 #define DLLSPARRING_UNK_DLLSPARRING_VTABLE_000198A8_H
 
 #include "types.h"
-#include <stddef.h>
-
-extern "C" void *sub_DllSparring_00000180(u32 size);
 
 // The class and its fields are guesses: only the offsets are the game's.
 class Unk_DllSparring_Owned {
@@ -15,7 +12,6 @@ public:
 // owns one polymorphic object at +0xC and deletes it
 class Unk_DllSparring_vtable_000198A8 {
 public:
-    static void *operator new(size_t size) throw() { return sub_DllSparring_00000180(size); }
     Unk_DllSparring_vtable_000198A8();  // DllSparring:00009E68
     virtual ~Unk_DllSparring_vtable_000198A8();
     virtual void vf2(u32 a1);  // slot 2, DllSparring:00016F50 (typeinfer: g6t788)

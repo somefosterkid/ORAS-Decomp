@@ -4,7 +4,12 @@
 
 class Unk_main_vtable_005DF8F0 {
 public:
-    Unk_main_vtable_005DF8F0() {}  // inline in the derived constructor; , code.bin:004113C8: it reads nothing but this (ctors.csv)
+    // inline only for the mounter class derived from this one; its own C1 is emitted out of line elsewhere
+#ifdef UNK_MAIN_005DF8F0_CTOR_INLINE
+    Unk_main_vtable_005DF8F0() {}
+#else
+    Unk_main_vtable_005DF8F0();
+#endif
     virtual ~Unk_main_vtable_005DF8F0();
 };
 
