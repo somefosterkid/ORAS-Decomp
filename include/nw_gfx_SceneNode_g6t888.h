@@ -34,33 +34,51 @@ template <typename T> inline void DestroyGfxObject(T *object) {
     object->m_Allocator->Free(object);
 }
 
+// destroys the object of an owning pointer and does nothing for a borrowing one
+struct GfxDeleter {
+    explicit GfxDeleter(bool owner) : m_IsOwner(owner) {}
+    template <typename T> void operator()(T *object) const {
+        if (m_IsOwner) {
+            DestroyGfxObject(object);
+        }
+    }
+    bool m_IsOwner;
+};
 // owning-or-borrowing pointer: copying moves it, destroying an owning one destroys the object
 template <typename T> class MovePtr {
 public:
-    MovePtr() : m_Ptr(0), m_IsOwner(true) {}
-    explicit MovePtr(T *ptr) : m_Ptr(ptr), m_IsOwner(true) {}
-    MovePtr(T *ptr, bool owner) : m_Ptr(ptr), m_IsOwner(owner) {}
-    MovePtr(const MovePtr &other) : m_Ptr(other.m_Ptr), m_IsOwner(other.m_IsOwner) {
+    MovePtr() : m_Ptr(0), m_Deleter(true) {}
+    explicit MovePtr(T *ptr) : m_Ptr(ptr), m_Deleter(true) {}
+    MovePtr(T *ptr, bool owner) : m_Ptr(ptr), m_Deleter(owner) {}
+    MovePtr(const MovePtr &other) : m_Ptr(other.m_Ptr), m_Deleter(other.m_Deleter) {
         const_cast<MovePtr &>(other).m_Ptr = 0;
     }
     ~MovePtr() {
-        if (m_Ptr != 0 && m_IsOwner) {
-            DestroyGfxObject(m_Ptr);
+        if (m_Ptr != 0) {
+            m_Deleter(m_Ptr);
         }
     }
     MovePtr &operator=(MovePtr other) {
-        if (this != &other) {
-            T *ptr = other.m_Ptr;
-            bool owner = other.m_IsOwner;
-            other.m_Ptr = m_Ptr;
-            other.m_IsOwner = m_IsOwner;
-            m_Ptr = ptr;
-            m_IsOwner = owner;
-        }
+        Swap(other);
         return *this;
     }
+    // hold ptr instead; the old object goes with the temporary
+    void Reset(T *ptr, bool owner) {
+        MovePtr other(ptr, owner);
+        Swap(other);
+    }
+    void Swap(MovePtr &other) {
+        if (this != &other) {
+            T *ptr = other.m_Ptr;
+            GfxDeleter deleter = other.m_Deleter;
+            other.m_Ptr = m_Ptr;
+            other.m_Deleter = m_Deleter;
+            m_Ptr = ptr;
+            m_Deleter = deleter;
+        }
+    }
     T *m_Ptr;
-    bool m_IsOwner;
+    GfxDeleter m_Deleter;
 };
 
 // binds animation groups of a scene node to their animation objects (0x2c bytes)
