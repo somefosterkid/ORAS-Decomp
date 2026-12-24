@@ -3,6 +3,9 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00106C38_H
 
 #include "types.h"
+#ifndef __ARMCC_VERSION
+#define __forceinline inline
+#endif
 #include "Unk_main_vtable_005D47C0.h"
 
 
@@ -11,6 +14,7 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllField_vtable_00106C38 : public Unk_main_vtable_005D47C0 {
 public:
+    __forceinline Unk_DllField_vtable_00106C38(void* heap) : Unk_main_vtable_005D47C0(heap), m_18(0), m_1c(0), m_20(0) {}
     virtual ~Unk_DllField_vtable_00106C38();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
