@@ -18,6 +18,9 @@ struct Unk_ModelMaterialColor_g6t1190 {
     u32 m_158;       // +0x158, 0x0047A81C replaces bits 16..23
     u8 unk_15C[0x10];
     nw::gfx::ResTextureCoordinatorData m_Coordinators[3];  // +0x16c, set by 0x00379E3C
+    nw::gfx::ResPtr<nw::gfx::ResTextureMapperData> m_TextureMappers[3];  // +0x274
+    u8 unk_280[0x2b0 - 0x280];
+    s32 m_2B0;       // +0x2b0, cleared when the textures change (0x00372C84)
 };
 struct Unk_ModelMaterialState_g6t1190 {
     u8 unk_000[0x298];
@@ -32,7 +35,9 @@ struct Unk_ModelMaterial_g6t1190 {
     Unk_ModelMaterialRes_g6t1190 *m_8;       // +0x8
     u8 unk_0C[0x20];
     struct Unk_ModelMaterialSort_005418D4 *m_2c;  // +0x2c
-    u8 unk_30[0xc];
+    nw::gfx::ResMaterialData *m_30;          // +0x30, the resource the colours are written to (0x00372C84)
+    u8 unk_34[0x4];
+    nw::gfx::ResMaterialData *m_38;          // +0x38, the same for the texture coordinators
     Unk_ModelMaterialColor_g6t1190 *m_3c;    // +0x3c
     u8 unk_40[0x14];
     Unk_ModelMaterialState_g6t1190 *m_54;    // +0x54
