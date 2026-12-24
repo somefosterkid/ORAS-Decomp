@@ -22,13 +22,18 @@ inline s32 Unk_ScaleAsS32(f32 value) {
 }
 
 // the identity transform handed down to nodes without a parent
+// the flag word is an argument (the game loads it before the matrix copy and stores it after the scale)
+static __forceinline void Unk_SetIdentityTransform(nw::gfx::CalculatedTransform *t, u32 flags) {
+    sub_001452B4(&t->m_Matrix, sub_0017A428());
+    Vec3 &scale = t->m_Scale;
+    scale.x = 1.0f;
+    scale.y = 1.0f;
+    scale.z = 1.0f;
+    t->m_Flags.bits = flags;
+}
 struct Unk_IdentityTransform : public nw::gfx::CalculatedTransform {
     Unk_IdentityTransform() {
-        sub_001452B4(&m_Matrix, sub_0017A428());
-        m_Scale.x = 1.0f;
-        m_Scale.y = 1.0f;
-        m_Scale.z = 1.0f;
-        m_Flags.bits = 0x7e1;
+        Unk_SetIdentityTransform(this, 0x7e1);
     }
 };
 inline const nw::gfx::CalculatedTransform *Unk_GetIdentityTransform() {

@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005DDDFC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE1FC.h"
 
 // the object an entry of the list drives (only the slots used so far are known)
 class Unk_main_vtable_005DDDFC_Item {
@@ -12,13 +13,13 @@ public:
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual f32 vf6();  // sub_main_004CA38C: entry type 1 returns it
     virtual void vf7();
-    virtual void vf8();
+    virtual f32 vf8();  // entry type 1 returns it
     virtual void vf9();
-    virtual void vf10();
+    virtual f32 vf10();  // entry type 1 returns it
     virtual void vf11();
-    virtual void vf12();
+    virtual f32 vf12();  // entry type 1 returns it
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -36,12 +37,13 @@ struct Unk_main_vtable_005DDDFC_Entry {
 };
 
 struct Unk_main_vtable_005DDDFC_List {
-    u8 m_unk0[8];
+    virtual ~Unk_main_vtable_005DDDFC_List();
+    u8 m_unk4[4];
     u32 m_count;
     Unk_main_vtable_005DDDFC_Entry* m_first;
 };
 
-class Unk_main_vtable_005DDDFC {
+class Unk_main_vtable_005DDDFC : public Unk_main_vtable_005DE1FC {
 public:
     virtual ~Unk_main_vtable_005DDDFC();
     virtual void vf2();
@@ -88,7 +90,9 @@ public:
     u8 m_unk24[0x5c];
     u8 m_80;  // +0x80, classgrow: game access sites
     u8 m_81;  // +0x81, classgrow: game access sites
-    u8 m_unk82[0xa];
+    u8 m_unk82[0x2];
+    u32 m_84;
+    u32 m_88;
     u32 m_8c;  // +0x8c, classgrow: game access sites
     Unk_main_vtable_005DDDFC_List* m_list90;
 

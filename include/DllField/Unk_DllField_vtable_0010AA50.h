@@ -40,8 +40,12 @@ struct Unk_DllField_AA50Pick {
 
 // owner record at m_18
 struct Unk_DllField_AA50Owner {
-    u8 unk_00[0x24];
+    u8 unk_00[0x1c];
+    struct Unk_DllField_000B9614_Field1C *m_1c;
+    u8 unk_20[0x4];
     u32 m_24;
+    u8 unk_28[0x10];
+    u32 m_38;
 };
 
 // object created from a request and kept in m_20
@@ -49,7 +53,7 @@ class Unk_DllField_AA50Sub {
 public:
     virtual void v0();
     virtual void v4();
-    virtual void v8(u32 arg);
+    virtual void v8(void *arg);
 };
 
 // Unknown class: a virtual destructor that releases m_20 through f_DllField_000708C4.
@@ -71,12 +75,13 @@ public:
     Unk_DllField_AA50Member08 m_08;
     u32 m_10[2];
     Unk_DllField_AA50Owner *m_18;
-    u32 m_1c;
+    void *m_1c;
     void *m_20;
-    u8 unk_24[0x4];
+    u32 m_24;  // +0x24, game access (vtable 0010ACCC)
     union {  // +0x28 work buffer: it holds one of these records at a time
         Unk_DllField_AA50Req *m_28;
         Unk_DllField_AA50Pick *m_28pick;
+        void *m_28any;  // the other record types
     };
     u32 m_2c;  // +0x2c, game access
     union {

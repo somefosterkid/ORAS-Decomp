@@ -6,13 +6,13 @@
 #include "Unk_main_vtable_005D66D0.h"
 
 extern "C" void sub_DllField_00000808(u32 *);
-extern "C" FieldLinkJob *sub_DllField_00003C78(Unk_DllField_0010ACCC_Link *, FieldLinkDesc *);
+extern "C" FieldLinkJob *sub_DllField_00003C78(void *, FieldLinkDesc *);
 #include "proto/sub_DllField_00003AF0.h"
 extern "C" void sub_DllField_000701F8(Unk_DllField_vtable_0010ACCC *, int, int);
 
 extern "C" void sub_DllField_0007011C(Unk_DllField_vtable_0010ACCC *self)
 {
-    FieldLinkDesc *d = static_cast<FieldLinkDesc *>(self->m_28);
+    FieldLinkDesc *d = static_cast<FieldLinkDesc *>(self->m_28any);
     memset(d, 0, sizeof(*d));
     d->m_4 = self->m_2c;
     d->m_8 = self->m_60;
@@ -22,7 +22,7 @@ extern "C" void sub_DllField_0007011C(Unk_DllField_vtable_0010ACCC *self)
     d->m_0 = self->m_58;
     d->m_2c = 1;
     d->m_2d = 1;
-    sub_DllField_00000808(&self->m_8);
+    sub_DllField_00000808(&self->m_08.m_00);
     FieldLinkJob *job = sub_DllField_00003C78(self->m_1c, d);
     self->m_20 = job;
     job->vf2(self->m_1c);

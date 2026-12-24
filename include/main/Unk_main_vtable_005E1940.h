@@ -2,6 +2,7 @@
 #define MAIN_UNK_MAIN_VTABLE_005E1940_H
 
 #include "types.h"
+#include "main/Unk_00494C08.h"
 #include <stddef.h>
 #include "Unk_Rec8_00396570.h"
 #include "main/Unk_main_vtable_005E17E0.h"
@@ -197,8 +198,9 @@ inline void* Unk_sub_0039BAA4::operator new(size_t size, Unk_main_Heap* heap) th
 extern "C" void sub_00396570(Unk_Rec8_00396570* rec);
 extern "C" const s32 data_005F4180[];
 
-class Unk_main_vtable_005E1940 {
+class Unk_main_vtable_005E1940 : public Unk_Base00494C08 {
 public:
+    void sub_00496C78();
     void sub_00496AF4(const Unk_main_005E1940_Arg* b, u32 c, const Unk_main_005E1940_Source* src);   // slot 2
     void sub_00497B38(u32 flag);   // slot 15
     void sub_00496ED0(const void* data);   // slot 7
@@ -221,7 +223,8 @@ public:
     void sub_00497610();
     void sub_004979B8(s16 record, s16 slot, s32 value, s32 id);
 
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual ~Unk_main_vtable_005E1940();  // slots 0,1
+    virtual void vf2(); virtual void vf3();
     virtual void vf4(); virtual s32 vf5(); virtual s32 vf6(u32 arg); virtual void vf7();
     virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
     virtual void vf12(u32 a1); virtual void vf13(); virtual void vf14(); virtual void vf15();

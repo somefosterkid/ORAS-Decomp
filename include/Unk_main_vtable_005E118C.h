@@ -31,8 +31,7 @@ public:
         u8 m_data[0x30];
     };
 
-    virtual void vf0() = 0;
-    virtual void vf1() = 0;
+    virtual ~Unk_main_vtable_005E118C();  // slots 0,1; code.bin:0x004824C0 (D1)
     virtual void vf2() = 0;
     virtual void vf3(u32 a1, u32 a2, u32 a3) = 0;
     virtual void vf4() = 0;

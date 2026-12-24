@@ -6,6 +6,14 @@
 
 #include "Unk_ZukanLink.h"
 
+// an entry of the array at +0x1c (DllSangoZukan 0x00011F4C counts those with either flag set)
+struct Unk_DllSangoZukan_Entry20 {
+    u8 unk_0[0x10];
+    u8 m_10;
+    u8 m_11;
+    u8 unk_12[0xE];
+};
+
 // Guessed class: only the offsets are the game's. Slots 0 and 1 are the destructors.
 struct Unk_DllSangoZukan_vtable_00030FF8 {
     virtual ~Unk_DllSangoZukan_vtable_00030FF8();
@@ -31,7 +39,7 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     u32 m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, classgrow: game access sites
     Unk_ZukanLink* m_link18;  // +0x18
-    u32 m_1c;  // +0x1c, classgrow: game access sites
+    Unk_DllSangoZukan_Entry20 *m_entries;  // +0x1c, m_10 entries of 0x20 bytes
     u32 m_20;  // +0x20, classgrow: game access sites
     u32 m_24;  // +0x24, classgrow: game access sites
     u8 unk_28[0x4];

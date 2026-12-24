@@ -2,6 +2,8 @@
 #define UNK_DLLFIELD_VTABLE_0010ACCC_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_vtable_0010AA50.h"
+#include "DllField/Unk_DllField_PssSubProcIfaces.h"
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
@@ -19,28 +21,13 @@ struct Unk_DllField_0010ACCC_Link {
     Unk_DllField_0010ACCC_Sub* m_14;   // +0x14
 };
 
-struct Unk_DllField_vtable_0010ACCC {
+// bases: PssSubProcBase at +0x0, two interfaces at +0x38 and +0x50
+struct Unk_DllField_vtable_0010ACCC : public Unk_DllField_vtable_0010AA50,
+                                      public Unk_DllField_SubProcIface38,
+                                      public Unk_DllField_SubProcListener50 {
     virtual ~Unk_DllField_vtable_0010ACCC();   // slots 0 and 1
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
     virtual void vf5(s32 phase);
 
-    u32 m_4;   // +0x4 [ldr]
-    u32 m_8;   // +0x8 [ldr]
-    u32 m_c;   // +0xc [ldr]
-    u8 unk_10[0x8];
-    void* m_18;   // +0x18 [ldr]
-    Unk_DllField_0010ACCC_Link* m_1c;   // +0x1c [ldr]
-    void* m_20;   // +0x20 [ldr]
-    u32 m_24;   // +0x24 [ldr]
-    void* m_28;   // +0x28 [ldr]
-    u32 m_2c;   // +0x2c [ldr]
-    u8 unk_30[0x8];
-    u32 m_38;   // +0x38 [str]
-    void *m_3c;  // fieldinfer: +0x3c, 5 fn (asm)
-    u8 unk_40[0x10];
-    u32 m_50;   // +0x50 [str]
     u8 unk_54[0x1];
     u8 m_55;   // +0x55 [ldrb,strb]
     u8 m_56;   // +0x56 [ldrb,strb]

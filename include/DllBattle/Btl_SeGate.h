@@ -97,9 +97,10 @@ static __forceinline void Btl_PlaySeIfNotSkipped(Btl_SeSkip *gate, int id, int c
     }
 }
 
-// selection toggle object of 0x00099C68 and its thunk 0x000D3954
+// selection toggle object of 0x00099C68 (primary base, 0xf0 bytes) and the listener base behind it
 struct Btl_SelToggle {
-    u8 m_pad00[0x20];
+    virtual void v00();
+    u8 m_pad04[0x1c];
     Btl_SeBusy *m_20;
     u8 m_pad24[0xc1];
     s8 m_e5;
@@ -107,10 +108,20 @@ struct Btl_SelToggle {
 };
 
 struct Btl_SelListener {
-    u32 m_0;
+    virtual void OnSel(int msg) = 0;
 };
 
+// the three listeners of 0x000D3954, 0x000D39C8 and 0x000D3A3C (messages 7, 5 and 6 flip m_e5)
 struct Btl_SelToggleListener : public Btl_SelToggle, public Btl_SelListener {
+    virtual void OnSel(int msg);
+};
+
+struct Btl_SelToggleListenerB : public Btl_SelToggle, public Btl_SelListener {
+    virtual void OnSel(int msg);
+};
+
+struct Btl_SelToggleListenerC : public Btl_SelToggle, public Btl_SelListener {
+    virtual void OnSel(int msg);
 };
 
 struct Btl_DelayStep {

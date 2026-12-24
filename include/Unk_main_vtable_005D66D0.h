@@ -2,6 +2,8 @@
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D66D0_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D66D0_H
 
+#include "Vec2f.h"
+#include "main/Unk_sub_0010F3C4.h"
 #include "types.h"
 #include "Unk_main_vtable_005DAC48.h"
 #include "Unk_main_vtable_005DAD0C.h"
@@ -54,6 +56,13 @@ namespace nw { namespace gfx { class CameraNode; } }
 // base object Unk_main_vtable_005DAD0C at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DAC48 at +0x78 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DAC48 at +0x110 (its constructor is called on this before the vptr store)
+// the argument block of 0x00178FC0
+struct Unk_Param_00178FC0 {
+    u32 m_0;
+    Vec2f m_4;
+    u32 m_c;
+};
+
 class Unk_main_vtable_005D66D0 {
 public:
     virtual void vf0();  // slot 0
@@ -77,12 +86,10 @@ public:
     void * m_38;  // typeinfer: +0x38, 1 fn
     u8 m_3c;  // +0x3c, classgrow: game access sites
     u8 unk_3D[0x3];
-    u32 m_40;  // +0x40, 6 fn
-    u32 m_44;  // +0x44, 5 fn
+    Unk_Tick_00178848 m_40;  // +0x40: time value from 0x00178848 (8 bytes)
     u32 m_48;  // typeinfer: +0x48, 1 fn
     void *m_4c;  // typeinfer: +0x4c, 1 fn  // fieldinfer: was u32, 2 fn (asm)
-    f32 m_50;  // +0x50, 3 fn
-    f32 m_54;  // +0x54, 3 fn
+    Vec2f m_50;  // +0x50, 3 fn: copied as one pair (0x00178FC0)
     u32 m_58;  // +0x58, 3 fn
     u32 m_5c;  // typeinfer: +0x5c, 1 fn
     u32 m_60;  // typeinfer: +0x60, 1 fn

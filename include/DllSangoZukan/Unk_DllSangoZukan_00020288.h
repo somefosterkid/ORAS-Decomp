@@ -60,7 +60,9 @@ struct Unk_DllSangoZukan_00020288_Obj {
     Unk_DllSangoZukan_00020288_Link *m_18;
     u8 unk_01c[0x1c];
     void *m_38;
-    u8 unk_03c[0x620];
+    u8 unk_03c[0x608];
+    u32 m_644;              // +0x644: screen of the per-frame step (0x0001E678)
+    u8 unk_648[0x14];
     s32 m_65c;
     u8 unk_660[0x14];
     Unk_DllSangoZukan_00020288_Pair m_674;

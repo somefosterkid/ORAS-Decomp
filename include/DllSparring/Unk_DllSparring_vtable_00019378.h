@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSPARRING_VTABLE_00019378_H
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_00019378_H
 
@@ -7,6 +7,13 @@
 
 
 class Unk_DllSparring_this_0000A460;
+
+// the member at +0xC: its destructor is DllSparring:00000900 (g6t2624; the name is a guess)
+class Unk_f_DllSparring_00000900 {
+public:
+    ~Unk_f_DllSparring_00000900();
+    u32 m_0;
+};
 
 // module DllSparring; vtable of 18 slots
 // RTTI: ...::ActorParticleModel
@@ -33,7 +40,7 @@ public:
     virtual void vf17();  // slot 17
     void * m_4;  // +0x4, 2 fn
     void * m_8;  // +0x8, 2 fn
-    void * m_c;  // +0xc, 1 fn
+    Unk_f_DllSparring_00000900 m_c;  // +0xc, 1 fn
     void * m_10;  // +0x10, 1 fn
     Unk_DllSparring_this_0000A460 *m_14;  // +0x14, 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };

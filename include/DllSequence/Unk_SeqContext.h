@@ -5,7 +5,7 @@
 #include "types.h"
 struct Unk_SeqContext_140;
 struct Unk_SeqContext_4C;
-struct Unk_SeqContext_164;
+struct Unk_SeqLight;
 
 struct Unk_main_Heap;
 
@@ -20,7 +20,8 @@ struct Unk_SeqContext {
     void *m_4;
     void *m_8;
     void* m_handle;
-    u8 m_pad10[0x18 - 0x10];
+    s32 m_10;
+    u8 m_pad14[0x18 - 0x14];
     u32 m_18;
     u32 m_1c;
     u8 m_pad20[0x18];
@@ -39,13 +40,15 @@ struct Unk_SeqContext {
     s32 m_80;  // not 0: the particle command starts at rate 0
     u8 m_pad84[0x12c - 0x84];
     void* m_12c;
-    u8 m_pad130[0x10];
+    u8 m_pad130[0x8];
+    s32 m_138;
+    u8 m_pad13C[0x4];
     Unk_SeqContext_140 *m_140;  // +0x140, landlint_m2c owner fold
     u8 m_pad144[0x8];
     u8 m_14c;  // +0x14c, landlint_m2c owner fold
     u8 m_pad14D[0x13];
     s32 m_160;  // +0x160, landlint_m2c owner fold
-    Unk_SeqContext_164 *m_164;  // +0x164, landlint_m2c owner fold
+    Unk_SeqLight **m_164;  // +0x164, landlint_m2c owner fold
     u8 m_pad168[0x100];
     s32 m_268;
     u8 m_pad26C[0x2];

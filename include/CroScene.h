@@ -4,25 +4,10 @@
 
 #include "types.h"
 #include "proto/sub_0011F074.h"
-struct Unk_main_Heap;
+#include "CroSceneTypes.h"
 
 // heap allocator (same code as sub_main_0012BAFC), typed with a real heap pointer
 void* CroSceneHeapAlloc(void* heap, u32 size);
-
-struct CroSceneOwner {
-    u8 m_00[4];
-    Unk_main_Heap *m_heap;
-};
-
-struct CroScene {
-    u8 m_00[0x10];
-    u32 m_cro;
-    u32* m_cros;
-    u32 m_croCount;
-    CroSceneOwner* m_owner;
-    void AllocCros(void* heap, u32 count);
-    u32& Cro(u32 i);
-};
 
 extern "C" void sub_main_003AB610(CroSceneOwner* owner, CroScene* scene);
 extern "C" u32 sub_main_0036F518(const void* path, s32 a);

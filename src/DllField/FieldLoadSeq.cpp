@@ -28,7 +28,7 @@ void Unk_DllField_vtable_0010ACCC::vf5(s32 phase)
     }
     void* a = sub_0012BCA4(0xED);
     Unk_main_Heap *b = sub_0012BCA4(0xEE);
-    Unk_DllField_0010ACCC_Sub* sub = m_1c->m_14;
+    Unk_DllField_0010ACCC_Sub* sub = static_cast<Unk_DllField_0010ACCC_Link *>(m_1c)->m_14;
     int locked = sub_004E6F00(sub->m_24);
     s32 token = sub_0012BA9C();
     if (locked) {

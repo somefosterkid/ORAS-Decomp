@@ -86,9 +86,14 @@ struct Material {
     MaterialMemNum m_cap;     // +0x2C
     MaterialMemNum m_memNum;  // +0x30 counts of the parts stored in m_mem
     u8* m_mem;                // +0x34 (heap block of the per-part tables)
-    char m_name[0x15];        // +0x38 (NUL padded, 20 chars + NUL)
-    u8 m_flags4D;             // +0x4D bit 1: from the resource flags (0x800); bit 2 cleared when a part count changes
-    u8 m_pad4E[2];
+    union {
+        struct {
+            char m_name[0x15];  // +0x38 (NUL padded, 20 chars + NUL)
+            u8 m_flags4D;       // +0x4D bit 1: from the resource flags (0x800); bit 2 cleared when a part count changes
+            u8 m_pad4E[2];
+        };
+        u32 m_nameTag;          // the first word of m_name (Pane::FindMaterialByTag)
+    };
 
     Material();
     Material(const res::Material &res, const ResBlockSet &set, bool shallowName);

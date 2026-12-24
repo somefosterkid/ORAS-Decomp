@@ -4,11 +4,12 @@
 
 // Guessed layout: only the offsets are the game's.
 struct Unk_main_vtable_005DC398 {
-    virtual ~Unk_main_vtable_005DC398();
+    virtual void vf0();  // slot 0
+    virtual ~Unk_main_vtable_005DC398();  // slots 1,2
     u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
     u32 m_8;  // fieldinfer: +0x8, 3 fn (asm)
     int m_c;  // +0xc, landlint_m2c owner fold
-    Unk_main_vtable_005DC398 *m_10;  // fieldinfer: +0x10, 4 fn (asm)
+    void *m_10;  // +0x10, sound parameters
     u32 m_14;  // +0x14, classgrow: game access sites
     u32 m_18;  // +0x18, classgrow: game access sites
     u32 m_1c;  // +0x1c, landlint_m2c owner fold
@@ -29,15 +30,8 @@ struct Unk_main_vtable_005DC398 {
     f32 m_58;  // fieldinfer: +0x58, 1 fn (asm)
     f32 m_5c;  // fieldinfer: +0x5c, 1 fn (asm)
     f32 m_60;  // fieldinfer: +0x60, 1 fn (asm)
-    f32 m_64;  // +0x64, classgrow: game access sites
-    f32 m_68;  // +0x68, classgrow: game access sites
-    u32 m_6c;  // +0x6c, classgrow: game access sites
-    u32 m_70;  // +0x70, classgrow: game access sites
-    f32 m_74;  // fieldinfer: +0x74, 1 fn (asm)
-    f32 m_78;  // fieldinfer: +0x78, 1 fn (asm)
-    u8 unk_7C[0x8];
-    f32 m_84;  // fieldinfer: +0x84, 1 fn (asm)
-    f32 m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    u8 unk_64[0x10];  // +0x64, moving value (sub_main_001451D8)
+    u8 unk_74[0x18];  // +0x74, two moving values (+0x74, +0x84)
     u32 m_8c;  // fieldinfer: +0x8c, 2 fn (asm)
     u32 m_90;  // fieldinfer: +0x90, 2 fn (asm)
     u8 m_94;  // +0x94, classgrow: game access sites
@@ -45,7 +39,7 @@ struct Unk_main_vtable_005DC398 {
     u8 m_97;  // +0x97, classgrow: game access sites
     u8 m_98;  // +0x98, classgrow: game access sites
     u8 m_99;  // +0x99, classgrow: game access sites
-    u8 unk_9A[0x1];
+    s8 m_9a;  // +0x9a, classgrow: game access sites
     u8 m_state9B;
 };
 
@@ -57,7 +51,6 @@ struct Unk_main_vtable_005DC4B4_Member {
 
 struct Unk_main_vtable_005DC4B4 : Unk_main_vtable_005DC398 {
     virtual ~Unk_main_vtable_005DC4B4();
-    virtual void vf2();  // slot 2 (slotsig g6t956: game call sites)
     virtual void vf3();  // slot 3 (slotsig g6t956: game call sites)
     virtual void vf4();  // slot 4 (slotsig g6t956: game call sites)
     u8 unk_9C[0x124 - 0x9C];
