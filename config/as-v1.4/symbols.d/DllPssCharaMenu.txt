@@ -1,0 +1,2 @@
+# DllPssCharaMenu: names for match.py (tools/g6/symbols.py add)
+_ZN35Unk_DllPssCharaMenu_vtable_000042F4C1EPvS0_S0_S0_S0_S0_S0_S0_ = DllPssCharaMenu:0x00002EF4
