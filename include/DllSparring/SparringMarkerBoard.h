@@ -17,7 +17,9 @@ public:
     virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+    virtual void v18(); virtual void v19();
+    virtual void v1A(s32 value);  // +0x68
+    virtual void v1B();
     virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
