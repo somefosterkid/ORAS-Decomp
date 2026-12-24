@@ -21,6 +21,7 @@ struct Unk_CloseHook {
 class Unk_main_vtable_005DB638 {
 public:
     virtual ~Unk_main_vtable_005DB638();
+    static void operator delete(void*) {}  // the D0 frees nothing (0x002F3DE8)
     virtual void vf2_();  // slot 2 (typeinfer: vtable of 3 slots in the binary)
     u32 m_4;
     u32 m_8;
