@@ -32,6 +32,6 @@ extern "C" Unk_sub_main_003FDC98_Arg0 *sub_main_003FDC98(Unk_sub_main_003FDC98_A
     arg0->m_c = var_r0;
     sub_main_004690D0(var_r0, arg1);
     arg0->m_1c = 0;
-    sub_main_003016E0(&arg0->m_20, 0x100);
+    sub_main_003016E0(arg0->m_20, 0x100);
     return arg0;
 }

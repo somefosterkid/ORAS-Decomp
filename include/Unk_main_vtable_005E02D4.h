@@ -34,9 +34,25 @@ struct Unk_main_vtable_005E02D4_List {
     Unk_main_vtable_005E02D4_Node* m_end;      // bump end
     Unk_main_vtable_005E02D4_Node* m_sentinel;
     u32 m_count;
-    void destroy();
+    // the owner calls sub_0016FA60 (clear) first; this then releases the sentinel and the chunks
+    __forceinline ~Unk_main_vtable_005E02D4_List() {
+        if (m_sentinel != 0) {
+            sub_0016FA60(this);
+            Unk_main_vtable_005E02D4_Node* s = m_sentinel;
+            s->m_next = m_free;
+            m_free = s;
+            while (m_chunks != 0) {
+                Unk_main_vtable_005E02D4_Chunk* ch = m_chunks;
+                m_chunks = ch->m_next;
+                sub_00160F18(ch->m_nodes);
+                sub_00160F18(ch);
+            }
+            m_free = 0;
+            m_cur = 0;
+            m_end = 0;
+        }
+    }
 };
-
 class Unk_main_vtable_005E02D4 {
 public:
     virtual ~Unk_main_vtable_005E02D4();  // slots 0,1
