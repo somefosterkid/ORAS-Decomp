@@ -51,7 +51,10 @@ struct ResLookupTable {
     u8 m_Pad04[4];
     u8 m_IsAbs;                                 // +0x08: of an image table
     u8 m_Pad09[3];
-    ResField<ResLookupTable> m_Target;         // +0x0c: of a reference table
+    union {
+        ResField<ResLookupTable> m_Target;     // +0x0c: of a reference table
+        s32 m_Size;                             // +0x0c: of an image table, bytes at m_LookupTable
+    };
 
     // the image table itself, or the one a reference names
     const ResLookupTable *Dereference() const {
