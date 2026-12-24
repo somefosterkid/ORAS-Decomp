@@ -57,6 +57,7 @@ struct Unk_DllPssMessageWindow_Source {
 // Empty base of the pair (its constructor is a return-only function, inlined away by the linker).
 struct Unk_DllPssMessageWindow_PairBase {
     Unk_DllPssMessageWindow_PairBase();
+    ~Unk_DllPssMessageWindow_PairBase();   // code.bin:0x003A5E9C (empty)
 };
 
 // Two-word pair: constructor code.bin:0x001399F0 (clears both words).
@@ -66,12 +67,18 @@ struct Unk_DllPssMessageWindow_Pair : Unk_DllPssMessageWindow_PairBase {
     u32 m_4;
 };
 
+// The object held at +8 of the 0x224C object: released by 003560F0, then deleted.
+struct Unk_DllPssMessageWindow_Owned8 {
+    virtual ~Unk_DllPssMessageWindow_Owned8();
+};
+extern "C" void sub_DllPssMessageWindow_000001F0(Unk_DllPssMessageWindow_Owned8 *owned);
+
 // The 0x40-byte object the window builds (vtable 0x224C).
 struct Unk_DllPssMessageWindow_vtable_0000224C {
     Unk_DllPssMessageWindow_vtable_0000224C(Unk_DllPssMessageWindow_Source* src);
     virtual ~Unk_DllPssMessageWindow_vtable_0000224C();
     Unk_DllPssMessageWindow_Inner* m_inner;
-    u32 m_8;
+    Unk_DllPssMessageWindow_Owned8 *m_8;
     Unk_main_vtable_005DD490 m_c;
     Unk_DllPssMessageWindow_Source* m_24;
     u8 m_28;

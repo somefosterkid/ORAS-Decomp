@@ -25,7 +25,7 @@ public:
 // the evaluator object made for state 2 (0x74 bytes)
 class Unk_Evaluator_0039F928 : public Unk_main_Owner {
 public:
-    u8 unk_04[0x70];
+    u8 unk_08[0x6c];
 };
 struct Unk_EvaluatorDesc_0039F928 {
     Unk_EvaluatorDesc_0039F928() : m_maxMembers(0x40), m_maxObjects(0x40), m_isCache(0) {}

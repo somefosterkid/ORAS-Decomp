@@ -5,9 +5,6 @@
 #include "Unk_main_vtable_005DD490.h"
 #include "DllPssMessageWindow/Unk_DllPssMessageWindow_vtable_000022F8.h"
 // The classes, fields and names are guesses: only the offsets are the game's.
-struct Unk_DllPssMessageWindow_Owned8 {
-    virtual ~Unk_DllPssMessageWindow_Owned8();
-};
 struct Unk_DllPssMessageWindow_Request {
     void *m_0;
     u8 unk_4[0xC];
