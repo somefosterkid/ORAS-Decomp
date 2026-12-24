@@ -5,18 +5,25 @@
 #include "Unk_FloatQuad.h"
 #include "Vec3.h"
 
-// A vector built from three floats that are all read before the first store.
-struct Poke3SelectVecXYZ : public Vec3 {
-    Poke3SelectVecXYZ(f32 x_, f32 y_, f32 z_) {
-        x = x_;
-        y = y_;
-        z = z_;
-    }
+// The four floats (0.7, 0.7, 1, 1) at the start of the static initializer. The constructor passes them on
+// through two more classes here: the constants the initializer keeps in registers show that depth
+// (the one-level Unk_FloatQuad of the other modules gives another choice of constants).
+struct Poke3SelectQuadBase : public Unk_FloatQuad {
+    Poke3SelectQuadBase(f32 x, f32 y, f32 z, f32 w) : Unk_FloatQuad(x, y, z, w) {}
+};
+
+struct Poke3SelectQuad : public Poke3SelectQuadBase {
+    Poke3SelectQuad(f32 x, f32 y, f32 z, f32 w) : Poke3SelectQuadBase(x, y, z, w) {}
+};
+
+// A vector copied as a whole from another one.
+struct Poke3SelectVecCopy : public Vec3 {
+    Poke3SelectVecCopy(const Vec3 &o) : Vec3(o) {}
 };
 
 // A table vector copied from one of the named vectors.
-struct Poke3SelectVec : public Poke3SelectVecXYZ {
-    Poke3SelectVec(const Vec3 &o) : Poke3SelectVecXYZ(o.x, o.y, o.z) {}
+struct Poke3SelectVec : public Poke3SelectVecCopy {
+    Poke3SelectVec(const Vec3 &o) : Poke3SelectVecCopy(o) {}
 };
 
 // One starter of the "choose one of three" scene (the species numbers are the first partners of four regions).
