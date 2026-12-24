@@ -167,7 +167,7 @@ bool StringUtil::tryParseDigits(U* out, SafeString::iterator& it, s32 radix) {
         if (max - digit < scaled) {
             return false;
         }
-        value = scaled + digit;
+        value = digit + scaled;
         ++it;
         found = true;
     }
