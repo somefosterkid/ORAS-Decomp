@@ -32,6 +32,20 @@ template <typename T> inline T *ResOffsetOnce(const s32 *field) {
     return offset != 0 ? reinterpret_cast<T *>(base + offset) : 0;
 }
 
+// the same as a one-pointer handle, both arms assigned (code.bin 0x00311954): the null stays in one register for every
+// lookup of the function (ldr rN, [rM, #K]!; cmp; moveq rX, rZero; addne rX, rN, rM) without a stack slot, which the null
+// by const reference costs at -O2
+template <typename T> struct ResHandle { T *m_Data; };
+template <typename T> inline ResHandle<T> ResOffsetHandle(const s32 *field) {
+    ResHandle<T> handle;
+    if (*field != 0) {
+        handle.m_Data = reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field);
+    } else {
+        handle.m_Data = 0;
+    }
+    return handle;
+}
+
 // set a self-relative offset field to point at target (0 for none)
 template <typename T> inline void SetResOffset(s32 *field, const T *target) {
     if (target != 0) {
@@ -46,6 +60,7 @@ template <typename T> struct ResPtr {
     s32 m_Offset;
     T *Get() { return ResOffset<T>(&m_Offset); }
     T *Ptr() { return ResOffsetOr<T>(&m_Offset, 0); }
+    ResHandle<T> Handle() { return ResOffsetHandle<T>(&m_Offset); }
     void Set(const T *target) { SetResOffset(&m_Offset, target); }
     // point at a target known not to be null: no test (code.bin 0x00311858: add rN, rX, #K; sub r0, r0, rN; str)
     void SetNonNull(const T *target) {
