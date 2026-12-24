@@ -1,1 +1,2 @@
 _ZN20Unk_DllSparring_WorkC1EP25Unk_DllSparring_ProcParam = DllSparring:0x00006F6C
+_ZN31Unk_DllSparring_vtable_000198A8C2Ev = DllSparring:0x00009E68

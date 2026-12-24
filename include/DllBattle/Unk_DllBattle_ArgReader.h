@@ -174,6 +174,7 @@ void sub_00111B68(void* p, u32 a, float f);
 u32 f_DllBattle_0007466C(Unk_DllBattle_FxObj* o, u32 v, u32 a, u32 b);
 void f_DllBattle_00059258(Unk_DllBattle_FxObj* o, u32 r, u32 a, u32 b);
 void sub_00139854(void* p, const BtlVec3* v);
+void sub_00139854(void* p, const Vec3* v);
 #include "proto/sub_0014D580.h"
 void f_DllBattle_0005CCDC(Unk_DllBattle_FxObj* o, bool a, bool b);
 void f_DllBattle_0007C0D8(Unk_DllBattle_FxObj* o, const float* v);
@@ -276,6 +277,7 @@ struct Unk_DllBattle_ArgReader {
     void argFlags2(Unk_DllBattle_FxObj* o);
     void argLookup(Unk_DllBattle_FxObj* o);
     void argSignVec(Unk_DllBattle_FxObj* o);
+    void argSignOfs(Unk_DllBattle_FxObj* o);
     void argLink(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
     void argFxFlag(Unk_DllBattle_FxObj* o);
     void argAddPos(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);

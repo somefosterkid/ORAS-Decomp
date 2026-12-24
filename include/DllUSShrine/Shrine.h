@@ -37,7 +37,20 @@ u32 f_DllUSShrine_00000210(ShrineOwned* a);
 void operator delete(void* p);
 extern u32 data_DllUSShrine_00001000;
 
-struct Unk_DllUSShrine_vtable_00001074 {
+// base of the sequence: the members and the part of the constructor that runs before the vtable is set
+struct ShrineSequence {
+    ShrineSequence(ShrineParam* param) : m_param4(param), m_state(0) { m_param = param; }
+    virtual ~ShrineSequence() {}
+    ShrineParam* m_param4;
+    ShrineParam* m_param;
+    ShrineOwned* m_c;
+    ShrineOwned* m_10;
+    ShrineOwned* m_14;
+    ShrineOwned* m_18;
+    u32 m_state;
+};
+
+struct Unk_DllUSShrine_vtable_00001074 : public ShrineSequence {
     Unk_DllUSShrine_vtable_00001074(ShrineParam* param);
     virtual ~Unk_DllUSShrine_vtable_00001074();
     virtual u32 vf2();
@@ -52,11 +65,4 @@ struct Unk_DllUSShrine_vtable_00001074 {
     virtual u32 vf11();
     virtual u32 vf12();
     virtual void vf13();  // slot 13 (typeinfer: vtable of 14 slots in the binary)
-    ShrineParam* m_param4;
-    ShrineParam* m_param;
-    ShrineOwned* m_c;
-    ShrineOwned* m_10;
-    ShrineOwned* m_14;
-    ShrineOwned* m_18;
-    u32 m_state;
 };

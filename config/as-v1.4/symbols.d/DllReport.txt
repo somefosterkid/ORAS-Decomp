@@ -1,0 +1,2 @@
+# DllReport: names for match.py (tools/g6/symbols.py add)
+_ZN28Unk_DllReportVtable_000041ECC1EP22Unk_DllReportProcParam = DllReport:0x00002450

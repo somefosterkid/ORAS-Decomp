@@ -1,4 +1,5 @@
 # DllSequence: names for match.py (tools/g6/symbols.py add)
 __cxa_guard_acquire = DllSequence:0x00000188
 __cxa_guard_release = DllSequence:0x00000190
+_ZN24Unk_main_vtable_005DDB28C1Ev = DllSequence:0x000002F0
 _ZN24Unk_main_vtable_005DDB28D1Ev = DllSequence:0x000009C8
