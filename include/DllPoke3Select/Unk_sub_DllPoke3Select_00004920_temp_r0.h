@@ -3,12 +3,14 @@
 #define INCLUDE_UNK_SUB_DLLPOKE3SELECT_00004920_TEMP_R0_H
 
 #include "types.h"
+
+struct Unk_main_vtable_005DCC80_Target;
 #include <stddef.h>
 #include "DllPoke3Select/Unk_sub_DllPoke3Select_00004920_Arg0.h"
 
 struct Unk_sub_DllPoke3Select_00004920_temp_r0 {
     u8 pad_0[92];
-    s32 m_5c;
+    Unk_main_vtable_005DCC80_Target *m_5c;
     u8 pad_60[24];
     Unk_sub_DllPoke3Select_00004920_Arg0 m_78;
     u8 pad_79[67];
