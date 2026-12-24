@@ -2,6 +2,7 @@
 #define FIELDSYSCHAIN_H
 
 #include "types.h"
+#include "DllField/FieldSmall.h"
 
 // The chain code.bin:003FE92C() -> m_0c -> m_1c -> m_0 reaches the big field work area
 // (names and sizes are guesses; only the used offsets are the game's).
@@ -27,6 +28,28 @@ public:
 };
 
 // The object at +0xAA0 of the 0x100 sub-object (guessed name).
+// 0x28-byte record: a kind, eight floats and two flags (guessed names)
+struct FieldRec {
+    u8 m_kind;
+    FieldVec8 m_vec;
+    u8 m_flagA;
+    u8 m_flagB;
+};
+
+// the argument block of the record setters
+struct FieldRecSrc {
+    s32 m_00;
+    s32 m_kind;
+    FieldVec8 m_vec;
+};
+
+// read through FieldSysGlobal::m_1c: two saved records
+struct FieldRecWork {
+    u8 m_unk00[0x28];
+    FieldRec m_28;
+    FieldRec m_50;
+};
+
 class FieldMgrAA0 {
 public:
     u8 m_unk00[0xE8];
@@ -34,7 +57,9 @@ public:
     u8 m_unkE9[0xF4 - 0xE9];
     u32 m_f4;
     f32 m_f8;
-    u8 m_unkFC[0x34C - 0xFC];
+    u8 m_unkFC[0x1A4 - 0xFC];
+    FieldRec m_1a4[2];
+    u8 m_unk1F4[0x34C - 0x1F4];
     u32 m_34c;
 };
 
@@ -106,6 +131,8 @@ class FieldSysGlobal {
 public:
     u8 m_unk00[0xC];
     FieldSysMgr* m_0c;
+    u8 m_unk10[0x1C - 0x10];
+    FieldRecWork* m_1c;
 };
 
 #endif
