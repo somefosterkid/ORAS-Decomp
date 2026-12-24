@@ -11,7 +11,7 @@ struct Unk_Pane_00356ABC {
 
 struct Unk_View_00356ABC {
     u8 unk_0[0x1c];
-    s32 m_1c;
+    void *m_1c;
     u8 unk_20[4];
     s32 m_24;
 };

@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "iface/Unk_iface_xy_system_sequence_ICommand.h"
+struct Unk_DllSequence_vtable_00018E1C_B8;
 
 
 // module DllSequence; vtable of 12 slots
@@ -26,7 +27,7 @@ public:
     u8 unk_30[0x4];
     void * m_34;  // +0x34, 6 fn
     u8 unk_38[0x80];
-    void * m_b8;  // +0xb8, 2 fn
+    Unk_DllSequence_vtable_00018E1C_B8 *m_b8;  // +0xb8, 2 fn
 };
 
 // 32-bit layout: 0xbc bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x3C)
