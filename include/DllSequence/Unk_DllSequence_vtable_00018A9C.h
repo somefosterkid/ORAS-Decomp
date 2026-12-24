@@ -9,6 +9,9 @@
 struct Unk_DllSequence_vtable_00018A9C_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
+    Unk_DllSequence_vtable_00018A9C_Poly *Target() { return m_94 ? m_94 : this; }
+    u8 pad_4[0x94 - 4];
+    Unk_DllSequence_vtable_00018A9C_Poly *m_94;
 };
 
 // module DllSequence; vtable of 12 slots

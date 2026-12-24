@@ -30,6 +30,16 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11() = 0;  // slot 11
 
+    // frames from the command's first frame to the current one of the sequence, -1 before it
+    s32 FramesLeft() const {
+        s32 start = m_1c;
+        s32 now = m_c->m_2d8;
+        if (start > now) {
+            return -1;
+        }
+        return now - start;
+    }
+
     u32 m_4;
     u32 m_8;
     Unk_SeqContext *m_c;  // state of the running sequence

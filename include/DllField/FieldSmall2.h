@@ -85,6 +85,31 @@ struct FieldVecTab
     FieldVec7 m_00[5];
 };
 
+// The record handed to DllField:0x0007F14C for a fade (a FieldVec7 seen by its fields; names are guesses).
+struct FieldFadePrm
+{
+    u32 m_0;    // kind
+    f32 m_4;
+    f32 m_8;
+    f32 m_c;
+    u32 m_10;
+    f32 m_14;
+    f32 m_18;
+};
+
+// two words of the script arguments, copied together
+struct FieldFadePair
+{
+    u32 a;
+    u32 b;
+};
+
+struct FieldFadeArg
+{
+    u32 m_0;
+    FieldFadePair m_4;
+};
+
 struct FieldObj1C
 {
     u8 m_00[0x1c];
