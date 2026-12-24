@@ -12,7 +12,7 @@ public:
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual f32 vf6();  // sub_main_004CA38C: entry type 1 returns it
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
