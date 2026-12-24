@@ -3,44 +3,15 @@
 #include <stddef.h>
 #include "types.h"
 #include "HeapNew.h"
+#include "DllField/Unk_DllField_PmnGameData.h"
 
 extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);
-
-struct Unk_DllField_SaveData_000B06B4 {
-    u8 unk_0[0xEB0];
-    u8 m_eb0;
-    u8 unk_eb1[0x2567];
-    u8 m_3418;
-    u8 unk_3419[0xF587];
-    u8 m_129a0;
-    u8 unk_129a1[0xCA7];
-    u8 m_13648;
-    u8 unk_13649[0x886B];
-    u8 m_1beb4;
-    u8 unk_1beb5[0xC023];
-    u8 m_27ed8;
-};
-
-struct Unk_DllField_GameData_000B06B4 {
-    Unk_DllField_SaveData_000B06B4 *m_0;
-    u8 unk_4[0x1EC];
-    void *m_1f0;
-};
-
-struct Unk_DllField_GameManager_000B06B4 {
-    u8 unk_0[0x1C];
-    Unk_DllField_GameData_000B06B4 *m_1c;
-};
 
 extern "C" Unk_DllField_GameManager_000B06B4 *sub_DllField_000002A8(void);
 
 struct Unk_DllField_PlayMenuContext_000B06B4 {
     u32 m_0;
     Unk_main_Heap *m_4;
-};
-
-struct Unk_DllField_PlayMenuListener_000B06B4 {
-    virtual void vf0(s32 state);
 };
 
 class Unk_DllField_PMN_Base_000B06B4 {
