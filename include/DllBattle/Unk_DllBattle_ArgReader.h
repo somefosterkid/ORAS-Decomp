@@ -107,7 +107,13 @@ struct Unk_DllBattle_FxSlot {
 };
 
 struct Unk_DllBattle_FxFlags {
-    u8 m_pad0[0x61];
+    u8 m_pad0[0x208 - 0x200];
+    Vec3 m_8;           // FxObj+0x208
+    u8 m_pad14[0x238 - 0x214];
+    Vec3 m_38;          // FxObj+0x238
+    u8 m_pad44[0x250 - 0x244];
+    u8 m_50;            // FxObj+0x250
+    u8 m_pad51[0x61 - 0x51];
     u8 m_61;
 
     bool isSet() const { return m_61 != 0; }
@@ -139,9 +145,11 @@ struct Unk_DllBattle_FxObj {
     u32 m_1a0;
     u8 m_pad1a4[0x1ec - 0x1a4];
     void* m_1ec;
-    u8 m_pad1f0[0x200 - 0x1f0];
+    u8 m_pad1f0[0x1f4 - 0x1f0];
+    void* m_1f4;
+    u8 m_pad1f8[0x200 - 0x1f8];
     Unk_DllBattle_FxFlags m_200;
-    u8 m_pad262[0x2b0 - 0x262];
+    u8 m_pad264[0x2b0 - 0x264];
     Unk_DllBattle_FxTarget* m_2b0;
     u8 m_pad2b4[0x2d8 - 0x2b4];
     s32 m_2d8[10];
