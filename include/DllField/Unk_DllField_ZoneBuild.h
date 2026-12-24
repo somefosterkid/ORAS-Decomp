@@ -45,9 +45,9 @@ struct Unk_DllField_PanelDesc {
 };
 
 struct Unk_DllField_Bounds {
-    Unk_DllField_Bounds(f32 a, f32 b, f32 c, f32 d) : m_0(a), m_4(b), m_8(c), m_c(d) {}
+    Unk_DllField_Bounds(f32 a, u32 b, f32 c, f32 d) : m_0(a), m_4(b), m_8(c), m_c(d) {}
     f32 m_0;
-    f32 m_4;
+    u32 m_4;
     f32 m_8;
     f32 m_c;
 };

@@ -49,7 +49,7 @@ struct Unk_DllField_Zone7 {
     u8 m_unk18[8];
     void* m_20;
     void* m_24;
-    f32 m_28;
+    u32 m_28;
     u8 m_unk2c[0xc9c];
     Unk_DllField_Slot7 m_slots[100];
     u8 m_unk2c08[0x38ea - 0x2c08];
