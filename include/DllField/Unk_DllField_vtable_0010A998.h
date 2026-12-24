@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010A998_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_PmnListeners.h"
 struct Unk_DllField_vtable_0010A998_4;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -10,7 +11,7 @@ struct Unk_DllField_vtable_0010A998_Poly {
     virtual ~Unk_DllField_vtable_0010A998_Poly();
 };
 
-class Unk_DllField_flow_00072EE4_A0;
+class Unk_DllField_vtable_0010A954;
 class Unk_DllField_this_000D634C;
 class Unk_DllField_vtable_0010A8CC;
 
@@ -49,15 +50,19 @@ public:
     u8 unk_D8[0x4];
 };
 
-// the three listener interfaces (RTTI names; one slot each)
-struct Unk_DllField_PMN_UiListener {
-    virtual void onUi();
+// what FM_Pmn +0xe8 points to (DllField:0x000AF910 clears +0x65 of its +0x1d4)
+struct Unk_DllField_vtable_0010A998_E8 {
+    struct Sub1D4 {
+        u8 unk_0[0x65];
+        u8 m_65;
+    };
+    u8 unk_0[0x1d4];
+    Sub1D4 *m_1d4;
 };
-struct Unk_DllField_PMN_UiRequest {
-    virtual void onRequest();
-};
-struct Unk_DllField_TvNaviListener {
-    virtual void onTvNavi();
+// what FM_Pmn +0x100 points to (+0x18c goes to 0x004E493C)
+struct Unk_DllField_vtable_0010A998_100 {
+    u8 unk_0[0x18c];
+    void *m_18c;
 };
 
 // module DllField; vtable of 6 slots
@@ -74,7 +79,7 @@ class Unk_DllField_vtable_0010A998 : public Unk_DllField_vtable_0010A998_Base, p
 public:
     Unk_DllField_vtable_0010A998(u32 a1, u32 a2);  // ctor DllField:000B0B9C
     virtual ~Unk_DllField_vtable_0010A998();  // slots 0,1
-    void *m_e8;  // fieldinfer: +0xe8, 6 fn (asm)
+    Unk_DllField_vtable_0010A998_E8 *m_e8;  // +0xe8
     void *m_ec;  // fieldinfer: +0xec, 9 fn (asm)
     u16 m_f0;  // +0xf0, classgrow: game access sites
     u8 unk_F2[0x2];
@@ -83,7 +88,7 @@ public:
     u8 m_f9;  // fieldinfer: +0xf9, 1 fn (asm)
     u8 unk_FA[0x2];
     void *m_fc;  // fieldinfer: +0xfc, 2 fn (asm)
-    void * m_100;  // +0x100, 1 fn
+    Unk_DllField_vtable_0010A998_100 *m_100;  // +0x100
     void *m_104;  // +0x104, owner of the search levels (0x004EBB0C(owner, id) -> level, 0x004EB490)
     u32 m_108;  // fieldinfer: +0x108, 3 fn (asm)
     void *m_10c;  // +0x10c, 1 fn  // fieldinfer: was u32, 10 fn (asm)
@@ -98,7 +103,7 @@ public:
     u16 m_12a;  // fieldinfer: +0x12a, 2 fn (asm)
     s8 m_12c;  // +0x12c, landlint_m2c owner fold
     u8 unk_12D[0x7];
-    Unk_DllField_flow_00072EE4_A0 *m_134;  // +0x134, 1 fn  // fieldinfer: was u32, 8 fn (asm)
+    Unk_DllField_vtable_0010A954 *m_134;  // +0x134, PMN_ZukanNavi (created by DllField:0x000B06B4)
     Unk_DllField_vtable_0010A8CC *m_138;  // +0x138, 1 fn  // fieldinfer: was u32, 6 fn (asm)
     void * m_13c;  // +0x13c, 1 fn
     u8 unk_140[0x1];
@@ -106,24 +111,7 @@ public:
     u16 m_142;  // fieldinfer: +0x142, 1 fn (asm)
     u8 unk_144[0x2];
     u16 m_146;  // fieldinfer: +0x146, 1 fn (asm)
-    u8 m_148;  // fieldinfer: +0x148, 3 fn (asm)
-    u8 unk_149[0x3];
-    Unk_main_vtable_005DE89C *m_14c;  // fieldinfer: +0x14c, 8 fn (asm)  // fieldinfer: was u32, 8 fn (asm)
-    u32 m_150;  // fieldinfer: +0x150, 2 fn (asm)
-    u8 m_154;  // fieldinfer: +0x154, 2 fn (asm)
-    u8 unk_155[0x3];
-    f32 m_158;  // fieldinfer: +0x158, 2 fn (asm)
-    f32 m_15c;  // fieldinfer: +0x15c, 3 fn (asm)
-    f32 m_160;  // fieldinfer: +0x160, 3 fn (asm)
-    f32 m_164;  // fieldinfer: +0x164, 2 fn (asm)
-    u32 m_168;  // fieldinfer: +0x168, 1 fn (asm)
-    u8 unk_16C[0x8];
-    u32 m_174;  // fieldinfer: +0x174, 1 fn (asm)
-    u32 m_178;  // fieldinfer: +0x178, 1 fn (asm)
-    u32 m_17c;  // fieldinfer: +0x17c, 1 fn (asm)
-    u32 m_180;  // fieldinfer: +0x180, 1 fn (asm)
-    u32 m_184;  // fieldinfer: +0x184, 1 fn (asm)
-    u32 m_188;  // fieldinfer: +0x188, 1 fn (asm)
+    Unk_DllField_PmnListeners m_148;  // +0x148 .. +0x18c
     u32 m_18c;  // fieldinfer: +0x18c, 1 fn (asm)
     u32 m_190;  // fieldinfer: +0x190, 1 fn (asm)
     void *m_194;  // +0x194, classgrow: game access sites
@@ -137,7 +125,7 @@ public:
     u8 m_1b8;  // +0x1b8, classgrow: game access sites
     u8 m_1b9;  // fieldinfer: +0x1b9, 1 fn (asm)
     u8 unk_1BA[0x2];
-    Unk_DllField_this_000D634C *m_1bc;  // fieldinfer: +0x1bc, 8 fn (asm)
+    u32 m_1bc;  // +0x1bc, step (3 after DllField:0x000AF910)
     u16 m_1c0;  // +0x1c0, classgrow: game access sites
     u16 m_1c2;  // fieldinfer: +0x1c2, 2 fn (asm)
     u8 m_1c4;  // +0x1c4, classgrow: game access sites
