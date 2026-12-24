@@ -14,7 +14,7 @@ public:
     u8 pad_0[0x20];
     Unk_main_Heap *m_20;
     u8 pad_24[0x6c - 0x24];
-    u32 m_6c;                      // handed to the camera's set-up
+    void *m_6c;                      // handed to the camera's set-up
     u8 pad_70[0x1fc - 0x70];
     Unk_main_0037858C *m_1fc;      // the camera to fall back to
     u8 pad_200[0x204 - 0x200];

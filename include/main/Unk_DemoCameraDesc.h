@@ -62,7 +62,7 @@ struct Unk_DemoSetupArgs {
     Unk_main_Heap* m_04;       // the heap of the scene setup (DllFieldDemo 0x84C)
     Unk_main_Heap* m_08;
     u32 m_0c;
-    u32 m_10;
+    void *m_10;
 };
 
 #endif

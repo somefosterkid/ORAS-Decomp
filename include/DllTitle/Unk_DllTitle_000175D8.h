@@ -76,7 +76,7 @@ struct Unk_DllTitle_SequenceSetup {
     Unk_Rec64 *m_record;
     Unk_DllTitle_ItemId m_item[4];
     void *m_38;
-    u32 m_3c;
+    void *m_3c;
 };
 
 struct Unk_DllTitle_SequenceMsg;
