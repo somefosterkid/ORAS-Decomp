@@ -61,44 +61,14 @@ public:
     virtual int IsEqual(const Stream *o);
     virtual void CopyFrom(const Stream *o);
 
-    __forceinline Stream(Allocator *alloc, StreamBuffer *buffer, u32 kind, u32 size)
-        : m_4(kind), m_size(size), m_C(alloc), m_buffer(buffer), m_index(-1)
-    {
-    }
-
     u32 m_4;
     u32 m_size;
-    Allocator *m_C;
+    u32 m_C;
     StreamBuffer *m_buffer;
     u32 m_index;
 };
 
 typedef LinkedPtr<Stream> StreamPtr;
-
-// The three stream kinds, each made by a function of StreamFactory's table. Only the sizes and the constructors are known.
-class StreamAudio : public Stream {
-public:
-    __forceinline StreamAudio(Allocator *alloc, StreamBuffer *buffer) : Stream(alloc, buffer, 2, 6) {}
-    virtual int Write(u8 *to);
-
-    u8 m_18[0xC];
-};
-
-class StreamVideo : public Stream {
-public:
-    __forceinline StreamVideo(Allocator *alloc, StreamBuffer *buffer) : Stream(alloc, buffer, 1, 0xC) {}
-    virtual int Write(u8 *to);
-
-    u8 m_18[0xC];
-};
-
-class StreamTimeline : public Stream {
-public:
-    __forceinline StreamTimeline(Allocator *alloc, StreamBuffer *buffer) : Stream(alloc, buffer, 4, 2) {}
-    virtual int Write(u8 *to);
-
-    u8 m_18[4];
-};
 }  // namespace MoLive
 
 extern "C" void *sub_DllTitle_0000F03C(void *ptr);  // the StreamPtr destructor where the game did not inline it
