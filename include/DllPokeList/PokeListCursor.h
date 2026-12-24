@@ -40,11 +40,22 @@ struct PokeListCursor {
     u8 m_pad2a[0x6];
     u8 m_30;                    // +0x30: a swap is in progress
     u8 m_31;                    // +0x31: the page being moved (7 = cancelled)
-    u8 m_pad32[0x4];
+    u8 m_pad32;
+    u8 m_33;                    // +0x33: the join step has a choice to run (0x2FB8)
+    u8 m_34;                    // +0x34: the choice (0, 1; 3 = none)
+    u8 m_35;
     u8 m_36;                    // +0x36: the step result code the state steps leave (2, 0xa)
     u8 m_pad37;
-    Unk_DllPokeList_Pair m_38;  // +0x38
-    s32 m_40;                   // +0x40: the step counter
+    union {
+        struct {
+            Unk_DllPokeList_Pair m_38;  // +0x38
+            s32 m_40;                   // +0x40: the step counter
+        };
+        struct {
+            u32 m_join38;
+            Unk_DllPokeList_WordPair m_joinPair;  // +0x3c: the join operator keeps its pair one word later
+        };
+    };
 };
 
 // code.bin / DllPokeList functions the cursor calls

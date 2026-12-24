@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_00019188_H
 
 #include "types.h"
+#include "Vec3.h"
 
 // Unk_DllSparring_vtable_00019188 (module DllSparring, as-rev2 vtable): generated from the code of its 18 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -80,8 +81,10 @@ public:
     virtual void vf15(u32 a1);  // slot 15, DllSparring:00011430
     virtual void vf16();  // slot 16, DllSparring:000114C0
     virtual void vf17();  // slot 17, DllSparring:00011438
-    s8 m_4;  // +0x4, 1 fn
-    u8 unk_5[0x3];
+    union {
+        s32 m_4;      // +0x4: state (index into the state handler table)
+        s8 m_4_byte;  // the same field, as vf8 reads it (ldrsb)
+    };
     u32 m_8;  // +0x8, 2 fn
     void *m_c;  // +0xc, 5 fn
     Unk_DllSparring_vtable_00019188_Target *m_10;  // +0x10, 15 fn
@@ -165,22 +168,12 @@ public:
     u32 m_18c;  // fieldinfer: +0x18c, 1 fn (asm)
     u8 m_190;  // fieldinfer: +0x190, 1 fn (asm)
     u8 unk_191[0x3];
-    f32 m_194;  // fieldinfer: +0x194, 1 fn (asm)
-    f32 m_198;  // fieldinfer: +0x198, 1 fn (asm)
-    f32 m_19c;  // fieldinfer: +0x19c, 2 fn (asm)
+    Vec3 m_194;  // +0x194: rotation, passed by value in s0-s2
     u8 unk_1A0[0x4];
-    f32 m_1a4;  // +0x1a4, classgrow: game access sites
-    f32 m_1a8;  // +0x1a8, classgrow: game access sites
-    f32 m_1ac;  // +0x1ac, classgrow: game access sites
-    f32 m_1b0;  // +0x1b0, classgrow: game access sites
-    f32 m_1b4;  // fieldinfer: +0x1b4, 1 fn (asm)
-    f32 m_1b8;  // +0x1b8, classgrow: game access sites
-    f32 m_1bc;  // +0x1bc, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_1c0;  // +0x1c0, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_1c4;  // fieldinfer: +0x1c4, 1 fn (asm)
-    f32 m_1c8;  // +0x1c8, classgrow: game access sites
-    f32 m_1cc;  // +0x1cc, classgrow: game access sites
-    f32 m_1d0;  // +0x1d0, classgrow: game access sites
+    Vec3 m_1a4;  // +0x1a4: position
+    Vec3 m_1b0;  // +0x1b0: shake offset
+    Vec3 m_1bc;  // +0x1bc: second rotation
+    Vec3 m_1c8;  // +0x1c8: second position
     u32 m_1d4;  // +0x1d4, classgrow: game access sites
     u8 m_1d8;  // +0x1d8, classgrow: game access sites
     u8 unk_1D9[0x3];

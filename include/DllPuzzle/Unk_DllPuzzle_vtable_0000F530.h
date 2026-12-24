@@ -13,6 +13,72 @@ struct Unk_DllPuzzle_vtable_0000F530_Poly {
     virtual void vf1(u32 a1);
 };
 
+class Unk_main_vtable_005DECDC;
+struct Unk_DllField_vtable_00107604;
+struct Unk_main_flow_002F4240_A2;
+struct Unk_DllBackGround_struct_00000660;
+
+// widget record shared by the parts below: handle of its heap/resource and the objects it draws with
+struct PuzzlePartLayout {
+    u8 unk_00[0x14];
+    void *m_14;                       // handle read by sub_00117514
+    u8 unk_18[0x18];
+    Unk_main_vtable_005DECDC *m_30;
+    Unk_DllField_vtable_00107604 *m_34;
+    u8 unk_38[0x4];
+    Unk_main_flow_002F4240_A2 *m_3c;
+};
+
+// object whose third virtual says whether a part is shown
+struct PuzzlePartShow {
+    virtual void vf0();
+    virtual void vf1();
+    virtual u32 vf2();
+};
+
+// part at +0xc8
+struct PuzzlePartC8 : Unk_DllPuzzle_vtable_0000F530_Poly {
+    u8 unk_04[0x4];
+    PuzzlePartLayout *m_8;
+    Unk_main_vtable_005DECDC *m_c;
+    Unk_DllBackGround_struct_00000660 *m_10;
+};
+
+// part at +0xcc
+struct PuzzlePartCC : Unk_DllPuzzle_vtable_0000F530_Poly {
+    PuzzlePartLayout *m_4;
+    u8 unk_08[0xc4];
+    u8 m_cc;
+};
+
+// part at +0xd4
+struct PuzzlePartD4 : Unk_DllPuzzle_vtable_0000F530_Poly {
+    PuzzlePartLayout *m_4;
+    u8 unk_08[0x4];
+    PuzzlePartShow *m_c;
+};
+
+// part at +0xd8
+struct PuzzlePartD8 : Unk_DllPuzzle_vtable_0000F530_Poly {
+    u8 unk_04[0x8];
+    PuzzlePartLayout *m_c;
+    u8 unk_10[0x4];
+    void *m_14;
+    u8 unk_18[0x10];
+    void *m_28;
+    u8 unk_2c[0x4];
+    void *m_30[2];
+    void *m_38[2];
+};
+
+// part at +0xdc
+struct PuzzlePartDC : Unk_DllPuzzle_vtable_0000F530_Poly {
+    u8 unk_04[0x8];
+    PuzzlePartLayout *m_c;
+    u8 unk_10[0x2c];
+    void *m_3c;
+};
+
 // module DllPuzzle; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: app::puzzle::Process
@@ -86,12 +152,12 @@ public:
     u32 m_bc;  // +0xbc, 2 fn
     void * m_c0;  // +0xc0, 3 fn
     Unk_DllPuzzle_vtable_0000F530_Poly *m_c4;  // +0xc4, 3 fn, slots called 0x4
-    Unk_DllPuzzle_vtable_0000F530_Poly *m_c8;  // +0xc8, 4 fn, slots called 0x4
-    Unk_DllPuzzle_vtable_0000F530_Poly *m_cc;  // +0xcc, 4 fn, slots called 0x4
+    PuzzlePartC8 *m_c8;  // +0xc8, 4 fn, slots called 0x4
+    PuzzlePartCC *m_cc;  // +0xcc, 4 fn, slots called 0x4
     Unk_DllPuzzle_vtable_0000F530_Poly *m_d0;  // +0xd0, 4 fn, slots called 0x4
-    Unk_DllPuzzle_vtable_0000F530_Poly *m_d4;  // +0xd4, 3 fn, slots called 0x4
-    Unk_DllPuzzle_vtable_0000F530_Poly *m_d8;  // +0xd8, 4 fn, slots called 0x4
-    Unk_DllPuzzle_vtable_0000F530_Poly *m_dc;  // +0xdc, 4 fn, slots called 0x4
+    PuzzlePartD4 *m_d4;  // +0xd4, 3 fn, slots called 0x4
+    PuzzlePartD8 *m_d8;  // +0xd8, 4 fn, slots called 0x4
+    PuzzlePartDC *m_dc;  // +0xdc, 4 fn, slots called 0x4
 };
 
 // 32-bit layout: at least 0xe0 bytes (highest member seen); allocation sites disagree or are absent
