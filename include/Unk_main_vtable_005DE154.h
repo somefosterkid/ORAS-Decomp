@@ -17,11 +17,16 @@ struct ResGraphicsFileData;
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 // the three location flag words as the constructors set them (FCRAM bank 2)
-struct Unk_main_005DE154_Flags {
-    Unk_main_005DE154_Flags() : m_0(0x02010000), m_4(0x02010000), m_8(0x02010000) {}
-    u32 m_0;
-    u32 m_4;
-    u32 m_8;
+struct Unk_main_005DE154_Flags : Unk_Vec12f_0039D3A8 {
+    Unk_main_005DE154_Flags() {
+        m_word0 = 0x02010000;
+        m_word1 = 0x02010000;
+        m_word2 = 0x02010000;
+    }
+    Unk_main_005DE154_Flags &operator=(const Unk_Vec12f_0039D3A8 &rec) {
+        Unk_Vec12f_0039D3A8::operator=(rec);
+        return *this;
+    }
 };
 
 // the members in front of the vptr stores of the constructors: its own polymorphic base class (name unknown)
@@ -43,8 +48,10 @@ struct Unk_main_005DE154_Base {
 
 struct Unk_main_vtable_005DE154 : Unk_main_005DE154_Base {
     // 0x0039DF50 and 0x0039E040: load a graphics file and, if draw is set, set it up
+    //softfp-evidence: 0x0039DF50 (vldr s16 from the caller stack, vstr s16 to [sp] before bl 0x0039D3A8)
     __softfp Unk_main_vtable_005DE154(Unk_main_00395220Env *env, Unk_main_0039D3A8Src *src,
                                       const Unk_Rec12_0039D3A8 *rec, s32 draw, f32 a5, s32 flags);
+    //softfp-evidence: 0x0039E040 (vldr s16 and s17 from the caller stack, vstmia to [sp] before bl 0x0039DAAC)
     __softfp Unk_main_vtable_005DE154(Unk_main_00395220Env *env, Unk_main_0039D3A8Src *src,
                                       const Unk_Rec12_0039D3A8 *rec, f32 a5, s32 draw, s32 flags, f32 a8);
     virtual ~Unk_main_vtable_005DE154();   // slots 0 and 1
