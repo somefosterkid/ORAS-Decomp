@@ -18,6 +18,8 @@ struct Unk_main_Heap;
 struct Unk_main_vtable_005DE89C : public Unk_main_vtable_005DE8D4 {
     explicit Unk_main_vtable_005DE89C(Unk_main_Heap* heap);                          // as-rev2 003B2470
     Unk_main_vtable_005DE89C(Unk_main_Heap* heap, const Unk_main_vtable_005DE89C* src);  // as-rev2 003B25D0
+    Unk_main_vtable_005DE89C(Unk_main_Heap* heap, const void* spec);                      // as-rev2 003B24C0
+    Unk_main_vtable_005DE89C(Unk_main_Heap* heap, const Unk_main_vtable_005DE8D4* src);  // as-rev2 003B2540
     virtual void Load(Unk_main_vtable_005DE8D4_Record* record);   // slot 0
     virtual ~Unk_main_vtable_005DE89C();                          // slots 1 and 2 (deleting: what owners call at +0x8)
 };
