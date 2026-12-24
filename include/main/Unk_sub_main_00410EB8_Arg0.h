@@ -5,7 +5,8 @@
 #include "types.h"
 
 struct Unk_sub_main_00410EB8_Arg0 {
-    u8 pad_0[12];
+    long long __attribute__((aligned(4))) m_0;  // a time, copied from the record at +0x14 (0x0040E730)
+    u32 m_8;
     s32 m_c;
 };
 
