@@ -35,6 +35,22 @@ struct Unk_DllKawaigari_00020EE0_Self {
     }
 };
 
+// The slope direction buffer sub_DllKawaigari_00021188 works on (stack: 35 words and the first used index).
+struct Unk_DllKawaigari_00021188_Slopes {
+    s32 m_0[35];
+    s32 m_8c;  // first index of the back fill
+};
+
+// The slope table of sub_DllKawaigari_00024108, copied to its stack from data_DllKawaigari_000E030C.
+struct Unk_DllKawaigari_00024108_Table {
+    __attribute__((aligned(4))) s8 m_0[3][4];
+};
+
+// The first used index of the back fill in sub_DllKawaigari_00024108.
+struct Unk_DllKawaigari_00024108_Begin {
+    s32 m_0;
+};
+
 // What sub_DllKawaigari_00021188 fills (the two stack objects of sub_DllKawaigari_000201F4).
 struct Unk_DllKawaigari_00021188_Result {
     s32 m_0;   // number of ranges in m_8
