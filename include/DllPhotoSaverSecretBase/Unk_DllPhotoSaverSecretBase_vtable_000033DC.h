@@ -35,8 +35,6 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
-    u8 unk_18[0x4];
-    void * m_1c;  // +0x1c, 1 fn
     u8 unk_20[0x4];
     void *m_24;  // +0x24, 2 fn
     Unk_Obj361208 m_28;
