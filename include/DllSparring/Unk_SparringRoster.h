@@ -31,7 +31,7 @@ struct Unk_SparringObj {
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v32(); virtual s32 v33(); virtual void v34(); virtual s32 v35();
     virtual void v36();
     virtual void v37(); // +0x94
 };
@@ -50,6 +50,7 @@ struct Unk_SparringTable {
     s32 m_count;                    // +0x04
     u8 m_pad08[8];
     u32* m_counts;                  // +0x10
+    u8 m_used[1];                   // +0x14, indexed by Unk_SparringObj::v35()
     Unk_SparringObj* find(u32 key, u32 sub);
     void release(u32 key, u32 a, u32 b);
 };

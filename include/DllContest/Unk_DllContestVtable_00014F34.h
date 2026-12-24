@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllBattle/SmallOwned.h"
+#include "DllBattle/Unk_DllBattle_ActorB8.h"
 #include "Vec3.h"
 
 
@@ -12,6 +13,7 @@
 //   base btl::BtlvModelPoke at +0x0 (Unk_DllBattle_vtable_000E5474)
 class Unk_DllContestVtable_00014F34 : public Unk_DllBattle_vtable_000E5474 {
 public:
+    Unk_DllContestVtable_00014F34();  // DllContest:0x00000AA0
     virtual ~Unk_DllContestVtable_00014F34();  // slots 0,1
     virtual const Vec3* vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)

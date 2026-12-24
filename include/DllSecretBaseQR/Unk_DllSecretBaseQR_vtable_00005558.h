@@ -35,7 +35,7 @@ struct Unk_SecretBaseQR_Pair {
 class Unk_DllSecretBaseQR_vtable_00005558 : public Unk_main_vtable_005DCCE8, public Unk_iface_print_MsgCallback, public Unk_iface_xy_system_event_SystemEventListener {
 public:
     explicit Unk_DllSecretBaseQR_vtable_00005558(Unk_SecretBaseQRParam *param);  // 0x0000378C
-    virtual void vf0();  // slot 0
+    virtual u32 OnMessage(s32 message);  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
