@@ -149,7 +149,7 @@ struct Unk_DllBattle_FxObj {
     void* m_1f4;
     u8 m_pad1f8[0x200 - 0x1f8];
     Unk_DllBattle_FxFlags m_200;
-    u8 m_pad262[0x2b0 - 0x262];
+    u8 m_pad264[0x2b0 - 0x264];
     Unk_DllBattle_FxTarget* m_2b0;
     u8 m_pad2b4[0x2d8 - 0x2b4];
     s32 m_2d8[10];
