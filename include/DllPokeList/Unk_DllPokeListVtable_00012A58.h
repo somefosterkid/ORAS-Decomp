@@ -52,9 +52,11 @@ public:
     u8 m_44;  // +0x44: the last cursor value the steps saw (0x47BC, 0x5014, 0x5194)
     u32 m_48;  // +0x48: set by 0x493C, 0x5DA8, 0xAA28, read by 0xB980
     u16 m_4c;  // +0x4c: the item number being used (0x5B5C: 0x87 and 0xD0 have their own message)
+    u8 unk_4e[0xe];
+    s32 m_5c;  // +0x5c: frames left to wait (0x493C: 30 after the swap)
 };
 // the step type of m_38: a member function returning true when the step is done
 typedef Unk_DllPokeListVtable_00012A58::Step Unk_DllPokeListVtable_00012A58_Step;
 
-// 32-bit layout: at least 0x50 bytes (highest member seen)
+// 32-bit layout: 0x60 bytes (the allocation size) (highest member seen)
 #endif
