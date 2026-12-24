@@ -9,3 +9,5 @@ config/g6/lone_layouts.tsv merge=union
 # g6t1285: append-only rename/merge ledgers (a contradiction fails the gate: tools/g6/ledgermoves.py)
 config/*/ledger_moves.tsv merge=union
 config/*/ledger_merges.tsv merge=union
+# append-only stub names; concurrent landers append different rows (g6t2753 lost merges)
+config/*/stubs.csv merge=union
