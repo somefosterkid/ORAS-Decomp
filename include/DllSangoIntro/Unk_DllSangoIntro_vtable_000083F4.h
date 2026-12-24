@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+void f_DllSangoIntro_00000778(void* allocation);
+
 
 // module DllSangoIntro; vtable of 6 slots
 // RTTI: gfl::proc::BaseProcess
@@ -20,4 +22,15 @@ public:
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent
+// Inline for the derived destructor (the game's copy folds it in); the source that emits the
+// out-of-line D0/D2 defines UNK_DLLSANGOINTRO_83F4_DTOR_OUT_OF_LINE and writes it itself.
+#ifndef UNK_DLLSANGOINTRO_83F4_DTOR_OUT_OF_LINE
+inline Unk_DllSangoIntro_vtable_000083F4::~Unk_DllSangoIntro_vtable_000083F4() {
+    if (m_14) {
+        f_DllSangoIntro_00000778(m_14);
+        m_14 = 0;
+    }
+}
+#endif
+
 #endif

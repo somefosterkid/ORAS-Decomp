@@ -11,7 +11,7 @@
 //   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_00019498 : public Unk_DllSparring_vtable_000198A8 {
 public:
-    Unk_DllSparring_vtable_00019498(u32 a1);  // ctor DllSparring:00010D08
+    Unk_DllSparring_vtable_00019498() {}  // inlined into its factory DllSparring:00010D08
     virtual ~Unk_DllSparring_vtable_00019498();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
     f32 m_10;  // +0x10, classgrow: game access sites

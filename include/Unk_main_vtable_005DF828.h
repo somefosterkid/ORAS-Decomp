@@ -14,6 +14,7 @@
 //   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DF828 : public Unk_main_vtable_005DF900, public Unk_main_ArchiveMounter {
 public:
+    Unk_main_vtable_005DF828();
     virtual ~Unk_main_vtable_005DF828();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

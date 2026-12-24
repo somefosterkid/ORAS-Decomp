@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLSANGOINTRO_VTABLE_000083C8_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD490.h"
+#include "Unk_main_Member3A7FF0.h"
 #include "DllSangoIntro/Unk_DllSangoIntro_vtable_000083F4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -43,7 +45,7 @@ public:
     void * m_1c;  // +0x1c, 2 fn
     u8 unk_20[0xc];
     Unk_DllSangoIntro_vtable_000083C8_Poly *m_2c;  // +0x2c, 4 fn, slots called 0x4
-    u8 unk_30[0x18];
+    Unk_main_vtable_005DD490 m_30;  // +0x30..0x48, app::util::Heap, destroyed by the destructor
     u32 m_48;  // +0x48, 4 fn
     void * m_4c;  // +0x4c, 4 fn
     u32 m_50;  // +0x50, 3 fn
@@ -55,7 +57,8 @@ public:
     u32 m_68;  // +0x68, 1 fn
     u32 m_6c;  // +0x6c, 9 fn
     void * m_70;  // +0x70, 2 fn
-    u8 unk_74[0x4];
+    Unk_main_Member3A7FF0 m_74;  // +0x74, destroyed by the destructor
+    u8 unk_75[0x3];
     void * m_78;  // +0x78, 2 fn
     void * m_7c;  // +0x7c, 5 fn
     Unk_DllSangoIntro_vtable_000083C8_Poly *m_80;  // +0x80, 3 fn, slots called 0x4,0x8,0x10
