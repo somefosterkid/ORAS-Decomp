@@ -16,8 +16,8 @@ public:
     Unk_main_vtable_005DDC4C m_slot40;
     Unk_main_vtable_005DDC24 m_slot50;
     Unk_main_vtable_005DDCA0 m_slot6C;
-    u32 m_7C;  // +0x7C, set by the maker (DllField:00056BC8)
-    void SetM7C(u32 v);  // out of line, armlink inlined every call (src/DllField/removed)
+    void *m_7C;  // +0x7C, set by the maker (DllField:00056BC8)
+    void SetM7C(void *v);  // out of line, armlink inlined every call (src/DllField/removed)
 };
 
 #endif

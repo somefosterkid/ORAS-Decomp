@@ -60,8 +60,8 @@ public:
     Unk_DllField_vtable_00107898_Poly *m_3c;  // +0x3c, 2 fn, slots called: 0x4
     Unk_DllField_30670_Model *m_40;  // +0x40, the model (slots 7, 10, 16 called)
     Unk_main_vtable_005DDFBC m_44[3];  // +0x44..0xb0: g3d::Object array, the destructor destroys it (g6t958)
-    u32 m_b0;  // +0xb0, set by the maker (DllField:0005907C)
-    void SetMB0(u32 v);  // out of line, armlink inlined every call (src/DllField/removed)
+    void *m_b0;  // +0xb0, set by the maker (DllField:0005907C)
+    void SetMB0(void *v);  // out of line, armlink inlined every call (src/DllField/removed)
 };
 
 // 32-bit build: the object is at least 0x44 bytes (highest member seen).
