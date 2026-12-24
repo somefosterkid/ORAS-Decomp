@@ -91,7 +91,9 @@ struct ZukanModeScreen;
 
 struct Unk_ZukanLink {
     void *m_0;  // +0x0: passed to the list cursor constructor
-    u8 unk_4[0x18];
+    u8 unk_4[0x4];
+    void *m_8;  // +0x8: message archive of the list screen
+    u8 unk_c[0x10];
     Unk_ZukanLinkTarget* m_target;  // +0x1c
     u8 unk_20[0xc];
     ZukanModeScreen *m_2c;  // +0x2c: the window
