@@ -69,4 +69,24 @@ extern "C" void sub_DllField_00001C18(Unk_CamController* ctl, Unk_CamKey* key);
 extern "C" void sub_DllField_00001C20(Unk_CamController* ctl, const Unk_CamBlend* blend);
 extern "C" void sub_DllField_00001D08(Vec3* out, const Mtx34* m, const Vec3* in);
 extern "C" void sub_DllField_000897F4(Unk_CamActor* actor, Vec3* pos);
+// g6t2771: the matrix of the look-at setters, from the up axis, the flattened facing direction and the actor
+// position: its columns are (up x dir), up, dir and pos.
+static inline void Unk_CamLookMtx(Mtx34* m, const Vec3& up, const Vec3& dir, const Vec3& pos) {
+    Vec3 side;
+    side.x = up.y * dir.z - up.z * dir.y;
+    side.y = up.z * dir.x - up.x * dir.z;
+    side.z = up.x * dir.y - up.y * dir.x;
+    m->m[0][0] = side.x;
+    m->m[0][1] = up.x;
+    m->m[0][2] = dir.x;
+    m->m[0][3] = pos.x;
+    m->m[1][0] = side.y;
+    m->m[1][1] = up.y;
+    m->m[1][2] = dir.y;
+    m->m[1][3] = pos.y;
+    m->m[2][0] = side.z;
+    m->m[2][1] = up.z;
+    m->m[2][2] = dir.z;
+    m->m[2][3] = pos.z;
+}
 #endif
