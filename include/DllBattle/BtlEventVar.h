@@ -84,6 +84,7 @@ union BtlHitOption {
 };
 
 struct BtlPokeSet;
+typedef BtlPokeSet BtlWork1260;            // older name of the list at +0x1260 (draft of 00068D64)
 // the parties of the four clients (flow +8)
 struct BtlPartyList_Party {
     Unk_DllBattle_PokeParam *m_member[6];
