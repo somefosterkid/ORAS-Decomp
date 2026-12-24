@@ -1,5 +1,7 @@
 //@flags: fpreg
 #include "types.h"
+#define UNK_MAIN_005DB46C_DTOR_OUT_OF_LINE
+#define UNK_MAIN_005DB7EC_DTOR_OUT_OF_LINE
 #include "Unk_main_vtable_005DB46C.h"
 #include "Unk_main_vtable_005DB7EC.h"
 #include "Unk_main_vtable_005DBD40.h"
