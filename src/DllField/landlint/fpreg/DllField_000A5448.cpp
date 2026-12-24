@@ -29,14 +29,14 @@ extern "C" u32 sub_DllField_000A5448(Unk_DllField_vtable_0010A848 *param_1)
     }
     else {
       if (!(param_1->m_4c < 7)) {
-        fStack_20[0] = param_1->m_40 * 0.5;
-        fStack_20[1] = param_1->m_44 * 0.5;
-        fStack_20[2] = param_1->m_48 * 0.5;
+        fStack_20[0] = param_1->m_40.x * 0.5;
+        fStack_20[1] = param_1->m_40.y * 0.5;
+        fStack_20[2] = param_1->m_40.z * 0.5;
       }
       else {
-        fStack_20[0] = param_1->m_40;
-        fStack_20[1] = param_1->m_44;
-        fStack_20[2] = param_1->m_48;
+        fStack_20[0] = param_1->m_40.x;
+        fStack_20[1] = param_1->m_40.y;
+        fStack_20[2] = param_1->m_40.z;
       }
     }
     sub_DllField_00000C68(param_1->m_c,fStack_20);
