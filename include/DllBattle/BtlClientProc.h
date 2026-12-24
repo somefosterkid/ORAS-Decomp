@@ -111,9 +111,13 @@ public:
     u8 m_90;
     u8 unk_91[0x3];
     u8 m_94;
-    u8 unk_95[0x3];
+    u8 unk_95;
+    u8 m_96;
+    u8 unk_97;
     u8 m_98[6];
-    u8 unk_9e[0x1f];
+    u8 unk_9e[0x16];
+    u16 m_b4;
+    u8 unk_b6[0x7];
     u8 m_bd;
     u8 unk_be;
     u8 m_bf;
