@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
 #include "Unk_main_vtable_005DDFBC.h"
+#include "DllField/Unk_DllField_00030670.h"
 
 // Unk_DllField_vtable_00107898 (module DllField, as-rev2 vtable): generated from the code of its 6 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -57,7 +58,7 @@ public:
     u32 m_34;  // +0x34, 1 fn
     Unk_DllField_vtable_00107898_Poly *m_38;  // +0x38, 2 fn, slots called: 0x4
     Unk_DllField_vtable_00107898_Poly *m_3c;  // +0x3c, 2 fn, slots called: 0x4
-    Unk_DllField_vtable_00107898_Poly *m_40;  // +0x40, 2 fn, slots called: 0x4,0x1c,0x60
+    Unk_DllField_30670_Model *m_40;  // +0x40, the model (slots 7, 10, 16 called)
     Unk_main_vtable_005DDFBC m_44[3];  // +0x44..0xb0: g3d::Object array, the destructor destroys it (g6t958)
     void * m_b0;  // typeinfer: +0xb0, 1 fn
 };
