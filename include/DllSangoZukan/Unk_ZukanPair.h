@@ -24,4 +24,5 @@ struct ZukanModeScreen {
     s32 m_e4;            // +0xE4
     u8 m_e8[0xF0 - 0xE8];
     u8 m_f0;             // +0xF0
+    void SetE0(Unk_DllSangoZukan_vtable_00030E24 *listener);  // removed by armlink (src/DllSangoZukan/removed)
 };
