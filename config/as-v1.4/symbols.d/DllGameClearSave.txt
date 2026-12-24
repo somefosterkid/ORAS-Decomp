@@ -1,1 +1,3 @@
+_ZN24Unk_main_vtable_005DCCE8C1EPvjj = DllGameClearSave:0x00000210
+_ZN24Unk_main_vtable_005DCCE8C2EPvjj = DllGameClearSave:0x00000210
 _ZN24Unk_main_vtable_005DCCE8D2Ev = DllGameClearSave:0x00000328

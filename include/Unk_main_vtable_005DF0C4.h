@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005D47C0.h"
 
 
+struct Unk_main_Heap;
+
 // member at +0x5b0; its destructor is empty (StructorBases.cpp), the game still calls it
 struct Unk_main_vtable_005DF0C4_Member5B0 {
     ~Unk_main_vtable_005DF0C4_Member5B0();
@@ -17,6 +19,7 @@ struct Unk_main_vtable_005DF0C4_Member5B0 {
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DF0C4 : public Unk_main_vtable_005D47C0 {
 public:
+    Unk_main_vtable_005DF0C4(Unk_main_Heap *heap);  // code.bin 0x003E05B4
     virtual ~Unk_main_vtable_005DF0C4();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
@@ -57,6 +60,7 @@ public:
     u8 m_5c0;  // +0x5c0, 1 fn
     u8 unk_5C1[0x3];
     u32 m_5c4;  // +0x5c4, 1 fn
+    u8 unk_5C8[0x8];  // DllField 0x00051E0C allocates 0x5d0
 };
 
 // 32-bit layout: at least 0x5c8 bytes (highest member seen); allocation sites disagree or are absent

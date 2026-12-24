@@ -5,6 +5,8 @@
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
 
+struct Unk_main_EventContext;
+
 
 // module code.bin; vtable of 9 slots
 // RTTI: field::EventFieldClose
@@ -19,12 +21,12 @@ public:
     virtual void vf6(u32 a1, u32 a2, u32 a3);  // slot 6 (parameters: lower bound from code)
     virtual void vf7();  // slot 7
     virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
-    u32 m_18;  // +0x18, 1 fn
+    s32 m_18;  // +0x18, the state
     u8 m_1c;  // +0x1c, 2 fn
     u8 unk_1D[0x3];
-    u32 m_20;  // +0x20, 3 fn
-    u32 m_24;  // +0x24, 3 fn
-    u32 m_28;  // +0x28, 3 fn
+    u32 (*m_20)(void *arg, Unk_main_EventContext *ctx);  // +0x20, done yet (before)
+    u32 (*m_24)(void *arg, Unk_main_EventContext *ctx);  // +0x24, done yet (after)
+    void *m_28;  // +0x28, their argument
 };
 
 // 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent

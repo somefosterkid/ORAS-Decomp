@@ -132,10 +132,23 @@ struct Unk_RenderScene {
     Unk_RenderEnv* m_env;
 };
 
+// the callback a pass runs before it draws (code.bin 0x00375FDC)
+struct Unk_RenderHandler {
+    u8 m_0[0x18];
+    void (*m_call)(CmdHost* host, u32 arg);
+    u32 m_arg;
+};
+// command words a pass records: m_end takes the write cursor when the pass runs
+struct Unk_CommandRange {
+    u32* m_begin;
+    u32* m_end;
+};
 struct Unk_RenderPass {
     Unk_RenderScene* m_scene;
     Unk_ParticleSystem* m_particles;
-    u8 m_8[0x18];
+    u8 m_8[0x10];
+    Unk_RenderHandler* m_handler;
+    Unk_CommandRange* m_range;
     u8 m_state;  // 0 = none, 2 = particle program bound
     u8 m_21[3];
     Unk_RenderMtx34 m_viewMtx;
