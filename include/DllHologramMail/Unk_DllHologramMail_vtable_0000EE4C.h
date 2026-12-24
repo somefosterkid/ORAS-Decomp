@@ -12,7 +12,7 @@ struct HmEntry;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllHologramMail_vtable_0000EE4C_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual void vf1();  // no argument (0000352C, 0000D000)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
