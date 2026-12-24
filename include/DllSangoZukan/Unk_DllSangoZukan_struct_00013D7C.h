@@ -5,6 +5,7 @@
 #include "types.h"
 #include "nw/lyt/Pane.h"
 #include "Unk_Rec17_004C8FF0.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_ZukanSearch.h"
 
 class Unk_ZukanLayout;
 class Unk_ZukanTextWriter;
@@ -37,6 +38,13 @@ struct Unk_ZukanSaveHolder {
 struct Unk_ZukanSaveOwner {
     u8 pad_0[0x18];
     Unk_ZukanSaveHolder *m_18;
+    u8 pad_1c[8];
+    void *m_24;                 // handed on with the species records
+    u8 pad_28[4];
+    s32 m_2c;                   // number of species in the regional list
+    u8 pad_30[0x1c];
+    Unk_ZukanSorter *m_4c;
+    Unk_ZukanSeenFlags *m_50;   // one per species
 };
 
 struct Unk_ZukanFontOwner {
