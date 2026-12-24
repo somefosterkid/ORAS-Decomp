@@ -32,6 +32,7 @@ public:
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     Unk_sub_DllStatus_00008DCC m_14[1];  // +0x14
+    Unk_main_vtable_005DD470 *GetController() { return this; }  // the base at +0x8
     Unk_DllStatus_vtable_00011310_Poly *m_58;  // +0x58, 3 fn, slots called 0x4
     Unk_DllStatus_vtable_00011310_Poly *m_5c;  // +0x5c, 2 fn, slots called 0x4,0x10
     Unk_DllStatus_vtable_00011310_Poly *m_60;  // +0x60, 1 fn, slots called 0x18
