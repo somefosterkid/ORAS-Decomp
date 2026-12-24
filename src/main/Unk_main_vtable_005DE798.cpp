@@ -19,5 +19,5 @@ Unk_main_vtable_005DE798::~Unk_main_vtable_005DE798()
     m_28 = 0;
     ::operator delete(m_2c);
     m_2c = 0;
-    ::operator delete(m_10);
+    ::operator delete(m_4.m_c);
 }
