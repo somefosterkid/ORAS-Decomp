@@ -1,41 +1,35 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since (g6t1180), do not re-run the tool
+// RTTI: ...::SceneEnvironmentSetting (base nw::gfx::SceneObject); module code.bin, vtable of 3 slots. Factory
+// 0x00308554 and destructor 0x00308620 (g6t4397): the members after the allocator and the resource pointer are those
+// of nw::gfx::GfxObjectTable (g6t888), three allocator-first arrays. Members are named by offset.
+// The base here is inline because the game's destructor calls no base destructor.
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DBA74_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DBA74_H
-
+#include <stddef.h>
 #include "types.h"
-#include "nw_gfx_SceneObject.h"
+#include "nw_gfx_GfxObjectTable_g6t888.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005DBA74_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(u32 a1, u32 a2, u32 a3);
-};
-
-// module code.bin; vtable of 3 slots
-// RTTI: ...::SceneEnvironmentSetting
-//   base nw::gfx::SceneObject at +0x0
 // the type info object slot 2 returns
 extern "C" const nw::ut::RuntimeTypeInfo data_0062B120;
-class Unk_main_vtable_005DBA74 : public nw::gfx::SceneObject {
+
+class Unk_main_vtable_005DBA74_Base {
 public:
-    virtual ~Unk_main_vtable_005DBA74();  // slots 0,1
-    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
-    static const nw::ut::RuntimeTypeInfo *GetTypeInfo() { return &data_0062B120; }
-    u8 unk_4[0x8];
-    void *m_c;  // fieldinfer: +0xc, 1 fn (asm)
-    void *m_10;  // fieldinfer: +0x10, 1 fn (asm)
-    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
-    u8 unk_18[0x4];
-    void *m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
-    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
-    u32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
-    u8 unk_28[0x4];
-    Unk_main_vtable_005DBA74_Poly *m_2c;  // +0x2c, 1 fn, slots called 0xc
-    u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 1 fn
+    Unk_main_vtable_005DBA74_Base(nw::os::IAllocator *allocator, s32 *owner) : m_04(allocator), m_08(owner) {}
+    virtual ~Unk_main_vtable_005DBA74_Base() {}
+    static void *operator new(size_t, void *mem) throw() { return mem; }
+    nw::os::IAllocator *m_04;
+    s32 *m_08;
 };
 
-// 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent
+class Unk_main_vtable_005DBA74 : public Unk_main_vtable_005DBA74_Base {
+public:
+    Unk_main_vtable_005DBA74(nw::os::IAllocator *allocator, s32 *owner)
+        : Unk_main_vtable_005DBA74_Base(allocator, owner), m_0C(nw::ut::AllocMoveArray<nw::gfx::GfxObjectEntry>::Empty()),
+          m_1C(nw::ut::ARRAY_WRAPPER), m_2C(nw::ut::ARRAY_WRAPPER) {}
+    virtual ~Unk_main_vtable_005DBA74();                                 // slots 0, 1
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;   // slot 2
+    static const nw::ut::RuntimeTypeInfo *GetTypeInfo() { return &data_0062B120; }
+    nw::ut::AllocMoveArray<nw::gfx::GfxObjectEntry> m_0C;
+    nw::ut::AllocMoveArray<nw::gfx::GfxObjectRecord> m_1C;
+    nw::ut::AllocMoveArray<nw::gfx::GfxObjectRecord> m_2C;
+};
 #endif
