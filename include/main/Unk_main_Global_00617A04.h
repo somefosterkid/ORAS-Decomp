@@ -6,7 +6,6 @@
 // The game global data_00617A04 (address name: no RTTI), members at the offsets its users touch
 // (g6t903 globmint: 2 functions agree on every width; pads between).
 struct Unk_main_Work_00617A30;
-struct Unk_main_SortCache_0046B354;
 struct Unk_main_vtable_005DE86C_Item;
 class Unk_main_vtable_005DE86C;
 struct Unk_main_vtable_005DE80C;
