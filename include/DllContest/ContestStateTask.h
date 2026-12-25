@@ -6,12 +6,38 @@
 // The classes and field names are guesses: only the offsets are the game's.
 // A contest step task: Step() runs one state per call and returns 1 when the sequence is done.
 
+// The counter at +0xAC of the task's m_84 object: shows a gain over a number of frames.
+struct Unk_ContestPointCounter {
+    s32 m_points;     // +0x0
+    s32 m_4;          // +0x4
+    s32 m_frames;     // +0x8
+    s32 m_c;          // +0xC
+    u8 unk_10[0x14];
+    u8 m_24;          // +0x24
+    u8 unk_25[3];
+    s32 m_28;         // +0x28
+};
+
 struct Unk_ContestStepFlags {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
     virtual u32 GetMask();
+    u8 unk_4[0xac - 4];
+    Unk_ContestPointCounter m_counter;  // +0xAC (DllContest:0000A244)
+    u8 unk_d8[0xe8 - 0xd8];
+    s32 m_e8;
+
+    void StartCounter(s32 points, s32 frames) {
+        m_e8 = 0;
+        m_counter.m_4 = 0;
+        m_counter.m_c = 0;
+        m_counter.m_24 = 0;
+        m_counter.m_points = points;
+        m_counter.m_frames = frames;
+        m_counter.m_28 = 0;
+    }
 };
 
 struct Unk_ContestStepTarget {
@@ -105,7 +131,7 @@ struct Unk_ContestStepTask {
     s32 m_28;         // +0x28
     s32 m_2C;         // +0x2C, 1..4: how many entries the task shows and from where
     s32 m_step;       // +0x30
-    s32 m_first;      // +0x34, first index into the owner's play order
+    u32 m_first;      // +0x34, first index into the owner's play order
     u32 m_count;      // +0x38
     u32 m_base;       // +0x3C
     u32 m_40;         // +0x40
