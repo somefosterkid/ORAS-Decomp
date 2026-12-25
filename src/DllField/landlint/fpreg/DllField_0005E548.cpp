@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllField:0x0005E548 sub_DllField_0005E548
 #include "types.h"
+#include "DllField/Unk_DllField_EffectWork.h"
 #include "HeapNew.h"
 #include "DllField/Unk_Field36.h"
 #include "DllField/FieldSysChain.h"
@@ -17,7 +18,7 @@ extern FieldShareGlob data_DllField_00142288;
 
 extern "C" s32 sub_DllField_0005E548(void)
 {
-    FieldSysMgr* o = ((FieldSysGlobal*)sub_003FE92C())->m_0c;
+    FieldSysMgr* o = sub_DllField_00001048()->m_0c;
     FieldMgr48* mgr = o->m_48;
     void* a0 = sub_DllField_0008886C(mgr);
     Unk_main_Heap* heap = (Unk_main_Heap*)((Unk_DllField_5EE28_Field*)mgr)->m_env.m_heap;

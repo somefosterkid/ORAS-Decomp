@@ -10,7 +10,7 @@
 #include "DllField/sub_DllField_00003560.h"
 
 extern "C" s32 sub_DllField_00061618(FieldScriptVm *vm) {
-    FieldSysGlobal *sys = sub_DllField_00001048();
+    Unk_DllField_EffectWork *sys = sub_DllField_00001048();
     FieldSysMgr *mgr = sys->m_0c;
     FieldScriptWork *work = vm->m_44->m_90;
     f32 value = work->m_138;

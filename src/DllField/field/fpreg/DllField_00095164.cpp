@@ -13,7 +13,7 @@ extern "C" s32 sub_DllField_00095164(s32 value, FieldScriptArgs *fieldScriptArgs
     f32 value3;
     Unk_main_EventManager *events;
     u16 value4;
-    FieldSysGlobal *fieldSysGlobal;
+    Unk_DllField_EffectWork *fieldSysGlobal;
     value4 = (u16) fieldScriptArgs->m_word[1];
     fieldSysGlobal = sub_DllField_00001048();
     value3 = sub_DllField_000013E0(fieldSysGlobal)->m_90f;

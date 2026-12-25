@@ -67,15 +67,7 @@ struct Unk_DllField_EffectPark {
         Unk_DllField_EffectPos88 m_88;
     };
 };
-struct Unk_DllField_EffectWork {
-    u8 unk_0[0xc];
-    Unk_DllField_EffectSys48Holder *m_sys0C;
-    Unk_main_Table_004E4288 *m_10;  // +0x10, searched by DllField 00004878
-    u8 unk_14[0x8];
-    Unk_DllField_EffectPark *m_park1C;
-    u8 unk_20[0xc];
-    struct FieldScriptUnit2C *m_2c;  // DllField 000974E0
-};
+#include "DllField/Unk_DllField_EffectWork.h"
 // g6t1004: the record DllField 0x00052798 shows as a number (value, digit count or 0, attribute byte)
 struct Unk_DllField_NumArg_00052798 {
     u32 m_00;

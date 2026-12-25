@@ -34,7 +34,7 @@ extern "C" s32 sub_DllField_00054B4C(AMX *, const cell *params) {
     } else {
         a9 = 0;
     }
-    FieldSysGlobal *sys = sub_DllField_00001048();
+    Unk_DllField_EffectWork *sys = sub_DllField_00001048();
     FieldSysMgr *mgr = sys->m_0c;
     void *event = sub_DllField_00002B80(mgr, id, &pos, dir, 0, a5, a6, a7 ^ 1, 0, a9);
     if (a7 != 0) {

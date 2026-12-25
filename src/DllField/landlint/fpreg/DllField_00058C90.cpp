@@ -18,8 +18,8 @@ extern "C" int sub_DllField_00058C90(FieldScriptVm *, FieldEffectRequest *req)
     bool b6 = (req->m_14).m_4 != 0;
     bool b7 = req->m_1c != 0;
     bool b4 = req->m_20 != 0;
-    FieldSysGlobal *sys = sub_DllField_00001048();
-    FieldSysGlobal *sys2 = sys;  // needed for the match
+    Unk_DllField_EffectWork *sys = sub_DllField_00001048();
+    Unk_DllField_EffectWork *sys2 = sys;  // needed for the match
     FieldSysMgr *mgr = sys2->m_0c;
     FieldEffectParam p;
     p.m_4 = kind;

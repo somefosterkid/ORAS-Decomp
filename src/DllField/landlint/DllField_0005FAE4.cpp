@@ -6,7 +6,7 @@
 extern "C" s32 sub_DllField_0005FAE4(FieldScriptVm *vm, FieldScriptArgs *args)
 {
     s32 id = args->m_word[1];
-    FieldSysGlobal *global = sub_DllField_00001048();
+    Unk_DllField_EffectWork *global = sub_DllField_00001048();
     FieldSysMgr *sys = global->m_0c;
     FieldScriptSys *script = vm->m_44;
     FieldMgr48 *world = sys->m_48;
