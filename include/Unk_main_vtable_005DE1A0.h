@@ -26,6 +26,11 @@ typedef float (*Unk_main_TweenFn)(float a, float b, float t, void *ctx);   // nw
 // the object the owner is cast to (a value tweened between two ends by a callback)
 class Unk_main_Tween : public Unk_main_Owner {
 public:
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9(u32 a1);  // slot 9
     u8 m_pad08[0x30];
     float m_cur;          // 0x38
     float m_prev;         // 0x3c
