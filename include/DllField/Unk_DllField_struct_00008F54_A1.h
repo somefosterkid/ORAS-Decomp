@@ -30,7 +30,8 @@ struct Unk_DllField_struct_00008F54_A1 {
     u8 pad_48[0x3866];
     s8 m_38ae[10];  // +0x38ae, landlint_m2c owner fold
     s8 m_38b8[10];  // +0x38b8, landlint_m2c owner fold
-    u8 pad_38C2[0x28];
+    u8 pad_38C2[0x1e];
+    s8 m_38e0[10];  // +0x38e0, g6t4614
     u8 m_38ea;
     u8 m_38eb;
     u8 m_38ec;

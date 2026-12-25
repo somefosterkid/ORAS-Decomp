@@ -3,6 +3,7 @@
 #include "DllField/sub_DllField_000047B0.h"
 #include "DllField/sub_DllField_000047B8.h"
 #include "DllField/Unk_DllField_struct_000935C8.h"
+#include "DllField/sub_DllField_000935C8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
