@@ -5,14 +5,9 @@
 
 #include "types.h"
 #include "HeapNew.h"
+#include "main/ModelSlotOwners.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_Goods.h"
 #include "DllField/Unk_DllField_000E2B1C.h"
-
-// the two objects every set-up call passes on
-struct ModelSlotOwners {
-    Unk_SBOwner0 *m_0;
-    Unk_SBOwner1 *m_4;
-};
 
 // what a slot is built with: two heaps and the two objects every set-up call passes on
 struct ModelSlotContext {
