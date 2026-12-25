@@ -4,6 +4,6 @@
 #include "types.h"
 
 struct Unk_DllSangoZukan_Save;
-extern "C" s32 sub_DllSangoZukan_000004A0(Unk_DllSangoZukan_Save *save, u32 species, s32 a2);
+extern "C" bool sub_DllSangoZukan_000004A0(Unk_DllSangoZukan_Save *save, u32 species, s32 a2);
 
 #endif

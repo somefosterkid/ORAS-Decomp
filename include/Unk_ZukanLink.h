@@ -157,11 +157,19 @@ public:
 };
 
 // +0x48: the work of 0x000175F8
+struct Unk_main_Heap;
+struct Unk_main_00345B98_Screen;
+
+struct Unk_ZukanLinkVoiceRes {
+    u8 unk_0[0x4];
+    Unk_main_Heap *m_4;
+};
+
 struct Unk_ZukanLinkVoice {
     void *m_0;
-    void *m_4;
+    Unk_ZukanLinkVoiceRes *m_4;
     void *m_8;
-    void *m_c;
+    Unk_main_00345B98_Screen *m_c;
     nw::lyt::Pane *m_10;
 };
 
