@@ -7,9 +7,9 @@
 
 extern "C" void sub_DllField_00088138(Unk_DllField_CellOwner_00033430* a0, u32 a1, u32 a2);
 extern "C" s32 sub_DllField_000019E8(u32 a0);
-extern "C" s32 sub_DllField_00001C28(Unk_DllField_CamCtl_00033430* ctl);
+extern "C" s32 sub_DllField_00001C28(Unk_CamController* ctl);
 extern "C" void sub_DllField_00000568(u32 a0, u32 a1, u32 a2, u32 a3);
-extern "C" void sub_DllField_00001568(Unk_DllField_CamCtl_00033430* ctl, u32 a1);
+extern "C" void sub_DllField_00001568(Unk_CamController* ctl, u32 a1);
 
 //! DllField:0x00032A2C Unk_DllField_this_00033430::f_DllField_00032A2C
 bool Unk_DllField_this_00033430::f_DllField_00032A2C(u32 a1)
@@ -32,7 +32,7 @@ bool Unk_DllField_this_00033430::f_DllField_00032A2C(u32 a1)
     case 3: {
         Unk_DllField_CellOwner_00033430* sub = m_1C;
         Unk_DllField_CamOwner_00033430* o = m_20;
-        Unk_DllField_CamCtl_00033430* p = &o->m_1a4;
+        Unk_CamController* p = &o->m_1a4;
         if (sub_DllField_000019E8(sub->m_c) != 0 && sub_DllField_00001C28(p) != 0) {
             sub_DllField_00000568(0, 0, 0x1E, 1);
             m_18++;
@@ -40,7 +40,7 @@ bool Unk_DllField_this_00033430::f_DllField_00032A2C(u32 a1)
         break;
     }
     case 4: {
-        Unk_DllField_CamCtl_00033430* p = &m_20->m_1a4;
+        Unk_CamController* p = &m_20->m_1a4;
         if (sub_DllField_00000550() != 0) {
             sub_DllField_00000328(0xA001D, 0, -1, 0);
             sub_DllField_00001568(p, 0);
