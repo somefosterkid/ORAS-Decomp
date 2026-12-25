@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_MAIN_003FE270_H
 
 #include "types.h"
+#include "main/Unk_main_003FE270.h"
 
-extern "C" s16 * sub_main_003FE270(s32 a0, s32 a1);
+extern "C" u16 *sub_main_003FE270(Unk_003FE270_Obj *a0, u32 a1);
 
 #endif
