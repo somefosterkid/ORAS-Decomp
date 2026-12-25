@@ -17340,7 +17340,7 @@ DllTrialDownload,000001C8,code.bin,0014E348,0014E380,sub_0014E380,anon,moved
 DllTrialDownload,000001D0,code.bin,0012BB54,0012BC9C,sub_0012BC9C,anon,shifted
 DllTrialDownload,000001D8,code.bin,001E711C,001E7214,sub_main_001E7214,anon,moved
 DllTrialDownload,000001E0,code.bin,00301FBC,003016E0,sub_003016E0,anon,moved
-DllTrialDownload,000001E8,code.bin,001EE260,001EE44C,sub_001EE44C,anon,moved
+DllTrialDownload,000001E8,code.bin,001EE260,001EE44C,sub_main_001EE44C,anon,moved
 DllTrialDownload,000001F0,code.bin,00109434,001094C4,_ZN24Unk_main_vtable_005D47C0C1EPv,anon,aligned
 DllTrialDownload,000001F8,code.bin,001EE324,001EE510,sub_001EE510,anon,moved
 DllTrialDownload,00000200,code.bin,00144D28,00145334,sub_00145334,anon,moved
@@ -17370,7 +17370,7 @@ DllTrialDownload,000002B8,code.bin,004403F4,004405D4,sub_004405D4,anon,moved
 DllTrialDownload,000002C0,code.bin,0033A0C0,0033A2A8,sub_main_0033A2A8,anon,moved
 DllTrialDownload,000002C8,code.bin,003A7D88,003A8014,sub_003A8014,anon,moved
 DllTrialDownload,000002D0,code.bin,004E6D24,004E6F20,sub_004E6F20,anon,moved
-DllTrialDownload,000002D8,code.bin,001EE2C4,001EE4B0,sub_001EE4B0,anon,moved
+DllTrialDownload,000002D8,code.bin,001EE2C4,001EE4B0,sub_main_001EE4B0,anon,moved
 DllTrialDownload,000002E0,code.bin,0014EA64,0014EA9C,sub_0014EA9C,anon,moved
 DllTrialDownload,000002E8,code.bin,001E8474,001E856C,sub_001E856C,anon,moved
 DllTrialDownload,000002F0,code.bin,001E9ED8,001EA0C4,_ZN24Unk_main_vtable_005D47E0C1Ej,anon,guess
