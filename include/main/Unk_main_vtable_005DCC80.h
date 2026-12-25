@@ -9,7 +9,7 @@ struct Unk_main_vtable_005DCC80_Target;
 // the object at +0x78: told the table index of an id
 struct Unk_main_vtable_005DCC80_Listener {
     virtual s32 vf0(u8 index);
-    virtual void vf1(u8 index);
+    virtual s32 vf1(u8 index);
     virtual void vf2(u8 index);
 };
 
