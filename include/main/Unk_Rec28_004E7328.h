@@ -28,7 +28,20 @@ struct Unk_Rec28_004E7328 {
     u64 m_10_0 : 41;
     u64 m_10_41 : 17;
     u64 m_10_58 : 6;
-    u32 m_18[2];
+    // six questions and the answer given to each (0x0034152C)
+    u64 m_question0 : 5;
+    u64 m_question1 : 5;
+    u64 m_question2 : 5;
+    u64 m_question3 : 5;
+    u64 m_question4 : 5;
+    u64 m_question5 : 5;
+    u64 m_answer0 : 5;
+    u64 m_answer1 : 5;
+    u64 m_answer2 : 5;
+    u64 m_answer3 : 5;
+    u64 m_answer4 : 5;
+    u64 m_answer5 : 5;
+    u64 m_18_60 : 4;
     u32 m_20;
     u32 m_24;
 };

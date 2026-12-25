@@ -13,6 +13,9 @@ struct Unk_main_vtable_005DCC80_Target;
 struct Unk_main_ProfileViewArg {
     u32 m_0;
     Unk_main_Heap *m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;  // +0x10: what the view base constructor takes twice
 };
 
 // a pane named by its layout and index
