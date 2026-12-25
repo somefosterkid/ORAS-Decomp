@@ -10,6 +10,7 @@ struct Unk_main_struct_00111AF4_4_BC;
 struct Unk_main_struct_00111AF4_4_C0;
 struct Unk_main_struct_00111AF4_4_C4;
 struct Unk_main_struct_00111AF4_4_CC;
+namespace nw { namespace lyt { struct Pane; } }
 
 struct Unk_main_struct_00111AF4_4 {
     u8 pad_0[0x4];
@@ -33,7 +34,7 @@ struct Unk_main_struct_00111AF4_4 {
     Unk_main_struct_00111AF4_4_BC *m_bc;
     Unk_main_struct_00111AF4_4_C0 *m_c0;
     Unk_main_struct_00111AF4_4_C4 *m_c4;
-    void *m_c8;
+    nw::lyt::Pane **m_c8;        // pane cache, one per name
     Unk_main_struct_00111AF4_4_CC *m_cc;
     Unk_main_struct_00111AF4_4_CC *m_d0;
 };
