@@ -11,7 +11,8 @@ struct Seq_Context {
     Unk_main_Heap *m_0;
     u32 m_4;
     u32 m_8;
-    u8 m_pad0c[0x54];
+    u8 m_pad0c[0x50];
+    struct Seq_SoundPlayer *m_5c;  // waited on by 0x0000CE68
     struct Seq_Flags *m_60;
     u8 m_pad64[0x204];
     s32 m_268;
