@@ -1,61 +1,93 @@
-// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DD24C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DD24C_H
 
+#include <stddef.h>
 #include "types.h"
+#include "nw/lyt/TextBox.h"
+#include "main/Unk_0014D580.h"
+#include "main/Unk_main_vtable_005DD064.h"
+#include "Unk_main_vtable_005DD3E4.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005DD24C_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+struct Unk_DllField_vtable_00107604;
+
+extern "C" void *sub_main_001235A8(u32 size, void *heap);
+extern "C" void sub_main_003016E0(void *dst, u32 size);
+
+// one entry of a window: which window, and the index in it
+struct Unk_main_005DD24C_CellRef {
+    __forceinline Unk_main_005DD064_Owned *GetText() const { return m_window->GetText(m_index); }
+    __forceinline bool HasIcon() const { return m_window->HasIcon(m_index); }
+    __forceinline bool IsMarked() const { return m_window->IsMarked(m_index); }
+
+    Unk_main_vtable_005DD064 *m_window;
+    u32 m_index;
 };
 
-// module code.bin; vtable of 26 slots
-// RTTI: ...::MenuWindowDrawer
+// one shown entry of a menu (0x18 bytes in the 32-bit build)
+struct Unk_main_005DD24C_Button {
+    u32 m_id;                             // the number its panes are asked for with
+    s32 m_4;
+    Unk_main_005DD24C_CellRef m_ref;      // +0x08
+    u8 m_state;                           // +0x10
+    Unk_main_005DD24C_Button *m_14;       // the entry it opens beside
+};
+
+// the frame around the chosen entry (vtable 0x0057B464, made by 0x00350DC8, 0x18 bytes in the 32-bit build)
+class Unk_main_vtable_0057B464 {
+public:
+    __forceinline Unk_main_vtable_0057B464(Unk_DllField_vtable_00107604 *layout)
+        : m_4(0), m_8(0), m_c(layout), m_10(0), m_14(-1) {}
+    virtual ~Unk_main_vtable_0057B464();
+    static void *operator new(size_t size, void *heap) throw() { return sub_main_001235A8(size, heap); }
+
+    s32 m_4;
+    void *m_8;
+    Unk_DllField_vtable_00107604 *m_c;
+    Unk_0014D580 *m_10;
+    u32 m_14;
+};
+
+// RTTI: app::tool::MenuWindowDrawer
 class Unk_main_vtable_005DD24C {
 public:
-    virtual ~Unk_main_vtable_005DD24C();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
-    virtual void vf12();  // slot 12
-    virtual void vf13();  // slot 13
-    virtual void vf14();  // slot 14
-    virtual void vf15();  // slot 15
-    virtual void vf16();  // slot 16
-    virtual void vf17();  // slot 17
-    virtual void vf18();  // slot 18
-    virtual void vf19();  // slot 19
-    virtual void vf20();  // slot 20
-    virtual void vf21();  // slot 21
-    virtual void vf22();  // slot 22
-    virtual s32 vf23(s32 a1);  // slot 23
-    virtual s32 vf24(s32 a1);  // slot 24
-    virtual s32 vf25(s32 a1);  // slot 25
-    u8 unk_4[0x4];
-    void *m_8;  // +0x8, classgrow: game access sites
-    void * m_c;  // +0xc, 1 fn
-    u8 unk_10[0x8];
-    Unk_main_vtable_005DD24C_Poly *m_18;  // +0x18, 1 fn, slots called 0x14
-    u8 unk_1C[0x174];
-    void * m_190;  // +0x190, 2 fn
-    u8 unk_194[0x4];
-    u32 m_198;  // +0x198, 1 fn
-    u8 m_19c;  // +0x19c, 1 fn
-    u8 unk_19D[0x3];
-    void * m_1a0;  // +0x1a0, 1 fn
+    virtual ~Unk_main_vtable_005DD24C() {}               // slots 0,1
+    virtual void vf2() = 0;
+    virtual void vf3() = 0;
+    virtual void vf4() = 0;
+    virtual Unk_0014D580 *GetView() = 0;                 // slot 5
+    virtual void vf6() = 0;
+    virtual nw::lyt::Pane *GetButtonPane(u32 id) = 0;    // slot 7
+    virtual void vf8() = 0;
+    virtual nw::lyt::TextBox *GetTextBox(u32 id) = 0;    // slot 9
+    virtual nw::lyt::Pane *vf10(u32 id) = 0;
+    virtual nw::lyt::Pane *vf11(u32 id) = 0;
+    virtual void vf12(u32 a1) = 0;
+    virtual void vf13(u32 a1) = 0;
+    virtual nw::lyt::Pane *vf14(u32 id) = 0;
+    virtual void vf15(u32 a1) = 0;
+    virtual void vf16(u32 a1) = 0;
+    virtual void vf17(u32 a1) = 0;
+    virtual void vf18(u32 a1) = 0;
+    virtual void vf19(u32 a1) = 0;
+    virtual void vf20(u32 a1) = 0;
+    virtual void vf21(u32 a1) = 0;
+    virtual void vf22(u32 a1) = 0;
+    virtual s32 vf23(s32 a1) = 0;
+    virtual s32 vf24(s32 a1) = 0;
+    virtual s32 vf25(s32 a1) = 0;
+
+    static void *operator new(size_t size, void *heap) throw() { return sub_main_001235A8(size, heap); }
+
+    s32 m_4;
+    void *m_8;
+    Unk_main_vtable_005DD3E4 *m_c;
+    Unk_main_005DD24C_Button m_buttons[16];              // +0x10
+    u32 m_190;                                           // how many of them are used
+    void *m_194;
+    s32 m_198;
+    u8 m_19c;
+    Unk_main_vtable_0057B464 *m_1a0;
+    u8 m_1a4;
 };
 
-// 32-bit layout: at least 0x1a4 bytes (highest member seen); allocation sites disagree or are absent
 #endif
