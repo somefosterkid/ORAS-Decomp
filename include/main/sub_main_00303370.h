@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_MAIN_00303370_H
 
 #include "types.h"
+#include "nw_gfx_AnimBlend.h"
 
-extern "C" u32 sub_main_00303370(u32 a0);
+extern "C" u32 sub_main_00303370(nw::gfx::CalculatedTransform *transform);
 
 #endif

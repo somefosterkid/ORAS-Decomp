@@ -9,7 +9,7 @@ struct Unk_main_vtable_005DCB70_Poly {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(u32 a1);
-    virtual void vf3(u32 a1);
+    virtual s32 vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(u32 a1);
@@ -17,7 +17,7 @@ struct Unk_main_vtable_005DCB70_Poly {
     virtual void vf8();
     virtual void vf9(u32 a1);
     virtual void vf10(u32 a1);
-    virtual void vf11();
+    virtual void vf11(u32 a1);
     virtual void vf12(u32 a1, u32 a2);
     virtual void vf13(u32 a1, u32 a2);
     virtual void vf14();
