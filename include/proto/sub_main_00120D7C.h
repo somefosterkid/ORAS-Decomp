@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_00120D7C(void);
+extern "C" void *sub_main_00120D7C(void *self);  // a destructor, returns its object
 
 #endif

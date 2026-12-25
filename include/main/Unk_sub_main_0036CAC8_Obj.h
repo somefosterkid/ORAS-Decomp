@@ -7,7 +7,9 @@
 struct Unk_sub_main_0036CAC8_Obj {
     s32 m_0;
     s32 m_4;
-    u8 unk_8[0x460];
+    s32 m_8;
+    s32 m_c;
+    u8 unk_10[0x458];
     s32 m_468;
 };
 

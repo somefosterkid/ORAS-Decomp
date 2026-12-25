@@ -153,7 +153,7 @@ public:
     u32 m_14;
     u32 m_18;
     s8 m_1c[2];
-    u32 m_20;
+    struct Unk_DllUSPokecen_State *m_20;
     Unk_Pokecen_Handler *m_24[2];
     Unk_Pokecen_Elem10 m_2c[1];
     Unk_Pokecen_Elem1C m_3c[7];

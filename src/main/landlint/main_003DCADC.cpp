@@ -44,8 +44,7 @@ extern "C" s32 sub_main_003DCADC(Unk_sub_main_003DCADC_Arg0 *arg0) {
         temp_r0->m_0->m_4(temp_r0);
     }
     if (arg0->m_50 != 0) {
-        sub_main_00120D7C();
-        _ZdlPv();
+        _ZdlPv(sub_main_00120D7C(arg0->m_50));
     }
     temp_r0_2 = arg0->m_4c;
     if (temp_r0_2 != 0) {

@@ -35,7 +35,10 @@ struct Unk_main_FileTask_0036CCE4 {
     u16 m_1c[0x106];    // path
     u16 m_228[0x106];   // second path
     u8 unk_434[4];
-    Unk_main_FileTask_0036CCE4_Span m_438;
+    union {
+        Unk_main_FileTask_0036CCE4_Span m_438;
+        u64 m_size438;  // the one-buffer operations store a size
+    };
     u8 m_440;
     u8 m_441;
     u8 m_442;

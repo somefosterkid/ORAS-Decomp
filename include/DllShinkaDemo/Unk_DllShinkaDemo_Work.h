@@ -19,7 +19,11 @@ struct Unk_DllShinkaDemo_States {
     u8 unk_0[0x8];
     u32 m_8;
     u32 m_c;
-    u8 unk_10[0x20];
+    u32 m_10;
+    u32 m_14;
+    u32 m_18;
+    u32 m_1c;
+    u8 unk_20[0x10];
     u32 m_30;
     u32 m_34;
     union {

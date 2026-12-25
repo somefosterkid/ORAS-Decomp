@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_DLLTITLE_0000E838_H
 
 #include "types.h"
+#include "DllTitle/MoLiveStream.h"
 
-extern "C" s32 sub_DllTitle_0000E838(void *a0);
+extern "C" void sub_DllTitle_0000E838(MoLive::StreamTree::Node **link);
 
 #endif

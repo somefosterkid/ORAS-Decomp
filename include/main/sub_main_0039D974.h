@@ -3,8 +3,9 @@
 
 #include "types.h"
 
-struct Unk_main_0048F16C_Elem;
+#include "Unk_main_0039DE78.h"
 
-extern "C" void sub_main_0039D974(Unk_main_0048F16C_Elem *elem, void *owner, void *item, u32 *values, s32 a4, s32 a5);
+extern "C" void sub_main_0039D974(Unk_main_0039DE78Obj *obj, Unk_main_00395220Env *env, Unk_main_0039D3A8Src *src,
+                                    const Unk_Rec12_0039D3A8 *rec, s32 a4, s32 flags);
 
 #endif

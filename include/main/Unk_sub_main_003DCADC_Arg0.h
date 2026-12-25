@@ -22,7 +22,7 @@ struct Unk_sub_main_003DCADC_Arg0 {
     Unk_sub_main_003DCADC_temp_r0_3 *m_44;
     Unk_sub_main_003DCADC_temp_r0_4 *m_48;
     Unk_sub_main_003DCADC_temp_r0_2 *m_4c;
-    s32 m_50;
+    void *m_50;
 };
 
 #endif

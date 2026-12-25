@@ -323,7 +323,7 @@ struct Unk_main_Globals006173F0 {
     u8 m_unk4[0x44];
     Unk_main_PairQueueHolder *m_48;
     u8 m_unk4C[0x10];
-    s32 m_5c;  // +0x5c, landlint_m2c owner fold
+    void* m_5c;  // +0x5c, landlint_m2c owner fold
     s32 m_60;  // +0x60, landlint_m2c owner fold
     u8 m_unk64[0x8];
     void (*m_6c)(const void *);  // +0x6c, landlint_m2c owner fold

@@ -14,11 +14,11 @@ Unk_DllUSGymFire_vtable_00002208::Unk_DllUSGymFire_vtable_00002208(Unk_Pokecen_O
     m_c = new (heap) Unk_Pokecen_Object(heap, system, 0x12, data_DllUSGymFire_00002008, 8);
     m_10 = 0;
     m_14 = 0;
-    m_18 = 0;
-    m_1c = 0;
-    m_20 = 0;
-    m_24 = 0;
-    m_28 = 0;
-    m_2c = 0;
+    m_18[0] = 0;
+    m_18[1] = 0;
+    m_18[2] = 0;
+    m_24[0] = 0;
+    m_24[1] = 0;
+    m_24[2] = 0;
     m_30 = 0;
 }

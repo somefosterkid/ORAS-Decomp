@@ -29,3 +29,8 @@ void sub_removed(int, int, int)
 void sub_removed(const void *, const void *, int, const void *)
 {
 }
+//!removed _Z14sub_removedReti
+int sub_removedRet(int value)
+{
+    return value;
+}

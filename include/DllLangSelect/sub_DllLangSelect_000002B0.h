@@ -1,0 +1,7 @@
+#ifndef INCLUDE_DLLLANGSELECT_SUB_DLLLANGSELECT_000002B0_H
+#define INCLUDE_DLLLANGSELECT_SUB_DLLLANGSELECT_000002B0_H
+
+#include "types.h"
+extern "C" u32 sub_DllLangSelect_000002B0(void);
+
+#endif

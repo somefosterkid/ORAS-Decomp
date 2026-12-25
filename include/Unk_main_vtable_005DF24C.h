@@ -14,8 +14,7 @@ struct Unk_main_vtable_005DF24C_Poly_1C;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE89C;  // classgrow: pointee of a member
 struct Unk_main_vtable_005DF24C_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_main_vtable_005DF24C_Poly();  // slots 0,1
     virtual void vf2(u32 a1);
     virtual void vf3();
     virtual void vf4(u32 a1);
@@ -63,7 +62,7 @@ public:
     s32 m_24;  // +0x24, classgrow: game access sites
     Unk_main_ShopItemList m_28;  // +0x28, the goods; its count is at +0x210
     u8 unk_214[0x1c];
-    void * m_230;  // +0x230, 2 fn
+    Unk_main_vtable_005DF24C_Poly * m_230;  // +0x230, 2 fn
     u8 m_234;  // +0x234, 1 fn
     u8 m_235;  // +0x235, classgrow: game access sites
     u8 unk_236[0x2];
@@ -81,7 +80,7 @@ public:
     Unk_main_vtable_005DD490 m_25c;  // +0x25c, the heaps; field_4 (+0x260) is the heap of the states
     Unk_main_vtable_005DF24C_Poly *m_274;  // +0x274, 2 fn, slots called 0x4
     void *m_278;  // +0x278, the pad input 004C86EC / 004C863C test
-    u8 unk_27C[0x10];
+    Unk_main_vtable_005DF24C_Poly *m_27c[4];  // +0x27c, deleted by 0x003E787C
     u32 m_28c;  // +0x28c, classgrow: game access sites
     u32 m_290;  // +0x290, DllField:0x0005A3E0 stores six words from +0x28c on
     u32 m_294;  // +0x294
