@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLE_STRUCT_000648E8_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
 
 struct Unk_DllBattle_struct_000648E8_Entry {
     Unk_DllBattle_struct_000648E8_Entry();  // DllBattle:00002168
@@ -19,7 +20,7 @@ struct Unk_DllBattle_struct_000648E8 {
     Unk_DllBattle_struct_000648E8() : m_4(0xffff), m_8(0), m_ac(-1) {}  // inlined into DllBattle:00033140
     void *m_0;  // +0x0, classgrow: game access sites
     s32 m_4;
-    s32 m_8;
+    Unk_0014D580 *m_8;  // released with the layout manager
     s32 m_c;
     s32 m_10;
     u32 m_14;
