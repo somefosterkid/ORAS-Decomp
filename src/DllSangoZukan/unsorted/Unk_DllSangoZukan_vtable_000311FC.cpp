@@ -1,6 +1,16 @@
 //@flags: fpreg
 #include "Unk_DllSangoZukan_vtable_000311FC.h"
 
+//! DllSangoZukan:0x00028758 _ZN33Unk_DllSangoZukan_vtable_000311FCC1EP13Unk_main_Heapjj39Unk_DllSangoZukan_vtable_000311FC_Setup
+Unk_DllSangoZukan_vtable_000311FC::Unk_DllSangoZukan_vtable_000311FC(Unk_main_Heap *heap, u32 c, u32 v10,
+                                                                     Unk_DllSangoZukan_vtable_000311FC_Setup setup)
+    : m_c(c), m_10(v10)
+{
+    m_heap = heap;
+    m_setup = setup;
+    m_helper = 0;
+}
+
 //! DllSangoZukan:0x000287F4 Unk_DllSangoZukan_vtable_000311FC::~Unk_DllSangoZukan_vtable_000311FC@D1
 //! DllSangoZukan:0x00028794 Unk_DllSangoZukan_vtable_000311FC::~Unk_DllSangoZukan_vtable_000311FC@D0
 Unk_DllSangoZukan_vtable_000311FC::~Unk_DllSangoZukan_vtable_000311FC() {
@@ -22,16 +32,16 @@ int Unk_DllSangoZukan_vtable_000311FC::vf6() {
         h = sub_0046CE1C(mem);
     }
     m_helper = h;
-    u32& setup1c = m_1c;
-    sub_0046C8A4(m_helper, m_heap, m_c, m_18, setup1c, m_24);
+    u32& setup1c = m_setup.m_8;
+    sub_0046C8A4(m_helper, m_heap, m_c, m_setup.m_4, setup1c, m_setup.m_10);
     m_index = (m_index + 1) % 12;
     return 1;
 }
 
 //! DllSangoZukan:0x00028638 Unk_DllSangoZukan_vtable_000311FC::vf8
 int Unk_DllSangoZukan_vtable_000311FC::vf8() {
-    sub_0046C61C(m_helper, m_10, m_14);
-    sub_0046CCA8(m_helper, m_20, 0, 0x30000, m_10, m_14, 6, 0);
+    sub_0046C61C(m_helper, m_10, m_setup.m_0);
+    sub_0046CCA8(m_helper, m_setup.m_c, 0, 0x30000, m_10, m_setup.m_0, 6, 0);
     m_index = (m_index + 1) % 12;
     return 1;
 }

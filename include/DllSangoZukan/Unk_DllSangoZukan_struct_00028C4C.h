@@ -4,13 +4,21 @@
 
 #include "types.h"
 
+struct Unk_DllSangoZukan_struct_00028C4C_Loader {
+    virtual ~Unk_DllSangoZukan_struct_00028C4C_Loader();
+};
+
 struct Unk_DllSangoZukan_struct_00028C4C {
     void *m_0;  // +0x0, classgrow: game access sites
-    u8 unk_4[0x4c];
-    u32 m_50;  // +0x50, classgrow: game access sites
-    u8 unk_54[0x1c];
-    u32 m_70;
-    u32 m_74;
+    u8 unk_4[0x2c];
+    u8 m_30;
+    u8 unk_31[0x1f];
+    void *m_50;  // +0x50, the four loaders the step function deletes
+    void *m_54;
+    Unk_DllSangoZukan_struct_00028C4C_Loader *m_58;
+    void *m_5c[5];
+    s32 m_70;
+    s32 m_74;
 };
 
 #endif

@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "HeapNew.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_Member28.h"
 
 // Guessed class: only offsets are the game's. Its destructor undoes something the
 // object holds when the byte at +4 is set, then destroys the member at +0x28.
@@ -11,12 +12,6 @@
 struct Unk_ZukanLink;
 // the module's import stub of the allocating new (0x001235A8)
 extern "C" void *sub_DllSangoZukan_00000210(u32 size, Unk_main_Heap *heap);
-
-struct Unk_DllSangoZukan_Member28 {
-    Unk_DllSangoZukan_Member28();  // 0x0011EC58: clears m_0
-    ~Unk_DllSangoZukan_Member28();
-    u32 m_0;
-};
 
 struct Unk_DllSangoZukan_vtable_00030A5C {
     static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_DllSangoZukan_00000210(size, heap); }

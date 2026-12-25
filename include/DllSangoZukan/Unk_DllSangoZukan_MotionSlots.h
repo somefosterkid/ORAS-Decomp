@@ -25,6 +25,7 @@ struct Unk_DllSangoZukan_MotionQueueReq {
     s32 m_slot;     // +0xc
 };
 struct Unk_DllSangoZukan_MotionSlot {
+    Unk_DllSangoZukan_MotionSlot();             // DllSangoZukan:00027584, clears the texture
     s32 m_motion;   // +0x0 (owner +0x68)
     u32 m_04;
     union {                       // +0x8, 0x14 bytes: the texture the motion brings (26CF0)
