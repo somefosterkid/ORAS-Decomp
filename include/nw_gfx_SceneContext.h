@@ -182,7 +182,8 @@ public:
 };
 
 // ---- scene nodes
-class TransformNode {
+// the matrices of nw::gfx::TransformNode (main/Unk_TransformNodeCtor.h) as the light and camera code reads them; not merged yet
+class TransformNodeMatrixView {
 public:
     void *m_Vtable;                             // +0x00
     void *m_Allocator;                          // +0x04
@@ -195,7 +196,7 @@ public:
     u8 m_Padec[0x5c];
 };
 
-class CameraNode : public TransformNode {
+class CameraNode : public TransformNodeMatrixView {
 public:
     enum { VIEW_AIM, VIEW_LOOKAT, VIEW_ROTATE };
     enum { PROJECTION_PERSPECTIVE, PROJECTION_ORTHO, PROJECTION_FRUSTUM };
@@ -208,7 +209,7 @@ public:
     CameraUpdater *m_ProjectionUpdater;         // +0x260
 };
 
-template <typename Res> class LightNodeOf : public TransformNode {
+template <typename Res> class LightNodeOf : public TransformNodeMatrixView {
 public:
     const Res *GetRes() const { return static_cast<const Res *>(m_Res); }
     u8 m_Pad148[0x34];
