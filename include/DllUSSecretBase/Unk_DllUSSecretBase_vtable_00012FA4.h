@@ -20,7 +20,7 @@ public:
     virtual void vf17(u32 a1);  // slot 17
     virtual void vf18(u32 a1);  // slot 18
     virtual void vf19(u32 a1);  // slot 19
-    virtual void vf21(u32 a1, u32 a2);  // slot 21
+    virtual void vf21(u32 a1, const SBSpawn *a2);  // slot 21
     Unk_DllUSSecretBase_vtable_00012FA4_54 *m_54;  // +0x54, 5 fn
     u16 m_58;  // +0x58, 1 fn
     u8 m_5a;  // +0x5a, 1 fn

@@ -5,6 +5,7 @@
 #include "DllUSSecretBase/SBGroundHit.h"
 #include "Vec3.h"
 #include "DllField/FieldA6b.h"
+#include "DllField/FieldAnimState.h"
 #include "DllField/Unk_DllField_Placement_00003028.h"
 #include "DllUSSecretBase/SecretBaseGrid.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_this_0000B9BC.h"
@@ -59,10 +60,15 @@ struct SBSpawn {
     u8 m_F;
 };
 
+// an array and its length; indexing asserts through 000001C0 (0000D120 allocates one of 14 like this)
+struct SBItemArray {
+    SBItem *m_0;
+    u32 m_4;  // count
+};
+
 struct SBGoodsSetView {
     u32 m_0;
-    SBItem *m_4;
-    u32 m_8;  // count
+    SBItemArray m_4;
     u32 m_C;
     u32 m_10;
     u32 m_14;
@@ -118,9 +124,15 @@ struct SBGameSystem {
     u32 *m_54;
 };
 
+// the grid and its owner, handed by value to what builds a position (00000348, 00000370, 000002E8)
+struct SBPositionContext {
+    void *m_0;
+    FieldSrc7C *m_4;
+};
+
 struct SBField {
     u8 unk_0[0x10C];
-    FieldSrc10C *m_10C;
+    FieldSrc7C *m_10C;
     u8 unk_110[0xe8];
     SBCameraTarget *m_1F8;
 };
