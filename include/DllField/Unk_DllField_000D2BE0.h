@@ -101,6 +101,7 @@ void sub_DllField_000D8A18(Unk_DllField_000D2BE0_Slot* slot);
 bool sub_DllField_00003AA0(u8* flags, u32 index);
 u32 sub_DllField_00003970(Unk_main_EventPlayer* player);
 Unk_main_CueReader* sub_DllField_00000B30(Unk_main_EventPlayer* player, u32 id);
+u16 sub_DllField_00000B40(Unk_main_CueReader* reader);
 u32 sub_DllField_00002588(Unk_main_CueReader* reader);
 u8 sub_DllField_00003A10(Unk_main_CueReader* reader);
 u32 sub_DllField_00002620(Unk_main_CueReader* reader, u32 value);
