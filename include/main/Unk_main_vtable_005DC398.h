@@ -69,7 +69,7 @@ struct Unk_main_vtable_005DC398 {
     Unk_DNode m_linkF4;  // +0xf4, priority list and free list of the sound's manager
     Unk_DNode m_linkFC;  // +0xfc, sound list of the player (0x0032A9AC)
     Unk_DNode m_link104;  // +0x104, priority list of the player (0x0032AA6C)
-    u8 unk_10C[0x8];
+    Unk_DNode m_link10C;  // +0x10c, sound list of the actor (0x0032AE28)
 };
 
 // owned member at +0x124 of the derived class (destructor sub_00336240)
