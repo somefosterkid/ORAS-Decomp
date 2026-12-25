@@ -59,7 +59,8 @@ struct Unk_DllField_000C8FF4 {
     Unk_DllField_000C8FF4_Ctrl *m_ec;
     u8 pad_f0[0x10c - 0xf0];
     void *m_10c;
-    u8 pad_110[0x11c - 0x110];
+    void *m_110;  // second message window (DllField:0x000C7190)
+    u8 pad_114[0x11c - 0x114];
     void *m_11c;
     u8 pad_120[0x124 - 0x120];
     u8 m_124;
