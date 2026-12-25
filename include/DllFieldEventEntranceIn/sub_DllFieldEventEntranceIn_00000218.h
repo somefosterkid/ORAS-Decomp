@@ -1,0 +1,7 @@
+#ifndef DLLFIELDEVENTENTRANCEIN_SUB_DLLFIELDEVENTENTRANCEIN_00000218_H
+#define DLLFIELDEVENTENTRANCEIN_SUB_DLLFIELDEVENTENTRANCEIN_00000218_H
+#include "types.h"
+
+struct FieldRec;
+extern "C" u32 sub_DllFieldEventEntranceIn_00000218(FieldRec (*recs)[2]);
+#endif

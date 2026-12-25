@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_DLLCONTESTOHIROME_VTABLE_00003530_H
 #define INCLUDE_UNK_DLLCONTESTOHIROME_VTABLE_00003530_H
 
@@ -29,8 +29,13 @@ public:
     Unk_DllContestOhirome_vtable_00003530_4 *m_4;  // +0x4, 3 fn
     u8 unk_8[0x4];
     Unk_DllContestOhirome_vtable_00003530_C *m_c;  // +0xc, 3 fn
-    Unk_ContestFx *m_10;  // +0x10, 1 fn
-    Unk_ContestFx *m_14;  // +0x14, 2 fn
+    union {
+        struct {
+            Unk_ContestFx *m_10;  // +0x10, 1 fn
+            Unk_ContestFx *m_14;  // +0x14, 2 fn
+        };
+        Unk_ContestFx *m_fx[2];  // the same two, released in a loop (00002800)
+    };
     void * m_18;  // +0x18, 1 fn
     void * m_1c;  // +0x1c, 1 fn
     Unk_main_Sheet0034CE9C *m_20;  // +0x20, 3 fn, slots called 0x4
