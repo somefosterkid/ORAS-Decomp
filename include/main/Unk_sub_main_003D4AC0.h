@@ -21,11 +21,14 @@ struct Unk_sub_main_003D4AC0_SubEF0 {
     u8 m_152;
     void Set152(u8 value) { m_152 = value; }
 };
-struct Unk_sub_main_003D4AC0_Sub129A0 {
+// base of the object at +0x129A0 (a name without an address in it: its removed getter must not link to one)
+struct Unk_main_Obj129A0 {
     u8 unk_0[0xd];
     u8 m_d;
-    u32 GetD() const { return m_d; }
     u8 GetD8() const;  // removed getter of m_d (0x003D443C)
+};
+struct Unk_sub_main_003D4AC0_Sub129A0 : public Unk_main_Obj129A0 {
+    u32 GetD() const { return m_d; }
 };
 struct Unk_sub_main_003D4AC0_Data {
     u8 unk_0[8];
