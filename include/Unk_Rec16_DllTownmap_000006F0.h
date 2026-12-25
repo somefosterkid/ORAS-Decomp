@@ -8,9 +8,10 @@
 // the call, typed as that draft's locals; the name and the field meanings are unknown: named by the callee.
 struct Unk_Rec16_DllTownmap_000006F0 {
     f32 m_0;
-    s32 m_4;
-    s32 m_8;
-    s32 m_C;
+    f32 m_4;
+    f32 m_8;
+    f32 m_C;
+    s32 m_10;  // +0x10, the amount left over (0 when the first value is below the second)
 };
 
 #endif
