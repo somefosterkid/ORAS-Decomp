@@ -26,7 +26,7 @@ extern "C" undefined4 sub_DllField_00052088(u8 *param_1,u8 *param_2)
       uVar2 = 0;
     }
     else {
-      sVar1 = sub_DllField_000013E8();
+      sVar1 = sub_DllField_000013E8(*(FieldMoveActor **)(iVar3 + 0x10));
       uVar2 = (uint)sVar1;
     }
   }
