@@ -14,10 +14,24 @@ struct KgFoundFace {
     s16 m_y1;             // 0x1c
     u8 m_unk1e[8];
     s16 m_y0;             // 0x26
-    u8 m_unk28[0x58 - 0x28];
-    s16 m_unk58;          // 0x58
+    u8 m_unk28[8];
+    s16 m_xMid;           // 0x30
+    u8 m_unk32[8];
+    s16 m_yMid;           // 0x3a
+    u8 m_unk3c[0x50 - 0x3c];
+    s16 m_size;           // 0x50: the detector's windows are square
+    s16 m_unk52[2];
+    s16 m_hits;           // 0x56: how many windows of the detector fell on the face
+    s16 m_unk58;          // 0x58: 0 from the detector
     s16 m_rect[4];        // 0x5a
-    s16 m_unk62;          // 0x62
+    s16 m_unk62;          // 0x62: the detector's score, 0 .. 1000
+};
+
+// The faces of a picture, as KgWork holds them at 0xee7e0: the detector (0000A430) reads the last ones and writes the new ones.
+struct KgFoundFaces {
+    s16 m_count;
+    u16 m_2;
+    KgFoundFace m_face[20];
 };
 
 // The picture as the detector takes it (0000A430): size, then the planes. m_4 is 1 and m_6 is 0x20 where 0000288C

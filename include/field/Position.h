@@ -42,7 +42,12 @@ struct PositionRecord {
     };
     PositionVec m_14;
     PositionVec m_20;
+
 };
+
+}
+extern "C" void sub_DllField_00091AD0(field::PositionRecord *rec);  // an empty rail record
+namespace field {
 
 // slots of vtable 0x00107308
 class PositionBase {
@@ -57,14 +62,14 @@ public:
     virtual void vf6() = 0;
     virtual void vf7() = 0;
     virtual void vf8() = 0;
-    virtual void vf9() = 0;
+    virtual void vf9(PositionRecord *rec) = 0;  // gives the record
     virtual void vf10() = 0;
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
     virtual void vf14() = 0;
     virtual void vf15() = 0;
-    virtual void vf16() = 0;
+    virtual s32 vf16() = 0;  // POSITION_VECTOR or POSITION_RAIL
     virtual void vf17() = 0;
 
     PositionContext m_4;
@@ -83,11 +88,11 @@ public:
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9();
+    virtual void vf9(PositionRecord *rec);
     virtual void vf10();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
+    virtual s32 vf16();
     virtual void vf17();
 };
 
@@ -103,11 +108,11 @@ public:
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9();
+    virtual void vf9(PositionRecord *rec);
     virtual void vf10();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
+    virtual s32 vf16();
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
@@ -117,6 +122,7 @@ public:
 class GridBase {
 public:
     GridBase(PositionContext ctx, const PositionRecord &rec) : m_4(ctx), m_c(rec) {}
+    GridBase(PositionContext ctx) : m_4(ctx) {}
     virtual void vf0();
     virtual void vf1();
     virtual void vf2() = 0;
@@ -153,6 +159,7 @@ public:
 class GridRail : public GridBase {
 public:
     GridRail(PositionContext ctx, const PositionRecord &rec);           // DllField 0x00091614
+    GridRail(PositionContext ctx) : GridBase(ctx) { sub_DllField_00091AD0(&m_c); }
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();

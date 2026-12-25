@@ -8,18 +8,11 @@
 #include "HeapNew.h"
 #include "main/Unk_003A7FE0.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_vtable_00012FA4_44.h"
+#include "main/Unk_sub_00374E7C.h"
 
 struct Unk_SBModelSystem;
 struct Unk_SBOwner0;
 struct Unk_SBOwner1;
-
-// the model object of one part (0x4c bytes, ctor 0x00374E7C)
-class Unk_sub_00374E7C {
-public:
-    Unk_sub_00374E7C();
-    ~Unk_sub_00374E7C();
-    u8 unk_0[0x4c];
-};
 
 // the animation object of a part: one class per part kind, slot 3 attaches it to the model
 class Unk_SBPartAnim {
