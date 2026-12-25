@@ -107,11 +107,14 @@ struct SceneBuilder {
     s32 m_MaxAnimObjects;       // +0x1c
     s32 m_ExtraEmitters;        // +0x20
     bool m_WithAnimations;      // +0x24
-    // code.bin 0x0039C5F4: a new builder is cleared, then each option set through a call that returns the builder
-    SceneBuilder() : m_Resource(), m_IsFixedSize(true), m_MaxCallbacks(0), m_MaxChildren(0), m_10(0), m_14(0), m_18(0),
-        m_MaxAnimObjects(0), m_ExtraEmitters(0), m_WithAnimations(false) {}
+    // code.bin 0x0039C5F4: a new builder clears its sizes and is fixed-size; the resource, the callbacks, the children, the
+    // animation objects and the animations are not written here but set after it, each by a call that returns the builder
+    SceneBuilder() : m_IsFixedSize(true), m_10(0), m_14(0), m_18(0), m_ExtraEmitters(0) {}
     SceneBuilder &Resource(ResSceneNode resource) { m_Resource = resource; return *this; }
     SceneBuilder &MaxCallbacks(s32 count) { m_MaxCallbacks = count; return *this; }
+    SceneBuilder &MaxChildren(s32 count) { m_MaxChildren = count; return *this; }
+    SceneBuilder &MaxAnimObjects(s32 count) { m_MaxAnimObjects = count; return *this; }
+    SceneBuilder &WithAnimations(bool on) { m_WithAnimations = on; return *this; }
 };
 
 } }
