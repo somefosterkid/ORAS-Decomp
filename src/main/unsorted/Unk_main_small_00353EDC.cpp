@@ -56,12 +56,12 @@ void sub_0035F938(const Unk_main_0035F938Obj *o, u16 *a, u16 *b, u16 *c) {
 }
 
 //! 0x00361FFC sub_00361FFC
-u32 sub_00361FFC(Unk_main_0045xxxxObj *o, u32 a, u32 b, u32 c, u32 d) {
+u32 sub_00361FFC(Unk_main_vtable_005DCC80_Target *o, u32 a, u32 b, u32 c, u32 d) {
     return sub_0045079C(o->m_30, a, b, c, d);
 }
 
 //! 0x00362014 sub_00362014
-u32 sub_00362014(Unk_main_0045xxxxObj *o, u32 a, u32 b, u32 c, u32 d) {
+u32 sub_00362014(Unk_main_vtable_005DCC80_Target *o, u32 a, u32 b, u32 c, u32 d) {
     return sub_004506F0(o->m_30, a, o->m_28, b, c);
 }
 

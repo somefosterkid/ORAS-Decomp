@@ -21,7 +21,7 @@ static inline void PlayT(const Unk_main_vtable_005DCED4 *self, Unk_main_Obj5C *v
     }
 }
 extern "C" void sub_main_00342AFC(Unk_main_vtable_005DCED4 *self, Unk_main_Obj5C *view, u32 layout, const Unk_main_ProfileTab *tab) {
-    Unk_main_0045xxxxObj *system = view->Get5C();
+    Unk_main_vtable_005DCC80_Target *system = view->Get5C();
     u16 question = QuestionOf(self);
     u16 answer = Answer2(self->m_21, self->m_22);
     PlayT(self, view, tab);

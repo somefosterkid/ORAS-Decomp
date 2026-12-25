@@ -6,10 +6,21 @@
 #include "Unk_main_vtable_005DCC40.h"
 
 struct Unk_DllTownmap_Window;
+struct Unk_main_0045xxxxSlot;
+class Unk_main_vtable_005DE3BC;
+struct Unk_main_vtable_005DE400;
+struct Unk_sub_00120D50;
 // the view's layout system (+0x5c): only the slot called on release is known
 struct Unk_main_vtable_005DCC80_Target {
     virtual void vf0();
     virtual void Release();
+    Unk_main_vtable_005DE3BC **m_4;  // text buffers
+    u8 m_unk8[0x14];
+    Unk_main_0045xxxxSlot *m_1c;
+    u8 m_unk20[8];
+    Unk_main_vtable_005DE400 *m_28;  // message data
+    u32 m_2c;
+    Unk_sub_00120D50 *m_30;  // fills a text from another
 };
 
 // module code.bin; vtable of 12 slots
