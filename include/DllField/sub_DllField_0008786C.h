@@ -5,6 +5,6 @@
 
 struct FieldEvTable;
 struct FieldMoveActor;
-extern "C" s32 sub_DllField_0008786C(FieldEvTable *table, s32 a, FieldMoveActor *actor);
+extern "C" s32 sub_DllField_0008786C(FieldEvTable *table, u32 a, FieldMoveActor *actor);
 
 #endif
