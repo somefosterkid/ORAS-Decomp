@@ -5,7 +5,7 @@
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 
 u16 f_DllBattle_0006D414(void* ctx, void* mon, bool flag);
-u32 f_DllBattle_000003E0(u32 a, u32 b);
+u32 f_DllBattle_000003E0(void *rng, u32 max);
 
 //! DllBattle:0x0006B1B8 f_DllBattle_0006B1B8
 void f_DllBattle_0006B1B8(BtlSortList* list, void* ctx)

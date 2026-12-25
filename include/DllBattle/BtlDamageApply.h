@@ -25,6 +25,6 @@ struct BtlDamageSideCtx {
 
 
 extern "C" u32 sub_001DBCF4(void *p, u32 which);
-extern "C" u32 sub_DllBattle_00071F78(void *p, u32 b, u32 c, u32 d);
+extern "C" void sub_DllBattle_00071F78(void *p, u8 kind, ...);
 void f_DllBattle_0006D748(BtlDamageSideCtx *ctx, Unk_DllBattle_PokeParam *mon, u32 amount, int heal);
 #endif

@@ -30,10 +30,13 @@ struct Unk_DllBattle_E9F0Self {
 struct Unk_DllBattle_E9F0Work {
     u8 unk_0[0x1];
     s8 m_1;  // +0x1, landlint_m2c owner fold
-    u8 unk_2[0x2e];
+    u8 unk_2[0x2a];
+    s32 m_2c;  // +0x2c, a command sequence number (000079A4)
     u32 m_30;
-    u8 pad_34[0x20];
-    s32 m_54;  // +0x54, landlint_m2c owner fold
+    u8 pad_34[0x14];
+    s32 m_48;  // +0x48, a command sequence number (00007888)
+    u8 pad_4c[0x8];
+    void *m_54;  // +0x54, the random generator (000003E0)
     s32 m_58;  // +0x58, landlint_m2c owner fold
     s32 m_5c;  // +0x5c, landlint_m2c owner fold
 };
