@@ -88,7 +88,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 // the function after this one (a tail call the linker made a NOP)
 
-extern "C" s32 sub_DllBattle_0002132C(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_DllBattle_0002132C(BtlServerFlow *flow, s32 arg1, s32 arg2) {
   s32 arg1_l = arg1;
-    return sub_DllBattle_0002133C(arg0, arg2, arg1_l, arg2);
+    sub_DllBattle_0002133C(flow, arg2, arg1_l, arg2);
 }
