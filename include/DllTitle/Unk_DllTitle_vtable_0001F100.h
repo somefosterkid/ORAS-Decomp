@@ -14,7 +14,8 @@ struct Unk_DllTitle_vtable_0001F100_Poly {
 
 // Description of the file being opened: only its two dimension words are read.
 struct Unk_DllTitle_FileInfo {
-    u8 unk_00[8];
+    u8 unk_00[4];
+    u32 m_4;     // +0x4: stream format (3: AAC)
     u32 m_8;
     u32 m_c;
 };
