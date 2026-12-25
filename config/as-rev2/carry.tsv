@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	37	37	7716	0	0	0	0
 DllBag	95	95	11224	0	0	0	0
-DllBattle	2968	2968	233228	0	0	0	0
+DllBattle	2970	2970	233720	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	30	30	1788	0	0	0	0
@@ -63,12 +63,12 @@ DllPoke3Select	59	59	9824	0	0	0	0
 DllPokeList	148	148	11872	0	0	0	0
 DllPokeViewer	1	1	172	0	0	0	0
 DllPorocCase	128	128	9776	0	0	0	0
-DllPssAssistPower	54	54	3172	0	0	0	0
-DllPssCharaMenu	41	41	3492	0	0	0	0
+DllPssAssistPower	55	55	3380	0	0	0	0
+DllPssCharaMenu	42	42	3728	0	0	0	0
 DllPssConfig	50	50	3720	0	0	0	0
 DllPssFavorite	37	37	2384	0	0	0	0
 DllPssIconSelect	46	46	3644	0	0	0	0
-DllPssMainMenu	35	35	2620	0	0	0	0
+DllPssMainMenu	36	36	2848	0	0	0	0
 DllPssMessageWindow	35	35	2916	0	0	0	0
 DllPssPlaySelect	38	38	2360	0	0	0	0
 DllPssRuleSelect	45	45	2492	0	0	0	0
@@ -140,7 +140,7 @@ DllUSPokecen	16	16	944	0	0	0	0
 DllUSR113	12	12	400	0	0	0	0
 DllUSSecretBase	333	333	17356	0	0	0	0
 DllUSShrine	15	15	588	0	0	0	0
-DllVSDemo	49	49	2136	0	0	0	0
+DllVSDemo	50	50	2328	0	0	0	0
 DllWazaOboe	58	58	5444	0	0	0	0
 DllWazaOmoidashi	68	68	5276	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
