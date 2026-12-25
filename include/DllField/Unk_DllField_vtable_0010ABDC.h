@@ -9,12 +9,13 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010ABDC_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllField_vtable_0010ABDC_Poly();
     virtual void vf2();
     virtual void vf3(u32 a1, u32 a2);
     virtual void vf4(u32 a1, u32 a2);
-    virtual void vf5(u32 a1, u32 a2);
+    virtual void vf5(void *a1);
+    u8 unk_4[0xc];
+    void *m_10;  // +0x10: handed to sub_00129108 after the release
 };
 
 // module DllField; vtable of 11 slots
@@ -27,6 +28,7 @@ struct Unk_DllField_vtable_0010ABDC_Poly {
 class Unk_DllField_vtable_0010ABDC : public Unk_DllField_vtable_0010AA50, public Unk_iface_netapp_ir_IrConnectListener, public Unk_iface_app_pss_pss_ir_menu_PssIrMenuUIListener {
 public:
     virtual ~Unk_DllField_vtable_0010ABDC();  // slots 0,1
+    void Terminate();  // the cleanup, inlined into the destructor
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf5();  // slot 5

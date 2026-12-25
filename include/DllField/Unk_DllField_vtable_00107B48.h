@@ -31,6 +31,7 @@ public:
 class Unk_DllField_vtable_00107B48 {
 public:
     virtual ~Unk_DllField_vtable_00107B48();  // DllField:000356C8
+    void Terminate();  // the cleanup, inlined into the destructor
     static __forceinline void *operator new(size_t size, Unk_main_Heap *heap) throw() {
         return sub_DllField_000001F8(size, heap);
     }

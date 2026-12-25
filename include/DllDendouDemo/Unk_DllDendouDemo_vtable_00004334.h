@@ -5,7 +5,7 @@
 #include "Unk_main_vtable_005DD490.h"
 #include "DllDendouDemo/Unk_DllDendouDemo_vtable_00004370.h"
 
-void sub_003AA244(void* p);  // code.bin:003AA244
+#include "proto/sub_003AA244.h"
 #include "proto/sub_0010E080.h"
 #include "proto/sub_0010E060.h"
 #include "HeapNew.h"
