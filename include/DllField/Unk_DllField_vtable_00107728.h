@@ -5,7 +5,6 @@
 #include "types.h"
 #include "iface/Unk_iface_field_EventForceMovingFloor.h"
 struct Unk_DllField_vtable_00107728_30;
-struct Unk_DllField_vtable_00107728_18;
 
 
 // module DllField; vtable of 9 slots
