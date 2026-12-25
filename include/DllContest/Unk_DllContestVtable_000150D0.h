@@ -114,6 +114,26 @@ struct Unk_DllContestVtable_000150D0_Poly {
     virtual void vf94();
     virtual void vf95();
     virtual s32 vf96();
+    u8 unk_4[0x18c];
+    void *m_190;
+};
+
+struct Unk_ContestEffectHolder {
+    u8 unk_0[0x10];
+    void *m_10;
+};
+
+// What the constructor (0x0000D94C) takes its objects from (only the read fields).
+struct Unk_ContestEffectDesc {
+    u8 unk_0[0x1c];
+    Unk_DllContestVtable_000150D0_Poly *m_1c;
+    u8 unk_20[4];
+    void *m_24;
+    u32 m_28;
+    u32 m_2c;
+    Unk_ContestEffectHolder *m_30;
+    u8 unk_34[8];
+    Unk_DllContestVtable_000150D0_Poly *m_3c;
 };
 
 // module DllContest; vtable of 6 slots
@@ -121,6 +141,7 @@ struct Unk_DllContestVtable_000150D0_Poly {
 //   base (long name, see classgraph.json) at +0x0
 class Unk_DllContestVtable_000150D0 : public Unk_iface_N7contest6ISceneINS_4MainEEE {
 public:
+    Unk_DllContestVtable_000150D0(Unk_ContestEffectDesc *desc);
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -129,13 +150,13 @@ public:
     virtual void vf5();  // slot 5
     void * m_4;  // +0x4, 8 fn
     u32 m_8;  // +0x8, 39 fn
-    void * m_c;  // +0xc, 5 fn
+    u32 m_c;  // +0xc, 5 fn
     u32 m_10;  // +0x10, 3 fn
     void * m_14;  // +0x14, 38 fn
     void * m_18;  // +0x18, 49 fn
     void * m_1c;  // +0x1c, 11 fn
     void * m_20;  // +0x20, 43 fn
-    void * m_24;  // +0x24, 3 fn
+    u32 m_24;  // +0x24, 3 fn
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 3 fn
     void * m_30;  // +0x30, 12 fn
@@ -156,7 +177,7 @@ public:
     u8 m_66;  // +0x66, 2 fn
     u8 unk_67[0x1];
     Unk_DllContestVtable_000150D0_Poly *m_68;  // +0x68, 20 fn, slots called 0x180
-    void * m_6c;  // +0x6c, 46 fn
+    Unk_ContestEffectHolder * m_6c;  // +0x6c, 46 fn
     void * m_70;  // +0x70, 45 fn
     u32 m_74;  // +0x74, 29 fn
     u32 m_78;  // +0x78, 3 fn
@@ -178,7 +199,13 @@ public:
     u8 m_25a;  // +0x25a, 2 fn
     u8 unk_25B[0x1];
     u32 m_25c;  // +0x25c, 1 fn
-    u32 m_260;  // +0x260, 3 fn
+    union {
+        u32 m_260;  // +0x260, 3 fn
+        struct {
+            u8 m_260b;
+            u8 m_261;  // +0x261, set by 0x0000B794
+        };
+    };
     u8 m_264;  // +0x264, 2 fn
     u8 unk_265[0x3];
     union {
@@ -214,7 +241,7 @@ public:
     u8 m_6cc;  // +0x6cc, 1 fn
     u8 m_6cd;  // +0x6cd, 1 fn
     u8 m_6ce;  // +0x6ce, 1 fn
-    u8 m_6cf;  // +0x6cf, 1 fn
+    u8 m_6cf[4];  // +0x6cf, 0xff = none
 };
 
 // 32-bit layout: at least 0x6d0 bytes (highest member seen); allocation sites disagree or are absent
