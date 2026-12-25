@@ -4,3 +4,6 @@
 
 //!removed _ZNK19Unk_Writer_004099406ResultEv
 s8 Unk_Writer_00409940::Result() const { return m_8; }
+
+//!removed _ZN19Unk_Writer_00409940D1Ev
+Unk_Writer_00409940::~Unk_Writer_00409940() {}
