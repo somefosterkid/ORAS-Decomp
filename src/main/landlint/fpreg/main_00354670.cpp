@@ -7,7 +7,7 @@
 
 
 static inline void Fin(Unk_main_vtable_005DD2F8 *self) {
-    sub_main_00134924(&self->m_10c, self->m_110, &self->m_110);
+    sub_main_00134924(&self->m_10c, self->m_110.m_next, &self->m_110);
     delete[] self->m_11c;
     sub_main_00139DA4(self->m_118);
 }
