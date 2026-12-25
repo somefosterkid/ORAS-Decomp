@@ -36,6 +36,15 @@ struct SizeArgs {
     s32 m_HeaderWords;      // +0x08
     s32 m_PartWords;        // +0x0c
 };
+class Model;
+// the same for a model (code.bin 0x002F1ED4, passed by address): the node's 16 bytes, then the model's own
+struct ModelSizeArgs {
+    SizeArgs m_Node;
+    u32 m_BufferOption;         // +0x10: which material settings get a buffer of their own
+    const Model *m_Original;    // +0x14: the model whose materials a shared model reuses
+    const Model *m_VisibilityOriginal;  // +0x18
+    s32 m_MaxCallbacks;         // +0x1c: two pointer arrays of this size
+};
 
 } }
 

@@ -1,6 +1,8 @@
 # DllField: names for match.py (tools/g6/symbols.py add)
 _ZN15FieldPlainOwnedD1Ev = DllField:0x00000238
 _ZN24Unk_main_vtable_005DCCE8D2Ev = DllField:0x00000258
+_ZN24Unk_main_vtable_005DCCE8C1EPvjj = DllField:0x00000298
+_ZN24Unk_main_vtable_005DCCE8C2EPvjj = DllField:0x00000298
 __aeabi_vec_ctor_nocookie_nodtor = DllField:0x000004A0
 __aeabi_vec_ctor_nocookie_nodtor = DllField:0x000004A0
 _ZnajP13Unk_main_Heap = DllField:0x000004B0
