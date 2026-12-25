@@ -397,7 +397,7 @@ extern s32 data_0068DE20;
 extern s32 data_0068F5CC;
 extern "C" u8 data_0068F8EC[];
 extern "C" u8 data_0068FC14[];
-extern u32 data_00694418;
+#include "main/data_00694418.h"
 extern "C" u8 data_00695AB4[];
 extern "C" u8 data_00695ADC[];
 extern const u8 data_00695D78[];
