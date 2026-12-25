@@ -11,7 +11,8 @@ public:
 
 struct Unk_InputPad;
 extern "C" Unk_InputPad *sub_main_00117550(void *dev, u32 i);
-extern "C" Unk_main_005DD1EC_Owned **sub_main_00123574(u32 size, s32 heap);
+struct Unk_main_Heap;
+extern "C" Unk_main_005DD1EC_Owned **sub_main_00123574(u32 size, Unk_main_Heap *heap);
 extern "C" void sub_main_0034BAC0(void *self, s32 a, s32 heap);
 struct Unk_InputStick;
 extern "C" Unk_InputStick *sub_main_004C810C(void *p, s32 i);
