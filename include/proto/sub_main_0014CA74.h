@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" void sub_main_0014CA74(void);
+extern "C" void sub_main_0014CA74(void *a0);
 
 #endif

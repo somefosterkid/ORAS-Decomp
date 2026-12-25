@@ -12,7 +12,7 @@ struct Unk_Rec12_003F6DDC {
     s8 m_3;
     s16 m_4;
     s16 m_6;
-    s32 m_8;   // +0x8: not 0 while the record owns something (sub_main_00123274 releases it)
+    void *m_8;   // +0x8: not 0 while the record owns something (sub_main_00123274 releases it)
 
     Unk_Rec12_003F6DDC() : m_0(-1), m_1(-1), m_2(-1), m_3(0), m_4(-1), m_6(-1), m_8(0) {}
 };

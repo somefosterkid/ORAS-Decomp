@@ -10,7 +10,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void sub_main_0049211C(int *param_1)
 {
-  sub_main_0014CA74();
+  sub_main_0014CA74(param_1);
   if (param_1 != (int *)0x0) {
                     /* WARNING: Could not recover jumptable at 0x00491f3c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
