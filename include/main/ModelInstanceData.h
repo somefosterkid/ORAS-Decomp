@@ -171,6 +171,7 @@ struct ModelMaterialParams {
     __forceinline void SetTranslation(s32 unit, const nw::lyt::Vec2 &translation) {
         CopyVec2(m_coords[unit].m_translation, translation);
     }
+    __forceinline void SetRotation(s32 unit, f32 rotation) { m_coords[unit].m_rotation = rotation; }
     // both members are read before either is written (the game copies them with vldmia / vstmia)
     static __forceinline void CopyVec2(nw::lyt::Vec2 &d, const nw::lyt::Vec2 &s) {
         f32 x = s.x;
@@ -204,6 +205,7 @@ struct ModelMaterialState {
     __forceinline void SetTranslation(s32 unit, const nw::lyt::Vec2 &translation) {
         m_params.SetTranslation(unit, translation);
     }
+    __forceinline void SetRotation(s32 unit, f32 rotation) { m_params.SetRotation(unit, rotation); }
 };
 
 // the textures of a material and which of them are set, one byte each
