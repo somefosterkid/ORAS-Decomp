@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Unk_Rec8_004E60E8.h"
 
-struct Unk_sub_main_00409D7C_File;
+struct Unk_main_LoadedFile;
 struct Unk_sub_main_00409D7C_Sample;
 
 // The 0x40-byte block of a file; its tag reads "3DS1".
@@ -13,11 +13,11 @@ struct Unk_sub_main_00409D7C_Block {
 };
 
 extern "C" {
-void sub_main_0040F73C(Unk_sub_main_00409D7C_File *file, void *heap);
-void sub_main_0040F7C4(Unk_sub_main_00409D7C_File *file);
+void sub_main_0040F73C(Unk_main_LoadedFile *file, void *heap);
+void sub_main_0040F7C4(Unk_main_LoadedFile *file);
 void sub_main_0040A720(Unk_sub_main_00409D7C_Sample *sample, const u8 *data, u32 size, void *work, u32 workSize);
 void sub_main_0040A868(Unk_sub_main_00409D7C_Sample *sample);
-bool sub_main_00409568(Unk_sub_main_00409D7C_File *file, s32 quiet, const u16 *path);   // loads the whole file
+bool sub_main_00409568(Unk_main_LoadedFile *file, s32 quiet, const u16 *path);   // loads the whole file
 s32 sub_main_0040A350(Unk_sub_main_00409D7C_Sample *sample, u8 a, s8 b);
 u32 sub_main_004E5250(Unk_sub_main_00409D7C_Sample *sample);
 u32 sub_main_004E5290(Unk_sub_main_00409D7C_Sample *sample);
@@ -44,7 +44,7 @@ public:
 };
 
 // file object on the stack (constructor 0x0040F73C, destructor 0x0040F7C4)
-struct Unk_sub_main_00409D7C_File {
+struct Unk_main_LoadedFile {
     s32 m_0[5];
     const u8 *m_14;
     u32 m_18;
@@ -52,8 +52,8 @@ struct Unk_sub_main_00409D7C_File {
     s8 m_28;
     u8 m_29[0xf];
 
-    Unk_sub_main_00409D7C_File(void *heap) { sub_main_0040F73C(this, heap); }
-    ~Unk_sub_main_00409D7C_File() { sub_main_0040F7C4(this); }
+    Unk_main_LoadedFile(void *heap) { sub_main_0040F73C(this, heap); }
+    ~Unk_main_LoadedFile() { sub_main_0040F7C4(this); }
     // out of line: armlink put their one instruction in place of each bl (bodies in src/main/removed)
     const u8 *GetData() const;   // m_14
     u32 GetSize() const;         // m_18

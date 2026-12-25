@@ -65,6 +65,7 @@ struct Unk_345E4_World {
     Unk_345E4_Mgr10C *m_10c;
     u8 pad_110[0x164 - 0x110];
     Unk_345E4_Holder *m_164;
+    Unk_345E4_Holder *Get164() const;  // removed getter of m_164
 };
 
 struct Unk_345E4_Cell {

@@ -40,6 +40,13 @@ struct Vec3Copy : public Vec3 {
     Vec3Copy(const Vec3Copy &o) : Vec3(o) {}
 };
 
+// g6t3466: Vec3Init with a user-declared copy constructor (as nw::math::VEC3): an inline function returning one builds it
+// in the caller's variable, so the members are reached through the pointer the constructor hands back ("vldr s0, [r0]").
+struct Vec3InitCopy : public Vec3Init {
+    Vec3InitCopy(f32 x_, f32 y_, f32 z_) : Vec3Init(x_, y_, z_) {}
+    Vec3InitCopy(const Vec3InitCopy &o) : Vec3Init(o) {}
+};
+
 // A Vec3 with a user-declared default constructor that is out of line and empty (the game's copy is the "bx lr" at
 // code.bin 0x001236CC): arrays of it are built through __aeabi_vec_ctor_nocookie_nodtor (0x0037B1A8).
 struct Vec3Ctor : public Vec3 {

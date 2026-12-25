@@ -34,7 +34,6 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    u8 unk_40[0x10];
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u8 m_58;  // +0x58, 1 fn

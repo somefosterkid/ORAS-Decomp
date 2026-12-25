@@ -371,6 +371,7 @@ struct Unk_F36Deletable {
 };
 
 struct Unk_F36Owner1B0 {
+    Unk_F36Deletable* Get1B0() const;  // src/DllField/removed/ActorMotionGetters.cpp
     u8 m_pad0[0x1B0];
     Unk_F36Deletable* m_obj1B0; // +0x1B0
     u8 m_has1B4;                // +0x1B4

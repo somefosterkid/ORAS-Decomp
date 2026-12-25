@@ -29,10 +29,7 @@ struct Unk_DllField_GameData_000B06B4 {
     void *m_1f0;
 };
 
-struct Unk_DllField_GameManager_000B06B4 {
-    u8 unk_0[0x1C];
-    Unk_DllField_GameData_000B06B4 *m_1c;
-};
+#include "DllField/Unk_DllField_GameManager_000B06B4.h"
 
 struct Unk_DllField_PlayMenuListener_000B06B4 {
     virtual void vf0(s32 state);
