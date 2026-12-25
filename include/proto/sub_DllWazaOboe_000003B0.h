@@ -1,9 +1,11 @@
-// the one declaration of sub_DllWazaOboe_000003B0 (g6t233 varext: 2 call sites agree on 3 arguments, paramcount.json)
 #ifndef INCLUDE_PROTO_SUB_DLLWAZAOBOE_000003B0_H
 #define INCLUDE_PROTO_SUB_DLLWAZAOBOE_000003B0_H
 
 #include "types.h"
 
-extern "C" s32 sub_DllWazaOboe_000003B0(s32 a0, s32 a1, s32 a2);
+struct PokeListMessageBox;
+struct Unk_QuadScene;
+
+extern "C" void sub_DllWazaOboe_000003B0(PokeListMessageBox *box, Unk_QuadScene *scene, u32 a2);
 
 #endif
