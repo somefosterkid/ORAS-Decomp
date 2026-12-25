@@ -11,7 +11,7 @@ struct Unk_000BF8D4_Ctx {
 
 // The 0x38-byte block handed to DllField:0x00003C78; cleared as words first.
 struct Unk_DllField_vtable_0010ABB0_Poly;
-struct FieldPlainOwned;
+struct Unk_main_sub_00120D7C;
 
 union Unk_000BF8D4_Mem {
     u32 m_words[14];
@@ -19,7 +19,7 @@ union Unk_000BF8D4_Mem {
         u32 m_0;
         u32 m_4;
         Unk_DllField_vtable_0010ABB0_Poly *m_8;
-        FieldPlainOwned *m_c;
+        Unk_main_sub_00120D7C *m_c;
     } objs;  // the record DllField:0x000704D8 fills
     struct {
         f32 m_0;
