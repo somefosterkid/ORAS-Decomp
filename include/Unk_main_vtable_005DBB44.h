@@ -10,8 +10,8 @@
 //   base ...::CameraProjectionUpdater at +0x0
 class Unk_main_vtable_005DBB44 : public Unk_iface_nw_gfx_CameraProjectionUpdater {
 public:
-    Unk_main_vtable_005DBB44(nw::os::IAllocator *allocator, void *resource)
-        : Unk_iface_nw_gfx_CameraProjectionUpdater(allocator), m_1c(resource) {}
+    Unk_main_vtable_005DBB44(nw::os::IAllocator *allocator, void *resource, bool ownsResource = false)
+        : Unk_iface_nw_gfx_CameraProjectionUpdater(allocator, ownsResource), m_1c(resource) {}
     virtual ~Unk_main_vtable_005DBB44();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
