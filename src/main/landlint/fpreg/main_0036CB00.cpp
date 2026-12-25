@@ -1,8 +1,8 @@
 //@flags: fpreg
 //! 0x0036CB00 sub_main_0036CB00
 #include "types.h"
+#include "main/sub_main_0036D684.h"
 extern "C" s32 sub_main_0054010C(u32);
-extern "C" s32 sub_main_0036D684(s32, u32);
 
 static __forceinline u32 GetGroup(u32 id)
 {
@@ -15,7 +15,7 @@ static __forceinline bool IsIn(u32 group, s32 value)
     return group == 0x11 && value >= LOW && value <= HIGH;
 }
 
-extern "C" s32 sub_main_0036CB00(s32 arg0, u32 id)
+extern "C" s32 sub_main_0036CB00(void *arg0, u32 id)
 {
     u32 id_c = id;
     s32 special = sub_main_0054010C(id_c);

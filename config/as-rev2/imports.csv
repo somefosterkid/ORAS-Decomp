@@ -5038,7 +5038,7 @@ DllField,00001A10,DllUSGymFlight,00001AB0,00001AB0,f_DllUSGymFlight_00001AB0,ano
 DllField,00001A18,DllUSGymFlight,00001FC8,00001FC8,sub_DllUSGymFlight_00001FC8,anon,edge
 DllField,00001A20,code.bin,0013F48C,0013FA78,sub_main_0013FA78,anon,moved
 DllField,00001A28,code.bin,0013222C,00132374,sub_00132374,anon,guess
-DllField,00001A30,code.bin,0036AF08,0036B194,sub_0036B194,anon,aligned
+DllField,00001A30,code.bin,0036AF08,0036B194,sub_main_0036B194,anon,aligned
 DllField,00001A38,code.bin,003741F0,0037447C,sub_0037447C,anon,moved
 DllField,00001A40,code.bin,004CD100,004CD304,sub_004CD304,anon,moved
 DllField,00001A48,code.bin,00374CBC,00374F48,sub_00374F48,anon,moved
@@ -5087,7 +5087,7 @@ DllField,00001B98,code.bin,004CD44C,004CD650,sub_004CD650,anon,moved
 DllField,00001BA0,code.bin,004CD5AC,004CD7B0,sub_004CD7B0,anon,moved
 DllField,00001BA8,code.bin,004CD5E4,004CD7E8,sub_004CD7E8,anon,moved
 DllField,00001BB0,code.bin,004C9CFC,004C9F00,sub_main_004C9F00,anon,moved
-DllField,00001BB8,code.bin,00371828,00371AB4,sub_00371AB4,anon,moved
+DllField,00001BB8,code.bin,00371828,00371AB4,sub_main_00371AB4,anon,moved
 DllField,00001BC0,code.bin,004CC150,004CC354,sub_004CC354,anon,moved
 DllField,00001BC8,code.bin,004696D4,004698D8,sub_004698D8,anon,moved
 DllField,00001BD0,code.bin,003D1D24,003D1FE4,sub_003D1FE4,anon,moved
@@ -13929,7 +13929,7 @@ DllSangoZukan,00000968,code.bin,00138628,00138C14,sub_00138C14,anon,moved
 DllSangoZukan,00000970,code.bin,004C87B0,004C89B4,sub_004C89B4,anon,moved
 DllSangoZukan,00000978,code.bin,004C8764,004C8968,sub_004C8968,anon,moved
 DllSangoZukan,00000980,code.bin,00144D28,00145334,sub_00145334,anon,moved
-DllSangoZukan,00000988,code.bin,00371B80,00371E0C,sub_00371E0C,anon,moved
+DllSangoZukan,00000988,code.bin,00371B80,00371E0C,sub_main_00371E0C,anon,moved
 DllSangoZukan,00000990,code.bin,004C6740,004C6944,sub_main_004C6944,anon,moved
 DllSangoZukan,00000998,code.bin,0033CA24,0033CC44,sub_main_0033CC44,anon,guess
 DllSangoZukan,000009A0,code.bin,0033CD48,0033CF30,sub_0033CF30,anon,moved
@@ -14341,7 +14341,7 @@ DllSequence,00000258,code.bin,0011C930,0011CA10,sub_main_0011CA10,anon,moved
 DllSequence,00000260,code.bin,0012BB4C,0012BCDC,sub_0012BCDC,anon,aligned
 DllSequence,00000268,code.bin,00128CBC,00128E4C,sub_main_00128E4C,anon,moved
 DllSequence,00000270,code.bin,0013222C,00132374,sub_00132374,anon,guess
-DllSequence,00000278,code.bin,0036AF08,0036B194,sub_0036B194,anon,aligned
+DllSequence,00000278,code.bin,0036AF08,0036B194,sub_main_0036B194,anon,aligned
 DllSequence,00000280,code.bin,001397B8,00139DA4,sub_00139DA4,anon,moved
 DllSequence,00000288,code.bin,003A7D5C,003A7FE8,sub_003A7FE8,anon,moved
 DllSequence,00000290,code.bin,0012FB40,0012FC88,sub_0012FC88,anon,moved
