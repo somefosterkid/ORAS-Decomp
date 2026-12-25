@@ -11,9 +11,12 @@ struct Unk_DllField_Icons;
 struct Unk_DllField_Writer;
 struct Unk_DllField_Message;
 
+// returned in memory by the layout getters (0x004C6634, 0x004C66C4): not plain aggregates
 struct Unk_DllField_Vec2 {
     f32 x;
     f32 y;
+    Unk_DllField_Vec2() {}
+    Unk_DllField_Vec2(const Unk_DllField_Vec2& o) : x(o.x), y(o.y) {}
 };
 
 struct Unk_DllField_Rect {
@@ -21,6 +24,8 @@ struct Unk_DllField_Rect {
     f32 top;
     f32 right;
     f32 bottom;
+    Unk_DllField_Rect() {}
+    Unk_DllField_Rect(const Unk_DllField_Rect& o) : left(o.left), top(o.top), right(o.right), bottom(o.bottom) {}
 };
 
 struct Unk_DllField_MemberGauge {
