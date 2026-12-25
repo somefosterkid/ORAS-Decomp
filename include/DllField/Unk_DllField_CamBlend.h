@@ -8,11 +8,12 @@
 struct Unk_DllField_CamRequest;
 extern "C" void sub_DllField_00001858(Unk_DllField_CamRequest *r);
 struct Unk_DllField_CamRequest {
-    u32 m_00;
+    bool m_00;
+    u8 m_pad1[3];
     Vec3 m_eye;     // +0x4
     Vec3 m_target;  // +0x10
     f32 m_fov;      // +0x1c, degrees
-    u32 m_20;
+    f32 m_20;
     bool m_24;
     bool m_25;
     u8 m_pad26[2];
