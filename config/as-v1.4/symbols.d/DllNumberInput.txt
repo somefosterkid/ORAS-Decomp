@@ -1,2 +1,0 @@
-# DllNumberInput: names for match.py (tools/g6/symbols.py add)
-_ZN15NumberInputViewC1EjP14NumberInputSrcii = DllNumberInput:0x00001774
