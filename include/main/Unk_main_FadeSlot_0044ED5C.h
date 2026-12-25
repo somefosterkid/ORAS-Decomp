@@ -20,7 +20,7 @@ struct Unk_main_FadeGlobals_0044ED5C {
 };
 extern Unk_main_FadeSlot_0044ED5C data_00630F5C[];
 extern Unk_main_FadeGlobals_0044ED5C data_005F4F88;
-extern "C" s32 sub_main_00115904(s32 handle);
+#include "proto/sub_main_00115904.h"
 extern "C" void sub_main_0011BFA0(s32 system, s32 id, f32 x);
 extern "C" f32 sub_main_004CF118(s32 system, s32 id);
 #endif

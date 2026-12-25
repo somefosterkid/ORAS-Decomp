@@ -108,12 +108,12 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" void sub_main_0044FDE8(s32 arg0) {
-    sub_main_0044C330(data_005F4F88.m_04, 0, 0, 1);
-    sub_main_0044BF7C(data_005F4F88.m_04, 0xA);
-    sub_main_0044C114(data_005F4F88.m_04);
-    sub_main_0044BBB8(data_005F4F88.m_04);
-    sub_main_0044C4D8(data_005F4F88.m_04, arg0);
-    sub_main_0044C494(data_005F4F88.m_04);
-    sub_main_0044C434(data_005F4F88.m_04);
-    sub_main_0044C0D0(data_005F4F88.m_04);
+    sub_main_0044C330(data_005F4F88.m_04p, 0, 0, 1);
+    sub_main_0044BF7C(data_005F4F88.m_04p, 0xA);
+    sub_main_0044C114(data_005F4F88.m_04p);
+    sub_main_0044BBB8(data_005F4F88.m_04p);
+    sub_main_0044C4D8(data_005F4F88.m_04p, arg0);
+    sub_main_0044C494(data_005F4F88.m_04p);
+    sub_main_0044C434(data_005F4F88.m_04p);
+    sub_main_0044C0D0(data_005F4F88.m_04p);
 }

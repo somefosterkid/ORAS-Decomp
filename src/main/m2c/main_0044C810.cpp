@@ -1,5 +1,6 @@
 //! 0x0044C810 sub_main_0044C810
 #include "types.h"
+#include "Unk_MainState.h"
 #include "proto/sub_main_0011BF44.h"
 #include "proto/sub_main_00115904.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -84,11 +85,8 @@ typedef s64 M2C_UNK64;
 
 
 
-extern s32 data_005F4F88;
 
 extern "C" void sub_main_0044C810(s32 arg0, s32 arg1) {
-    u8 *temp_r4;
-
-    temp_r4 = M2C_FIELD(&data_005F4F88, u8 **, 0x10);
-    sub_main_0011BF44(M2C_FIELD(temp_r4, s32 *, 4), sub_main_00115904(arg0), arg1);
+    Unk_MainStateSub *sub = data_005F4F88.m_10;
+    sub_main_0011BF44(sub->m_04, sub_main_00115904(arg0), arg1);
 }

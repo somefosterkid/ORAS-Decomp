@@ -108,16 +108,16 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern "C" void sub_main_0044EF10(s32 arg0, s32 arg1, s32 arg2) {
     s32 extra = arg2;
     u32 id = arg0;
-    sub_main_0044C330(data_005F4F88.m_04, 2, id, 0);
-    sub_main_0044BF7C(data_005F4F88.m_04, arg1);
-    sub_main_0044C114(data_005F4F88.m_04);
-    sub_main_0044C4D8(data_005F4F88.m_04, arg0);
-    sub_main_0044C494(data_005F4F88.m_04);
-    sub_main_0044C434(data_005F4F88.m_04);
+    sub_main_0044C330(data_005F4F88.m_04p, 2, id, 0);
+    sub_main_0044BF7C(data_005F4F88.m_04p, arg1);
+    sub_main_0044C114(data_005F4F88.m_04p);
+    sub_main_0044C4D8(data_005F4F88.m_04p, arg0);
+    sub_main_0044C494(data_005F4F88.m_04p);
+    sub_main_0044C434(data_005F4F88.m_04p);
     if (extra != 0) {
-        sub_main_0044BCE0(data_005F4F88.m_04);
-        sub_main_0044BE98(data_005F4F88.m_04, arg2);
-        sub_main_0044C114(data_005F4F88.m_04);
+        sub_main_0044BCE0(data_005F4F88.m_04p);
+        sub_main_0044BE98(data_005F4F88.m_04p, arg2);
+        sub_main_0044C114(data_005F4F88.m_04p);
     }
-    sub_main_0044C0D0(data_005F4F88.m_04);
+    sub_main_0044C0D0(data_005F4F88.m_04p);
 }

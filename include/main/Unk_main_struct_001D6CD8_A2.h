@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_main_struct_001D6CD8_A2 {
-    u32 m_0[6];  // +0x0, landlint_m2c owner fold
+    struct Unk_main_vtable_005DE8D4 *m_0[6];  // +0x0, landlint_m2c owner fold
     u8 m_18;
     u8 m_19;
     u8 Get19() const;  // removed getter of m_19

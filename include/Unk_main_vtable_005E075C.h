@@ -14,7 +14,7 @@ public:
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual u32 vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x4bc];
     u32 m_4c0;  // +0x4c0, 1 fn
@@ -22,11 +22,12 @@ public:
     u32 m_4c8;  // +0x4c8, 1 fn
     u32 m_4cc;  // +0x4cc, 1 fn
     u32 m_4d0;  // +0x4d0, 1 fn
-    u8 unk_4D4[0x72];
+    struct { u32 m_0; u32 m_4; } m_4D4[14];  // +0x4D4
+    u8 unk_544[0x2];
     u16 m_546;  // +0x546, 1 fn
     u16 m_548;  // +0x548, 1 fn
     u16 m_54a;  // +0x54a, 1 fn
-    u8 unk_54C[0x78];
+    struct { u32 m_0; u32 m_4; u32 m_8; } m_54C[10];  // +0x54C
     u8 m_5c4;  // +0x5c4, 2 fn
     u8 m_5c5;  // fieldinfer: +0x5c5, 1 fn (asm)
     u8 m_5c6;  // fieldinfer: +0x5c6, 1 fn (asm)
