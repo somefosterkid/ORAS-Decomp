@@ -141,6 +141,9 @@ struct Material {
     inline void SetTexSrtNum(u32 num);
     inline void SetTexCoordGenNum(u32 num);
     TexMap *GetTexMapAry() const { return reinterpret_cast<TexMap *>(m_mem); }
+    TexMap *GetTexMapPtr() const;   // the same, out of line: armlink puts its one ldr at the call sites (0x004586AC)
+    inline const TexMap &GetTexMap(u32 idx) const;
+    inline void SetTexMap(u32 idx, const TexMap &texMap);
     inline TexSRT *GetTexSrtAry() const;
     inline TexCoordGen *GetTexCoordGenAry() const;
     inline AlphaCompare *GetAlphaComparePtr() const;
