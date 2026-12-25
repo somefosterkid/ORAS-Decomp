@@ -1,6 +1,7 @@
 //@flags: fpreg
 #include "types.h"
 #include "DllUSAreaFriendShip/Unk_DllUSAreaFriendShip_000020B8.h"
+#include "DllUSAreaFriendShip/sub_DllUSAreaFriendShip_00000288.h"
 
 extern "C" void *sub_DllUSAreaFriendShip_00000180(u32 size, s32 heap);
 extern "C" void *sub_DllUSAreaFriendShip_00000188(void *mem, void (*ctor)(void *), u32 size, s32 n);
@@ -15,7 +16,6 @@ extern "C" void sub_DllUSAreaFriendShip_000001C8(Unk_FriendShip20B8_Model *model
 extern "C" void *sub_DllUSAreaFriendShip_00001E98(Unk_FriendShip20B8_Self *self, u32 id);
 extern "C" void data_DllUSAreaFriendShip_00000DCC(void *p);
 extern "C" s32 sub_DllUSAreaFriendShip_000001D0(s32 a, s32 b, f32 c);
-extern "C" void sub_DllUSAreaFriendShip_00000288(s32 id, s32 a, s32 b, s32 c);
 
 // Builds the characters of a record: one model per entry, then the four motion sets of each of its parts.
 //! DllUSAreaFriendShip:0x000020B8 sub_DllUSAreaFriendShip_000020B8
