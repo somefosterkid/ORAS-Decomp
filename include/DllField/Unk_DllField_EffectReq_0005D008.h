@@ -2,6 +2,7 @@
 #define DLLFIELD_UNK_DLLFIELD_EFFECTREQ_0005D008_H
 #include "types.h"
 #include "DllField/FieldHeap.h"
+#include "main/Unk_main_Table_004E4288.h"
 struct Unk_DllField_EffectSys48Holder_2C;
 struct Unk_DllField_EffectSys48Holder_1C;
 struct Unk_DllField_EffectSys48Holder_48;
@@ -69,7 +70,7 @@ struct Unk_DllField_EffectPark {
 struct Unk_DllField_EffectWork {
     u8 unk_0[0xc];
     Unk_DllField_EffectSys48Holder *m_sys0C;
-    s32 m_10;  // +0x10, landlint_m2c owner fold
+    Unk_main_Table_004E4288 *m_10;  // +0x10, searched by DllField 00004878
     u8 unk_14[0x8];
     Unk_DllField_EffectPark *m_park1C;
     u8 unk_20[0xc];
