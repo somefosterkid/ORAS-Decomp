@@ -4,6 +4,9 @@
 #include "types.h"
 #include "DllField/FieldSmall.h"
 #include "DllField/FieldMoveQuery.h"
+#include "main/upstream/SwitchValues.h"
+
+struct Unk_main_EventManager;
 
 struct FieldMoveActor;
 struct FieldMoveMapData;
@@ -17,7 +20,9 @@ public:
     u8 m_unkE84[0x129A0 - 0xE84];
     u32 m_129a0;
     u8 m_unk129A4[0x13140 - 0x129A4];
-    u8 m_eventFlags[0x1BEB4 - 0x13140];  // +0x13140: event flags start here (sub_0012FE90 tests one by id); their number is not known
+    u8 m_eventFlags[0x195E0 - 0x13140];  // +0x13140: event flags start here (sub_0012FE90 tests one by id); their number is not known
+    Unk_main_Pairs m_195e0;      // +0x195E0: searched by sub_0045D0E4 (DllField 00095058)
+    u8 m_unk197CC[0x1BEB4 - 0x197CC];
     u32 m_1beb4;
     u8 m_unk1BEB8[0x1C8D4 - 0x1BEB8];
     u32 m_1c8d4;
@@ -128,7 +133,10 @@ public:
 // read through FieldMgr48::m_60 (DllField 00054C4C): the event manager of the player events
 struct FieldMgr60 {
     u8 m_00[0x18];
-    FieldMoveMapData* m_18;
+    union {
+        FieldMoveMapData* m_18;
+        Unk_main_EventManager* m_18events;  // what the script commands queue their events on (DllField 00095A00)
+    };
     u8 m_1c[0x2c - 0x1c];
     struct FieldMgr60Mode* m_2c;    // may be missing (DllField 000DE430)
 };
@@ -136,6 +144,18 @@ struct FieldMgr60 {
 struct FieldMgr60Mode {
     u8 m_00[0x1c];
     u8 m_1c;                    // 7 and 8 switch the attached effect on and off (DllField 000DE430)
+};
+
+// read through FieldSysMgr::m_64 by the script commands (DllField 00095058, 000957D4)
+struct FieldScriptUnit64 {
+    u8 m_00[0x838];
+    s8 m_838;
+    u8 m_839[0xAE1 - 0x839];
+    u8 m_ae1;
+    u8 m_ae2[0xAF0 - 0xAE2];
+    u8 m_af0;
+    u8 m_af1[0xAF8 - 0xAF1];
+    s32 m_af8;
 };
 
 // read through FieldMgr48::m_178 (DllField 000DE430)
@@ -185,6 +205,11 @@ public:
     FieldMgr48* m_48;
     u8 m_unk4C[0x54 - 0x4C];
     void* m_54;                 // argument of sub_004E4600
+    u8 m_unk58[0x64 - 0x58];
+    union {
+        FieldScriptUnit64* m_64;
+        f32 m_64f;              // read as a float by DllField 00095164, 00095340, 00095A00, 00095CE8
+    };
 };
 
 class FieldSysGlobal {
@@ -193,6 +218,8 @@ public:
     FieldSysMgr* m_0c;
     u8 m_unk10[0x1C - 0x10];
     FieldRecWork* m_1c;
+    u8 m_unk20[0x2C - 0x20];
+    struct FieldScriptUnit2C* m_2c;  // DllField 00096214
 };
 
 #endif

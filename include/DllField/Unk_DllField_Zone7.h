@@ -40,7 +40,7 @@ struct Unk_DllField_Slot7 {
 };
 
 struct Unk_DllField_Zone7 {
-    void* m_00;
+    virtual ~Unk_DllField_Zone7();  // the vtable pointer at +0x0; deleted by DllField 00092F88
     struct Unk_DllField_ZoneHolder* m_holder;
     void* m_08;
     struct Unk_DllField_vtable_00106CE0* m_owner;

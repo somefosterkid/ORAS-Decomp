@@ -9,6 +9,12 @@
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
+// the object at +0x80: flagged, then deleted (DllField 00092F88)
+struct Unk_DllField_Obj80 {
+    virtual ~Unk_DllField_Obj80();
+    u8 m_04[0x1F - 0x4];
+    u8 m_1f;
+};
 // RTTI bases: app::ui::UIView at +0x0, UIInputListener at +0x74 (as the DllStartMenu view)
 struct Unk_DllField_vtable_00106CE0 : public Unk_main_vtable_005DCCE8, public Unk_DllField_UIInputListener {
     virtual ~Unk_DllField_vtable_00106CE0();   // slots 5 and 6
@@ -22,7 +28,7 @@ struct Unk_DllField_vtable_00106CE0 : public Unk_main_vtable_005DCCE8, public Un
     u8 m_7a;   // +0x7a [ldrb,strb]
     u8 unk_7B[0x1];
     f32 m_7c;  // +0x7c, classgrow: game access sites
-    void* m_80;   // +0x80 [ldr]
+    struct Unk_DllField_Obj80* m_80;   // +0x80 [ldr]
     struct Unk_DllField_Zone7* m_zones[3];  // +0x84
     void* m_90;   // +0x90 [ldr,str]
     void* m_94;   // +0x94 [ldr]

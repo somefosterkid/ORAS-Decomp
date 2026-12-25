@@ -32,7 +32,11 @@ struct FieldTrainerEyeWork {
 // returned by sub_004E4600
 struct FieldTrainerEyeOwner {
     u8 unk_0[0x90];
-    FieldTrainerEyeWork *m_90;
+    union {
+        FieldTrainerEyeWork *m_90;
+        f32 m_90f;   // the script commands read the word as a float (DllField 00095164)
+        u32 m_90u;   // ... or hand it on as a word (DllField 00095A00)
+    };
 };
 
 struct FieldEvent;
