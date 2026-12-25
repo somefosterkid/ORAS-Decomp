@@ -21,7 +21,9 @@ struct Unk_main_00345B98_System {
 };
 
 struct Unk_main_00345B98_Screen {
-    u8 unk_0[0x5c];
+    u8 unk_0[0x2d];
+    u8 m_2d;
+    u8 unk_2e[0x5c - 0x2e];
     Unk_main_00345B98_System *m_5c;
 };
 
