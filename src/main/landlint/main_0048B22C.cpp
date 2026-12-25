@@ -96,7 +96,7 @@ extern "C" void sub_main_0048B22C(void) {
         if (!(data_0063106C.m_74 != 0)) {
             sub_main_0010A9B0(data_0063106C.m_4, 0);
         } else {
-            if (sub_main_0010E174(data_0063106C.m_4) != 0) {
+            if (sub_0010E174(data_0063106C.m_4) != 0) {
                 sub_main_0010A9B0(data_0063106C.m_4, 0);
             }
         }

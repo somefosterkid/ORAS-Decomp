@@ -2,6 +2,7 @@
 #define MAIN_UNK_MAIN_VTABLE_005E1940_H
 
 #include "types.h"
+#include "main/Unk_main_0049F564.h"
 #include "main/Unk_00494C08.h"
 #include <stddef.h>
 #include "Unk_Rec8_00396570.h"
@@ -154,8 +155,20 @@ public:
     };
 };
 
+// the 0xC-byte key of a table entry, also what a screen is opened with (0x0049F564 compares two)
+struct Unk_main_005E1940_Source {
+    s8 m_0;
+    s8 m_1;
+    s8 m_2;
+    u8 m_3;
+    s16 m_index4;
+    s16 m_6;
+    const Unk_main_0049F564_Data* m_data8;
+};
+
 struct Unk_main_005E1940_Entry {
-    u8 unk_0[0x20];
+    u8 unk_0[0x14];
+    Unk_main_005E1940_Source m_14;
     Unk_main_005E1940_Device* m_device20;
 };
 
@@ -170,11 +183,6 @@ struct Unk_main_005E1940_Manager {
     Unk_main_005E1940_Table* m_table3C;
 };
 
-struct Unk_main_005E1940_Source {
-    u8 unk_0[4];
-    s16 m_index4;
-    const void* m_data8;
-};
 struct Unk_main_005E1940_Matrix { u8 unk_0[0x10]; };
 extern "C" Unk_main_005E1940_Matrix data_0062FC34[];
 s32 sub_0049F564(Unk_main_005E1940_Table* table, const Unk_main_005E1940_Source* src);
