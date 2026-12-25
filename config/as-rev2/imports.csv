@@ -4550,7 +4550,7 @@ DllField,00000AD0,code.bin,0044D2F8,0044D4FC,sub_main_0044D4FC,anon,moved
 DllField,00000AD8,code.bin,0034D61C,0034D854,sub_main_0034D854,anon,moved
 DllField,00000AE0,code.bin,0034D5E0,0034D818,sub_main_0034D818,anon,moved
 DllField,00000AE8,code.bin,00348C94,00348ECC,sub_00348ECC,anon,moved
-DllField,00000AF0,code.bin,00348CE0,00348F18,sub_00348F18,anon,moved
+DllField,00000AF0,code.bin,00348CE0,00348F18,_ZN24Unk_main_vtable_005DD084C1Ev,anon,moved
 DllField,00000AF8,code.bin,00348DC8,00349000,Unk_main_vtable_005DD084D1Ev,anon,moved
 DllField,00000B00,code.bin,003A91D8,003A9464,sub_main_003A9464,anon,moved
 DllField,00000B08,code.bin,004C7F28,004C812C,sub_main_004C812C,anon,moved
@@ -4942,7 +4942,7 @@ DllField,00001710,code.bin,004EDF24,004EE128,sub_004EE128,anon,moved
 DllField,00001718,code.bin,003EB7C8,003EBB34,sub_main_003EBB34,anon,moved
 DllField,00001720,code.bin,00173F28,00173EB0,sub_00173EB0,anon,moved
 DllField,00001728,code.bin,0047A260,0047A464,sub_main_0047A464,anon,moved
-DllField,00001730,code.bin,0047A2B8,0047A4BC,sub_0047A4BC,anon,moved
+DllField,00001730,code.bin,0047A2B8,0047A4BC,_ZN24Unk_main_vtable_005E0F04C2Ev,anon,moved
 DllField,00001738,code.bin,0039D6E8,0039D974,sub_0039D974,anon,moved
 DllField,00001740,code.bin,00374BF0,00374E7C,sub_00374E7C,anon,moved
 DllField,00001748,code.bin,00374084,00374310,_ZN3gfl3grp3g3d11BloomFilter16SetTargetIfEmptyEPv,anon,moved
