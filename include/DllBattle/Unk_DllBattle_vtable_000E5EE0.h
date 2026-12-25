@@ -39,7 +39,10 @@ struct Unk_DllBattle_Params12 {
     u8 m_kind;
     u8 unk_1[0x3];
     u32 m_4;
-    u32 m_8;
+    union {
+        u32 m_8;
+        s8 m_8s;  // the byte DllBattle:000A17DC reads
+    };
 };
 
 class Unk_DllBattle_vtable_000E5EE0;
