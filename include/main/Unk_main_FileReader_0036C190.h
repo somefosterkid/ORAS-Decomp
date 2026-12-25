@@ -1,6 +1,7 @@
 // The stack file object that code.bin 0x0036C190 builds, 0x0036BF60 opens and 0x0036C214 destroys (0x34 bytes).
 #ifndef MAIN_UNK_MAIN_FILEREADER_0036C190_H
 #define MAIN_UNK_MAIN_FILEREADER_0036C190_H
+#include "main/Unk_main_ExtArc.h"
 #include "types.h"
 
 extern "C" u32 sub_main_0013E878(u32 *stream, s64 *size);
@@ -66,8 +67,5 @@ struct Unk_main_FileReader_0036C190 {
     }
 };
 
-struct Unk_main_FileOwner_0036DAA8 {
-    u8 m_0[0x468];
-    s32 m_468;
-};
+typedef Unk_main_ExtArcInfo Unk_main_FileOwner_0036DAA8;
 #endif

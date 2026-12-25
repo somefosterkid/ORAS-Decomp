@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_004EAB9C(s32 a0);
+struct Unk_GameData3F0E34;
+extern "C" s32 sub_main_004EAB9C(Unk_GameData3F0E34* source);
 
 #endif
