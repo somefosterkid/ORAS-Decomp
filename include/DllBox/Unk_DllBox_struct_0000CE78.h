@@ -7,6 +7,13 @@
 struct Unk_DllBox_struct_0000CE78_14;
 struct Unk_DllBox_1BBAC_Obj;
 
+struct Unk_DllBox_Slot14 {
+    u8 unk_0[0x10];
+    s8 m_10;
+    s8 m_11;
+    u8 unk_12[0x2];
+};
+
 struct Unk_DllBox_struct_0000CE78 {
     u32 m_0;  // +0x0, classgrow: game access sites
     Unk_DllBox_1BBAC_Obj *m_4;
@@ -57,7 +64,7 @@ struct Unk_DllBox_struct_0000CE78 {
     u8 unk_448[0xc];
     u16 m_454;  // +0x454, classgrow: game access sites
     u16 m_456;  // +0x456, classgrow: game access sites
-    u8 unk_458[0x9d8];
+    Unk_DllBox_Slot14 m_458[0x7e];  // the 0x14-byte entries of the table at +0x458 (sub_DllBox_00019EC4 indexes it by pane entry)
     u32 m_e30;  // +0xe30, classgrow: game access sites
     u8 m_e34;  // +0xe34, classgrow: game access sites
     u8 unk_E35[0x1];
