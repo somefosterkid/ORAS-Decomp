@@ -79,28 +79,47 @@ struct Unk_BridgeFieldObj {
     Unk_BridgeScene *m_34;
 };
 
-// one bridge of the table in the module's data: tile position, length, direction, resource indices (-1 = none)
+// resource indices of a bridge's own model and its animations (-1 = none)
+struct Unk_BridgeMainRes {
+    s16 m_model;
+    s16 m_anim[6];
+    Unk_BridgeMainRes(s16 model, s16 anim0, s16 anim1, s16 anim2, s16 anim3, s16 anim4, s16 anim5) : m_model(model)
+    {
+        SetAnims(anim0, anim1, anim2, anim3, anim4, anim5);
+    }
+    void SetAnims(s16 anim0, s16 anim1, s16 anim2, s16 anim3, s16 anim4, s16 anim5)
+    {
+        m_anim[0] = anim0;
+        m_anim[1] = anim1;
+        m_anim[2] = anim2;
+        m_anim[3] = anim3;
+        m_anim[4] = anim4;
+        m_anim[5] = anim5;
+    }
+};
+
+// resource indices of a second model shown with the bridge and of its animation
+struct Unk_BridgeSubRes {
+    s16 m_model;
+    s16 m_anim;
+    Unk_BridgeSubRes(s16 model, s16 anim) : m_model(model), m_anim(anim) {}
+};
+
+// one water bridge of the module's table: tile position, length, direction and resources
 struct Unk_BridgeDef {
     s16 m_x;
     s16 m_z;
     s16 m_length;
     u16 m_vertical;
-    s16 m_model;
-    s16 m_anim0;
-    s16 m_anim1;
-    s16 m_anim2;
-    s16 m_anim3;
-    s16 m_anim4;
-    s16 m_anim5;
-    s16 m_modelA;
-    s16 m_animA;
-    s16 m_modelB;
-    s16 m_animB;
+    Unk_BridgeMainRes m_main;
+    Unk_BridgeSubRes m_a;
+    Unk_BridgeSubRes m_b;
 };
 
 struct Unk_BridgeDefTable {
-    Unk_BridgeDef *m_0;
+    const Unk_BridgeDef *m_0;
     u32 m_4;
+    Unk_BridgeDefTable(const Unk_BridgeDef *defs, u32 count) : m_0(defs), m_4(count) {}
 };
 
 struct Unk_BridgeOwner {
