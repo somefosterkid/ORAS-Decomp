@@ -30,7 +30,10 @@ struct Unk_DllBattle_vtable_000E5B80_Poly {
 struct Unk_DllBattle_CommandSelectHead {
     u32 m_0;
     u32 m_4;
-    u8 m_8[4];  // +8, per-button flags read at +1..+3
+    union {
+        u32 m_8word;  // +8, cleared as one word by the constructor
+        u8 m_8[4];    // per-button flags read at +1..+3
+    };
 };
 struct Unk_DllBattle_CommandSelectData {
     Unk_DllBattle_CommandSelectHead m_0;
