@@ -68,9 +68,7 @@ u32 sub_DllField_00000D88(void *flags, u16 id);
 void sub_DllField_00000DC0(FieldMoveActor *actor, FieldMoveQuery *query);
 void sub_DllField_00000E50(const Vec3 *v, u8 *dir);
 void sub_DllField_00001388(FieldMoveActor *actor, FieldMoveQuery *query);
-}
-#include "DllField/sub_DllField_00001390.h"
-extern "C" {
+FieldMoveActor *sub_DllField_00001390(FieldMgr60 *table, u32 *it, u32 a);
 bool sub_DllField_00001398(FieldMoveActor *actor);
 bool sub_DllField_000013A0(FieldMoveActor *actor, Vec3 *dir);
 bool sub_DllField_000013A8(FieldMoveActor *actor);
@@ -81,9 +79,7 @@ u32 sub_DllField_000013C8(FieldMoveActor *actor);
 u16 sub_DllField_000013D0(FieldMoveActor *actor);
 bool sub_DllField_000013D8(FieldMoveActor *actor);
 FieldTrainerEyeOwner *sub_DllField_000013E0(void *a);
-}
-#include "DllField/sub_DllField_000013E8.h"
-extern "C" {
+u16 sub_DllField_000013E8(FieldMoveActor *actor);
 u32 sub_DllField_000013F0(FieldMoveActor *actor);
 FieldEvent *sub_DllField_00021064(FieldSysMgr *field, FieldMgr48 *world);
 }

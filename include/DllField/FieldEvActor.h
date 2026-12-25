@@ -17,9 +17,7 @@ struct FieldEvActor
     u8 m_1e0;           // a state request is pending
     u8 m_1e1[3];
     s32 m_1e4;          // the requested state
-    u8 m_1e8[0x224 - 0x1e8];
-    struct FieldMoveActor *m_224;  // DllField 000512B4
-    u8 m_228[0x23c - 0x228];
+    u8 m_1e8[0x23c - 0x1e8];
     union {
         u8 m_23c;       // motion kind; 7 takes no frame
         u16 m_23cw;     // the kind with the byte above it: 1 = the frame below was set
