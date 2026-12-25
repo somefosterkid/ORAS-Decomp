@@ -2,9 +2,11 @@
 #define UNK_DLLBATTLE_00074AFC_H
 #include "types.h"
 
+struct Unk_main_vtable_005DE89C;
+
 // g6t999: the records sub_DllBattle_00074AFC reads (from its code). Names are guesses.
 struct Unk_DllBattle_00074AFC_Poke {
-    u32 m_0;  // passed to sub_DllBattle_00000828
+    Unk_main_vtable_005DE89C *m_0;  // passed to sub_DllBattle_00000828
     u8 unk_4[0x15];
     u8 m_19;  // DllBattle 0x1208C
 };
