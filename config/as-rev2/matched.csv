@@ -8234,6 +8234,7 @@ where,symbol,source,key
 0x004856C8,sub_main_004856C8,src/main/landlint/main_004856C8.cpp,c6346b5320cc8656
 0x004856DC,sub_main_004856DC,src/main/autoport/main_004856DC.cpp,28123ccc27b3e4e0
 0x004859E4,sub_main_004859E4,src/main/landlint/fpreg/main_004859E4.cpp,9c207d71fbe66558
+0x00485A5C,sub_main_00485A5C,src/main/landlint/fpreg/main_00485A5C.cpp,53a015fa4e0ea162
 0x00486898,sub_main_00486898,src/main/landlint/fpreg/main_00486898.cpp,7a6b6592745f6a96
 0x00486EF8,sub_main_00486EF8,src/main/landlint/main_00486EF8.cpp,5a6752a1b84ac583
 0x00487794,sub_main_00487794,src/main/landlint/fpreg/main_00487794.cpp,e4660ea7e1baa382
