@@ -19,7 +19,7 @@ public:
 };
 
 // what every object manager allocation goes through: the heap's default alignment, flag 1
-static __forceinline void *Unk_main_ManagerAlloc(u32 size, Unk_main_Heap *heap) {
+static __forceinline void *Unk_main_ManagerAlloc(const u32 &size, Unk_main_Heap *heap) {
     return sub_0012BB30(heap, size, heap->vf7(), 1);
 }
 

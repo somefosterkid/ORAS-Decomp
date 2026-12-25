@@ -22,9 +22,9 @@ extern "C" void sub_main_0036C060(Unk_main_vtable_005DD534 *param_1,int param_2,
   } else {
     uVar2 = 0;
   }
-  uStack_c = sub_main_00132CC8(&param_1_l->m_10,param_2,param_3,param_3 >> 0x1f,uVar2);
+  uStack_c = sub_main_00132CC8(&param_1_l->m_stream.m_8,param_2,param_3,param_3 >> 0x1f,uVar2);
   bVar1 = sub_main_0036BD98(&uStack_c);
-  param_1_l->unk_28_t[8] = bVar1;
+  param_1_l->m_30 = bVar1;
   return;
 }
 

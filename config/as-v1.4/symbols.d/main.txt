@@ -5,6 +5,7 @@ _ZTV24Unk_main_vtable_005D4684 = code.bin:0x005D467C
 _ZTV24Unk_main_vtable_005D46A4 = code.bin:0x005D469C
 _ZTV24Unk_main_vtable_005D46E4 = code.bin:0x005D46DC
 _ZTV27Unk_DllField_Event_00095CE8 = code.bin:0x005D471C
+_ZTT16Unk_FsFileStream = code.bin:0x005D4868
 _ZTT28Unk_main_FileStream_0041457C = code.bin:0x005D4970
 _ZTV24Unk_main_vtable_005D4C80 = code.bin:0x005D4C78
 _ZTV24Unk_main_vtable_005D4E00 = code.bin:0x005D4DF8

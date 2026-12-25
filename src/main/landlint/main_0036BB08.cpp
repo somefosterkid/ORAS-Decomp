@@ -25,7 +25,7 @@ extern "C" void sub_main_0036BB08(Unk_main_vtable_005DD4E0 *arg0, s32 arg1, s32 
     } else {
         var_r0 = 0;
     }
-    sp4 = sub_main_00132CC8((u8 *)(&arg0_l->m_10), arg1, arg2, arg2 >> 0x1F, var_r0);
+    sp4 = sub_main_00132CC8((u8 *)(&arg0_l->m_stream.m_8), arg1, arg2, arg2 >> 0x1F, var_r0);
     arg0_l->m_29 = sub_main_0036B840(&sp4);
     return;
 }

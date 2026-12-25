@@ -5,8 +5,13 @@
 #include "Unk_main_vtable_005DD408.h"
 
 // owns an array of m_8 owned objects (m_4), destroyed in order, then the array
+struct Unk_main_Heap;
+class Unk_main_vtable_005DD5D4;
+
 class Unk_main_vtable_005DD3D4 {
 public:
+    // count textures of size bytes each, read through files (code.bin 0x00354FCC)
+    Unk_main_vtable_005DD3D4(Unk_main_Heap *heap, Unk_main_Heap *bufferHeap, u32 size, u32 count, Unk_main_vtable_005DD5D4 *files);
     virtual ~Unk_main_vtable_005DD3D4();
 
     Unk_main_Owned **m_4;

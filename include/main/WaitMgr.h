@@ -24,6 +24,7 @@ struct WaitMgr {
     u8 pad_10[4];
     WaitEntry* m_b;
     u32 m_bCount;
+    u8 pad_1c[4];  // the derived FileReadManager has its second base at +0x20
 
     void Purge();
     void RemoveAt(u32 i);
