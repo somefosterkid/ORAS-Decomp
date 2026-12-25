@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	37	37	7716	0	0	0	0
 DllBag	135	135	21292	0	0	0	0
-DllBattle	3229	3229	284704	0	0	0	0
+DllBattle	3232	3232	285168	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	32	32	2316	0	0	0	0
@@ -27,7 +27,7 @@ DllDialogCommon	29	29	1288	0	0	0	0
 DllEggDemo	26	26	3148	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	12	12	928	0	0	0	0
-DllField	4176	4176	281140	0	0	0	0
+DllField	4177	4177	281272	0	0	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	34	34	3348	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -55,7 +55,7 @@ DllLangSelect	23	23	2364	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
 DllNumberInput	24	24	3356	0	0	0	0
 DllNuts	64	64	9056	0	0	0	0
-DllPCMenu	32	32	3456	0	0	0	0
+DllPCMenu	33	33	3592	0	0	0	0
 DllPhotoSaver	3	3	360	0	0	0	0
 DllPhotoSaverSecretBase	52	52	3324	0	0	0	0
 DllPhotoViewer	56	56	2816	0	0	0	0
@@ -64,7 +64,7 @@ DllPokeList	164	164	15688	0	0	0	0
 DllPokeViewer	1	1	172	0	0	0	0
 DllPorocCase	139	139	12440	0	0	0	0
 DllPssAssistPower	57	57	4000	0	0	0	0
-DllPssCharaMenu	44	44	4284	0	0	0	0
+DllPssCharaMenu	45	45	4324	0	0	0	0
 DllPssConfig	52	52	4048	0	0	0	0
 DllPssFavorite	37	37	2384	0	0	0	0
 DllPssIconSelect	47	47	3792	0	0	0	0
@@ -72,11 +72,11 @@ DllPssMainMenu	42	42	3768	0	0	0	0
 DllPssMessageWindow	37	37	3228	0	0	0	0
 DllPssPlaySelect	39	39	2532	0	0	0	0
 DllPssRuleSelect	48	48	4144	0	0	0	0
-DllPuzzle	77	77	9140	0	0	0	0
+DllPuzzle	78	78	9492	0	0	0	0
 DllRandomTrade	38	38	1292	0	0	0	0
 DllReport	44	44	3164	0	0	0	0
 DllSangoIntro	69	69	8848	0	0	0	0
-DllSangoStaffroll	55	55	4720	0	0	0	0
+DllSangoStaffroll	56	56	5044	0	0	0	0
 DllSangoZukan	378	378	40904	0	0	0	0
 DllSecretBaseQR	65	65	3312	0	0	0	0
 DllSequence	833	833	35768	0	0	0	0
@@ -114,7 +114,7 @@ DllTestTamada	1	1	172	0	0	0	0
 DllTestTaya	1	1	172	0	0	0	0
 DllTestTomoya	1	1	172	0	0	0	0
 DllTitle	223	223	13052	0	0	0	0
-DllTownmap	158	158	15032	0	0	0	0
+DllTownmap	159	159	15292	0	0	0	0
 DllTradeDemo	22	22	2456	0	0	0	0
 DllTradelist	48	48	1876	0	0	0	0
 DllTrainerCase	68	68	4240	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	63	63	4348	0	0	0	0
 DllWazaOboe	64	64	7908	0	0	0	0
 DllWazaOmoidashi	90	90	10132	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	13204	13204	757796	0	0	0	0
+code.bin	13207	13207	758500	0	0	0	0
