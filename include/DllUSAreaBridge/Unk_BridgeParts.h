@@ -2,12 +2,8 @@
 #define DLLUSAREABRIDGE_UNK_BRIDGEPARTS_H
 #include "types.h"
 
-// one-word animation handle passed by value
-struct Unk_BridgeAnim {
-    void *m_p;
-    Unk_BridgeAnim() {}
-    explicit Unk_BridgeAnim(void *p) : m_p(p) {}
-};
+// animation data a model can play
+class Unk_BridgeAnimData;
 
 class Unk_BridgeModel {
 public:
@@ -31,7 +27,7 @@ public:
     virtual f32 GetE8(s32 index);
     virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62();
     virtual void v63(); virtual void v64(); virtual void v65();
-    virtual void Start108(void *owner, Unk_BridgeAnim anim, s32 a, s32 b, s32 c, s32 d);
+    virtual void Start108(void *owner, Unk_BridgeAnimData *anim, s32 a, s32 b, s32 c, s32 d);
 };
 
 struct Unk_BridgeCell {
@@ -41,16 +37,16 @@ struct Unk_BridgeCell {
 
 struct Unk_BridgeEntry {
     Unk_BridgeModel *m_0;
-    Unk_BridgeAnim m_4;
-    Unk_BridgeAnim m_8;
-    Unk_BridgeAnim m_c;
-    Unk_BridgeAnim m_10;
-    Unk_BridgeAnim m_14;
-    Unk_BridgeAnim m_18;
+    Unk_BridgeAnimData *m_4;
+    Unk_BridgeAnimData *m_8;
+    Unk_BridgeAnimData *m_c;
+    Unk_BridgeAnimData *m_10;
+    Unk_BridgeAnimData *m_14;
+    Unk_BridgeAnimData *m_18;
     Unk_BridgeModel *m_1c;
-    Unk_BridgeAnim m_20;
+    Unk_BridgeAnimData *m_20;
     Unk_BridgeModel *m_24;
-    Unk_BridgeAnim m_28;
+    Unk_BridgeAnimData *m_28;
     s16 m_2c;
     u16 m_2e;
     Unk_BridgeCell *m_30;
