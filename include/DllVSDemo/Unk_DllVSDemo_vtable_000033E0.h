@@ -31,6 +31,7 @@ struct Unk_DllVSDemo_vtable_000033E0_Obj4 {
     virtual void vf6();
     u8 unk_4[0x78];
     u32 m_7c;  // +0x7c
+    void SetEnable(bool enable) { m_7c = enable ? 1 : 0; }
 };
 
 // the object at +0x8: slots 0x20 and 0x28 are called
@@ -51,9 +52,12 @@ struct Unk_DllVSDemo_vtable_000033E0_Obj8 {
 // module DllVSDemo; vtable of 3 slots
 // RTTI: ...::MainSystem
 //   base ...::VSDemoUIListener at +0x0
+extern "C" void *sub_DllVSDemo_000001A0(u32 size, Unk_main_Heap *heap);  // the heap alloc
+
 class Unk_DllVSDemo_vtable_000033E0 {
 public:
-    explicit Unk_DllVSDemo_vtable_000033E0(u32 a1);  // inlined into DllVSDemo:000028B4
+    explicit Unk_DllVSDemo_vtable_000033E0(f32 a1);  // inlined into DllVSDemo:000028B4
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_DllVSDemo_000001A0(size, heap); }
     virtual ~Unk_DllVSDemo_vtable_000033E0();  // slot 0
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
@@ -62,7 +66,7 @@ public:
     Unk_main_vtable_005DD490 m_C;  // +0xc .. 0x24, its heaps are given back in the destructor
     u8 m_24;  // +0x24
     u8 m_25;  // +0x25
-    u32 m_28;  // +0x28
+    f32 m_28;  // +0x28
     u8 m_2c;  // +0x2c
     void *m_30;  // +0x30: from the game manager
     void *m_34;  // +0x34: from the game manager
@@ -70,7 +74,7 @@ public:
 
 extern "C" void sub_DllVSDemo_00001A28(Unk_DllVSDemo_vtable_000033E0 *system);
 
-inline Unk_DllVSDemo_vtable_000033E0::Unk_DllVSDemo_vtable_000033E0(u32 a1)
+inline Unk_DllVSDemo_vtable_000033E0::Unk_DllVSDemo_vtable_000033E0(f32 a1)
 {
     m_28 = a1;
     m_24 = 0;

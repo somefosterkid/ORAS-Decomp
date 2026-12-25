@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "DllVSDemo/Unk_DllVSDemo_vtable_000033E0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllVSDemo_vtable_000034CC_Poly {
@@ -16,9 +17,20 @@ struct Unk_DllVSDemo_vtable_000034CC_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: app::vs_demo::Proc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// what slot 2 is given: the game manager hangs off +0x14
+struct Unk_DllVSDemo_vtable_000034CC_Owner {
+    u8 unk_0[0x1c];
+    void *m_1c;  // +0x1c
+};
+
+struct Unk_DllVSDemo_vtable_000034CC_Arg {
+    u8 unk_0[0x14];
+    Unk_DllVSDemo_vtable_000034CC_Owner *m_14;  // +0x14, also given to sub_0010E060
+};
+
 class Unk_DllVSDemo_vtable_000034CC : public Unk_main_vtable_005D4794 {
 public:
-    Unk_DllVSDemo_vtable_000034CC(u32 a1);  // ctor DllVSDemo:00002974 (a1 -> m_28, passed in r1)
+    Unk_DllVSDemo_vtable_000034CC(f32 a1);  // ctor DllVSDemo:00002974 (a1 -> m_28, passed in r1)
     virtual ~Unk_DllVSDemo_vtable_000034CC();  // slots 0,1
     virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -27,9 +39,9 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u32 m_20;  // +0x20, 2 fn
-    Unk_DllVSDemo_vtable_000034CC_Poly *m_24;  // +0x24, 4 fn, slots called 0x8
-    u32 m_28;  // +0x28, 1 fn (the constructor stores its r1 argument: not a float)
+    Unk_main_Heap *m_20;  // +0x20, the heap of the system
+    Unk_DllVSDemo_vtable_000033E0 *m_24;  // +0x24, the main system
+    f32 m_28;  // +0x28, passed on to the main system (the constructor gets it in r1)
 };
 
 // 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
