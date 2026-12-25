@@ -5,9 +5,13 @@
 #include "types.h"
 
 struct Unk_data_0058201C {
-    u8 unk_0[0x10];
+    u16 m_0;
+    u8 unk_2[0x2];
+    s32 m_4;
+    s32 m_8;
+    s32 m_C;
     u16 m_10;
-    u8 unk_12[0x2];
+    u16 m_12;
 };
 
 #if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */

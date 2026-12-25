@@ -37,7 +37,8 @@ struct Unk_Entry40 {
     u8 m_0e;
     u8 m_0f;
     u8 m_10;
-    u8 m_11[0xF];
+    Unk_Entry40Tail m_11;
+    u8 m_1f;
     u16 m_20;
     u16 m_22;
     u8 pad_24[4];

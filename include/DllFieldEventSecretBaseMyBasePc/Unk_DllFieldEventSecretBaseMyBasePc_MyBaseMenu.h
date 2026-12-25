@@ -3,6 +3,7 @@
 #ifndef DLLFIELDEVENTSECRETBASEMYBASEPC_MYBASEMENU_H
 #define DLLFIELDEVENTSECRETBASEMYBASEPC_MYBASEMENU_H
 
+#include "Unk_Vec4f.h"
 #include "Unk_SubWindowContext.h"
 #include "types.h"
 #include "Vec3.h"
@@ -56,7 +57,8 @@ struct Unk_MyBasePc_BaseInfo {
 
 // a whole record (0x3E0 bytes, code.bin 0x004E8308)
 struct Unk_MyBasePc_BaseRecord : Unk_MyBasePc_BaseInfo {
-    u8 unk_310[0x3e0 - 0x310];
+    Unk_Vec4f m_310;
+    u8 unk_320[0x3e0 - 0x320];
 };
 
 // the player's own record copied out and the block it came from: one stack object of the menu (the game reloads
