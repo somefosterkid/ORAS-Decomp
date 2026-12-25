@@ -25,6 +25,9 @@ public:
 
     Unk_main_vtable_005DC980()
         : m_StepFrame(1.0f), m_StartFrame(0.0f), m_EndFrame(1.0f), m_Policy(sub_003372A0), m_PolicyArg(0) { }
+    // from frame 0 to end under a play policy (code.bin 0x002FB8F4)
+    Unk_main_vtable_005DC980(f32 end, PlayPolicy policy)
+        : m_StepFrame(1.0f), m_StartFrame(0.0f), m_EndFrame(end), m_Policy(policy), m_PolicyArg(0) { }
     virtual ~Unk_main_vtable_005DC980();
     __forceinline void Set(f32 end, u8 loopMode) {
         m_StepFrame = 1.0f;

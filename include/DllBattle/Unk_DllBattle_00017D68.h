@@ -9,7 +9,18 @@
 
 // the member at +0x918 of Unk_DllBattle_00017D68; only its getter (0x00072C7C) is known
 struct Unk_DllBattle_00072C7C {
-    u8 m_0;
+    const u8 *m_0;
+    u32 m_4 : 31;
+    u32 m_4_31 : 1;
+    u32 m_8[4];
+    void Set(const u8 *a, u32 b) {
+        m_0 = a;
+        m_4 = b;
+        m_4_31 = 0;
+        for (u32 i = 0; i < 4; i++) {
+            m_8[i] = 0;
+        }
+    }
 };
 extern "C" u32 sub_DllBattle_00072C7C(Unk_DllBattle_00072C7C *self);
 extern "C" void sub_DllBattle_0003EFA8(Unk_DllBattle_0004BA78_Obj *self, u16 value);
@@ -31,9 +42,15 @@ public:
     // 0x000732E0 (import)
     Unk_DllBattle_00017D68Slot(Unk_DllBattle_00017D68 *owner, void *list, void *group, u32 a, u32 b, u32 c, u32 d, u32 e,
                                u32 flag, void *work, Unk_main_Heap *heap);
-    u8 unk_0[0x54];
+    u8 unk_0[0x1C];
+    Unk_DllBattle_00072C7C *m_1c;  // +0x1C
+    u8 unk_20[0x2A - 0x20];
+    u16 m_2a;                      // +0x2A
+    u8 unk_2c[0x54 - 0x2C];
     void *m_54;   // +0x54: passed on as the second argument of the 0x73110 import
-    u8 unk_58[0x9F - 0x58];
+    u8 unk_58[0x91 - 0x58];
+    u8 m_91;
+    u8 unk_92[0x9F - 0x92];
     u8 m_9f;      // +0x9F: bit 3 set when m_c4 is attached
     u8 unk_a0[0xC4 - 0xA0];
     class Unk_DllBattle_00017D68View *m_c4;  // +0xC4
@@ -42,6 +59,11 @@ public:
     void SetView(class Unk_DllBattle_00017D68View *view) {
         m_c4 = view;
         m_9f |= 8;
+    }
+    void Attach(Unk_DllBattle_00072C7C *data) {
+        m_91 = 2;
+        m_1c = data;
+        m_2a = sub_DllBattle_00072C7C(data);
     }
 };
 
@@ -135,6 +157,9 @@ struct Unk_DllBattle_00017D68Setup {
     u8 m_49;
     u8 m_4a;
     u8 m_4b;
+    u8 unk_4c[0x120 - 0x4C];
+    const u8 *m_120;
+    u32 m_124;
 };
 
 class Unk_DllBattle_00017D68 {

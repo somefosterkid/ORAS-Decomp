@@ -41,7 +41,7 @@ struct RegexLexer {
 struct RegexParser {
     RegexIter<RegexToken> m_token;
     RegexList<RegexState> m_states;
-    u32 m_10;
+    RegexIter<RegexState> m_10;  // the end state
     RegexPool* m_pool;
 };
 
@@ -86,6 +86,8 @@ bool sub_main_002B7964(RegexList<RegexRange>& list);
 bool sub_main_002B7CD0(RegexList<RegexRange>& list, RegexList<RegexRange>& other);
 bool sub_main_002B8190(RegexList<RegexRange>& list, u8 kind);
 const RegexCaseRecord* sub_main_002B7EA4(u16 c);
+s32 sub_main_002B5438(RegexParser& parser, RegexIter<RegexState>& end, const RegexIter<RegexState>& start);
+s32 sub_main_0053FE48(Unk_RingBody& to, const Unk_RingBody& from, RegexPool* pool);
 bool sub_main_002B7F00(RegexCloneMap& map, RegexIter<RegexState>& out, RegexIter<RegexState> from,
                        RegexIter<RegexState> to);
 RegexIter<RegexClonePair> sub_main_002B8128(RegexCloneMap& map, RegexIter<RegexState> from);

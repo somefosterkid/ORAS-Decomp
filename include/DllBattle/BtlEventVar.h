@@ -168,7 +168,11 @@ struct BtlFlowIdList {
 
 // the owner of the flow (flow +4)
 struct BtlServer {
-    u8 m_0[0x81c];
+    u8 m_0[0x10];
+    Unk_DllBattle_BtlRule *m_rule;         // +0x10
+    u8 m_14[0x815 - 0x14];
+    u8 m_815;                              // id of the client whose hits are counted (0x00026CB0)
+    u8 m_816[0x81c - 0x816];
     u8 m_81c;                              // bit 2: 0x00026760 looks for a partner slot (00072018)
 };
 

@@ -20,12 +20,16 @@ struct Unk_NexLockSet {
 struct Unk_NexLockOwner {
     u8 unk_0[0xc];
     Unk_NexLockSet *m_c;
+    void *m_10;
 };
 
 static __forceinline Unk_NexLockSet *Unk_GetNexLockSet()
 {
     Unk_NexLockOwner *owner = reinterpret_cast<Unk_NexLockOwner *>(sub_main_0017F058());
-    return owner != 0 ? owner->m_c : 0;
+    if (owner == 0) {
+        return 0;
+    }
+    return owner->m_c;
 }
 
 class Unk_NexScopedLock {

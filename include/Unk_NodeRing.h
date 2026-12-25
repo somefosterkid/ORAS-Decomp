@@ -191,7 +191,10 @@ struct Unk_RingBody {
 
     RegexIter<RegexState> m_target;
     u8 m_kind;
-    u16 m_char;
+    union {
+        u16 m_char;
+        u8 m_class;
+    };
     RegexList<RegexRange> m_ranges;
 };
 

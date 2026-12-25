@@ -9,7 +9,7 @@ Unk_main_vtable_005DDC24::~Unk_main_vtable_005DDC24() {
 }
 
 // 0x00381BD0 v5: same C++ but registers differ (this/a/b/c/d allocation), unmatched
-int Unk_main_vtable_005DDC24::v5(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, const char *d) {
+int Unk_main_vtable_005DDC24::v5(void *a, void *b, Unk_main_vtable_005DD9BC_Owner *c, const char *d) {
     int index;
     if (c->m_holder) {
         Unk_ResTable *table = &c->m_holder->m_data->m_table6C;

@@ -59,6 +59,7 @@ Unk_main_vtable_005DD074::~Unk_main_vtable_005DD074() {}
 Unk_main_vtable_005DD4B0::~Unk_main_vtable_005DD4B0() {}
 
 //! code.bin:0x0039E258 Unk_main_vtable_005DE168D0Ev
+//! code.bin:0x0039E25C Unk_main_vtable_005DE168D1Ev
 Unk_main_vtable_005DE168::~Unk_main_vtable_005DE168() {}
 
 //! code.bin:0x003B3D94 Unk_main_vtable_005DE8C4D0Ev

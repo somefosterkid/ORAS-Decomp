@@ -11,6 +11,9 @@
 //   base nn::fnd::IAllocator at +0x0
 class Unk_main_vtable_005E0330 : public Unk_iface_nn_fnd_IAllocator {
 public:
+    s32 m_4;  // set by the owner, once (0x0043AF50)
+    Unk_main_vtable_005E0330() : m_4(0) {}
+
     virtual void vf0();  // slot 0
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
     virtual void vf2();  // slot 2

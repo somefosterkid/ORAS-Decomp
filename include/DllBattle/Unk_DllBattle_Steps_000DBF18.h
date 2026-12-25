@@ -26,7 +26,17 @@ struct Unk_DllBattle_Steps_Entry {
 };
 
 struct Unk_DllBattle_Steps_Block {
-    u8 unk_00[4];
+    u8 unk_00[1];
+    u8 m_1;
+    u32 m_4;
+    u8 m_8;
+    u8 m_9;
+    u32 m_c[11];
+    u32 m_38[11];
+    u32 m_64[11];
+    u32 m_90[11][10];
+    u32 m_248[11];
+    u32 m_274[11];
 };
 
 extern "C" void sub_DllBattle_00073D28(Unk_DllBattle_Steps_Block *block);
@@ -40,7 +50,7 @@ struct Unk_DllBattle_Steps_Side {
     u8 m_E4;
     u8 unk_E5[3];
     Unk_DllBattle_Steps_Block m_E8;
-    u8 unk_EC[0x2B4];
+    u8 unk_388[0x18];
 
     void Reset()
     {
