@@ -9,7 +9,7 @@ DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	39	39	2320	0	0	0	0
 DllBox	155	155	28404	0	0	0	0
 DllBoxSearch	39	39	4484	0	0	0	0
-DllColosseum	38	38	5700	0	0	0	0
+DllColosseum	39	39	5860	0	0	0	0
 DllCommWait	16	16	864	0	0	0	0
 DllCommendation	26	26	1364	0	0	0	0
 DllConfig	30	30	2868	0	0	0	0
@@ -50,7 +50,7 @@ DllGts	319	319	12060	0	0	0	0
 DllHeading	62	62	9396	0	0	0	0
 DllHologramMail	230	230	17840	0	0	0	0
 DllKawaigari	293	293	135916	0	0	0	0
-DllKawaigariArrange	36	36	5624	0	0	0	0
+DllKawaigariArrange	39	39	6092	0	0	0	0
 DllLangSelect	21	21	1960	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
 DllNumberInput	24	24	3356	0	0	0	0
@@ -86,7 +86,7 @@ DllSparring	216	216	14160	0	0	0	0
 DllSparringMenu	41	40	2956	0	1	0	0
 DllStartMenu	45	45	2576	0	0	0	0
 DllStatus	114	114	9836	0	0	0	0
-DllStrInput	26	26	4176	0	0	0	0
+DllStrInput	34	34	5244	0	0	0	0
 DllSubScreenTutorial	28	28	1880	0	0	0	0
 DllTestAriizumi	1	1	172	0	0	0	0
 DllTestHosaka	1	1	172	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	57	57	2944	0	0	0	0
 DllWazaOboe	60	60	5780	0	0	0	0
 DllWazaOmoidashi	86	86	8280	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	12485	12481	656432	0	4	0	0
+code.bin	12508	12504	658428	0	4	0	0
