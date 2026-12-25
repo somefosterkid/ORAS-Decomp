@@ -7,7 +7,8 @@
 // g6t4859: the model spawn records (0x30 bytes each) DllField 00050C10 and 00051238 search by id
 struct Unk_MoveModel_Spawn {
     u16 m_0;
-    u8 unk_2[4];
+    u16 m_2;
+    u8 unk_4[2];
     u16 m_6;
     u8 unk_8[0x28];
 };
