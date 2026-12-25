@@ -1,6 +1,7 @@
 #ifndef MAIN_UNK_RENDERDISPATCH_H
 #define MAIN_UNK_RENDERDISPATCH_H
 
+#include <stddef.h>
 #include "types.h"
 
 // Dispatch of the sorted render queue (code.bin 0x0054DC6C / 0x0054DF58): each element is a render command, a
@@ -97,6 +98,8 @@ struct Unk_ParticleNode {
     Unk_ParticleNode* next;
     s16 m_4;
     s16 m_6;
+    Unk_ParticleNode() : next(0), m_4(-1), m_6(-1) {}
+    static void* operator new(size_t, void* memory) throw() { return memory; }
 };
 
 struct Unk_ParticleShader {
@@ -236,26 +239,23 @@ static inline void Unk_RenderResetCache() {
     data_006173F0.m_3c = 0;
 }
 
+static inline void Unk_ParticleShaderSetBuffer(Unk_ParticleShader* shader, void* buffer) {
+    Unk_ParticleStream* stream = &shader->m_streamBody;
+    if (stream != 0) {
+        stream = sub_main_001F9948(stream, buffer);
+    }
+    shader->m_stream = stream;
+    shader->m_node = new (&shader->m_nodeBody) Unk_ParticleNode;
+    shader->m_buffer = buffer;
+    shader->m_current = buffer;
+}
+
 static inline void Unk_ParticleShaderSetup(Unk_ParticleShader* shader) {
     if (shader->m_stream == 0 && shader->m_node == 0) {
         sub_main_0050D3CC();
         void* out;
         sub_main_00130300(0x208, &out);
-        void* const buffer = out;
-        Unk_ParticleStream* stream = &shader->m_streamBody;
-        if (stream != 0) {
-            stream = sub_main_001F9948(stream, buffer);
-        }
-        shader->m_stream = stream;
-        Unk_ParticleNode* node = &shader->m_nodeBody;
-        if (node != 0) {
-            node->next = 0;
-            node->m_4 = -1;
-            node->m_6 = -1;
-        }
-        shader->m_node = node;
-        shader->m_buffer = buffer;
-        shader->m_current = buffer;
+        Unk_ParticleShaderSetBuffer(shader, out);
     }
 }
 
@@ -311,11 +311,10 @@ struct Unk_RenderFunctorA {
                 return;
             }
             Leave();
-            Unk_RenderModel* model = e.model;
             Unk_RenderMesh* mesh = e.mesh;
-            (*model->m_preSignal)(model, mesh, host);
-            sub_main_002EC540(renderer, mesh, model);
-            (*model->m_postSignal)(model, mesh, host);
+            (*e.model->m_preSignal)(e.model, mesh, host);
+            sub_main_002EC540(renderer, mesh, e.model);
+            (*e.model->m_postSignal)(e.model, mesh, host);
         }
         Unk_RenderResetCache();
     }
@@ -375,8 +374,8 @@ struct Unk_RenderFunctorB {
                 return;
             }
             Leave();
-            Unk_RenderMesh* mesh = e.mesh;
             Unk_RenderModel* model = e.model;
+            Unk_RenderMesh* mesh = e.mesh;
             (*model->m_preSignal)(model, mesh, host);
             sub_main_002EC540(renderer, mesh, model);
             (*model->m_postSignal)(model, mesh, host);
