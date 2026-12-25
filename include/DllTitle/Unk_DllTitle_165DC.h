@@ -21,7 +21,7 @@ public:
     s32 m_A20;  // +0xa20: frame counter
     u8 unk_A24[0xc];
     double m_A30;  // +0xa30: time of the last update
-    u8 m_A38;
+    bool m_A38;  // +0xa38: has sound
     u8 m_A39;  // +0xa39: state
 };
 
