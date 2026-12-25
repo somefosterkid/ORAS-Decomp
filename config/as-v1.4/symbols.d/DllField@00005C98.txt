@@ -15,3 +15,4 @@ _ZN17Unk_DllField_Rec6C1Ev = DllField:0x00015234
 _ZN18Unk_DllField_Rec1CC1Ev = DllField:0x000153D4
 _ZN19Unk_DllField_Rec120C1Ev = DllField:0x00015548
 _ZN18Unk_DllField_Rec60C1Ev = DllField:0x00015750
+_ZN25Unk_DllField_sub_0002C0B0C1Ev = DllField:0x0002C0B0
