@@ -27,7 +27,9 @@ struct Unk_main_flow_003E0B38_A0 {
     u8 m_a19;
     u8 m_a1a;
     u8 m_a1b;
-    u8 m_pad9[0xAC];
+    u8 m_pad9[0x20];
+    void *m_a3c[4];  // +0xa3c: per slot item (sub_main_004EAB44), index from sub_main_004D9564
+    u8 m_padA[0x7C];
     u32 m_ac8;
     u32 m_acc;
 };
