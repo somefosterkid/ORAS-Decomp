@@ -2,14 +2,12 @@
 #define DLLFIELD_UNK_000C3D54_H
 
 #include "DllField/Unk_000BF8D4.h"
-#include "DllField/Unk_DllField_vtable_0010AA50.h"
 
 // The object built by DllField:0x000C3D54 and re-requested by DllField:0x000C3CB4, a sibling of Unk_000C3168
 // (names unknown). Its block at m_28 holds one of two request layouts at a time.
 union Unk_000C3D54_Block {
     Unk_000C3168_Mem *mem;
     Unk_000BF8D4_Mem *req;
-    Unk_DllField_AA50Req *pick;
 };
 
 struct Unk_000C3D54 : Unk_FieldBase_00070CA8 {
