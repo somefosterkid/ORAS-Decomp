@@ -58,6 +58,9 @@ void f_DllBattle_0003EE2C(Unk_DllBattle_Target *p, u8 id);
 bool f_DllBattle_00045784(Unk_DllBattle_Target *p);
 void f_DllBattle_000788E8(Unk_DllBattle_Target *p, u16 id, u32 *o);
 bool f_DllBattle_0007B274(Unk_DllBattle_Target *p);
+bool f_DllBattle_0004173C(Unk_DllBattle_Target *p);
+void f_DllBattle_0004238C(Unk_DllBattle_Target *p, u32 key, bool sync);
+extern "C" void sub_DllBattle_00078968(Unk_DllBattle_Target *p, u16 id, const u32 *o);
 void f_DllBattle_000449F8(Unk_DllBattle_Target *p, u32 n, u8 *list);
 bool f_DllBattle_00042778(Unk_DllBattle_Target *p);
 struct Unk_DllBattle_Slot;
@@ -66,12 +69,14 @@ void f_DllBattle_000413F8(Unk_DllBattle_Target *p, s32 view, bool a);
 void f_DllBattle_0002B170(bool same);
 struct Unk_DllBattle_Slot {
     void *m_0;
-    u8 m_unk04[0xA];
+    u32 m_4;
+    u8 m_unk08[6];
     u16 m_e;
     u16 m_10;
     u16 m_12;
     u16 m_14;
-    u8 m_unk16[6];
+    u8 m_unk16[5];
+    u8 m_1b;
     u32 m_flag[0x26];
     u8 m_unkB4[9];
     u8 m_bd;
@@ -90,6 +95,11 @@ struct Unk_DllBattle_Slot {
     u8 m_bits16C[5];
     u8 m_unk171[0x97];
     u16 m_208;
+
+    void Clear1B() {
+        m_1b &= ~0x40;
+        m_4 = 0;
+    }
 };
 
 struct Unk_DllBattle_SlotTable {
@@ -120,6 +130,7 @@ struct Unk_DllBattle_CmdSpan {
     Unk_DllBattle_CmdSpan() {}
     Unk_DllBattle_CmdSpan(void *data, u32 size) : m_data(data), m_size(size) {}
 };
+struct Unk_DllBattle_CmdQueue;  // the commands run side by side (0xA8CC)
 struct Unk_DllBattle_CmdLink;  // the object at +0x54 the commands arrive through (0x7ABBC, 0xADC30)
 
 // Battle script command handler object (unknown identity).
@@ -166,6 +177,12 @@ public:
     static bool IsBusy();
 
     bool Step92A8(int *seq);
+    bool RunQueue(Unk_DllBattle_CmdQueue *queue);
+    bool StepCE64(int *seq, const u32 *args);
+    // m_next is the sync step: the steps below then answer "done" at once
+    bool IsNextSync() const { return m_next == &Unk_DllBattle_Cmd::Step7608; }
+    bool Step6DF0(int *seq, const u32 *args);
+    bool Step6E84(int *seq, const u32 *args);
     bool Step86E4(int *seq, const u32 *args);
     bool Step9B54(int *seq, const u32 *args);
     bool StepB050(int *seq, const u32 *args);
@@ -184,6 +201,20 @@ public:
     bool StepDCC0(int *seq, const u32 *args);
     bool StepF744(int *seq, const u32 *args);
     bool StepF7FC(int *seq, const u32 *args);
+};
+
+// one running command: its step, its words, its sequence number and the id list it works with (none when m_num is 0)
+struct Unk_DllBattle_CmdEntry {
+    Unk_DllBattle_Cmd::StepFn m_fn;
+    u8 m_unk08[4];
+    u32 m_args[16];
+    int m_seq;
+    bool m_done;
+    Unk_DllBattle_CmdIdList m_list;
+};
+struct Unk_DllBattle_CmdQueue {
+    u32 m_num;
+    Unk_DllBattle_CmdEntry m_entry[1];  // m_num of them
 };
 
 #endif
