@@ -61,6 +61,7 @@ struct Unk_345E4_Holder {
 struct Unk_345E4_World {
     u8 pad_0[0x100];
     Unk_345E4_Mgr100 *m_100;
+    Unk_345E4_Mgr100 *Get100() const;  // removed getter of m_100
     u8 pad_104[8];
     Unk_345E4_Mgr10C *m_10c;
     u8 pad_110[0x164 - 0x110];

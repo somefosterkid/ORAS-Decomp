@@ -8,6 +8,7 @@ struct Unk_Mat_00326A28 {
     u32 m_2c;
     u32 m_30;
     Unk_Rec32_003269A4 *m_34;
+    Unk_Rec32_003269A4 *Get34() const;  // removed getter of m_34
     u8 unk_38[0x15];
     u8 m_4d;
 };

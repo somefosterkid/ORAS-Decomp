@@ -55,11 +55,11 @@ struct Unk_DemoSceneLayer {
     s32 m_60;
 };
 
-// The stack description the setup fills (inline defaults) and hands to the scene object's constructor.
-struct Unk_DemoSceneDesc {
-    Unk_DemoSceneDesc()
+// The description handed to the scene object's constructor (code.bin 0x00392D40), with its inline defaults.
+struct Unk_SceneDesc_00392D40 {
+    Unk_SceneDesc_00392D40()
         : m_00(0x100), m_04(8), m_08(8), m_0c(8), m_10(4), m_14(0x100), m_18(8), m_1c(8), m_20(8), m_24(8), m_28(0),
-          m_2c(0), m_layerCount(1), m_layers(0), m_38(2), m_3c(0), m_40(0xE), m_48(0x80), m_4c(1)
+          m_2c(0), m_layerCount(1), m_layers(0), m_38(2), m_3c(0)
     {
     }
 
@@ -79,16 +79,12 @@ struct Unk_DemoSceneDesc {
     Unk_DemoSceneLayer* m_layers;
     s32 m_38;
     s32 m_3c;
-    s32 m_40;
-    s32 m_44;
-    s32 m_48;
-    u8 m_4c;
 };
 
 // The 0x54-byte object built from the description (constructor code.bin 0x00392D40; the modules' import).
 class Unk_main_00392D40 {
 public:
-    Unk_main_00392D40(void *gfx, const Unk_DemoSceneDesc* desc, u32 flags);
+    Unk_main_00392D40(void *gfx, const Unk_SceneDesc_00392D40* desc, u32 flags);
     virtual ~Unk_main_00392D40();      // the constructor stores a vtable (code.bin data 0x005DDD50); slots not known
 
     s32 m_04;       // the constructor's stores (code.bin 0x00392D40)

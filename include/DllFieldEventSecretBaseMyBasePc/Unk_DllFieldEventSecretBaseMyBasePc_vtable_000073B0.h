@@ -26,7 +26,7 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073B0 {
     u32 m_value10;
     void* m_allocation;
     u32 m_value18;
-    u32 m_value1C;
+    struct Unk_MyBasePc_Field* m_value1C;  // the field the event runs in
 };
 
 #endif

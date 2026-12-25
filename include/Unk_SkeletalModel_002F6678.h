@@ -97,7 +97,7 @@ __forceinline bool Unk_ReserveChildren_002F6678(nw::ut::AllocMoveArray<Unk_Trans
     if (array->Capacity() >= capacity) {
         return true;
     }
-    if (array->m_Allocator == 0 || (array->m_SizeWord & 0xC0000000) != (static_cast<u32>(nw::ut::ARRAY_VARIABILITY) << 30)) {
+    if (array->m_Allocator == 0 || (array->m_Size.m_Word & 0xC0000000) != (static_cast<u32>(nw::ut::ARRAY_VARIABILITY) << 30)) {
         return false;
     }
     Unk_TransformNode_sub_002F7D04 **elements = static_cast<Unk_TransformNode_sub_002F7D04 **>(
@@ -115,7 +115,7 @@ __forceinline bool Unk_ReserveChildren_002F6678(nw::ut::AllocMoveArray<Unk_Trans
     }
     array->m_End = elements + size;
     array->m_Elements = elements;
-    array->m_SizeWord = (array->m_SizeWord & 0xC0000000) | capacity;
+    array->m_Size.m_Word = (array->m_Size.m_Word & 0xC0000000) | capacity;
     return true;
 }
 

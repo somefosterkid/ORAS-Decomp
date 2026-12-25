@@ -26,22 +26,14 @@ struct Unk_Vec3FloatLinearTrack : Unk_Vec3FloatTrackBase {
 };
 
 // the class (vtable 0xE61D0); slot 7 is Init
-struct Unk_Vec3StepperF {
-    virtual ~Unk_Vec3StepperF();  // slots 0 (D1) and 1 (D0)
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void Init(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, void* heap);
-    Unk_Vec3i m_start;       // +0x04
-
-    Unk_Vec3i m_target;      // +0x10
-    Unk_Vec3i m_current;     // +0x1C
-    s32 m_frame;             // +0x28
-    s32 m_duration;          // +0x2C
-    u8 m_finished;           // +0x30
-    u8 m_pad31[3];
+struct Unk_Vec3StepperF : Unk_Vec3StepperBase {
+    // Inlined where the battle camera starts a move (DllBattle:0x000616C4).
+    Unk_Vec3StepperF(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, Unk_main_Heap* heap)
+        : m_trackX(0), m_trackY(0), m_trackZ(0) {
+        Init(from, to, duration, heap);
+    }
+    virtual ~Unk_Vec3StepperF();
+    virtual void Init(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, Unk_main_Heap* heap);
     Unk_Vec3Track* m_trackX; // +0x34
     Unk_Vec3Track* m_trackY; // +0x38
     Unk_Vec3Track* m_trackZ; // +0x3C

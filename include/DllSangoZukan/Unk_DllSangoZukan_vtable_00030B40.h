@@ -102,6 +102,12 @@ struct Unk_DllSangoZukan_ListObj {  // +0x19A0: 0x80 bytes
     u16* m_2c;  // -> +0x19A4
     u16* m_30;  // -> +0x19A6
 };
+struct Unk_ZukanChoiceRow {  // +0x7C: one per search row; 0x52E8 lists m_first..m_last behind m_none
+    s32 m_none;   // the choice that means "not set", first in the list of every row but 0
+    s32 m_start;  // the choice a reset puts back (state 1 of 0x5820)
+    s32 m_first;
+    s32 m_last;
+};
 typedef Unk_main_Heap Unk_DllSangoZukan_Heap;
 
 // RTTI: (template or long name); base zk_util::WaitFlowBase at +0x0
@@ -147,26 +153,31 @@ public:
     s32 m_54;                                  // +0x54: chosen row of data_DllSangoZukan_0002CB08, 8 and up = the buttons below
     u32 m_58;  // +0x58: width from 1 function(s)
     Unk_ZukanSearchOption m_copy5c;            // +0x5C: working copy of the link's choice at +0xBD4
-    u8 unk_7C[0x200 - 0x7C - 4];
-    u32 m_1fc;
+    Unk_ZukanChoiceRow m_rows[8];              // +0x7C
+    s32 m_items[60];                           // +0xFC: the choices of the open row, up to +0x1EC
+    s32 m_itemCount;                           // +0x1EC
+    s32 m_itemCursor;                          // +0x1F0: index of the current choice in m_items
+    s32 m_itemTop;                             // +0x1F4: first item shown, -1: the list fits
+    s32 m_1f8;                                 // +0x1F8: -1 with every new list
+    s32 m_itemTopMax;                          // +0x1FC: last value of m_itemTop, -1: the list fits
     u32 m_200;
     u32 m_204;
     u32 m_208;
     u32 m_20c;
     u32 m_210;
     u32 m_214;
-    u32 m_218;
+    void *m_218;                               // +0x218: the row buttons (0x5684)
     Unk_DllSangoZukan_vtable_00030E7C* m_cursor;  // +0x21C
     Unk_DllSangoZukan_vtable_00030EA4* m_220;
     u32 m_224;  // +0x224: width from 1 function(s)
     f32 m_228;  // +0x228: width from 1 function(s)
     f32 m_22c;  // +0x22c: width from 1 function(s)
-    u32 m_230;  // +0x230: width from 1 function(s)
+    s32 m_230;                                 // +0x230: frames the touch has lasted
     f32 m_234;  // +0x234: width from 1 function(s)
-    s16 m_238;
-    s16 m_23a;
-    s16 m_23c[2];                              // cleared as pairs with m_240 by the constructor
-    s16 m_240[2];
+    u16 m_238;                                 // +0x238: where the touch began
+    u16 m_23a;
+    u16 m_23c[2];                              // touch x, now and one frame before; cleared as pairs with m_240 by the constructor
+    u16 m_240[2];                              // touch y
     u32 m_244;  // +0x244: width from 1 function(s)
     u32 m_248;  // +0x248: width from 1 function(s)
     u32 m_24c;  // +0x24c: width from 1 function(s)

@@ -25,6 +25,7 @@ struct Unk_WinMaterial_004BD540 {
     u8 m_0[0x30];
     u32 m_30;  // low two bits: number of textures
     Unk_WinTexImage_004BD540 *m_34;
+    Unk_WinTexImage_004BD540 *Get34() const;  // removed getter of m_34
     u8 m_38[0x15];
     union {
         u8 m_4d;  // flags

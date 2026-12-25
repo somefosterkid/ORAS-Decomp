@@ -13,10 +13,18 @@ struct ProjectionRect {
     f32 m_Height;                // +0x04
     Vec2f m_Center;              // +0x08
 };
-struct ResProjectionRectData {
+// what every projection resource starts with (0x004C3FB0 writes both clip distances through the same members)
+struct ResProjectionUpdaterData {
+    enum { TYPE_PERSPECTIVE = 0x20000000, TYPE_FRUSTUM = 0x40000000 };
     u32 m_TypeInfo;
     f32 m_Near;                  // +0x04
     f32 m_Far;                   // +0x08
+};
+struct ResPerspectiveProjectionData : public ResProjectionUpdaterData {
+    f32 m_AspectRatio;           // +0x0c
+    f32 m_Fovy;                  // +0x10
+};
+struct ResProjectionRectData : public ResProjectionUpdaterData {
     ProjectionRect m_Rect;       // +0x0c
 };
 class ProjectionResSource {

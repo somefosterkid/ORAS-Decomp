@@ -41,7 +41,9 @@ struct FieldMoveMapData {
 struct FieldMoveWorld {
     u8 pad_0[0x60];
     FieldMoveNetOwner *m_60;
-    u8 pad_64[0x9C];
+    u8 pad_64[0x8C];
+    u16 m_F0;
+    u8 pad_F2[0xE];
     FieldMoveWorkFlags *m_100;
     u8 pad_104[8];
     FieldMoveMapData *m_10C;

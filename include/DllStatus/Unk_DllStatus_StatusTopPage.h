@@ -14,6 +14,7 @@ public:
 struct StatusPagePanel {
     u8 m_pad0[4];
     u8 m_4;
+    void Set4(u8 v);  // removed setter of m_4
     u8 m_pad5[0x17];
     void *m_1c;
 };
@@ -21,6 +22,7 @@ struct StatusPagePanel {
 struct StatusPageList {
     u8 m_pad0[4];
     u8 m_4;
+    void Set4(u8 v);  // removed setter of m_4
     u8 m_pad5[0x13];
     void *m_18;
     u8 m_pad1c[0xD];

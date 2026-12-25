@@ -53,21 +53,33 @@ struct Unk_Vec3LinearTrack : Unk_Vec3LinearTrackBase {
 };
 
 
-struct Unk_Vec3Stepper {
-    virtual ~Unk_Vec3Stepper();
+// What the three stepper classes of DllBattle share (gfl::math::TransBase by RTTI): the points, the time and the flag.
+// Each constructor writes +0x28 and +0x30 before its own vtable and tracks (DllBattle:0x00061554, 0x000616C4).
+struct Unk_Vec3StepperBase {
+    Unk_Vec3StepperBase() : m_frame(0), m_finished(1) {}
+    virtual ~Unk_Vec3StepperBase() {}
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void Init(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, Unk_main_Heap* heap);
+    virtual void Init(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, Unk_main_Heap* heap) = 0;
     Unk_Vec3i m_origin;      // +0x04
     Unk_Vec3i m_target;      // +0x10
     Unk_Vec3i m_current;     // +0x1C
     s32 m_frame;             // +0x28
     s32 m_duration;          // +0x2C
     u8 m_finished;           // +0x30
-    u8 m_pad31[3];
+};
+
+// vtable 0x000E6178, by RTTI gfl::math::TransVec<TransLiner<float>>; beside it stand Unk_Vec3StepperG (0x000E61A4,
+// TransCurveFast) and Unk_Vec3StepperF (0x000E61D0, TransCurveSlow).
+struct Unk_Vec3Stepper : Unk_Vec3StepperBase {
+    Unk_Vec3Stepper() : m_trackX(0), m_trackY(0), m_trackZ(0) {}
+    // DllBattle:0x00061554
+    Unk_Vec3Stepper(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, Unk_main_Heap* heap);
+    virtual ~Unk_Vec3Stepper();
+    virtual void Init(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, Unk_main_Heap* heap);
     Unk_Vec3Track* m_trackX; // +0x34
     Unk_Vec3Track* m_trackY; // +0x38
     Unk_Vec3Track* m_trackZ; // +0x3C

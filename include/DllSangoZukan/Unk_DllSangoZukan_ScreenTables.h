@@ -60,11 +60,14 @@ struct Unk_ZukanScreenCamera {
     Vec3 m_target;
 };
 
-// guard words of the function-local statics
+// the module's first .bss words at 0x00037E68: guard words of the function-local statics and a table pointer
 struct Unk_ZukanStaticGuards {
     u8 unk_0[0x14];
     u32 m_camera;  // +0x14
     u32 m_panes;   // +0x18
+    u8 unk_1c[0x8];
+    u32 m_kinds;   // +0x24: guard of the kinds table (0x8520)
+    const f32 *m_pagePos;  // +0x28: scroll positions of the three pages of the search screen (0x5820)
 };
 
 // the pane list of the second window; six words are filled at first use
