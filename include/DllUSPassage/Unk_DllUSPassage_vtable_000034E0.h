@@ -36,8 +36,7 @@ struct Unk_DllUSPassage_vtable_000034E0_Poly {
 class Unk_DllUSPassage_vtable_000034E0 : public Unk_iface_field_FieldUniqueSequence {
 public:
     explicit Unk_DllUSPassage_vtable_000034E0(Unk_Pokecen_Owner *owner);  // ctor DllUSPassage:00001EF0
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllUSPassage_vtable_000034E0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

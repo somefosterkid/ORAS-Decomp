@@ -32,8 +32,15 @@ struct Unk_GameData3F0E34 {
 };
 
 // an object whose first word points at the game data
+struct Unk_GameDataRef3F0E34_Zone {
+    u8 unk_0[0x30];
+    u8 m_30;  // +0x30: the kind of the area (DllUSAreaWaterSurface:000009C0)
+};
+
 struct Unk_GameDataRef3F0E34 {
     Unk_GameData3F0E34* m_gameData;
+    u8 unk_4[0x28];
+    Unk_GameDataRef3F0E34_Zone *m_2c;  // +0x2c
 };
 
 #endif

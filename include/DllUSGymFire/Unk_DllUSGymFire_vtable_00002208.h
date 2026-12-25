@@ -27,8 +27,7 @@ struct Unk_DllUSGymFire_Elem18 {
 class Unk_DllUSGymFire_vtable_00002208 : public Unk_iface_field_FieldUniqueSequence {
 public:
     Unk_DllUSGymFire_vtable_00002208(Unk_Pokecen_Owner *owner);  // ctor DllUSGymFire:000018C8
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllUSGymFire_vtable_00002208();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

@@ -69,7 +69,7 @@ extern "C" void sub_DllUSGymFlight_00001838(Unk_DllUSGymFlightVtable_00009848 *p
   u8 out[0x38];
   Unk_DllUSGymFlight_Rec_00000218 rec;
   int uVar1 = sub_DllUSGymFlight_00000208(param_1->m_8);
-  Unk_DllUSGymFlight_Obj_00001838 *obj = static_cast<Unk_DllUSGymFlight_Ctx_00001838 *>(param_1->m_8)->m_10c;
+  Unk_DllUSGymFlight_Obj_00001838 *obj = param_1->m_8->m_10c;
   s32 key = obj->m_7c;
   int iVar2 = sub_DllUSGymFlight_00000210(uVar1,param_2);
   if (iVar2 != 0) {

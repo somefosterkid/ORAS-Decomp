@@ -3,6 +3,8 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DDC24.h"
+#include "Unk_DllUSPokecen_vtable_00001094.h"
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
 #include "game/Unk_GameData3F0E34.h"
 
 // a part of the gym that can be shown or hidden (only vtable slot 18 is seen)
@@ -37,14 +39,7 @@ struct Unk_DllUSGymElec_CtxData {
     Unk_GameDataRef3F0E34 *m_1c;
 };
 
-struct Unk_DllUSGymElec_Ctx {
-    u8 m_0[0x24];
-    void *m_24;  // +0x24, passed to the content loader
-    u8 m_28[4];
-    void *m_2c;  // +0x2c, passed to the content loader
-    u8 m_30[0x30];
-    Unk_DllUSGymElec_CtxData *m_60;
-};
+typedef Unk_Pokecen_Owner Unk_DllUSGymElec_Ctx;
 
 class Unk_DllUSGymElec_vtable_00005198;
 
@@ -58,9 +53,9 @@ struct Unk_DllUSGymElec_vtable_00005198_Poly {
     virtual void vf1();
 };
 
-class Unk_DllUSGymElec_vtable_00005198 {
+class Unk_DllUSGymElec_vtable_00005198 : public Unk_iface_field_FieldUniqueSequence {
 public:
-    Unk_DllUSGymElec_vtable_00005198();  // constructor, DllUSGymElec:00003EC4
+    explicit Unk_DllUSGymElec_vtable_00005198(Unk_Pokecen_Owner *owner);  // constructor, DllUSGymElec:00003EC4
     virtual ~Unk_DllUSGymElec_vtable_00005198();  // slots 0,1 (D1,D0), DllUSGymElec:0000402C
     virtual void vf2();  // slot 2, DllUSGymElec:00003DCC
     virtual void vf3();  // slot 3, DllUSGymElec:00000CCC
@@ -74,9 +69,8 @@ public:
     virtual void vf11();  // slot 11, DllUSGymElec:000002D0
     virtual void vf12();  // slot 12, DllUSGymElec:000002D8
     virtual void vf13();  // slot 13, DllUSGymElec:000002CC
-    void *m_4;  // +0x4, 2 fn
     Unk_DllUSGymElec_Ctx *m_8;  // +0x8, the field context the module was started with
-    u32 m_c;  // +0xc, 3 fn
+    Unk_Pokecen_Object *m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 1 fn
     Unk_DllUSGymElec_Parts m_18;  // +0x18..0xb8: the 40 switchable parts of the gym (indexed by the game in a loop)

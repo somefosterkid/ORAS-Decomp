@@ -3,13 +3,15 @@
 #define INCLUDE_UNK_DLLUSAREABRIDGE_VTABLE_000031CC_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_CBridgeBase.h"
 
 
 // module DllUSAreaBridge; vtable of 10 slots
 // RTTI: ...::CSuspensionBridge
 //   base field::CBridgeBase at +0x0
-class Unk_DllUSAreaBridge_vtable_000031CC {
+class Unk_DllUSAreaBridge_vtable_000031CC : public Unk_iface_field_CBridgeBase {
 public:
+    Unk_DllUSAreaBridge_vtable_000031CC() : m_1c(0) {}  // inlined into DllUSAreaBridge:000022F4
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -20,7 +22,6 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    void * m_4;  // +0x4, 5 fn
     void * m_8;  // +0x8, 5 fn
     u32 m_c;  // +0xc, 2 fn
     f32 m_10;  // +0x10, 2 fn  // fieldinfer: was u32, 1 fn (asm)

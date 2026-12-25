@@ -104,12 +104,26 @@ struct Unk_Pokecen_Manager {
 
 
 // what the owner passes to the constructor: two values are read here
+struct Unk_DllUSGymElec_CtxData;
+struct Unk_DllUSGymFlight_Obj_00001838;
+
+// the field context every area sequence gets
 struct Unk_Pokecen_Owner {
     u32 m_00;
     Unk_main_Heap *m_04;
     u32 m_08;
     u32 m_0c;
     void *m_10;
+    u8 unk_14[0x10];
+    void *m_24;
+    u8 unk_28[0x4];
+    void *m_2c;
+    u8 unk_30[0x30];
+    Unk_DllUSGymElec_CtxData *m_60;  // +0x60
+    u8 unk_64[0x8c];
+    u16 m_f0;  // +0xf0: the kind of map part (DllUSAreaBridge:000022F4)
+    u8 unk_f2[0x1a];
+    Unk_DllUSGymFlight_Obj_00001838 *m_10c;  // +0x10c: goes to every cursor and shape call (DllUSGymFlight:00001838)
 };
 
 class Unk_DllUSPokecen_vtable_00001094 {

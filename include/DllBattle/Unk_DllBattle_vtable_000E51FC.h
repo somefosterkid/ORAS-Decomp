@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E51FC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE120.h"
+#include "Unk_main_vtable_005DDF40.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E51FC_Poly {
@@ -70,14 +72,22 @@ struct Unk_DllBattle_vtable_000E51FC_Poly {
     virtual void vf61();
 };
 
+struct Unk_DllBattle_vtable_000E51FC_Scene {
+    u8 unk_0[0x1ec];
+    Unk_main_vtable_005DDF40 *m_1ec;  // +0x1ec: the scene the particle's node hangs in
+};
+
+struct Unk_DllBattle_vtable_000E51FC_Owned {
+    virtual ~Unk_DllBattle_vtable_000E51FC_Owned();
+};
+
 // module DllBattle; vtable of 48 slots
 // RTTI: btl::BtlvParticle
 //   base btl::BtlvObject at +0x0 (Unk_DllBattle_vtable_000E50C4)
 class Unk_DllBattle_vtable_000E51FC {
 public:
     Unk_DllBattle_vtable_000E51FC();  // ctorgen g6t1011: DllBattle:00029B3C (stores the vptr, in no vtable slot)
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllBattle_vtable_000E51FC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(f32 f0, f32 f1, f32 f2);  // slot 4 (parameters: lower bound from code)
@@ -167,12 +177,13 @@ public:
     u32 m_a8;  // +0xa8, 2 fn
     u8 m_ac;  // +0xac, 3 fn
     u8 unk_AD[0xb];
-    void * m_b8;  // +0xb8, 2 fn
+    Unk_DllBattle_vtable_000E51FC_Scene *m_b8;  // +0xb8, 2 fn
     u32 m_bc;  // +0xbc, 1 fn
     u8 m_c0;  // +0xc0, 2 fn
-    u8 unk_C1[0x93];
-    Unk_DllBattle_vtable_000E51FC_Poly *m_154;  // +0x154, 2 fn, slots called 0x4
-    void * m_158;  // +0x158, 2 fn
+    u8 unk_C1[0x3];
+    Unk_main_vtable_005DE120 m_c4;  // +0xc4: the node in the scene
+    Unk_DllBattle_vtable_000E51FC_Owned *m_154;  // +0x154, 2 fn, slots called 0x4
+    Unk_DllBattle_vtable_000E51FC **m_158;  // +0x158, 2 fn
 };
 
 // 32-bit layout: at least 0x15c bytes (highest member seen); allocation sites disagree or are absent

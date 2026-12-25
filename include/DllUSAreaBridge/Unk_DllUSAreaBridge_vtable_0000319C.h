@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSAREABRIDGE_VTABLE_0000319C_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_CBridgeBase.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSAreaBridge_vtable_0000319C_Poly {
@@ -78,7 +79,7 @@ struct Unk_DllUSAreaBridge_vtable_0000319C_Poly {
 // module DllUSAreaBridge; vtable of 10 slots
 // RTTI: field::CWaterBridge
 //   base field::CBridgeBase at +0x0
-class Unk_DllUSAreaBridge_vtable_0000319C {
+class Unk_DllUSAreaBridge_vtable_0000319C : public Unk_iface_field_CBridgeBase {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -90,7 +91,6 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    void * m_4;  // +0x4, 5 fn
     void * m_8;  // +0x8, 5 fn
     f32 m_c;  // +0xc, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_10;  // +0x10, 2 fn
