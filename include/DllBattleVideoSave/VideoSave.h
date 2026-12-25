@@ -84,7 +84,8 @@ struct Unk_DllBattleVideoSave_vtable_00003320 : Unk_DllBattleVideoSave_vtable_00
     u8 unk_21[0x17];
     Unk_DllBattleVideoSave_Obj* m_obj; // +0x38
     Unk_DllBattleVideoSave_Ctx* m_ctx; // +0x3c
-    u8 unk_40[0x10];
+    u8 unk_40[8];
+    bool (Unk_DllBattleVideoSave_vtable_00003320::*m_48)();  // +0x48: the wait test of state 2
     u32 m_value50;
     u32 m_value54;
     u8 m_value58;
