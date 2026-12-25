@@ -19,6 +19,8 @@ struct Unk_main_GridCursorStates {
     void (Unk_main_vtable_005DD2F8::*m_1c)();  // +0x1c, the member function the list state switches to (sub_main_00353EDC)
     Unk_main_GridCursorFn m_24;
     Unk_main_GridCursorFn m_2c;
+    s32 m_34;  // +0x34, two words read by sub_main_00354274
+    s32 m_38;  // +0x38
 };
 
 struct Unk_main_GridCursorTween {
