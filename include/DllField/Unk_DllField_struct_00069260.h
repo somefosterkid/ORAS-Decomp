@@ -80,11 +80,16 @@ struct Unk_DllField_struct_00069260 {
     u32 m_174;
     u32 m_178;
     u32 m_17c;
-    u32 m_180;
-    u32 m_184;
-    u32 m_188;
-    u32 m_18c;
-    u32 m_190;
+    union {
+        struct {
+            u32 m_180;
+            u32 m_184;
+            u32 m_188;
+            u32 m_18c;
+            u32 m_190;
+        };
+        u32 m_180List[5];
+    };
     f32 m_194;
     u32 m_198;
     Unk_DllField_struct_00069260_19C *m_19c;
