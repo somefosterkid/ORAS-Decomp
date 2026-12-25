@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllBattle/Unk_sub_DllBattle_00086A00.h"
+#include "DllBattle/Unk_DllBattle_this_00005DF4.h"
 
 #include "proto/f_DllBattle_000003A8.h"
 struct Unk_DllBattle_Slot;
@@ -133,10 +134,34 @@ struct Unk_DllBattle_CmdSpan {
 struct Unk_DllBattle_CmdQueue;  // the commands run side by side (0xA8CC)
 struct Unk_DllBattle_CmdLink;  // the object at +0x54 the commands arrive through (0x7ABBC, 0xADC30)
 
+class Unk_DllBattle_Cmd;
+typedef bool (Unk_DllBattle_Cmd::*Unk_DllBattle_CmdStepFn)(int *seq, const u32 *args);
+
+// one running command: its step, its words, its sequence number and the id list it works with (none when m_num is 0)
+struct Unk_DllBattle_CmdEntry {
+    Unk_DllBattle_CmdStepFn m_fn;
+    u8 m_unk08[4];
+    u32 m_args[16];
+    int m_seq;
+    bool m_done;
+    Unk_DllBattle_CmdIdList m_list;
+};
+struct Unk_DllBattle_CmdQueue {
+    u32 m_num;
+    Unk_DllBattle_CmdEntry m_entry[1];  // m_num of them
+};
+
+// the object at +0xd8 (only its +9 byte is read, by Cmd::StepC55C)
+struct Unk_DllBattle_CmdD8 {
+    u8 unk_0[9];
+    u8 m_9;
+};
+struct Unk_DllBattle_Ctx;
+
 // Battle script command handler object (unknown identity).
 class Unk_DllBattle_Cmd {
 public:
-    typedef bool (Unk_DllBattle_Cmd::*StepFn)(int *seq, const u32 *args);
+    typedef Unk_DllBattle_CmdStepFn StepFn;
     typedef bool (Unk_DllBattle_Cmd::*HandlerFn)(int *seq);
     // 0x1C-byte rows of data_DllBattle_000DBC68: a command id and its handler per m_91
     struct HandlerRow {
@@ -154,7 +179,8 @@ public:
     Unk_DllBattle_Snd40 *m_snd40;
     u8 m_unk44[0x10];
     Unk_DllBattle_CmdLink *m_link;
-    u8 m_unk58[0x39];
+    u8 m_unk58[0x38];
+    u8 m_90;
     u8 m_91;
     u8 m_92;  // sequence number of Step7608
     u8 m_unk93[0x15];
@@ -162,7 +188,12 @@ public:
     u32 m_b0;
     u8 m_unkB4[0x14];
     Unk_DllBattle_Target *m_target;
-    u8 m_unkCC[0x94];
+    u8 m_unkCC[8];
+    s32 m_d4;
+    Unk_DllBattle_CmdD8 *m_d8;
+    Unk_DllBattle_Ctx *m_dc;
+    u8 m_e0;
+    u8 m_unkE1[0x7f];
     u32 m_160;
     u8 m_unk164[0x1c];
     Unk_DllBattle_CmdIdList m_list180;
@@ -170,13 +201,32 @@ public:
     u8 m_unk1C8[0x18];
     HandlerFn m_handler;
     int m_handlerSeq;
-    u8 m_unk1EC[0x8c];
+    u8 m_unk1EC[0xc];
+    Unk_DllBattle_this_00005DF4 m_msg;  // +0x1f8: the message being built
+    u8 m_unk21C[0x5c];
     u8 m_278[16];
+    u8 m_unk288[0x1c];
+    Unk_DllBattle_CmdQueue m_queue;  // +0x2a4: 16 entries, the first one in m_queue
+    Unk_DllBattle_CmdEntry m_queueMore[15];
+    s8 m_c28;
+    s8 m_c29;
 
     // true while the command still has to wait (compiled to a constant and removed by the linker)
     static bool IsBusy();
 
     bool Step92A8(int *seq);
+    bool Step7294(int *seq, const u32 *args);
+    bool Step73D4(int *seq, const u32 *args);
+    bool Step8C30(int *seq, const u32 *args);
+    bool StepC260(int *seq, const u32 *args);
+    bool StepC55C(int *seq, const u32 *args);
+    bool Cmd7C54(u32 unused, const u32 *args);
+    bool Cmd87DC(u32 unused, const u32 *args);
+    bool Cmd8E30(u32 unused, const u32 *args);
+    bool Cmd8F48(u32 unused, const u32 *args);
+    bool Step8A2C(int *seq);
+    bool Step9310(int *seq);
+    bool StepD89C(int *seq);
     bool RunQueue(Unk_DllBattle_CmdQueue *queue);
     bool StepCE64(int *seq, const u32 *args);
     // m_next is the sync step: the steps below then answer "done" at once
@@ -202,20 +252,6 @@ public:
     bool StepDCC0(int *seq, const u32 *args);
     bool StepF744(int *seq, const u32 *args);
     bool StepF7FC(int *seq, const u32 *args);
-};
-
-// one running command: its step, its words, its sequence number and the id list it works with (none when m_num is 0)
-struct Unk_DllBattle_CmdEntry {
-    Unk_DllBattle_Cmd::StepFn m_fn;
-    u8 m_unk08[4];
-    u32 m_args[16];
-    int m_seq;
-    bool m_done;
-    Unk_DllBattle_CmdIdList m_list;
-};
-struct Unk_DllBattle_CmdQueue {
-    u32 m_num;
-    Unk_DllBattle_CmdEntry m_entry[1];  // m_num of them
 };
 
 #endif
