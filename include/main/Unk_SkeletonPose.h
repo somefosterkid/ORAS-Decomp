@@ -34,13 +34,24 @@ extern "C" void sub_main_00540C40(nw::ut::AllocMoveArray<Unk_CopiedMtx34> *array
 
 namespace nw { namespace ut {
 template <> inline AllocMoveArray<Unk_CopiedMtx34>::~AllocMoveArray() { sub_main_00540C40(this); }
+// code.bin 0x002FD6F8: the walk over the range [first, last) indexes from first (empty destructor, loop stays)
+template <class T> __forceinline void DestroyRange(T *first, T *last) {
+    for (T *it = first; it < last; ++it) first[it - first].~T();
+}
 template <> inline AllocMoveArray<Unk_PoseTransform>::~AllocMoveArray() {
-    Clear();
+    Unk_PoseTransform *elements = m_Elements;
+    DestroyRange(elements, m_End);
+    m_End = elements;
     if (m_Allocator != 0 && m_Elements != 0) {
         m_Allocator->Free(m_Elements);
     }
 }
 } }
+
+// the matrix array whose destructor is code.bin 0x00540C40 (declared only: every destructor returns this)
+struct Unk_MtxArray_sub_00540C40 : public nw::ut::AllocMoveArray<Unk_CopiedMtx34> {
+    ~Unk_MtxArray_sub_00540C40();
+};
 
 struct Unk_SkeletonRes {
     u8 m_Pad00[0x18];

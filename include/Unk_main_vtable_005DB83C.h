@@ -46,6 +46,8 @@ struct Unk_EntrySinkRef {
 class Unk_main_vtable_005DB83C {
 public:
     virtual ~Unk_main_vtable_005DB83C();
+    // empty: the game's deleting destructor tail-branches and frees nothing
+    void operator delete(void *) {}
     virtual void vf2_();  // slot 2 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf3();  // slot 3 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 18 slots in the binary)
