@@ -1,2 +1,4 @@
 _ZN24Unk_main_vtable_005DDC4CC1Ev = 0x00381F48
 _ZN14GymFlightBlockC1Ev = DllUSGymFlight:0x00000340
+_ZN30Unk_DllBattle_SharedLayoutSlotD1Ev = 0x00480070
+_ZN35Unk_DllBattle_struct_000648E8_EntryC1Ev = DllBattle:0x00002168

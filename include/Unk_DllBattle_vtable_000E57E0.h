@@ -2,6 +2,9 @@
 #ifndef UNK_DLLBATTLE_VTABLE_000E57E0_H
 #define UNK_DLLBATTLE_VTABLE_000E57E0_H
 #include "Vec3.h"
+#include "Unk_main_Member3A7FF0.h"
+#include "Unk_main_Pair371E20.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E6178.h"
 
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_PokeParam.h"
@@ -376,6 +379,16 @@ struct Unk_DllBattle_LayoutSlot {
     u8 m_14;
 };
 
+// the slot at +0x26c gives its layouts back
+void sub_00486EF8(Unk_DllBattle_LayoutSlot *slot);
+struct Unk_DllBattle_OwnedLayoutSlot : Unk_DllBattle_LayoutSlot {
+    ~Unk_DllBattle_OwnedLayoutSlot() { sub_00486EF8(this); }
+};
+
+struct Unk_DllBattle_SharedLayoutSlot : Unk_DllBattle_LayoutSlot {
+    ~Unk_DllBattle_SharedLayoutSlot();  // code.bin:00480070
+};
+
 class Unk_DllBattle_vtable_000E57E0;
 struct Unk_DllBattle_Sub190_84;
 struct Unk_DllBattle_Sub190_80;
@@ -738,7 +751,7 @@ public:
     bool m_12c;  // +0x12c: the gauges follow the size of their model (0x00045104)
     u8 unk_12D[0x3];
     u32 field_130;  // +0x130, a guess: from 1 function
-    u8 unk_134[0x4];
+    Unk_main_Elem3A7FF0 m_134;  // +0x134
     u32 m_138;  // fieldinfer: +0x138, 1 fn (asm)
     u32 m_13c;  // fieldinfer: +0x13c, 1 fn (asm)
     u32 m_140;  // fieldinfer: +0x140, 1 fn (asm)
@@ -767,7 +780,7 @@ public:
     u8 m_1b4;  // +0x1b4: width from 1 function(s)
     u8 unk_1B5[0x3];
     u32 m_1b8[2];  // +0x1b8: sound handles, m_1b0 is the running one (-1: none); 0x000422A0, both zeroed by the ctor
-    u8 unk_1C0[0x8];
+    Unk_main_Elem3A7FF0 m_1c0[2];  // +0x1c0
     Unk_DllBattle_Obj *field_1C8;  // slots called through it: 0x4 | +0x1c8, a guess: a pointer, from 2 functions
     u32 m_1cc;  // +0x1cc: width from 1 function(s)
     u32 m_1d0;  // +0x1d0: width from 1 function(s)
@@ -798,8 +811,8 @@ public:
     u8 m_264;  // +0x264: width from 1 function(s)
     bool m_265;  // +0x265: width from 1 function(s)
     u8 unk_266[0x6];
-    Unk_DllBattle_LayoutSlot m_26c;
-    Unk_DllBattle_LayoutSlot m_284;
+    Unk_DllBattle_OwnedLayoutSlot m_26c;
+    Unk_DllBattle_SharedLayoutSlot m_284;
     u8 unk_29C[0x14];
     Unk_DllBattle_this_00037334 *m_2b0[2];
     void *m_2b8;  // +0x2b8: the input device manager (sub_00117550)
@@ -845,9 +858,8 @@ public:
     bool field_4B8[3];  // +0x4b8: per slot; which of two waits runs (0x00046C88, 0x0004860C)
     u8 field_4BB;  // +0x4bb, a guess: from 1 function
     bool m_4bc[3];  // +0x4bc: per slot, waited for and cleared by 0x00046C88 (bool: loaded with a split offset)
-    u8 unk_4BF[0x75];
-    u32 m_534;  // fieldinfer: +0x534, 1 fn (asm)
-    u8 unk_538[0x15c];
+    u8 unk_4BF[0x1];
+    Unk_main_Pair371E20 m_4c0;  // +0x4c0
     Unk_main_0037858C *field_694;
     u8 unk_698[0x4];  // +0x698: nothing seen to use it
     u32 field_69C;  // +0x69c, a guess: from 1 function
@@ -919,9 +931,9 @@ public:
     BtlRotationSelect *m_768;  // +0x768: only in a rotation battle
     u8 unk_76C[0x4];
     u32 m_770;  // +0x770
-    u8 unk_774[0x18];
-    u32 m_78c;  // fieldinfer: +0x78c, 1 fn (asm)
-    u8 unk_790[0x85];
+    Unk_DllBattle_vtable_000E6178 m_774;  // +0x774
+    Unk_DllBattle_vtable_000E6178 m_7b4;  // +0x7b4
+    u8 unk_7F4[0x21];
     u8 m_815;  // fieldinfer: +0x815, 2 fn (asm)
     u8 unk_816[0x22];
     u8 m_838;  // +0x838
@@ -931,7 +943,7 @@ public:
     s32 m_83c;  // +0x83c: a countdown, random 20..29 (sub_DllBattle_000805FC)
     u8 unk_840[0x4];
     u32 field_844;  // +0x844, a guess: from 1 function
-    u32 m_848;  // +0x848: nothing seen to use it
+    Unk_main_Elem3A7FF0 m_848;  // +0x848
     u32 field_84C;  // +0x84c, a guess: from 1 function
     u32 field_850;  // +0x850, a guess: from 1 function
     u8 unk_854[0x4];
