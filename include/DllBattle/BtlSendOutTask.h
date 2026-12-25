@@ -70,6 +70,8 @@ class BtlBallEffect;
 // Vec3, which the copies here show.
 struct BtlBallMotion {
     virtual ~BtlBallMotion();
+    virtual void vf2();
+    virtual const Vec3 *vf3();  // 0xC: the current position (0x0007F9B0)
     Vec3 m_origin;            // +0x04
     Vec3 m_target;            // +0x10
     Vec3 m_current;           // +0x1C

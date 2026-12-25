@@ -13,7 +13,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" void sub_DllBattle_0007E834(s32 arg0, Unk_sub_DllBattle_0007E834_Arg1 *arg1) {
+extern "C" void sub_DllBattle_0007E834(BtlTask *arg0, Unk_sub_DllBattle_0007E834_Arg1 *arg1) {
     s32 temp_r0;
     Unk_sub_DllBattle_0007E834_temp_r4 *temp_r4;
 

@@ -64,7 +64,7 @@ public:
     virtual void vf46();
     virtual void vf47();
     virtual void vf48();
-    virtual void vf49();
+    virtual void vf49();  // 0xC4
     virtual void vf50();
     virtual void vf51();
     virtual void vf52();
@@ -75,7 +75,7 @@ public:
     virtual u32 vf57();           // 0xE4: nonzero: the motion ended
     virtual void vf58();
     virtual void vf59();
-    virtual void vf60();
+    virtual void vf60(s32 a1, s32 a2, s32 a3, s32 a4);  // 0xF0 (0x000822BC)
     virtual void vf61(s32 kind, Vec3 *pos);  // 0xF4: the position of attach point kind (g6t1005, sub_DllBattle_0005AA20)
     virtual void vf62();
     virtual void vf63();
