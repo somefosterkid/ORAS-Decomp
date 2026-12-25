@@ -66,7 +66,10 @@ struct Unk_main_AnimTarget_00391A0C {
 };
 
 struct Unk_main_AnimOwner_00391A0C {
-    u8 unk_0[0x24];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    u8 unk_4[0x20];
     Unk_main_AnimResource_00391A0C **m_24;
     u8 unk_28[0x10];
     Unk_main_AnimList_00391A0C *m_38;

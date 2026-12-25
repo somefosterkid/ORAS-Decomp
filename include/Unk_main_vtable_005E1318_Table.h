@@ -70,14 +70,16 @@ public:
     u8 m_unkDC[8];
     u32 m_e4;
     u8 m_unkE8[4];
-    u8 m_ec;
-    u8 m_unkED[3];
+    union {
+        u32 m_flagsEC;  // bit 20 mirrors into bit 3 of m_f4 (code.bin 0x00398FD0)
+        u8 m_ec;
+    };
     u32 m_f0Dirty : 3;
     u32 m_f0_3 : 3;
     u32 m_f0_6 : 3;
     u32 m_f0_9 : 3;
     u32 m_f0_12 : 20;
-    u8 m_unkF4[4];
+    u32 m_f4;
     ModelSampler m_samplers[3];  // +0xF8
     u32 m_110;
     u8 m_unk114[0x1c];

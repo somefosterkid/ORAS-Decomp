@@ -4247,7 +4247,7 @@ where,symbol,source,key
 0x0033F138,sub_main_0033F138,src/main/g6t4840/main_0033F138.cpp,a8c288b6d2b8a1ed
 0x0033F1E8,sub_0033F1E8,src/main/unsorted/UnkSmallHelpers.cpp,a3e910112cd2ec60
 0x0033F204,sub_0033F204,src/main/generated/tiny_002.cpp,bbc2723a1767493d
-0x0033F23C,sub_main_0033F23C,src/main/landlint/main_0033F23C.cpp,d0f4ca6fdf8ea20a
+0x0033F23C,sub_main_0033F23C,src/main/landlint/main_0033F23C.cpp,f0fe86ce1a9237c0
 0x0033F278,sub_0033F278,src/main/unsorted/sub_0033F278.cpp,b930e03468e67410
 0x0033F280,sub_main_0033F280,src/main/landlint/main_0033F280.cpp,79ae5fb052fb8e6b
 0x0033F360,_ZN24Unk_main_vtable_005DCDA0D0Ev,src/main/dtors/Unk_main_vtable_005DCDA0.cpp,94de83ab59ef25aa
@@ -4594,6 +4594,7 @@ where,symbol,source,key
 0x00355EF8,sub_main_00355EF8,src/main/landlint/main_00355EF8.cpp,6386245817466ab0
 0x00355FD8,sub_main_00355FD8,src/main/landlint/main_00355FD8.cpp,1f6c1d6a5e8ac526
 0x003560F0,sub_main_003560F0,src/main/g6t4978/main_003560F0.cpp,87e0f6a715fdbf90
+0x003562AC,sub_main_003562AC,src/main/landlint/main_003562AC.cpp,8568adc59f3d3461
 0x003564A8,sub_main_003564A8,src/main/landlint/fpic/main_003564A8.cpp,5693fd461d15702a
 0x003564D4,sub_003564D4,src/main/generated/tiny_002.cpp,ec16157397c952f5
 0x003564E8,sub_003564E8,src/main/unsorted/Unk_main_small_00353EDC.cpp,52102983d9bc5f09
@@ -4750,6 +4751,7 @@ where,symbol,source,key
 0x003619FC,sub_003619FC,src/main/generated/tiny_002.cpp,150d9568e8b5f609
 0x00361A10,sub_00361A10,src/main/unsorted/Unk_main_small_00353EDC.cpp,6eb4884cf5a3d82d
 0x00361A5C,sub_main_00361A5C,src/main/g6t4978/main_00361A5C.cpp,0a5b37f521e190a0
+0x00361C28,sub_00361C28,src/main/landlint/fpregNoai/main_00361C28.cpp,a590da9f6211fc57
 0x00361E20,sub_main_00361E20,src/main/autoport/main_00361BE8.cpp,9714f388dd883101
 0x00361E68,sub_00361E68,src/main/unsorted/Unk_main_small_00353EDC.cpp,4d5f82f3ded4b031
 0x00361EB4,sub_00361EB4,src/main/unsorted/sub_00361EB4.cpp,9f1c65b0b347e309
@@ -4969,6 +4971,7 @@ where,symbol,source,key
 0x0036D684,sub_main_0036D684,src/main/landlint/main_0036D684.cpp,dd1e411e223b999e
 0x0036D710,sub_main_0036D710,src/main/landlint/fpreg/main_0036D710.cpp,1851c453efdf1c4e
 0x0036D7AC,sub_main_0036D7AC,src/main/landlint/fpreg/main_0036D7AC.cpp,e205908f67ab952f
+0x0036D834,sub_main_0036D834,src/main/landlint/fpreg/main_0036D834.cpp,152ded30c04ad651
 0x0036D954,sub_main_0036D954,src/main/landlint/fpreg/main_0036D954.cpp,0e0844180f910612
 0x0036DAA8,sub_main_0036DAA8,src/main/landlint/fpreg/main_0036DAA8.cpp,edb839be064f40fe
 0x0036DC0C,_ZN24Unk_main_vtable_005DD5B43vf3Ejj,src/main/autoport/main_0036DC0C.cpp,fedaf75a9a633594
@@ -5324,6 +5327,7 @@ where,symbol,source,key
 0x003881A4,sub_003881A4,src/main/upstream/AnimationSlots.cpp,980d88dbdeba1ff6
 0x00388268,_ZN3gfl3grp3g3d5Light9UpdateEnvEv,src/main/gfl/grp/g3d/Light.cpp,982016ee4768f0a5
 0x00388328,sub_main_00388328,src/main/landlint/fpreg/main_00388328.cpp,93ccad13b8806342
+0x00388824,sub_main_00388824,src/main/landlint/fpreg/main_00388824.cpp,52af605a1bd3b6e5
 0x003892B8,sub_main_003892B8,src/main/landlint/main_003892B8.cpp,49b57fdca8a74e7a
 0x003892D0,sub_main_003892D0,src/main/landlint/main_003892D0.cpp,33cd3bb6369e97b7
 0x00389398,sub_main_00389398,src/main/landlint/main_00389398.cpp,8859e27f5fcf953f
@@ -5372,7 +5376,8 @@ where,symbol,source,key
 0x00391788,sub_00391788,src/main/generated/tiny_002.cpp,11c6acd3b0ddabae
 0x003917A0,sub_main_003917A0,src/main/landlint/main_003917A0.cpp,187322c55d6b10d8
 0x003917CC,sub_003917CC,src/main/generated/tiny_002.cpp,6474c7e0ed55522d
-0x003919DC,sub_main_003919DC,src/main/landlint/main_003919DC.cpp,5a2e6e72d10b26ae
+0x003919DC,sub_main_003919DC,src/main/landlint/main_003919DC.cpp,664c40db7b0fecf1
+0x00391A0C,sub_main_00391A0C,src/main/landlint/fpregO2/main_00391A0C.cpp,ae7b7064ed61943a
 0x00391AA8,sub_00391AA8,src/main/generated/tiny_002.cpp,6ce2fc742913ab73
 0x00391CE4,sub_00391CE4,src/main/generated/tiny_002.cpp,9de779592e0bca53
 0x00391CE8,sub_00391CE8,src/main/generated/tiny_002.cpp,27a2719b8a89cf18
@@ -5468,6 +5473,7 @@ where,symbol,source,key
 0x00398E20,sub_main_00398E20,src/main/autoport/main_00398E20.cpp,9571c4c989bc1d60
 0x00398E98,sub_main_00398E98,src/main/landlint/main_00398E98.cpp,c10f55ae92ce05af
 0x00398F9C,sub_main_00398F9C,src/main/autoport/main_00398D10.cpp,dc18bb0b669c1095
+0x00398FD0,sub_main_00398FD0,src/main/landlint/main_00398FD0.cpp,0b606492e944f248
 0x00399028,_ZN3gfl3grp3g3d8H3dModel13SetMatFieldDDEjh,src/main/gfl/grp/g3d/H3dModel.cpp,b40ef7a2960ec47c
 0x0039904C,sub_0039904C,src/main/unsorted/sub_0039904C.cpp,2c78054235987f0d
 0x003990BC,_ZN3gfl3grp3g3d8H3dModel13SetMatFieldDFEjh,src/main/gfl/grp/g3d/H3dModel.cpp,a88b08104a348f3e
@@ -5491,6 +5497,7 @@ where,symbol,source,key
 0x00399BD0,sub_main_00399BD0,src/main/autoport/main_00399BD0.cpp,3114f37bc9d563cd
 0x00399CD0,sub_main_00399CD0,src/main/autoport/main_00399CD0.cpp,c72d5276ba50e218
 0x00399D0C,sub_main_00399D0C,src/main/landlint/main_00399D0C.cpp,7a7753e1cd82a710
+0x0039A284,sub_main_0039A284,src/main/landlint/fpreg/main_0039A284.cpp,33d45f6d24b10e40
 0x0039AE98,Unk_main_vtable_005E118C::vf5,src/main/unsorted/Unk_main_vtable_005E118C_slots.cpp,0c25ab8e16ed2a80
 0x0039B514,sub_main_0039B514,src/main/landlint/main_0039B514.cpp,307618ab3920173e
 0x0039B580,_ZN3gfl3grp3g3d8H3dModel8SetPosE8EPK4Vec3,src/main/gfl/grp/g3d/H3dModel.cpp,34336c05c4c40c21
@@ -5553,6 +5560,7 @@ where,symbol,source,key
 0x003A145C,Unk_main_vtable_005DE230D1Ev,src/main/unsorted/Unk_main_vtable_005DE230.cpp,8e1b063a87b8df53
 0x003A194C,sub_main_003A194C,src/main/landlint/main_003A194C.cpp,cb76d01275ba70ac
 0x003A1A44,sub_main_003A1A44,src/main/landlint/fpreg/main_003A1A44.cpp,1c23554c3645d8ea
+0x003A1DDC,sub_main_003A1DDC,src/main/landlint/fpreg/main_003A1DDC.cpp,5bac290132abe525
 0x003A2158,sub_003A2158,src/main/generated/tiny_003.cpp,f7718b4824b41bb4
 0x003A2170,sub_003A2170,src/main/generated/tiny_003.cpp,d323f9783fdcdcfd
 0x003A22D8,sub_003A22D8,src/main/unsorted/sub_003A22D8.cpp,83da152901405f78

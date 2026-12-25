@@ -8,9 +8,13 @@
 struct H3dMaterialState;
 
 // +0x30 of this block: the data whose +4 is the table sub_main_004B9FBC searches (names are guesses)
+struct Unk_H3dAnim_Block {
+    u32 m_0;
+    u32 m_4[1];  // the name dictionary
+};
 struct Unk_H3dAnim_Data {
     u8 m_0[0x30];
-    u8 *m_30;
+    Unk_H3dAnim_Block *m_30;
 };
 struct Unk_H3dAnim_Res {
     u8 m_0[0x40];
