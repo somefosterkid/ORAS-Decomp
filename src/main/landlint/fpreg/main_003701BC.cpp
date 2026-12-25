@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x003701BC sub_main_003701BC
 #include "types.h"
 #include "Unk_main_vtable_005DD8CC.h"

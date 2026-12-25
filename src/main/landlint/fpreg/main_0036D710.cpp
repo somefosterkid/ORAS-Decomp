@@ -19,13 +19,12 @@ static inline void SetPath(u16 *dst, s16 *path) {
 }
 
 extern "C" s32 sub_main_0036D710(Unk_main_FileTask_0036CCE4 *task, Unk_main_Heap_0036CCE4 *heap, s32 priority, s16 *path, Unk_main_FileTask_0036CCE4_Span span) {
-    Unk_main_FileTask_0036CCE4_Span v = span;
     if (task->m_10 != 0) {
         return 0;
     }
     sub_main_0011C7AC(task);
     SetPath(task->m_1c, path);
-    task->m_438 = v;
+    task->m_438 = span;
     task->f_0036C908(heap, priority, 8);
     return 1;
 }
