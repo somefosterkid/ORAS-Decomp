@@ -62,7 +62,7 @@ struct Unk_DllTownmap_Request {
 
 // Object of 0x70 bytes made by Unk_DllTownmap_vtable_0000F488::vf2; only the offsets are the game's.
 struct Unk_DllTownmap_vtable_0000F168 {
-    Unk_DllTownmap_vtable_0000F168(Unk_DllTownmap_Param* param, const TownmapShared* shared) {
+    Unk_DllTownmap_vtable_0000F168(void* param, const TownmapShared* shared) {
         m_3c.Set(shared->m_base + 0x13140, shared->m_table);
         m_44 = shared->m_1f0;
         m_48 = 0;
@@ -76,7 +76,7 @@ struct Unk_DllTownmap_vtable_0000F168 {
         m_4c.m_8 = 0;
         m_buf18 = 0;
         m_1c = 0;
-        m_step.m_param = param;
+        m_step.m_param = static_cast<Unk_DllTownmap_Param*>(param);
         m_38 = 0;
         m_6c = 0;
         m_step.m_state = 0;

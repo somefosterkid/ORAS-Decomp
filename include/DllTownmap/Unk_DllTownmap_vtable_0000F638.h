@@ -45,7 +45,7 @@ struct Unk_DllTownmap_vtable_0000F488 : Unk_DllTownmap_vtable_0000F638 {
     virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     Unk_main_Heap* m_heap;
     Unk_DllTownmap_vtable_0000F168* m_worker24;
-    Unk_DllTownmap_Param* m_param;  // +0x28, the constructor's parameter
+    void* m_param;  // +0x28, the constructor's parameter
 };
 
 #endif

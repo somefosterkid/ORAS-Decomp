@@ -6,7 +6,9 @@ struct Unk_Table3C_Rec {
     u8 unk_0[4];
     u16 m_4;
     u16 m_6;
-    u8 unk_8[0x34];
+    u8 unk_8[4];
+    u16 m_c;
+    u8 unk_e[0x2e];
 };
 struct Unk_Table3C_Data {
     u32 m_count;                  // +0x0
