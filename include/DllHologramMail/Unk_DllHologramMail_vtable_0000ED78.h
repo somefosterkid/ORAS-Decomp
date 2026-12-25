@@ -20,6 +20,27 @@ struct Unk_DllHologramMail_vtable_0000ED78_Poly {
     virtual void vf9(u32 a1);
 };
 
+// the callee of 19AC's two forwarding arms (slot 4 takes the word stored beside the pointer)
+struct Unk_DllHologramMail_ED78Listener {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(s32 a1);
+};
+// what m_4c points to
+struct Unk_DllHologramMail_ED78Item {
+    u8 unk_0[0x18];
+    s32 m_18;
+    Unk_DllHologramMail_ED78Listener *m_1c;
+};
+// what m_5c points to
+struct Unk_DllHologramMail_ED78Main {
+    u8 unk_0[0x8324];
+    s32 m_8324;
+    Unk_DllHologramMail_ED78Listener *m_8328;
+};
+
 // module DllHologramMail; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::NetworkProc
@@ -42,11 +63,11 @@ public:
     void *m_2c;  // +0x2c, the constructor argument
     Unk_main_vtable_005DD490 m_30;  // +0x30, its destructor is called by ours (vtproc)
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_48;  // +0x48, 2 fn, slots called 0x24
-    void * m_4c;  // +0x4c, 1 fn
+    Unk_DllHologramMail_ED78Item *m_4c;  // +0x4c, 1 fn
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_50;  // +0x50, 1 fn, slots called 0x24
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_54;  // +0x54, 2 fn, slots called 0x24
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_58;  // +0x58, 1 fn, slots called 0x24
-    Unk_DllHologramMail_vtable_0000ED78_Poly *m_5c;  // +0x5c, 3 fn, slots called 0x24
+    Unk_DllHologramMail_ED78Main *m_5c;  // +0x5c, 3 fn, slots called 0x24
     s8 m_60;  // +0x60, 3 fn
     u8 m_61;  // +0x61, 1 fn
 };
