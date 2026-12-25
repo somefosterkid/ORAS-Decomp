@@ -32,6 +32,7 @@ struct UsGymModelSetup {
     s32 m_8;
     s32 m_c;
     UsGymModelSetup() : m_0(0), m_4(1), m_8(4), m_c(0) {}
+    UsGymModelSetup(const UsGymOption &o) : m_0(o.m_0), m_4(o.m_4), m_8(4), m_c(0) {}
 };
 
 // an animation or effect bound to a model
