@@ -12,10 +12,19 @@ class Unk_WorldMatrixContext;
 
 // one bone of the skeleton resource
 struct Unk_ResBoneHead {
-    u32 m_Signature;
+    s32 m_NameOffset;
     u32 m_Flags;          // +0x04
-    s32 m_NameOffset;     // +0x08
+    s32 m_Index;          // +0x08
     s32 m_ParentIndex;    // +0x0c
+    s32 m_ParentOffset;   // +0x10, self-relative, as the next three
+    s32 m_ChildOffset;    // +0x14
+    s32 m_PreviousSiblingOffset;  // +0x18
+    s32 m_NextSiblingOffset;      // +0x1c
+    nw::gfx::ResTransform m_Transform;   // +0x20
+    Mtx34 m_LocalMatrix;                 // +0x44
+    Mtx34 m_WorldMatrix;                 // +0x74
+    Mtx34 m_InverseBaseMatrix;           // +0xa4, times the world matrix = the skinning matrix (0x004B4248)
+    u32 m_BillboardMode;                 // +0xd4, low byte: 0 = none, 1..6 the cases of 0x004B554C
     u32 IsSegmentScaleCompensate() const { return (m_Flags & 0x20) >> 5; }
 };
 
@@ -88,6 +97,8 @@ public:
     virtual Unk_SkeletonPoseArray *WorldPose();      // slot 5
     virtual void vf6();
     virtual Unk_SkeletonMatrixArray *WorldMatrices();  // slot 7
+    virtual void vf8();
+    virtual Unk_SkeletonMatrixArray *SkinningMatrices();  // slot 9 (0x004B4248)
     void *m_Unk04;
     Unk_ResSkeletonHead *m_Res;      // +0x08
     Unk_SkeletonOwner *m_Owner;      // +0x0c
