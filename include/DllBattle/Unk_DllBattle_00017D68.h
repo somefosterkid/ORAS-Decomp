@@ -11,12 +11,6 @@
 struct Unk_main_struct_001D6CD8_A2;
 
 // the member at +0x918 of Unk_DllBattle_00017D68; only its getter (0x00072C7C) is known
-// one head byte of the list m_0 points to
-struct Unk_DllBattle_00072C7C_Head {
-    u8 m_count : 4;
-    u8 m_type : 3;
-    u8 m_flag : 1;
-};
 struct Unk_DllBattle_00072C7C {
     const u8 *m_0;
     u32 m_4 : 31;
