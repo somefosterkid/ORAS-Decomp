@@ -5,10 +5,7 @@
 
 extern "C" void *sub_DllPokeList_000003B4(void *, u8);
 
-struct Unk_DllPokeList_partyRef_00008450 {
-    u8 unk_0[0x8];
-    void *m_8;
-};
+class Unk_main_vtable_005D47E0;
 
 struct Unk_DllPokeList_slots_00008450 {
     u8 unk_0;
@@ -33,7 +30,7 @@ struct Unk_DllPokeList_party_00008450 {
     u8 unk_36[0x1a];
     s8 m_50[0x6];
     u8 unk_56[0x12];
-    Unk_DllPokeList_partyRef_00008450 *m_68;
+    Unk_main_vtable_005D47E0 *m_68;
 
     void *Get(u8 i) const {
         if (m_4 == 0) {
