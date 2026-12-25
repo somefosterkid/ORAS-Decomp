@@ -436,5 +436,61 @@ template <typename T> __forceinline bool PushBackInlined(AllocMoveArray<T> *arra
     return ok;
 }
 
+// The append and the resize inlined whole into their caller when the elements are single words (g6t3905: the scene node's
+// child list, code.bin 0x0031C5B4 and its callers, and the animation evaluators' member lists, 0x002F01CC). The copy is
+// CopyRange, so the source range and the new buffer meet the empty test before the buffer is named.
+template <typename T> __forceinline bool GrowInlined(AllocMoveArray<T> *array, s32 capacity) {
+    if (array->Capacity() >= capacity) {
+        return true;
+    }
+    if (array->m_Allocator == 0 || (array->m_SizeWord & 0xC0000000) != (static_cast<u32>(ARRAY_VARIABILITY) << 30)) {
+        return false;
+    }
+    T *elements = static_cast<T *>(array->m_Allocator->Alloc(sizeof(T) * capacity, 0x20));
+    if (elements == 0) {
+        return false;
+    }
+    s32 size = 0;
+    if (array->m_Elements != array->m_End) {
+        CopyRange(array->m_Elements, array->m_End, elements);
+        size = array->Size();
+    }
+    if (array->m_Elements != 0) {
+        array->m_Allocator->Free(array->m_Elements);
+    }
+    array->m_End = elements + size;
+    array->m_Elements = elements;
+    AllocMoveArray<T>::SetCapacityBits(array->m_SizeWord, capacity);
+    return true;
+}
+template <typename T> __forceinline bool AppendInlined(AllocMoveArray<T> *array, const T &value) {
+    bool ok = true;
+    s32 capacity = array->Capacity();
+    if (!(capacity > array->Size())) {
+        ok = GrowInlined(array, capacity != 0 ? capacity * 2 : 1);
+    }
+    if (ok) {
+        T *slot = array->m_End;
+        if (slot != 0) {
+            *slot = value;
+        }
+        array->m_End = array->m_End + 1;
+    }
+    return ok;
+}
+template <typename T> __forceinline void ResizeInlined(AllocMoveArray<T> *array, s32 count) {
+    if (count < array->Size()) {
+        if (count < 0) {
+            count = 0;
+        }
+        array->m_End = array->m_Elements + count;
+    } else {
+        if (!GrowInlined(array, count)) {
+            count = array->Capacity();
+        }
+        array->m_End = array->m_Elements + count;
+    }
+}
+
 } }
 #endif
