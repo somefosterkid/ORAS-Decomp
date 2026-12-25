@@ -8,14 +8,22 @@
 // module code.bin; vtable of 3 slots
 // RTTI: imgdb::FileWriter
 //   base (long name, see classgraph.json) at +0x0
-class Unk_main_vtable_005DF684 {
+// The part its inlined base constructor sets up: the game stores the class's vtable after m_4 and m_8.
+class Unk_main_vtable_005DF684_Base {
+public:
+    Unk_main_vtable_005DF684_Base() {}
+    Unk_main_vtable_005DF684_Base(u32 a1, const u8 &flag = 1) : m_4(a1), m_8(flag) {}
+    virtual ~Unk_main_vtable_005DF684_Base() {}
+    u32 m_4;  // +0x4, 2 fn
+    u8 m_8;  // +0x8, 3 fn
+    u8 unk_9[0x3];
+};
+
+class Unk_main_vtable_005DF684 : public Unk_main_vtable_005DF684_Base {
 public:
     Unk_main_vtable_005DF684(u32 a1);  // ctor code.bin:00409CAC
     virtual ~Unk_main_vtable_005DF684();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 2 fn
-    u8 m_8;  // +0x8, 3 fn
-    u8 unk_9[0x3];
     u32 m_c;  // +0xc, 3 fn
 };
 
