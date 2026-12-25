@@ -61,7 +61,10 @@ struct Unk_main_UnitOwnData {
     u64 m_18;
     u8 m_20[8];
     u32 m_28;
+    u8 m_2c[8];
+    u8 m_34;    // selector read by sub_main_00443340
 
+    u8 GetKind() const { return m_34; }
     void GetKey(Unk_Key16_0016BD7C& key) const { key.m_0 = m_28; key.m_8 = m_18; }
 };
 
