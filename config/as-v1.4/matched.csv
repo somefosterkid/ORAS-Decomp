@@ -8710,9 +8710,13 @@ where,symbol,source,key
 0x0046E920,sub_main_0046E920,src/main/landlint/main_0046E920.cpp,4ea9dd35d39b8f38
 0x0046E9A8,sub_main_0046E9A8,src/main/landlint/main_0046E9A8.cpp,835b36ed2fe332d8
 0x0046EE80,sub_main_0046EE80,src/main/landlint/main_0046EE80.cpp,b7f9095983806c5f
+0x0046EF00,sub_main_0046EF00,src/main/landlint/main_0046EF00.cpp,72eff6cc7f249398
 0x0046EF94,sub_0046EF94,src/main/generated/tiny_004.cpp,6fd99c2351d8dcd9
+0x0046EFBC,sub_main_0046EFBC,src/main/landlint/main_0046EFBC.cpp,1821d48060504c02
 0x0046F02C,sub_main_0046F02C,src/main/landlint/main_0046F02C.cpp,b33814c54ca98165
 0x0046F0A0,sub_main_0046F0A0,src/main/landlint/main_0046F0A0.cpp,0b8321a8f61ceada
+0x0046F154,sub_main_0046F154,src/main/landlint/main_0046F154.cpp,280b4de2952446ef
+0x0046F3B4,sub_main_0046F3B4,src/main/landlint/main_0046F3B4.cpp,d2d767a34b045a2e
 0x0046F43C,sub_main_0046F43C,src/main/landlint/fpreg/main_0046F43C.cpp,0e854ada7ee62478
 0x0046F8A0,sub_main_0046F8A0,src/main/landlint/fpreg/main_0046F8A0.cpp,5d1b872e895582bf
 0x0046FC58,sub_main_0046FC58,src/main/autoport/main_0046FC58.cpp,dbb2598861b5481b
@@ -8724,6 +8728,7 @@ where,symbol,source,key
 0x00470D4C,sub_main_00470D4C,src/main/Unk_main_00470D4C.cpp,d14439a09569d408
 0x00470EC0,sub_00470EC0,src/main/generated/tiny_004.cpp,0bfe3d084de2a770
 0x00471848,sub_00471848,src/main/generated/tiny_004.cpp,f6ba5b877c8d2c92
+0x00471864,sub_main_00471864,src/main/landlint/fpreg/main_00471864.cpp,c2f778f861df7938
 0x004718D4,sub_main_004718D4,src/main/landlint/main_004718D4.cpp,922e7e3335097623
 0x004718F8,sub_main_004718F8,src/main/m2c/main_004716F4.cpp,2e6a31aed40e7b64
 0x00471928,sub_main_00471928,src/main/landlint/fpreg/main_00471928.cpp,ab4d01494a4b2275
