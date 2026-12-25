@@ -35,7 +35,7 @@ extern "C" void sub_DllHologramMail_00000398(u32 handle, const Unk_DllHologramMa
 extern "C" int sub_DllHologramMail_000003B0(Unk_DllHologramMail_Layout *layout);
 extern "C" bool sub_DllHologramMail_000003C0(Unk_DllHologramMail_Layout *layout);
 extern "C" int sub_DllHologramMail_000060F0(void *page);
-extern "C" void sub_DllHologramMail_00007A34(Unk_DllHologramMail_this_000060F0 *page, s8 dir);
+extern "C" bool sub_DllHologramMail_00007A34(Unk_DllHologramMail_this_000060F0 *page, s8 dir);
 extern "C" void sub_DllHologramMail_00007B18(void *page, int anim);
 
 #endif
