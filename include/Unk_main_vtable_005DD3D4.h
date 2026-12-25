@@ -4,11 +4,11 @@
 
 #include "HeapNew.h"
 #include "Unk_main_vtable_005DD408.h"
-#include "Unk_main_vtable_005DD044.h"
 #include "Unk_main_vtable_005DE3BC.h"
 
 // owns an array of m_8 owned objects (m_4), destroyed in order, then the array
 class Unk_main_vtable_005DD5D4;
+class Unk_main_vtable_005DD044;
 
 class Unk_main_vtable_005DD3D4 {
 public:
