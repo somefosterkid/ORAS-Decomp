@@ -9,7 +9,7 @@ struct Unk_sub_main_0036251C_Arg0 {
     u8 pad_0[40];
     Unk_sub_main_0036251C_temp_r0 *m_28;
     s32 m_2c;
-    s32 m_30;
+    void *m_30;
 };
 
 #endif

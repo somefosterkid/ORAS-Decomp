@@ -3,10 +3,10 @@
 #include "types.h"
 #include "main/ChunkBuf.h"
 #include "main/ChunkOwner.h"
+#include "main/sub_003DBB4C.h"
 #include "Unk_MainState.h"
 #include "Unk_main_vtable_005E1930.h"
 #include "main/Unk_00437910.h"
-extern "C" void sub_003DBB4C(ChunkOwner *o, u32 idx);
 extern "C" void sub_003DB9A0(ChunkOwner *o, u16 id, const void *src, u32 n, u32 idx) {
     if (idx >= 2) sub_00126174(0, 0, 0);
     if (n >= 0xC84) sub_0011F074(0, 0, 0);

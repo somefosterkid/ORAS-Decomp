@@ -21,7 +21,7 @@ struct DllBagSortEntry {
 
 struct DllBagCtxSub {
     u8 pad[0x10];
-    s32 m_10;
+    void *m_10;
 };
 
 struct DllBagSelectCtx {

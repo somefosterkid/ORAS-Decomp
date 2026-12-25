@@ -3,10 +3,22 @@
 
 #include "types.h"
 
-// Parameter block copied by sub_main_0048E51C. Names are guesses.
+struct Unk_DllField_struct_0009E764_34;
+struct Unk_DllField_Owner_0009CED4;
+
+// Parameter block copied by sub_main_0048E51C, filled by DllField 0x0009CED4. Names are guesses.
 struct Unk_Params48E51C {
-    f32 m_00[8];
-    u32 m_20[3];
+    s32 m_0;
+    s32 m_4;
+    s32 m_8;
+    s32 m_c;
+    s32 m_10;
+    u8 *m_14;
+    s32 m_18;
+    s32 m_1c;
+    f32 m_20;
+    Unk_DllField_struct_0009E764_34 *m_24;
+    Unk_DllField_Owner_0009CED4 *m_28;
 };
 struct Unk_Owner48E51C {
     u8 m_00[0xC];
