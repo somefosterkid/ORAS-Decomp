@@ -30,7 +30,7 @@ struct Unk_DllVSDemo_vtable_000034CC_Arg {
 
 class Unk_DllVSDemo_vtable_000034CC : public Unk_main_vtable_005D4794 {
 public:
-    Unk_DllVSDemo_vtable_000034CC(f32 a1);  // ctor DllVSDemo:00002974 (a1 -> m_28, passed in r1)
+    Unk_DllVSDemo_vtable_000034CC(u32 a1);  // ctor DllVSDemo:00002974 (a1 -> m_28, passed in r1)
     virtual ~Unk_DllVSDemo_vtable_000034CC();  // slots 0,1
     virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -41,7 +41,10 @@ public:
     virtual void vf8();  // slot 8
     Unk_main_Heap *m_20;  // +0x20, the heap of the system
     Unk_DllVSDemo_vtable_000033E0 *m_24;  // +0x24, the main system
-    f32 m_28;  // +0x28, passed on to the main system (the constructor gets it in r1)
+    union {
+        u32 m_28;  // +0x28, the constructor gets it in r1
+        f32 m_28f;  // the same word, loaded as a float when slot 2 passes it to the main system
+    };
 };
 
 // 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
