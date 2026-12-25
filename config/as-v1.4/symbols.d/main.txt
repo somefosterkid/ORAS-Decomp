@@ -161,3 +161,4 @@ _ZZ8Vec3ZerovE6s_zero = code.bin:0x006AD50C
 _ZZ8Vec4ZerovE6s_zero = code.bin:0x006AD518
 _ZZ13Mtx34IdentityvE10s_identity = code.bin:0x006AD54C
 _ZZ24Unk_GetIdentityTransformvE9sIdentity = code.bin:0x006AD5D4
+_ZTV24Unk_main_vtable_005DF2AC = code.bin:0x005DF2A4
