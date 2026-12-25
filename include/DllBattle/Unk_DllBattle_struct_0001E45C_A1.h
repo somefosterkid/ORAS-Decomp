@@ -19,7 +19,7 @@ struct Unk_DllBattle_Nib14 {
 };
 
 // what a slot shows: id, three byte values read for that id, a flag byte
-struct Unk_DllBattle_SlotData {
+struct Unk_DllBattle_PartySlotData {
     u16 m_0;
     u8 m_2;
     u8 m_3;
@@ -29,9 +29,9 @@ struct Unk_DllBattle_SlotData {
 };
 
 // 14 bytes: the current data, the copy made of it (sub_DllBattle_00063FA0), a use flag
-struct Unk_DllBattle_Slot {
-    Unk_DllBattle_SlotData m_0;
-    Unk_DllBattle_SlotData m_6;
+struct Unk_DllBattle_PartySlot {
+    Unk_DllBattle_PartySlotData m_0;
+    Unk_DllBattle_PartySlotData m_6;
     s8 m_c;
     u8 m_d;
 };
@@ -60,7 +60,7 @@ struct Unk_DllBattle_struct_0001E45C_A1 {
     u8 m_109;  // +0x109, classgrow: game access sites
     u8 m_10a;  // +0x10a, classgrow: game access sites
     u8 unk_10B[0xb];
-    Unk_DllBattle_Slot m_116[4];  // +0x116
+    Unk_DllBattle_PartySlot m_116[4];  // +0x116
     u16 m_14e;  // +0x14e, classgrow: game access sites
     u8 unk_150[0x2];
     u8 m_152;
