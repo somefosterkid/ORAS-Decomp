@@ -184,6 +184,12 @@ struct ResFrustumProjection {
     nw::lyt::Vec2 m_Offset;                     // +0x14
 };
 
+// what GetResource of a projection updater points to
+struct CameraProjectionRes {
+    u32 m_Type;
+    f32 m_Near;
+};
+
 class CameraUpdater {
 public:
     virtual void v0();
