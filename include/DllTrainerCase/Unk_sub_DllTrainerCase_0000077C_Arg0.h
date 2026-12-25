@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllTrainerCase_0000077C_Arg0 {
     u8 pad_0[8];
-    u32 m_8;
+    void *m_8;
 };
 
 #endif

@@ -1,0 +1,9 @@
+#ifndef INCLUDE_DLLSANGOINTRO_SUB_DLLSANGOINTRO_000003F8_H
+#define INCLUDE_DLLSANGOINTRO_SUB_DLLSANGOINTRO_000003F8_H
+
+#include "types.h"
+#include "G6T4610Objects.h"
+
+extern "C" Unk_SI3794_Anim *sub_DllSangoIntro_000003F8(s32 a0, s32 a1);
+
+#endif

@@ -6,7 +6,7 @@
 #include "types.h"
 
 extern s32 data_DllTrainerCase_00003FC0;
-extern u8 data_DllTrainerCase_00004028[];
+extern s32 data_DllTrainerCase_00004028[];
 extern void * data_DllTrainerCase_000069AC;
 
 #endif

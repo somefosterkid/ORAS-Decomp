@@ -9,11 +9,11 @@ typedef unsigned long long u64;
 
 
 #include "Vec3.h"
-extern "C" s32 sub_DllSparringMenu_00000358(s32, s32, s32, Vec3 *);
+extern "C" s32 sub_DllSparringMenu_00000358(Unk_main_vtable_005DCC80_Target *, s32, s32, Vec3 *);
 
 extern "C" void sub_DllSparringMenu_000037B8(Unk_DllSparringMenu_vtable_00006ACC *arg0, s32 arg1) {
     Vec3 sp0;
-    s32 temp_r4;
+    Unk_main_vtable_005DCC80_Target *temp_r4;
 
     temp_r4 = arg0->m_28->m_0->m_4;
     if (arg1 != 0) {

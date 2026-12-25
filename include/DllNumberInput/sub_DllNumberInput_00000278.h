@@ -1,0 +1,9 @@
+#ifndef INCLUDE_DLLNUMBERINPUT_SUB_DLLNUMBERINPUT_00000278_H
+#define INCLUDE_DLLNUMBERINPUT_SUB_DLLNUMBERINPUT_00000278_H
+
+#include "types.h"
+#include "G6T4610Objects.h"
+
+extern "C" void sub_DllNumberInput_00000278(u32 a0);
+
+#endif

@@ -1,0 +1,9 @@
+#ifndef INCLUDE_DLLTRAINERCASE_SUB_DLLTRAINERCASE_000002F8_H
+#define INCLUDE_DLLTRAINERCASE_SUB_DLLTRAINERCASE_000002F8_H
+
+#include "types.h"
+#include "G6T4610Objects.h"
+
+extern "C" Unk_TC134C_Pane *sub_DllTrainerCase_000002F8(Unk_TC134C_Layout *a0, s32 a1);
+
+#endif

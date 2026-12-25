@@ -16,6 +16,13 @@ struct Unk_DllTrainerCase_vtable_00004620_Poly {
 // module DllTrainerCase; vtable of 13 slots
 // RTTI: ...::TrainerViewController
 //   base ...::ViewController at +0x0
+struct Unk_DllTrainerCase_vtable_00004620_Target {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3(s32 a1);
+};
+
 class Unk_DllTrainerCase_vtable_00004620 : public Unk_iface_app_trainercase_ViewController {
 public:
     virtual void vf0();  // slot 0
@@ -33,7 +40,7 @@ public:
     virtual void vf12();  // slot 12
     Unk_DllTrainerCase_vtable_00004620_Poly *m_4;  // +0x4, 1 fn, slots called 0xc
     void * m_8;  // +0x8, 2 fn
-    Unk_DllTrainerCase_vtable_00004620_Poly *m_c;  // +0xc, 1 fn, slots called 0xc
+    Unk_DllTrainerCase_vtable_00004620_Target *m_c;  // +0xc, 1 fn, slots called 0xc
 };
 
 // 32-bit layout: at least 0x10 bytes (highest member seen); allocation sites disagree or are absent

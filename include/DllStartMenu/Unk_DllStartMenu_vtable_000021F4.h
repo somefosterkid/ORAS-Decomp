@@ -8,7 +8,19 @@
 #include "DllStartMenu/Unk_DllStartMenu_vtable_000021F4_Objects.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
-typedef Unk_main_vtable_005DCCE8 Unk_DllStartMenu_vtable_000021F4_Poly;  // the view: RTTI app::ui::UIView, slots 5,6 = its destructor
+// the view: RTTI app::ui::UIView, slots 5,6 = its destructor; the members past it that this module reads (g6t4610)
+struct Unk_SM_ViewAnim;
+struct Unk_SM_ViewSys {
+    virtual ~Unk_SM_ViewSys();
+};
+struct Unk_DllStartMenu_View : public Unk_main_vtable_005DCCE8 {
+    u8 unk_74[0x4];
+    u8 m_78;
+    u8 unk_79[0x37];
+    Unk_SM_ViewSys *m_b0;
+    Unk_SM_ViewAnim *m_b4;
+};
+typedef Unk_DllStartMenu_View Unk_DllStartMenu_vtable_000021F4_Poly;
 
 // module DllStartMenu; vtable of 7 slots
 // RTTI: ...::MainSystem
