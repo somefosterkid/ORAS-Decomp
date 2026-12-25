@@ -90,7 +90,7 @@ bool Unk_DllBattle_vtable_000E57E0::f_000418B4() {
 }
 
 // DIFFER regs (r0/r2/r3 order), 6 tries: 0x00041A34 f_00041A34
-void Unk_DllBattle_vtable_000E57E0::f_00041A34(u32 a, u32 b) {
+void Unk_DllBattle_vtable_000E57E0::f_00041A34(u32 a, BtlMessageWait *b) {
     TraceStep(0xa37);
     f_DllBattle_000AB7B8(m_190, a, 0);
     m_190->m_3dc.m_dc = b;
