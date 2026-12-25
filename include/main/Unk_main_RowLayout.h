@@ -74,7 +74,9 @@ public:
     f32 m_98;                    // +0x98 scroll position of the step
     u8 unk_9c[0x1c];
     u8 m_b8;                     // +0xb8
-    u8 unk_b9[0x17];
+    u8 unk_b9[0x3];
+    s32 m_bc;                    // +0xbc row of the cursor after the step
+    u8 unk_c0[0x10];
     s32 *m_d0;                   // +0xd0 row ids
     u8 m_d4;                     // +0xd4
     u8 m_d5;                     // +0xd5
