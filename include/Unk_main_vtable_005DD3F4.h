@@ -7,7 +7,7 @@
 #include "main/Unk_main_LytSetUp.h"
 
 struct Unk_main_Heap;
-struct Unk_sub_main_004C8E40_Arg0;
+struct Unk_sub_main_004C8B20_Arg0;
 struct Unk_main_LytUtil_Res;
 
 // What a cursor is created from (0x54 bytes); the constructor 0x00356514 copies it to +0x8 of the object.
@@ -43,7 +43,7 @@ public:
     virtual ~Unk_main_vtable_005DD3F4();  // slots 0,1
     virtual void vf2();  // slot 2
 
-    Unk_sub_main_004C8E40_Arg0 *m_4;  // +0x04, the layout (0x0035C5C0)
+    Unk_sub_main_004C8B20_Arg0 *m_4;  // +0x04, the layout (0x0035C5C0)
     Unk_main_CursorSetUp m_setUp; // +0x08
     void *m_5c;                   // +0x5c
     s32 m_60;                     // +0x60
