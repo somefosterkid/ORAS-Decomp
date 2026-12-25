@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" void sub_main_0045D74C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+class Unk_main_SaveTable_0045D74C;
+
+extern "C" void sub_main_0045D74C(void *obj, u8 *dst, Unk_main_SaveTable_0045D74C *table, u32 a3, s32 all);
 
 #endif

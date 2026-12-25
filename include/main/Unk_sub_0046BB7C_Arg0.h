@@ -8,7 +8,7 @@ struct Unk_sub_0046BB7C_Arg0 {
     u16 m_0;
     u8 m_2;
     u8 m_3;
-    u8 m_4;
+    s8 m_4;
     u8 m_5;
     u8 pad_6[2];
     u32 m_8;
