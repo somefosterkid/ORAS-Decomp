@@ -65,7 +65,7 @@ public:
     u32 m_f4;
     f32 m_f8;
     u8 m_unkFC[0x1A4 - 0xFC];
-    FieldRec m_1a4[2];
+    FieldRec m_1a4[2];          // the current and the next camera key
     u8 m_unk1F4[0x34C - 0x1F4];
     u32 m_34c;
 };
@@ -115,7 +115,9 @@ public:
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp);
     // "mov r0, rX; ldr r0, [r0, #0x100]; ldr r0, [r0, #0xaa0]" is Get100()->GetAA0()
     FieldMgr100* Get100() const;
-    u8 m_unk104[0x14C - 0x104];
+    u8 m_unk104[0x10C - 0x104];
+    FieldMoveMapData* m_10c;    // the grid map (DllField 000896E0)
+    u8 m_unk110[0x14C - 0x110];
     void* m_14c;                // the input of the move codes (DllField 000E1C38)
     // armlink inlined and dropped it (src/DllField/removed/FieldSysChain.cpp)
     void* Get14C() const;
@@ -127,6 +129,7 @@ public:
     void* m_170;
     u8 m_unk174[0x19C - 0x174];
     void* m_19c;
+    void* m_1a0;                // what the gym warp events start (DllField 00028A40, stub 000018B0) and end (00028930, stub 00001878)
 };
 
 class FieldSysMgr {

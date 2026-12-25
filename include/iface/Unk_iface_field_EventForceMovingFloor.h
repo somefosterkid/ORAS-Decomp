@@ -8,7 +8,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
 
-struct Unk_DllField_vtable_00107728_18;
+class FieldMgr48;
 
 // g6t1373: its base is gamesystem::GameEvent (005D47C0: DllField:0002B180 calls that constructor on this).
 class Unk_iface_field_EventForceMovingFloor : public Unk_main_vtable_005D47C0 {
@@ -17,7 +17,7 @@ public:
     virtual bool vf6() = 0;  // slot 6
     virtual void vf7() = 0;  // slot 7
     virtual void vf8() = 0;  // slot 8
-    Unk_DllField_vtable_00107728_18 *m_18;  // +0x18
+    FieldMgr48 *m_18;  // +0x18
     void *m_1c;  // +0x1c
     void *m_20;  // +0x20
     u32 m_24;  // +0x24
