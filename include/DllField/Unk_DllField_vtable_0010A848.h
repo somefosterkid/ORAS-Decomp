@@ -75,6 +75,7 @@ public:
     virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
+    inline void RequestForm(u8 form, u16 arg);  // 00088138, FieldUnitForm.h
     Unk_DllField_vtable_00107254_8 *m_8;  // +0x8, classgrow: game access sites
     void * m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, classgrow: game access sites
@@ -90,7 +91,7 @@ public:
     u8 m_25;  // fieldinfer: +0x25, 3 fn (asm)
     u8 m_26;  // fieldinfer: +0x26, 2 fn (asm)
     u8 unk_27[0x1];
-    u16 m_28;  // +0x28, classgrow: game access sites
+    s16 m_28;  // +0x28, classgrow: game access sites; -1 = none (00088138)
     u16 m_2a;  // fieldinfer: +0x2a, 1 fn (asm)
     u32 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
     u8 m_30;  // +0x30, classgrow: game access sites
