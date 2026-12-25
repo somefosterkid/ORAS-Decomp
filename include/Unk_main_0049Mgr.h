@@ -6,7 +6,7 @@
 
 class Unk_main_0049Heap : public Unk_main_Heap {
 public:
-    virtual s32 GetId();
+    virtual Unk_main_Heap *GetId();  // the heap the file is loaded from (0x0036EF58 calls its slots)
 };
 
 struct Unk_main_0049Parent {

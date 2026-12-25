@@ -1,0 +1,11 @@
+#ifndef INCLUDE_DLLFIELD_SUB_DLLFIELD_0009273C_H
+#define INCLUDE_DLLFIELD_SUB_DLLFIELD_0009273C_H
+
+#include "types.h"
+
+class Unk_DllFieldSlots;
+struct Unk_Key16_0016BD7C;
+
+extern "C" void sub_DllField_0009273C(Unk_DllFieldSlots *view, const Unk_Key16_0016BD7C *key, s32 a, s32 b);
+
+#endif

@@ -1,0 +1,7 @@
+#ifndef INCLUDE_DLLCONTESTRESULT_SUB_DLLCONTESTRESULT_00000260_H
+#define INCLUDE_DLLCONTESTRESULT_SUB_DLLCONTESTRESULT_00000260_H
+#include "types.h"
+
+extern "C" void sub_DllContestResult_00000260(u32 *guard);
+
+#endif

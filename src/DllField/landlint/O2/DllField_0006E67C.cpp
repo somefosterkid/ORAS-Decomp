@@ -5,7 +5,7 @@
 #include "DllField/sub_DllField_000008A0.h"
 #include "DllField/sub_DllField_00003A00.h"
 
-extern "C" void sub_DllField_00074158(Unk_DllField_vtable_0010A998 *self, s32 a1, s32 a2, s32 a3);
+#include "DllField/sub_DllField_00074158.h"
 
 static __forceinline void FlagOn(Unk_DllField_vtable_0010A998 *self, s32 id, s32 value)
 {

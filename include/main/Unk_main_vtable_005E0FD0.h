@@ -20,7 +20,7 @@ struct Unk_main_Heap;
 // the owner of the icons: m_10 has m_8 places, the free ones are 0
 struct Unk_main_vtable_005E0FD0_Source {
     u32 m_0;
-    u32 m_4;
+    void *m_4;
     s16 m_8;
     u8 unk_a[6];
     Unk_main_vtable_005E1100 **m_10;

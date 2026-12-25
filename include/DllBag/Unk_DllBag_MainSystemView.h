@@ -17,7 +17,7 @@ struct Unk_DllBag_MainSystemPanels {
     void *m_0;  // the arc the sheets are read from
     u32 m_4;
     u8 unk_8[0x4];
-    u32 m_c;
+    void *m_c;
     void *m_10;  // 9 reads, first argument of the list calls
     Unk_main_Sheet0034CE9C *m_14;
     Unk_main_struct_0034AE08 *m_18;

@@ -31,6 +31,11 @@ struct Unk_DllField_EffectArgs {
     s32 m_useSub4;
     s32 m_kind8;
 };
+// object at +0x64 of the holder; DllField 0x00095AC8 passes the address of +0xac0 as a text
+struct Unk_DllField_EffectSys48Holder_64 {
+    u8 unk_0[0xac0];
+    u8 m_ac0[4];
+};
 struct Unk_DllField_EffectSys48Holder {
     u8 unk_0[0x18];
     void *m_18;  // +0x18, landlint_m2c owner fold
@@ -39,6 +44,8 @@ struct Unk_DllField_EffectSys48Holder {
     Unk_DllField_EffectSys48Holder_2C *m_2c;  // +0x2c, landlint_m2c owner fold
     u8 unk_30[0x18];
     Unk_DllField_EffectSys48Holder_48 *m_sys48;
+    u8 unk_4c[0x18];
+    Unk_DllField_EffectSys48Holder_64 *m_64;
 };
 struct Unk_DllField_EffectPark {
     void *m_00;         // g6t1004: the handle DllField 0x00052798 / 0x000536EC pass to import 0x1030

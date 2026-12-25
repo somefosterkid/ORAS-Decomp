@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllUSGymFlight_00000208(void *a0);
+struct FieldMgr60;
+extern "C" FieldMgr60 *sub_DllUSGymFlight_00000208(void *a0);
 
 #endif

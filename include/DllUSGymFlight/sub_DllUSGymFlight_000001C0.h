@@ -1,0 +1,7 @@
+#ifndef INCLUDE_DLLUSGYMFLIGHT_SUB_DLLUSGYMFLIGHT_000001C0_H
+#define INCLUDE_DLLUSGYMFLIGHT_SUB_DLLUSGYMFLIGHT_000001C0_H
+#include "types.h"
+
+extern "C" void sub_DllUSGymFlight_000001C0(s32 sound, s32 a);
+
+#endif

@@ -24,7 +24,7 @@ extern "C" s32 sub_DllBag_0000D12C(DllBagSelectSelf *self, s32 step) {
         sub_DllBag_000008C8(blk->m_0->m_3c, 1);
         sub_DllBag_00012E14(ctx->m_0, 1, &self->m_5c);
     }
-    s32* p_832 = &ctx->m_0->m_8;
+    void ** p_832 = &ctx->m_0->m_8;
     sub_DllBag_000001E8((*p_832), 2, 3, 0);
 self->m_8.m_3c = 0x10; s32 r = 4; Set_(&self->m_58->m_2c, true); return r;
 }

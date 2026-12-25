@@ -3,7 +3,7 @@
 #include "DllBag/DllBagLists.h"
 extern "C" s32 sub_DllBag_00000258(s32, u16 *, u16 *);
 extern "C" s32 sub_DllBag_00000568(s32);
-extern "C" s32 sub_DllBag_00000570(s32, s32, s32, u16, s32);
+extern "C" s32 sub_DllBag_00000570(void *, s32, s32, u16, s32);
 extern "C" s32 sub_DllBag_00000648(s32);
 extern "C" s32 sub_DllBag_00000650(s32);
 extern "C" s32 sub_DllBag_0000D098(void *);
@@ -17,7 +17,7 @@ extern "C" s32 sub_DllBag_0000842C(DllBagSelectSelf *self) {
         DllBagSelectCtx *c2 = self->m_58;
         u16* a_72 = &sp4;
         sub_DllBag_00000258(c2->m_4->m_10, a_72, &sp8);
-        s32* p_80 = &c2->m_0->m_8;
+        void ** p_80 = &c2->m_0->m_8;
         
         sub_DllBag_00000570(((*p_80)), 2, 0, sp4, sp8);
         c2->m_36 = sp4;

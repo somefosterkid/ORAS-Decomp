@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Unk_main_LytUtil.h"
 #include "gfl/grp/RenderTargetController.h"
+#include "DllBattle/Sheet0034CE9C.h"
 // Layout from the offsets sub_DllBattle_000949C4 touches. Names guessed.
 struct Unk_DllBattle_000949C4_Rec {
     union {
@@ -54,6 +55,6 @@ struct Unk_DllBattle_000949C4 {
     u8 unk_fc[0x110 - 0xfc];
     gfl::grp::RenderTargetController *m_110;
     u8 unk_114[4];
-    void *m_118;
+    Unk_main_Sheet0034CE9C *m_118;
 };
 #endif

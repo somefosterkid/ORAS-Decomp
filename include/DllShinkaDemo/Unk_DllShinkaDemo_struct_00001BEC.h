@@ -9,8 +9,14 @@ struct Unk_DllShinkaDemo_struct_00001BEC {
     void *m_4;  // +0x4, classgrow: game access sites
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
-    u32 m_10;  // +0x10, classgrow: game access sites
-    u32 m_14;  // +0x14, classgrow: game access sites
+    // +0x10: the running state, also copied as one 8-byte value from the state table
+    union {
+        u64 m_state10;
+        struct {
+            u32 m_10;
+            u32 m_14;
+        };
+    };
     s32 m_18;
     u32 m_1c;  // +0x1c, classgrow: game access sites
     u32 m_20;  // +0x20, classgrow: game access sites

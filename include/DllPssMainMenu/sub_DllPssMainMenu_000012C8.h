@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPssMainMenu_000012C8(void *a0, s32 a1, s32 a2);
+class Unk_DllPssMainMenu_vtable_000033D0;
+
+extern "C" void sub_DllPssMainMenu_000012C8(Unk_DllPssMainMenu_vtable_000033D0 *a0, s32 a1, s32 a2);
 
 #endif

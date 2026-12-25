@@ -3,6 +3,8 @@
 #define INCLUDE_DLLBATTLE_BTLPANELS_H
 
 #include "DllBattle/BtlEventHandlers.h"
+#include "Unk_main_LytUtil.h"
+#include "gfl/grp/RenderTargetController.h"
 
 // The battle's bottom-screen panels that show pokemon and moves. A panel has one or more layouts; a function
 // that shows something takes the layout and the number of a pane in it. Every class and field name is a guess.
@@ -13,7 +15,8 @@ struct Btl_String {
 
 struct Btl_Panel {
     void* unk_0;
-    u8 unk_4[0x18];
+    Unk_main_LytUtil unk_4;
+    u8 unk_C[0x10];
     void* unk_1C;
     u8 unk_20[0xc];
     u32 unk_2C;
@@ -37,7 +40,7 @@ struct Btl_PanelDC : Btl_Panel {
 struct Btl_PanelE0 : Btl_Panel {
     Unk_DllBattle_PokeParam* unk_D4;
     u8 unk_D8[8];
-    void* unk_E0;  // the layout
+    gfl::grp::RenderTargetController* unk_E0;  // the layout
 };
 
 struct Btl_PanelE8 : Btl_Panel {

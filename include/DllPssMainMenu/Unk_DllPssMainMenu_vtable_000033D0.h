@@ -30,6 +30,19 @@ struct Unk_DllPssMainMenu_App {
     void *m_58;
 };
 
+class Unk_DllPssMainMenu_vtable_000033D0;
+// what m_20 points to
+struct Unk_DllPssMainMenu_Params {
+    s32 m_0;
+    s32 m_4;
+    s32 m_8;
+    s8 m_c;
+    u8 m_d;
+};
+struct Unk_DllPssMainMenu_Pair {
+    u32 m_0;
+    u32 m_4;
+};
 struct PssMainMenuSub {
     virtual void vf0();
     virtual void vf1();
@@ -41,14 +54,17 @@ struct PssMainMenuSub {
     virtual void vf7();
     virtual void vf8();   // +0x20
     virtual void vf9();   // +0x24
+    u8 unk_4[0x7c];
+    Unk_DllPssMainMenu_vtable_000033D0 *m_80;  // set by DllPssMainMenu:00001094
 };
 
+struct Unk_DllPssMainMenu_Src;
 struct PssMainMenuHandler {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void vf2(Unk_DllPssMainMenu_Src *src);
     virtual void vf3();
-    virtual void vf4(u32 arg); // +0x10
+    virtual void vf4(Unk_DllPssMainMenu_Src *src); // +0x10
 };
 
 // the scroll state both menus hold: four words, two words and three flags, all zero at first
@@ -96,20 +112,22 @@ public:
     virtual ~Unk_DllPssMainMenu_vtable_000033D0();  // slots 13,14
     PssMainMenuSub *m_4;  // +0x4, 13 fn
     Unk_main_vtable_005DD490 m_8;  // +0x8..+0x1f, app::util::Heap
-    void * m_20;  // +0x20, 13 fn
+    Unk_DllPssMainMenu_Params *m_20;  // +0x20, 13 fn
     u8 m_24;  // +0x24, 9 fn
     u8 m_25;  // +0x25, 12 fn
     u8 m_26;  // +0x26, 12 fn
     u8 m_27;  // +0x27, 6 fn
-    u32 m_28;  // +0x28, what vf2 was run with
+    Unk_DllPssMainMenu_Src *m_28;  // +0x28, what vf2 was run with
     Unk_DllPssMainMenu_Scroll m_2c;  // +0x2c..+0x47
     PssMainMenuHandler *m_48;  // +0x48
     PssMainMenuHandler *m_4c;  // +0x4c
     u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
+    Unk_DllPssMainMenu_Pair m_54;  // +0x54, cleared through one pointer
     u32 m_5c;  // +0x5c, 1 fn
-    u32 m_60;  // +0x60, 1 fn
+    union {
+        u32 m_60;  // +0x60, 1 fn
+        u8 m_60b;  // its low byte, set by DllPssMainMenu:000012C8
+    };
     u32 m_64;  // +0x64, 1 fn
     u32 m_68;  // +0x68, 1 fn
     u32 m_6c;  // +0x6c, 1 fn

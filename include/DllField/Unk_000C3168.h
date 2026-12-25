@@ -68,7 +68,7 @@ struct Unk_000C3168 : Unk_FieldBase_00070CA8 {
     s32 m_90;
 };
 
-extern "C" void sub_DllField_00000520(Unk_000C3168_Mem *mem, u32 size);
+extern "C" void sub_DllField_00000520(void *mem, u32 size);  // clears size bytes
 extern "C" s32 sub_DllField_000005E8(s32 handle, Unk_000C3168_Vec4 *v);
 extern "C" Unk_000C3168_Obj *sub_DllField_00003CC8(Unk_000C3168_Src *src, Unk_000C3168_Mem *mem);
 
