@@ -84,7 +84,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-#include "proto/sub_main_0010E080.h"
+#include "proto/sub_0010E080.h"
 #include "main/sub_main_0014E380.h"
 
 
@@ -92,5 +92,5 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" void sub_main_004C80F4(void) {
     sub_main_0014E380();
-    sub_main_004C810C(sub_main_0010E080(), 0);
+    sub_main_004C810C(sub_0010E080(), 0);
 }

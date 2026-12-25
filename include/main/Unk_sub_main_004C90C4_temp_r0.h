@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_main_004C90C4_temp_r0 {
-    s32 m_0;
+    u8 *m_0;
     u32 m_4;
 };
 
