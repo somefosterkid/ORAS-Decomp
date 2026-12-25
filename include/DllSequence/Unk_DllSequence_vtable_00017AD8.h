@@ -23,10 +23,10 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u32 m_2c;  // +0x2c, 3 fn
-    u32 m_30;  // +0x30, 1 fn
-    f32 m_34;  // +0x34, 1 fn
-    u32 m_38;  // +0x38, 1 fn
-    f32 m_3c;  // +0x3c, 1 fn
+    s32 m_30;  // +0x30, 1 fn
+    s32 m_34;  // +0x34, 1 fn
+    s32 m_38;  // +0x38, 1 fn
+    s32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn
 };
 
