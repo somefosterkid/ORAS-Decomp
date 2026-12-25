@@ -49,6 +49,8 @@ struct Unk_sub_main_00188828_InsertResult {
 struct Unk_sub_main_00188828_Map {
     u8 m_0[0x10];
     Unk_sub_main_00188828_Node *m_header;
+    u32 m_count;
+    u32 m_18;
 };
 
 struct Unk_sub_main_00188828 {
