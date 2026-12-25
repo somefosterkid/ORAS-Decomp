@@ -93,6 +93,15 @@ template <typename T> struct ResPtr {
     }
 };
 
+// the target of a lookup through a handle whose set value is taken by const reference and whose empty one is the default constructor's
+// (code.bin 0x00307338): add rA, rM, #K; ldr rN, [rM, #K]; cmp; addne; moveq rX, rZero, with one zero register for the
+// whole function and the offset read again by the next lookup of the same field
+template <typename T> inline ResRef<T> MakeResRef(T *const &data) { return ResRef<T>(data); }
+template <typename T> inline T *ResOffsetLookup(const s32 *field) {
+    return (*field != 0 ? MakeResRef<T>(reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field))
+                        : ResRef<T>()).m_Data;
+}
+
 // every separately allocated resource object starts with its type bits
 struct ResSceneObjectData {
     u32 m_TypeInfo;
