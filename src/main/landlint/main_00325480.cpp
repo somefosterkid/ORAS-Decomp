@@ -2,7 +2,7 @@
 #include "types.h"
 #include "nw_ut_MoveArray_g6t697.h"
 #include "Unk_DListOwner.h"
-extern nw::os::IAllocator *data_006173B4;
+#include "main/data_006173B4.h"
 extern "C" Unk_DListItem *sub_main_00321B28(void *mem);
 
 static __forceinline void Append(Unk_DList *list, Unk_DNode *head, Unk_DListItem *item)

@@ -3599,6 +3599,7 @@ where,symbol,source,key
 0x00322228,_ZN14Unk_DListOwner6RemoveEP13Unk_DListItem,src/main/DListOwner.cpp,f7179caf13a9ef8a
 0x00322248,sub_00322248,src/main/generated/tiny_002.cpp,dae7f95732a342d5
 0x00322628,_ZN2nw3lyt4Pane12SetTranslateEPK4Vec3,src/main/nw/lyt/Layout.cpp,13817be2615809cd
+0x00322648,sub_main_00322648,src/main/landlint/main_00322648.cpp,b2d07fad92e2d936
 0x00322668,sub_main_00322668,src/main/landlint/main_00322668.cpp,3e3773cbe672ce69
 0x003226DC,_ZN2nw3lyt4Pane15SetColorElementEjh,src/main/nw/lyt/Layout.cpp,825de52d31ee4f7e
 0x003226F8,sub_main_003226F8,src/main/landlint/main_003226F8.cpp,bfc4ada851d58d5a
@@ -3608,12 +3609,16 @@ where,symbol,source,key
 0x003229C4,_ZN2nw3lyt4Pane18UnbindAnimationOneEb,src/main/nw/lyt/Layout.cpp,7cbecaa9eba253f8
 0x003229D8,sub_main_003229D8,src/main/landlint/main_003229D8.cpp,15537388296417cc
 0x00322A4C,sub_main_00322A4C,src/main/autoport/main_00322864.cpp,7f40c07f6db79c74
+0x00322A74,sub_main_00322A74,src/main/landlint/main_00322A74.cpp,9b6e01eaf223e6a2
 0x00322AEC,sub_main_00322AEC,src/main/landlint/fpreg/main_00322AEC.cpp,e866f3adcb1d20a0
+0x00322C18,sub_main_00322C18,src/main/landlint/fpreg/main_00322C18.cpp,15c6fa6ea331b415
+0x00322D90,sub_main_00322D90,src/main/landlint/fpreg/main_00322D90.cpp,20ae4e1e7e0ee5c7
 0x00322DD4,sub_main_00322DD4,src/main/landlint/main_00322DD4.cpp,179745ea5569ac6c
 0x00323024,_ZN2nw3lyt14DeleteBoundingEPv,src/main/nw/lyt/Layout.cpp,ee66a8c536744a0f
 0x00323034,sub_00323034,src/main/generated/tiny_002.cpp,1eae2550a926fca0
 0x00323114,_ZN2nw3lyt4Vec27SetZeroEv,src/main/nw/lyt/Layout.cpp,ef9d160eba21dfaa
 0x003235A4,_ZN24Unk_main_vtable_005DBEA4D1Ev,src/main/landlint/fpreg/main_003235A4.cpp,46eb79634668aa3d
+0x00324CE8,sub_main_00324CE8,src/main/landlint/fpreg/main_00324CE8.cpp,7ae1774487f71ddd
 0x00324E20,_ZN2nw3lyt12DeleteDrawerEPv,src/main/nw/lyt/Layout.cpp,d03552315efac74e
 0x00324FF4,_ZN2nw3lyt6Layout4DrawEPv,src/main/nw/lyt/Layout.cpp,22210571df42b182
 0x00325010,_ZN2nw3lyt6Layout13BindAnimationEPv,src/main/nw/lyt/Layout.cpp,071bca537d1135e4
@@ -3622,7 +3627,9 @@ where,symbol,source,key
 0x003253C8,_ZN2nw3lyt6Layout18SetAnimationEnableEPvb,src/main/nw/lyt/Layout.cpp,7045904e783c6315
 0x003253E8,_ZN2nw3lyt6Layout18UnbindAllAnimationEv,src/main/nw/lyt/Layout.cpp,61f2230676fc9d30
 0x003253F8,Unk_main_vtable_005DBED8::vf5,src/main/unsorted/Unk_main_vtable_005DBED8.cpp,fe45517e94eab295
+0x00325434,sub_main_00325434,src/main/landlint/main_00325434.cpp,81b7da10b2ca6f27
 0x00325480,sub_main_00325480,src/main/landlint/main_00325480.cpp,e325ad8933995515
+0x003254D8,sub_main_003254D8,src/main/landlint/main_003254D8.cpp,60134ba1a48fc6b2
 0x0032557C,sub_main_0032557C,src/main/landlint/main_0032557C.cpp,d71435b35df6974a
 0x00325920,_ZN2nw3lyt6Layout12CalculateMtxEPv,src/main/nw/lyt/Layout.cpp,7689a783860d4491
 0x0032593C,_ZN2nw3lyt12DeleteLayoutEPv,src/main/nw/lyt/Layout.cpp,c029d2ac409f775f
@@ -3634,6 +3641,7 @@ where,symbol,source,key
 0x003269D0,_ZN2nw3lyt11PicturePane14SetVertexColorEjPKj,src/main/nw/lyt/Layout.cpp,6378dda2a9d4d0ff
 0x003269E0,_ZN16Unk_ByteTable1407SetByteEjh,src/main/ByteTables.cpp,ad00f4c663458aed
 0x003269F8,sub_main_003269F8,src/main/autoport/main_00326810.cpp,c6a9c846e9543624
+0x00326B68,sub_main_00326B68,src/main/landlint/main_00326B68.cpp,46dad9745c4d5d49
 0x00326EB8,_ZN2nw3lyt11TextBoxPane12SetTextColorEjPKj,src/main/nw/lyt/Material.cpp,888ae6b08fe614d1
 0x00327130,sub_main_00327130,src/main/landlint/main_00327130.cpp,6213a8a9dc0ed56c
 0x0032724C,sub_0032724C,src/main/generated/tiny_002.cpp,88a3e7de81bc99a1

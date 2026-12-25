@@ -1,9 +1,9 @@
 //! 0x004BCE84 sub_main_004BCE84
 #include "types.h"
 #include "main/Vec2.h"
-#include "Unk_main_vtable_005DC048.h"
+#include "main/sub_main_004BCE84.h"
 
-extern "C" nw::lyt::Vec2 sub_main_004BCE84(Unk_main_vtable_005DC048* self) {
+extern "C" nw::lyt::Vec2 sub_main_004BCE84(nw::lyt::Pane* self) {
     nw::lyt::Vec2 pos;
     pos.x = 0.0f;
     pos.y = 0.0f;

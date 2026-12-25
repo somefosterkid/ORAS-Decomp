@@ -14,6 +14,10 @@ struct Unk_main_vtable_005DBFBC : nw::lyt::Pane {
     nw::lyt::TexCoordArray m_texCoords;  // +0x150
 
     virtual ~Unk_main_vtable_005DBFBC();
+    virtual void Slot6C();
+    virtual void Slot70();
+    virtual void Slot74();
+    virtual void LoadMtx(nw::lyt::Drawer *drawer);  // +0x78
 };
 
 #endif

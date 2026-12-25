@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include "types.h"
+#include "main/data_006173B4.h"
 #include "Unk_lyt_AnimLink_00329C5C.h"
 #include "main/Unk_main_struct_00111AF4_4.h"
 #include "nw/lyt/MaterialRes.h"
@@ -130,7 +131,6 @@ void *sub_main_004BE99C(const Unk_lyt_AnimLink *link, Unk_main_struct_00111AF4_4
                         nw::lyt::ResourceAccessor *accessor);
 void sub_main_00134F10(void *a);
 void sub_main_00134F44(void *a);
-extern void *data_006173B4;
 extern void *data_006173B8;
 }
 
