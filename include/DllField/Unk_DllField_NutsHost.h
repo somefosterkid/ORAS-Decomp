@@ -41,6 +41,14 @@ struct Unk_DllField_NutsContext {
 };
 
 struct Unk_DllField_NutsHost {
+    // inlined at DllField 0x0009D7B4
+    Unk_DllField_NutsHost() : m_0(0x218), m_64(0)
+    {
+        Unk_DllField_NutsSlot *slot = m_4;
+        for (u32 i = 0; i < 6; i++, slot++) {
+            slot->Reset();
+        }
+    }
     u16 m_0;  // map whose nuts are shown
     Unk_DllField_NutsSlot m_4[6];
     void *m_64;  // scene of the models

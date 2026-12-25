@@ -25,9 +25,28 @@ struct Unk_DllField_ModelSlot_0008D480 {
     Unk_DllField_ModelUnit_0008D480 *m_unit;    // +0x4
     u16 m_id;                               // +0x8 (0xffff = none)
     u16 m_nextId;                           // +0xa (0xffff = none)
+
+    void Reset()
+    {
+        m_state = 2;
+        m_unit = 0;
+        m_id = 0xffff;
+        m_nextId = 0xffff;
+    }
 };
 struct Unk_DllField_ModelSlots_0008D480 {
-    u32 m_0;
+    // inlined at DllField 0x0009D7B4
+    Unk_DllField_ModelSlots_0008D480() : m_0(0x218), m_res(0), m_scene(0)
+    {
+        m_heaps.m_heap = 0;
+        m_heaps.m_4 = 0;
+        m_heaps.m_8 = 0;
+        Unk_DllField_ModelSlot_0008D480 *slot = m_slots;
+        for (u32 i = 0; i < 6; i++) {
+            (slot++)->Reset();
+        }
+    }
+    u16 m_0;                                        // +0x0: map whose models are shown (0x218 = none)
     Unk_DllField_ModelRes_0008D480 *m_res;          // +0x4 (4 entries)
     Unk_DllField_ModelSlot_0008D480 m_slots[6];     // +0x8
     void *m_scene;                                  // +0x50
