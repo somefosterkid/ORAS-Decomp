@@ -8,7 +8,7 @@
 #include "iface/Unk_iface_netapp_pss_PssTrainingItemListener.h"
 #include "iface/Unk_iface_xy_system_event_SystemEventListener.h"
 #include "iface/Unk_iface_field_subscreen_pmn_PMN_PageChangeListener.h"
-struct Unk_DllBattle_Obj8;
+struct FieldAnimTarget;
 
 class Unk_DllField_vtable_0010A998;
 
@@ -56,8 +56,8 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_SubWindowProc,
     Unk_DllField_vtable_0010A998 *m_50;  // +0x50, menu of 0x2c4 bytes, constructor DllField:0x000C9F0C
     Unk_DllField_vtable_0010A998 *m_54;  // +0x54, FM_Pmn, constructor DllField:0x000B0C44
     u8 unk_58[0x18];
-    Unk_DllBattle_Obj8 *m_70;  // +0x70, layout of the menu bar (sub_004C9138 finds its panes)
-    Unk_DllBattle_Obj8 *m_74;  // +0x74, second layout (DllField:0x0006A44C hides its four panes)
+    FieldAnimTarget *m_70;  // +0x70, layout of the menu bar (sub_004C9138 finds its panes)
+    FieldAnimTarget *m_74;  // +0x74, second layout (DllField:0x0006A44C hides its four panes)
     u8 unk_78[0x4];
     void *m_7c;  // +0x7c, layout animation target (DllField:0x0006C308)
     u8 m_80;  // +0x80, kind of the open menu
@@ -101,7 +101,8 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_SubWindowProc,
     void *m_e0;  // +0xe0
     u8 unk_E4[4];
     u8 m_e8;  // +0xe8, start of the data DllField:0x000CDC94 hands to 0x0006C7D0
-    u8 unk_E9[0x13];
+    u8 unk_E9[0x12];
+    u8 m_fb;  // +0xfb (DllField:0x000CA348)
     s8 m_fc;  // +0xfc
     u8 unk_FD[0x3];
     Unk_DllField_FieldMenu_100 *m_100;  // +0x100
