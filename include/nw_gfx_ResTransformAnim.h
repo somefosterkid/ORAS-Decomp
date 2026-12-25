@@ -60,7 +60,7 @@ union ResIntCurveSlot {
 
 // the animation of one member: the kind and up to four curves behind the common head. m_Flags: one bit per curve = it is a
 // constant, then one bit per curve = there is none
-struct ResMemberAnim {
+struct ResMemberCurves {
     u32 m_Flags;     // +0x00
     s32 m_04;
     s32 m_Type;      // +0x08: ResMemberAnimType
@@ -77,8 +77,8 @@ struct ResMemberAnim {
 };
 
 // the handle to it: one pointer, passed by address
-struct ResMemberAnimRef {
-    const ResMemberAnim *m_Ptr;
+struct ResMemberCurvesRef {
+    const ResMemberCurves *m_Ptr;
 };
 
 // the transform the evaluator builds in the caller's buffer: identity, unit scale
