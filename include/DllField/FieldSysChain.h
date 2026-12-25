@@ -251,7 +251,9 @@ class FieldMgr48 {
 public:
     u8 m_unk00[0x60];
     FieldMgr60* m_60;
-    u8 m_unk64[0xf4 - 0x64];
+    u8 m_unk64[0xf0 - 0x64];
+    u16 m_f0;                   // read by DllField 00062684 as the work id
+    u8 m_unkF2[0xf4 - 0xf2];
     struct Unk_Work_003D5CC8* m_f4;  // asked by sub_004D8778 (DllField 000DE430), read by sub_004D88E8 (000577E4)
     u8 m_unkF8[0x100 - 0xf8];
     FieldMgr100* m_100;
