@@ -16,7 +16,7 @@ extern "C" void sub_DllBox_00019EC4(Unk_DllBox_struct_0000CE78 *object, Unk_sub_
     Unk_DllBox_PaneEntry_00012938 *paneEntry = sub_DllBox_00012938(box, 4);
     index = 0;
     int kHeld1E = 0x1E;
-    Unk_DllBox_struct_0000CE78 *object2 = object;
+    Unk_DllBox_struct_0000CE78 *object2 = object; // needed for the match
     do {
         Unk_DllBox_Slot14 *slot14 = &object->m_458[paneEntry[index].m_4];
         if (object2->m_14->Slot0C(paneEntry[index].m_4) == 0) {
@@ -42,7 +42,7 @@ extern "C" void sub_DllBox_00019EC4(Unk_DllBox_struct_0000CE78 *object, Unk_sub_
     }
     sub_DllBox_000001B8(object2->m_4, 2, value3, 0U);
     s32 index2 = 0;
-    Unk_DllBox_struct_0000CE78 *object3 = object2;
+    Unk_DllBox_struct_0000CE78 *object3 = object2; // needed for the match
     do {
         sub_DllBox_000001B8(object3->m_4, 2, data_DllBox_00020550[index2], 1U);
         index2 += 1;
