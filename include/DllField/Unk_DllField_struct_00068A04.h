@@ -5,12 +5,14 @@
 #include "types.h"
 
 struct FieldAnimTarget;
+struct Unk_main_Heap;
+class Unk_main_vtable_005DE400;
 struct FieldAnimPlayer;
 struct Unk_main_EventPlayer;
 
 struct Unk_DllField_struct_00068A04 {
     u8 unk_0[0x4];
-    u32 m_4;  // +0x4, classgrow: game access sites
+    Unk_main_Heap *m_4;  // +0x4, heap of the number strings (DllField:0x000D8664)
     u8 unk_8[0xc];
     u32 m_14;  // +0x14, classgrow: game access sites
     Unk_main_EventPlayer *m_18;  // +0x18, classgrow: game access sites
@@ -19,7 +21,7 @@ struct Unk_DllField_struct_00068A04 {
     FieldAnimTarget *m_28;
     u8 unk_2C[0x4];
     FieldAnimPlayer *m_30;  // +0x30, classgrow: game access sites
-    u32 m_34;  // +0x34, classgrow: game access sites
+    Unk_main_vtable_005DE400 *m_34;  // +0x34, message the numbers are set on (DllField:0x000D8664)
     u32 m_38;  // +0x38, classgrow: game access sites
     void *m_3c;  // +0x3c, classgrow: game access sites
     u8 unk_40[0x4];
