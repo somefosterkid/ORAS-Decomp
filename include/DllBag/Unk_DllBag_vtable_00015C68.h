@@ -10,9 +10,15 @@
 // What app::bag::MainSystem keeps from +0x8 to +0x57. The functions take its address once
 // (add rX, this, #8) and read work, item and page through it; the same members are also read
 // straight from this, so it is a member object and not a base.
+// +0x4 of the environment: only the list at +0x1c is read through it
+struct Unk_DllBag_MainSystemData {
+    u8 unk_0[0x1c];
+    void *m_1c;
+};
+
 struct Unk_DllBag_MainSystemEnv {
     Unk_DllBag_MainSystemWork *m_0;
-    u32 m_4;
+    Unk_DllBag_MainSystemData *m_4;
     u32 m_8;
     u32 m_c;
     u32 m_10;
