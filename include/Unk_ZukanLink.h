@@ -182,7 +182,8 @@ struct Unk_ZukanLink {
     u8 unk_14[0x8];
     Unk_ZukanLinkTarget* m_target;  // +0x1c
     u32 m_20;  // +0x20
-    u8 unk_24[0x8];
+    u8 unk_24[0x4];
+    u32 m_28;  // +0x28
     ZukanModeScreen *m_2c;  // +0x2c: the window
     Unk_ZukanLinkSound *m_30;  // +0x30
     Unk_ZukanLinkList* m_34;  // +0x34
