@@ -217,9 +217,11 @@ struct Unk_MoveModel_Owner8B4 {
     void* GetTable(s32 i) { return m_3b08[i]; }
 };
 
+static inline u32 GetMoveModelMax(const Unk_MoveModel_Owner8B4* owner) { return owner->m_modelMax_36a0; }
+
 // the live model with this primary key, 0 = none
 static inline field::mmodel::MoveModel* FindMoveModel(Unk_MoveModel_Owner8B4* owner, s32 key) {
-    for (u32 i = 0; i < owner->m_modelMax_36a0; i++) {
+    for (u32 i = 0; i < GetMoveModelMax(owner); i++) {
         if (!IsMoveModelFree(&owner->m_models_369c[i]) && owner->m_models_369c[i].key_0c == key) {
             return &owner->m_models_369c[i];
         }
