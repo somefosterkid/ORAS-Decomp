@@ -22,8 +22,6 @@ struct Unk_sub_main_0033E87C_Screen {
     u8 m_a0[2];  // per slot
     u8 m_a2;
 
-    u32 Anim(u32 slot) const { return m_8c[slot]; }
-
     // a slot's waiting animation; the flag says whether there is one
     void SetPending(u32 slot, u32 anim) {
         m_84[slot] = anim;
