@@ -9,7 +9,7 @@ struct Unk_main_vtable_005DEC34_Poly;
 
 class Unk_main_Tag005DE818 {
 public:
-    virtual void vf0();
+    virtual bool vf0(const Unk_main_Tag005DE818 *other);  // slot 0 (0x0056DE60 calls it on the static tag)
 };
 
 // same shape, vtable 0x005DE824; built on first use by 0x004D42F0 (g6t4307)
