@@ -7,7 +7,7 @@ DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	32	32	2316	0	0	0	0
 DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	39	39	2320	0	0	0	0
-DllBox	162	162	29936	0	0	0	0
+DllBox	163	163	30272	0	0	0	0
 DllBoxSearch	46	46	5852	0	0	0	0
 DllColosseum	41	41	6296	0	0	0	0
 DllCommWait	16	16	864	0	0	0	0
@@ -34,7 +34,7 @@ DllFieldEventContactEncount	8	8	476	0	0	0	0
 DllFieldEventEntranceIn	47	47	3412	0	0	0	0
 DllFieldEventFishing	11	11	1340	0	0	0	0
 DllFieldEventFlash	9	9	688	0	0	0	0
-DllFieldEventPlayer	95	95	2668	0	0	0	0
+DllFieldEventPlayer	96	96	2808	0	0	0	0
 DllFieldEventPokeRideAction	7	7	564	0	0	0	0
 DllFieldEventScreenEffect	8	8	396	0	0	0	0
 DllFieldEventSecretBaseMyBasePc	55	55	3756	0	0	0	0
@@ -68,7 +68,7 @@ DllPssCharaMenu	44	44	4284	0	0	0	0
 DllPssConfig	52	52	4048	0	0	0	0
 DllPssFavorite	37	37	2384	0	0	0	0
 DllPssIconSelect	47	47	3792	0	0	0	0
-DllPssMainMenu	41	41	3572	0	0	0	0
+DllPssMainMenu	42	42	3768	0	0	0	0
 DllPssMessageWindow	37	37	3228	0	0	0	0
 DllPssPlaySelect	39	39	2532	0	0	0	0
 DllPssRuleSelect	48	48	4144	0	0	0	0
