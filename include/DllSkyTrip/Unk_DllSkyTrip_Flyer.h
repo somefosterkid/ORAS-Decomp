@@ -4,6 +4,7 @@
 #include "types.h"
 #include "MathTypes.h"
 #include "UsGym.h"
+#include "DllSkyTrip/Unk_DllSkyTrip_AreaMap.h"
 
 struct Unk_DllField_vtable_00107604;
 
@@ -39,13 +40,15 @@ struct Unk_DllSkyTrip_Flyer {
     s32 m_80;                  // blend length
     u8 m_84;                   // animation number
     u8 m_85;                   // next animation number
-    u8 m_86[0x2e];
+    u8 m_86[0x22];
+    Unk_DllSkyTrip_AreaHit m_a8;  // the area below the flyer
     UsGymModel *m_b4[2];
     UsGymAnim *m_bc[2][15];
     Mtx34 *m_134[2];           // node matrices blended from
     u8 m_13c[0x20];
     UsGymAlloc *m_15c;
-    u8 m_160[0x8];
+    u8 m_160[0x4];
+    const Unk_DllSkyTrip_AreaMap *m_164;  // the map the position is looked up on (0x00006788, 0x0000691C)
     Unk_DllSkyTrip_FlyerTarget *m_168;
 };
 

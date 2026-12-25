@@ -9,7 +9,10 @@
 
 struct Unk_DllSkyTrip_Area {
     s32 m_ids[4];
-    u8 unk_10[0x14];
+    u8 unk_10[0x4];
+    u32 m_14;    // compared with the map's m_44
+    s32 m_kind;  // +0x18, 0 and 1 have no level (0x00006788)
+    u8 unk_1C[0x8];
     f32 m_x;    // +0x24, in grid cells
     f32 m_z;
     f32 m_w;
@@ -36,6 +39,16 @@ struct Unk_DllSkyTrip_Consts {
 struct Unk_DllSkyTrip_AreaMap {
     u8 unk_0[0x24];
     const Unk_DllSkyTrip_AreaFile *m_file;
+    u8 unk_28[0x18];
+    const u8 *m_shown;    // +0x40, one byte per area: 0 = not on the map
+    u16 m_44;
+};
+
+// what lies below a position on the map: 0x00006788 fills the one of the flyer
+struct Unk_DllSkyTrip_AreaHit {
+    s32 m_id;       // negative: nothing
+    u32 m_4;        // m_14 of the area
+    u8 m_level;
 };
 
 #endif
