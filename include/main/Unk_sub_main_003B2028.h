@@ -10,8 +10,7 @@ struct Unk_sub_main_003B2028_Param {
     u8 unk_0[4];
     s32 m_4;
     u8 unk_8[8];
-    u32 m_10;
-    u32 m_14;
+    u64 m_10;    // +0x10: the seed 003AA8BC takes in r2:r3 when m_18 is set
     u8 m_18;
 };
 
