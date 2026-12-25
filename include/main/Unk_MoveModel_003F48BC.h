@@ -3,30 +3,13 @@
 #include "types.h"
 #include "MathTypes.h"
 #include "Vec3.h"
+#include "field/Position.h"
 
-// Parts of the move model and of the query records as sub_main_003F48BC uses them.
-// Offsets are from code.bin; names are unknown.
-struct Unk_Pos3_003F48BC {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-struct Unk_Pos4_003F48BC {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-};
-
-union Unk_PosU_003F48BC {
-    Unk_Pos3_003F48BC p3;
-    Unk_Pos4_003F48BC p4;
-};
-
+// Parts of the move model and of the records sub_main_003F48BC uses (the class is field::mmodel::MoveModelBase).
+// Offsets are from code.bin; names are our own.
 struct Unk_Source_003F48BC {
     u8 m_0[0x7C];
-    u32 m_7c;
+    field::PositionOwner *m_7c;
 };
 
 struct Unk_MoveModel_003F48BC {
@@ -35,30 +18,28 @@ struct Unk_MoveModel_003F48BC {
     u8 m_8[0x1C - 8];
     Vec3 m_1c;
     u8 m_28[0xE8 - 0x28];
-    u16 m_e8;
-    u8 m_ea[2];
-    Unk_PosU_003F48BC m_ec;
-    Vec3 m_fc;
-    Vec3 m_108;
+    field::PositionRecord m_e8;     // where the model stands; m_e8.m_20 is the floor's normal
     u8 m_114[4];
-    f32 m_118;
+    f32 m_118;                      // the height of the floor below the model
     u8 m_11c[0x8A0 - 0x11C];
     Unk_Source_003F48BC *m_8a0;
 };
 
-struct Unk_Query_003F48BC {
-    u16 m_0;
-    Unk_PosU_003F48BC m_4;
-    Vec3 m_14;
-    Vec3 m_20;
-};
-
+// the position object sub_main_0019C430 builds from a record and sub_main_004DC430 takes
 struct Unk_Handle_003F48BC {
-    u32 m_0[0x11];
+    u32 m_0[0xE];
 };
 
+// one floor below a position: its normal and the point hit; the empty constructor is 0x0012ADF8
 struct Unk_Hit_003F48BC {
+    Unk_Hit_003F48BC();
     Vec3 m_0;
     Vec3 m_c;
+};
+
+// what sub_main_004DC430 fills (it copies 0x184 bytes)
+struct Unk_HitList_003F48BC {
+    Unk_Hit_003F48BC m_0[16];
+    u32 m_180;
 };
 #endif
