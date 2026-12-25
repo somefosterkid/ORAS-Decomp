@@ -7427,6 +7427,7 @@ where,symbol,source,key
 0x00409CD0,Unk_main_vtable_005DF684D0Ev,src/main/unsorted/DeletingDtors.cpp,db76e631d89da1d3
 0x00409CD4,sub_00409CD4,src/main/generated/tiny_003.cpp,ebb478811e5739b8
 0x00409CD8,sub_00409CD8,src/main/generated/fwd_00409CD8.cpp,eb2d11c77bef1a45
+0x00409CDC,sub_main_00409CDC,src/main/main_00409CDC.cpp,6e7b7c31b31e8ac4
 0x00409D18,sub_main_00409D18,src/main/m2c/main_004099AC.cpp,469e01abcd9fcb1a
 0x00409D48,_ZN11Unk_Named207SetNameEPKc,src/main/unsorted/Unk_Named20.cpp,588176c8c28cd20a
 0x0040A058,sub_0040A058,src/main/generated/tiny_003.cpp,73bff4566fcd27da
