@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030B8C_H
 
 #include "types.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_GridList.h"
 struct Unk_main_Heap;
 struct Unk_ZukanLink;
 namespace nw { namespace lyt { class Pane; } }
@@ -74,7 +75,10 @@ public:
     void *m_14;  // +0x14
     u8 m_18;  // +0x18
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_1c;  // +0x1c, 5 fn, slots called: 0x4
-    Unk_ZukanHeapPair m_20;  // +0x20
+    union {
+        Unk_ZukanHeapPair m_20;  // +0x20
+        Unk_DllSangoZukan_GridList *m_list;  // +0x20: the same word once the grid runs
+    };
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_28;  // +0x28, 2 fn, slots called: 0x4
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_2c;  // +0x2c, 2 fn, slots called: 0x4
     u32 m_30;  // +0x30: the init has run
