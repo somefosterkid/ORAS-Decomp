@@ -11,11 +11,11 @@ struct Unk_DllField_00042514_First {
 
 struct Unk_DllField_00042514_Link {
     Unk_main_005E17F0_Handle* m_target0;
-    u8 m_useTarget4;
+    bool m_useTarget4;
     u8 unk_5[0xB];
     void* m_10;
     u8 unk_14[8];
-    u8 m_1C;
+    bool m_1C;
     u8 unk_1D[3];
     u8 m_20[4];
 };
