@@ -197,8 +197,10 @@ struct SBSizeInfo {
     u8 unk_A[2];
 };
 
+// 16 bytes: 0x003CC79C clears two doublewords
 struct SBOwnerInfo {
-    u8 m_0[0x48];
+    u64 m_0;
+    u64 m_8;
 };
 
 struct SBBaseData {
