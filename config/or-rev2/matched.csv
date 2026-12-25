@@ -8121,6 +8121,7 @@ where,symbol,source,key
 0x0047A5A4,Unk_main_vtable_005E0F10D1Ev,src/main/unsorted/Unk_main_vtable_005E0F10.cpp,8e55002e74c55b1c
 0x0047A5C8,sub_main_0047A5C8,src/main/landlint/main_0047A5C8.cpp,84c7981812d08aeb
 0x0047A81C,sub_main_0047A81C,src/main/landlint/fpreg/main_0047A81C.cpp,f7a534b7bb63af3e
+0x0047AAD4,sub_main_0047AAD4,src/main/unsorted/main_0047AAD4.cpp,2a4a512a2f6e37f9
 0x0047B1D4,sub_main_0047B1D4,src/main/landlint/O2/main_0047B1D4.cpp,22fe6a37395cff1f
 0x0047BEC8,sub_0047BEC8,src/main/unsorted/sub_0047BEC8.cpp,42dbdbf6f29f8119
 0x0047C018,_ZN24Unk_main_vtable_005E0F20D0Ev,src/main/landlint/main_0047C018.cpp,d69f0a57ebb85628
