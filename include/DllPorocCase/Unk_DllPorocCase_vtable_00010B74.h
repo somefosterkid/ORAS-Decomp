@@ -8,6 +8,7 @@
 #include "iface/Unk_iface_app_poroc_case_ScrollPaneManager_Listener.h"
 #include "iface/Unk_iface_app_tool_PaneList_CallBack.h"
 struct Unk_DllPorocCase_vtable_00010B74_7C;
+struct Unk_BoxSearchList;
 
 // the object at +0xa4: told the selected item's id
 struct Unk_DllPorocCase_vtable_00010B74_Listener {
@@ -98,7 +99,7 @@ public:
     s32 m_e0;  // +0xe0, 1 fn
     s16 m_e4;  // +0xe4
     u8 unk_E6[0x2];
-    void * m_e8;  // +0xe8, 2 fn
+    struct Unk_BoxSearchList *m_e8;  // +0xe8, 2 fn
     u32 m_ec;  // +0xec, 2 fn
     u8 unk_F0[0x28];
     Unk_DllPorocCase_vtable_00010B74_Poly *m_118;  // +0x118, 2 fn, slots called 0x4
