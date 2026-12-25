@@ -14,6 +14,12 @@ struct Unk_DllField_PssNode {
 
 extern "C" void sub_DllField_00000598(void *list, Unk_DllField_PssNode *first, Unk_DllField_PssNode *end);
 
+// the word in front of a listed node
+struct Unk_DllField_PssMark {
+    u32 m_0 : 31;
+    u32 m_31 : 1;
+};
+
 // a count and the bare end node
 struct Unk_DllField_PssList {
     u32 m_size;
@@ -30,6 +36,12 @@ struct Unk_DllField_PssList {
         Unk_DllField_PssNode *first = end->m_next;
         sub_DllField_00000598(this, first, end);
     }
+};
+
+// an object that holds a list at +0x392C
+struct Unk_DllField_PssOwner {
+    u8 unk_0[0x392C];
+    Unk_DllField_PssList m_392c;
 };
 
 // one event of the pool (0x20 bytes); ctor is DllField:0x0000D5BC
