@@ -22,6 +22,7 @@ struct Unk_sub_main_001E7790_Block {
 struct Unk_sub_main_001E7790_Pair {
     u32 m_0;
     u32 m_4;
+    u32 Get4() const;  // removed getter of m_4
 };
 
 struct Unk_sub_main_001E7790_Source {

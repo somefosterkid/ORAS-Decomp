@@ -55,6 +55,7 @@ public:
     u16 m_f8;  // +0xf8, 2 fn
     s8 m_fa;  // +0xfa, 1 fn
     s8 m_fb;  // +0xfb, 1 fn
+    s8 GetFB() const;  // removed getter of m_fb
     Unk_sub_004521C8_Arg0 *m_fc;  // +0xfc, 2 fn
 };
 

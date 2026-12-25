@@ -42,6 +42,7 @@ struct Unk_DllBattle_Step000D0288 {
 struct Unk_DllBattle_Input000D0288 {
     u8 unk_0[0x114];
     u8 m_114;
+    u8 Get114() const;  // removed getter of m_114
     u8 m_115;
 };
 

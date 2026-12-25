@@ -16,6 +16,7 @@ public:
     virtual ~Unk_main_vtable_005DE3BC();  // slots 0,1
     const u16 *GetPtr() const;  // src/main/removed/StrBufGetPtr.cpp
     void *m_4;  // +0x4: the characters
+    void *Get4() const;  // removed getter of m_4
     u16 m_8;  // +0x8: capacity, the final 0 included
     u16 m_a;  // +0xa: length
     u8 m_c;  // +0xc: 1 when the memory was there

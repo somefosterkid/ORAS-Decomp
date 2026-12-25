@@ -30,6 +30,7 @@ public:
     void *m_18;  // +0x18, classgrow: game access sites
     void *m_1c;  // +0x1c, classgrow: game access sites
     s32 m_20;  // +0x20, classgrow: game access sites
+    s32 Get20() const;  // removed getter of m_20
     void *m_24;  // +0x24, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
     u8 *m_28;  // +0x28, classgrow: game access sites
     void *m_2c;  // +0x2c, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
