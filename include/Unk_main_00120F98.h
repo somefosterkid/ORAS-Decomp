@@ -7,8 +7,15 @@ struct Unk_main_00120F98_Item {
     u16 m_flag : 1;
 };
 
+struct Unk_main_00120F98_List;
+// the list's vtable: only slot 4 is seen called
+struct Unk_main_00120F98_VTable {
+    void (*m_0[4])(void);
+    s32 (*m_10)(Unk_main_00120F98_List *list);
+};
+
 struct Unk_main_00120F98_List {
-    u32 m_0;
+    const Unk_main_00120F98_VTable *m_0;
     Unk_main_00120F98_Item m_4[0x200];
 };
 

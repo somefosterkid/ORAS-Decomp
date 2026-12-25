@@ -4,6 +4,9 @@
 #include "types.h"
 
 // The argument objects of sub_main_0012D264 (names guessed; offsets are the game's).
+// what sub_main_0013CD54 hands to sub_main_0013CB34 (opaque)
+struct Unk_main_Entry_0013CD54;
+
 struct Unk_main_Words3 {
     s32 a, b, c;
 };

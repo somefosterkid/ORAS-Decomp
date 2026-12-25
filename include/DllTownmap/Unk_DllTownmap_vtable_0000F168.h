@@ -42,6 +42,16 @@ struct Unk_DllTownmap_Source {
     }
 };
 
+// the 12 bytes at +0x4C of the worker, set together by DllTownmap:0x000017E8 (member names are guesses)
+struct Unk_DllTownmap_Request {
+    u16 m_0;
+    u8 m_2;
+    u8 m_3;
+    u8 m_4;
+    u8 m_5;
+    u32 m_8;
+};
+
 // Object of 0x70 bytes made by Unk_DllTownmap_vtable_0000F488::vf2; only the offsets are the game's.
 struct Unk_DllTownmap_vtable_0000F168 {
     Unk_DllTownmap_vtable_0000F168(void* param, const TownmapShared* shared) {
@@ -50,12 +60,12 @@ struct Unk_DllTownmap_vtable_0000F168 {
         m_48 = 0;
         m_58 = 0;
         m_5c = 1;
-        m_4c = 0;
-        m_4e = 0;
-        m_4f = 0;
-        m_50 = 0;
-        m_51 = 0;
-        m_54 = 0;
+        m_4c.m_0 = 0;
+        m_4c.m_2 = 0;
+        m_4c.m_3 = 0;
+        m_4c.m_4 = 0;
+        m_4c.m_5 = 0;
+        m_4c.m_8 = 0;
         m_buf18 = 0;
         m_1c = 0;
         m_step.m_param = param;
@@ -78,12 +88,7 @@ struct Unk_DllTownmap_vtable_0000F168 {
     u32 m_44;
     u8 m_48;
     u8 unk_49[3];
-    u16 m_4c;
-    u8 m_4e;
-    u8 m_4f;
-    u8 m_50;
-    u8 m_51;
-    u32 m_54;
+    Unk_DllTownmap_Request m_4c;
     u32 m_58;
     u8 m_5c;
     u8 unk_5D[0x3];

@@ -107,7 +107,8 @@ public:
     u8 unk_24[4];
     Unk_KawaigariEnv_28 *m_28;  // +0x28, landlint_m2c owner fold
     Unk_KawaigariBuf* m_2c;
-    u8 unk_30[0x14];
+    u8 unk_30[0x10];
+    void* m_40;                     // sub_DllKawaigari_0001F510 hands it to 000003C0
     u16 m_44;                       // the species shown (sub_DllKawaigari_0001F850 compares it with 0x206)
     u8 unk_46;
     u8 m_47;                        // table index (sub_DllKawaigari_000406F8, 0..8)

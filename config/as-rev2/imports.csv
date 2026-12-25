@@ -7759,7 +7759,7 @@ DllFieldEventSecretBaseMyBasePc,00000540,code.bin,003CB828,003CBAE8,sub_main_003
 DllFieldEventSecretBaseMyBasePc,00000548,code.bin,004E83C0,004E85C4,sub_004E85C4,anon,moved
 DllFieldEventSecretBaseMyBasePc,00000550,DllUSSecretBase,00000CA8,00000CA8,sub_DllUSSecretBase_00000CA8,anon,same
 DllFieldEventSecretBaseMyBasePc,00000558,DllUSSecretBase,0000EBE4,0000EBE4,f_DllUSSecretBase_0000EBE4,anon,same
-DllFieldEventSecretBaseMyBasePc,00000560,DllUSSecretBase,00008C5C,00008C5C,f_DllUSSecretBase_00008C5C,anon,same
+DllFieldEventSecretBaseMyBasePc,00000560,DllUSSecretBase,00008C5C,00008C5C,sub_DllUSSecretBase_00008C5C,anon,same
 DllFieldEventSecretBaseMyBasePc,00000568,DllUSSecretBase,0000781C,0000781C,f_DllUSSecretBase_0000781C,anon,same
 DllFieldEventSecretBaseMyBasePc,00000570,DllUSSecretBase,0000E3CC,0000E3CC,f_DllUSSecretBase_0000E3CC,anon,same
 DllFieldEventSecretBaseMyBasePc,00000578,DllUSSecretBase,0000E444,0000E444,f_DllUSSecretBase_0000E444,anon,same
@@ -13903,7 +13903,7 @@ DllSangoZukan,00000898,DllTownmap,00009BD4,00009BD4,f_DllTownmap_00009BD4,anon,s
 DllSangoZukan,000008A0,code.bin,004D8390,004D8594,sub_main_004D8594,anon,moved
 DllSangoZukan,000008A8,code.bin,004C6C14,004C6E18,sub_004C6E18,anon,moved
 DllSangoZukan,000008B0,DllTownmap,0000A498,0000A498,f_DllTownmap_0000A498,anon,same
-DllSangoZukan,000008B8,DllTownmap,0000A088,0000A088,f_DllTownmap_0000A088,anon,same
+DllSangoZukan,000008B8,DllTownmap,0000A088,0000A088,sub_DllTownmap_0000A088,anon,same
 DllSangoZukan,000008C0,DllTownmap,0000A1B0,0000A1B0,sub_DllTownmap_0000A1B0,anon,same
 DllSangoZukan,000008C8,DllTownmap,0000A580,0000A580,sub_DllTownmap_0000A580,anon,same
 DllSangoZukan,000008D0,DllTownmap,00006A9C,00006A9C,f_DllTownmap_00006A9C,anon,same

@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u8 sub_main_0014FD54(void *a0);
+extern "C" u32 sub_main_0014FD54(void *a0);
 
 #endif
