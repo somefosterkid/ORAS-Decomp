@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0036EEFC(s32 a0);
+struct Unk_main_0039DAACArc;
+
+extern "C" s32 sub_main_0036EEFC(Unk_main_0039DAACArc *arc);
 
 #endif
