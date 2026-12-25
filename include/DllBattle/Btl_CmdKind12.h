@@ -12,7 +12,6 @@ struct Btl_CmdKind12 {
     u8 m_5;
     u16 m_6;
     Unk_00051210 m_8;
-    u8 pad_C[0x20];
 };
 
 #endif
