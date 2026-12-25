@@ -22,6 +22,15 @@ struct Unk_main_vtable_005DE230_Poly {
     virtual void vf10();
 };
 
+// what m_34 points at (name ours): slot 4 is told what 0x003A113C was given
+struct Unk_main_vtable_005DE230_Listener {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(class Unk_main_vtable_005DE230 *system, void *a2, s32 a3, f32 f, s32 a4);
+};
+
 // what a map system is set up from (0x003A0494 reads m_c and m_16)
 struct Unk_main_vtable_005DE230_Desc {
     void *m_0;
@@ -75,7 +84,7 @@ public:
     u32 m_28;  // +0x28, 4 fn
     void * m_2c;  // +0x2c, 3 fn
     u32 m_30;  // +0x30, 1 fn
-    Unk_main_vtable_005DE230_Poly *m_34;  // +0x34, 3 fn, slots called 0xc,0x10
+    Unk_main_vtable_005DE230_Listener *m_34;  // +0x34, 3 fn, slots called 0xc,0x10
     void * m_38;  // +0x38, 3 fn
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 3 fn

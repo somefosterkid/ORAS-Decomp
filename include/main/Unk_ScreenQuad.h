@@ -2,6 +2,7 @@
 #ifndef MAIN_UNK_SCREENQUAD_H
 #define MAIN_UNK_SCREENQUAD_H
 
+#include "main/Unk_QuadImage.h"
 #include "types.h"
 #include "MathTypes.h"
 #include "main/Unk_BlendState.h"
@@ -40,27 +41,6 @@ struct Unk_QuadTexture {
     u8 m_0[0x14];
     void *m_14;  // +0x14: the texel data
     s32 m_18;
-};
-
-struct Unk_QuadTextureOwner {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual Unk_QuadTexture *GetTexture();
-};
-
-struct Unk_QuadImage {
-    u32 m_0;
-    u8 m_4;
-    u8 m_5[3];
-    s32 m_8;
-    u8 m_c[0x8];
-    s32 m_14;  // +0x14: the GL texture format (code.bin 0x00371088)
-    u8 m_18[0x4];
-    Unk_QuadTextureOwner *m_1c;
-    nw::gfx::ResTexture *m_20;  // +0x20: the texture drawn into it (code.bin 0x00372C84)
-    u8 m_24[0x1c];
 };
 
 struct Unk_QuadImageList {
@@ -121,7 +101,6 @@ s32 sub_main_0013EFB8(Unk_QuadImageTable *table, s32 id);
 void sub_main_0011CEB0(Unk_QuadImage *image, s32 a1, f32 *color, s32 a3, s32 a4, s32 a5, f32 f0);
 s32 sub_main_0016B5D0(Unk_QuadImage *image);
 s32 sub_main_0016B620(Unk_QuadImage *image);
-void sub_00176C10(Unk_QuadImage *image, f32 *left, f32 *top, f32 *right, f32 *bottom);
 void sub_00175A58(Unk_QuadImage *image);
 const Mtx44 *sub_main_0017A4A8();
 void sub_main_0015EB50(Mtx44 *dst, const Mtx44 *source);

@@ -13,7 +13,10 @@ struct Unk_main_0047FA8C {
 };
 
 struct Unk_main_0047FA8C_Color {
-    s32 m_0[4];
+    u32 m_0;
+    f32 m_4;
+    f32 m_8;
+    f32 m_c;
 };
 
 extern "C" void sub_main_00175A58(void *obj);

@@ -298,16 +298,29 @@ struct Unk_main_Rect {
     u16 m_h;
     u8 m_mode;
 };
+struct Unk_QuadImage;
+struct Unk_main_Vec3f_003A346C {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+struct Unk_main_Point2f {
+    f32 x;
+    f32 y;
+};
 struct Unk_main_PairQueue {
     s32 m_count;
     u32 *m_a;
     u32 *m_b;
-    Unk_main_Parent *m_0c;
+    Unk_QuadImage *m_0c;
     u8 m_unk10[0x540 - 0x10];
     Mtx44 m_540;  // three matrices the drawing functions set together (code.bin 0x00383608)
     Mtx44 m_580;
     Mtx44 m_5c0;
-    u8 m_unk600[0xd40 - 0x600];
+    u8 m_unk600[0xd28 - 0x600];
+    u32 m_d28;
+    Unk_main_Vec3f_003A346C m_d2c;
+    Unk_main_Point2f m_d38;
     s16 m_d40;
     s16 m_d42;
     s16 m_d44;
