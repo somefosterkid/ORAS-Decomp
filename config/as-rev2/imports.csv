@@ -6380,7 +6380,7 @@ DllField,00004400,code.bin,003979D4,00397C60,sub_main_00397C60,anon,moved
 DllField,00004408,code.bin,003A10E0,003A136C,sub_003A136C,anon,moved
 DllField,00004410,code.bin,003CA85C,003CAB1C,sub_003CAB1C,anon,moved
 DllField,00004418,code.bin,003A0208,003A0494,sub_main_003A0494,anon,moved
-DllField,00004420,code.bin,003A1034,003A12C0,sub_003A12C0,anon,moved
+DllField,00004420,code.bin,003A1034,003A12C0,sub_main_003A12C0,anon,moved
 DllField,00004428,code.bin,004F40A8,004F42B0,sub_004F42B0,anon,guess
 DllField,00004430,code.bin,003BF450,003BF748,sub_003BF748,anon,moved
 DllField,00004438,code.bin,0034CB14,0034CD4C,sub_0034CD4C,anon,moved
@@ -6672,7 +6672,7 @@ DllField,00004D20,code.bin,00488040,00488244,sub_00488244,anon,moved
 DllField,00004D28,code.bin,00486D58,00486F5C,sub_00486F5C,anon,moved
 DllField,00004D30,code.bin,004D6698,004D689C,sub_004D689C,anon,moved
 DllField,00004D38,code.bin,00478CF4,00478EF8,sub_00478EF8,anon,moved
-DllField,00004D40,code.bin,0039DDB4,0039E040,sub_0039E040,anon,moved
+DllField,00004D40,code.bin,0039DDB4,0039E040,Unk_main_vtable_005DE154::Unk_main_vtable_005DE154,anon,moved
 DllField,00004D48,code.bin,00389358,003895E4,sub_003895E4,anon,moved
 DllField,00004D50,code.bin,0038BBA8,0038BE34,sub_0038BE34,anon,moved
 DllField,00004D58,code.bin,004796EC,004798F0,sub_004798F0,anon,moved
@@ -9920,7 +9920,7 @@ DllKawaigari,00000A60,code.bin,0012B94C,0012BADC,sub_0012BADC,anon,aligned
 DllKawaigari,00000A68,code.bin,0048AC54,0048AE58,sub_0048AE58,anon,moved
 DllKawaigari,00000A70,code.bin,0048B0BC,0048B2C0,sub_0048B2C0,anon,moved
 DllKawaigari,00000A78,code.bin,0048B028,0048B22C,sub_main_0048B22C,anon,moved
-DllKawaigari,00000A80,code.bin,003A92E8,003A9574,sub_003A9574,anon,moved
+DllKawaigari,00000A80,code.bin,003A92E8,003A9574,sub_main_003A9574,anon,moved
 DllKawaigari,00000A88,code.bin,004D3424,004D3628,sub_004D3628,anon,moved
 DllKawaigari,00000A90,code.bin,003B6150,003B63DC,sub_003B63DC,anon,moved
 DllKawaigari,00000A98,code.bin,004D2B80,004D2D84,sub_main_004D2D84,anon,moved

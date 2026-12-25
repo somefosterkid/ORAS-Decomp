@@ -2,6 +2,8 @@
 //! 0x0048A6E8 sub_main_0048A6E8
 #include "types.h"
 #include "proto/sub_main_0036EF58.h"
+#include "Unk_main_0049Mgr.h"
+#include "main/Unk_main_Holder_0048A6E8.h"
 #include "proto/sub_main_00374E7C.h"
 #include "proto/sub_main_00375AA0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -106,7 +108,7 @@ extern "C" void sub_main_0048A6E8(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3, s32 a
         var_r0 = sub_main_0011CA2C(var_r0, arg1, 0xAF, 0);
     }
     M2C_FIELD(arg0, s32 *, 0xC) = var_r0;
-    sub_main_0036EF58(M2C_FIELD(arg0, void **, 0xC), M2C_FIELD(*arg1, s32 (**)(u8 **), 0x34)(arg1), arg1);
+    sub_main_0036EF58(reinterpret_cast<Unk_main_Holder_0048A6E8 *>(arg0)->m_c, reinterpret_cast<Unk_main_0049Heap *>(arg1)->GetId(), arg1);
     var_r0_2 = sub_main_001235A8(0x4C, arg1);
     if (var_r0_2 != 0) {
         var_r0_2 = sub_main_00374E7C();
