@@ -22,6 +22,7 @@ static inline void Release(Unk_DllVSDemo_vtable_000033E0_Obj4*& p)
         p = 0;
     }
 }
+//! DllVSDemo:0x0000097C _ZN29Unk_DllVSDemo_vtable_000033E0D0Ev
 Unk_DllVSDemo_vtable_000033E0::~Unk_DllVSDemo_vtable_000033E0()
 {
     SetFlag(m_4);

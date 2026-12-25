@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
+#include "DllHologramMail/Unk_DllHologramMail_Step5680.h"
 
 extern "C" s32 sub_DllHologramMail_00000320(void* allocation);
 
@@ -49,7 +50,7 @@ public:
     u32 m_98;  // +0x98
     s32 m_9c;  // +0x9C, state
     u32 m_a0;  // +0xA0
-    f32 m_a4;  // +0xA4
+    Unk_DllHologramMail_ObjA4* m_a4;  // +0xA4
     f32 m_a8;  // +0xA8
     u32 m_ac;  // +0xAC
     u32 m_b0;  // +0xB0
@@ -60,8 +61,7 @@ public:
     u8 m_padBE[0x6];  // +0xBE
     u32 m_c4;  // +0xC4
     void* m_c8;  // +0xC8
-    u32 m_cc;  // +0xCC
-    void* m_d0;  // +0xD0
+    Unk_DllHologramMail_State m_cc;  // +0xCC
     u32 m_d4;  // +0xD4
     u32 m_d8;  // +0xD8
     u8 m_dc;  // +0xDC
