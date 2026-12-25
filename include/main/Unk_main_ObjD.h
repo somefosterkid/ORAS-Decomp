@@ -7,7 +7,7 @@ struct Unk_main_ObjD {
     s32 m_8;
     void Set8(s32 v);  // removed setter of m_8
     u8 m_c;
-    u8 m_d;
-    u8 GetD() const;  // removed getter of m_d
+    s8 m_d;
+    s8 GetD() const;  // removed getter of m_d
 };
 #endif
