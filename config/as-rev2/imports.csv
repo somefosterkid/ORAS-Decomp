@@ -6015,7 +6015,7 @@ DllField,00003898,code.bin,004034E0,0040384C,sub_0040384C,anon,moved
 DllField,000038A0,code.bin,003D3EC4,003D4184,sub_003D4184,anon,moved
 DllField,000038A8,code.bin,00403B54,00403EC0,sub_00403EC0,anon,moved
 DllField,000038B0,code.bin,003EF0F4,003EF460,sub_003EF460,anon,moved
-DllField,000038B8,code.bin,004E3DC8,004E3FCC,sub_004E3FCC,anon,moved
+DllField,000038B8,code.bin,004E3DC8,004E3FCC,sub_main_004E3FCC,anon,moved
 DllField,000038C0,code.bin,003F25A8,003F2914,sub_003F2914,anon,moved
 DllField,000038C8,code.bin,003F25DC,003F2948,sub_003F2948,anon,moved
 DllField,000038D0,code.bin,00402E4C,004031B8,sub_004031B8,anon,moved
@@ -6518,7 +6518,7 @@ DllField,00004850,code.bin,00163ED0,00163E4C,sub_00163E4C,anon,moved
 DllField,00004858,code.bin,003CC314,003CC5D4,sub_main_003CC5D4,anon,moved
 DllField,00004860,code.bin,004000B4,00400420,SeqRunner::Update,anon,moved
 DllField,00004868,code.bin,003FE438,003FE7A4,sub_003FE7A4,anon,moved
-DllField,00004870,code.bin,004E4084,004E4288,sub_004E4288,anon,moved
+DllField,00004870,code.bin,004E4084,004E4288,sub_main_004E4288,anon,moved
 DllField,00004878,code.bin,00400238,004005A4,sub_main_004005A4,anon,moved
 DllField,00004880,code.bin,00400614,00400980,sub_00400980,anon,moved
 DllField,00004888,code.bin,004E44EC,004E46F0,sub_main_004E46F0,anon,moved
