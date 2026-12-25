@@ -6,6 +6,8 @@
 #include "iface/Unk_iface_field_secretBase_layout_IState.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct SecretBaseMyBaseSelector;
+
 struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007494_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
@@ -28,7 +30,7 @@ public:
     u8 m_11;  // +0x11, 2 fn
     u8 m_12;  // +0x12, 2 fn
     u8 unk_13[0x35];
-    void * m_48;  // +0x48, 1 fn
+    SecretBaseMyBaseSelector *m_48;  // +0x48, 1 fn
 };
 
 // 32-bit layout: at least 0x4c bytes (highest member seen); allocation sites disagree or are absent
