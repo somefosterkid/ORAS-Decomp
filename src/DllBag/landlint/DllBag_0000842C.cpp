@@ -1,8 +1,8 @@
 //! DllBag:0x0000842C sub_DllBag_0000842C
 #include "types.h"
 #include "DllBag/DllBagLists.h"
-extern "C" s32 sub_DllBag_00000258(s32, u16 *, u16 *);
-extern "C" s32 sub_DllBag_00000568(s32);
+extern "C" s32 sub_DllBag_00000258(void *, u16 *, u16 *);
+extern "C" s32 sub_DllBag_00000568(void *);
 extern "C" s32 sub_DllBag_00000570(void *, s32, s32, u16, s32);
 extern "C" s32 sub_DllBag_00000648(s32);
 extern "C" s32 sub_DllBag_00000650(s32);
