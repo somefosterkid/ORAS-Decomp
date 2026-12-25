@@ -12762,7 +12762,7 @@ DllPuzzle,00000910,code.bin,0038E994,0038EC20,sub_0038EC20,anon,moved
 DllPuzzle,00000918,code.bin,00389ED0,0038A15C,sub_0038A15C,anon,moved
 DllPuzzle,00000920,code.bin,0038A088,0038A314,sub_main_0038A314,anon,moved
 DllPuzzle,00000928,code.bin,00137768,00137D54,sub_00137D54,anon,moved
-DllPuzzle,00000930,code.bin,00370FD0,0037125C,sub_0037125C,anon,moved
+DllPuzzle,00000930,code.bin,00370FD0,0037125C,sub_main_0037125C,anon,moved
 DllPuzzle,00000938,code.bin,0014C7CC,0014C804,sub_0014C804,anon,moved
 DllPuzzle,00000940,code.bin,00371610,0037189C,sub_0037189C,anon,moved
 DllPuzzle,00000948,code.bin,003A322C,003A34B8,sub_003A34B8,anon,moved

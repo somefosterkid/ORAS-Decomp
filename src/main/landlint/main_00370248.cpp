@@ -15,22 +15,22 @@ static __forceinline bool Free(Unk_main_vtable_005DD82C_Poly *&p)
 
 Unk_main_vtable_005DD8CC::~Unk_main_vtable_005DD8CC()
 {
-    if (Free(m_c)) {
+    if (Free(m_c[0])) {
         m_4--;
     }
-    if (m_18 != 0) {
-        m_18->vf2();
-        m_18 = 0;
+    if (m_18[0] != 0) {
+        m_18[0]->vf2();
+        m_18[0] = 0;
         m_5--;
     }
-    if (m_24 != 0) {
-        m_24->vf2();
-        m_24 = 0;
+    if (m_24[0] != 0) {
+        m_24[0]->vf2();
+        m_24[0] = 0;
         m_6--;
     }
-    if (m_30 != 0) {
-        m_30->vf2();
-        m_30 = 0;
+    if (m_30[0] != 0) {
+        m_30[0]->vf2();
+        m_30[0] = 0;
         m_7--;
     }
     if (m_34[0] != 0) {
