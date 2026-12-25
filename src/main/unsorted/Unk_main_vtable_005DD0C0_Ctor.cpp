@@ -10,5 +10,5 @@ Unk_main_vtable_005DD0C0::Unk_main_vtable_005DD0C0(Unk_main_Heap *heap, Unk_main
     m_4 = heap;
     m_8 = a2;
     m_c = a3;
-    m_38 = this;
+    m_38 = reinterpret_cast<Unk_BoxPokeModelListener *>(this);
 }
