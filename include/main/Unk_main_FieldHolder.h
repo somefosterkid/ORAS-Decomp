@@ -27,12 +27,16 @@ struct Unk_main_FieldWorld {
     Unk_main_UnitOwnData m_129a0;
     u8 m_pad129d0[0x13588 - 0x129d0];
     u8 m_13588;   // bit 0: sub_main_0045E480 records nothing while set
-    u8 m_pad13589[0x1c8d4 - 0x13589];
+    u8 m_pad13589[0x17788 - 0x13589];
+    u8 m_17788;   // first byte of the object handed to f_main_004606C0
+    u8 m_pad17789[0x1c8d4 - 0x17789];
     u8 m_1c8d4;   // first byte of the object handed to sub_main_00176540
     u8 m_pad1c8d5[0x1eaac - 0x1c8d5];
     Unk_main_Recent0045BE70 m_1eaac;
     u8 m_pad1eab7[0x1f7b0 - 0x1eab7];
     Unk_004CEF2C m_1f7b0;   // a sized data block
+    u8 m_pad1f7b0[0x27ed8 - 0x1f7b0 - sizeof(Unk_004CEF2C)];
+    u8 m_27ed8;   // first byte of the object handed to sub_main_00460F28
 };
 
 struct Unk_main_FieldRefs {
