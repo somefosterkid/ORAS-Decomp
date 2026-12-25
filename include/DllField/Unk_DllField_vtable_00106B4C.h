@@ -28,6 +28,8 @@ struct DFSlot {  // 0x2C bytes on the 3DS
     s32 m_1c;
     s32 m_20;
     s32 m_24;
+    u8 m_28;  // flag read by DllField:0x00093930
+    u8 m_pad29[3];
 };
 struct DFKeyPair { u32 m_a; u32 m_pad4; u32 m_b; u32 m_padC; };  // 16 entries at data 000FCBA0
 
