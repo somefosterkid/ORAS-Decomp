@@ -59,7 +59,7 @@ public:
     virtual ~Unk_main_vtable_005E1318();  // D1 0x00489FE8, D0 0x00489F38
     virtual void OnMesh(Unk_EdgeModel* model, u32 a2, u32 a3, Unk_EdgeContext* ctx);  // slot 72, 0x00489B2C; also the listener's slot 2
 
-    void* m_180;
+    // +0x180 is the listener base's m_4
     u32 m_184;
     u32 m_188;
     void* m_18c;
