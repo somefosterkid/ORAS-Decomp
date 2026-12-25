@@ -29,8 +29,7 @@ struct Unk_main_SlotCursor {
 };
 extern "C" Unk_main_SlotCursor* sub_main_003C54D8(void* a0, u32 a1, Unk_main_SlotOwner* a2);
 extern "C" int sub_main_003C4FF8(Unk_main_SlotCursor* a0, u32 a1, u32* a2);
-struct Unk_main_struct_003C4E64;
-extern "C" void sub_main_003C4E88(Unk_main_struct_003C4E64* a0, u32* a1, u32 a2);
+extern "C" void sub_main_003C4E88(Unk_main_SlotCursor* a0, u32* a1, u32 a2);
 extern "C" void sub_main_003C53C0(void* a0, Unk_main_SlotCursor* a1);
 extern "C" int sub_main_0047630C(Unk_main_SlotOwner* a0, int a1, u32 a2);
 
