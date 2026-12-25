@@ -9,8 +9,8 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DD2F8_Poly {
     virtual void vf0(u32 a1, u32 a2, u32 a3);
-    virtual void vf1(u32 a1, u32 a2, u32 a3);
-    virtual void vf2(u32 a1, u32 a2, u32 a3);
+    virtual void vf1(u16 a1, s32 a2);  // slot 1 (0x00353EDC)
+    virtual void vf2(u16 a1, s32 a2);  // slot 2 (0x003540D4)
     virtual void vf3(u32 a1);
     virtual void vf4();  // slot 4 (slotsig g6t956: game call sites)
     virtual void vf5();  // slot 5 (slotsig g6t956: game call sites)
@@ -25,6 +25,22 @@ class Unk_main_vtable_005E0348;
 struct Unk_sub_main_00347DA0 {
     ~Unk_sub_main_00347DA0();
     u32 m_0;
+};
+
+// link of the list whose head is at +0x110; the list end is the head itself
+struct Unk_main_vtable_005DD2F8_Node {
+    Unk_main_vtable_005DD2F8_Node *m_next;
+};
+// element of that list, linked through m_link
+struct Unk_main_vtable_005DD2F8_Item {
+    u32 m_0;
+    s32 m_4;
+    u32 m_8[2];
+    u16 m_10;  // id
+    u16 m_12;
+    u8 m_14;  // in use
+    u8 m_15[3];
+    Unk_main_vtable_005DD2F8_Node m_link;
 };
 
 // module code.bin; vtable of 16 slots
@@ -51,6 +67,16 @@ public:
     virtual bool Poll(void *src);  // UIInputListener slot 6
 
     typedef void (Unk_main_vtable_005DD2F8::*State)();
+    // constants at code.bin 0x0057B450 (OR 0x0057B454); the two member pointers this class switches to are at +0x1c and +0x24
+    struct StateTable {
+        u32 unk_0[7];
+        State m_1c;
+        State m_24;
+    };
+    void ChangeState(const State &state) {
+        m_state = state;
+        m_c4 = 0;
+    }
     void sub_0033DE28();
     void sub_00353A2C();
     void sub_003535D8();
@@ -103,7 +129,7 @@ public:
     u8 unk_109[0x2];
     u8 m_10b;  // +0x10b, 1 fn
     u32 m_10c;  // fieldinfer: +0x10c, 1 fn (asm)
-    void *m_110;  // +0x110, 2 fn  // fieldinfer: was u32, 4 fn (asm)
+    Unk_main_vtable_005DD2F8_Node m_110;  // +0x110, list head
     u8 unk_114[0x4];
     Unk_main_vtable_005E0348 *m_118;  // +0x118, 2 fn  // fieldinfer: was u32, 5 fn (asm)
     Unk_sub_main_00347DA0 *m_11c;  // +0x11c, new[] array
