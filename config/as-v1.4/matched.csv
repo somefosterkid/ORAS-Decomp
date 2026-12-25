@@ -434,6 +434,7 @@ where,symbol,source,key
 0x0012FD84,sub_0012FD84,src/main/generated/tiny_000.cpp,c2bf87a657dcd13e
 0x0012FD8C,sub_main_0012FD8C,src/main/landlint/main_0012FD8C.cpp,26f68813b2cce621
 0x0012FE30,sub_main_0012FE30,src/main/landlint/main_0012FE30.cpp,93c728cfdc62e12f
+0x0012FE5C,sub_main_0012FE5C,src/main/main_0012FE5C.cpp,70861001a4c168d0
 0x0012FE90,sub_main_0012FE90,src/main/landlint/main_0012FE90.cpp,44f1c5ee3cbff041
 0x0012FF20,sub_main_0012FF20,src/main/landlint/main_0012FF20.cpp,219bed9a992d73b4
 0x0012FF58,sub_0012FF58,src/main/generated/tiny_000.cpp,82e5c9a43d1beda8
@@ -730,6 +731,7 @@ where,symbol,source,key
 0x001608C0,_ZN2nn3nex14BufferHolder187ReleaseEv,src/main/nn/nex/NexUtil.cpp,d3930a4aa70eff5e
 0x001608E0,_ZN2nn3nex14BufferHolder187DestroyEv,src/main/nn/nex/NexUtil.cpp,39f4f6724da93ff1
 0x00160908,sub_main_00160908,src/main/landlint/main_00160908.cpp,33fa9cd4ed78e6d9
+0x001609E0,_ZN24Unk_main_vtable_005D6018dlEPv,src/main/main_001609E0.cpp,3d930945e9140de2
 0x00160AF4,_ZN2nn3nex13CallCtxHolder13CancelPendingEv,src/main/nn/nex/NexUtil.cpp,3559609b6616afb9
 0x00160C10,sub_00160C10,src/main/generated/tiny_000.cpp,cf33e3ad0794db99
 0x00160C30,sub_00160C30,src/main/generated/tiny_000.cpp,438dd142f5d59bf2
