@@ -24,12 +24,14 @@ struct Unk_DllBattle_000D0AB4 {
 // import-constructor Unk_main_vtable_005E118C DllBattle:0x00001970
 struct Unk_DllBattle_000D0C28 : Unk_main_vtable_005E118C {
     Unk_DllBattle_000D0C28();
+    virtual ~Unk_DllBattle_000D0C28();  // DllBattle:0x000D0CCC (D1)
     virtual Unk_main_vtable_005E118C* vf5();
     virtual int vf15(F32Blocks* out);
     virtual int GetCount();
     virtual s32 vf23();
     virtual s32 vf47(s32 a1);
-    u32 unk_17C[2];
+    u32 unk_17C;
+    Unk_DllBattle_000D0AB4 *m_180;  // +0x180, deleted by the destructor
     Unk_DllBattle_000D0AB4 m_184;
 };
 
