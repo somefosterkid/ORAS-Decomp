@@ -6,6 +6,7 @@
 #include "types.h"
 #include "main/Unk_FieldRockData.h"
 #include "game/Unk_GameLockedByte17788.h"
+#include "Unk_main_vtable_005E079C.h"
 
 struct Unk_GameData3F0E34 {
     u8 m_00[8];
@@ -14,7 +15,9 @@ struct Unk_GameData3F0E34 {
     u8 m_74[0x2D4 - 0x74];
     u8 m_2D4[0xEB0 - 0x2D4];
     u8 m_EB0[0x1044 - 0xEB0];
-    u8 m_1044[0x3418 - 0x1044];
+    u8 m_1044[0x12EC - 0x1044];
+    Unk_main_vtable_005E079C m_12EC;          // the state buffer of the current area (its +0x8 is handed out per area id)
+    u8 m_after12EC[0x3418 - 0x12EC - sizeof(Unk_main_vtable_005E079C)];
     u8 m_3418[0x129A0 - 0x3418];
     u8 m_129A0[0x13140 - 0x129A0];
     u8 m_13140[0x14F68 - 0x13140];

@@ -8,13 +8,13 @@
 #include "MathTypes.h"
 #include "Vec3.h"
 #include "game/Unk_GameData3F0E34.h"
+#include "Unk_main_vtable_005DD974.h"
 
 struct UsGymHeap;
 struct UsGymAlloc;
 
-// a loaded file
-struct UsGymFile {
-    u8 m_0[0x4c];
+// a loaded file: the object is the base, released through its virtual destructor
+struct UsGymFile : public Unk_main_vtable_005DDA20 {
 };
 
 // the 8-byte option record the instanced model (slot 4) is set up with
@@ -38,6 +38,7 @@ struct UsGymAnim {
     virtual void vf1();
     virtual void vf2();
     virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3);  // slot 3
+    virtual void vf4();  // called before an animation is deleted
 };
 
 // the two sizes the modules allocate
@@ -48,9 +49,14 @@ struct UsGymAnim10 : public UsGymAnim {
     u8 m_4[0xc];
 };
 
+// what is added to and removed from the field scene
+struct UsGymSceneNode {
+    virtual void vf0(); virtual void vf1();
+};
+
 // a model
-struct UsGymModel {
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
+struct UsGymModel : public UsGymSceneNode {
+    virtual void vf2(); virtual void vf3(); virtual void vf4();
     virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9();
     virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
     virtual void GetWorldMtx(Mtx34 *out);  // slot 15 (name guess)
@@ -81,8 +87,8 @@ struct UsGymModel {
 };
 
 // a model drawn many times over
-struct UsGymInstances {
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+struct UsGymInstances : public UsGymSceneNode {
+    virtual void vf2(); virtual void vf3();
     virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3, const UsGymOption &opt);  // slot 4
     virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9();
     virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
