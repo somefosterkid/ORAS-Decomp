@@ -86,7 +86,8 @@ struct Unk_FSOwner48 {
 };
 
 struct Unk_FSSys2 {
-    u8 m_pad0[0x1C];
+    u8 m_pad0[0x18];
+    void* m_events18;          // +0x18, the event queue the script commands add to
     Unk_FSWorldRef* m_ref1C;   // +0x1C
     u8 m_pad20[0x48 - 0x20];
     Unk_FSDev* m_dev48;        // +0x48

@@ -6,7 +6,9 @@
 // The script work area (only the field at 0x134 is read here).
 class FieldScriptWork {
 public:
-    u8 m_unk00[0x10];
+    u8 m_unk00[4];
+    u16 m_4;       // step of the running command (DllField 0005A8D4)
+    u8 m_unk06[0xa];
     void *m_10;    // the actor object the handlers act on (DllField 000535A8)
     u8 m_unk14[0x134 - 0x14];
     u32 m_134;

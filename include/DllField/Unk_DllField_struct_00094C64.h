@@ -57,9 +57,12 @@ struct Unk_DllField_00094C64_Sys {
     Unk_DllField_00094C64_Map *m_48;
 };
 
+struct FieldDisposeOwner;
 struct Unk_DllField_00094C64_Owner {
     u8 unk_0[0xc];
     Unk_DllField_00094C64_Sys *m_c;
+    u8 unk_10[0xc];
+    FieldDisposeOwner *m_1c;
 };
 // the event argument of 0x00094760: the two limits it asks for
 struct Unk_DllField_00094C64_RangeArg {
@@ -92,6 +95,8 @@ struct Unk_DllField_00094C64_Request : public Unk_Rec28_0036DC68 {
 };
 
 struct Unk_DllField_struct_00094C64 {
+    // made by the script command 0x0005A8D4, the only place
+    Unk_DllField_struct_00094C64(Unk_DllField_00094C64_Sys *sys, const Vec3 &pos, u32 index);
     Unk_DllField_00094C64_Sys *m_0;
     Vec3 m_4;
     u8 m_10;  // running part
@@ -100,7 +105,7 @@ struct Unk_DllField_struct_00094C64 {
     u32 m_18;
     Unk_DllField_00094C64_Ids *m_1c;
     void *m_20;  // archive reader
-    u32 m_24;
+    Unk_SBOwner0 *m_24;
     Unk_SBOwner0 *m_28;
     u32 m_2c;  // the archive's address, filled by the reader
     u32 m_30;
