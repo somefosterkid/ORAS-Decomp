@@ -18,12 +18,6 @@ public:
     Unk_DllSparring_vtable_00019498() {}  // inlined into its factory DllSparring:00010D08
     virtual ~Unk_DllSparring_vtable_00019498();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
-    f32 m_10;  // +0x10, classgrow: game access sites
-    f32 m_14;  // +0x14, classgrow: game access sites
-    f32 m_18;  // +0x18, classgrow: game access sites
-    u8 unk_1C[0x34];
-    f32 m_50;  // +0x50, classgrow: game access sites
-    u8 unk_54[0x50];
     u32 m_a4;  // +0xa4, classgrow: game access sites
 };
 
