@@ -8,10 +8,17 @@
 struct Unk_FieldUnit_Group_004E73AC {
     u64 m_ids[3];
     u32 m_18;
-    u32 m_count : 2;
-    u32 : 5;
-    u32 m_type : 8;
-    u32 : 17;
+    union {
+        u32 m_bits;  // the whole word (DllField:0x00070040 tests bit 6)
+        struct {
+            u32 m_count : 2;
+            u32 : 5;
+            u32 m_type : 8;
+            u32 m_bits15 : 8;  // DllField:0x00070040 hands bits 15..22 on
+            u32 : 9;
+        };
+    };
+    u16 m_20;
 
     bool IsType4() const { return m_type == 4; }
 };

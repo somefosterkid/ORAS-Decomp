@@ -17,6 +17,7 @@ class Unk_DllField_vtable_0010A954;
 class Unk_DllField_this_000D634C;
 class Unk_DllField_vtable_0010A8CC;
 class Unk_DllField_vtable_0010A910;
+class Unk_DllField_vtable_0010A878;
 
 struct FieldAnimTarget;
 struct Unk_main_004EBB0C_Arg0;
@@ -116,7 +117,7 @@ public:
     u8 m_130;  // +0x130, 1 (constructor)
     Unk_DllField_vtable_0010A954 *m_134;  // +0x134, PMN_ZukanNavi (created by DllField:0x000B06B4)
     Unk_DllField_vtable_0010A8CC *m_138;  // +0x138, 1 fn  // fieldinfer: was u32, 6 fn (asm)
-    void *m_13c;  // +0x13c, third navi (vtable 0010A878, created by DllField:0x000B06B4)
+    Unk_DllField_vtable_0010A878 *m_13c;  // +0x13c, third navi (vtable 0010A878, created by DllField:0x000B06B4)
     Unk_DllField_vtable_0010A910 *m_140;  // +0x140, PMN_PlayNavi (created by DllField:0x000B06B4)
     u8 m_144;  // +0x144, 0 (constructor); every navi copies it
     Unk_DllField_vtable_0010A9DC m_148;  // +0x148 .. +0x1b0, PMN_Ui

@@ -3,6 +3,7 @@
 #ifndef INCLUDE_GDATA_DLLFIELD_H
 #define INCLUDE_GDATA_DLLFIELD_H
 
+#include "DllField/Unk_DllField_FieldMenuButton.h"
 #include "types.h"
 
 extern u32 data_000F409C[];
@@ -48,7 +49,7 @@ extern const u8 data_DllField_000F8AAC[];
 extern const u8 data_DllField_000F8B44[];
 extern const u8 data_DllField_000F8CDC[];
 extern const u8 data_DllField_000F8FBC[];
-extern s32 data_DllField_000F9988;
+extern Unk_DllField_FieldMenuButton data_DllField_000F9988[];
 extern "C" u32 data_DllField_000FAB48[];
 extern s32 data_DllField_000FAB58;
 extern "C" u32 data_DllField_000FD738[];
