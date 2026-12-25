@@ -27357,6 +27357,8 @@ DllTitle:0x0000E338,sub_DllTitle_0000E338,src/DllTitle/DllTitle_0000E338.cpp,1ef
 DllTitle:0x0000E3D8,sub_DllTitle_0000E3D8,src/DllTitle/DllTitle_0000E3D8.cpp,02b144ad5fc10f42
 DllTitle:0x0000E4C0,sub_DllTitle_0000E4C0,src/DllTitle/landlint/DllTitle_0000E4C0.cpp,1f86297896689c42
 DllTitle:0x0000E790,sub_DllTitle_0000E790,src/DllTitle/DllTitle_0000E790.cpp,236b113b5167d9aa
+DllTitle:0x0000E7D8,sub_DllTitle_0000E7D8,src/DllTitle/DllTitle_0000E7D8.cpp,71db76e5a073b3ef
+DllTitle:0x0000E838,sub_DllTitle_0000E838,src/DllTitle/DllTitle_0000E838.cpp,a67b0d9e99304065
 DllTitle:0x0000E884,sub_DllTitle_0000E884,src/DllTitle/autoport/TitleRing.cpp,03bf39831d09ef6c
 DllTitle:0x0000EF74,sub_DllTitle_0000EF74,src/DllTitle/autoport/DllTitle_0000EF74.cpp,5a375c164627fbbb
 DllTitle:0x0000F008,sub_DllTitle_0000F008,src/DllTitle/landlint/DllTitle_0000F008.cpp,086651157f9066bc
