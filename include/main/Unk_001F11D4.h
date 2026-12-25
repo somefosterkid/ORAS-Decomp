@@ -16,16 +16,20 @@ struct Unk_001F11D4State {
 class Unk_001F11D4Result {
 public:
     __forceinline Unk_001F11D4Result(u32 value) : m_value(value) {}
-    __forceinline bool IsFailure() const { return m_bits.failed; }
+    __forceinline bool IsFailure() const {
+        union {
+            u32 w;
+            struct {
+                u32 low : 31;
+                u32 failed : 1;
+            } b;
+        } bits;
+        bits.w = m_value;
+        return bits.b.failed;
+    }
 
 private:
-    union {
-        u32 m_value;
-        struct {
-            u32 low : 31;
-            u32 failed : 1;
-        } m_bits;
-    };
+    u32 m_value;
 };
 
 class Unk_001F11D4ScopedLock {
