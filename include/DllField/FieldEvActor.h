@@ -72,22 +72,7 @@ struct FieldCmdResult
     FieldResultSlot m_0c;
 };
 
-struct FieldEvTable;
-// pool element taken by sub_main_004E3B48: 0x9d8 bytes, first byte = in use
-struct FieldEvEntry
-{
-    bool m_0;
-    u8 m_1[0x9d7];
-};
-
-struct FieldEvMgr
-{
-    u8 m_00[0x36a4];
-    FieldEvEntry* m_36a4;
-    u16 m_36a8;
-    u8 m_36aa[0x36c0 - 0x36aa];
-    FieldEvTable* m_36c0;
-};
+#include "DllField/FieldEvMgr.h"
 
 // command context whose +0x10 word receives a value
 struct FieldCmdOut
