@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+class Unk_WidgetList;
+
 struct Unk_sub_main_0033C4BC_Arg0 {
     u8 pad_0[16];
-    s32 m_10;
+    Unk_WidgetList *m_10;
 };
 
 #endif

@@ -19,7 +19,9 @@ struct Unk_Widget {
     u8 m_unk30[0x35 - 0x30];
     s8 m_mode;  // +0x35
     u8 m_flag36;  // +0x36
-    u8 m_unk37[0x45 - 0x37];
+    u8 m_unk37[0x40 - 0x37];
+    s32 m_40;  // +0x40
+    s8 m_44;   // +0x44
     u8 m_flag45;  // +0x45
     u8 m_flag46;  // +0x46
     u8 m_unk47[0x5c - 0x47];
