@@ -10,6 +10,11 @@ struct PssPeerId {
     u32 m_04;                   // +0x04
     unsigned long long m_uid;   // +0x08
 
+    PssPeerId() {}
+    PssPeerId(u32 principalId, unsigned long long uid) {
+        m_principalId = principalId;
+        m_uid = uid;
+    }
     bool IsValid() const;
     bool IsUidAtLeast(const PssPeerId* other) const;
 };
