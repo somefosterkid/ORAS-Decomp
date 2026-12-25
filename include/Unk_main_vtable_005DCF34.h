@@ -20,8 +20,13 @@ public:
         m_20 = new (heap) Unk_main_vtable_005DE3BC(0x40, heap);
         m_28 = heap;
         m_2e = 0;
-        m_2c = scroll;
-        m_14 = selectable;
+        SetFlags(selectable, scroll);
+        SetText(text);
+    }
+    __forceinline void SetFlags(s32 selectable, s32 scroll) { m_2c = scroll; m_14 = selectable; }
+    // a new text starts unscrolled and waits 30 frames
+    __forceinline void SetText(const u16 *text)
+    {
         sub_main_003A5F00(m_20, text);
         m_34 = 0;
         m_30 = 0;
