@@ -3,18 +3,16 @@
 #include "types.h"
 #include "proto/_Z12sub_004D3024P24Unk_main_vtable_005DE8D4j.h"
 #include "main/sub_main_00153310.h"
-#include "Unk_U32Pair.h"
 
 #include "Unk_GroupLists_004416FC.h"
 #include "main/sub_main_0012FD84.h"
 #include "main/sub_main_001532D8.h"
 
 #include "proto/sub_main_0041EC98.h"
-extern "C" s32 sub_main_0041F194(s32, s32, s32, s32, Unk_U32Pair);
-extern "C" void sub_main_0041EF34(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4, Unk_U32Pair arg5, u32 arg7)
+extern "C" s32 sub_main_0041F194(s32, s32, s32, s32, u32, u32);
+extern "C" void sub_main_0041EF34(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6, u32 arg7)
 {
   u32 arg7_l = arg7;
-  Unk_U32Pair arg5_c = arg5;
   u8 *arg2_l = arg2;
   s32 arg3_l = arg3;
     if (arg3_l != 0) {
@@ -25,5 +23,5 @@ extern "C" void sub_main_0041EF34(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 ar
     s32 c = sub_main_0012FD84(arg2_l);
     s32 d = _Z12sub_004D3024P24Unk_main_vtable_005DE8D4j(arg2_l, 2);
     s32 r = sub_main_0041EC98(a, b, c, d, arg3_l, arg7_l);
-    sub_main_0041F194(arg0, arg1, r, arg4, arg5_c);
+    sub_main_0041F194(arg0, arg1, r, arg4, arg5, arg6);
 }
