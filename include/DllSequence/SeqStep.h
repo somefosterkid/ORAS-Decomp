@@ -4,8 +4,10 @@
 #include "types.h"
 
 // shared context the sequence steps point at (only the words they read)
+struct Unk_main_Heap;
+
 struct SeqStepCtx {
-    u32 m_0;
+    Unk_main_Heap *m_0;
     u8 m_pad04[0x140];
     s32 m_144;
     u8 m_pad148[0x138];

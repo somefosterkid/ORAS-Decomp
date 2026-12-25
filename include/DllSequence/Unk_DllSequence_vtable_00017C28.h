@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00017C28_H
 
 #include "types.h"
+#include "main/Vec2.h"
 #include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 
@@ -26,10 +27,8 @@ public:
     u32 m_30;  // +0x30, 3 fn
     u32 m_34;  // +0x34, 2 fn
     u32 m_38;  // +0x38, 2 fn
-    f32 m_3c;  // +0x3c, 2 fn
-    f32 m_40;  // +0x40, 2 fn
-    f32 m_44;  // +0x44, 2 fn
-    f32 m_48;  // +0x48, 2 fn
+    nw::lyt::Vec2 m_3c;  // +0x3c, change per frame
+    nw::lyt::Vec2 m_44;  // +0x44, at the first frame
 };
 
 // 32-bit layout: 0x4c bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x5C)

@@ -3,12 +3,17 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_000181D8_H
 
 #include "types.h"
+struct Unk_sub_00374E7C;
+struct Unk_SBOwner0;
+struct Unk_SBOwner1;
 #include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_000181D8_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
+    virtual void vf2();
+    virtual void vf3(void *a1, void *a2, Unk_DllSequence_vtable_000181D8_Poly *data, s32 a4);  // loads
 };
 
 // module DllSequence; vtable of 12 slots
@@ -35,13 +40,13 @@ public:
     u32 m_38;  // +0x38, 1 fn
     Unk_DllSequence_vtable_000181D8_Poly *m_3c;  // +0x3c, 3 fn, slots called 0x4
     Unk_DllSequence_vtable_000181D8_Poly *m_40;  // +0x40, 3 fn, slots called 0x4
-    u32 m_44;  // +0x44, 1 fn
-    u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 1 fn
-    u32 m_50;  // +0x50, 1 fn
+    Unk_sub_00374E7C *m_44;  // +0x44, 1 fn
+    Unk_SBOwner0 *m_48;  // +0x48, 1 fn
+    Unk_SBOwner1 *m_4c;  // +0x4c, 1 fn
+    void *m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     void * m_58;  // +0x58, 1 fn
-    void * m_5c;  // +0x5c, 2 fn
+    void *m_5c;  // +0x5c, 2 fn
 };
 
 // 32-bit layout: 0x60 bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x6, 0x7, 0x8, 0x9)

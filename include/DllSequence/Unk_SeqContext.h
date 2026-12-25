@@ -10,6 +10,12 @@ struct Unk_main_00362814Obj;
 
 struct Unk_main_Heap;
 
+// what +0x8 of the context points at, as the load steps read it (DllSequence:0x000067B4)
+struct Unk_SeqContext_8 {
+    u8 m_pad0[0x4];
+    Unk_main_Heap *m_4;
+};
+
 struct Unk_SeqContext_40 {
     u8 m_pad0[0x18];
     u32 m_18;  // passed on when a ball model is loaded (DllSequence:0x0000AA8C)
@@ -48,9 +54,11 @@ struct Unk_SeqContext {
     u8 m_pad144[0x8];
     u8 m_14c;  // +0x14c, landlint_m2c owner fold
     u8 m_pad14D[0x13];
-    s32 m_160;  // +0x160, landlint_m2c owner fold
+    void *m_160;  // +0x160, the data the light names are looked up in
     Unk_SeqLight **m_164;  // +0x164, landlint_m2c owner fold
-    u8 m_pad168[0x100];
+    s32 m_168;  // +0x168, the number of part models (DllSequence:0x0000656C)
+    s32 m_16c;  // +0x16c
+    u8 m_pad170[0x268 - 0x170];
     s32 m_268;
     u8 m_pad26C[0x2];
     u8 m_26e;  // +0x26e, landlint_m2c owner fold
