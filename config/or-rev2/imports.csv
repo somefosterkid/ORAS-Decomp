@@ -2271,7 +2271,7 @@ DllBattleVideoSave,00000300,code.bin,004212FC,00421664,sub_00421664,anon,moved
 DllBattleVideoSave,00000308,code.bin,003716C4,00371950,sub_main_00371950,anon,moved
 DllBattleVideoSave,00000310,code.bin,0014EA64,0014EA9C,sub_0014EA9C,anon,moved
 DllBattleVideoSave,00000318,code.bin,001ED094,001ED280,sub_001ED280,anon,moved
-DllBattleVideoSave,00000320,code.bin,001ED2E8,001ED4D4,sub_001ED4D4,anon,moved
+DllBattleVideoSave,00000320,code.bin,001ED2E8,001ED4D4,sub_main_001ED4D4,anon,moved
 DllBattleVideoSave,00000328,code.bin,001ED600,001ED7EC,sub_main_001ED7EC,anon,moved
 DllBattleVideoSave,00000330,code.bin,004C75D8,004C77D4,sub_main_004C77D4,anon,moved
 DllBattleVideoSave,00000338,code.bin,00355D00,00355F38,sub_00355F38,anon,moved
