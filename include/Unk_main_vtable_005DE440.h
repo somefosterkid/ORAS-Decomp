@@ -17,7 +17,7 @@ struct Unk_main_vtable_005DE440_Poly {
 struct Unk_main_vtable_005DE440_Buf {
     u32 m_0;
     u32 m_4;
-    u32 m_8;
+    u8 *m_8;
     u32 m_c;
     u8 m_10;
     u32 m_14;
