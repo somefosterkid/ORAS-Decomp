@@ -7,7 +7,11 @@
 // actor looked up by sub_004E3F90 from an event context's game system
 struct FieldEvActor
 {
-    u8 m_00[0x15c];
+    u8 m_00[0x14];
+    f32 m_14;           // DllField 0x0004A074: the current value, run up to m_1c
+    u8 m_18[4];
+    f32 m_1c;
+    u8 m_20[0x15c - 0x20];
     Vec3 m_15c;         // rotation, radians (DllField 0x0003BC08)
     u8 m_168[0x1b0 - 0x168];
     bool m_1b0;         // set while the actor's two progress values (sub_0019C730 / sub_0019C738) are compared

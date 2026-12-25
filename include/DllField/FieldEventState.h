@@ -2,6 +2,8 @@
 #define FIELD_EVENT_STATE_H
 
 #include "types.h"
+#include "Vec3.h"
+#include "DllField/FieldMoveAttr.h"
 
 // A field event step: the object it drives, and the id byte handed to the shared event helpers.
 // the step part of a field event state (+0x10): a state byte, and a counter at +2
@@ -47,6 +49,18 @@ struct FieldEventMoveStep {
     f32 m_4[3];     // x, y, z
 };
 
+// a jump to a point (DllField:0x00049C94): the turn towards the target and the attribute block found at the start
+struct FieldEventJumpStep {
+    f32 m_angle;
+    Vec3 m_pos;
+    Vec3 m_axis;
+    u16 m_1c;
+    u16 m_1e;
+    u16 m_20;
+    u16 m_22;
+    FieldMoveAttr m_attr;
+};
+
 struct FieldEventState {
     void *m_0;
     u8 m_pad04[6];
@@ -60,6 +74,7 @@ struct FieldEventState {
         f32 m_range[2];                 // +0x10: a from/to pair (DllField:0x0003B250)
         FieldEventDelayStep m_delay;    // +0x10
         FieldEventMoveStep m_move;      // +0x10
+        FieldEventJumpStep m_jump;      // +0x10
     };
 };
 
