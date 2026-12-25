@@ -24,6 +24,8 @@ bool f_DllBattle_0003F584(Unk_DllBattle_Target *p);
 u32 f_DllBattle_0007969C(Unk_DllBattle_Ctx *c, Unk_DllBattle_SlotTable *t, u32 i);
 void f_DllBattle_000786B8(Unk_DllBattle_Target *p, u32 o);
 bool f_DllBattle_00078580(Unk_DllBattle_Target *p);
+// whether the target can show an entry: always true, armlink put its mov r0,#1 in place of the calls (src/DllBattle/removed)
+bool BtlTargetCanShow(Unk_DllBattle_Target *p, u32 id);
 void f_DllBattle_00077CD0(Unk_DllBattle_Target *p, void *o);
 bool f_DllBattle_00077C50(Unk_DllBattle_Target *p, void *o);
 #include "proto/f_DllBattle_00078E88.h"
@@ -252,6 +254,7 @@ public:
     bool StepDCC0(int *seq, const u32 *args);
     bool StepF744(int *seq, const u32 *args);
     bool StepF7FC(int *seq, const u32 *args);
+    bool Step84E4(int *seq, const u32 *args);
 };
 
 #endif
