@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLSANGOZUKAN_SUB_DLLSANGOZUKAN_000003A0_H
+#define INCLUDE_DLLSANGOZUKAN_SUB_DLLSANGOZUKAN_000003A0_H
+
+#include "types.h"
+
+extern "C" u32 sub_DllSangoZukan_000003A0(void *buttons);
+
+#endif

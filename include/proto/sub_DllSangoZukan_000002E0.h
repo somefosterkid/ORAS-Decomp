@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_DllSangoZukan_000002E0(s32 a0, s32 a1);
+namespace nw { namespace lyt { class Pane; } }
+extern "C" nw::lyt::Pane *sub_DllSangoZukan_000002E0(void *layout, u32 id);
 
 #endif

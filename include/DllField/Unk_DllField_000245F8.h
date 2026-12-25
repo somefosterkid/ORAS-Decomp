@@ -2,6 +2,7 @@
 #define INCLUDE_DLLFIELD_UNK_DLLFIELD_000245F8_H
 #include "types.h"
 struct FieldMoveMapData;
+struct FieldMoveActor;
 
 struct Unk_DllField_000245F8_Actor {
     u8 pad_0[0x8E8];
@@ -23,7 +24,7 @@ struct Unk_DllField_000245F8_World {
 };
 struct Unk_DllField_000245F8_State {
     u8 pad_0[0xC];
-    void *m_C;
+    FieldMoveActor *m_C;
     u8 pad_10[0x14];
     u8 m_24;
 };

@@ -1,6 +1,6 @@
 //! 0x00133478 sub_main_00133478
 #include "types.h"
-#include "proto/sub_main_002FF220.h"
+#include "Unk_ResNameSet_g6t1366.h"
 #include "main/sub_main_00133D4C.h"
 #include "main/sub_main_00133E70.h"
 #include "main/sub_main_00146078.h"
@@ -91,11 +91,11 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" s32 sub_main_00133478(s32 *arg0, s32 arg1, s32 af_p2, s32 af_p3) {
+extern "C" s32 sub_main_00133478(s32 *arg0, const char *arg1, s32 af_p2, s32 af_p3) {
     s32 var_r0;
     u32 temp_r0;
 
-    temp_r0 = sub_main_00133D4C(arg0, arg1, af_p2, af_p3) >> 0x1F;
+    temp_r0 = sub_main_00133D4C() >> 0x1F;
     if (temp_r0 != 0) {
         sub_main_00146078();
     }

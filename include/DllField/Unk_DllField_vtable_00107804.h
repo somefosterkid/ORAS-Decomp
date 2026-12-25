@@ -10,11 +10,7 @@
 class Unk_main_vtable_005DF560;  // classgrow: pointee of a member
 class Unk_DllField_vtable_00107804 : public Unk_iface_gfl_grp_g3d_H3dMeshListener {
 public:
-#ifdef UNK_DLLFIELD_VTABLE_00107804_CTOR_OUT_OF_LINE
-    Unk_DllField_vtable_00107804();
-#else
-    Unk_DllField_vtable_00107804() : m_8(1) {}  // DllField:0002F4B0
-#endif
+    Unk_DllField_vtable_00107804();  // DllField:0002F4B0
     virtual ~Unk_DllField_vtable_00107804() {}  // slots 0, 1: DllField:0002F4D4, 0002F4D0
     virtual void OnMesh(Unk_EdgeModel* model, u32 a2, u32 a3, Unk_EdgeContext* ctx);  // slot 2, DllField:0002EE88
     // m_4 is the base class's member

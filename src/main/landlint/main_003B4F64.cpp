@@ -68,7 +68,7 @@ extern "C" void sub_main_003B4F64(Unk_sub_main_003B4F64_Arg0 *arg0, u32 arg1, u3
         return;
     case 5:
         sub_main_00168B5C(arg0->m_C, (u8) var_r2);
-        sub_main_0014F584(arg0);
+        sub_main_0014F584(reinterpret_cast<Unk_main_vtable_005DE89C *>(arg0));
         return;
     case 3:
         sub_main_00168CD0(arg0->m_C, (u8) var_r2);

@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_MAIN_00371F80_H
 
 #include "types.h"
+struct Unk_sub_main_00371F80_Arg0;
 
-extern "C" s32 sub_main_00371F80(s32 a0);
+extern "C" s32 sub_main_00371F80(Unk_sub_main_00371F80_Arg0 *a0);
 
 #endif

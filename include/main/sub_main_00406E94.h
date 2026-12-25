@@ -2,8 +2,6 @@
 #ifndef INCLUDE_SUB_MAIN_00406E94_H
 #define INCLUDE_SUB_MAIN_00406E94_H
 
-#include "types.h"
-
-extern "C" u64 sub_main_00406E94(s32 a0, s32 a1);
+#include "main/Unk_main_IdTable_003D4284.h"
 
 #endif

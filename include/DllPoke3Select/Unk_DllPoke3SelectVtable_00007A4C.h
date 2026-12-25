@@ -23,6 +23,19 @@ struct Poke3SelectPlacement {
     Vec3 m_228;
     u8 unk_234[0xc];
     Vec3 m_240;
+    u8 unk_24c[0x337 - 0x24c];
+    u8 m_337;  // set whenever one of the two vectors is written
+
+    void SetVec228(const Vec3 &v)
+    {
+        m_228 = v;
+        m_337 = 1;
+    }
+    void SetVec240(const Vec3 &v)
+    {
+        m_240 = v;
+        m_337 = 1;
+    }
 };
 
 extern "C" const f32 data_DllPoke3Select_00007194[100];  // the curve of the tweens

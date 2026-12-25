@@ -4,10 +4,12 @@
 #define INCLUDE_UNK_SUB_MAIN_003FE054_ARG0_H
 
 #include "types.h"
+
+struct FieldRes;
 #include "main/Unk_sub_main_003FE054_temp_r3.h"
 
 struct Unk_sub_main_003FE054_Arg0 {
-    s32 m_0;
+    FieldRes *m_0;
     u8 pad_4[4];
     Unk_sub_main_003FE054_temp_r3 *m_8;
 };

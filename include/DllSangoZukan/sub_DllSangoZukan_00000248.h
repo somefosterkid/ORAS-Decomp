@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLSANGOZUKAN_SUB_DLLSANGOZUKAN_00000248_H
+#define INCLUDE_DLLSANGOZUKAN_SUB_DLLSANGOZUKAN_00000248_H
+
+#include "types.h"
+
+extern "C" u32 sub_DllSangoZukan_00000248(void *archive);
+
+#endif

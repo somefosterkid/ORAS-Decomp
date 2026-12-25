@@ -54,6 +54,7 @@ struct Unk_main_LoadedFile {
     s8 m_28;
     u8 m_29[0xf];
 
+    Unk_main_LoadedFile() {}   // for a derived class that another function fills
     Unk_main_LoadedFile(void *heap) { sub_main_0040F73C(this, heap); }
     ~Unk_main_LoadedFile() { sub_main_0040F7C4(this); }
     // out of line: armlink put their one instruction in place of each bl (bodies in src/main/removed)

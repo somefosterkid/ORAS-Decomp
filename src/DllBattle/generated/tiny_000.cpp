@@ -1924,7 +1924,7 @@ void f_DllBattle_000D07E8()
 }
 
 //! DllBattle:0x000D0C04 f_DllBattle_000D0C04
-u32 f_DllBattle_000D0C04(Unk_f_DllBattle_000D0C04_Arg0 *a0)
+Unk_DllBattle_000D0AB4 *f_DllBattle_000D0C04(Unk_f_DllBattle_000D0C04_Arg0 *a0)
 {
     if (a0->m_180 == 0) {
         return a0->m_180;

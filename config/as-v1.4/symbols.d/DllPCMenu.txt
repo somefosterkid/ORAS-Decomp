@@ -1,2 +1,4 @@
 # DllPCMenu: names for match.py (tools/g6/symbols.py add)
 g_PCMenuPhaseTable = DllPCMenu:0x00003010
+__cxa_guard_acquire = DllPCMenu:0x000003D0
+__cxa_guard_release = DllPCMenu:0x000003D8

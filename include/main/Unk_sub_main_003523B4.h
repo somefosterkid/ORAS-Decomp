@@ -5,11 +5,12 @@
 
 #include "types.h"
 #include "Vec3.h"
+struct Unk_sub_main_00371F80_Arg0;
 
 // the layout owner at +0x6c
 struct Unk_sub_main_003523B4_Cursor {
     u32 unk_0;
-    void *m_4;
+    Unk_sub_main_00371F80_Arg0 *m_4;
     u8 unk_8[0x70];
     u32 m_78;
 };

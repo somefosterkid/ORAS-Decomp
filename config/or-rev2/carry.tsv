@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	37	37	7716	0	0	0	0
 DllBag	95	95	11224	0	0	0	0
-DllBattle	2974	2974	234536	0	0	0	0
+DllBattle	2984	2984	237564	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	30	30	1788	0	0	0	0
@@ -27,7 +27,7 @@ DllDialogCommon	28	28	1144	0	0	0	0
 DllEggDemo	24	24	2432	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	12	12	928	0	0	0	0
-DllField	3724	3723	196060	0	1	0	0
+DllField	3733	3732	198248	0	1	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	34	34	3348	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -54,7 +54,7 @@ DllKawaigariArrange	32	32	4076	0	0	0	0
 DllLangSelect	17	17	1304	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
 DllNumberInput	21	21	2752	0	0	0	0
-DllNuts	43	43	4676	0	0	0	0
+DllNuts	49	49	5160	0	0	0	0
 DllPCMenu	30	30	3116	0	0	0	0
 DllPhotoSaver	3	3	360	0	0	0	0
 DllPhotoSaverSecretBase	47	47	2544	0	0	0	0
@@ -77,9 +77,9 @@ DllRandomTrade	38	38	1292	0	0	0	0
 DllReport	40	40	2472	0	0	0	0
 DllSangoIntro	62	62	6536	0	0	0	0
 DllSangoStaffroll	49	49	3404	0	0	0	0
-DllSangoZukan	328	328	28636	0	0	0	0
+DllSangoZukan	337	337	33320	0	0	0	0
 DllSecretBaseQR	60	60	2204	0	0	0	0
-DllSequence	755	755	26076	0	0	0	0
+DllSequence	764	764	27408	0	0	0	0
 DllShinkaDemo	25	25	2320	0	0	0	0
 DllSkyTrip	73	73	6028	0	0	0	0
 DllSparring	195	195	10896	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	52	52	2508	0	0	0	0
 DllWazaOboe	59	59	5600	0	0	0	0
 DllWazaOmoidashi	72	72	5712	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	11872	11868	576216	0	4	0	0
+code.bin	11914	11910	581844	0	4	0	0
