@@ -6,6 +6,9 @@
 #include "proto/sub_002FFAAC.h"
 #include "Vec3.h"
 #include "nw_gfx_SceneObject.h"
+#include "Unk_main_vtable_005DDFBC.h"
+#include "Unk_main_vtable_005DE168.h"
+#include "proto/sub_002FF2F8.h"
 
 // Typed by g6w167 from the methods of vtable slots and the ctors: field offsets and access
 // widths are the game's, names are guesses (m_unkXX). void* = loaded then dereferenced.
@@ -25,6 +28,19 @@ struct Unk_AnimSetupCounts {
 };
 struct Unk_AnimSlot_0039E260;
 struct Unk_Shared_0038827C;
+
+// one entry of the model's table at +0xB0, made in 0x0047B27C (0x3C bytes): the per-material records
+// (0xA8 bytes each) and the animation resource it plays
+struct Unk_MaterialAnimSlot_0047B27C {
+    void *m_Records;
+    Unk_main_vtable_005DDFBC *m_Anim;
+    Unk_main_vtable_005DDFBC m_AnimBody;
+    u8 m_2C;
+    f32 m_30;
+    f32 m_34;
+    f32 m_38;
+    static void operator delete(void *p) { sub_002FFAAC(p); }
+};
 
 class Unk_main_vtable_005E0F20 : public Unk_sub_main_00389530 {
 public:
@@ -113,12 +129,25 @@ public:
     Unk_AnimSlot_0039E260 *m_A4;  // +0xA4
     Unk_AnimSlot_0039E260 *m_A8;  // +0xA8
     u8 m_padAC[0x4];
-    void *m_b0;  // +0xB0
+    Unk_MaterialAnimSlot_0047B27C **m_b0;  // +0xB0, m_c0 entries
     void *m_b4;  // +0xB4
     void *m_b8;  // +0xB8  // fieldinfer: was u32, 2 fn (asm)
     u32 m_bc;  // +0xBC
-    void *m_c0;  // +0xC0
-    u32 m_c4;  // +0xC4
+    u32 m_c0;  // +0xC0, the number of entries at m_b0
+    s32 m_c4;  // +0xC4, the number of records of one entry
+
+    void DeleteMaterialAnimSlot(u32 slot) {
+        if (m_b0 != 0) {
+            if (m_b0[slot]->m_Records != 0) {
+                sub_002FF2F8(m_b0[slot]->m_Records);
+                m_b0[slot]->m_Records = 0;
+            }
+            if (m_b0[slot] != 0) {
+                delete m_b0[slot];
+                m_b0[slot] = 0;
+            }
+        }
+    }
 };
 
 #endif

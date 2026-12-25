@@ -21,7 +21,7 @@ public:
             m_4 = TYPE_NONE;
         }
     }
-    virtual ~Unk_main_vtable_005DE168() {}  // slots 0,1 (0x0039E254: bx lr; D0 is in DeletingDtors.cpp)
+    virtual ~Unk_main_vtable_005DE168();  // slots 0,1 (0x0039E254: bx lr, called out of line by 0x0047A8E4; D0 is in DeletingDtors.cpp)
     s32 GetInt(u32 index) const { return sub_main_004CE8D0(this, index); }
     s8 m_4;  // +0x4, the entry's type
     const Unk_main_004CE8D0_Block *m_8;  // +0x8, the entry
