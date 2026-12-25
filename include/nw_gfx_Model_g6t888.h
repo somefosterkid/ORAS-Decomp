@@ -109,6 +109,9 @@ struct ResBoundingBoxData {
 struct ResPrimitiveSetData {
     s32 m_RelatedBonesCount;     // +0x00
     s32 m_RelatedBonesOffset;    // +0x04: table of bone indices
+    u32 m_SkinningMode;          // +0x08
+    s32 m_PrimitivesCount;       // +0x0c
+    s32 m_PrimitivesOffset;      // +0x10: table of self-relative primitive pointers
 };
 struct ResShapeData {
     u8 m_Pad00[0x18];
@@ -117,8 +120,12 @@ struct ResShapeData {
     u8 m_Pad20[0x2c - 0x20];
     s32 m_PrimitiveSetsCount;    // +0x2c
     s32 m_PrimitiveSetsOffset;   // +0x30: table of self-relative primitive set pointers
+    u32 m_34;
+    s32 m_VertexAttributesCount; // +0x38
+    s32 m_VertexAttributesOffset; // +0x3c: table of self-relative vertex attribute pointers
     ResBoundingBoxData *BoundingBox() { return ResOffset<ResBoundingBoxData>(&m_BoundingBoxOffset); }
     ResPrimitiveSetData *PrimitiveSet(s32 i) { return ResOffset<ResPtr<ResPrimitiveSetData> >(&m_PrimitiveSetsOffset)[i].Get(); }
+    ResRef<ResPrimitiveSetData> PrimitiveSetRef(s32 i) { return ResOffsetRef<ResPtr<ResPrimitiveSetData> >(&m_PrimitiveSetsOffset).m_Data[i].Ref(); }
 };
 // ResSceneObjectData (nw_gfx_ResPtr.h): any separately allocated resource object (freed one by one, code.bin 0x00317DB0; name guessed)
 // the scene object words every material resource starts with (names guessed)
