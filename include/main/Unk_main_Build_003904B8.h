@@ -101,6 +101,13 @@ struct Unk_main_Build_003904B8_Bits {
     ~Unk_main_Build_003904B8_Bits() { ::operator delete(m_4); }
     u32 m_0;
     u8 *m_4;
+
+    bool IsUsed(u32 i) const { return i < m_0 && ((m_4[i >> 3] >> (i & 7)) & 1); }
+    void Use(u32 i) {
+        if (i < m_0) {
+            m_4[i >> 3] |= 1 << (i & 7);
+        }
+    }
 };
 
 // a pool node: key, state (2 = unused) and the owner's bit array
@@ -200,6 +207,9 @@ void sub_main_003902C0(Unk_main_Build_003904B8_Node10 *to, const Unk_main_Build_
 UNK_POOL_003904B8(Unk_main_vtable_005DE46C, Unk_main_Build_003904B8_Node, m_24, m_28, m_2c);
 UNK_POOL_003904B8(Unk_main_vtable_005DE45C, Unk_main_Build_003904B8_Node, m_24, m_28, m_2c);
 UNK_POOL_003904B8(Unk_main_vtable_005DE47C, Unk_main_Build_003904B8_Node10, m_1c, m_20, m_24);   // its constructor is 0x0054E7F8
+
+// takes the first unused node of the pool, clears it and appends it to the used list; NULL when all are used (0x0054E70C)
+extern "C" Unk_main_Build_003904B8_Node10 *sub_main_0054E70C(Unk_main_vtable_005DE47C *pool);
 
 // the out-of-line constructor of the third pool
 extern "C" Unk_main_vtable_005DE47C *sub_main_0054E7F8(
