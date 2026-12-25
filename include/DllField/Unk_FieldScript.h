@@ -101,7 +101,8 @@ struct Unk_FSBuf {
 };
 
 struct Unk_FSObj1C {
-    u8 m_pad0[0x4C];
+    void* m_0;           // +0x00, passed to sub_00450E64 (DllField:0x0005CD90)
+    u8 m_pad4[0x4C - 4];
     u8 m_b4c;            // +0x4C
     u8 m_pad4D[0x74 - 0x4D];
     u8 m_b74;            // +0x74

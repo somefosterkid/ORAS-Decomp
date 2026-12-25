@@ -3,7 +3,9 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DCC68_H
 
 #include "types.h"
-struct Unk_main_vtable_005DCC68_8;
+#include "main/Unk_004E722C_Part.h"
+class Unk_47CF00_Heap;
+struct Unk_47CF00_Set;
 struct Unk_main_Heap;
 
 
@@ -21,15 +23,12 @@ public:
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
     virtual ~Unk_main_vtable_005DCC68();  // slots 2,3
     void *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 2 fn (asm)
-    Unk_main_vtable_005DCC68_8 *m_8;  // +0x8, 1 fn  // fieldinfer: was u32, 3 fn (asm)
-    void *m_c;  // +0xc, 1 fn
+    Unk_47CF00_Heap *m_8;  // slot 13 gives the float the picture set takes; +0x8, 1 fn  // fieldinfer: was u32, 3 fn (asm)
+    void *m_c;  // +0xc: the device heap, passed on to the picture set
     Unk_main_vtable_005D66D0 *m_10;  // +0x10, 4 fn  // fieldinfer: was u32, 7 fn (asm)
-    Unk_main_flow_0047CCFC_A0 *m_14;  // +0x14, 3 fn  // fieldinfer: was u32, 7 fn (asm)
-    u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 2 fn
-    u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 1 fn
-    f32 m_28;  // +0x28, 1 fn
+    Unk_47CF00_Set *m_14;  // +0x14, 3 fn  // fieldinfer: was u32, 7 fn (asm)
+    Unk_004E722C_Part m_18;  // +0x18: copy of the player's 16-byte picture key (0x0033C128)
+    u32 m_28;  // +0x28: the material, passed on in a core register (0x0033C128)
     u32 m_2c;  // +0x2c, 5 fn
     u32 m_30;  // +0x30, 3 fn
 };

@@ -1,6 +1,7 @@
 #ifndef INCLUDE_UNK_SUB_MAIN_001E6150_H
 #define INCLUDE_UNK_SUB_MAIN_001E6150_H
 #include "types.h"
+struct Unk_003FE270_Obj;
 struct Unk_sub_main_001E6150_Net {
     u8 pad_0[0x106];
     u8 m_106;
@@ -27,7 +28,7 @@ struct Unk_sub_main_001E6150_Arg0 {
     u8 m_20;
     u8 pad_21;
     u16 m_22;
-    s32 m_24;
+    Unk_003FE270_Obj *m_24;
     u32 m_28;
 };
 typedef Unk_main_NetWork_001E6150 Unk_sub_main_001E6150_Work;

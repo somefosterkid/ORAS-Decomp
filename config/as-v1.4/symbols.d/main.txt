@@ -187,3 +187,4 @@ _ZN24Unk_main_vtable_005DDE984vf11EP24Unk_main_00395220EnvS1_P20Unk_main_0039DE7
 _ZTV24Unk_main_vtable_005DF9D0 = code.bin:0x005DF9C8
 _ZN2nw3gfx8Handle00C1Ev = code.bin:0x002E7000
 _ZN18Unk_00399A70_Sheet12sub_00381630Ev = code.bin:0x00381630
+_ZTV24Unk_main_vtable_005D46C4 = code.bin:0x005D46BC

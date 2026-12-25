@@ -18,8 +18,8 @@ extern "C" u32 sub_main_0033C090(Unk_main_vtable_005DCC68 *param_1, u32 param_2,
             *at_1 = 0;
         }
         param_1->m_30 = param_1->m_30 & 0xbfffffff;
-        fVar1 = reinterpret_cast<Unk_47CF00_Heap *>(param_1->m_8)->v34();
-        iVar2 = sub_main_0047D044(reinterpret_cast<Unk_47CF00_Set *>(param_1->m_14), reinterpret_cast<Unk_47CF00_Heap *>(param_1->m_8),
+        fVar1 = param_1->m_8->v34();
+        iVar2 = sub_main_0047D044(param_1->m_14, param_1->m_8,
                                   param_1->m_c, param_3, param_2 & 0xff, fVar1);
         param_1->m_2c = iVar2;
         if (iVar2 != -1) {

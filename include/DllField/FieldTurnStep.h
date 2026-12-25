@@ -5,10 +5,10 @@
 #include "types.h"
 #include "proto/sub_DllField_00000330.h"
 #include "proto/sub_DllField_00001380.h"
+#include "DllField/FieldRandom.h"
 
 struct FieldMoveActor;
 
-extern "C" u32 sub_DllField_00000BF8(u32 range);                            // random number below range
 extern "C" u32 sub_DllField_00000C30(FieldMoveActor *actor);                // its direction
 extern "C" s32 sub_DllField_00002918(FieldMoveActor *actor);
 

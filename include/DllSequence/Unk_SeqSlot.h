@@ -5,11 +5,12 @@
 #include "types.h"
 
 struct Unk_SeqActor;
+struct Unk_SeqShadow10610;
 
 // The object a slot plays with (+0xc of the slot). Only the offsets are the game's.
 struct Unk_SeqSlotObj {
     u8 pad_0[0x1d4];
-    void *m_1d4;  // g6t3021: told the position's height when a move command ends
+    Unk_SeqShadow10610 *m_1d4;  // g6t3021: told the position's height when a move command ends
     u8 pad_1d8[0x228 - 0x1d8];
     Vec3 m_228;
     u8 pad_234[0x240 - 0x234];
