@@ -160,8 +160,8 @@ public:
     u16 m_128;  // +0x128, 2 fn
     u16 m_12a;  // +0x12a, 2 fn
     f32 m_12c;  // +0x12c, 2 fn
-    void * m_130;  // +0x130, 2 fn
-    void * m_134;  // +0x134, 2 fn
+    s32 m_130;  // +0x130, 2 fn (stored as an integer: 0xA004A)
+    s32 m_134;  // +0x134, 2 fn (stored as an integer)
 };
 
 // 32-bit layout: at least 0x138 bytes (highest member seen); allocation sites disagree or are absent
