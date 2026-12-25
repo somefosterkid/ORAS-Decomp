@@ -17,13 +17,15 @@ struct PokeListDrawTarget {
 };
 // what +4 of the view points to: the words and numbers 0x10124 writes
 struct PokeListSlotInfo {
-    u8 unk_0[0xc];
+    u8 unk_0[0x8];
+    s32 m_8;
     u32 m_c;
-    u8 unk_10[0x4];
+    s32 m_10;
     u32 m_14;
-    u8 unk_18[0x4];
+    s32 m_18;
     u32 m_1c;
-    u8 unk_20[0x8];
+    s32 m_20;
+    u8 unk_24[0x4];
     u8 m_28[4];  // [2] and [3] are drawn; [3] zero = nothing to draw
 };
 // the view DllPokeList 0x9850 draws one slot's numbers into
