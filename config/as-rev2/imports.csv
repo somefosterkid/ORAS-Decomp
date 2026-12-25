@@ -16206,7 +16206,7 @@ DllTitle,00000210,code.bin,0019BFD0,0019BF50,sub_0019BF50,anon,moved
 DllTitle,00000218,code.bin,001781F0,00178170,sub_00178170,anon,moved
 DllTitle,00000220,code.bin,0019BE78,0019BDF8,sub_0019BDF8,anon,moved
 DllTitle,00000228,code.bin,0018EC24,0018EBA4,sub_main_0018EBA4,anon,moved
-DllTitle,00000230,code.bin,0014DA5C,0014DA94,sub_main_0014DA94,anon,moved
+DllTitle,00000230,code.bin,0014DA5C,0014DA94,sub_0014DA94,anon,moved
 DllTitle,00000238,code.bin,00175C54,00175BDC,sub_00175BDC,anon,moved
 DllTitle,00000240,code.bin,003A2B84,003A2E10,sub_main_003A2E10,anon,moved
 DllTitle,00000248,code.bin,002DCF14,002DD100,sub_002DD100,anon,moved

@@ -79,7 +79,7 @@ DllSangoIntro	65	65	7228	0	0	0	0
 DllSangoStaffroll	52	52	4088	0	0	0	0
 DllSangoZukan	371	371	39160	0	0	0	0
 DllSecretBaseQR	63	63	2976	0	0	0	0
-DllSequence	817	817	32780	0	0	0	0
+DllSequence	819	819	33088	0	0	0	0
 DllShinkaDemo	27	27	2764	0	0	0	0
 DllSkyTrip	82	82	7432	0	0	0	0
 DllSparring	216	216	14160	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	59	59	3204	0	0	0	0
 DllWazaOboe	60	60	5780	0	0	0	0
 DllWazaOmoidashi	86	86	8280	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	12544	12540	662852	0	4	0	0
+code.bin	12549	12545	664300	0	4	0	0
