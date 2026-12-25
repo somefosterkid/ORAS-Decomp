@@ -82,9 +82,23 @@ class Unk_DllBattle_00064484_Base {
 public:
     Unk_DllBattle_00064484_Base();
     virtual ~Unk_DllBattle_00064484_Base();
-    u8 m_4[0x49];
+    // the six vectors and the flags its constructor (DllBattle:0x00064484) sets
+    Vec3Init m_4;
+    Vec3Init m_10;
+    Vec3Init m_1c;
+    Vec3Init m_28;
+    Vec3Init m_34;
+    Vec3Init m_40;
+    u8 m_4c;
     s8 m_4d;
-    u8 m_4e[0x62];
+    u8 m_4e;
+    u8 m_4f;
+    u8 m_50;
+    u8 m_51[0xf];
+    u32 m_60;
+    u8 m_64[0x40];
+    u32 m_a4;
+    u8 m_a8[8];
 };
 
 class Unk_DllBattle_000854F8_Obj;
