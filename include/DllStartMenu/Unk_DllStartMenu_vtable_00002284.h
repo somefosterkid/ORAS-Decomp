@@ -14,6 +14,24 @@ struct Unk_DllStartMenu_vtable_00002284_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(u32 a1);
+    struct Unk_DllStartMenu_vtable_00002284_State {
+        u32 m_0;
+        s32 m_4;
+    };
+    Unk_DllStartMenu_vtable_00002284_State m_4;  // +0x4
+    u8 unk_c[0xc];
+    struct Unk_DllStartMenu_vtable_00002284_Child *m_18;  // +0x18
+};
+struct Unk_DllStartMenu_vtable_00002284_Child {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
 };
 
 // module DllStartMenu; vtable of 9 slots

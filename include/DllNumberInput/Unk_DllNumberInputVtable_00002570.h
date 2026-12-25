@@ -15,10 +15,12 @@ struct Unk_DllNumberInput_Record {
     u32 m_param0;
     Unk_main_vtable_005DCC80_Target* m_target4;
     u8 m_flag8;
+    u8 m_flag9;
 };
 
 struct Unk_DllNumberInput_Holder {
     Unk_DllNumberInput_Record* m_record;
+    struct Unk_NI_Sub* m_4;
 };
 
 // The object at +0x24 (deleted with the input).
@@ -29,7 +31,9 @@ struct Unk_DllNumberInput_Window {
     u32 m_4;
     u32 m_8;
     u32 m_c;
-    u8 unk_10[0x4C];
+    u8 unk_10[0x48];
+    u16 m_58;
+    u8 unk_5A[0x2];
     Unk_DllNumberInput_Holder* m_holder5C;
     Unk_main_vtable_005DD490 m_heap60;
 };

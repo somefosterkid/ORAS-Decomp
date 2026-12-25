@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" void sub_DllTrainerCase_000022B0(u32 a0, s32 a1, s32 a2);
+extern "C" void sub_DllTrainerCase_000022B0(void *a0, s32 a1, s32 a2);
 
 #endif

@@ -16,7 +16,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllSparringMenu_00000200(s32, int, int, int);
+extern "C" s32 sub_DllSparringMenu_00000200(Unk_main_vtable_005DCC80_Target *, int, int, int);
 extern "C" s32 sub_DllSparringMenu_00000338(void *);
 
 
@@ -34,7 +34,7 @@ extern "C" void sub_DllSparringMenu_00003AF0(Unk_DllSparringMenu_vtable_00006ACC
     
     
 
-    s32 temp_r4 = arg0->m_28->m_0->m_4;
+    Unk_main_vtable_005DCC80_Target *temp_r4 = arg0->m_28->m_0->m_4;
     {  int k1 = 0x18E; int k2 = 0; sub_DllSparringMenu_00000200(temp_r4, 1, k1, k2);
      }{  int k4 = 0x19F; int k5 = 1; sub_DllSparringMenu_00000200(temp_r4, 1, k4, k5);
      }{ int k6 = 0; int k7 = 0; sub_DllSparringMenu_000004A0(arg0->m_28->m_4->m_18, k6, k7);
