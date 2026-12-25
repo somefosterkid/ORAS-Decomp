@@ -3,8 +3,8 @@
 
 #include "types.h"
 struct FieldEvTable;
-struct Unk_DllField_GroundActor_E38A0;
+struct FieldMoveActor;
 
-extern "C" void sub_DllField_00090648(FieldEvTable *table, u32 id, Unk_DllField_GroundActor_E38A0 *actor);
+extern "C" void sub_DllField_00090648(FieldEvTable *table, u32 id, FieldMoveActor *actor);
 
 #endif
