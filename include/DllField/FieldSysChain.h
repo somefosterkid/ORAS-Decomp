@@ -9,6 +9,8 @@
 #include "main/upstream/SwitchValues.h"
 #include "main/Unk_Quad32.h"
 #include "main/Unk_sub_main_0045AA78_Arg0_Arr.h"
+#include "main/Unk_sub_main_004EAE58_Arg0.h"
+#include "main/Unk_batch_004E62F8.h"
 
 struct Unk_main_EventManager;
 
@@ -26,9 +28,12 @@ public:
     u8 m_3418[0x129A0 - 0x3418];  // DllField 000581B0 puts its address in an event slot
     u32 m_129a0;
     u8 m_unk129A4[0x13140 - 0x129A4];
-    u8 m_eventFlags[0x15394 - 0x13140];  // +0x13140: event flags start here (sub_0012FE90 tests one by id); their number is not known
+    u8 m_eventFlags[0x13648 - 0x13140];  // +0x13140: event flags start here (sub_0012FE90 tests one by id); their number is not known
+    u8 m_13648[0x15394 - 0x13648];       // DllField 0004FD2C hands its address to sub_DllField_00002398
     Unk_FieldWork_15394 m_15394;
-    u8 m_unk153D9[0x195E0 - 0x15394 - sizeof(Unk_FieldWork_15394)];
+    u8 m_unk153D9[0x16AB8 - 0x15394 - sizeof(Unk_FieldWork_15394)];
+    Unk_sub_main_004EAE58_Arg0 m_16ab8;  // DllField 0004F238
+    u8 m_unk16AC0[0x195E0 - 0x16AB8 - sizeof(Unk_sub_main_004EAE58_Arg0)];
     Unk_main_Pairs m_195e0;      // +0x195E0: searched by sub_0045D0E4 (DllField 00095058)
     u8 m_unk197CC[0x19DDC - 0x197CC];
     Unk_QuadTable100 m_19ddc;   // looked up by DllField 0005FBC8
@@ -36,7 +41,9 @@ public:
     u32 m_1beb4;
     u8 m_unk1BEB8[0x1C8D4 - 0x1BEB8];
     u32 m_1c8d4;
-    u8 m_unk1C8D8[0x1FFF8 - 0x1C8D8];
+    u8 m_unk1C8D8[0x1FDE0 - 0x1C8D8];
+    Unk_sub_main_004EA798_Arg0 m_1fde0;  // DllField 0004F960
+    u8 m_unk1FF7C[0x1FFF8 - 0x1FDE0 - sizeof(Unk_sub_main_004EA798_Arg0)];
     u32 m_1fff8;
     u8 m_unk1FFFC[0x20400 - 0x1FFFC];
     union {

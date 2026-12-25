@@ -20,7 +20,9 @@ struct Unk_DllField_A5858_Obj {};
 struct FieldMoveActor : Unk_DllField_A5858_Obj {
     u8 pad_0[0x87C];
     f32 m_87c;
-    u8 pad_880[0xE];
+    u8 pad_880[7];
+    u8 m_887;
+    u8 pad_888[6];
     u8 m_88e;             // +0x88e: seat offset pair, first index (0x003F3A80)
     u8 m_88f;             // +0x88f: second index
     u8 pad_890[0x24];
