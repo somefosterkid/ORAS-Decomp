@@ -4,6 +4,7 @@
 
 #include "types.h"
 struct Unk_main_LytHolder;
+struct Unk_DllKawaigariArrange_struct_00000648_34_C_2C;
 
 struct Unk_DllKawaigariArrange_struct_00003A74 {
     u32 m_0;  // +0x0, classgrow: game access sites
@@ -12,7 +13,7 @@ struct Unk_DllKawaigariArrange_struct_00003A74 {
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites
     u8 unk_14[0x18];
-    void *m_2c;  // +0x2c, classgrow: game access sites
+    Unk_DllKawaigariArrange_struct_00000648_34_C_2C *m_2c;  // +0x2c, classgrow: game access sites
     u32 m_30;  // +0x30, classgrow: game access sites
     u32 m_34;  // +0x34, classgrow: game access sites
     f32 m_38;  // +0x38, classgrow: game access sites
