@@ -113,7 +113,7 @@ void Unk_DllBattle_vtable_000E57E0::f_0004263C() {
 }
 
 //! DllBattle:0x00045D80 f_00045D80
-void Unk_DllBattle_vtable_000E57E0::f_00045D80(u32 a, u32 b, u32 c) {
+void Unk_DllBattle_vtable_000E57E0::f_00045D80(Unk_DllBattle_PokeParam *a, u32 b, BtlActOrderAction *c) {
     TraceStep(0x7bf);
     m_6c4 = b;
     m_6bc = 0;
@@ -238,10 +238,10 @@ void Unk_DllBattle_vtable_000E57E0::f_0003F7B4() {
 }
 
 //! DllBattle:0x00047D48 f_00047D48
-void Unk_DllBattle_vtable_000E57E0::f_00047D48(int idx, Unk_DllBattle_Pair *tbl, u32 b) {
+void Unk_DllBattle_vtable_000E57E0::f_00047D48(int idx, BtlRotationSelect *tbl, BtlActOrderAction *b) {
     TraceStep(0x7e9);
     m_768 = tbl;
-    m_760 = tbl[idx].m_first;
+    m_760 = tbl->m_member[idx].m_mon;
     m_764 = b;
     m_6bc = (idx == 0) ? 0 : 3;
     m_6c4 = idx;
