@@ -3,8 +3,10 @@
 #include <stddef.h>
 #include "types.h"
 
+struct Unk_main_Heap;
+
 // Allocate from a heap (module stub).
-extern "C" void *sub_DllField_000001F8(u32 size, void *heap);
+extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);
 
 class Unk_DllField_10F78;
 
@@ -34,7 +36,7 @@ public:
     virtual void vf7();
     virtual void vf8();
 
-    static void *operator new(size_t size, void *heap) throw() { return sub_DllField_000001F8(size, heap); }
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_DllField_000001F8(size, heap); }
 
     u8 unk_4[0x7c];
     Unk_DllField_10F78 *m_80;
@@ -47,7 +49,7 @@ public:
     u32 unk_0;
     Unk_DllField_117C8 *m_4;
     u32 m_8;
-    void *m_c;
+    Unk_main_Heap *m_c;
     u8 unk_10[0x10];
     u8 m_20;
     u8 unk_21[3];

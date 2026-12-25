@@ -66,6 +66,19 @@ struct Btl_PanelRow {
 
 struct Btl_Client {
     virtual void* v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual u32 v34();
 };
 
 struct Btl_MovePanel {

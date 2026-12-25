@@ -6,8 +6,8 @@
 
 struct Unk_sub_DllSangoZukan_0000CEDC_Arg0 {
     u8 pad_0[64];
-    s32 m_40;
-    s32 m_44;
+    void *m_40;
+    void *m_44;
     u8 pad_48[29];
     s8 m_65;
     s8 m_66;

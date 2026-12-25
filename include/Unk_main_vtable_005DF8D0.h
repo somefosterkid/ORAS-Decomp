@@ -14,9 +14,7 @@ public:
 };
 
 // DF6F4's destructor has this one inlined (only the vtable store is left); Structors.cpp keeps the out-of-line copy
-#ifdef UNK_MAIN_005DF8D0_DTOR_INLINE
 inline void Unk_Release_005DF8D0(Unk_main_vtable_005DF8D0 *) {}
 inline Unk_main_vtable_005DF8D0::~Unk_main_vtable_005DF8D0() { Unk_Release_005DF8D0(this); }
-#endif
 
 #endif

@@ -6,6 +6,7 @@
 #include "Unk_main_vtable_005DE8D4.h"
 #include "Unk_main_vtable_005DE8D4_Child_4.h"
 #include "Unk_main_vtable_005DE8D4_Child_8.h"
+#include "main/sub_main_0014F608.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -17,7 +18,7 @@ typedef unsigned long long u64;
 
 extern s32 data_00694514;
 
-extern "C" void sub_main_0014F608(Unk_main_vtable_005DE8D4_Child *arg0, s16 arg1) {
+extern "C" void sub_main_0014F608(Unk_main_vtable_005DE8D4_Child *arg0, s32 arg1) {
     Unk_main_vtable_005DE8D4_Child_4 *var_r0;
 
     if (arg0->m_4 != 0) {

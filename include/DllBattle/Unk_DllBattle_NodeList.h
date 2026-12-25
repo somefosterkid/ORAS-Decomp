@@ -14,7 +14,7 @@ struct Unk_DllBattle_NodeMgr {
     u8 m_pad2[0x6];
     struct Unk_DllBattle_Obj_000754B8 **m_8;  // +0x8: per-slot objects made by sub_DllBattle_000754B8
     u8 m_padc[0x48];
-    u32 m_54;
+    void *m_54;
     void *m_58;  // +0x58, landlint_m2c owner fold
     Unk_DllBattle_ItemTable *m_items;   // +0x5c (g6t963): first argument of the 0x3C0 item-attribute import
     Unk_DllBattle_Node *m_head;

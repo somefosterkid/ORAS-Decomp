@@ -11,7 +11,7 @@ extern "C" s32 sub_main_0033DD4C(...);
 
 
 extern "C" void sub_main_0033E604(Unk_sub_main_0033E604_Arg0 *arg0) {
-    s32 temp_r0;
+    void *temp_r0;
 
     temp_r0 = arg0->m_4;
     arg0->m_29 = 1;

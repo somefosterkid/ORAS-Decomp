@@ -90,10 +90,10 @@ extern "C" s32 sub_DllSangoZukan_0000AA0C(u8 *arg0) {
 
     var_r4 = 0;
     do {
-        sub_DllSangoZukan_000003F8(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD((arg0 + (var_r4 * 4)), s32 *, 0x3C));
+        sub_DllSangoZukan_000003F8(M2C_FIELD(arg0, void **, 0x18), M2C_FIELD((arg0 + (var_r4 * 4)), s32 *, 0x3C));
         var_r4 += 1;
     } while (var_r4 < 2);
-    sub_DllSangoZukan_000003F8(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD((arg0 + (M2C_FIELD(arg0, u8 *, 0x94) * 4)), s32 *, 0x20));
+    sub_DllSangoZukan_000003F8(M2C_FIELD(arg0, void **, 0x18), M2C_FIELD((arg0 + (M2C_FIELD(arg0, u8 *, 0x94) * 4)), s32 *, 0x20));
     temp_r0 = M2C_FIELD(arg0, u8 *, 4) + 1;
     M2C_FIELD(arg0, u8 *, 4) = (u8) (((u32) temp_r0 % 12U));
     return 0;

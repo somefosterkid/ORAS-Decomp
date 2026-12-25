@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllSangoZukan_000009F0(s32 a0);
+struct Unk_DllSangoZukan_Motion;
+extern "C" u32 sub_DllSangoZukan_000009F0(Unk_DllSangoZukan_Motion *motion);
 
 #endif

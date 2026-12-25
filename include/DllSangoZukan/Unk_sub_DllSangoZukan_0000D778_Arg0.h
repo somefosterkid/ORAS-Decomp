@@ -13,11 +13,11 @@ struct Unk_sub_DllSangoZukan_0000D778_Arg0 {
     u8 pad_20[12];
     s32 m_2c;
     s32 m_30;
-    s32 m_34;
-    s32 m_38;
-    s32 m_3c;
-    s32 m_40;
-    s32 m_44;
+    void *m_34;
+    void *m_38;
+    void *m_3c;
+    void *m_40;
+    void *m_44;
 };
 
 #endif

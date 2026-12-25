@@ -9,13 +9,13 @@ typedef unsigned long long u64;
 
 
 #include "DllContest/Unk_DllContestUi.h"
-extern "C" s32 sub_main_003F1678(s32, int);
+extern "C" s32 sub_main_003F1678(Unk_MoveModel_004E3FCC *, int);
 
 
 
 
 extern "C" void sub_main_003FE054(Unk_sub_main_003FE054_Arg0 *arg0, s32 arg1) {
-    s32 temp_r0;
+    Unk_MoveModel_004E3FCC *temp_r0;
     Unk_sub_main_003FE054_temp_r3 *temp_r3;
     s32 var_r2;
     temp_r3 = arg0->m_8;

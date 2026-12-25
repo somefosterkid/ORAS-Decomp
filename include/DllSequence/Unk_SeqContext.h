@@ -6,6 +6,7 @@
 struct Unk_SeqContext_140;
 struct Unk_SeqContext_4C;
 struct Unk_SeqLight;
+struct Unk_main_00362814Obj;
 
 struct Unk_main_Heap;
 
@@ -25,7 +26,7 @@ struct Unk_SeqContext {
     u32 m_18;
     u32 m_1c;
     u8 m_pad20[0x18];
-    s32 m_38;  // +0x38, landlint_m2c owner fold
+    Unk_main_00362814Obj *m_38;  // +0x38, the message window (DllSequence:0x00008A60)
     u8 m_pad3C[0x4];
     Unk_SeqContext_40 *m_40;
     u8 m_pad44[0x8];

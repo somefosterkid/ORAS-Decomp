@@ -17,7 +17,10 @@ struct Unk_DllBattle_MoveData {
     u8 m_2;         // pp left
     u8 m_3;         // pp when full
     u8 m_4;
-    u8 m_5;
+    union {
+        u8 m_5;
+        struct { u8 m_lo : 4; u8 m_hi : 4; } m_5_bits;
+    };
 };
 
 // one move slot (4 at +0x116)
@@ -99,7 +102,7 @@ struct Unk_DllBattle_PokeParam {
     u8 m_153;
     u8 m_154;
     u8 m_155;
-    u8 unk_156;
+    u8 m_156;
     u8 m_157;
     u16 m_158;
     u8 unk_15a[2];

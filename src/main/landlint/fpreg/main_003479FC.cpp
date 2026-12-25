@@ -5,7 +5,7 @@
 #include "Unk_Grid_003479FC.h"
 #include "Unk_KeyForward_00580400.h"
 
-extern "C" void sub_main_003479FC(Unk_Grid_003479FC* g, u32 x, u32 y, s32 a) {
+extern "C" void sub_main_003479FC(Unk_Grid_003479FC* g, u32 x, u32 y, Unk_main_vtable_005DE3BC *a) {
     u32 xc = x;
     u32 yc = y;
     if (g->m_14 <= xc) { sub_00126174(0, 0, 0); }

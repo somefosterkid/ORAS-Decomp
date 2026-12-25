@@ -18,7 +18,13 @@ struct Unk_DllSangoZukan_Key {
         u32 m_0word;
         Unk_DllSangoZukan_Species m_0;
     };
-    u32 m_4;
+    union {
+        u32 m_4;
+        struct {
+            s8 m_4lo;   // DllSangoZukan:0x00011C70 writes the two bytes apart
+            u8 m_4hi;
+        } m_4b;
+    };
     u32 m_8;
 };
 // the entry DllSangoZukan:0x000153D4 fills
