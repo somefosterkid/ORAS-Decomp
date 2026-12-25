@@ -9707,6 +9707,7 @@ where,symbol,source,key
 0x0048BE18,sub_main_0048BE18,src/main/g6t7212/main_0048BE18.cpp,e3ca8bb90896b275
 0x0048C3C0,_ZN24Unk_main_vtable_005E1488D0Ev,src/main/landlint/main_0048C3C0.cpp,4fb9a5247025b90f
 0x0048C3FC,_ZN24Unk_main_vtable_005E1488D1Ev,src/main/ctorgen/main_0048C3FC.cpp,c067dca3b8a63455
+0x0048C530,sub_main_0048C530,src/main/g6t7252/main_0048C530.cpp,8b1ffb29e2d1839c
 0x0048C788,sub_main_0048C788,src/main/landlint/main_0048C788.cpp,634a44d6372f1ab7
 0x0048CB70,Unk_main_vtable_005E1498::Finalize,src/main/fpreg/Unk_main_vtable_005E1498.cpp,45c76061de6c05b9
 0x0048CC48,_ZN24Unk_main_vtable_005E1498D0Ev,src/main/landlint/fpreg/main_0048CC48.cpp,0849462f718cb439
