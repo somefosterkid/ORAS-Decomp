@@ -10,7 +10,9 @@ struct Unk_DllField_vtable_001072DC_20 {
     void *m_50;  // the window
 };
 struct Unk_DllField_vtable_001072DC_24 {
-    u8 unk_0[0x1dc];
+    u8 unk_0[0x5c];
+    u8 m_5c;  // +0x5c
+    u8 unk_5D[0x1dc - 0x5d];
     u8 m_1dc;
 };
 // what m_value1C points to
