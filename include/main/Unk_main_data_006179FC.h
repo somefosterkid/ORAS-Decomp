@@ -11,8 +11,12 @@ struct Unk_main_Rec_006179FC {
     u8 m_20;
     u8 unk_21[0x2f];
 };
+// the object at +0 (class unknown: only deleted)
+struct Unk_main_Obj_006179FC {
+    virtual ~Unk_main_Obj_006179FC();
+};
 struct Unk_main_data_006179FC {
-    u32 m_0;
+    Unk_main_Obj_006179FC *m_0;
     Unk_main_Rec_006179FC *m_4;
 };
 extern Unk_main_data_006179FC data_006179FC;

@@ -545,7 +545,8 @@ struct Unk_main_Owner38 {
 };
 u32 sub_00361E68(Unk_main_Owner38 *o);
 struct Unk_main_OwnerC {
-    u8 m_unk0[0xc];
+    virtual ~Unk_main_OwnerC();
+    u8 m_unk4[0x8];
     Unk_main_Deletable *m_c;
 };
 u32 sub_0036ECC4(Unk_main_OwnerC *o);
