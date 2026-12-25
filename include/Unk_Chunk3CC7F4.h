@@ -11,14 +11,6 @@ struct Unk_Mode05 {
     u8 m_05;
 };
 
-struct Unk_Quad40 {
-    u8 pad_00[0x40];
-    u16 m_40;
-    u16 m_42;
-    u16 m_44;
-    u16 m_46;
-};
-
 struct Unk_Flags04 {
     u32 m_00;
     u32 m_04;
