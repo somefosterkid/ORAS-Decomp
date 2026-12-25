@@ -24,6 +24,7 @@ public:
 };
 
 class Unk_KgSlotSet;
+class Unk_main_LytUtil;
 
 // 12 bytes per slot
 class Unk_KgSlot {
@@ -44,12 +45,17 @@ public:
     u8 unk_0[0x10];
     u32 m_10;
     u8 unk_14[0xC];
-    void* m_20;
+    Unk_main_LytUtil* m_20;
     u8 unk_24[0x14];
     Unk_KgSlot* m_slots;
     void* m_3c;
     u8 unk_40[0x40];
     u32 m_index;
+    u8 unk_84[6];
+    u8 m_8a;
+    s8 m_8b;
+    u8 unk_8c[0x14];
+    f32 m_a0;
 
     void f_DllKawaigari_0001D7C8(u32 slot, u32 idx, u32 arg);
     void f_DllKawaigari_0001DF04(u32 kind, u32 on);

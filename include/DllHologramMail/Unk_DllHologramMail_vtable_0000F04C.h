@@ -17,6 +17,11 @@ class Unk_DllHologramMail_MsgCallback {
 public:
     virtual void vfCb0();
 };
+struct Unk_DllHologramMail_Pane;
+// member only known by the slot 0 it is asked through
+struct Unk_DllHologramMail_ObjF8 {
+    virtual s32 vf0();
+};
 // member only known by its virtual destructor
 struct Unk_DllHologramMail_Deletable {
     virtual ~Unk_DllHologramMail_Deletable();
@@ -26,8 +31,8 @@ class Unk_DllHologramMail_vtable_0000F04C : public Unk_main_vtable_005DCCE8, pub
 public:
     virtual ~Unk_DllHologramMail_vtable_0000F04C();  // slots 5,6
     virtual void vf12(u32 a1) = 0;  // DllHologramMail:000024FC
-    virtual s32 vf13(s32 a1, s32 a2, s32 a3) = 0;  // DllHologramMail:00002520
-    virtual s32 vf14(s32 a1, s32 a2, s32 a3) = 0;  // DllHologramMail:0000202C
+    virtual s32 vf13(s32 a1, s32 a2, s32 a3, s32 a4) = 0;  // DllHologramMail:00002520
+    virtual s32 vf14(s32 a1, s32 a2, s32 a3, s32 a4) = 0;  // DllHologramMail:0000202C
     virtual void vf15(u32 a1, u32 a2) = 0;  // DllHologramMail:0000273C
     virtual s32 vf16(u32 a1, u32 a2, u32 a3) = 0;  // DllHologramMail:00007458
     virtual s32 vf17(u32 id) = 0;  // DllHologramMail:00002BD8
@@ -51,14 +56,16 @@ public:
     s32 m_9c;  // +0x9C, state
     u32 m_a0;  // +0xA0
     Unk_DllHologramMail_ObjA4* m_a4;  // +0xA4
-    f32 m_a8;  // +0xA8
+    u8 m_a8;  // +0xA8
+    u8 m_padA9[0x3];  // +0xA9
     u32 m_ac;  // +0xAC
     u32 m_b0;  // +0xB0
     u32 m_b4;  // +0xB4
     u32 m_b8;  // +0xB8
     u8 m_bc;  // +0xBC
     u8 m_bd;  // +0xBD
-    u8 m_padBE[0x6];  // +0xBE
+    u8 m_padBE[0x2];  // +0xBE
+    Unk_DllHologramMail_Pane *m_c0;  // +0xC0
     u32 m_c4;  // +0xC4
     void* m_c8;  // +0xC8
     Unk_DllHologramMail_StateFn m_cc;  // +0xCC
@@ -73,7 +80,7 @@ public:
     Unk_DllHologramMail_Deletable* m_ec;  // +0xEC, deleted by the destructor
     void* m_f0;  // +0xF0, allocation freed by the destructor
     void* m_f4;  // +0xf4, classgrow: game access sites
-    u32 m_f8;  // +0xF8
+    Unk_DllHologramMail_ObjF8 *m_f8;  // +0xF8
 };
 
 #endif
