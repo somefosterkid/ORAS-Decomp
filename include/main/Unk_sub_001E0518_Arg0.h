@@ -5,7 +5,9 @@
 #include "types.h"
 
 struct Unk_sub_001E0518_Arg0 {
-    u8 pad_0[177];
+    u8 pad_0[0xa8];
+    s32 m_a8;
+    u8 pad_ac[5];
     u8 m_b1;
 };
 
