@@ -4,6 +4,7 @@
 
 #include "types.h"
 struct Unk_main_vtable_005DC9E8_8;
+struct Unk_339894_Slot;
 
 
 // module code.bin; vtable of 27 slots
@@ -37,9 +38,9 @@ public:
     virtual void vf24();  // slot 24
     virtual void vf25();  // slot 25
     virtual s32 vf26();  // slot 26
-    f32 m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    void *m_4;  // +0x4: handed back by code.bin 0x00339998 (g6t5039)
     Unk_main_vtable_005DC9E8_8 *m_8;  // +0x8, 19 fn
-    u32 m_c;  // +0xc, 2 fn
+    Unk_339894_Slot *m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 4 fn
     u16 m_14;  // +0x14, 1 fn
     u16 m_16;  // +0x16, 1 fn

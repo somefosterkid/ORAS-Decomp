@@ -2,6 +2,7 @@
 #include "types.h"
 #include "Vec3.h"
 #include "nw_gfx_AnimBlend.h"
+#include "main/sub_main_004B7818.h"
 using nw::gfx::CalculatedTransform;
 
 static inline void Scale(Vec3 *out, const Vec3 *p, f32 k) {
