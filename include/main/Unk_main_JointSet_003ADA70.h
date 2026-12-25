@@ -1,12 +1,15 @@
 #ifndef G6_UNK_MAIN_JOINTSET_003ADA70_H
 #define G6_UNK_MAIN_JOINTSET_003ADA70_H
 #include "types.h"
+#include "MathTypes.h"
 
 struct Unk_main_JointExtra_003ADA70;
 
 // one joint node of the runtime array (stride in Unk_main_JointSet_003ADA70::m_4C)
 struct Unk_main_Joint_003ADA70 {
-    u8 m_pad0[0x70];
+    u8 m_pad0[0x30];
+    Mtx34 m_30;  // world matrix (DllField 0x0003BC08 copies it)
+    u8 m_pad60[0x10];
     f32 m_70[3];
     u8 m_pad7c[0xC];
     f32 m_88[3];
