@@ -6024,7 +6024,7 @@ DllField,000038E0,code.bin,004DC738,004DC934,sub_main_004DC934,anon,moved
 DllField,000038E8,code.bin,004E0644,004E0840,sub_main_004E0840,anon,moved
 DllField,000038F0,code.bin,0039CFD4,0039D260,sub_0039D260,anon,moved
 DllField,000038F8,code.bin,0039BF5C,0039C1E8,sub_main_0039C1E8,anon,moved
-DllField,00003900,code.bin,003F2618,003F297C,sub_003F297C,anon,moved
+DllField,00003900,code.bin,003F2618,003F297C,sub_main_003F297C,anon,moved
 DllField,00003908,code.bin,004C7D8C,004C7F88,sub_main_004C7F88,anon,moved
 DllField,00003910,code.bin,004DFF88,004E0184,sub_004E0184,anon,moved
 DllField,00003918,code.bin,003F3628,003F398C,sub_003F398C,anon,moved
