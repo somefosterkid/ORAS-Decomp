@@ -1,4 +1,5 @@
 #include "types.h"
+struct Btl_Rec38;
 #include "DllBattle/Unk_DllBattle_BtlSetup.h"
 #include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/sub_DllBattle_00050B20.h"
@@ -7,7 +8,7 @@
 #include "DllBattle/sub_DllBattle_00071668.h"
 
 //! DllBattle:0x000AF560 sub_DllBattle_000AF560
-extern "C" void sub_DllBattle_000AF560(s32 param_1,Unk_DllBattle_BtlSetup *flow,u32 param_3)
+extern "C" void sub_DllBattle_000AF560(Btl_Rec38 *param_1,Unk_DllBattle_BtlSetup *flow,u32 param_3)
 {
     Unk_DllBattle_PokeParam *mon;
   u32 param_3_c = param_3;

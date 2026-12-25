@@ -61,12 +61,12 @@ struct Unk_DllField_NumArg_00052798 {
     s32 m_digits;
     u32 m_attr;
 };
-extern "C" void *sub_DllField_00000200(s32 kind);
-extern "C" void *sub_DllField_000029D8(s32 kind);
+extern "C" s32 sub_DllField_00000200(s32 kind);
+extern "C" s32 sub_DllField_000029D8(s32 kind);
 extern "C" Unk_DllField_EffectWork *sub_DllField_00001048(void);
 extern "C" void *sub_DllField_0008886C(void *sys);
 extern "C" Unk_DllField_Heap *sub_DllField_00000278(s32 id);
 extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);
 extern "C" void sub_DllField_00000330(u32 a, u32 b, u32 c);
-extern "C" void sub_DllField_00001358(void *sys, Unk_DllField_EffectReq *req);
+extern "C" void sub_DllField_00001358(void *sys, void *req);  // two request views
 #endif

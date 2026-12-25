@@ -4,6 +4,7 @@
 #define INCLUDE_DLLFIELD_FIELDTRAINEREYE_H
 
 #include "types.h"
+#include "DllField/sub_DllField_00000BE8.h"
 #include "Vec3.h"
 #include "Unk_Table174.h"
 #include "DllField/FieldMoveCtrl.h"
@@ -61,7 +62,6 @@ f32 sub_DllField_000013F8(FieldMoveActor *actor);
 u32 sub_DllField_00001400(FieldMoveActor *actor);
 u32 sub_DllField_0008ACC0(FieldMgr48 *world, FieldMoveActor *actor, FieldMoveQuery *target, s32 dir);
 void sub_DllField_00000330(u32 a, u32 b, u32 c);
-u32 sub_DllField_00000BE8(FieldMoveActor *actor);
 u8 sub_DllField_00000C30(FieldMoveActor *actor);
 s32 sub_DllField_00000CE0(u8 from, u8 to);
 u32 sub_DllField_00000D88(void *flags, u16 id);

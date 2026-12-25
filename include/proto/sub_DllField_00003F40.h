@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_DLLFIELD_00003F40_H
 
 #include "types.h"
+struct Unk_Work_003D5CC8;
 
-extern "C" s32 sub_DllField_00003F40(s32 a0);
+extern "C" s32 sub_DllField_00003F40(Unk_Work_003D5CC8 *work);
 
 #endif

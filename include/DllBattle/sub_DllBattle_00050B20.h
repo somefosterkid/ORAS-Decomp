@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllBattle_00050B20(s32 a0);
+struct Btl_Rec38;
+extern "C" u32 sub_DllBattle_00050B20(Btl_Rec38 *a0);
 
 #endif

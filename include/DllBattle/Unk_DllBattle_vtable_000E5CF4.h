@@ -5,6 +5,7 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5CF4_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5EAC.h"
 #include "DllBattle/Unk_DllBattle_WazaBuf.h"
@@ -36,7 +37,7 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     // +0xdc: the BallIcon base
-    void *m_e4;  // +0xe4, released with the manager at +0x1c
+    Unk_0014D580 *m_e4;  // +0xe4, released with the manager at +0x1c
     u32 m_e8;    // +0xe8, released with the manager at +0x1c
     Unk_DllBattle_vtable_000E5E8C_Part *m_ec;  // +0xec
     Unk_DllBattle_WazaBuf *m_f0;  // +0xf0

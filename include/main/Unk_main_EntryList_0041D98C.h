@@ -8,10 +8,10 @@ struct Unk_main_Entry_0041D98C {
     u8 unk_8[0x24];
 };
 struct Unk_main_EntryList_0041D98C {
-    u8 unk_0[4];
+    virtual ~Unk_main_EntryList_0041D98C();
     u8 m_4;
     u8 m_5;
-    u8 unk_6;
+    s8 m_6;
     u8 m_7;
     Unk_main_Entry_0041D98C *m_8;
 };

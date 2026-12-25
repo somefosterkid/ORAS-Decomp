@@ -9,12 +9,12 @@ class Unk_DllPssConfig_Window {
 public:
     virtual void vf0();   // slot 0, pad button 0x40 (Poll)
     virtual void vf1();   // slot 1, Command 0xE with no selection
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void vf2();                 // slot 2, InputState: item 6
+    virtual void vf3(s32 busy);         // slot 3, InputState: item 4
+    virtual void vf4(s32 busy);         // slot 4, InputState: item 5
+    virtual void vf5();                 // slot 5, InputState: item 1
+    virtual void vf6();                 // slot 6, InputState: item 2
+    virtual void vf7();                 // slot 7, InputState: item 3
     virtual bool vf8();   // slot 8, Command 0x7B
 };
 

@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_000001A8(s32 a0, s32 a1, s32 a2);
+struct Unk_main_sub_00120D7C;
+class Unk_main_vtable_005DE3BC;
+extern "C" void sub_DllBattle_000001A8(Unk_main_sub_00120D7C *a0, Unk_main_vtable_005DE3BC *dst, Unk_main_vtable_005DE3BC *src);
 
 #endif

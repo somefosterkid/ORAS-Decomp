@@ -3,6 +3,8 @@
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_0010A8CC.h"
 #include "proto/sub_DllField_00003F48.h"
+#include "Unk_main_vtable_005DE3BC.h"
+#include "DllField/Unk_DllField_MenuWindow_000734F8.h"
 #include "proto/sub_DllField_00002C70.h"
 #include "proto/sub_DllField_00003F50.h"
 #include "proto/sub_DllField_00003F58.h"
@@ -91,7 +93,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllField_00003F38(...);
+extern "C" Unk_Work_003D5CC8 *sub_DllField_00003F38(...);
 extern "C" s32 sub_DllField_00073D84(...);
 
 
@@ -104,15 +106,15 @@ extern "C" s32 sub_DllField_00073D84(...);
 
 
 
-extern "C" void sub_DllField_000734F8(u8 *arg0, s32 arg1) {
-    s32 temp_r0;
+extern "C" void sub_DllField_000734F8(u8 *arg0, u16 arg1) {
+    Unk_Work_003D5CC8 *temp_r0;
     s32 var_r5;
     u8 *temp_r0_2;
 
     reinterpret_cast<Unk_DllField_vtable_0010A8CC *>(arg0)->vf7();
     temp_r0 = sub_DllField_00003F38(M2C_FIELD(arg0, s32 *, 0x28));
     sub_DllField_000011D8(temp_r0, arg1);
-    sub_DllField_00002C70(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), s32 *, 0xD0), 0, sub_DllField_000011E0(temp_r0));
+    sub_DllField_00002C70(static_cast<Unk_DllField_MenuWindow_000734F8 *>(reinterpret_cast<Unk_DllField_vtable_0010A8CC *>(arg0)->m_10)->m_window, 0, sub_DllField_000011E0(temp_r0));
     sub_DllField_00073D84(M2C_FIELD(arg0, u8 **, 0x10), 1, 1, 0, 0x80);
     sub_DllField_0007412C(M2C_FIELD(arg0, u8 **, 0x10), 1, 0x38U, sub_DllField_00003F40(temp_r0));
     sub_DllField_000AC78C(arg0, arg1);

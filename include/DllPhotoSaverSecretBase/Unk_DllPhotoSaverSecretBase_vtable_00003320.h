@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005DCCE8.h"
 #include "iface/Unk_iface_app_tool_PaneList_CallBack.h"
 
+struct Unk_DllPhotoSaverSecretBase_Env;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPhotoSaverSecretBase_vtable_00003320_Poly {
     virtual void vf0();
@@ -30,6 +32,7 @@ public:
 
 class Unk_DllPhotoSaverSecretBase_vtable_00003320 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_tool_PaneList_CallBack {
 public:
+    Unk_DllPhotoSaverSecretBase_vtable_00003320(Unk_DllPhotoSaverSecretBase_Env* env, Unk_DllPhotoSaverSecretBase_vtable_00003320_Poly* listener);
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -50,7 +53,7 @@ public:
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
     virtual void vf20();  // slot 20
-    u8 unk_78[0x4];
+    Unk_DllPhotoSaverSecretBase_Env* m_78;  // +0x78
     s8 m_7c;  // +0x7c, 1 fn
     u8 unk_7D[0x3];
     Unk_DllPhotoSaverSecretBase_vtable_00003320_Buf *m_80;  // +0x80, 4 fn
@@ -59,9 +62,7 @@ public:
     u8 m_89;  // +0x89, 1 fn
     u8 unk_8A[0x2];
     Unk_DllPhotoSaverSecretBase_vtable_00003320_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x0,0x4,0x8
-    u8 unk_90[0x25];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
-// 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x90 bytes (DllPhotoSaverSecretBase:000004B0)
 #endif

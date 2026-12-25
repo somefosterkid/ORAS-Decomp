@@ -1,0 +1,104 @@
+// shared layout: one object of 4 game functions, fields = the union of their accesses, size = a lower bound (g6t4592 landauto)
+#ifndef INCLUDE_UNK_MAIN_STRUCT_0012C578_H
+#define INCLUDE_UNK_MAIN_STRUCT_0012C578_H
+
+#include "types.h"
+
+struct Unk_main_struct_0012C578_8A4;
+struct Unk_main_struct_0012C578_8B4;
+struct Unk_main_struct_0012C578_A10;
+struct Unk_main_struct_0012C578_A14;
+struct Unk_main_struct_0012C578_A18;
+
+struct Unk_main_struct_0012C578 {
+    u8 pad_0[0x4];
+    u32 m_4;
+    u32 m_8;
+    u16 m_c;
+    u16 m_e;
+    u16 m_10;
+    u16 m_12;
+    u16 m_14;
+    u16 m_16;
+    u16 m_18;
+    u16 m_1a;
+    u8 pad_1C[0x8];
+    u32 m_24;
+    u8 pad_28[0x8];
+    u32 m_30;
+    u8 pad_34[0x8];
+    u32 m_3c;
+    u32 m_40;
+    u32 m_44;
+    u32 m_48;
+    u16 m_4c;
+    u16 m_4e;
+    u16 m_50;
+    u16 m_52;
+    u16 m_54;
+    u16 m_56;
+    u8 m_58;
+    u8 m_59;
+    u16 m_5a;
+    u16 m_5c;
+    u16 m_5e;
+    u16 m_60;
+    u8 pad_62[0xba];
+    u32 m_11c;
+    u8 pad_120[0x8];
+    u32 m_128;
+    u8 pad_12C[0x8];
+    u32 m_134;
+    u8 pad_138[0x8];
+    u32 m_140;
+    f32 m_144;
+    u32 m_148;
+    u32 m_14c;
+    u8 m_150;
+    u8 m_151;
+    u8 m_152;
+    u8 pad_153[0x1b1];
+    u32 m_304;
+    u8 pad_308[0x1b0];
+    u32 m_4b8;
+    u8 pad_4BC[0x1b0];
+    u32 m_66c;
+    u8 pad_670[0x1b0];
+    u32 m_820;
+    u32 m_824;
+    u32 m_828;
+    u32 m_82c;
+    u32 m_830;
+    u32 m_834;
+    u32 m_838;
+    u32 m_83c;
+    u32 m_840;
+    u32 m_844;
+    u32 m_848;
+    u8 pad_84C[0x14];
+    u32 m_860;
+    u8 pad_864[0x20];
+    u32 m_884;
+    u32 m_888;
+    u32 m_88c;
+    u32 m_890;
+    u32 m_894;
+    u32 m_898;
+    u32 m_89c;
+    u32 m_8a0;
+    Unk_main_struct_0012C578_8A4 *m_8a4;
+    u32 m_8a8;
+    u32 m_8ac;
+    u32 m_8b0;
+    Unk_main_struct_0012C578_8B4 *m_8b4;
+    u8 pad_8B8[0x158];
+    Unk_main_struct_0012C578_A10 *m_a10;
+    Unk_main_struct_0012C578_A14 *m_a14;
+    Unk_main_struct_0012C578_A18 *m_a18;
+    u8 m_a1c;
+    u8 pad_A1D[0x7];
+    u32 m_a24;
+    u32 m_a28;
+};
+
+#endif

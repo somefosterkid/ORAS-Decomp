@@ -6,6 +6,8 @@
 #include "iface/Unk_iface_N7contest6ISceneINS_4MainEEE.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_ContestStepMove;
+
 struct Unk_ContestWordPair {
     u32 a;
     u32 b;
@@ -131,14 +133,25 @@ public:
     u32 m_8;  // +0x8, 39 fn
     void * m_c;  // +0xc, 5 fn
     u32 m_10;  // +0x10, 3 fn
-    void * m_14;  // +0x14, 38 fn
+    union {
+        void * m_14;  // +0x14, 38 fn
+        Unk_ContestStepMove *m_14moves;  // one record per contestant (0x124A8)
+    };
     void * m_18;  // +0x18, 49 fn
     void * m_1c;  // +0x1c, 11 fn
     void * m_20;  // +0x20, 43 fn
     void * m_24;  // +0x24, 3 fn
-    u32 m_28;  // +0x28, 2 fn
-    u32 m_2c;  // +0x2c, 3 fn
-    void * m_30;  // +0x30, 12 fn
+    union {
+        struct {
+            u32 m_28;  // +0x28, 2 fn
+            u32 m_2c;  // +0x2c, 3 fn
+        };
+        u16 m_28ids[4];  // a move id per entry (0x124A8)
+    };
+    union {
+        void * m_30;  // +0x30, 12 fn
+        s32 m_30index;  // index into m_28ids
+    };
     u32 m_34;  // +0x34, 10 fn
     u32 m_38;  // +0x38, 8 fn
     u32 m_3c;  // +0x3c, 8 fn

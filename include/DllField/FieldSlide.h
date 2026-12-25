@@ -87,7 +87,7 @@ extern "C" u8 sub_DllField_00000B88(const Vec3 *v);
 extern "C" void sub_DllField_00000C68(void *model, const Vec3 *v);
 extern "C" void sub_DllField_00000C70(void *model, const Vec3 *v);
 #include "DllField/sub_DllField_00000E50.h"
-extern "C" bool sub_DllField_00000E80(void *model, u32 mask);
+#include "DllField/sub_DllField_00000E80.h"
 extern "C" void sub_DllField_00001F98(void *model, const Vec3 *pos);
 extern "C" void sub_DllField_00002EC8(void *model, Vec3 *out);
 extern "C" void sub_DllField_000038B8(void *model, Mtx33f *out);
