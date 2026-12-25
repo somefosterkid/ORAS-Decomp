@@ -26,10 +26,4 @@ const u16 *sub_main_004E68F4(Unk_FileFinder_00417354 *finder);       // the entr
 void sub_main_00417424(Unk_FileFinder_00417354 *finder);
 }
 
-// The same object with its constructor and destructor (sub_main_00417354, sub_main_00417424).
-struct Unk_FileFinder : public Unk_FileFinder_00417354 {
-    Unk_FileFinder(Unk_PoolAlloc **alloc, u8 archive, const u16 *path, s32 maxEntries);
-    ~Unk_FileFinder();
-};
-
 #endif
