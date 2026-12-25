@@ -11,7 +11,7 @@ struct Unk_Pokecen_Object;
 struct Unk_DllUSAreaBridge_Obj {
     virtual ~Unk_DllUSAreaBridge_Obj();
     virtual void vf2();
-    virtual void vf3();
+    virtual s32 vf3();
     virtual void Release();   // +0x10
 };
 // one of the m_20 pieces of the water bridge
@@ -40,7 +40,7 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
+    virtual s32 vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
