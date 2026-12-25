@@ -4,7 +4,7 @@
 #include "proto/sub_DllSangoZukan_000002E0.h"
 #include "nw/lyt/Pane.h"
 
-extern "C" void sub_DllSangoZukan_00012EAC(Unk_DllSangoZukan_vtable_00030C80 *self, s32 value, s32 value2) {
+extern "C" void sub_DllSangoZukan_00012EAC(Unk_DllSangoZukan_vtable_00030C80 *self) {
     s8 value3;
     u32 id;
     id = 0x17D;

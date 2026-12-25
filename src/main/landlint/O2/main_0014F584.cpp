@@ -14,7 +14,7 @@
 #include "main/sub_main_0014FCC4.h"
 #include "main/sub_main_0014F608.h"
 #include "main/sub_main_0014F584.h"
-static __forceinline u8 Piece1(Unk_main_vtable_005DE89C *self) { return sub_main_00152F40(reinterpret_cast<nn::nex::LockedBlockReader *>(self->m_c)); }
+static __forceinline u8 Piece1(Unk_main_vtable_005DE89C *self) { return sub_main_00152F40(self->m_c); }
 extern "C" void sub_main_0014F584(Unk_main_vtable_005DE89C *self) {
     s32 value;
     u32 value2;
@@ -22,8 +22,8 @@ extern "C" void sub_main_0014F584(Unk_main_vtable_005DE89C *self) {
     u32 value4;
     u8 value5;
     value4 = sub_main_0014FD54(self);
-    value3 = _ZN2nn3nex17LockedBlockReader10ReadBits15Ev(reinterpret_cast<nn::nex::LockedBlockReader *>(self->m_c));
-    value2 = _ZN2nn3nex17LockedBlockReader10ReadByte19Ev(reinterpret_cast<nn::nex::LockedBlockReader *>(self->m_c));
+    value3 = _ZN2nn3nex17LockedBlockReader10ReadBits15Ev(self->m_c);
+    value2 = _ZN2nn3nex17LockedBlockReader10ReadByte19Ev(self->m_c);
     value5 = Piece1(self);
     value = sub_main_00153318(self->m_c);
     sub_main_0014EB68(value, sub_main_001532E0(self->m_c));

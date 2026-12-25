@@ -5,7 +5,7 @@
 #include "Unk_main_vtable_005E07BC.h"
 #include "main/sub_main_0010FC54.h"
 #include "main/sub_main_00164710.h"
-extern "C" void sub_main_0045BDB8(Unk_main_vtable_005E07BC *object, u32 value, s32 value2) {
+extern "C" void sub_main_0045BDB8(Unk_main_vtable_005E07BC *object, u32 value) {
     Unk_Rec16_00126174 rec16;
     u32 i;
     sub_00126174(&rec16);

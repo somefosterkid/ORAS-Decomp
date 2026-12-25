@@ -12,7 +12,7 @@
 
 extern const wchar_t data_DllSangoIntro_00008230[];
 
-extern "C" void sub_DllSangoIntro_00006688(Unk_DllSangoIntro_this_000051C8 *self, s32 value, s32 value2, s32 value3) {
+extern "C" void sub_DllSangoIntro_00006688(Unk_DllSangoIntro_this_000051C8 *self) {
     Unk_main_Heap *heap;
     Unk_main_Heap *heap2;
     Unk_SI000051C8_App *app;
