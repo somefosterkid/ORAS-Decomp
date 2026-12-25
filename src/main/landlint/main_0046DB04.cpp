@@ -29,7 +29,7 @@ extern "C" void sub_main_0046DB04(Unk_main_struct_0046DB04 *arg0, Unk_sub_main_0
     arg0->m_4 = 0;
     arg0->m_5 = arg2;
     arg0->m_6 = 0;
-    sub_main_004EAA38(temp_r5->m_0 + 0x12000 + 0x9A0, &arg0->m_8);
+    sub_main_004EAA38(temp_r5->m_0->m_129A0, &arg0->m_8);
     temp_r0 = sub_main_003F10EC(temp_r5);
     switch (temp_r0) {                              /* switch 1 */
     default:                                        /* switch 1 */

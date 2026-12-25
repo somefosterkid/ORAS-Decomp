@@ -8,6 +8,7 @@
 #include "game/Unk_GameLockedByte17788.h"
 #include "Unk_main_vtable_005E079C.h"
 
+#include "main/Unk_sub_main_003F0FB4_Arg0.h"
 #include "main/Unk_sub_00467004_Arg0.h"
 #include "main/Unk_sub_main_004EAE58_Arg0.h"
 
@@ -17,7 +18,10 @@ struct Unk_GameData3F0E34 {
     u32 m_70;
     u8 m_74[0x2D4 - 0x74];
     u8 m_2D4[0xEB0 - 0x2D4];
-    u8 m_EB0[0xEF0 - 0xEB0];
+    union {
+        u8 m_EB0[0xEF0 - 0xEB0];
+        Unk_sub_main_003F0FB4_Arg0 m_EB0_clock;   // the saved time (0x003F0DE8, 0x003F10EC)
+    };
     Unk_sub_00467004_Arg0 m_EF0;
     u8 m_afterEF0[0x1044 - 0xEF0 - sizeof(Unk_sub_00467004_Arg0)];
     u8 m_1044[0x12EC - 0x1044];
