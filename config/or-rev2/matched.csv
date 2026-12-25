@@ -1987,6 +1987,8 @@ where,symbol,source,key
 0x0024142C,sub_0024142C,src/main/unsorted/sub_0024142C.cpp,85b580a39ff28e20
 0x0024148C,sub_0024148C,src/main/generated/fwd_0024148C.cpp,c58e1c3f606d0b0e
 0x00242028,sub_main_00242028,src/main/m2c/main_00242028.cpp,28390551e4264ede
+0x0024204C,_ZN24Unk_main_vtable_005D67ACD0Ev,src/main/landlint/main_0024204C.cpp,d55512cb44d91344
+0x00242068,_ZN24Unk_main_vtable_005D67ACD1Ev,src/main/landlint/main_0024204C.cpp,0039da7b61b97270
 0x002421E8,sub_main_002421E8,src/main/twins/main_002421E8.cpp,f7c280b7568cf2c5
 0x00242354,sub_00242354,src/main/generated/tiny_001.cpp,e7bd46006dcdae61
 0x00242374,Unk_main_vtable_005D6854D2Ev,src/main/unsorted/Structors.cpp,dd79662ad6e9001c
