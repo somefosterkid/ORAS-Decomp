@@ -1,0 +1,1 @@
+_ZTV16CommendationWork = DllCommendation:0x000021F8  # address point 0x00002200; secondary (listener) at +0x40

@@ -2,6 +2,7 @@
 #define DLLCOMMENDATION_COMMENDATIONSTEP_H
 #include "types.h"
 #include "PtmfWords.h"
+#include "Unk_main_vtable_005DCCE8.h"
 
 struct CommendationHeapRef {
     void *m_0;
@@ -10,27 +11,26 @@ struct CommendationHeapRef {
 
 // 0x10-byte object held at CommendationWork + 0x9C
 struct CommendationWorkSub {
-    u8 unk_0[0x10];
+    virtual ~CommendationWorkSub();
+    u8 unk_4[0xc];
+};
+// held at CommendationWork + 0xa4; released when DllCommendation:0x00000338 says so (name is a guess)
+struct CommendationWorkRes {
+    virtual ~CommendationWorkRes();
 };
 
-// The first 0x74 bytes of CommendationWork.
-struct CommendationWorkHead {
-    virtual void vh0();
-    u8 unk_4[0x58];
-    void *m_5c;
-    u8 unk_60[0x14];
-};
 
-// The second base of CommendationWork, at +0x74: the functions at DllCommendation 0x00001204 and 0x00001234 are
-// reached through it (they step back 0x74 bytes to the object).
+// the listener is the second base, after the 0x74 bytes of the UIView base
 struct CommendationWorkListener {
     virtual s32 vf0(void *arg);        // DllCommendation 0x00001204 (thunk)
 };
 
 // 0xA8-byte object; only the offsets are the game's
-struct CommendationWork : CommendationWorkHead, CommendationWorkListener {
+struct CommendationWork : Unk_main_vtable_005DCCE8, CommendationWorkListener {
     typedef s32 (CommendationWork::*Step)();
     virtual s32 vf0(void *arg);
+    virtual ~CommendationWork();
+    virtual void vf13();  // the primary vtable at DllCommendation:0x2200 has 14 slots; name unknown
     union {
         u64 m_78;
         Step m_step;               // +0x78, run while m_80 is set; true moves on
@@ -47,7 +47,7 @@ struct CommendationWork : CommendationWorkHead, CommendationWorkListener {
     u16 m_98;
     CommendationWorkSub *m_9c;
     u32 m_a0;
-    u32 m_a4;
+    CommendationWorkRes *m_a4;
 };
 
 struct CommendationParam {
