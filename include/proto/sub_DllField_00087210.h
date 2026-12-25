@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" int sub_DllField_00087210(s32 a0);
+struct FieldMgr164;
+
+extern "C" int sub_DllField_00087210(FieldMgr164 *a0);
 
 #endif
