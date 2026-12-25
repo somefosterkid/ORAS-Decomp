@@ -9,6 +9,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllColosseum_vtable_00006998_Poly {
     virtual ~Unk_DllColosseum_vtable_00006998_Poly();  // slots 0,1 (D1,D0)
+    u32 m_4;  // +0x4
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     u8 unk_10[0x1];
