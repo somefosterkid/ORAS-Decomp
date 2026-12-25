@@ -21,7 +21,6 @@ sub_0033E970 = code.bin:0x0033E970
 _ZN19Unk_Ribbon_0034903C9SetPointsERK4Vec3S2_S2_S2_S2_S2_ = code.bin:0x00349564
 _ZN19Unk_Ribbon_0034903CC1Ev = code.bin:0x00349AD4
 _ZN19Unk_Ribbon_0034903CD1Ev = code.bin:0x00349BE8
-_ZN19Unk_main_Part349BE8D1Ev = code.bin:0x00349BE8
 _ZN22Unk_DllStatus_Member24D1Ev = code.bin:0x00349BE8
 _ZN27Unk_DllWazaOmoidashi_Part74D1Ev = code.bin:0x00349BE8
 _ZN31Unk_DllWazaOmoidashi_Part74D1Ev = code.bin:0x00349BE8
