@@ -1,7 +1,7 @@
 #ifndef INCLUDE_UNK_DLLFIELD_000377FC_H
 #define INCLUDE_UNK_DLLFIELD_000377FC_H
 #include "types.h"
-#include "DllField/Unk_DllField_0002BCA8.h"
+#include "DllField/Unk_DllField_2B940.h"
 // Objects reached by sub_DllField_000377FC; names from the use, offsets from the code.
 struct Unk_DllField_000377FC_Camera {
     virtual void vf_00();
@@ -38,7 +38,7 @@ struct Unk_DllField_000377FC_Root {
 struct Unk_DllField_000377FC_PartList {
     u32 unk_00;
     s32 m_count;
-    Unk_DllField_0002BCA8 *m_data;
+    Unk_DllField_2B940 *m_data;
     u8 m_reset;
 };
 struct Unk_DllField_000377FC_Obj {
