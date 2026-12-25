@@ -16,7 +16,7 @@ public:
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
     virtual void vf4(u32 a1);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
-    void * m_18;  // +0x18, 1 fn
+    struct Unk_main_VideoRequest *m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
     u8 m_24;  // +0x24, 1 fn

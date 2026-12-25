@@ -110,7 +110,6 @@ struct Unk_QuadSource {
 typedef Unk_main_BlendState Unk_QuadSamplerDesc;
 
 struct Unk_QuadCamera;
-struct Unk_QuadViewSource;
 
 extern "C" {
 void __aeabi_vec_ctor_nocookie_nodtor(void *base, void (*ctor)(Unk_QuadVertex *), unsigned size, unsigned count);
@@ -123,8 +122,8 @@ s32 sub_main_0016B5D0(Unk_QuadImage *image);
 s32 sub_main_0016B620(Unk_QuadImage *image);
 void sub_00176C10(Unk_QuadImage *image, f32 *left, f32 *top, f32 *right, f32 *bottom);
 void sub_00175A58(Unk_QuadImage *image);
-Unk_QuadViewSource *sub_main_0017A4A8();
-void sub_main_0015EB50(Mtx44 *dst, Unk_QuadViewSource *source);
+const Mtx44 *sub_main_0017A4A8();
+void sub_main_0015EB50(Mtx44 *dst, const Mtx44 *source);
 void sub_main_004CBDD4(Unk_QuadCamera *camera, Mtx34 *view, Mtx44 *proj);
 void sub_001452B4(Mtx34 *dst, const Mtx34 *src);
 void sub_main_002DB98C(Mtx44 *dst, const Mtx44 *src);
