@@ -418,7 +418,8 @@ struct Unk_DllBattle_Sub190 {
     u32 m_14;  // +0x14: width from 6 function(s)
     u8 unk_18[0x1c];
     u8 m_34;
-    u8 unk_35[0x7];
+    u8 unk_35[0x3];
+    s32 m_38;
     u32 m_3c;
     u8 m_40;
     u8 m_41;  // +0x41: what the menu returned
@@ -478,7 +479,7 @@ struct Unk_DllBattle_Tbl_E0BA4 {
     BtlPosList8 m_6c;
     u8 unk_74[0x28];
     Unk_DllBattle_Pair m_9c[10];
-    u8 unk_ec[8];
+    bool (Unk_DllBattle_vtable_000E57E0::*m_ec)();
     bool (Unk_DllBattle_vtable_000E57E0::*m_f4)();
     bool (Unk_DllBattle_vtable_000E57E0::*m_fc)();
     bool (Unk_DllBattle_vtable_000E57E0::*m_104)();
@@ -767,7 +768,7 @@ public:
     u32 m_148;  // fieldinfer: +0x148, 1 fn (asm)
     u32 m_14c;  // fieldinfer: +0x14c, 1 fn (asm)
     u32 m_150;  // fieldinfer: +0x150, 1 fn (asm)
-    Unk_DllBattle_Gfx *field_154[6];
+    Unk_DllBattle_ActorBase *field_154[6];
     Unk_DllBattle_Obj *field_16C;
     Unk_DllBattle_Obj *field_170;
     Unk_DllBattle_Gfx *field_174[2];
@@ -880,7 +881,7 @@ public:
     u8 m_6b4;  // +0x6b4: width from 1 function(s)
     u8 unk_6B5[0x1];
     u16 m_6b6;  // fieldinfer: +0x6b6, 1 fn (asm)
-    void *m_6b8;  // +0x6b8  // fieldinfer: was u32, 5 fn (asm)
+    s32 m_6b8;  // +0x6b8: a frame counter (0x00042778)
     u32 m_6bc;  // +0x6bc
     u32 m_6c0;  // +0x6c0
     u32 m_6c4;  // +0x6c4
@@ -1002,8 +1003,8 @@ public:
     u8 unk_AB0[0x10];
     Unk_DllBattle_StopWatch m_ac0[30];
     u8 unk_CA0[0x4];
-    void *field_CA4;
-    u8 unk_CA8[0x4];  // typeinfer: highest offset the code touches
+    struct Unk_DllBattle_flow_0007D5AC_A0 *field_CA4;
+    s32 m_ca8;  // +0xca8: the number the window of field_CA4 shows (0x00045818)
 };
 
 // the voice line of the opening (+0x19c)

@@ -1,5 +1,6 @@
 #ifndef UNK_DLLSPARRING_000150D4_H
 #define UNK_DLLSPARRING_000150D4_H
+#include "DllSparring/Unk_DllSparring_PlaceCmd_0000C574.h"
 #include "types.h"
 #include "Vec3.h"
 #include "DllSparring/Tbl.h"
@@ -15,7 +16,7 @@ struct Unk_DllSparring_000150D4_Obj {
     virtual void v18();
     virtual void v1C();
     virtual void v20();
-    virtual void v24();
+    virtual void v24(u32 a1, u32 a2, u32 a3, s32 a4);
     virtual void v28();
     virtual void v2C();
     virtual void v30();
@@ -23,9 +24,9 @@ struct Unk_DllSparring_000150D4_Obj {
     virtual void v38();
     virtual void v3C();
     virtual void v40();
-    virtual void v44();
+    virtual void v44(const Vec3 *position);
     virtual void v48();
-    virtual void v4C();
+    virtual void v4C(const Unk_DllSparring_Quat &rotation);
     virtual void v50();
     virtual void v54();
     virtual void v58();
@@ -49,6 +50,9 @@ struct Unk_DllSparring_000150D4_Obj {
     virtual void vA0();
     virtual void vA4();
     virtual void GetPosition(s32 index, Vec3 *out);
+    virtual void vAC();
+    virtual void vB0();
+    virtual void vB4(u32 a1, s32 a2);
 };
 
 struct Unk_DllSparring_000150D4_Self : public Unk_DllSparring_000150D4_Obj {

@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_DllKawaigari_0001FA9C(void);
+#include "Vec3.h"
+
+extern "C" Vec3 * sub_DllKawaigari_0001FA9C(void);
 
 #endif

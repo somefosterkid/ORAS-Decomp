@@ -1,0 +1,6 @@
+_ZN17FieldObj264F0HeadC1Ev = DllField:0x00000FA0
+_ZN16FieldObj264F0RecC1Ev = DllField:0x00001738
+_ZN25Unk_sub_DllField_00005CC0D1Ev = code.bin:0x0039E1B8
+__aeabi_vec_delete = DllField:0x00001760
+_ZN29Unk_main_vtable_005DCC10_PolyC1EP13Unk_main_Heapii = DllField:0x000012C8
+_ZN15FieldBasePcProcC1EP10FieldMgr48ijii = DllField:0x00089958

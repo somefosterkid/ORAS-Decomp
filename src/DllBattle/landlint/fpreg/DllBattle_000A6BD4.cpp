@@ -84,13 +84,13 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" s32 sub_DllBattle_000528BC(Unk_main_vtable_005DE3BC *a0, s32 a1);
+#include "DllBattle/sub_DllBattle_000528BC.h"
 
 
 
 extern Unk_data_DllBattle_0000F474 data_DllBattle_0000F474;
 
-extern "C" void sub_DllBattle_000A6BD4(void *arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_DllBattle_000A6BD4(void *arg0, s32 arg1, const Unk_DllBattle_MsgTarget *arg2) {
     sub_00139A34(data_DllBattle_0000F474.m_14[5], arg1, data_DllBattle_0000F474.m_c);
     data_DllBattle_0000F474.m_7e = 1;
     sub_DllBattle_000528BC(data_DllBattle_0000F474.m_c, arg2);

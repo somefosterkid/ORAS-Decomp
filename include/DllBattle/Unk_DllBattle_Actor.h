@@ -39,7 +39,7 @@ public:
     virtual void vf21(s32 a1, s32 a2, struct BtlNodePlace *out);  // 0x54: the place of a node
     virtual void vf22(Vec3 *rot);  // 0x58: set the turn vector at once (g6t1005, sub_DllBattle_00092650)
     virtual void vf23(f32 rot);  // 0x5C: set the turn
-    virtual void vf24();
+    virtual void vf24(f32 turn);  // 0x60
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
@@ -84,10 +84,13 @@ public:
     virtual void vf66();
     virtual void vf67(f32 speed);  // 0x10C (sub_DllBattle_00084818)
     virtual void vf68(s32 a, s32 b);  // 0x110 (sub_DllBattle_00084818)
+    virtual void vf69(s32 on);  // 0x114 (0x000413F8)
 
     u8 unk_4[0xac];
     Unk_DllBattle_ActorRes *m_b0;  // +0xb0
-    u8 unk_B4[0xc];
+    u8 unk_B4[4];
+    class Unk_DllBattle_vtable_000E57E0 *m_b8;  // +0xb8: the battle view
+    s32 m_bc;    // +0xbc: the id of its pokemon
     u32 m_c0;    // +0xc0: a state in the low byte
     u8 unk_C4[0x30];
     void *m_f4;  // +0xf4: the model resource (sub_DllBattle_00082354)
@@ -112,7 +115,10 @@ class Unk_DllBattle_Actor : public Unk_DllBattle_ActorBase {
 public:
     u8 unk_160[4];
     BtlFxTarget *m_164;  // +0x164: the effect object moved by the command handlers (sub_DllBattle_00085EF4)
-    u8 unk_168[0x10];
+    u8 unk_168[8];
+    u16 m_170;   // +0x170: species
+    u16 m_172;   // +0x172: form shown
+    u8 unk_174[4];
     f32 m_178;  // +0x178: the size scale when m_194 is 0 (g6t1005, sub_DllBattle_0005AA20)
     u8 m_17c;   // +0x17c: a size class: 0 small (0.65), 2 large (1.2), else 1.05
     u8 unk_17d;

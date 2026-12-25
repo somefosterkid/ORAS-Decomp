@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0019BFA0(s32 a0, s32 a1, s32 a2);
+struct Unk_main_003F8154_Part;
+namespace field { namespace mmodel { class MoveModel; } }
+extern "C" s32 sub_main_0019BFA0(void *effects, u8 id, field::mmodel::MoveModel *model);
 
 #endif

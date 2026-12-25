@@ -4,8 +4,53 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005DE120;
+class Unk_main_vtable_005DDCC8;
+class Unk_main_vtable_005DD5D4;
+
+// the model at +0xe0: only slot 21 is called
+struct Unk_main_struct_0048E0EC_Model {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21(s32 a1, s32 a2, f32 *a3);
+};
+
 struct Unk_main_struct_0048E0EC {
-    void *m_0;  // +0x0, classgrow: game access sites
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15(f32 f0, f32 f1);  // slot 15
     u8 unk_4[0x18];
     u32 m_1c;
     u32 m_20;
@@ -18,10 +63,8 @@ struct Unk_main_struct_0048E0EC {
     u8 unk_40[0x8];
     u32 m_48;  // +0x48, classgrow: game access sites
     f32 m_4c;  // +0x4c, classgrow: game access sites
-    u8 unk_50[0x8];
-    u32 m_58;  // +0x58, classgrow: game access sites
-    u32 m_5c;  // +0x5c, classgrow: game access sites
-    u32 m_60;  // +0x60, classgrow: game access sites
+    u8 unk_50[0x4];
+    void *m_54[4];  // +0x54
     u32 m_64;  // +0x64, classgrow: game access sites
     u32 m_68;  // +0x68, classgrow: game access sites
     u8 unk_6C[0x8];
@@ -46,19 +89,20 @@ struct Unk_main_struct_0048E0EC {
     f32 m_d4;  // +0xd4, classgrow: game access sites
     void *m_d8;  // +0xd8, classgrow: game access sites
     void *m_dc;  // +0xdc, classgrow: game access sites
-    void *m_e0;  // +0xe0, classgrow: game access sites
+    Unk_main_struct_0048E0EC_Model *m_e0;  // +0xe0
     u8 m_e4;  // +0xe4, classgrow: game access sites
     u8 unk_E5[0x3];
-    u32 m_e8;  // +0xe8, classgrow: game access sites
-    u8 unk_EC[0x8];
+    f32 m_e8;  // +0xe8
+    f32 m_ec;  // +0xec
+    f32 m_f0;  // +0xf0
     f32 m_f4;  // +0xf4, classgrow: game access sites
     u8 m_f8;  // +0xf8, classgrow: game access sites
     u8 m_f9;  // +0xf9, classgrow: game access sites
     u8 m_fa;  // +0xfa, classgrow: game access sites
     u8 unk_FB[0x1];
-    u32 m_fc;  // +0xfc, classgrow: game access sites
+    Unk_main_vtable_005DDCC8 *m_fc;  // +0xfc
     u8 unk_100[0xc];
-    u32 m_10c;  // +0x10c, classgrow: game access sites
+    f32 *m_10c;  // +0x10c
     u8 unk_110[0x4];
     Unk_main_vtable_005DD5D4 *m_114;  // +0x114, classgrow: game access sites
     u32 m_118;  // +0x118, classgrow: game access sites

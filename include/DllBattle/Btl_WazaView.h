@@ -55,7 +55,7 @@ public:
 };
 
 extern "C" {
-void sub_DllBattle_00000190(void);
+u8 *sub_DllBattle_00000190(void);
 void *sub_DllBattle_00000200(void);
 u8 *sub_DllBattle_00000208(void *sys, u32 i);
 void *sub_DllBattle_00000210(void *sys, u32 i);

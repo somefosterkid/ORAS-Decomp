@@ -9,7 +9,7 @@ struct Unk_DllBattle_flow_0007D5AC_A0 {
     void *m_0;  // fieldinfer: was s32, 3 fn (asm)
     s32 m_4;
     s32 m_8;
-    s32 m_c;
+    struct Unk_DllTownmap_Window *m_c;
     s32 m_10;
     u8 m_pad0[0x8];
     s32 m_1c;

@@ -8,8 +8,17 @@
 #include "main/Unk_main_UnitRecordList.h"
 #include "proto/sub_0014E380.h"
 
+// The last six values recorded, at +0x1EAAC of the world block.
+struct Unk_main_Recent0045BE70 {
+    u8 m_0[4];
+    u8 m_4;     // number held
+    u8 m_5[6];
+};
+
 struct Unk_main_FieldWorld {
-    u8 m_pad00[0x2d4];
+    u8 m_pad00[0x70];
+    s32 m_70;
+    u8 m_pad74[0x2d4 - 0x74];
     Unk_FSPart m_2d4;   // the bag sub_00463750 puts an item into
     u8 m_pad2d8[0x3f10 - 0x2d8];
     Unk_main_UnitRecordList m_3f10;
@@ -18,7 +27,9 @@ struct Unk_main_FieldWorld {
     Unk_main_UnitOwnData m_129a0;
     u8 m_pad129d0[0x1c8d4 - 0x129d0];
     u8 m_1c8d4;   // first byte of the object handed to sub_main_00176540
-    u8 m_pad1c8d5[0x1f7b0 - 0x1c8d5];
+    u8 m_pad1c8d5[0x1eaac - 0x1c8d5];
+    Unk_main_Recent0045BE70 m_1eaac;
+    u8 m_pad1eab7[0x1f7b0 - 0x1eab7];
     Unk_004CEF2C m_1f7b0;   // a sized data block
 };
 

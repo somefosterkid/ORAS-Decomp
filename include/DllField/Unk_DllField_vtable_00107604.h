@@ -62,6 +62,7 @@ struct Unk_DllField_CamPlanes {
     Vec4 m_plane[6];
 };
 
+struct Unk_DllField_CamParam;
 struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
     Unk_DllField_vtable_00107604();  // DllField:0x00029230
     virtual ~Unk_DllField_vtable_00107604();
@@ -81,7 +82,7 @@ struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
     u32 m_e4;    // 2
     u8 m_e8;     // 2
     u8 m_unke9[0x7];
-    void* m_f0;  // 5: dereferenced by the game
+    Unk_DllField_CamParam* m_f0;  // 5: dereferenced by the game
     u32 m_f4;    // 2
     f32 m_f8;    // 2
     // the view to move to, same fields as +0xbc..+0xe0 (29194 copies them; 891D0 fills them from a parameter record)

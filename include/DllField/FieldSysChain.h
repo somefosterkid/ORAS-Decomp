@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllField/FieldSmall.h"
+#include "DllField/FieldSmall2.h"
 #include "DllField/FieldMoveQuery.h"
 #include "main/upstream/SwitchValues.h"
 #include "main/Unk_Quad32.h"
@@ -129,6 +130,8 @@ public:
     f32 m_e7c;                  // +0xE7C: angle the way of a mover is compared with (DllField 000E63DC)
     u8 m_unkE80[0xFC8 - 0xE80];
     u8 m_fc8;                   // +0xFC8: 1 = the angle counts (DllField 000E63DC)
+    u8 m_unkFC9[0x13A0 - 0xFC9];
+    FieldClamp m_13a0;          // +0x13A0 (DllField 0002C884)
 
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp)
     FieldMgrAA0* GetAA0() const;
@@ -142,10 +145,26 @@ struct FieldMgr60 {
         FieldMoveMapData* m_18;
         Unk_main_EventManager* m_18events;  // what the script commands queue their events on (DllField 00095A00)
     };
-    u8 m_1c[0x2c - 0x1c];
+    struct FieldMgr60Sub1C* m_1c;  // DllField 00026E28
+    u8 m_20[0x2c - 0x20];
     struct FieldMgr60Mode* m_2c;    // may be missing (DllField 000DE430)
     u8 m_30[0x36c0 - 0x30];
     void* m_36c0;               // handed to the calls of DllField 0005BE50
+};
+
+struct FieldBasePcData {        // DllField 00026E28, 00026EE0
+    u32 m_0;                    // kind
+    u32 m_4;
+    u8 m_8[8];
+    s8 m_10;
+    u8 m_11[3];
+    s8 m_14;
+    s8 m_15;
+};
+
+struct FieldMgr60Sub1C {
+    u8 m_00[0x1E4];
+    FieldBasePcData* m_1e4;
 };
 
 struct FieldMgr60Mode {
