@@ -18,7 +18,7 @@ static inline void AddDecoded(UrlParamRequest *self, const char *name, const cha
 //! 0x0043BE30 sub_main_0043BE30
 extern "C" u32 sub_main_0043BE30(UrlParamRequest *self, const u32 *code, const char *serial)
 {
-    if (self->m_b4c && !(self->m_b58->m_05 < 0 || self->m_b58->m_05 > 0)) {
+    if (self->m_b4c && self->m_b58->sub_004E6F54() == 0) {
         int k89 = 0xc;
         sub_0043CA74(self, k89);
         sub_0043C3FC(self, "countrycode", *code >> 0x18);
