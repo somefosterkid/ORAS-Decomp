@@ -77,7 +77,7 @@ DllRandomTrade	38	38	1292	0	0	0	0
 DllReport	40	40	2472	0	0	0	0
 DllSangoIntro	61	61	6328	0	0	0	0
 DllSangoStaffroll	45	45	2820	0	0	0	0
-DllSangoZukan	316	316	26512	0	0	0	0
+DllSangoZukan	318	318	27240	0	0	0	0
 DllSecretBaseQR	60	60	2204	0	0	0	0
 DllSequence	749	749	25476	0	0	0	0
 DllShinkaDemo	25	25	2320	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	49	49	2136	0	0	0	0
 DllWazaOboe	56	56	4476	0	0	0	0
 DllWazaOmoidashi	68	68	5276	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	11748	11748	556420	0	0	0	0
+code.bin	11770	11770	559296	0	0	0	0
