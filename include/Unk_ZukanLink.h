@@ -56,6 +56,15 @@ struct Unk_ZukanLinkDataSrc {
     void *m_c;  // +0xc
 };
 
+// one word per dex entry (+0x250E of the screen), filled by DllSangoZukan:0x00008010
+struct Unk_ZukanDexFlags {
+    u16 m_0 : 6;
+    u16 m_6 : 2;
+    u16 m_8 : 1;
+    u16 m_9 : 1;
+    u16 m_10 : 1;
+};
+
 // The dex data (this of 0x000153D4).
 struct Unk_ZukanLinkData {
     u8 unk_0[0x18];
@@ -70,7 +79,7 @@ struct Unk_ZukanLinkData {
     u32 m_44;
     u8 unk_48[0x4];
     Unk_ZukanLinkDataSrc *m_4c;  // +0x4c
-    u16 *m_50;  // +0x50: the list screen's word per dex entry (its +0x250e)
+    Unk_ZukanDexFlags *m_50;  // +0x50: the list screen's word per dex entry (its +0x250e)
 };
 
 // Texture rectangle the material setter 0x00018F08 takes.
@@ -180,7 +189,7 @@ struct Unk_ZukanLink {
     u32 m_bfc;  // +0xbfc: 1: the entry page takes touches, 2: it is busy
     u32 m_c00;  // +0xc00: state the screen selector reports back
     u32 m_c04;  // +0xc04: result flags
-    void SetList(u16 *list) { m_3c->m_50 = list; }
+    void SetList(Unk_ZukanDexFlags *list) { m_3c->m_50 = list; }
 };
 
 #endif

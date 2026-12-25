@@ -212,7 +212,7 @@ public:
     u16 m_19a4;
     u16 m_19a6;
     u8 unk_19a8[0x250e - 0x19a8];
-    u16 m_250e[0x2da];                         // +0x250E: one word per dex entry, 0x5B4 bytes cleared by the constructor
+    Unk_ZukanDexFlags m_250e[0x2da];           // +0x250E: one word per dex entry, 0x5B4 bytes cleared by the constructor
 };
 
 #endif
