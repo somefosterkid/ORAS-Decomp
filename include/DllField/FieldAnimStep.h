@@ -2,6 +2,13 @@
 #include "types.h"
 
 struct FieldAnimTarget;
+struct FieldAnimPlayer;
+
+/* a pane of the target's layout, handed to the player by value (game: mov r2,r0 after the lookup, DllField:0x000699C4) */
+struct FieldAnimPaneRef {
+    void *m_pane;
+    FieldAnimPaneRef(void *pane) : m_pane(pane) {}
+};
 
 /* data +0xdc of the object; m_c selects the direction (DllField:0x000D4984) */
 struct FieldAnimData {
@@ -30,13 +37,17 @@ struct FieldAnimStep {
     u8 m_141;  // +0x141, landlint_m2c owner fold
     u8 pad_142[0xa];
     void *m_14C;  // +0x14C, asked for the kind of the next animation (0x0006EAB8)
-    u8 pad_150[0x124];
+    u8 pad_150[0x44];
+    FieldAnimPlayer *m_194;  // +0x194, plays the animations (0x000699C4)
+    u8 pad_198[0xdc];
     s32 m_274;    // +0x274, the next animation, -1 when there is none
 };
 
 extern "C" int sub_DllField_00001260(FieldAnimTarget *, int);
 extern "C" int sub_DllField_000016F0(FieldAnimTarget *, int);
 extern "C" void sub_DllField_00003990(FieldAnimTarget *, int);
+extern "C" void *sub_DllField_000003D0(FieldAnimTarget *, int);
+extern "C" void sub_DllField_00069378(FieldAnimPlayer *, int, FieldAnimPaneRef);
 extern "C" void sub_DllField_000699C4(FieldAnimStep *, int);
 extern "C" void sub_DllField_00074630(FieldAnimStep *, int, int, int);
 
