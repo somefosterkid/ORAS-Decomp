@@ -2,6 +2,7 @@
 #define DLLFIELD_UNK_DLLFIELD_VTABLE_00107604_H
 
 #include "types.h"
+#include "HeapNew.h"
 #include "Vec3.h"
 #include "MathTypes.h"
 #include "DllField/FieldWave.h"
@@ -37,7 +38,8 @@ struct Unk_DllField_Base {
     virtual s32 vf19() = 0;
     virtual void vf20() = 0;
     virtual Unk_DllField_Base* vf21() = 0;
-    u8 m_unk04[0x90];
+    Unk_main_Heap *m_4;
+    u8 m_unk08[0x8c];
     Unk_DllField_Base* m_94;
     union {
         u8 m_unk98[0xc];

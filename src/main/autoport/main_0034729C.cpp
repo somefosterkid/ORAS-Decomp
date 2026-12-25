@@ -15,7 +15,7 @@ extern "C" undefined4 sub_main_003474D4(u8 *param_1)
   int iVar1;
   
   if (*(int *)(param_1 + 4) != 0) {
-    iVar1 = sub_main_0036B4C4();
+    iVar1 = sub_main_0036B4C4(*(Unk_main_0049A658_File **)(param_1 + 4));
     if (iVar1 != 0) {
       return 1;
     }
