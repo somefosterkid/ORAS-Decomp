@@ -6,11 +6,13 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_Heap;
+class Unk_main_vtable_005DDF40;
+class Unk_main_vtable_005DE120;
 struct Unk_main_vtable_005DCC10_Poly;
+void sub_00126174(s32 a, s32 b, s32 c);
 extern "C" Unk_main_vtable_005DCC10_Poly *sub_main_0011CA2C(void *mem, Unk_main_Heap *heap, int a2, int a3);
 struct Unk_main_vtable_005DCC10_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_main_vtable_005DCC10_Poly();  // slots 0,1
     u8 unk_4[0x74];
 };
 
@@ -22,11 +24,20 @@ public:
     Unk_main_vtable_005DCC10(Unk_main_Heap *heap);  // ctor code.bin:0033AB20
     virtual ~Unk_main_vtable_005DCC10();  // slots 0,1
     Unk_main_vtable_005DCC10_Poly *m_4;  // +0x4, 2 fn, slots called 0x4
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
-    u32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 1 fn
-    u32 m_18;  // +0x18, 2 fn
+    Unk_main_vtable_005DE120 *m_8[2];  // +0x8, nodes in the scene
+    Unk_main_vtable_005DCC10_Poly *m_10[2];  // +0x10
+    Unk_main_vtable_005DDF40 *m_18;  // +0x18, the scene
+
+    void Release(u32 i) {
+        if (m_10[i] != 0) {
+            if (i >= 2) {
+                sub_00126174(0, 0, 0);
+            } else {
+                delete m_10[i];
+                m_10[i] = 0;
+            }
+        }
+    }
 };
 
 // 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent

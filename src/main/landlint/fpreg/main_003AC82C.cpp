@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! 0x003AC82C _ZN24Unk_main_vtable_005DE758D1Ev
+//! 0x003AC7A0 _ZN24Unk_main_vtable_005DE758D0Ev
 #include "types.h"
 #include "Unk_main_vtable_005DE758.h"
 #include "proto/sub_00139DA4.h"

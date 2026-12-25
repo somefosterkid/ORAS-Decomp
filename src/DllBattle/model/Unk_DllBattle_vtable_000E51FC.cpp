@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllBattle:0x00029AAC _ZN29Unk_DllBattle_vtable_000E51FCD0Ev
+//! DllBattle:0x00029B3C _ZN29Unk_DllBattle_vtable_000E51FCD1Ev
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E51FC.h"
 

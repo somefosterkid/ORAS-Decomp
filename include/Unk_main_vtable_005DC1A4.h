@@ -5,12 +5,16 @@
 #include "types.h"
 #include "Unk_DList.h"
 struct Unk_main_vtable_005DC1C4_Target;
+class Unk_main_vtable_005DC1A4;
 
 // one of the actor's four sound players (0x00330EE8 compares the count with the limit)
 struct Unk_ActorPlayer {
     Unk_DList m_list;  // +0x0, number of sounds
     Unk_DNode m_head;  // +0x4
     s32 m_c;  // +0xc, highest number of sounds
+
+    ~Unk_ActorPlayer();  // 0x00330FE0
+    void sub_00330F88(Unk_main_vtable_005DC1A4 *actor);
 };
 
 
@@ -25,6 +29,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
+    void sub_0032A770();  // ends the four players and sets the volume and pitch back
     Unk_ActorPlayer *GetActorPlayer(u32 id) { return id < 4 ? &m_8[id] : 0; }
     Unk_main_vtable_005DC1C4_Target *m_target04;  // +0x4, 2 fn (the object QueryTarget asks)
     Unk_ActorPlayer m_8[4];  // +0x8

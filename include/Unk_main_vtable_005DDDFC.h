@@ -51,6 +51,7 @@ struct Unk_main_vtable_005DDDFC_List {
 
 class Unk_main_vtable_005DDDFC : public Unk_main_vtable_005DE1FC {
 public:
+    Unk_main_vtable_005DDDFC();  // 0x00387978
     virtual ~Unk_main_vtable_005DDDFC();
     virtual void vf2();
     virtual void vf3();

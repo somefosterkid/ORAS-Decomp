@@ -69,7 +69,6 @@
 #include "Unk_main_vtable_005DBEB4.h"
 #include "Unk_main_vtable_005DBED8.h"
 #include "Unk_main_vtable_005DBFBC.h"
-#include "Unk_main_vtable_005DC0DC.h"
 #include "Unk_main_vtable_005DC1A4.h"
 #include "Unk_main_vtable_005DC1FC.h"
 #include "Unk_main_vtable_005DC21C.h"
@@ -203,7 +202,6 @@ typedef ::Unk_main_vtable_005DB3DC RomFileStream;
 namespace lyt {
 typedef ::Unk_main_vtable_005DBDD0 AnimTransformBasic;
 typedef ::Unk_main_vtable_005DBDFC ArcResourceAccessor;
-typedef ::Unk_main_vtable_005DC0DC Bounding;
 typedef ::Unk_main_vtable_005DBEB4 Drawer;
 typedef ::Unk_main_vtable_005DBEA4 Group;
 typedef ::Unk_main_vtable_005DBED8 Layout;

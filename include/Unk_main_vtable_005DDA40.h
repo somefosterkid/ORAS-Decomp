@@ -3,24 +3,21 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DDA40_H
 
 #include "types.h"
+#include "nw_gfx_SceneNode_g6t888.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005DDA40_Poly {
-    virtual void vf0(u32 a1);
+struct Unk_main_vtable_005DDA40_Poly : public nw::gfx::GfxObject {
+    explicit Unk_main_vtable_005DDA40_Poly(nw::os::IAllocator *allocator) : GfxObject(allocator) {}
 };
 
 // module code.bin; vtable of 2 slots
 // RTTI: ...::SceneSystem
-namespace nw { namespace gfx { class GfxObject; } }
 struct Unk_Rec5_0016C00C;
-namespace nw { namespace os { class IAllocator; } }
 
 class Unk_main_vtable_005DDA40 {
 public:
-    Unk_main_vtable_005DDA40();  // ctorgen g6t1011: code.bin:003758E8 (stores the vptr, in no vtable slot)
     Unk_main_vtable_005DDA40(nw::os::IAllocator *allocator, const Unk_Rec5_0016C00C *desc);  // code.bin:003754BC
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DDA40();  // slots 0,1
     Unk_main_vtable_005DDA40_Poly *m_4;  // +0x4, 2 fn, slots called 0x0
     nw::gfx::GfxObject *m_8;  // fieldinfer: +0x8, 1 fn (asm)
     nw::gfx::GfxObject *m_c;  // fieldinfer: +0xc, 1 fn (asm)

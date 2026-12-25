@@ -1,4 +1,6 @@
+//@flags: fpreg
 //! 0x00327828 _ZN24Unk_main_vtable_005DC048D1Ev
+//! 0x00327778 _ZN24Unk_main_vtable_005DC048D0Ev
 #include "types.h"
 #include "Unk_main_vtable_005DC048.h"
 #include "Unk_main_vtable_005DC048_104.h"

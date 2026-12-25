@@ -9,6 +9,7 @@
 // sub_main_003794D0 calls are known; the other names are placeholders.
 class Unk_main_vtable_005DDE98 : public Unk_main_vtable_005DE1FC {
 public:
+    virtual ~Unk_main_vtable_005DDE98();  // slots 0,1
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -20,6 +21,8 @@ public:
     virtual void vf10();
     // +0x2c: env of the owner, env of the frame, the shader to draw with, two flags
     virtual void vf11(Unk_main_00395220Env *a1, Unk_main_00395220Env *a2, Unk_main_0039DE78Obj *shader, s32 a4, s32 a5);
+
+    void sub_003892D0();  // gives the resources back
 
     u8 unk_4[0xac];  // +0x4
 };
