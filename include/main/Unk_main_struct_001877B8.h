@@ -8,6 +8,8 @@ struct Unk_main_struct_001877B8 {
     void *m_0;  // +0x0, classgrow: game access sites
     u32 m_4;  // +0x4, classgrow: game access sites
     s32 m_8;
+
+    u32 GetData() const { return m_4; }
 };
 
 #endif
