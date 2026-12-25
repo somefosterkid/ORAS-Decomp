@@ -104,7 +104,7 @@ public:
     u16 m_32ce;  // +0x32ce, 2 fn
     s16 m_32d0;  // +0x32d0, 2 fn
     u8 unk_32D2[0x1862];
-    u32 m_4b34;  // +0x4b34, classgrow: game access sites
+    void *m_4b34;  // +0x4b34, classgrow: game access sites
     Unk_DllTownmap_vtable_0000F3E0_Deletable *m_4b38;  // +0x4b38
     u8 unk_4B3C[0x1e0];
     Unk_DllTownmap_vtable_0000F3E0_Deletable *m_4d1c;  // +0x4d1c

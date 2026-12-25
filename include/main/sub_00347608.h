@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-extern "C" void sub_00347608(u8 *obj);
+extern "C" void sub_00347608(void *obj);
 
 #endif
