@@ -25,7 +25,7 @@ public:
     virtual ~Unk_DllUSSecretBase_vtable_00012C34();  // slots 0,1
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
-    virtual void vf21(u32 a1, u32 a2);  // slot 21
+    virtual void vf21(u32 a1, const SBSpawn *a2);  // slot 21
     u32 m_54;  // +0x54, 1 fn
     Unk_SBSound m_58;  // +0x58
     u16 m_68;  // +0x68, classgrow: game access sites
