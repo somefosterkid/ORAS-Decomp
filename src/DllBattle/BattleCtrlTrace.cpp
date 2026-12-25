@@ -16,19 +16,19 @@ void Unk_DllBattle_vtable_000E57E0::f_00042448() {
 //! DllBattle:0x00046DE0 f_00046DE0
 u8 Unk_DllBattle_vtable_000E57E0::f_00046DE0() {
     TraceStep(0x144f);
-    return m_190->m_229;
+    return m_190->m_1d8.m_51;
 }
 
 //! DllBattle:0x000472CC f_000472CC
 u8 Unk_DllBattle_vtable_000E57E0::f_000472CC() {
     TraceStep(0x1447);
-    return m_190->m_228;
+    return m_190->m_1d8.m_50;
 }
 
 //! DllBattle:0x00046828 f_00046828
 u16 Unk_DllBattle_vtable_000E57E0::f_00046828() {
     TraceStep(0x1438);
-    return m_190->m_224;
+    return m_190->m_1d8.m_4c;
 }
 
 //! DllBattle:0x00046D20 f_00046D20
@@ -86,30 +86,30 @@ void Unk_DllBattle_vtable_000E57E0::f_00046854() {
 //! DllBattle:0x000418B4 f_000418B4
 bool Unk_DllBattle_vtable_000E57E0::f_000418B4() {
     TraceStep(0x15a2);
-    return sub_0012FAD8(m_190->m_59c, 0) != 0;
+    return sub_0012FAD8(m_190->m_584.m_10.m_8, 0) != 0;
 }
 
 // DIFFER regs (r0/r2/r3 order), 6 tries: 0x00041A34 f_00041A34
 void Unk_DllBattle_vtable_000E57E0::f_00041A34(u32 a, u32 b) {
     TraceStep(0xa37);
     f_DllBattle_000AB7B8(m_190, a, 0);
-    m_190->m_4b8 = b;
+    m_190->m_3dc.m_dc = b;
 }
 
 // DIFFER arg-load order of last call, 6 tries: 0x0003DA0C f_0003DA0C
 void Unk_DllBattle_vtable_000E57E0::f_0003DA0C() {
     TraceStep(0x1242);
     Unk_DllBattle_Sub190 *s = m_190;
-    sub_0014D580(s->m_774, 3);
-    sub_0011DA9C(s->m_774, 2, 1);
+    sub_0014D580(s->m_770.m_4, 3);
+    sub_0011DA9C(s->m_770.m_4, 2, 1);
 }
 
 // DIFFER same as 3DA0C: 0x0004263C f_0004263C
 void Unk_DllBattle_vtable_000E57E0::f_0004263C() {
     TraceStep(0x124f);
     Unk_DllBattle_Sub190 *s = m_190;
-    sub_0014D580(s->m_774, 2);
-    sub_0011DA9C(s->m_774, 3, 1);
+    sub_0014D580(s->m_770.m_4, 2);
+    sub_0011DA9C(s->m_770.m_4, 3, 1);
 }
 
 //! DllBattle:0x00045D80 f_00045D80
@@ -127,22 +127,22 @@ void Unk_DllBattle_vtable_000E57E0::f_00045D80(u32 a, u32 b, u32 c) {
 void Unk_DllBattle_vtable_000E57E0::f_00047314() {
     TraceStep(0x8ec);
     Unk_DllBattle_Sub190 *s = m_190;
-    s->m_88->vf4(0);
-    s->m_88 = 0;
-    s->m_93 = 0;
+    s->m_5c.m_2c->vf4(0);
+    s->m_5c.m_2c = 0;
+    s->m_5c.m_37 = 0;
     f_DllBattle_0005BB9C(0);
-    f_DllBattle_0005EBD0(s->m_74, 1);
+    f_DllBattle_0005EBD0(s->m_5c.m_18, 1);
 }
 
 //! DllBattle:0x000478B8 f_000478B8
 void Unk_DllBattle_vtable_000E57E0::f_000478B8() {
     TraceStep(0x92f);
     Unk_DllBattle_Sub190 *s = m_190;
-    s->m_88->vf4(0);
-    s->m_88 = 0;
-    s->m_93 = 0;
+    s->m_5c.m_2c->vf4(0);
+    s->m_5c.m_2c = 0;
+    s->m_5c.m_37 = 0;
     f_DllBattle_0005BB9C(0);
-    f_DllBattle_0005EBD0(s->m_74, 1);
+    f_DllBattle_0005EBD0(s->m_5c.m_18, 1);
 }
 
 // DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x00047858 f_00047858
@@ -151,11 +151,11 @@ void Unk_DllBattle_vtable_000E57E0::f_00047858() {
     m_760 = 0;
     m_764 = 0;
     Unk_DllBattle_Sub190 *s = m_190;
-    s->m_88->vf4(0);
-    s->m_88 = 0;
-    s->m_93 = 0;
+    s->m_5c.m_2c->vf4(0);
+    s->m_5c.m_2c = 0;
+    s->m_5c.m_37 = 0;
     f_DllBattle_0005BB9C(0);
-    f_DllBattle_0005EBD0(s->m_74, 1);
+    f_DllBattle_0005EBD0(s->m_5c.m_18, 1);
 }
 
 // DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x0003A284 f_0003A284
@@ -230,11 +230,11 @@ void Unk_DllBattle_vtable_000E57E0::f_0003F7B4() {
     r->m_14 = 0;
     f_DllBattle_0005BB9C(0);
     f_DllBattle_0005EBD0(r->m_8, 1);
-    s->m_88->vf4(0);
-    s->m_88 = 0;
-    s->m_93 = 0;
+    s->m_5c.m_2c->vf4(0);
+    s->m_5c.m_2c = 0;
+    s->m_5c.m_37 = 0;
     f_DllBattle_0005BB9C(0);
-    f_DllBattle_0005EBD0(s->m_74, 1);
+    f_DllBattle_0005EBD0(s->m_5c.m_18, 1);
 }
 
 //! DllBattle:0x00047D48 f_00047D48
