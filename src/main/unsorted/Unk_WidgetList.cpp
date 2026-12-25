@@ -54,8 +54,6 @@ void Unk_WidgetList::SetModeById(u32 id, u32 animate) {
     }
 }
 
-// 0x0034B20C (mark the sprites of every widget): only r4/r5 swapped, 6 forms tried
-
 void Unk_Widget::SetFlag5c(u8 v) { m_flag5c = v; }
 void Unk_Widget::SetFlag45(u8 v) { m_flag45 = v; }
 void Unk_Widget::SetFlag46(u8 v) { m_flag46 = v; }
