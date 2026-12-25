@@ -11,18 +11,35 @@
 struct Unk_main_vtable_005DE89C;    // pml::pokepara::PokemonParam
 typedef Unk_main_vtable_005DE89C Unk_DllBattle_PokeCore;
 
-// one move slot (4 at +0x116)
-struct Unk_DllBattle_PokeMove {
+// what a move slot holds twice: the pokemon's own move and the one shown in battle (0x00022994 picks one by a flag)
+struct Unk_DllBattle_MoveData {
     u16 m_0;        // move id
-    u8 m_2;
-    u8 m_3;
+    u8 m_2;         // pp left
+    u8 m_3;         // pp when full
     u8 m_4;
     u8 m_5;
-    u16 m_6;
-    u8 m_8;
-    u8 m_9;
-    u8 unk_a[2];
-    u8 m_c;
+};
+
+// one move slot (4 at +0x116)
+struct Unk_DllBattle_PokeMove {
+    union {
+        struct {
+            u16 m_0;        // move id
+            u8 m_2;
+            u8 m_3;
+            u8 m_4;
+            u8 m_5;
+            u16 m_6;
+            u8 m_8;
+            u8 m_9;
+            u8 unk_a[2];
+        };
+        struct {
+            Unk_DllBattle_MoveData m_own;
+            Unk_DllBattle_MoveData m_shown;
+        };
+    };
+    u8 m_c;         // both are the same move: a pp change goes to both
     u8 unk_d;
 };
 
