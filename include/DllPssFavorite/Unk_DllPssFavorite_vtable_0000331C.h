@@ -12,6 +12,15 @@ struct Unk_DllPssFavorite_vtable_0000331C_Poly {
     virtual ~Unk_DllPssFavorite_vtable_0000331C_Poly();  // slots 0,1: the owner deletes it (g6t1214)
     virtual void vf2(u32 a1, u32 a2);
     virtual void vf3();
+    u8 unk_4[0x18];
+    u16 m_1c;  // +0x1c, the list's scroll position (000007A4)
+    s16 m_1e;  // +0x1e, scroll speed
+    u8 unk_20[0x4];
+    u8 m_24;  // +0x24, coasting
+
+    void SetSpeed(s16 speed) { m_1e = speed; }
+    void Stop() { SetSpeed(0); m_24 = 0; }
+    void Scroll(s16 speed) { m_1e = speed; m_24 = 0; m_1c += speed; }
 };
 
 // what the object at +0x80 is: only the slots Command calls are known
