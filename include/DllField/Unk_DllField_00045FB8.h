@@ -26,27 +26,6 @@ struct Unk_DllField_00045FB8_Head {
     f32 m_14;
     f32 m_18;
     f32 m_1c;
-
-    Unk_DllField_00045FB8_Head &operator=(const Unk_DllField_00045FB8_Head &o)
-    {
-        f32 a = o.m_0;
-        f32 b = o.m_4;
-        f32 c = o.m_8;
-        f32 d = o.m_c;
-        f32 e = o.m_10;
-        f32 f = o.m_14;
-        f32 g = o.m_18;
-        f32 h = o.m_1c;
-        m_0 = a;
-        m_4 = b;
-        m_8 = c;
-        m_c = d;
-        m_10 = e;
-        m_14 = f;
-        m_18 = g;
-        m_1c = h;
-        return *this;
-    }
 };
 
 struct Unk_DllField_00045FB8_Tail {
