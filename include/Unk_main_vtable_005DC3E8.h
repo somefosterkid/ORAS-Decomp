@@ -31,18 +31,11 @@ public:
     u32 m_1dc0;  // +0x1dc0, 1 fn
     u8 unk_1DC4[0xc1c];
     u32 m_29e0;  // +0x29e0, 2 fn
-    u8 unk_29E4[0xc];
-    u32 m_29f0;  // +0x29f0, 1 fn
-    u32 m_29f4;  // +0x29f4, 1 fn
-    u8 unk_29F8[0x8];
-    u32 m_2a00;  // +0x2a00, 1 fn
-    u32 m_2a04;  // +0x2a04, 1 fn
-    u8 unk_2A08[0x8];
-    u32 m_2a10;  // +0x2a10, 1 fn
-    u32 m_2a14;  // +0x2a14, 1 fn
-    u8 unk_2A18[0x8];
-    u32 m_2a20;  // +0x2a20, 1 fn
-    u32 m_2a24;  // +0x2a24, 1 fn
+    Unk_SoundInstanceManager *m_29e4;  // +0x29e4, the sound's manager
+    Unk_sub_main_001451D8_Arg0 m_29e8;  // +0x29e8, four moving values, one for each low bit of m_2c2c
+    Unk_sub_main_001451D8_Arg0 m_29f8;
+    Unk_sub_main_001451D8_Arg0 m_2a08;
+    Unk_sub_main_001451D8_Arg0 m_2a18;
     u8 unk_2A28[0x4];
     char m_2a2c[0x200];  // +0x2a2c, stream file path
     u16 m_2c2c;  // fieldinfer: +0x2c2c, 3 fn (draft)

@@ -4,6 +4,7 @@
 #include "types.h"
 #include "main/Unk_sub_main_001451D8_Arg0.h"
 #include "Unk_DList.h"
+#include "nw/snd/AmbientInfo.h"
 
 class Unk_main_vtable_005DC1A4;
 struct Unk_SoundInstanceManager;
@@ -22,11 +23,7 @@ struct Unk_main_vtable_005DC398 {
     void *m_10;  // +0x10, sound parameters
     Unk_main_vtable_005DC1A4 *m_14;  // +0x14, the sound actor (0x0032C1A4)
     u32 m_18;  // +0x18, classgrow: game access sites
-    u32 m_1c;  // +0x1c, landlint_m2c owner fold
-    u32 m_20;  // +0x20, landlint_m2c owner fold
-    void *m_24;  // +0x24, landlint_m2c owner fold  // fieldinfer: was u32, 2 fn (asm)
-    int m_28;  // +0x28, landlint_m2c owner fold
-    u32 m_2c;  // +0x2c, classgrow: game access sites
+    Unk_AmbientInfo m_1c;  // +0x1c..+0x2f, copy of what the 3D engine handed over (0x0032EC9C)
     f32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
     f32 m_34;  // fieldinfer: +0x34, 2 fn (asm)
     f32 m_38;  // fieldinfer: +0x38, 2 fn (asm)
@@ -40,7 +37,7 @@ struct Unk_main_vtable_005DC398 {
     f32 m_58;  // fieldinfer: +0x58, 1 fn (asm)
     f32 m_5c;  // fieldinfer: +0x5c, 1 fn (asm)
     f32 m_60;  // fieldinfer: +0x60, 1 fn (asm)
-    u8 unk_64[0x10];  // +0x64, moving value (sub_main_001451D8)
+    Unk_sub_main_001451D8_Arg0 m_64;  // +0x64, moving value (sub_main_001451D8)
     u8 unk_74[0x18];  // +0x74, two moving values (+0x74, +0x84)
     u32 m_8c;  // fieldinfer: +0x8c, 2 fn (asm)
     u32 m_90;  // fieldinfer: +0x90, 2 fn (asm)
@@ -53,7 +50,9 @@ struct Unk_main_vtable_005DC398 {
     u8 m_state9B;
     u8 unk_9C[0x2];
     u8 m_9e;  // +0x9e, classgrow: game access sites
-    u8 unk_9F[0xd];
+    u8 unk_9F[0x5];
+    u32 m_a4;  // +0xa4
+    u8 unk_A8[0x4];
     u32 m_ac;  // +0xac, item id
     u8 unk_B0[0x4];
     Unk_sub_main_001451D8_Arg0 m_b4;  // +0xb4, moving value (sub_main_001451D8)
