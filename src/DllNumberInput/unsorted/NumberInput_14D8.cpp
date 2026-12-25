@@ -20,7 +20,7 @@ extern "C" u32 sub_DllNumberInput_00000320(u32 obj, u32 a, u32 b, NumberInputSrc
 extern "C" u32 sub_DllNumberInput_00000328(u32 obj, u32 a, s32 *data, u32 b);
 
 //! DllNumberInput:0x000014D8 sub_DllNumberInput_000014D8
-extern "C" void sub_DllNumberInput_000014D8(Unk_DllNumberInput_this_00001678 *self, NumberInputSrc *src) {
+extern "C" void sub_DllNumberInput_000014D8(NumberInputView *self, NumberInputSrc *src) {
     u32 obj;
     u32 i;
     obj = sub_DllNumberInput_00000218(0x40, src->m_4);

@@ -9,9 +9,9 @@ extern "C" u32 sub_DllNumberInput_00000218(u32 a, u32 b);
 
 // module DllNumberInput; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   00001678 00001774
-class Unk_DllNumberInput_this_00001678 {
+class NumberInputView {
 public:
-    Unk_DllNumberInput_this_00001678(u32 arg1, NumberInputSrc *src, s32 flag, s32 arg4);  // 00001774
+    NumberInputView(u32 arg1, NumberInputSrc *src, s32 flag, s32 arg4);  // 00001774
     static void *operator new(u32 size, u32 heap) throw() {
         return reinterpret_cast<void *>(sub_DllNumberInput_00000218(size, heap));
     }

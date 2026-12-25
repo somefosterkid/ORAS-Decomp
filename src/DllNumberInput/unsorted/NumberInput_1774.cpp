@@ -10,10 +10,10 @@ extern "C" u32 sub_DllNumberInput_00000368(u32 a, u32 b);
 extern "C" u32 sub_DllNumberInput_00000370(u32 a, u32 b);
 extern "C" u32 sub_DllNumberInput_00000378(u32 obj, s32 *data, u32 a, u32 b, u32 c);
 extern "C" u32 sub_DllNumberInput_00000380(u32 obj, u32 id, u32 a);
-extern "C" u32 sub_DllNumberInput_00001678(Unk_DllNumberInput_this_00001678 *self, s32 a, s32 b, NumberInputSrc *src);
+extern "C" u32 sub_DllNumberInput_00001678(NumberInputView *self, s32 a, s32 b, NumberInputSrc *src);
 
-//! DllNumberInput:0x00001774 _ZN32Unk_DllNumberInput_this_00001678C1EjP14NumberInputSrcii
-Unk_DllNumberInput_this_00001678::Unk_DllNumberInput_this_00001678(u32 arg1, NumberInputSrc *src, s32 flag, s32 arg4) {
+//! DllNumberInput:0x00001774 _ZN15NumberInputViewC1EjP14NumberInputSrcii
+NumberInputView::NumberInputView(u32 arg1, NumberInputSrc *src, s32 flag, s32 arg4) {
     s32 flagCopy = flag;
     u32 obj;
     s32 i;
