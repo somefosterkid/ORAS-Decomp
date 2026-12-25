@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DDB50_H
 
 #include "types.h"
+#include "Unk_main_ObjectManagerBuf.h"
 
 struct Unk_main_Heap;
 
@@ -16,8 +17,8 @@ public:
     u32 m_4;  // +0x4, 1 fn
     u8 m_8;  // +0x8, 1 fn
     u8 unk_9[0x3];
-    void * m_c;  // +0xc, 3 fn
-    void * m_10;  // +0x10, 3 fn
+    Unk_main_ObjectManagerList *m_c;  // +0xc, 3 fn
+    Unk_main_ObjectManagerBuf *m_10;  // +0x10, 3 fn
 };
 
 // 32-bit layout: at least 0x14 bytes (highest member seen); allocation sites disagree or are absent

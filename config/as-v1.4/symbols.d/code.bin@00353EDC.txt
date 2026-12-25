@@ -1,5 +1,6 @@
 # code.bin@00353EDC: names for match.py (tools/g6/symbols.py add)
 _ZN19Unk_ShortPairHelperC1EP13Unk_main_Heapjjjj = code.bin:0x00354FCC
+_ZN24Unk_main_vtable_005DD3D4C1EP13Unk_main_HeapS1_jjP24Unk_main_vtable_005DD5D4 = code.bin:0x00354FCC
 _ZN24Unk_main_vtable_005DD470D1Ev = code.bin:0x00360B64
 _ZN24Unk_main_vtable_005DD480D1Ev = code.bin:0x00360FE4
 _ZN24Unk_main_vtable_005DD49012sub_00361208Ev = code.bin:0x00361208

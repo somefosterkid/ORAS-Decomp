@@ -5,6 +5,7 @@
 #include "main/WaitMgr.h"
 
 // Names are guesses; the offsets are the game's.
+struct Unk_main_Heap;
 class Unk_main_vtable_005DD5D4_Ref {
 public:
     virtual void vf0();
@@ -55,6 +56,8 @@ struct Unk_main_vtable_005DD5D4_File {
 class Unk_main_vtable_005DD5D4 : public WaitMgr, public Unk_iface_gfl_base_IThreadManageCallback {
 public:
     virtual ~Unk_main_vtable_005DD5D4();
+    bool sub_001234B0(u32 id);  // the file id is there
+    void sub_0011C844(Unk_main_Heap *heap, u32 id, u32 a3);
     virtual void vf2(Unk_main_vtable_005DD5D4_Arg* arg);
     virtual void vf3(Unk_main_vtable_005DD5D4_Arg* arg);
     void *m_24;  // +0x24, classgrow: game access sites
