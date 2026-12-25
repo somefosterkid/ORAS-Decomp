@@ -78,6 +78,14 @@ struct Unk_main_Owner003156BC {
 
 struct Unk_main_Offset003156BC {
     s32 m_ofs;
+    // the address the offset leads to, 0 for none (code.bin 0x00315E68 takes the field's address before it reads the offset)
+    void *Get() {
+        const u8 *base = reinterpret_cast<const u8 *>(this);
+        if (m_ofs == 0) {
+            return 0;
+        }
+        return const_cast<u8 *>(base + m_ofs);
+    }
     void Set(const void *p) {
         if (p == 0) {
             m_ofs = 0;
