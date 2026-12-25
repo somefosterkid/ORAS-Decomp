@@ -31,6 +31,7 @@ _ZN19Unk_main_Part34A5ACD1Ev = code.bin:0x0034A5AC
 _ZN24Unk_main_vtable_005DD0C011SetListenerEP24Unk_BoxPokeModelListener = code.bin:0x0034A6D4
 _ZN24Unk_main_vtable_005DD0C0C1EP13Unk_main_HeapjjPvb = code.bin:0x0034AA0C
 _ZN10Unk_Widget12sub_0034BDB4Eaj = code.bin:0x0034BDB4
+_ZN22Unk_main_Sheet0034CE9CC1EP13Unk_main_HeapPvjj = code.bin:0x0034CE9C
 _ZN24Unk_main_vtable_005DD1ECD1Ev = code.bin:0x0034D040
 _ZN12Unk_Tiny65_ED1Ev = code.bin:0x0034D5E4
 _ZN21Unk_DllBattle_WazaBufD1Ev = code.bin:0x0034D5E4

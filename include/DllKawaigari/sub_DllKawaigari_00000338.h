@@ -3,7 +3,8 @@
 
 #include "types.h"
 #include "Vec3.h"
-struct KgPetModel;
+class Unk_KawaigariMain;
+typedef Unk_KawaigariMain KgPetModel;
 
 extern "C" void sub_DllKawaigari_00000338(KgPetModel *model, Vec3 *color, f32 rate);
 
