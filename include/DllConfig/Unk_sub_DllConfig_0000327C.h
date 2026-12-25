@@ -60,7 +60,6 @@ struct Unk_DllConfig_0000327C_Msg {
 
 struct Unk_DllConfig_0000327C_State {
     Unk_DllConfig_0000327C_State(Unk_DllConfig_0000327C_SelfCb f) : m_0(f), m_8(0) {}
-    void Set(Unk_DllConfig_0000327C_SelfCb f) { m_8 = 0; m_0 = f; }
     Unk_DllConfig_0000327C_SelfCb m_0;
     s32 m_8;
 };
