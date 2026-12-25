@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-struct Unk_sub_main_004C8E40_Arg0;
-extern "C" f32 sub_main_004C8E40(Unk_sub_main_004C8E40_Arg0 *self, u32 index);
+struct Unk_sub_main_004C8B20_Arg0;
+extern "C" f32 sub_main_004C8E40(Unk_sub_main_004C8B20_Arg0 *self, u32 index);
 
 #endif
