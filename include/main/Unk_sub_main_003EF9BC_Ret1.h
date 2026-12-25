@@ -4,9 +4,10 @@
 
 #include "types.h"
 
+namespace field { namespace mmodel { class MoveModel; } }
 struct Unk_sub_main_003EF9BC_Ret1 {
     u8 pad_0[12];
-    s32 m_c;
+    field::mmodel::MoveModel *m_c;
     u8 pad_10[20];
     u8 m_24;
 };

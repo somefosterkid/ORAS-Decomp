@@ -2,7 +2,7 @@
 #include "types.h"
 #include "field/mmodel/MoveModel.h"
 
-extern "C" s32 sub_main_0019C7D8(Unk_main_003F8154_Part *effects, s32 id, field::mmodel::MoveModel *model);
+#include "main/sub_main_0019C7D8.h"
 extern "C" s32 sub_main_003F9914(field::mmodel::MoveModel *model, s32 id, u32 a2);
 
 //! 0x003FA74C sub_main_003FA74C
