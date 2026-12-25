@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "main/Unk_main_vtable_005E17F0.h"
 
-// 0x0049411C sub_0049411C: DIFFER 5w REGS-ONLY (A4/A8 compare r0 vs r1 near the end); unmatched
+//! 0x0049411C Unk_main_vtable_005E17F0::sub_0049411C
 void Unk_main_vtable_005E17F0::sub_0049411C(u32 arg) {
     if (m_object6C) {
         if (!vf5()) {
@@ -27,8 +27,9 @@ void Unk_main_vtable_005E17F0::sub_0049411C(u32 arg) {
                 if (m_slots78[i].m_object0) sub_0039752C(m_slots78[i].m_object0, m_object6C);
             }
             if (m_slots78[12].m_valueA4 >= 0 && m_slots78[12].m_valueA8 >= 0) {
-                u32 r = m_slots78[0].m_object0->vf26();
-                m_slots78[10].m_object0->vf28(m_slots78[12].m_valueA8, r);
+                u32 r = m_slots78[0].m_object0->vf26(m_slots78[12].m_valueA4);
+                Unk_main_005E1940_SlotObject* target = m_slots78[10].m_object0;
+                target->vf28(m_slots78[12].m_valueA8, r);
             }
         }
     }

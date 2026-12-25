@@ -24,7 +24,11 @@ struct Unk_main_005E17F0_Info {
 
 // object released through sub_003BED24; owns a child at +0xE0
 struct Unk_main_005E17F0_Handle {
-    u8 unk_0[0xE0];
+    u8 unk_0[0x14];
+    f32 m_14;
+    u8 unk_18[0xA8];
+    Unk_main_005E17F0_Handle* m_nextC0;
+    u8 unk_C4[0x1C];
     Unk_main_005E17F0_Handle* m_childE0;
 };
 
