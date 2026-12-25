@@ -64,7 +64,8 @@ public:
     u32 m_c0;  // +0xc0, 1 fn
     u32 m_c4;  // +0xc4, 1 fn
     u8 m_c8;  // +0xc8, 1 fn
-    u8 unk_C9[0xf];
+    u8 unk_C9[0x7];
+    u64 m_d0;  // +0xd0, the value of sub_DllPhotoViewer_00000180
     u8 m_d8;  // +0xd8, 1 fn
     u8 unk_D9[0xb];
     u8 m_e4;  // +0xe4, 1 fn
