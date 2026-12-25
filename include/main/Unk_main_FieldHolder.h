@@ -10,6 +10,12 @@
 #include "main/Unk_004CEF2C.h"
 #include "main/Unk_main_UnitRecordList.h"
 #include "proto/sub_0014E380.h"
+#include "main/Unk_sub_main_004E81CC_Arg0_Arr.h"
+
+// what sub_main_0016A720 is called on
+struct Unk_main_Obj_0016A720 {
+    u8 m_0;
+};
 
 // The last six values recorded, at +0x1EAAC of the world block.
 struct Unk_main_Recent0045BE70 {
@@ -39,13 +45,15 @@ struct Unk_main_FieldWorld {
     u8 m_pad14f70[0x17788 - 0x14f70];
     Unk_GameLockedByte17788 m_17788;   // its first byte is what f_main_004606C0 is handed
     u8 m_pad17789[0x1c8d4 - 0x17788 - sizeof(Unk_GameLockedByte17788)];
-    u8 m_1c8d4;   // first byte of the object handed to sub_main_00176540
+    Unk_main_Obj_0016A720 m_1c8d4;   // the object handed to sub_main_00176540 and sub_main_0016A720
     u8 m_pad1c8d5[0x1eaac - 0x1c8d5];
     Unk_main_Recent0045BE70 m_1eaac;
     u8 m_pad1eab7[0x1f7b0 - 0x1eab7];
     Unk_004CEF2C m_1f7b0;   // a sized data block
     u8 m_pad1f7b0[0x1fde0 - 0x1f7b0 - sizeof(Unk_004CEF2C)];
-    u8 m_1fde0[0x27ed8 - 0x1fde0];
+    u8 m_1fde0[0x20400 - 0x1fde0];
+    Unk_sub_main_004E81CC_Arg0_Arr m_20400;
+    u8 m_pad2040c[0x27ed8 - 0x20400 - sizeof(Unk_sub_main_004E81CC_Arg0_Arr)];
     Unk_sub_main_00460F28_Obj m_27ed8;   // the object handed to sub_main_00460F28
 };
 

@@ -2,11 +2,11 @@
 #define UNK_PAIRARRAY_004E56B0_H
 
 #include "types.h"
+#include "Vec2f.h"
 
-struct Unk_Vec_004E56B0 { u32 m_0; u32 m_4; };
 // The game moves elements with vldmia and counts the move loop upwards: a user-written operator=.
 struct Unk_Pair_004E56B0 {
-    Unk_Vec_004E56B0 v;
+    Vec2f v;
     Unk_Pair_004E56B0 &operator=(const Unk_Pair_004E56B0 &o) { v = o.v; return *this; }
 };
 

@@ -20,7 +20,7 @@ extern "C" s32 sub_DllReport_00002E58(Unk_DllReportVtable_00004270 *self) {
     system->m_28 = system->m_8[5];
     system->m_30 = system->m_8[10];
     system->m_34 = sub_DllReport_00000740((*system->m_8)->m_13140, 0xAA2);
-    system->m_24 = &(*system->m_8)->m_1c8d4;
+    system->m_24 = &(*system->m_8)->m_1c8d4.m_0;
     system->m_2c = &(*system->m_8)->m_14f68;
     return 1;
 }

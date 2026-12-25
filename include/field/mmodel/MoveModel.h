@@ -61,6 +61,11 @@ struct Unk_MoveModel_Target8A0 {
     s32 m_7c;                    // +0x7C
 };
 
+struct Unk_MoveModel_8BC {
+    u8 unk_0[0x7C];
+    u32 m_7c;
+};
+
 struct Unk_MoveModel_Draw884 {
     u16 m_0;
     u8 m_2;
@@ -190,7 +195,7 @@ public:
     virtual f32 vf1();           // 0x004E4194
     Unk_MoveModel_Owner8B4* ptr_8b4;  // +0x8B4: leads to the game data (0x003F8E7C)
     Unk_MoveModel_Link8B8* ptr_8b8;   // +0x8B8: read in 0x003F86C0
-    void* ptr_8bc;               // +0x8BC
+    Unk_MoveModel_8BC* ptr_8bc;  // +0x8BC
     MoveCodeWork moveWork_8c0;   // +0x8C0..+0x8DB: state of moveCode_a10 (0x003F86C0)
     EvTypeWork evWork_8dc;       // +0x8DC..+0x8FB: state of evType_a14 (0x003F86C0)
     u8 sub_8fc[0x70];            // +0x8FC..+0x96B: set up by sub_main_0019C748, handed to both work inits (0x003F86C0)
@@ -198,11 +203,16 @@ public:
     u8 m_9f8;                    // +0x9F8: tested by 0x003F8580
     u8 pad_9f9[3];
     s32 m_9fc;                   // +0x9FC: tested by 0x003F8580
-    u8 pad_a00[0x10];            // +0xA00..+0xA0F
+    u8 pad_a00;                  // +0xA00
+    u8 m_a01;                    // +0xA01: direction handed to 0x003F4BA8
+    u8 pad_a02[2];
+    u8 m_a04;                    // +0xA04: start of the data handed to 0x0019C818
+    u8 pad_a05[0xB];             // +0xA05..+0xA0F
     MoveCodeBase* moveCode_a10;  // +0xA10: looked up by unk_12 (0x003F86C0)
     EvTypeBase* evType_a14;      // +0xA14: looked up by unk_14 (0x003F86C0)
     DrawCodeBase* iface_a18;     // +0xA18: borrowed field::mmodel::DrawCodeBase* (DllField .bss+0x87C)
-    u8 pad_a1c[8];               // +0xA1C..+0xA23
+    u8 m_a1c;                    // +0xA1C
+    u8 pad_a1d[7];               // +0xA1D..+0xA23
     MoveModel* link_a24[3];      // +0xA24: models linked by 0x003F5EF4, unlinked by 0x003F6194
     u8 pad_a30[0x80];            // +0xA30..+0xAAF (4x0x20 subarray at +0xA30)
 };

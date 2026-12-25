@@ -7,7 +7,7 @@
 
 extern "C" u32 sub_main_0015334C(Unk_main_vtable_005DE8C4 *, u32);  // move in slot i
 extern "C" u32 sub_main_00153154(Unk_main_vtable_005DE8C4 *, u32);  // PP ups of slot i
-extern "C" u8 sub_main_00153200(Unk_main_vtable_005DE8C4 *, u32);   // PP left in slot i
+extern "C" u32 sub_main_00153200(Unk_main_vtable_005DE8C4 *, u32);   // PP left in slot i
 extern "C" u8 sub_main_00150010(u32, u8);                          // full PP of a move
 extern "C" void sub_main_0014F530(Unk_main_vtable_005DE8C4 *, u32, u8);
 

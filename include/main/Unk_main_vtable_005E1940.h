@@ -24,7 +24,7 @@ public:
     virtual void vf18(u32 flag);
     virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22();
     virtual s32 vf23(s32 id); virtual void vf24(); virtual void vf25();
-    virtual u32 vf26();
+    virtual u32 vf26(s32 index);
     virtual void vf27();
     virtual void vf28(s32 a, u32 b);
     virtual void vf29(); virtual void vf30(); virtual void vf31(); virtual void vf32();

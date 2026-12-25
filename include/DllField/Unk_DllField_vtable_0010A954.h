@@ -5,6 +5,7 @@
 #include "types.h"
 #include "DllField/Unk_DllField_PMN_Base.h"
 #include "DllField/Unk_DllField_vtable_0010A9DC.h"
+#include "DllField/Unk_DllField_AnimEntry.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010A954_Poly {
@@ -27,9 +28,14 @@ public:
     s8 m_18;  // +0x18, 1 fn
     s8 m_19;
     u8 m_1a;
-    u32 m_1c;  // +0x1c, 1 fn
-    u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
+    union {
+        struct {
+            u32 m_1c;  // +0x1c, 1 fn
+            u32 m_20;  // +0x20, 1 fn
+            u32 m_24;  // +0x24, 1 fn
+        };
+        Unk_DllField_AnimEntry m_1cEntry;  // the same three words as an animation row
+    };
     u32 m_28;  // +0x28, 1 fn
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn

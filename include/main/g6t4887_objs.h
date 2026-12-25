@@ -12,6 +12,8 @@ struct Unk_main_Script_003FE3E4 {
     Unk_main_001F0558_Buf *m_134;
 };
 struct FieldRes;
+struct Unk_sub_main_003FE758_Arg0;
+struct Unk_main_struct_003FDD44;
 // five items, each with an id; slot 5 (+0x14) of an item
 struct Unk_main_Item_003FF4D0 {
     virtual void vf0();
@@ -20,15 +22,25 @@ struct Unk_main_Item_003FF4D0 {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    u8 unk_4[0x90];
+    u32 m_4[3];
+    u8 unk_10[0x7E];
+    s16 m_8e;
+    Unk_sub_main_003FE758_Arg0 *m_90;
     Unk_main_Obj50 *m_94;
     s32 m_98;
 };
 struct Unk_main_ItemSet_003FF4D0 {
-    u8 unk_0[0x18];
+    u8 unk_0[4];
+    Unk_main_003FC424_Holder *m_4;
+    Unk_main_struct_003FDD44 *m_8;
+    u8 unk_c[0xC];
     s32 m_18[5];
-    u8 unk_2c[0x14];
+    s32 m_2c[5];
     Unk_main_Item_003FF4D0 *m_40[5];
+};
+struct Unk_main_Maker_003FF1A4 {
+    u8 unk_0[0x34];
+    Unk_main_Item_003FF4D0 *m_34;
 };
 struct Unk_main_Request_003FF4D0 {
     u32 unk_0;

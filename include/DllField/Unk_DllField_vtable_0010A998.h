@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010A998_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_Obj65.h"
 #include "DllField/Unk_DllField_PmnGameData.h"
 #include "DllField/Unk_DllField_SlotWork.h"
 #include "DllField/Unk_DllField_vtable_0010A9DC.h"
@@ -68,10 +69,7 @@ public:
 
 // what FM_Pmn +0xe8 points to (DllField:0x000AF910 clears +0x65 of its +0x1d4)
 struct Unk_DllField_vtable_0010A998_E8 {
-    struct Sub1D4 {
-        u8 unk_0[0x65];
-        u8 m_65;
-    };
+    typedef Unk_DllField_Obj65 Sub1D4;
     u8 unk_0[0xf0];
     u16 m_f0;  // copied by the constructor
     u8 unk_f2[0xe2];
