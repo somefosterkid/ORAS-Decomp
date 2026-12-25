@@ -14,7 +14,9 @@ namespace nw { namespace lyt { class Pane; } }
 struct Unk_ZukanLinkTarget {
     u8 unk_0[0x31];
     u8 m_mode;  // +0x31
-    u8 unk_32[0x1e];
+    u8 unk_32[0x6];
+    void *m_38;  // +0x38: released by 0x000023D0
+    u8 unk_3c[0x14];
     void *m_50;  // +0x50: the screen's resource file
     void *m_54;  // +0x54
 };
