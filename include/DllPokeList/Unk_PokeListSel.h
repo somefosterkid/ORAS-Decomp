@@ -2,6 +2,7 @@
 #define UNK_POKELISTSEL_H
 
 #include "types.h"
+#include "DllPokeList/PokeListWork.h"
 
 // selection state: two cursor bytes and the 8 slot values they index
 struct Unk_PokeListSel {
@@ -21,8 +22,8 @@ struct Unk_PokeListRec {
 
 struct Unk_PokeListInner {
     u8 m_00[0x14];
-    u8 m_14[0x28];
-    u8* m_3c;
+    PokeListPaneSet m_14;
+    PokeListLayoutView* m_3c;
 };
 
 struct Unk_PokeListOwner {

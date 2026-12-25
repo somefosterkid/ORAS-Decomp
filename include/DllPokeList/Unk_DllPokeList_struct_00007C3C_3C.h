@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+struct PokeListMessageBox;
+
 struct Unk_DllPokeList_struct_00007C3C_3C {
     u8 pad_0[0x4];
     u32 m_4;  // +0x4, sharedmint: other game functions
@@ -33,7 +35,7 @@ struct Unk_DllPokeList_struct_00007C3C_3C {
     u8 pad_D5[0x7];
     u32 m_dc;  // +0xdc, sharedmint: other game functions
     u32 m_e0;  // +0xe0, sharedmint: other game functions
-    s32 m_e4;
+    PokeListMessageBox *m_e4;
 };
 
 #endif
