@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include "DllField/FieldMoveAttr.h"
 #include "DllField/Unk_DllField_0009224C.h"
 #include "DllField/Unk_DllField_MoveInputRec.h"
 #include "DllField/FieldMovePair.h"
@@ -52,14 +53,6 @@ struct FieldMoveWorld {
     FieldMoveMapData *m_10C;
 };
 
-// the attribute block of the actor (sub_004DC8B8)
-struct FieldMoveAttr {
-    u16 m_0;
-    u16 m_2;
-    u32 m_4;
-    u8 pad_8[0x18];
-    Vec3 m_20;
-};
 
 // set up by sub_DllField_0008F730; two of them sit at 0x740 and 0x77C
 struct FieldMoveSlot {
