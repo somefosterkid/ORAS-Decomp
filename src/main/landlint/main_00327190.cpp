@@ -6,13 +6,14 @@
 #include "Unk_main_vtable_005DC048_104.h"
 #include "main/Unk_Obj_003CBD9C.h"
 #include "main/sub_main_00338AD0.h"
+#include "main/sub_main_00327190.h"
 #include "main/sub_main_0054CF08.h"
 #include "main/sub_main_00326FB8.h"
 #include "main/UnkSmallHelpers.h"
 #include "main/sub_main_0054CA04.h"
 #include "main/sub_main_00338B84.h"
 
-extern "C" void sub_main_00327190(Unk_main_vtable_005DC048 *self, Unk_main_vtable_005DBEB4 *drawer) {
+extern "C" void sub_main_00327190(Unk_main_vtable_005DC048 *self, Unk_main_vtable_005DBEB4 *drawer, u8) {
     Unk_Obj_0054CF08 sp0;
     void *next;
     sub_main_0054CF08(&sp0);
