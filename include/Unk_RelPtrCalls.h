@@ -2,6 +2,7 @@
 #define UNK_RELPTRCALLS_H
 
 #include "types.h"
+#include "nw_gfx_ResPtr.h"
 
 // The classes and their fields are guesses.
 struct Unk_RelTarget;
@@ -21,6 +22,8 @@ struct Unk_RelPtr {
         return m_off != 0 ? (Unk_RelTarget *)((u8 *)this + m_off) : none;
     }
     Unk_RelTarget *Ptr() { return GetOr(0); }
+    // the same value as a handle, empty from its default constructor (g6t3696): the game's own form in most lookups
+    nw::gfx::ResRef<Unk_RelTarget> Ref() { return nw::gfx::ResOffsetRef<Unk_RelTarget>(&m_off); }
 };
 
 struct Unk_RelTargetRef {
