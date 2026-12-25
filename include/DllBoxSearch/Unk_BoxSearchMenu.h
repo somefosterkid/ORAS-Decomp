@@ -49,7 +49,7 @@ struct Unk_BoxSearchWork {
     u32 m_58;
     u16 *m_5c;                      // +0x5c
     u32 m_60;
-    u8 m_64[0x6c];
+    u32 m_64[27];
     u8 m_d0;                        // +0xd0
     u8 m_d1;                        // +0xd1: the row being edited
     s8 m_d2;                        // +0xd2
@@ -74,7 +74,7 @@ extern s32 data_DllBoxSearch_00006424;
 extern "C" {
 s32 sub_DllBoxSearch_00000190(void *layout, int b, int c, int d);
 s32 sub_DllBoxSearch_00000198(void *layout, u32 b, u32 c, u32 d);
-s16 sub_DllBoxSearch_000001B0(void *table, s8 index);
+s16 sub_DllBoxSearch_000001B0(void *table, s32 index);
 s32 sub_DllBoxSearch_000001B8(u32 a, u32 b, u32 c);
 void *sub_DllBoxSearch_00000208(void *layout, int b);
 s32 sub_DllBoxSearch_00000270(void);
