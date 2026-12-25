@@ -3754,13 +3754,13 @@ DllDendouDemo,000006B8,code.bin,00453824,00453A28,sub_00453A28,anon,moved
 DllDendouDemo,000006C0,code.bin,004EA7B8,004EA9BC,sub_004EA9BC,anon,moved
 DllDendouDemo,000006C8,code.bin,004A57D0,004A59D4,sub_main_004A59D4,anon,moved
 DllDendouDemo,000006D0,code.bin,004A59E4,004A5BE8,sub_004A5BE8,anon,moved
-DllDendouDemo,000006D8,code.bin,00123118,00123240,sub_00123240,anon,moved
+DllDendouDemo,000006D8,code.bin,00123118,00123240,sub_main_00123240,anon,moved
 DllDendouDemo,000006E0,code.bin,004A00C8,004A02CC,sub_004A02CC,anon,moved
 DllDendouDemo,000006E8,code.bin,0045376C,00453970,sub_00453970,anon,moved
 DllDendouDemo,000006F0,code.bin,004A5860,004A5A64,sub_main_004A5A64,anon,moved
 DllDendouDemo,000006F8,code.bin,0049E758,0049E95C,sub_main_0049E95C,anon,moved
 DllDendouDemo,00000700,code.bin,004A0080,004A0284,sub_004A0284,anon,moved
-DllDendouDemo,00000708,code.bin,00122F18,00123040,sub_00123040,anon,moved
+DllDendouDemo,00000708,code.bin,00122F18,00123040,sub_main_00123040,anon,moved
 DllDendouDemo,00000710,code.bin,00499974,00499B78,sub_main_00499B78,anon,moved
 DllDendouDemo,00000718,code.bin,0045E324,0045E528,sub_main_0045E528,anon,moved
 DllDendouDemo,00000720,code.bin,0010E088,0010E080,sub_0010E080,anon,moved
@@ -5237,7 +5237,7 @@ DllField,00002048,code.bin,003F5038,003F53A4,sub_003F53A4,anon,moved
 DllField,00002050,code.bin,0036EB44,0036EDD0,sub_0036EDD0,anon,moved
 DllField,00002058,code.bin,003A7D5C,003A7FE8,sub_003A7FE8,anon,moved
 DllField,00002060,code.bin,004988F0,00498AF4,sub_00498AF4,anon,moved
-DllField,00002068,code.bin,0012314C,00123274,sub_00123274,anon,moved
+DllField,00002068,code.bin,0012314C,00123274,sub_main_00123274,anon,moved
 DllField,00002070,code.bin,00494C10,00494E14,sub_00494E14,anon,moved
 DllField,00002078,code.bin,003F502C,003F5398,sub_003F5398,anon,moved
 DllField,00002080,code.bin,003F5118,003F5484,sub_003F5484,anon,moved

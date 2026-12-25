@@ -1,6 +1,7 @@
 //! 0x001876BC sub_main_001876BC
 #include "types.h"
 #include "proto/sub_main_0017D054.h"
+#include "nw/snd/BankFileReader.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -84,7 +85,7 @@ typedef s64 M2C_UNK64;
 
 //! 0x001876BC sub_main_001876BC
 extern "C" void sub_main_001876BC(u8 *arg0, u8 *arg1) {
-    s32 temp_r0;
+    const u8 *temp_r0;
 
     if (arg1 == 0) {
         return;
@@ -92,8 +93,8 @@ extern "C" void sub_main_001876BC(u8 *arg0, u8 *arg1) {
     if ((M2C_FIELD(arg1, s32 *, 0) == 0x4B4E4243) && ((u32) (M2C_FIELD(arg1, s32 *, 8) + 0xFF000000) <= 0x100U)) {
         M2C_FIELD(arg0, u8 **, 0) = arg1;
         u8 * arg1_t83 = arg1;
-        temp_r0 = sub_main_0017D054(arg1_t83) + 8;
+        temp_r0 = reinterpret_cast<const u8 *>(sub_main_0017D054(arg1_t83) + 1);
         M2C_FIELD(arg0, s8 *, 8) = 1;
-        M2C_FIELD(arg0, s32 *, 4) = temp_r0;
+        M2C_FIELD(arg0, const u8 **, 4) = temp_r0;
     }
 }
