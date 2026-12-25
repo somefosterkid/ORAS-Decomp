@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSAREABRIDGE_VTABLE_0000319C_H
 
 #include "types.h"
+#include "Vec3.h"
 #include "iface/Unk_iface_field_CBridgeBase.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -92,9 +93,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     void * m_8;  // +0x8, 5 fn
-    f32 m_c;  // +0xc, 2 fn  // fieldinfer: was u32, 2 fn (asm)
-    u32 m_10;  // +0x10, 2 fn
-    f32 m_14;  // +0x14, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    Vec3 m_c;  // +0xc, the actor position (g6t4611: was m_c, m_10, m_14)
     u8 unk_18[0x4];
     Unk_DllUSAreaBridge_vtable_0000319C_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x108
     u32 m_20;  // +0x20, 3 fn

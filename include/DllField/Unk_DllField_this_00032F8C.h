@@ -16,7 +16,9 @@ struct Unk_DllField_Obj100_00032F8C {
     u8 pad_0[0xaa0];
     Unk_DllField_ObjAA0_00032F8C *m_aa0;
 };
-struct Unk_DllField_Sys_00032F8C {
+// the work object the DllFieldEventEntranceIn imports take is this field system
+struct Unk_EntranceInWork {};
+struct Unk_DllField_Sys_00032F8C : public Unk_EntranceInWork {
     u8 pad_0[0x100];
     Unk_DllField_Obj100_00032F8C *m_100;
     u8 pad_104[0x60];

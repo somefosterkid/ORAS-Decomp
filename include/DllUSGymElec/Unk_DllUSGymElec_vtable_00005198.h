@@ -91,6 +91,8 @@ typedef Unk_Pokecen_Owner Unk_DllUSGymElec_Ctx;
 struct Unk_DllUSGymElec_Field {
     u8 unk_0[0x34];
     void *m_34;  // the scene the parts are added to
+    u8 unk_38[0xb44];
+    struct Unk_MirrorSeq *m_b7c;  // +0xb7c, DllUSMirror:00000208
 };
 
 class Unk_DllUSGymElec_vtable_00005198;

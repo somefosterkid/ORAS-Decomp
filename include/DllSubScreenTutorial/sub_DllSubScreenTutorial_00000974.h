@@ -1,0 +1,7 @@
+#ifndef DLLSUBSCREENTUTORIAL_SUB_DLLSUBSCREENTUTORIAL_00000974_H
+#define DLLSUBSCREENTUTORIAL_SUB_DLLSUBSCREENTUTORIAL_00000974_H
+#include "types.h"
+
+class Unk_DllSubScreenTutorial_vtable_000022B0;
+extern "C" void sub_DllSubScreenTutorial_00000974(Unk_DllSubScreenTutorial_vtable_000022B0 *view);
+#endif

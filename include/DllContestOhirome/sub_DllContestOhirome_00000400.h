@@ -1,0 +1,6 @@
+#ifndef DLLCONTESTOHIROME_SUB_DLLCONTESTOHIROME_00000400_H
+#define DLLCONTESTOHIROME_SUB_DLLCONTESTOHIROME_00000400_H
+#include "types.h"
+
+extern "C" u32 sub_DllContestOhirome_00000400(void *screen, u32 a1);
+#endif
