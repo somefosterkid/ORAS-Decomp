@@ -18,7 +18,7 @@ typedef unsigned long long u64;
 
 
 extern "C" void sub_main_0032557C(Unk_sub_main_0032557C_Arg0 *arg0, Unk_sub_main_0032557C_Arg1 *arg1) {
-    s32 temp_r6;
+    Unk_sub_00320AF0_Arg0 *temp_r6;
     Unk_sub_main_0032557C_temp_r0 *temp_r0;
 
     if (arg0->m_10 != 0) {

@@ -6,6 +6,8 @@
 #include "main/Vec2.h"
 #include "nw_ut_Flag_g6t897.h"
 
+struct Unk_sub_00320AF0_Arg0;
+
 namespace nw {
 namespace lyt {
 
@@ -24,7 +26,8 @@ public:
     Mtx34 m_viewMtx;              // +0x44
     Vec2 m_locationAdjustScale;   // +0x74
     f32 m_globalAlpha;            // +0x7C
-    u8 unk_80[8];
+    Unk_sub_00320AF0_Arg0 *m_80;
+    u8 unk_84[4];
     u8 m_flag;                    // +0x88: 1 influenced alpha, 2 location adjust, 4 matrices of invisible panes too
 };
 
