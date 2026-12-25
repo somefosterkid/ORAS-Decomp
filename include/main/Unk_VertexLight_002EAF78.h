@@ -60,7 +60,7 @@ public:
           m_148(0), m_Resource(res) {
         m_170 = 0;
         const Unk_ResVertexLightData_002EAF78 *data =
-            static_cast<const Unk_ResVertexLightData_002EAF78 *>(m_Res);
+            reinterpret_cast<const Unk_ResVertexLightData_002EAF78 *>(m_Res);
         f32 x = data->m_DC;
         f32 y = data->m_E0;
         f32 z = data->m_E4;

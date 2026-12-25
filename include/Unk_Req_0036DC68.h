@@ -4,6 +4,7 @@
 
 #include "types.h"
 
+class Unk_main_Heap;
 struct Unk_Req_0036DC68 {
     u8 m_0;
     s32 m_4;
@@ -11,7 +12,7 @@ struct Unk_Req_0036DC68 {
     u8 m_c;
     s32 m_10;
     void *m_14;
-    u32 m_18;
+    Unk_main_Heap *m_18;
     u32 m_1c;
     void **m_20;
     u32 *m_24;
