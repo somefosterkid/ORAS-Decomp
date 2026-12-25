@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005DE8D4_H
 
 #include "types.h"
+#include "LockedBlockReader.h"
 struct Unk_main_vtable_005DE8D4_Child_8;
 struct Unk_main_vtable_005DE8D4_Child_4;
 
@@ -17,7 +18,8 @@ struct Unk_main_vtable_005DE8D4_Table {
 };
 
 // The object held at +0xC: destroyed through its virtual destructor (vtable slot 1 is the deleting one).
-struct Unk_main_vtable_005DE8D4_Child {
+// The nn::nex block reader's field getters are called on it.
+struct Unk_main_vtable_005DE8D4_Child : nn::nex::LockedBlockReader {
     virtual ~Unk_main_vtable_005DE8D4_Child();
     Unk_main_vtable_005DE8D4_Child_4 *m_4;  // +0x4, classgrow: game access sites
     Unk_main_vtable_005DE8D4_Child_8 *m_8;  // +0x8, classgrow: game access sites

@@ -20,9 +20,9 @@ extern "C" void sub_main_0014F72C(void *a0) {
     s32 value4;
     u8 value5;
     value = sub_main_0014FD54(self);
-    value3 = reinterpret_cast<nn::nex::LockedBlockReader *>(self->m_c)->ReadBits10();
-    value2 = reinterpret_cast<nn::nex::LockedBlockReader *>(self->m_c)->ReadByte18();
-    u8 rc = sub_main_00152F40(reinterpret_cast<nn::nex::LockedBlockReader *>(self->m_c));
+    value3 = self->m_c->ReadBits10();
+    value2 = self->m_c->ReadByte18();
+    u8 rc = sub_main_00152F40(self->m_c);
     value5 = rc;
     value4 = sub_main_00153318(self->m_c);
     sub_main_0014EB68(value4, sub_main_001532E0(self->m_c));
