@@ -6,7 +6,7 @@
 #include "DllBattle/Land4614.h"
 #include "DllBattle/sub_DllBattle_00000E78.h"
 
-extern "C" void sub_DllBattle_000A6358(void *arg0, Unk_main_Heap *arg1, s32 arg2) {
+extern "C" void sub_DllBattle_000A6358(void *arg0, Unk_main_Heap *arg1, Unk_main_Heap *arg2) {
     Unk_DllBattle_4614_EffectReq req;
     u32 temp_r0;
     u32 var_r4;
