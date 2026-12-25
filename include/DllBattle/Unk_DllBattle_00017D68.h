@@ -6,6 +6,9 @@
 #include "DllBattle/Unk_DllBattle_NodeList.h"
 #include "DllBattle/Unk_Obj_000754B8.h"
 #include "DllBattle/Unk_DllBattle_0004BA78_Obj.h"
+#include "DllBattle/Unk_DllBattle_Steps_000DBF18.h"
+
+struct Unk_main_struct_001D6CD8_A2;
 
 // the member at +0x918 of Unk_DllBattle_00017D68; only its getter (0x00072C7C) is known
 struct Unk_DllBattle_00072C7C {
@@ -146,7 +149,17 @@ class Unk_DllBattle_00017D68Group {
 public:
     void f_DllBattle_00073F8C(Unk_DllBattle_00017D68 *owner, u32 index);
     void f_DllBattle_00073A64(u32 index, Unk_main_Heap *heap);
-    u8 unk_0[0x3A0];
+    Unk_DllBattle_00017D68 *m_0;
+    u8 unk_4[0x70];
+    u32 m_74;
+    u32 m_78;
+    u32 m_7C;
+    u32 m_80;
+    void *m_84[0x18];
+    u8 m_E4;
+    u8 unk_E5[3];
+    Unk_DllBattle_Steps_Block m_E8;
+    u8 unk_388[0x18];
 };
 
 // +0x10
@@ -200,7 +213,9 @@ public:
     u8 unk_18[0x10];
     u8 m_28[0x28];                      // +0x28
     State m_50;                         // +0x50
-    u8 unk_58[0x30];
+    Unk_main_struct_001D6CD8_A2 *m_party[4];      // +0x58
+    Unk_main_struct_001D6CD8_A2 *m_partyCopy[4];  // +0x68
+    u8 unk_78[0x10];
     Unk_DllBattle_00017D68Group m_group[2];  // +0x88
     u8 unk_7C8[0x10];
     u8 m_7d8[0x14];                     // +0x7D8
