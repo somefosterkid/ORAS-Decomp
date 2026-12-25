@@ -46,6 +46,6 @@ struct Unk_DllBattle_00071000 {
     Unk_DllBattle_00071000_List *m_1268;
     u8 m_126c[0x3110];
     Unk_DllBattle_Bits_00070FD0 m_437c;
+    void f_DllBattle_00071000(u8 index);
 };
-
 #endif
