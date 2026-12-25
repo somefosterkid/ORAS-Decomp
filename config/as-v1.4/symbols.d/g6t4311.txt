@@ -1,0 +1,3 @@
+# g6t4311: constructor and destructor of the static TextStreamFormat (static initialiser 0x004FB2DC)
+_ZN16TextStreamFormatC1Ev = code.bin:0x003BA26C
+_ZN16TextStreamFormatD1Ev = code.bin:0x003BA368
