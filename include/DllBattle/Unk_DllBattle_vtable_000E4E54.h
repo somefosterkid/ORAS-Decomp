@@ -29,22 +29,25 @@ struct Unk_DllBattle_vtable_000E4E54_Poly {
 // module DllBattle; vtable of 6 slots
 class Unk_DllBattle_vtable_000E4E54 {
 public:
+    explicit Unk_DllBattle_vtable_000E4E54(u32 context);  // inline in the factory, DllBattle:000024D8
     virtual ~Unk_DllBattle_vtable_000E4E54();  // slots 0,1
     void ReleaseStates();  // the body of vf4, which the destructor has inline
     virtual void vf2();  // slot 2
     virtual bool vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x4];
+    Unk_DllBattle_vtable_000E4E54 *m_4;  // +0x4, itself
     Unk_DllBattle_vtable_000E4E54_Poly *m_8;  // +0x8, 4 fn, slots called 0x24,0x2c,0x34
-    u8 unk_C[0x4];
+    u32 m_c;  // +0xc, what the factory passes in
     Unk_DllBattle_vtable_000E4E14 *m_10;  // +0x10, 4 fn, slots called 0x4,0x10
     Unk_DllBattle_vtable_000E4E14 *m_14;  // +0x14, 5 fn, slots called 0x4,0x8
     u8 m_18;  // +0x18, 1 fn
     u8 m_19;  // +0x19, 3 fn
     u8 unk_1A[0x2];
     Unk_main_vtable_005DD490 m_1c;  // +0x1c, its field_4 (+0x20) is the heap
-    u8 unk_34[0xc];
+    void *m_34;  // +0x34, what sub_0010E080 returns
+    u32 m_38;  // +0x38
+    u32 m_3c;  // +0x3c
     void *m_40;  // +0x40, 3 fn
 };
 
