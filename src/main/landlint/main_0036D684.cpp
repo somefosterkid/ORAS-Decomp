@@ -14,9 +14,7 @@ static __forceinline void Halt()
 static __forceinline u8 GetKind(u32 id) { return (id & 0x3FC00) >> 10; }
 static __forceinline s32 GetIndex(u32 id) { return static_cast<u16>(id & 0x3FF); }
 static __forceinline bool IsA(u32 id) { return GetKind(id) == 0x11 && GetIndex(id) >= 0x258 && GetIndex(id) <= 0x275; }
-static __forceinline bool IsB(u32 id) { return GetKind(id) == 0x11 && GetIndex(id) >= 0x276 && GetIndex(id) < 0x294; }
-
 extern "C" void sub_main_0036D684(void *arg0, u32 id)
 {
-    if (!IsA(id)) Halt(); if (!IsB(id)) Halt(); if (IsA(id)) Halt();
+    if (!IsA(id)) Halt(); if (!(GetKind(id) == 0x11 && GetIndex(id) >= 0x276 && GetIndex(id) < 0x294)) Halt(); if (IsA(id)) Halt();
 }

@@ -10,15 +10,11 @@ static inline void Call(Unk_DllUSSecretBase_vtable_00012FA4_44 *o, u32 i) {
 }
 extern "C" void sub_DllUSSecretBase_00005B30(Unk_DllUSSecretBase_vtable_00012344 *self, int unused_g6, Unk_SBEvent *ev) {
     u16 temp_r0;
-    u16 temp_r0_c;
     u32 var_r4;
-    Unk_SBSub *temp_r1;
     sub_DllUSSecretBase_00008290(self, 1, 0, 0, 1);
-    temp_r1 = ev->m_sub;
-    temp_r0 = temp_r1->m_kind ^ 1;
-    temp_r0_c = temp_r0;
-    temp_r1->m_kind = temp_r0_c;
-    if (temp_r0_c != 0) {
+    temp_r0 = ev->m_sub->m_kind ^ 1;
+    ev->m_sub->m_kind = temp_r0;
+    if (temp_r0 != 0) {
         var_r4 = 0;
         do {
             Call(self->m_44, var_r4);

@@ -42,8 +42,7 @@ extern "C" void sub_DllField_00007860(Unk_DllField_vtable_00106B4C *param_1) {
     iVar1 = sub_DllField_00000408(param_1->m_a4);
     if (iVar1 != 0) {
         int k0 = 0;
-        s32 val = 0;
-        sub_DllField_000003F0(param_1->m_9c,1,val);
+        sub_DllField_000003F0(param_1->m_9c,1,0);
         sub_DllField_000003F8(param_1->m_9c,k0);
         return;
     }

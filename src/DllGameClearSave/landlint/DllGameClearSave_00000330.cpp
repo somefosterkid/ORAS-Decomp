@@ -10,9 +10,7 @@
 
 extern "C" s32 sub_DllGameClearSave_00000330(Unk_DllGameClearSave_vtable_000010C4 *arg0) {
     Vec4 sp0;
-    u32 temp_r0;
-    temp_r0 = arg0->m_value4;
-    switch (temp_r0) {
+    switch (arg0->m_value4) {
     case 0: {
         const f32 one = 1.0f;
         sp0.x = 0.0f;

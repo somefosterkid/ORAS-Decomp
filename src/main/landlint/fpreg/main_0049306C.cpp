@@ -11,8 +11,7 @@ static __forceinline void Copy(Unk_main_vtable_005E17F0 *o, const void *src) {
     sub_00300CDC(o->m_buffer24.m_words, src, 0x40);
 }
 extern "C" void sub_main_0049306C(Unk_main_vtable_005E17F0 *arg0, const Unk_main_005E1940_Arg *arg1, u32 arg2, const Unk_main_005E1940_Source *arg3) {
-    const Unk_main_005E1940_Source *arg3_t = arg3;
-    const Unk_main_005E1940_Source *arg3_in = arg3_t;
+    const Unk_main_005E1940_Source *arg3_in = arg3;
     if (data_0062F818 != 0) {
         arg0->m_valid1C = 1;
         s32 found = sub_0049F564(data_0062F818->m_table3C, arg3_in);

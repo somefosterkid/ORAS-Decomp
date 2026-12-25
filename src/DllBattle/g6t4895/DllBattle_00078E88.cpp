@@ -7,11 +7,9 @@
 extern "C" u8 sub_DllBattle_00078E88(Unk_DllBattle_Ctx *ctx, u32 arg1) {
     s32 side;
     u32 pair;
-    u8 rule;
     pair = arg1 >> 1;
-    rule = ctx->m_10->m_1;
     side = 1 & ~(arg1 ^ ctx->m_816);
-    switch (rule) {
+    switch (ctx->m_10->m_1) {
     default:
         sub_DllBattle_000003A8(0, 0, 0);
     case 0:

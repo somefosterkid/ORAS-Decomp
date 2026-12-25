@@ -8,13 +8,11 @@
 #include "DllSangoZukan/sub_DllSangoZukan_0001A530.h"
 
 extern "C" s32 sub_DllSangoZukan_0001AED0(Unk_DllSangoZukan_vtable_00030FAC *self, s32 arg1, s32 arg2, s32 arg3) {
-    s32 state;
     sub_DllSangoZukan_000145E8(self, arg1, arg2, arg3);
     if ((self->m_2f3 == 0) && (self->m_308 == 3)) {
         self->m_2f3 = 1;
     }
-    state = self->m_308;
-    switch (state) {
+    switch (self->m_308) {
     case 1:
         break;
     case 4:

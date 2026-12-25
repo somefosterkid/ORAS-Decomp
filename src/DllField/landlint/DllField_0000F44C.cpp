@@ -16,7 +16,6 @@ extern "C" u32 sub_DllField_0000F44C(Unk_DllField_vtable_00106CE0 *param_1,u32 p
   Unk_WazaOmoidashiList *list;
   Unk_Rec20_DllField_00092888 auStack_28;
   Unk_DllField_vtable_00106CE0 * param_1_l = param_1;
-  u32 param_2_l = param_2;
   
   uVar3 = 0;
   do {
@@ -28,7 +27,7 @@ extern "C" u32 sub_DllField_0000F44C(Unk_DllField_vtable_00106CE0 *param_1,u32 p
     if (!bVar5 || uVar1 == uVar3) {
       u32 uVar3_t31 = uVar3;
       pUVar4 = param_1_l->m_zones[uVar3_t31];
-      iVar2 = sub_DllField_00092888(pUVar4,param_2_l,&auStack_28);
+      iVar2 = sub_DllField_00092888(pUVar4,param_2,&auStack_28);
       if ((iVar2 != 0) && (sub_DllField_00092C34(pUVar4,0), param_1_l->m_94 != 0)) {
         if ((param_1_l->m_78 == 0) &&
            (list = param_1_l->m_zones[uVar3]->m_20, list != 0)) {

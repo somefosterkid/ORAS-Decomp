@@ -7,7 +7,7 @@
 struct Unk_DllPuzzle_vtable_0000F520_4 {
     u8 pad_0[0x4];
     u8 pad_4[0x30];
-    s32 m_34;  // +0x34, sharedobj
+    void *m_34;  // +0x34, sharedobj
 };
 
 #endif

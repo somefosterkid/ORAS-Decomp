@@ -21,6 +21,8 @@ struct Unk_ContestAppealRec {
 struct Unk_ContestAppealNames {
     u8 unk_0[0x2C];
     const void *m_2c[5];
+    u8 unk_40[0x30];
+    u8 m_70[5];      // per contestant, DllContest:00012D5C
 
     const void *Get(u8 i) const { return m_2c[i]; }
     const void *const *GetPtr(u32 i) const { return &m_2c[i]; }
@@ -109,6 +111,17 @@ struct Unk_ContestAppealTurn {
 };
 
 class Unk_iface_N7contest6ISceneINS_4MainEEE;
+// One 8-byte row of the move table (DllContest:00012624).
+struct Unk_ContestMoveRow {
+    u8 unk_0[3];
+    u8 m_3;
+    u8 unk_4[4];
+};
+struct Unk_ContestMoveTable {
+    u8 unk_0[8];
+    Unk_ContestMoveRow *m_8;   // one row per move id, from id 1
+};
+
 struct Unk_ContestAppealMain {
     u8 unk_0[0x10];
     Unk_iface_N7contest6ISceneINS_4MainEEE *m_10;  // current scene
@@ -120,6 +133,8 @@ struct Unk_ContestAppealMain {
     Unk_ContestStepMove *m_28;   // one per contestant (DllContest:00009A94)
     Unk_ContestAppealRec *m_2c;
     Unk_ContestAppealUi *m_30;
-    u8 unk_34[0xC];
+    u8 unk_34[4];
+    Unk_ContestMoveTable *m_38;
+    u8 unk_3c[4];
     Unk_ContestAppealCtl *m_40;
 };

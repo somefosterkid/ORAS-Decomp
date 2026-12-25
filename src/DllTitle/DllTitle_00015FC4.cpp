@@ -9,10 +9,9 @@
 
 extern Unk_DllTitle_CriticalSection data_DllTitle_000000EC;
 
-static inline u32 GetCount() { return data_DllTitle_00022DA0.m_count; }
 static inline void Play(s32 index) {
     if (index < 0) return;
-    u32 count = GetCount();
+    u32 count = data_DllTitle_00022DA0.m_count;
     if ((u32) index >= count) return;
     sub_DllTitle_00000180(&data_DllTitle_000000EC);
     Unk_DllTitle_FileSlot *slots = data_DllTitle_00022DA0.m_slots;

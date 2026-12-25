@@ -9,8 +9,7 @@ extern "C" s32 sub_main_00407A74(Unk_main_00407A74 *arg0, const Unk_main_00407A7
         return 0;
     }
     if (arg3 == 0xE || arg3 == 0xF) {
-        s8 arg3_t68 = arg3;
-        arg0->m_5c = arg3_t68;
+        arg0->m_5c = arg3;
         arg0->m_56 = 1;
         return 1;
     }

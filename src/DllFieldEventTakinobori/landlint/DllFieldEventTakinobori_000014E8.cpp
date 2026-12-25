@@ -10,9 +10,8 @@ extern "C" void sub_DllFieldEventTakinobori_000014E8(Unk_DllFieldEventTakinobori
     Unk_DllFieldEventTakinobori_Pos pos;
     f32 y;
     void *actor = sub_DllFieldEventTakinobori_00000220(sub_DllFieldEventTakinobori_000001B8(self->m_18)->m_c);
-    void *actor_s = actor;
     sub_DllFieldEventTakinobori_00000288(actor, 0);
-    sub_DllFieldEventTakinobori_00000290(actor_s, 1, &pos);
+    sub_DllFieldEventTakinobori_00000290(actor, 1, &pos);
     if (self->m_58 > 0.0f) {
         y = pos.m_4 + 2.0f;
     } else {

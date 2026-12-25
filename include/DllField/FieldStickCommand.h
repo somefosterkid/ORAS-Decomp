@@ -81,7 +81,8 @@ typedef s32 (FieldStickCommand::*FieldStickCheck)();
 struct FieldStickCommandInfo {
     s16 m_minFrames;   // +0x0: with no other command waiting it stays current this long
     s16 m_holdFrames;  // +0x2: it cannot be replaced before
-    u32 m_4;           // +0x4
+    u16 m_4;           // +0x4: read as a halfword (000A58FC)
+    u16 m_6;
     u8 m_repeat;       // +0x8: may follow itself
     u8 m_clearInputs;  // +0x9: forgets the inputs seen so far
     u8 m_a;            // +0xA: read by 0x000A58FC and 0x000A7388

@@ -7,12 +7,10 @@
 //! DllUSSecretBase:0x000042B4 sub_DllUSSecretBase_000042B4
 extern "C" void sub_DllUSSecretBase_000042B4(Unk_DllUSSecretBase_vtable_00012A54 *self, Unk_SBEvent *ev)
 {
-  u16 sVar1;
   Unk_DllUSSecretBase_vtable_00012FA4_44 *piVar2;
   u32 uVar3;
-  sVar1 = ev->m_sub->m_kind;
-  if (sVar1 != 0) {
-    if (sVar1 == 1) {
+  if (ev->m_sub->m_kind != 0) {
+    if (ev->m_sub->m_kind == 1) {
       sub_DllUSSecretBase_00008290(self,1,0,0,1);
       uVar3 = 0;
       do {

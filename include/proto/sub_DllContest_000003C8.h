@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllContest_000003C8(s32 a0, s32 a1, s32 a2);
+struct Unk_ContestFx;
+extern "C" void sub_DllContest_000003C8(Unk_ContestFx* fx, s32 id, s32 a);
 
 #endif

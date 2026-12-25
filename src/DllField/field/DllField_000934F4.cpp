@@ -8,15 +8,13 @@ extern "C" void sub_DllField_000934F4(Unk_DllField_Owner_000934F4 *arg0, Unk_Dll
     Unk_DllField_Owner_000934F4 *arg0_c = arg0;
     s32 temp_r0;
     s32 var_r4;
-    u8 temp_r1;
     Unk_DllField_Result1E4 *temp_r7;
     Unk_DllField_Result1E4 *temp_r7_c;
     temp_r0 = arg1->vf6();
     var_r4 = temp_r0;
     if (temp_r0 == 2) {
         Unk_DllField_Source_000934F4 *arg1_c = arg1;
-        temp_r1 = arg1_c->m_80;
-        switch (temp_r1) {
+        switch (arg1_c->m_80) {
         default:
             break;
         case 1:

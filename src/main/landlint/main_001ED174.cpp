@@ -38,8 +38,7 @@ extern "C" s32 sub_main_001ED174(Unk_main_struct_001EC7D4 *arg0, Unk_main_Heap *
             temp_r0_4 = sub_main_0010E090(arg0->m_4);
             {
                 int k0 = 0;
-                int k1 = 0x64;
-                sub_main_001EA688(temp_r0_4, temp_r0_4->m_10, k0, k1);
+                sub_main_001EA688(temp_r0_4, temp_r0_4->m_10, k0, 0x64);
             }
             temp_r0_4->m_0E = sub_main_0036BD6C(temp_r0_4->m_00, temp_r0_4->m_10);
             if (sub_main_00117FF0(temp_r0_4->m_0E) != 0) {

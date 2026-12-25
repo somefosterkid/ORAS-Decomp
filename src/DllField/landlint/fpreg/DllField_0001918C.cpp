@@ -11,7 +11,6 @@
 
 extern "C" u32 sub_DllField_0001918C(Unk_DllField_vtable_00107254 *self, FieldMoveActor *actor, u32 param_3)
 {
-    FieldMoveActor *actor_c = actor;
     bool bVar1;
     bool bVar2;
     u32 uVar3;
@@ -27,8 +26,8 @@ extern "C" u32 sub_DllField_0001918C(Unk_DllField_vtable_00107254 *self, FieldMo
     FieldMoveQuery query2;
     map = reinterpret_cast<FieldMoveMapData *>(self->m_34->m_10c);
     sub_DllField_0008F6EC(&query0, map->m_7C, map);
-    sub_DllField_00000CA8(actor_c, param_3, &query0, 1);
-    uVar3 = sub_DllField_00000D58(actor_c, &query0, param_3, 1, 0);
+    sub_DllField_00000CA8(actor, param_3, &query0, 1);
+    uVar3 = sub_DllField_00000D58(actor, &query0, param_3, 1, 0);
     if ((uVar3 & 4) != 0) {
         return 1;
     }
@@ -48,7 +47,7 @@ extern "C" u32 sub_DllField_0001918C(Unk_DllField_vtable_00107254 *self, FieldMo
             sub_DllField_0008F6EC(&query2, map2->m_7C, map2);
             sub_DllField_0008F50C(&query2, &query1);
             sub_DllField_0008F450(&query2, j, 0);
-            sub_DllField_00000D60(actor_c, &query2, &attr);
+            sub_DllField_00000D60(actor, &query2, &attr);
             if (!sub_DllField_00000D68(attr)) {
                 bVar2 = true;
             } else {

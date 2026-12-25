@@ -9,10 +9,8 @@ extern "C" s32 sub_DllField_000DEAD0(Unk_DllField_vtable_00108278 *arg0, Unk_Dll
     s32 var_r0_2;
     s32 var_r5;
     s32 var_r6;
-    Unk_DllField_struct_000DEAD0_A1_C *temp_r0;
 
-    temp_r0 = arg1->m_c;
-    var_r6 = (temp_r0->vf61(0) != 0) != 0;
+    var_r6 = (arg1->m_c->vf61(0) != 0) != 0;
     if (arg1->m_c->vf61(1) != 0) {
         var_r5 = 1;
     } else {

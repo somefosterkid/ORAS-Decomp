@@ -31,10 +31,10 @@ extern "C" void sub_DllWazaOmoidashi_000024D4(Unk_DllWazaOmoidashi_vtable_00006B
   iVar1 = sub_DllWazaOmoidashi_00000180(param_1);
   if (iVar1 != 0) {
     sub_DllWazaOmoidashi_00002C5C(param_1);
-    if ((param_1->m_74).unk_0[0x31] != 0) {
+    if (param_1->m_74.m_a5 != 0) {
       sub_DllWazaOmoidashi_0000212C(param_1);
       iVar1 = sub_DllWazaOmoidashi_00002C5C(param_1);
-      iVar2 = sub_DllWazaOmoidashi_000003E0(*(u32 *)((param_1->m_74).unk_0 + 0x24));
+      iVar2 = sub_DllWazaOmoidashi_000003E0(param_1->m_74.m_98);
       if (iVar2 == 0) {
         sub_DllWazaOmoidashi_000003E8();
         uVar3 = sub_DllWazaOmoidashi_000003F0();
@@ -44,7 +44,7 @@ extern "C" void sub_DllWazaOmoidashi_000024D4(Unk_DllWazaOmoidashi_vtable_00006B
         if (((iVar2 != 0) && (iVar2 = sub_DllWazaOmoidashi_00000410(uVar3), iVar2 == 0)) &&
            (iVar1 == 0)) {
           sub_DllWazaOmoidashi_00000360(0x60001,0,0xffffffff, 0);
-          (param_1->m_74).unk_0[0x44] = 1;
+          param_1->m_74.m_b8 = 1;
           sub_DllWazaOmoidashi_00002C5C(param_1);
         }
       }
@@ -52,7 +52,7 @@ extern "C" void sub_DllWazaOmoidashi_000024D4(Unk_DllWazaOmoidashi_vtable_00006B
     sub_DllWazaOmoidashi_00000418(param_1->m_5c);
     sub_DllWazaOmoidashi_00000188(param_1);
     sub_DllWazaOmoidashi_00002C5C(param_1);
-    sub_DllWazaOmoidashi_00000420(*(u32 *)((param_1->m_74).unk_0 + 0x34));
+    sub_DllWazaOmoidashi_00000420(param_1->m_74.m_a8);
     return;
   }
   return;

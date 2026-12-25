@@ -17,7 +17,7 @@ extern "C" int sub_DllField_0000EAF8(Unk_DllField_0000EDBC *param_1,Unk_DllField
       Unk_Key16_0016BD7C cp1;
       Unk_Key16_0016BD7C rv1 = sub_DllField_000005A0(param_3);
       cp1 = rv1;
-      { int k0 = 1; int k1 = 0; sub_DllField_0009273C(param_2,&cp1,k0,k1); }
+      { int k0 = 1;  sub_DllField_0009273C(param_2,&cp1,k0,0); }
       return 0;
 } else {
         if (param_4 != 0) {

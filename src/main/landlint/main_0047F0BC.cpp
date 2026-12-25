@@ -10,16 +10,6 @@ static __forceinline bool IsDone(Unk_main_vtable_005E1144 *self)
     }
     return true;
 }
-static __forceinline void Reset(Unk_main_vtable_005E0FD0 *self)
-{
-    self->m_source = 0;
-    self->m_value8 = -1;
-    self->m_state = 0;
-    self->m_flag = 0;
-    self->m_valueC = 0;
-    self->m_pair.m_first = 0;
-    self->m_pair.m_second = 0;
-}
 extern "C" void sub_main_0047F0BC(Unk_main_vtable_005E1144 *self)
 {
     if (!self->vf2()) {
@@ -53,5 +43,11 @@ extern "C" void sub_main_0047F0BC(Unk_main_vtable_005E1144 *self)
     self->m_50 = 0;
     self->m_54 = 0;
     self->m_58 = 0;
-    Reset(self);
+    self->m_source = 0;
+    self->m_value8 = -1;
+    self->m_state = 0;
+    self->m_flag = 0;
+    self->m_valueC = 0;
+    self->m_pair.m_first = 0;
+    self->m_pair.m_second = 0;
 }

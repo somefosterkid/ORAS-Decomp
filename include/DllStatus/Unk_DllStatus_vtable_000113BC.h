@@ -4,7 +4,10 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
-struct Unk_DllStatus_vtable_000113BC_2C;
+struct Unk_DllStatus_vtable_000113BC_2C {
+    s32 m_0;
+    bool m_4;
+};
 struct Unk_sub_004521C8_Arg0;
 struct Unk_main_vtable_005DE89C;
 class Unk_DllStatus_vtable_000112AC;
@@ -88,7 +91,7 @@ public:
     StatusTopMain *m_58;  // +0x58, 3 fn, slots called 0x4,0x8
     StatusTopList *m_5c;  // +0x5c, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_ListPage *m_60;  // +0x60, 3 fn, slots called 0x4,0x8
-    Unk_DllStatus_vtable_000113BC_Poly *m_64;  // +0x64, 3 fn, slots called 0x4,0x8
+    StatusTopList *m_64;  // +0x64, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Child68 *m_68;  // +0x68, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113F8 *m_6c;  // +0x6c, 3 fn, slots called 0x18
     s8 m_70;  // typeinfer: +0x70, 3 fn

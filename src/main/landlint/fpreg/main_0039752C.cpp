@@ -6,26 +6,8 @@
 #include "proto/sub_00195BF8.h"
 #include "NwMathXform.h"
 
-
 static __forceinline void CopyMtx_0039752C(Mtx34 *out, const Mtx34 *in) {
     sub_001452B4(out, in);
-}
-
-static __forceinline void ScaleMtx_0039752C(Mtx34 *out, const Unk_NodePose_0039752C &p) {
-    const f32 *s = p.m_scale4;
-    const Mtx34 &m = p.m_mtx10;
-    out->m[0][3] = m.m[0][3];
-    out->m[1][3] = m.m[1][3];
-    out->m[2][3] = m.m[2][3];
-    out->m[0][0] = m.m[0][0] * s[0];
-    out->m[1][0] = m.m[1][0] * s[0];
-    out->m[2][0] = m.m[2][0] * s[0];
-    out->m[0][1] = m.m[0][1] * s[1];
-    out->m[1][1] = m.m[1][1] * s[1];
-    out->m[2][1] = m.m[2][1] * s[1];
-    out->m[0][2] = m.m[0][2] * s[2];
-    out->m[1][2] = m.m[1][2] * s[2];
-    out->m[2][2] = m.m[2][2] * s[2];
 }
 
 extern "C" void sub_main_0039752C(Unk_NodeMtxSet_0039752C *self, Unk_NodeMtxSet_0039752C *source) {
@@ -49,7 +31,22 @@ extern "C" void sub_main_0039752C(Unk_NodeMtxSet_0039752C *self, Unk_NodeMtxSet_
                     Mtx34* a_11 = &local;
                     CopyMtx_0039752C(a_11, sub_main_0017A428());
                     const Unk_NodePose_0039752C &pose = self->m_poses44[i];
-                    ScaleMtx_0039752C(&local, pose);
+                    {
+                        const f32 *s = pose.m_scale4;
+                        const Mtx34 &m = pose.m_mtx10;
+                        local.m[0][3] = m.m[0][3];
+                        local.m[1][3] = m.m[1][3];
+                        local.m[2][3] = m.m[2][3];
+                        local.m[0][0] = m.m[0][0] * s[0];
+                        local.m[1][0] = m.m[1][0] * s[0];
+                        local.m[2][0] = m.m[2][0] * s[0];
+                        local.m[0][1] = m.m[0][1] * s[1];
+                        local.m[1][1] = m.m[1][1] * s[1];
+                        local.m[2][1] = m.m[2][1] * s[1];
+                        local.m[0][2] = m.m[0][2] * s[2];
+                        local.m[1][2] = m.m[1][2] * s[2];
+                        local.m[2][2] = m.m[2][2] * s[2];
+                    }
                     Mtx34 world;
                     if (parent) {
                         sub_00195BF8(&world, parent, &local);

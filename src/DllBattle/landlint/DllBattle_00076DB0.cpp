@@ -7,7 +7,6 @@ static __forceinline void Kind(s32 &k, s32 f, const s32 &none) { if (k == 2 && f
 extern "C" s32 sub_DllBattle_00076DB0(void *mon) {
     const Unk_DllBattle_PokeParam *poke = static_cast<const Unk_DllBattle_PokeParam *>(mon);
     s32 var_r3;
-    u8 temp_ip;
     s32 var_r1;
     s32 var_r2;
     var_r2 = poke->m_100[0];
@@ -18,9 +17,8 @@ extern "C" s32 sub_DllBattle_00076DB0(void *mon) {
     }
     var_r1 = 0x12;
     Kind(var_r2, var_r3, var_r1);
-    temp_ip = poke->m_100[1];
-    if ((temp_ip != 2) || (var_r3 == 0)) {
-        var_r1 = temp_ip;
+    if ((poke->m_100[1] != 2) || (var_r3 == 0)) {
+        var_r1 = poke->m_100[1];
     }
     {
         u8 a = var_r2;

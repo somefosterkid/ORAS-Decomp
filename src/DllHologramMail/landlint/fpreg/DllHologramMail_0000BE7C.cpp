@@ -13,7 +13,6 @@
 
 extern "C" void sub_DllHologramMail_0000BE7C(Unk_DllHologramMail_AnimOwner *param_1,void *param_2,void *param_3,void *param_4)
 {
-  void *param_3_c = param_3;
   void *uVar1;
   void *uVar2;
   Unk_DllHologramMail_Anim *iVar3;
@@ -23,8 +22,8 @@ extern "C" void sub_DllHologramMail_0000BE7C(Unk_DllHologramMail_AnimOwner *para
   int iVar7;
   int iVar8;
 
-  uVar1 = sub_DllHologramMail_00000708(param_3_c,0);
-  uVar2 = sub_DllHologramMail_00000708(param_3_c,2);
+  uVar1 = sub_DllHologramMail_00000708(param_3,0);
+  uVar2 = sub_DllHologramMail_00000708(param_3,2);
   iVar3 = sub_DllHologramMail_00000608(param_1->m_10);
   piVar4 = sub_DllHologramMail_00000610(param_1->m_10);
   if (iVar3 != 0) {
@@ -63,7 +62,7 @@ extern "C" void sub_DllHologramMail_0000BE7C(Unk_DllHologramMail_AnimOwner *para
       }
     }
   }
-  sub_DllHologramMail_00000D88(param_2,param_3_c,param_4,uVar1,uVar2,param_1->m_38,0);
+  sub_DllHologramMail_00000D88(param_2,param_3,param_4,uVar1,uVar2,param_1->m_38,0);
   iVar3 = sub_DllHologramMail_00000608(param_1->m_10);
   piVar4 = sub_DllHologramMail_00000610(param_1->m_10);
   if (iVar3 != 0) {
@@ -102,6 +101,6 @@ extern "C" void sub_DllHologramMail_0000BE7C(Unk_DllHologramMail_AnimOwner *para
       }
     }
   }
-  sub_DllHologramMail_00000D88(param_2,param_3_c,param_4,uVar1,uVar2,param_1->m_38,0);
+  sub_DllHologramMail_00000D88(param_2,param_3,param_4,uVar1,uVar2,param_1->m_38,0);
   return;
 }

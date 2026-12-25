@@ -12,7 +12,6 @@
 #include "main/sub_main_00330214.h"
 static __forceinline void Play2(Unk_main_Owner_0032F5D0 *p, s32 a, u32 b, f32 f) { if (p != 0) sub_main_0032F5D0(p, a, b, f); }
 static __forceinline void Play1(nw::snd::internal::SoundB *p, s32 a, f32 f) { if (p != 0) sub_main_00330214(p, a, f); }
-static __forceinline s32 Kind(gfl::snd::SoundHandle *s) { return s->m_sound ? s->m_sound->m_bankId : 0; }
 extern "C" void sub_main_003A518C(gfl::snd::SoundSystem *arg0, u32 arg1, s32 arg2, u32 arg3, f32 arg_s0) {
     if ((u32) arg0->m_handleCount <= arg1) {
         return;
@@ -21,7 +20,7 @@ extern "C" void sub_main_003A518C(gfl::snd::SoundSystem *arg0, u32 arg1, s32 arg
     if (temp_r5->m_sound == 0) {
         return;
     }
-    switch (sub_main_00152EFC(arg0->m_mgr, Kind(temp_r5))) {
+    switch (sub_main_00152EFC(arg0->m_mgr, temp_r5->m_sound ? temp_r5->m_sound->m_bankId : 0)) {
     case 1: {
         nw::snd::SoundBHandle sp0;
         sub_main_0032DF1C(&sp0, reinterpret_cast<nw::snd::AttachedSound *>(temp_r5));

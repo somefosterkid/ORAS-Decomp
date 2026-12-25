@@ -16,7 +16,6 @@
 #include "DllField/sub_DllField_0006C890.h"
 #include "DllField/sub_DllField_0006C4E4.h"
 
-
 static __forceinline void SetupEntries(Unk_DllField_vtable_0010B094 *self) {
     self->m_a0 = 0x1F;
     const s32 &k = 1;
@@ -53,7 +52,7 @@ extern "C" s32 sub_DllField_000CD9E4(Unk_DllField_vtable_0010B094 *self) {
         return 1;
     case 0x18:
     case 0x19:
-        { s32 k0 = 0; sub_DllField_0006C4E4(&self->m_48->m_e0, 0, k0, state);
+        {  sub_DllField_0006C4E4(&self->m_48->m_e0, 0, 0, state);
          }SetupEntries(self);
         return 0xE;
     case 0x1A:
@@ -61,7 +60,7 @@ extern "C" s32 sub_DllField_000CD9E4(Unk_DllField_vtable_0010B094 *self) {
     case 0x1C:
     case 0x1D:
     case 0x1E:
-        { s32 k1 = 0; sub_DllField_0006C4E4(&self->m_48->m_e0, 1, k1, state);
+        {  sub_DllField_0006C4E4(&self->m_48->m_e0, 1, 0, state);
          }return 0xE;
     }
     return 5;

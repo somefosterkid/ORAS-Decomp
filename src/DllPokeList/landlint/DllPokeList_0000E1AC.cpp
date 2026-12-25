@@ -6,13 +6,9 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
-
-
 extern "C" void sub_DllPokeList_0000E1AC(Unk_sub_DllPokeList_0000E1AC_Arg0 *arg0) {
-    Unk_sub_DllPokeList_0000E1AC_temp_r0 *temp_r0;
 
-    temp_r0 = arg0->m_94;
-    if ((temp_r0 != 0) && (temp_r0->m_28 != 0)) {
-        sub_DllPokeList_0000EC90(temp_r0->m_28);
+    if ((arg0->m_94 != 0) && (arg0->m_94->m_28 != 0)) {
+        sub_DllPokeList_0000EC90(arg0->m_94->m_28);
     }
 }

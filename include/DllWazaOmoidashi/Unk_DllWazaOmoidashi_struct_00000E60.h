@@ -8,11 +8,19 @@ extern "C" s32 sub_DllWazaOmoidashi_00000238(u32 a, u32 b, u32 c);
 struct Unk_DllWazaOmoidashi_Buttons_Anim;
 extern "C" s32 sub_DllWazaOmoidashi_00000260(Unk_DllWazaOmoidashi_Buttons_Anim *anim, int enable);
 
+struct Unk_main_LytHolder;
+struct Unk_sub_main_0035E398_Arg0;
 struct Unk_DllWazaOmoidashi_Buttons_Up {
-    u8 unk_0[0x90];
+    u8 unk_0[0x5c];
+    Unk_main_LytHolder *m_5c;
+    u8 unk_60[0x30];
     Unk_DllWazaOmoidashi_Buttons_Anim *m_90;
-    u8 unk_94[0xd];
+    u8 unk_94[0x8];
+    Unk_sub_main_0035E398_Arg0 *m_9c;
+    u8 m_a0;
     u8 m_a1;  // +0xa1
+    u8 unk_a2[0xe];
+    u32 m_b0;
 
     void SetEnable(bool enable)
     {
@@ -22,10 +30,16 @@ struct Unk_DllWazaOmoidashi_Buttons_Up {
 };
 
 struct Unk_DllWazaOmoidashi_Buttons_Down {
-    u8 unk_0[0x94];
+    u8 unk_0[0x5c];
+    Unk_main_LytHolder *m_5c;
+    u8 unk_60[0x34];
     Unk_DllWazaOmoidashi_Buttons_Anim *m_94;
-    u8 unk_98[0xd];
+    u8 unk_98[0x8];
+    Unk_sub_main_0035E398_Arg0 *m_a0;
+    u8 m_a4;
     u8 m_a5;  // +0xa5
+    u8 unk_a6[0xe];
+    u32 m_b4;
 
     void SetEnable(bool enable)
     {
@@ -39,6 +53,8 @@ struct Unk_DllWazaOmoidashi_Views {
     Unk_DllWazaOmoidashi_Buttons_Up *m_7c;
     u8 unk_80[0x4];
     Unk_DllWazaOmoidashi_Buttons_Down *m_84;
+    u8 unk_88[0x8];
+    u8 m_90;  // which of the two views is up
 
     void SetEnable(bool enable)
     {

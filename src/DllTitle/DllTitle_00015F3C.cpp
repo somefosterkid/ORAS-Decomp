@@ -10,7 +10,6 @@ extern Unk_DllTitle_CriticalSection data_DllTitle_000000EC;
 
 extern "C" void sub_DllTitle_00015F3C(Unk_DllTitle_vtable_0001F238 *arg0)
 {
-    int k83 = 2;
     s32 index;
     u32 count;
     Unk_DllTitle_vtable_0001F100 *sound;
@@ -22,7 +21,7 @@ extern "C" void sub_DllTitle_00015F3C(Unk_DllTitle_vtable_0001F238 *arg0)
                 Unk_DllTitle_FileTable *table = &data_DllTitle_00022DA0;
                 if (((count = table->m_count, (u32) index < count))) {
                     sub_DllTitle_00000180(&data_DllTitle_000000EC);
-                    sub_DllTitle_00000208(static_cast<Unk_main_struct_0018EBA4 *>(table->m_slots[index].m_0), k83);
+                    sub_DllTitle_00000208(static_cast<Unk_main_struct_0018EBA4 *>(table->m_slots[index].m_0), 2);
                     sub_DllTitle_00000188(&data_DllTitle_000000EC);
                 }
             }

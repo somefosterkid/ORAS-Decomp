@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllContest_000004D8(s32 a0, s32 a1);
+class Unk_DllContest_152D0_Part;
+extern "C" s32 sub_DllContest_000004D8(Unk_DllContest_152D0_Part* a0, s32 a1);
 
 #endif

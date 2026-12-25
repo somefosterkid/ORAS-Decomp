@@ -7,6 +7,10 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_ContestStepMove;
+struct Unk_ContestFx;
+struct Unk_ContestAppealMain;
+class Unk_DllContestVtable_00015130;
+struct Unk_ContestAppealRec;
 
 struct Unk_ContestWordPair {
     u32 a;
@@ -129,16 +133,31 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    void * m_4;  // +0x4, 8 fn
-    u32 m_8;  // +0x8, 39 fn
+    union {
+        void * m_4;  // +0x4, 8 fn
+        Unk_ContestAppealMain *m_4main;  // DllContest:00012624
+    };
+    union {
+        u32 m_8;  // +0x8, 39 fn
+        Unk_DllContestVtable_00015130 *m_8viewer;
+    };
     void * m_c;  // +0xc, 5 fn
-    u32 m_10;  // +0x10, 3 fn
+    union {
+        u32 m_10;  // +0x10, 3 fn
+        Unk_ContestAppealRec *m_10recs;  // one record per contestant
+    };
     union {
         void * m_14;  // +0x14, 38 fn
         Unk_ContestStepMove *m_14moves;  // one record per contestant (0x124A8)
     };
-    void * m_18;  // +0x18, 49 fn
-    void * m_1c;  // +0x1c, 11 fn
+    union {
+        void * m_18;  // +0x18, 49 fn
+        Unk_ContestFx *m_18fx;
+    };
+    union {
+        void * m_1c;  // +0x1c, 11 fn
+        Unk_ContestFx *m_1cfx;
+    };
     void * m_20;  // +0x20, 43 fn
     void * m_24;  // +0x24, 3 fn
     union {
