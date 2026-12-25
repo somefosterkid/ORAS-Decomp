@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include <string.h>
+#include "Unk_main_BoundNodes.h"
 
 struct Unk_main_vtable_005DDF40_Item;
 struct Unk_main_vtable_005DDFFC;
@@ -108,7 +109,7 @@ struct Unk_main_vtable_005DDF40_List {
 
 struct Unk_main_vtable_005DDF40_Entry {
     Unk_main_vtable_005DDF40_Item* m_item;
-    u8 m_unk4[0x14];
+    Unk_main_BoundLists m_lists;
     Unk_main_vtable_005DDF40_List* m_list;
     u32 m_field1C;
 };
