@@ -81,9 +81,13 @@ struct FieldEvSlot
 
 struct FieldEvMgr;
 
+struct FieldEvEntry;
+
 struct FieldGameSys
 {
-    u8 m_00[0x8b4];
+    u8 m_00[0x8a4];
+    FieldEvEntry* m_8a4;
+    u8 m_8a8[0xc];
     FieldEvMgr* m_8b4;
 };
 
