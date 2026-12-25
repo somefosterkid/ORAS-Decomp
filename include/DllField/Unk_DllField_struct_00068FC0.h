@@ -6,7 +6,7 @@
 
 struct Unk_DllField_struct_00068FC0 {
     u8 unk_0[0x4];
-    s32 m_4;
+    void *m_4;
     u8 unk_8[0x8];
     u8 m_10;
     u8 unk_11[0x3];

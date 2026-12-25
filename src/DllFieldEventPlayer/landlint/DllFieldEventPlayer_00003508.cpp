@@ -26,7 +26,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 extern "C" u32 sub_DllFieldEventPlayer_00003508(Unk_DllFieldEventPlayer_vtable_00004400 *param_1, Unk_DllFieldEventPlayer_struct_00003508_A1 *param_2) {
   int iVar1;
-  u32 uVar2;
+  void *uVar2;
   u8 auStack_48 [60];
   
   iVar1 = param_1->m_18;

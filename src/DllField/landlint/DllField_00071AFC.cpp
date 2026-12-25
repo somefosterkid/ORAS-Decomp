@@ -1,7 +1,7 @@
 //! DllField:0x00071AFC sub_DllField_00071AFC
 #include "types.h"
-extern "C" int sub_DllField_00001318(float a0, u32 a1, s32 a2); // protovar: shared header include/DllField/sub_DllField_00001318.h
-extern "C" float sub_DllField_00003C68(u32 a0, s32 a1); // protovar: shared header include/DllField/sub_DllField_00003C68.h
+extern "C" int sub_DllField_00001318(float a0, void *a1, s32 a2); // protovar: shared header include/DllField/sub_DllField_00001318.h
+extern "C" float sub_DllField_00003C68(void *a0, s32 a1); // protovar: shared header include/DllField/sub_DllField_00003C68.h
 #include "DllField/FieldSlotPairs.h"
 #include "DllField/Unk_DllField_vtable_0010A998.h"
 #include "Unk_main_vtable_005DE89C.h"

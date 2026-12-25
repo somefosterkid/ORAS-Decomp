@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllFieldEventPlayer_00000230(u32 a0, void *a1);
+extern "C" int sub_DllFieldEventPlayer_00000230(void *a0, void *a1);
 
 #endif

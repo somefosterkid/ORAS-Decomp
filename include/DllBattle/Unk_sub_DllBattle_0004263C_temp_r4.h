@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllBattle_0004263C_temp_r4 {
     u8 pad_0[1908];
-    s32 m_774;
+    void *m_774;
 };
 
 #endif

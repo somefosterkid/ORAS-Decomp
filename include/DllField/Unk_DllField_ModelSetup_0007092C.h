@@ -17,11 +17,11 @@ struct Unk_DllField_ModelSource {
 };
 struct Unk_DllField_ModelSetup {
     u8 unk_0[0x18];
-    u32 m_handle18;
+    void *m_handle18;
     u8 unk_1c[0x478 - 0x1c];
     Unk_DllField_ModelRecord m_rec478;
 };
-extern "C" u32 sub_DllField_000005C8(u32 handle);
-extern "C" Unk_DllField_ModelSource *sub_DllField_00003DC0(u32 res);
+extern "C" void *sub_DllField_000005C8(void *handle);
+extern "C" Unk_DllField_ModelSource *sub_DllField_00003DC0(void *res);
 extern "C" void sub_DllField_0007096C(Unk_DllField_ModelSetup *self, s32 mode);
 #endif

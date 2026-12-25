@@ -4,8 +4,8 @@
 #include "DllField/FieldSelect.h"
 
 #include "DllField/sub_DllField_00000CA8.h"
-extern "C" void sub_DllField_00000D60(int, Unk_F36Pair34 *, u32 *);
-extern "C" void sub_DllField_000020F8(int, int);
+extern "C" void sub_DllField_00000D60(void *, Unk_F36Pair34 *, u32 *);
+extern "C" void sub_DllField_000020F8(void *, int);
 extern "C" u32 sub_DllField_00004308(u32);
 extern "C" int sub_DllField_000045C8(int, u8 *, int, int, int, int, int *);
 extern "C" void sub_DllField_000045D0(FieldSelectOwner *, int, int);
@@ -21,7 +21,7 @@ extern "C" int sub_DllField_0008A268(FieldSelectWork *self, int param_2, int par
   }
   else {
     FieldSelectGrid *o = self->m_10->m_10c;
-    int obj = self->m_14->m_c;
+    u8 *obj = self->m_14->m_c;
     Unk_F36Pair34 buf;
     sub_DllField_0008F6EC(&buf, o->m_7c, o);
     sub_DllField_00000CA8(obj, param_2, &buf, 1);

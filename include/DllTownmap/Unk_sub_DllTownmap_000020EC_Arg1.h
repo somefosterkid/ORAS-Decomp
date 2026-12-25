@@ -4,10 +4,11 @@
 
 #include "types.h"
 
+struct Unk_DllTownmap_vtable_0000F2E0_Poly;
 struct Unk_sub_DllTownmap_000020EC_Arg1 {
     u8 pad_0[156];
     u32 *m_9c;
-    u32 m_a0;
+    Unk_DllTownmap_vtable_0000F2E0_Poly *m_a0;
     u8 pad_A4[69];
     char m_e9;
 };

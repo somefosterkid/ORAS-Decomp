@@ -44,7 +44,7 @@ public:
     u8 unk_14[0x6];
     u16 m_1a;  // fieldinfer: +0x1a, 1 fn (asm)
     u8 unk_1C[0x7c];
-    u32 m_98;  // fieldinfer: +0x98, 40 fn (asm)
+    void *m_98;  // fieldinfer: +0x98, 40 fn (asm)
     u8 unk_9C[0x4];
     FieldAnimTarget *m_a0;  // +0xa0, layout 1 (0x00001300, 0x000016F0, 0x00001260)
     u8 unk_A4[0x4];
