@@ -6,7 +6,7 @@ class Unk_Tiny65_E;
 #include "DllBox/Unk_DllBoxTriple.h"
 class Unk_main_vtable_005E0D68;
 struct Unk_DllBoxUiCtx {
-    u8 pad_00[4];
+    u32 m_00;       // what the yes/no window takes first (sub_DllBox_00010F50)
     void *m_04;
 };
 struct Unk_DllBoxSlotTable {
