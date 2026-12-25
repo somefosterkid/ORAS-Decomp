@@ -57,12 +57,17 @@ struct Unk_main_Entry_0014D588 {
     u8 unk_1;
     u8 m_2;
     u8 m_3;
-    u8 unk_4[4];
+    u8 m_4;
+    u8 unk_5[3];
     Unk_main_Anim_0014D588 *m_8;
-    u8 unk_C[0x14];
+    u8 unk_C[0x10];
+    f32 m_1c;
     u8 m_20;
     u8 unk_21[7];
     Unk_main_Target_0014D588 *m_28;
+
+    bool Get4() const { return m_4; }
+    void Clear4() { m_4 = false; }
 };
 struct Unk_main_Obj_0014D588 {
     u8 unk_0[0x10];
