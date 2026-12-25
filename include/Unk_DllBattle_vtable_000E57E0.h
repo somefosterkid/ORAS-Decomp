@@ -418,7 +418,8 @@ struct Unk_DllBattle_Sub190 {
     u32 m_14;  // +0x14: width from 6 function(s)
     u8 unk_18[0x1c];
     u8 m_34;
-    u8 unk_35[0x7];
+    u8 unk_35[0x3];
+    s32 m_38;
     u32 m_3c;
     u8 m_40;
     u8 m_41;  // +0x41: what the menu returned
