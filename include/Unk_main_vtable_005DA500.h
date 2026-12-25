@@ -9,7 +9,11 @@
 
 class Unk_main_vtable_005DA500 : public Unk_main_RootObject {
 public:
+#ifdef UNK_MAIN_VTABLE_005DA500_DTOR_OUT_OF_LINE  // the file of the destructor itself
     virtual ~Unk_main_vtable_005DA500();
+#else
+    virtual ~Unk_main_vtable_005DA500() {}
+#endif
     Unk_main_vtable_005DA894 m_4;
 };
 

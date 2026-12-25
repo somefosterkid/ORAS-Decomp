@@ -2,13 +2,19 @@
 #define UNK_MAIN_VTABLE_005DA6C8_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
-struct Unk_main_vtable_005DA6C8 {
+struct Unk_main_vtable_005DA6C8 : public Unk_main_RootObject {
+#ifdef UNK_MAIN_VTABLE_005DA6C8_DTOR_OUT_OF_LINE  // the file of the destructor itself
     virtual ~Unk_main_vtable_005DA6C8();   // slots 0 and 1
+#else
+    virtual ~Unk_main_vtable_005DA6C8() { Finalize(); }
+#endif
+    __forceinline void Finalize() {}  // no code: only an empty destructor body would drop the vtable store
     virtual void vf2(u32 a1, u32 a2);
     virtual void vf3();
     virtual void vf4();

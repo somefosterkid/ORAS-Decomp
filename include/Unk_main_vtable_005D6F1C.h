@@ -1,17 +1,18 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D6F1C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D6F1C_H
 
 #include "types.h"
+#include "Unk_main_NexBases.h"
+#include "Unk_main_vtable_005D82FC.h"
 
 
 // module code.bin; vtable of 16 slots
 // RTTI: ...::DupSpaceExtension
 //   base ...::SystemComponent at +0x0
-class Unk_main_vtable_005D6F1C {
+class Unk_main_vtable_005D6F1C : public Unk_main_SystemComponent_00241490 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D6F1C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
@@ -26,10 +27,8 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    u8 unk_4[0x10];
-    u16 m_14;  // +0x14, 3 fn
-    u8 unk_16[0x2];
-    u32 m_18;  // +0x18, 1 fn
+    u8 unk_20[0x8];
+    Unk_main_vtable_005D82FC m_28;  // +0x28
 };
 
 // 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent

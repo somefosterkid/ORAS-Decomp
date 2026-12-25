@@ -1,3 +1,4 @@
 # code.bin@0055E7D4: names for match.py (tools/g6/symbols.py add)
 _ZN4pead14SafeStringBaseIcE8iteratorD0Ev = code.bin:0x0056B150
 _ZN4pead14SafeStringBaseIcE8iteratorD1Ev = code.bin:0x0056B154
+_ZN21Unk_main_Member5755FCD1Ev = code.bin:0x005755FC
