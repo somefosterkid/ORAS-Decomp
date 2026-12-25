@@ -13658,6 +13658,7 @@ DllBattle:0x00024290,sub_DllBattle_00024290,src/DllBattle/landlint/DllBattle_000
 DllBattle:0x00024528,sub_DllBattle_00024528,src/DllBattle/m2c/DllBattle_000242B8.cpp,dbc88837aa914eb3
 DllBattle:0x000254D8,sub_DllBattle_000254D8,src/DllBattle/landlint/noai/DllBattle_000254D8.cpp,9465cd16ae55ad24
 DllBattle:0x00025F9C,sub_DllBattle_00025F9C,src/DllBattle/landlint/DllBattle_00025F9C.cpp,49a7dd0ef90e34d0
+DllBattle:0x0002646C,sub_DllBattle_0002646C,src/DllBattle/landlint/fpreg/DllBattle_0002646C.cpp,2db81b32155918f1
 DllBattle:0x00028244,sub_DllBattle_00028244,src/DllBattle/landlint/DllBattle_00028244.cpp,b25a2b83cfe5ab0d
 DllBattle:0x00028B84,f_DllBattle_00028B84,src/DllBattle/unsorted/f_DllBattle_00028B84.cpp,8d16ad2be1c117a1
 DllBattle:0x00028B8C,f_DllBattle_00028B8C,src/DllBattle/generated/tiny_000.cpp,84807333e7df000f
@@ -27653,6 +27654,7 @@ DllTownmap:0x00004CB4,f_DllTownmap_00004CB4,src/DllTownmap/generated/tiny_000.cp
 DllTownmap:0x00004CB8,_ZN30Unk_DllTownmap_vtable_0000F3404DrawEiP24Unk_DllTownmap_DrawParamii,src/DllTownmap/SecretBaseViewDraw.cpp,76146f1d8e3bd4a6
 DllTownmap:0x00004E24,f_DllTownmap_00004E24,src/DllTownmap/generated/tiny_000.cpp,4252844b6222177b
 DllTownmap:0x00004E2C,_ZN30Unk_DllTownmap_vtable_0000F52CD1Ev,src/DllTownmap/landlint/DllTownmap_00004E2C.cpp,9b8d3882a837657a
+DllTownmap:0x00004ED4,sub_DllTownmap_00004ED4,src/DllTownmap/landlint/DllTownmap_00004ED4.cpp,cfb477035d8b4f53
 DllTownmap:0x00004F68,f_DllTownmap_00004F68,src/DllTownmap/generated/tiny_000.cpp,cc1b9cccaf55fe8a
 DllTownmap:0x00004F70,_ZN30Unk_DllTownmap_vtable_0000F3E0D1Ev,src/DllTownmap/DllTownmap_00004F70.cpp,c81e9d865da1695d
 DllTownmap:0x00005074,f_DllTownmap_00005074,src/DllTownmap/generated/tiny_000.cpp,d816284256587182
