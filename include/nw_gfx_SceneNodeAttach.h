@@ -17,9 +17,13 @@ __forceinline bool IsBelowNode(SceneNode *self, SceneNode *child) {
     if (parent == child) return true;
     return sub_main_004B9D54(parent, child);
 }
+// the child by value: 0x0031C5B4 keeps it in its own register only so
+template <typename T> __forceinline bool AppendElement(nw::ut::AllocMoveArray<T> *array, T value) {
+    return nw::ut::AppendInlined(array, value);
+}
 __forceinline bool AppendChildNode(SceneNodeChildren *list, SceneNode *child) {
     if (child->m_Parent != 0) return false;
-    bool ok = nw::ut::AppendInlined(&list->m_Array, child);
+    bool ok = AppendElement(&list->m_Array, child);
     if (ok) child->m_Parent = list->m_Owner;
     return ok;
 }
