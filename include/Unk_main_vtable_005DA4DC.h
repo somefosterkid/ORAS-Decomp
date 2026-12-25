@@ -9,6 +9,7 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 struct Unk_main_vtable_005DA4DC : public Unk_main_vtable_005DA698 {
+    Unk_main_vtable_005DA4DC();  // ctor code.bin:0029F238
     virtual ~Unk_main_vtable_005DA4DC();   // slots 0 and 1
 
     u32 m_8;   // +0x8 [str]

@@ -15,8 +15,7 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    u64 m_8;  // +0x8, cleared by the constructor as one value
 };
 
 // 32-bit layout: at least 0x10 bytes (highest member seen); allocation sites disagree or are absent
