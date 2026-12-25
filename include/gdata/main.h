@@ -5,6 +5,8 @@
 
 #include "types.h"
 
+struct Unk_main_0044E830;
+
 extern u8 data_001092B0[];
 extern int data_0017FB50;
 extern int data_002FFA59;
@@ -342,7 +344,7 @@ extern s32 data_00630C90;
 extern s32 data_00630DDC;
 extern s32 data_00630E48;
 extern s32 data_00630E58;
-extern u8 * data_00630F2C[];
+extern Unk_main_0044E830 * data_00630F2C[];
 extern s32 data_0063104C;
 extern s32 data_0063105C;
 extern s32 data_00631130;
