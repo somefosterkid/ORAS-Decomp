@@ -135,3 +135,4 @@ _ZN24Unk_main_vtable_005D6018D1Ev = code.bin:0x002AE328
 _ZN24Unk_main_vtable_005D6018dlEPv = code.bin:0x001609E0
 # pead::FixedSafeString<32>::FixedSafeString(): vt, buffer pointer, size 0x20, the buffer at +0xC
 _ZN4pead15FixedSafeStringILi32EEC1Ev = code.bin:0x0056B168
+_ZN22Unk_DllBattle_SlotBank9ClearSlotEh = DllBattle:0x00076134  # matched: src/DllBattle/Unk_DllBattle_SlotBank.cpp
