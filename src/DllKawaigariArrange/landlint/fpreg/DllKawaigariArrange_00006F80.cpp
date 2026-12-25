@@ -118,7 +118,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 
-extern s32 data_DllKawaigariArrange_0000827C;
+extern s32 data_DllKawaigariArrange_0000827C[][2];
 
 extern "C" void sub_DllKawaigariArrange_00006F80(Unk_DllKawaigariArrange_this_00006268 *arg0, s32 arg1, s32 arg2) {
     nw::lyt::Vec2 sp8;
@@ -141,10 +141,10 @@ extern "C" void sub_DllKawaigariArrange_00006F80(Unk_DllKawaigariArrange_this_00
     sub_DllKawaigariArrange_00000560((*(s32 *)&arg0->m_4), 0, *(s32 *)((u8 *)&data_DllKawaigariArrange_0000827C + ((*(s32 *)&arg0->m_30) * 8)), &sp8.x);
     var_r4 = 0;
     do {
-        sub_DllKawaigariArrange_000001B8((*(s32 *)&arg0->m_4), 0, *(s32 *)((u8 *)&data_DllKawaigariArrange_0000827C + ((*(s32 *)&arg0->m_30) * 8) + (var_r4 * 4)), 1);
+        sub_DllKawaigariArrange_000001B8(arg0->m_4, 0, data_DllKawaigariArrange_0000827C[arg0->m_30][var_r4], 1);
         var_r4 += 1;
     } while (var_r4 < 2);
     sub_DllKawaigariArrange_00006268(((u8 *)arg0), sub_DllKawaigariArrange_00000250(arg1, arg2) - 1);
-    sub_DllKawaigariArrange_000002F8((*(s32 *)&arg0->m_4), 0, -1, *(s32 *)((u8 *)&data_DllKawaigariArrange_0000827C + ((*(s32 *)&arg0->m_30) * 8)), 0, 0);
+    sub_DllKawaigariArrange_000002F8(arg0->m_4, 0, -1, data_DllKawaigariArrange_0000827C[arg0->m_30][0], 0, 0);
     (*(s32 *)&arg0->m_3C) = sub_DllKawaigariArrange_00000580((*(s32 *)&arg0->m_4), 0, *(s32 *)((u8 *)&data_DllKawaigariArrange_0000827C + (((*(s32 *)&arg0->m_30) ^ 1) * 8)));
 }

@@ -11,7 +11,7 @@ struct ColosseumUnitModel {
 // the object handled by DllColosseum 0x0000499C; only the offsets are the game's
 struct ColosseumUnit {
     u8 unk_0[0x5c];
-    s32 m_5c;
+    void *m_5c;
     u8 unk_60[0x24];
     ColosseumUnitModel *m_84;
     u8 unk_88[4];
