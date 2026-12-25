@@ -20,7 +20,7 @@ struct Unk_DllField_33F3C_Map {
 
 struct Unk_DllField_33F3C_CamOwner {
     u8 m_0[0x1a4];
-    Unk_DllField_CamCtl_00033430 m_1a4;
+    Unk_CamController m_1a4;
 };
 
 struct Unk_DllField_33F3C_Sys {

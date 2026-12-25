@@ -2,30 +2,13 @@
 #define G6_UNK_DLLFIELD_CAMBLEND_H
 #include "types.h"
 #include "Vec3.h"
+#include "DllField/Unk_DllField_CamLook.h"
 // g6t900: DllField 0x000287D0 blends a camera between its two set-ups by two 0..1 factors (cosine ease) and hands
-// the result to the camera system: the 0x28-byte request it builds (eye, target, field of view in degrees; the
-// inline constructor clears the two flags and calls import 0x1858), and the owner fields it reads.
-struct Unk_DllField_CamRequest;
-extern "C" void sub_DllField_00001858(Unk_DllField_CamRequest *r);
-struct Unk_DllField_CamRequest {
-    bool m_00;
-    u8 m_pad1[3];
-    Vec3 m_eye;     // +0x4
-    Vec3 m_target;  // +0x10
-    f32 m_fov;      // +0x1c, degrees
-    f32 m_20;
-    bool m_24;
-    bool m_25;
-    u8 m_pad26[2];
-    Unk_DllField_CamRequest()
-    {
-        m_24 = false;
-        m_25 = false;
-    }
-};
+// the result to the camera system: the key it builds (CamLook.h's Unk_CamKey: eye, target, field of view in degrees),
+// and the owner fields it reads.
 struct Unk_DllField_CamFocus {
     u8 m_pad0[0x164];
-    u32 m_164;      // the handle import 0x897F4 reads the focus position from
+    Unk_CamActor *m_164; // import 0x897F4 reads the focus position from it
 };
 struct Unk_DllField_CamSystem {
     u8 m_pad0[0x1cc];
