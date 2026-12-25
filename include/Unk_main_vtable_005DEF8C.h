@@ -9,6 +9,7 @@
 // module code.bin; vtable of 6 slots
 // RTTI: field::EventBattleCall
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+struct Unk_sub_001E0518_Arg0;
 class Unk_main_vtable_005DEF8C : public Unk_main_vtable_005D47C0 {
 public:
     Unk_main_vtable_005DEF8C(void *heap);
@@ -19,7 +20,7 @@ public:
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
-    void * m_20;  // +0x20, 2 fn
+    Unk_sub_001E0518_Arg0 * m_20;  // +0x20, 2 fn
     u8 unk_24[0x4];
     u8 m_28;  // +0x28, 1 fn
     u8 unk_29[0x3];

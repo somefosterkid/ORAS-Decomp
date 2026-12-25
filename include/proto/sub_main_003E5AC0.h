@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" void sub_main_003E5AC0(s32 a0);
+class Unk_main_vtable_005DF24C;
+extern "C" void sub_main_003E5AC0(Unk_main_vtable_005DF24C *a0);
 
 #endif

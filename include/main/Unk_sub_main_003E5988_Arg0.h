@@ -4,9 +4,10 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005DF24C;
 struct Unk_sub_main_003E5988_Arg0 {
     u8 pad_0[4];
-    s32 m_4;
+    Unk_main_vtable_005DF24C *m_4;
 };
 
 #endif
