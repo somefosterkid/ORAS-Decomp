@@ -6,7 +6,7 @@
 // One file request: the owner of sub_001EE44C, sub_001EE4B0 and sub_001EE510 (names guessed).
 struct Unk_main_Request_001EE44C {
     u8 m_0[4];
-    u32 m_4;    // name of the file, passed to the file call
+    const void *m_4;    // name of the file, passed to the file call
     u8 m_8;     // result state of the last request
     u32 m_c;
     u32 m_10;
