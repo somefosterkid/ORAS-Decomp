@@ -20134,6 +20134,7 @@ DllField:0x00058524,f_DllField_00058524,src/DllField/unsorted/f_DllField_0005852
 DllField:0x00058548,f_DllField_00058548,src/DllField/field/FieldCmdsB.cpp,767d58fef0562a02
 DllField:0x0005858C,f_DllField_0005858C,src/DllField/unsorted/f_DllField_0005858C.cpp,5ee9d2ff86b5917d
 DllField:0x000585A4,f_DllField_000585A4,src/DllField/field/FieldCmdsC.cpp,ec82e042a65687ff
+DllField:0x000585D0,sub_DllField_000585D0,src/DllField/DllField_000585D0.cpp,debbad3b66853882
 DllField:0x000588E8,f_DllField_000588E8,src/DllField/unsorted/f_DllField_000588E8.cpp,707cb7b363bd5da2
 DllField:0x0005890C,f_DllField_0005890C,src/DllField/field/FieldCmdsC.cpp,28db41c827004965
 DllField:0x000589AC,f_DllField_000589AC,src/DllField/misc/FieldSmall4.cpp,fc7163923a17322c
@@ -20548,6 +20549,7 @@ DllField:0x000871F4,f_DllField_000871F4,src/DllField/unsorted/f_DllField_000871F
 DllField:0x00087210,f_DllField_00087210,src/DllField/generated/tiny_001.cpp,f6ea3bd21c1cd0ea
 DllField:0x0008747C,sub_DllField_0008747C,src/DllField/landlint/DllField_0008747C.cpp,8a1149d537ed5c1f
 DllField:0x000874A4,f_DllField_000874A4,src/DllField/misc/Field7EF00.cpp,b5be27808de2430c
+DllField:0x0008786C,sub_DllField_0008786C,src/DllField/hand/DllField_0008786C.cpp,c3aa1b5c67facad7
 DllField:0x00087904,sub_DllField_00087904,src/DllField/landlint/fpreg/DllField_00087904.cpp,b76653bb5659d69b
 DllField:0x000879FC,f_DllField_000879FC,src/DllField/Field36.cpp,456388794e383773
 DllField:0x00087CA0,f_DllField_00087CA0,src/DllField/generated/tiny_001.cpp,832a91b2382eeb63
@@ -28994,6 +28996,8 @@ DllWazaOmoidashi:0x00005A40,sub_DllWazaOmoidashi_00005A40,src/DllWazaOmoidashi/D
 DllZkUtil:0x00000180,f_DllZkUtil_00000180,src/DllZkUtil/unsorted/f_DllZkUtil_00000180.cpp,b98151592a029d31
 DllZkUtil:0x000001AC,sub_DllZkUtil_000001AC,src/DllZkUtil/DllZkUtil_000001AC.cpp,e947b18a07477d56
 main:0x0014A51C,sub_main_0014A51C,src/main/sub_main_0014A51C.cpp,50845d7d5f534e3c
+main:0x001ED6B4,sub_main_001ED6B4,src/main/g6t7132/main_001ED6B4.cpp,0db1148550e70b81
+main:0x001FC0A8,sub_main_001FC0A8,src/main/g6t7132/main_001FC0A8.cpp,6527ce1a52ef0e50
 main:0x00324D90,sub_main_00324D90,src/main/sub_main_00324D90.cpp,be55d6da56194f17
 main:0x0036D8D0,sub_main_0036D8D0,src/main/sub_main_0036D8D0.cpp,60b6c5b9ed4d4664
 main:0x0036D914,sub_main_0036D914,src/main/sub_main_0036D914.cpp,890e5be10d08959d
