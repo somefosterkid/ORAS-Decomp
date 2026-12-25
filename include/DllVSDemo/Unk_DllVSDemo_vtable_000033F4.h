@@ -37,7 +37,10 @@ public:
 
     // Fields seen in the module's slots (9 = build, 10 = release, 13 = setup); offsets are the game's,
     // names are guesses. vtable 0x33F4 has 16 slots, slots 0-6 are empty stubs.
-    struct Data;           // +0x28: table: +1 byte mode, +4 count, +8 u32 ids[count], +0x18/+0x2D per-entry data
+    struct Data {          // +0x28: table: +1 byte mode, +4 count, +8 u32 ids[count], +0x18/+0x2D per-entry data
+        u8 unk_0[0x2C];
+        u8 m_2c;
+    };
     struct Host;           // +0x14: owner (+8 heap handle, +0x10 a handle)
     Unk_DllGts_vtable_00020780 *m_4;  // +4: handle (looked up through 0x230 helper)
     Unk_DllVSDemo_Obj08 *m_8;
@@ -58,11 +61,6 @@ public:
     u8 m_pad4c[0x8C - 0x4C];
     s32 m_count8c;         // +0x8C counters bumped while scanning the table
     s32 m_count90;         // +0x90
-};
-
-struct Unk_DllVSDemo_vtable_000033F4::Data {
-    u8 unk_0[0x2C];
-    u8 m_2c;
 };
 
 #endif
