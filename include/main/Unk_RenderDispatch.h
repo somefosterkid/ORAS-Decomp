@@ -189,7 +189,7 @@ struct Unk_RenderGlobals {
     f32 m_b0;  // height over texture height
     s32 m_b4;
     u8 pad_b8[0x18];
-    s32 m_d0;  // +0xd0, landlint_m2c owner fold
+    struct Unk_main_Ctl* m_d0;  // +0xd0
 };
 
 struct Unk_RenderFunctor {
@@ -205,6 +205,7 @@ void sub_main_00375FDC(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass
 void sub_main_003760A8(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
 void sub_main_00376424(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
 void sub_main_003765C8(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
+void sub_main_00376500(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
 void sub_main_003766A8(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
 void sub_main_0037674C(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
 void sub_main_002EC540(Unk_MeshRenderer* renderer, Unk_RenderMesh* mesh, Unk_RenderModel* model);
