@@ -38,6 +38,7 @@ public:
 struct Unk_Pane_00382CA4 {
     u8 pad_0[0x1C];
     Unk_Desc_00382CA4 *m_1C;
+    u8 pad_20[0x20];
 };
 
 struct Unk_Owner_00382CA4 {

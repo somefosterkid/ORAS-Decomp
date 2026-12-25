@@ -5,7 +5,7 @@
 #include "DllPuzzle/sub_DllPuzzle_000003D0.h"
 #include "DllPuzzle/sub_DllPuzzle_00000678.h"
 #include "DllPuzzle/sub_DllPuzzle_00002AB0.h"
-#include "DllPuzzle/Unk_sub_DllPuzzle_00005AC4_Arg0.h"
+#include "DllPuzzle/Unk_DllPuzzle_vtable_0000F530.h"
 #include "Unk_main_vtable_005DE89C.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -19,7 +19,7 @@ extern "C" void sub_DllPuzzle_00002238(void *a0);
 
 extern "C" void sub_DllPuzzle_00002BBC(void *a0);
 extern "C" void sub_DllPuzzle_00002D5C(void *a0);
-extern "C" void sub_DllPuzzle_00005AC4(Unk_sub_DllPuzzle_00005AC4_Arg0 *param_1, u32 param_2, Unk_main_vtable_005DE89C *param_3, Unk_main_vtable_005DE89C *param_4) {
+extern "C" void sub_DllPuzzle_00005AC4(PuzzlePartDC *param_1, u32 param_2, Unk_main_vtable_005DE89C *param_3, Unk_main_vtable_005DE89C *param_4) {
   int iVar1;
   
   switch((u32)param_1->m_48) {
