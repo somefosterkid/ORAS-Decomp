@@ -1,6 +1,7 @@
 //! 0x003474D4 sub_main_003474D4
 #include "types.h"
 #include "proto/sub_main_0036B4C4.h"
+#include "main/Unk_main_003474D4.h"
 #include "proto/sub_main_0036B7D8.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -10,20 +11,20 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void _ZdlPv(...);
-extern "C" undefined4 sub_main_003474D4(u8 *param_1)
+extern "C" undefined4 sub_main_003474D4(Unk_main_003474D4 *param_1)
 {
   int iVar1;
   
-  if (*(int *)(param_1 + 4) != 0) {
-    iVar1 = sub_main_0036B4C4();
+  if (param_1->m_4 != 0) {
+    iVar1 = sub_main_0036B4C4(param_1->m_4);
     if (iVar1 != 0) {
       return 1;
     }
-    if (*(int *)(param_1 + 4) != 0) {
+    if (param_1->m_4 != 0) {
       sub_main_0036B7D8();
       _ZdlPv();
     }
-    *(undefined4 *)(param_1 + 4) = 0;
+    param_1->m_4 = 0;
   }
   return 0;
 }

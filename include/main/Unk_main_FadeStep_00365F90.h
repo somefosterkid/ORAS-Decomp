@@ -7,15 +7,20 @@
 struct Unk_main_FadeTarget_00365F90;
 struct Unk_main_FadeStep_00365F90 {
     Unk_main_FadeTarget_00365F90 *m_target0;
-    u8 unk_4[5];
+    s32 m_4;
+    u8 m_8;
     u8 m_cmd9;
-    u8 unk_A[6];
+    u8 unk_A[2];
+    u32 m_c;
     s16 m_arg10;
     s16 m_arg12;
     f32 m_span14;
     f32 m_pos18;
     f32 m_speed1C;
-    u8 m_queue20[4];
+    union {
+        u8 m_queue20[4];
+        u16 m_front20;  // the first two commands, cleared together
+    };
     s32 m_queued24;
     u8 m_pending28;
     u8 m_apply29;

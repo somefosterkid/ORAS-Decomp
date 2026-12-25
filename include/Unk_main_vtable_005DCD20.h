@@ -15,12 +15,25 @@ struct Unk_main_vtable_005DCD20_Poly {
     virtual void vf6();
 };
 
+struct Unk_main_0049A658_File;
+
 // the object at +0x8: deleted through its virtual destructor after sub_main_003560F0
 struct Unk_main_vtable_005DCD20_Obj {
     virtual ~Unk_main_vtable_005DCD20_Obj();
+    u32 m_4;    // released through sub_main_00139404
+    u32 unk_8;
+    void *m_C;  // the manager both handles are given back to
+    u8 unk_10[0x44];
+    s32 m_54;   // kind
+    u32 unk_58;
+    void *m_5C;  // heap block
+    s32 m_60;
+    Unk_main_0049A658_File *m_64;  // the pending file request
+    u8 unk_68[0x16];
+    s16 m_7E;   // load step
 };
 
-extern "C" void sub_main_003560F0(Unk_main_vtable_005DCD20_Obj* p);
+extern "C" s32 sub_main_003560F0(Unk_main_vtable_005DCD20_Obj* p);
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
