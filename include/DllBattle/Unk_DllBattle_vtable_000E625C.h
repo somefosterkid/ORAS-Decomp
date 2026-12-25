@@ -43,6 +43,14 @@ struct Unk_DllBattle_000E625C_ItemList {
     Unk_DllBattle_000E625C_Item** m_items8;
 };
 
+struct Unk_DllBattle_000D0AB4;
+struct Unk_main_Heap;
+// what DllBattle:0x000D0B04 is started with (only the heap of the model table is read here)
+struct Unk_DllBattle_000D0B04_Arg {
+    u32 m_0;
+    Unk_main_Heap *m_4;
+};
+
 struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     virtual void vf6();
     virtual void vf7();
@@ -130,8 +138,8 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
         return 0;
     }
     u8 unk_174[0x8];
-    u32 m_17c;  // fieldinfer: +0x17c, 2 fn (asm)
-    u32 m_180;  // +0x180 (g6t204: from the per-function layouts)
+    s32 m_17c;                       // +0x17c, the count of m_180 (DllBattle:0x000D0B04, signed)
+    Unk_DllBattle_000D0AB4 *m_180;  // +0x180, one table per model (new[] on the arg heap)
 };
 
 void sub_0056DA8C(u32 target, const void* owner, void* area, float scale);

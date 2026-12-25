@@ -12,6 +12,7 @@ struct Unk_DllFieldEventPlayer_vtable_000043C0_20;
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllFieldEventPlayer_vtable_000043C0 : public Unk_main_vtable_005D47C0 {
 public:
+    __forceinline Unk_DllFieldEventPlayer_vtable_000043C0(void* heap) : Unk_main_vtable_005D47C0(heap) { m_18 = 0; }
     virtual ~Unk_DllFieldEventPlayer_vtable_000043C0();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
