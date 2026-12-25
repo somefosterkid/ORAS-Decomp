@@ -9,10 +9,12 @@ public:
     virtual ~Unk_main_005DD1EC_Owned();
 };
 
-extern "C" s32 sub_main_00117550(void *dev, u32 i);
+struct Unk_InputPad;
+extern "C" Unk_InputPad *sub_main_00117550(void *dev, u32 i);
 extern "C" Unk_main_005DD1EC_Owned **sub_main_00123574(u32 size, s32 heap);
 extern "C" void sub_main_0034BAC0(void *self, s32 a, s32 heap);
-extern "C" s32 sub_main_004C810C(void *p, s32 i);
+struct Unk_InputStick;
+extern "C" Unk_InputStick *sub_main_004C810C(void *p, s32 i);
 
 void sub_00126174(s32 a, s32 b, s32 c);   // return-only (inlined by the linker)
 

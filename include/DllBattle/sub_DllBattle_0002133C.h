@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_0002133C(s32 a0, s32 a1, s32 a2, s32 a3);
+extern "C" void sub_DllBattle_0002133C(struct BtlServerFlow *flow, u32 kind, s32 a2, s32 a3);
 
 #endif

@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_DLLTOWNMAP_000007F0_H
 
 #include "types.h"
+class Unk_main_LytUtil;
 
-extern "C" u32 sub_DllTownmap_000007F0(void *a0);
+extern "C" Unk_main_LytUtil *sub_DllTownmap_000007F0(void *a0);
 
 #endif

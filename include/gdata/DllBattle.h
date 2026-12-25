@@ -58,6 +58,6 @@ extern "C" u8 data_DllBattle_000E0AE0[];
 extern s32 data_DllBattle_000E5E8C;
 extern s32 data_DllBattle_001091FC;
 extern s32 data_DllBattle_00109220;
-extern s32 data_DllBattle_00109444;
+extern s32 data_DllBattle_00109444[15][4];
 
 #endif

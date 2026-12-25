@@ -2,6 +2,7 @@
 #define G6_UNK_SUB_0041DE4C_H
 #include "types.h"
 #include "main/Unk_main_EntryList_0041D98C.h"
+class Unk_main_vtable_005E1014;
 
 class Unk_sub_0041DE4C_Obj : public Unk_main_EntryList_0041D98C {
 public:
@@ -18,7 +19,7 @@ struct Unk_sub_0041DE4C_Node {
 
 struct Unk_sub_0041DE4C_List {
     void *m_0;
-    void *m_4;
+    Unk_main_vtable_005E1014 *m_4;
     Unk_sub_0041DE4C_Node *m_8;
     Unk_sub_0041DE4C_Node *m_c;
 };

@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" u32 sub_main_00117550(u32 a0, s32 a1);
+struct Unk_InputPad;
+extern "C" Unk_InputPad *sub_main_00117550(void *a0, u32 a1);
 
 #endif

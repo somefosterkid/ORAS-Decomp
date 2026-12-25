@@ -4,6 +4,8 @@
 #include "main/Unk_main_PlainOwners.h"
 #include "proto/sub_00139DA4.h"
 
+struct Unk_main_struct_00402734_A1;
+
 // The list the host walks: Get(i) is virtual slot 0, Count() slot 5.
 struct Unk_main_vtable_005E0E38_Source {
     virtual u32 Get(u32 index);
@@ -36,7 +38,8 @@ struct Unk_main_vtable_005E0E38 {
     virtual void vf10(u32 a1, u32 a2);  // slot 10 (typeinfer: vtable of 12 slots in the binary)
     virtual void vf11(u32 a1);  // slot 11 (typeinfer: vtable of 12 slots in the binary)
 
-    u8 m_pad04[0x8];
+    u8 m_pad04[0x4];
+    Unk_main_struct_00402734_A1 *m_8;  // +0x8, the save 0x004EB40C reads
     Unk_Deletable *m_c;   // +0xc
     Unk_Deletable *m_10;  // +0x10
     Unk_main_vtable_005E0E38_Source *m_source;

@@ -4,6 +4,7 @@
 #define INCLUDE_GDATA_MAIN_H
 
 #include "types.h"
+#include "main/Unk_main_obj_0062F7D8.h"
 
 struct Unk_main_0044E830;
 
@@ -53,7 +54,7 @@ extern s32 data_00587260;
 extern s32 data_00587420;
 extern u8 data_00587658[];
 extern s32 data_005885D0;
-extern s32 data_005886AC;
+extern u8 data_005886AC[4][0x18];
 extern u8 data_0058870C[];
 extern "C" u8 data_00589100[];
 extern "C" u8 data_00589120[];
@@ -313,7 +314,7 @@ extern void * data_0062F7C4;
 extern u32 data_0062F7C8;
 extern "C" u32 data_0062F7CC;
 extern u32 data_0062F7D4;
-extern u32 data_0062F7D8;
+extern Unk_main_obj_0062F7D8 *data_0062F7D8;
 extern u32 data_0062F7E8;
 extern u32 data_0062F7F0;
 extern u32 data_0062F7F4;

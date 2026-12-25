@@ -29,7 +29,7 @@ extern "C" s32 sub_DllTownmap_00000360(s32);
 extern "C" s32 *sub_DllTownmap_00000368(s32);
 extern "C" s32 sub_DllTownmap_00000370(void *, int, int, int);
 #include "DllTownmap/sub_DllTownmap_00000378.h"
-extern "C" s32 sub_DllTownmap_00000380(s32, f32);
+#include "DllTownmap/sub_DllTownmap_00000380.h"
 
 
 

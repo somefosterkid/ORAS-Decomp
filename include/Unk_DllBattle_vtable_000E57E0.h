@@ -123,7 +123,8 @@ struct Unk_DllBattle_Ctx {
     u8 m_7ec[10];  // +0x7ec: five pairs of viewer numbers (Cmd::Step7608 looks a number up in both halves)
     u8 unk_7f6[0x1f];
     u8 m_815;
-    u8 unk_816[6];
+    u8 m_816;  // +0x816: low bit is the side parity (0x00078E88)
+    u8 unk_817[5];
     u8 m_81c;  // +0x81c: bit 2 read by Cmd::StepF414
     u8 unk_81d[0xb];
     Unk_DllBattle_Cmd *m_828[4];  // +0x828: one command object per number
