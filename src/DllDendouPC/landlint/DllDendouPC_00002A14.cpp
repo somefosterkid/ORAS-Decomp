@@ -14,12 +14,12 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllDendouPC_000004F8(void);
-extern "C" s32 sub_DllDendouPC_00000500(s32, s32);
+extern "C" s32 sub_DllDendouPC_00000500(Unk_ZukanHelper68 *, Unk_main_00470D4C *);
 extern "C" s32 sub_DllDendouPC_00000508(Unk_DllDendouPC_struct_0000128C_8 *);
 extern "C" s32 sub_DllDendouPC_00000510(Unk_DllDendouPC_struct_0000128C_8 *);
 extern "C" s32 sub_DllDendouPC_00000518(Unk_DllDendouPC_struct_0000128C_8 *);
 extern "C" s32 sub_DllDendouPC_00000520(Unk_DllDendouPC_struct_0000128C_8 *);
-extern "C" s32 sub_DllDendouPC_00000528(s32, s32);
+extern "C" s32 sub_DllDendouPC_00000528(Unk_main_00470D4C *, s32);
 
 
 
@@ -34,7 +34,7 @@ static inline bool Stop(Unk_DllDendouPC_struct_0000128C_8C *temp_r5) {
             return 0;
         }
         if (temp_r5->m_2a == 1) {
-            s32 h = temp_r5->m_24;
+            Unk_main_00470D4C *h = temp_r5->m_24;
             if (h != 0) {
                 sub_DllDendouPC_00000528(h, temp_r5->m_10);
                 temp_r5->m_2a = 0U;
