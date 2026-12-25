@@ -4743,7 +4743,7 @@ DllField,000010D8,code.bin,003B5E0C,003B6098,sub_003B6098,anon,moved
 DllField,000010E0,code.bin,004CED28,004CEF2C,sub_004CEF2C,anon,moved
 DllField,000010E8,code.bin,001775AC,00177534,sub_00177534,anon,differs
 DllField,000010F0,code.bin,00403C3C,00403FA8,sub_00403FA8,anon,moved
-DllField,000010F8,code.bin,00403A40,00403DAC,sub_00403DAC,anon,moved
+DllField,000010F8,code.bin,00403A40,00403DAC,sub_main_00403DAC,anon,moved
 DllField,00001100,code.bin,00403C44,00403FB0,sub_00403FB0,anon,moved
 DllField,00001108,code.bin,004CECE8,004CEEEC,sub_004CEEEC,anon,moved
 DllField,00001110,code.bin,004CED20,004CEF24,sub_004CEF24,anon,moved
