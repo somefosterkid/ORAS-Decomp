@@ -7,13 +7,7 @@
 #include "DllField/Unk_DllField_vtable_00106E1C.h"
 #include "DllField/Unk_DllField_vtable_00106DFC.h"
 
-class Unk_main_vtable_005DD490;
-
 // the three rows the constructor (DllField:0x000107B8) sets up: 7 ids per row, then one more id per row
-struct Unk_DllField_Row_000FD7E4 {
-    s32 m_0[7];
-};
-
 struct Unk_DllField_Table_000FD7E4 {
     Unk_DllField_Row_000FD7E4 m_0[3];
     s32 m_54[3];
