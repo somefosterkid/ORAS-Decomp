@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllField_000029B0(u32 a0, s32 a1);
+struct Unk_InputPad;
+extern "C" u32 sub_DllField_000029B0(Unk_InputPad *pad, s32 a1);
 
 #endif

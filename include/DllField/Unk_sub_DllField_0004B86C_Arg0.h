@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllField_0004B86C_Arg0 {
     u8 pad_0[12];
-    u32 m_c;
+    void *m_c;
 };
 
 #endif
