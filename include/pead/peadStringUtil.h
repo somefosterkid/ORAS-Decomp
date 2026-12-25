@@ -30,6 +30,8 @@ public:
         s32 mIndex;
     };
 
+    SafeStringBase() {}
+    explicit SafeStringBase(const T* top) : mStringTop(top) {}
     virtual ~SafeStringBase() {}
 
     iterator begin() const { return iterator(this, 0); }
@@ -69,6 +71,12 @@ template <typename T>
 class BufferedSafeStringBase : public SafeStringBase<T> {
 public:
     BufferedSafeStringBase() {}
+    __forceinline BufferedSafeStringBase(T* buffer, s32 size) : SafeStringBase<T>(buffer), mBufferSize(size) {
+        getMutableStringTop_()[mBufferSize - 1] = 0;
+        clear();
+    }
+    __forceinline T* getMutableStringTop_() { return const_cast<T*>(this->mStringTop); }
+    __forceinline void clear() { getMutableStringTop_()[0] = 0; }
 
 protected:
     s32 mBufferSize;
