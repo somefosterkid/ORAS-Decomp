@@ -13,21 +13,34 @@ public:
 
 // the field table the global data_DllField_00142288 points to
 struct FieldShareTbl {
-    void* m_0;
-    u8 unk_4[0x1c - 4];
+    u32 m_0;    // resource id, loaded before the objects (DllField 0005E548)
+    s32 m_4[6];
     FieldShareSlot* m_1c[6];
-    void* m_34[6];
-    void* m_4c[6];
+    u32* m_34[6];
+    u32 m_4c[6];
     void* m_64[6];
     void* m_7c;
     u8 m_80;
-    u8 unk_81[3];
+};
+
+// the first table of that global: 0xb4 bytes (allocated by DllField 0005EE28)
+struct FieldShareMoveTbl {
+    u32 m_0;
+    s32 m_4[6];
+    void* m_1c[6];
+    u32 m_34[6];
+    void* m_4c[2];
+    u32 m_54[2];
+    FieldShareSlot* m_5c[2];
+    FieldShareSlot* m_64[2];
+    FieldShareSlot* m_6c[6];
     FieldShareObj* m_84[6];
     u32 m_9c;
+    u8 unk_a0[0xb4 - 0xa0];
 };
 
 struct FieldShareGlob {
-    void* m_0;
+    FieldShareMoveTbl* m_0;
     FieldShareTbl* m_4;
 };
 

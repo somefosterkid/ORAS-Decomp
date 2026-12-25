@@ -25,6 +25,15 @@ public:
     u32 m_1fff8;
 };
 
+// five words the script request DllField 000577E4 hands on (guessed layout)
+struct FieldPos1D0 {
+    u8 m_00[0xA];
+    u16 m_0a;
+    u16 m_0c;
+    u16 m_0e;
+    u16 m_10;
+};
+
 class FieldSysSub1C {
 public:
     FieldWork* m_work;  // 0x00
@@ -33,6 +42,8 @@ public:
     void* m_14;                 // the party (sub_004D3630 counts its members)
     u8 m_unk18[0x24 - 0x18];
     void* m_24;
+    u8 m_unk28[0x1D0 - 0x28];
+    FieldPos1D0 m_1d0;
 };
 
 // The object at +0xAA0 of the 0x100 sub-object (guessed name).
@@ -104,6 +115,7 @@ public:
 
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp)
     FieldMgrAA0* GetAA0() const;
+    void* GetBC0() const;
 };
 
 // read through FieldMgr48::m_60 (DllField 00054C4C): the event manager of the player events
@@ -130,7 +142,7 @@ public:
     u8 m_unk00[0x60];
     FieldMgr60* m_60;
     u8 m_unk64[0xf4 - 0x64];
-    void* m_f4;                 // asked by sub_004D8778 (DllField 000DE430)
+    void* m_f4;                 // asked by sub_004D8778 (DllField 000DE430), read by sub_004D88E8 (000577E4)
     u8 m_unkF8[0x100 - 0xf8];
     FieldMgr100* m_100;
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp);

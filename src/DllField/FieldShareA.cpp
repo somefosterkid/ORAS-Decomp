@@ -11,7 +11,7 @@ extern "C" s32 sub_DllField_00000B30(void* a0, u32 a1);
 extern "C" s32 sub_DllField_00001990(void* a0, void* a1);
 extern "C" void sub_DllField_000031F8(void* a0, void* a1, s32 a2);
 extern "C" void sub_DllField_000002D8(void* a0);
-extern "C" void sub_DllField_00001998(void* a0, void* a1);
+extern "C" void sub_DllField_00001998(void* a0, u32 a1);
 extern FieldShareGlob data_DllField_00142288;
 
 //! DllField:0x0005E464 f_DllField_0005E464
@@ -19,11 +19,11 @@ extern "C" s32 f_DllField_0005E464(void)
 {
     Unk_F36Sys2* o = sub_003FE92C()->m_sys0C;
     void* a0 = sub_DllField_0008886C(o->m_mgr48);
-    void** pp = &data_DllField_00142288.m_0;
+    FieldShareMoveTbl** pp = &data_DllField_00142288.m_0;
     if (*pp == 0) {
         sub_DllField_00000330(0, 0, 0);
     }
-    FieldShareTbl* tbl = (FieldShareTbl*)*pp;
+    FieldShareMoveTbl* tbl = *pp;
     s32 n = 0;
     void* v = o->m_obj1C->m_obj14;
     u32 cnt = sub_DllField_00000B28(v);
@@ -48,12 +48,12 @@ extern "C" s32 f_DllField_0005E388(void* self, FieldShareReq* req)
     u32 a = (u16)req->m_4;
     u32 b = (u16)req->m_8;
     if (!data_DllField_00142288.m_0) sub_DllField_00000330(0, 0, 0);
-    FieldShareTbl* tbl = (FieldShareTbl*)data_DllField_00142288.m_0;
+    FieldShareMoveTbl* tbl = data_DllField_00142288.m_0;
     FieldShareMgr* mgr = (FieldShareMgr*)sub_003FE92C()->m_sys0C->m_mgr48;
     void* k = mgr->m_24;
     if (a >= 6) sub_DllField_00000330(0, 0, 0);
     if (b >= 2) sub_DllField_00000330(0, 0, 0);
-    tbl->m_84[a]->vf13(k, tbl->m_4c[4 + b], 0, 0, -1, 0);
+    tbl->m_84[a]->vf13(k, tbl->m_5c[b], 0, 0, -1, 0);
     tbl->m_84[a]->vf14(0, 0.0f);
     tbl->m_9c = b;
     return 0;

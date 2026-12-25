@@ -8,6 +8,7 @@ __aeabi_vec_ctor_nocookie_nodtor = DllField:0x000004A0
 _ZnajP13Unk_main_Heap = DllField:0x000004B0
 _ZnajP17Unk_DllField_Heap = DllField:0x000004B0
 _ZnajP17Unk_DllField_Heap = DllField:0x000004B0
+__aeabi_memclr4 = DllField:0x00000520
 __aeabi_vec_dtor = DllField:0x00000720
 _ZN25Unk_DllField_AA50Member08D1Ev = DllField:0x00000828
 g_DllField_DrawCodes = DllField:0x0000087C

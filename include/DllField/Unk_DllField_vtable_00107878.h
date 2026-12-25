@@ -12,6 +12,7 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllField_vtable_00107878 : public Unk_main_vtable_005D47C0 {
 public:
+    __forceinline Unk_DllField_vtable_00107878(void *heap) : Unk_main_vtable_005D47C0(heap), m_18(0) { m_78 = 0x25; }
     virtual ~Unk_DllField_vtable_00107878();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
