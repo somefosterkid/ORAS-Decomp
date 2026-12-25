@@ -12,6 +12,13 @@ public:
     void *m_10;    // the actor object the handlers act on (DllField 000535A8)
     u8 m_unk14[0x134 - 0x14];
     u32 m_134;
+    u8 m_unk138[0x14C - 0x138];
+    struct FieldScriptActorSlot {
+        u16 m_actor;
+        u16 m_02;
+        u32 m_04;
+        u32 m_08;
+    } m_14c[2];  // DllField 00055504 reads the actor id of one
 };
 
 // Sub-object of the script machine that owns the field work area at 0x90 (names are guesses).

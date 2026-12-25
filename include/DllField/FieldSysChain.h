@@ -27,7 +27,11 @@ public:
 
 // five words the script request DllField 000577E4 hands on (guessed layout)
 struct FieldPos1D0 {
-    u8 m_00[0xA];
+    u8 m_00;                    // state the script request reports (DllField 000563E4)
+    u8 m_01[3];
+    u32 m_04;
+    u8 m_08;
+    u8 m_09;
     u16 m_0a;
     u16 m_0c;
     u16 m_0e;
@@ -40,7 +44,8 @@ public:
     void* GetEventFlags() { return m_work->m_eventFlags; }
     u8 m_unk04[0x14 - 0x04];
     void* m_14;                 // the party (sub_004D3630 counts its members)
-    u8 m_unk18[0x24 - 0x18];
+    u8 m_unk18[0x20 - 0x18];
+    void* m_20;                 // handed on by DllField 0005B1E8
     void* m_24;
     u8 m_unk28[0x1D0 - 0x28];
     FieldPos1D0 m_1d0;
@@ -67,6 +72,8 @@ struct FieldRecWork {
     u8 m_unk00[0x28];
     FieldRec m_28;
     FieldRec m_50;
+    u8 m_unk78[0xA4 - 0x78];
+    struct Unk_DllField_struct_00094C64* m_a4;   // may be missing (DllField 00055244)
 };
 
 class FieldMgrAA0 {

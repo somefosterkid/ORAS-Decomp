@@ -1,0 +1,3 @@
+# DllUSPassage: names for match.py (tools/g6/symbols.py add)
+_ZTV22Unk_PassageCameraDummy = DllUSPassage:0x00003480
+_ZTV14Unk_PassageSeq = DllUSPassage:0x00003498

@@ -61,12 +61,7 @@ public:
     Unk_DllUSPassage_vtable_000034E0_Poly *m_24;  // +0x24, 2 fn, slots called 0x4,0x40,0x48
     u8 m_28;  // +0x28, 1 fn
     u8 unk_29[0x33];
-    u32 m_5c;  // +0x5c, 1 fn
-    u32 m_60;  // +0x60, 1 fn
-    u32 m_64;  // +0x64, 1 fn
-    u32 m_68;  // +0x68, 1 fn
-    u32 m_6c;  // +0x6c, 1 fn
-    u32 m_70;  // +0x70, 1 fn
+    u32 m_5c[6];  // +0x5c: filled one per matching list entry (00001D5C)
     u8 unk_74[0x30];
     void * m_a4;  // +0xa4, 1 fn
     void * m_a8;  // +0xa8, 1 fn

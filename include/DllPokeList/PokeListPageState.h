@@ -9,7 +9,9 @@ struct PokeListPageState {
     union {
         u8 m_bytes[0x4b];  // +0x40: page of each slot, +0x43: selection of each page (8 slots)
         struct {
-            u8 m_00[0x40];
+            u8 m_00[0x28];
+            s8 m_28;  // +0x28: what slot 7 shows (0x2B08)
+            u8 m_29[0x17];
             u8 m_slotPage[3];  // +0x40
             u8 m_page[8];      // +0x43: the page of each party slot
         };

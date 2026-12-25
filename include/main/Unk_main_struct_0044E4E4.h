@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_main_struct_0044E4E4 {
-    u8 pad_0[0x4];
+    u32 m_0;
     u32 m_4;
     u32 m_8;
 };

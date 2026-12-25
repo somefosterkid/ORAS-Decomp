@@ -3,22 +3,11 @@
 #include <stddef.h>
 #include "types.h"
 #include "Vec3.h"
+#include "Unk_DllUSPokecen_vtable_00001094.h"
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
 
-struct Unk_PassageHeap;
-struct Unk_PassageRes;
-
-struct Unk_PassageObj {
-    u8 unk_0[0x40];
-};
-
-struct Unk_PassageArg {
-    u32 unk_0;
-    Unk_PassageHeap *m_4;
-    u8 unk_8[0x8];
-    Unk_PassageRes *m_10;
-    u8 unk_14[0xdc];
-    u16 m_f0;
-};
+// the constructor argument: the field context (the mangled name keeps this class)
+struct Unk_PassageArg : public Unk_Pokecen_Owner {};
 
 // RTTI: BigFourCameraDummyModel (vtable DllUSPassage:0x3488)
 class Unk_PassageCameraDummy {
@@ -36,31 +25,21 @@ public:
 };
 
 // vtable DllUSPassage:0x34A0
-class Unk_PassageSeq {
+class Unk_PassageSeq : public Unk_iface_field_FieldUniqueSequence {
 public:
-    Unk_PassageSeq(Unk_PassageArg *arg);
+    explicit Unk_PassageSeq(Unk_PassageArg *arg);
     static void *operator new(size_t, void *p) { return p; }
-    virtual void vf0();
-    virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
     virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    Unk_PassageArg *m_4;
     Unk_PassageArg *m_8;
-    Unk_PassageHeap *m_c;
-    Unk_PassageRes *m_10;
+    Unk_main_Heap *m_c;
+    void *m_10;
     s8 m_14;
     u8 unk_15[0x3];
-    Unk_PassageObj *m_18;
+    Unk_Pokecen_Object *m_18;
     u8 m_1c;
     s8 m_1d;
     u8 unk_1E[0x52];
