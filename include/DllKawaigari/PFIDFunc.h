@@ -25,6 +25,7 @@ struct PfidPointS32 {
     s32 x;
     s32 y;
     PfidPointS32();            // DllKawaigari:000385D0, empty
+    PfidPointS32(s32 px, s32 py) : x(px), y(py) {}
     PfidPointS32 &operator=(const PfidPointS32 &o)
     {
         x = o.x;
