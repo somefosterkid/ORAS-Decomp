@@ -55,8 +55,27 @@ struct Unk_2CE24_Args {
     Unk_2CE24_Field *m_48;
 };
 
+struct Unk_DllField_struct_00038BD4;
+struct Unk_F36Owner1B0;
+class Unk_2CE24_Heap;
+
+// The archive that 0x0002B428 opens on the loaded file (code.bin 0x000F68 / 0x000F80 of the module's imports).
+struct Unk_2CE24_Arc {
+    void *m_0;
+};
+
+// An extra animation of one actor: loaded in steps by 0x0002B428, started by 0x0002B30C.
 struct Unk_2CE24_Effect {
-    u8 m_0[0x28];
+    u32 m_step;    // +0x00
+    u8 m_4;        // +0x04, 0: only step 4 is left
+    void *m_8;     // +0x08, the file reader
+    void *m_c;     // +0x0c, the loaded file
+    Unk_2CE24_Arc m_arc;  // +0x10
+    Unk_2CE24_Heap *m_heap;   // +0x14
+    Unk_2CE24_Heap *m_heap1;  // +0x18
+    s32 m_fileId;  // +0x1c
+    Unk_DllField_struct_00038BD4 *m_actor;  // +0x20, set for one kind of actor
+    Unk_F36Owner1B0 *m_model;               // +0x24, set for the other
 };
 
 struct Unk_2CE24_Pipe {
