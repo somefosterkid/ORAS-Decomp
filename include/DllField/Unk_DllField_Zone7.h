@@ -47,7 +47,7 @@ struct Unk_DllField_Zone7 {
     u8 m_unk10[4];
     f32 m_14;
     u8 m_unk18[8];
-    void* m_20;
+    struct Unk_WazaOmoidashiList* m_20;
     void* m_24;
     u32 m_28;
     u8 m_unk2c[0xc9c];

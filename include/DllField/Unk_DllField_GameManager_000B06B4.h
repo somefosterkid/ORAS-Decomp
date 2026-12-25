@@ -9,7 +9,9 @@ struct Unk_DllField_GameData_000B06B4;
 struct Unk_DllField_GameManager_000B06B4 {
     u8 unk_0[0x1C];
     Unk_DllField_GameData_000B06B4 *m_1c;
-    u8 unk_20[0x1C];
+    u8 unk_20[4];
+    void *m_24;
+    u8 unk_28[0x14];
     void *m_3c;  // +0x3c, the matching library the PssSubProc classes keep
 };
 

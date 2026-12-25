@@ -14,8 +14,8 @@ public:
 };
 
 extern "C" {
-void sub_DllField_0000EC58(Unk_DllField_0000EDBC* self, Unk_DllField_0000EDBC_View* view, Unk_FieldUnit_0016BD7C* unit, int flag);
-void sub_DllField_0000EAF8(Unk_DllField_0000EDBC* self, Unk_DllField_0000EDBC_View* view, Unk_FieldUnit_0016BD7C* unit, int flag);
+int sub_DllField_0000EC58(Unk_DllField_0000EDBC* self, Unk_DllField_0000EDBC_View* view, Unk_FieldUnit_0016BD7C* unit, int flag);
+int sub_DllField_0000EAF8(Unk_DllField_0000EDBC* self, Unk_DllField_0000EDBC_View* view, Unk_FieldUnit_0016BD7C* unit, int flag);
 void sub_DllField_000933B0(Unk_DllField_0000EDBC_View* view, const Unk_Key16_0016BD7C& key, bool on);
 void sub_DllField_00093298(Unk_DllField_0000EDBC_View* view, const Unk_Key16_0016BD7C& key, bool on);
 void sub_DllField_0000B1C0(Unk_DllField_0000EDBC_View* view, const Unk_Key16_0016BD7C& key, u32 value);
