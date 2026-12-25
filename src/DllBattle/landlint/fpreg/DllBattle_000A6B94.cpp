@@ -90,7 +90,7 @@ extern "C" s32 sub_DllBattle_000528BC(Unk_main_vtable_005DE3BC *a0, s32 a1);
 
 
 
-extern "C" void sub_DllBattle_000A6B94(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_DllBattle_000A6B94(void *arg0, s32 arg1, s32 arg2) {
     sub_00139A34(data_DllBattle_0000F474.m_14[6], arg1, data_DllBattle_0000F474.m_c);
     sub_DllBattle_000528BC(data_DllBattle_0000F474.m_c, arg2);
     sub_0013D2D8(data_DllBattle_0000F474.m_8, arg0, data_DllBattle_0000F474.m_c);
