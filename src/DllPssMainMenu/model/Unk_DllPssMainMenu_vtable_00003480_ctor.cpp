@@ -14,7 +14,7 @@ inline Unk_DllPssMainMenu_vtable_000033D0::Unk_DllPssMainMenu_vtable_000033D0(vo
     m_25 = 0;
     m_27 = 0;
     m_26 = 0;
-    m_20 = arg;
+    m_20 = static_cast<Unk_DllPssMainMenu_Params *>(arg);
     Unk_DllPssMainMenu_App *app = sub_0014E380();
     m_b4 = app->m_58;
     m_b8 = &app->m_1c->m_0->m_1eaac;
