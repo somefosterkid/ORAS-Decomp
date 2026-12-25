@@ -4,6 +4,11 @@
 #include "main/Unk_sub_004C6588_Arg0.h"
 struct PokeListMsgData;
 struct PokeListWordSet;
+// the message data and word set the number drawing call takes by value (r2:r3; 0x9850 loads them with one ldrd)
+struct PokeListMsgSource {
+    PokeListMsgData *m_data;
+    PokeListWordSet *m_words;
+};
 // the object at +8 of the view: two words handed to the number drawing call
 struct PokeListDrawTarget {
     u32 m_0;

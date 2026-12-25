@@ -61,14 +61,14 @@ public:
     virtual void v52();
     virtual void v53();
     virtual void v54();
-    virtual void v55();
+    virtual void v55(int a1);
     virtual void v56();
     virtual void v57();
     virtual void v58();
     virtual void v59();
     virtual void v60();
     virtual void v61();
-    virtual void v62();
+    virtual void v62(u8 a1, int a2);
     virtual void v63();
     virtual void v64();
     virtual void v65();
@@ -77,6 +77,8 @@ public:
     virtual void v68();
     virtual void SetFlagA(int on);
     virtual void SetFlagB(int on);
+    u8 unk_4[0xc0];
+    u32 m_c4;  // +0xc4: set to 0x13 by 0x41D60
 };
 
 #endif
