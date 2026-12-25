@@ -64,7 +64,8 @@ struct Unk_ContestSlotData {
     u8 m_slot[4];
     Unk_ContestUiPair m_rise;  // +0x4, points display of a gain
     Unk_ContestUiPair m_fall;  // +0xc, of a loss
-    u8 unk_14[0x10];
+    Unk_ContestUiPair m_14;  // +0x14, two words read by DllContest:0000B0E8
+    Unk_ContestUiPair m_1c;  // +0x1c, two words read by DllContest:0000B0E8
     Unk_ContestUiPair m_all;  // +0x24, used when all four gauges are filled at once
     Unk_ContestUiPair m_up;
     Unk_ContestUiPair m_down;
