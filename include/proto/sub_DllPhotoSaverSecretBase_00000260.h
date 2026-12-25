@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPhotoSaverSecretBase_00000260(s32 a0, s32 a1, s32 a2);
+struct Unk_DllPhotoSaverSecretBase_vtable_00003320_Part;
+
+extern "C" s32 sub_DllPhotoSaverSecretBase_00000260(Unk_DllPhotoSaverSecretBase_vtable_00003320_Part * a0, s32 a1, s32 a2);
 
 #endif
