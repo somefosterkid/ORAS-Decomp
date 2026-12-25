@@ -21,14 +21,14 @@ class Unk_main_struct_0034B0D0;
 //   base ...::UITouchBarListener at +0x84
 // secondary vptr at +0x74 (vtable DllHologramMail:0000EF28, 7 slots)
 // secondary vptr at +0x84 (vtable DllHologramMail:0000EF4C, 3 slots)
-class Unk_DllHologramMail_EEDC_Head {
+class Unk_DllHologramMail_vtable_0000EEDC {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual ~Unk_DllHologramMail_EEDC_Head();  // slots 5,6
+    virtual ~Unk_DllHologramMail_vtable_0000EEDC();  // slots 5,6
     virtual s32 vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
@@ -57,18 +57,7 @@ public:
     f32 m_70;  // +0x70, 1 fn
     u8 unk_74[0x4];
     void * m_78;  // +0x78, 3 fn
-    u8 unk_7C[0x8];
-};
-
-// ...::UITouchBarListener, the base at +0x84
-struct Unk_DllHologramMail_TouchBarListener {
-    virtual void vfL0();
-};
-
-class Unk_DllHologramMail_vtable_0000EEDC : public Unk_DllHologramMail_EEDC_Head,
-                                            public Unk_DllHologramMail_TouchBarListener {
-public:
-    virtual ~Unk_DllHologramMail_vtable_0000EEDC();
+    u8 unk_7C[0xc];
     void * m_88;  // +0x88, 1 fn
     u32 m_8c;  // +0x8c, 2 fn
     void *m_90;  // +0x90, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
