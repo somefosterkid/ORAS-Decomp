@@ -10,14 +10,14 @@
 
 extern "C" void sub_DllSangoZukan_0001F700(Unk_DllSangoZukan_vtable_00030FF8 *self) {
     void *msg = sub_DllSangoZukan_000004E0(self->m_link18->m_8);
-    void *r6 = sub_DllSangoZukan_000004F0(msg, sub_DllSangoZukan_000004E8(self->m_link18->m_8, 0));
-    void *r5 = sub_DllSangoZukan_000004F0(msg, sub_DllSangoZukan_000004E8(self->m_link18->m_8, 2));
-    void *r3 = sub_DllSangoZukan_000004F0(msg, sub_DllSangoZukan_000004E8(self->m_link18->m_8, 1));
+    void *ptr = sub_DllSangoZukan_000004F0(msg, sub_DllSangoZukan_000004E8(self->m_link18->m_8, 0));
+    void *ptr2 = sub_DllSangoZukan_000004F0(msg, sub_DllSangoZukan_000004E8(self->m_link18->m_8, 2));
+    void *ptr3 = sub_DllSangoZukan_000004F0(msg, sub_DllSangoZukan_000004E8(self->m_link18->m_8, 1));
     if ((self->m_3c != 0) && (self->m_48->m_flag & 1)) {
-        sub_DllSangoZukan_00000500(self->m_3c, self->m_link18->m_8, 1, r3, 0);
+        sub_DllSangoZukan_00000500(self->m_3c, self->m_link18->m_8, 1, ptr3, 0);
     }
     if ((self->m_34 != 0) && (self->m_40->m_flag & 1)) {
-        sub_DllSangoZukan_00000500(self->m_34, self->m_link18->m_8, 0, r6, r5);
+        sub_DllSangoZukan_00000500(self->m_34, self->m_link18->m_8, 0, ptr, ptr2);
     }
     if (self->m_648 != 0) {
         sub_DllSangoZukan_00000CB0(self->m_648);

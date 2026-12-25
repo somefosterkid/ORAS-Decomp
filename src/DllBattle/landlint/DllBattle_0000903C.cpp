@@ -4,7 +4,7 @@
 extern "C" s32 sub_DllBattle_0000903C(Unk_DllBattle_0000903C_Obj *obj, s32 unused, Unk_DllBattle_0000903C_Arg *arg) {
     u8 id = arg->m_id;
     Unk_DllBattle_0000903C_Table *table = obj->m_8;
-    const s32 &rslot = arg->m_slot;
+    const s32 &rslot = arg->m_slot;  // needed for the match
     u8 slot = rslot;
     if (id >= 0x18) {
         sub_DllBattle_000003A8(0, 0, 0);

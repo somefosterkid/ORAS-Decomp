@@ -3,8 +3,8 @@
 #include "Unk_Result.h"
 #include "main/sub_main_00124A10.h"
 extern "C" u8 sub_main_0010F150(void) {
-    u8 sp0;
-    Unk_Result result = { (u32)sub_main_00124A10(&sp0, 1, 0x70001) };
+    u8 result2;
+    Unk_Result result = { (u32)sub_main_00124A10(&result2, 1, 0x70001) };
     Unk_PanicIfFailed(result, UNK_CURRENT_PC());
-    return sp0;
+    return result2;
 }

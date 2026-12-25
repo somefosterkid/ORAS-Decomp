@@ -21,7 +21,7 @@ extern "C" void sub_main_0044951C(void)
     u8 record[0x84];
     sub_main_004F2E34(sub_main_001F1634(&info)->m_24);
     int kHeld0 = 0;
-    const u32 none = kHeld0;
+    const u32 none = kHeld0;  // needed for the match
     if ((s32)(sub_main_001F1618(&info) & 0x80000000) < kHeld0)
         return;
     id = none;

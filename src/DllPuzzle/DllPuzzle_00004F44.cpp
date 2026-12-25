@@ -36,13 +36,9 @@ extern "C" void sub_DllPuzzle_00004F44(PuzzleBoard *self) {
             } else {
                 sub_DllPuzzle_000003C0(&self->m_4, self->m_14, 7, 0, 1);
                 sub_DllPuzzle_00000388(&self->m_4, self->m_14, 0x14D);
-                {
-                    PuzzleMenuSrc *src = self->m_c;
-                    {
-                        void *data = src->m_20;
-                        sub_DllPuzzle_00000390(&self->m_4, self->m_14, 0x14D, data, 0x3E);
-                    }
-                }
+                PuzzleMenuSrc *src = self->m_c;
+                void *data = src->m_20;
+                sub_DllPuzzle_00000390(&self->m_4, self->m_14, 0x14D, data, 0x3E);
                 sub_DllPuzzle_000003E0(0x10003D, 0, -1, 0);
             }
         } else {

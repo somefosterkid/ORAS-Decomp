@@ -5,29 +5,29 @@
 
 static __forceinline s32 Step1(u32 v) {
     if (v == 0) return 0; return 1; }
-extern "C" s32 sub_main_004EACE8(Unk_sub_main_004EAE58_Arg0 *arg0, s32 arg1) {
-    u32 var_r0;
-    u32 var_r2;
+extern "C" s32 sub_main_004EACE8(Unk_sub_main_004EAE58_Arg0 *value, s32 value2) {
+    u32 value3;
+    u32 value4;
     int kHeld0 = 0;
-    var_r2 = kHeld0;
-    if (arg1 == kHeld0) {
-        var_r2 = arg0->m_4 & 1;
-    } else if (arg1 != 1) {
-        if (arg1 == 2) {
-            var_r0 = arg0->m_4 << 0x1D;
-            var_r2 = var_r0 >> 0x1F;
-        } else if (arg1 == 3) {
-            var_r0 = arg0->m_4 << 0x1C;
-            var_r2 = var_r0 >> 0x1F;
-        } else if (arg1 == 4) {
-            var_r0 = arg0->m_4 << 0x1B;
-            var_r2 = var_r0 >> 0x1F;
-        } else if (arg1 == 5) {
-            var_r2 = (u32) (arg0->m_4 << 0x1A) >> 0x1F;
+    value4 = kHeld0;
+    if (value2 == kHeld0) {
+        value4 = value->m_4 & 1;
+    } else if (value2 != 1) {
+        if (value2 == 2) {
+            value3 = value->m_4 << 0x1D;
+            value4 = value3 >> 0x1F;
+        } else if (value2 == 3) {
+            value3 = value->m_4 << 0x1C;
+            value4 = value3 >> 0x1F;
+        } else if (value2 == 4) {
+            value3 = value->m_4 << 0x1B;
+            value4 = value3 >> 0x1F;
+        } else if (value2 == 5) {
+            value4 = (u32) (value->m_4 << 0x1A) >> 0x1F;
         }
     } else {
-        var_r0 = arg0->m_4 << 0x1E;
-        var_r2 = var_r0 >> 0x1F;
+        value3 = value->m_4 << 0x1E;
+        value4 = value3 >> 0x1F;
     }
-    return Step1(var_r2);
+    return Step1(value4);
 }

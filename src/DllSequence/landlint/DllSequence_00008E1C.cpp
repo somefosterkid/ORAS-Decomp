@@ -17,12 +17,12 @@ extern "C" void sub_DllSequence_00008E1C(Unk_DllSequence_vtable_000181D8 *self)
     Unk_DllSequence_vtable_000181D8_Poly *obj;
     sub_DllSequence_00000458(self->m_44, self->m_5c);
     sub_DllSequence_00000468(self->m_44, self->m_48, self->m_4c, self->m_50, self->m_54);
-    int iVar2 = sub_DllSequence_00000580(self->m_3c);
-    if (iVar2 == 0) {
-        iVar2 = sub_DllSequence_00000590(self->m_3c);
-        if (iVar2 == 0) {
-            iVar2 = sub_DllSequence_000005A0(self->m_3c);
-            if (iVar2 == 0) {
+    int value = sub_DllSequence_00000580(self->m_3c);
+    if (value == 0) {
+        value = sub_DllSequence_00000590(self->m_3c);
+        if (value == 0) {
+            value = sub_DllSequence_000005A0(self->m_3c);
+            if (value == 0) {
                 sub_DllSequence_00000220(0, 0, 0);
                 return;
             }

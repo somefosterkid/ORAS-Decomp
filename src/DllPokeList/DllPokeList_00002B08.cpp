@@ -14,8 +14,8 @@ static __forceinline int Get(PokeListPageState *s, u32 i, const s32 &yes, const 
 extern "C" void sub_DllPokeList_00002B08(PokeListCursor *c)
 {
     u8 i = 0;
-    const s32 &yes = 1;
-    const s32 &no = i;
+    const s32 &yes = 1;  // needed for the match
+    const s32 &no = i;  // needed for the match
     for (; i < 8; i++) {
         int v = Get(c->m_1c, i, yes, no);
         sub_DllPokeList_00000424(c->m_c, i, v);

@@ -40,7 +40,7 @@ extern "C" u16 sub_DllStrInput_00002828(StrInputScreen *self)
             u32 n = 0;
             for (;;) {
                 if (h->m_12[n] != 0) {
-                    u16 *val = &h->m_12[n];
+                    u16 *val = &h->m_12[n];  // needed for the match
                     sub_DllStrInput_00003E18(h->m_a, 3, val, in->m_count + n, ctx);
                     sub_DllStrInput_00002E9C(h->m_a, 3, in->m_count + n, 1);
                     n += 1;

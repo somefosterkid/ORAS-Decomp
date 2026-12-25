@@ -10,36 +10,36 @@
 #include "DllSequence/sub_DllSequence_00000800.h"
 
 extern "C" s32 sub_DllSequence_0000F8AC(Unk_DllSequence_vtable_00018E54 *self) {
-    s32 var_r0;
+    s32 result;
     if (self->m_38 != 0) {
-        var_r0 = 1;
-        return var_r0;
+        result = 1;
+        return result;
     }
     switch (self->m_3c) {
     default:
         sub_DllSequence_00000220(0, 0, 0);
-        var_r0 = 0;
-        return var_r0;
+        result = 0;
+        return result;
     case 0:
         if (self->m_2c == 3) {
-            var_r0 = sub_DllSequence_00000430(self->m_c->m_27c, &self->m_44);
-            if (var_r0 != 0) {
+            result = sub_DllSequence_00000430(self->m_c->m_27c, &self->m_44);
+            if (result != 0) {
                 self->m_3c++;
             } else {
-                return var_r0;
+                return result;
             }
         }
     case 1:
     {
         Unk_sub_00470EC0_Arg0 req;
         u32 mode = self->m_2c;
-        s32 var_z = mode == 0;
+        s32 value = mode == 0;
         if (mode == 0) {
             req.m_11 = 0;
         } else {
-            var_z = mode == 1;
+            value = mode == 1;
         }
-        if (!var_z) {
+        if (!value) {
             if (mode == 2) {
                 req.m_11 = 2;
             } else if (mode == 3) {

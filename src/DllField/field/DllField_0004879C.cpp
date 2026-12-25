@@ -9,7 +9,7 @@ extern "C" f32 data_DllField_000F6F94[];
 
 extern "C" s32 sub_DllField_0004879C(FieldEventState *self) {
     FieldEventMoveStep *step = &self->m_move;
-    Vec3 sp0;
+    Vec3 vec3;
     f32 rate;
     u32 index;
     if ((u32)step->m_0 < 9U) {
@@ -19,9 +19,9 @@ extern "C" s32 sub_DllField_0004879C(FieldEventState *self) {
         } else {
             rate = data_DllField_000F6F94[index];
         }
-        sp0.Set(0.0f, 0.0f, 0.0f);
-        sp0.y = step->m_4[0] * rate;
-        sub_DllField_00001B68(self->m_0, &sp0);
+        vec3.Set(0.0f, 0.0f, 0.0f);
+        vec3.y = step->m_4[0] * rate;
+        sub_DllField_00001B68(self->m_0, &vec3);
         step->m_0++;
         return 2;
     }

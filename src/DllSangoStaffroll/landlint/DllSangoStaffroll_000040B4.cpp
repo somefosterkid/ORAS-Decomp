@@ -12,9 +12,9 @@ static inline f32 ClampF(f32 x, f32 lo, f32 hi)
     }
     return x;
 }
-extern "C" bool sub_DllSangoStaffroll_000040B4(Unk_DllSangoStaffroll_this *self, u32 param_2, int param_3)
+extern "C" bool sub_DllSangoStaffroll_000040B4(Unk_DllSangoStaffroll_this *self, u32 value, int value2)
 {
-    if (param_3 != 2) {
+    if (value2 != 2) {
         sub_DllSangoStaffroll_000001F0(0, 0, 0);
     }
     const f32 hi = 255.0f;
@@ -28,7 +28,7 @@ extern "C" bool sub_DllSangoStaffroll_000040B4(Unk_DllSangoStaffroll_this *self,
         self->m_80 = 0.0f;
         self->m_34->m_alpha = 0xff;
         self->m_40->m_alpha = 0xff;
-        { u8 *run = &self->m_7c; *run = 0; }
+        { u8 *run = &self->m_7c; *run = 0; }  // needed for the match
         return true;
     }
     return false;

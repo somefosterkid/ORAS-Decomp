@@ -15,15 +15,15 @@ s32 sub_DllField_00075C1C(const FieldSlideHit *in, void *model);
 }
 
 extern "C" s32 sub_DllField_00064BFC(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out, s32 *value) {
-  FieldSlide * self_l = self;
-  s32 * value_l = value;
-    FieldSlide * arg1_0 = self_l;
-    s32 kind = sub_DllField_00064AC0(arg1_0, in, out, value_l);
+  FieldSlide * self2 = self;  // needed for the match
+  s32 * value2 = value;  // needed for the match
+    FieldSlide * fieldSlide = self2;  // needed for the match
+    s32 kind = sub_DllField_00064AC0(fieldSlide, in, out, value2);
     s32 v;
     s32 retry = 1;
-    v = sub_DllField_00000C00(self_l->m_c);
+    v = sub_DllField_00000C00(self2->m_c);
     if (sub_DllField_000016E8(v) != 0 || sub_DllField_000016E0(v) != 0) {
         retry = 0;
     }
-    return self_l->With(in, out, kind, retry, data_DllField_000F1000.m_38, data_DllField_000F1000.m_98);
+    return self2->With(in, out, kind, retry, data_DllField_000F1000.m_38, data_DllField_000F1000.m_98);
 }

@@ -21,10 +21,10 @@ extern "C" void sub_DllPorocCase_000035B0(Unk_DllPorocCase_CaseView *view) {
     if (follower != 0) {
         Call9208(follower, 1);
     }
-    const s32 &k = 1;
+    const s32 &k = 1;  // needed for the match
     sub_DllPorocCase_00000634(view->m_d0, 0, k);
     sub_DllPorocCase_00000634(view->m_d0, 2, k);
-    const s32 &z = 0;
+    const s32 &z = 0;  // needed for the match
     sub_DllPorocCase_0000063C(view->m_c4, z);
     sub_DllPorocCase_00000634(view->m_d0, 1, z);
     sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(view), 0, 0x2DF, 1);

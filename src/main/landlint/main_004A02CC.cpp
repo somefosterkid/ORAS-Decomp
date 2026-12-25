@@ -3,14 +3,14 @@
 #include "types.h"
 #include "main/Unk_main_005E1C5C_Slot.h"
 
-extern "C" void sub_main_004A02CC(Unk_main_DressUpParam *arg0, const Unk_main_DressUpParam *arg1) {
-    s16 var_r2;
-    var_r2 = 0;
+extern "C" void sub_main_004A02CC(Unk_main_DressUpParam *dressUpParam, const Unk_main_DressUpParam *dressUpParam2) {
+    s16 index;
+    index = 0;
     do {
-        const s16 *temp_r3 = &arg1->m_4[var_r2];
-        s16 *temp_ip = &arg0->m_4[var_r2];
-        temp_ip[0] = temp_r3[0];
-        var_r2 += 2;
-        temp_ip[1] = temp_r3[1];
-    } while ((s32) var_r2 < 0xE);
+        const s16 *ptr = &dressUpParam2->m_4[index];
+        s16 *ptr2 = &dressUpParam->m_4[index];  // needed for the match
+        ptr2[0] = ptr[0];
+        index += 2;
+        ptr2[1] = ptr[1];
+    } while ((s32) index < 0xE);
 }

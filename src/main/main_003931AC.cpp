@@ -11,7 +11,7 @@ extern "C" void sub_main_003931AC(Unk_CameraOwner_0039487C *camera, f32 x, f32 y
         sub_main_00393BD0(camera, type, x, y, z);
         return;
     }
-    {
+    {  // needed for the match
         nw::gfx::CameraNode *node = camera->vf21();
         Vec3 v;
         v.x = x;

@@ -10,10 +10,10 @@ static inline void TwinHeld(Unk_MainStateSub *sub, u32 flag, int kHeld)
     scene->m_08 = flag | scene->m_08;
     sub_main_0011BF44(sub->m_04, sub_main_00115904(0x90004), kHeld);
 }
-extern "C" void sub_main_0044C588(s32 arg0)
+extern "C" void sub_main_0044C588(s32 flag2)
 {
     if (data_005F4F88.m_01 == 0) {
         return;
     }
-    TwinHeld(data_005F4F88.m_10, arg0, 10);
+    TwinHeld(data_005F4F88.m_10, flag2, 10);
 }

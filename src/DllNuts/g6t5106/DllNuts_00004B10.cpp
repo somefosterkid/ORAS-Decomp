@@ -18,11 +18,11 @@
 #include "DllNuts/sub_DllNuts_000005A0.h"
 #include "DllNuts/sub_DllNuts_00000288.h"
 
-extern "C" void sub_DllNuts_00004B10(Unk_DllNuts_Demo4B10 *self, s32 arg1, s32 arg2, s32 arg3)
+extern "C" void sub_DllNuts_00004B10(Unk_DllNuts_Demo4B10 *self, s32 value, s32 value2, s32 value3)
 {
-    switch (arg1) {
+    switch (value) {
     case 0:
-        sub_DllNuts_000011C0(self, arg2, arg3);
+        sub_DllNuts_000011C0(self, value2, value3);
         break;
     case 1:
         if (sub_DllNuts_00000248(self->m_c, 0) != 0) {

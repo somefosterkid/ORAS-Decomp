@@ -4,16 +4,16 @@
 #include "main/Unk_sub_main_0037125C.h"
 
 //softfp-evidence: DllPuzzle 0x000095FC stores the floats at [sp] on before its call through the import stub 0x00000930
-extern "C" __softfp void sub_main_0037125C(Unk_sub_main_0037125C_Arg0 *self, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 argA, f32 argB) {
-    self->m_4 = arg1;
-    self->m_8 = arg2;
-    self->m_c = arg3;
-    self->m_44 = arg7;
-    self->m_10 = arg4;
-    self->m_14 = arg5;
-    self->m_18 = arg6;
-    self->m_28 = arg8;
-    self->m_2c = arg9;
+extern "C" __softfp void sub_main_0037125C(Unk_sub_main_0037125C_Arg0 *self, s32 value, s32 value2, s32 value3, f32 value4, f32 value5, f32 value6, f32 value7, f32 value8, f32 value9, f32 argA, f32 argB) {
+    self->m_4 = value;
+    self->m_8 = value2;
+    self->m_c = value3;
+    self->m_44 = value7;
+    self->m_10 = value4;
+    self->m_14 = value5;
+    self->m_18 = value6;
+    self->m_28 = value8;
+    self->m_2c = value9;
     self->m_30 = argA;
     self->m_34 = argB;
     self->m_0 = 2;

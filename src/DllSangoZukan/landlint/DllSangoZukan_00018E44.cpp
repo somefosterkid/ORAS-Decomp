@@ -11,7 +11,7 @@
 #include "DllSangoZukan/sub_DllSangoZukan_00018F08.h"
 
 extern "C" const u32 data_0002FBA0[];
-extern "C" void sub_DllSangoZukan_00018E44(Unk_ZukanLinkIcons *self, void *layout, u32 paneId, u32 param_4, u32 kind, int lang) {
+extern "C" void sub_DllSangoZukan_00018E44(Unk_ZukanLinkIcons *self, void *layout, u32 paneId, u32 value, u32 kind, int lang) {
     nw::lyt::Pane *pane = sub_DllSangoZukan_000002E0(layout, paneId);
     if (kind != 0x12) {
         if (!(kind < 0x12)) {
@@ -23,7 +23,7 @@ extern "C" void sub_DllSangoZukan_00018E44(Unk_ZukanLinkIcons *self, void *layou
             void *res = sub_DllSangoZukan_000005D8(self->m_file, self->m_res[lang]);
             Unk_ZukanIconRect rect;
             sub_DllSangoZukan_00000640(&rect, res, data_0002FBA0[kind]);
-            sub_DllSangoZukan_00018F08(material, param_4, &rect);
+            sub_DllSangoZukan_00018F08(material, value, &rect);
             return;
         }
     }

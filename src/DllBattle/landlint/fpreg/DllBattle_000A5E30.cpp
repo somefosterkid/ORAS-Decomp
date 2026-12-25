@@ -7,10 +7,10 @@
 extern Unk_data_DllBattle_0000F474 data_DllBattle_0000F474;
 extern const u16 data_DllBattle_000DB56C[];
 extern "C" u32 sub_0011FCC4(u32 kind);
-extern "C" void sub_DllBattle_000A5E30(Unk_DllBattle_vtable_000E57E0 *view, s32 arg1, s32 arg2, Unk_main_Heap *heap, s32 keep) {
+extern "C" void sub_DllBattle_000A5E30(Unk_DllBattle_vtable_000E57E0 *view, s32 value, s32 value2, Unk_main_Heap *heap, s32 keep) {
     data_DllBattle_0000F474.m_0 = view;
-    data_DllBattle_0000F474.m_4 = arg2;
-    data_DllBattle_0000F474.m_78 = arg1;
+    data_DllBattle_0000F474.m_4 = value2;
+    data_DllBattle_0000F474.m_78 = value;
     data_DllBattle_0000F474.m_74 = heap;
     s32 wait = view->field_10->m_a8 & 0x200;
     if (wait != 0) {

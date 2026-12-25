@@ -12,7 +12,7 @@ extern "C" void sub_DllSparring_000097F4(Unk_DllSparring_this_000097F4 *self) {
         return;
     }
     f32 angle = self->m_FC;
-    const f32 *table = data_DllSparring_00018CAC;
+    const f32 *table = data_DllSparring_00018CAC;  // needed for the match
     const f32 *target = &table[step];
     if (angle > *target) {
         angle -= 4.0f;
@@ -36,7 +36,7 @@ extern "C" void sub_DllSparring_000097F4(Unk_DllSparring_this_000097F4 *self) {
         self->m_FC = 0.0f;
         self->m_EC = -1U;
     }
-    Mtx34 *out = &mtx;
+    Mtx34 *out = &mtx;  // needed for the match
     sub_DllSparring_0000A0D8(out, &self->m_F0, angle * 0.017453292f * 40.743664f);
     self->SetMatrix(&mtx);
 }

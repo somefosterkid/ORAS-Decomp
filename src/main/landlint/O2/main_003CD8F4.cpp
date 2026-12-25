@@ -10,7 +10,7 @@ static __forceinline void AddF(f32 &d, u32 v) {
     d += v;
 }
 
-extern "C" void sub_main_003CD8F4(Unk_main_Obj_003CD8F4 *self, u32 arg1, u32 arg2, u32 arg3, Vec3 *pos) {
+extern "C" void sub_main_003CD8F4(Unk_main_Obj_003CD8F4 *self, u32 pos2, u32 size, u32 dirA, Vec3 *pos) {
     u32 dir;
     u8 mode;
     Unk_main_Area_003CD8F4 *area;
@@ -49,8 +49,8 @@ extern "C" void sub_main_003CD8F4(Unk_main_Obj_003CD8F4 *self, u32 arg1, u32 arg
         }
     }
     if (area->m_6 > 1U) {
-        AddF(pos->x, sub_main_003CD7DC(arg1, arg2, arg3, dir, 0U, 1U, area->m_6) * 0x12);
+        AddF(pos->x, sub_main_003CD7DC(pos2, size, dirA, dir, 0U, 1U, area->m_6) * 0x12);
     } else if (area->m_8 > 1U) {
-        AddF(pos->z, sub_main_003CD7DC(arg1, arg2, arg3, dir, 0U, 1U, area->m_8) * 0x12);
+        AddF(pos->z, sub_main_003CD7DC(pos2, size, dirA, dir, 0U, 1U, area->m_8) * 0x12);
     }
 }

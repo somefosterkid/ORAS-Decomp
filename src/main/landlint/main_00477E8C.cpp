@@ -13,16 +13,14 @@ extern "C" void sub_main_00477E8C(Unk_SeqSlotObj *self, f32 frame) {
     next = frame + 1.0f;
     if (self->m_351 != 0) {
         self->m_1d0->vf51(0, next);
-        Unk_main_ToggleIface *second = self->m_1dc;
-        if (second != 0) {
-            second->vf51(0, next);
+        if (self->m_1dc != 0) {
+            self->m_1dc->vf51(0, next);
         }
     }
     if (self->m_352 != 0) {
         self->m_1d0->vf51(1, next);
-        Unk_main_ToggleIface *second = self->m_1dc;
-        if (second != 0) {
-            second->vf51(1, next);
+        if (self->m_1dc != 0) {
+            self->m_1dc->vf51(1, next);
         }
         Unk_main_ToggleIface *third = self->m_1e4;
         if (third != 0) {

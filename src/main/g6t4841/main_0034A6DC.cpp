@@ -21,8 +21,8 @@ extern "C" void sub_main_0034A6DC(Unk_main_vtable_005DD0C0 *self, u32 handle, Un
     } else {
         speed = 0.5f;
     }
-    {
-        Unk_main_vtable_005E0EF0 *target = model;
+    {  // needed for the match
+        Unk_main_vtable_005E0EF0 *target = model;  // needed for the match
         target->m_3f5 = t;
         sub_main_00476980(target, speed);
     }

@@ -5,7 +5,7 @@
 // ctorgen (g6t135): the vptr store is the compiler's, from the class declaration
 
 Unk_DllPhotoSaverSecretBase_vtable_00003394::~Unk_DllPhotoSaverSecretBase_vtable_00003394() {
-    Unk_DllPhotoSaverSecretBase_vtable_00003394 *self = this;
+    Unk_DllPhotoSaverSecretBase_vtable_00003394 *self = this;  // needed for the match
     sub_DllPhotoSaverSecretBase_00000230(self);
     sub_DllPhotoSaverSecretBase_000002F8(this);
 }

@@ -10,13 +10,12 @@ extern s32 data_0066E1E4;
 extern u8 data_001FBD1C[];
 extern u8 data_00100000[];
 
-
 extern "C" s32 sub_main_004FF600(void) {
-    void * arg2_0 = data_0066E1CC;
-    sub_main_0010018C(arg2_0, data_002DDAE0, 0xc, 2);
+    void * ptr = data_0066E1CC;  // needed for the match
+    sub_main_0010018C(ptr, data_002DDAE0, 0xc, 2);
     data_0066E1E4 = 0;
-    s32 * arg3_0 = &data_0066E1E4;
-    sub_main_00133150(arg3_0);
-    s32 * arg1_0 = &data_0066E1E4;
-    return sub_main_00303F80(arg1_0, data_001FBD1C, data_00100000);
+    s32 * ptr2 = &data_0066E1E4;  // needed for the match
+    sub_main_00133150(ptr2);
+    s32 * ptr3 = &data_0066E1E4;  // needed for the match
+    return sub_main_00303F80(ptr3, data_001FBD1C, data_00100000);
 }

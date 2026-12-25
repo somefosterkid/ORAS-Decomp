@@ -5,21 +5,21 @@
 #include "main/sub_main_001528B4.h"
 #include "main/sub_main_001528A0.h"
 extern "C" int sub_main_0012FAD8(void *a0, s32 a1) {
-    f32 temp_s16;
-    f32 temp_s17;
-    s32 temp_r0_3;
-    s32 var_r1;
-    Unk_main_0012FAD8_Table *temp_r0;
-    Unk_main_0012FAD8_Entry *temp_r4;
-    temp_r0 = ((Unk_main_0012FAD8_Obj *)a0)->m_4;
-    if (temp_r0->m_ac > (u32)a1) {
-        temp_r4 = &temp_r0->m_a8[a1];
-        if (temp_r4->m_0 != 0) {
-            if (!((temp_r4->m_8 == 0) || ((temp_s17 = temp_r4->m_8->m_10, temp_s16 = (f32) sub_main_001528B4(temp_r4->m_8), temp_r0_3 = sub_main_001528A0(temp_r4->m_8), var_r1 = 1, (temp_r4->m_3 != 0)) && (!((temp_s16 - 1.0f) <= temp_s17) || (temp_r0_3 != 0))))) {
+    f32 value;
+    f32 count;
+    s32 value2;
+    s32 result;
+    Unk_main_0012FAD8_Table *table;
+    Unk_main_0012FAD8_Entry *entry;
+    table = ((Unk_main_0012FAD8_Obj *)a0)->m_4;
+    if (table->m_ac > (u32)a1) {
+        entry = &table->m_a8[a1];
+        if (entry->m_0 != 0) {
+            if (!((entry->m_8 == 0) || ((count = entry->m_8->m_10, value = (f32) sub_main_001528B4(entry->m_8), value2 = sub_main_001528A0(entry->m_8), result = 1, (entry->m_3 != 0)) && (!((value - 1.0f) <= count) || (value2 != 0))))) {
             } else {
-                var_r1 = 0;
+                result = 0;
             }
-            return var_r1;
+            return result;
         }
     }
     return 1;

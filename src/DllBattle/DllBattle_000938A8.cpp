@@ -41,7 +41,7 @@ void Unk_DllBattle_vtable_000E5A9C::Begin() {
             }
         } else if (!sub_DllBattle_00001B80((Unk_DllBattle_vtable_000E5BC8_Poly *)(m_f0)) && sub_DllBattle_00001BD0(m_f4) == -3) {
             SendEntry(Entry(sub_DllBattle_00001D68(m_f4)), m_e8);
-            {
+            {  // needed for the match
                 const u32 id = 0x6000F;
                 const int &jt0 = m_20 ? m_20->vf13() : 0;
                 if (!jt0) {

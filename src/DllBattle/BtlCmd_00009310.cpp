@@ -7,7 +7,7 @@
 #include "DllBattle/sub_DllBattle_00077840.h"
 
 bool Unk_DllBattle_Cmd::Step9310(int *seq) {
-    int iVar1;
+    int value;
     if ((m_ctx->m_10->m_a8 & 0x100) != 0) {
         return true;
     }
@@ -20,11 +20,11 @@ bool Unk_DllBattle_Cmd::Step9310(int *seq) {
         break;
     case 1:
         if (f_DllBattle_0007B274(m_target)) {
-            iVar1 = sub_DllBattle_00077840(m_ctx);
-            if (iVar1 != 0) {
+            value = sub_DllBattle_00077840(m_ctx);
+            if (value != 0) {
                 sub_DllBattle_0007A520(&m_msg, 1, 0x39);
                 sub_DllBattle_0007A4E8(&m_msg, m_90);
-                sub_DllBattle_0007A4E8(&m_msg, iVar1);
+                sub_DllBattle_0007A4E8(&m_msg, value);
                 sub_DllBattle_0007A56C(m_target, &m_msg);
             }
             ++*seq;

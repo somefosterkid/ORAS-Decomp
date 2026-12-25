@@ -20,8 +20,8 @@ extern "C" void sub_DllField_00007A04(Unk_DllField_vtable_00106B4C *self) {
     
     
 
-    void *temp_r0 = sub_DllField_00000228(self);
-    void *temp_r6 = sub_DllField_00000410(temp_r0, 1);
+    void *layout = sub_DllField_00000228(self);
+    void *pane = sub_DllField_00000410(layout, 1);
     self->m_bc = 0;
     s32 rot0[4] = {2, 3, 4, 6};
     if (sub_DllField_00000418(self->m_b0) == 1) {
@@ -36,15 +36,15 @@ extern "C" void sub_DllField_00007A04(Unk_DllField_vtable_00106B4C *self) {
         }
         rot0[2] = 5;
     }
-    u32 var_r5 = 0;
+    u32 index = 0;
     do {
         
         self->m_1c8[self->m_bc].m_00 = 0;
-        s32 temp_r0_2 = (&rot0[0])[var_r5];
-        self->m_1c8[self->m_bc].m_08 = temp_r0_2;
-        sub_DllField_00000430(temp_r0, temp_r6, data_DllField_000FCD84[temp_r0_2 - 1]);
-        sub_DllField_000002E0(self->m_1c8[self->m_bc].m_0C, sub_DllField_00000438(temp_r6));
-        var_r5 += 1;
+        s32 value = (&rot0[0])[index];
+        self->m_1c8[self->m_bc].m_08 = value;
+        sub_DllField_00000430(layout, pane, data_DllField_000FCD84[value - 1]);
+        sub_DllField_000002E0(self->m_1c8[self->m_bc].m_0C, sub_DllField_00000438(pane));
+        index += 1;
         self->m_bc = (u8) (self->m_bc + 1);
-    } while (var_r5 < 4U);
+    } while (index < 4U);
 }

@@ -12,8 +12,8 @@ extern "C" Unk_main_Words3_003EE794 *sub_main_003EE794(Unk_main_Holder_003EE794 
     self->m_10.y = b;
     a = position->y;
     b = position->z;
-    {
-        Unk_main_Words3_003EE794 *copy = &self->m_2c;
+    {  // needed for the match
+        Unk_main_Words3_003EE794 *copy = &self->m_2c;  // needed for the match
         copy->x = position->x;
         copy->y = a;
         copy->z = b;

@@ -5,13 +5,13 @@
 #include "gdata/main.h"
 #include "DllBattle/data_DllBattle_000DB428.h"
 
-extern "C" s32 sub_DllBattle_000655BC(s32 param_1, s32 param_2) {
+extern "C" s32 sub_DllBattle_000655BC(s32 index, s32 index2) {
     u8 effect;
     s8 reverse;
-    if (param_1 == 0x12 || param_2 == 0x12) {
+    if (index == 0x12 || index2 == 0x12) {
         return 7;
     }
-    effect = data_000DB428[param_1][param_2];
+    effect = data_000DB428[index][index2];
     reverse = data_001092B0[1];
     switch (effect) {
     case 0:

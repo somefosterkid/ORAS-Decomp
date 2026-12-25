@@ -4,11 +4,11 @@
 #include "main/Unk_main_vtable_005E1100.h"
 #include "main/sub_main_0047C6E0.h"
 
-extern "C" void sub_main_0047E294(Unk_main_vtable_005E1100 *arg0, void *arg1) {
-    Unk_main_vtable_005E1100 *self = arg0;
+extern "C" void sub_main_0047E294(Unk_main_vtable_005E1100 *object, void *allocation) {
+    Unk_main_vtable_005E1100 *self = object;  // needed for the match
     self->vf10();
-    arg0->m_state = 3;
-    sub_main_0047C6E0(arg1, arg0->m_pair.m_second);
-    arg0->vf13();
-    arg0->m_state = 5;
+    object->m_state = 3;
+    sub_main_0047C6E0(allocation, object->m_pair.m_second);
+    object->vf13();
+    object->m_state = 5;
 }

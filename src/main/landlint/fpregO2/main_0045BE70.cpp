@@ -5,10 +5,8 @@
 static inline void TwinHeld(Unk_main_Recent0045BE70 *recent, int kHeld) {
     u32 n = 1;
     s32 i = 1;
-    {
-        u8 *first = &recent->m_5[0];
-        *first = recent->m_5[1];
-    }
+    u8 *first = &recent->m_5[0];
+    *first = recent->m_5[1];
     do {
         s32 next = i + 1;
         n += 2;

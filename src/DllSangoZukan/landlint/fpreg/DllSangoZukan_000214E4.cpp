@@ -15,7 +15,7 @@
 #include "DllSangoZukan/Unk_DllSangoZukan_vtable_00030F04.h"
 
 static __forceinline void CreateRes(Unk_DllSangoZukan_214E4_Slot *slot, Unk_main_Heap *heap, void *a, void *b, f32 c) {
-    Unk_main_Heap *heap_s2 = heap;
+    Unk_main_Heap *heap_s2 = heap;  // needed for the match
     void *mem = sub_DllSangoZukan_00000210(sizeof(Unk_DllSangoZukan_214E4_Res), heap);
     Unk_DllSangoZukan_214E4_Res *res = (Unk_DllSangoZukan_214E4_Res *)mem;
     if (mem) {
@@ -70,7 +70,7 @@ extern "C" void sub_DllSangoZukan_000214E4(Unk_sub_DllSangoZukan_000214E4 *self)
         if (!(self->m_18->m_c04 & 4)) {
             break;
         }
-        {
+        {  // needed for the match
             Unk_DllSangoZukan_214E4_Params params;
             params.m_0 = self->m_8;
             params.m_4 = self->m_c;

@@ -16,7 +16,7 @@ extern "C" s32 sub_DllUSSecretBase_0000F828(Unk_DllUSSecretBase_vtable_00012344 
         sub_DllUSSecretBase_000001B0(0, 0, 0);
         return 0;
     }
-    const SBTileCell &tile = data_DllUSSecretBase_000110E4[ty][tx];
+    const SBTileCell &tile = data_DllUSSecretBase_000110E4[ty][tx];  // needed for the match
     u32 attr = hit->m_attr;
     u32 cell = sub_DllUSSecretBase_000008F0(tile.m_2, dir);
     sub_DllUSSecretBase_000008D0(cell, &attr);

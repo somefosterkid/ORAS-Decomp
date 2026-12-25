@@ -7,7 +7,7 @@
 
 static inline Unk_Colour_00386D78 Get(Unk_main_vtable_005E118C *model, s32 index) {
     Unk_Colour_00386D78 v;
-    ModelMaterialState *state = &model->m_30[index];
+    ModelMaterialState *state = &model->m_30[index];  // needed for the match
     sub_main_00371AB4(&v, &state->m_diffuseWord);
     return v;
 }

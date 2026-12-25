@@ -14,7 +14,7 @@
 static __forceinline void Call1(Unk_main_005E0374_Work *a0, const s32 &a1) { sub_main_003016E0(a0, a1); }
 
 extern "C" void sub_main_00440194(Unk_main_vtable_005E0374 *self, s32 box, s32 count) {
-    Unk_main_005E0374_Work *work = &self->m_work;
+    Unk_main_005E0374_Work *work = &self->m_work;  // needed for the match
     Call1(work, 0x3CC);
     s32 copied = 0;
     s32 i;

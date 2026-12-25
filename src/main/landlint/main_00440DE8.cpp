@@ -6,15 +6,15 @@
 #include "proto/sub_0014E380.h"
 
 extern "C" void sub_main_00440DE8(Unk_main_struct_00440D80 *self, s32 flags) {
-    s32 var_gt;
-    u8 temp_r2;
+    s32 value;
+    u8 value2;
 
-    temp_r2 = self->m_30;
-    var_gt = temp_r2 > 0;
-    if (temp_r2 != 0) {
-        var_gt = self->m_3c > 0;
+    value2 = self->m_30;
+    value = value2 > 0;
+    if (value2 != 0) {
+        value = self->m_3c > 0;
     }
-    if (!var_gt) {
+    if (!value) {
         return;
     }
     if (self->m_40 <= 0) {

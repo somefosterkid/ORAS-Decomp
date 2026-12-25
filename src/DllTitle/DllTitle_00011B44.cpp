@@ -12,7 +12,7 @@ extern "C" s32 sub_DllTitle_00011B44(Unk_DllTitle_struct_00012608 *self)
     if (self == 0) {
         return 1;
     }
-    Unk_DllTitle_struct_00012608 *container = self;
+    Unk_DllTitle_struct_00012608 *container = self;  // needed for the match
     sub_DllTitle_0000E560(container->m_4, data_DllTitle_00022D94.m_8);
     data_DllTitle_00022D94.m_8(container->m_4);
     data_DllTitle_00022D94.m_8(container->m_0);

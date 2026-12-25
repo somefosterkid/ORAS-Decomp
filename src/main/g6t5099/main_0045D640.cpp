@@ -11,7 +11,7 @@
 extern "C" void sub_main_0045D640(Unk_main_Obj_0045D640 *self, Unk_main_Arg_0045D640 *a1)
 {
     sub_0043FE54(static_cast<Unk_main_FieldHolder *>(sub_0014E380())->m_1c.m_08->m_24);
-    {
+    {  // needed for the match
         Unk_GameLockedByte17788 &p = (*static_cast<Unk_main_FieldHolder *>(sub_0014E380())->m_1c.m_00)->m_17788;
         nn::nex::Unk_ScopedRecursiveMutexLock lock(&p.m_304);
         p.m_311 = 1;

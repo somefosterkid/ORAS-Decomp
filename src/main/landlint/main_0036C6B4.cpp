@@ -2,15 +2,15 @@
 #include "types.h"
 #include "main/sub_main_001F4374.h"
 
-extern "C" s32 sub_main_0036C6B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+extern "C" s32 sub_main_0036C6B4(s32 value, s32 value2, s32 value3, s32 value4)
 {
     s32 flag;
-    if (arg3 != 0) {
+    if (value4 != 0) {
         flag = 1;
     } else {
         flag = 0;
     }
-    Unk_Result result = sub_main_001F4374(arg2, arg1, flag);
+    Unk_Result result = sub_main_001F4374(value3, value2, flag);
     if (!result.IsFailure()) {
         return 0;
     }

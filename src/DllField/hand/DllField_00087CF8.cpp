@@ -58,12 +58,10 @@ extern "C" void sub_DllField_00087CF8(Unk_DllField_GridAreaSet *set, Unk_DllFiel
             if (area->m_kind != 0) {
                 sub_DllField_00000330(0, 0, 0);
             }
-            {
-                Out *to = &result;
-                Out own;
-                sub_DllField_000879FC(&set->m_5c, &own);
-                sub_DllField_00068590(set, to, set->m_5c.m_id, &own, area->m_id, &area->m_18, weight);
-            }
+            Out *to = &result;  // needed for the match
+            Out own;
+            sub_DllField_000879FC(&set->m_5c, &own);
+            sub_DllField_00068590(set, to, set->m_5c.m_id, &own, area->m_id, &area->m_18, weight);
         }
         sub_DllField_00087CA0(state, &result, 1, area);
     }

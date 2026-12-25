@@ -5,20 +5,20 @@
 #include "DllHologramMail/sub_DllHologramMail_000004F8.h"
 #include "DllHologramMail/sub_DllHologramMail_00000500.h"
 #include "DllHologramMail/sub_DllHologramMail_00000508.h"
-extern "C" void sub_DllHologramMail_0000365C(Unk_DllHologramMail_vtable_0000EE4C *arg0) {
-    {
-        f32 sp0;
-        s32 sp4;
-        sub_DllHologramMail_000003D0(arg0->m_5c, arg0->m_input58, 0);
-        if (arg0->m_a9 == 0) {
-            if (arg0->m_88 != 0) {
-                sub_DllHologramMail_000004F8(arg0->m_88, &sp4, &sp0);
-                if ((arg0->m_a0 != 0) && (arg0->m_b0 == 0)) {
-                    sub_DllHologramMail_00000500(arg0->m_98, sp0);
+extern "C" void sub_DllHologramMail_0000365C(Unk_DllHologramMail_vtable_0000EE4C *object) {
+    {  // needed for the match
+        f32 value;
+        s32 value2;
+        sub_DllHologramMail_000003D0(object->m_5c, object->m_input58, 0);
+        if (object->m_a9 == 0) {
+            if (object->m_88 != 0) {
+                sub_DllHologramMail_000004F8(object->m_88, &value2, &value);
+                if ((object->m_a0 != 0) && (object->m_b0 == 0)) {
+                    sub_DllHologramMail_00000500(object->m_98, value);
                 }
             }
         }
-        arg0->m_8c->vf9();
+        object->m_8c->vf9();
     }
-    sub_DllHologramMail_00000508(arg0->m_ac, arg0->m_input58, 1);
+    sub_DllHologramMail_00000508(object->m_ac, object->m_input58, 1);
 }

@@ -5,29 +5,29 @@
 #include "proto/sub_DllBattle_000715CC.h"
 
 extern "C" void sub_DllBattle_000715CC(void) {
-    s32 var_r1;
-    s32 var_r1_2;
-    if ((var_r1 = data_DllBattle_000073D4.m_top) != 0) {
+    s32 value;
+    s32 index;
+    if ((value = data_DllBattle_000073D4.m_top) != 0) {
         for (;;) {
-            u16 temp_r1 = (u16) var_r1;
-            if ((u32) temp_r1 >= 0x60U) {
+            u16 index2 = (u16) value;
+            if ((u32) index2 >= 0x60U) {
                 break;
             }
-            if (data_DllBattle_000073D4.m_label[temp_r1] == 0) {
+            if (data_DllBattle_000073D4.m_label[index2] == 0) {
                 break;
             }
-            var_r1 = temp_r1 + 1;
-            data_DllBattle_000073D4.m_label[temp_r1] = 0;
+            value = index2 + 1;
+            data_DllBattle_000073D4.m_label[index2] = 0;
         }
-        s32 temp_r1_2 = data_DllBattle_000073D4.m_top - 1;
-        data_DllBattle_000073D4.m_top = temp_r1_2;
-        data_DllBattle_000073D4.m_label[temp_r1_2] = 0;
-        var_r1_2 = data_DllBattle_000073D4.m_top;
-        while (var_r1_2 != 0) {
-            var_r1_2 -= 1;
-            data_DllBattle_000073D4.m_top = var_r1_2;
-            if (data_DllBattle_000073D4.m_label[var_r1_2] == 1) {
-                data_DllBattle_000073D4.m_top = var_r1_2 + 1;
+        s32 index3 = data_DllBattle_000073D4.m_top - 1;
+        data_DllBattle_000073D4.m_top = index3;
+        data_DllBattle_000073D4.m_label[index3] = 0;
+        index = data_DllBattle_000073D4.m_top;
+        while (index != 0) {
+            index -= 1;
+            data_DllBattle_000073D4.m_top = index;
+            if (data_DllBattle_000073D4.m_label[index] == 1) {
+                data_DllBattle_000073D4.m_top = index + 1;
                 break;
             }
         }

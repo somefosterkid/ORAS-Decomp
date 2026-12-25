@@ -10,16 +10,16 @@
 #include "DllBattle/sub_DllBattle_000511D8.h"
 #include "DllBattle/sub_DllBattle_0006D88C.h"
 
-extern "C" void sub_DllBattle_000B9318(s32 arg0, Unk_DllBattle_BtlSetup *arg1, s8 arg2) {
-    if ((sub_DllBattle_00071668(3) == arg2) && (sub_DllBattle_0005BCEC(sub_DllBattle_00058C4C(arg1, arg2), 0x23) == 0)) {
-        Btl_CmdKindB *rec = reinterpret_cast<Btl_CmdKindB *>(sub_DllBattle_0006FCC0(arg1, 0xB, arg2));
+extern "C" void sub_DllBattle_000B9318(s32 value, Unk_DllBattle_BtlSetup *btlSetup, s8 value2) {
+    if ((sub_DllBattle_00071668(3) == value2) && (sub_DllBattle_0005BCEC(sub_DllBattle_00058C4C(btlSetup, value2), 0x23) == 0)) {
+        Btl_CmdKindB *rec = reinterpret_cast<Btl_CmdKindB *>(sub_DllBattle_0006FCC0(btlSetup, 0xB, value2));
         rec->m_04 = 0x23;
         rec->m_08 = 1;
-        rec->m_0f = arg2;
+        rec->m_0f = value2;
         s32 kind = 2;
-        Unk_00051210 *text = &rec->m_14;
+        Unk_00051210 *text = &rec->m_14;  // needed for the match
         sub_DllBattle_00051210(text, kind, 0x259);
-        sub_DllBattle_000511D8(&rec->m_14, arg2);
-        sub_DllBattle_0006D88C(arg1, rec);
+        sub_DllBattle_000511D8(&rec->m_14, value2);
+        sub_DllBattle_0006D88C(btlSetup, rec);
     }
 }

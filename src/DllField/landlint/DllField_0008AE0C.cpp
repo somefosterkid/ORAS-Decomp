@@ -5,7 +5,7 @@
 #include "DllField/sub_DllField_00001E90.h"
 
 extern "C" void sub_DllField_0008AE0C(Unk_DllField_this_0008AE0C *self, s32 motion, s32 force, s8 variant) {
-    Unk_DllField_MotionState &state = self->m_100;
+    Unk_DllField_MotionState &state = self->m_100;  // needed for the match
     if (state.m_cc == 0) {
         return;
     }

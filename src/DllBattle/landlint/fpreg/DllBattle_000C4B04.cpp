@@ -19,14 +19,14 @@ static __forceinline bool FindType(Unk_main_vtable_005DF560 *self, u8 who, bool 
     }
     return false;
 }
-extern "C" void sub_DllBattle_000C4B04(s32 unused0, void *arg1, s32 arg2) {
-    if (sub_DllBattle_00071668(3) != arg2) {
+extern "C" void sub_DllBattle_000C4B04(s32 unused0, void *ptr, s32 value) {
+    if (sub_DllBattle_00071668(3) != value) {
         return;
     }
     u8 who = sub_DllBattle_00071668(6);
-    Unk_DllBattle_PokeParam *obj = sub_DllBattle_00058C4C(arg1, who);
-    bool found = FindType((Unk_main_vtable_005DF560 *)arg1, who, true);
+    Unk_DllBattle_PokeParam *obj = sub_DllBattle_00058C4C(ptr, who);
+    bool found = FindType((Unk_main_vtable_005DF560 *)ptr, who, true);
     if (sub_DllBattle_00050754(obj, 7) | found) {
-        sub_DllBattle_000C0E28((Unk_main_vtable_005DF560 *)arg1, arg2, obj, 0x208);
+        sub_DllBattle_000C0E28((Unk_main_vtable_005DF560 *)ptr, value, obj, 0x208);
     }
 }

@@ -9,11 +9,9 @@
 extern "C" void sub_DllBattle_00097458(Btl_PanelE0 *self, const Btl_PanelE0Head *arg)
 {
     static_cast<Btl_PanelE0Head &>(*self) = *arg;
-    {
-        void *msg = data_DllBattle_00104AC8.m_4;
-        sub_DllBattle_000016B8(self->unk_4, self->unk_E0, 6, msg, 0x25);
-    }
-    {
+    void *msg = data_DllBattle_00104AC8.m_4;
+    sub_DllBattle_000016B8(self->unk_4, self->unk_E0, 6, msg, 0x25);
+    {  // needed for the match
         void *msg = data_DllBattle_00104AC8.m_4;
         sub_DllBattle_000016B8(self->unk_4, self->unk_E0, 0x1A, msg, 0x26);
     }

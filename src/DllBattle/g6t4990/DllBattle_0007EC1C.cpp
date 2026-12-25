@@ -19,7 +19,7 @@ extern "C" void sub_DllBattle_0007EC1C(BtlTask *task, BtlViewShakeWork *work) {
         break;
     }
     Unk_DllBattle_vtable_000E57E0 *view = work->m_view;
-    Vec3 shake = offset;
+    Vec3 shake = offset;  // needed for the match
     view->m_220[0] = shake;
     view->m_250[0] = true;
     if ((work->m_size->m_done != 0) && (work->m_wave->m_done != 0)) {

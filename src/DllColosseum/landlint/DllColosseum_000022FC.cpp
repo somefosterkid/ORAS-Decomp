@@ -21,40 +21,38 @@ static inline void SetState000022FC(Unk_DllColosseum_vtable_000069C4 *p, u32 sub
     sub_DllColosseum_00003038(reinterpret_cast<Unk_sub_DllColosseum_00003038_Arg0 *>(p), anim);
 }
 //! DllColosseum:0x000022FC sub_DllColosseum_000022FC
-extern "C" void sub_DllColosseum_000022FC(Unk_DllColosseum_vtable_000069C4 *param_1)
+extern "C" void sub_DllColosseum_000022FC(Unk_DllColosseum_vtable_000069C4 *object)
 {
     u8 k80 = 4;
-    Unk_DllColosseum_vtable_000069C4* param_1_c59 = param_1;
-    void *uVar2;
+    Unk_DllColosseum_vtable_000069C4* object2 = object;  // needed for the match
+    void *ptr;
     s32 anim2;
-    void *uVar3;
-    uVar2 = sub_DllColosseum_00000268(param_1);
-    sub_DllColosseum_00000300(uVar2,0,1);
-    uVar2 = sub_DllColosseum_00000268(param_1);
-    sub_DllColosseum_00000300(uVar2,1,0);
-    if (0 == param_1_c59->m_a0) {
-        {
-            s32 anim = param_1->m_ad == 1 ? 3 : 1;
-    TwinHeld(param_1, 1);
-    param_1->m_a4 = 0;
-    sub_DllColosseum_00003038(reinterpret_cast<Unk_sub_DllColosseum_00003038_Arg0 *>(param_1), anim);
-        }
+    void *ptr2;
+    ptr = sub_DllColosseum_00000268(object);
+    sub_DllColosseum_00000300(ptr,0,1);
+    ptr = sub_DllColosseum_00000268(object);
+    sub_DllColosseum_00000300(ptr,1,0);
+    if (0 == object2->m_a0) {
+        s32 anim = object->m_ad == 1 ? 3 : 1;
+TwinHeld(object, 1);
+object->m_a4 = 0;
+sub_DllColosseum_00003038(reinterpret_cast<Unk_sub_DllColosseum_00003038_Arg0 *>(object), anim);
         anim2 = 0x21;
-    } else if (param_1_c59->m_a0 == 1) {
-        SetState000022FC(param_1, 0, 6);
+    } else if (object2->m_a0 == 1) {
+        SetState000022FC(object, 0, 6);
         anim2 = 0x21;
-    } else if (param_1_c59->m_a0 == 2) {
-        SetState000022FC(param_1, 2, 8);
+    } else if (object2->m_a0 == 2) {
+        SetState000022FC(object, 2, 8);
         anim2 = 0x27;
     } else {
-        SetState000022FC(param_1, 0, 10);
+        SetState000022FC(object, 0, 10);
         anim2 = 0x21;
     }
-    uVar3 = sub_DllColosseum_00000268(param_1_c59);
-    sub_DllColosseum_00000270(uVar3,3,3,0);
-    sub_DllColosseum_00000260(param_1_c59,3,0,anim2);
-    sub_DllColosseum_000030A0(param_1_c59,k80);
-    sub_DllColosseum_00003E8C(param_1_c59,param_1_c59->m_78);
+    ptr2 = sub_DllColosseum_00000268(object2);
+    sub_DllColosseum_00000270(ptr2,3,3,0);
+    sub_DllColosseum_00000260(object2,3,0,anim2);
+    sub_DllColosseum_000030A0(object2,k80);
+    sub_DllColosseum_00003E8C(object2,object2->m_78);
     return;
 }
 

@@ -5,13 +5,13 @@
 #include "main/Unk_main_ScanTables3E829C.h"
 #include "Unk_GroupLists_004416FC.h"
 
-extern "C" s32 sub_main_003D443C(s32 arg0, Unk_sub_main_003D4AC0_Ctx *arg1)
+extern "C" s32 sub_main_003D443C(s32 value, Unk_sub_main_003D4AC0_Ctx *ctx)
 {
     u32 kind;
     u32 i = 0;
     do {
         const Unk_Entry10 *entry = &data_005862E4[i];
-        if (!(entry->m_04 != arg0)) {
+        if (!(entry->m_04 != value)) {
             if (!(entry->m_02 & 1)) {
                 continue;
             }
@@ -21,7 +21,7 @@ extern "C" s32 sub_main_003D443C(s32 arg0, Unk_sub_main_003D4AC0_Ctx *arg1)
             }
             kind = entry->m_02 << 0x1A;
             if (!((kind >> 0x1C) != 1)) {
-                if (arg1->m_0->m_129a0.GetD8() != 0) {
+                if (ctx->m_0->m_129a0.GetD8() != 0) {
                     continue;
                 }
                 return i + 1;
@@ -29,7 +29,7 @@ extern "C" s32 sub_main_003D443C(s32 arg0, Unk_sub_main_003D4AC0_Ctx *arg1)
             if ((kind >> 0x1C) != 2) {
                 return i + 1;
             }
-            if (arg1->m_0->m_129a0.GetD8() == 1) {
+            if (ctx->m_0->m_129a0.GetD8() == 1) {
                 return i + 1;
             }
         }

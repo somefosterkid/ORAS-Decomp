@@ -10,7 +10,7 @@ extern "C" void sub_main_0032EFB0(Unk_main_vtable_005DC398 *sound, u32 id)
         return;
     }
     Unk_sub_main_001451D8_Arg0 *t = &sound->m_64;
-    u32 id_c72_c = id;
+    u32 value = id;  // needed for the match
     t->m_0 = 0.0f;
     t->m_4 = 0.0f;
     t->m_8 = 0;
@@ -19,6 +19,6 @@ extern "C" void sub_main_0032EFB0(Unk_main_vtable_005DC398 *sound, u32 id)
     f32 x = sub_main_001451D8(t);
     t->m_0 = x;
     t->m_4 = one;
-    t->m_8 = id_c72_c;
+    t->m_8 = value;
     t->m_c = 0;
 }

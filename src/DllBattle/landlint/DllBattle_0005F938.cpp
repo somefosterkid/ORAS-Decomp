@@ -8,7 +8,7 @@
 
 static __forceinline void *Member(Unk_DllBattle_0005F938 *self, u32 index)
 {
-    Unk_DllBattle_0005F938 *s = self;
+    Unk_DllBattle_0005F938 *s = self;  // needed for the match
     Unk_00061A04_0007C71C *party;
     u8 *entry;
     if (6 <= index) sub_DllBattle_000003A8(0, 0, 0);

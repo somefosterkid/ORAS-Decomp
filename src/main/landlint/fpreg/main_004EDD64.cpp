@@ -11,14 +11,12 @@ extern "C" void sub_main_003F08F8(f32 *pitch, f32 *yaw, const Vec3 *dir);
 
 extern "C" void sub_main_004EDD64(void *unused, Mtx33f *out, f32 *len, const Unk_sub_main_004EDD64_Src *src) {
     Vec3 dir;
-    {
-        f32 x = src->m_10.x - src->m_4.x;
-        f32 y = src->m_10.y - src->m_4.y;
-        f32 z = src->m_10.z - src->m_4.z;
-        dir.x = x;
-        dir.y = y;
-        dir.z = z;
-    }
+    f32 x = src->m_10.x - src->m_4.x;
+    f32 y = src->m_10.y - src->m_4.y;
+    f32 z = src->m_10.z - src->m_4.z;
+    dir.x = x;
+    dir.y = y;
+    dir.z = z;
     if (sub_main_003F0440(&dir, len, &dir) != 0) {
         Vec3 rot;
         rot.Set(0.0f, 0.0f, src->m_20 * 0.017453292f);

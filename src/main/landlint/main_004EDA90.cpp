@@ -5,17 +5,17 @@
 #include "main/sub_main_004CD758.h"
 
 extern "C" s32 sub_main_004EDA90(Unk_main_Obj_004EDA90 *self, u32 i) {
-    s32 var_r0;
+    s32 result;
     Unk_main_Item_004EDA90 *item;
     item = self->ItemAt(i);
     if (1) {
         if ((item != 0) && (item->m_1c != 0)) {
             if (!((item->m_18 - 1.0f) > item->m_10)) {
-                var_r0 = 1;
+                result = 1;
             } else {
-                var_r0 = 0;
+                result = 0;
             }
-            return var_r0;
+            return result;
         }
         return sub_main_004CD758(self, i);
     }

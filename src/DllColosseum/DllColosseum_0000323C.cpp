@@ -5,27 +5,27 @@
 #include "DllColosseum/Unk_DllColosseum_SlotView_00002A30.h"
 #include "DllColosseum/sub_DllColosseum_00000298.h"
 
-extern "C" s32 sub_DllColosseum_0000323C(Unk_DllColosseum_vtable_00006998 *arg0) {
-    s32 var_r4;
-    s32 var_r7;
-    var_r7 = 0;
-    switch (arg0->m_28->m_2c) {
+extern "C" s32 sub_DllColosseum_0000323C(Unk_DllColosseum_vtable_00006998 *object) {
+    s32 index;
+    s32 result;
+    result = 0;
+    switch (object->m_28->m_2c) {
     case 2:
         break;
     case 1:
     case 3:
-        var_r7 = 1;
+        result = 1;
         break;
     case 0:
         sub_DllColosseum_00000198(0, 0, 0);
         break;
     }
-    var_r4 = 0;
+    index = 0;
     do {
-        if ((arg0->m_28->m_18[var_r4] != 0) && (sub_DllColosseum_00000298(arg0->m_28->m_18[var_r4]) != 0x1A) && (sub_DllColosseum_00000298(arg0->m_28->m_18[var_r4]) != 0x1B)) {
-            var_r7 = 0;
+        if ((object->m_28->m_18[index] != 0) && (sub_DllColosseum_00000298(object->m_28->m_18[index]) != 0x1A) && (sub_DllColosseum_00000298(object->m_28->m_18[index]) != 0x1B)) {
+            result = 0;
         }
-        var_r4 += 1;
-    } while (var_r4 < 4);
-    return var_r7;
+        index += 1;
+    } while (index < 4);
+    return result;
 }

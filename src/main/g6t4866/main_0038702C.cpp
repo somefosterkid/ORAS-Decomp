@@ -12,7 +12,7 @@ static inline void Store(Unk_TargetDC_00386F90 *t, f32 x, f32 y, f32 z) {
 }
 
 extern "C" void sub_main_0038702C(Unk_Owner_00386F90 *self, f32 x, f32 y, f32 z) {
-    f32 ty = y;
+    f32 ty = y;  // needed for the match
     switch (self->m_80) {
     case 4: self->vf35(); return;
     case 1: self->vf32(); return;

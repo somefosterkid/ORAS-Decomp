@@ -4,10 +4,10 @@
 #include "DllVSDemo/Unk_DllVSDemo_vtable_000034F8_7C.h"
 #include "DllVSDemo/Unk_DllVSDemo_vtable_000034F8_7C_0.h"
 
-extern "C" s32 sub_DllVSDemo_00002A2C(Unk_DllVSDemo_vtable_000034F8 *arg0, s32 arg1, s32 arg2) {
+extern "C" s32 sub_DllVSDemo_00002A2C(Unk_DllVSDemo_vtable_000034F8 *object, s32 value, s32 value2) {
 
-    if (arg0->m_7c == 0) {
+    if (object->m_7c == 0) {
         return 1;
     }
-    return arg0->m_7c->m_0->m_0(arg0->m_7c, arg1, arg2);
+    return object->m_7c->m_0->m_0(object->m_7c, value, value2);
 }

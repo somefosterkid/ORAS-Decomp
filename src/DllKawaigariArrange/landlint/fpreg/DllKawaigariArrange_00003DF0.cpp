@@ -9,7 +9,6 @@
 #include "DllKawaigariArrange/Unk_DllKawaigariArrange_flow_00003DF0_A0.h"
 #include "Vec3.h"
 
-
 extern "C" void sub_DllKawaigariArrange_00007A9C();
 extern s32 data_DllKawaigariArrange_00008424[];
 extern s32 data_DllKawaigariArrange_00008010[];
@@ -19,11 +18,11 @@ static __forceinline bool IsOtherPlace(const Vec3 &a, const Vec3 &b)
     return a.x != b.x || a.y != b.y;
 }
 
-extern "C" void sub_DllKawaigariArrange_00003DF0(Unk_DllKawaigariArrange_flow_00003DF0_A0 *self, s32 arg1)
+extern "C" void sub_DllKawaigariArrange_00003DF0(Unk_DllKawaigariArrange_flow_00003DF0_A0 *self, s32 value)
 {
     u8 ids[0x1e];
-        Vec3 * arg2_0;
-    sub_DllKawaigariArrange_0000471C(self, arg1, ids);
+        Vec3 * vec3;
+    sub_DllKawaigariArrange_0000471C(self, value, ids);
     Vec3 used[3];
     sub_DllKawaigariArrange_00000498(used, reinterpret_cast<void *>(sub_DllKawaigariArrange_00007A9C), sizeof(used[0]), 3);
     for (u32 i = 0; i < 3; i++) {
@@ -32,12 +31,12 @@ extern "C" void sub_DllKawaigariArrange_00003DF0(Unk_DllKawaigariArrange_flow_00
         used[i] = tmp;
     }
     Vec3 limit;
-    {
+    {  // needed for the match
         s32 k0 = 0;
         s32 k1 = 0x175;
-        arg2_0 = &limit;
-        Vec3 * arg2_0_l = arg2_0;
-        sub_DllKawaigariArrange_00000430(arg2_0_l, self->m_4, k0, k1);
+        vec3 = &limit;
+        Vec3 * out = vec3;  // needed for the match
+        sub_DllKawaigariArrange_00000430(out, self->m_4, k0, k1);
     }
     s32 item = 0xe;
     for (u32 i = 0; i < 0x1e; i++) {

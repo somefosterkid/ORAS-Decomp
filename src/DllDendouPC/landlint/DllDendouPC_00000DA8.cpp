@@ -26,7 +26,7 @@ extern "C" u32 sub_DllDendouPC_00000DA8(Unk_DllDendouPC_Holder *self)
       ::operator delete(self->m_28->m_4);
     }
     ::operator delete(self->m_28);
-    { Unk_DllDendouPC_HolderWork **at_0 = &self->m_28; *at_0 = 0; }
+    Unk_DllDendouPC_HolderWork **at_0 = &self->m_28; *at_0 = 0;
     sub_DllDendouPC_00000288(self->m_2c);
     result = self->m_20;
   }

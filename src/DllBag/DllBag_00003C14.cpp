@@ -18,7 +18,7 @@
 
 static inline void play_(Unk_DllBag_vtable_00015C88 *gw, int a1, int id, bool f = true) { sub_DllBag_000001C8(gw->m_8, a1, id, f, f); }
 extern "C" s32 sub_DllBag_00003C14(Unk_DllBag_vtable_00015C68 *self) {
-    Unk_DllBag_MainSystemEnv *env = &self->m_8;
+    Unk_DllBag_MainSystemEnv *env = &self->m_8;  // needed for the match
     Unk_DllBag_MainSystemView *view = self->m_58;
     u32 result = sub_DllBag_00013DB4(view->m_4, view->m_5e);
     Unk_main_vtable_005DD490 *msg = &self->m_5c;

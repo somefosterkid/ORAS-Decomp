@@ -19,15 +19,15 @@ extern "C" int sub_DllField_00058C90(FieldScriptVm *, FieldEffectRequest *req)
     bool b7 = req->m_1c != 0;
     bool b4 = req->m_20 != 0;
     FieldSysGlobal *sys = sub_DllField_00001048();
-    FieldSysGlobal *sys_t78 = sys;
-    FieldSysMgr *mgr = sys_t78->m_0c;
+    FieldSysGlobal *sys2 = sys;  // needed for the match
+    FieldSysMgr *mgr = sys2->m_0c;
     FieldEffectParam p;
     p.m_4 = kind;
-    FieldPosXY pos_t44 = pos;
+    FieldPosXY pos2 = pos;  // needed for the match
     p.m_8 = n;
-    FieldPosXY pos_t44_t16 = pos_t44;
-    p.m_c = pos_t44_t16;
-    {
+    FieldPosXY fieldPosXY = pos2;  // needed for the match
+    p.m_c = fieldPosXY;
+    {  // needed for the match
         Unk_main_vtable_005D47C0 *event = sub_DllField_00002F18(mgr, id, &p, n, 0, b6, b7, !b4, 0, 0);
         if (b4) {
             sub_DllField_00002A58(sys, event);

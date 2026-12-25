@@ -48,11 +48,11 @@ static __forceinline void Skip(const u16 *str, s32 line)
         }
     }
 }
-extern "C" void sub_main_003A6330(Unk_main_vtable_005DE3CC *param_1)
+extern "C" void sub_main_003A6330(Unk_main_vtable_005DE3CC *object)
 {
-    const u16 *str = param_1->m_8->m_4;
-    sub_main_003A754C(str, param_1->m_21);
-    Skip(str, param_1->m_21);
+    const u16 *str = object->m_8->m_4;
+    sub_main_003A754C(str, object->m_21);
+    Skip(str, object->m_21);
 }
 
 } // sub_main_003A6330

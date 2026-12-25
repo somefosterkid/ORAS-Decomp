@@ -7,7 +7,7 @@
 #include "DllBattle/sub_DllBattle_0007A934.h"
 
 u32 Unk_DllBattle_0006783C::f_DllBattle_0006783C(u32 id) {
-    Unk_DllBattle_0006783C_Sub* sub = m_sub;
+    Unk_DllBattle_0006783C_Sub* sub = m_sub;  // needed for the match
     if (sub != 0) {
         switch (id) {
         case 9:

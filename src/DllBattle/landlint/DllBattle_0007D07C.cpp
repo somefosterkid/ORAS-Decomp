@@ -12,7 +12,7 @@ extern "C" u32 sub_DllBattle_0007D07C(Unk_DllBattle_struct_000367EC *self, u32 *
     s32 value;
     u32 shifted;
     u32 first = *query;
-    u32 kind = first;
+    u32 kind = first;  // needed for the match
     attacker = sub_DllBattle_00076DB0(self->m_1c);
     value = sub_DllBattle_00076DB0(self->m_20);
     switch (kind) {

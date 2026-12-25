@@ -3,14 +3,14 @@
 #include "main/Unk_main_struct_004194E0.h"
 #include "main/Unk_main_struct_004194E0_0.h"
 
-extern "C" void sub_main_004194E0(Unk_main_struct_004194E0 *arg0) {
+extern "C" void sub_main_004194E0(Unk_main_struct_004194E0 *object) {
 
-    if (arg0 == 0) {
+    if (object == 0) {
         return;
     }
-    if (arg0->m_0 != 0) {
-        arg0->m_0->vf1();
-        arg0->m_0 = 0;
+    if (object->m_0 != 0) {
+        object->m_0->vf1();
+        object->m_0 = 0;
     }
-    operator delete(arg0);
+    operator delete(object);
 }

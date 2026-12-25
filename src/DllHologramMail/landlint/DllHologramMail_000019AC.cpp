@@ -2,10 +2,10 @@
 #include "types.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000ED78.h"
 extern "C" void sub_DllHologramMail_00000278(Unk_DllHologramMail_vtable_0000ED78_Poly *, s32);
-extern "C" void sub_DllHologramMail_000019AC(Unk_DllHologramMail_vtable_0000ED78 *self, s32 arg1)
+extern "C" void sub_DllHologramMail_000019AC(Unk_DllHologramMail_vtable_0000ED78 *self, s32 value)
 {
     if (self->m_20 != 0) {
-        sub_DllHologramMail_00000278(self->m_20, arg1);
+        sub_DllHologramMail_00000278(self->m_20, value);
     }
     switch (self->m_2a) {
     case 0: {

@@ -19,7 +19,7 @@ static __forceinline Unk_DllField_vtable_001076FC *Start(void *mgr, u32 id) {
 }
 extern "C" s32 sub_DllField_0005D9A0(void) {
     Unk_DllField_EffectSys48Holder_48 *sys = sub_DllField_00001048()->m_sys0C->m_sys48;
-    void *d = data_005F46DC;
+    void *d = data_005F46DC;  // needed for the match
     Unk_DllField_vtable_001076FC *event = Start(sys->m_60->m_18, sub_DllField_00000C10(d, 0));
     sub_DllField_00001590(event, sys);
     return 0;

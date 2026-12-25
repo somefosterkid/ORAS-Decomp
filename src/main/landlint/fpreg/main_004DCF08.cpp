@@ -25,7 +25,7 @@ extern "C" void sub_main_004DCF08(field::mmodel::MoveModelBase *m, Mtx34 *out) {
         sub_main_003AA630(&rot, &turn, &local);
     }
     Vec3 place;
-    {
+    {  // needed for the match
         *(&place) = m->vec_114;
         Vec3 pos;
         m->GetPos(&pos);

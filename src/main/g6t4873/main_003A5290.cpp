@@ -14,7 +14,7 @@ extern "C" s32 sub_main_003A5290(gfl::snd::SoundSystem *self, s8 id, Unk_main_He
     }
     sub_main_0032E658(&self->m_714, desc);
     u32 size = sub_main_0032E564(&self->m_714);
-    u32 bytes = size;
+    u32 bytes = size;  // needed for the match
     self->m_824 = sub_0012BB30(heap, bytes, heap->vf7(), 1);
     sub_main_0032E54C(&self->m_714, self->m_824, bytes);
     return sub_main_0032AB34(id, &self->m_714);

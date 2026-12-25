@@ -8,9 +8,9 @@
 //! DllBattle:0x00011FF0 sub_DllBattle_00011FF0
 extern "C" u32 sub_DllBattle_00011FF0(BtlClientSelect *self, int *seq)
 {
-  int iVar1;
-  iVar1 = *seq;
-  switch (iVar1) {
+  int value;
+  value = *seq;
+  switch (value) {
   case 0:
       {
     sub_DllBattle_000752C8(self,0xe,self->m_a6,4);
@@ -19,8 +19,8 @@ extern "C" u32 sub_DllBattle_00011FF0(BtlClientSelect *self, int *seq)
       break;
   case 1:
       {
-    iVar1 = sub_DllBattle_00075150(self);
-    if (iVar1 != 0) {
+    value = sub_DllBattle_00075150(self);
+    if (value != 0) {
       sub_DllBattle_000750D8(self);
       *seq = *seq + 1;
     }

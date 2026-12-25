@@ -20,15 +20,15 @@ extern "C" CroScene* sub_main_0036A6AC(CroSceneOwner* owner)
     u32 ohirome = sub_main_0036F624(h, "rom:/DllContestOhirome.cro", 1);
     u32 battle = sub_main_0036F624(h, "rom:/DllBattle.cro", 1);
     u32 back = sub_main_0036F624(h, "rom:/DllBackGround.cro", 1);
-    u32 a = battle;
+    u32 a = battle;  // needed for the match
     sub_main_0036F75C(h, ohirome, 0);
     sub_main_0036F75C(h, a, 0);
     sub_main_0036F75C(h, back, 0);
-    CroSceneOwner* arg1_0 = owner;
+    CroSceneOwner* owner2 = owner;  // needed for the match
     void* mem = sub_001235A8(0x40, owner->m_heap);
     CroScene* scene = mem ? sub_main_0019C220(mem) : 0;
     scene->m_owner = owner;
-    sub_main_003AB610(arg1_0, scene);
+    sub_main_003AB610(owner2, scene);
     CroSceneAlloc(scene, owner->m_heap, 3);
     scene->Cro(0) = battle;
     scene->Cro(1) = back;

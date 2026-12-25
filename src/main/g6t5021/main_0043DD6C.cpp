@@ -15,24 +15,24 @@ extern "C" void sub_main_0043DD6C(Unk_main_Rec_0043DD6C *self, const Unk_main_Sr
     }
     if (kind - 2 < 8U) {
         const f32 *from = self->m_src.m_70;
-        f32 vs1 = from[1];
-        f32 vs2 = from[2];
-        f32 vs3 = from[3];
-        f32 vs4 = from[4];
-        f32 vs5 = from[5];
-        f32 vs6 = from[6];
-        f32 vs7 = from[7];
-        f32 vs8 = from[8];
-        f32 vs9 = from[9];
+        f32 value = from[1];
+        f32 value2 = from[2];
+        f32 value3 = from[3];
+        f32 value4 = from[4];
+        f32 value5 = from[5];
+        f32 value6 = from[6];
+        f32 value7 = from[7];
+        f32 value8 = from[8];
+        f32 value9 = from[9];
         self->m_98[0] = from[0];
-        self->m_98[1] = vs1;
-        self->m_98[2] = vs2;
-        self->m_98[3] = vs3;
-        self->m_98[4] = vs4;
-        self->m_98[5] = vs5;
-        self->m_98[6] = vs6;
-        self->m_98[7] = vs7;
-        self->m_98[8] = vs8;
-        self->m_98[9] = vs9;
+        self->m_98[1] = value;
+        self->m_98[2] = value2;
+        self->m_98[3] = value3;
+        self->m_98[4] = value4;
+        self->m_98[5] = value5;
+        self->m_98[6] = value6;
+        self->m_98[7] = value7;
+        self->m_98[8] = value8;
+        self->m_98[9] = value9;
     }
 }

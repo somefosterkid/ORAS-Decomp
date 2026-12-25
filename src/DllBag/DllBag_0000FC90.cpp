@@ -7,16 +7,16 @@
 #include "DllBag/sub_DllBag_000001E8.h"
 
 extern "C" void sub_DllBag_0000FC90(Unk_DllBag_vtable_00015C68 *self) {
-    s32 var_r1;
+    s32 value;
     Unk_DllBag_MainSystemView *view;
     view = self->m_58;
-    Unk_DllBag_vtable_00015C68 *self_in = self;
+    Unk_DllBag_vtable_00015C68 *self_in = self;  // needed for the match
     if (self->m_8.m_34 != 5) {
-        var_r1 = 1;
-        sub_DllBag_0000C990(view->m_0, var_r1);
+        value = 1;
+        sub_DllBag_0000C990(view->m_0, value);
     } else {
-        var_r1 = 0;
-        sub_DllBag_0000C990(view->m_0, var_r1);
+        value = 0;
+        sub_DllBag_0000C990(view->m_0, value);
     }
     sub_DllBag_000001E0(view->m_0->m_58, 1);
     sub_DllBag_000001E8(view->m_0->m_8, 2, 3, 0);

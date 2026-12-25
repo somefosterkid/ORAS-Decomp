@@ -8,8 +8,8 @@
 extern const nw::ut::RuntimeTypeInfo data_006173C0;
 
 static __forceinline void SetFlag(u8 &flag, int visible) { flag = (flag & 0xFE) | visible; }
-extern "C" void sub_DllField_0006897C(Unk_DllField_LayoutHolder *arg0, int unused, int visible) {
-    nw::lyt::Pane *pane = reinterpret_cast<nw::lyt::Pane *>(sub_DllField_00001300(arg0->m_4, unused));
+extern "C" void sub_DllField_0006897C(Unk_DllField_LayoutHolder *layoutHolder, int unused, int visible) {
+    nw::lyt::Pane *pane = reinterpret_cast<nw::lyt::Pane *>(sub_DllField_00001300(layoutHolder->m_4, unused));
     nw::lyt::PaneList::Iterator end = pane->m_children.GetEndIter();
     SetFlag(pane->m_flag, visible);
     nw::lyt::PaneList::Iterator it = pane->m_children.GetBeginIter();

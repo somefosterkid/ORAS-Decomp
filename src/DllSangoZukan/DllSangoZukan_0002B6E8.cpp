@@ -4,17 +4,17 @@
 #include "DllSangoZukan/Unk_DllSangoZukan_vtable_000312A8.h"
 static inline void releaseList(Unk_DllSangoZukan_vtable_000312A8 *self)
 {
-    Unk_DllSangoZukan_vtable_000312A8_Node *temp_r4;
-    Unk_DllSangoZukan_vtable_000312A8_Node *var_r0;
-    var_r0 = self->m_4;
-    if (var_r0 != 0) {
+    Unk_DllSangoZukan_vtable_000312A8_Node *node;
+    Unk_DllSangoZukan_vtable_000312A8_Node *node2;
+    node2 = self->m_4;
+    if (node2 != 0) {
         do {
-            temp_r4 = var_r0->m_next;
-            if (var_r0 != 0) {
-                operator delete(var_r0);
+            node = node2->m_next;
+            if (node2 != 0) {
+                operator delete(node2);
             }
-            var_r0 = temp_r4;
-        } while (var_r0 != 0);
+            node2 = node;
+        } while (node2 != 0);
     }
     self->m_4 = 0;
     self->m_8 = 0;

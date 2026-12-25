@@ -66,10 +66,10 @@ static __forceinline void GetEntryPos(Unk_HmMailEntry_00007504 *entry, Vec3 *out
         sub_DllHologramMail_00000660(entry->m_10, out);
     }
 }
-extern "C" s32 sub_DllHologramMail_00007504(void *work, s32 index, s32 arg2, s32 arg3)
+extern "C" s32 sub_DllHologramMail_00007504(void *work, s32 index, s32 value, s32 value2)
 {
     Unk_sub_DllHologramMail_00007504_Arg0 *self = static_cast<Unk_sub_DllHologramMail_00007504_Arg0 *>(work);
-  s32 arg2_l = arg2;
+  s32 value3 = value;  // needed for the match
     Unk_HmMailEntry_00007504 *entry = FindEntry(self->m_8c, index);
     if (entry == 0) {
         sub_DllHologramMail_000001F0(0, 0, 0);
@@ -77,7 +77,7 @@ extern "C" s32 sub_DllHologramMail_00007504(void *work, s32 index, s32 arg2, s32
     switch (self->m_98) {
     case 0:
         {
-            switch (arg3) {
+            switch (value2) {
             case 0:
                 sub_DllHologramMail_00007B18(entry, 3);
                 break;
@@ -109,29 +109,27 @@ extern "C" s32 sub_DllHologramMail_00007504(void *work, s32 index, s32 arg2, s32
         break;
     case 2:
         {
-            {
 int show;
 if (GetFlag(index)) {
-    show = 0;
+show = 0;
 } else {
-    show = 1;
+show = 1;
 }
 sub_DllHologramMail_00000378(self->m_90, show);
-                Vec3 pos;
-                Vec3 rec;
-                GetEntryPos(entry, &pos);
-                ToScreen(self, &pos, &rec);
-                sub_DllHologramMail_00000A90(self->m_90, arg2_l, 0, GetKind(index, self->m_b4), &rec);
-                if (!GetFlag(index)) {
-                    Vec3 offset;
-                    offset.Set(0.0f, -175.0f, 0.0f);
-                    sub_DllHologramMail_00000A98(self->m_90, &offset);
-                }
-                sub_DllHologramMail_00007B18(entry, 8);
-                self->m_a9 = index;
-                self->m_98 = 0;
-                return 1;
+            Vec3 pos;
+            Vec3 rec;
+            GetEntryPos(entry, &pos);
+            ToScreen(self, &pos, &rec);
+            sub_DllHologramMail_00000A90(self->m_90, value3, 0, GetKind(index, self->m_b4), &rec);
+            if (!GetFlag(index)) {
+                Vec3 offset;
+                offset.Set(0.0f, -175.0f, 0.0f);
+                sub_DllHologramMail_00000A98(self->m_90, &offset);
             }
+            sub_DllHologramMail_00007B18(entry, 8);
+            self->m_a9 = index;
+            self->m_98 = 0;
+            return 1;
         }
         break;
     default:

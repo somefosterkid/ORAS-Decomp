@@ -6,10 +6,10 @@
 #include "DllBattle/Land4614.h"
 #include "DllBattle/sub_DllBattle_00000E78.h"
 
-extern "C" void sub_DllBattle_000A6358(void *arg0, Unk_main_Heap *arg1, s32 arg2) {
+extern "C" void sub_DllBattle_000A6358(void *sys, Unk_main_Heap *heap, s32 value) {
     Unk_DllBattle_4614_EffectReq req;
-    u32 temp_r0;
-    u32 var_r4;
+    u32 value2;
+    u32 index;
 
     req.m_type = 0x10;
     req.m_res = 0;
@@ -21,16 +21,16 @@ extern "C" void sub_DllBattle_000A6358(void *arg0, Unk_main_Heap *arg1, s32 arg2
     req.m_size = 0;
     req.m_data = 0;
     req.m_24 = 0;
-    temp_r0 = sub_DllBattle_000002F0(8);
-    req.m_handle = arg2;
-    req.m_heap = arg1;
-    var_r4 = 0;
-    req.m_res = temp_r0;
+    value2 = sub_DllBattle_000002F0(8);
+    req.m_handle = value;
+    req.m_heap = heap;
+    index = 0;
+    req.m_res = value2;
     req.m_size = 0x20;
     do {
-        req.m_id = data_DllBattle_000DB56C[var_r4];
-        req.m_data = &data_DllBattle_0000F474.m_34[var_r4];
-        sub_DllBattle_00000E78(arg0, &req);
-        var_r4 += 1;
-    } while (var_r4 < 8U);
+        req.m_id = data_DllBattle_000DB56C[index];
+        req.m_data = &data_DllBattle_0000F474.m_34[index];
+        sub_DllBattle_00000E78(sys, &req);
+        index += 1;
+    } while (index < 8U);
 }

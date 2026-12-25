@@ -42,7 +42,7 @@ extern "C" void sub_DllBattle_0009D21C(Unk_DllBattle_vtable_000E5D38 *self, cons
         i = self->m_34;
     }
     void *v = sub_DllBattle_00000508(mgr, i);
-    {
+    {  // needed for the match
         u32 buf[5];  // the 0x14-byte record sub_DllBattle_00064AAC reads
         sub_DllBattle_00001668(buf, v, 8);
         sub_DllBattle_00064AAC(pane, 0, buf);

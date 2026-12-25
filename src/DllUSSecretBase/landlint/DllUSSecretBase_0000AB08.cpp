@@ -18,22 +18,22 @@ extern "C" void sub_DllUSSecretBase_0000AB08(Unk_DllUSSecretBase_vtable_00013314
     sub_DllUSSecretBase_000005A0(self->m_5c, 0);
     switch (self->m_7c) {
     case 1: {
-        f32 spC;
-        s32 sp20;
+        f32 value;
+        s32 value2;
         Unk_DllUSSecretBase_vtable_00013314_Poly *h = self->m_8c;
         if (h != 0) {
             sub_DllUSSecretBase_000005A8(h, self->m_84, 0);
         }
-        f32 sp10[4];
-        sp10[0] = 0.0f;
-        sp10[1] = 0.0f;
-        sp10[2] = 0.0f;
-        sp10[3] = 0.0f;
-        sub_DllUSSecretBase_000005B0(self->m_84, 0, 0, 1.0f, &sp10[0], 1, 0, 0);
+        f32 value3[4];
+        value3[0] = 0.0f;
+        value3[1] = 0.0f;
+        value3[2] = 0.0f;
+        value3[3] = 0.0f;
+        sub_DllUSSecretBase_000005B0(self->m_84, 0, 0, 1.0f, &value3[0], 1, 0, 0);
         sub_DllUSSecretBase_000005B8(self->m_88, self->m_84);
-        sub_DllUSSecretBase_00000478(self->m_98, &sp20, &spC);
+        sub_DllUSSecretBase_00000478(self->m_98, &value2, &value);
         if (self->m_cc != 0) {
-            sub_DllUSSecretBase_000005C0(self->m_cc, spC);
+            sub_DllUSSecretBase_000005C0(self->m_cc, value);
         }
         break;
     }

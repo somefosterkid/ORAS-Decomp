@@ -25,7 +25,7 @@ extern "C" s32 sub_main_0040F200(PointerStamp *out, s32 year, s32 month, s32 day
     } else if (Ask1(time)) {
         *out = sub_main_0040F0DC();
     } else {
-        s64 inside = time;
+        s64 inside = time;  // needed for the match
         out->m_0 = inside;
     }
     return true;

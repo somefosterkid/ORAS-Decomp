@@ -11,29 +11,29 @@
 #include "proto/sub_DllBox_00011A14.h"
 #include "proto/sub_DllBox_000122D0.h"
 
-static inline void CallForKind(Unk_DllBoxSlot *temp_r5, s32 kind, s32 zero) {
-    u32 var_r4 = 0;
-    while (var_r4 < temp_r5->m_24->m_0c) {
-        if (temp_r5->m_24->m_08[var_r4].m_00 == kind) {
-            sub_DllBox_00000370(temp_r5->m_1c, var_r4, zero);
+static inline void CallForKind(Unk_DllBoxSlot *object, s32 kind, s32 zero) {
+    u32 index = 0;
+    while (index < object->m_24->m_0c) {
+        if (object->m_24->m_08[index].m_00 == kind) {
+            sub_DllBox_00000370(object->m_1c, index, zero);
         }
-        var_r4 += 1;
+        index += 1;
     }
 }
-extern "C" void sub_DllBox_00003DC8(Unk_DllBoxMenu *arg0) {
-    Unk_DllBoxSlot *temp_r4;
-    Unk_DllBoxMenuView *temp_r7;
-    Unk_DllBoxMenuOwner *&p4 = arg0->m_04.m_00;
-    temp_r7 = arg0->m_50;
+extern "C" void sub_DllBox_00003DC8(Unk_DllBoxMenu *menu) {
+    Unk_DllBoxSlot *slot;
+    Unk_DllBoxMenuView *object2;
+    Unk_DllBoxMenuOwner *&p4 = menu->m_04.m_00;
+    object2 = menu->m_50;
     if (sub_DllBox_000002F0(p4->m_00, 1) != 0) {
-        sub_DllBox_00010C3C(temp_r7->m_00, data_DllBox_00021170, 6, &arg0->m_54);
-        sub_DllBox_000118B4(arg0, 0x2C, 5);
+        sub_DllBox_00010C3C(object2->m_00, data_DllBox_00021170, 6, &menu->m_54);
+        sub_DllBox_000118B4(menu, 0x2C, 5);
     } else {
-        sub_DllBox_00010C3C(temp_r7->m_00, data_DllBox_00021174, 5, &arg0->m_54);
-        sub_DllBox_000118B4(arg0, 0x2C, 1);
-        CallForKind(temp_r7->m_04, 5, 0);
+        sub_DllBox_00010C3C(object2->m_00, data_DllBox_00021174, 5, &menu->m_54);
+        sub_DllBox_000118B4(menu, 0x2C, 1);
+        CallForKind(object2->m_04, 5, 0);
     }
-    temp_r4 = temp_r7->m_04;
-    sub_DllBox_000122D0(arg0, 1, 0, sub_DllBox_00012334(temp_r4, sub_DllBox_000001E0(temp_r4->m_1c)));
-    sub_DllBox_00011A14(temp_r7->m_00, 0xA, &arg0->m_54, 0, 0);
+    slot = object2->m_04;
+    sub_DllBox_000122D0(menu, 1, 0, sub_DllBox_00012334(slot, sub_DllBox_000001E0(slot->m_1c)));
+    sub_DllBox_00011A14(object2->m_00, 0xA, &menu->m_54, 0, 0);
 }

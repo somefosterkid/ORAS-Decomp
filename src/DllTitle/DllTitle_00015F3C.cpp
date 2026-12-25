@@ -8,13 +8,13 @@
 
 extern Unk_DllTitle_CriticalSection data_DllTitle_000000EC;
 
-extern "C" void sub_DllTitle_00015F3C(Unk_DllTitle_vtable_0001F238 *arg0)
+extern "C" void sub_DllTitle_00015F3C(Unk_DllTitle_vtable_0001F238 *object)
 {
     s32 index;
     u32 count;
     Unk_DllTitle_vtable_0001F100 *sound;
 
-    { Unk_DllTitle_vtable_0001F100 *rc = arg0->m_player.m_1c8; sound = rc; }
+    { Unk_DllTitle_vtable_0001F100 *rc = object->m_player.m_1c8; sound = rc; }
     if ((sound != 0) && (index = sound->m_c, (index != -1))) {
         if (sound->m_24 == 1) {
             if ((index >= 0)) {
@@ -29,5 +29,5 @@ extern "C" void sub_DllTitle_00015F3C(Unk_DllTitle_vtable_0001F238 *arg0)
             sound->m_25 = 1;
         }
     }
-    sub_DllTitle_000123C4(&arg0->m_player);
+    sub_DllTitle_000123C4(&object->m_player);
 }

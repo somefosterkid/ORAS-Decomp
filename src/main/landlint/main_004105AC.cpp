@@ -5,9 +5,8 @@
 #include "main/sub_main_0040B188.h"
 
 extern "C" void sub_main_004105AC(Unk_Pools_0041052C *self) {
-    s32 count = self->m_8;
-    if (count > 0) {
-        self->m_24 = sub_main_0040B174(count, 0);
+    if (self->m_8 > 0) {
+        self->m_24 = sub_main_0040B174(self->m_8, 0);
         if (self->m_20 == 0) {
             u32 size = sub_main_0040B174(self->m_8, 0xFFFF);
             self->m_28 = size;

@@ -5,12 +5,12 @@
 #include "main/sub_0037A7BC.h"
 #include "main/sub_0037A988.h"
 
-extern "C" void sub_main_0037ABE0(Unk_main_vtable_005DDB60 *self, Unk_main_AnimResource *resource, Unk_main_AnimSource *source, u32 arg3)
+extern "C" void sub_main_0037ABE0(Unk_main_vtable_005DDB60 *self, Unk_main_AnimResource *resource, Unk_main_AnimSource *source, u32 value)
 {
   if ((s32)self->m_20 > 0) {
     s32 kind = source->GetKind();
     if (self->m_1e == kind) {
-      sub_0037A988(self, source, arg3);
+      sub_0037A988(self, source, value);
     } else {
       ReleaseAnimation(self->m_2c, self->m_30);
       if (self->m_28 != 0) {
@@ -27,7 +27,7 @@ extern "C" void sub_main_0037ABE0(Unk_main_vtable_005DDB60 *self, Unk_main_AnimR
       self->m_1e = 0;
       self->m_24 = 0;
       sub_0037A7BC(self, resource, kind, self->m_20);
-      sub_0037A988(self, source, arg3);
+      sub_0037A988(self, source, value);
     }
   }
 }

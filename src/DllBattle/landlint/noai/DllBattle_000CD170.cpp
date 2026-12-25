@@ -22,6 +22,6 @@ static __forceinline void Body(void *a0, void *a1, s32 a2, s32 *a3) {
     }
 }
 extern "C" void sub_DllBattle_000CD170(void *a0, void *a1, s32 a2, s32 *a3) {
-    void * arg1_0 = a0;
-    Body(arg1_0, a1, a2, a3);
+    void * ptr = a0;  // needed for the match
+    Body(ptr, a1, a2, a3);
 }

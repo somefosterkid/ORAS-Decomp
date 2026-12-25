@@ -8,39 +8,39 @@
 #include "DllField/sub_DllField_00003E70.h"
 #include "DllField/sub_DllField_00073E1C.h"
 
-extern "C" s32 sub_DllField_000AFC7C(Unk_DllField_vtable_0010A998 *arg0, s32 arg1) {
-    s32 var_r3;
-    s32 var_r6;
-    u16 temp_r1;
-    u32 var_r0;
+extern "C" s32 sub_DllField_000AFC7C(Unk_DllField_vtable_0010A998 *menu, s32 value) {
+    s32 value2;
+    s32 value3;
+    u16 id;
+    u32 value4;
     s32 one;
-    if (sub_DllField_00001300(arg0->m_98[0].m_0, 0x53)->m_b7 & 1) {
-        var_r6 = 1;
+    if (sub_DllField_00001300(menu->m_98[0].m_0, 0x53)->m_b7 & 1) {
+        value3 = 1;
     } else {
-        var_r6 = 0;
+        value3 = 0;
     }
     one = 1;
-    if (arg1 != 0) {
-        var_r3 = 1;
+    if (value != 0) {
+        value2 = 1;
     } else {
-        var_r3 = 0;
+        value2 = 0;
     }
-    sub_DllField_0007412C(arg0, 0, 0x53, var_r3);
-    if (arg1 != 0) {
-        temp_r1 = sub_DllField_00003A68(arg0->m_110)->m_id;
-        if (temp_r1 == 0) {
-            var_r0 = 0;
+    sub_DllField_0007412C(menu, 0, 0x53, value2);
+    if (value != 0) {
+        id = sub_DllField_00003A68(menu->m_110)->m_id;
+        if (id == 0) {
+            value4 = 0;
         } else {
-            var_r0 = sub_DllField_00003E70(static_cast<Unk_main_004EBB0C_Arg0 *>(arg0->m_104), temp_r1);
-            if (var_r0 >= 0x3E8U) {
-                var_r0 = 0x3E7;
+            value4 = sub_DllField_00003E70(static_cast<Unk_main_004EBB0C_Arg0 *>(menu->m_104), id);
+            if (value4 >= 0x3E8U) {
+                value4 = 0x3E7;
             }
         }
-        sub_DllField_00073E1C(arg0, 0, 0x2B, 0x15, var_r0, 3, 0, 0, one);
-        sub_DllField_0007412C(arg0, 0, 0x2B, 1);
-        sub_DllField_0007412C(arg0, 0, 0x29, 1);
+        sub_DllField_00073E1C(menu, 0, 0x2B, 0x15, value4, 3, 0, 0, one);
+        sub_DllField_0007412C(menu, 0, 0x2B, 1);
+        sub_DllField_0007412C(menu, 0, 0x29, 1);
     }
-    if ((var_r6 == 0) && (arg1 == 1)) {
+    if ((value3 == 0) && (value == 1)) {
         return 0;
     }
     return 1;

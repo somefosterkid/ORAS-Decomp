@@ -7,7 +7,7 @@ void sub_0033DBC8(Unk_main_vtable_005DCCE8 *view);
 
 Unk_DllPssIconSelectVtable_00004518::~Unk_DllPssIconSelectVtable_00004518()
 {
-    Unk_DllPssIconSelectVtable_00004518 *self = this;
+    Unk_DllPssIconSelectVtable_00004518 *self = this;  // needed for the match
     for (u32 i = 0; i < 3; i++) {
         if (self->m_94[i] != 0) {
             self->m_94[i]->Release();

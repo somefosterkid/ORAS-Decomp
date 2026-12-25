@@ -15,12 +15,12 @@ static __forceinline s32 ClampS32(s32 v, s32 hi, const s32 &lo) {
     return v;
 }
 extern "C" void sub_main_00330364(Unk_main_vtable_005DC4B4 *arg) {
-    Unk_main_vtable_005DC4B4 *sound = arg;
+    Unk_main_vtable_005DC4B4 *sound = arg;  // needed for the match
     Unk_SoundInstanceManager *manager = sound->m_manager;
     s32 priority = __usat(sound->m_99 + sound->m_50, 7);
-    Unk_main_vtable_005DC4B4 *first = sound;
+    Unk_main_vtable_005DC4B4 *first = sound;  // needed for the match
     f_main_0017A828(&manager->m_priorityList, &first->m_linkF4);
-    Unk_main_vtable_005DC4B4 *last = sound;
+    Unk_main_vtable_005DC4B4 *last = sound;  // needed for the match
     Unk_DNode *node;
     Unk_DNode *end;
     if ((node = manager->m_priorityHead.m_prev) != &manager->m_priorityHead) {

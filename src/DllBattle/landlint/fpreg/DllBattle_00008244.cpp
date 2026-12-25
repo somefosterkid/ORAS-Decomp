@@ -13,7 +13,7 @@ extern "C" s32 sub_DllBattle_00008244(Unk_DllBattle_00008244_Obj *obj, s32 *step
         u32 idA = Btl_ApplyFiltered(obj->m_0, a);
         u32 idB = Btl_ApplyFiltered(obj->m_0, b);
         obj->m_8->At(who).Swap(posA, posB);
-        u32 sent = posB;
+        u32 sent = posB;  // needed for the match
         sub_DllBattle_00077E70(obj->m_c8, who, idA, idB, posA, sent);
         ++*step;
         break;

@@ -3,7 +3,7 @@
 #include "Unk_Chunk3CC7F4.h"
 
 extern "C" void sub_main_003D9888(s32 id, s32 value) {
-    s32 incoming = value;
+    s32 incoming = value;  // needed for the match
     s32 limit;
     u32 i;
     s32 wanted = incoming;

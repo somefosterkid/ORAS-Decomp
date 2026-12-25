@@ -28,7 +28,7 @@ extern "C" void sub_main_0014D474(Unk_main_Obj_0014D588 *obj, u32 index) {
                 }
             }
         }
-        Unk_main_Entry_0014D588 *end = &obj->m_a8[index];
+        Unk_main_Entry_0014D588 *end = &obj->m_a8[index];  // needed for the match
         if (!(end->m_0 == 0)) {
             end->m_8 = 0;
             end->m_0 = 0;

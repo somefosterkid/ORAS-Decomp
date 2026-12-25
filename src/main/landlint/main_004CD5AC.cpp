@@ -4,7 +4,7 @@
 #include "Unk_main_vtable_005E1318_Table.h"
 
 extern "C" void sub_main_004CD5AC(Unk_main_vtable_005E118C *model, s32 material, s32 index, Vec4 *out) {
-    Unk_00399A70_Sheet *sheet = &model->m_6c[material];
+    Unk_00399A70_Sheet *sheet = &model->m_6c[material];  // needed for the match
     Unk_main_vtable_005DDBF8 *list = &sheet->m_148;
     Unk_main_vtable_005DDBF8_Entry **entries = list->m_24;
     s32 i = index;

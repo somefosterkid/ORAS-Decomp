@@ -10,7 +10,7 @@
 extern "C" void sub_main_00363280(Unk_sub_main_0036154C *self, s32 index, u32 id, s32 slot, u32 value)
 {
     u32 key = self->m_c[slot];
-    u32 v = value;
+    u32 v = value;  // needed for the match
     Unk_main_003577FC *pane = sub_main_004C8A18(self->m_1c[index].m_0, id);
     Unk_In20_DllField_00071C38 rec;
     sub_main_004C8FF0(&rec, sub_main_004C90C4(self->m_8, key), v);

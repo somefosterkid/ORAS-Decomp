@@ -5,30 +5,30 @@
 #include "DllField/sub_DllField_00001330.h"
 
 extern "C" void sub_DllField_00042A1C(Unk_DllField_vtable_00109150 *self) {
-    s32 var_r6;
-    s32 var_z;
-    u32 var_r4;
-    u8 temp_r1;
+    s32 value;
+    s32 value2;
+    u32 index;
+    u8 value3;
 
     if (self->m_24 == 1) {
-        var_r6 = 1;
-        var_r4 = 0;
+        value = 1;
+        index = 0;
         do {
-            if (sub_DllField_00001330(self->m_30[var_r4]) == 0) {
-                var_r6 = 0;
+            if (sub_DllField_00001330(self->m_30[index]) == 0) {
+                value = 0;
             }
-            var_r4 += 1;
-        } while (var_r4 < 2U);
-        if (var_r6 != 0) {
+            index += 1;
+        } while (index < 2U);
+        if (value != 0) {
             if (self->m_2ea0 != 0) {
-                temp_r1 = self->m_2ea0->m_4;
-                var_z = temp_r1 == 2;
-                if (temp_r1 == 2) {
+                value3 = self->m_2ea0->m_4;
+                value2 = value3 == 2;
+                if (value3 == 2) {
                     self->m_2ea0->m_4 = 3U;
                 } else {
-                    var_z = temp_r1 == 3;
+                    value2 = value3 == 3;
                 }
-                if (var_z) {
+                if (value2) {
                     self->m_24 = 2U;
                 }
             }

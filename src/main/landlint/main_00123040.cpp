@@ -4,9 +4,9 @@
 #include "main/sub_main_0012EDC8.h"
 #include "main/Unk_sub_main_00409D7C.h"
 extern "C" const u8 data_005F4528[];
-extern "C" void sub_main_00123040(Unk_main_vtable_005DAE24 *param_1)
+extern "C" void sub_main_00123040(Unk_main_vtable_005DAE24 *dst)
 {
-    u32 auStack_48[16];
-    sub_main_0012EDC8(auStack_48, data_005F4528);
-    sub_main_00300CDC(param_1, auStack_48, 0x40);
+    u32 src[16];
+    sub_main_0012EDC8(src, data_005F4528);
+    sub_main_00300CDC(dst, src, 0x40);
 }

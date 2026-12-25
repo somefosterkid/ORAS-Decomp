@@ -7,16 +7,16 @@
 
 extern "C" u32 sub_DllWazaOmoidashi_00003604(Unk_DllWazaOmoidashi_Views *self)
 {
-  int iVar1;
+  int value;
   
   if (self->m_90 == 0) {
     Unk_DllWazaOmoidashi_Buttons_Up *up = self->m_7c;
-    iVar1 = sub_DllWazaOmoidashi_00000180(up);
-    if (iVar1 == 0) {
+    value = sub_DllWazaOmoidashi_00000180(up);
+    if (value == 0) {
       return 0;
     }
-    iVar1 = sub_DllWazaOmoidashi_000005B0(up->m_9c);
-    switch (iVar1) {
+    value = sub_DllWazaOmoidashi_000005B0(up->m_9c);
+    switch (value) {
     case 0:
         {
       sub_DllWazaOmoidashi_00000488(up->m_9c,0);
@@ -39,12 +39,12 @@ extern "C" u32 sub_DllWazaOmoidashi_00003604(Unk_DllWazaOmoidashi_Views *self)
   return 0;
 } else {
     Unk_DllWazaOmoidashi_Buttons_Down *down = self->m_84;
-    iVar1 = sub_DllWazaOmoidashi_00000180(down);
-    if (iVar1 == 0) {
+    value = sub_DllWazaOmoidashi_00000180(down);
+    if (value == 0) {
       return 0;
     }
-    iVar1 = sub_DllWazaOmoidashi_000005B0(down->m_a0);
-    switch (iVar1) {
+    value = sub_DllWazaOmoidashi_000005B0(down->m_a0);
+    switch (value) {
     case 0:
         {
       sub_DllWazaOmoidashi_00000488(down->m_a0,0);

@@ -7,8 +7,8 @@
 
 extern "C" s32 sub_main_004C6710(Unk_EntryTable8 *table, s32 index, s32 id)
 {
-    s32 id_c = id;
-    nw::lyt::Pane *pane = (nw::lyt::Pane *)sub_main_004C9138(table->m_1c[index].m_0, id_c);
+    s32 id2 = id;  // needed for the match
+    nw::lyt::Pane *pane = (nw::lyt::Pane *)sub_main_004C9138(table->m_1c[index].m_0, id2);
     if (pane != 0) {
         s32 visible = pane->m_flag & 1;
         if (visible != 0) {

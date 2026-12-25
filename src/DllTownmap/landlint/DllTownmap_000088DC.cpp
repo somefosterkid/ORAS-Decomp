@@ -6,26 +6,26 @@
 #include "DllTownmap/data_DllTownmap_0000E090.h"
 
 extern "C" void sub_DllTownmap_000088DC(TownmapMenuB *menu) {
-    void *uVar5;
+    void *pane;
     void *uInit;
     uInit = sub_DllTownmap_000003F0(menu, 1);
-    u32 uVar6;
-    for (uVar6 = 0; uVar6 < 0x1E; uVar6++) {
-        TownmapIconSlot *sb0 = &menu->m_slots[uVar6];
-        if ((char)sb0->m_c == 1) {
-            if (menu->m_4b38->IsReady(uVar6) != 0) {
-                menu->m_4b38->Set(uVar6, sb0, 0);
-                sb0->m_c = 0;
-                sb0->m_d = 1;
+    u32 slot;
+    for (slot = 0; slot < 0x1E; slot++) {
+        TownmapIconSlot *icon = &menu->m_slots[slot];
+        if ((char)icon->m_c == 1) {
+            if (menu->m_4b38->IsReady(slot) != 0) {
+                menu->m_4b38->Set(slot, icon, 0);
+                icon->m_c = 0;
+                icon->m_d = 1;
             } else {
-                sub_DllTownmap_00000850(menu->m_4b38, uVar6);
+                sub_DllTownmap_00000850(menu->m_4b38, slot);
                 continue;
             }
         }
-        if (((char)sb0->m_d == 1) && (menu->m_4b38->IsReady(uVar6) != 0)) {
-            uVar5 = sub_DllTownmap_00000858(uInit, data_DllTownmap_0000E090[(int)uVar6 / 6].m_pairs[(int)uVar6 % 6].m_0);
-            sub_DllTownmap_00000860(menu->m_4b38, uVar6, uVar5, 0, 0);
-            sb0->m_d = 0;
+        if (((char)icon->m_d == 1) && (menu->m_4b38->IsReady(slot) != 0)) {
+            pane = sub_DllTownmap_00000858(uInit, data_DllTownmap_0000E090[(int)slot / 6].m_pairs[(int)slot % 6].m_0);
+            sub_DllTownmap_00000860(menu->m_4b38, slot, pane, 0, 0);
+            icon->m_d = 0;
         }
     }
 }

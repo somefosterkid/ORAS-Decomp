@@ -8,21 +8,21 @@ extern Unk_DllNumberInput_State data_DllNumberInput_00002380[];
 
 static inline s32 Unk_run(Unk_DllNumberInput_Window *p) { return (p->*data_DllNumberInput_00002380[p->m_c])(); }
 
-extern "C" s32 sub_DllNumberInput_00001844(Unk_DllNumberInputVtable_00002570 *arg0) {
-    s32 temp_r0_2;
-    Unk_DllNumberInput_Holder *temp_r5;
-    Unk_DllNumberInput_Window *temp_r4;
+extern "C" s32 sub_DllNumberInput_00001844(Unk_DllNumberInputVtable_00002570 *object) {
+    s32 value;
+    Unk_DllNumberInput_Holder *holder;
+    Unk_DllNumberInput_Window *window;
 
-    temp_r4 = arg0->m_window24;
-    temp_r5 = temp_r4->m_holder5C;
-    temp_r0_2 = Unk_run(temp_r4);
-    temp_r4->m_c = temp_r0_2;
-    if (temp_r0_2 == 5) {
+    window = object->m_window24;
+    holder = window->m_holder5C;
+    value = Unk_run(window);
+    window->m_c = value;
+    if (value == 5) {
         return 1;
     }
-    if (temp_r5 != 0) {
-        if (temp_r5->m_record->m_flag8 != 1) {
-            sub_DllNumberInput_00000388(temp_r5->m_record->m_target4);
+    if (holder != 0) {
+        if (holder->m_record->m_flag8 != 1) {
+            sub_DllNumberInput_00000388(holder->m_record->m_target4);
         }
     }
     return 0;

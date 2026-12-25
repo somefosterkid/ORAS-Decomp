@@ -5,7 +5,7 @@
 
 extern "C" u8 data_006344B4[];
 
-extern "C" s32 sub_main_001F109C(s32 arg0, u8 *heap, u32 size) {
+extern "C" s32 sub_main_001F109C(s32 value, u8 *heap, u32 size) {
     if (!((heap != 0) && (size != 0))) {
         return 0;
     }

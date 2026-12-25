@@ -17,7 +17,7 @@ extern "C" void sub_DllSparring_00010010(SparringEffectQueue *self, s32, Sparrin
         Vec3Ret to = static_cast<SparringEnemy *>(sub_DllSparring_0000AF50(self->m_actors, 0, 0))->v0D();
         enemy->v2D(0x1000FA, 0);
         actor->vB4(0x100100, 1);
-        { s32 *last = &req->m_c;
+        { s32 *last = &req->m_c;  // needed for the match
         sub_DllSparring_00009FCC(actor, &from, &to, 0, req->m_10, req->m_1c, req->m_14, req->m_18, *last);
         actor->v24(0, 1, 0xffffffff, 1); }
     }

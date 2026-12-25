@@ -19,42 +19,42 @@ static __forceinline void Advance(Unk_Staffroll_Roll *p) {
         if (IsEnd(p)) p->m_98 = 1;
     }
 }
-extern "C" void sub_DllSangoStaffroll_000015D8(Unk_Staffroll_EndTask *arg0) {
-    if (arg0->m_60 == 0) {
+extern "C" void sub_DllSangoStaffroll_000015D8(Unk_Staffroll_EndTask *endTask) {
+    if (endTask->m_60 == 0) {
         if (sub_DllSangoStaffroll_00000370() != 0) {
             sub_DllSangoStaffroll_00000378(0, 1);
         }
-        sub_DllSangoStaffroll_00000380(arg0->m_50->m_14);
-        arg0->m_54 = 1;
-        s32 var_r0;
-        if (arg0->m_18->m_4 == 0) {
-            var_r0 = 1;
+        sub_DllSangoStaffroll_00000380(endTask->m_50->m_14);
+        endTask->m_54 = 1;
+        s32 value;
+        if (endTask->m_18->m_4 == 0) {
+            value = 1;
         } else {
-            var_r0 = 3;
+            value = 3;
         }
-        arg0->m_8c = var_r0;
-        arg0->m_90->m_58 = 1;
-        arg0->m_90->m_59 = 1;
-        arg0->m_90->m_5a = 1;
-        arg0->m_88 = 1;
-        arg0->m_60 = arg0->m_60 + 1;
+        endTask->m_8c = value;
+        endTask->m_90->m_58 = 1;
+        endTask->m_90->m_59 = 1;
+        endTask->m_90->m_5a = 1;
+        endTask->m_88 = 1;
+        endTask->m_60 = endTask->m_60 + 1;
     }
-    if (arg0->m_99 == 0) {
-        u8 temp_r0_2 = arg0->m_98;
-        if (temp_r0_2 != 0) {
-            s32 temp_r0_3 = sub_DllSangoStaffroll_00000370();
-            if ((temp_r0_3 != 0) && (sub_DllSangoStaffroll_00000388() == 0)) {
-                arg0->m_99 = 1U;
-                Advance(arg0->m_50);
+    if (endTask->m_99 == 0) {
+        u8 value2 = endTask->m_98;
+        if (value2 != 0) {
+            s32 value3 = sub_DllSangoStaffroll_00000370();
+            if ((value3 != 0) && (sub_DllSangoStaffroll_00000388() == 0)) {
+                endTask->m_99 = 1U;
+                Advance(endTask->m_50);
             }
         }
     }
-    if (arg0->m_50->m_28 != 0) {
-        arg0->m_54 = 0;
-        s32 &c = arg0->m_5c;
+    if (endTask->m_50->m_28 != 0) {
+        endTask->m_54 = 0;
+        s32 &c = endTask->m_5c;
         s32 n = c;
-        arg0->m_60 = 0;
+        endTask->m_60 = 0;
         c = n + 1;
-        arg0->m_64 = 0;
+        endTask->m_64 = 0;
     }
 }

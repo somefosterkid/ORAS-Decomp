@@ -7,29 +7,29 @@
 #include "proto/sub_DllField_00000900.h"
 #include "proto/sub_DllField_00000908.h"
 
-extern "C" s32 sub_DllField_00014998(Unk_DllField_vtable_001070FC *self, void *arg1, s8 arg2) {
-    void *arg1_c53;
-    Unk_DllField_vtable_001070FC *self_c = self;
-    s8 arg2_c = arg2;
-    s32 var_r7;
-    s32 temp_r6;
-    s32 temp_r6_c;
-    s32 temp_sb;
-    if (self_c->m_78 != 0) {
-        var_r7 = 0x11;
+extern "C" s32 sub_DllField_00014998(Unk_DllField_vtable_001070FC *self, void *ptr, s8 value) {
+    void *src;
+    Unk_DllField_vtable_001070FC *self2 = self;  // needed for the match
+    s8 value2 = value;
+    s32 pane;
+    s32 value3;
+    s32 value4;
+    s32 value5;
+    if (self2->m_78 != 0) {
+        pane = 0x11;
     } else {
-        var_r7 = 0x2A;
+        pane = 0x2A;
     }
-    arg1_c53 = arg1;
-    temp_sb = sub_DllField_00000900(arg1_c53);
-    temp_r6 = sub_DllField_00000748(arg1_c53);
-    temp_r6_c = temp_r6;
-    self_c->m_79 = arg2_c;
-    if ((sub_DllField_00000740(arg1_c53) == 0) || (sub_DllField_00000908(sub_DllField_00000228(self_c), 0, var_r7, temp_sb, temp_r6_c, 0) != 0)) {
+    src = ptr;
+    value5 = sub_DllField_00000900(src);
+    value3 = sub_DllField_00000748(src);
+    value4 = value3;
+    self2->m_79 = value2;
+    if ((sub_DllField_00000740(src) == 0) || (sub_DllField_00000908(sub_DllField_00000228(self2), 0, pane, value5, value4, 0) != 0)) {
         return 1;
     }
-    if (self_c->m_84 != 0) {
-        self_c->m_84->vf2();
+    if (self2->m_84 != 0) {
+        self2->m_84->vf2();
     }
     return 0;
 }

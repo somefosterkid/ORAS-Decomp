@@ -5,11 +5,11 @@
 #include "main/sub_main_0046ACF8.h"
 #include "DllContest/Unk_DllContestUi.h"
 
-extern "C" void sub_main_0046A3BC(Unk_main_vtable_005E0E38 *self, s32 arg1) {
+extern "C" void sub_main_0046A3BC(Unk_main_vtable_005E0E38 *self, s32 value) {
     sub_main_0046ACF8(self, data_00589C98.m_c);
     sub_main_0046ACF8(self, data_00589C98.m_14);
     sub_main_0046ACF8(self, data_00589C98.m_1c);
-    switch (arg1) {
+    switch (value) {
     default:
         sub_0014EA9C(0, 0, 0);
         return;

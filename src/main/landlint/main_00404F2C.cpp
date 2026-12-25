@@ -8,7 +8,6 @@
 extern "C" void sub_main_00404F2C(Unk_main_00404F2C *self)
 {
     Unk_main_00404F2C_Work *work;
-    Unk_main_00404F2C_Item *item;
 
     work = self->m_54;
     if (work->m_state == 5 || work->m_state == 2) {
@@ -30,9 +29,8 @@ extern "C" void sub_main_00404F2C(Unk_main_00404F2C *self)
         work->m_state = 0;
     }
     work = self->m_54;
-    item = work->m_34;
-    if (item != 0) {
-        item->Release();
+    if (work->m_34 != 0) {
+        work->m_34->Release();
         work->m_34 = 0;
     }
 }

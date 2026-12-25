@@ -12,7 +12,7 @@ static void SetCurrent7(Unk_main_0044B6E4 *self, u32 value)
 }
 extern "C" void sub_main_0044C4D8(Unk_main_0044B6E4 *self, u32 value)
 {
-    Unk_main_0044B6E4 *self_l = self;
-    u32 value_l = value;
-    SetCurrent7(self_l, value_l);
+    Unk_main_0044B6E4 *self2 = self;  // needed for the match
+    u32 value2 = value;  // needed for the match
+    SetCurrent7(self2, value2);
 }

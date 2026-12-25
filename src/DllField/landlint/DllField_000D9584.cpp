@@ -3,17 +3,17 @@
 #include "DllField/Unk_DllField_vtable_00107254.h"
 #include "DllField/FieldSysChain.h"
 
-extern "C" u32 sub_DllField_000D9584(Unk_DllField_vtable_00107254 *param_1)
+extern "C" u32 sub_DllField_000D9584(Unk_DllField_vtable_00107254 *object)
 {
-  u8 cVar1;
-  bool bVar3;
-  FieldMgr100 *mgr = param_1->m_34->m_100;
-  bVar3 = mgr->m_e54 != -1;
-  if (bVar3) {
+  u8 value;
+  bool flag;
+  FieldMgr100 *mgr = object->m_34->m_100;
+  flag = mgr->m_e54 != -1;
+  if (flag) {
   }
-  if ((bVar3 && mgr->m_fc8 != 1) &&
-     ((cVar1 = param_1->m_24, cVar1 == 0 ||
-      ((cVar1 == 1 || cVar1 == 2) && (param_1->m_6be != 0))))) {
+  if ((flag && mgr->m_fc8 != 1) &&
+     ((value = object->m_24, value == 0 ||
+      ((value == 1 || value == 2) && (object->m_6be != 0))))) {
     return 1;
   }
   return 0;

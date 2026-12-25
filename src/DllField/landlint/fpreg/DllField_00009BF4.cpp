@@ -13,55 +13,55 @@ static __forceinline void Clamp(u16 &v, s32 lo, s32 hi)
         v = lo;
     }
 }
-extern "C" s8 sub_DllField_00009BF4(Unk_DllField_struct_000099D8 *arg0) {
-        s32 var_r2;
-    void *temp_r0_3;
-    void *temp_r0_6;
-    u16 temp_r0_5;
-    u8 temp_r0_2;
-    if ((arg0->m_1e != 0) && (arg0->m_1f == 0)) {
-        if ((u32) arg0->m_1a < 0xAU) {
-            temp_r0_2 = arg0->m_1a + 1;
-            arg0->m_1a = temp_r0_2;
-            if (temp_r0_2 == 0xA) {
-                temp_r0_3 = sub_DllField_00000228(arg0->m_08);
-                if (arg0->m_20 != 0) {
-                    var_r2 = 0x3B1;
+extern "C" s8 sub_DllField_00009BF4(Unk_DllField_struct_000099D8 *object) {
+        s32 value;
+    void *ptr;
+    void *ptr2;
+    u16 value2;
+    u8 value3;
+    if ((object->m_1e != 0) && (object->m_1f == 0)) {
+        if ((u32) object->m_1a < 0xAU) {
+            value3 = object->m_1a + 1;
+            object->m_1a = value3;
+            if (value3 == 0xA) {
+                ptr = sub_DllField_00000228(object->m_08);
+                if (object->m_20 != 0) {
+                    value = 0x3B1;
                 } else {
-                    var_r2 = 0x3A0;
+                    value = 0x3A0;
                 }
-                sub_DllField_00000498(temp_r0_3, arg0->m_10, var_r2, 1);
+                sub_DllField_00000498(ptr, object->m_10, value, 1);
             }
             return 1;
         }
-        if (arg0->m_1d != 0) {
-            if ((u32) arg0->m_18 > 0xAU) {
-                temp_r0_5 = arg0->m_18 - 0x14;
-                arg0->m_18 = temp_r0_5;
-                if (temp_r0_5 == 0) {
-                    temp_r0_6 = sub_DllField_00000228(arg0->m_08);
-                    sub_DllField_00000498(temp_r0_6, arg0->m_10, 0x3A0, 0);
-                    sub_DllField_00000498(temp_r0_6, arg0->m_10, 0x3B1, 0);
+        if (object->m_1d != 0) {
+            if ((u32) object->m_18 > 0xAU) {
+                value2 = object->m_18 - 0x14;
+                object->m_18 = value2;
+                if (value2 == 0) {
+                    ptr2 = sub_DllField_00000228(object->m_08);
+                    sub_DllField_00000498(ptr2, object->m_10, 0x3A0, 0);
+                    sub_DllField_00000498(ptr2, object->m_10, 0x3B1, 0);
                 }
             } else {
-                if (arg0->m_1c != 0) {
-                    arg0->m_1c = (arg0->m_1c - 1);
+                if (object->m_1c != 0) {
+                    object->m_1c = (object->m_1c - 1);
                 } else {
-                    sub_DllField_00092EA8(arg0);
+                    sub_DllField_00092EA8(object);
                 }
             }
-        } else if ((u32) arg0->m_18 < 0x64U) {
-            arg0->m_18 = arg0->m_18 + 0xA;
+        } else if ((u32) object->m_18 < 0x64U) {
+            object->m_18 = object->m_18 + 0xA;
         } else {
-            if (arg0->m_1b != 0) {
-                arg0->m_1b = (arg0->m_1b - 1);
+            if (object->m_1b != 0) {
+                object->m_1b = (object->m_1b - 1);
             } else {
-                arg0->m_1d = 1U;
+                object->m_1d = 1U;
             }
         }
-        Clamp(arg0->m_18, 0, 0x64);
+        Clamp(object->m_18, 0, 0x64);
         /* Duplicate return node #19. Try simplifying control flow for better match */
-        return (s8) arg0->m_1e;
+        return (s8) object->m_1e;
     }
-    return (s8) arg0->m_1e;
+    return (s8) object->m_1e;
 }

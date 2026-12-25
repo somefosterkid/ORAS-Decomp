@@ -11,5 +11,5 @@ extern "C" void sub_DllField_00013A08(Unk_DllField_vtable_0010702C *self) {
         sub_DllField_000003F8(self->m_4, 0);
         return;
     }
-    { u8 *at = &self->m_4->m_92; *at = 1; }
+    u8 *at = &self->m_4->m_92; *at = 1;
 }

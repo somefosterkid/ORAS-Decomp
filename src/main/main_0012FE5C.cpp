@@ -4,7 +4,7 @@
 #include "Unk_GroupLists_004416FC.h"
 #include "main/Unk_main_004A6F7C.h"
 
-extern "C" s32 sub_main_0012FE5C(void **arg0, u32 arg1) {
-    if (arg1 >= 8U) sub_00126174(0, 0, 0);
-    return sub_main_0012FE90(*arg0, arg1);
+extern "C" s32 sub_main_0012FE5C(void **ptr, u32 value) {
+    if (value >= 8U) sub_00126174(0, 0, 0);
+    return sub_main_0012FE90(*ptr, value);
 }

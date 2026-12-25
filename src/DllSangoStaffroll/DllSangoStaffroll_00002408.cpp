@@ -2,7 +2,7 @@
 #include "types.h"
 #include "DllSangoStaffroll/Unk_DllSangoStaffroll_this.h"
 #include "DllSangoStaffroll/sub_DllSangoStaffroll_00002410.h"
-extern "C" s32 sub_DllSangoStaffroll_00002408(Unk_DllSangoStaffroll_this *arg0)
+extern "C" s32 sub_DllSangoStaffroll_00002408(Unk_DllSangoStaffroll_this *object)
 {
-    return sub_DllSangoStaffroll_00002410(arg0->m_34);
+    return sub_DllSangoStaffroll_00002410(object->m_34);
 }

@@ -6,8 +6,8 @@
 
 extern "C" void sub_main_0045CA14(Unk_main_SaveStock_0045C9B8 *obj, u32 index)
 {
-    s32 var_r0;
-    u16 temp_r0_2;
+    s32 value;
+    u16 value2;
 
     if (index >= 0x1EU) {
         sub_main_0014EA9C(0, 0, 0);
@@ -19,20 +19,20 @@ extern "C" void sub_main_0045CA14(Unk_main_SaveStock_0045C9B8 *obj, u32 index)
         return;
     }
     if (!((u32) obj->m_4[id].m_0 >= 0x63U)) {
-        var_r0 = obj->m_4[id].m_0 + 1;
+        value = obj->m_4[id].m_0 + 1;
     } else {
         sub_00126174(0, 0, 0);
-        var_r0 = 0x63;
+        value = 0x63;
     }
-    obj->m_4[id].m_0 = var_r0;
-    {
+    obj->m_4[id].m_0 = value;
+    {  // needed for the match
         u16 rc = obj->m_4[id].m_2;
-        temp_r0_2 = rc;
+        value2 = rc;
     }
-    if (temp_r0_2 == 0) {
+    if (value2 == 0) {
         sub_00126174(0, 0, 0);
     } else {
-        obj->m_4[id].m_2 = (u16) (temp_r0_2 - 1);
+        obj->m_4[id].m_2 = (u16) (value2 - 1);
     }
     obj->m_2bc[index].m_0 = 0xFF;
 }

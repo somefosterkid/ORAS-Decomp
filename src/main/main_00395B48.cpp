@@ -11,24 +11,20 @@
 extern "C" Unk_Registry *sub_main_00395B48(Unk_Registry *self)
 {
     sub_main_00394B20(self);
-    {
-        u32 *flags = &self->m_fileFlags;
-        *flags = 0;
-    }
+    u32 *flags = &self->m_fileFlags;
+    *flags = 0;
     if (self->m_40) {
         sub_main_00139DA4(self->m_40);
         self->m_40 = 0;
     }
-    {
-        u32 *count = &self->m_38;
-        *count = 0;
-    }
+    u32 *count = &self->m_38;
+    *count = 0;
     Unk_RegistrySlotTable *table = self->m_slotTable;
     if (table) {
         if (table->m_slots) {
             for (u32 i = 0; i < table->m_count; i++) {
                 if (table->m_slots[i].m_used) {
-                    Unk_RegistrySlot *slot = &table->m_slots[i];
+                    Unk_RegistrySlot *slot = &table->m_slots[i];  // needed for the match
                     if (slot->m_used) {
                         if (slot->m_value) {
                             delete slot->m_value;

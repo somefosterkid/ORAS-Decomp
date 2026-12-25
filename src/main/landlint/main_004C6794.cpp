@@ -10,8 +10,8 @@
 #include "main/sub_main_004C89BC.h"
 #include "main/sub_main_004C8B14.h"
 
-extern "C" s32 sub_main_004C6794(Unk_EntryTable8 *self, s32 index, s32 arg2) {
-    s32 value = arg2;
+extern "C" s32 sub_main_004C6794(Unk_EntryTable8 *self, s32 index, s32 value2) {
+    s32 value = value2;  // needed for the match
     Unk_0014D580 *res = self->m_1c[index].m_0;
     s32 found = sub_main_004C8B14(res);
     s32 ret = 0;

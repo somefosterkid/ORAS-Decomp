@@ -7,7 +7,7 @@
 
 extern "C" s32 sub_DllBoxSearch_00005054(Unk_DllBoxSearch_vtable_000068DC *self, Unk_DllBoxSearch_ProcArgs *args) {
     Unk_DllBoxSearch_vtable_000068BC *main = self->m_24;
-    Unk_DllBoxSearch_MainData *data = &main->m_data;
+    Unk_DllBoxSearch_MainData *data = &main->m_data;  // needed for the match
     Unk_DllBoxSearch_Source *source = args->m_source;
     main->m_data.m_source = source;
     data->m_8 = sub_DllBoxSearch_00000580(source);

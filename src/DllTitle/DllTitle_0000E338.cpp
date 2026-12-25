@@ -6,7 +6,7 @@
 extern "C" void sub_DllTitle_0000E338(TitleValueMap *map, TitleValueNode *node)
 {
     TitleValueNode *cur;
-    TitleValueMap *self = map;
+    TitleValueMap *self = map;  // needed for the match
     while (node != 0) {
         sub_DllTitle_0000E338(map, node->m_c.m_0);
         cur = node;

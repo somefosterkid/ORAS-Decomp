@@ -5,8 +5,8 @@
 #include "main/sub_main_004C6704.h"
 #include "proto/sub_main_004C9138.h"
 
-extern "C" void sub_main_004C4D4C(Vec3 *param_1, Unk_sub_main_004C4D84 *param_2, u32 param_3, s32 param_4)
+extern "C" void sub_main_004C4D4C(Vec3 *vec3, Unk_sub_main_004C4D84 *object, u32 index, s32 value)
 {
-  nw::lyt::Pane *pane = (nw::lyt::Pane *)sub_main_004C9138(sub_main_004C6704(param_2->m_5c, param_3), param_4);
-  *param_1 = pane->m_translate;
+  nw::lyt::Pane *pane = (nw::lyt::Pane *)sub_main_004C9138(sub_main_004C6704(object->m_5c, index), value);
+  *vec3 = pane->m_translate;
 }

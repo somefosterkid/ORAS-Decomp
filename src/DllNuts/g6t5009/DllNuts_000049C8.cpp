@@ -7,8 +7,8 @@
 #include "DllNuts/sub_DllNuts_00003A68.h"
 #include "DllNuts/sub_DllNuts_00003CC4.h"
 
-extern "C" void sub_DllNuts_000049C8(Unk_DllNuts_Row7780_Obj3C *self, s32 arg1) {
-    switch (arg1) {
+extern "C" void sub_DllNuts_000049C8(Unk_DllNuts_Row7780_Obj3C *self, s32 value) {
+    switch (value) {
     case 2:
         if (self->m_1c == 3) break;
         if (self->m_1c == 4) {
@@ -20,7 +20,7 @@ extern "C" void sub_DllNuts_000049C8(Unk_DllNuts_Row7780_Obj3C *self, s32 arg1) 
         }
         return;
     case 0: {
-        Unk_DllNuts_Row7780_Obj3C *obj = self;
+        Unk_DllNuts_Row7780_Obj3C *obj = self;  // needed for the match
         Unk_DllNuts_Row7780_Info *info = obj->m_c->m_4c;
         if (info->m_0 != 3) return;
         u32 next = info->m_8;
@@ -32,7 +32,7 @@ extern "C" void sub_DllNuts_000049C8(Unk_DllNuts_Row7780_Obj3C *self, s32 arg1) 
     }
     case 1: {
         if (self->m_31 != 0) return;
-        Unk_DllNuts_Row7780_Obj3C *obj = self;
+        Unk_DllNuts_Row7780_Obj3C *obj = self;  // needed for the match
         s32 frame = obj->m_24 + 1;
         obj->m_24 = frame;
         if ((u32) frame % 3U != 0) return;

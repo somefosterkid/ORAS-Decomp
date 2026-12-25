@@ -34,7 +34,7 @@ extern "C" void sub_main_00121150(Unk_00121150 *self, void *heap) {
     self->m_08.m_2C |= 8;
     sub_main_0011F9D0(self->m_08.m_3C);
     if (heap != 0) {
-        void *owner = heap;
+        void *owner = heap;  // needed for the match
         u16 high;
         u32 value = 0;
         Unk_00121150Buffer *buf = (Unk_00121150Buffer *)sub_main_0013FA78(sizeof(Unk_00121150Buffer), owner, 1);

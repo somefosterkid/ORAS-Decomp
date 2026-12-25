@@ -2,9 +2,8 @@
 #include "types.h"
 #include "Unk_GroupLists_004416FC.h"
 
-
-extern "C" s32 sub_main_003F297C(u32 arg0) {
-    switch (arg0) {
+extern "C" s32 sub_main_003F297C(u32 value) {
+    switch (value) {
     case 0x0:
     case 0x1:
     case 0x2:

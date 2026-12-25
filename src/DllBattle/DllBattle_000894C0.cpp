@@ -6,7 +6,7 @@
 #include "DllBattle/sub_DllBattle_0007C0D8.h"
 
 extern "C" void sub_DllBattle_000894C0(Unk_DllBattle_Stream *stream, Unk_DllBattle_vtable_000E57E0 *view) {
-    Unk_DllBattle_vtable_000E57E0 *v = view;
+    Unk_DllBattle_vtable_000E57E0 *v = view;  // needed for the match
     Vec3 scale;
     f32 rate;
     sub_DllBattle_00001C68(stream, &rate, 1);

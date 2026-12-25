@@ -9,7 +9,7 @@ extern "C" s32 sub_main_00330D54(Unk_Obj54* self, Unk_WaveFile8* file, s32 index
     }
     u32 x;
     u32 y;
-    {
+    {  // needed for the match
         Unk_WaveReader8 reader;
         sub_main_0014AD80(&reader, file);
         Unk_NoteInfo54 info;

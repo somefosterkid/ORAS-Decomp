@@ -13,7 +13,7 @@
 #include "DllBattle/sub_DllBattle_00094E68.h"
 #include "DllBattle/sub_DllBattle_00094FC0.h"
 
-
+  // needed for the match
 
 static __forceinline void *GetRes(Unk_DllBattle_000949C4 *self) {
     u32 id = data_DllBattle_00104AC8.m_14;
@@ -30,9 +30,9 @@ static __forceinline void SetTex(nw::lyt::Material *pane, void *res, s32 n) {
 }
 
 extern "C" void sub_DllBattle_000949C4(Unk_DllBattle_000949C4 *self, const Unk_DllBattle_000949C4_Rec *src) {
-    Unk_DllBattle_000949C4 *self_s = self;
+    Unk_DllBattle_000949C4 *self_s = self;  // needed for the match
     self_s->m_d4 = *src;
-    {
+    {  // needed for the match
         nw::lyt::Material *pane = sub_DllBattle_00001020(self_s->m_110, 0x62);
         SetTex(pane, GetRes(self_s), 4);
     }
@@ -45,7 +45,7 @@ extern "C" void sub_DllBattle_000949C4(Unk_DllBattle_000949C4 *self, const Unk_D
     } else {
         sub_DllBattle_00001600(self_s->m_118, 1, 1);
     }
-    {
+    {  // needed for the match
         nw::lyt::Material *pane = sub_DllBattle_00001020(self_s->m_110, 0x45);
         SetTex(pane, GetRes(self_s), 9);
     }

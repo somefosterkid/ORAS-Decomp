@@ -4,18 +4,16 @@
 #include "DllSecretBaseQR/sub_DllSecretBaseQR_00000268.h"
 #include "DllSecretBaseQR/Unk_DllSecretBaseQR_vtable_000054D8.h"
 
-
-
 static __forceinline void Stop(Unk_0033CA44 *p, const int &fade) {
     if (p != 0) {
         sub_DllSecretBaseQR_00000258(p, fade);
     }
 }
 
-extern "C" s32 sub_DllSecretBaseQR_00003F44(Unk_iface_app_ui_UIInputListener &self, s32 arg1) {
+extern "C" s32 sub_DllSecretBaseQR_00003F44(Unk_iface_app_ui_UIInputListener &self, s32 value) {
     Unk_DllSecretBaseQR_vtable_000054D8 *t = &static_cast<Unk_DllSecretBaseQR_vtable_000054D8 &>(self);
 
-    switch (arg1) {
+    switch (value) {
     case 0x1D:
         t->m_c0 = 0;
         sub_DllSecretBaseQR_00000268(0x60001, 0, -1, 0);

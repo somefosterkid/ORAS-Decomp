@@ -19,7 +19,7 @@ extern "C" s32 sub_main_003D2A1C(Unk_main_vtable_005DEE84 *self, Unk_main_EventC
         break;
     case 1:
         if (++self->m_24 == 0xA) {
-            Unk_main_EventContext *c = ctx;
+            Unk_main_EventContext *c = ctx;  // needed for the match
             sub_main_00367E08(c, self->m_1c);
             self->m_18++;
         }

@@ -21,7 +21,7 @@ extern "C" void sub_DllSangoZukan_000196E4(Unk_DllSangoZukan_vtable_00030EB8 *se
     }
     sub_DllSangoZukan_00000320(self->m_3c, 0, 0);
     sub_DllSangoZukan_00000328(self->m_3c, 0, 0.0f);
-    { u8 *at_0 = &self->m_64; *at_0 = 0; }
+    u8 *at_0 = &self->m_64; *at_0 = 0;
     sub_DllSangoZukan_00000330(self->m_3c, 0, 1);
-    { u8 *at_1 = &self->m_64; *at_1 = 1; }
+    u8 *at_1 = &self->m_64; *at_1 = 1;
 }

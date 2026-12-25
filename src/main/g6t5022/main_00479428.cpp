@@ -11,8 +11,8 @@ extern TweenFn data_005F634C[];
 extern "C" void sub_main_00479428(Unk_main_struct_00479428 *self)
 {
     s32 cur;
-    f32 fVar3;
-    f32 fVar4;
+    f32 value;
+    f32 value2;
     f32 col[4];
     if (self->m_29 != 0) {
         if (self->m_154 < self->m_148) {
@@ -27,15 +27,15 @@ extern "C" void sub_main_00479428(Unk_main_struct_00479428 *self)
                 sub_removed(0, 0, 0);
                 self->m_14c = data_005F634C[0](self->m_154, self->m_148, self->m_144, self->m_150, self->m_14c);
             }
-            fVar3 = self->m_14c;
+            value = self->m_14c;
             f32 one = 1.0f;
             f32 zero = 0.0f;
-            fVar4 = fVar3;
-            if (fVar4 >= one) {
-                fVar4 = one;
+            value2 = value;
+            if (value2 >= one) {
+                value2 = one;
             } else {
-                if (!(fVar4 > zero)) {
-                    fVar4 = zero;
+                if (!(value2 > zero)) {
+                    value2 = zero;
                 }
             }
             col[0] = 0.0f;
@@ -43,7 +43,7 @@ extern "C" void sub_main_00479428(Unk_main_struct_00479428 *self)
             col[2] = 0.0f;
             col[3] = 1.0f;
             self->m_114->vf21(0, 0, col);
-            col[3] = fVar4;
+            col[3] = value2;
             self->m_114->vf20(0, 0, col);
         }
     }

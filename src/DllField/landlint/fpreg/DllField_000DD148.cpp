@@ -40,7 +40,7 @@ static __forceinline f32 Acos(f32 x) {
 extern "C" s32 sub_DllField_000DD148(void *self, void *work, void *param, void *owner) {
     Unk_DllField_000DD148_Actor *actor = (Unk_DllField_000DD148_Actor *)work;
     Unk_DllField_000DD148_Ctx *ctx = (Unk_DllField_000DD148_Ctx *)param;
-    void *model = owner;
+    void *model = owner;  // needed for the match
     s32 isFar = 0;
     s32 a = ctx->m_0c;
     s32 kind = 0;

@@ -8,12 +8,12 @@ static inline bool IsUnder(f32 a, f32 b)
 {
     return a < b;
 }
-extern "C" s32 sub_DllSangoStaffroll_00003AA8(Unk_DllSangoStaffroll_this *arg0, Unk_StaffrollWait *arg1) {
-    f32 temp_s0;
+extern "C" s32 sub_DllSangoStaffroll_00003AA8(Unk_DllSangoStaffroll_this *object, Unk_StaffrollWait *staffrollWait) {
+    f32 value;
 
-    temp_s0 = arg0->m_80 + 1.0f;
-    arg0->m_80 = temp_s0;
-    if (IsUnder(temp_s0, (f32) arg1->m_8)) return 0;
-    arg0->m_80 = 0.0f;
+    value = object->m_80 + 1.0f;
+    object->m_80 = value;
+    if (IsUnder(value, (f32) staffrollWait->m_8)) return 0;
+    object->m_80 = 0.0f;
     return 1;
 }

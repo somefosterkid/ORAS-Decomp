@@ -12,7 +12,7 @@ static __forceinline bool Check(Unk_BattleActCtx *self, Unk_DllBattle_PokeParam 
 }
 
 extern "C" s32 sub_DllBattle_0004FE60(Unk_BattleActCtx *ctx, u32 slot) {
-    u32 index = slot;
+    u32 index = slot;  // needed for the match
     Unk_BattleActMonTable *table = ctx->m_08;
     if (index >= 0x18U) {
         sub_DllBattle_000003A8(0, 0, 0);

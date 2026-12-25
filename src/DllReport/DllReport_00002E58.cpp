@@ -10,7 +10,7 @@ extern "C" s32 sub_DllReport_00002E58(Unk_DllReportVtable_00004270 *self) {
     Unk_DllReportVtable_00004270_Poly *system = self->m_20;
     Unk_main_FieldHolder *holder = sub_DllReport_000002F0();
     system->m_4 = holder;
-    { Unk_main_FieldWorld ***at = &system->m_8; *at = holder->m_1c.m_00; }
+    { Unk_main_FieldWorld ***at = &system->m_8; *at = holder->m_1c.m_00; }  // needed for the match
     system->m_c = sub_DllReport_00000738();
     system->m_10 = &(*system->m_8)->m_129a0;
     system->m_14 = (*system->m_8)->m_eb0;

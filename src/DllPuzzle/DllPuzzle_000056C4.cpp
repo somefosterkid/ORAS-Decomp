@@ -36,7 +36,7 @@ extern "C" void sub_DllPuzzle_000056C4(PuzzlePartD4 *self, s32 a1) {
         break;
     case 2:
         {
-            PuzzlePartD4 *part = self;
+            PuzzlePartD4 *part = self;  // needed for the match
             if (part->m_4->m_2c->m_65 == 1) {
                 sub_DllPuzzle_00006F80(part);
                 part->m_1c = 0;
@@ -48,7 +48,7 @@ extern "C" void sub_DllPuzzle_000056C4(PuzzlePartD4 *self, s32 a1) {
         break;
     case 3:
         {
-            PuzzlePartD4 *part = self;
+            PuzzlePartD4 *part = self;  // needed for the match
             u8 i;
             CallByKind(part->m_c);
             i = 0;

@@ -14,7 +14,7 @@ extern void *data_005F46DC;
 
 static __forceinline Unk_DllField_vtable_001074B0 *Start(FieldMgr60 *events)
 {
-    void *table = data_005F46DC;
+    void *table = data_005F46DC;  // needed for the match
     void *mgr = events->m_18;
     u32 id = sub_DllField_00000C10(table, 0);
     Unk_DllField_vtable_001074B0 *ev = new (sub_DllField_00000C18(mgr)) Unk_DllField_vtable_001074B0(sub_DllField_00000C18(mgr));

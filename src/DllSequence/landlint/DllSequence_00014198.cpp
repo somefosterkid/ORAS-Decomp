@@ -19,7 +19,7 @@ extern "C" s32 sub_DllSequence_00014198(Unk_DllSequence_Player_00013EE0 *self)
     if (self->m_c->m_40 != 0) {
         sub_DllSequence_00000CD0(self->m_c->m_40);
     }
-    const Unk_DllSequence_State_00013EE0 &state = self->m_1800;
+    const Unk_DllSequence_State_00013EE0 &state = self->m_1800;  // needed for the match
     if (!state.m_24) {
         self->m_1800.m_24 = 1;
         return 0;

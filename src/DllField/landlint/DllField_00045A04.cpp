@@ -15,7 +15,7 @@ static inline void B(void *const &h, const Vec3 &v) { sub_DllField_00000C70(h, c
 extern "C" s32 sub_DllField_00045A04(FieldEventState *s) {
     Vec3 from;
     Vec3 to;
-    FieldEventSitStep *step = &s->m_sit;
+    FieldEventSitStep *step = &s->m_sit;  // needed for the match
     step->m_0 = 0;
     A(s->m_0, Vec3Init(0.0f, 0.0f, 0.0f));
     B(s->m_0, Vec3Init(0.0f, 0.0f, 0.0f));

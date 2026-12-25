@@ -11,14 +11,14 @@
 #include "DllDendouPC/sub_DllDendouPC_00000560.h"
 #include "DllDendouPC/sub_DllDendouPC_00000568.h"
 extern "C" s32 sub_DllDendouPC_00002B2C(Unk_DllDendouPC_struct_0000128C *self) {
-    s32 var_r0;
+    s32 result;
     self->m_c = 1;
-    if ((var_r0 = sub_DllDendouPC_00002A14(self)) != 0) {
+    if ((result = sub_DllDendouPC_00002A14(self)) != 0) {
         if (self->m_4 != 0) {
             if (self->m_10 != 0) {
-                var_r0 = sub_DllDendouPC_00000530(self->m_10);
-                if (var_r0 == 0) {
-                    return var_r0;
+                result = sub_DllDendouPC_00000530(self->m_10);
+                if (result == 0) {
+                    return result;
                 }
                 if (self->m_10 != 0) {
                     delete self->m_10;
@@ -39,13 +39,13 @@ extern "C" s32 sub_DllDendouPC_00002B2C(Unk_DllDendouPC_struct_0000128C *self) {
             }
             sub_DllDendouPC_00000560();
             sub_DllDendouPC_00000568(self->m_0);
-            var_r0 = 1;
-            return var_r0;
+            result = 1;
+            return result;
         } else {
             sub_DllDendouPC_00000560();
             sub_DllDendouPC_00000568(self->m_0);
-            var_r0 = 1;
+            result = 1;
         }
     }
-    return var_r0;
+    return result;
 }

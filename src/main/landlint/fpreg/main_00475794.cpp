@@ -43,12 +43,12 @@ extern "C" void sub_main_00475794(Unk_00475794 *self) {
     self->m_2C8 = 0.0f;
     self->m_2CC = 0.0f;
     self->m_2D0 = 0.0f;
-    {
+    {  // needed for the match
         Unk_00475794_Pair v;
         v.Set(0.0f, 1.0f);
         self->m_2D4 = v;
     }
-    Mtx34 *dst = &self->m_2F4;
+    Mtx34 *dst = &self->m_2F4;  // needed for the match
     self->m_2DC = 0.0f;
     self->m_354 = 0;
     self->m_2E0 = 1;

@@ -12,9 +12,9 @@ static __forceinline u8 Find(s32 id) {
     sub_00126174(0, 0, 0);
     return 0;
 }
-extern "C" s32 sub_main_0033CB7C(Unk_main_vtable_005DCC80 *self, s32 arg1) {
+extern "C" s32 sub_main_0033CB7C(Unk_main_vtable_005DCC80 *self, s32 id2) {
     if (self->m_listener78 != 0) {
-        u8 i = Find(arg1);
+        u8 i = Find(id2);
         return self->m_listener78->vf0(i);
     }
     return 1;

@@ -24,8 +24,8 @@ extern "C" void sub_main_003E787C(Unk_main_vtable_005DF24C *self) {
         _ZdlPv(sub_main_003588C4(self->m_254));
     }
     self->m_254 = 0;
-    Unk_main_vtable_005DF24C *a_72 = self;
-    delete a_72->m_238;
+    Unk_main_vtable_005DF24C *object = self;  // needed for the match
+    delete object->m_238;
     delete self->m_2b0;
     if (self->m_2b4 != 0) {
         _ZdlPv(sub_main_00120D7C(self->m_2b4));

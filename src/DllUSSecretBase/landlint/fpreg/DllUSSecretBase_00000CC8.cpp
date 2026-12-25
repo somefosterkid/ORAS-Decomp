@@ -13,7 +13,7 @@
 typedef Unk_DllUSSecretBase_vtable_00012344 GoodsModel;
 static __forceinline void Place(GoodsModel *self, Vec3 *pv) {
     Vec3 *r = sub_DllUSSecretBase_00008FEC(self, pv);
-    GoodsModel * self_in = self;
+    GoodsModel * self_in = self;  // needed for the match
     r->x += self_in->m_28.x;
     r->y += self->m_28.y;
     r->z += self->m_28.z;
@@ -32,9 +32,9 @@ extern "C" void sub_DllUSSecretBase_00000CC8(SecretBaseGoodsSet *set)
     for (u32 i = 0; i < set->m_140; i++, e++) {
         GoodsModel *m = e->m_08->m_04;
         sub_DllUSSecretBase_00008ED8(m, e->m_00, e->m_02);
-        GoodsModel *top = m;
+        GoodsModel *top = m;  // needed for the match
         f32 y;
-        {
+        {  // needed for the match
             SBGoodsSize size;
             sub_DllUSSecretBase_00000188(base->m_4, &size.m_0);
             y = base->m_1c.y + size.m_4;

@@ -7,8 +7,8 @@ static inline void SetState20(Unk_DllTownmap_Param *const &p, const s8 &v) {
         p->m_20 = v;
     }
 }
-extern "C" void sub_DllTownmap_00001210(Unk_DllTownmap_vtable_0000F168 *arg0, s16 arg1) {
-    arg0->m_step.m_param->m_22 = arg1;
-    SetState20(arg0->m_step.m_param, 2);
-    arg0->m_38 = 1;
+extern "C" void sub_DllTownmap_00001210(Unk_DllTownmap_vtable_0000F168 *object, s16 value) {
+    object->m_step.m_param->m_22 = value;
+    SetState20(object->m_step.m_param, 2);
+    object->m_38 = 1;
 }

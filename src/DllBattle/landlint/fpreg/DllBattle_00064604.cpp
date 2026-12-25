@@ -20,7 +20,7 @@ extern "C" void sub_DllBattle_00064604(Unk_DllBattle_vtable_000E51CC *self) {
         }
         s32 min = time / 60;
         s32 sec = time % 60;
-        {
+        {  // needed for the match
             s32 tens = 1;
             if (min > 0) {
                 SetDigit(self, 1, (min % 10));

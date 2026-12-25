@@ -17,7 +17,7 @@ extern "C" void sub_main_0017991C(Unk_main_vtable_005DA7C0 *self, u32 size) {
   if (self->m_14 != size) {
     block = sub_main_001799A8(self, size);
     if (block == 0) {
-      { u32 f = self->m_1c; f &= ~4; self->m_1c = f; }
+      u32 f = self->m_1c; f &= ~4; self->m_1c = f;
       block = sub_main_001799A8(self, size);
     }
     n = self->m_14;

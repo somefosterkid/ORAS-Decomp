@@ -4,7 +4,6 @@
 #include "Unk_main_vtable_005DE3CC.h"
 #include "Unk_FogCreate_g6t3418.h"
 
-
 static __forceinline void ClearCursor(Unk_main_vtable_005DE3CC_Cursor &cursor) {
     cursor.m_0 = 0;
     for (s32 i = 0; i < 9; i++) {
@@ -16,11 +15,11 @@ Unk_main_vtable_005DE3CC::Unk_main_vtable_005DE3CC(void *a14, u32 count, u8 b23,
     : m_4(0), m_8(0), m_c(c), m_10(heap), m_14(a14), m_18(0), m_1a(6), m_1c(4), m_1e(static_cast<u8>(count)), m_1f(0), m_20(0), m_21(0), m_22(0), m_23(b23)
 {
     u32 count_in_2;
-    Unk_main_vtable_005DE3CC_Poly * heap_in_2 = heap;
+    Unk_main_vtable_005DE3CC_Poly * heap_in_2 = heap;  // needed for the match
     count_in_2 = count;
-    u32 count_in_2_l = count_in_2;
-    u32 count_in = count_in_2_l;
-    Unk_main_vtable_005DE3CC_Poly * heap_in = heap_in_2;
+    u32 count_in_22 = count_in_2;  // needed for the match
+    u32 count_in = count_in_22;  // needed for the match
+    Unk_main_vtable_005DE3CC_Poly * heap_in = heap_in_2;  // needed for the match
     m_24 = 0;
     m_25 = 0;
     m_26 = 0;
@@ -44,7 +43,7 @@ Unk_main_vtable_005DE3CC::Unk_main_vtable_005DE3CC(void *a14, u32 count, u8 b23,
         return;
     }
     const s32 size = count_in * sizeof(Unk_main_vtable_005DE3CC_Slot);
-    const s32 size_in = size;
+    const s32 size_in = size;  // needed for the match
     const s32 align = heap_in->vf7();
     m_4 = static_cast<Unk_main_vtable_005DE3CC_Slot *>( sub_main_0012BB30(heap_in, size_in, align, 1));
     if (m_4 == 0) {

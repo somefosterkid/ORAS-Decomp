@@ -19,7 +19,7 @@ u32 f_DllKawaigari_0001EE04(KgPetColorFade* a) {
     KgPetModel* h = a->m_4;
     if (!a->m_e) {
         Vec3 v;
-        Vec3* pv = &v;
+        Vec3* pv = &v;  // needed for the match
         Unk_KawaigariRoot* g = &data_DllKawaigari_0010CD64;
         s32* p = sub_DllKawaigari_00000328(g->m_48->m_20, data_DllKawaigari_000E1530);
         u32 x = p ? *p : 0;

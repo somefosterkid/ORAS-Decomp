@@ -17,6 +17,6 @@ static inline s32 At(Unk_main_vtable_005E0E70 *a, u32 i) {
     }
     return a->m_list[i];
 }
-extern "C" void sub_main_0046B2AC(Unk_main_vtable_005E0E70 *arg0, u32 arg1) {
-    arg0->vf12(At(arg0, arg1));
+extern "C" void sub_main_0046B2AC(Unk_main_vtable_005E0E70 *object, u32 value) {
+    object->vf12(At(object, value));
 }

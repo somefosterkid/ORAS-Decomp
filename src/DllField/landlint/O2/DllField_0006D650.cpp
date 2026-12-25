@@ -10,42 +10,40 @@
 #include "DllField/sub_DllField_0006BF44.h"
 #include "DllField/sub_DllField_00003BE8.h"
 
-extern "C" void sub_DllField_0006D650(Unk_DllField_vtable_0010B094 *arg0, s32 arg1) {
-    s32 temp_r5;
-    s32 var_r5;
-    Unk_DllField_00001300_Obj *temp_r0;
-    Unk_DllField_00001300_Obj *temp_r0_2;
-    Unk_DllField_00001300_Obj *temp_r0_3;
-    Unk_DllField_00001300_Obj *temp_r0_4;
-    Unk_DllField_00001300_Obj *temp_r0_5;
-    Unk_DllField_00001300_Obj *temp_r0_6;
+extern "C" void sub_DllField_0006D650(Unk_DllField_vtable_0010B094 *menu, s32 value) {
+    s32 value2;
+    s32 value3;
+    Unk_DllField_00001300_Obj *obj;
+    Unk_DllField_00001300_Obj *obj2;
+    Unk_DllField_00001300_Obj *obj3;
+    Unk_DllField_00001300_Obj *obj4;
+    Unk_DllField_00001300_Obj *obj5;
+    Unk_DllField_00001300_Obj *obj6;
 
-    if ((arg1 == 2) && (arg0->m_a5 == 0)) {
-        var_r5 = 1;
+    if ((value == 2) && (menu->m_a5 == 0)) {
+        value3 = 1;
     } else {
-        var_r5 = 0;
+        value3 = 0;
     }
-    sub_DllField_0006D594(arg0, 2, 0x27, var_r5);
-    temp_r0 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(arg0->m_70, 0x18));
-    temp_r0->m_b7 = (temp_r0->m_b7 & 0xFE) | var_r5;
-    sub_DllField_0006C088(arg0);
-    sub_DllField_0006C308(arg0);
-    if (var_r5 != 0) {
-        sub_DllField_0006BF44(arg0, 1);
-        temp_r5 = sub_DllField_00003BE8(arg0->Param()->m_60->m_58);
-        temp_r0_2 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(arg0->m_70, 0x9D));
-        {
-            u8 *at_0 = &temp_r0_2->m_b7;
-            *at_0 = (temp_r0_2->m_b7 & 0xFE) | temp_r5;
-        }
+    sub_DllField_0006D594(menu, 2, 0x27, value3);
+    obj = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(menu->m_70, 0x18));
+    obj->m_b7 = (obj->m_b7 & 0xFE) | value3;
+    sub_DllField_0006C088(menu);
+    sub_DllField_0006C308(menu);
+    if (value3 != 0) {
+        sub_DllField_0006BF44(menu, 1);
+        value2 = sub_DllField_00003BE8(menu->Param()->m_60->m_58);
+        obj2 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(menu->m_70, 0x9D));
+        u8 *at_0 = &obj2->m_b7;
+        *at_0 = (obj2->m_b7 & 0xFE) | value2;
         return;
     }
-    temp_r0_3 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(arg0->m_70, 0x9D));
-    temp_r0_3->m_b7 = temp_r0_3->m_b7 & 0xFE;
-    temp_r0_4 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(arg0->m_70, 0x9F));
-    temp_r0_4->m_b7 = temp_r0_4->m_b7 & 0xFE;
-    temp_r0_5 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(arg0->m_70, 0xA1));
-    temp_r0_5->m_b7 = temp_r0_5->m_b7 & 0xFE;
-    temp_r0_6 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(arg0->m_70, 0xA3));
-    temp_r0_6->m_b7 = temp_r0_6->m_b7 & 0xFE;
+    obj3 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(menu->m_70, 0x9D));
+    obj3->m_b7 = obj3->m_b7 & 0xFE;
+    obj4 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(menu->m_70, 0x9F));
+    obj4->m_b7 = obj4->m_b7 & 0xFE;
+    obj5 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(menu->m_70, 0xA1));
+    obj5->m_b7 = obj5->m_b7 & 0xFE;
+    obj6 = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(menu->m_70, 0xA3));
+    obj6->m_b7 = obj6->m_b7 & 0xFE;
 }

@@ -5,17 +5,17 @@
 #include "gdata/DllTrainerCase.h"
 #include "DllTrainerCase/sub_DllTrainerCase_000022B0.h"
 
-extern "C" s32 sub_DllTrainerCase_000008D0(Unk_DllTrainerCase_vtable_00004620 *arg0, s32 arg1) {
-    s32 var_r4;
+extern "C" s32 sub_DllTrainerCase_000008D0(Unk_DllTrainerCase_vtable_00004620 *object, s32 value) {
+    s32 index;
 
-    var_r4 = 0;
+    index = 0;
     do {
-        if (data_DllTrainerCase_00004028[var_r4] == arg1) {
-            sub_DllTrainerCase_000022B0(arg0->m_8, var_r4, 1);
-            arg0->m_c->vf3(var_r4);
+        if (data_DllTrainerCase_00004028[index] == value) {
+            sub_DllTrainerCase_000022B0(object->m_8, index, 1);
+            object->m_c->vf3(index);
             return 0;
         }
-        var_r4 += 1;
-    } while (var_r4 < 8);
+        index += 1;
+    } while (index < 8);
     return 1;
 }

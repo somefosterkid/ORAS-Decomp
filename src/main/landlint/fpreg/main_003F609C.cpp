@@ -8,7 +8,7 @@ using field::mmodel::MoveModel;
 
 extern "C" void sub_main_003F609C(Unk_MoveModel_Owner8B4 *self) {
     for (u32 i = 0; i < self->m_modelMax_36a0; i++) {
-        MoveModel *model = &self->m_models_369c[i];
+        MoveModel *model = &self->m_models_369c[i];  // needed for the match
         s32 teq;
         if ((teq = (nw::ut::CheckFlag<u32>(model->flags_04.bits, 1U)) ^ 1, teq != 0)) {
             continue;

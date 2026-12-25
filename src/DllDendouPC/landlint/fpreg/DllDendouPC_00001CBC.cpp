@@ -13,7 +13,7 @@ static inline void SetPane(Unk_DllDendouPC_struct_0000128C *self, s32 i, u32 v) 
     sub_DllDendouPC_00000198(self->m_4, 1, data_DllDendouPC_00004038[i], v);
     sub_DllDendouPC_000001A0(self->m_4, 1, data_DllDendouPC_00004038[i], v);
 }
-extern "C" void sub_DllDendouPC_00001CBC(Unk_DllDendouPC_struct_0000128C *arg0, Unk_DllDendouPC_PokeEntry *entries) {
+extern "C" void sub_DllDendouPC_00001CBC(Unk_DllDendouPC_struct_0000128C *object, Unk_DllDendouPC_PokeEntry *entries) {
     Unk_DllDendouPC_PaneText text;
     for (s32 i = 0; i < 6; i++) {
         Unk_DllDendouPC_PokeEntry *p = &entries[i];
@@ -25,10 +25,10 @@ extern "C" void sub_DllDendouPC_00001CBC(Unk_DllDendouPC_struct_0000128C *arg0, 
             text.m_4 = (s8) ((u32) (p->m_14 & 0x4000) >> 0xE);
             text.m_5 = 0;
             text.m_8 = p->m_c;
-            sub_DllDendouPC_00000310(arg0->m_10, i, &text, 0, sub_DllDendouPC_000002E0(sub_DllDendouPC_000001D8(arg0->m_4, 1), data_DllDendouPC_00004038[i]), 0, 0, 0);
-            SetPane(arg0, i, true);
+            sub_DllDendouPC_00000310(object->m_10, i, &text, 0, sub_DllDendouPC_000002E0(sub_DllDendouPC_000001D8(object->m_4, 1), data_DllDendouPC_00004038[i]), 0, 0, 0);
+            SetPane(object, i, true);
         } else {
-            SetPane(arg0, i, false);
+            SetPane(object, i, false);
         }
     }
 }

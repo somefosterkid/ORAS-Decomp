@@ -16,20 +16,20 @@ static inline bool Has6(const Unk_main_DDC24_Res *t) {
     return 0;
 }
 
-extern "C" s32 sub_main_00381C48(Unk_main_vtable_005DDC24 *self, Unk_GfxAllocator *allocator, void *arg2, Unk_main_vtable_005DD9BC_Owner *owner, s32 index) {
-    u32 temp_r5;
+extern "C" s32 sub_main_00381C48(Unk_main_vtable_005DDC24 *self, Unk_GfxAllocator *allocator, void *ptr, Unk_main_vtable_005DD9BC_Owner *owner, s32 index) {
+    u32 count;
     Unk_main_DDC24_Res *res;
     Unk_ResHolder *holder;
     self->m_8 = index;
     res = (index >= 0) && (holder = owner->m_holder, (holder != 0)) ? static_cast<Unk_main_DDC24_Res *>(holder->m_data->m_table6C.m_items[index]) : 0;
     self->m_c = res;
     if (Has6(res)) {
-        temp_r5 = res->m_1c;
-        if (temp_r5 != 0) {
+        count = res->m_1c;
+        if (count != 0) {
             int align = 4;
-            void **items = static_cast<void **>(sub_0012BB30(allocator->m_4, temp_r5 * sizeof(void *), align, 1));
+            void **items = static_cast<void **>(sub_0012BB30(allocator->m_4, count * sizeof(void *), align, 1));
             self->m_10 = items;
-            sub_main_0031E868(&self->m_14, items, temp_r5);
+            sub_main_0031E868(&self->m_14, items, count);
         }
     }
     return 1;

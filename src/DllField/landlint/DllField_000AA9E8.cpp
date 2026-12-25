@@ -8,46 +8,42 @@ extern s32 data_DllField_000FBAB4[];
 
 extern "C" void sub_DllField_000AA9E8(Unk_DllField_AACA8_Self *self, Unk_DllField_AACA8_Args *args) {
     s32 *slot;
-    s32 var_r4;
-    u16 temp_r0;
+    s32 value;
     Unk_DllField_AACA8_Values *values = &args->m_30;
-    Unk_DllField_AACA8_Owner *owner = self->m_10;
-    {
-        s32 ld0 = args->m_2d;
-        Unk_DllField_MsgFont_00054308 *world = owner->m_d0;
-        sub_DllField_00073D18(self, world, 0, args->m_10, ld0);
+    {  // needed for the match
+        Unk_DllField_MsgFont_00054308 *world = self->m_10->m_d0;
+        sub_DllField_00073D18(self, world, 0, args->m_10, args->m_2d);
     }
-    temp_r0 = values->m_00;
-    if (temp_r0 == 0) {
+    if (values->m_00 == 0) {
         sub_DllField_00000330(0, 0, 0);
-        var_r4 = 0x12;
+        value = 0x12;
     } else {
-        var_r4 = data_DllField_000FBAB4[temp_r0 - 1];
-        if (var_r4 == 0x14) {
+        value = data_DllField_000FBAB4[values->m_00 - 1];
+        if (value == 0x14) {
             if (!(sub_DllField_00000418(self->m_20) != 1)) {
-                var_r4 = 0x15;
+                value = 0x15;
             }
-        } else if (var_r4 == 0x19) {
+        } else if (value == 0x19) {
             if (!(sub_DllField_00000418(self->m_20) != 1)) {
-                var_r4 = 0x1A;
+                value = 0x1A;
             }
-        } else if (var_r4 == 0x23) {
+        } else if (value == 0x23) {
             if (!(sub_DllField_00000418(self->m_20) != 1)) {
-                var_r4 = 0x24;
+                value = 0x24;
             }
-        } else if (var_r4 == 0x26) {
+        } else if (value == 0x26) {
             if (!(sub_DllField_00000418(self->m_20) != 1)) {
-                var_r4 = 0x27;
+                value = 0x27;
             }
-        } else if (var_r4 == 0x28) {
+        } else if (value == 0x28) {
             if (!(sub_DllField_00000418(self->m_20) != 1)) {
-                var_r4 = 0x29;
+                value = 0x29;
             }
         }
     }
     slot = self->m_6c;
     if (!(slot > &self->m_6c[31])) {
-        *slot = var_r4;
+        *slot = value;
         return;
     }
     sub_DllField_00000330(0, 0, 0);

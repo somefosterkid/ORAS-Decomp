@@ -6,7 +6,7 @@ extern "C" s32 sub_main_004F0150(Unk_main_MapIface_004F0150 *iface, s32 key) {
     Unk_main_Map_004F0150 &self = static_cast<Unk_main_Map_004F0150 &>(*iface);
     s32 i;
     if (self.m_218[0].m_key == key) {
-        s32 *value = &self.m_218[0].m_value;
+        s32 *value = &self.m_218[0].m_value;  // needed for the match
         return *value;
     }
     i = 1;

@@ -19,9 +19,8 @@ extern "C" void sub_DllColosseum_00001048(Unk_DllColosseum_vtable_00006998 *self
             }
         }
         Unk_DllColosseum_vtable_000069C4 *again = self->m_8;
-        Unk_main_vtable_005DCD20_Obj *window = again->m_84;
-        if (window != 0) {
-            if (sub_DllColosseum_00000290(window) != 0) {
+        if (again->m_84 != 0) {
+            if (sub_DllColosseum_00000290(again->m_84) != 0) {
                 return;
             }
             Unk_main_vtable_005DCD20_Obj *gone = again->m_84;

@@ -7,41 +7,41 @@
 #include "DllField/sub_DllField_00000C28.h"
 #include "DllField/Unk_DllField_Event_00095CE8.h"
 
-extern "C" s32 sub_DllField_00095CE8(s32 unused, FieldScriptArgs *arg1) {
-    f32 temp_s16;
-    f32 temp_s17;
-    Unk_main_EventManager *temp_r7;
-    s32 var_z;
-    u16 temp_r6;
-    u8 var_r4;
-    FieldSysGlobal *temp_r5;
+extern "C" s32 sub_DllField_00095CE8(s32 unused, FieldScriptArgs *fieldScriptArgs) {
+    f32 value;
+    f32 value2;
+    Unk_main_EventManager *events;
+    s32 value3;
+    u16 value4;
+    u8 value5;
+    FieldSysGlobal *fieldSysGlobal;
 
-    var_r4 = (u8) arg1->m_word[1];
-    temp_r6 = (u16) arg1->m_word[2];
-    temp_r5 = sub_DllField_00001048();
-    temp_s16 = sub_DllField_000013E0(temp_r5)->m_90f;
-    temp_s17 = temp_r5->m_0c->m_64f;
-    {  FieldMgr60 *c19_1 = temp_r5->m_0c->m_48->m_60; temp_r7 = c19_1->m_18events; }
-    Unk_DllField_Event_00095CE8 *ev = new (sub_DllField_00000C18(temp_r7)) Unk_DllField_Event_00095CE8(sub_DllField_00000C18(temp_r7));
-    sub_DllField_00000C28(temp_r7, ev);
-    Unk_DllField_Event_00095CE8 *made = ev;
-    var_z = var_r4 == 0;
-    if (var_r4 == 0) {
-        var_r4 = 2;
+    value5 = (u8) fieldScriptArgs->m_word[1];
+    value4 = (u16) fieldScriptArgs->m_word[2];
+    fieldSysGlobal = sub_DllField_00001048();
+    value = sub_DllField_000013E0(fieldSysGlobal)->m_90f;
+    value2 = fieldSysGlobal->m_0c->m_64f;
+    {  FieldMgr60 *fieldMgr60 = fieldSysGlobal->m_0c->m_48->m_60; events = fieldMgr60->m_18events; }  // needed for the match
+    Unk_DllField_Event_00095CE8 *ev = new (sub_DllField_00000C18(events)) Unk_DllField_Event_00095CE8(sub_DllField_00000C18(events));
+    sub_DllField_00000C28(events, ev);
+    Unk_DllField_Event_00095CE8 *made = ev;  // needed for the match
+    value3 = value5 == 0;
+    if (value5 == 0) {
+        value5 = 2;
     } else {
-        var_z = var_r4 == 1;
+        value3 = value5 == 1;
     }
-    if (!var_z) {
-        if (var_r4 == 2) {
-            var_r4 = 0;
+    if (!value3) {
+        if (value5 == 2) {
+            value5 = 0;
         } else {
-            var_r4 = 2;
+            value5 = 2;
             sub_DllField_00000330(0, 0, 0);
         }
     }
-    made->m_18 = temp_s16;
-    made->m_28 = var_r4;
-    made->m_2a = temp_r6;
-    made->m_1c = temp_s17;
+    made->m_18 = value;
+    made->m_28 = value5;
+    made->m_2a = value4;
+    made->m_1c = value2;
     return 0;
 }

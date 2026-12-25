@@ -14,15 +14,15 @@
 #include "main/sub_main_00338B84.h"
 
 extern "C" void sub_main_00327190(Unk_main_vtable_005DC048 *self, Unk_main_vtable_005DBEB4 *drawer, u8) {
-    Unk_Obj_0054CF08 sp0;
+    Unk_Obj_0054CF08 obj;
     void *next;
-    sub_main_0054CF08(&sp0);
-    sp0.m_44 = self->m_104;
-    sub_main_00326FB8(self, &sp0);
+    sub_main_0054CF08(&obj);
+    obj.m_44 = self->m_104;
+    sub_main_00326FB8(self, &obj);
     if (self->m_fe != 0) {
-        sub_003380BC(&sp0);
-        sub_main_0054CA04(&sp0, self->m_d4, self->m_fa);
-        sub_00126174(&sp0);
+        sub_003380BC(&obj);
+        sub_main_0054CA04(&obj, self->m_d4, self->m_fa);
+        sub_00126174(&obj);
         self->m_fe = 0;
     }
     if ((self->m_104->m_8 == 0) && (drawer != 0)) {
@@ -33,7 +33,7 @@ extern "C" void sub_main_00327190(Unk_main_vtable_005DC048 *self, Unk_main_vtabl
                 self->m_104->m_10 = self->m_104->m_14;
             }
         }
-        sub_main_00338B84(drawer, &sp0);
+        sub_main_00338B84(drawer, &obj);
     }
-    sub_main_00338AD0(&sp0);
+    sub_main_00338AD0(&obj);
 }

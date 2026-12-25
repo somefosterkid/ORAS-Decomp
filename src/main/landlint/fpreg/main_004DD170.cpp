@@ -3,17 +3,17 @@
 #include "types.h"
 #include "main/sub_main_004DE818.h"
 
-extern "C" void sub_main_004DD170(field::mmodel::MoveModelBase *arg0, Vec3 *arg1)
+extern "C" void sub_main_004DD170(field::mmodel::MoveModelBase *model, Vec3 *vec3)
 {
-  if (arg1 == 0) {
+  if (vec3 == 0) {
     return;
   }
-  Vec3 base = arg0->vec_114;
+  Vec3 base = model->vec_114;
   Vec3 v;
-  sub_main_004DE818(arg0, &v);
+  sub_main_004DE818(model, &v);
   Vec3 r;
   r.x = v.x + base.x;
   r.y = v.y + base.y;
   r.z = v.z + base.z;
-  *arg1 = r;
+  *vec3 = r;
 }

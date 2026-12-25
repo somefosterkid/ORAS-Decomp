@@ -7,7 +7,7 @@
 
 extern "C" Unk_main_FadeStep_00365F90 *sub_main_00366200(Unk_main_FadeStep_00365F90 *self, Unk_main_Heap *heap, s32 a2, s32 a3,
                                                          const Unk_main_FadeParam_00366200 *param, Unk_Words3 words) {
-    const Unk_main_FadeParam_00366200 *p = param;
+    const Unk_main_FadeParam_00366200 *p = param;  // needed for the match
     f32 fspan;
     u32 step;
     Unk_main_FadeTarget_00365F90 *target;

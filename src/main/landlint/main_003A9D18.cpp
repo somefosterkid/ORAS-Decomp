@@ -13,22 +13,22 @@ static __forceinline void Step1(Unk_main_UnitBlock *block, Unk_main_vtable_005DE
         sub_main_00133634(block, reinterpret_cast<u8 *>(block) + size, 0);
     }
 }
-extern "C" Unk_main_UnitBlock *sub_main_003A9D18(Unk_main_vtable_005DE524 *arg0, s32 arg1, s32 arg2) {
-    if ((s32)arg0->m_5c < arg1) {
+extern "C" Unk_main_UnitBlock *sub_main_003A9D18(Unk_main_vtable_005DE524 *object, s32 count, s32 value) {
+    if ((s32)object->m_5c < count) {
         for (;;) {
             if (data_006173F0.m_6c != 0) {
                 data_006173F0.m_6c(data_005A55FC);
             }
         }
     }
-    if (arg2 > (s32)arg0->m_60) {
+    if (value > (s32)object->m_60) {
         for (;;) {
             if (data_006173F0.m_6c != 0) {
                 data_006173F0.m_6c(data_005A55FC);
             }
         }
     }
-    Unk_main_vtable_005DE524_1C *body = arg0->m_1c;
+    Unk_main_vtable_005DE524_1C *body = object->m_1c;
     nn::nex::RecursiveMutex *mutex = &body->m_30;
     sub_00160294(mutex);
     Unk_main_UnitBlock *block = body->m_24;

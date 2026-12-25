@@ -10,7 +10,7 @@
 #include "DllField/sub_DllField_00003F98.h"
 
 static __forceinline void Clear(Unk_DllField_this_0001B350 *o) { o->m_40 = 0.0f; o->m_44 = 0.0f; o->m_48 = 0.0f; }
-extern "C" void sub_DllField_000A7A84(Unk_DllField_this_0001B350 *self, s32 arg1, s8 arg2) {
+extern "C" void sub_DllField_000A7A84(Unk_DllField_this_0001B350 *self, s32 value, s8 value2) {
 
     switch (self->m_24) {                              /* irregular */
     case 12:
@@ -27,8 +27,8 @@ extern "C" void sub_DllField_000A7A84(Unk_DllField_this_0001B350 *self, s32 arg1
         break;
     }
     sub_DllField_00000C60(self->m_C);
-    sub_DllField_00001F00(self->m_C, arg1);
-    self->m_14 = (u8) arg2;
+    sub_DllField_00001F00(self->m_C, value);
+    self->m_14 = (u8) value2;
     sub_DllField_00000C68(self->m_C, const_cast<Vec3 *>(&static_cast<const Vec3 &>(Vec3Init(0.0f, 0.0f, 0.0f))));
     sub_DllField_00000C70(self->m_C, const_cast<Vec3 *>(&static_cast<const Vec3 &>(Vec3Init(0.0f, 0.0f, 0.0f))));
     Clear(self);

@@ -4,9 +4,9 @@
 #include "DllField/sub_DllField_00003BD8.h"
 #include "DllField/sub_DllField_0006D594.h"
 
-extern "C" void sub_DllField_0006D3FC(Unk_DllField_vtable_0010B094 *menu, s32 arg1)
+extern "C" void sub_DllField_0006D3FC(Unk_DllField_vtable_0010B094 *menu, s32 value)
 {
-    if (arg1 != 0) {
+    if (value != 0) {
         if (sub_DllField_00003BD8(&menu->Param()->m_60->m_1c->m_0->m_3418, 1) != 0) {
             sub_DllField_0006D594(menu, 0, 0xE5, 0);
             sub_DllField_0006D594(menu, 0, 0xEC, 0);

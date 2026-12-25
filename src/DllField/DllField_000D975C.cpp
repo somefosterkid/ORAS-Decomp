@@ -3,22 +3,22 @@
 #include "types.h"
 #include "DllField/Unk_DllField_000D975C_Table.h"
 
-extern "C" s32 sub_DllField_000D975C(Unk_DllField_000D975C_Table *arg0, s32 arg1, u32 *arg2)
+extern "C" s32 sub_DllField_000D975C(Unk_DllField_000D975C_Table *table, s32 value, u32 *ptr)
 {
-    u32 var_r3;
-    Unk_DllField_000D975C_Entry *var_r0;
+    u32 count;
+    Unk_DllField_000D975C_Entry *entry;
 
-    if (((arg1 - 0xFF00) - 0xFF) != 0) {
-        var_r0 = arg0->m_8;
-        var_r3 = 0;
+    if (((value - 0xFF00) - 0xFF) != 0) {
+        entry = table->m_8;
+        count = 0;
         while (1) {
-            if ((var_r0->m_0 == 0) && (var_r0->m_8 == arg1)) {
-                *arg2 = var_r3;
+            if ((entry->m_0 == 0) && (entry->m_8 == value)) {
+                *ptr = count;
                 return 1;
             }
-            var_r3 += 1;
-            var_r0 += 1;
-            if (var_r3 >= 6U) {
+            count += 1;
+            entry += 1;
+            if (count >= 6U) {
                 return 0;
             }
         }

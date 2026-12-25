@@ -25,11 +25,11 @@ static __forceinline void SendKindB(Unk_main_0044B6E4* self)
     arg.m00 = 0xB;
     sub_main_0044B6E4(self, &arg);
 }
-extern "C" void sub_main_0044E6CC(u32 id, u32 arg1, u32 arg2, u32 arg3)
+extern "C" void sub_main_0044E6CC(u32 id, u32 value, u32 value2, u32 value3)
 {
     if (data_005F4F88.m_04p->m_20 != id) {
-        sub_main_0044C330(data_005F4F88.m_04p, arg3, id, 1);
-        sub_main_0044BF7C(data_005F4F88.m_04p, arg1);
+        sub_main_0044C330(data_005F4F88.m_04p, value3, id, 1);
+        sub_main_0044BF7C(data_005F4F88.m_04p, value);
         sub_main_0044C114(data_005F4F88.m_04p);
         SendKindA(data_005F4F88.m_04p, id);
         sub_main_0044C4D8(data_005F4F88.m_04p, id);
@@ -38,7 +38,7 @@ extern "C" void sub_main_0044E6CC(u32 id, u32 arg1, u32 arg2, u32 arg3)
         sub_main_0044BCE0(data_005F4F88.m_04p);
         SendKindB(data_005F4F88.m_04p);
         SendKindA(data_005F4F88.m_04p, id);
-        sub_main_0044BE98(data_005F4F88.m_04p, arg2);
+        sub_main_0044BE98(data_005F4F88.m_04p, value2);
         sub_main_0044C114(data_005F4F88.m_04p);
         SendKindB(data_005F4F88.m_04p);
         sub_main_0044C0D0(data_005F4F88.m_04p);

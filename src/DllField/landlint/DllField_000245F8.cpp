@@ -49,7 +49,7 @@ static __forceinline Unk_DllField_000245F8_Actor * Step1(Unk_DllField_000245F8_S
                 Unk_DllField_0009224C diff;
                 sub_DllField_00038FAC(sub_DllField_00000BD0(state->m_C), &target);
                 sub_DllField_00000D98(state->m_C, &diff.x);
-                {
+                {  // needed for the match
                     f32 x = target.x - diff.x;
                     f32 y = target.y - diff.y;
                     f32 z = target.z - diff.z;
@@ -69,7 +69,7 @@ static __forceinline Unk_DllField_000245F8_Actor * Step1(Unk_DllField_000245F8_S
 }
 extern "C" Unk_DllField_000245F8_Actor *sub_DllField_000245F8(Unk_DllField_000245F8_Self *self, s32 kind)
 {
-  Unk_DllField_000245F8_Self * self_l = self;
-  s32 kind_l = kind;
-    return Step1(self_l, kind_l, (self_l->m_14->m_C));
+  Unk_DllField_000245F8_Self * self2 = self;  // needed for the match
+  s32 kind2 = kind;  // needed for the match
+    return Step1(self2, kind2, (self2->m_14->m_C));
 }

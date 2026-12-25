@@ -9,11 +9,11 @@
 #include "main/sub_main_0036D1BC.h"
 #include "main/sub_main_0036D2F8.h"
 
-extern "C" s32 sub_main_0036CC10(Unk_sub_main_0036CAC8_Obj* self, s32 arg1, s32 arg2)
+extern "C" s32 sub_main_0036CC10(Unk_sub_main_0036CAC8_Obj* self, s32 value, s32 value2)
 {
-    s32 ld0 = self->m_0;
-    s32 ld1 = self->m_4;
-    s32 t = sub_main_001F46D8(data_006173F0.m_60, arg1, ld0, ld1);
+    s32 id0 = self->m_0;
+    s32 id1 = self->m_4;
+    s32 t = sub_main_001F46D8(data_006173F0.m_60, value, id0, id1);
     self->m_468 = t;
     if ((s32)(t & 0x80000000) < 0) {
         s32 t_in_2 = t;
@@ -26,7 +26,7 @@ extern "C" s32 sub_main_0036CC10(Unk_sub_main_0036CAC8_Obj* self, s32 arg1, s32 
             self->m_468 = t;
         }
         if (r == 2 || (s32)(t & 0x80000000) >= 0) {
-            t = sub_main_001F4774(self->m_0, self->m_4, arg1, arg2, self->m_8, self->m_c);
+            t = sub_main_001F4774(self->m_0, self->m_4, value, value2, self->m_8, self->m_c);
             self->m_468 = t;
         }
         s32 t_in = t;
@@ -40,8 +40,8 @@ extern "C" s32 sub_main_0036CC10(Unk_sub_main_0036CAC8_Obj* self, s32 arg1, s32 
         if ((s32)(t & 0x80000000) >= 0) {
             return 0;
         }
-        s32 arg3_1 = t;
-        return sub_main_0036D1BC(self, arg3_1);
+        s32 result = t;  // needed for the match
+        return sub_main_0036D1BC(self, result);
     }
     return 0;
 }

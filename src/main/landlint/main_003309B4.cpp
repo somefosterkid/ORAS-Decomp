@@ -6,7 +6,7 @@
 extern "C" Unk_main_vtable_005DC424 *sub_main_003309B4(Unk_main_vtable_005DC58C *archive, void *memory, u32 size, u32 offset, u32 length) {
     Unk_main_vtable_005DC424 *stream;
     if (archive->m_190 != 0 && size >= sizeof(Unk_main_vtable_005DC424)) {
-        void *buffer = memory;
+        void *buffer = memory;  // needed for the match
         if (buffer == 0) {
             stream = 0;
         } else {

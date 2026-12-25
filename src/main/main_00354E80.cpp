@@ -9,8 +9,8 @@
 
 extern "C" bool sub_main_00354E80(Unk_main_00354D34_List *self, Unk_ImageDst34 *pos, s32 index)
 {
-    s32 index_c13 = index;
-    s32 ok = sub_main_00346D40(self->m_4[index_c13]);
+    s32 index2 = index;  // needed for the match
+    s32 ok = sub_main_00346D40(self->m_4[index2]);
     if (ok != 0) {
         u8 *data = self->m_4[index]->m_20.m_data;
         u32 size = self->m_4[index]->m_20.m_size;

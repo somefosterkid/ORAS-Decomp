@@ -5,16 +5,14 @@
 
 extern "C" void sub_main_00402A7C(Unk_main_00402A7C *self, u32 id, u16 a2, u32 a3)
 {
-    u32 value;
     u32 i;
 
     i = 0;
     while (true) {
-        value = self->m_b5[i];
-        if (value == id) {
+        if (self->m_b5[i] == id) {
             return;
         }
-        if (value == 0) break;
+        if (self->m_b5[i] == 0) break;
         i = i + 1;
         if (8 <= i) {
             sub_0014EA9C(0, 0, 0);

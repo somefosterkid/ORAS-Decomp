@@ -49,7 +49,7 @@ void Unk_DllBattle_vtable_000E5AC0::Begin() {
                    sub_DllBattle_00001BD0(m_f8) == -3) {
             u8 index = sub_DllBattle_00001D68(m_f8);
             SendEntry(Entry(index), m_ec);
-            {
+            {  // needed for the match
                 const u32 msg = 0x6000F;
                 const int &busy = m_20 ? m_20->vf13() : 0;
                 if (!busy) {

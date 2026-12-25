@@ -6,7 +6,7 @@
 
 extern "C" s32 sub_main_0052B5C8(Unk_main_Queue_0052B5C8 *self, s32 value) {
     nn::nex::RecursiveMutex *mutex = &self->m_14;
-    nn::nex::RecursiveMutex *mutex_s = mutex;
+    nn::nex::RecursiveMutex *mutex_s = mutex;  // needed for the match
     sub_00160294(mutex);
     if (self->m_20 > self->m_28) {
         u32 head = (self->m_24 + self->m_20 - 1) % self->m_20;

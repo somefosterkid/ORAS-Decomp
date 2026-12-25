@@ -18,22 +18,22 @@ extern "C" void sub_DllWazaOboe_00003758(Unk_sub_DllWazaOboe_000053E4_Arg0 *self
 extern "C" void sub_DllWazaOboe_00005124(Unk_sub_DllWazaOboe_000053E4_Arg0 *self, s32 data)
 {
     s32 total = sub_DllWazaOboe_00000760(data);
-    s32 s0 = sub_DllWazaOboe_00000768(data, 0);
-    s32 s1 = sub_DllWazaOboe_00000768(data, 1);
-    s32 s2 = sub_DllWazaOboe_00000768(data, 2);
-    s32 s3 = sub_DllWazaOboe_00000768(data, 3);
-    s32 s4 = sub_DllWazaOboe_00000768(data, 4);
-    s32 s5 = sub_DllWazaOboe_00000768(data, 5);
+    s32 value = sub_DllWazaOboe_00000768(data, 0);
+    s32 value2 = sub_DllWazaOboe_00000768(data, 1);
+    s32 value3 = sub_DllWazaOboe_00000768(data, 2);
+    s32 value4 = sub_DllWazaOboe_00000768(data, 3);
+    s32 value5 = sub_DllWazaOboe_00000768(data, 4);
+    s32 value6 = sub_DllWazaOboe_00000768(data, 5);
     s32 font = data_DllWazaOboe_00009FC4.m_10;
     s32 res = data_DllWazaOboe_00009FC4.m_4;
-    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xD2, 0x32, s0, 3, 0, 1, 1);
+    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xD2, 0x32, value, 3, 0, 1, 1);
     sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xD0, 0x31, total, 3, 0, 1, 1);
-    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xF4, 0x34, s1, 3, 0, 1, 1);
-    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xD6, 0x36, s2, 3, 0, 1, 1);
-    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xDA, 0x38, s3, 3, 0, 1, 1);
-    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xDE, 0x3A, s4, 3, 0, 1, 1);
-    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xE2, 0x3C, s5, 3, 0, 1, 1);
-    s32 ratio = sub_DllWazaOboe_00000770(total, s0, 100);
+    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xF4, 0x34, value2, 3, 0, 1, 1);
+    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xD6, 0x36, value3, 3, 0, 1, 1);
+    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xDA, 0x38, value4, 3, 0, 1, 1);
+    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xDE, 0x3A, value5, 3, 0, 1, 1);
+    sub_DllWazaOboe_000001B8(&self->m_1c, self->m_24, res, font, 0xE2, 0x3C, value6, 3, 0, 1, 1);
+    s32 ratio = sub_DllWazaOboe_00000770(total, value, 100);
     sub_DllWazaOboe_000001D0(&self->m_1c, self->m_24, 3, 1, 1);
     sub_DllWazaOboe_00000380(&self->m_1c, self->m_24, 3, 0);
     sub_DllWazaOboe_00000388(&self->m_1c, self->m_24, 3, ratio);

@@ -7,25 +7,25 @@
 #include "DllField/sub_DllField_00000248.h"
 #include "DllField/sub_DllField_00000250.h"
 
-extern "C" void sub_DllField_00092F88(Unk_DllField_vtable_00106CE0 *arg0) {
-    u32 var_r4;
+extern "C" void sub_DllField_00092F88(Unk_DllField_vtable_00106CE0 *view) {
+    u32 index;
 
-    if (arg0->m_80 != 0) {
-        arg0->m_80->m_1f = 1;
-        if (arg0->m_80 != 0) {
-            delete arg0->m_80;
-            arg0->m_80 = 0;
+    if (view->m_80 != 0) {
+        view->m_80->m_1f = 1;
+        if (view->m_80 != 0) {
+            delete view->m_80;
+            view->m_80 = 0;
         }
     }
-    var_r4 = 0;
+    index = 0;
     do {
-        if (arg0->m_zones[var_r4] != 0) {
-            delete arg0->m_zones[var_r4];
-            arg0->m_zones[var_r4] = 0;
+        if (view->m_zones[index] != 0) {
+            delete view->m_zones[index];
+            view->m_zones[index] = 0;
         }
-        var_r4 += 1;
-    } while (var_r4 < 3U);
-    sub_DllField_00004798(arg0);
-    sub_DllField_00000248(arg0);
-    sub_DllField_00000250(arg0);
+        index += 1;
+    } while (index < 3U);
+    sub_DllField_00004798(view);
+    sub_DllField_00000248(view);
+    sub_DllField_00000250(view);
 }

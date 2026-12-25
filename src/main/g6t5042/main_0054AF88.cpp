@@ -4,7 +4,7 @@
 #include "Unk_KeyCurves_0054AF88.h"
 
 extern "C" s8 sub_main_0054AF88(const Unk_KeyCurve_0054AF88 *curve, f32 frame) {
-    const Unk_KeyCurve_0054AF88 *self = curve;
+    const Unk_KeyCurve_0054AF88 *self = curve;  // needed for the match
     u32 at;
     const Unk_Key_0054AF88 *key;
 

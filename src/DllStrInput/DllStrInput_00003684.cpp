@@ -4,7 +4,7 @@
 
 //! DllStrInput:0x00003684 sub_DllStrInput_00003684
 extern "C" void sub_DllStrInput_00003684(StrInputScreen *self, u32 kana, u32 key) {
-    u32 isKana = kana;
+    u32 isKana = kana;  // needed for the match
     StrInputHolder *h = self->m_64;
     StrInputBufB *b = h->m_b;
     StrInputBufA *a = h->m_a;
@@ -19,7 +19,7 @@ extern "C" void sub_DllStrInput_00003684(StrInputScreen *self, u32 kana, u32 key
         layout = sub_DllStrInput_000001A0(lyt, 2);
         pane = sub_DllStrInput_00000400(layout, 0x2e4);
     }
-    StrInputBufA *owner = a;
+    StrInputBufA *owner = a;  // needed for the match
     nw::lyt::Pane *ref = sub_DllStrInput_00000400(layout, id);
     sub_DllStrInput_00005D74(owner, layout, pane, ref);
 }

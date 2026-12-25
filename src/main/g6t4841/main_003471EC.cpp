@@ -5,8 +5,8 @@
 #include "main/sub_main_0011DA70.h"
 #include "main/sub_main_00111AF4.h"
 
-extern "C" void sub_main_003471EC(Unk_PartySelectView *self, s32 arg1) {
-    if (arg1 == 0) {
+extern "C" void sub_main_003471EC(Unk_PartySelectView *self, s32 value) {
+    if (value == 0) {
         sub_main_00111B68(self->m_10, 0, 1.0f);
     } else {
         sub_main_00111B68(self->m_10, 0, 2.0f);

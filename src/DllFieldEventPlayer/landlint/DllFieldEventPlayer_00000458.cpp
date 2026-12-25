@@ -9,10 +9,8 @@
 extern "C" void sub_DllFieldEventPlayer_00000458(Unk_DllFieldEventPlayer_vtable_000042A0 *self, Unk_DllFieldEventPlayer_CycleCtx *ctx, u32 a2, u32 a3) {
     u32 kind;
     sub_DllFieldEventPlayer_00000180(&ctx->m_1c->m_0->m_1c8d4.m_0, 3);
-    {
-        Unk_DllFieldEventPlayer_CycleData *data = ctx->m_1c;
-        sub_DllFieldEventPlayer_00000188(0x20, 0, ctx->m_1c->m_14, data, 0);
-    }
+    Unk_DllFieldEventPlayer_CycleData *data = ctx->m_1c;
+    sub_DllFieldEventPlayer_00000188(0x20, 0, ctx->m_1c->m_14, data, 0);
     u8 move = self->m_1c->m_24;
     if (move != 11) {
         if (move == 1 || move == 2) {

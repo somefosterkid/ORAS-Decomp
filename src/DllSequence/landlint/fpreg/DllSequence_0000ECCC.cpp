@@ -13,7 +13,7 @@ static __forceinline void StartLoad(Unk_SeqModelLoad *load, Unk_DllSequence_vtab
 static __forceinline void StartCtx(Unk_DllSequence_vtable_00018CCC *self, s32 a7)
 {
     self->m_3c = Unk_SeqNewModel(self->m_c->m_0);
-    Unk_SeqModelLoad *load = &self->m_50;
+    Unk_SeqModelLoad *load = &self->m_50;  // needed for the match
     StartLoad(load, self, a7);
 }
 extern "C" void sub_DllSequence_0000ECCC(Unk_DllSequence_vtable_00018CCC *self)

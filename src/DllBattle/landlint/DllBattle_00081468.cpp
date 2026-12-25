@@ -11,7 +11,7 @@ extern "C" u32 sub_DllBattle_00081468(Unk_DllBattle_struct_000367EC *self, const
     }
     u16 key = (u16) arg->m_0;
     if (obj->m_214.m_88 != 0) {
-        Unk_BattleActMonRec214 *sub = &obj->m_214;
+        Unk_BattleActMonRec214 *sub = &obj->m_214;  // needed for the match
         if (sub->m_a0 == key) {
             return 1;
         }

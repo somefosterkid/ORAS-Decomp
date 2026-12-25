@@ -4,7 +4,7 @@
 #include "DllField/sub_DllField_000011C0.h"
 #include "DllField/Unk_DllField_0006B6D4.h"
 
-extern "C" void sub_DllField_0006B6D4(Unk_DllField_0006B6D4 *self, s32 arg1)
+extern "C" void sub_DllField_0006B6D4(Unk_DllField_0006B6D4 *self, s32 value)
 {
     u32 i = 0;
     Unk_DllField_0006B6D4_Table *table = self->m_1bc;
@@ -17,7 +17,7 @@ extern "C" void sub_DllField_0006B6D4(Unk_DllField_0006B6D4 *self, s32 arg1)
                 do {
                     s32 anim = entry->m_14[j];
                     if (anim != -1) {
-                        sub_DllField_000011C0(entry->m_4, anim, arg1);
+                        sub_DllField_000011C0(entry->m_4, anim, value);
                     }
                     j = j + 1;
                 } while (j < 2);

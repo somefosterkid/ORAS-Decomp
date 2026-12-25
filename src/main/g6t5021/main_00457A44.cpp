@@ -9,7 +9,7 @@
 static __forceinline Unk_main_Elem_00457A44 *FindElem(Unk_main_List_00457A44 *list, char *key)
 {
     if (list != 0) {
-        char *k = key;
+        char *k = key;  // needed for the match
         for (s32 i = 1; list->m_48 > i; i++) {
             Unk_main_Elem_00457A44 *elem;
             if (list->m_48 <= i) {

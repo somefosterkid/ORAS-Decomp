@@ -4,14 +4,14 @@
 #include "Unk_main_vtable_005DED60.h"
 #include "DllField/sub_DllField_00001E90.h"
 
-extern "C" s32 sub_DllField_0003B74C(Unk_DllField_MotionHolder *self, u32 index, s8 arg2, f32 speed) {
-    s8 arg2_c = arg2;
-    s32 var_r6 = 0;
+extern "C" s32 sub_DllField_0003B74C(Unk_DllField_MotionHolder *self, u32 index, s8 value, f32 speed) {
+    s8 value2 = value;
+    s32 result = 0;
     if (self->m_1b0 != 0) {
-        var_r6 = self->m_1b0->vf6(index);
+        result = self->m_1b0->vf6(index);
         self->m_1b0->m_128 = speed;
         sub_DllField_00001E90(self->m_1b0, 0.0f);
-        self->m_1b5 = arg2_c;
+        self->m_1b5 = value2;
     }
-    return var_r6;
+    return result;
 }

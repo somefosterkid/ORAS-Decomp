@@ -21,16 +21,16 @@ static __forceinline bool IsIndexValid(u32 i, u32 n) {
     return true;
 }
 
-extern "C" void sub_DllBag_0000CDA4(Unk_DllBag_vtable_00015C68 *arg0, s16 id) {
-    Unk_DllBag_vtable_00015C68 *arg0_c = arg0;
-    Unk_DllBag_MainSystemEnv *work = &arg0_c->m_8;
+extern "C" void sub_DllBag_0000CDA4(Unk_DllBag_vtable_00015C68 *object, s16 id) {
+    Unk_DllBag_vtable_00015C68 *object2 = object;  // needed for the match
+    Unk_DllBag_MainSystemEnv *work = &object2->m_8;
     u16 count = sub_DllBag_00000658();
     u16 index = sub_DllBag_000004A0(id);
     if (index < count) {
         sub_DllBag_00000660(work->m_1c, index, 1);
         u32 words = (count >> 5) + 1;
         u16 found = 0;
-        u32 *bits = (u32 *)sub_DllBag_00000288(words * 4, arg0_c->m_5c.field_4, 1);
+        u32 *bits = (u32 *)sub_DllBag_00000288(words * 4, object2->m_5c.field_4, 1);
         for (u32 i = 0; i < words; i++) {
             bits[i] = 0;
         }

@@ -4,22 +4,22 @@
 
 // moves the used ids to the front and returns their number
 extern "C" s32 sub_main_00466958(Unk_main_vtable_005E0DA8* self) {
-    s32 var_r1;
-    s32 var_r1_2;
-    s32 var_r2;
-    s32 var_r2_2;
-    var_r2_2 = 0;
+    s32 index;
+    s32 index2;
+    s32 count;
+    s32 index3;
+    index3 = 0;
     do {
-        if (self->m_ids[var_r2_2] == 0) {
-            var_r1 = var_r2_2 + 1;
-            if (var_r1 < 0x64) {
+        if (self->m_ids[index3] == 0) {
+            index = index3 + 1;
+            if (index < 0x64) {
                 for (;;) {
-                    if (self->m_ids[var_r1] != 0) {
-                        self->m_ids[var_r2_2] = self->m_ids[var_r1];
-                        self->m_ids[var_r1] = 0;
+                    if (self->m_ids[index] != 0) {
+                        self->m_ids[index3] = self->m_ids[index];
+                        self->m_ids[index] = 0;
                     } else {
-                        var_r1 += 1;
-                        if (var_r1 < 0x64) {
+                        index += 1;
+                        if (index < 0x64) {
                             continue;
                         }
                     }
@@ -27,18 +27,18 @@ extern "C" s32 sub_main_00466958(Unk_main_vtable_005E0DA8* self) {
                 }
             }
         }
-        var_r2_2 += 1;
-    } while (var_r2_2 < 0x64);
-    var_r2 = 0;
-    var_r1_2 = 0;
+        index3 += 1;
+    } while (index3 < 0x64);
+    count = 0;
+    index2 = 0;
     for (;;) {
-        if (self->m_ids[var_r1_2] != 0) {
-            var_r1_2 += 1;
-            var_r2 += 1;
-            if (var_r1_2 < 0x64) {
+        if (self->m_ids[index2] != 0) {
+            index2 += 1;
+            count += 1;
+            if (index2 < 0x64) {
                 continue;
             }
         }
-        return var_r2;
+        return count;
     }
 }

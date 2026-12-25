@@ -23,13 +23,11 @@ extern "C" void sub_main_0018C288(Unk_main_Table_0018C288 *self, s32 index, Unk_
         self->m_28[index].m_32 = update->m_32;
     }
     if (update->m_0 & 2) {
-        {
-            s32 *dst = self->m_28[index].m_8;
-            {
-                s32 *src = update->m_8;
-                dst[0] = *src;
-                dst[1] = update->m_8[1];
-            }
+        s32 *dst = self->m_28[index].m_8;
+        {  // needed for the match
+            s32 *src = update->m_8;
+            dst[0] = *src;
+            dst[1] = update->m_8[1];
         }
         self->m_28[index].m_10 = update->m_10;
         self->m_28[index].m_14 = update->m_14;

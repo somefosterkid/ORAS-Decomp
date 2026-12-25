@@ -6,20 +6,18 @@
 extern "C" u32 sub_main_001F429C(u32);
 extern "C" s32 sub_main_0054010C(u32);
 
-static __forceinline u32 Bits(u32 r, u32 mask, u32 shift) { return (r & mask) >> shift; }
 static __forceinline s32 Module(u32 result) {
-    return Bits(result, 0x3fc00, 10);
+    return (result & 0x3fc00) >> 10;
 }
 
 static __forceinline s32 Description(u32 result) {
     return result & 0x3ff;
 }
 
-static __forceinline s32 Failed(u32 r) { return r & 0x80000000; }
 static __forceinline void Set(Unk_Result *d, u32 v) { d->m_value = v; }
 extern "C" s32 sub_main_0036C360(Unk_main_struct_0036C360 *self) {
     u32 result = sub_main_001F429C(data_006173F0.m_5c);
-    const s32 failed = Failed(result);
+    const s32 failed = result & 0x80000000;
     Set(&self->m_state10a00.m_result40, result);
     if (failed >= 0) {
         self->m_state10a00.m_44 = 1;

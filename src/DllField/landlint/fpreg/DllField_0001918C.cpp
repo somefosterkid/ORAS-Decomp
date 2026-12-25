@@ -9,12 +9,12 @@
 #include "DllField/sub_DllField_00000D60.h"
 #include "DllField/sub_DllField_00000D70.h"
 
-extern "C" u32 sub_DllField_0001918C(Unk_DllField_vtable_00107254 *self, FieldMoveActor *actor, u32 param_3)
+extern "C" u32 sub_DllField_0001918C(Unk_DllField_vtable_00107254 *self, FieldMoveActor *actor, u32 value)
 {
-    bool bVar1;
-    bool bVar2;
-    u32 uVar3;
-    u32 uVar4;
+    bool flag;
+    bool flag2;
+    u32 value2;
+    u32 result;
     FieldMoveMapData *map;
     int i;
     int j;
@@ -26,15 +26,15 @@ extern "C" u32 sub_DllField_0001918C(Unk_DllField_vtable_00107254 *self, FieldMo
     FieldMoveQuery query2;
     map = reinterpret_cast<FieldMoveMapData *>(self->m_34->m_10c);
     sub_DllField_0008F6EC(&query0, map->m_7C, map);
-    sub_DllField_00000CA8(actor, param_3, &query0, 1);
-    uVar3 = sub_DllField_00000D58(actor, &query0, param_3, 1, 0);
-    if ((uVar3 & 4) != 0) {
+    sub_DllField_00000CA8(actor, value, &query0, 1);
+    value2 = sub_DllField_00000D58(actor, &query0, value, 1, 0);
+    if ((value2 & 4) != 0) {
         return 1;
     }
-    bVar2 = false;
+    flag2 = false;
     nj = 2;
     ni = nj;
-    bVar1 = false;
+    flag = false;
     i = 0;
     do {
         FieldMoveMapData *map1 = reinterpret_cast<FieldMoveMapData *>(self->m_34->m_10c);
@@ -49,25 +49,25 @@ extern "C" u32 sub_DllField_0001918C(Unk_DllField_vtable_00107254 *self, FieldMo
             sub_DllField_0008F450(&query2, j, 0);
             sub_DllField_00000D60(actor, &query2, &attr);
             if (!sub_DllField_00000D68(attr)) {
-                bVar2 = true;
+                flag2 = true;
             } else {
                 if (!sub_DllField_00000D70(attr)) {
                     return 1;
                 }
-                bVar1 = true;
+                flag = true;
             }
             j = j + 1;
         } while (j < nj);
         i = i + 1;
     } while (ni > i);
-    if (bVar1) {
-        if (!(bVar2)) {
-            uVar4 = 3;
+    if (flag) {
+        if (!(flag2)) {
+            result = 3;
         } else {
-            uVar4 = 2;
+            result = 2;
         }
     } else {
-        uVar4 = 0;
+        result = 0;
     }
-    return uVar4;
+    return result;
 }

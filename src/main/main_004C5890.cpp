@@ -17,7 +17,7 @@ extern "C" u32 sub_main_004C5890(Unk_sub_main_004C5390_Elem *elem)
         for (;;) {
             pane = pane->m_parent;
             if (!((pane != 0) && (pane != root))) break;
-            u8 *flag = &pane->m_flag;
+            u8 *flag = &pane->m_flag;  // needed for the match
             if (!(*flag & 1)) {
                 visible = 0;
             }

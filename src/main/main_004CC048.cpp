@@ -4,18 +4,14 @@
 #include "main/Unk_CameraFrustum_0037B1A8.h"
 #include "main/sub_main_004CBE44.h"
 
-static inline f32 Dot(const Vec3 &a, const Vec3 &b)
-{
-    return a.x * b.x + a.y * b.y + a.z * b.z;
-}
 static inline f32 GetNear(Unk_CameraOwner_0039487C *camera)
 {
-    Unk_CameraOwner_0039487C *self = camera;
+    Unk_CameraOwner_0039487C *self = camera;  // needed for the match
     return sub_main_004B9A2C(self->vf21());
 }
 static inline f32 GetFar(Unk_CameraOwner_0039487C *camera)
 {
-    Unk_CameraOwner_0039487C *self = camera;
+    Unk_CameraOwner_0039487C *self = camera;  // needed for the match
     return sub_main_004B99F8(self->vf21());
 }
 static inline f32 GetClip(Unk_CameraOwner_0039487C *camera, s32 useNear)
@@ -51,7 +47,7 @@ extern "C" void sub_main_004CC048(Unk_CameraOwner_0039487C *camera, Vec3 *out, s
     Vec3 origin;
     sub_main_004CBE44(camera, &axis, &axisOrigin, image, 0.5f, 0.5f);
     sub_main_004CBE44(camera, &dir, &origin, image, u, v);
-    f32 dot = Dot(axis, dir);
+    f32 dot = axis.x * dir.x + axis.y * dir.y + axis.z * dir.z;
     if (dot > 0.0f) {
         f32 dist = GetClip(camera, useNear);
         Add(out, Scale(dir, dist / dot), origin);

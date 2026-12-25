@@ -8,7 +8,7 @@ extern "C" bool sub_main_004CD914(Unk_main_004CD914 *self, int index, Mtx34 *out
     if (index < 0 || count <= index) {
         return false;
     }
-    const Unk_main_004CD914_Local *entry = &self->m_44[index];
+    const Unk_main_004CD914_Local *entry = &self->m_44[index];  // needed for the match
     CopyBlockTo<f32, 12>(&out->m[0][0], &entry->m_10.m[0][0]);
     return true;
 }

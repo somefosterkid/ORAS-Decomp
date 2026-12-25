@@ -6,20 +6,20 @@
 #include "DllUSGymFlight/sub_DllUSGymFlight_00000198.h"
 #include "DllUSGymFlight/sub_DllUSGymFlight_00000278.h"
 
-extern "C" u8 sub_DllUSGymFlight_00001AB0(Unk_DllUSGymFlightVtable_00009848 *param_1)
+extern "C" u8 sub_DllUSGymFlight_00001AB0(Unk_DllUSGymFlightVtable_00009848 *object)
 {
-  GymFlightActor *iVar1;
-  u8 acStack_24 [4];
-  u8 auStack_20 [12];
-  u8 auStack_14 [4];
-  u8 auStack_10 [4];
+  GymFlightActor *actor;
+  u8 value [4];
+  u8 value2 [12];
+  u8 value3 [4];
+  u8 value4 [4];
 
-  iVar1 = sub_DllUSGymFlight_00000180(param_1->m_8);
-  sub_DllUSGymFlight_00000278(iVar1,auStack_20,auStack_14,acStack_24,auStack_10);
-  if (((param_1->m_b8.m_block != 0) && (param_1->m_b8.m_block->m_type == 0)) &&
-     ((acStack_24[0] == '\x05' || acStack_24[0] == '\a' ||
-      (acStack_24[0] == '\x04' || acStack_24[0] == '\x06')))) {
-    acStack_24[0] = sub_DllUSGymFlight_00000198(static_cast<Unk_Record*>(iVar1->m_c));
+  actor = sub_DllUSGymFlight_00000180(object->m_8);
+  sub_DllUSGymFlight_00000278(actor,value2,value3,value,value4);
+  if (((object->m_b8.m_block != 0) && (object->m_b8.m_block->m_type == 0)) &&
+     ((value[0] == '\x05' || value[0] == '\a' ||
+      (value[0] == '\x04' || value[0] == '\x06')))) {
+    value[0] = sub_DllUSGymFlight_00000198(static_cast<Unk_Record*>(actor->m_c));
   }
-  return acStack_24[0];
+  return value[0];
 }

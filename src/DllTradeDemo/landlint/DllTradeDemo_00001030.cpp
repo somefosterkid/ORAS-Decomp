@@ -22,15 +22,15 @@
 #include "DllTradeDemo/sub_DllTradeDemo_000003A0.h"
 extern "C" Unk_DllTradeDemo_Obj *sub_DllTradeDemo_00001030(Unk_DllTradeDemo_Obj *self)
 {
-  int iVar2;
+  int index;
 
-  iVar2 = 0;
+  index = 0;
   do {
-    if (self->m_50[iVar2] != 0) {
-      self->m_50[iVar2]->vf1();
+    if (self->m_50[index] != 0) {
+      self->m_50[index]->vf1();
     }
-    iVar2 = iVar2 + 1;
-  } while (iVar2 < 3);
+    index = index + 1;
+  } while (index < 3);
   sub_DllTradeDemo_00000320(self->m_18,1);
   if (self->m_18 != 0) {
     self->m_18->vf1();

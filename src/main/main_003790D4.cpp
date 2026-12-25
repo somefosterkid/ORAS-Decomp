@@ -26,7 +26,7 @@ static inline void Attach(Unk_main_vtable_005DDB10 *self, Unk_main_AnimSource *o
         }
     }
 }
-extern "C" void sub_main_003790D4(Unk_main_vtable_005DDB10 *self, s32 arg1, s32 arg2, const Unk_Rec32_003790D4 *event) {
+extern "C" void sub_main_003790D4(Unk_main_vtable_005DDB10 *self, s32 value, s32 value2, const Unk_Rec32_003790D4 *event) {
     Unk_Rec32_003790D4 e;
     e.m_0 = 0;
     e.m_4 = 0;
@@ -44,10 +44,10 @@ extern "C" void sub_main_003790D4(Unk_main_vtable_005DDB10 *self, s32 arg1, s32 
         Attach(self, e.m_4);
         break;
     case 2:
-        sub_main_00378E30(self, arg1, arg2, e.m_8, e.m_c, e.m_10, e.m_14, e.m_18, e.m_1c);
+        sub_main_00378E30(self, value, value2, e.m_8, e.m_c, e.m_10, e.m_14, e.m_18, e.m_1c);
         break;
     case 3:
-        sub_main_00378804(self, arg1, arg2, e.m_8, e.m_c, e.m_10, e.m_14);
+        sub_main_00378804(self, value, value2, e.m_8, e.m_c, e.m_10, e.m_14);
         break;
     }
 }

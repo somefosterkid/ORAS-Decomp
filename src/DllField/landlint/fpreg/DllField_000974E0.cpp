@@ -9,7 +9,7 @@
 extern "C" s32 sub_DllField_000974E0(s32 unused, const FieldSpawnArgsInt *args)
 {
     u16 a = args->m_4;
-    const FieldSpawnArgsInt *args_s = args;
+    const FieldSpawnArgsInt *args_s = args;  // needed for the match
     u16 b = args_s->m_8;
     u8 c = args->m_c;
     if ((u16)args->m_10 != 1) {

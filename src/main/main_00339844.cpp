@@ -4,8 +4,8 @@
 #include "main/Unk_sub_main_00339824_Arg0.h"
 #include "gdata/main.h"
 
-extern "C" void sub_main_00339844(Unk_sub_main_00339824_Arg0 *arg0) {
-    arg0->m_0 = &data_005DC9C4;
-    arg0->m_678 = 0;
-    arg0->m_67c = 0;
+extern "C" void sub_main_00339844(Unk_sub_main_00339824_Arg0 *value) {
+    value->m_0 = &data_005DC9C4;
+    value->m_678 = 0;
+    value->m_67c = 0;
 }

@@ -15,35 +15,35 @@ static inline void Update390F8(Unk_DllField_Part390F8 *part, Unk_DllField_Model3
         break;
     }
 }
-extern "C" void sub_DllField_000390F8(Unk_DllField_Self390F8 *arg0) {
-    f32 temp_s0;
-    f32 temp_s1;
-    void *temp_r0_3;
-    Unk_DllField_Found390F8 *temp_r0_5;
-    s32 var_z;
-    Unk_DllField_Model390F8 *temp_r0;
-    Unk_DllField_Model390F8 *temp_r0_2;
-    Unk_DllField_Model390F8 *temp_r0_4;
-    Unk_DllField_Model390F8 *temp_r0_6;
-    temp_r0 = arg0->m_1ac;
-    if ((temp_r0 != 0) && (temp_r0->m_150 = arg0->m_150, temp_r0->m_154 = arg0->m_154, temp_r0->m_158 = arg0->m_158, temp_r0_2 = arg0->m_1ac, temp_r0_2->m_15c = arg0->m_15c, temp_r0_2->m_160 = arg0->m_160, temp_r0_2->m_164 = arg0->m_164, temp_r0_3 = arg0->m_1a8, (temp_r0_3 != 0))) {
-        data_005F5020->m_8 = temp_r0_3;
-        Update390F8(&arg0->m_1f4, arg0->m_1ac);
-        temp_r0_4 = arg0->m_1ac;
-        temp_s0 = temp_r0_4->m_1c;
-        temp_s1 = temp_r0_4->m_14;
-        if (!(!(temp_s0 > temp_s1))) {
-            var_z = 0;
+extern "C" void sub_DllField_000390F8(Unk_DllField_Self390F8 *self390F8) {
+    f32 value;
+    f32 value2;
+    void *ptr;
+    Unk_DllField_Found390F8 *found390F8;
+    s32 value3;
+    Unk_DllField_Model390F8 *model390F8;
+    Unk_DllField_Model390F8 *model390F82;
+    Unk_DllField_Model390F8 *model390F83;
+    Unk_DllField_Model390F8 *model390F84;
+    model390F8 = self390F8->m_1ac;
+    if ((model390F8 != 0) && (model390F8->m_150 = self390F8->m_150, model390F8->m_154 = self390F8->m_154, model390F8->m_158 = self390F8->m_158, model390F82 = self390F8->m_1ac, model390F82->m_15c = self390F8->m_15c, model390F82->m_160 = self390F8->m_160, model390F82->m_164 = self390F8->m_164, ptr = self390F8->m_1a8, (ptr != 0))) {
+        data_005F5020->m_8 = ptr;
+        Update390F8(&self390F8->m_1f4, self390F8->m_1ac);
+        model390F83 = self390F8->m_1ac;
+        value = model390F83->m_1c;
+        value2 = model390F83->m_14;
+        if (!(!(value > value2))) {
+            value3 = 0;
         }
         else {
-            var_z = temp_r0_4->m_148 == 0;
+            value3 = model390F83->m_148 == 0;
         }
-        if (!(var_z && (arg0->m_23c == 7)) || (arg0->m_240 > 0) || ((arg0->m_1f4.m_4 == 2) && (temp_r0_5 = arg0->m_1f4.m_c->vf31(), (temp_r0_5 != 0)) && (sub_DllField_00001ED0(&temp_r0_5->m_5c) == 0)) || (arg0->m_29e != 0)) {
-            arg0->m_29e = 0;
-            sub_DllField_00001ED8(arg0->m_1ac, 1.0f);
-            temp_r0_6 = arg0->m_1ac;
-            if (!(temp_r0_6->m_1c > temp_r0_6->m_14) && (arg0->m_1b1 != 0)) {
-                temp_r0_6->vf6(temp_r0_6->m_4a);
+        if (!(value3 && (self390F8->m_23c == 7)) || (self390F8->m_240 > 0) || ((self390F8->m_1f4.m_4 == 2) && (found390F8 = self390F8->m_1f4.m_c->vf31(), (found390F8 != 0)) && (sub_DllField_00001ED0(&found390F8->m_5c) == 0)) || (self390F8->m_29e != 0)) {
+            self390F8->m_29e = 0;
+            sub_DllField_00001ED8(self390F8->m_1ac, 1.0f);
+            model390F84 = self390F8->m_1ac;
+            if (!(model390F84->m_1c > model390F84->m_14) && (self390F8->m_1b1 != 0)) {
+                model390F84->vf6(model390F84->m_4a);
             }
         }
     }

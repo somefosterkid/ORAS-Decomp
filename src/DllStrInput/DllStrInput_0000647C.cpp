@@ -12,7 +12,7 @@ extern "C" s32 sub_DllStrInput_0000647C(Unk_DllStrInputVtable_00009628 *self, Un
     }
     StrInputScreen *screen = self->m_24;
     Unk_main_vtable_005DD6F8 *reader = dressUp->m_14[0];
-    StrInputInner *in = &screen->m_in;
+    StrInputInner *in = &screen->m_in;  // needed for the match
     screen->m_in.m_reader = reader;
     in->m_8 = sub_DllStrInput_000005E8(reader);
     in->m_c = sub_DllStrInput_000005F0(in->m_reader);

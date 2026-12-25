@@ -11,7 +11,7 @@ extern "C" void sub_main_003765C8(CmdHost *host, Unk_MeshRenderer *renderer, Unk
         if (pass->m_range->m_begin != 0) {
             pass->m_range->m_end = data_0061E0BC;
         }
-        {
+        {  // needed for the match
                 char buf[256];
                 u32 *end;
                 if (pass->m_range->m_begin != 0) end = pass->m_range->m_end;

@@ -6,17 +6,17 @@
 
 extern "C" Unk_data_00586AE8 data_00586AE8;
 
-extern "C" u32 sub_main_003C84FC(u32 arg0, s32 arg1)
+extern "C" u32 sub_main_003C84FC(u32 index, s32 value)
 {
-    if (arg0 >= 3U) {
+    if (index >= 3U) {
         sub_00126174(0, 0, 0);
-        arg0 = 0;
+        index = 0;
     }
-    switch (arg1) {
-    case 0xB: return (&data_00586AE8)[arg0].m_14;
-    case 0xC: return (&data_00586AE8)[arg0].m_15;
-    case 0xD: return (&data_00586AE8)[arg0].m_16;
-    case 0xE: return (&data_00586AE8)[arg0].m_18;
+    switch (value) {
+    case 0xB: return (&data_00586AE8)[index].m_14;
+    case 0xC: return (&data_00586AE8)[index].m_15;
+    case 0xD: return (&data_00586AE8)[index].m_16;
+    case 0xE: return (&data_00586AE8)[index].m_18;
     default: sub_00126174(0, 0, 0); return 0;
     }
 }

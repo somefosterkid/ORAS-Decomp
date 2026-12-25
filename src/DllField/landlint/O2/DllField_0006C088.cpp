@@ -11,7 +11,7 @@ extern "C" void sub_DllField_0006C088(Unk_DllField_vtable_0010B094 *self)
 {
     Unk_DllField_00001300_Obj *pane = static_cast<Unk_DllField_00001300_Obj *>(sub_DllField_000003D0(reinterpret_cast<FieldAnimTarget *>(self->m_70), 0xa7));
     if (self->m_48 != 0 && self->m_a5 == 0) {
-        Unk_DllField_00001300_Obj *lit = pane;
+        Unk_DllField_00001300_Obj *lit = pane;  // needed for the match
         u8 shown = sub_DllField_00000600(self->m_e0);
         lit->m_b7 = shown | lit->m_b7 & 0xfe;
         return;

@@ -74,7 +74,7 @@ extern "C" void sub_DllPssRuleSelect_00001AEC(Unk_DllPssRuleSelectVtable_000032E
         }
         SetState(self, 0x65, !IsFour(self));
         SetState(self, 0x67, IsFour(self));
-        Unk_DllPssRuleSelectVtable_000032E8 * self_in = self;
+        Unk_DllPssRuleSelectVtable_000032E8 * self_in = self;  // needed for the match
         sub_DllPssRuleSelect_000001C8(self_in, 1, 0x61, self_in->m_78->m_2 != 0 ? 0x5C : 0x5D);
         break;
     }

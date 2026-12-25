@@ -3,21 +3,21 @@
 #include "main/Unk_main_BlockHead.h"
 #include "main/sub_main_0030182C.h"
 
-extern "C" void sub_main_0018A6E4(s32 arg0, u32 *arg1) {
-    Unk_main_BlockHead *temp_r0_2;
+extern "C" void sub_main_0018A6E4(s32 value, u32 *ptr) {
+    Unk_main_BlockHead *blockHead;
     void (*temp_r1)(Unk_main_BlockHead *);
-    u32 *temp_r0;
+    u32 *ptr2;
 
-    if (arg1 != 0) {
-        temp_r0 = arg1 - 1;
-        if (temp_r0 != 0) {
-            temp_r0_2 = reinterpret_cast<Unk_main_BlockHead *>(temp_r0) - 1;
-            temp_r1 = temp_r0_2->m_0;
+    if (ptr != 0) {
+        ptr2 = ptr - 1;
+        if (ptr2 != 0) {
+            blockHead = reinterpret_cast<Unk_main_BlockHead *>(ptr2) - 1;
+            temp_r1 = blockHead->m_0;
             if (temp_r1 != 0) {
-                temp_r1(temp_r0_2);
+                temp_r1(blockHead);
                 return;
             }
-            sub_main_0030182C(temp_r0_2);
+            sub_main_0030182C(blockHead);
         }
     }
 }

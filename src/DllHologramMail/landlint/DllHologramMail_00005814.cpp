@@ -8,7 +8,7 @@
 extern "C" const Unk_DllHologramMail_E000 data_DllHologramMail_0000E000;
 
 extern "C" void sub_DllHologramMail_00005814(Unk_DllHologramMail_vtable_0000F04C *view) {
-    u32 var_r0;
+    u32 value;
     switch (view->m_d4) {
     case 0:
         sub_DllHologramMail_00006C28(static_cast<Unk_sub_DllHologramMail_00006C28_Arg0 *>(view->m_c8), 0);
@@ -17,20 +17,20 @@ extern "C" void sub_DllHologramMail_00005814(Unk_DllHologramMail_vtable_0000F04C
         if (view->vf13(8, 0, 0, 0) == 0) {
             return;
         }
-        var_r0 = view->m_d4 + 1;
+        value = view->m_d4 + 1;
         break;
     case 2:
-        var_r0 = 3;
+        value = 3;
         break;
     case 3:
         if (sub_DllHologramMail_00007504(view, 8, view->m_d8, 0) != 0) {
-            var_r0 = view->m_d4 + 1;
+            value = view->m_d4 + 1;
             break;
         }
         return;
     case 4:
         if (view->vf17(8) != 0) {
-            var_r0 = view->m_d4 + 1;
+            value = view->m_d4 + 1;
             break;
         }
         return;
@@ -39,34 +39,34 @@ extern "C" void sub_DllHologramMail_00005814(Unk_DllHologramMail_vtable_0000F04C
             if (view->m_f8->vf0() == 0) {
                 return;
             }
-            var_r0 = view->m_d4 + 1;
+            value = view->m_d4 + 1;
             break;
         }
-        var_r0 = 7;
+        value = 7;
         break;
     case 7:
-        var_r0 = 8;
+        value = 8;
         break;
     case 8:
         sub_DllHologramMail_00006C28(static_cast<Unk_sub_DllHologramMail_00006C28_Arg0 *>(view->m_c8), 1);
         view->m_d4 = view->m_d4 + 1;
     case 9:
         if (view->vf14(8, 0, 0, 0) != 0) {
-            var_r0 = view->m_d4 + 1;
+            value = view->m_d4 + 1;
             break;
         }
         return;
     default:
         sub_DllHologramMail_000001F0(0, 0, 0);
-        {
+        {  // needed for the match
             Unk_DllHologramMail_Obj8C *panel = static_cast<Unk_DllHologramMail_Obj8C *>(view->m_8c);
             panel->m_20 = 3;
         }
-        var_r0 = view->m_d4 + 1;
+        value = view->m_d4 + 1;
         break;
     case 11:
         if (static_cast<Unk_DllHologramMail_Obj8C *>(view->m_8c)->m_20 == 0) {
-            var_r0 = 0xC;
+            value = 0xC;
             break;
         }
         return;
@@ -80,11 +80,11 @@ extern "C" void sub_DllHologramMail_00005814(Unk_DllHologramMail_vtable_0000F04C
             Unk_DllHologramMail_Obj8C *panel = static_cast<Unk_DllHologramMail_Obj8C *>(view->m_8c);
             panel->m_20 = 3;
         }
-        var_r0 = view->m_d4 + 1;
+        value = view->m_d4 + 1;
         break;
     case 6:
-        var_r0 = 7;
+        value = 7;
         break;
     }
-    view->m_d4 = var_r0;
+    view->m_d4 = value;
 }

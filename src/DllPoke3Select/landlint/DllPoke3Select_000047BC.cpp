@@ -6,7 +6,7 @@
 #include "DllPoke3Select/sub_DllPoke3Select_000028F0.h"
 
 extern "C" s32 sub_DllPoke3Select_000047BC(Unk_DllPoke3Select_Base74 *listener, Unk_InputPad *pad) {
-    s32 var_r0;
+    s32 result;
     Unk_DllPoke3SelectVtable_00007988 &self = static_cast<Unk_DllPoke3SelectVtable_00007988 &>(*listener);
 
     if (sub_DllPoke3Select_000002EC(pad, 0x10, 0) != 0) {
@@ -15,7 +15,7 @@ extern "C" s32 sub_DllPoke3Select_000047BC(Unk_DllPoke3Select_Base74 *listener, 
         } else {
             sub_DllPoke3Select_000028F0(&self, 1);
         }
-        var_r0 = 0;
+        result = 0;
     } else {
         if (sub_DllPoke3Select_000002EC(pad, 1, 0) != 0) {
             if (self.m_b4 == 3) {
@@ -25,8 +25,8 @@ extern "C" s32 sub_DllPoke3Select_000047BC(Unk_DllPoke3Select_Base74 *listener, 
             }
         } else {
             if (sub_DllPoke3Select_000002EC(pad, 2, 0) == 0) {
-                var_r0 = 1;
-                return var_r0;
+                result = 1;
+                return result;
             }
             if (self.m_b4 != 3) {
                 if (self.m_b4 < 2U) {
@@ -36,7 +36,7 @@ extern "C" s32 sub_DllPoke3Select_000047BC(Unk_DllPoke3Select_Base74 *listener, 
                 sub_DllPoke3Select_000028F0(&self, 1);
             }
         }
-        var_r0 = 0;
+        result = 0;
     }
-    return var_r0;
+    return result;
 }

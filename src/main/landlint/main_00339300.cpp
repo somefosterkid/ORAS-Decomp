@@ -10,12 +10,12 @@ extern "C" void sub_main_00339300(Unk_main_vtable_005DBEB4 *self, Mtx34 *mtx) {
     u32 first;
     sub_main_001452B4(&self->m_238.m_mtx, mtx);
     self->m_25 = 3;
-    {
+    {  // needed for the match
         u32 *header = &self->m_238.m_header;
         first = (*header);
         (*header) = 0xBF02C1;
     }
-    Unk_UniformLoad_005DBEB4 *load = &self->m_238;
+    Unk_UniformLoad_005DBEB4 *load = &self->m_238;  // needed for the match
     load->m_first = first;
     self->m_238.m_end = 0;
     Call1(cursor, &self->m_238, 0x40);

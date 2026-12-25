@@ -11,7 +11,7 @@
 #include "DllBag/sub_DllBag_0000BF74.h"
 
 extern "C" void sub_DllBag_0000D904(Unk_DllBag_vtable_00015C68 *self) {
-    s32 var_r0;
+    s32 value;
     Unk_DllBag_MainSystemView *view;
     Unk_DllBag_MainSystemWork *work;
     Unk_DllBag_MainSystemEnv *env;
@@ -26,11 +26,11 @@ extern "C" void sub_DllBag_0000D904(Unk_DllBag_vtable_00015C68 *self) {
     }
     work = self->m_8.m_0;
     if (!(env->m_34 != 5)) {
-        var_r0 = sub_DllBag_000002A0(work->m_34);
+        value = sub_DllBag_000002A0(work->m_34);
     } else {
-        var_r0 = sub_DllBag_00000278(work->m_30);
+        value = sub_DllBag_00000278(work->m_30);
     }
-    if (var_r0 != 0) {
+    if (value != 0) {
         sub_DllBag_000001E0(view->m_0->m_58, 1);
     }
     sub_DllBag_000001E8(view->m_0->m_8, 2, 3, 0);

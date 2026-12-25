@@ -11,11 +11,11 @@
 typedef u32 (Unk_DllField_vtable_0010A998::*Unk_DllField_0010A998_Step)();
 extern Unk_DllField_0010A998_Step data_DllField_000FBBC8[];
 
-extern "C" s32 sub_DllField_0006C224(Unk_DllField_vtable_0010A998 *self, s32 arg1)
+extern "C" s32 sub_DllField_0006C224(Unk_DllField_vtable_0010A998 *self, s32 value)
 {
-    Unk_DllField_vtable_0010A998 *self_s = self;
-    Unk_DllField_vtable_0010A998 *self_s_s = self_s;
-    if (arg1 == 0) {
+    Unk_DllField_vtable_0010A998 *self_s = self;  // needed for the match
+    Unk_DllField_vtable_0010A998 *self_s_s = self_s;  // needed for the match
+    if (value == 0) {
         sub_DllField_00003B18(self->m_c0);
         Unk_DllField_PmnNavi *navi = sub_DllField_00072F3C(self, 1);
         if (navi != 0) {

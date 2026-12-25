@@ -11,7 +11,7 @@ extern "C" void *sub_DllField_00000C00(void *);
 extern "C" ulonglong sub_DllField_000016E0(void *);
 extern "C" int sub_DllField_000016E8(void *pane, u32 id);
 extern "C" ulonglong sub_DllField_000038D8(void *);
-extern "C" ulonglong sub_DllField_00064C88(Unk_DllField_vtable_0010A848 *self, const Unk_DllField_MoveInputRec *src, Unk_DllField_MoveInputRec *out, u32 param_4)
+extern "C" ulonglong sub_DllField_00064C88(Unk_DllField_vtable_0010A848 *self, const Unk_DllField_MoveInputRec *src, Unk_DllField_MoveInputRec *out, u32 value)
 {
     *out = *src;
     void *pane = sub_DllField_00000C00(self->m_c);
@@ -32,7 +32,7 @@ extern "C" ulonglong sub_DllField_00064C88(Unk_DllField_vtable_0010A848 *self, c
         if (len == 0.0f) {
             out->m_00 = 9;
         } else {
-            Unk_DllField_0009224C *v = &out->m_08;
+            Unk_DllField_0009224C *v = &out->m_08;  // needed for the match
             sub_DllField_0009224C(v, v);
             out->m_00 = (u8)sub_DllField_00000B88(reinterpret_cast<const Vec3 *>(&out->m_08));
         }

@@ -15,7 +15,7 @@ extern "C" void sub_DllUSSecretBase_000075EC(Unk_DllUSSecretBase_vtable_00012EE4
         i = 0;
         do {
             part = self->m_44;
-            Unk_DllUSSecretBase_vtable_00012FA4_44 *first = part;
+            Unk_DllUSSecretBase_vtable_00012FA4_44 *first = part;  // needed for the match
             first->m_0->m_e8(first, i);
             part->m_0->m_cc(part, i);
             i += 1;

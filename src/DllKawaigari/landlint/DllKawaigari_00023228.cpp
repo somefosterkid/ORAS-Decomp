@@ -11,9 +11,9 @@ extern "C" s32 sub_DllKawaigari_00023228(Unk_DllKawaigari_SmallImage *work, u8 *
     KawaFaceArea area;
     KawaFaceArea area2;
     s32 size;
-    s32 var_gt;
-    var_gt = (!(data == 0)) ? width > 0 : data > (u8 *)0;
-    if (!var_gt || height <= 0 || pt == 0) {
+    s32 value;
+    value = (!(data == 0)) ? width > 0 : data > (u8 *)0;
+    if (!value || height <= 0 || pt == 0) {
         return -1;
     }
     if (flags & 1) {

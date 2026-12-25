@@ -6,8 +6,8 @@
 #include "main/Unk_main_EventRequest.h"
 #include "Unk_main_vtable_005D46E4.h"
 
-extern "C" s32 sub_DllField_00095A00(s32 arg0, FieldScriptArgs *arg1) {
-    u16 id = arg1->m_word[1];
+extern "C" s32 sub_DllField_00095A00(s32 value2, FieldScriptArgs *fieldScriptArgs) {
+    u16 id = fieldScriptArgs->m_word[1];
     FieldSysGlobal *work = sub_DllField_00001048();
     FieldTrainerEyeOwner *other = sub_DllField_000013E0(work);
     FieldSysMgr *ctx = work->m_0c;

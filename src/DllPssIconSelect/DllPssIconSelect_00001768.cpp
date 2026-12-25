@@ -7,7 +7,7 @@
 extern "C" void sub_DllPssIconSelect_00001768(Unk_DllPssIconSelectVtable_000044C8 *self, u32 a)
 {
     Unk_DllPssIconSelect_Screen *&screen = self->m_460;
-    u32 arg = a;
+    u32 arg = a;  // needed for the match
     Unk_0036131C *src = screen->sub_004C4D44();
     self->m_20 = src->m_28;
     self->m_24 = src->sub_0036131C();

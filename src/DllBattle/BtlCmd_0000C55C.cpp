@@ -9,43 +9,43 @@
 #include "DllBattle/sub_DllBattle_0007B0BC.h"
 
 bool Unk_DllBattle_Cmd::StepC55C(int *seq, const u32 *args) {
-    u8 uVar2;
-    int *seq_c = seq;
-    int iVar3;
-    s8 cVar1;
-    u32 uVar5;
-    bool bVar6;
+    u8 value;
+    int *seq2 = seq;
+    int value2;
+    s8 value3;
+    u32 index;
+    bool flag;
     if (this->IsNextSync()) {
         return true;
     }
-    iVar3 = *seq_c;
-    switch (iVar3) {
+    value2 = *seq2;
+    switch (value2) {
     case 0: {
-        iVar3 = sub_DllBattle_0000EF50(this, args);
-        if (iVar3 == 1) {
-            *seq_c = 1;
+        value2 = sub_DllBattle_0000EF50(this, args);
+        if (value2 == 1) {
+            *seq2 = 1;
         } else {
             int next;
-            if (iVar3 == 2) {
+            if (value2 == 2) {
                 this->m_c28 = 0;
                 this->m_c29 = 0;
                 sub_DllBattle_00010F64(this, &this->m_queue);
                 next = 2;
             } else {
-                uVar5 = *args & 0xff;
-                u16 uVar4 = args[2];
-                if (uVar5 == 10 || (this->m_e0 != 0 && this->m_e0 != 1) || this->m_d4 != 0) {
+                index = *args & 0xff;
+                u16 value4 = args[2];
+                if (index == 10 || (this->m_e0 != 0 && this->m_e0 != 1) || this->m_d4 != 0) {
                     return true;
                 }
                 Unk_DllBattle_Ctx *ctx = this->m_dc;
-                if (10 <= uVar5) {
+                if (10 <= index) {
                     f_DllBattle_000003A8(0, 0, 0);
                 }
-                if (ctx->m_7ec[uVar5] != 0) {
+                if (ctx->m_7ec[index] != 0) {
                     return true;
                 }
-                iVar3 = sub_DllBattle_00000480(this->m_d8->m_9, uVar4);
-                if (iVar3 != 0) {
+                value2 = sub_DllBattle_00000480(this->m_d8->m_9, value4);
+                if (value2 != 0) {
                     this->m_d4 = 1;
                 } else {
                     return true;
@@ -53,32 +53,32 @@ bool Unk_DllBattle_Cmd::StepC55C(int *seq, const u32 *args) {
                 sub_DllBattle_000447A4(this->m_target);
                 next = 3;
             }
-            *seq_c = next;
+            *seq2 = next;
         }
         break;
     }
     case 1: {
-        iVar3 = sub_DllBattle_0007B0BC(this->m_target);
-        if (iVar3 != 0) {
+        value2 = sub_DllBattle_0007B0BC(this->m_target);
+        if (value2 != 0) {
             return true;
         }
         break;
     }
     case 2: {
         if (this->m_c28 == 0) {
-            uVar2 = sub_DllBattle_0007B0BC(this->m_target);
-            this->m_c28 = uVar2;
+            value = sub_DllBattle_0007B0BC(this->m_target);
+            this->m_c28 = value;
         }
         if (this->m_c29 == 0) {
-            uVar2 = this->RunQueue(&this->m_queue);
-            this->m_c29 = uVar2;
+            value = this->RunQueue(&this->m_queue);
+            this->m_c29 = value;
         }
-        bVar6 = this->m_c28 != 0;
-        cVar1 = 0;
-        if (bVar6) {
-            cVar1 = this->m_c29;
+        flag = this->m_c28 != 0;
+        value3 = 0;
+        if (flag) {
+            value3 = this->m_c29;
         }
-        if (bVar6 && cVar1 != 0) {
+        if (flag && value3 != 0) {
             return true;
         }
         break;

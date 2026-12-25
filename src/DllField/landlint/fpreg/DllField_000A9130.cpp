@@ -62,8 +62,8 @@ extern "C" s32 sub_DllField_000A9130(Unk_DllField_vtable_0010A878 *self) {
             sub_DllField_00074630(self->m_10, 2, 4, 1);
             u32 count = SearchCount();
             {
-                void * arg1_0 = self->m_10->m_d0;
-                sub_DllField_00001030(arg1_0, 0, count, 2, 0, 1);
+                void * words2 = self->m_10->m_d0;
+                sub_DllField_00001030(words2, 0, count, 2, 0, 1);
             }
             sub_DllField_00073D84(self->m_10, 2, 0x53, 0x30, 0x80);
             sub_DllField_00074158(self->m_10, 2, 0x59, 0x2a);

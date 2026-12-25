@@ -14,7 +14,7 @@ static __forceinline void Piece1(Unk_main_vtable_005DE8D4_Child *child, const Un
 
 extern "C" void sub_main_003B3758(Unk_main_vtable_005DE8D4_Child *child, const Unk_main_vtable_005DE8D4_Record *src) {
     const Unk_main_vtable_005DE8D4_Record *calc = src + 1;
-    Unk_main_vtable_005DE8D4_Child *c = child;
+    Unk_main_vtable_005DE8D4_Child *c = child;  // needed for the match
     if (src != 0) {
         if (child->m_8 == 0) {
             sub_main_0011F074(0, 0, 0);
@@ -27,10 +27,8 @@ extern "C" void sub_main_003B3758(Unk_main_vtable_005DE8D4_Child *child, const U
         }
         Piece1(c, calc);
     }
-    {
-        s8 *at = &c->m_d;
-        *at = 0;
-    }
+    s8 *at = &c->m_d;
+    *at = 0;
     c->m_c = 1;
     sub_main_00168E3C(c);
     sub_main_00168DCC(c);

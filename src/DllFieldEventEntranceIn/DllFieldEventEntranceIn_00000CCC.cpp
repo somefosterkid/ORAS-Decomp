@@ -21,10 +21,10 @@ extern "C" s32 sub_DllFieldEventEntranceIn_00000CCC(Unk_DllFieldEventEntranceIn_
     FieldMoveActor *handle = obj->m_c;
     Unk_DllField_Grid_00032F8C *grid = self->m_1c->m_170;
     Unk_DllField_Hit_00032F8C *hit = 0;
-    u8* p_4132 = &self->m_41;
+    u8* p_4132 = &self->m_41;  // needed for the match
     if ((*p_4132)) {
         s32 x = ToCell(self->m_44);
-        { f32 *g_4c = &self->m_4c; hit = sub_DllFieldEventEntranceIn_00000210(grid, x, ToCell((*g_4c))); }
+        f32 *g_4c = &self->m_4c; hit = sub_DllFieldEventEntranceIn_00000210(grid, x, ToCell((*g_4c)));  // needed for the match
 }
     switch (self->m_54) {
     case 0: {

@@ -5,7 +5,7 @@
 
 extern "C" void sub_main_0045E300(Unk_main_vtable_005E091C *item, const void *src)
 {
-    const void *src_c = src;
+    const void *src2 = src;  // needed for the match
     u32 size = item->vf4();
-    sub_main_00300CDC(item->unk_4, src_c, size);
+    sub_main_00300CDC(item->unk_4, src2, size);
 }

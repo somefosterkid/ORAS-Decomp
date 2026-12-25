@@ -6,7 +6,7 @@
 
 extern "C" void sub_DllField_0009CED4(Unk_DllField_Owner_0009CED4 *self) {
     Unk_Params48E51C params;
-    s32 temp_r0;
+    s32 value;
 
     if (self->m_100 == 0) {
         sub_DllField_00000330(0, 0, 0);
@@ -22,11 +22,11 @@ extern "C" void sub_DllField_0009CED4(Unk_DllField_Owner_0009CED4 *self) {
     params.m_20 = 0.0f;
     params.m_24 = 0;
     params.m_28 = 0;
-    temp_r0 = sub_DllField_00004B58(self->m_f4);
-    self->m_180 = temp_r0;
-    self->m_100->m_b70 = temp_r0;
+    value = sub_DllField_00004B58(self->m_f4);
+    self->m_180 = value;
+    self->m_100->m_b70 = value;
     params.m_0 = self->m_100->m_38;
-    { s32 *g_40 = &self->m_100->m_40; params.m_4 = g_40[0];
+    { s32 *ptr = &self->m_100->m_40; params.m_4 = ptr[0];  // needed for the match
     params.m_8 = self->m_100->m_44;
     params.m_c = self->m_100->m_3c;
     params.m_10 = self->m_100->m_48;

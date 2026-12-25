@@ -13,7 +13,7 @@ extern "C" void sub_main_00333DF8(Unk_main_vtable_005DC6A4 *self) {
     self->m_6c = -1;
     self->m_88 = 1.0f;
     self->m_91 = 0x40;
-    {
+    {  // needed for the match
         u8 *at = &self->m_92;
         *at = 0;
     }

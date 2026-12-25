@@ -14,8 +14,8 @@ extern "C" void sub_main_0032F934(Unk_main_vtable_005DC3E8 *sound) {
         Unk_SoundInstanceManager *manager = sound->m_29e4;
         f_main_0017A828(&manager->m_priorityList, &sound->m_linkF4);
         sound->vf4();
-        Unk_DList *freeList = &manager->m_freeList;
-        Unk_DNode *freeHead = &manager->m_freeHead;
+        Unk_DList *freeList = &manager->m_freeList;  // needed for the match
+        Unk_DNode *freeHead = &manager->m_freeHead;  // needed for the match
         sub_0017A868(freeList, freeHead, &sound->m_linkF4);
     }
 }

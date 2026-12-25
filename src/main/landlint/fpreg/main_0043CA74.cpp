@@ -70,7 +70,7 @@ extern "C" void sub_0043CA74(UrlParamRequest *connector, u32 type) {
     if (region != 0) {
         memcpy(region, data_00589ACC[connector->m_regionCode], 2);
     }
-    PGLConnector *self = connector;
+    PGLConnector *self = connector;  // needed for the match
     self->m_request.Clear();
     self->m_workCount = 0;
     if (self->m_reqType == 1 || self->m_reqType == 2 || self->m_reqType == 3) {

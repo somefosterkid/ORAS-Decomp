@@ -7,7 +7,7 @@ class Unk_main_vtable_005DC990;
 extern "C" s32 sub_main_004C2AA4(Unk_main_vtable_005DC990 *self, Unk_SndParamBlock *out, const Unk_SndParamBlock *in) {
     s32 flags = out->body.flags;
     Unk_SndParamValues *dst = &out->body.values;
-    const Unk_SndParamBody *src = &in->body;
+    const Unk_SndParamBody *src = &in->body;  // needed for the match
     s32 mask = in->body.flags;
     const Unk_SndParamValues *values = &src->values;
     if (mask & ~flags & 1) {

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/sub_main_00310960.h"
 #include "main/Unk_ResRefList_00337500.h"
-extern "C" s32 sub_main_00337500(Unk_ResRefList_00337500 *list, s32 arg1, Unk_ResRefFile *file) {
+extern "C" s32 sub_main_00337500(Unk_ResRefList_00337500 *list, s32 value, Unk_ResRefFile *file) {
     s32 i;
     s32 result;
     result = 0;

@@ -20,7 +20,7 @@ extern "C" void sub_DllTownmap_0000597C(Unk_DllTownmap_vtable_0000F1A4 *self, s3
     ShowText(self, 4);
     self->m_dc = 0;
     bool on;
-    {
+    {  // needed for the match
         s32 index;
         on = sub_DllTownmap_000001C0(self->m_list94, spot, &index);
     }

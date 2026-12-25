@@ -2,19 +2,19 @@
 #include "types.h"
 #include "G6T4610Objects.h"
 
-extern "C" void sub_DllSparringMenu_00005B98(Unk_SM5B98_Listener *param_1, int param_2) {
-    Unk_SM5B98_Screen &self = static_cast<Unk_SM5B98_Screen &>(*param_1);
-    u32 uVar1;
-    if (param_2 == 1) {
-        uVar1 = 2;
+extern "C" void sub_DllSparringMenu_00005B98(Unk_SM5B98_Listener *listener, int value) {
+    Unk_SM5B98_Screen &self = static_cast<Unk_SM5B98_Screen &>(*listener);
+    u32 value2;
+    if (value == 1) {
+        value2 = 2;
     } else {
-        if (param_2 != 0x10) {
-            if (param_2 == 0x11) {
+        if (value != 0x10) {
+            if (value == 0x11) {
                 self.m_8c = 4;
             }
             return;
         }
-        uVar1 = 3;
+        value2 = 3;
     }
-    self.m_8c = uVar1;
+    self.m_8c = value2;
 }

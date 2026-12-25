@@ -11,7 +11,7 @@
 static __forceinline int Load(Unk_main_Heap_0036CCE4 *name, int index, int kind, Unk_main_struct_001EA198 *file)
 {
     sub_main_001EA688(file, file->m_10, kind, index);
-    Unk_main_Heap_0036CCE4 *n = name;
+    Unk_main_Heap_0036CCE4 *n = name;  // needed for the match
     return sub_main_0036D7AC(file->m_0, n, 0xF, file->m_10);
 }
 

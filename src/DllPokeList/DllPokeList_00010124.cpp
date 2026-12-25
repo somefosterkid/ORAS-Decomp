@@ -21,7 +21,7 @@ extern "C" void sub_DllPokeList_00010124(PokeListSlotInfoView *view)
     sub_DllPokeList_0000627C(view, info->m_1c, 0x48);
     u8 *bytes = info->m_28;
     if (info->m_28[3] != 0) {
-        PokeListDrawTarget **g = &view->m_8;
+        PokeListDrawTarget **g = &view->m_8;  // needed for the match
         PokeListDrawTarget *target = *g;
         PokeListMsgData *msg = target->m_4;
         PokeListWordSet *words = target->m_8;

@@ -9,12 +9,12 @@ static inline Vec3 operator*(const Vec3 &a, f32 k) { f32 x = a.x * k; f32 y = a.
 extern "C" void sub_DllBox_000111F8(Unk_DllBox_struct_0000CE78 *self, u32 pane)
 {
     self->m_3fc = 0x161;
-    {
+    {  // needed for the match
         Vec3 v;
         sub_DllBox_00000390(&v, self->m_4, 2, pane);
         self->m_40c = v;
     }
-    {
+    {  // needed for the match
         Vec3 v;
         sub_DllBox_00000390(&v, self->m_4, 2, 0x161);
         self->m_400 = v;

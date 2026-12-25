@@ -22,7 +22,7 @@ static void SetCurrent(Unk_main_0044B6E4* self, u32 id)
 }
 extern "C" void sub_main_0044EF9C(u32 id, u32 a1, u32 a2)
 {
-    u32 id_s = id;
+    u32 id_s = id;  // needed for the match
     sub_main_0044C330(data_005F4F88.m_04p, 2, id_s, 0);
     sub_main_0044BF7C(data_005F4F88.m_04p, a1);
     sub_main_0044C114(data_005F4F88.m_04p);

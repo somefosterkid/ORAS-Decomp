@@ -8,15 +8,15 @@
 #include "DllField/Unk_DllField_sub_00095AC8_Arg1.h"
 
 static __forceinline void Call2C68(void *a, Unk_DllField_0006AA48_Str *c, s32 z, s32 b) { sub_DllField_00002C68(a, b, c, z, z); }
-extern "C" u32 sub_DllField_00095AC8(u32 param_1, Unk_DllField_sub_00095AC8_Arg1 *param_2)
+extern "C" u32 sub_DllField_00095AC8(u32 value, Unk_DllField_sub_00095AC8_Arg1 *value2)
 {
-    Unk_DllField_EffectWork *iVar1;
-    s32 uVar5;
-    uVar5 = param_2->m_4;
-    iVar1 = sub_DllField_00001048();
-    Unk_DllField_EffectSys48Holder_64 *iVar4_l = iVar1->m_sys0C->m_64;
-    Unk_DllField_0006AA48_Str auStack_20;
-    sub_DllField_000006B0(&auStack_20, iVar4_l->m_ac0, sub_DllField_00000278(8)->GetHandle34());
-    Call2C68(iVar1->m_park1C->m_00, &auStack_20, 0, uVar5);
+    Unk_DllField_EffectWork *effectWork;
+    s32 value3;
+    value3 = value2->m_4;
+    effectWork = sub_DllField_00001048();
+    Unk_DllField_EffectSys48Holder_64 *effectSys48Holder = effectWork->m_sys0C->m_64;
+    Unk_DllField_0006AA48_Str str;
+    sub_DllField_000006B0(&str, effectSys48Holder->m_ac0, sub_DllField_00000278(8)->GetHandle34());
+    Call2C68(effectWork->m_park1C->m_00, &str, 0, value3);
     return 0;
 }

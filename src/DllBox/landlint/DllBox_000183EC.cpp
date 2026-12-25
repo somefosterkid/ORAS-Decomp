@@ -8,35 +8,35 @@
 
 extern "C" void sub_DllBox_000183EC(Unk_DllBoxUiCtx *ctx, Unk_sub_DllBox_00012938_Arg0 *box, s32 slot)
 {
-    Vec3 sp0;
+    Vec3 vec3;
     Unk_DllBox_PaneEntry_00012938 *panes;
     Unk_DllBox_PaneEntry_00012938 *panes2;
-    s32 var_r5;
-    s32 var_r5_2;
+    s32 index;
+    s32 index2;
 
     panes = sub_DllBox_00012938(box, 0);
-    var_r5 = 0;
+    index = 0;
     if (slot == 0xFF) {
         do {
-            sub_DllBox_00000390(&sp0, ctx->m_04, 2, data_DllBox_000204C8[var_r5].m_00);
-            Unk_DllBoxUiCtx *ctx1 = ctx;
-            Unk_DllBoxUiCtx *ctx2 = ctx1;
-            sub_DllBox_00000398(ctx2->m_04, 2, panes[var_r5].m_0, &sp0);
-            var_r5 += 1;
-        } while (var_r5 < 6);
+            sub_DllBox_00000390(&vec3, ctx->m_04, 2, data_DllBox_000204C8[index].m_00);
+            Unk_DllBoxUiCtx *ctx1 = ctx;  // needed for the match
+            Unk_DllBoxUiCtx *ctx2 = ctx1;  // needed for the match
+            sub_DllBox_00000398(ctx2->m_04, 2, panes[index].m_0, &vec3);
+            index += 1;
+        } while (index < 6);
     } else {
         do {
-            Unk_DllBoxIdPair *pair = &data_DllBox_000203A8[var_r5];
-            sub_DllBox_00000390(&sp0, ctx->m_04, 2, pair->m_00);
-            sub_DllBox_00000398(ctx->m_04, 2, panes[pair->m_04].m_0, &sp0);
-            var_r5 += 1;
-        } while (var_r5 < 0x1E);
+            Unk_DllBoxIdPair *pair = &data_DllBox_000203A8[index];
+            sub_DllBox_00000390(&vec3, ctx->m_04, 2, pair->m_00);
+            sub_DllBox_00000398(ctx->m_04, 2, panes[pair->m_04].m_0, &vec3);
+            index += 1;
+        } while (index < 0x1E);
     }
     panes2 = sub_DllBox_00012938(box, 3);
-    var_r5_2 = 0;
+    index2 = 0;
     do {
-        sub_DllBox_00000390(&sp0, ctx->m_04, 2, data_DllBox_00020498[var_r5_2].m_00);
-        sub_DllBox_00000398(ctx->m_04, 2, panes2[var_r5_2].m_0, &sp0);
-        var_r5_2 += 1;
-    } while (var_r5_2 < 6);
+        sub_DllBox_00000390(&vec3, ctx->m_04, 2, data_DllBox_00020498[index2].m_00);
+        sub_DllBox_00000398(ctx->m_04, 2, panes2[index2].m_0, &vec3);
+        index2 += 1;
+    } while (index2 < 6);
 }

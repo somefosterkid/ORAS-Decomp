@@ -18,19 +18,17 @@ extern "C" void sub_main_00368AA4(CroSceneOwner* owner, u32 arg)
     u32 cro = sub_main_0036F518(path, 0);
     void* mem = sub_001235A8(0x198, owner->m_heap);
     CroScene* scene;
-    {
-        CroScene* rc = (!mem) ? 0 : sub_main_0019C098(mem, arg);
-        CroScene * rc_in = rc;
-        scene = rc_in;
-    }
+    CroScene* rc = (!mem) ? 0 : sub_main_0019C098(mem, arg);
+    CroScene * rc_in = rc;  // needed for the match
+    scene = rc_in;
     scene->m_owner = owner;
     scene->m_cro = cro;
     sub_main_003AB610(owner, scene);
     u32 two = 2;
     void* heap = owner->m_heap;
-    u32** p = &scene->m_cros;
+    u32** p = &scene->m_cros;  // needed for the match
     if ((*p) == 0) {
-        u32 n = two;
+        u32 n = two;  // needed for the match
         scene->AllocCros(heap, n);
     }
     scene->Cro(0) = cro0;

@@ -19,7 +19,7 @@
 #include "DllEggDemo/sub_DllEggDemo_000002E0.h"
 extern "C" void sub_DllEggDemo_00000B54(Unk_DllEggDemoMain *self, Unk_DllEggDemoMainArg *arg)
 {
-    Unk_DllEggDemoMain *self_s = self;
+    Unk_DllEggDemoMain *self_s = self;  // needed for the match
     Unk_Rec64Table *table = sub_DllEggDemo_00000278(self->m_08);
     Unk_Rec64 *entry = sub_DllEggDemo_00000288(table, sub_DllEggDemo_00000280(self->m_08, 0));
     sub_DllEggDemo_00000290(arg->m_04, arg->m_04, arg->m_08);

@@ -17,7 +17,7 @@ extern "C" u32 sub_main_0032AFA8(Unk_main_vtable_005DC21C *self, u32 p1, const U
     prm.a = 0;
     prm.b = 0;
     u32 flags = 0x1000000;
-    u32 attr_in = attr;
+    u32 attr_in = attr;  // needed for the match
     if (attr_in & 2) {
         flags |= 2;
     }

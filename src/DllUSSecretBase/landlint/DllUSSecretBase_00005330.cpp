@@ -3,7 +3,7 @@
 #include "DllUSSecretBase/SecretBaseNotify.h"
 #include "DllUSSecretBase/sub_DllUSSecretBase_00000320.h"
 
-extern "C" void sub_DllUSSecretBase_00005330(Unk_SBNotifyList *self, s32 arg1, u32 arg2) {
+extern "C" void sub_DllUSSecretBase_00005330(Unk_SBNotifyList *self, s32 value, u32 value2) {
     Unk_SBNotifyMsg msg;
     u16 id;
     u32 i;
@@ -20,7 +20,7 @@ extern "C" void sub_DllUSSecretBase_00005330(Unk_SBNotifyList *self, s32 arg1, u
             msg.m_c = id;
             msg.m_8 = m20;
             msg.m_e = (u8) self->m_14;
-            msg.m_f = (u8) arg2;
+            msg.m_f = (u8) value2;
             entry->m_4->m_4->vf18(&msg);
         }
         i += 1;

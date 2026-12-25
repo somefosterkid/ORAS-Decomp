@@ -17,7 +17,7 @@ static __forceinline void PlaySeUnless_3F4(Unk_DllBattle_vtable_000E57E0 *p, s32
     if ((p->vf56()) == 0) sub_DllBattle_00000240(id, 0, c, d);
 }
 extern "C" void sub_DllBattle_0003F450(Unk_DllBattle_vtable_000E57E0 *self) {
-    Unk_DllBattle_vtable_000E57E0 *self_c = self;
+    Unk_DllBattle_vtable_000E57E0 *self2 = self;  // needed for the match
     Unk_DllBattle_vtable_000E57E0 *view;
     s32 i;
     Unk_main_vtable_005DE3BC *source;
@@ -27,8 +27,8 @@ extern "C" void sub_DllBattle_0003F450(Unk_DllBattle_vtable_000E57E0 *self) {
     Unk_main_vtable_005DE89C *layout;
 
     TraceStep(0x15B7);
-    ui = self_c->m_190;
-    {
+    ui = self2->m_190;
+    {  // needed for the match
         Unk_sub_DllBattle_000D1FD4_Arg1 values;
         sub_DllBattle_000D1FD4(ui->m_584.m_c0, &values);
         view = ui->m_584.m_4;

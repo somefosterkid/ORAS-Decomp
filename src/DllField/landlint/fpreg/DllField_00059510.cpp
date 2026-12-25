@@ -24,7 +24,7 @@ extern "C" s32 sub_DllField_00059510(void *cmd, const cell *params)
     Unk_main_Heap *heap = sub_DllField_00000278(8);
     s32 result = sub_DllField_00002F60(static_cast<u16>(item));
     if (result != 0) {
-        {
+        {  // needed for the match
             s32 number = sub_DllField_00001D70(static_cast<u16>(item));
             Unk_main_vtable_005DE3BC text(0x100, heap);
             Unk_main_vtable_005DE400 *msg = new (heap) Unk_main_vtable_005DE400(sub_DllField_00000200(8), 0x5F, heap, 0, 5);

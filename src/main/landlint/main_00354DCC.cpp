@@ -22,7 +22,7 @@ static __forceinline void Place(u8 *data, u32 size, Unk_ImageDst34 *pos)
 
 static __forceinline void Draw(f32 scale, u32 arg, u32 archive, s32 index, Unk_main_00354D34_Gfx *gfx, Unk_ImageDst34 *pos, Unk_main_00354D34_List *self)
 {
-    {
+    {  // needed for the match
         u64 file[15];
         Unk_main_Heap *heap = gfx->GetHeap();
         sub_main_0011CA2C(file, heap, archive, 1);

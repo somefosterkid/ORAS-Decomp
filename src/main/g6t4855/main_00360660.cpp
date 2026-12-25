@@ -4,7 +4,7 @@
 
 extern "C" s32 sub_main_00360660(Unk_sub_main_0035FE20_Arg0 *self, u32 kind, u32 arg) {
     s32 found = 0;
-    {
+    {  // needed for the match
         u32 i = 0;
         while (i < self->m_1d8) {
             Unk_sub_main_0035FE20_Entry *e = &self->m_48[i];

@@ -6,7 +6,7 @@ extern "C" void sub_DllField_0003A28C(Unk_DllField_vtable_00107DA0 *self, Unk_Dl
 {
     s32 index;
     s8 state;
-    Unk_DllField_Table_0003A28C *slots = table;
+    Unk_DllField_Table_0003A28C *slots = table;  // needed for the match
     index = sub_DllField_00082FF8(self, slots, a2, key, flag);
     if (index >= 0) {
         Unk_DllField_SlotObj_0003A28C *obj = slots->m_34[index].m_0;

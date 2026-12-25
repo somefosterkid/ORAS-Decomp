@@ -34,9 +34,9 @@ extern "C" s32 sub_DllUSPokecen_00000834(Unk_DllUSPokecen_vtable_00001094 *self)
         self->m_10++;
     case 2: {
         Unk_GameDataRef3F0E34 *ref = self->m_04->m_60->m_1c;
-        Unk_GameDataRef3F0E34 *ref_c = ref;
-        s32 same = Request(&ref_c->m_gameData->m_12EC, 0x12);
-        Unk_main_vtable_005E079C *work = &ref_c->m_gameData->m_12EC;
+        Unk_GameDataRef3F0E34 *ref2 = ref;  // needed for the match
+        s32 same = Request(&ref2->m_gameData->m_12EC, 0x12);
+        Unk_main_vtable_005E079C *work = &ref2->m_gameData->m_12EC;  // needed for the match
         Unk_DllUSPokecen_State *state = sub_DllUSPokecen_00000268(work, work->m_4);
         self->m_20 = state;
         if (!(same != 0)) {

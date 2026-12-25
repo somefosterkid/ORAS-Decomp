@@ -3,7 +3,7 @@
 #include "Unk_KeyCurves_0054AF88.h"
 
 extern "C" f32 sub_main_0054B438(const Unk_KeyCurve_0054B438 *curve, f32 frame) {
-    const Unk_KeyCurve_0054B438 *self = curve;
+    const Unk_KeyCurve_0054B438 *self = curve;  // needed for the match
     f32 at = frame;
     const Unk_Key_0054B438 *key;
     key = self->m_keys;

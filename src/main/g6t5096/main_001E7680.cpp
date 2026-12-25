@@ -22,7 +22,7 @@ extern "C" void sub_main_001E7680(Unk_main_001E7680 *self, s32 index, Unk_main_H
             return;
         }
         sub_main_00153310(mon);
-        Unk_main_001E7680_View *view = &self->m_0->m_3418;
+        Unk_main_001E7680_View *view = &self->m_0->m_3418;  // needed for the match
         Unk_003B62C8 *party2 = self->m_14;
         Unk_main_vtable_005DE8D4 *mon2 = sub_main_004D38E0(party2, index);
         Unk_main_vtable_005DE3BC *name = new (heap) Unk_main_vtable_005DE3BC(0xD, heap);

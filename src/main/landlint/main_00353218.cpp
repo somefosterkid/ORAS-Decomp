@@ -16,7 +16,7 @@ extern "C" void sub_main_00353218(Unk_main_vtable_005DD2F8 *self) {
         running = state == 1;
     }
     if (running) {
-        Unk_main_vtable_005DD2F8::Tween *tween = &self->m_tween;
+        Unk_main_vtable_005DD2F8::Tween *tween = &self->m_tween;  // needed for the match
         if (tween->m_done != 1) {
             s32 duration = tween->m_duration;
             s32 time = tween->m_time + 1;

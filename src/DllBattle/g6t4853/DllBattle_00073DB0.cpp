@@ -4,21 +4,21 @@
 #include "DllBattle/sub_00073DE8.h"
 
 void Unk_DllBattle_00017D68::f_DllBattle_00073DB0(Unk_DllBattle_00017D68Setup *setup) {
-    u8 temp_r3;
-    u8 var_r2;
-    temp_r3 = setup->m_4a;
-    var_r2 = 0;
-    m_815 = temp_r3;
+    u8 value;
+    u8 index;
+    value = setup->m_4a;
+    index = 0;
+    m_815 = value;
     for (;;) {
-        if (m_list[var_r2] == temp_r3) {
+        if (m_list[index] == value) {
             break;
         }
-        var_r2 += 1;
-        if ((u32) var_r2 >= 0xAU) {
-            var_r2 = 0xA;
+        index += 1;
+        if ((u32) index >= 0xAU) {
+            index = 0xA;
             break;
         }
     }
-    m_816 = var_r2;
+    m_816 = index;
     sub_00073DE8(this, setup);
 }

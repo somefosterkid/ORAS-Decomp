@@ -4,7 +4,7 @@
 #include "DllBattle/sub_DllBattle_00000E08.h"
 #include "DllBattle/Unk_DllBattle_Task7CCAC.h"
 #include "DllBattle/Btl_SeGate.h"
-extern "C" void sub_DllBattle_0007CCAC(BtlTask *arg0, Unk_DllBattle_Task7CCAC *task)
+extern "C" void sub_DllBattle_0007CCAC(BtlTask *task2, Unk_DllBattle_Task7CCAC *task)
 {
     s32 left = task->m_8 - 1;
     task->m_8 = left;
@@ -17,7 +17,7 @@ extern "C" void sub_DllBattle_0007CCAC(BtlTask *arg0, Unk_DllBattle_Task7CCAC *t
             sub_DllBattle_00000240(a, 0, id, b);
         }
         Unk_sub_DllBattle_0007E834_temp_r4 *queue = task->m_4;
-        sub_DllBattle_00000E08(&queue->m_4, arg0);
+        sub_DllBattle_00000E08(&queue->m_4, task2);
         queue->m_3c = queue->m_3c - 1;
     }
 }

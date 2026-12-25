@@ -20,9 +20,9 @@ static inline void SetHeldSlots(Unk_DllBattle_SlotStates *rec, u32 count) {
     }
 }
 
-extern "C" void sub_DllBattle_00079A9C(Unk_DllBattle_Src79A9C *src, u8 arg1, Unk_DllBattle_SlotStates *rec, Unk_DllBattle_Choice79A9C *choice) {
+extern "C" void sub_DllBattle_00079A9C(Unk_DllBattle_Src79A9C *src, u8 value2, Unk_DllBattle_SlotStates *rec, Unk_DllBattle_Choice79A9C *choice) {
     rec->m_0 = src->m_b8;
-    rec->m_4 = arg1;
+    rec->m_4 = value2;
     rec->m_5 = 0;
     sub_DllBattle_00077C40(rec->m_6);
     SetHeldSlots(rec, src->m_bc);

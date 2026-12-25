@@ -4,15 +4,13 @@
 
 extern "C" Unk_main_Key_00548E1C *sub_main_00548E1C(Unk_main_Curve_00548E1C *curve, f32 time) {
     s32 frame;
-    Unk_main_Key_00548E1C *first;
     Unk_main_Key_00548E1C *last;
     Unk_main_Key_00548E1C *key;
     u16 count;
 
-    first = curve->m_keys;
     frame = (s32) ((time / curve->m_18) * 32.0f);
-    if ((u32) first->m_frame > (u32) frame) {
-        return first;
+    if ((u32) curve->m_keys->m_frame > (u32) frame) {
+        return curve->m_keys;
     }
     count = curve->m_count;
     last = curve->m_keys + (count - 1);

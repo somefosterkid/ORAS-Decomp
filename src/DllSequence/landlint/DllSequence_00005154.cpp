@@ -3,23 +3,23 @@
 #include "DllSequence/Unk_DllSequence_vtable_00017A30.h"
 #include "DllSequence/sub_DllSequence_00000300.h"
 extern "C" void sub_DllSequence_00005154(Unk_DllSequence_vtable_00017A30 *self) {
-    f32 var_s0;
-    f32 var_s2;
+    f32 value;
+    f32 value2;
     s32 idx;
-    s32 temp_r0;
+    s32 value3;
     s32 elem;
 
     idx = self->m_18;
     Unk_SeqSlot *base = self->m_10;
     elem = base[idx].m_14;
-    { s32 rc = self->m_30; temp_r0 = rc; }
+    { s32 rc = self->m_30; value3 = rc; }
     f32 k = 0.007874016f;
-    if (temp_r0 < 0) {
-        var_s0 = 0.5f;
-        var_s2 = (f32) (temp_r0 + 0x7F) * var_s0;
+    if (value3 < 0) {
+        value = 0.5f;
+        value2 = (f32) (value3 + 0x7F) * value;
     } else {
-        var_s0 = 1.0f;
-        var_s2 = (f32) temp_r0;
+        value = 1.0f;
+        value2 = (f32) value3;
     }
-    sub_DllSequence_00000300(elem, idx, var_s0 + (var_s2 * k));
+    sub_DllSequence_00000300(elem, idx, value + (value2 * k));
 }

@@ -5,7 +5,7 @@
 #include "DllField/Unk_000C3168.h"
 extern "C" void sub_DllField_0008DC1C(FieldEvTable *self, u32 index) {
     if (index < self->m_dc && self->m_d8[index].m_0 != 0 && self->m_d8[index].m_state != 2) {
-    Unk_DllField_Rec15C *e = &self->m_d8[index];
+    Unk_DllField_Rec15C *e = &self->m_d8[index];  // needed for the match
     if (e->m_state != 0) {
         e->m_state = 2;
         return;

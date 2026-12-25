@@ -26,7 +26,7 @@ extern "C" s32 sub_DllBag_0000FCEC(Unk_DllBag_vtable_00015C68 *self) {
         return 0x29;
     }
     sub_DllBag_0000B6E0(self, 0);
-    Unk_DllBag_MainSystemEnv &env = self->m_8;
+    Unk_DllBag_MainSystemEnv &env = self->m_8;  // needed for the match
     const Unk_DllBag_MainSystemSource *src = static_cast<const Unk_DllBag_MainSystemSource *>(self->m_8.m_48);
     Unk_DllBag_MainSystemView *view = self->m_58;
     view->m_4c = src->m_0;

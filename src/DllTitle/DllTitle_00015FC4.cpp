@@ -19,9 +19,9 @@ static inline void Play(s32 index) {
     sub_DllTitle_00000188(&data_DllTitle_000000EC);
 }
 
-extern "C" void sub_DllTitle_00015FC4(Unk_DllTitle_vtable_0001F238 *arg0) {
-    sub_DllTitle_00012234(&arg0->m_player);
-    Unk_DllTitle_vtable_0001F100 *p = arg0->m_player.m_1c8;
+extern "C" void sub_DllTitle_00015FC4(Unk_DllTitle_vtable_0001F238 *object) {
+    sub_DllTitle_00012234(&object->m_player);
+    Unk_DllTitle_vtable_0001F100 *p = object->m_player.m_1c8;
     if (p != 0 && p->m_c != -1 && p->m_24 == 0) {
         if (p->m_25 == 1) {
             Play(p->m_c);

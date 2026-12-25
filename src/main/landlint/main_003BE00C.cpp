@@ -15,7 +15,7 @@ extern "C" void sub_main_003BE00C(Unk_main_Blend_003BD8B4 *self) {
     sub_main_004D0080(&pos, &self->m_c->m_30);
     Unk_main_BlendNode_003BD8B4 *mid = self->m_8;
     sub_main_003A8960(&mid->m_30, &pos, 0, 1.0f);
-    Mtx34 *m = &self->m_8->m_30;
+    Mtx34 *m = &self->m_8->m_30;  // needed for the match
     Call1(&pair.s, &pair.c, self->m_8->m_94 * 40.743664f);
     sub_main_003A8BC0(m, pair);
 }

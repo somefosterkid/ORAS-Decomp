@@ -9,34 +9,34 @@
 #include "DllField/sub_DllField_000011C0.h"
 #include "DllField/sub_DllField_00001318.h"
 
-extern "C" void sub_DllField_00068ED8(Unk_DllField_LayoutHolder *arg0) {
-    s32 temp_r0;
-    s32 temp_r5_2;
-    u32 temp_r0_2;
-    const s32 *temp_r5;
+extern "C" void sub_DllField_00068ED8(Unk_DllField_LayoutHolder *layoutHolder) {
+    s32 value;
+    s32 slot;
+    u32 value2;
+    const s32 *ptr;
 
-    temp_r5 = data_DllField_000FA044[arg0->m_1d];
+    ptr = data_DllField_000FA044[layoutHolder->m_1d];
     do {
-        temp_r0_2 = sub_DllField_00000BF8(0x64);
-        if (temp_r0_2 < 0x28U) {
-            arg0->m_30 = temp_r5[0];
-        } else if (temp_r0_2 < 0x46U) {
-            arg0->m_30 = temp_r5[1];
-        } else if (temp_r0_2 < 0x55U) {
-            arg0->m_30 = temp_r5[2];
-        } else if (temp_r0_2 < 0x5FU) {
-            arg0->m_30 = temp_r5[3];
-        } else if (temp_r0_2 < 0x64U) {
-            arg0->m_30 = temp_r5[4];
+        value2 = sub_DllField_00000BF8(0x64);
+        if (value2 < 0x28U) {
+            layoutHolder->m_30 = ptr[0];
+        } else if (value2 < 0x46U) {
+            layoutHolder->m_30 = ptr[1];
+        } else if (value2 < 0x55U) {
+            layoutHolder->m_30 = ptr[2];
+        } else if (value2 < 0x5FU) {
+            layoutHolder->m_30 = ptr[3];
+        } else if (value2 < 0x64U) {
+            layoutHolder->m_30 = ptr[4];
         }
-        temp_r0 = arg0->m_30;
-    } while (temp_r0 == -1);
-    arg0->m_30 = temp_r0 + arg0->m_11;
-    sub_DllField_0006897C(arg0, data_DllField_000FADA8[arg0->m_11], 1);
-    temp_r5_2 = arg0->m_30;
-    if (sub_DllField_000016F0(arg0->m_4, temp_r5_2) == 0) {
-        sub_DllField_000011B8(arg0->m_4, temp_r5_2, 1);
+        value = layoutHolder->m_30;
+    } while (value == -1);
+    layoutHolder->m_30 = value + layoutHolder->m_11;
+    sub_DllField_0006897C(layoutHolder, data_DllField_000FADA8[layoutHolder->m_11], 1);
+    slot = layoutHolder->m_30;
+    if (sub_DllField_000016F0(layoutHolder->m_4, slot) == 0) {
+        sub_DllField_000011B8(layoutHolder->m_4, slot, 1);
     }
-    sub_DllField_00001318(arg0->m_4, temp_r5_2, 0.0f);
-    sub_DllField_000011C0(arg0->m_4, temp_r5_2, 1);
+    sub_DllField_00001318(layoutHolder->m_4, slot, 0.0f);
+    sub_DllField_000011C0(layoutHolder->m_4, slot, 1);
 }

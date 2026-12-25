@@ -10,7 +10,7 @@ void sub_00391CEC(Unk_main_vtable_005DDF40 *scene, Unk_main_vtable_005DE120 *nod
 Unk_DllBattle_vtable_000E51FC::~Unk_DllBattle_vtable_000E51FC()
 {
     Unk_DllBattle_vtable_000E51FC **link = m_158;
-    Unk_DllBattle_vtable_000E51FC_Scene *owner = m_b8;
+    Unk_DllBattle_vtable_000E51FC_Scene *owner = m_b8;  // needed for the match
     Unk_main_vtable_005DDF40 *scene = owner->m_1ec;
     if (link != 0) {
         *link = 0;

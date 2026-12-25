@@ -18,7 +18,7 @@ bool Unk_DllColosseum_vtable_00006998::f_DllColosseum_00002744()
     if (m_c->m_1d != 1)
         return false;
     m_28->m_0 = 0;
-    Unk_DllColosseum_vtable_000069C4 *v = m_8;
+    Unk_DllColosseum_vtable_000069C4 *v = m_8;  // needed for the match
     sub_DllColosseum_00000270(sub_DllColosseum_00000268(v), 2, 4, 0);
     sub_DllColosseum_00000270(sub_DllColosseum_00000268(v), 2, 0xe, 0);
     sub_DllColosseum_00000270(sub_DllColosseum_00000268(v), 2, 0x1f, 0);
@@ -29,7 +29,7 @@ bool Unk_DllColosseum_vtable_00006998::f_DllColosseum_00002744()
     sub_DllColosseum_00003038(v, 2);
     sub_DllColosseum_00000260(v, 3, 0, 0x1f);
     Set_2744(m_8, 0);
-    {
+    {  // needed for the match
       u64 t;
       sub_DllColosseum_00000328(&t);
       m_90 = t;

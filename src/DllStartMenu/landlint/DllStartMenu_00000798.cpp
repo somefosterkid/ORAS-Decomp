@@ -7,26 +7,26 @@
 #include "DllStartMenu/sub_DllStartMenu_00000180.h"
 #include "DllStartMenu/sub_DllStartMenu_00000218.h"
 
-extern "C" s32 sub_DllStartMenu_00000798(Unk_DllStartMenu_vtable_000021F4 *arg0) {
-    s32 var_r0;
+extern "C" s32 sub_DllStartMenu_00000798(Unk_DllStartMenu_vtable_000021F4 *object) {
+    s32 result;
 
-    if ((arg0->m_34 != 0) || (sub_DllStartMenu_00000210(sub_DllStartMenu_00000208(), 0) != 0)) {
-        sub_DllStartMenu_00000180(arg0->m_18, 0);
-        arg0->m_c = 7;
-        const s32 &one = 1;
+    if ((object->m_34 != 0) || (sub_DllStartMenu_00000210(sub_DllStartMenu_00000208(), 0) != 0)) {
+        sub_DllStartMenu_00000180(object->m_18, 0);
+        object->m_c = 7;
+        const s32 &one = 1;  // needed for the match
         sub_DllStartMenu_00000218(2, 0, 8, 0);
-        arg0->m_10 = one;
-        sub_DllStartMenu_00000180(arg0->m_18, 0);
+        object->m_10 = one;
+        sub_DllStartMenu_00000180(object->m_18, 0);
         return 2;
     }
-    if (arg0->m_18->m_78 != 2) {
-        if (arg0->m_38 != 0xB) {
-            var_r0 = 5;
+    if (object->m_18->m_78 != 2) {
+        if (object->m_38 != 0xB) {
+            result = 5;
         } else {
-            var_r0 = 3;
+            result = 3;
         }
-        return var_r0;
+        return result;
     }
-    arg0->m_14 = 0;
+    object->m_14 = 0;
     return 6;
 }

@@ -27,7 +27,7 @@ extern "C" s32 sub_main_004A7114(Unk_main_Checker_004A7114 *self, s32 index, Unk
             if ((state != 1) && (state != 2) && (state != 3)) {
             } else {
                 sub_main_00153310(member);
-                Unk_sub_main_004EA098_Arg0 *record = &self->m_00->m_3418;
+                Unk_sub_main_004EA098_Arg0 *record = &self->m_00->m_3418;  // needed for the match
                 Unk_003B62C8 *party2 = self->m_14;
                 Unk_main_vtable_005DE8D4 *reader = sub_main_004D38E0(party2, index);
                 Unk_main_vtable_005DE3BC *name = new (heap) Unk_main_vtable_005DE3BC(0xD, heap);

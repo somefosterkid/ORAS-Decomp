@@ -28,34 +28,30 @@ extern "C" void sub_main_0039752C(Unk_NodeMtxSet_0039752C *self, Unk_NodeMtxSet_
                         parent = self->vf26(id);
                     }
                     Mtx34 local;
-                    Mtx34* a_11 = &local;
-                    CopyMtx_0039752C(a_11, sub_main_0017A428());
-                    const Unk_NodePose_0039752C &pose = self->m_poses44[i];
-                    {
-                        const f32 *s = pose.m_scale4;
-                        const Mtx34 &m = pose.m_mtx10;
-                        local.m[0][3] = m.m[0][3];
-                        local.m[1][3] = m.m[1][3];
-                        local.m[2][3] = m.m[2][3];
-                        local.m[0][0] = m.m[0][0] * s[0];
-                        local.m[1][0] = m.m[1][0] * s[0];
-                        local.m[2][0] = m.m[2][0] * s[0];
-                        local.m[0][1] = m.m[0][1] * s[1];
-                        local.m[1][1] = m.m[1][1] * s[1];
-                        local.m[2][1] = m.m[2][1] * s[1];
-                        local.m[0][2] = m.m[0][2] * s[2];
-                        local.m[1][2] = m.m[1][2] * s[2];
-                        local.m[2][2] = m.m[2][2] * s[2];
-                    }
+                    Mtx34* out2 = &local;  // needed for the match
+                    CopyMtx_0039752C(out2, sub_main_0017A428());
+                    const Unk_NodePose_0039752C &pose = self->m_poses44[i];  // needed for the match
+                    const f32 *s = pose.m_scale4;
+                    const Mtx34 &m = pose.m_mtx10;  // needed for the match
+                    local.m[0][3] = m.m[0][3];
+                    local.m[1][3] = m.m[1][3];
+                    local.m[2][3] = m.m[2][3];
+                    local.m[0][0] = m.m[0][0] * s[0];
+                    local.m[1][0] = m.m[1][0] * s[0];
+                    local.m[2][0] = m.m[2][0] * s[0];
+                    local.m[0][1] = m.m[0][1] * s[1];
+                    local.m[1][1] = m.m[1][1] * s[1];
+                    local.m[2][1] = m.m[2][1] * s[1];
+                    local.m[0][2] = m.m[0][2] * s[2];
+                    local.m[1][2] = m.m[1][2] * s[2];
+                    local.m[2][2] = m.m[2][2] * s[2];
                     Mtx34 world;
                     if (parent) {
                         sub_00195BF8(&world, parent, &local);
                     } else {
-                        {
-                            Mtx34 *out = &world;
-                            const Mtx34 *in = sub_main_0017A428();
-    sub_001452B4(out, in);
-                        }
+                        Mtx34 *out = &world;  // needed for the match
+                        const Mtx34 *in = sub_main_0017A428();
+sub_001452B4(out, in);
                     }
                     self->vf28(i, &world);
                 }

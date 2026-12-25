@@ -4,6 +4,6 @@
 
 extern "C" void sub_DllTitle_0000DC38(void *self, void *block)
 {
-    void *p = block;
+    void *p = block;  // needed for the match
     data_DllTitle_00022D94.m_4(p);
 }

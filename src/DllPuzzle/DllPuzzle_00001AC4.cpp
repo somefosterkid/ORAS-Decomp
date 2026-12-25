@@ -15,10 +15,9 @@
 extern "C" const s32 data_DllPuzzle_0000F1EC[];
 extern "C" void sub_DllPuzzle_00001AC4(Unk_DllPuzzle_this_00001AC4 *self)
 {
-    Unk_DllPuzzle_00007434_Info *kindp = self->m_8->m_2c;
-    u32 kind = kindp->m_0;
+    u32 kind = self->m_8->m_2c->m_0;
     if (kind == 3) {
-        kind = kindp->m_1;
+        kind = self->m_8->m_2c->m_1;
     }
     if (kind >= 3U) {
         sub_DllPuzzle_000002D8(0, 0, 0);

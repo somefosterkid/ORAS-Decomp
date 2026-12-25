@@ -7,8 +7,8 @@
 extern "C" void sub_DllField_000C02E0(Unk_DllField_vtable_0010AEB8 *self) {
     Unk_000BF8D4_Mem *mem = static_cast<Unk_000BF8D4_Mem *>(self->m_28any);
     mem->m_words[0] = 0;
-    {
-        u32 *pair = &mem->m_words[1];
+    {  // needed for the match
+        u32 *pair = &mem->m_words[1];  // needed for the match
         pair[0] = 0;
         pair[1] = 0;
     }

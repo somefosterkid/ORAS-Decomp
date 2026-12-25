@@ -9,7 +9,7 @@ extern "C" s32 sub_DllField_0004B818(Unk_DllField_0004B818 *p, s32 id) {
     if (cur != -1) {
         return 0;
     }
-    Unk_main_004D8E90 *records = set;
+    Unk_main_004D8E90 *records = set;  // needed for the match
     if (sub_DllField_00002260(records, p->m_24, id, 1)) {
         p->m_20 = id;
         p->m_1e = p->m_4->m_f0;

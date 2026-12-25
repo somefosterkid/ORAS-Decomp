@@ -5,28 +5,28 @@
 
 extern "C" s32 sub_main_0045DC2C(void *obj, Unk_main_SaveTable_0045D74C *table, s32 all)
 {
-    s32 temp_r5;
-    s32 temp_sb;
-    s32 var_r4;
-    s32 var_r7;
-    s32 var_z;
+    s32 count;
+    s32 value;
+    s32 count2;
+    s32 result;
+    s32 value2;
 
-    temp_r5 = table->vf2();
-    temp_sb = table->vf4();
-    var_r7 = 0;
-    var_r4 = 0;
-    if (temp_r5 > 0) {
+    count = table->vf2();
+    value = table->vf4();
+    result = 0;
+    count2 = 0;
+    if (count > 0) {
         do {
-            if ((all == 0) && (var_z = var_r4 == 0x38, (var_r4 == 0x38))) {
+            if ((all == 0) && (value2 = count2 == 0x38, (count2 == 0x38))) {
             } else {
-                var_z = var_r4 == 0x39;
+                value2 = count2 == 0x39;
             }
-            if (!var_z) {
-                Unk_main_SaveItem_0045CE68 *item = table->vf3(var_r4);
-                var_r7 += ((item->vf4() + temp_sb) - 1) & ~(temp_sb - 1);
+            if (!value2) {
+                Unk_main_SaveItem_0045CE68 *item = table->vf3(count2);
+                result += ((item->vf4() + value) - 1) & ~(value - 1);
             }
-            var_r4 += 1;
-        } while (var_r4 < temp_r5);
+            count2 += 1;
+        } while (count2 < count);
     }
-    return var_r7;
+    return result;
 }
