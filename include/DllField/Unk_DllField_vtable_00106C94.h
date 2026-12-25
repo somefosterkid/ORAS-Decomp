@@ -22,9 +22,15 @@ public:
 // A request waiting in the manager's lists (0x20 bytes). Two pools of 100 with a constructor each.
 struct Unk_sub_DllField_0000A094 {
     Unk_sub_DllField_0000A094();
+    static Unk_sub_DllField_0000A094 *FromNode(nn::nex::ListNode *node)
+    {
+        return reinterpret_cast<Unk_sub_DllField_0000A094 *>(reinterpret_cast<u8 *>(node) - offsetof(Unk_sub_DllField_0000A094, m_14));
+    }
 
     Unk_Key16_0016BD7C m_00;
-    u32 m_10;
+    u32 m_10_0 : 8;
+    u32 m_10_8 : 8;     // cleared by DllField:0000CBF8
+    u32 m_10_16 : 16;   // slot id
     Unk_DllField_LinkNode m_14;
 };
 struct Unk_sub_DllField_0000D638 {
