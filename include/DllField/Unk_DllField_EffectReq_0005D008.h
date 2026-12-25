@@ -43,7 +43,10 @@ struct Unk_DllField_EffectSys48Holder {
     u8 unk_20[0xc];
     Unk_DllField_EffectSys48Holder_2C *m_2c;  // +0x2c, landlint_m2c owner fold
     u8 unk_30[0x18];
-    Unk_DllField_EffectSys48Holder_48 *m_sys48;
+    union {
+        Unk_DllField_EffectSys48Holder_48 *m_sys48;
+        class FieldMgr48 *m_world48;  // the same word, typed
+    };
     u8 unk_4c[0x18];
     Unk_DllField_EffectSys48Holder_64 *m_64;
 };
@@ -60,6 +63,8 @@ struct Unk_DllField_EffectWork {
     s32 m_10;  // +0x10, landlint_m2c owner fold
     u8 unk_14[0x8];
     Unk_DllField_EffectPark *m_park1C;
+    u8 unk_20[0xc];
+    struct FieldScriptUnit2C *m_2c;  // DllField 000974E0
 };
 // g6t1004: the record DllField 0x00052798 shows as a number (value, digit count or 0, attribute byte)
 struct Unk_DllField_NumArg_00052798 {
