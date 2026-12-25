@@ -31,7 +31,7 @@ struct Unk_main_Target_0014D588 {
     virtual void vf16();
     virtual void vf17();
     virtual void vf18();
-    virtual void vf19();
+    virtual void vf19(Unk_main_Anim_0014D588 *anim, int a);
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
@@ -39,12 +39,23 @@ struct Unk_main_Target_0014D588 {
     virtual void vf24(Unk_main_Anim_0014D588 *anim, bool on, int mode);
 };
 struct Unk_main_Owner_0014D588 {
-    u8 unk_0[0x10];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7(Unk_main_Anim_0014D588 *anim);
+    virtual void vf8();
+    virtual void vf9(Unk_main_Anim_0014D588 *anim);
+    u8 unk_4[0xc];
     Unk_main_Target_0014D588 *m_10;
 };
 struct Unk_main_Entry_0014D588 {
     char m_0;
-    u8 unk_1[2];
+    u8 unk_1;
+    u8 m_2;
     u8 m_3;
     u8 unk_4[4];
     Unk_main_Anim_0014D588 *m_8;
