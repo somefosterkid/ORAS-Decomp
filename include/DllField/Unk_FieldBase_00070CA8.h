@@ -19,6 +19,7 @@ struct Unk_000C3168_Obj {
     virtual void Unk0();
     virtual void Unk1();
     virtual void Unk2(void *arg);
+    virtual s32 Unk3(void *arg);
 };
 
 //softfp-evidence: DllField:0x000C3168 (vstr s0,[sp] before the call)
