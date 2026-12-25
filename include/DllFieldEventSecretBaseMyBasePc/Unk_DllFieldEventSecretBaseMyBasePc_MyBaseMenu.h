@@ -99,7 +99,6 @@ void sub_DllFieldEventSecretBaseMyBasePc_00000618(Unk_MyBasePc_GameData *data);
 void sub_DllFieldEventSecretBaseMyBasePc_00000620(Unk_MyBasePc_BaseScene *scene);
 void sub_DllFieldEventSecretBaseMyBasePc_00000628(Unk_DllFieldEventSecretBaseMyBasePc_Sub *menu);
 s32 sub_DllFieldEventSecretBaseMyBasePc_00000638(Unk_MyBasePc_Ref *ref);
-void sub_DllFieldEventSecretBaseMyBasePc_00000630(Unk_MyBasePc_Ref *ref, Unk_MyBasePc_BaseSave *save, u16 index);
 void sub_DllFieldEventSecretBaseMyBasePc_00000640(Unk_DllFieldEventSecretBaseMyBasePc_Sub *menu);
 s32 sub_DllFieldEventSecretBaseMyBasePc_00000648(Unk_MyBasePc_Ref *ref, u32 flag);
 void sub_DllFieldEventSecretBaseMyBasePc_00000658(Unk_MyBasePc_Ref *ref, Unk_MyBasePc_Owner *out);
@@ -109,7 +108,6 @@ void sub_DllFieldEventSecretBaseMyBasePc_00000680(Unk_MyBasePc_StrBuf *out, cons
 void sub_DllFieldEventSecretBaseMyBasePc_00000688(Unk_DllFieldEventSecretBaseMyBasePc_Sub *menu, Unk_MyBasePc_StrBuf *title, Unk_MyBasePc_StrBuf *text,
     Unk_MyBasePc_StrBuf **answers, s32 a);
 s32 sub_DllFieldEventSecretBaseMyBasePc_00000698(Unk_MyBasePc_Ref *ref);
-void sub_DllFieldEventSecretBaseMyBasePc_00000690(Unk_MyBasePc_Ref *ref, Unk_MyBasePc_BaseSave *save, u16 id);
 void sub_DllFieldEventSecretBaseMyBasePc_000006A0(Unk_MyBasePc_Ref *ref, u32 flag, u32 value);
 s32 sub_DllFieldEventSecretBaseMyBasePc_000006A8(Unk_MyBasePc_OwnRef *ref);
 u16 *sub_DllFieldEventSecretBaseMyBasePc_000006B0(u32 work, u16 id);
@@ -134,16 +132,10 @@ extern const s32 data_DllFieldEventSecretBaseMyBasePc_00007088[2][3];
 extern const s32 data_DllFieldEventSecretBaseMyBasePc_000070A0[3];
 }
 
-// which record: thirty by index, or one by id (the spelling of older drafts)
-struct Unk_MyBasePc_ByIndex {};
-struct Unk_MyBasePc_ById {};
-
 // a reference to one of the thirty records (code.bin 0x0045B200 by index, 0x0045B164 by id, 0x00461E94)
 struct Unk_MyBasePc_Ref {
     Unk_MyBasePc_Ref(Unk_MyBasePc_BaseSave *save, u16 index);
     Unk_MyBasePc_Ref(Unk_MyBasePc_BaseSave *save, s32 id);
-    Unk_MyBasePc_Ref(Unk_MyBasePc_ByIndex, Unk_MyBasePc_BaseSave *save, u16 index) { sub_DllFieldEventSecretBaseMyBasePc_00000630(this, save, index); }
-    Unk_MyBasePc_Ref(Unk_MyBasePc_ById, Unk_MyBasePc_BaseSave *save, u16 id) { sub_DllFieldEventSecretBaseMyBasePc_00000690(this, save, id); }
     ~Unk_MyBasePc_Ref();
     Unk_MyBasePc_BaseRecord *m_0;
     Unk_MyBasePc_BaseRecord *m_4;
