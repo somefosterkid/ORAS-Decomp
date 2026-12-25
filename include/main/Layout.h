@@ -3,10 +3,9 @@
 
 #include "types.h"
 
-struct Pane;
-
 namespace nw {
 namespace lyt {
+struct Pane;
 struct Layout {
     u8 m_pad4[0x0C];  // vptr at +0x00
     Pane* m_rootPane; // +0x10

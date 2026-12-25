@@ -583,7 +583,7 @@ public:
     virtual Unk_DllBattle_CtxCfg *vf73();  // slot 73, DllBattle:000D1498
     virtual bool vf74();  // slot 74, DllBattle:000D10D8; the return type is a guess from its code
     virtual bool vf75();  // slot 75, DllBattle:00039DC4; the return type is a guess from its code
-    virtual void vf76(u32 a1, u32 a2);  // slot 76, DllBattle:0005E9E4; the parameters are a guess from its code (types too)
+    virtual void vf76(class Unk_main_vtable_005DE3BC *text, u32 id);  // slot 76, DllBattle:0005E9E4: hands both on to 0x0005E9F0 (sub_DllBattle_0005AE10 passes a string and 0x14/0x15)
     virtual void vf77();  // slot 77, DllBattle:0003E9B0
     virtual void vf78(u32 who, Vec3 *pos, s32 *rot);  // slot 78, DllBattle:0003DD40; the fallback place of actor who: position and s32 degrees (g6t1005, sub_DllBattle_0005AA20)
     virtual void vf79(Vec3 *pos, u32 side);  // slot 79, DllBattle:0003B9B0; the place of a side (g6t1005, sub_DllBattle_000588F0)

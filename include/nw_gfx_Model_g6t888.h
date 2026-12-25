@@ -202,6 +202,11 @@ struct ResMaterialData : public ResMaterialObjectData {
 struct ResModel { ResModelData *m_Data; };
 struct ResShape { ResShapeData *m_Data; };
 struct ResMaterial { ResMaterialData *m_Data; };
+// an element of the material's buffered resources: code.bin 0x003176A4 destroys them one by one (an empty body, the loop stays)
+struct ResMaterialElement : public ResMaterial {
+    explicit ResMaterialElement(const ResMaterial &material) : ResMaterial(material) {}
+    ~ResMaterialElement() {}
+};
 struct ResMesh { ResMeshData *m_Data; };
 struct ResSceneObject { ResSceneObjectData *m_Data; };
 // fragment lighting lookup tables (names guessed from their use in code.bin 0x00318464)
@@ -265,6 +270,16 @@ struct ArrayBufferPair {
     ArrayBuffer<u32> *m_Second;    // +0x14
 };
 
+} }
+namespace nw { namespace ut {
+template <> inline AllocMoveArray<nw::gfx::ResMaterialElement>::~AllocMoveArray() {
+    Clear();
+    if (m_Allocator != 0 && m_Elements != 0) {
+        m_Allocator->Free(m_Elements);
+    }
+}
+} }
+namespace nw { namespace gfx {
 class Material;
 class Model;
 
@@ -314,7 +329,7 @@ class Material {
 public:
     u8 m_Pad00[8];
     ResMaterialData *m_Res;                                       // +0x08
-    nw::ut::AllocMoveArray<ResMaterialData *> m_BufferedResources;    // +0x0c: per-buffer copies of m_Res
+    nw::ut::AllocMoveArray<ResMaterialElement> m_BufferedResources;      // +0x0c: per-buffer copies of m_Res
     Model *m_Owner;                                               // +0x1c
     u8 m_Pad20[4];
     s32 m_BufferCount;                                            // +0x24
