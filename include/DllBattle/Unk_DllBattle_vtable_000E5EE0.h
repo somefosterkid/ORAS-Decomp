@@ -11,7 +11,8 @@
 
 // 28-byte rows of the table at data_DllBattle_000D81C0 (only +8 is read here)
 struct Unk_DllBattle_CategoryRow28 {
-    u32 m_0;
+    u8 m_0;  // below 6: the row shows that item of the page
+    u8 unk_1[3];
     u32 m_4;
     u32 m_8;
     u8 m_c;
@@ -24,6 +25,31 @@ struct Unk_DllBattle_CategoryRow28 {
     u32 m_18;
 };
 extern const Unk_DllBattle_CategoryRow28 data_DllBattle_000D81C0[];
+
+// one owned item of a bag pocket, and the pocket itself (copied whole from the parameters by DllBattle:000A16B8)
+struct Unk_DllBattle_ItemSlot {
+    u16 m_id;
+    u16 m_num;
+};
+struct Unk_DllBattle_ItemPocket {
+    u32 m_count;
+    Unk_DllBattle_ItemSlot m_items[32];
+
+    // pages of six items, at least one
+    u8 GetPageNum() const {
+        u8 n = (m_count + 5) / 6;
+        return n ? n : 1;
+    }
+    const Unk_DllBattle_ItemSlot &GetItem(u8 i) const { return m_items[i]; }
+};
+
+// message ids of the rows that show items
+struct Unk_DllBattle_ItemRowMsgs {
+    u32 m_name;
+    u32 m_num;
+    u32 m_8;
+};
+extern Unk_DllBattle_ItemRowMsgs data_DllBattle_000D82BC[];
 
 struct Unk_DllBattle_Params12 {
     u8 m_kind;
@@ -68,7 +94,8 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u8 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
+    // slot 5, draws a number into a pane
+    virtual void vf5(void *ctrl, u32 pane, u32 value, u32 digits, u32 a5, u32 a6);
     virtual void vf6(const Unk_DllBattle_Params12* p);  // slot 6
     u8 unk_CC[0x4];
     Unk_DllBattle_vtable_000E5EE0_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
@@ -80,7 +107,7 @@ public:
     u32 m_ec;  // +0xec, 2 fn
     Unk_main_Sheet0034CE9C *m_f0;  // +0xf0, 4 fn, slots called 0x4
     Unk_Tiny65_E *m_f4;  // +0xf4, 3 fn
-    u8 m_f8[0x210];
+    Unk_DllBattle_ItemPocket m_f8[4];
     u32 m_308;  // +0x308, 2 fn
     u8 m_30c;  // +0x30c, 2 fn
     u8 m_30d;  // +0x30d, 1 fn
