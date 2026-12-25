@@ -5602,6 +5602,7 @@ where,symbol,source,key
 0x00399AC8,sub_main_00399AC8,src/main/g6t4871/main_00399AC8.cpp,31588237de5f394d
 0x00399B0C,sub_main_00399B0C,src/main/landlint/fpreg/main_00399B0C.cpp,fea1468b1cfaabf0
 0x00399B88,_ZNK3gfl3grp3g3d8H3dModel18GetTevCombineAlphaEjj,src/main/gfl/grp/g3d/H3dModel.cpp,32f9187c3d41f872
+0x00399BAC,sub_main_00399BAC,src/main/g6t7186/main_00399BAC.cpp,06c5f62c6ff8f896
 0x00399BD0,sub_main_00399BD0,src/main/autoport/main_00399BD0.cpp,3114f37bc9d563cd
 0x00399CD0,sub_main_00399CD0,src/main/autoport/main_00399CD0.cpp,c72d5276ba50e218
 0x00399D0C,sub_main_00399D0C,src/main/landlint/main_00399D0C.cpp,7a7753e1cd82a710
