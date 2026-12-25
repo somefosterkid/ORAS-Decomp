@@ -23,7 +23,7 @@ extern "C" void sub_DllBattle_000C707C(u32 param_1, Unk_DllBattle_ObjOwner *para
 {
   bool bVar1;
   u32 uVar2;
-  void *pvVar3;
+  Unk_DllBattle_PokeParam *pvVar3;
   int iVar4;
   u32 uVar5;
   u8 abStack_20 [12];
