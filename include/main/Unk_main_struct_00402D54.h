@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_main_struct_00402D54 {
-    s32 m_0;
+    struct Unk_main_0039DAACArc *m_0;
     u8 m_4;
     u8 unk_5[0x2B];
     u8 m_30;
