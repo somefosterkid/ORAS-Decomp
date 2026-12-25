@@ -1,0 +1,7 @@
+#ifndef DLLUSAREAFRIENDSHIP_SUB_DLLUSAREAFRIENDSHIP_00000288_H
+#define DLLUSAREAFRIENDSHIP_SUB_DLLUSAREAFRIENDSHIP_00000288_H
+
+#include "types.h"
+
+extern "C" void sub_DllUSAreaFriendShip_00000288(s32 id, s32 a, s32 b, s32 c);
+#endif
