@@ -20,8 +20,8 @@ extern "C" bool sub_main_004C040C(Unk_sub_main_004C040C_Arg0 *param_1, u32 param
   u32 uVar1;
   u8 *a0;
   
-  uVar1 = sub_main_004BF748(param_1->m_4);
-  a0 = (u8 *)sub_main_004BF798(uVar1,param_4);
+  Unk_SndRefTable *table = sub_main_004BF748(param_1->m_4);
+  a0 = sub_main_004BF798(table,param_4);
   uVar1 = sub_main_004BF6FC(a0);
   if (uVar1 != 0) {
     sub_main_00300CDC(param_2,uVar1,0x26);

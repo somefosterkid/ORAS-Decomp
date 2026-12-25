@@ -144,7 +144,9 @@ public:
     u8 unk_17f[0x9];
     f32 m_188;  // +0x188: the turn angle (sub_DllBattle_0001410C)
     f32 m_18c;
-    u8 unk_190[0x4];
+    u8 unk_190;
+    u8 m_191;    // +0x191: cleared when the model is put back (sub_DllBattle_0007C11C)
+    u8 unk_192[0x2];
     s8 m_194;   // +0x194: nonzero: the size comes from m_17c
     u8 unk_195[3];
     s32 m_198;  // +0x198: the length of the command's byte range (sub_DllBattle_00085EF4)
