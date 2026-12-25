@@ -91,7 +91,17 @@ struct RegexCloneMap {
     RegexPool* m_pool;
 };
 
+// the named character classes: which ranges of data_005BC684 one class is made of
+struct RegexClassRanges {
+    s32 m_first;
+    s32 m_count;
+};
+
 extern "C" {
+extern const RegexRange data_005BC684[];
+extern const RegexClassRanges data_005BEEBC[];
+s32 sub_main_002B5EE0(RegexParser& parser, RegexIter<RegexState>& out, RegexIter<RegexState> start,
+                      RegexIter<RegexState> end);
 extern RegexParserTable data_0062BA5C;
 extern const RegexLexer::Handler data_0062BB8C[];
 s32 sub_main_002B4134(RegexLexer& lexer, RegexIter<RegexToken>& token);
