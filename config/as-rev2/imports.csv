@@ -4528,10 +4528,10 @@ DllField,00000A20,code.bin,003482A8,003484E0,sub_003484E0,anon,moved
 DllField,00000A28,code.bin,004196BC,00419A28,sub_main_00419A28,anon,moved
 DllField,00000A30,code.bin,0034E5DC,0034E814,sub_main_0034E814,anon,moved
 DllField,00000A38,code.bin,0011FA90,0011FBB8,sub_main_0011FBB8,anon,moved
-DllField,00000A40,code.bin,0034E8EC,0034EB24,sub_0034EB24,anon,moved
+DllField,00000A40,code.bin,0034E8EC,0034EB24,sub_main_0034EB24,anon,moved
 DllField,00000A48,code.bin,004198B8,00419C24,sub_main_00419C24,anon,moved
 DllField,00000A50,code.bin,004194F0,0041985C,sub_main_0041985C,anon,moved
-DllField,00000A58,code.bin,0034E030,0034E268,sub_0034E268,anon,moved
+DllField,00000A58,code.bin,0034E030,0034E268,sub_main_0034E268,anon,moved
 DllField,00000A60,code.bin,0034E25C,0034E494,sub_0034E494,anon,moved
 DllField,00000A68,code.bin,0034E6E4,0034E91C,sub_0034E91C,anon,moved
 DllField,00000A70,code.bin,0034E80C,0034EA44,sub_0034EA44,anon,moved
@@ -6477,7 +6477,7 @@ DllField,00004708,code.bin,0034E074,0034E2AC,sub_0034E2AC,anon,moved
 DllField,00004710,code.bin,0034DB14,0034DD4C,sub_main_0034DD4C,anon,moved
 DllField,00004718,code.bin,0034D674,0034D8AC,sub_0034D8AC,anon,moved
 DllField,00004720,code.bin,00347D00,00347F38,sub_00347F38,anon,moved
-DllField,00004728,code.bin,0034DBCC,0034DE04,sub_0034DE04,anon,moved
+DllField,00004728,code.bin,0034DBCC,0034DE04,sub_main_0034DE04,anon,moved
 DllField,00004730,code.bin,00347E54,0034808C,sub_0034808C,anon,moved
 DllField,00004738,code.bin,0034D76C,0034D9A4,sub_main_0034D9A4,anon,moved
 DllField,00004740,code.bin,0034DFAC,0034E1E4,sub_0034E1E4,anon,moved
@@ -9305,7 +9305,7 @@ DllHologramMail,00000358,code.bin,00371AE8,00371D74,sub_main_00371D74,anon,moved
 DllHologramMail,00000360,code.bin,00352240,00352478,sub_00352478,anon,moved
 DllHologramMail,00000368,code.bin,00347C10,00347E48,sub_main_00347E48,anon,moved
 DllHologramMail,00000370,code.bin,00351F5C,00352194,sub_00352194,anon,moved
-DllHologramMail,00000378,code.bin,00351CC8,00351F00,sub_00351F00,anon,moved
+DllHologramMail,00000378,code.bin,00351CC8,00351F00,sub_main_00351F00,anon,moved
 DllHologramMail,00000380,code.bin,0012B5B0,0012B740,sub_0012B740,anon,moved
 DllHologramMail,00000388,code.bin,0044FA84,0044FC88,sub_main_0044FC88,anon,moved
 DllHologramMail,00000390,code.bin,004E7F28,004E812C,sub_004E812C,anon,moved
@@ -14015,7 +14015,7 @@ DllSangoZukan,00000C18,code.bin,0034B070,0034B2A8,Set46ById,anon,moved
 DllSangoZukan,00000C20,code.bin,0041EA94,0041EE04,sub_main_0041EE04,anon,moved
 DllSangoZukan,00000C28,code.bin,001287BC,0012894C,sub_0012894C,anon,moved
 DllSangoZukan,00000C30,code.bin,00149D44,00149D7C,sub_00149D7C,anon,moved
-DllSangoZukan,00000C38,code.bin,0034FB5C,0034FD94,sub_0034FD94,anon,moved
+DllSangoZukan,00000C38,code.bin,0034FB5C,0034FD94,sub_main_0034FD94,anon,moved
 DllSangoZukan,00000C40,code.bin,0034F9CC,0034FC04,sub_0034FC04,anon,moved
 DllSangoZukan,00000C48,code.bin,00326B50,00326D38,sub_00326D38,anon,moved
 DllSangoZukan,00000C50,code.bin,004191D0,0041953C,sub_0041953C,anon,moved

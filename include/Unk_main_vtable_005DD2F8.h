@@ -115,7 +115,8 @@ public:
     State m_state;  // +0xbc/+0xc0, pointer to member (ptr, adj)
     u32 m_c4;  // +0xc4, 3 fn
     s16 m_c8;  // +0xc8, 1 fn
-    u8 unk_CA[0x6];
+    u8 unk_CA[0x4];
+    s16 m_ce;
     Tween m_tween;  // +0xd0
     s16 m_ec;  // fieldinfer: +0xec, 2 fn (asm)
     u16 m_ee;  // fieldinfer: +0xee, 6 fn (asm)
