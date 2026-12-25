@@ -4,6 +4,7 @@
 #include "DllBattle/Unk_DllBattle_Cmd.h"
 
 struct Unk_DllBattle_E9F0Main;
+struct Unk_DllBattle_ItemTable;
 struct Unk_DllBattle_E9F0Event;
 struct Unk_DllBattle_E9F0Target;
 
@@ -50,7 +51,7 @@ struct Unk_DllBattle_E9F0Work {
     u8 pad_4c[0x8];
     void *m_54;  // +0x54, the random generator (000003E0)
     s32 m_58;  // +0x58, landlint_m2c owner fold
-    void *m_5c;  // +0x5c, handed to sub_DllBattle_000003C0
+    Unk_DllBattle_ItemTable *m_5c;  // +0x5c, handed to sub_DllBattle_000003C0
     Unk_DllBattle_E9F0Node *m_60;  // +0x60
 };
 

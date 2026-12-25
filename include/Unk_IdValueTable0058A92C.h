@@ -4,6 +4,8 @@
 #include "types.h"
 
 // data_0058A92C: 48 (value, id) pairs, one per bit of a flag set.
-struct IdValueEntry { u16 value; u16 id; u16 m_04; };
+struct IdValueEntry { u16 value; u16 id; u8 m_04; u8 m_05; };
+
+extern IdValueEntry data_0058A92C[];
 
 #endif

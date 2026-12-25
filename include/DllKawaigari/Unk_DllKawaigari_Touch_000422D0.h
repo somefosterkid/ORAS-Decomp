@@ -12,6 +12,8 @@ struct Unk_DllKawaigari_Motion {
     u32 m_20[2];
 };
 
+extern "C" const Unk_DllKawaigari_Motion data_DllKawaigari_000E0D38[];
+
 // what sub_DllKawaigari_00000248 returns
 struct Unk_DllKawaigari_Mesh {
     u8 m_0[0xb7];

@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+struct Unk_DllBattle_Sub190;
+
 struct Unk_sub_DllBattle_000470C0_iVar1 {
     u8 pad_0[8];
     u8 m_8;
@@ -15,7 +17,7 @@ struct Unk_sub_DllBattle_000470C0_iVar1 {
     u8 pad_A2[6];
     u8 m_a8;
     u8 pad_A9[59];
-    u32 m_e4;
+    Unk_DllBattle_Sub190 *m_e4;
     u8 pad_E8[8];
     u8 m_f0;
     u8 pad_F1[3];

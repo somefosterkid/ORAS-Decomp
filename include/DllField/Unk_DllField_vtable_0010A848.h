@@ -33,11 +33,13 @@ struct Unk_DllField_FieldUnitBasis {
 class Unk_elem_sub_DllField_00005CC0 {
 public:
     Unk_elem_sub_DllField_00005CC0();
+    ~Unk_elem_sub_DllField_00005CC0();
     u8 unk_0[0x40];
 };
 class Unk_elem_sub_main_00395F0C {
 public:
     Unk_elem_sub_main_00395F0C();
+    ~Unk_elem_sub_main_00395F0C();
     u8 unk_0[0x24];
 };
 class Unk_elem_sub_DllField_0001CA98 {
@@ -49,8 +51,7 @@ public:
 // the unit's primary vtable (7 slots) and the AttrCheckInterface vtable at +4
 struct Unk_DllField_FieldUnitVt {
     virtual s32 vf0(u32 command);
-    virtual void vf1();
-    virtual void vf2();
+    virtual ~Unk_DllField_FieldUnitVt() {}  // slots 1,2
     virtual void vf3(u32 a1, u32 a2);
     virtual void vf4(u32 a1, u32 a2);
     virtual void vf5(u32 a1);
@@ -70,8 +71,7 @@ class Unk_DllField_vtable_0010A848 : public Unk_DllField_FieldUnitVt, public Unk
 public:
     Unk_DllField_vtable_0010A848(Unk_DllField_vtable_00107254_34 *src);
     virtual s32 vf0(u32 command);  // slot 0: whether the unit takes this stick command (0x00029530)
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
+    virtual ~Unk_DllField_vtable_0010A848();  // slots 1,2
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)

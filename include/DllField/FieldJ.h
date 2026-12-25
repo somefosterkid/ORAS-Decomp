@@ -83,7 +83,7 @@ struct FieldEvMgr;
 
 struct FieldEvEntry;
 
-struct FieldGameSys
+struct FieldEvGameSys
 {
     u8 m_00[0x8a4];
     FieldEvEntry* m_8a4;
@@ -95,13 +95,13 @@ struct FieldRes;
 
 struct FieldResSlot
 {
-    FieldGameSys* m_00;
+    FieldEvGameSys* m_00;
     FieldRes* m_04;
 };
 
 struct FieldEvCtx
 {
-    FieldGameSys* m_00;
+    FieldEvGameSys* m_00;
     u8 m_04[4];
     s32 m_08;
     FieldEvSlot m_0c;
@@ -112,18 +112,18 @@ struct FieldEvCtx
 // command context that receives the found partner at +0xc
 struct FieldCmdFound
 {
-    FieldGameSys* m_00;
+    FieldEvGameSys* m_00;
     u8 m_04[8];
-    FieldGameSys* m_0c;
+    FieldEvGameSys* m_0c;
 };
 
-void sub_004E3B48(FieldEvMgr* mgr, FieldGameSys* g);
+void sub_004E3B48(FieldEvMgr* mgr, FieldEvGameSys* g);
 
 u16 sub_0048AF80(u32 a);
-void f_DllField_00068264(FieldGameSys* g, FieldRes* r, u32 a);
-void f_DllField_00068164(FieldGameSys* g, FieldRes* r);
-void sub_003FB1B4(FieldGameSys* g, u32 a, u32 b);
-int sub_004CE1BC(FieldGameSys* g);
+void f_DllField_00068264(FieldEvGameSys* g, FieldRes* r, u32 a);
+void f_DllField_00068164(FieldEvGameSys* g, FieldRes* r);
+void sub_003FB1B4(FieldEvGameSys* g, u32 a, u32 b);
+int sub_004CE1BC(FieldEvGameSys* g);
 
 
 extern const u8 data_000F4930[];

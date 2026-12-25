@@ -1,19 +1,5 @@
 #include "DllKawaigari/KgHost.h"
 
-// differs: the game loads the handle inside each branch
-//! DllKawaigari:0x0001DF04 _ZN6KgHost8SetEntryEib
-void KgHost::SetEntry(s32 index, bool on) {
-    const KgEntry *e = &data_DllKawaigari_000E0F40[index];
-    if (e->m_state != 0x13) {
-        if (!on) {
-            f_DllKawaigari_00000288(m_obj20, m_slots->m_handle);
-        } else {
-            f_DllKawaigari_00000278(m_obj20, m_slots->m_handle, e->m_state, 1, 1);
-        }
-    }
-    SetFlag0(0, e->m_id, on);
-}
-
 //! DllKawaigari:0x0001DF7C _ZN6KgHost8SetFlag0Eiij
 void KgHost::SetFlag0(s32 slot, s32 id, u32 v) {
     KgObj *o = f_DllKawaigari_00000248(m_slots[slot].m_handle, id);
