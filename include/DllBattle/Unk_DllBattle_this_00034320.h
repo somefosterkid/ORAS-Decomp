@@ -39,7 +39,11 @@ struct Unk_DllBattle_target_00034320 {
     virtual void v0c(const Vec3 *pos);
 };
 struct Unk_DllBattle_owner_00034320 {
-    u8 m_00[8];
+    s32 m_00;       // index (0x000336DC)
+    u8 m_04;        // in use
+    u8 m_05[3];
     Unk_DllBattle_target_00034320 *m_08;
+    s32 m_0C;
+    u8 m_10[0x14];  // 0x24-byte element of the array at +0xB4 (0x000336DC); members: Unk_Out_DllBattle_000340A4
 };
 #endif
