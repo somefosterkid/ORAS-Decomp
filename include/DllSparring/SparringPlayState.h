@@ -494,7 +494,8 @@ extern "C" void sub_DllSparring_0000CA20(SparringScreen *screen);
 extern "C" void sub_DllSparring_0000C574(void *effects, s32 id, const Vec3 *position, const Vec3 *rotation, const Vec3 *scale,
                                          const Unk_DllSparring_Quat *quat, s32 effect, s32 a, s32 frames, s32 group, s32 joint,
                                          u8 flag);
-extern "C" void sub_DllSparring_0000C6B0(SparringPlayState *self);
+class Unk_DllSparring_vtable_00019188;
+extern "C" void sub_DllSparring_0000C6B0(Unk_DllSparring_vtable_00019188 *self);
 extern "C" void sub_DllSparring_0000C738(SparringScreen *screen, s32 visible, f32 time);
 extern "C" void sub_DllSparring_0000CAF0(SparringPlayState *self, f32 x, f32 y);
 extern "C" void sub_DllSparring_0000CF5C(void *gauges, s32 index, u32 value, s32 max, void *owner);
