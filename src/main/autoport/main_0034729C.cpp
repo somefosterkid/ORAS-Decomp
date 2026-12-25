@@ -1,6 +1,7 @@
 //! 0x003474D4 sub_main_003474D4
 #include "types.h"
 #include "proto/sub_main_0036B4C4.h"
+#include "main/Unk_main_003474D4.h"
 #include "proto/sub_main_0036B7D8.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -10,12 +11,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void _ZdlPv(...);
-// the owner of one pending file request
-struct Unk_main_003474D4 {
-    u32 m_0;
-    Unk_main_0049A658_File *m_4;
-};
-
 extern "C" undefined4 sub_main_003474D4(Unk_main_003474D4 *param_1)
 {
   int iVar1;
