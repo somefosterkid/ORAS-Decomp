@@ -13,9 +13,9 @@ static u32 sub_DllVSDemo_00000D8C_body(Unk_DllVSDemo_vtable_000033F4 *param_1, s
   int iVar2;
   
   uVar1 = sub_DllVSDemo_00000268(param_1->m_4);
-  if (param_1->m_pad08[4] == 0) {
+  if (param_1->m_pad0c[0] == 0) {
     sub_DllVSDemo_00000278(uVar1,1);
-    param_1->m_pad08[4] = k0;
+    param_1->m_pad0c[0] = k0;
   }
   else {
     iVar2 = sub_DllVSDemo_00000270();

@@ -6,6 +6,7 @@
 #include "main/Unk_main_PlainOwners.h"
 
 class Unk_DllBag_vtable_00015CC8;
+struct Unk_DllBag_MainSystemTask;
 class Unk_main_Sheet0034CE9C;
 class Unk_main_vtable_005DE8D4;
 struct Unk_main_struct_0034AE08;
@@ -152,7 +153,8 @@ struct Unk_DllBag_MainSystemView {
     u8 m_124[2];  // 1: m_114[i] waits to be written back
     u8 unk_126[0x2];
     s32 m_128;
-    u8 unk_12C[0x8];
+    u8 unk_12C[0x4];
+    Unk_DllBag_MainSystemTask *m_130;
     void *m_134;  // the name order handed to the item sort (DllBag:000051F0)
     void *m_138;  // the same for pocket 2
     u32 m_13c[400];  // as in DllBagSelectCtx
