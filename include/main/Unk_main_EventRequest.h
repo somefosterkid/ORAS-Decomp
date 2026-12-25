@@ -27,6 +27,9 @@ struct Unk_main_EventState {
     s32 m_08;
     u8 unk_0C[6];
     u8 m_12;
+    u8 unk_13[5];
+    s32 m_18;
+    Unk_main_vtable_005DEF6C *m_1c;
 };
 struct Unk_main_EventPlayer {
     u8 unk_00[0x19];

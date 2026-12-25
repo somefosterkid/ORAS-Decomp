@@ -39,6 +39,12 @@ struct Unk_MoveModel_Probe {
     Vec3 m_20;                   // +0x20
 };
 
+// the 0x3C object the veneer sub_main_0019C430 fills from a model's owner and place, and sub_main_0019C330 applies
+// (0x003EF460, 0x003F3BF4); nothing reads its members directly
+struct Unk_MoveModel_Shape3C {
+    f32 m_0[15];                 // +0x00
+};
+
 // the object behind MoveModelBase::ptr_8a0: +0x7C is the id its queries take (0x003EF460 / 0x003F23D4)
 struct Unk_GameDataRef3F0E34;
 struct Unk_main_003F8154_Part;   // the effect owner DllField fills in at +0x36C0 (freed by sub_main_0019C708)
