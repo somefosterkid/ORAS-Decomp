@@ -95,7 +95,7 @@ public:
     u8 unk_80[0x4];
     void *m_84;  // +0x84, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     Unk_main_vtable_005D66D0 *m_88;  // +0x88, 1 fn  // fieldinfer: was u32, 3 fn (asm)
-    void *m_8c;  // +0x8c, 1 fn  // fieldinfer: was u32, 5 fn (asm)
+    s32 m_8c;  // +0x8c, signed count (sub_main_00354274)
     u32 m_90;  // fieldinfer: +0x90, 7 fn (asm)
     u32 m_94;  // +0x94, 1 fn
     u32 m_98;  // +0x98, 1 fn
@@ -107,12 +107,17 @@ public:
     u8 unk_A6[0x2];
     s16 m_a8;  // +0xa8, 1 fn
     s16 m_aa;  // +0xaa, 1 fn
-    u8 unk_AC[0x8];
+    u8 m_ac;  // +0xac, flag (sub_main_00354274)
+    u8 unk_AD[0x3];
+    void *m_b0;  // +0xb0, passed to sub_main_003471BC when set
     Unk_main_vtable_005DD2F8_Poly *m_b4;  // +0xb4, 2 fn, slots called 0x4,0x8
     u8 unk_B8[0x2];
     u8 m_ba;  // fieldinfer: +0xba, 1 fn (asm)
     u8 unk_BB[0x1];
-    State m_state;  // +0xbc/+0xc0, pointer to member (ptr, adj)
+    union {
+        State m_state;  // +0xbc/+0xc0, pointer to member (ptr, adj)
+        s32 m_state_words[2];  // the same 8 bytes as two words (sub_main_00354274)
+    };
     u32 m_c4;  // +0xc4, 3 fn
     s16 m_c8;  // +0xc8, 1 fn
     u8 unk_CA[0x4];

@@ -4590,6 +4590,7 @@ where,symbol,source,key
 0x00353F90,sub_main_00353F90,src/main/g6t4843/main_00353F90.cpp,9cc8fa562fbf513d
 0x003540C4,sub_003540C4,src/main/unsorted/sub_003540C4.cpp,53b05c6653546761
 0x003540CC,sub_003540CC,src/main/generated/tiny_002.cpp,010d8ef15632b4d8
+0x00354274,sub_main_00354274,src/main/g6t7184/main_00354274.cpp,f406f21687aaeab6
 0x0035433C,sub_0035433C,src/main/generated/tiny_002.cpp,990486a50e7ffdaa
 0x00354670,_ZN24Unk_main_vtable_005DD2F8D0Ev,src/main/landlint/fpreg/main_00354670.cpp,acd6fa92ff2d91b7
 0x003546C4,_ZN24Unk_main_vtable_005DD2F8D1Ev,src/main/landlint/main_003546C4.cpp,96fdf9aa1738c51f
