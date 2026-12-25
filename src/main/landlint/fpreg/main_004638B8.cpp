@@ -3,8 +3,8 @@
 #include "types.h"
 #include "main/sub_main_004EA3C4.h"
 #include "Unk_GroupLists_004416FC.h"
-extern "C" void sub_main_00463474(s32, s32);
-extern "C" u32 sub_main_004638B8(s32 arg0, s32 id) {
+#include "main/sub_main_00463474.h"
+extern "C" u32 sub_main_004638B8(Unk_IdLists *arg0, s32 id) {
     u32 n;
     Unk_IdEntry *e = sub_main_004EA3C4(arg0, 4, &n);
     s32 other = 0x275;

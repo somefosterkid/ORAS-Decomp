@@ -10,7 +10,10 @@ struct Unk_DllPuzzle_00007434_Slots {
 
 struct Unk_DllPuzzle_00007434_Info {
     u8 m_0;
-    u8 unk_1[0x66];
+    u8 m_1;
+    u8 unk_2[2];
+    s32 m_4;
+    u8 unk_8[0x5f];
     u8 m_67;
     u8 m_68;
 };

@@ -3,7 +3,7 @@
 #include "main/Unk_sub_main_00410760_Arg0.h"
 
 extern "C" s32 sub_main_00410FF4(s32);
-extern "C" void sub_main_00411000(u8 *, Unk_Buf_00410694, s32);
+extern "C" void sub_main_00411000(s32 *, Unk_Buf_00410694, s32);
 
 static __forceinline void *Alloc(Unk_HeapHolder_00410694 *h, u32 size) {
     return h->m_0->Alloc(size, 0x20);

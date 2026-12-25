@@ -9,7 +9,7 @@ static __forceinline bool IsIndexValid(u32 i, u32 n) {
     }
     return true;
 }
-extern "C" u32 sub_main_00463558(s32 arg0, s32 arg1) {
+extern "C" u32 sub_main_00463558(Unk_IdLists *arg0, s32 arg1) {
     u32 sp0;
     Unk_IdEntry *temp_r1_c;
     Unk_IdEntry *temp_r1;

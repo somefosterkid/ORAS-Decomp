@@ -4,6 +4,11 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_004EA060(s32 a0);
+struct Unk_sub_main_004EA060_Arg0 {
+    u8 unk_0[0x14];
+    u32 m_14;  // a set of flags
+};
+
+extern "C" u32 sub_main_004EA060(Unk_sub_main_004EA060_Arg0 *a0);
 
 #endif

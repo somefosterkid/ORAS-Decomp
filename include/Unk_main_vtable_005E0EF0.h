@@ -128,11 +128,16 @@ public:
     Vec3 m_234;  // +0x234, translation: copied as one vector (0x00485E9C)
     Vec3 m_240;  // +0x240, rotation: three float stores (0x00485E9C)
     Vec3 m_24c;  // +0x24c, scale
+    union {
+    u8 m_keyFlags[0x14];  // +0x258, one byte per entry of data_0058A8DC (0x00475940)
+    struct {
     u32 m_258;  // fieldinfer: +0x258, 1 fn (asm)
     u32 m_25c;  // fieldinfer: +0x25c, 1 fn (asm)
     u32 m_260;  // fieldinfer: +0x260, 1 fn (asm)
     u32 m_264;  // fieldinfer: +0x264, 1 fn (asm)
     u32 m_268;  // fieldinfer: +0x268, 1 fn (asm)
+    };
+    };
     u8 m_26c;  // typeinfer: +0x26c, 1 fn
     u8 unk_26D[0x3];
     void *m_270;  // fieldinfer: +0x270, 2 fn (asm)

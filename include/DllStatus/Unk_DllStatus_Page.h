@@ -7,6 +7,8 @@
 // A status-screen page state machine (DllStatus 0x3BE4/0xCC2C family). Only the offsets are the game's;
 // the names are guesses.
 
+class Unk_main_Sheet0034CE9C;
+
 struct Unk_DllStatus_PageItem {
     s32 m_0;
     s32 m_4;
@@ -17,7 +19,7 @@ struct Unk_DllStatus_PageItem {
 struct Unk_DllStatus_PageWork {
     Unk_main_vtable_005DD480 m_layout;  // +0x0, the layout holder
     u8 unk_14[4];
-    void* m_18;      // passed to sub_004C5278 / sub_0034B2E8
+    Unk_main_Sheet0034CE9C* m_18;      // passed to sub_004C5278 / sub_0034B2E8
     void* m_1C;
     u8 m_20[0x30];
     Unk_DllStatus_PageItem m_50[4];

@@ -87,7 +87,7 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" Unk_IdEntry *sub_main_004EA53C(s32 arg0, s32 arg1, u32 arg2) {
+extern "C" Unk_IdEntry *sub_main_004EA53C(Unk_IdLists *arg0, s32 arg1, u32 arg2) {
     u32 sp0;
     Unk_IdEntry *temp_r0;
 

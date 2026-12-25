@@ -22,7 +22,7 @@ static u32 sub_DllSecretBaseQR_00002E08_body(Unk_DllSecretBaseQR_vtable_000054D8
     } else {
         if (arg0->m_c0 == 0) {
             {
-                Unk_sub_main_00448218_temp_r0 &rec = (*sub_DllSecretBaseQR_000001D0()->m_1c.m_00)->m_27ed8.m_6000;
+                Unk_sub_main_00460F28_Part &rec = (*sub_DllSecretBaseQR_000001D0()->m_1c.m_00)->m_27ed8.m_6000;
                 rec.m_271 = 1;
             }
             arg0->m_c0 = 0xff;

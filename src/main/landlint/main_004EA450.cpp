@@ -2,7 +2,7 @@
 #include "types.h"
 #include "main/sub_main_004EA3C4.h"
 #include "Unk_GroupLists_004416FC.h"
-extern "C" s32 sub_main_004EA450(s32 arg0, s32 arg1, s32 id) {
+extern "C" s32 sub_main_004EA450(Unk_IdLists *arg0, s32 arg1, s32 id) {
     if (id == 0) {
         return -1;
     }
