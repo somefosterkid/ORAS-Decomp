@@ -178,7 +178,11 @@ struct Unk_DllBattle_Obj {
     virtual void vf24();
     virtual s32 vf25();
     struct Unk_DllBattle_Gfx *m_4;  // +0x4: the heap its users allocate from (0x00038E18)
-    u8 unk_8[0x204];
+    u8 unk_8[0x4];
+    s32 m_c;  // +0xc, proved by a matching draft
+    u8 unk_10[0x30];
+    s32 m_40;  // +0x40, proved by a matching draft
+    u8 unk_44[0x1c8];
     Vec3 m_20c;
 };
 
@@ -322,7 +326,9 @@ struct Unk_DllBattle_Gfx {
     Unk_main_0037858C *m_15c;  // +0x15c: a camera
     u8 unk_160[0x4];
     Unk_main_vtable_005E0EF0 *m_164;
-    u8 unk_168[0xc];
+    u8 unk_168[0x8];
+    u16 m_170;  // +0x170, proved by a matching draft
+    u16 m_172;  // +0x172, proved by a matching draft
     s32 m_174;
     f32 m_178;  // +0x178: the scale of an actor without a size class
     u8 m_17c;

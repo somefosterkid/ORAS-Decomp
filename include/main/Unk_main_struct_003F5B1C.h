@@ -26,7 +26,7 @@ struct Unk_main_struct_003F5B1C {
     void *m_36b8;  // +0x36b8, classgrow: game access sites
     u32 m_36bc;
     void *m_36c0;  // +0x36c0, classgrow: game access sites
-    u8 unk_36C4[0x4];
+    s32 m_36c4;  // +0x36c4, proved by a matching draft
     u32 m_36c8;  // +0x36c8, classgrow: game access sites
     u8 unk_36CC[0x42c];
     u32 m_3af8;  // +0x3af8, classgrow: game access sites
