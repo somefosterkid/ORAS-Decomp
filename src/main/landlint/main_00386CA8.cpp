@@ -11,8 +11,8 @@ static inline void Apply(Unk_Owner_00386CA8 *self, const Unk_Colour_00386D78 &c)
     }
 }
 
-extern "C" void sub_main_00386CA8(Unk_Owner_00386CA8 *self) {
+extern "C" void sub_main_00386CA8(Unk_Owner_00386CA8 *self, const u32 *packed) {
     Unk_Colour_00386D78 c;
-    sub_main_00371AB4(&c);
+    sub_main_00371AB4(&c, packed);
     Apply(self, c);
 }

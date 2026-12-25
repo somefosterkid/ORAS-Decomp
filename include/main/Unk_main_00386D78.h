@@ -11,7 +11,7 @@ struct Unk_Colour_00386D78 {
 };
 
 extern "C" s32 sub_main_00152510(Unk_Colour_00386D78 *colour);
-extern "C" void sub_main_00371AB4(Unk_Colour_00386D78 *out);
+extern "C" void sub_main_00371AB4(Unk_Colour_00386D78 *out, const u32 *packed);
 
 struct Unk_TargetB8_00386D78 {
     u8 pad_0[0xB8];

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x00386F90 sub_main_00386F90
 #include "types.h"
 #include "main/Unk_main_00386D78.h"
@@ -11,8 +12,8 @@ static inline void Apply(Unk_Owner_00386F90 *self, const Unk_Colour_00386D78 &c)
     }
 }
 
-extern "C" void sub_main_00386F90(Unk_Owner_00386F90 *self) {
+extern "C" void sub_main_00386F90(Unk_Owner_00386F90 *self, const u32 *packed) {
     Unk_Colour_00386D78 c;
-    sub_main_00371AB4(&c);
+    sub_main_00371AB4(&c, packed);
     Apply(self, c);
 }
