@@ -114,7 +114,7 @@ DllTestTamada	1	1	172	0	0	0	0
 DllTestTaya	1	1	172	0	0	0	0
 DllTestTomoya	1	1	172	0	0	0	0
 DllTitle	217	217	11788	0	0	0	0
-DllTownmap	150	150	12996	0	0	0	0
+DllTownmap	153	153	13892	0	0	0	0
 DllTradeDemo	21	21	2156	0	0	0	0
 DllTradelist	48	48	1876	0	0	0	0
 DllTrainerCase	65	65	3772	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	57	57	2944	0	0	0	0
 DllWazaOboe	60	60	5780	0	0	0	0
 DllWazaOmoidashi	78	78	7160	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	12203	12203	622880	0	0	0	0
+code.bin	12223	12223	625620	0	0	0	0
