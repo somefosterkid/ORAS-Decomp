@@ -37,6 +37,7 @@ struct FieldTrainerEyeOwner {
         FieldTrainerEyeWork *m_90;
         f32 m_90f;   // the script commands read the word as a float (DllField 00095164)
         u32 m_90u;   // ... or hand it on as a word (DllField 00095A00)
+        struct Unk_DllField_VarWork *m_90var;   // the script variables (DllField 00096BA8, 00096F7C)
     };
 };
 
