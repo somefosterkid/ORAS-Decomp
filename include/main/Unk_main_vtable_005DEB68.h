@@ -12,6 +12,12 @@ public:
     virtual void vf0();
 };
 
+// same shape, vtable 0x005DE824; built on first use by 0x004D42F0 (g6t4307)
+class Unk_main_Tag005DE824 {
+public:
+    virtual void vf0();
+};
+
 // pead::Heap: base pead::IDisposer at +0 (g6t958: its D1/D0 0x003BB1D4/0x003BB1B0 destroy the disposer member at +0x50
 // and run the IDisposer destructor)
 class Unk_main_vtable_005DEB68 : public Unk_main_Base003BD3B0 {
