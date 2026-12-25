@@ -6,7 +6,7 @@ struct Unk_main_struct_001EA198_0;
 #include "main/Unk_MsgPathEntry.h"
 #include "main/sub_main_001EA688.h"
 
-extern "C" s32 sub_main_00117FF0(u8);
+#include "main/sub_main_00117FF0.h"
 #include "main/Unk_main_0049A658.h"
 extern "C" u8 sub_main_0036C990(Unk_main_struct_001EA198_0 *, u8 *, u32, int);
 extern "C" Unk_MsgPathEntry data_00581B58;
