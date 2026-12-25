@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_STRUCT_00357088_H
 
 #include "types.h"
+struct Unk_sub_main_00371F80_Arg0;
 
 class Unk_main_vtable_005DE89C;
 
 struct Unk_main_struct_00357088 {
     u8 unk_0[0x1C];
-    s32 m_1c;
+    Unk_sub_main_00371F80_Arg0 *m_1c;
     u8 unk_20[0x1c];
     void *m_3c;  // +0x3c, classgrow: game access sites
     u8 m_40;  // +0x40, classgrow: game access sites

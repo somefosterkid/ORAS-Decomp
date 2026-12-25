@@ -12,7 +12,7 @@ extern "C" s32 sub_main_0033DD4C(...);
 
 
 extern "C" void sub_main_0033F280(Unk_sub_main_0033F280_Arg0 *arg0) {
-    s32 temp_r0;
+    void *temp_r0;
     Unk_sub_main_0033F280_temp_r4 *temp_r4;
 
     temp_r4 = arg0->m_24;

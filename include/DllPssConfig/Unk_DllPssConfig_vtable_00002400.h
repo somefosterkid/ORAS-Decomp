@@ -77,7 +77,7 @@ struct Unk_PssConfig_Stream {
 
 // the 0x78-byte object the config object builds (vtable 0x230C, second vtable at 4)
 struct Unk_DllPssConfig_vtable_0000230C : Unk_DllPssConfig_Iface0, Unk_DllPssConfig_Iface4 {
-    u32 m_8;
+    void *m_8;
     Unk_main_vtable_005DD490 m_c;
     Unk_PssConfig_Source* m_24;
     u8 m_28;
