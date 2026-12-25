@@ -2,16 +2,12 @@
 #define DLLSEQUENCE_UNK_SEQ_0000FB34_H
 #include "types.h"
 #include "Vec3.h"
+#include "MathTypes.h"
 
 typedef Vec3 Unk_FB34_Vec3;
 
-struct Unk_FB34_Mtx33 {
-    f32 m[3][3];
-};
-
-struct Unk_FB34_Mtx34 {
-    f32 m[3][4];
-};
+typedef Mtx33f Unk_FB34_Mtx33;
+typedef Mtx34 Unk_FB34_Mtx34;
 
 // a 3x4 transform followed by its flag word
 struct Unk_FB34_Xform {
