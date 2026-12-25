@@ -15,7 +15,7 @@ extern "C" s32 sub_DllBox_000149E8(Unk_DllBoxMenu *object) {
     Unk_DllBoxMenuView *object2;
     Unk_DllBoxSlot *slot;
 
-    Unk_DllBoxMenuCursor *cursor = &object->m_04;
+    Unk_DllBoxMenuCursor *cursor = &object->m_04; // needed for the match
     object2 = object->m_50;
     sub_DllBox_00012230(object, object2->m_526 ^ 1);
     sub_DllBox_00012154(object, object2->m_526);
