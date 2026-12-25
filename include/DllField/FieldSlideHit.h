@@ -18,7 +18,10 @@ struct FieldSlideHit {
     f32 m_14;                // +0x14
     u8 m_18;
     u8 m_19;                 // +0x19: nonzero = an other model type may be passed
-    u8 m_1a[0x20 - 0x1A];
+    u8 m_1A;                 // +0x1a (DllField:0x000E6CF4)
+    u8 m_1B;
+    u8 m_1C;                 // +0x1c (DllField:0x000E6CF4)
+    u8 m_1D[3];
     s32 m_20;                // +0x20: written through by DllField 0x00064698 (DllField 0x000773B8)
     Vec3 m_24;               // +0x24
     u32 m_30;                // +0x30

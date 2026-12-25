@@ -7484,7 +7484,7 @@ DllFieldEventPlayer,000001B8,code.bin,0044FA8C,0044FC88,sub_main_0044FC88,anon,m
 DllFieldEventPlayer,000001C0,code.bin,003C802C,003C82EC,sub_main_003C82EC,anon,moved
 DllFieldEventPlayer,000001C8,code.bin,001E8294,001E838C,Unk_main_vtable_005D47C0D2Ev,anon,moved
 DllFieldEventPlayer,000001D0,code.bin,002FF8C0,002FFAAC,_ZdlPv,anon,moved
-DllFieldEventPlayer,000001D8,DllField,000E6C20,000E6CC8,f_DllField_000E6CC8,anon,moved
+DllFieldEventPlayer,000001D8,DllField,000E6C20,000E6CC8,sub_DllField_000E6CC8,anon,moved
 DllFieldEventPlayer,000001E0,code.bin,003C7FC8,003C8288,sub_main_003C8288,anon,moved
 DllFieldEventPlayer,000001E8,code.bin,004E3D94,004E3F90,sub_004E3F90,anon,moved
 DllFieldEventPlayer,000001F0,DllField,0008714C,000871F4,f_DllField_000871F4,anon,moved
