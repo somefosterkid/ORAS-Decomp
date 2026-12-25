@@ -13,7 +13,7 @@ static inline void SparringPair(Unk_DllSparringMenu_vtable_00006ACC_28_0 *object
     sub_DllSparringMenu_00000198(object->m_4, a, b, 1, 1);
 }
 
-extern "C" void sub_DllSparringMenu_00003108(Unk_DllSparringMenu_vtable_00006ACC *object2, u32 value, u32 value2, u32 value3) {
+extern "C" void sub_DllSparringMenu_00003108(Unk_DllSparringMenu_vtable_00006ACC *object2, u32 value) {
     Unk_DllSparringMenu_vtable_00006ACC_28_0 *object;
     object = object2->m_28->m_0;
     if (0 != value) {
