@@ -14,6 +14,7 @@ Pawn core/float natives)
   behaviour and layout and keeps the upstream names. You may obtain a copy of the
   Apache License at http://www.apache.org/licenses/LICENSE-2.0 . The Apache-2.0 terms
   apply to that code; GPL-3.0 applies to the work as a whole.
+  LICENSE.Pawn also covers the Pawn drafts in drafts/.
 
 lovinitvernon/oras-decomp
   The first commits of this history come from lovinitvernon/oras-decomp, dedicated to

@@ -1,0 +1,59 @@
+//@flags: fpreg
+//! 0x00495344 sub_main_00495344
+#include "types.h"
+#include "main/Unk_Vec2f.h"
+#include "Unk_main_vtable_005E1930.h"
+#include "Unk_main_vtable_005E1AA8.h"
+#include "Unk_main_vtable_005E1B8C.h"
+#include "Unk_main_vtable_005E1BD4.h"
+#include "Unk_main_vtable_005E1C3C.h"
+#include "Unk_main_vtable_005E1C84.h"
+
+static inline bool NewCore(Unk_main_vtable_005E1930 *self, u32 slot, u32 kind, Unk_main_vtable_005E1AA8 *&core) {
+    switch (slot) {
+    case 0:
+        switch (kind) {
+        case 0:
+            core = new (self->m_4->m_childHeap) Unk_main_vtable_005E1C3C;
+            return true;
+        case 1:
+            core = new (self->m_4->m_childHeap) Unk_main_vtable_005E1B8C;
+            return true;
+        }
+        break;
+    case 1:
+        switch (kind) {
+        case 0:
+            core = new (self->m_4->m_childHeap) Unk_main_vtable_005E1C84;
+            return true;
+        case 1:
+            core = new (self->m_4->m_childHeap) Unk_main_vtable_005E1BD4;
+            return true;
+        }
+        break;
+    }
+    return false;
+}
+
+extern "C" __softfp Unk_main_vtable_005E1AA8 *sub_main_00495344(Unk_main_vtable_005E1930 *self, u32 slot, u32 kind, u32 a3, Unk_Vec2f v0,
+        f32 f0, f32 f1, f32 f2, f32 f3, Unk_Vec2f v1, f32 f4, Unk_Vec2f v2) {
+    Unk_Vec2f v2_c2 = v2;
+    Unk_Vec2f v2_c = v2_c2;
+    f32 x3;
+    Unk_Vec2f v0_c2 = v0;
+    f32 f2_c = f2;
+    Unk_Vec2f v0_c = v0_c2;
+    f32 x1 = f1;
+    x3 = f3;
+    if (self->m_1c[slot][kind] == 0) {
+        Unk_main_vtable_005E1AA8 *core;
+        if (NewCore(self, slot, kind, core)) {
+            self->m_1c[slot][kind] = core;
+            if (core) {
+                f32 x4 = f4;
+                core->vf4(self->m_4, self->m_8, a3, v0_c, f0, x1, f2_c, x3, v1, x4, v2_c);
+            }
+        }
+    }
+    return self->m_1c[slot][kind];
+}

@@ -1,0 +1,84 @@
+//! 0x00474E5C sub_main_00474E5C
+#include "types.h"
+#include "main/Unk_main_00474E5C.h"
+#include "proto/sub_main_0011CA10.h"
+
+extern "C" void sub_main_00128E4C(void *a0, u32 a1, void *a2);
+extern "C" void *sub_main_0012BAFC(Unk_main_Heap *heap, u32 size);
+extern "C" void sub_main_00139DA4(void *p);
+extern "C" s32 sub_main_0046C048(Unk_main_00474E5C_Sheet *sheet, u16 id, int frame, int dir);
+
+static __forceinline s32 ToSize(s32 n) { return n * 8 + 3; }
+
+static __forceinline bool Ask1(u8 flags, int n) {
+    if ((flags & 4) && n > 0) {
+        return true;
+    }
+    return false;
+}
+
+extern "C" void sub_main_00474E5C(Unk_main_00474E5C_Self *self, Unk_main_00474E5C_Out *out,                                   Unk_main_00474E5C_Request *req, Unk_main_00474E5C_Context *ctx) {
+    Unk_main_00474E5C_Request * req_self = req;
+    Unk_main_00474E5C_Sheet *const &ref = self->m_448;
+    Unk_main_00474E5C_Sheet *sheet = ref;
+    
+    self->m_44d = 3;
+    if (sheet) {
+        u8 dir = req_self->m_3;
+        const Unk_main_00474E5C_Entry *entry = &sheet->m_30[((u16) (req_self->m_0)) - 1];
+        int n = req_self->m_2;
+        u8 flags = entry->m_3;
+        int k = 0;
+        if (Ask1(flags, n)) {
+            if (flags & 2) {
+                k = n + 1;
+            } else {
+                k = n;
+            }
+        } else if (dir == 1 && (flags & 2)) {
+            k = 1;
+        }
+        if (entry->m_2 <= k) {
+            k = 0;
+        }
+        const Unk_main_00474E5C_Frame *frame = &sheet->m_34[entry->m_0 + k];
+        if (entry->m_2 <= n) {
+            n = 0;
+        }
+        s32 first = sub_main_0046C048(sheet, ((u16) (req->m_0)), n, dir);
+        s32 second = sub_main_0046C048(ref, req->m_0, frame->m_1, 0);
+        out->m_28 = ToSize(first);
+        out->m_2c = ToSize(second);
+        if (frame->m_0 & 1) {
+            out->m_32 = 1;
+        }
+        if (frame->m_0 & 2) {
+            out->m_30 = 1;
+        }
+        if (frame->m_0 & 4) {
+            out->m_31 = 1;
+        }
+    } else {
+        Unk_main_00474E5C_Entry *table = (Unk_main_00474E5C_Entry *)sub_main_0012BAFC(ctx->m_4, sub_main_0011CA10(out->m_0, 0));
+        sub_main_00128E4C(out->m_0, 0, table);
+        s32 size = table[req_self->m_0 - 1].m_0 * 8 + 3;
+        out->m_28 = size;
+        out->m_2c = size;
+        sub_main_00139DA4(table);
+    }
+    out->m_8 = -1;
+    out->m_10 = -1;
+    if (self->m_36d == 0) {
+        out->m_14 = -1;
+        out->m_38 = 0x12;
+    } else {
+        out->m_14 = -1;
+        out->m_38 = 0x1A;
+    }
+    if (self->m_36d == 0) {
+        out->m_38 = 0x12;
+    } else {
+        out->m_38 = 0x1A;
+    }
+    out->m_33 = req_self->m_4;
+}

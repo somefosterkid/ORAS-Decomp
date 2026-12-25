@@ -1,0 +1,104 @@
+//! DllField:0x000A7050 sub_DllField_000A7050
+#include "types.h"
+#include "DllField/FieldSlide.h"
+#include "DllField/FieldSysChain.h"
+#include "DllField/sub_DllField_0008DBE4.h"
+#include "proto/sub_DllField_00000DF0.h"
+
+extern "C" {
+s32 sub_DllField_00074F58(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out);
+u8 sub_DllField_00074D70(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out);
+int sub_DllField_0007468C(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out, s32 kind, s32 a);
+void sub_DllField_000A3904(FieldSlide *self, const FieldSlideHit *in);
+u32 sub_DllField_00000C30(void *model);
+u32 sub_DllField_00075C1C(const FieldSlideHit *in, void *model);
+void sub_DllField_00000C60(void *model);
+}
+
+static inline void SetSteps(FieldSlideStep s, FieldSlideResolve r) {
+    data_DllField_00141690.m_2c = r;
+    data_DllField_00141690.m_34 = s;
+}
+
+static inline s32 Max32(s32 a, s32 b) {
+    return a > b ? a : b;
+}
+static inline f32 SlideLength(const FieldSlide *self) {
+    if (self->m_9a >= 8)
+        return 4.5f;
+    s32 n = self->m_9a;
+    s32 zero = 0;
+    if (n <= zero)
+        n = zero;
+    f32 rate = (f32)n * 0.125f;
+    f32 fall = rate * 2.0f;
+    f32 len = 20.5f;
+    len -= fall;
+    return len;
+}
+
+static inline s32 SlideProbed(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out) {
+    FieldSlideHit * out_in = out;
+    u8 kind = sub_DllField_00074D70(self, in, out);
+    FieldSlide * self_in = self;
+    SetSteps(self_in->m_24 ? ((const FieldSlideConst *) (&data_DllField_000F1000))->m_90 : ((const FieldSlideConst *) (&data_DllField_000F1000))->m_88, ((const FieldSlideConst *) (&data_DllField_000F1000))->m_38);
+    return sub_DllField_0007468C(self_in, in, out_in, kind, 1);
+}
+
+static inline s32 Step1(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out) {
+    if (in->m_0 == 9)
+        return 0;
+    return sub_DllField_00074F58(self, in, out);
+}
+
+extern "C" s32 sub_DllField_000A7050(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out) {
+    s32 result = 0;
+    switch (self->m_14) {
+    case 0:
+        result = Step1(self, in, out);
+        break;
+    case 1:
+        result = sub_DllField_00074F58(self, in, out);
+        break;
+    case 2:
+        {
+            result = SlideProbed(self, in, out);
+            break;
+        }
+    case 3:
+        {
+            FieldSlideHit * out_c = out;
+            u32 before = sub_DllField_00000C30(self->m_c);
+            u32 now = sub_DllField_00075C1C(in, self->m_c);
+            if (now != 9 && now != before) {
+                sub_DllField_00000C60(self->m_c);
+            } else if (!sub_DllField_00000DF0(self->m_c)) {
+                break;
+            }
+            result = sub_DllField_00074F58(self, in, out_c);
+            break;
+        }
+    }
+    if (result == 3) {
+        sub_DllField_000A3904(self, in);
+        if (in->m_1 == 2 || in->m_1 == 3) {
+            self->m_9a++;
+        } else {
+            self->m_9a = 0;
+        }
+        f32 len = SlideLength(self);
+        self->m_34->m_100->m_aa0->m_f8 = len;
+    } else {
+        if (self->m_9d) {
+            FieldMgrAA0 *p = self->m_34->m_100->m_aa0;
+            if (p->m_f4) {
+                p->m_f4 = 0;
+            }
+            self->m_9d = 0;
+        }
+        if (in->m_0 == 9) {
+            sub_DllField_0008DBE4(self);
+        }
+    }
+    return result;
+}

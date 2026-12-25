@@ -1,0 +1,98 @@
+//@flags: fpreg
+//! 0x004EE128 sub_main_004EE128
+#include "Unk_TriMesh_004EE128.h"
+#include "NwMathCamera.h"
+#include "Vec3.h"
+
+static inline Vec3 MakeVec3(f32 x, f32 y, f32 z) {
+    Vec3 r;
+    r.x = x;
+    r.y = y;
+    r.z = z;
+    return r;
+}
+typedef Vec3 V;
+inline void MinMax(Vec3 *mn, Vec3 *mx, const V &a, const V &b, const V &c)
+{
+    mx->x = a.x;
+    mx->y = a.y;
+    mx->z = a.z;
+    *mn = MakeVec3(a.x, a.y, a.z);
+    Unk_MinMax_004EE128(mn->x, mx->x, b.x);
+    Unk_MinMax_004EE128(mn->x, mx->x, c.x);
+    Unk_MinMax_004EE128(mn->y, mx->y, b.y);
+    Unk_MinMax_004EE128(mn->y, mx->y, c.y);
+    Unk_MinMax_004EE128(mn->z, mx->z, b.z);
+    Unk_MinMax_004EE128(mn->z, mx->z, c.z);
+}
+inline f32 AbsP(const Vec3 *h, const Vec3 *n) { return fabsf(h->x * n->x) + fabsf(h->y * n->y) + fabsf(h->z * n->z); }
+extern "C" s32 sub_main_004EE128(const Unk_TriMesh_004EE128<V> *this_, Unk_TriHit_004EE128<V> *out, s32 max,
+                                 const BBox3 *box)
+{
+    s32 num = 0;
+    if (this_->nodes == 0) {
+        return num;
+    }
+    BBox3 local;
+    Unk_Edge_004EE128(&local.max, box->max, this_->pos);
+    Unk_Edge_004EE128(&local.min, box->min, this_->pos);
+    if (local.min.x > this_->bounds.max.x) {
+        return num;
+    }
+    if (this_->bounds.min.x > local.max.x) {
+        return num;
+    }
+    if (this_->bounds.max.z < local.min.z) {
+        return num;
+    }
+    if (this_->bounds.min.z > local.max.z) {
+        return num;
+    }
+    if (!(this_->bounds.max.y >= local.min.y && local.max.y >= this_->bounds.min.y)) {
+        return num;
+    }
+    s32 cellNum = 0;
+    s32 cells[10];
+    sub_main_004EE654(this_, cells, &cellNum, &local, 1, 0, 0);
+    Vec3 center;
+    nw::math::VEC3Add(&center, &local.min, &local.max);
+    nw::math::VEC3Scale(&center, &center, 0.5f);
+    Vec3 half;
+    nw::math::VEC3Sub(&half, &local.max, &center);
+    for (s32 i = 0; cellNum > i; i++) {
+        const Unk_TriCell_004EE128 *cell = &this_->cells[cells[i]];
+        s32 end = cell->start + cell->num;
+        for (s32 t = cell->start; end > t; t += 3) {
+            const V *v0 = &this_->verts[t];
+            const V *v2 = &this_->verts[t + 2];
+            const V *v1 = &this_->verts[t + 1];
+            BBox3 tri;
+            MinMax(&tri.min, &tri.max, *v0, *v1, *v2);
+            if (!Unk_HitTri_004EE128(local, tri.min, tri.max)) {
+                continue;
+            }
+            if (!(Unk_HasTri_004EE128(out, num, v0, v1, v2))) {
+                Unk_TriHit_004EE128<V> *hit = out;
+                hit += num;
+                Unk_Edge_004EE128(&hit->e1, *v1, *v0);
+                Unk_Edge_004EE128(&hit->e2, *v2, *v0);
+                nw::math::VEC3Cross(&hit->normal, &hit->e1, &hit->e2);
+                Vec3 rel;
+                nw::math::VEC3Sub(&rel, &center, v0);
+                f32 d = nw::math::VEC3Dot(&hit->normal, &rel);
+                f32 r = AbsP(&half, &hit->normal);
+                if (fabsf(d) <= r) {
+                    num++;
+                    hit->owner = this_;
+                    hit->v[0] = v0;
+                    hit->v[1] = v1;
+                    hit->v[2] = v2;
+                    if (num >= max) {
+                        return num;
+                    }
+                }
+            }
+        }
+    }
+    return num;
+}

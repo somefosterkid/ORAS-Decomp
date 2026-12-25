@@ -1,0 +1,36 @@
+//@flags: fpreg
+//! DllSparring:0x0000CAF0 sub_DllSparring_0000CAF0
+#include "types.h"
+#include "DllSparring/SparringChaser.h"
+#include "DllSparring/Unk_DllSparring_Rec1634C.h"
+
+extern "C" void sub_DllSparring_0000ADCC(s32 handle, f32 a, f32 b, Vec3 *pos, f32 c);
+extern "C" void sub_DllSparring_00003D3C(SparringChaser *self, SparringMatrix34 *mat, const Vec3 *dir, f32 fa, f32 fb);
+
+extern "C" void sub_DllSparring_0000CAF0(SparringChaser *self, f32 fa, f32 fb) {
+    Vec3 off;
+    off.Set(0.0f, 3.5f, 0.0f);
+    if (!(self->m_18 != 0 && self->m_150 != 0)) {
+        return;
+    }
+    SparringMatrix34 mat;
+    Vec3 dir;
+    f32 s = self->m_19C;
+    f32 gain = (1.0f / (s * 6.2831855f * 0.0027777778f)) * 2.5f;
+    {
+        f32 s_in = s;
+        f32 v_198 = self->m_198;
+        f32 tail = s_in + self->m_1E8 - 11.5f;
+        f32 v_198_in = v_198;
+        sub_DllSparring_0000ADCC(self->m_18->m_0, self->m_194, (1.0f / (s_in * 6.2831855f * 0.0027777778f)) * 2.5f + v_198_in, &self->m_CC, tail);
+    }
+    f32 fa_c = fa;
+    self->m_CC.x += off.x;
+    self->m_CC.y += off.y;
+    self->m_CC.z += off.z;
+    dir.Set(off.x - self->m_CC.x, off.y - self->m_CC.y, off.z - self->m_CC.z);
+    sub_DllSparring_0000DF10(&dir, &dir);
+    self->m_150->SetPosition(&self->m_CC);
+    sub_DllSparring_00003D3C(self, &mat, &dir, fa_c, fb);
+    self->m_150->SetMatrix(&mat);
+}

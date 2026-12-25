@@ -28,6 +28,7 @@ Matching the game exactly as of 2026-12-25 (Rev 2):
 
 That is about 35% of the game's own code, and 22% of all code in the game when the system
 libraries, middleware and online parts are counted too.
+tools/progress.py prints that 22% figure.
 
 Want to help? [drafts/](drafts/README.md) holds our best attempt at every function not yet in src/.
 

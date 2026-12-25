@@ -16,6 +16,7 @@ class Unk_KeySink {
 public:
     virtual s32 OnIndex0(u8 index);
     virtual s32 OnIndex1(u8 index);
+    virtual void OnIndex2(u8 index);
 };
 
 class Unk_KeyHead {
@@ -23,18 +24,20 @@ public:
     virtual void Unk_00();
     u8 m_04[0x70];
 };
-// Second base at +0x74; 004EF96C / 004EF9FC are the this-adjusting thunks of these two overrides
-// with the body inlined (sub r4, r0, #0x74).
+// Second base at +0x74; 004EF96C / 004EF9FC are the thunks of these two overrides that move this
+// back to the whole object, with the body inlined (sub r4, r0, #0x74).
 class Unk_KeyPort {
 public:
     virtual s32 OnKey0(s32 key);
     virtual s32 OnKey1(s32 key);
+    virtual void OnKey2(s32 key);
     Unk_KeySink *m_sink;
 };
 class Unk_KeyOwner : public Unk_KeyHead, public Unk_KeyPort {
 public:
     virtual s32 OnKey0(s32 key);
     virtual s32 OnKey1(s32 key);
+    virtual void OnKey2(s32 key);
 };
 
 inline u8 Unk_FindKey_00580400(s32 key) {

@@ -1,0 +1,11 @@
+//! 0x00123920 sub_main_00123920
+#include "types.h"
+#include "InlineCopy.h"
+
+// Copy of 40 bytes in 32-byte blocks plus the remainder. The game body is hand-written assembly
+// (it saves r4, r5, sb, sl, fp whether or not the copy uses them); this is the portable equivalent.
+extern "C" void sub_main_00123920(u32* dst, const u32* src) {
+    CopyBlockTo<u32, 8>(dst + 0, src + 0);
+    dst[8] = src[8];
+    dst[9] = src[9];
+}

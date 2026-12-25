@@ -1,0 +1,132 @@
+//! 0x0031F898 sub_main_0031F898
+#include "types.h"
+//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
+typedef long long s64;
+typedef unsigned long long u64;
+/*
+ * This header contains macros emitted by m2c in "valid syntax" mode,
+ * which can be enabled by passing `--valid-syntax` on the command line.
+ *
+ * In this mode, unhandled types and expressions are emitted as macros so
+ * that the output is compilable without human intervention.
+ */
+
+
+
+
+/* Unknown types */
+typedef s32 M2C_UNK;
+typedef s8  M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+typedef s64 M2C_UNK64;
+
+/* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+
+/* Bitwise (reinterpret) cast */
+#define M2C_BITWISE(type, expr) ((type)(expr))
+
+/* Unaligned reads */
+#define M2C_LWL(expr) (expr)
+#define M2C_FIRST3BYTES(expr) (expr)
+#define M2C_UNALIGNED32(expr) (expr)
+
+/* Unhandled instructions */
+#define M2C_ERROR(desc) (0)
+#define M2C_TRAP_IF(cond) (0)
+#define M2C_BREAK() (0)
+#define M2C_SYNC() (0)
+#define M2C_DCACHE_CLEAN(addr) (0)
+#define M2C_DCACHE_INVALIDATE(addr) (0)
+#define M2C_DCACHE_CLEAN_INVALIDATE(addr) (0)
+#define M2C_DCACHE_BLOCK_SETZERO(addr) (0)
+#define M2C_DCACHE_BLOCK_SETZERO_LOCKED(addr) (0)
+#define M2C_ICACHE_INVALIDATE(addr) (0)
+#define M2C_PREFETCH(addr) (0)
+#define M2C_PREFETCH_STORE(addr) (0)
+
+#define GLUE_F64(a, b) (0.0)
+#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
+#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define DMULT_HI(a, b) (0)
+#define DMULTU_HI(a, b) (0)
+#define CLZ(x) ((u32) __clz((u32) (x)))
+#define REVERSE_BITS(x) (0)
+#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
+#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
+#define BSWAP32(x) ((u32) __rev((u32) (x)))
+#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
+#define BSWAP16X2(x) M2C_rev16((u32) (x))
+
+/* Carry/overflow bits from partially-implemented instructions */
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+
+/* Memcpy patterns */
+#define M2C_MEMCPY_ALIGNED memcpy
+#define M2C_MEMCPY_UNALIGNED memcpy
+#define M2C_STRUCT_COPY memcpy
+
+/* Sh2 control register loads/stores */
+#define M2C_LOAD_SR() (0)
+#define M2C_LOAD_GBR() (0)
+#define M2C_LOAD_VBR() (0)
+#define M2C_STORE_SR(a)
+#define M2C_STORE_GBR(a)
+#define M2C_STORE_VBR(a)
+
+#define M2C_CMP_STR(a, b) (0)
+#define M2C_TAS_B(a) (0)
+
+
+
+extern "C" u32 sub_main_0031F898(s32 arg0, u32 *arg1, u32 arg2, u32 *arg3) {
+  u32 *arg1_c2 = arg1;
+  u32 arg2_c = arg2;
+  u32 *arg1_c = arg1_c2;
+  u32 * arg1_l = arg1_c;
+  u32 arg2_l = arg2_c;
+    u32 *arg3_s = arg3;
+    u32 *arg3_s_s = arg3_s;
+    u32 flags = 0;
+    u32 i;
+    u32 *ip = (u32 *)arg3[10];
+    for (i = 0; i < arg2_l; i++) {
+        u32 w = arg1_l[i];
+        u32 op = (w << 3) >> 28;
+        u32 sel = w >> 29;
+        u32 off = w & ~0xFE000000u;
+        u32 *p;
+        u32 v;
+        u32 k;
+        if (op != 1) off <<= 2;
+        if (sel == 2 && arg3[8] != 0) p = (u32 *)(arg3[8] + off);
+        else p = (u32 *)(arg3_s[sel] + off);
+        v = *p;
+        switch (op) {
+        case 3:
+            if (arg3_s[8] != 0) v += arg3_s_s[2] - arg3_s_s[8];
+            break;
+        case 5: case 6: case 7: case 8:
+        case 10: case 11: case 12: case 13:
+            v = *ip++;
+            break;
+          case 0: case 1: case 2: case 4: case 9: case 14:
+            break;
+          default:
+              flags |= 0x80000000u;
+              flags |= 0x80u;
+              break;
+        }
+        switch (op) {
+        case 1: k = 1; break;
+        case 2: case 3: k = 2; break;
+        case 4: case 5: case 6: case 7: case 8: k = 3; break;
+        case 9: case 10: case 11: case 12: case 13: k = 4; break;
+        default: k = 0; break;
+        }
+        *p = v - arg3_s_s[k];
+    }
+    return flags;
+}

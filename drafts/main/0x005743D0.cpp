@@ -1,0 +1,153 @@
+//@flags: O2
+//! 0x005743D0 sub_main_005743D0
+#include "types.h"
+
+// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
+typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
+typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
+typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
+typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
+extern "C" int _Z12sub_00184910j(...);
+extern "C" void sub_main_00160F18(int);
+extern "C" void sub_main_005743D0(int *param_1,undefined1 *param_2,undefined1 *param_3)
+{
+  undefined1 *param_2_c = param_2;
+  undefined1 *puVar1;
+  undefined1 *puVar2;
+  undefined1 *puVar3;
+  undefined1 *puVar4;
+  int iVar5;
+  uint uVar6;
+  int iVar7;
+  undefined1 *puVar8;
+  uint uVar9;
+  
+  puVar8 = (undefined1 *)*param_1;
+  if (puVar8 != (undefined1 *)param_1[1]) {
+    param_1[1] = (int)puVar8;
+  }
+  if (param_2_c != param_3) {
+    uVar9 = (int)param_3 - (int)param_2_c;
+    puVar1 = (undefined1 *)param_1[1];
+    puVar3 = puVar1 + (uVar9 - (int)puVar8);
+    if ((undefined1 *)(param_1[2] - (int)puVar8) < puVar3) {
+      uVar6 = (int)puVar1 - (int)puVar8;
+      puVar1 = (undefined1 *)(uVar6 + (uVar6 >> 1) + (uVar6 >> 3));
+      if (puVar1 < (undefined1 *)(uVar6 + 0x20)) {
+        puVar1 = (undefined1 *)(uVar6 + 0x20);
+      }
+      if (puVar1 <= puVar3) {
+        puVar1 = puVar3;
+      }
+      puVar2 = puVar1;
+      _Z12sub_00184910j();
+      puVar4 = puVar2;
+      for (puVar3 = (undefined1 *)*param_1; puVar3 != puVar8; puVar3 = puVar3 + 1) {
+        if (puVar4 != (undefined1 *)0x0) {
+          *puVar4 = *puVar3;
+        }
+        puVar4 = puVar4 + 1;
+      }
+      puVar3 = puVar2 + ((int)puVar8 - *param_1);
+      for (; param_2_c != param_3; param_2_c = param_2_c + 1) {
+        if (puVar3 != (undefined1 *)0x0) {
+          *puVar3 = *param_2_c;
+        }
+        puVar3 = puVar3 + 1;
+      }
+      puVar4 = (undefined1 *)param_1[1];
+      puVar3 = puVar2 + (int)(puVar8 + (uVar9 - *param_1));
+      for (; puVar8 != puVar4; puVar8 = puVar8 + 1) {
+        if (puVar3 != (undefined1 *)0x0) {
+          *puVar3 = *puVar8;
+        }
+        puVar3 = puVar3 + 1;
+      }
+      iVar7 = *param_1;
+      iVar5 = param_1[1];
+      sub_main_00160F18(0);
+      *param_1 = (int)puVar2;
+      param_1[1] = (int)(puVar2 + uVar9 + (iVar5 - iVar7));
+      param_1[2] = (int)(puVar2 + (int)puVar1);
+      return;
+    }
+    param_1[1] = (int)(puVar1 + uVar9);
+    if (puVar8 + uVar9 >= puVar1) {
+      puVar4 = puVar1;
+      for (puVar3 = param_2_c + ((int)puVar1 - (int)puVar8); puVar3 != param_3; puVar3 = puVar3 + 1) {
+        if (puVar4 != (undefined1 *)0x0) {
+          *puVar4 = *puVar3;
+        }
+        puVar4 = puVar4 + 1;
+      }
+      puVar4 = puVar8 + uVar9;
+      for (puVar3 = puVar8; puVar3 != puVar1; puVar3 = puVar3 + 1) {
+        if (puVar4 != (undefined1 *)0x0) {
+          *puVar4 = *puVar3;
+        }
+        puVar4 = puVar4 + 1;
+      }
+      uVar9 = (int)(param_2_c + ((int)puVar1 - (int)puVar8)) - (int)param_2_c;
+      if (0 < (int)uVar9) {
+        puVar1 = param_2_c + -1;
+        puVar3 = puVar8 + -1;
+        if ((uVar9 & 1) != 0) {
+          *puVar8 = *param_2_c;
+          puVar1 = param_2_c;
+          puVar3 = puVar8;
+        }
+        iVar7 = (int)uVar9 >> 1;
+        if (iVar7 != 0) {
+          do {
+            iVar7 = iVar7 + -1;
+            puVar3[1] = puVar1[1];
+            puVar1 = puVar1 + 2;
+            puVar3 = puVar3 + 2;
+            *puVar3 = *puVar1;
+          } while (iVar7 != 0);
+          return;
+        }
+      }
+    } else {
+      puVar4 = puVar1;
+      for (puVar3 = puVar1 + -uVar9; puVar3 != puVar1; puVar3 = puVar3 + 1) {
+        if (puVar4 != (undefined1 *)0x0) {
+          *puVar4 = *puVar3;
+        }
+        puVar4 = puVar4 + 1;
+      }
+      puVar3 = puVar1 + -uVar9;
+      uVar6 = (int)puVar3 - (int)puVar8;
+      if (0 < (int)uVar6) {
+        if ((uVar6 & 1) != 0) {
+          puVar3 = puVar3 + -1;
+          puVar1 = puVar1 + -1;
+          *puVar1 = *puVar3;
+        }
+        for (iVar7 = (int)uVar6 >> 1; iVar7 != 0; iVar7 = iVar7 + -1) {
+          puVar1[-1] = puVar3[-1];
+          puVar3 = puVar3 + -2;
+          puVar1 = puVar1 + -2;
+          *puVar1 = *puVar3;
+        }
+      }
+      if (0 < (int)uVar9) {
+        puVar1 = param_2_c + -1;
+        puVar3 = puVar8 + -1;
+        if ((uVar9 & 1) != 0) {
+          *puVar8 = *param_2_c;
+          puVar1 = param_2_c;
+          puVar3 = puVar8;
+        }
+        for (iVar7 = (int)uVar9 >> 1; iVar7 != 0; iVar7 = iVar7 + -1) {
+          puVar3[1] = puVar1[1];
+          puVar1 = puVar1 + 2;
+          puVar3 = puVar3 + 2;
+          *puVar3 = *puVar1;
+        }
+      }
+    }
+  }
+  return;
+}
+

@@ -1,0 +1,229 @@
+//@flags: fpreg
+//! DllBattle:0x000A496C sub_DllBattle_000A496C
+#include "types.h"
+//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
+typedef long long s64;
+typedef unsigned long long u64;
+/*
+ * This header contains macros emitted by m2c in "valid syntax" mode,
+ * which can be enabled by passing `--valid-syntax` on the command line.
+ *
+ * In this mode, unhandled types and expressions are emitted as macros so
+ * that the output is compilable without human intervention.
+ */
+
+
+
+
+/* Unknown types */
+typedef s32 M2C_UNK;
+typedef s8  M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+typedef s64 M2C_UNK64;
+
+/* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+
+/* Bitwise (reinterpret) cast */
+#define M2C_BITWISE(type, expr) ((type)(expr))
+
+/* Unaligned reads */
+#define M2C_LWL(expr) (expr)
+#define M2C_FIRST3BYTES(expr) (expr)
+#define M2C_UNALIGNED32(expr) (expr)
+
+/* Unhandled instructions */
+#define M2C_ERROR(desc) (0)
+#define M2C_TRAP_IF(cond) (0)
+#define M2C_BREAK() (0)
+#define M2C_SYNC() (0)
+#define M2C_DCACHE_CLEAN(addr) (0)
+#define M2C_DCACHE_INVALIDATE(addr) (0)
+#define M2C_DCACHE_CLEAN_INVALIDATE(addr) (0)
+#define M2C_DCACHE_BLOCK_SETZERO(addr) (0)
+#define M2C_DCACHE_BLOCK_SETZERO_LOCKED(addr) (0)
+#define M2C_ICACHE_INVALIDATE(addr) (0)
+#define M2C_PREFETCH(addr) (0)
+#define M2C_PREFETCH_STORE(addr) (0)
+
+#define GLUE_F64(a, b) (0.0)
+#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
+#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define DMULT_HI(a, b) (0)
+#define DMULTU_HI(a, b) (0)
+#define CLZ(x) ((u32) __clz((u32) (x)))
+#define REVERSE_BITS(x) (0)
+#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
+#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
+#define BSWAP32(x) ((u32) __rev((u32) (x)))
+#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
+#define BSWAP16X2(x) M2C_rev16((u32) (x))
+
+/* Carry/overflow bits from partially-implemented instructions */
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+
+/* Memcpy patterns */
+#define M2C_MEMCPY_ALIGNED memcpy
+#define M2C_MEMCPY_UNALIGNED memcpy
+#define M2C_STRUCT_COPY memcpy
+
+/* Sh2 control register loads/stores */
+#define M2C_LOAD_SR() (0)
+#define M2C_LOAD_GBR() (0)
+#define M2C_LOAD_VBR() (0)
+#define M2C_STORE_SR(a)
+#define M2C_STORE_GBR(a)
+#define M2C_STORE_VBR(a)
+
+#define M2C_CMP_STR(a, b) (0)
+#define M2C_TAS_B(a) (0)
+
+
+extern "C" s32 sub_DllBattle_00000190(void);
+extern "C" s32 sub_DllBattle_00000200(void);
+extern "C" s32 sub_DllBattle_00000208(...);
+extern "C" s32 sub_DllBattle_00000240(int, int, int, s32);
+extern "C" s32 sub_DllBattle_00000248(s32, int, int);
+extern "C" s32 sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllBattle_00001608(s32);
+extern "C" s32 sub_DllBattle_00001610(s32);
+extern "C" s32 sub_DllBattle_000016D0(s32, int);
+extern "C" s32 sub_DllBattle_00001708(s32, u8);
+extern "C" s32 sub_DllBattle_00001B80(s32);
+extern "C" s32 sub_DllBattle_00001B90(s32);
+extern "C" s32 sub_DllBattle_00001B98(s32);
+extern "C" u32 sub_DllBattle_00001BA0(s32);
+extern "C" s32 sub_DllBattle_00001BA8(s32);
+extern "C" u32 sub_DllBattle_00001BB0(s32);
+extern "C" s32 sub_DllBattle_00001BB8(s32);
+extern "C" s32 sub_DllBattle_00001BC8(s32, int);
+extern "C" s32 sub_DllBattle_00001BD0(s32);
+extern "C" u32 sub_DllBattle_00001D68(s32);
+extern "C" s32 sub_DllBattle_00001D70(u8 *, s32, s32);
+extern "C" s32 sub_DllBattle_000584D4(...);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+extern s32 data_DllBattle_000DA754;
+extern s32 data_DllBattle_000DA82C;
+
+static __forceinline s32 AskBusy(void *self) {
+    void *gate = M2C_FIELD(self, void **, 0x20);
+    return gate != 0 ? M2C_FIELD(M2C_FIELD(gate, u8 **, 0), s32 (**)(void *), 0x34)(gate) : 0;
+}
+static __forceinline void PlayIfIdle(void *self, u32 id) {
+    const s32 &busy = AskBusy(self);
+    if (busy == 0) {
+        sub_DllBattle_00000240(id, 0, -1, 0);
+    }
+}
+
+//! DllBattle:0x000A496C sub_DllBattle_000A496C
+static __forceinline void ChangeState(u8 *self, u8 state, u8 next) {
+    switch (state) {
+    case 1:
+    case 2:
+        sub_DllBattle_00001610(M2C_FIELD(self, s32 *, 0xE8));
+        break;
+    case 0:
+        sub_DllBattle_00001608(M2C_FIELD(self, s32 *, 0xE8));
+        break;
+    }
+    M2C_FIELD(self, u8 *, 0xF0) = state;
+    M2C_FIELD(self, u8 *, 0xF1) = next;
+}
+extern "C" void sub_DllBattle_000A496C(u8 *arg0) {
+    s32 temp_r5;
+    u8 temp_r0_2;
+    u8 temp_r0_3;
+    u8 temp_r0_5;
+    u8 temp_r0;
+    u8 temp_r0_6;
+    u8 temp_r0_6_c2;
+    s8 temp_r0_6_c;
+    u8 temp_r1;
+    u8 *temp_r0_4;
+
+    sub_DllBattle_00000190();
+    temp_r5 = sub_DllBattle_00000208(sub_DllBattle_00000200(), 1);
+    temp_r0 = M2C_FIELD(arg0, u8 *, 0xF0);
+    switch (temp_r0) {                              /* switch 1; irregular */
+    case 0:                                         /* switch 1 */
+        if (sub_DllBattle_00001B98(M2C_FIELD(arg0, s32 *, 0xE8)) != 0) {
+            temp_r0_2 = sub_DllBattle_00001BA0(*(u32 *)((u8 *)arg0 + 0xE8));
+            sub_DllBattle_00001708(M2C_FIELD(arg0, s32 *, 0xEC), temp_r0_2);
+            sub_DllBattle_000584D4(M2C_FIELD(arg0, s32 *, 0xE0), M2C_FIELD(((u8 *)&data_DllBattle_000DA754 + (temp_r0_2 * 0x18)), s32 *, 8));
+            return;
+        }
+        if (sub_DllBattle_00001BA8(*(u32 *)((u8 *)arg0 + 0xE8)) != 0) {
+            temp_r0_3 = sub_DllBattle_00001BB0(*(u32 *)((u8 *)arg0 + 0xE8));
+            if (sub_DllBattle_000016D0(M2C_FIELD(arg0, s32 *, 0xE8), temp_r0_3) != 0) {
+                temp_r0_4 = (u8 *) ((u8 *)&data_DllBattle_000DA754 + (temp_r0_3 * 0x18));
+                M2C_FIELD(arg0, u8 *, 0xDC) = (u8) M2C_FIELD(temp_r0_4, u8 *, 0);
+                temp_r1 = M2C_FIELD(temp_r0_4, u8 *, 0x11);
+                if (temp_r1 != 5) {
+                    M2C_FIELD(arg0, u8 *, 0xDD) = (u8) *((u8 *)&data_DllBattle_000DA82C + (temp_r1 * 0x24));
+                }
+                M2C_FIELD(arg0, u8 *, 0xF2) = (u8) M2C_FIELD(temp_r0_4, u8 *, 0xE);
+                ChangeState(arg0, 1, 2);
+            }
+        } else if (!(sub_DllBattle_00001BB8(*(u32 *)((u8 *)arg0 + 0xE8)) == 0)) {
+            return;
+        } else {
+            if (sub_DllBattle_00000248(temp_r5, 0x20, 0) != 0) {
+                if (sub_DllBattle_000016D0(M2C_FIELD(arg0, s32 *, 0xE8), 8U) != 0) {
+                    sub_DllBattle_00001BC8(M2C_FIELD(arg0, s32 *, 0xE8), 8U);
+                    return;
+                }
+            } else if (sub_DllBattle_00000248(temp_r5, 0x10, 0) != 0) {
+                temp_r0_5 = sub_DllBattle_00001D68(M2C_FIELD(arg0, s32 *, 0xEC));
+                if (sub_DllBattle_000016D0(M2C_FIELD(arg0, s32 *, 0xE8), temp_r0_5) != 0) {
+                    sub_DllBattle_00001BC8(M2C_FIELD(arg0, s32 *, 0xE8), temp_r0_5);
+                    return;
+                }
+            } else if ((sub_DllBattle_00001B80(M2C_FIELD(arg0, s32 *, 0xE8)) == 0) && (sub_DllBattle_00001BD0(M2C_FIELD(arg0, s32 *, 0xEC)) == -3)) {
+                temp_r0_6 = (u8) sub_DllBattle_00001D68(M2C_FIELD(arg0, s32 *, 0xEC));
+                temp_r0_6_c2 = temp_r0_6;
+                temp_r0_6_c = temp_r0_6_c2;
+                sub_DllBattle_000584D4(M2C_FIELD(arg0, s32 *, 0xE0), M2C_FIELD(((u8 *)&data_DllBattle_000DA754 + ((temp_r0_6_c & 0xff) * 0x18)), s32 *, 8));
+                PlayIfIdle(arg0, 0x6000F); return;
+            }
+        }
+        return;
+    case 1:                                         /* switch 1 */
+        if (((u32) M2C_FIELD(arg0, u8 *, 0xF2) >= 0x32U) || (sub_DllBattle_00001D70(arg0 + 4, M2C_FIELD(arg0, s32 *, 0xE0), *(u8 *)((u8 *)arg0 + 0xF2)) != 0)) {
+            ChangeState(arg0, M2C_FIELD(arg0, u8 *, 0xF1), 3);
+        }
+        return;
+    default:                                        /* switch 1 */
+        sub_DllBattle_000003A8(0, 0, 0);
+        /* fallthrough */
+    case 2:                                         /* switch 1 */
+        if (M2C_FIELD(arg0, u8 *, 0xDC) == 5) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        M2C_FIELD(arg0, s8 *, 0x24) = 1;
+        return;
+    }
+}

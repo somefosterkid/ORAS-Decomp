@@ -1,0 +1,65 @@
+//@flags: fpreg
+//! DllField:0x00085FFC sub_DllField_00085FFC
+#include "types.h"
+#define NW_MATH_INLINE __forceinline
+#include "NwMath.h"
+#include "DllField/Unk_DllField_BoundObj.h"
+#include "proto/sub_DllField_00000330.h"
+
+extern "C" {
+void sub_DllField_000017A0(Unk_main_vtable_005E118C *obj, const Vec3 *pos);
+void sub_DllField_00000998(Unk_main_vtable_005E118C *obj, Vec3 *scale);
+void sub_DllField_000009A0(Unk_main_vtable_005E118C *obj, Vec3 *rotate);
+void sub_DllField_000009A8(Mtx33f *out, const Mtx34 *m);
+void sub_DllField_000009B0(Unk_main_vtable_005E118C *obj, Vec3 *pos);
+void sub_DllField_000009C0(BBox3 *out, Unk_main_vtable_005E118C *obj);
+void sub_DllField_00091F5C(BBox3 *box, const Mtx34 *m);
+}
+
+extern "C" void sub_DllField_00085FFC(Unk_DllField_BoundObj *self) {
+    Vec3 scale;
+    Vec3 rotate;
+    Mtx34 rot;
+    Mtx33f r;
+    Mtx33f sr;
+    Vec3 pos;
+    Mtx34 world;
+    BBox3 box;
+    if (self->m_34 == 0) {
+        s32 kept = 0;
+        sub_DllField_00000330(0, 0, kept);
+    }
+    sub_DllField_000017A0(self->m_34, &self->m_10);
+    sub_DllField_00000998(self->m_34, &scale);
+    sub_DllField_000009A0(self->m_34, &rotate);
+    nw::math::MTX34RotXYZRadNoTransCopy(&rot, rotate.x, rotate.y, rotate.z);
+    Mtx34 *rot_at = &rot;
+    sub_DllField_000009A8(&r, rot_at);
+    f32 sx = scale.x, sy = scale.y, sz = scale.z;
+    sr.m[0][0] = r.m[0][0] * sx;
+    sr.m[0][1] = r.m[0][1] * sy;
+    sr.m[0][2] = r.m[0][2] * sz;
+    f32 sx_in = sx;
+    sr.m[1][0] = r.m[1][0] * sx_in;
+    sr.m[1][1] = r.m[1][1] * sy;
+    sr.m[1][2] = r.m[1][2] * sz;
+    sr.m[2][0] = r.m[2][0] * sx_in;
+    sr.m[2][1] = r.m[2][1] * sy;
+    sr.m[2][2] = r.m[2][2] * sz;
+    sub_DllField_000009B0(self->m_34, &pos);
+    world.m[0][0] = sr.m[0][0];
+    world.m[0][1] = sr.m[0][1];
+    world.m[0][2] = sr.m[0][2];
+    world.m[0][3] = pos.x;
+    world.m[1][0] = sr.m[1][0];
+    world.m[1][1] = sr.m[1][1];
+    world.m[1][2] = sr.m[1][2];
+    world.m[1][3] = pos.y;
+    world.m[2][0] = sr.m[2][0];
+    world.m[2][1] = sr.m[2][1];
+    world.m[2][2] = sr.m[2][2];
+    world.m[2][3] = pos.z;
+    sub_DllField_000009C0(&box, self->m_34);
+    self->m_1C = box;
+    sub_DllField_00091F5C(&self->m_1C, &world);
+}

@@ -1,0 +1,127 @@
+//! DllBattle:0x0001E45C sub_DllBattle_0001E45C
+#include "types.h"
+//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
+typedef long long s64;
+typedef unsigned long long u64;
+/*
+ * This header contains macros emitted by m2c in "valid syntax" mode,
+ * which can be enabled by passing `--valid-syntax` on the command line.
+ *
+ * In this mode, unhandled types and expressions are emitted as macros so
+ * that the output is compilable without human intervention.
+ */
+
+
+
+
+/* Unknown types */
+typedef s32 M2C_UNK;
+typedef s8  M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+typedef s64 M2C_UNK64;
+
+/* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+
+/* Bitwise (reinterpret) cast */
+#define M2C_BITWISE(type, expr) ((type)(expr))
+
+/* Unaligned reads */
+#define M2C_LWL(expr) (expr)
+#define M2C_FIRST3BYTES(expr) (expr)
+#define M2C_UNALIGNED32(expr) (expr)
+
+/* Unhandled instructions */
+#define M2C_ERROR(desc) (0)
+#define M2C_TRAP_IF(cond) (0)
+#define M2C_BREAK() (0)
+#define M2C_SYNC() (0)
+#define M2C_DCACHE_CLEAN(addr) (0)
+#define M2C_DCACHE_INVALIDATE(addr) (0)
+#define M2C_DCACHE_CLEAN_INVALIDATE(addr) (0)
+#define M2C_DCACHE_BLOCK_SETZERO(addr) (0)
+#define M2C_DCACHE_BLOCK_SETZERO_LOCKED(addr) (0)
+#define M2C_ICACHE_INVALIDATE(addr) (0)
+#define M2C_PREFETCH(addr) (0)
+#define M2C_PREFETCH_STORE(addr) (0)
+
+#define GLUE_F64(a, b) (0.0)
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
+#define DMULT_HI(a, b) (0)
+#define DMULTU_HI(a, b) (0)
+#define CLZ(x) (0)
+#define REVERSE_BITS(x) (0)
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
+
+/* Carry/overflow bits from partially-implemented instructions */
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+
+/* Memcpy patterns */
+#define M2C_MEMCPY_ALIGNED memcpy
+#define M2C_MEMCPY_UNALIGNED memcpy
+#define M2C_STRUCT_COPY memcpy
+
+/* Sh2 control register loads/stores */
+#define M2C_LOAD_SR() (0)
+#define M2C_LOAD_GBR() (0)
+#define M2C_LOAD_VBR() (0)
+#define M2C_STORE_SR(a)
+#define M2C_STORE_GBR(a)
+#define M2C_STORE_VBR(a)
+
+#define M2C_CMP_STR(a, b) (0)
+#define M2C_TAS_B(a) (0)
+
+
+extern "C" s32 sub_DllBattle_0006C9AC(u8*, u8*, int);
+extern "C" s32 sub_DllBattle_00071F78(...);
+extern "C" s32 sub_DllBattle_0007274C(u8*, u8, u8, s32);
+extern "C" s32 sub_DllBattle_000768E8(...);
+extern "C" s32 sub_DllBattle_0007969C(s32, s32, u8);
+extern "C" u8 sub_DllBattle_0007A770(u8);
+
+
+
+
+
+
+//! DllBattle:0x0001E45C sub_DllBattle_0001E45C
+static __forceinline void Call1(s32 a0, s32 a1, u8 a2, u8 a3, s32 a4, const s32 &a5) { sub_DllBattle_00071F78(a0, a1, a2, a3, a4, a5); }
+extern "C" void sub_DllBattle_0001E45C(u8 *arg0, u8 *arg1, s32 arg2) {
+    u8* arg0_c83 = arg0;
+    u8*arg0_c = arg0_c83;
+    u8 sp8;
+    u8 spC;
+    u8 * arg1_c32 = arg1;
+    u8 temp_r6 = M2C_FIELD(arg1_c32, u8 *, 0x19);
+    u8 temp_r6_t72 = temp_r6;
+    sub_DllBattle_00071F78(M2C_FIELD(arg0_c, s32 *, 0xC), 0x42, sub_DllBattle_0007A770(temp_r6_t72), temp_r6_t72);
+    if (sub_DllBattle_0006C9AC(arg0_c, arg1_c32, 0) != 0) {
+        sub_DllBattle_000768E8(M2C_FIELD(arg0_c, s32 *, 4), sub_DllBattle_0007969C(M2C_FIELD(arg0_c, s32 *, 4), M2C_FIELD(arg0_c, s32 *, 8), M2C_FIELD(arg1_c32, u8 *, 0x19)), &sp8, &spC);
+        u8 * temp_r0 = sp8 + arg0_c;
+        u8* a_40 = temp_r0;
+        int k49 = 0x10B6;
+        s32 arg2_in = arg2;
+        u8 temp_r1 = M2C_FIELD(a_40, u8 *, k49);
+        u8 temp_r1_c = temp_r1;
+        if (temp_r1_c < 0xFFU) {
+            M2C_FIELD(temp_r0, u8 *, 0x10B6) = (u8) (temp_r1_c + 1);
+        }
+        u8 sp8_t20 = sp8;
+        u8 spC_t20 = spC;
+        u8 * arg3_0 = arg0_c;
+        sub_DllBattle_0007274C(arg3_0, sp8_t20, spC, arg2_in);
+        {
+            s32 ld0 = M2C_FIELD(arg0_c, s32 *, 0xC);
+            s32 arg4_1 = 0x44;
+            Call1(ld0, arg4_1, sp8_t20, spC_t20, arg2_in, 1);
+        }
+    }
+}

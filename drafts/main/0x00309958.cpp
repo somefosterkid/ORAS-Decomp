@@ -1,0 +1,110 @@
+//@flags: fpreg
+//! 0x00309958 sub_main_00309958
+#include <math.h>
+#include "types.h"
+#include "main/Unk_00309958.h"
+
+extern "C" Vec3 *sub_main_001452D4(Vec3 *out, const Mtx34 *m, const Vec3 *v);
+extern "C" const Mtx34 *sub_main_0017A428(void);
+extern "C" const Mtx34 *sub_main_004B4164(Unk_00309958_Node *node);
+
+static __forceinline const Unk_00309958_Res *CastRes(const Unk_00309958_Res *res) {
+    if (res != 0 && (res->m_typeInfo & 0x40000001) != 0x40000001) {
+        res = 0;
+    }
+    return res;
+}
+
+static __forceinline const Mtx34 *GetWorld(const Unk_00309958_Context *ctx) {
+    return CastRes(ctx->m_8)->m_50 ? sub_main_0017A428() : &ctx->m_c->m_8c;
+}
+
+static __forceinline const Mtx34 *GetInverseWorld(const Unk_00309958_Context *ctx) {
+    return CastRes(ctx->m_8)->m_50 ? sub_main_0017A428() : sub_main_004B4164(ctx->m_c);
+}
+
+static __forceinline void Rotate(Vec3 *out, const Mtx34 *m, Vec3 v) {
+    f32 x = m->m[0][0] * v.x + m->m[0][1] * v.y + m->m[0][2] * v.z;
+    f32 y = m->m[1][0] * v.x + m->m[1][1] * v.y + m->m[1][2] * v.z;
+    f32 z = m->m[2][0] * v.x + m->m[2][1] * v.y + m->m[2][2] * v.z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+extern "C" void sub_main_00309958(Vec3 *pos, Vec3 *vel, const Unk_00309958_Plane *plane,
+                                  Unk_00309958_Collection *col, f32 time, const Unk_00309958_Context *ctx) {
+  Vec3 * pos_l = pos;
+  Vec3 * vel_l = vel;
+  Unk_00309958_Collection * col_l = col;
+  f32 time_l = time;
+    Unk_00309958_Streams &streams = col_l->m_78;
+    f32 rest = 1.0f - time_l;
+    f32 height = plane->m_14;
+    f32 bounce = plane->m_10;
+    u32 flags = plane->m_18;
+    if (flags & 1) {
+        const Mtx34 *world = GetWorld(ctx);
+        const Mtx34 *inverse = GetInverseWorld(ctx);
+        switch (flags & 2) {
+        case 2:
+            {
+                f32 *life = streams.GetCurrent();
+                u32 end = streams.m_12e + 1;
+                for (u32 i = streams.m_12c; i < end; i++) {
+                    Vec3 p;
+                    sub_main_001452D4(&p, world, &pos_l[i]);
+                    if (p.y < height) {
+                        p.y = height + 0.0001f;
+                        sub_main_001452D4(&pos_l[i], inverse, &p);
+                        life[i] = rest;
+                    }
+                }
+                break;
+            }
+        case 0:
+            {
+                u32 end = streams.m_12e + 1;
+                for (u32 i = streams.m_12c; i < end; i++) {
+                    Vec3 p;
+                    sub_main_001452D4(&p, world, &pos_l[i]);
+                    if (p.y < height) {
+                        p.y = height + 0.0001f;
+                        sub_main_001452D4(&pos_l[i], inverse, &p);
+                        Vec3 v;
+                        Rotate(&v, world, vel_l[i]);
+                        v.y = -(v.y * bounce);
+                        Rotate(&vel_l[i], inverse, v);
+                    }
+                }
+                break;
+            }
+        }
+    } else {
+        switch (flags & 2) {
+        case 2:
+            {
+                f32 *life = streams.GetCurrent();
+                u32 end = streams.m_12e + 1;
+                for (u32 i = streams.m_12c; i < end; i++) {
+                    if (pos_l[i].y < height) {
+                        pos_l[i].y = height + 0.0001f;
+                        life[i] = rest;
+                    }
+                }
+                break;
+            }
+        case 0:
+            {
+                u32 end = streams.m_12e + 1;
+                for (u32 i = streams.m_12c; i < end; i++) {
+                    if (pos_l[i].y < height) {
+                        pos_l[i].y = height + 0.0001f;
+                        vel_l[i].y = -(vel_l[i].y * bounce);
+                    }
+                }
+                break;
+            }
+        }
+    }
+}

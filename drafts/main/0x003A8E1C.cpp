@@ -1,0 +1,81 @@
+//@flags: fpreg
+//! 0x003A8E1C sub_main_003A8E1C
+#include "types.h"
+#include "MathTypes.h"
+#include <math.h>
+#include "Vec3.h"
+
+static inline Vec3 MakeVec3(f32 x, f32 y, f32 z) {
+    Vec3 r;
+    r.x = x;
+    r.y = y;
+    r.z = z;
+    return r;
+}
+
+extern "C" Vec3 *sub_main_001484D4(Vec3 *out, const Vec3 *in);
+
+static inline void Normalize(Vec3 &v)
+{
+    const Vec3 *in = &v;
+    sub_main_001484D4(&v, in);
+}
+
+static inline f32 SQRT(f32 x) { return sqrtf(x); }
+
+static inline void NormalizeColumn(Vec3 *c, f32 *len)
+{
+    *len = SQRT(c->x * c->x + c->y * c->y + c->z * c->z);
+    f32 inv = 1.0f / *len;
+    c->x = c->x * inv;
+    c->y = c->y * inv;
+    c->z = c->z * inv;
+}
+
+static inline void GetColumn(Vec3 *out, const Mtx34 *m, int i)
+{
+    Vec3 v = MakeVec3(m->m[0][i], m->m[1][i], m->m[2][i]);
+    *out = v;
+}
+
+extern "C" void sub_main_003A8E1C(Mtx34 *m, f32 *lens)
+{
+    Vec3 c0;
+    Vec3 c1;
+    Vec3 c2;
+    GetColumn(&c0, m, 0);
+    GetColumn(&c1, m, 1);
+    GetColumn(&c2, m, 2);
+    if (lens == 0) {
+        Normalize(c0);
+        Normalize(c1);
+        Normalize(c2);
+    } else {
+        f32 l0;
+        f32 l1;
+        f32 l2;
+        NormalizeColumn(&c0, &l0);
+        {
+            Vec3 *c = &c1;
+            f32 *len = &l1;
+            *len = SQRT(c->x * c->x + c->y * c->y + c->z * c->z);
+            f32 inv = 1.0f / *len;
+            c->x = c->x * inv;
+            c->y = c->y * inv;
+            c->z = c->z * inv;
+        }
+        NormalizeColumn(&c2, &l2);
+        lens[0] = l0;
+        lens[1] = l1;
+        lens[2] = l2;
+    }
+    m->m[0][0] = c0.x;
+    m->m[1][0] = c0.y;
+    m->m[2][0] = c0.z;
+    m->m[0][1] = c1.x;
+    m->m[1][1] = c1.y;
+    m->m[2][1] = c1.z;
+    m->m[0][2] = c2.x;
+    m->m[1][2] = c2.y;
+    m->m[2][2] = c2.z;
+}

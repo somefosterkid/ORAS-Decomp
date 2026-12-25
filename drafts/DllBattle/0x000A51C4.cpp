@@ -1,0 +1,104 @@
+//! DllBattle:0x000A51C4 sub_DllBattle_000A51C4
+#include "types.h"
+
+// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
+typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
+typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
+typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
+typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
+extern "C" int sub_DllBattle_00001DF8(void);
+extern int data_40007AFC;
+extern int data_40007B00;
+extern int data_40007B08;
+extern int data_40007B0A;
+extern int data_40007B0B;
+extern int data_40007B0D;
+extern int data_40007B0F;
+extern int data_40007B10;
+extern int data_40007B11;
+extern int data_40007B12;
+extern int data_40007B13;
+extern int data_40007B18;
+extern int data_40007E1C;
+extern int data_400095A8;
+extern int data_400095AA;
+extern int data_400095AC;
+extern int data_400095B0;
+extern int data_400095B4;
+extern int data_4000AD28;
+extern int data_4000AD2A;
+extern int data_4000AD2C;
+extern int data_4000AD30;
+extern int data_4000AD34;
+extern int data_4000C4A8;
+extern int data_4000C4AA;
+extern int data_4000C4AC;
+extern int data_4000C4B0;
+extern int data_4000C4B4;
+extern int data_4000DC28;
+extern int data_4000DC2A;
+extern int data_4000DC2C;
+extern int data_4000DC30;
+extern int data_4000DC34;
+extern int data_4000F3A8;
+extern int data_4000F3AA;
+extern int data_4000F3AC;
+extern int data_4000F3B0;
+extern int data_4000F3B4;
+extern int data_4000F3F6;
+extern int data_4000F3F9;
+extern int data_4000F3FC;
+extern int data_4000F3FF;
+extern int data_4000F400;
+extern int data_4000F401;
+extern int data_4000F402;
+extern "C" void sub_DllBattle_000A51C4(undefined4 param_1,undefined2 param_2,undefined4 param_3)
+{
+  data_40007B0F = 0;
+  data_40007B10 = 0;
+  data_40007B0A = 0;
+  data_40007B11 = 0;
+  data_40007B12 = 0;
+  data_40007B0D = 0;
+  data_40007B18 = 0xffffffff;
+  data_40007B13 = 0;
+  data_4000F400 = 0;
+  data_4000F401 = 0;
+  data_4000F402 = 4;
+  data_4000F3F6 = 0;
+  data_4000F3F9 = 0;
+  data_4000F3FC = 0;
+  data_4000F3FF = 0;
+  data_400095AC = 0;
+  data_400095B4 = 4;
+  data_400095B0 = 0x28;
+  data_400095A8 = 0;
+  data_400095AA = 0;
+  data_4000AD2C = 0;
+  data_4000AD34 = 4;
+  data_4000AD30 = 0x28;
+  data_4000AD28 = 0;
+  data_4000AD2A = 0;
+  data_4000C4AC = 0;
+  data_4000C4B4 = 4;
+  data_4000C4B0 = 0x28;
+  data_4000C4A8 = 0;
+  data_4000C4AA = 0;
+  data_4000DC2C = 0;
+  data_4000DC34 = 4;
+  data_4000DC30 = 0x28;
+  data_4000DC28 = 0;
+  data_4000DC2A = 0;
+  data_4000F3AC = 0;
+  data_4000F3B4 = 4;
+  data_4000F3B0 = 0x28;
+  data_4000F3A8 = 0;
+  data_4000F3AA = 0;
+  data_40007E1C = 0;
+  data_40007AFC = param_1;
+  data_40007B00 = param_3;
+  data_40007B08 = param_2;
+  data_40007B0B = sub_DllBattle_00001DF8();
+  return;
+}
+
