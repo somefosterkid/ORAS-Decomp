@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x00414D2C sub_main_00414D2C
 #include "types.h"
 #include "Unk_PoolAlloc.h"

@@ -1,3 +1,4 @@
+//@flags: fpreg
 #include "Unk_main_vtable_005DF66C.h"
 
 // The destructor is inline in the header, so the 7B8/810/868 subclasses inline it like the game; the
