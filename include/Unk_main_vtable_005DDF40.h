@@ -114,13 +114,10 @@ struct Unk_main_vtable_005DDF40_Entry {
     u32 m_field1C;
 };
 
-// The classes, their functions and names are guesses.
-struct Unk_main_vtable_005DDF40 {
-    Unk_main_vtable_005DDF40();  // code.bin 0x00392B68
-    virtual ~Unk_main_vtable_005DDF40();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(s32 index);
+// The base: vtable and the fields its inline constructor sets before the derived vtable is stored.
+struct Unk_main_vtable_005DDF40_Base {
+    Unk_main_vtable_005DDF40_Base() : m_4(-1), m_8(-1), m_c(-1), m_10(-1), m_14(1), m_18(-1), m_1c(0) {}
+    virtual ~Unk_main_vtable_005DDF40_Base() {}
 
     u32 m_4;  // +0x4, classgrow: game access sites
     u32 m_8;  // +0x8, classgrow: game access sites
@@ -130,7 +127,16 @@ struct Unk_main_vtable_005DDF40 {
     u8 m_unk15[0x3];
     u32 m_18;  // +0x18, classgrow: game access sites
     u8 m_1c;  // +0x1c, classgrow: game access sites
-    u8 m_unk1D[0x1];
+};
+
+// The classes, their functions and names are guesses.
+struct Unk_main_vtable_005DDF40 : Unk_main_vtable_005DDF40_Base {
+    Unk_main_vtable_005DDF40();  // code.bin 0x00392B68
+    virtual ~Unk_main_vtable_005DDF40();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(s32 index);
+
     s16 m_count;
     s16 m_20;  // +0x20, classgrow: game access sites
     u8 m_unk22[0x2];
@@ -150,7 +156,8 @@ struct Unk_main_vtable_005DDF40 {
     void SetEntryField1C(s32 index, u32 value);
 
     void sub_003922EC();
-    u8 unk_28[0x8];
+    u32 m_28;
+    u32 m_2c;
     void *m_30;  // +0x30, classgrow: game access sites  // fieldinfer: was u32, 4 fn (asm)
     u32 m_34;  // +0x34, classgrow: game access sites
     void *m_38;  // fieldinfer: +0x38, 5 fn (asm)
