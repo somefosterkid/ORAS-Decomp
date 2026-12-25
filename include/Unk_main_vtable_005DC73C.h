@@ -3,6 +3,11 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC73C_H
 
 #include "types.h"
+#include "main/sub_main_001753A4.h"
+#include "main/sub_main_0018CC74.h"
+#include "main/sub_main_0017A854.h"
+#include "Unk_main_vtable_005DC704.h"
+#include "Unk_SoundThread_PlayerCallback.h"
 
 
 // a voice, stopped or paused through sub_main_003318BC / sub_main_003318DC / sub_main_0018CA18
@@ -24,7 +29,12 @@ struct Unk_StreamChannelSlot {
     u8 unk_1[3];
     Unk_StreamChannel *m_4[2];
     u8 m_c;                  // channel count
-    u8 unk_D[0x17];
+    u8 m_d;
+    u8 m_e;
+    u8 unk_F[0x9];
+    f32 m_18;
+    f32 m_1c;
+    f32 m_20;
 };
 // stream format handed to the voice (sub_main_003316F0 reads +0x0 and +0x8); 0x78 bytes
 struct Unk_StreamWaveInfo {
@@ -39,35 +49,20 @@ struct Unk_StreamWaveInfo {
 //   base ...::BasicSoundPlayer at +0x0 (Unk_main_vtable_005DC704)
 //   base ...::PlayerCallback at +0x44
 // secondary vptr at +0x44 (vtable code.bin:005DC57C, 5 slots)
-class Unk_main_vtable_005DC73C {
+class Unk_main_vtable_005DC73C : public Unk_main_vtable_005DC704, public Unk_SoundThread_PlayerCallback {
 public:
     virtual ~Unk_main_vtable_005DC73C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
+    virtual void vf6(bool state);  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
-    u8 unk_4[0x4];
-    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
-    u8 m_c;  // +0xc, 2 fn
-    u8 m_d;  // +0xd, 4 fn
-    bool m_e;  // +0xe, 3 fn
-    u8 m_f;  // +0xf, 1 fn
-    u8 unk_10[0x8];
-    f32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
-    f32 m_1c;  // +0x1c, classgrow: game access sites
-    f32 m_20;  // +0x20, classgrow: game access sites
-    f32 m_24;  // +0x24, classgrow: game access sites
-    f32 m_28;  // +0x28, classgrow: game access sites
-    s8 m_2c;  // +0x2c, classgrow: game access sites
-    u8 unk_2D[0x3];
-    f32 m_30;  // +0x30, classgrow: game access sites
-    u8 unk_34[0x10];
-    u32 m_44;  // +0x44, 1 fn
-    u8 unk_48[0x8];
+    virtual void vf9();
+    // takes the player off the sound thread's callback list
+    void UnregisterCallback() { sub_main_0018CC74(sub_main_001753A4(), this); }
+    void UnregisterStreamCallback() { sub_main_0017A854(sub_main_001753A4(), static_cast<Unk_SoundThread_PlayerCallback *>(this)); }  // slot 9
     u8 m_50;  // +0x50, 3 fn
     u8 m_51;  // +0x51, 1 fn
     u8 m_52;  // +0x52, 3 fn
@@ -101,7 +96,7 @@ public:
     u32 m_fc;  // +0xfc, 7 fn
     u32 m_100;  // +0x100, 2 fn
     Unk_StreamTrack m_tracks[8];                // +0x104
-    Unk_StreamChannelSlot m_channelSlots[1];    // +0x1b04, m_100 of them, length not known
+    Unk_StreamChannelSlot m_channelSlots[4];    // +0x1b04, m_100 of them (the reset clears 4)
 };
 
 // 32-bit layout: at least 0x138 bytes (highest member seen); allocation sites disagree or are absent

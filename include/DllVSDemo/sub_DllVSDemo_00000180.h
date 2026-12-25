@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLVSDEMO_SUB_DLLVSDEMO_00000180_H
+#define INCLUDE_DLLVSDEMO_SUB_DLLVSDEMO_00000180_H
+
+#include "types.h"
+
+extern "C" u32 sub_DllVSDemo_00000180(void);
+
+#endif

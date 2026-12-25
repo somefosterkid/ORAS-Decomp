@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" int sub_main_0036B4C4(void);
+struct Unk_main_0049A658_File;
+extern "C" int sub_main_0036B4C4(Unk_main_0049A658_File *file);
 
 #endif

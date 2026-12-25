@@ -13,7 +13,8 @@ struct Unk_main_00479E58 {
 };
 extern "C" void sub_main_0010A350(void* p, s32 id);
 extern "C" void sub_main_0011F074(u32 a, u32 b, u32 c);
-extern "C" s32 sub_main_001234B0(s32, int);
+struct Unk_main_0012F9EC;
+extern "C" bool sub_main_001234B0(Unk_main_0012F9EC *t, u32 key);
 extern "C" void sub_main_00139DA4(void *allocation);
 extern "C" void sub_main_00380C04(Unk_main_00479E58_Item *item);
 extern "C" void sub_main_00391EB0(void *);

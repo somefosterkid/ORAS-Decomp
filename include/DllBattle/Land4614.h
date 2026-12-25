@@ -16,7 +16,7 @@ struct Unk_DllBattle_4614_EffectReq {
     Unk_main_Heap *m_heap;
     s32 m_size;
     u32 *m_data;
-    s32 m_24;
+    u32 *m_24;
 };
 struct Unk_DllBattle_4614_Server;  // the object DllBattle 0006228C reads
 

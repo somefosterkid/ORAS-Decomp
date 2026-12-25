@@ -171,7 +171,7 @@ bool Unk_DllBattle_vtable_000E57E0::f_0003A284() {
 void Unk_DllBattle_vtable_000E57E0::f_00047CA8(u8 idx) {
     TraceStep(0x17e7);
     f_DllBattle_0005D7B0(m_190, idx);
-    Unk_DllBattle_Obj *o = m_190->m_8e4[idx];
+    Unk_DllBattle_PokeWin *o = m_190->m_8e4[idx];
     if (o) o->vf5();
 }
 
@@ -179,7 +179,7 @@ void Unk_DllBattle_vtable_000E57E0::f_00047CA8(u8 idx) {
 void Unk_DllBattle_vtable_000E57E0::f_00045900(u8 idx, int a) {
     TraceStep(0x17d1);
     f_DllBattle_0005D7B0(m_190, idx);
-    Unk_DllBattle_Obj *o = m_190->m_8e4[idx];
+    Unk_DllBattle_PokeWin *o = m_190->m_8e4[idx];
     if (o) o->vf4(a);
 }
 
@@ -188,7 +188,7 @@ bool Unk_DllBattle_vtable_000E57E0::f_000473C0() {
     TraceStep(0x17bf);
     Unk_DllBattle_Sub190 *s = m_190;
     for (int i = 0; i < 6; i++) {
-        Unk_DllBattle_Obj *o = s->m_8e4[i];
+        Unk_DllBattle_PokeWin *o = s->m_8e4[i];
         if (o && o->vf6()) return true;
     }
     return false;

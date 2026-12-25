@@ -13,6 +13,14 @@
 struct Unk_DllReportProcParam {
     u32 m_0;
     Unk_main_Heap *m_4;
+    u32 m_8;
+    struct Unk_main_struct_003665DC *m_c;
+    s8 m_10;
+    u8 m_11;
+    u8 m_12;
+    u8 m_13;
+    u8 m_14;
+    u8 m_15;
 };
 
 class Unk_DllReportVtable_000041EC {
@@ -44,7 +52,7 @@ public:
     u32 m_20;  // +0x20, classgrow: game access sites
     u8 unk_24[0x4];
     u32 m_28;  // +0x28, classgrow: game access sites
-    u32 m_2c;  // +0x2c, 1 fn
+    struct Unk_sub_004EA29C_Arg0 *m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, classgrow: game access sites
     s8 m_34;  // +0x34, classgrow: game access sites
     u8 unk_35[0x3];
@@ -53,7 +61,7 @@ public:
     void *m_40;  // +0x40, classgrow: game access sites
     u8 m_44;  // +0x44, 1 fn
     u8 unk_45[0x3];
-    void * m_48;  // +0x48, 1 fn
+    Unk_DllReportProcParam *m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 3 fn
     u32 m_50;  // +0x50, 2 fn
     u32 m_54;  // +0x54, 1 fn

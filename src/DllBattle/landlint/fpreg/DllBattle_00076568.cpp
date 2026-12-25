@@ -7,7 +7,7 @@
 #include "DllBattle/sub_DllBattle_0005D600.h"
 
 extern "C" void sub_DllBattle_0007611C(Unk_DllBattle_0007611C *fill, u32 value);
-extern "C" void sub_DllBattle_0005E0A8(Unk_DllBattle_vtable_000E57E0 *self, int msg);
+#include "DllBattle/sub_DllBattle_0005E0A8.h"
 extern "C" void sub_DllBattle_0005C6D0(void *obj, s32 arg);
 
 static __forceinline void ClearTargets(Unk_DllBattle_vtable_000E57E0 *self, Unk_DllBattle_0007611C *list, const u8 &none, s32 zero) {

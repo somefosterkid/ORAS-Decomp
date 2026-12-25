@@ -179,16 +179,33 @@ public:
     };
 };
 
+// the depths 0x005DBCA8's object at +0x260 answers with (code.bin 0x0030CC54)
+struct ProjectionDepth005DBCA8 {
+    u8 m_Pad00[0x4];
+    f32 m_Near;
+    f32 m_Far;
+};
+class ProjectionUpdater005DBCA8 : public GfxObject {
+public:
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual const ProjectionDepth005DBCA8 *GetDepth();   // +0x14
+};
+
 // class not named yet: its vtable is at 0x005DBCA8
 class SceneNode005DBCA8 : public TransformNodeDtorView {
 public:
     virtual ~SceneNode005DBCA8();
-    u8 m_Pad134[0x258 - 0x134];
+    u8 m_Pad134[0x1e8 - 0x134];
+    Mtx44 m_Projection;              // +0x1e8 (code.bin 0x0030CC54)
+    u8 m_Pad228[0x258 - 0x228];
     MovePtr<GfxObject> m_Owned258;   // +0x258
     MovePtr<GfxObject> m_Owned260;   // +0x260
     GfxObject *m_Object268;          // +0x268
     void *m_Handle26C;               // +0x26c
-    u8 m_Pad270[0x298 - 0x270];
+    u8 m_Pad270[0x294 - 0x270];
+    f32 m_WScale;                    // +0x294 (code.bin 0x0030CC54)
     bool m_IsResourceOwner;          // +0x298
 };
 

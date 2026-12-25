@@ -5,7 +5,8 @@
 #include "types.h"
 
 struct Unk_main_vtable_005DC048_104 {
-    u8 pad_0[9];
+    u8 pad_0[8];
+    u8 m_8;
     u8 m_9;
     u8 pad_A[0x3];
 };

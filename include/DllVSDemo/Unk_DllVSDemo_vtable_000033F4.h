@@ -2,7 +2,7 @@
 #define DLLVSDEMO_UNK_DLLVSDEMO_VTABLE_000033F4_H
 
 #include "types.h"
-#include "Unk_Deletable.h"
+#include "DllStartMenu/Unk_DllStartMenu_vtable_000021F4.h"
 #include "main/Unk_sub_0041DCCC_Arg1.h"
 #include "Unk_DllUSSecretBase_vtable_00012494.h"
 
@@ -45,7 +45,7 @@ public:
     Unk_DllVSDemo_Obj1D4* m_2c;         // +0x2C 0x1D4-byte object (released by slot 10)
     Unk_DllVSDemo_Obj1D4* m_30;         // +0x30 0x1D4-byte object
     Unk_DllVSDemo_Obj1D4* m_34;         // +0x34 0x1D4-byte object
-    Unk_Deletable* m_38;         // +0x38 polymorphic object, slot 1 deletes it
+    Unk_SM_ViewSys* m_38;         // +0x38 polymorphic object, slot 1 deletes it
     Unk_sub_0041DCCC_Arg1* m_3c[4];  // +0x3C, items waited on through m_38
     u8 m_pad4c[0x8C - 0x4C];
     s32 m_count8c;         // +0x8C counters bumped while scanning the table

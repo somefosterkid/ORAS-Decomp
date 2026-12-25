@@ -7,11 +7,11 @@
 #include "DllPuzzle/sub_DllPuzzle_000003B8.h"
 #include "DllPuzzle/sub_DllPuzzle_000003C0.h"
 #include "DllPuzzle/sub_DllPuzzle_000003D0.h"
+#include "DllPuzzle/sub_DllPuzzle_000003E0.h"
 
-extern "C" s32 sub_DllPuzzle_000003E0(s32 a, s32 b, s32 c, s32 d);
-extern "C" s32 sub_DllPuzzle_00000720(PuzzleWidgetSub *a, s32 b, s32 c, s32 d);
-extern "C" f32 sub_DllPuzzle_00000728(PuzzleWidgetSub *a, s32 b, s32 c);
-extern "C" s32 sub_DllPuzzle_00000730(PuzzleWidgetSub *a, s32 b, s32 c, u32 d);
+extern "C" s32 sub_DllPuzzle_00000720(Unk_main_LytUtil *a, gfl::grp::RenderTargetController *b, s32 c, s32 d);
+extern "C" f32 sub_DllPuzzle_00000728(Unk_main_LytUtil *a, gfl::grp::RenderTargetController *b, s32 c);
+extern "C" s32 sub_DllPuzzle_00000730(Unk_main_LytUtil *a, gfl::grp::RenderTargetController *b, s32 c, u32 d);
 
 extern "C" s32 sub_DllPuzzle_00006264(PuzzleWidget *arg0, s32 arg1) {
     s32 var_r6 = 0;

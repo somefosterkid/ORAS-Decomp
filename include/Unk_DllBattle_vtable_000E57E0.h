@@ -368,6 +368,7 @@ struct Unk_DllBattle_Rec234 {
 
 #include "DllBattle/BtlPair.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E57C0.h"
+#include "DllBattle/Unk_DllBattle_PokeWin.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5790.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5A68.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E60B4.h"
@@ -451,7 +452,7 @@ struct Unk_DllBattle_Sub190 {
     Unk_DllBattle_vtable_000E55C0 m_770;  // btl::BtlvUiPassive
     Unk_DllBattle_vtable_000E5A48 m_780;  // btl::BtlvUiConvention
     u8 unk_860[0x84];
-    Unk_DllBattle_Obj* m_8e4[6];
+    Unk_DllBattle_PokeWin *m_8e4[6];
     Unk_main_vtable_005DE3BC *m_8fc;  // gfl::str::StrBuf, 0x640 characters
     Unk_main_vtable_005DE3BC *m_900;  // the second one
     Unk_DllBattle_FxLink m_904;
@@ -981,7 +982,8 @@ public:
     u32 m_87c;  // +0x87c: width from 1 function(s)
     s8 field_880;  // +0x880, a guess: from 1 function
     s8 field_881;  // +0x881, a guess: from 1 function
-    u8 unk_882[0x2];
+    u8 unk_882;
+    u8 m_883;  // +0x883: set in the styles whose windows are not all shown (0005D7B0)
     u8 m_884;  // +0x884: width from 1 function(s)
     u8 unk_885[0x3];
     u32 field_888;  // +0x888, a guess: from 1 function

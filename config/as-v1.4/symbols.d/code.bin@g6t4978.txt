@@ -1,0 +1,2 @@
+# g6t4978: names for match.py
+_ZN28Unk_main_FadeTarget_00365F90C1EP13Unk_main_Heapii10Unk_Words3 = code.bin:0x0035E084

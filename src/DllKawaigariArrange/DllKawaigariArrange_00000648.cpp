@@ -1,0 +1,39 @@
+//@flags: fpreg
+//! DllKawaigariArrange:0x00000648 sub_DllKawaigariArrange_00000648
+#include "types.h"
+#include "DllKawaigariArrange/Unk_DllKawaigariArrange_struct_00000648.h"
+#include "DllKawaigariArrange/Unk_DllKawaigariArrange_struct_00000648_34.h"
+#include "DllKawaigariArrange/Unk_DllKawaigariArrange_struct_00000648_34_C.h"
+#include "DllKawaigariArrange/Unk_DllKawaigariArrange_struct_00000648_34_10.h"
+#include "DllKawaigariArrange/sub_DllKawaigariArrange_000051A8.h"
+#include "DllKawaigariArrange/sub_DllKawaigariArrange_000050B8.h"
+#include "DllKawaigariArrange/sub_DllKawaigariArrange_00005060.h"
+#include "DllKawaigariArrange/sub_DllKawaigariArrange_00004F78.h"
+#include "DllKawaigariArrange/sub_DllKawaigariArrange_00000180.h"
+#include "DllKawaigariArrange/sub_DllKawaigariArrange_00000188.h"
+#include "DllKawaigariArrange/sub_DllKawaigariArrange_00000190.h"
+#include "DllKawaigariArrange/sub_DllKawaigariArrange_00000198.h"
+
+extern "C" s32 sub_DllKawaigariArrange_00000648(Unk_DllKawaigariArrange_struct_00000648 *arg0)
+{
+    Unk_DllKawaigariArrange_struct_00000648_34 *p = arg0->m_34;
+    sub_DllKawaigariArrange_000051A8(arg0);
+    sub_DllKawaigariArrange_000050B8(p->m_c, 0xA0, 0x78);
+    sub_DllKawaigariArrange_00005060(p->m_c, 2);
+    sub_DllKawaigariArrange_00004F78(p->m_c, 1, 1, 0);
+    { Unk_DllKawaigariArrange_struct_00000648_34_C *c = p->m_c; s32 k = 3; sub_DllKawaigariArrange_00000180(c->m_4, 0, k, 1, 1); }
+    { Unk_DllKawaigariArrange_struct_00000648_34_C *c = p->m_c; s32 k = 0x16; sub_DllKawaigariArrange_00000180(c->m_4, 0, k, 1, 1); }
+    {  sub_DllKawaigariArrange_00000188(p->m_c->m_4, 0, 8, 0); }
+    {  sub_DllKawaigariArrange_00000188(p->m_c->m_4, 0, 0xD, 0); }
+    {  sub_DllKawaigariArrange_00000188(p->m_c->m_4, 0, 4, 0); }
+    { Unk_DllKawaigariArrange_struct_00000648_34_C *c = p->m_c; s32 k = 7; sub_DllKawaigariArrange_00000180(c->m_4, 0, k, 1, 1); }
+    { Unk_DllKawaigariArrange_struct_00000648_34_C *c = p->m_c; s32 k = 0xC; sub_DllKawaigariArrange_00000180(c->m_4, 0, k, 1, 1); }
+    { Unk_DllKawaigariArrange_struct_00000648_34_C *c = p->m_c; s32 k = 5; sub_DllKawaigariArrange_00000180(c->m_4, 0, k, 1, 1); }
+    {  s32 k = 3; sub_DllKawaigariArrange_00000190(p->m_10->m_18, k, 1); }
+    {  s32 k = 4; sub_DllKawaigariArrange_00000190(p->m_10->m_18, k, 1); }
+    sub_DllKawaigariArrange_00000198(0x60009, 0, -1, 0);
+    p->m_34 = 0;
+    p->m_36 = -0x14;
+    arg0->m_28 = 0;
+    return 0x11;
+}
