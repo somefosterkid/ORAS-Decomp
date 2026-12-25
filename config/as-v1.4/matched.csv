@@ -6097,6 +6097,7 @@ where,symbol,source,key
 0x003B3370,sub_main_003B3370,src/main/landlint/main_003B3370.cpp,59780e926262160b
 0x003B339C,sub_main_003B339C,src/main/landlint/main_003B339C.cpp,f8b9be6eb7ee1f09
 0x003B33A4,sub_main_003B33A4,src/main/landlint/main_003B33A4.cpp,c3cb3243e215b60e
+0x003B3470,sub_main_003B3470,src/main/landlint/main_003B3470.cpp,2d4164dc02d614be
 0x003B352C,sub_main_003B352C,src/main/autoport/main_003B352C.cpp,eb5955f3e3dbec94
 0x003B3558,sub_main_003B3558,src/main/autoport/main_003B3558.cpp,443be0cadb7731b3
 0x003B3588,sub_main_003B3588,src/main/landlint/main_003B3588.cpp,bd0adfde71f0b312
