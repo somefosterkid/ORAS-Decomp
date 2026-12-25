@@ -6,7 +6,11 @@
 
 #include "proto/f_DllBattle_000003A8.h"
 struct Unk_DllBattle_Slot;
-struct Unk_DllBattle_Ctx;
+// only the flag byte the command steps test is known here
+struct Unk_DllBattle_Ctx {
+    u8 m_unk00[0x81c];
+    u8 m_81c;
+};
 struct Unk_DllBattle_Target;
 struct Unk_DllBattle_SlotTable;
 struct Unk_DllBattle_Obj2;
@@ -184,6 +188,7 @@ public:
     bool Step6DF0(int *seq, const u32 *args);
     bool Step6E84(int *seq, const u32 *args);
     bool Step86E4(int *seq, const u32 *args);
+    bool Step8B34(int *seq, const u32 *args);
     bool Step9B54(int *seq, const u32 *args);
     bool StepB050(int *seq, const u32 *args);
     bool Step7360(int *seq, const u32 *args);
