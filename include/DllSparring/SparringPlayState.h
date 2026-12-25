@@ -253,7 +253,7 @@ struct SparringShot {
 };
 
 // one gauge over an opponent (DllSparring:0x0000CF5C changes its value)
-struct SparringGauge {
+struct SparringHpGauge {
     bool m_on;
     u8 unk_1[0x7];
     void *m_8;
@@ -263,15 +263,15 @@ struct SparringGauge {
     u8 unk_18[0xC];
 };
 
-struct SparringGaugeTable {
-    SparringGauge *m_gauges;
+struct SparringHpGaugeTable {
+    SparringHpGauge *m_gauges;
 };
 
 struct SparringPlayer {
     void *m_0;
     Unk_SparringTable *m_actors;  // +0x4
     u8 unk_8[0x8];
-    SparringGaugeTable *m_gauges;  // +0x10
+    SparringHpGaugeTable *m_gauges;  // +0x10
     u8 unk_14[0x8];
     SparringShot m_shot;  // +0x1C
     bool m_hit;           // +0x84
