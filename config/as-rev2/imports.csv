@@ -17676,7 +17676,7 @@ DllUSAreaFriendShip,000002B8,DllField,0007C030,0007C0D8,sub_DllField_0007C0D8,an
 DllUSAreaTenji,00000180,code.bin,0012FD48,0012FE90,sub_main_0012FE90,anon,moved
 DllUSAreaTenji,00000188,DllField,00087194,0008723C,f_DllField_0008723C,anon,moved
 DllUSAreaTenji,00000190,code.bin,003DC63C,003DC8FC,sub_main_003DC8FC,anon,moved
-DllUSAreaTenji,00000198,DllField,000D8FC0,000D9068,f_DllField_000D9068,anon,moved
+DllUSAreaTenji,00000198,DllField,000D8FC0,000D9068,sub_DllField_000D9068,anon,moved
 DllUSAreaTenji,000001A0,DllField,00015EB4,00015F04,f_DllField_00015F04,anon,moved
 DllUSAreaTenji,000001A8,DllField,000D9030,000D90D8,f_DllField_000D90D8,anon,moved
 DllUSAreaTenji,000001B0,DllField,00015A54,00015AA4,f_DllField_00015AA4,anon,moved
