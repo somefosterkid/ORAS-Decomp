@@ -311,19 +311,27 @@ template <> __forceinline AllocMoveArray<nw::gfx::SceneNode *>::~AllocMoveArray(
 
 namespace nw { namespace gfx {
 
-inline SceneNodeChildren::~SceneNodeChildren() {
-    SceneNode **begin = m_Array.m_Elements;
-    SceneNode **end = m_Array.m_End;
-    SceneNode **it = begin;
-    // the size is asked again in each turn: that is the count from 1 of the game (g6t3859)
-    for (s32 i = 1; (end - begin) + 1 > i;) {
+// one walk over the children: the size is asked again in each turn, that gives the count from 1 of the game
+template <typename I, typename F> __forceinline F ForEachChild(I begin, I end, F f) {
+    s32 i = 1;
+    I it = begin;
+    for (; (end - begin) + 1 > i;) {
         SceneNode *child = *it;
         ++i;
-        if (child != 0) {
-            child->m_Parent = 0;
-        }
+        f(child);
         ++it;
     }
+    return f;
+}
+struct ParentClearer {
+    __forceinline void operator()(SceneNode *node) const {
+        if (node != 0) {
+            node->m_Parent = 0;
+        }
+    }
+};
+inline SceneNodeChildren::~SceneNodeChildren() {
+    ForEachChild(m_Array.m_Elements, m_Array.m_End, ParentClearer());
 }
 
 } }
