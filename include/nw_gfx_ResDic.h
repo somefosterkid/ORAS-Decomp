@@ -15,6 +15,16 @@ struct ResDic {
     ResDicData *m_Data;
     explicit ResDic(ResDicData *data) : m_Data(data) {}
     bool IsValid() const { return m_Data != 0; }
+    // the same for a name that may be missing (code.bin 0x00313DE8)
+    s32 FindIndexOrNone(const char *name) {
+        if (IsValid() && name != 0) {
+            const ResDicEntry *entry = sub_main_004B2C04(this, name, sub_main_002FF220(name));
+            if (entry != 0) {
+                return static_cast<s32>(reinterpret_cast<const u8 *>(entry) - reinterpret_cast<const u8 *>(m_Data) - (sizeof(ResDicData) - sizeof(ResDicEntry))) >> 4;
+            }
+        }
+        return -1;
+    }
     // index of the entry called name, -1 without one
     s32 FindIndex(const char *name) {
         if (IsValid()) {

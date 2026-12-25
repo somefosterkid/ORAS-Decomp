@@ -282,6 +282,8 @@ template <> inline AllocMoveArray<nw::gfx::ResMaterialElement>::~AllocMoveArray(
 namespace nw { namespace gfx {
 class Material;
 class Model;
+class AnimBinding;
+class AnimGroup;
 
 // what the material resource copier (code.bin 0x00317850) hands back: the copy and the result (name guessed)
 struct ResMaterialCopy {
@@ -306,7 +308,15 @@ public:
     static const ut::RuntimeTypeInfo *GetTypeInfo() { return &data_006172DC; }
     u8 m_Pad04[4];
     ResModelData *m_Res;                          // +0x08
-    u8 m_Pad0C[0x158 - 0x0C];
+    u8 m_Pad0C[0x28 - 0x0C];
+    AnimBinding *m_AnimBinding;                   // +0x28 (code.bin 0x00313C00; SceneNode owns it through a MovePtr)
+    u8 m_Pad2C[0x30 - 0x2C];
+    bool m_Visible;                               // +0x30
+    u8 m_Pad31[0x148 - 0x31];
+    AnimGroup *m_MaterialAnimGroup;               // +0x148: the group of target type 2 and its index (code.bin 0x00313C00)
+    s32 m_MaterialAnimGroupIndex;                 // +0x14c
+    AnimGroup *m_VisibilityAnimGroup;             // +0x150: the group of target type 3 and its index
+    s32 m_VisibilityAnimGroupIndex;               // +0x154
     ArrayBuffer<u32> *m_Buffer158;                // +0x158
     ArrayBuffer<u32> *m_Buffer15C;                // +0x15c
     nw::ut::AllocMoveArray<Material *> m_Materials;   // +0x160
@@ -315,8 +325,8 @@ public:
     nw::ut::AllocMoveArray<ResMeshNodeVisibilityData> m_MeshNodeVisibilities;   // +0x178
     s32 m_BufferOption;                           // +0x188
     u8 m_Pad18C[0x1f5 - 0x18C];
-    bool m_1F5;                                   // +0x1f5
-    u8 m_Pad1F6;
+    bool m_1F5;                                   // +0x1f5: the original value of an animated visibility (code.bin 0x00313DE8)
+    bool m_IsBranchVisible;                       // +0x1f6
     u8 m_ShareFlags;                              // +0x1f7, bit 0: materials shared, bit 1: mesh node visibilities shared
     nw::ut::AllocMoveArray<bool> m_MeshVisibility;    // +0x1f8
     nw::ut::AllocMoveArray<bool> m_MeshNodeVisibilityFlags;   // +0x208
