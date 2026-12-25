@@ -2,8 +2,8 @@
 //! DllWazaOmoidashi:0x00002344 sub_DllWazaOmoidashi_00002344
 #include "types.h"
 #include "DllWazaOmoidashi/WazaListView.h"
-extern "C" void *sub_DllWazaOmoidashi_00000270(Unk_main_vtable_005DCC80_Target *target);
-extern "C" void sub_DllWazaOmoidashi_00000280(void *window, u32 slot, u32 id);
+#include "DllWazaOmoidashi/sub_DllWazaOmoidashi_00000270.h"
+#include "DllWazaOmoidashi/sub_DllWazaOmoidashi_00000280.h"
 extern "C" u32 sub_DllWazaOmoidashi_00000358(Unk_WazaListSource *source, int index, int kind);
 extern "C" u32 sub_DllWazaOmoidashi_00000388(Unk_WazaListLoader *loader, u32 id);
 extern "C" void sub_DllWazaOmoidashi_00000390(Unk_main_vtable_005DCC80_Target *target, int slot, u32 pane, int mode, u32 handle);
