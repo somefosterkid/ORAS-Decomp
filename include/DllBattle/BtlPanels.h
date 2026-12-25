@@ -26,7 +26,13 @@ struct Btl_PanelPoke {
 };
 
 struct Btl_Panel {
-    void* unk_0;
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    // number value into a pane of the layout (digits, then two flags)
+    virtual void setPaneNumber(gfl::grp::RenderTargetController* lyt, u32 pane, u32 value, u32 digits, u32 a, u32 b);
     Unk_main_LytUtil unk_4;
     u8 unk_C[0x10];
     void* unk_1C;
