@@ -98,6 +98,14 @@ struct Unk_main_EventContext {
     struct Unk_main_EventView *m_54;
 };
 
+// what the steps 0x003EF7F8 / 0x003EF844 wait on (their self argument)
+struct Unk_main_EventWait {
+    u8 unk_0[4];
+    u8 *m_4;
+    u8 unk_8[4];
+    u16 m_C;
+};
+
 // events built by constructors that are not inline (sizes from the allocations)
 class Unk_main_Event003E4C00 : public Unk_main_vtable_005D47C0 {
 public:
