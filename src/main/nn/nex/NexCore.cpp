@@ -167,7 +167,7 @@ u32 LockedBlockReader::ReadBits10() {
 }
 
 //! 0x0015308C _ZN2nn3nex17LockedBlockReader10ReadByte1AEv
-u8 LockedBlockReader::ReadByte1A() {
+u32 LockedBlockReader::ReadByte1A() {
     sub_00168E3C(this);
     u8 val = sub_0016BC00(this, 0)[0x1A];
     sub_main_00168DCC(this);
@@ -175,7 +175,7 @@ u8 LockedBlockReader::ReadByte1A() {
 }
 
 //! 0x001530B8 _ZN2nn3nex17LockedBlockReader10ReadByte1BEv
-u8 LockedBlockReader::ReadByte1B() {
+u32 LockedBlockReader::ReadByte1B() {
     sub_00168E3C(this);
     u8 val = sub_0016BC00(this, 0)[0x1B];
     sub_main_00168DCC(this);

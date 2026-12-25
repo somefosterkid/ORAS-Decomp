@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0014E3E4(void *a0);
+extern "C" void sub_main_0014E3E4(void *a0);
 
 #endif

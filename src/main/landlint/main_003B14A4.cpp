@@ -88,7 +88,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_main_003B14A4(void) {
-    s32 temp_r4;
+    u16 *temp_r4;
     s32 var_r0;
 
     temp_r4 = data_00617A04.m_2C;
