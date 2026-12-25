@@ -15,9 +15,8 @@ bool Unk_DllBattle_Cmd::Step7294(int *seq, const u32 *args) {
         break;
     case 1:
         if (sub_DllBattle_0003A630(m_target, seq, args_c) != 0) {
-            u32 uVar3 = *args_c;
             Unk_DllBattle_SlotTable *t = m_table;
-            f_DllBattle_000786E4(t->slot((u8)uVar3));
+            f_DllBattle_000786E4(t->slot((u8)(*args_c)));
             return true;
         }
         break;

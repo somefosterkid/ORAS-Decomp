@@ -22,7 +22,6 @@ static inline void CallForKind(Unk_DllBoxSlot *temp_r5, s32 kind, s32 zero) {
 }
 extern "C" void sub_DllBox_00003DC8(Unk_DllBoxMenu *arg0) {
     Unk_DllBoxSlot *temp_r4;
-    Unk_DllBoxSlot *temp_r5;
     Unk_DllBoxMenuView *temp_r7;
     Unk_DllBoxMenuOwner *&p4 = arg0->m_04.m_00;
     temp_r7 = arg0->m_50;
@@ -32,8 +31,7 @@ extern "C" void sub_DllBox_00003DC8(Unk_DllBoxMenu *arg0) {
     } else {
         sub_DllBox_00010C3C(temp_r7->m_00, data_DllBox_00021174, 5, &arg0->m_54);
         sub_DllBox_000118B4(arg0, 0x2C, 1);
-        temp_r5 = temp_r7->m_04;
-        CallForKind(temp_r5, 5, 0);
+        CallForKind(temp_r7->m_04, 5, 0);
     }
     temp_r4 = temp_r7->m_04;
     sub_DllBox_000122D0(arg0, 1, 0, sub_DllBox_00012334(temp_r4, sub_DllBox_000001E0(temp_r4->m_1c)));

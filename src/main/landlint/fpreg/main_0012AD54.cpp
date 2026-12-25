@@ -6,7 +6,6 @@
 extern "C" void sub_main_0012AD54(Unk_main_0012AD54_Scene **arg0, s32 arg1) {
     Unk_main_0012AD54_Link *temp_r6;
     u16 temp_r0_2;
-    Unk_main_0014D650_Target *temp_r0_3;
     Unk_main_0012AD54_List *temp_r0;
     Unk_main_0014D650_Obj *temp_r5;
     Unk_main_0012AD54_Link *var_r4;
@@ -22,8 +21,7 @@ extern "C" void sub_main_0012AD54(Unk_main_0012AD54_Scene **arg0, s32 arg1) {
                 if ((arg1 != 0xFFFF) && (temp_r0_2 != 0xFFFF) && (arg1 != temp_r0_2)) {
                 } else {
                     sub_main_0014D650(temp_r5);
-                    temp_r0_3 = temp_r5->m_10;
-                    temp_r0_3->vf13(temp_r5->m_b8);
+                    temp_r5->m_10->vf13(temp_r5->m_b8);
                 }
             }
             var_r4 = var_r4->m_4->m_c4;

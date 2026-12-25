@@ -11,7 +11,6 @@
 #include "DllUSPassage/Unk_DllUSPassage_vtable_000034E0.h"
 #include "DllUSGymElec/Unk_DllUSGymElec_vtable_00005198.h"
 
-
 // one menu entry per list entry of kind 2; false as soon as one fails
 static __forceinline bool SetEntries(Unk_DllUSPassage_vtable_000034E0 *self) {
     u32 n = 0;
@@ -29,12 +28,11 @@ static __forceinline bool SetEntries(Unk_DllUSPassage_vtable_000034E0 *self) {
 }
 
 extern "C" s32 sub_DllUSPassage_00001D5C(Unk_DllUSPassage_vtable_000034E0 *self, s32 arg1, s32 arg2, s32 arg3) {
-    u32 count = 0;
     switch (self->m_14) {
     case 0: {
         void *list = self->m_8->m_60->m_1c->m_14;
         self->m_18 = sub_DllUSPassage_000002A4(list);
-        self->m_1c = count;
+        self->m_1c = 0;
         for (u32 i = 0; i < self->m_18; i++) {
             if (sub_DllUSPassage_000002B4(sub_DllUSPassage_000002AC(list, i), 2) == 0) {
                 self->m_1c++;

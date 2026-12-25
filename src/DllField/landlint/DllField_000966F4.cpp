@@ -9,9 +9,8 @@
 extern "C" void sub_DllField_000966F4(Unk_DllField_SeqArgs_000966F4 *args)
 {
     FieldTrainerEyeWork *work = sub_DllField_000013E0(sub_DllField_00001048())->m_90;
-    Unk_DllField_SeqData_000966F4 *data = args->m_4;
-    u8 kind = data->m_0;
-    int value = data->m_1;
+    u8 kind = args->m_4->m_0;
+    int value = args->m_4->m_1;
     if ((kind != 0) && (kind != 1) && (kind != 5)) {
     } else {
         value = 6;

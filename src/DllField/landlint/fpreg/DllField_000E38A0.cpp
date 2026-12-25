@@ -60,7 +60,6 @@ extern "C" void sub_DllField_000E38A0(void *self, Unk_DllField_GroundTarget_E38A
     Vec3 dir;
     sub_DllField_00000D10(t->m_0, &dir);
     f32 dx = dir.x;
-    f32 dz = dir.z;
-        sub_DllField_000017B0(t->m_8, Vec3Init(0.0f, sub_DllField_00001F58(dx, dz) * 0.024543693f + 3.1415927f, 0.0f));
+        sub_DllField_000017B0(t->m_8, Vec3Init(0.0f, sub_DllField_00001F58(dx, dir.z) * 0.024543693f + 3.1415927f, 0.0f));
     }
 }

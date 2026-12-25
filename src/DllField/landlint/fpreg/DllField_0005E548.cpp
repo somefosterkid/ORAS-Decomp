@@ -29,10 +29,9 @@ extern "C" s32 sub_DllField_0005E548(void)
         t->m_1c[k] = 0;
     }
     t->m_0 = 0x5b;
-    u32* res = &t->m_0;
     if (sub_DllField_000029F8(a0, t->m_0) == 0) {
         t->m_80 = 1;
-        sub_DllField_00001988(a0, heap, *res, 0);
+        sub_DllField_00001988(a0, heap, t->m_0, 0);
     }
     void* v = o->m_1c->m_14;
     u32 cnt = sub_DllField_00000B28(v);

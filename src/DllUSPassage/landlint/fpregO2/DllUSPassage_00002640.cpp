@@ -14,7 +14,7 @@ Unk_DllUSPassage_vtable_00003520::Unk_DllUSPassage_vtable_00003520(Unk_DllUSPass
     m_3c = 0;
     m_8 = param;
     temp_r6 = param->m_heap;
-    { s32 rc = param->m_10; temp_r5 = rc; }
+    temp_r5 = param->m_10;
     var_r0 = sub_DllUSPassage_0000023C(0x40, temp_r6);
     if (var_r0 != 0) {
         var_r0 = sub_DllUSPassage_00000274(var_r0, temp_r6, temp_r5, 4, &data_DllUSPassage_0000321C, 4);

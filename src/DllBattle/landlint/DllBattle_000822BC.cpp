@@ -5,14 +5,13 @@
 
 extern "C" void sub_DllBattle_000822BC(BtlTask *task, BtlDelayTaskWork *work)
 {
-    s32 step = work->m_step;
-    if (step == 0) {
+    if (work->m_step == 0) {
         work->m_model->vf49();
         work->m_step++;
         return;
     }
-    if (step != 1) {
-        if (step == 2) {
+    if (work->m_step != 1) {
+        if (work->m_step == 2) {
             BtlTaskMgr *mgr = work->m_mgr;
             sub_DllBattle_00000E08(mgr->m_4, task);
             mgr->m_count--;

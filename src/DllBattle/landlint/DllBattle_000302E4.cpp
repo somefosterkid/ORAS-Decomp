@@ -17,7 +17,6 @@ extern "C" s32 sub_DllBattle_000302E4(s32, Unk_DllBattle_BtlSetup *setup, s32, U
     s32 var_r0_2;
     u32 temp_r0_3;
     u32 temp_r0;
-    u8 temp_r1;
     Unk_DllBattle_BtlRuleField *temp_r4;
 
     temp_r0 = arg4 - 2;
@@ -80,8 +79,7 @@ extern "C" s32 sub_DllBattle_000302E4(s32, Unk_DllBattle_BtlSetup *setup, s32, U
     case 11:
         temp_r4 = &setup->m_4->m_10->m_4;
         temp_r0_5 = sub_DllBattle_00000BE8(1);
-        temp_r1 = temp_r4->m_7;
-        switch (temp_r1) {
+        switch (temp_r4->m_7) {
         case 3:
         case 14:
 

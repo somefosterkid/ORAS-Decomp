@@ -17,10 +17,8 @@ extern "C" u32 sub_DllBattle_0007A934(void *mon, s32 id) {
         value = (u16) sub_DllBattle_0007A8BC(self, kind);
         stage = self->m_rank[0];
         if (stage < 0xD) {
-            const u8 *row = data_DllBattle_000DC410[stage];
-            const u8 *ratio = row;
-            u16 scaled = ratio[0] * value;
-            return sub_DllBattle_00000420(scaled, ratio[1]);
+            u16 scaled = data_DllBattle_000DC410[stage][0] * value;
+            return sub_DllBattle_00000420(scaled, data_DllBattle_000DC410[stage][1]);
         }
         sub_DllBattle_000003A8(0, 0, 0);
         return value;
@@ -28,10 +26,8 @@ extern "C" u32 sub_DllBattle_0007A934(void *mon, s32 id) {
         value = (u16) sub_DllBattle_0007A8BC(self, kind);
         stage = self->m_rank[1];
         if (stage < 0xD) {
-            const u8 *row = data_DllBattle_000DC410[stage];
-            const u8 *ratio = row;
-            u16 scaled = ratio[0] * value;
-            return sub_DllBattle_00000420(scaled, ratio[1]);
+            u16 scaled = data_DllBattle_000DC410[stage][0] * value;
+            return sub_DllBattle_00000420(scaled, data_DllBattle_000DC410[stage][1]);
         }
         sub_DllBattle_000003A8(0, 0, 0);
         return value;
@@ -39,10 +35,8 @@ extern "C" u32 sub_DllBattle_0007A934(void *mon, s32 id) {
         value = (u16) sub_DllBattle_0007A8BC(self, kind);
         stage = self->m_rank[2];
         if (stage < 0xD) {
-            const u8 *row = data_DllBattle_000DC410[stage];
-            const u8 *ratio = row;
-            u16 scaled = ratio[0] * value;
-            return sub_DllBattle_00000420(scaled, ratio[1]);
+            u16 scaled = data_DllBattle_000DC410[stage][0] * value;
+            return sub_DllBattle_00000420(scaled, data_DllBattle_000DC410[stage][1]);
         }
         sub_DllBattle_000003A8(0, 0, 0);
         return value;
@@ -50,8 +44,7 @@ extern "C" u32 sub_DllBattle_0007A934(void *mon, s32 id) {
         value = (u16) sub_DllBattle_0007A8BC(self, kind);
         stage = self->m_rank[3];
         if (stage < 0xD) {
-            const u8 *row = data_DllBattle_000DC410[stage];
-            const u8 *ratio = row;
+            const u8 *ratio = data_DllBattle_000DC410[stage];
             u16 scaled = ratio[0] * value;
             return sub_DllBattle_00000420(scaled, ratio[1]);
         }
@@ -61,10 +54,8 @@ extern "C" u32 sub_DllBattle_0007A934(void *mon, s32 id) {
         value = (u16) sub_DllBattle_0007A8BC(self, kind);
         stage = self->m_rank[4];
         if (stage < 0xD) {
-            const u8 *row = data_DllBattle_000DC410[stage];
-            const u8 *ratio = row;
-            u16 scaled = ratio[0] * value;
-            return sub_DllBattle_00000420(scaled, ratio[1]);
+            u16 scaled = data_DllBattle_000DC410[stage][0] * value;
+            return sub_DllBattle_00000420(scaled, data_DllBattle_000DC410[stage][1]);
         }
         sub_DllBattle_000003A8(0, 0, 0);
         return value;

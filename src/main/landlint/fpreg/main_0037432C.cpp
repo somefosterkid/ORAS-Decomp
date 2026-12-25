@@ -13,8 +13,6 @@ static __forceinline void Unregister(u32 area, void *addr) {
         sub_main_00137EB0(heap, area, addr);
 }
 static __forceinline void SetRect(Unk_ImageState *s, Unk_ImageRect r) { s->m_c = r; }
-static __forceinline void Set20(Unk_ImageState *s, const f32 &r) { s->m_20 = r; }
-static __forceinline void Set24(Unk_ImageState *s, const Unk_ImagePair &r) { s->m_24 = r; }
 extern "C" void sub_main_0037432C(void *object, s32 flag) {
     Unk_ImageState *self = static_cast<Unk_ImageState *>(object);
     if (self->m_40 != 0) {
@@ -52,10 +50,10 @@ extern "C" void sub_main_0037432C(void *object, s32 flag) {
     self->m_3c = 0;
     self->m_40 = 0;
     self->m_44 = 0;
-    Set20(self, v20);
+    self->m_20 = v20;
     self->m_48 = 0;
     self->m_2c = 0;
     self->m_30 = 0;
     self->m_34 = 0;
-    Set24(self, v24);
+    self->m_24 = v24;
 }

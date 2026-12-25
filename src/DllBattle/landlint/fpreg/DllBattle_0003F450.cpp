@@ -13,9 +13,8 @@
 
 extern s32 data_DllBattle_000E3488[];
 
-static inline s32 Btl_HeldKeys(Unk_DllBattle_vtable_000E57E0 *view) { return view->vf56(); }
 static __forceinline void PlaySeUnless_3F4(Unk_DllBattle_vtable_000E57E0 *p, s32 id, s32 d, s32 c) {
-    if (Btl_HeldKeys(p) == 0) sub_DllBattle_00000240(id, 0, c, d);
+    if ((p->vf56()) == 0) sub_DllBattle_00000240(id, 0, c, d);
 }
 extern "C" void sub_DllBattle_0003F450(Unk_DllBattle_vtable_000E57E0 *self) {
     Unk_DllBattle_vtable_000E57E0 *self_c = self;

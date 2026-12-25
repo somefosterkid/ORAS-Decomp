@@ -21,8 +21,7 @@ extern "C" u32 sub_DllField_00024C18(Unk_DllField_00024140_Field *self, FieldMov
     sub_DllField_00090314(&UStack_c0, self->m_10c->m_7C, self->m_10c);
     if (!((ctrl->m_24 == 2) && ((cVar1 = ctrl->m_14, cVar1 == 0xe || ((cVar1 == 0xf || cVar1 == 0x10) || cVar1 == 0x11))))) {
     } else {
-        s32 iVar3 = sub_DllField_00000DF0(ctrl->m_C);
-        if (iVar3 == 0) {
+        if ((sub_DllField_00000DF0(ctrl->m_C)) == 0) {
             return 0;
         }
         sub_DllField_0008F6EC(&UStack_50, self->m_10c->m_7C, self->m_10c);

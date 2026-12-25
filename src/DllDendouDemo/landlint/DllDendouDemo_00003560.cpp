@@ -12,16 +12,11 @@ static __forceinline bool Step(Unk_DllDendouDemo_Work *work) {
     return next == 5;
 }
 extern "C" s32 sub_DllDendouDemo_00003560(Unk_DllDendouDemo_vtable_00004334 *self) {
-    Unk_DllDendouDemo_Handle *handle;
     Unk_DllDendouDemo_Work *work;
-    {
-        Unk_DllDendouDemo_Work *rc = self->m_work;
-        work = rc;
-    }
+    work = self->m_work;
     if (!Step(work)) {
-        handle = work->m_28;
-        if (handle != 0) {
-            sub_DllDendouDemo_000026F0(handle->m_0);
+        if (work->m_28 != 0) {
+            sub_DllDendouDemo_000026F0(work->m_28->m_0);
         }
         return 0;
     }

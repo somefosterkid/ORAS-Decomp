@@ -13,7 +13,6 @@
 #include "DllSangoZukan/sub_DllSangoZukan_00000898.h"
 #include "DllSangoZukan/sub_DllSangoZukan_000175F8.h"
 
-
 static __forceinline void ReleaseOthers(Unk_ZukanLinkList *list) {
     for (s32 i = 0; i < 7; i++) {
         for (s32 j = 0; j < 7; j++) {
@@ -41,9 +40,8 @@ extern "C" s32 sub_DllSangoZukan_0000ED28(Unk_DllSangoZukan_vtable_00030F04 *sel
     switch (self->m_13c) {
     case 0:
         if (self->m_exit.m_kind != 2) {
-            Unk_ZukanLinkTask *task = self->m_18->m_44;
-            if (task != 0) {
-                task->m_4 = 6;
+            if (self->m_18->m_44 != 0) {
+                self->m_18->m_44->m_4 = 6;
             }
         }
         self->m_13c++;

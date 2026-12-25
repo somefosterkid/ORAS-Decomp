@@ -19,8 +19,6 @@ extern "C" void sub_DllSequence_000067B4(Unk_SeqCommand_000067B4 *self) {
         var_r0_2 = sub_DllSequence_00000440(var_r0_2, 0, 0, 0, 1, 0);
     }
     self->m_40 = var_r0_2;
-    Unk_SeqContext *ctx = self->m_c;
-    sub_DllSequence_0000A85C(self, ctx->m_280, self->m_2c, &self->m_34, static_cast<Unk_SeqContext_8 *>(ctx->m_8)->m_4, 1);
-    Unk_SeqContext *ctx2 = self->m_c;
-    sub_DllSequence_0000A85C(self, ctx2->m_280, self->m_30, &self->m_38, static_cast<Unk_SeqContext_8 *>(ctx2->m_8)->m_4, 1);
+    sub_DllSequence_0000A85C(self, self->m_c->m_280, self->m_2c, &self->m_34, static_cast<Unk_SeqContext_8 *>(self->m_c->m_8)->m_4, 1);
+    sub_DllSequence_0000A85C(self, self->m_c->m_280, self->m_30, &self->m_38, static_cast<Unk_SeqContext_8 *>(self->m_c->m_8)->m_4, 1);
 }
