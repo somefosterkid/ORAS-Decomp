@@ -4,7 +4,7 @@
 #include "main/Unk_main_0044E830.h"
 #include "main/sub_main_0011E1DC.h"
 extern Unk_main_0044E830 *data_00630F2C[];
-extern "C" void sub_main_0010D018(Unk_main_0044E830 *a0, s32 a1);
+#include "main/sub_main_0010D018.h"
 
 static __forceinline void Release(Unk_main_0044E830 *e)
 {
