@@ -17,6 +17,6 @@ struct Unk_main_TextWriter {
     pead::SafeString m_separator;
 };
 
-extern "C" void sub_main_003BACFC(pead::BufferedSafeStringBase<char> *out, const char *format, ...);
+#include "main/sub_main_003BACFC.h"
 
 #endif

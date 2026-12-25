@@ -5,12 +5,18 @@
 #include "Vec3.h"
 #include "DllField/FieldMoveActorModel.h"
 #include "DllField/FieldSysChain.h"
+#include "DllField/Unk_DllField_SrcHolder.h"
+
+namespace field { namespace mmodel { class MoveModelBase; } }
 
 // the actor of FieldEvActor, with the members this row touches
 struct Unk_DDDB0_Actor {
     u8 m_000[0x1d8];
     bool m_1d8;
-    u8 m_1d9[0x230 - 0x1d9];
+    u8 m_1d9[0x224 - 0x1d9];
+    field::mmodel::MoveModelBase *m_224;    // DllField 00084114: the model the position follows
+    Unk_DllField_SrcHolder *m_228;          // its joint 7, looked up once
+    Unk_DllField_SrcHolder *m_22c;          // the ground object, may be missing
     Vec3 m_230;
     union {
         u8 m_23c;

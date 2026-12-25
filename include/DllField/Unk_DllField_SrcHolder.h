@@ -19,6 +19,8 @@ struct Unk_DllField_SrcHolder {
     u32 m_28;
     u32 m_2c;
     Unk_0008461C_Src m_30;
+    u8 unk_pad[0xB4 - 0x30 - sizeof(Unk_0008461C_Src)];
+    Unk_DllField_SrcHolder *m_b4;   // DllField 00084114: the holder whose position is read
 };
 
 #endif

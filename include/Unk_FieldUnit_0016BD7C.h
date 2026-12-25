@@ -59,6 +59,10 @@ Unk_FieldUnit_Item_004E7428* sub_DllField_000050A8(Unk_FieldUnit_0016BD7C* unit)
 Unk_FieldUnit_Item_004E7554* sub_DllField_000050B0(Unk_FieldUnit_0016BD7C* unit);
 Unk_FieldUnit_Item_004E7260* sub_DllField_00000760(Unk_FieldUnit_0016BD7C* unit);
 bool sub_DllField_000005B0(Unk_FieldUnit_0016BD7C* unit);
+u32 sub_DllField_00000770(Unk_FieldUnit_0016BD7C* unit);
+void sub_DllField_00000778(Unk_FieldUnit_0016BD7C* unit);
+u32 sub_DllField_00000780(Unk_FieldUnit_0016BD7C* unit);
+void sub_DllField_00000788(Unk_FieldUnit_0016BD7C* unit);
 void sub_DllField_00000880(Unk_FieldUnit_0016BD7C* unit);
 void sub_DllField_00000890(Unk_FieldUnit_0016BD7C* unit);
 u32 sub_DllField_000005B8(Unk_FieldUnit_0016BD7C* unit);

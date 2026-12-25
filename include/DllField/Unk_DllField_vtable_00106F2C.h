@@ -10,6 +10,9 @@ struct Unk_DllField_vtable_00106F2C_Poly {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(u32 a1);
+    struct Unk_DllField_Owner_00012A24 *m_04;  // +0x4
+    u8 unk_08[0x20 - 0x8];
+    struct Unk_DllField_Request_00012A24 *m_20;  // +0x20
 };
 
 // module DllField; vtable of 9 slots
