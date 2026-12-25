@@ -3,6 +3,7 @@
 #include "types.h"
 // names are guesses; offsets are the game's
 struct Unk_main_Heap;
+struct Unk_Source_004922CC;
 struct Unk_Owner_004922CC {
     u32 m_0;
     Unk_main_Heap *m_4;
@@ -33,7 +34,7 @@ class Unk_Object_004922CC {
 public:
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Unk_Owner_004922CC *owner, s32 arg);
+    virtual void vf2(Unk_Owner_004922CC *owner, Unk_Source_004922CC *source);
     virtual void vf3();
     virtual void vf4(Unk_Desc_004922CC *desc);
     u8 pad_4[0x40];
