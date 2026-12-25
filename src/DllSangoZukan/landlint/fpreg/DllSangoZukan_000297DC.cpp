@@ -14,7 +14,7 @@ typedef double f64;
 extern Unk_data_DllSangoZukan_000383C0 data_DllSangoZukan_000383C0[];
 extern "C" s32 sub_DllSangoZukan_00000F68(s32, f32, f32, f32);
 extern "C" s32 sub_DllSangoZukan_00000F78(s32, s32);
-extern "C" s32 sub_DllSangoZukan_00000F80(s32);
+extern "C" s32 sub_DllSangoZukan_00000F80(Unk_DllSangoZukan_Part38 *);
 extern "C" void sub_DllSangoZukan_00028C88(Unk_DllSangoZukan_struct_000296B4 *);
 extern "C" void sub_DllSangoZukan_00028DC0(Unk_DllSangoZukan_struct_000296B4 *);
 extern "C" void sub_DllSangoZukan_00028EEC(Unk_DllSangoZukan_struct_000296B4 *);
