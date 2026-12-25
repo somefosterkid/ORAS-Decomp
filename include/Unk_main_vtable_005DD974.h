@@ -36,6 +36,17 @@ struct Unk_DDA20_Res {
     Unk_DDA20_Entry *m_40;
 };
 
+struct Unk_main_0031F574_Obj;
+// a counted list of objects (code.bin 0x00374DC8)
+struct Unk_DDA20_ObjList {
+    Unk_main_0031F574_Obj **m_0;
+    u16 m_4;
+};
+struct Unk_DDA20_Source {
+    u8 m_0[0x30];
+    Unk_DDA20_ObjList *m_30;
+};
+
 class Unk_main_vtable_005DDA20 {
 public:
     Unk_main_vtable_005DDA20();  // 0x00374E7C
@@ -44,7 +55,8 @@ public:
     u32 m_8;
     void *m_c;  // +0xc, classgrow: game access sites
     void *m_10;  // +0x10, classgrow: game access sites
-    u8 unk_14[0x8];
+    u32 m_14;  // +0x14, passed on by code.bin 0x00374DC8
+    u8 unk_18[0x4];
     void *m_1c;  // +0x1c, classgrow: game access sites
     u8 unk_20[0x8];
     Unk_DDA20_Res *m_28;
@@ -53,7 +65,7 @@ public:
     u32 m_34;
     u32 m_38;  // +0x38, classgrow: game access sites
     u32 m_3c;
-    u32 m_40;
+    Unk_DDA20_Source *m_40;
     u32 m_44;
     u32 m_48;
 };
