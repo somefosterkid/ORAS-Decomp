@@ -16,6 +16,10 @@ struct Unk_001EBD94_Save {
 
 struct Unk_001EBD94_Holder {
     Unk_001EBD94_Save *m_0;
+    u8 unk_4[0x1f8];
+    u8 m_1fc;  // +0x1fc: cleared by DllTitle:0x000188A4, like the two after it
+    u8 m_1fd;
+    u8 m_1fe;
 };
 
 struct Unk_001EBD94_Game {

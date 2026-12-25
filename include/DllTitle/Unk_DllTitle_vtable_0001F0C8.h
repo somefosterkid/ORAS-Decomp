@@ -30,7 +30,7 @@ public:
     Unk_DllTitle_vtable_0001F0C8() : m_c(0) {
         m_10[0] = 0;
         m_10[1] = 0;
-        m_18[0] = 0;
+        m_10[2] = 0;
     }
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
@@ -40,8 +40,7 @@ public:
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
     const Unk_DllTitle_VideoInfo *m_c;    // +0xc: its second one (layout kind 6)
-    void *m_10[2];   // +0x10: pixel buffers of m_8
-    void *m_18[1];   // +0x18: pixel buffer of m_c
+    void *m_10[3];   // +0x10: pixel buffers: two of m_8, one of m_c
     s32 m_1c[2];     // +0x1c: texture widths of m_8
     s32 m_24[1];     // +0x24: texture width of m_c
     s32 m_28;
@@ -65,7 +64,7 @@ public:
             return false;
         }
         if (m_c && m_c->m_8 == 6) {
-            if (!sub_DllTitle_0001335C(this, ctx, m_c, m_18, &m_34[2], m_24)) {
+            if (!sub_DllTitle_0001335C(this, ctx, m_c, &m_10[2], &m_34[2], m_24)) {
                 return false;
             }
             m_30 = 0x401;

@@ -6,7 +6,7 @@
 // The game global data_DllTitle_00022D80 (address name: no RTTI), members at the offsets its users touch
 // (g6t903 globmint: 2 functions agree on every width; pads between).
 struct Unk_DllTitle_Global_00022D80 {
-    void *m_0;               // +0x0
+    void *(*m_0)(u32 size);  // +0x0
     void (*m_4)(void *block);  // +0x4
 };
 

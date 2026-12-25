@@ -85,7 +85,7 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" void sub_DllTitle_0001C924(void *arg0, void (*arg1)(void *)) {
+extern "C" void sub_DllTitle_0001C924(void *(*arg0)(u32), void (*arg1)(void *)) {
     sub_DllTitle_00000848(0, 0x30000022);
     data_DllTitle_00022D80.m_0 = arg0;
     data_DllTitle_00022D80.m_4 = arg1;

@@ -4,9 +4,17 @@
 
 #include "types.h"
 
+// what an entry points at
+struct Unk_DllTitle_FrameInfo_0000E3D8 {
+    u64 m_0;
+    u8 unk_8[8];
+    u8 m_10;
+    s8 m_11;
+};
+
 struct Unk_DllTitle_struct_0000E3D8_Entry {
     u32 m_0;
-    s32 m_4;
+    Unk_DllTitle_FrameInfo_0000E3D8 *m_4;
     u8 m_8[8];
 };
 

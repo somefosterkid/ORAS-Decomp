@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllTitle:0x00012178 sub_DllTitle_00012178
 #include "types.h"
+#include "DllTitle/sub_DllTitle_00012178.h"
 #include "DllTitle/Unk_DllTitle_FileTable.h"
 #include "DllTitle/Unk_DllTitle_Os.h"
 #include "DllTitle/sub_DllTitle_00000320.h"

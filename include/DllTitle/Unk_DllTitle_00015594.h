@@ -16,7 +16,8 @@ struct Unk_DllTitle_00015594_Job {
 };
 
 struct Unk_DllTitle_00015594_Queue {
-    u8 unk_0[7];
+    u8 unk_0[6];
+    u8 m_6;
     u8 m_7;
     Unk_DllTitle_00015594_Job m_jobs[4];  // +0x08
     volatile u32 m_writeCount;            // +0x58: counted up by one thread

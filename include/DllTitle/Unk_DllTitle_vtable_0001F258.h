@@ -18,6 +18,8 @@ struct Unk_DllTitle_vtable_0001F258_Poly {
     void SetScene(Unk_DllTitle_vtable_0001F258 *scene) { m_8 = scene; }
     virtual ~Unk_DllTitle_vtable_0001F258_Poly() {}  // slots 0,1; the destructor of 0001F280 calls nothing for it (DllTitle:00016E0C)
     virtual void vf2();
+    virtual s32 vf3();
+    virtual void vf4();
 
     Unk_DllTitle_vtable_0001F2A8 *m_4;  // +0x4
     Unk_DllTitle_vtable_0001F258 *m_8;  // +0x8
@@ -46,7 +48,9 @@ public:
     Unk_DllTitle_vtable_0001F258_Poly *m_c;  // +0xc, 7 fn, slots called: 0x4
     Unk_DllTitle_vtable_0001F258_Poly *m_10;  // +0x10, 3 fn, slots called: 0x4,0x8
     u32 m_14;  // +0x14, 3 fn
-    u8 unk_18[0x20];
+    u8 unk_18[0x4];
+    u8 *m_1c;  // +0x1c: flag set when the movie ends
+    u8 unk_20[0x18];
     u32 m_38;  // +0x38, 4 fn
     u8 unk_3C[0xc];
     Unk_DllTitle_vtable_0001F258_Poly *m_48;  // +0x48, 4 fn, slots called: 0x4

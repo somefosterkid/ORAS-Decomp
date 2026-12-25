@@ -30,7 +30,7 @@ struct Unk_DllTitle_VideoTex {
     f32 m_f8;      // +0xf8
     u8 m_fc;       // +0xfc
     u8 m_fd;       // +0xfd
-    u32 m_100;     // +0x100
+    void *m_100;   // +0x100: owned object
 };
 struct Unk_DllTitle_VideoTexOwner {
     u8 unk_0[4];
