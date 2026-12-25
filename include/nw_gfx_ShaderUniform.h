@@ -6,6 +6,7 @@
 #ifndef NW_GFX_SHADERUNIFORM_H
 #define NW_GFX_SHADERUNIFORM_H
 #include "types.h"
+#include "MathTypes.h"
 #include "nw_gfx_Model_g6t888.h"
 
 #include "main/gfx_CommandCursor.h"
@@ -54,6 +55,7 @@ struct ResShaderProgramData {
     ResPtr<ResPtr<ResShaderSymbolData> > m_Symbols;      // +0x18
     u8 m_Pad1C[0x68 - 0x1c];
     s32 m_VertexLightCount;                              // +0x68: how many vertex lights the program can take (name guessed)
+    s32 m_VertexLightRegisters;                          // +0x6c: of light 0; each light has six, light 1 the six below (0x002F478C)
 };
 
 // a material's value for one symbol of the program
@@ -127,6 +129,34 @@ inline void PutShaderUniform(ShaderUniformState *state, const ResShaderSymbolDat
             PutShaderFloats(kVertexFloatIndexHeader, reg, sub_main_0019B5A8, value);
         }
     }
+}
+
+// write one vector into the vertex shader float uniform reg
+inline void PutVertexVec4(s32 reg, const Vec4 &value) {
+    u32 *cmd = data_0061E0BC;
+    cmd[0] = reg + 0x80000000;
+    cmd[1] = kVertexFloatIndexHeader;
+    sub_main_0019B5A8(cmd + 2, reinterpret_cast<const u32 *>(&value));
+    data_0061E0BC += 6;
+}
+
+// the registers of one vertex light, from the start of the light before it (names guessed from what 0x002F478C puts there)
+enum VertexLightRegister {
+    VERTEX_LIGHT_AMBIENT = -6,
+    VERTEX_LIGHT_DIFFUSE,
+    VERTEX_LIGHT_POSITION,
+    VERTEX_LIGHT_SPOT_DIRECTION,
+    VERTEX_LIGHT_ATTENUATION,
+    VERTEX_LIGHT_SPOT_FACTOR,
+    VERTEX_LIGHT_REGISTER_END = 0x19
+};
+
+inline void PutVertexLightVec4(s32 reg, const Vec4 &value) { PutVertexVec4(reg + VERTEX_LIGHT_REGISTER_END, value); }
+
+// the same register and its value, for one write shared by several kinds of light
+inline void PickVertexLightVec4(s32 *outReg, const Vec4 **outValue, s32 reg, const Vec4 &value) {
+    *outReg = reg + VERTEX_LIGHT_REGISTER_END;
+    *outValue = &value;
 }
 
 // write rows 1..4 of a matrix into the vertex shader float uniforms from register reg

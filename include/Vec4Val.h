@@ -14,6 +14,7 @@ struct Vec4Val : public Vec4 {
 
     Vec4Val operator+(const Vec4Val &o) const { return Vec4Val(x + o.x, y + o.y, z + o.z, w + o.w); }
     Vec4Val operator-(const Vec4Val &o) const { return Vec4Val(x - o.x, y - o.y, z - o.z, w - o.w); }
+    Vec4Val operator-() const { return Vec4Val(-x, -y, -z, -w); }
     Vec4Val operator*(f32 s) const { return Vec4Val(x * s, y * s, z * s, w * s); }
     Vec4Val &operator+=(const Vec4Val &o) { x += o.x; y += o.y; z += o.z; w += o.w; return *this; }
 };
