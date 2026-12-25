@@ -9,7 +9,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBox_000003A8(s32, int, int);
+#include "DllBox/sub_DllBox_000003A8.h"
 
 
 
