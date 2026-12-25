@@ -6803,7 +6803,7 @@ DllField,00005138,code.bin,0043EB60,0043ED40,sub_0043ED40,anon,moved
 DllField,00005140,code.bin,0011C368,0011C448,sub_0011C448,anon,moved
 DllField,00005148,code.bin,003E19D0,003E1CD0,sub_003E1CD0,anon,moved
 DllField,00005150,code.bin,0043EA00,0043EBE0,sub_0043EBE0,anon,moved
-DllField,00005158,code.bin,0036A5B0,0036A834,sub_0036A834,anon,aligned
+DllField,00005158,code.bin,0036A5B0,0036A834,sub_main_0036A834,anon,aligned
 DllField,00005160,code.bin,00441738,00441918,sub_00441918,anon,moved
 DllField,00005168,code.bin,0018498C,0018490C,sub_0018490C,anon,moved
 DllField,00005170,code.bin,004E74A4,004E76A0,sub_main_004E76A0,anon,moved
