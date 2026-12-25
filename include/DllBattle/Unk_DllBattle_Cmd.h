@@ -5,7 +5,11 @@
 
 #include "proto/f_DllBattle_000003A8.h"
 struct Unk_DllBattle_Slot;
-struct Unk_DllBattle_Ctx;
+// the flow's owner as the script commands see it (BtlServer of BtlEventVar.h: +0x81c is a flag byte)
+struct Unk_DllBattle_Ctx {
+    u8 m_unk00[0x81c];
+    u8 m_81c;
+};
 struct Unk_DllBattle_Target;
 struct Unk_DllBattle_SlotTable;
 struct Unk_DllBattle_Obj2;
@@ -55,8 +59,14 @@ void f_DllBattle_00051104(void *handle);          // forwards to 0x51108
 void *f_DllBattle_00075D34(u32 a, u8 id);
 void f_DllBattle_0003EE2C(Unk_DllBattle_Target *p, u8 id);
 bool f_DllBattle_00045784(Unk_DllBattle_Target *p);
-void f_DllBattle_000788E8(Unk_DllBattle_Target *p, u16 id, u32 o);
+void f_DllBattle_000788E8(Unk_DllBattle_Target *p, u16 id, u32 *o);
 bool f_DllBattle_0007B274(Unk_DllBattle_Target *p);
+void f_DllBattle_000449F8(Unk_DllBattle_Target *p, u32 n, u8 *list);
+bool f_DllBattle_00042778(Unk_DllBattle_Target *p);
+struct Unk_DllBattle_Slot;
+void f_DllBattle_000786E4(Unk_DllBattle_Slot *s);
+void f_DllBattle_000413F8(Unk_DllBattle_Target *p, s32 view, bool a);
+void f_DllBattle_0002B170(bool same);
 struct Unk_DllBattle_Slot {
     void *m_0;
     u8 m_unk04[0xA];
@@ -88,6 +98,22 @@ struct Unk_DllBattle_Slot {
 struct Unk_DllBattle_SlotTable {
     u8 m_unk00[0x84];
     Unk_DllBattle_Slot *m_slot[24];
+
+    Unk_DllBattle_Slot *slot(u32 index) {
+        if (index >= 24) {
+            f_DllBattle_000003A8(0, 0, 0);
+        }
+        if (m_slot[index] == 0) {
+            f_DllBattle_000003A8(0, 0, 0);
+        }
+        return m_slot[index];
+    }
+};
+
+// sixteen slot ids and their number: the built-in list of the command object and the one that can replace it
+struct Unk_DllBattle_IdList {
+    u32 m_ids[16];
+    u8 m_num;
 };
 
 // Battle script command handler object (unknown identity).
@@ -103,10 +129,16 @@ public:
     Unk_DllBattle_Snd40 *m_snd40;
     u8 m_unk44[0x84];
     Unk_DllBattle_Target *m_target;
-    u8 m_unkCC[0xb4];
-    u32 m_list180[16];
-    u8 m_unk1C0[4];
-    u32 *m_list1C4;
+    u8 m_unkCC[0x94];
+    u32 m_160;
+    u8 m_unk164[0x1c];
+    Unk_DllBattle_IdList m_list180;
+    Unk_DllBattle_IdList *m_list1C4;
+    u8 m_unk1C8[0xb0];
+    u8 m_278[16];
+
+    // true while the command still has to wait (compiled to a constant and removed by the linker)
+    static bool IsBusy();
 
     bool Step92A8(int *seq);
     bool Step86E4(int *seq, const u32 *args);
@@ -122,6 +154,10 @@ public:
     bool CmdSlotClearFlags(u32 unused, const u32 *args);
     bool StepF8C8(int *seq, const u32 *args);
     bool StepF2F0(int *seq, const u32 *args);
+    bool StepC300(int *seq, const u32 *args);
+    bool StepDCC0(int *seq, const u32 *args);
+    bool StepF744(int *seq, const u32 *args);
+    bool StepF7FC(int *seq, const u32 *args);
 };
 
 #endif
