@@ -32,6 +32,20 @@ struct Unk_main_AnimTracks {
     u8 m_22;
 };
 
+// The object with the tracks at +4: the values of the current frame, and a copy of them (0x003AF190).
+struct Unk_main_MotionValues {
+    u8 unk_0[4];
+    Unk_main_AnimTracks m_4;
+    u32 *m_28;              // one value per track
+    u32 *m_2C;              // copy of m_28, or 0
+    u8 unk_30[0xc];
+    Unk_main_Heap *m_3C;
+    u8 unk_40[8];
+    u8 m_48;                // joint count
+};
+
+extern "C" s32 sub_main_003AF9FC(Unk_main_AnimTracks *self, const u16 *file, s32 capacity, Unk_main_Heap *heap);
+
 // the curves of the types 0-4
 extern const f32 *const data_00617958[];
 
