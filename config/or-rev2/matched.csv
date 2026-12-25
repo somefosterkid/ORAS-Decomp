@@ -4512,6 +4512,7 @@ where,symbol,source,key
 0x0034FB38,Unk_main_vtable_005DD21C::~Unk_main_vtable_005DD21C@D0,src/main/Unk_main_vtable_005DD21C.cpp,52873b4657961f7c
 0x0034FBA0,Unk_main_vtable_005DD21C::~Unk_main_vtable_005DD21C@D1,src/main/Unk_main_vtable_005DD21C.cpp,302567a06e0a9859
 0x0034FC04,sub_0034FC04,src/main/generated/tiny_002.cpp,7d610bb196d4f2a7
+0x0034FC18,sub_main_0034FC18,src/main/landlint/fpreg/main_0034FC18.cpp,6e22aa6633fdac5a
 0x0034FD94,sub_main_0034FD94,src/main/g6t4843/main_0034FD94.cpp,c2c5cb8bedd76068
 0x0034FDA8,sub_main_0034FDA8,src/main/g6t4843/main_0034FDA8.cpp,540f9ad12f950b34
 0x0034FEB0,sub_main_0034FEB0,src/main/g6t4843/main_0034FEB0.cpp,26e299768a3d8d86
@@ -4590,6 +4591,7 @@ where,symbol,source,key
 0x00354EEC,sub_main_00354EEC,src/main/autoport/main_00354CB4.cpp,f5958985e4002f19
 0x00354F14,sub_main_00354F14,src/main/landlint/fpregO2/main_00354F14.cpp,689888502283c955
 0x00354F48,sub_00354F48,src/main/generated/tiny_002.cpp,e1aec962d7dcc597
+0x00354FCC,_ZN24Unk_main_vtable_005DD3D4C1EP13Unk_main_HeapS1_jjP24Unk_main_vtable_005DD5D4,src/main/landlint/fpreg/main_00354FCC.cpp,34f1285363caabe9
 0x0035509C,_ZN24Unk_main_vtable_005DD3D4D0Ev,src/main/landlint/fpreg/main_0035509C.cpp,65f795be7e6830f5
 0x00355100,Unk_main_vtable_005DD3D4D1Ev,src/main/unsorted/Unk_main_vtable_005DD3D4.cpp,975a489cc3021e25
 0x00355160,sub_00355160,src/main/generated/tiny_002.cpp,34f544a54dffe6a1
@@ -4767,6 +4769,7 @@ where,symbol,source,key
 0x00361FFC,sub_00361FFC,src/main/unsorted/Unk_main_small_00353EDC.cpp,a78fb35242010dc2
 0x00362014,sub_00362014,src/main/unsorted/Unk_main_small_00353EDC.cpp,f1776082c667429c
 0x00362034,sub_main_00362034,src/main/landlint/main_00362034.cpp,e6ea2b4ff7497d48
+0x003621C4,sub_main_003621C4,src/main/landlint/fpreg/main_003621C4.cpp,c2aee7b02f02912a
 0x00362248,sub_main_00362248,src/main/landlint/main_00362248.cpp,483b7116b73675c3
 0x003622A0,sub_main_003622A0,src/main/main_003622A0.cpp,dbf6e9583a352be9
 0x003623A0,sub_main_003623A0,src/main/g6t4855/main_003623A0.cpp,3c53efdbcaedfa9b
