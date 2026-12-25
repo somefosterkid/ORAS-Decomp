@@ -68,7 +68,7 @@ struct SparringStepShot {
 };
 
 struct SparringVolleyShot {
-    u8 unk_0[0x2];
+    u16 m_effect;   // 0xFFFF: none, its file goes to m_paths
     u16 m_wait;     // +0x2
     Unk_DllSparring_Quat m_4;
     u16 m_14;
@@ -82,6 +82,11 @@ struct SparringVolley {
     SparringVolleyShot m_shots[10];  // +0x4
 };
 
+// the flight data of one volley shot (file 0x7E)
+struct SparringVolleyPath {
+    u8 unk_0[0x40];
+};
+
 struct SparringMemberRecord {
     u8 unk_0[0x2];
     u16 m_maxHp;
@@ -89,7 +94,11 @@ struct SparringMemberRecord {
     f32 m_8;
     u16 m_power;            // +0xC
     u16 m_e;
-    u8 unk_10[0x9];
+    u16 m_phaseFile;        // +0x10, file of m_phases, 0xFFFF: none (the file numbers below too)
+    u16 m_downFile;         // +0x12
+    u16 m_hitFile;          // +0x14
+    u16 m_16;               // +0x16, file of m_584
+    u8 unk_18[0x1];
     u8 m_angryKind;         // +0x19, 0: damage, 1: time
     u8 m_angryRate;         // +0x1A, percent
     u8 m_calmKind;          // +0x1B
@@ -98,29 +107,72 @@ struct SparringMemberRecord {
     f32 m_20;
     u16 m_angryPower;       // +0x24
     u16 m_26;
-    u8 unk_28[0x4];
+    u16 m_angryPhaseFile;   // +0x28
+    u8 unk_2A[0x2];
     SparringMarkerPoint m_2c[8];
     u8 unk_AC[0x12];
     u16 m_motions[9];       // +0xBE
-    u16 m_joints[4];        // +0xD0
+    u16 m_joints[3];        // +0xD0
+    u16 m_helperFile;       // +0xD6, 0xFFFF: no SparringHelperRecord
     u16 m_d8[3];            // 0xFFFF: marker set not used
-    u8 unk_DE[0xE];
+    u16 m_de;               // file of m_518
+    u8 unk_E0[0xC];
     SparringPhase m_phases[10];        // +0xEC
     SparringPhase m_angryPhases[10];   // +0x164
     SparringStep m_steps[10];          // +0x1DC
     SparringStep m_angrySteps[10];     // +0x344
     SparringMarkerSlot m_4ac[3];
     SparringMarkerSlot m_518;
-    u8 unk_53C[0x4];
-    u16 m_downMotion;       // +0x540, index into m_motions
-    u8 unk_542[0x22];
-    u16 m_hitMotion;        // +0x564, index into m_motions
-    u8 unk_566[0x42];
+    SparringStep m_downStep;            // +0x53C
+    SparringStep m_hitStep;             // +0x560
+    SparringStep m_584;
     SparringStepShot m_shots[10];       // +0x5A8
     SparringStepShot m_angryShots[10];  // +0x670
     SparringVolley m_volleys[10];       // +0x738
     SparringVolley m_angryVolleys[10];  // +0x10C0
-    u8 unk_1A48[0x3200];
+    SparringVolleyPath m_paths[10][10];       // +0x1A48, by step and volley shot
+    SparringVolleyPath m_angryPaths[10][10];  // +0x3348
+};
+
+// one attack of a helper (DllSparring:0x00013E74 picks it)
+struct SparringHelperPhase {
+    u8 unk_0[0x2];
+    u16 m_rate;      // +0x2, percent, 0: end of the list
+    u16 m_stepFile;  // +0x4, 0xFFFF: none
+    u8 unk_6[0x2];
+    u16 m_wait;      // +0x8, frames before it can be taken again
+    u8 unk_A[0x2];
+};
+
+struct SparringHelperStep {
+    u8 unk_0[0x10];
+    u16 m_after;     // +0x10, frames
+    u16 m_kind;      // +0x12, as in SparringStep: 4..0x53 is a shot
+    f32 m_14;
+    u16 m_18;        // 0: no shot
+    u16 m_before;    // +0x1A, frames
+    u8 unk_1C[0x8];
+};
+
+// the helper of an opponent, the same size and file places as the opponent's own record
+struct SparringHelperRecord {
+    u8 unk_0[0x10];
+    u16 m_phaseFile;        // +0x10
+    u16 m_downFile;         // +0x12
+    u16 m_hitFile;          // +0x14
+    u16 m_16;
+    u8 unk_18[0xD4];
+    SparringHelperPhase m_phases[10];   // +0xEC
+    u8 unk_164[0x78];
+    SparringHelperStep m_steps[10];     // +0x1DC
+    u8 unk_344[0x1F8];
+    SparringHelperStep m_downStep;      // +0x53C
+    SparringHelperStep m_hitStep;       // +0x560
+    SparringHelperStep m_584;
+    SparringStepShot m_shots[10];       // +0x5A8
+    u8 unk_670[0xC8];
+    SparringVolley m_volleys[10];       // +0x738
+    u8 unk_10C0[0x3B88];
 };
 
 struct SparringMemberEntry {
@@ -133,13 +185,22 @@ struct SparringMemberHead {
     u16 m_seconds;  // +0x2
     u8 unk_4[0x8];
     SparringMemberEntry m_members[4];  // +0xC
+    u16 m_1c;
+    u8 unk_1E[0x2];
 };
+
+struct Unk_main_Heap;
 
 extern "C" void sub_DllSparring_000001D0(u32 a, u32 b, u32 c);
 
 struct SparringMemberTable {
     SparringMemberHead *m_head;
     SparringMemberRecord *m_records;
+    SparringHelperRecord *m_helpers;  // +0x8
+
+    // reads all files of a sparring course: one archive per kind of file
+    void Load(Unk_main_Heap *heap, u32 course, u32 headArc, u32 memberArc, u32 helperArc, u32 stepArc, u32 helperStepArc,
+              u32 phaseArc, u32 helperPhaseArc, u32 shotArc, u32 volleyArc, u32 pathArc);
 
     __forceinline const SparringMemberHead &Head() {
         if (m_head == 0) {

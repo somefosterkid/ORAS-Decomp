@@ -5,10 +5,12 @@
 
 // Tables DllUSGymFlight:0x00001408 walks (g6t2758). Guessed names; only the offsets are the game's.
 
-// a list of indices into the position table
+// a list of indices into the position table; the static initializer (0x000023C4) builds 35 of them, each over its own
+// constant byte array
 struct Unk_DllUSGymFlight_IndexList {
     s32 m_count;
-    u8 *m_data;
+    const u8 *m_data;
+    Unk_DllUSGymFlight_IndexList(s32 count, const u8 *data) : m_count(count), m_data(data) {}
 };
 
 // eight lists, one per phase; copied as one block

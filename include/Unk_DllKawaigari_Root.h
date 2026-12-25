@@ -2,7 +2,9 @@
 #define UNK_DLLKAWAIGARI_ROOT_H
 
 #include "types.h"
+#include "Vec3.h"
 struct Unk_KawaigariEnv_28;
+struct Unk_QuadCamera;
 
 // The classes, their fields and their names are guesses: only the offsets are the game's.
 
@@ -47,8 +49,9 @@ class Unk_KawaigariSub {
 public:
     u8 unk_0[0x14];
     void* m_14;
-    void* m_18;
-    u8 unk_1c[0x24];
+    Unk_QuadCamera* m_18;           // the lower screen's camera
+    Unk_QuadCamera* m_1c;           // the upper screen's camera
+    u8 unk_20[0x20];
     Unk_KawaigariNode* m_40[3];     // released by ~LoveFoodEat (vf_1c(0)), count at Root::m_34
     u8 unk_4c[0x1C];
     Unk_KawaigariNode* m_68;
@@ -90,6 +93,8 @@ public:
     u8 unk_24[4];
     Unk_KawaigariEnv_28 *m_28;  // +0x28, landlint_m2c owner fold
     Unk_KawaigariBuf* m_2c;
+    u8 unk_30[0x14];
+    u16 m_44;                       // the species shown (sub_DllKawaigari_0001F850 compares it with 0x206)
 };
 
 class Unk_KawaigariSlotObj {
@@ -124,13 +129,18 @@ struct KgMainFace {
     f32 m_d8;  // main +0x134
     u8 unk_dc[8];
     u32 m_e4;  // main +0x140
-    u8 unk_e8[0x20];
-    f32 m_108;  // main +0x164: radians
+    u8 unk_e8[0xC];
+    Vec3 m_f4;  // main +0x150: the pet's position (sub_DllKawaigari_0001F424 puts it into the look-at matrix)
+    f32 m_100;  // main +0x15c: its rotation in radians, x
+    f32 m_104;  // main +0x160: y
+    f32 m_108;  // main +0x164: z
 };
 
 class Unk_KawaigariMain {
 public:
-    u8 unk_0[0x4A];
+    u8 unk_0[0x20];
+    f32 m_20;                       // the time one frame takes
+    u8 unk_24[0x26];
     u16 m_4a;
     u8 unk_4c[0x10];
     union {
@@ -140,6 +150,8 @@ public:
     void* m_1b4;
     Unk_KawaigariPart* m_1b8;
     Unk_KawaigariLink* m_1bc;
+    u8 unk_1c0[8];
+    f32 m_1c8;                      // time left until the next blink (sub_DllKawaigari_0001F850)
 };
 
 // the object the module keeps at data_DllKawaigari_0010CD64
@@ -147,7 +159,8 @@ class Unk_KawaigariRoot {
 public:
     void* m_0;
     Unk_KawaigariSub* m_4;
-    u8 unk_8[8];
+    f32 m_8;                        // the pet's y rotation, smoothed (sub_DllKawaigari_0001F424)
+    u8 unk_c[4];
     Unk_KawaigariMain* m_10;
     u8 unk_14[0x1C];
     u32 m_30;                       // guard word of m_34 (sub_00000458 / sub_00000460)

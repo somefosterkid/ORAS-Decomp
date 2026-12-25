@@ -46,6 +46,22 @@ template <typename T> inline ResHandle<T> ResOffsetHandle(const s32 *field) {
     return handle;
 }
 
+// the handle a lookup returns by value: an empty one from the default constructor, a set one from the other (g6t3696).
+// Every ResRef() of a function shares one zero register: ldr rN, [rM, #K]!; cmp; addne rX, rM, rN; moveq rX, rZero, and a
+// plain return 0 beside it stays moveq #0 (code.bin 0x00311804, 0x004C4178). ResRef(0) or a ternary of pointers does not.
+template <typename T> struct ResRef {
+    T *m_Data;
+    ResRef() : m_Data(0) {}
+    explicit ResRef(T *data) : m_Data(data) {}
+    bool IsValid() const { return m_Data != 0; }
+};
+template <typename T> inline ResRef<T> ResOffsetRef(const s32 *field) {
+    if (*field != 0) {
+        return ResRef<T>(reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field));
+    }
+    return ResRef<T>();
+}
+
 // set a self-relative offset field to point at target (0 for none)
 template <typename T> inline void SetResOffset(s32 *field, const T *target) {
     if (target != 0) {
@@ -61,7 +77,16 @@ template <typename T> struct ResPtr {
     T *Get() { return ResOffset<T>(&m_Offset); }
     T *Ptr() { return ResOffsetOr<T>(&m_Offset, 0); }
     ResHandle<T> Handle() { return ResOffsetHandle<T>(&m_Offset); }
+    ResRef<T> Ref() { return ResOffsetRef<T>(&m_Offset); }
     void Set(const T *target) { SetResOffset(&m_Offset, target); }
+    // point at target, or keep the word (already 0) when there is none; the field address is taken before the test
+    // (code.bin 0x0030E5B4: cmp r4, #0; add r1, r0, #0x1c; beq)
+    void SetIfAny(const T *target) {
+        s32 *field = &m_Offset;
+        if (target != 0) {
+            *field = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(field));
+        }
+    }
     // point at a target known not to be null: no test (code.bin 0x00311858: add rN, rX, #K; sub r0, r0, rN; str)
     void SetNonNull(const T *target) {
         m_Offset = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(this));

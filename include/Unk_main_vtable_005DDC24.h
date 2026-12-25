@@ -15,8 +15,8 @@ struct Unk_main_vtable_005DDC24 : Unk_main_vtable_005DD9E4 {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual int v5(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, const char *d);
-    virtual int v6(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, int d);
+    virtual int v5(void *a, void *b, Unk_main_vtable_005DD9BC_Owner *c, const char *d);
+    virtual int v6(void *a, void *b, Unk_main_vtable_005DD9BC_Owner *c, int d);
     virtual void v7();
     Unk_main_vtable_005E0348 *m_10;  // fieldinfer: +0x10, 4 fn (asm)
     u32 m_14;  // fieldinfer: +0x14, 2 fn (asm)

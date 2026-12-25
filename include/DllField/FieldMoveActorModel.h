@@ -22,7 +22,10 @@ struct FieldMoveActorSys {
 struct FieldMoveActor {
     u8 pad_0[0x87C];
     f32 m_87c;
-    u8 pad_880[0x34];
+    u8 pad_880[0xE];
+    u8 m_88e;             // +0x88e: seat offset pair, first index (0x003F3A80)
+    u8 m_88f;             // +0x88f: second index
+    u8 pad_890[0x24];
     FieldMoveActorSys *m_8b4;
 };
 

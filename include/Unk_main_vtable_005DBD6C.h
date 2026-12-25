@@ -17,6 +17,9 @@ class Unk_main_vtable_005DBD6C : public Unk_iface_nw_gfx_GfxObject {
 public:
     virtual ~Unk_main_vtable_005DBD6C();  // slots 0,1
 
+    // the element by reference: the game makes its address first and reads it later (code.bin 0x004B8640)
+    nw::gfx::AnimBlendOperation *const &GetBlendOperation(s32 index) { return m_c[index]; }
+
     nw::os::IAllocator *m_4;  // +0x4: the allocator the group was made with
     nw::gfx::ResAnimGroupData *m_8;  // +0x8
     nw::ut::AllocMoveArray<nw::gfx::AnimBlendOperation *> m_c;  // +0xc: one operation per value kind the resource lists

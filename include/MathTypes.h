@@ -47,6 +47,14 @@ struct Vec4Ctor : public Vec4 {
     Vec4Ctor();
 };
 
+// A Vec4 with a user-written copy constructor (Vec3Copy's twin): passed by value it goes by address, each argument copied
+// into its own temporary, the last one first (DllKawaigari 0x0001EF64: ldm/stm to sp+0xf0, +0x100, +0x110).
+struct Vec4Copy : public Vec4 {
+    Vec4Copy() {}
+    Vec4Copy(const Vec4 &o) : Vec4(o) {}
+    Vec4Copy(const Vec4Copy &o) : Vec4(o) {}
+};
+
 // A 3x4 float matrix (rows of four: a 3x3 rotation and a translation column).
 struct Mtx34 {
     f32 m[3][4];
