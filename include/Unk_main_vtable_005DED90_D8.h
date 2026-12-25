@@ -23,7 +23,9 @@ struct Unk_main_vtable_005DED90_D8_Item {
 };
 
 struct Unk_main_vtable_005DED90_D8 {
-    u8 pad_0[0xC];
+    s32 m_0;
+    s32 m_4;
+    s32 m_8;
     u32 m_c;
     Unk_main_vtable_005DED90_D8_Item **m_10;  // +0x10: m_20 entries
     u8 pad_14[0x4];
@@ -31,7 +33,7 @@ struct Unk_main_vtable_005DED90_D8 {
     u8 pad_1C[0x4];
     u8 m_20;
     u8 m_21;
-    u8 pad_22[0x1];
+    s8 m_22;
     u8 m_23;
     // inlined in code.bin 0x003C2514; out of line at 0x003C4DE8 for the array form
     Unk_main_vtable_005DED90_D8()
