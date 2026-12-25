@@ -12,6 +12,9 @@ struct Unk_main_0040E550_List {
     u32 m_4;
     s32 m_8;                    // number of entries
     Unk_Entry_0056B920 *m_C;    // the entries, 12 bytes each (sub_main_004E5FAC)
+
+    // with a local: armcc then keeps the loop test at the bottom only, as the game has it
+    __forceinline s32 Count() const { s32 n = m_8; return n; }
 };
 
 #endif

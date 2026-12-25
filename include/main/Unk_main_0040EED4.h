@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/Unk_sub_main_0040F510_Arg0.h"
 // Locals and objects of sub_main_0040EED4. Names are unknown; offsets and sizes are the game's.
+struct Unk_Releasable;
+
 struct Unk_Table_0056B920 {
     u8 m_0[0x14];
     u32 m_14[2];    // time
@@ -29,6 +31,8 @@ struct Unk_Work_0040EED4 {
 };
 // The message with the destructor whose call the linker deleted.
 struct Unk_Msg_0040EED4 : public Unk_sub_main_0040F510_Arg0 {
+    Unk_Msg_0040EED4() {}
+    Unk_Msg_0040EED4(Unk_Releasable **pool, u8 archive, const Unk_Table_0056B920 *record, s8 flag, const void *data, u32 size);  // code.bin:0040F594
     ~Unk_Msg_0040EED4();
 };
 #endif
