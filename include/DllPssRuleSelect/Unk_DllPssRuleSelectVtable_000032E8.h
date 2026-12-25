@@ -5,6 +5,8 @@
 #include "Unk_main_vtable_005DCCE8.h"
 #include "iface/Unk_iface_app_ui_UIInputListener.h"
 struct Unk_DllPssRuleSelectVtable_000032E8_78;
+struct Unk_DllPssRuleSelect_7C;
+class Unk_DllPssRuleSelectVtable_000032A0;
 
 // Unk_DllPssRuleSelectVtable_000032E8 (module DllPssRuleSelect, as-rev2 vtable): generated from the code of its 16 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -18,6 +20,7 @@ struct Unk_DllPssRuleSelectVtable_000032E8_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();  // slot 5 (slotsig g6t956: game call sites)
+    u8 unk_4[0x48];  // the object is 0x4C bytes (DllPssRuleSelect:0x00000994 gives its size back)
 };
 
 class Unk_DllPssRuleSelectVtable_000032E8 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener {
@@ -39,14 +42,14 @@ public:
     virtual void vf14();  // slot 14, DllPssRuleSelect:00001AEC
     virtual bool InputState(void *src, bool busy);  // slot 15: overrides Unk_iface_app_ui_UIInputListener (its slot 0)
     Unk_DllPssRuleSelectVtable_000032E8_78 *m_78;  // +0x78, 2 fn
-    u32 m_7c;  // +0x7c, classgrow: game access sites
+    Unk_DllPssRuleSelect_7C *m_7c;  // +0x7c, classgrow: game access sites
     Unk_DllPssRuleSelectVtable_000032E8_Poly *m_80;  // +0x80, 4 fn, slots called: 0x4
     u8 unk_84[0x31];
     u8 m_b5;  // typeinfer: +0xb5, 1 fn
     u8 unk_B6[0x32];
     void *m_e8;  // fieldinfer: +0xe8, 1 fn (asm)
     u8 unk_EC[0x190];
-    Unk_DllPssRuleSelectVtable_000032E8_Poly *m_27c;  // +0x27c, 3 fn, slots called: 0x4,0x10
+    Unk_DllPssRuleSelectVtable_000032A0 *m_27c;  // +0x27c, 3 fn, slots called: 0x4,0x10
     u8 m_280;  // +0x280, 2 fn
     u8 unk_281[0x3];
     u32 m_284;  // +0x284, 2 fn
