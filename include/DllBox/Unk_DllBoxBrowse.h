@@ -110,7 +110,7 @@ struct Unk_DllBoxBrowseWork {
 };
 
 struct Unk_DllBoxBrowseParam {
-    u32 m_00;       // owner handle
+    Unk_sub_004E9ED8_Arg0 *m_00;  // what sub_DllBox_000003A0 asks for the owner handle
     void *m_04;
     void *m_08;
     void *m_0c;

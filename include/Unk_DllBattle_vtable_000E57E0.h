@@ -889,8 +889,7 @@ public:
     u8 field_6CC;  // +0x6cc, a guess: from 1 function
     u8 field_6CD;  // +0x6cd, a guess: from 2 functions
     u8 field_6CE[6];  // +0x6ce
-    u32 m_6d4;  // fieldinfer: +0x6d4, 2 fn (asm)
-    u32 m_6d8;  // fieldinfer: +0x6d8, 1 fn (asm)
+    s32 m_6d4[2];  // +0x6d4: the m_118 indices a command argument picks
     s32 m_6dc;  // +0x6dc: the cursor over field_6CE (the side's member ids, 0xff = empty) (g6t1005, sub_DllBattle_000588F0)
     u8 m_6e0;  // +0x6e0: width from 1 function(s)
     u8 unk_6E1[0x3];

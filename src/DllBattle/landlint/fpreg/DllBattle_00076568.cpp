@@ -19,11 +19,11 @@ static __forceinline void ClearTargets(Unk_DllBattle_vtable_000E57E0 *self, Unk_
 
 static __forceinline void SetCursorRow(Unk_DllBattle_vtable_000E57E0 *self, int kind) {
     if (kind == 1) {
-        self->m_6d4 = 1;
-        self->m_6d8 = 3;
+        self->m_6d4[0] = 1;
+        self->m_6d4[1] = 3;
     } else {
-        self->m_6d4 = 0;
-        self->m_6d8 = 2;
+        self->m_6d4[0] = 0;
+        self->m_6d4[1] = 2;
     }
 }
 

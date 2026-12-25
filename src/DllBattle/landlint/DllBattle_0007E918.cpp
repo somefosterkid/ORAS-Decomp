@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" void sub_DllBattle_0007E918(s32 arg0, Unk_sub_DllBattle_0007E918_Arg1 *arg1) {
+extern "C" void sub_DllBattle_0007E918(BtlTask *arg0, Unk_sub_DllBattle_0007E918_Arg1 *arg1) {
     Unk_sub_DllBattle_0007E918_temp_r0 *temp_r0;
     Unk_sub_DllBattle_0007E918_temp_r5 *temp_r5;
 

@@ -115,15 +115,7 @@ public:
     void *m_13c;  // +0x13c, third navi (vtable 0010A878, created by DllField:0x000B06B4)
     Unk_DllField_vtable_0010A910 *m_140;  // +0x140, PMN_PlayNavi (created by DllField:0x000B06B4)
     u8 m_144;  // +0x144, 0 (constructor); every navi copies it
-    Unk_DllField_vtable_0010A9DC m_148;  // +0x148 .. +0x18c, PMN_Ui
-    u32 m_18c;  // fieldinfer: +0x18c, 1 fn (asm)
-    u32 m_190;  // fieldinfer: +0x190, 1 fn (asm)
-    void *m_194;  // +0x194, classgrow: game access sites
-    u32 m_198;  // fieldinfer: +0x198, 1 fn (asm)
-    u32 m_19c;  // fieldinfer: +0x19c, 1 fn (asm)
-    u8 m_1a0;  // fieldinfer: +0x1a0, 2 fn (asm)
-    u8 unk_1A1[0xb];
-    u32 m_1ac;  // +0x1ac, 0 (constructor)
+    Unk_DllField_vtable_0010A9DC m_148;  // +0x148 .. +0x1b0, PMN_Ui
     u8 m_1b0;  // +0x1b0, classgrow: game access sites
     u8 unk_1B1[0x3];
     u32 m_1b4;  // +0x1b4, 1 fn

@@ -11,7 +11,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 
 
-extern "C" void sub_DllSparring_000135F0(Unk_DllSparring_vtable_00019378 *param_1, u32 param_2, u32 param_3, u32 param_4)
+extern "C" void sub_DllSparring_000135F0(Unk_DllSparring_vtable_00019378 *param_1, const Vec3 *param_2, u32 param_3, const Vec3 *param_4)
 {
   u32 param_3_c = param_3;
   sub_DllSparring_000008D8(&param_1->m_c, param_2);

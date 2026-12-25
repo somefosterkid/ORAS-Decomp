@@ -55,7 +55,8 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_SubWindowProc,
     Unk_DllField_vtable_0010A998 *m_4c;  // +0x4c, menu of 0x2fc bytes, constructor DllField:0x000D5B4C
     Unk_DllField_vtable_0010A998 *m_50;  // +0x50, menu of 0x2c4 bytes, constructor DllField:0x000C9F0C
     Unk_DllField_vtable_0010A998 *m_54;  // +0x54, FM_Pmn, constructor DllField:0x000B0C44
-    u8 unk_58[0x18];
+    u8 unk_58[0x14];
+    FieldAnimTarget *m_6c;  // +0x6c (DllField:0x0006B97C)
     FieldAnimTarget *m_70;  // +0x70, layout of the menu bar (sub_004C9138 finds its panes)
     FieldAnimTarget *m_74;  // +0x74, second layout (DllField:0x0006A44C hides its four panes)
     u8 unk_78[0x4];

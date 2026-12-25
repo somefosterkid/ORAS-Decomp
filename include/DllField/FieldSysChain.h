@@ -95,7 +95,7 @@ public:
     u32 m_f4;
     f32 m_f8;
     u8 m_unkFC[0x1A4 - 0xFC];
-    FieldRec m_1a4[2];          // the current and the next camera key
+    FieldRec m_1a4[2];        // the current and the next camera key
     u8 m_unk1F4[0x34C - 0x1F4];
     u32 m_34c;
 };
@@ -109,6 +109,9 @@ struct FieldMgr164 {
     u8 m_15[0x6c0 - 0x15];
     FieldMoveQuery m_6c0;       // where the player stands (DllField 000DDDB0)
     FieldMoveQuery m_6f8;       // the cell the player moves to
+    u8 m_730[0x7d0 - 0x730];
+    u8 m_7d0;
+    s8 m_7d1;                   // DllField 0008EF9C
 };
 
 class FieldMgr100 {
@@ -116,7 +119,7 @@ public:
     u8 m_unk00[0x18];
     void* m_18;                 // passed to 0012FA94 with a zero (DllField 0002F594)
     u8 m_unk1C[0x34 - 0x1C];
-    void* m_34;                 // scene (DllField 00030670)
+    struct FieldSeqSystem* m_34; // scene (DllField 00030670)
     u8 m_unk38[0xAA0 - 0x38];
     FieldMgrAA0* m_aa0;
     void* m_aa4;

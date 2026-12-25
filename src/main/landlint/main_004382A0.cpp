@@ -12,7 +12,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" void sub_main_004382A0(Unk_sub_main_004382A0_Arg0 *arg0, s32 arg1) {
+extern "C" void sub_main_004382A0(Unk_sub_main_004382A0_Arg0 *arg0, void *arg1) {
     if ((arg0->m_18 != 0) || (sub_00126174(0, 0, 0), (arg0->m_18 != 0))) {
         sub_main_00435C68(arg0->m_18, arg1);
     }

@@ -12,12 +12,26 @@
 struct Unk_DllBattle_BtlHitFlags;
 struct Unk_DllBattle_Roster11;
 
+// the object inside the member table at +0xe8 (0x00081468)
+struct Unk_BattleActMonRec214 {
+    u8 m_0[0x88];
+    s32 m_88;
+    u8 m_8c[0x14];
+    u16 m_a0;
+};
+struct Unk_BattleActMonRecE8 {
+    u8 m_0[0x214];
+    Unk_BattleActMonRec214 m_214;
+};
+
 // Table of 24 battle member records at +0x84 (names guessed).
 struct Unk_BattleActMonTable {
     u8 m_00[4];
     Unk_DllBattle_00076090 m_04[4];     // +0x4: one party per client (0x00021D50 asserts the index < 4)
     u8 m_74[0x10];
     Unk_DllBattle_PokeParam* m_84[24];
+    u8 m_e4[4];
+    Unk_BattleActMonRecE8 m_e8;
 };
 
 // Battle context for action checks: member table at +8, id table at +0x120C (guessed).

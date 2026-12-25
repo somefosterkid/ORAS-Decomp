@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_00000E08(void *a0, s32 a1);
+struct BtlTask;  // DllBattle/BtlSendOutTask.h
+
+extern "C" s32 sub_DllBattle_00000E08(void *a0, BtlTask *task);
 
 #endif

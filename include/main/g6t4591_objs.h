@@ -16,7 +16,8 @@ struct Unk_main_001EF33C {
 };
 
 struct Unk_main_001F0558_Buf {
-    u8 unk_0[0x10];
+    virtual ~Unk_main_001F0558_Buf();
+    u8 unk_4[0xc];
 };
 struct Unk_main_001F0558_Slot {
     static void* operator new(size_t size, Unk_main_Heap* heap) throw() { return sub_001235A8(size, heap); }

@@ -6,7 +6,7 @@ struct Unk_DllBag_Ctx_0000E420 {
     DllBagListHost *m_0;
     DllBagCtxSub *m_4;
     u8 pad_8[8];
-    s32 m_10;
+    void *m_10;
     u8 pad_14[0x22];
     u16 m_36;
     u16 m_38;
