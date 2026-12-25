@@ -59,7 +59,8 @@ struct Unk_000BF8D4 : Unk_FieldBase_00070CA8 {
     f32 m_54;
 };
 
-extern "C" s32 sub_DllField_00000660(void);
+class Unk_FieldUnitSet_00441A7C;
+extern "C" Unk_FieldUnitSet_00441A7C *sub_DllField_00000660(void);
 extern "C" s32 sub_DllField_00000808(void *link);
 extern "C" s32 sub_DllField_00003C70(s32 handle);
 extern "C" s32 sub_DllField_00003CA8(s32 handle);

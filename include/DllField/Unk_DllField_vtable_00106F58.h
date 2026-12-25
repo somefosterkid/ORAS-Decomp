@@ -34,7 +34,8 @@ struct Unk_DllField_List {
     u8 unk_24[4];
     Unk_DllField_Entry m_28[1];
 };
-extern "C" s32 sub_DllField_00012C28(u8 *view);
+class Unk_DllField_vtable_00106F58;
+extern "C" s32 sub_DllField_00012C28(Unk_DllField_vtable_00106F58 *view);
 extern "C" void sub_DllField_00092338(void *owner, Unk_DllField_Entry *entries, s32 n);
 // the two bases: the vtables at 00106F58 and 00106F58 + 0x28 (names are guesses)
 class Unk_DllField_vtable_00106F58_Base {
@@ -60,7 +61,7 @@ public:
         if (count != 0) {
             sub_DllField_00092338(entries->m_0, entries->m_28, 1);
         }
-        sub_DllField_00012C28(reinterpret_cast<u8 *>(this));
+        sub_DllField_00012C28(this);
     }
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

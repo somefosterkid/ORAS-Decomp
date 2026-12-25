@@ -10,6 +10,7 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 // the object at +0x80: flagged, then deleted (DllField 00092F88)
+class Unk_FieldUnitSet_00441A7C;
 struct Unk_DllField_Obj80 {
     virtual ~Unk_DllField_Obj80();
     u8 m_04[0x8 - 0x4];
@@ -47,7 +48,7 @@ struct Unk_DllField_vtable_00106CE0 : public Unk_main_vtable_005DCCE8, public Un
     void* m_90;   // +0x90 [ldr,str]
     Unk_DllField_vtable_00106CE0_Listener* m_94;   // +0x94 [ldr]
     f32 m_98;  // +0x98, classgrow: game access sites
-    u32 m_9c;  // +0x9c, classgrow: game access sites
+    Unk_FieldUnitSet_00441A7C *m_9c;  // +0x9c, classgrow: game access sites
     void *m_a0;  // +0xa0, classgrow: game access sites
 };
 
