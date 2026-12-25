@@ -4,6 +4,9 @@
 
 #include "types.h"
 
-extern "C" int sub_main_0046BB7C(void *a0, u32 a1);
+struct Unk_sub_0046BB7C_Arg0;
+struct Unk_PokeParam;
+
+extern "C" int sub_main_0046BB7C(Unk_sub_0046BB7C_Arg0 *rec, Unk_PokeParam *src);
 
 #endif
