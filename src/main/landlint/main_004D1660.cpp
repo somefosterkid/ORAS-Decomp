@@ -10,7 +10,7 @@
 // the record of the child: a shared empty one once its flag 4 is set
 static __forceinline const Unk_main_vtable_005DE8D4_Child_4 *CurrentRecord(const Unk_main_vtable_005DE8D4_Child *child) {
     bool on = (child->m_8->m_4 & 4) >> 2;
-    return !on ? child->m_4 : reinterpret_cast<const Unk_main_vtable_005DE8D4_Child_4 *>(&data_00694418);
+    return !on ? child->m_4 : &data_00694418;
 }
 
 extern "C" bool sub_main_004D1660(Unk_main_vtable_005DE8D4_Child *arg0) {
