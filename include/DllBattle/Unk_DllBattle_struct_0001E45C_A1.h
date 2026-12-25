@@ -6,6 +6,18 @@
 
 class Unk_main_vtable_005DE89C;
 
+// 14-byte entries from +0x11b of the object (0x000786E4 clears the low nibble of +0 and +6 in four of them).
+struct Unk_DllBattle_LowNib {
+    u8 lo : 4;
+    u8 hi : 4;
+};
+struct Unk_DllBattle_Nib14 {
+    Unk_DllBattle_LowNib m_0;
+    u8 unk_1[5];
+    Unk_DllBattle_LowNib m_6;
+    u8 unk_7[7];
+};
+
 struct Unk_DllBattle_struct_0001E45C_A1 {
     Unk_main_vtable_005DE89C *m_0;  // fieldinfer: +0x0, 1 fn (asm)
     u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
