@@ -171,6 +171,22 @@ struct ResSceneNodeData {
     }
 };
 
+} }
+
+namespace nw { namespace ut {
+// nodes are not destroyed with the array, only its end goes back. Through a reference: the destructor reads its
+// members again after it, as the game does (code.bin 0x002FC130, g6t3859); as part of the template it does not
+template <typename A> __forceinline void SetEmpty(A &array) { array.m_End = array.m_Elements; }
+template <> __forceinline AllocMoveArray<nw::gfx::SceneNode *>::~AllocMoveArray() {
+    SetEmpty(*this);
+    if (m_Allocator != 0 && m_Elements != 0) {
+        m_Allocator->Free(m_Elements);
+    }
+}
+} }
+
+namespace nw { namespace gfx {
+
 // a node's children: the node they belong to (their parent once attached), then the allocator-first array of child
 // pointers. Destroying it detaches every
 // child (parent cleared) before the array frees its storage.
@@ -294,22 +310,6 @@ __forceinline void ForEachSceneNode(const SceneNodeRange &range, const SceneNode
 __forceinline void AcceptChildren(SceneNode *node, ISceneVisitor *visitor) {
     ForEachSceneNode(SceneNodeRange(node->m_Children), SceneNodeAccepter(visitor));
 }
-
-} }
-
-namespace nw { namespace ut {
-// nodes are not destroyed with the array, only its end goes back. Through a reference: the destructor reads its
-// members again after it, as the game does (code.bin 0x002FC130, g6t3859); as part of the template it does not
-template <typename A> __forceinline void SetEmpty(A &array) { array.m_End = array.m_Elements; }
-template <> __forceinline AllocMoveArray<nw::gfx::SceneNode *>::~AllocMoveArray() {
-    SetEmpty(*this);
-    if (m_Allocator != 0 && m_Elements != 0) {
-        m_Allocator->Free(m_Elements);
-    }
-}
-} }
-
-namespace nw { namespace gfx {
 
 // one walk over the children: the size is asked again in each turn, that gives the count from 1 of the game
 template <typename I, typename F> __forceinline F ForEachChild(I begin, I end, F f) {
