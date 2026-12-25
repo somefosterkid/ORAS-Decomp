@@ -78,7 +78,7 @@ public:
     u8 unk_40[0x8];
     u32 m_48;  // +0x48, 1 fn
     void * m_4c;  // +0x4c, 3 fn
-    u32 m_50;  // +0x50, 1 fn
+    void *m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     Unk_DllSangoZukan_Data58 *m_58;  // +0x58, 1 fn
     Unk_DllSangoZukan_Work5C *m_5c;  // +0x5c, 1 fn
