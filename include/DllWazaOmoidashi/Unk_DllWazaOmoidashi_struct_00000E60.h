@@ -64,12 +64,6 @@ struct Unk_DllWazaOmoidashi_Views {
     }
 };
 
-// eight bytes copied from the module's table
-struct Unk_DllWazaOmoidashi_Label {
-    u32 m_0;
-    u32 m_4;
-};
-
 struct Unk_DllWazaOmoidashi_struct_00000E60;
 
 // a state of the screen's sequence: called with its own step counter, true when it is done
@@ -89,7 +83,7 @@ struct Unk_DllWazaOmoidashi_StateEntry {
 struct Unk_DllWazaOmoidashi_Panel {
     Unk_DllWazaOmoidashi_StateEntry m_stack[4];
     s32 m_count;                       // +0x30
-    Unk_DllWazaOmoidashi_Label m_34;  // +0x34
+    Unk_DllWazaOmoidashi_State m_34;  // +0x34
 
     void Push(Unk_DllWazaOmoidashi_State func)
     {
@@ -100,11 +94,11 @@ struct Unk_DllWazaOmoidashi_Panel {
 
 struct Unk_DllWazaOmoidashi_Table_00006000 {
     u8 unk_0[0x30];
-    Unk_DllWazaOmoidashi_Label m_30;  // +0x30
+    Unk_DllWazaOmoidashi_State m_30;  // +0x30
     u8 unk_38[0x18];
-    Unk_DllWazaOmoidashi_Label m_50;  // +0x50
-    Unk_DllWazaOmoidashi_Label m_58;  // +0x58
-    Unk_DllWazaOmoidashi_Label m_60;  // +0x60
+    Unk_DllWazaOmoidashi_State m_50;  // +0x50
+    Unk_DllWazaOmoidashi_State m_58;  // +0x58
+    Unk_DllWazaOmoidashi_State m_60;  // +0x60
 };
 
 // the application's parameter
