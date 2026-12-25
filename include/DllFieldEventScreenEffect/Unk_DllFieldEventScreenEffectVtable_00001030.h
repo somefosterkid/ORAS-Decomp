@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELDEVENTSCREENEFFECTVTABLE_00001030_H
 #define INCLUDE_UNK_DLLFIELDEVENTSCREENEFFECTVTABLE_00001030_H
 
@@ -76,11 +76,17 @@ struct Unk_DllFieldEventScreenEffectVtable_00001030_Poly {
     virtual void vf66(u32 a1, u32 a2, u32 a3);
 };
 
+class Unk_main_Heap;
+extern "C" void *sub_main_001235A8(__typeof__(sizeof(0)) size, Unk_main_Heap *heap);
+
 // module DllFieldEventScreenEffect; vtable of 6 slots
 // RTTI: ...::EventScreenEffect
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllFieldEventScreenEffectVtable_00001030 : public Unk_main_vtable_005D47C0 {
 public:
+    // hand-added: the creator in DllFieldEventFlash inlines the constructor
+    __forceinline Unk_DllFieldEventScreenEffectVtable_00001030(void *heap) : Unk_main_vtable_005D47C0(heap) { m_18 = 0; }
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_main_001235A8(size, heap); }
     virtual ~Unk_DllFieldEventScreenEffectVtable_00001030();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
