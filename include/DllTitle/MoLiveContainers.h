@@ -140,10 +140,20 @@ public:
     u32 m_capacity;
 };
 
+// a buffer that frees its block at the end of its scope
+template <class T>
+class TempBuffer : public Buffer<T> {
+public:
+    __forceinline TempBuffer(Allocator *alloc) : Buffer<T>(alloc) {}
+    __forceinline ~TempBuffer() { this->m_alloc->Free(this->m_data); }
+};
+
 template <class T>
 class Vector : public Buffer<T> {
 public:
     __forceinline Vector(Allocator *alloc) : Buffer<T>(alloc), m_size(0) {}
+
+    __forceinline T *End() { return this->m_data + m_size; }
 
     // destroy: the function of this T that destroys the elements [from, to) of a buffer
     __forceinline void Clear(void (*destroy)(Buffer<T> *buffer, u32 from, u32 to))

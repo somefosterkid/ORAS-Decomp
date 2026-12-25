@@ -34,6 +34,25 @@ struct PacketInfo {
 
 typedef LinkedPtr<PacketInfo> PacketPtr;
 
+// a stretch of a buffer
+struct Span {
+    __forceinline u32 Size() const { return m_end - m_begin; }
+    __forceinline void Set(const u8 *begin, const u8 *end)
+    {
+        m_begin = begin;
+        m_end = end;
+    }
+
+    const u8 *m_begin;
+    const u8 *m_end;
+};
+
+// a packet in the ring: the second stretch is used when the packet wraps around the end of the ring
+struct SpanPair {
+    Span m_first;
+    Span m_second;
+};
+
 // what one stream index has buffered
 class StreamBuffer {
 public:
