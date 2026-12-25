@@ -65,16 +65,7 @@ class MoveModelBase : public proj::motion::TerrainInterface {
 public:
     virtual void vf0();          // 0x003F48BC
     Unk_BitFlag flags_04;        // +0x04: bit 0 active gate, bit 3 update guard
-    union {
-        Unk_BitFlag flags_08;    // +0x08: bit 1 interface active gate
-        struct {
-            u32 : 3;
-            u32 bit3_08 : 1;
-            u32 : 20;
-            u32 bit24_08 : 1;
-            u32 : 7;
-        };
-    };
+    Unk_BitFlag flags_08;        // +0x08: bit 1 interface active gate
     u16 key_0c;                  // +0x0C: primary lookup key (0x004E3870)
     u16 unk_0e;                  // +0x0E
     u16 key_10;                  // +0x10: secondary lookup key (0x003F62D4)
