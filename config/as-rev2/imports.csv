@@ -4604,7 +4604,7 @@ DllField,00000C80,DllFieldEventPlayer,00003618,00003618,f_DllFieldEventPlayer_00
 DllField,00000C88,DllFieldEventPlayer,00003814,00003814,_ZN39Unk_DllFieldEventPlayer_vtable_00004440C1EPv,anon,same
 DllField,00000C90,DllFieldEventPlayer,00003700,00003700,sub_DllFieldEventPlayer_00003700,anon,same
 DllField,00000C98,code.bin,0040303C,004033A8,sub_004033A8,anon,moved
-DllField,00000CA0,code.bin,004DC6D0,004DC8D4,sub_004DC8D4,anon,moved
+DllField,00000CA0,code.bin,004DC6D0,004DC8D4,sub_main_004DC8D4,anon,moved
 DllField,00000CA8,code.bin,004DCAEC,004DCCF0,sub_main_004DCCF0,anon,moved
 DllField,00000CB0,code.bin,00402D00,0040306C,sub_main_0040306C,anon,moved
 DllField,00000CB8,code.bin,00403024,00403390,sub_00403390,anon,moved
@@ -6899,7 +6899,7 @@ DllField,00005438,code.bin,0016A3E8,0016A364,sub_main_0016A364,anon,moved
 DllField,00005440,code.bin,0045BE20,0045C024,sub_0045C024,anon,moved
 DllField,00005448,code.bin,0045BEA4,0045C0A8,sub_main_0045C0A8,anon,moved
 DllField,00005450,code.bin,0045BE4C,0045C050,sub_0045C050,anon,moved
-DllField,00005458,code.bin,004E6FE4,004E71E8,sub_004E71E8,anon,moved
+DllField,00005458,code.bin,004E6FE4,004E71E8,sub_main_004E71E8,anon,moved
 DllField,00005460,code.bin,004E723C,004E7440,sub_004E7440,anon,moved
 DllField,00005468,code.bin,0043E88C,0043EA74,sub_main_0043EA74,anon,moved
 DllField,00005470,code.bin,00441784,0044196C,sub_0044196C,anon,moved
@@ -7392,7 +7392,7 @@ DllFieldEventFishing,000001A8,code.bin,00452328,0045252C,sub_0045252C,anon,moved
 DllFieldEventFishing,000001B0,DllField,0008F644,0008F6EC,f_DllField_0008F6EC,anon,moved
 DllFieldEventFishing,000001B8,DllField,0009026C,00090314,f_DllField_00090314,anon,moved
 DllFieldEventFishing,000001C0,code.bin,004DBDB4,004DBFB8,sub_004DBFB8,anon,moved
-DllFieldEventFishing,000001C8,code.bin,004DC6D0,004DC8D4,sub_004DC8D4,anon,moved
+DllFieldEventFishing,000001C8,code.bin,004DC6D0,004DC8D4,sub_main_004DC8D4,anon,moved
 DllFieldEventFishing,000001D0,code.bin,003F23F4,003F2760,sub_003F2760,anon,moved
 DllFieldEventFishing,000001D8,code.bin,004DC514,004DC718,sub_004DC718,anon,moved
 DllFieldEventFishing,000001E0,DllField,0008F00C,0008F0B4,f_DllField_0008F0B4,anon,moved
@@ -7494,7 +7494,7 @@ DllFieldEventPlayer,00000208,DllField,0009A258,0009A300,f_DllField_0009A300,anon
 DllFieldEventPlayer,00000210,DllField,00019B98,00019BE8,f_DllField_00019BE8,anon,moved
 DllFieldEventPlayer,00000218,code.bin,004E3FD4,004E41D8,sub_main_004E41D8,anon,moved
 DllFieldEventPlayer,00000220,DllField,0008F644,0008F6EC,f_DllField_0008F6EC,anon,moved
-DllFieldEventPlayer,00000228,code.bin,004DC6D0,004DC8D4,sub_004DC8D4,anon,moved
+DllFieldEventPlayer,00000228,code.bin,004DC6D0,004DC8D4,sub_main_004DC8D4,anon,moved
 DllFieldEventPlayer,00000230,code.bin,003F191C,003F1C88,sub_003F1C88,anon,moved
 DllFieldEventPlayer,00000238,code.bin,003F15AC,003F1918,sub_003F1918,anon,moved
 DllFieldEventPlayer,00000240,DllField,000E5CF0,000E5D98,f_DllField_000E5D98,anon,moved
@@ -7905,7 +7905,7 @@ DllFieldEventSkatePipe,000001A0,code.bin,003F2A9C,003F2E08,sub_003F2E08,anon,mov
 DllFieldEventSkatePipe,000001A8,code.bin,003F2AB8,003F2E24,sub_003F2E24,anon,moved
 DllFieldEventSkatePipe,000001B0,DllField,0008F3A8,0008F450,f_DllField_0008F450,anon,moved
 DllFieldEventSkatePipe,000001B8,code.bin,004DEF84,004DF188,sub_004DF188,anon,moved
-DllFieldEventSkatePipe,000001C0,code.bin,004DC6D0,004DC8D4,sub_004DC8D4,anon,moved
+DllFieldEventSkatePipe,000001C0,code.bin,004DC6D0,004DC8D4,sub_main_004DC8D4,anon,moved
 DllFieldEventSkatePipe,000001C8,DllField,0009026C,00090314,f_DllField_00090314,anon,moved
 DllFieldEventSkatePipe,000001D0,code.bin,004DC780,004DC984,sub_004DC984,anon,moved
 DllFieldEventSkatePipe,000001D8,code.bin,003F2418,003F2784,sub_main_003F2784,anon,moved
@@ -8025,7 +8025,7 @@ DllFieldEventTakinobori,000002D8,code.bin,0012BB5C,0012BCA4,sub_main_0012BCA4,an
 DllFieldEventTakinobori,000002E0,DllField,000E5CF0,000E5D98,f_DllField_000E5D98,anon,moved
 DllFieldEventTakinobori,000002E8,DllField,0008F644,0008F6EC,f_DllField_0008F6EC,anon,moved
 DllFieldEventTakinobori,000002F0,code.bin,004DBDB4,004DBFB8,sub_004DBFB8,anon,moved
-DllFieldEventTakinobori,000002F8,code.bin,004DC6D0,004DC8D4,sub_004DC8D4,anon,moved
+DllFieldEventTakinobori,000002F8,code.bin,004DC6D0,004DC8D4,sub_main_004DC8D4,anon,moved
 DllFieldEventTakinobori,00000300,code.bin,003F23F4,003F2760,sub_003F2760,anon,moved
 DllFieldEventTakinobori,00000308,code.bin,004DC514,004DC718,sub_004DC718,anon,moved
 DllFieldEventTakinobori,00000310,code.bin,0014EA64,0014EA9C,sub_0014EA9C,anon,moved
@@ -11915,7 +11915,7 @@ DllPssCharaMenu,00000408,code.bin,004E6FDC,004E71E0,sub_004E71E0,anon,moved
 DllPssCharaMenu,00000410,code.bin,0033A164,0033A34C,sub_0033A34C,anon,moved
 DllPssCharaMenu,00000418,code.bin,004E710C,004E7310,sub_004E7310,anon,moved
 DllPssCharaMenu,00000420,code.bin,004E700C,004E7210,sub_004E7210,anon,moved
-DllPssCharaMenu,00000428,code.bin,004E6FE4,004E71E8,sub_004E71E8,anon,moved
+DllPssCharaMenu,00000428,code.bin,004E6FE4,004E71E8,sub_main_004E71E8,anon,moved
 DllPssCharaMenu,00000430,code.bin,004E722C,004E7430,sub_004E7430,anon,moved
 DllPssCharaMenu,00000438,code.bin,00102E09,00102E08,sub_00102E08,anon,same
 DllPssCharaMenu,00000440,code.bin,0043DBF4,0043DDDC,_ZNK6netapp3pss10PssProfile10GetTopFlagEv,anon,moved
@@ -18236,7 +18236,7 @@ DllUSSecretBase,00000358,code.bin,003D20B0,003D2370,sub_003D2370,anon,moved
 DllUSSecretBase,00000360,DllField,0008EE38,0008EEE0,sub_DllField_0008EEE0,anon,moved
 DllUSSecretBase,00000368,DllField,0008F00C,0008F0B4,f_DllField_0008F0B4,anon,moved
 DllUSSecretBase,00000370,DllField,0008F644,0008F6EC,f_DllField_0008F6EC,anon,moved
-DllUSSecretBase,00000378,code.bin,004DC6D0,004DC8D4,sub_004DC8D4,anon,moved
+DllUSSecretBase,00000378,code.bin,004DC6D0,004DC8D4,sub_main_004DC8D4,anon,moved
 DllUSSecretBase,00000380,code.bin,003F191C,003F1C88,sub_003F1C88,anon,moved
 DllUSSecretBase,00000388,code.bin,003F189C,003F1C08,sub_003F1C08,anon,moved
 DllUSSecretBase,00000390,code.bin,003FAE48,003FB1B4,sub_main_003FB1B4,anon,moved
