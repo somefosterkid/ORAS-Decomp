@@ -14,7 +14,8 @@ struct Unk_NodeFrame_003C9C00 {
 struct Unk_Node_003C9018 {
     u8 pad_0[0x10];
     RailVec3 m_pos;                    // 0x10: 0x003C95F4 starts its search there
-    u8 pad_1C[0x18];
+    RailVec3 m_1C;                     // 0x1C: up vector, 0x003CA710 turns it from node to node
+    RailVec3 m_28;                     // 0x28: tangent of the curve at the node (0x003CA35C)
     Unk_NodeFrame_003C9C00 m_34[2];    // 0x34, 0x4C
     RailVec3 m_64[2];                  // 0x64, 0x70
 };
