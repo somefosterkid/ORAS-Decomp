@@ -4,7 +4,6 @@
 
 #include "types.h"
 #include "Unk_ActorState.h"
-#include "Unk_U32Pair.h"
 #include "proto/sub_001235A8.h"
 #include "proto/sub_004D3094.h"
 #include "Unk_main_vtable_005DFA2C.h"
@@ -81,7 +80,7 @@ Unk_main_00345B98_Pane *sub_main_004C8C88(Unk_main_00345B98_Layout *layout, u32 
 
 Unk_main_vtable_005DFA2C *sub_main_0041F3B8(void *self, Unk_main_Heap *heap, Unk_main_Heap *deviceHeap, u32 count, void *archive, u32 extra);
 void sub_main_0041EAA4(Unk_main_vtable_005DFA2C *self, Unk_main_Heap *heap, s32 count);
-void sub_main_0041EF34(Unk_main_vtable_005DFA2C *self, u32 index, void *actor, u32 a3, Unk_main_00345B98_Pane *pane, Unk_U32Pair a5, u32 a7);
+void sub_main_0041EF34(Unk_main_vtable_005DFA2C *self, u32 index, void *actor, u32 a3, Unk_main_00345B98_Pane *pane, u32 material, u32 texture, u32 a7);
 }
 
 #endif
