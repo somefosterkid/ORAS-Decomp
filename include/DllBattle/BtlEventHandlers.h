@@ -377,7 +377,7 @@ u32 f_DllBattle_00050754(Unk_DllBattle_PokeParam* pokemon, u32 value);
 u16 f_DllBattle_0005ADD4(Unk_DllBattle_PokeParam* pokemon, u8 slot);  // the move there
 u32 f_DllBattle_00056714(Unk_DllBattle_PokeParam* pokemon, u8 slot);
 u8 f_DllBattle_0004EC34(Btl_MonCtx* flow, u8 pokemon, u8* list);
-u32 f_DllBattle_00077FC4(Btl_MonCtx* flow, u8 pokemon, u16 move);
+u32 f_DllBattle_00077FC4(Btl_MonCtx* flow, u32 pokemon, u16 move);
 u32 f_DllBattle_000AD850(u32 move);
 void f_DllBattle_000003A8(u32, u32, u32);
 u32 f_DllBattle_0004FE60(Btl_MonCtx* flow, u8 pokemon);
@@ -416,6 +416,11 @@ u32 f_DllBattle_00050060(Unk_DllBattle_PokeParam* pokemon, u32 value);
 u32 f_DllBattle_00080230(u32 value);
 
 // Callees of the handlers typed from matched drafts.
+struct Unk_00061A04_0007C71C;  // a party: six pokemon and their count
+Unk_00061A04_0007C71C* f_DllBattle_0004F878(Btl_MonCtx* flow, u32 pokemon);
+u8 f_DllBattle_0007FE24(const Unk_00061A04_0007C71C* party);  // its count
+u32 f_DllBattle_000AD930(u16 move);
+u8 f_DllBattle_0004F4C0(Btl_MonCtx* flow, u32 pokemon);
 u32 f_DllBattle_00000420(u32 value, u32 by);
 u32 f_DllBattle_00025F9C(Btl_MonCtx* flow, u8 pokemon, u8 slot, u32 value);
 bool f_DllBattle_000502B0(Btl_MonCtx* flow, u32 value);

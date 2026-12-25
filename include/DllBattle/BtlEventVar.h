@@ -187,6 +187,11 @@ struct BtlServer {
     u8 m_815;                              // id of the client whose hits are counted (0x00026CB0)
     u8 m_816[0x81c - 0x816];
     u8 m_81c;                              // bit 2: 0x00026760 looks for a partner slot (00072018)
+    u8 m_81d[0x83c - 0x81d];
+    struct Slot83C {                       // one per client (000D1F84 asserts the index below 4)
+        s32 m_0;                           // only tested against 0
+        u8 m_4[0x34];
+    } m_83c[4];                            // +0x83c
 };
 
 struct BtlServerFlow {
