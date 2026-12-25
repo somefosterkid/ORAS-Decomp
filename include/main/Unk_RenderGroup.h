@@ -76,7 +76,7 @@ template <typename T> inline bool Unk_main_ReserveMasked(nw::ut::AllocMoveArray<
     if (array->Capacity() >= capacity) {
         return true;
     }
-    if (array->m_Allocator == 0 || (array->m_SizeWord & 0xC0000000) != (static_cast<u32>(nw::ut::ARRAY_VARIABILITY) << 30)) {
+    if (array->m_Allocator == 0 || (array->m_Size.m_Word & 0xC0000000) != (static_cast<u32>(nw::ut::ARRAY_VARIABILITY) << 30)) {
         return false;
     }
     T *elements = static_cast<T *>(array->m_Allocator->Alloc(sizeof(T) * capacity, 0x20));
@@ -93,7 +93,7 @@ template <typename T> inline bool Unk_main_ReserveMasked(nw::ut::AllocMoveArray<
     }
     array->m_End = elements + size;
     array->m_Elements = elements;
-    u32 *word = &array->m_SizeWord;
+    u32 *word = &array->m_Size.m_Word;
     *word = (*word & 0xC0000000) | capacity;
     return true;
 }
