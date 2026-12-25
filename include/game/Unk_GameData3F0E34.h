@@ -39,7 +39,9 @@ struct Unk_GameDataRef3F0E34_Zone {
 
 struct Unk_GameDataRef3F0E34 {
     Unk_GameData3F0E34* m_gameData;
-    u8 unk_4[0x28];
+    u8 unk_4[0x10];
+    void *m_14;  // +0x14: a list (DllUSPassage:00001D5C counts and reads its entries)
+    u8 unk_18[0x14];
     Unk_GameDataRef3F0E34_Zone *m_2c;  // +0x2c
 };
 
