@@ -4,4 +4,6 @@ _Z15Btl_FilterEventP17Unk_DllBattle_Ctxjh = DllBattle:0x0007969C
 _Z20f_DllBattle_0007B940v = DllBattle:0x0007B940
 _Z12Btl_IdentCtxP17Unk_DllBattle_Ctx = DllBattle:0x0007CA64
 _ZN29Unk_DllBattle_vtable_000E5A9C5BeginEv = DllBattle:0x000938A8
+_ZN26Unk_DllBattle_4DE0C_Step68C1EP13Unk_main_HeapPvS1_S1_ = DllBattle:0x00093B34
 _ZN29Unk_DllBattle_vtable_000E5AC05BeginEv = DllBattle:0x00094278
+_ZN26Unk_DllBattle_4DE0C_Step6CC1EP13Unk_main_HeapPvS1_S1_ = DllBattle:0x00094558
