@@ -4,6 +4,8 @@
 #include "DllContest/ContestAppealMain.h"
 #include "DllContest/Unk_DllContestUi.h"
 
+struct Unk_sub_main_004C8B20_Arg0;
+
 // contest::AppealUi: the lower screen of the appeal scene, 0x2e8 bytes (DllContest:00000B6C builds it).
 // The names of the fields are guesses: only the offsets are the game's.
 
@@ -44,7 +46,7 @@ struct Unk_DllContest_152D0_Gauge {
     s32 m_step;      // +0x4 (screen +0x40)
     u8 unk_8[0x4C - 0x8];
     f32 m_value;     // +0x4c (screen +0x88)
-    u8 unk_50[4];
+    s32 m_id50;      // +0x50 (screen +0x8c), an effect id
     u32 m_queued;    // +0x54 (screen +0x90)
     u32 m_ids[3];
 };
@@ -87,12 +89,12 @@ public:
     void* m_8;                              // message window of the viewer
     Unk_ContestAppealMain* m_sceneC;
     Unk_DllContest_152D0_List* m_list10;
-    void* m_buffers14[3];                   // layout holders (0xb0 bytes); [1] plays the animations
+    Unk_ContestFx* m_buffers14[3];          // layout holders (0xb0 bytes); [1] plays the animations
     Unk_DllContest_152D0_Part* m_part20;    // button manager
     Unk_Tiny65_E* m_object24;               // cursor
     bool m_flag28;                            // set when slot 2 has built everything
     void* m_2c;                             // layout work of the three holders
-    void* m_30;
+    Unk_sub_main_004C8B20_Arg0* m_30;
     void* m_34;
     void* m_38;
     Unk_DllContest_152D0_Gauge m_gauges3C[4];

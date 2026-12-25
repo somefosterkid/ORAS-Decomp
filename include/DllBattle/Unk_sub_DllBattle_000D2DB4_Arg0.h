@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+struct Unk_DllBattle_000D1150_Ctx;
+
 struct Unk_sub_DllBattle_000D2DB4_Arg0 {
     u8 pad_0[12];
-    s32 m_c;
+    Unk_DllBattle_000D1150_Ctx *m_c;
 };
 
 #endif

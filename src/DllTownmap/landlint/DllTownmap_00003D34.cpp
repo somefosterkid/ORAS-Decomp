@@ -12,9 +12,7 @@
 extern "C" s32 sub_DllTownmap_00003D34(Unk_DllTownmap_vtable_0000F284 *arg0) {
     Unk_InputStick *stick;
     Unk_InputPad *pad;
-    u16 state;
-    state = arg0->m_8e;
-    switch (state) {
+    switch (arg0->m_8e) {
     case 0:
         sub_DllTownmap_000001C8(0x6000C, 0, -1, 0);
         sub_DllTownmap_00000558(arg0->m_5c, 0, 0xD0, arg0->m_90);

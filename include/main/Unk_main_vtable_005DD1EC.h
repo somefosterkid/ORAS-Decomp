@@ -11,7 +11,8 @@ public:
 
 struct Unk_InputPad;
 extern "C" Unk_InputPad *sub_main_00117550(void *dev, u32 i);
-extern "C" Unk_main_005DD1EC_Owned **sub_main_00123574(u32 size, s32 heap);
+struct Unk_main_Heap;
+extern "C" Unk_main_005DD1EC_Owned **sub_main_00123574(u32 size, Unk_main_Heap *heap);
 extern "C" void sub_main_0034BAC0(void *self, s32 a, s32 heap);
 struct Unk_InputStick;
 extern "C" Unk_InputStick *sub_main_004C810C(void *p, s32 i);
@@ -24,8 +25,8 @@ public:
     virtual ~Unk_main_vtable_005DD1EC();
 
     void *m_4;  // fieldinfer: +0x4, 1 fn (asm)
-    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
-    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    Unk_InputStick *m_8;  // +0x8: sub_main_004C810C(source, 0)
+    Unk_InputPad *m_c;    // +0xc: sub_main_00117550(source, 1)
     Unk_main_005DD1EC_Owned** m_items10;
     u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
     u32 m_count18;

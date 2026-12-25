@@ -8,16 +8,14 @@
 
 extern "C" void sub_DllUSGymFlight_00000BE4(Unk_DllUSGymFlightVtable_00009848 *param_1)
 {
-  GymFlightModel *piVar1;
   int iVar2;
 
   sub_DllUSGymFlight_000001C0(0xa002e,0);
   sub_DllUSGymFlight_000001C8(&param_1->m_38);
   iVar2 = 0;
   do {
-    piVar1 = param_1->m_1c[iVar2];
-    if (piVar1 != 0) {
-      piVar1->Destroy();
+    if (param_1->m_1c[iVar2] != 0) {
+      param_1->m_1c[iVar2]->Destroy();
     }
     param_1->m_1c[iVar2] = 0;
     iVar2 = iVar2 + 1;

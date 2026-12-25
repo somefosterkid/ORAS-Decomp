@@ -8,14 +8,12 @@
 extern "C" void sub_DllField_00080A1C(FieldPoolState *pool, FieldSpawnObj *obj)
 {
     s16 i;
-    Unk_DllHologramMail_Anim *model;
     Unk_DllHologramMail_AnimList *list;
     FieldSpawnModels *models;
 
     models = &obj->m_1f4;
-    model = obj->m_1f4.m_08;
-    if (model != 0) {
-        sub_DllField_0008B6E8(pool->m_2c->m_af0, model, 1);
+    if (obj->m_1f4.m_08 != 0) {
+        sub_DllField_0008B6E8(pool->m_2c->m_af0, obj->m_1f4.m_08, 1);
         sub_DllField_00001148(models->m_08, pool->m_1c.x);
         return;
     }

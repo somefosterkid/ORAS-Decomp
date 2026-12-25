@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllField/FieldMoveCtrl.h"
+#include "DllField/FieldMoveQueryMake.h"
 
 // a step on the grid
 struct FieldMoveStep {
@@ -31,7 +32,6 @@ struct FieldMoveProbeData {
 
 extern "C" const FieldMoveProbeData data_DllField_000F1000;
 
-extern "C" FieldMoveQuery *sub_DllField_0008F6EC(FieldMoveQuery *query, FieldMoveGrid *grid, FieldMoveMapData *map);
 extern "C" void sub_DllField_0008F50C(FieldMoveQuery *dst, const FieldMoveQuery *src);
 extern "C" s32 sub_DllField_0008F450(FieldMoveQuery *query, s32 x, s32 y);
 extern "C" u32 sub_DllField_00075C1C(u8 *rec, FieldMoveActor *actor);

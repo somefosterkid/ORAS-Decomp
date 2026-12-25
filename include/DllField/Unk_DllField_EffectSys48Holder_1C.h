@@ -7,7 +7,10 @@ struct Unk_main_EventPlayer;
 struct Unk_DllField_EffectSys48Holder_1C_1C;
 
 struct Unk_DllField_EffectSys48Holder_1C {
-    u8 *m_0;
+    union {
+        u8 *m_0;
+        class FieldWork *m_work;  // the same word, typed
+    };
     u8 pad_4[0x10];
     Unk_main_EventPlayer *m_14;  // +0x14, landlint_m2c owner fold
     u8 pad_18[0x4];

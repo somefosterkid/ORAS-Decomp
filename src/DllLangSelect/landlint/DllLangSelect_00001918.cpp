@@ -22,9 +22,8 @@ extern "C" s32 sub_DllLangSelect_00001918(Unk_DllLangSelectVtable_00002284 *arg0
             Unk_DllLangSelect_Item *item = *slot;
             if (item->m_c != 1) {
                 sub_DllLangSelect_000003C0(item->m_4);
-                Unk_main_vtable_005DCD20_Obj *obj = item->m_14;
                 if (item->m_14 != 0) {
-                    if (sub_DllLangSelect_000003C8(obj) == 0) {
+                    if (sub_DllLangSelect_000003C8(item->m_14) == 0) {
                         sub_DllLangSelect_000003D0(item->m_14);
                     }
                 }

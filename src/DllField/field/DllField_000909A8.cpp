@@ -10,7 +10,6 @@ extern "C" void sub_DllField_000909A8(Unk_DllField_vtable_00107218 *arg0, const 
     f32 temp_s18;
     f32 var_s16;
     f32 var_s17;
-    u8 temp_r0;
 
     if (arg0->m_b6 != 0) {
         f32 sp10[2];
@@ -20,8 +19,7 @@ extern "C" void sub_DllField_000909A8(Unk_DllField_vtable_00107218 *arg0, const 
         sp10[0] = 0.8f;
         sp10[1] = 0.5f;
         if (arg2 != 0) {
-            temp_r0 = arg0->m_69;
-            switch (temp_r0) {                      /* irregular */
+            switch (arg0->m_69) {                      /* irregular */
             case 0:
                 var_s17 -= 4.0f;
                 break;

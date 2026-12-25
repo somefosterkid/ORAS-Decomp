@@ -27,7 +27,7 @@ enum DllBagScene2B48State {
 struct DllBagScene2B48Ctx {
     DllBagListHost *m_0;
     u8 unk_4[0xc];
-    s32 m_10;
+    void *m_10;
     u8 unk_14[0x18];
     u8 m_2c;
     u8 unk_2D[0xd];

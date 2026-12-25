@@ -13,7 +13,6 @@
 #include "DllBag/sub_DllBag_00000640.h"
 extern "C" s32 sub_DllBag_00008038(Unk_DllBag_vtable_00015C68 *self, Unk_main_vtable_005DF560 *param_2)
 {
-    Unk_DllBag_MainSystemWork *work;
     int iVar2;
     u32 uVar3;
     void *uVar4;
@@ -26,12 +25,11 @@ extern "C" s32 sub_DllBag_00008038(Unk_DllBag_vtable_00015C68 *self, Unk_main_vt
     if (!(iVar2 == 0)) {
         Unk_main_vtable_005DF560 * param_2_in = param_2;
         for (uVar3 = 0; uVar3 < self->m_58->m_48; uVar3 = uVar3 + 1) {
-            work = self->m_8.m_0;
             u32 uVar3_in = uVar3;
-            if (work->m_0 != 2) {
-                uVar4 = sub_DllBag_000001F0(work->m_2c,uVar3_in);
+            if (self->m_8.m_0->m_0 != 2) {
+                uVar4 = sub_DllBag_000001F0(self->m_8.m_0->m_2c,uVar3_in);
             } else {
-                uVar4 = work->m_2c;
+                uVar4 = self->m_8.m_0->m_2c;
             }
             iVar2 = sub_DllBag_00000388(uVar4,2);
             if ((iVar2 == 0) && (iVar2 = sub_DllBag_00000428(uVar4,param_2_in,0,self->m_5c.field_4), iVar2 != 0)) {

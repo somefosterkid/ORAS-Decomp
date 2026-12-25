@@ -11,7 +11,6 @@
 #include "DllBox/sub_DllBox_00000258.h"
 #include "DllBox/sub_DllBox_00000270.h"
 
-static inline void FreeHolder(void *p) { if (p) ::operator delete(p); }
 extern "C" s32 sub_DllBox_00001464(Unk_DllBox_Proc1464 *self) {
     Unk_DllBox_Work1464 *work = self->m_holder->m_work;
     switch (work->m_state) {
@@ -51,7 +50,7 @@ extern "C" s32 sub_DllBox_00001464(Unk_DllBox_Proc1464 *self) {
             ::operator delete(self->m_holder->m_work);
         }
         delete self->m_holder->m_sub;
-        FreeHolder(self->m_holder);
+        if (self->m_holder) ::operator delete(self->m_holder);
         self->m_holder = 0;
         sub_DllBox_00000270(self->m_6c);
         sub_DllBox_00000270(self->m_54);

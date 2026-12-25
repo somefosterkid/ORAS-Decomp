@@ -2,7 +2,6 @@
 #include "types.h"
 #include "Unk_IdValueTable0058A92C.h"
 #include "Unk_GroupLists_004416FC.h"
-extern IdValueEntry data_0058A92C[];
 static inline bool testBit(const u8 *p, int i) { const u8 *q = p + i / 8; return (*q & (1 << (i % 8))) != 0; }
 static inline bool isEnt(const IdValueEntry &e, u32 id, const u32 &value) { return e.id == id && (e.value == value || id == 0x180); }
 static inline int find(u32 id, u32 value) {

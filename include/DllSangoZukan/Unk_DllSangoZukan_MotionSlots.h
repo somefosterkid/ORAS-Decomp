@@ -84,7 +84,7 @@ struct Unk_DllSangoZukan_MotionOwner {
     u8 m_pad136[0x2];
     Unk_DllSangoZukan_MotionEntry *m_table;     // +0x138
 };
-extern "C" void sub_DllSangoZukan_0002A5E8(u32 anim, u32 player, u32 model, Unk_DllSangoZukan_MotionReq *req, u32 *out0,
+extern "C" void sub_DllSangoZukan_0002A5E8(u32 anim, u32 player, u32 model, Unk_DllSangoZukan_MotionReq *req, void **out0,
                                            u32 *out1, Unk_DllSangoZukan_MotionResSet *res, int index, int frame);
 extern "C" void sub_DllSangoZukan_00012914(u32 queue, Unk_DllSangoZukan_MotionQueueReq *req);
 #endif

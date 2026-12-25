@@ -12,22 +12,11 @@ extern "C" void sub_DllUSContestMuseum_000001F8(Unk_DllUSContestMuseum_Manager* 
 extern "C" void sub_DllUSContestMuseum_00000200(Unk_DllUSContestMuseum_Manager* manager);
 extern "C" s32 sub_DllUSContestMuseum_00000208(Unk_DllUSContestMuseum_Manager* manager, void** resource);
 
-static __forceinline void SetQuery(Unk_DllUSContestMuseum_Query* query, const Unk_DllUSContestMuseum_Entry& entry)
-{
-    memset(query, 0, sizeof(*query));
-    query->m_0 = entry.m_00;
-    query->m_2 = entry.m_02;
-    query->m_3 = entry.m_03;
-    query->m_4 = entry.m_22 != 0;
-    query->m_8 = entry.m_04;
-}
-
 extern "C" s32 sub_DllUSContestMuseum_000004B0(Unk_DllUSContestMuseum_vtable_000010A4* self)
 {
-    u32 state = self->m_08;
     Unk_Rec28_Source* source = static_cast<Unk_DllUSContestMuseum_ParentFull*>(self->Parent())->m_10;
     Unk_DllUSContestMuseum_Heap* heap = static_cast<Unk_DllUSContestMuseum_ParentFull*>(self->Parent())->m_heap;
-    switch (state) {
+    switch (self->m_08) {
     case 0:
         {
             Unk_DllUSContestMuseum_SaveData* block = static_cast<Unk_DllUSContestMuseum_ParentFull*>(self->Parent())->m_60->m_1c->m_00;
@@ -36,7 +25,12 @@ extern "C" s32 sub_DllUSContestMuseum_000004B0(Unk_DllUSContestMuseum_vtable_000
                 sub_DllUSContestMuseum_000001E0(&block->m_1fff8, i, &rec);
                 if (rec.m_23) {
                     Unk_DllUSContestMuseum_Query arg;
-                    SetQuery(&arg, rec);
+                    memset(&arg, 0, sizeof(arg));
+                    arg.m_0 = rec.m_00;
+                    arg.m_2 = rec.m_02;
+                    arg.m_3 = rec.m_03;
+                    arg.m_4 = rec.m_22 != 0;
+                    arg.m_8 = rec.m_04;
                     self->m_slots[i]->m_18 = 1;
                     u32 made = sub_DllUSContestMuseum_000001E8(&arg, 0, 0);
                     self->m_slots[i]->m_00 = made;

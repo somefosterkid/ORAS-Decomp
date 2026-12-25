@@ -10,10 +10,6 @@
 #include "main/sub_main_00410FB4.h"
 #include "main/sub_main_00412B34.h"
 #include "main/sub_main_004155CC.h"
-static __forceinline void *Alloc(Unk_HeapHolder_00410694 *h, u32 size) {
-    return h->m_0->Alloc(size, 0x20);
-}
-
 extern "C" s8 sub_main_004103F0(Unk_sub_main_00410760_Arg0 *self, s32 arg1, const u16 *name, s32 arg3) {
     s8 result = 0;
     if (self->m_20.m_0 != 0) {
@@ -24,7 +20,7 @@ extern "C" s8 sub_main_004103F0(Unk_sub_main_00410760_Arg0 *self, s32 arg1, cons
             self->m_2c.m_0->m_14++;
         }
         s32 len = Unk_WStrLen(name) + 1;
-        void *buf = Alloc(self->m_0, len * sizeof(u16));
+        void *buf = self->m_0->m_0->Alloc(len * sizeof(u16), 0x20);
         sub_main_004155CC(buf, len, name);
         result = sub_main_00412B34(arg1, buf, 0);
         if (result == 0) {

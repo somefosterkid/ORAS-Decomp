@@ -12,6 +12,25 @@ public:
     signed char m_2e;
 };
 class Unk_main_005E0374_Target;
+struct Unk_main_004397D0;
+
+// One stored box: six entries of 0xA2 bytes and their used flags.
+struct Unk_main_005E0374_Box {
+    u8 unk_00[0x18];
+    u8 m_entries[6][0xA2];
+    u8 m_used[6];
+    u8 unk_3ea[6];
+};
+
+// The work buffer: the collected entries, then read back as a size-headed packet.
+union Unk_main_005E0374_Work {
+    u8 m_entries[6][0xA2];
+    struct {
+        s32 m_0;
+        s32 m_size;
+        u8 m_data[0x3C4];
+    } m_packet;
+};
 class Unk_main_005E0374_Ctx {
 public:
     u8 unk_0[0x1C];
@@ -63,7 +82,7 @@ public:
     void *m_1c;  // +0x1c, classgrow: game access sites
     Unk_main_005E0374_Target *m_target;  // +0x20
     void *m_24;  // +0x24, classgrow: game access sites
-    void *m_28;  // fieldinfer: +0x28, 6 fn (asm)
+    Unk_main_004397D0 *m_28;  // fieldinfer: +0x28, 6 fn (asm)
     u8 unk_2C[0x4];
     u32 m_30;  // +0x30, classgrow: game access sites
     void *m_34;  // +0x34, classgrow: game access sites
@@ -80,7 +99,13 @@ public:
     u8 m_57;  // +0x57, classgrow: game access sites
     u8 m_58;  // +0x58, classgrow: game access sites
     u8 m_59;  // +0x59, classgrow: game access sites
-    u8 unk_5A[0x819e];
+    u8 unk_5A[0x438 - 0x5A];
+    Unk_main_005E0374_Box m_boxes[30];
+    u8 unk_7a58[4];
+    Unk_main_005E0374_Work m_work;  // +0x7A5C
+    u8 unk_7e28[4];
+    u8 m_7e2c[0x3C0];
+    u8 unk_81ec[0xC];
     u8 *m_buf;  // +0x81F8
 
     virtual int vf4();  // main:0043F5AC

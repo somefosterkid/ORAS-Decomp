@@ -5,7 +5,6 @@
 #include "DllBattle/sub_DllBattle_000797F8.h"
 
 extern "C" int sub_DllBattle_000065CC(Unk_DllBattle_000065CC *param_1, u32 param_2, u32 param_3) {
-    u32 param_2_c = param_2;
     u32 uVar1;
     void *uVar3;
     Unk_main_vtable_005DF560 *pUVar5;
@@ -27,7 +26,7 @@ extern "C" int sub_DllBattle_000065CC(Unk_DllBattle_000065CC *param_1, u32 param
     uVar4 = 0;
     while (uVar4 < param_1->m_bc) {
         uVar3 = param_1->m_b8->get(uVar4);
-        int iVar2 = sub_DllBattle_000797F8(param_1, uVar3, param_2_c, param_3);
+        int iVar2 = sub_DllBattle_000797F8(param_1, uVar3, param_2, param_3);
         if (iVar2 != 5) {
             return iVar2;
         }

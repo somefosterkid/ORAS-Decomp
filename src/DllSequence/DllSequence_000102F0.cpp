@@ -7,14 +7,12 @@ extern "C" void sub_DllSequence_000102F0(Unk_DllSequence_vtable_00018F6C *self)
 {
     s32 i = 0;
     do {
-        Unk_main_0049A658_Model *model = self->m_98[i];
-        if (model != 0) {
-            model->Destroy();
+        if (self->m_98[i] != 0) {
+            self->m_98[i]->Destroy();
             self->m_98[i] = 0;
         }
-        Unk_main_0049A658_View *view = self->m_a4[i];
-        if (view != 0) {
-            view->Destroy();
+        if (self->m_a4[i] != 0) {
+            self->m_a4[i]->Destroy();
             self->m_a4[i] = 0;
         }
         Unk_SeqModelLoad *load = &self->m_44[i];

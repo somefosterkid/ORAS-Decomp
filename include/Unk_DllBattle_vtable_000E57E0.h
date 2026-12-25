@@ -287,8 +287,8 @@ struct Unk_DllBattle_Gfx {
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
+    virtual u8 vf45();
+    virtual u8 vf46();
     virtual void vf47();
     virtual void vf48();
     virtual void vf49();
@@ -589,8 +589,8 @@ public:
     virtual u8 vf42();  // slot 42, DllBattle:000D2A98; the return type is a guess from its code
     virtual void vf43();  // slot 43, DllBattle:000D2E40
     virtual void vf44();  // slot 44, DllBattle:000D2EE4
-    virtual void vf45();  // slot 45, DllBattle:000D1DDC
-    virtual void vf46();  // slot 46, DllBattle:000D2EB8
+    virtual u8 vf45();  // slot 45, DllBattle:000D1DDC
+    virtual u8 vf46();  // slot 46, DllBattle:000D2EB8
     virtual s8 vf47();  // slot 47, DllBattle:000D2B60; the return type is a guess from its code
     virtual void vf48(u32 a1);  // slot 48, DllBattle:000D14AC; the parameters are a guess from its code (types too)
     virtual void vf49();  // slot 49, DllBattle:000D14F4
@@ -889,8 +889,7 @@ public:
     u8 field_6CC;  // +0x6cc, a guess: from 1 function
     u8 field_6CD;  // +0x6cd, a guess: from 2 functions
     u8 field_6CE[6];  // +0x6ce
-    u32 m_6d4;  // fieldinfer: +0x6d4, 2 fn (asm)
-    u32 m_6d8;  // fieldinfer: +0x6d8, 1 fn (asm)
+    s32 m_6d4[2];  // +0x6d4: the m_118 indices a command argument picks
     s32 m_6dc;  // +0x6dc: the cursor over field_6CE (the side's member ids, 0xff = empty) (g6t1005, sub_DllBattle_000588F0)
     u8 m_6e0;  // +0x6e0: width from 1 function(s)
     u8 unk_6E1[0x3];

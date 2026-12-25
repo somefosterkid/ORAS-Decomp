@@ -3,8 +3,7 @@
 #include "DllBattle/sub_DllBattle_000778FC.h"
 
 bool Unk_DllBattle_Cmd::Cmd8F48(u32 unused, const u32 *args) {
-    u32 uVar1 = *args;
-    Unk_DllBattle_Slot *slot = m_table->slot((u8)uVar1);
+    Unk_DllBattle_Slot *slot = m_table->slot((u8)(*args));
     sub_DllBattle_000778FC(slot, 1, args[1] & 0xff);
     sub_DllBattle_000778FC(slot, 2, args[2] & 0xff);
     sub_DllBattle_000778FC(slot, 3, args[3] & 0xff);

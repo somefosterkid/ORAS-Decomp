@@ -22,8 +22,7 @@ extern "C" undefined4 sub_DllField_00053B84(void)
   
   uVar1 = sub_DllField_00001048();
   iVar2 = sub_DllField_00001048()->m_0c;
-  int iVar4 = sub_DllField_00087210(iVar2->m_48->m_164);
-  uVar3 = sub_DllField_00089DA8(iVar2,iVar4,0,1);
+  uVar3 = sub_DllField_00089DA8(iVar2,sub_DllField_00087210(iVar2->m_48->m_164),0,1);
   sub_DllField_00002A58(uVar1,uVar3);
   sub_DllField_00002A60(uVar1);
   sub_DllField_00002940(uVar1);

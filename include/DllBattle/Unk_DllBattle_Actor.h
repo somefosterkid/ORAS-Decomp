@@ -64,7 +64,7 @@ public:
     virtual void vf46();
     virtual void vf47();
     virtual void vf48();
-    virtual void vf49();
+    virtual void vf49();  // 0xC4
     virtual void vf50();
     virtual void vf51();
     virtual void vf52();
@@ -75,7 +75,7 @@ public:
     virtual u32 vf57();           // 0xE4: nonzero: the motion ended
     virtual void vf58();
     virtual void vf59();
-    virtual void vf60();
+    virtual void vf60(s32 a1, s32 a2, s32 a3, s32 a4);  // 0xF0 (0x000822BC)
     virtual void vf61(s32 kind, Vec3 *pos);  // 0xF4: the position of attach point kind (g6t1005, sub_DllBattle_0005AA20)
     virtual void vf62();
     virtual void vf63();
@@ -113,6 +113,8 @@ public:
 
 class Unk_DllBattle_Actor : public Unk_DllBattle_ActorBase {
 public:
+    virtual void vf70(s32 on);  // 0x118 (sub_DllBattle_00088658)
+
     u8 unk_160[4];
     BtlFxTarget *m_164;  // +0x164: the effect object moved by the command handlers (sub_DllBattle_00085EF4)
     u8 unk_168[8];

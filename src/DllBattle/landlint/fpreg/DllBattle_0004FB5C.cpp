@@ -5,7 +5,7 @@
 #include "proto/sub_0014EA9C.h"
 #include "DllBattle/sub_DllBattle_0007A934.h"
 
-extern "C" u32 sub_DllBattle_0006D004(Unk_BattleActPosMap *map, u32 pos, u8 *ids);
+extern "C" u32 sub_DllBattle_0006D004(Unk_DllBattle_Ctx *map, u32 pos, u8 *ids);
 extern "C" Unk_DllBattle_PokeParam *sub_DllBattle_00076BF0(Unk_BattleActMonTable *table, u8 id);
 
 static __forceinline bool IsDead(Unk_DllBattle_PokeParam *mon) { return sub_DllBattle_0007A934(mon, 0xd) == 0; }

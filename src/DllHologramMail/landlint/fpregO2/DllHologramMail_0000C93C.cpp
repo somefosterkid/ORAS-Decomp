@@ -14,13 +14,11 @@ static __forceinline HmListItem *FindPane(HmList *list, u32 count, s32 id) {
 }
 extern "C" s32 sub_DllHologramMail_0000C93C(Unk_DllHologramMail_CardListener *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     HmListItem *sp0[4];
-    s32 temp_r0;
     s32 var_r4;
     s32 var_r4_2;
     s32 var_r4_3;
     s32 var_r6;
     HmList *temp_ip;
-    s32 arg3_l = arg3;
     sp0[0] = 0;
     sp0[1] = 0;
     sp0[2] = 0;
@@ -30,10 +28,9 @@ extern "C" s32 sub_DllHologramMail_0000C93C(Unk_DllHologramMail_CardListener *ar
     u32 count = temp_ip->m_count;
     sp0[0] = FindPane(temp_ip, count, arg1);
     sp0[1] = FindPane(temp_ip, count, arg2);
-    sp0[2] = FindPane(temp_ip, count, arg3_l);
+    sp0[2] = FindPane(temp_ip, count, arg3);
     sp0[3] = FindPane(temp_ip, count, arg4);
-    temp_r0 = self.m_98;
-    switch (temp_r0) {
+    switch (self.m_98) {
     case 0:
         self.m_bc = 1;
         self.m_98 = 1;

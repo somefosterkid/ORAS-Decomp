@@ -25,15 +25,6 @@ static __forceinline void Copy(Vec3 &dst, const Vec3 &src) {
     dst.z = z;
 }
 
-static __forceinline void Sub(Vec3 *out, const Vec3 *p, const Vec3 *q) {
-    f32 x = p->x - q->x;
-    f32 y = p->y - q->y;
-    f32 z = p->z - q->z;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 extern "C" void sub_main_003F4710(Unk_sub_main_003F4710_Arg0 *self, void *param) {
     if (!param) {
         return;
@@ -59,7 +50,14 @@ extern "C" void sub_main_003F4710(Unk_sub_main_003F4710_Arg0 *self, void *param)
             if (from && to) {
 Vec3Init a(from->pos.x, from->pos.y, from->pos.z);
 Vec3Init b(to->pos.x, to->pos.y, to->pos.z);
-Sub(&dir, &b, &a);
+{
+    f32 x = b.x - a.x;
+    f32 y = b.y - a.y;
+    f32 z = b.z - a.z;
+    dir.x = x;
+    dir.y = y;
+    dir.z = z;
+}
             }
             sub_main_001484D4(&self->m_FC, &self->m_FC);
         }

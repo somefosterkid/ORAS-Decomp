@@ -13,21 +13,6 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 //! 0x003B5694 sub_main_003B5694
 extern "C" void sub_main_003B5694(Unk_sub_main_003B5694_Arg0 *arg0, s32 arg1) {
     s32 temp_r0;
@@ -51,8 +36,7 @@ extern "C" void sub_main_003B5694(Unk_sub_main_003B5694_Arg0 *arg0, s32 arg1) {
         if ((var_r0 = sub_main_00168A28(0x64U)) >= temp_r5) {
             var_r0 = temp_r5;
         }
-        u32 a_97 = var_r0;
-        sub_main_00168EF0(arg0->m_c, a_97);
+        sub_main_00168EF0(arg0->m_c, var_r0);
         sub_main_0012C2F8((struct Unk_main_CueReader *)arg0, 0);
     }
 }

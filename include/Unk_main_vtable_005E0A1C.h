@@ -20,6 +20,11 @@ class AccessPointHistoryBase {
 public:
     virtual ~AccessPointHistoryBase() {}
 };
+struct Unk_main_AccessPoint {
+    u8 m_0[0x12];
+    u8 m_12[0x81];
+    u32 m_94;
+};
 class Unk_main_vtable_005E0A1C : public SaveDataInterface, public AccessPointHistoryBase {
 public:
     virtual ~Unk_main_vtable_005E0A1C();  // slots 0,1
@@ -30,15 +35,7 @@ public:
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     virtual void vf7();  // slot 7
     static void operator delete(void* p) { sub_002FFAAC(p); }
-    u8 m_8;  // +0x8, landlint_m2c owner fold
-    u8 unk_9[0x25f];
-    u32 m_268;  // +0x268, 1 fn
-    u32 m_26c;  // +0x26c, 1 fn
-    u32 m_270;  // +0x270, 1 fn
-    u32 m_274;  // +0x274, 1 fn
-    u16 m_278;  // +0x278, 1 fn
-    u8 unk_27A[0x82];
-    u32 m_2fc;  // +0x2fc, 1 fn
+    Unk_main_AccessPoint m_8[5];  // +0x8
     u32 m_300;  // +0x300, 3 fn
     nn::os::CriticalSection m_304;  // +0x304
     u8 m_310;  // +0x310, 3 fn

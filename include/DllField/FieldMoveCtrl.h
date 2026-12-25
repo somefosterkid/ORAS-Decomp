@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include "DllField/FieldMoveAttr.h"
 #include "DllField/Unk_DllField_0009224C.h"
 #include "DllField/Unk_DllField_MoveInputRec.h"
 #include "DllField/FieldMovePair.h"
@@ -52,7 +53,6 @@ struct FieldMoveWorld {
     FieldMoveMapData *m_10C;
 };
 
-#include "DllField/FieldMoveAttr.h"
 
 // set up by sub_DllField_0008F730; two of them sit at 0x740 and 0x77C
 struct FieldMoveSlot {

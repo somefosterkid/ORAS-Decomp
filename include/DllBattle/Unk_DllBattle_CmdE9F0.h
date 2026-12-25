@@ -4,6 +4,7 @@
 #include "DllBattle/Unk_DllBattle_Cmd.h"
 
 struct Unk_DllBattle_E9F0Main;
+struct Unk_DllBattle_ItemTable;
 struct Unk_DllBattle_E9F0Event;
 struct Unk_DllBattle_E9F0Target;
 
@@ -27,6 +28,18 @@ struct Unk_DllBattle_E9F0Self {
     Unk_DllBattle_E9F0Target *m_c8;
 };
 
+// a node of the list at +0x60 of the work (sub_DllBattle_00086870)
+struct Unk_DllBattle_E9F0Node {
+    u32 unk_0;
+    Unk_DllBattle_E9F0Node *m_4;
+    u8 unk_8[0x8];
+    u8 m_10;
+    u8 unk_11[0x7];
+    s32 m_18;  // flags
+    u8 unk_1c[0x1f];
+    u8 m_3b;
+};
+
 struct Unk_DllBattle_E9F0Work {
     u8 unk_0[0x1];
     s8 m_1;  // +0x1, landlint_m2c owner fold
@@ -38,7 +51,8 @@ struct Unk_DllBattle_E9F0Work {
     u8 pad_4c[0x8];
     void *m_54;  // +0x54, the random generator (000003E0)
     s32 m_58;  // +0x58, landlint_m2c owner fold
-    s32 m_5c;  // +0x5c, landlint_m2c owner fold
+    Unk_DllBattle_ItemTable *m_5c;  // +0x5c, handed to sub_DllBattle_000003C0
+    Unk_DllBattle_E9F0Node *m_60;  // +0x60
 };
 
 extern "C" Unk_DllBattle_E9F0Work data_DllBattle_001092B0;

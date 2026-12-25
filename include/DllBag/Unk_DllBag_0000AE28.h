@@ -4,7 +4,7 @@
 
 struct Unk_DllBag_0000AE28_Main {
     u8 pad_00[8];
-    s32 m_8;
+    void *m_8;
     u8 pad_0c[0x4C];
     void *m_58;
 };

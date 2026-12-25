@@ -9,10 +9,8 @@
 
 extern "C" void sub_DllPssMainMenu_000012C8(Unk_DllPssMainMenu_vtable_000033D0 *param_1, s32 param_2, s32 param_3)
 {
-  s32 param_3_c = param_3;
   Unk_DllPssMainMenu_Layout *iVar1;
   u32 uVar2;
-  u32 uVar2_c;
   PssMainMenuHandler *piVar3;
 
   param_1->m_50 = 0;
@@ -31,10 +29,9 @@ extern "C" void sub_DllPssMainMenu_000012C8(Unk_DllPssMainMenu_vtable_000033D0 *
   iVar1 = sub_DllPssMainMenu_000001A8(param_1->m_4);
   { u32 *g_58 = &param_1->m_54.m_4; (*g_58) = iVar1->m_28;
   uVar2 = sub_DllPssMainMenu_000001B8();
-  uVar2_c = uVar2;
-  param_1->m_5c = uVar2_c;
+  param_1->m_5c = uVar2;
   param_1->m_54.m_0 = param_1->m_20->m_0;
-  param_1->m_60b = (u8)param_3_c;
+  param_1->m_60b = (u8)param_3;
   param_1->m_78 = param_2;
   piVar3 = sub_DllPssMainMenu_000002E0(param_1->m_28, &param_1->m_50);
   param_1->m_4c = piVar3;

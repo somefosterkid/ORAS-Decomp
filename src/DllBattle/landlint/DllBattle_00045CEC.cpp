@@ -23,6 +23,5 @@ static void sub_DllBattle_00045CEC_body(Unk_DllBattle_vtable_000E57E0 *self, s32
 }
 
 extern "C" void sub_DllBattle_00045CEC(Unk_DllBattle_vtable_000E57E0 *self, s32 arg1, s32 arg2) {
-  Unk_DllBattle_vtable_000E57E0 * self_l = self;
-    sub_DllBattle_00045CEC_body(self_l, arg1, arg2, 255);
+    sub_DllBattle_00045CEC_body(self, arg1, arg2, 255);
 }

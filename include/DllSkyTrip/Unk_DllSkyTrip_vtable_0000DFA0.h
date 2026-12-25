@@ -45,10 +45,10 @@ public:
     Unk_f_DllSkyTrip_0000B8DC m_54[1];  // +0x54
     Unk_f_DllSkyTrip_0000B8DC m_60[2];  // +0x60
     Unk_f_DllSkyTrip_0000B8DC m_78[2];  // +0x78
-    u32 m_90;  // +0x90, 1 fn
-    u32 m_94;  // +0x94, 1 fn
-    u32 m_98;  // +0x98, 1 fn
-    u32 m_9c;  // +0x9c, 1 fn
+    Unk_f_DllSkyTrip_0000B8DC *m_90;  // +0x90: into m_24..m_78
+    Unk_f_DllSkyTrip_0000B8DC *m_94;  // +0x94: into m_24..m_78
+    Unk_f_DllSkyTrip_0000B8DC *m_98;  // +0x98: into m_24..m_78
+    Unk_f_DllSkyTrip_0000B8DC *m_9c;  // +0x9c: into m_24..m_78
     void * m_a0;  // +0xa0, 1 fn
     u8 m_a4;  // +0xa4, 1 fn
     u8 m_a5;  // +0xa5, classgrow: game access sites

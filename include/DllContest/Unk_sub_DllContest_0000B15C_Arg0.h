@@ -4,9 +4,10 @@
 
 #include "types.h"
 
+struct Unk_ContestFx;
 struct Unk_sub_DllContest_0000B15C_Arg0 {
     u8 pad_0[28];
-    s32 m_1c;
+    Unk_ContestFx* m_1c;
 };
 
 #endif
