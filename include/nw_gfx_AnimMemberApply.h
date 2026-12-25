@@ -72,7 +72,7 @@ struct ResViewUpdaterData {
     enum { TYPE_ROTATE = 0x20000000, TYPE_LOOKAT = 0x40000000 };
     static const u32 TYPE_AIM = 0x80000000U;
     u32 m_TypeInfo;
-    u8 m_Pad04[4];
+    u32 m_Flags;
     Vec3 m_Target;                // +0x08: a rotation for the rotate kind
 };
 struct ResAimViewUpdaterData : public ResViewUpdaterData {

@@ -12,6 +12,8 @@ class Unk_main_vtable_005DBA50 : public Unk_iface_nw_gfx_CameraViewUpdater {
 public:
     Unk_main_vtable_005DBA50(nw::os::IAllocator *allocator, void *resource)
         : Unk_iface_nw_gfx_CameraViewUpdater(allocator), m_c(resource) {}
+    Unk_main_vtable_005DBA50(nw::os::IAllocator *allocator, void *resource, bool isOwner)
+        : Unk_iface_nw_gfx_CameraViewUpdater(allocator, isOwner), m_c(resource) {}
     virtual ~Unk_main_vtable_005DBA50();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
