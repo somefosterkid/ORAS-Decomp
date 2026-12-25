@@ -71,7 +71,9 @@ struct FieldMgr164 {
 
 class FieldMgr100 {
 public:
-    u8 m_unk00[0x34];
+    u8 m_unk00[0x18];
+    void* m_18;                 // passed to 0012FA94 with a zero (DllField 0002F594)
+    u8 m_unk1C[0x34 - 0x1C];
     void* m_34;                 // scene (DllField 00030670)
     u8 m_unk38[0xAA0 - 0x38];
     FieldMgrAA0* m_aa0;
