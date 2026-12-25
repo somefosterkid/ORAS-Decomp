@@ -26,7 +26,7 @@ struct Unk_DllSequence_vtable_000180C0_Poly {
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual void vf18(u32 a1, u32 a2);
+    virtual void vf18(u32 a1);
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
