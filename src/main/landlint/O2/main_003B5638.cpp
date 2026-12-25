@@ -33,5 +33,5 @@ extern "C" void sub_main_003B5638(Unk_sub_main_003B5638_Arg0 *arg0, u32 arg1) {
     }
     u32 a_97 = var_r0;
     sub_main_00168EF0(arg0->m_c, a_97, arg0->m_c);
-    sub_main_0012C2F8((u8 *)arg0, 0);
+    sub_main_0012C2F8((struct Unk_main_CueReader *)arg0, 0);
 }

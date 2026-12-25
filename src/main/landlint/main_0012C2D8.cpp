@@ -14,7 +14,7 @@ typedef unsigned long long u64;
 
 // the function after this one (a tail call the linker made a NOP)
 
-extern "C" u8 *sub_main_0012C2D8(Unk_sub_main_0012C2D8_Arg0 *arg0, s32 af_p1) {
+extern "C" void sub_main_0012C2D8(Unk_sub_main_0012C2D8_Arg0 *arg0, s32 af_p1) {
     sub_main_00168A8C(arg0->m_c, af_p1);
-    return sub_main_0012C2F8(arg0, 1);
+    sub_main_0012C2F8((struct Unk_main_CueReader *)arg0, 1);
 }
