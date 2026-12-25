@@ -6,9 +6,9 @@
 
 
 // an owned row object of the bar: only its destructor is known
-class Unk_main_ScrollItem {
+class Unk_main_ScrollBarPart {
 public:
-    virtual ~Unk_main_ScrollItem();
+    virtual ~Unk_main_ScrollBarPart();
 };
 
 // module code.bin; vtable of 2 slots
@@ -33,7 +33,7 @@ public:
     u8 unk_3C[0x10];
     void* m_4c[6];  // +0x4c, released by 003A3834
     u8 unk_64[0x1f8];
-    Unk_main_ScrollItem** m_25c;  // +0x25c, heap array of m_260 owned objects
+    Unk_main_ScrollBarPart** m_25c;  // +0x25c, heap array of m_260 owned objects
     u32 m_260;  // +0x260, 1 fn
     void** m_264;  // +0x264, heap array of m_268 objects of the m_2c class
     u32 m_268;  // +0x268, 1 fn
