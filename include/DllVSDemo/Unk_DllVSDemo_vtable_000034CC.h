@@ -5,11 +5,18 @@
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllVSDemo_vtable_000034CC_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(u32 a1);
+class Unk_DllVSDemo_vtable_000033E0;
+struct Unk_main_Heap;
+
+struct Unk_DllVSDemo_000028B4_GameData {
+    u8 unk_0[0x1c];
+    void *m_1c;
+};
+
+// the process manager vf2 is run with: only the game data pointer is known
+struct Unk_DllVSDemo_000028B4_Manager {
+    u8 unk_0[0x14];
+    Unk_DllVSDemo_000028B4_GameData *m_14;
 };
 
 // module DllVSDemo; vtable of 9 slots
@@ -27,8 +34,8 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u32 m_20;  // +0x20, 2 fn
-    Unk_DllVSDemo_vtable_000034CC_Poly *m_24;  // +0x24, 4 fn, slots called 0x8
+    Unk_main_Heap *m_20;  // +0x20, 2 fn
+    Unk_DllVSDemo_vtable_000033E0 *m_24;  // +0x24, 4 fn, slots called 0x8
     u32 m_28;  // +0x28, 1 fn (the constructor stores its r1 argument: not a float)
 };
 

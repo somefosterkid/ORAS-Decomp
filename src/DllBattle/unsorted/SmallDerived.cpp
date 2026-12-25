@@ -8,8 +8,8 @@
 Unk_DllBattle_vtable_000E4E74::Unk_DllBattle_vtable_000E4E74()
     : Unk_DllBattle_vtable_000E623C() {}
 
-//! DllBattle:0x000025DC Unk_DllBattle_vtable_000E4DE8C2Ej
-Unk_DllBattle_vtable_000E4DE8::Unk_DllBattle_vtable_000E4DE8(u32 value)
+//! DllBattle:0x000025DC Unk_DllBattle_vtable_000E4DE8C2EP28Unk_DllBattle_000024D8_Param
+Unk_DllBattle_vtable_000E4DE8::Unk_DllBattle_vtable_000E4DE8(Unk_DllBattle_000024D8_Param *value)
     : Unk_DllBattle_vtable_000E623C(), m_value28(value) {}
 
 //! DllBattle:0x00033570 Unk_DllBattle_vtable_000E55D0C2Ev

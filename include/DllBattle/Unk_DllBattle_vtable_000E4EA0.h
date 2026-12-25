@@ -44,7 +44,7 @@ public:
     u8 unk_16[0x2];
     Unk_main_vtable_005DD490 m_heap;  // +0x18: the heap the scene is allocated on (m_heap.field_4)
     void *m_30;  // +0x30, what sub_0010E080 returns
-    u32 m_34;  // +0x34
+    void *m_34;  // +0x34
     u32 m_38;  // +0x38, 3 fn
 };
 
