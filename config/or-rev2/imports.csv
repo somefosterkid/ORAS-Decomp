@@ -4898,7 +4898,7 @@ DllField,000015B0,code.bin,004039E0,00403D44,sub_00403D44,anon,moved
 DllField,000015B8,DllFieldEventSlopeSlip,00000850,00000850,_ZN15SlopeSlipEventC4InitEP12FieldContexth,anon,same
 DllField,000015C0,code.bin,00408548,004088AC,sub_004088AC,anon,moved
 DllField,000015C8,code.bin,004EADE8,004EAFE4,sub_004EAFE4,anon,moved
-DllField,000015D0,code.bin,00478830,00478A2C,sub_00478A2C,anon,moved
+DllField,000015D0,code.bin,00478830,00478A2C,sub_main_00478A2C,anon,moved
 DllField,000015D8,code.bin,00466EB8,004670B4,sub_004670B4,anon,moved
 DllField,000015E0,code.bin,004EAD7C,004EAF78,sub_004EAF78,anon,moved
 DllField,000015E8,code.bin,00466EB0,004670AC,sub_004670AC,anon,moved
@@ -5695,7 +5695,7 @@ DllField,00002E98,code.bin,003D3D2C,003D3FE8,sub_003D3FE8,anon,aligned
 DllField,00002EA0,code.bin,004DBE10,004DC00C,sub_004DC00C,anon,moved
 DllField,00002EA8,code.bin,004EA4D4,004EA6D0,sub_004EA6D0,anon,moved
 DllField,00002EB0,code.bin,00463D2C,00463F28,sub_00463F28,anon,moved
-DllField,00002EB8,code.bin,004A6F18,004A7114,sub_004A7114,anon,moved
+DllField,00002EB8,code.bin,004A6F18,004A7114,sub_main_004A7114,anon,moved
 DllField,00002EC0,code.bin,004DC500,004DC6FC,sub_main_004DC6FC,anon,moved
 DllField,00002EC8,code.bin,003CF81C,003CFADC,sub_003CFADC,anon,moved
 DllField,00002ED0,code.bin,003CF8B0,003CFB70,sub_main_003CFB70,anon,moved
