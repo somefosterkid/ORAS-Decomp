@@ -59,7 +59,7 @@ public:
     u32 m_448[0x84];  // +0x448, the second uniform load, same layout as m_88
     Vec4 m_658;  // +0x658, the record the glyph loop copies whole (x..w = +0x658..+0x664)
     Vec4 *m_668;  // +0x668, one m_658 per glyph
-    void *m_66c;  // +0x66c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
+    Vec4 *m_66c;  // +0x66c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
     Unk_Vec4f *m_670;  // +0x670, two rectangles per glyph
     Unk_Vec4f *m_674;  // +0x674, four colours per colour change
     void *m_678;  // +0x678, 2 fn  // fieldinfer: was u32, 3 fn (asm)
