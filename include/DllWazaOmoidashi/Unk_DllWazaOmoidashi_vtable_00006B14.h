@@ -4,6 +4,9 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
+#include "DllWazaOmoidashi/Unk_DllWazaOmoidashi_struct_00002A70.h"
+
+struct Unk_DllWazaOmoidashi_WazaData;
 
 class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -18,7 +21,22 @@ struct Unk_DllWazaOmoidashi_vtable_00006B14_Poly {
 class Unk_DllWazaOmoidashi_Part74 {
 public:
     ~Unk_DllWazaOmoidashi_Part74();
-    u8 unk_0[0x294];
+    u8 unk_0[0x14];
+    Unk_main_struct_004EC68C *m_88;  // member names are the offsets in the view
+    Unk_DllWazaOmoidashi_Listener *m_8c;
+    Unk_DllWazaOmoidashi_WazaData *m_90;
+    Unk_DllWazaOmoidashi_Icons *m_94;
+    Unk_DllWazaOmoidashi_List *m_98;
+    Unk_DllWazaOmoidashi_List *m_9c;
+    u8 unk_a0[0x5];
+    u8 m_a5;
+    u8 unk_a6[0x2];
+    Unk_sub_003476E8_Arg0 *m_a8;
+    u8 unk_ac[0x5];
+    u8 m_b1;
+    u8 unk_b2[0x6];
+    u8 m_b8;
+    u8 unk_b9[0x24f];
     void* m_294;
     u8 unk_298[0x78];
 };
