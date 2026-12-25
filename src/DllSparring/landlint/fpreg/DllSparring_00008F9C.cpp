@@ -2,6 +2,7 @@
 #include "DllSparring/Unk_SparringScene.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h"
 #include "Unk_Chunk3CC7F4.h"
+#include "DllSparring/sub_DllSparring_00008F9C.h"
 
 void sub_00361410(Unk_main_LytHolder* h, u32 a, u32 b, u32 c, u32 d);
 s32 sub_004C6710(Unk_main_LytHolder* h, u32 a, u32 b);
@@ -9,7 +10,7 @@ extern "C" u32 data_DllSparring_0001855C[];
 
 static inline void G6H_8F9C_506(Unk_SparringView* v, u32 z, u32 slot);
 //! DllSparring:0x00008F9C sub_DllSparring_00008F9C
-extern "C" void sub_DllSparring_00008F9C(Unk_SparringScene* o, u32 side, u32 slot, u8 alt, u8 flag, const Unk_main_V3* pos, s32 w) {
+extern "C" void sub_DllSparring_00008F9C(Unk_SparringScene* o, u32 side, u32 slot, s8 alt, u8 flag, const Unk_main_V3* pos, s32 w) {
     Unk_SparringSlotRow* r = &o->m_sides[side].m_rows[slot];
     u32 z = 0;
     float fw = (float)w;
