@@ -532,7 +532,8 @@ template <typename T> __forceinline bool GrowInlined(AllocMoveArray<T> *array, s
     AllocMoveArray<T>::SetCapacityBits(array->m_Size.m_Word, capacity);
     return true;
 }
-template <typename T> __forceinline bool AppendInlined(AllocMoveArray<T> *array, const T &value) {
+// value by value: 0x0031C5B4 keeps the element in its own register only so
+template <typename T> __forceinline bool AppendInlined(AllocMoveArray<T> *array, T value) {
     bool ok = true;
     s32 capacity = array->Capacity();
     if (!(capacity > array->Size())) {
