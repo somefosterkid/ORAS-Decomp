@@ -1,6 +1,6 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	37	37	7716	0	0	0	0
-DllBag	134	134	21200	0	0	0	0
+DllBag	135	135	21292	0	0	0	0
 DllBattle	3212	3212	280980	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
@@ -49,7 +49,7 @@ DllGift	53	53	1408	0	0	0	0
 DllGts	319	319	12060	0	0	0	0
 DllHeading	62	62	9396	0	0	0	0
 DllHologramMail	233	233	18892	0	0	0	0
-DllKawaigari	296	296	136636	0	0	0	0
+DllKawaigari	299	299	137184	0	0	0	0
 DllKawaigariArrange	42	42	7172	0	0	0	0
 DllLangSelect	21	21	1960	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
@@ -79,9 +79,9 @@ DllSangoIntro	69	69	8848	0	0	0	0
 DllSangoStaffroll	53	53	4416	0	0	0	0
 DllSangoZukan	376	376	40552	0	0	0	0
 DllSecretBaseQR	65	65	3312	0	0	0	0
-DllSequence	822	822	33828	0	0	0	0
+DllSequence	823	823	33948	0	0	0	0
 DllShinkaDemo	27	27	2764	0	0	0	0
-DllSkyTrip	83	83	7796	0	0	0	0
+DllSkyTrip	84	84	8004	0	0	0	0
 DllSparring	217	217	14472	0	0	0	0
 DllSparringMenu	41	40	2956	0	1	0	0
 DllStartMenu	45	45	2576	0	0	0	0
@@ -140,7 +140,7 @@ DllUSPokecen	16	16	944	0	0	0	0
 DllUSR113	14	14	776	0	0	0	0
 DllUSSecretBase	369	369	22664	0	0	0	0
 DllUSShrine	16	16	708	0	0	0	0
-DllVSDemo	61	61	3568	0	0	0	0
+DllVSDemo	63	63	4348	0	0	0	0
 DllWazaOboe	63	63	7592	0	0	0	0
 DllWazaOmoidashi	89	89	9936	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0

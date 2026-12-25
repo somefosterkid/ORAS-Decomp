@@ -13047,6 +13047,7 @@ DllBag:0x0000D9AC,sub_DllBag_0000D9AC,src/DllBag/landlint/DllBag_0000D9AC.cpp,0e
 DllBag:0x0000EBD8,sub_DllBag_0000EBD8,src/DllBag/DllBag_0000EBD8.cpp,dd4a554b5535b928
 DllBag:0x0000ECF8,sub_DllBag_0000ECF8,src/DllBag/landlint/DllBag_0000ECF8.cpp,088a2d101945fa7a
 DllBag:0x0000F1F4,sub_DllBag_0000F1F4,src/DllBag/landlint/DllBag_0000F1F4.cpp,cc04f5467c58ad77
+DllBag:0x0000F298,sub_DllBag_0000F298,src/DllBag/g6t5107/DllBag_0000F298.cpp,e5cbc9b955d02b96
 DllBag:0x0000FC90,sub_DllBag_0000FC90,src/DllBag/DllBag_0000FC90.cpp,4e91901286b10e1c
 DllBag:0x0000FCEC,sub_DllBag_0000FCEC,src/DllBag/DllBag_0000FCEC.cpp,d269b40d2a506d12
 DllBag:0x0001019C,sub_DllBag_0001019C,src/DllBag/landlint/DllBag_0001019C.cpp,6e8b1eb5828ba2f0
@@ -23338,9 +23339,11 @@ DllKawaigari:0x0001E694,sub_DllKawaigari_0001E694,src/DllKawaigari/landlint/fpre
 DllKawaigari:0x0001EA08,_ZN32Unk_DllKawaigari_vtable_000E2014D1Ev,src/DllKawaigari/landlint/fpreg/DllKawaigari_0001EA08.cpp,601b9bb7fba86ee0
 DllKawaigari:0x0001EB30,f_DllKawaigari_0001EB30,src/DllKawaigari/unsorted/f_DllKawaigari_0001EB30.cpp,11c0fa6ef3f55efe
 DllKawaigari:0x0001EC4C,f_DllKawaigari_0001EC4C,src/DllKawaigari/unsorted/f_DllKawaigari_0001EC4C.cpp,4707fb543d34abc1
+DllKawaigari:0x0001ED40,sub_DllKawaigari_0001ED40,src/DllKawaigari/g6t5107/DllKawaigari_0001ED40.cpp,36556d93ace846fe
 DllKawaigari:0x0001EE04,f_DllKawaigari_0001EE04,src/DllKawaigari/landlint/DllKawaigari_0001EE04.cpp,77d74213b61cf815
+DllKawaigari:0x0001EED0,sub_DllKawaigari_0001EED0,src/DllKawaigari/g6t5107/DllKawaigari_0001EED0.cpp,50162cdcd0ac0529
 DllKawaigari:0x0001F2C8,Unk_DllKawaigari_this_0001DFAC::f_DllKawaigari_0001F2C8,src/DllKawaigari/KgThis.cpp,13efe2a963c414c5
-DllKawaigari:0x0001F510,sub_DllKawaigari_0001F510,src/DllKawaigari/landlint/fpregO2/DllKawaigari_0001F510.cpp,8d1f99050c61323e
+DllKawaigari:0x0001F510,sub_DllKawaigari_0001F510,src/DllKawaigari/landlint/fpregO2/DllKawaigari_0001F510.cpp,16eee035b4a4b7a4
 DllKawaigari:0x0001FA34,sub_DllKawaigari_0001FA34,src/DllKawaigari/autoport/DllKawaigari_0001FA34.cpp,575a329337d7ae4d
 DllKawaigari:0x0001FA9C,sub_DllKawaigari_0001FA9C,src/DllKawaigari/landlint/DllKawaigari_0001FA9C.cpp,c9deef4f42d0c16d
 DllKawaigari:0x0001FAF0,sub_DllKawaigari_0001FAF0,src/DllKawaigari/landlint/DllKawaigari_0001FAF0.cpp,ef509cc7ab175c4d
@@ -23350,6 +23353,7 @@ DllKawaigari:0x0002007C,sub_DllKawaigari_0002007C,src/DllKawaigari/landlint/O2/D
 DllKawaigari:0x00020148,f_DllKawaigari_00020148,src/DllKawaigari/Stats.cpp,08b1673638b53553
 DllKawaigari:0x000208FC,_ZN5Mtx339Multiply2ERKS_S1_,src/DllKawaigari/Mtx33Mul.cpp,c537b1a2058ccbbc
 DllKawaigari:0x00020A5C,sub_DllKawaigari_00020A5C,src/DllKawaigari/landlint/DllKawaigari_00020A5C.cpp,00a447d7617e1262
+DllKawaigari:0x00020E14,sub_DllKawaigari_00020E14,src/DllKawaigari/g6t5107/DllKawaigari_00020E14.cpp,ad658b3c965a95f0
 DllKawaigari:0x000214BC,sub_DllKawaigari_000214BC,src/DllKawaigari/landlint/fpreg/DllKawaigari_000214BC.cpp,28d3a049633791cb
 DllKawaigari:0x00021620,sub_DllKawaigari_00021620,src/DllKawaigari/landlint/O2/DllKawaigari_00021620.cpp,3bbc6a36601be9a9
 DllKawaigari:0x00021E88,_ZN5Mtx339Multiply3ERKS_S1_,src/DllKawaigari/Mtx33Mul.cpp,dbf56f877027ef14
@@ -25600,6 +25604,7 @@ DllSequence:0x00005A30,f_DllSequence_00005A30,src/DllSequence/generated/tiny_000
 DllSequence:0x00005A34,sub_DllSequence_00005A34,src/DllSequence/landlint/DllSequence_00005A34.cpp,8a277ce956cf650d
 DllSequence:0x00005A8C,sub_DllSequence_00005A8C,src/DllSequence/landlint/DllSequence_00005A8C.cpp,04ce4e75c6a1daaa
 DllSequence:0x00005AFC,f_DllSequence_00005AFC,src/DllSequence/generated/tiny_000.cpp,921bae812865d061
+DllSequence:0x00005B18,sub_DllSequence_00005B18,src/DllSequence/g6t5107/DllSequence_00005B18.cpp,aabfce5c14150db3
 DllSequence:0x00005B90,f_DllSequence_00005B90,src/DllSequence/generated/tiny_000.cpp,d20029a8e001a74e
 DllSequence:0x00005B94,f_DllSequence_00005B94,src/DllSequence/generated/tiny_000.cpp,d325e9d1fca51914
 DllSequence:0x00005B98,f_DllSequence_00005B98,src/DllSequence/unsorted/f_DllSequence_00005B98.cpp,ee7fb6692c049df8
@@ -26367,6 +26372,7 @@ DllSkyTrip:0x00004218,sub_DllSkyTrip_00004218,src/DllSkyTrip/landlint/DllSkyTrip
 DllSkyTrip:0x00004280,sub_DllSkyTrip_00004280,src/DllSkyTrip/landlint/DllSkyTrip_00004280.cpp,668d15dc6d2ef0f2
 DllSkyTrip:0x000042B0,f_DllSkyTrip_000042B0,src/DllSkyTrip/generated/tiny_000.cpp,cd98400f29428748
 DllSkyTrip:0x000042B4,sub_DllSkyTrip_000042B4,src/DllSkyTrip/landlint/DllSkyTrip_000042B4.cpp,0860d4ca2041cec8
+DllSkyTrip:0x000042E4,sub_DllSkyTrip_000042E4,src/DllSkyTrip/g6t5107/DllSkyTrip_000042E4.cpp,15c3ce25c589b074
 DllSkyTrip:0x000043B4,f_DllSkyTrip_000043B4,src/DllSkyTrip/generated/tiny_000.cpp,5a4365c021f07517
 DllSkyTrip:0x000043B8,f_DllSkyTrip_000043B8,src/DllSkyTrip/generated/tiny_000.cpp,752f4d488cd0be42
 DllSkyTrip:0x00004568,f_DllSkyTrip_00004568,src/DllSkyTrip/generated/tiny_000.cpp,ee64c230dc4c7401
@@ -28292,10 +28298,12 @@ DllVSDemo:0x0000041C,f_DllVSDemo_0000041C,src/DllVSDemo/generated/tiny_000.cpp,5
 DllVSDemo:0x00000420,f_DllVSDemo_00000420,src/DllVSDemo/generated/tiny_000.cpp,09482571a8c2eea9
 DllVSDemo:0x00000424,sub_DllVSDemo_00000424,src/DllVSDemo/DllVSDemo_00000424.cpp,49fe8c5383e9b8d5
 DllVSDemo:0x000004C8,f_DllVSDemo_000004C8,src/DllVSDemo/generated/tiny_000.cpp,3b65dcb000f35d96
+DllVSDemo:0x000007F4,sub_DllVSDemo_000007F4,src/DllVSDemo/g6t5107/DllVSDemo_000007F4.cpp,932c76a7586e85a0
 DllVSDemo:0x0000097C,_ZN29Unk_DllVSDemo_vtable_000033E0D0Ev,src/DllVSDemo/landlint/DllVSDemo_00000A14.cpp,28224541bafb2992
 DllVSDemo:0x00000A14,_ZN29Unk_DllVSDemo_vtable_000033E0D1Ev,src/DllVSDemo/landlint/DllVSDemo_00000A14.cpp,428566551fbcb6a4
-DllVSDemo:0x00000D8C,sub_DllVSDemo_00000D8C,src/DllVSDemo/landlint/DllVSDemo_00000D8C.cpp,a02c2faae4eee097
+DllVSDemo:0x00000D8C,sub_DllVSDemo_00000D8C,src/DllVSDemo/landlint/DllVSDemo_00000D8C.cpp,6e823f496b3786f2
 DllVSDemo:0x00000DD4,sub_DllVSDemo_00000DD4,src/DllVSDemo/m2c/DllVSDemo_00000DD4.cpp,f1ba16cd1c3521c2
+DllVSDemo:0x00000E28,sub_DllVSDemo_00000E28,src/DllVSDemo/g6t5107/DllVSDemo_00000E28.cpp,0f5acc131c769625
 DllVSDemo:0x00000FAC,sub_DllVSDemo_00000FAC,src/DllVSDemo/landlint/DllVSDemo_00000FAC.cpp,691ebaa3c687b8b8
 DllVSDemo:0x0000158C,sub_DllVSDemo_0000158C,src/DllVSDemo/DllVSDemo_0000158C.cpp,607a5c2199a96632
 DllVSDemo:0x0000176C,sub_DllVSDemo_0000176C,src/DllVSDemo/DllVSDemo_0000176C.cpp,d6705c83cacf69fa
