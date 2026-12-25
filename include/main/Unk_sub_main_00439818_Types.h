@@ -20,6 +20,35 @@ struct Unk_sub_main_00439818_IdList {
             sub_main_0015E8A0(this, m_end, &value);
         }
     }
+    // 0x00439AF0: the same push_back taking the value where it lies, and the list's clear
+    __forceinline void PushBackRef(const u32 &value) {
+        if (m_end != m_capacity) {
+            m_end = m_end + 1;
+            u32 *p = m_end - 1;
+            if (p != 0) {
+                *p = value;
+            }
+        } else {
+            sub_main_0015E8A0(this, m_end, &value);
+        }
+    }
+    __forceinline u32 *Begin() { return m_begin; }
+    __forceinline u32 *End() { return m_end; }
+    __forceinline void Erase(u32 *first, u32 *last) {
+        if (first != last) {
+            u32 *end = m_end;
+            m_end = end - (last - first);
+        }
+    }
+    __forceinline u32 Size() const { return m_end - m_begin; }
+};
+
+// 0x00439AF0: the 16-byte record it hands to sub_main_0016BD98 (see Unk_Rec16_0016BD98.h); +8 is zeroed as one word pair
+struct Unk_sub_main_00439AF0_Rec {
+    u32 m_0;
+    u32 m_4;
+    u64 m_8;
+    __forceinline Unk_sub_main_00439AF0_Rec(u32 id) : m_0(id), m_8(0) {}
 };
 
 struct Unk_sub_main_00439818_Name {
