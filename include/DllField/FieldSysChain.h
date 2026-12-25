@@ -4,6 +4,9 @@
 #include "types.h"
 #include "DllField/FieldSmall.h"
 
+struct FieldMoveActor;
+struct FieldMoveMapData;
+
 // The chain code.bin:003FE92C() -> m_0c -> m_1c -> m_0 reaches the big field work area
 // (names and sizes are guesses; only the used offsets are the game's).
 class FieldWork {
@@ -12,7 +15,8 @@ public:
     u32 m_e80;
     u8 m_unkE84[0x129A0 - 0xE84];
     u32 m_129a0;
-    u8 m_unk129A4[0x1BEB4 - 0x129A4];
+    u8 m_unk129A4[0x13140 - 0x129A4];
+    u8 m_eventFlags[0x1BEB4 - 0x13140];  // +0x13140: event flags start here (sub_0012FE90 tests one by id); their number is not known
     u32 m_1beb4;
     u8 m_unk1BEB8[0x1C8D4 - 0x1BEB8];
     u32 m_1c8d4;
@@ -23,7 +27,10 @@ public:
 class FieldSysSub1C {
 public:
     FieldWork* m_work;  // 0x00
-    u8 m_unk04[0x20];
+    void* GetEventFlags() { return m_work->m_eventFlags; }
+    u8 m_unk04[0x14 - 0x04];
+    void* m_14;                 // the party (sub_004D3630 counts its members)
+    u8 m_unk18[0x24 - 0x18];
     void* m_24;
 };
 
@@ -66,7 +73,7 @@ public:
 // read through FieldMgr48::m_164
 struct FieldMgr164 {
     u8 m_00[0xc];
-    void* m_c;                  // passed to the calls through DllField stubs 00001B40 and 00000BE0
+    FieldMoveActor* m_c;        // the player's actor; passed to the calls through DllField stubs 00001B40 and 00000BE0
 };
 
 class FieldMgr100 {
@@ -96,7 +103,7 @@ public:
 // read through FieldMgr48::m_60 (DllField 00054C4C): the event manager of the player events
 struct FieldMgr60 {
     u8 m_00[0x18];
-    void* m_18;
+    FieldMoveMapData* m_18;
 };
 
 class FieldMgr48 {
@@ -131,6 +138,8 @@ public:
     void* m_40;
     u8 m_unk44[4];
     FieldMgr48* m_48;
+    u8 m_unk4C[0x54 - 0x4C];
+    void* m_54;                 // argument of sub_004E4600
 };
 
 class FieldSysGlobal {

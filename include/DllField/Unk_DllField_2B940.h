@@ -1,18 +1,16 @@
 #ifndef INCLUDE_DLLFIELD_UNK_DLLFIELD_2B940_H
 #define INCLUDE_DLLFIELD_UNK_DLLFIELD_2B940_H
 #include "types.h"
+#include "Vec3.h"
 
-struct Unk_DllField_2B940_Vec3 {
-    f32 x, y, z;
-    void Set(const Unk_DllField_2B940_Vec3 &v) { x = v.x; y = v.y; z = v.z; }
-    void Add(const Unk_DllField_2B940_Vec3 &v) { x += v.x; y += v.y; z += v.z; }
-    void Scale(f32 s) { x *= s; y *= s; z *= s; }
-};
-
+// An axis-aligned box: its two corners.
 struct Unk_DllField_2B940_Box {
-    Unk_DllField_2B940_Vec3 min;
-    Unk_DllField_2B940_Vec3 max;
-    void Set(const Unk_DllField_2B940_Vec3 &a, const Unk_DllField_2B940_Vec3 &b) { min.Set(a); max.Set(b); }
+    Vec3 min;
+    Vec3 max;
+
+    Unk_DllField_2B940_Box() {}
+    Unk_DllField_2B940_Box(const Vec3 &min_, const Vec3 &max_) : min(min_), max(max_) {}
+    void Set(const Vec3 &min_, const Vec3 &max_) { min = min_; max = max_; }
 };
 
 struct Unk_DllField_2B940_Src {
@@ -37,7 +35,7 @@ struct Unk_DllField_2B940 {
     s16 m_ids[5];
     u8 m_found[5];
     Unk_DllField_2B940_Box m_box;
-    Unk_DllField_2B940_Vec3 m_center;
+    Vec3 m_center;
     f32 m_radius;
 };
 
