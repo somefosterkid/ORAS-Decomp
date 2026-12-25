@@ -5098,7 +5098,7 @@ DllField,00001BF0,code.bin,004CE280,004CE47C,sub_004CE47C,anon,moved
 DllField,00001BF8,code.bin,004521E4,004523E0,sub_004523E0,anon,moved
 DllField,00001C00,code.bin,0039181C,00391AA8,sub_00391AA8,anon,moved
 DllField,00001C08,code.bin,003878F8,00387B84,_ZN3gfl3grp3g3d5Light7SetVec2EPK9LightVec3,anon,moved
-DllField,00001C10,code.bin,004EDC54,004EDE50,sub_004EDE50,anon,moved
+DllField,00001C10,code.bin,004EDC54,004EDE50,sub_main_004EDE50,anon,moved
 DllField,00001C18,code.bin,00483EEC,004840E8,sub_004840E8,anon,moved
 DllField,00001C20,code.bin,004EDB34,004EDD30,sub_004EDD30,anon,moved
 DllField,00001C28,code.bin,00391CE8,00391F74,sub_main_00391F74,anon,moved
@@ -6250,7 +6250,7 @@ DllField,00003FF0,code.bin,0050D56C,0050D76C,sub_0050D76C,anon,moved
 DllField,00003FF8,code.bin,003FF16C,003FF4D0,sub_003FF4D0,anon,moved
 DllField,00004000,code.bin,003F0FBC,003F1320,sub_003F1320,anon,moved
 DllField,00004008,code.bin,00401630,00401994,sub_00401994,anon,moved
-DllField,00004010,code.bin,004EE5F0,004EE7EC,sub_004EE7EC,anon,moved
+DllField,00004010,code.bin,004EE5F0,004EE7EC,sub_main_004EE7EC,anon,moved
 DllField,00004018,code.bin,0016ACA8,0016AC24,sub_0016AC24,anon,moved
 DllField,00004020,code.bin,0013E2E4,0013E8D0,sub_0013E8D0,anon,moved
 DllField,00004028,code.bin,004EADF0,004EAFEC,sub_004EAFEC,anon,moved
@@ -7346,7 +7346,7 @@ DllFieldEventEntranceIn,000001C0,code.bin,004DBDBC,004DBFB8,sub_004DBFB8,anon,mo
 DllFieldEventEntranceIn,000001C8,code.bin,003716C4,00371950,sub_main_00371950,anon,moved
 DllFieldEventEntranceIn,000001D0,DllField,000E5CF0,000E5D98,f_DllField_000E5D98,anon,moved
 DllFieldEventEntranceIn,000001D8,code.bin,00483E1C,00484018,sub_00484018,anon,moved
-DllFieldEventEntranceIn,000001E0,code.bin,004EDC54,004EDE50,sub_004EDE50,anon,moved
+DllFieldEventEntranceIn,000001E0,code.bin,004EDC54,004EDE50,sub_main_004EDE50,anon,moved
 DllFieldEventEntranceIn,000001E8,DllField,0008974C,000897F4,f_DllField_000897F4,anon,moved
 DllFieldEventEntranceIn,000001F0,code.bin,004DE95C,004DEB58,sub_main_004DEB58,anon,moved
 DllFieldEventEntranceIn,000001F8,code.bin,00144CC8,001452D4,sub_001452D4,anon,aligned
@@ -7979,7 +7979,7 @@ DllFieldEventSlopeSlip,00000238,code.bin,003F14B4,003F1818,sub_003F1818,anon,mov
 DllFieldEventSlopeSlip,00000240,code.bin,003F15E4,003F1948,sub_003F1948,anon,moved
 DllFieldEventSlopeSlip,00000248,code.bin,004039E0,00403D44,sub_00403D44,anon,moved
 DllFieldEventTakinobori,00000180,code.bin,003F1324,003F1688,sub_003F1688,anon,moved
-DllFieldEventTakinobori,00000188,code.bin,004EDC54,004EDE50,sub_004EDE50,anon,moved
+DllFieldEventTakinobori,00000188,code.bin,004EDC54,004EDE50,sub_main_004EDE50,anon,moved
 DllFieldEventTakinobori,00000190,code.bin,00144D28,00145334,sub_00145334,anon,moved
 DllFieldEventTakinobori,00000198,DllField,0008F00C,0008F0B4,f_DllField_0008F0B4,anon,moved
 DllFieldEventTakinobori,000001A0,code.bin,00483E88,00484084,sub_00484084,anon,moved
@@ -17877,7 +17877,7 @@ DllUSGymFire,00000218,code.bin,003FAE50,003FB1B4,sub_003FB1B4,anon,moved
 DllUSGymFire,00000220,code.bin,003F1314,003F1678,sub_003F1678,anon,moved
 DllUSGymFire,00000228,DllField,00086DBC,00086E64,FieldVisOwner::SetVisible,anon,moved
 DllUSGymFire,00000230,DllField,000E5CF0,000E5D98,f_DllField_000E5D98,anon,moved
-DllUSGymFire,00000238,code.bin,004EDC54,004EDE50,sub_004EDE50,anon,moved
+DllUSGymFire,00000238,code.bin,004EDC54,004EDE50,sub_main_004EDE50,anon,moved
 DllUSGymFire,00000240,code.bin,00483118,00483314,sub_00483314,anon,moved
 DllUSGymFire,00000248,code.bin,00144D28,00145334,sub_00145334,anon,moved
 DllUSGymFire,00000250,code.bin,00483EEC,004840E8,sub_004840E8,anon,moved
@@ -17982,7 +17982,7 @@ DllUSGymWater,00000218,code.bin,003F1324,003F1688,sub_003F1688,anon,moved
 DllUSGymWater,00000220,code.bin,003F1314,003F1678,sub_003F1678,anon,moved
 DllUSGymWater,00000228,DllField,00086DBC,00086E64,FieldVisOwner::SetVisible,anon,moved
 DllUSGymWater,00000230,DllField,000E5CF0,000E5D98,f_DllField_000E5D98,anon,moved
-DllUSGymWater,00000238,code.bin,004EDC54,004EDE50,sub_004EDE50,anon,moved
+DllUSGymWater,00000238,code.bin,004EDC54,004EDE50,sub_main_004EDE50,anon,moved
 DllUSGymWater,00000240,code.bin,00483118,00483314,sub_00483314,anon,moved
 DllUSGymWater,00000248,code.bin,00144D28,00145334,sub_00145334,anon,moved
 DllUSGymWater,00000250,code.bin,00483EEC,004840E8,sub_004840E8,anon,moved

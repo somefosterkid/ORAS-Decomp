@@ -33,6 +33,11 @@ struct Unk_CamBlend {
 struct Unk_CamController {
     Unk_CamKey m_cur0;
     Unk_CamKey m_next28;
+    u8 unk_50[0x1C];
+    Vec3 m_eye6C;   // read by 004EDE50
+    Vec3 m_at78;
+    Vec3 m_up84;
+    f32 m_fov90;    // radians
 };
 // g6t3852: the chain is FieldSysChain.h's: the work object is the field manager (its +0x100 and +0x164 are read through
 // the one-instruction getters armlink inlined), the camera is FieldMgrAA0 (the two keys at +0x1A4), the actor is the
