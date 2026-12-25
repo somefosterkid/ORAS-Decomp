@@ -8,6 +8,7 @@
 struct Unk_sub_main_004E7328_Arg0 {
     u8 pad_0[34];
     u16 m_22[13];  // a name (0x00340E18)
+    const u16 *GetName() const;  // removed getter of m_22
     u8 pad_3c[92];
     u8 m_98;
     u8 pad_99[38];

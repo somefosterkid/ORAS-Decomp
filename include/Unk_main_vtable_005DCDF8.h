@@ -71,7 +71,7 @@ public:
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0xfde];
     Unk_main_vtable_005DCCE8 *m_1094;  // +0x1094, the page view (slot 6 deletes it)
-    void * m_1098;  // +0x1098, 2 fn
+    Unk_main_ProfileViewArg *m_1098;  // +0x1098: the argument it was made with
     Unk_main_vtable_005DCDF8_Closer *m_109c;  // +0x109c, 4 fn, slots called 0x0
     u8 m_10a0;  // +0x10a0, 1 fn
     s8 m_10a1;  // +0x10a1, 1 fn
