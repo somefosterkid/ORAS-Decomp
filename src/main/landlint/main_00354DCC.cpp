@@ -28,8 +28,7 @@ static __forceinline void Draw(f32 scale, u32 arg, u32 archive, s32 index, Unk_m
         sub_main_00346BCC(self->m_4[index], heap, file, arg, scale);
         sub_main_0036F060(file);
     }
-    Unk_main_00354D34_Elem *entry = self->m_4[index];
-    Place(entry->m_20.m_data, entry->m_20.m_size, pos);
+    Place(self->m_4[index]->m_20.m_data, self->m_4[index]->m_20.m_size, pos);
 }
 
 //softfp-evidence: the game takes the float from its caller's stack (vldr s16, [sp, #0xb0]) and passes it on through [sp] (vstr s16, [sp]), 0x00354DCC

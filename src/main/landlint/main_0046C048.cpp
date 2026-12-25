@@ -8,9 +8,8 @@ extern "C" s32 sub_main_0046C048(Unk_main_FormTable_0046C048 *self, s32 arg1, s3
     s32 var_ip;
     u8 temp_r1;
     Unk_main_FormEntry_0046C048 *first = &self->m_30[arg1 - 1];
-    Unk_main_FormEntry_0046C048 *entry = first;
     var_ip = 0;
-    { u8 *g_3 = &entry->m_3; temp_r1 = (*g_3);
+    { u8 *g_3 = &first->m_3; temp_r1 = (*g_3);
     temp_r4 = temp_r1 & 4;
     if (temp_r4 != 0) {
         var_gt = arg2 > 0;
@@ -26,8 +25,8 @@ extern "C" s32 sub_main_0046C048(Unk_main_FormTable_0046C048 *self, s32 arg1, s3
     } else if ((arg3 == 1) && (temp_r1 & 2)) {
         var_ip = 1;
     }
-    if (entry->m_2 <= var_ip) {
+    if (first->m_2 <= var_ip) {
         var_ip = 0;
     }
-    return entry->m_0 + var_ip; }
+    return first->m_0 + var_ip; }
 }

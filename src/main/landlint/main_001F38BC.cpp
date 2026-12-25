@@ -5,8 +5,7 @@
 extern "C" void sub_main_001F38BC(Unk_main_001F38BC *arg0, void *arg1) {
     Unk_main_001F38BC *arg0_t50 = arg0;
     void *arg1_c = arg1;
-    Unk_main_001F38BC *arg0_t50_t39 = arg0_t50;
-    arg0_t50_t39->m_88C = arg0_t50_t39->m_E;
+    arg0_t50->m_88C = arg0_t50->m_E;
     arg0->m_0 = arg1_c;
     arg0->m_4 = -1;
     arg0->m_890 = -1;

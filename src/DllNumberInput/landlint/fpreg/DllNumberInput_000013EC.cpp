@@ -12,9 +12,7 @@
 
 static __forceinline void Step1(s32 *sp0, s32 temp_s16, Unk_DllNumberInput_Record *temp_r5_2) {
     sp0[0] = temp_s16;
-    {
-        sub_DllNumberInput_000002A0(temp_r5_2->m_target4, 0, 0xF6, &sp0[0]);
-    }
+    sub_DllNumberInput_000002A0(temp_r5_2->m_target4, 0, 0xF6, &sp0[0]);
 }
 
 extern "C" s32 sub_DllNumberInput_000013EC(Unk_DllNumberInput_Window *arg0) {

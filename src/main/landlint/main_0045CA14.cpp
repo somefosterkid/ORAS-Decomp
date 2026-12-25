@@ -7,7 +7,6 @@
 extern "C" void sub_main_0045CA14(Unk_main_SaveStock_0045C9B8 *obj, u32 index)
 {
     s32 var_r0;
-    u16 temp_r0;
     u16 temp_r0_2;
 
     if (index >= 0x1EU) {
@@ -19,9 +18,8 @@ extern "C" void sub_main_0045CA14(Unk_main_SaveStock_0045C9B8 *obj, u32 index)
         sub_main_0014EA9C(0, 0, 0);
         return;
     }
-    temp_r0 = obj->m_4[id].m_0;
-    if (!((u32) temp_r0 >= 0x63U)) {
-        var_r0 = temp_r0 + 1;
+    if (!((u32) obj->m_4[id].m_0 >= 0x63U)) {
+        var_r0 = obj->m_4[id].m_0 + 1;
     } else {
         sub_00126174(0, 0, 0);
         var_r0 = 0x63;

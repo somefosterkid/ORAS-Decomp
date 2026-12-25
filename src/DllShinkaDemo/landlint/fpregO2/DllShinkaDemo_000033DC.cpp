@@ -9,11 +9,9 @@
 #include "DllShinkaDemo/sub_DllShinkaDemo_00000510.h"
 #include "DllShinkaDemo/sub_DllShinkaDemo_00000708.h"
 extern "C" void sub_DllShinkaDemo_000033DC(Unk_DllShinkaDemo_struct_00001BEC *arg0, Unk_DllShinkaDemo_Work *arg1) {
-    s32 temp_r0;
     s32 temp_r6;
 
-    temp_r0 = arg0->m_8;
-    switch (temp_r0) {
+    switch (arg0->m_8) {
     case 1: {
         u64 pair = data_DllShinkaDemo_00004000.m_48;
         arg0->m_8 = 0;

@@ -14,13 +14,11 @@
 
 extern "C" void sub_DllBattle_000AEFF4(s32 arg_q0, Unk_DllBattle_BtlSetup *arg1, u8 arg2) {
     u32 temp_r0;
-    u32 temp_r0_c;
     u32 var_r4;
     u8 temp_r0_2;
     temp_r0 = sub_DllBattle_00071668(5U);
-    temp_r0_c = temp_r0;
     var_r4 = 0;
-    for (; var_r4 < temp_r0_c; var_r4 += 1) {
+    for (; var_r4 < temp_r0; var_r4 += 1) {
         if (sub_DllBattle_00071668((u8) (var_r4 + 6)) == arg2) {
             temp_r0_2 = (u8) sub_DllBattle_00071668(3U);
             if ((sub_DllBattle_00050AB4(arg1, temp_r0_2) != 0xA) && (sub_DllBattle_00071668(0x4EU) == 0) && (sub_DllBattle_000509B4(arg1, temp_r0_2) != 0) && (sub_DllBattle_0006B98C(arg1) == 0)) {

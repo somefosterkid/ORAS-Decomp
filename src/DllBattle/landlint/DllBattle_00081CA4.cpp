@@ -18,11 +18,10 @@ extern "C" void sub_DllBattle_00081CA4(Unk_DllBattle_Stream *stream, Unk_DllBatt
     if (temp_r5_2 > 0) {
         do {
             var_r1 = sp0;
-            Unk_DllBattle_Actor *actor = view->m_350[temp_r5][var_r4];
             if (var_r1 != 0) {
                 var_r1 = 1;
             }
-            actor->vf32(var_r1);
+            view->m_350[temp_r5][var_r4]->vf32(var_r1);
             var_r4 += 1;
         } while (var_r4 < temp_r5_2);
     }

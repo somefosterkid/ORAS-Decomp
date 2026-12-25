@@ -11,10 +11,6 @@
 #include "DllConfig/ConfigMenuView.h"
 extern s8 data_DllConfig_00004004[];
 
-static __forceinline void SetRowNumber(s32 number, ConfigMenuView *self, Unk_StrBuf_00139A34 *text) {
-    sub_DllConfig_000003A0(self->m_30, number, text);
-}
-
 extern "C" void sub_DllConfig_00002C1C(ConfigMenuView *self) {
     ConfigCursor *position = self->m_24;
     u8 tab = *position->m_1c;
@@ -36,7 +32,7 @@ extern "C" void sub_DllConfig_00002C1C(ConfigMenuView *self) {
             } else {
                 sub_DllConfig_00000190(self->m_1c, layout, 5);
                 Unk_StrBuf_00139A34 *text = sub_DllConfig_00000390(self->m_1c, 0);
-                SetRowNumber(data_DllConfig_00004004[0], self, text);
+                sub_DllConfig_000003A0(self->m_30, data_DllConfig_00004004[0], text);
                 self->m_2c->vf4(text);
                 const u8 *list = self->m_24->m_1c;
                 sub_DllConfig_000004B8(self->m_2c, list[1], 1);

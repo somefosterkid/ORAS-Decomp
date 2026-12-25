@@ -7,15 +7,11 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
-
-
 extern "C" void *sub_main_004C90C4(Unk_sub_main_004C90C4_Arg0 *arg0, u32 arg1) {
-    Unk_sub_main_004C90C4_temp_r0 *temp_r0;
 
-    temp_r0 = arg0->m_0->m_10;
-    if (!((u32) temp_r0->m_4 > arg1)) {
+    if (!((u32) arg0->m_0->m_10->m_4 > arg1)) {
         return 0;
     }
-        return temp_r0->m_0 + (arg1 * 0x48);
+        return arg0->m_0->m_10->m_0 + (arg1 * 0x48);
     return 0;
 }

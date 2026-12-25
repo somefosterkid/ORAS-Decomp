@@ -22,12 +22,10 @@ extern "C" void sub_main_0043E278(Unk_main_struct_0043E278 *arg0, Unk_main_struc
     head |= (var_r0 << 0x18);
     head &= ~0x80000000;
     head |= (arg3 << 0x1F);
-    {
-        rt_1 = (s32 *)(&arg0->m_70);
-        rt_1[0] = arg2;
-        arg0->m_0 = head;
-        rt_1[1] = (s32) arg1->m_0;
-    }
+    rt_1 = (s32 *)(&arg0->m_70);
+    rt_1[0] = arg2;
+    arg0->m_0 = head;
+    rt_1[1] = (s32) arg1->m_0;
     {
         s32 *g_78 = (s32 *)(&arg0->m_78);
         {

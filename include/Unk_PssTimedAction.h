@@ -31,6 +31,13 @@ struct Unk_PssAction2 {
     u8 m_20;
 };
 
+// Third payload shape: the stamp and a byte at +0x11.
+struct Unk_PssAction3 {
+    u32 m_0;
+    u8 unk_04[0xd];
+    s8 m_11;
+};
+
 // The head word as bit fields: a 7-bit kind and a flag above 24 low bits.
 struct Unk_PssHead {
     u32 m_low : 24;
@@ -52,6 +59,7 @@ struct Unk_PssTimedAction {
     union {
         Unk_PssPayload m_70;
         Unk_PssAction2 m_70b;
+        Unk_PssAction3 m_70c;
     };
 };
 

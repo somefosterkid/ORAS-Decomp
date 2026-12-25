@@ -14,8 +14,7 @@ extern "C" s32 sub_DllBag_00013FC8(Unk_DllBag_vtable_00015C9C *arg0, CroSceneOwn
     switch (sub_DllBag_00011898(arg0->m_24)) {
     case 1: {
         Unk_DllBag_NextProcArgs *p = static_cast<Unk_DllBag_NextProcArgs *>(arg0->m_24->m_8.m_48);
-        CroSceneOwner *a = arg1;
-        sub_DllBag_00000C60(p->m_0, a, p->m_4);
+        sub_DllBag_00000C60(p->m_0, arg1, p->m_4);
         return 0;
     }
     case 2: {

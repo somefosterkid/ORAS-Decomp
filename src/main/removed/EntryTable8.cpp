@@ -4,7 +4,7 @@
 #include "main/Unk_EntryTable8.h"
 
 //!removed _ZNK15Unk_EntryTable86GetResEv
-Unk_EntryTable8Res *Unk_EntryTable8::GetRes() const
+Unk_0014D580 *Unk_EntryTable8::GetRes() const
 {
     return m_4;
 }

@@ -2,24 +2,25 @@
 //! DllSkyTrip:0x00003DE4 sub_DllSkyTrip_00003DE4
 #include "types.h"
 #include "MathTypes.h"
-#include "DllSkyTrip/Unk_DllSkyTrip_Models_00003DE4.h"
+#include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0_B0.h"
+#include "DllSkyTrip/sub_DllSkyTrip_00003DE4.h"
 
 extern "C" void sub_DllSkyTrip_00000310(Mtx34 *out, const Mtx34 *m);
 extern "C" void sub_DllSkyTrip_00000318(Mtx34 *out, const Mtx34 *a, const Mtx34 *b);
 extern "C" const Unk_DllSkyTrip_FramePair data_DllSkyTrip_0000D000[];
 
-extern "C" void sub_DllSkyTrip_00003DE4(Unk_DllSkyTrip_Models_00003DE4 *self, u8 state, s32 arg2)
+extern "C" void sub_DllSkyTrip_00003DE4(Unk_DllSkyTrip_vtable_0000DFA0_B0 *self, u8 state, s32 arg2)
 {
     if (arg2 == 0) {
         self->m_79[0] = 0;
         self->m_79[1] = 0;
     } else {
         self->m_7c.Set(0, arg2);
-        Unk_DllSkyTrip_Models_00003DE4 * self_in = self;
+        Unk_DllSkyTrip_vtable_0000DFA0_B0 * self_in = self;
         for (u32 i = 0; i < 2; i++) {
             self_in->m_79[i] = 1;
             Mtx34 world;
-            Unk_DllSkyTrip_Model_00003DE4 *model = self_in->m_b4[i];
+            Unk_DllSkyTrip_Model *model = self_in->m_b4[i];
             model->v3C(&world);
             Mtx34 inverse;
             sub_DllSkyTrip_00000310(&inverse, &world);
@@ -72,6 +73,6 @@ extern "C" void sub_DllSkyTrip_00003DE4(Unk_DllSkyTrip_Models_00003DE4 *self, u8
             }
         }
     }
-    Unk_DllSkyTrip_Models_00003DE4 *self_s = self;
+    Unk_DllSkyTrip_vtable_0000DFA0_B0 *self_s = self;
     self_s->m_4 = 0;
 }

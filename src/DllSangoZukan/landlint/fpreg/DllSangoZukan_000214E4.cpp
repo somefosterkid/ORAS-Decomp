@@ -14,7 +14,6 @@
 #include "DllSangoZukan/Unk_DllSangoZukan_Flow140FC.h"
 #include "DllSangoZukan/Unk_DllSangoZukan_vtable_00030F04.h"
 
-
 static __forceinline void CreateRes(Unk_DllSangoZukan_214E4_Slot *slot, Unk_main_Heap *heap, void *a, void *b, f32 c) {
     Unk_main_Heap *heap_s2 = heap;
     void *mem = sub_DllSangoZukan_00000210(sizeof(Unk_DllSangoZukan_214E4_Res), heap);
@@ -98,17 +97,15 @@ extern "C" void sub_DllSangoZukan_000214E4(Unk_sub_DllSangoZukan_000214E4 *self)
         case 0:
             {
                 self->m_664++;
-                Unk_DllSangoZukan_214E4_Slot *slot = self->m_18->m_48;
-                if (!slot->m_4) {
-                    CreateRes(slot, self->m_8, self->m_c, self->m_10, self->m_14);
+                if (!self->m_18->m_48->m_4) {
+                    CreateRes(self->m_18->m_48, self->m_8, self->m_c, self->m_10, self->m_14);
                 }
             }
         case 1:
             {
                 self->m_664++;
-                Unk_DllSangoZukan_214E4_Slot *slot = self->m_18->m_48;
-                if (!slot->m_8) {
-                    CreateView(slot, &self->m_18->m_10->m_0->m_13140);
+                if (!self->m_18->m_48->m_8) {
+                    CreateView(self->m_18->m_48, &self->m_18->m_10->m_0->m_13140);
                     return;
                 }
             }

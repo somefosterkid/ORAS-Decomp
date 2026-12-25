@@ -6,12 +6,11 @@
 #include "main/Unk_main_struct_004E4D30_8.h"
 
 extern "C" void sub_main_004E4D30(Unk_main_struct_004E4D30 *param_1, Unk_00407034 *param_2) {
-  Unk_00407034 *param_2_c = param_2;
   u32 uVar1;
   
   for (uVar1 = 0; uVar1 < param_1->m_0; uVar1 = uVar1 + 1) {
       if ((param_1->m_8[uVar1].m_c & 0x80) == 0) {
-        sub_main_00406E94(param_2_c,param_1->m_8[uVar1].m_2 + 0x44c & 0xffff);
+        sub_main_00406E94(param_2,param_1->m_8[uVar1].m_2 + 0x44c & 0xffff);
       }
   }
   return;

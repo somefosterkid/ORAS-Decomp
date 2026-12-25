@@ -10,21 +10,20 @@
 extern "C" void sub_DllSparring_000102A0(SparringEffectQueue *self, s32, const Unk_DllSparring_PlaceCmd *cmd) {
     Vec3 position;
     s32 kind;
-    SparringShotCounts *actors = self->m_actors;
     if (!(cmd->m_3c != 0)) {
         kind = 3;
     } else {
         kind = 4;
     }
-    if (actors->m_capacity[kind] > actors->m_used[kind]) {
+    if (self->m_actors->m_capacity[kind] > self->m_actors->m_used[kind]) {
         SparringEnemy *enemy;
         if (!(cmd->m_flag4C == 0)) {
-            if (!sub_DllSparring_0000AEC4(actors, 1, cmd->m_index44)) {
+            if (!sub_DllSparring_0000AEC4(self->m_actors, 1, cmd->m_index44)) {
                 return;
             }
             enemy = sub_DllSparring_0000A828(self->m_actors, 1, cmd->m_index44);
         } else {
-            if (!sub_DllSparring_0000AEC4(actors, 0, cmd->m_index44)) {
+            if (!sub_DllSparring_0000AEC4(self->m_actors, 0, cmd->m_index44)) {
                 return;
             }
             enemy = sub_DllSparring_0000A828(self->m_actors, 0, cmd->m_index44);

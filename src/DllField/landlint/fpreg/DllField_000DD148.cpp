@@ -15,8 +15,6 @@
 #include "DllField/sub_DllField_0003AC84.h"
 #include "glob/Unk_data_DllField_00142190.h"
 
-
-
 extern Unk_data_DllField_00142190 data_DllField_00142190;
 
 static __forceinline f32 LengthSq(const Vec3 &v) {
@@ -29,10 +27,6 @@ static __forceinline f32 LengthSq(const Vec3 &v) {
     return sum;
 }
 
-static __forceinline f32 Dot(const Vec3 &a, const Vec3 &b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
-}
-
 static __forceinline f32 Acos(f32 x) {
     if (x >= 1.0f) {
         return 0.0f;
@@ -41,10 +35,6 @@ static __forceinline f32 Acos(f32 x) {
         return data_005A5730;
     }
     return sub_DllField_00001710(x);
-}
-
-static __forceinline bool IsUnder(f32 a, f32 b) {
-    return a < b;
 }
 
 extern "C" s32 sub_DllField_000DD148(void *self, void *work, void *param, void *owner) {
@@ -69,9 +59,9 @@ extern "C" s32 sub_DllField_000DD148(void *self, void *work, void *param, void *
     sub_DllField_00000D98(model, &vel.x);
     dir.y = 0.0f;
     sub_DllField_0009224C(&dir, &dir);
-    f32 angle = Acos(Dot(dir, actor->m_68));
+    f32 angle = Acos(dir.x * actor->m_68.x + dir.y * actor->m_68.y + dir.z * actor->m_68.z);
     f32 side = dir.z * actor->m_68.x - dir.x * actor->m_68.z;
-    if (side == 0.0f && IsUnder(angle, 0.0f)) {
+    if (side == 0.0f && (angle < 0.0f)) {
         kind = 2;
     } else if (angle > 0.17453292f) {
         if (angle <= 1.74532926f) {

@@ -4,21 +4,8 @@
 #include "DllBattle/Btl_WazaView.h"
 #include "DllBattle/Unk_DllBattle_DAA98.h"
 
-
 static __forceinline const Unk_DllBattle_DAA98 &Entry(u8 index) {
     return data_DllBattle_000DAA98[index];
-}
-
-static __forceinline s32 CallVf34(Unk_DllBattle_vtable_000E5E8C_Poly *obj) {
-    return obj ? obj->vf13() : 0;
-}
-
-static __forceinline void PlayIfIdle(Unk_DllBattle_vtable_000E5E8C_Poly *obj, u32 i) {
-    const u32 id = i;
-    const int &jt0 = CallVf34(obj);
-    if (!jt0) {
-        sub_DllBattle_00000240(id, 0, -1, 0);
-    }
 }
 
 static __forceinline void SendEntry(const Unk_DllBattle_DAA98 &e, Unk_0014D580 *c) {
@@ -54,7 +41,13 @@ void Unk_DllBattle_vtable_000E5A9C::Begin() {
             }
         } else if (!sub_DllBattle_00001B80((Unk_DllBattle_vtable_000E5BC8_Poly *)(m_f0)) && sub_DllBattle_00001BD0(m_f4) == -3) {
             SendEntry(Entry(sub_DllBattle_00001D68(m_f4)), m_e8);
-            PlayIfIdle(m_20, 0x6000F);
+            {
+                const u32 id = 0x6000F;
+                const int &jt0 = m_20 ? m_20->vf13() : 0;
+                if (!jt0) {
+                    sub_DllBattle_00000240(id, 0, -1, 0);
+                }
+            }
         }
     }
 }

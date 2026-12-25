@@ -3,16 +3,12 @@
 #include "DllBattle/Unk_DllBattle_Cmd.h"
 
 static __forceinline void Body_8E30(Unk_DllBattle_Cmd *cmd, const u32 *args) {
-    s32 temp_r1;
-    s32 temp_r1_2;
     s8 *var_r0;
     s8 temp_r1_3;
     u8 var_r2;
-    temp_r1 = args[0];
-    Unk_DllBattle_Slot *slot = cmd->m_table->slot((u8)temp_r1);
-    temp_r1_2 = args[1];
+    Unk_DllBattle_Slot *slot = cmd->m_table->slot((u8)args[0]);
     var_r2 = (u8)args[2];
-    switch ((u8)temp_r1_2) {
+    switch ((u8)args[1]) {
     case 1: var_r0 = &slot->m_unk104[0]; break;
     case 2: var_r0 = &slot->m_unk104[1]; break;
     case 3: var_r0 = &slot->m_unk104[2]; break;

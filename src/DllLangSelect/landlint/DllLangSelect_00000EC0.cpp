@@ -14,12 +14,10 @@ static __forceinline s32 Query(Unk_main_struct_0045D4D4 *obj, u8 &out) {
 extern "C" s32 sub_DllLangSelect_00000EC0(Unk_DllLangSelect_Obj0EC0 *arg0) {
     s32 zero = 0;
     Unk_main_struct_0045D4D4 *obj;
-    s32 state;
     Unk_DllLangSelect_Obj0EC0_18 *work;
     work = arg0->m_18;
-    state = work->m_18;
     { Unk_DllLangSelect_Obj0EC0_4 *c9_0 = arg0->m_4; obj = c9_0->m_1c; }
-    switch (state) {
+    switch (work->m_18) {
     case 0:
         sub_DllLangSelect_00000280(obj, arg0->m_20);
         work->m_18 = work->m_18 + 1;

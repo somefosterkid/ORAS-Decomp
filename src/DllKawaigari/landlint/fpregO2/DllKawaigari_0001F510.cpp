@@ -21,8 +21,7 @@ extern "C" void sub_DllKawaigari_0001F510(Vec3 *arg0, s32 arg1, s32 arg2) {
         }
         KgParam *a_72 = temp_r4;
         s32 *temp_y = sub_DllKawaigari_00000328(a_72, "p_TouchY");
-        s32 var_r0 = temp_y != 0 ? *temp_y : 0;
-        sub_DllKawaigari_0001EF64(arg0, var_r5, var_r0, 1);
+        sub_DllKawaigari_0001EF64(arg0, var_r5, temp_y != 0 ? *temp_y : 0, 1);
         if (arg2 == 0) {
             var_r4 = 0;
         } else {

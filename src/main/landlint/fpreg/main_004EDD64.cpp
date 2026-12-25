@@ -9,18 +9,16 @@
 extern "C" s32 sub_main_003F0440(Vec3 *out, f32 *len, const Vec3 *in);
 extern "C" void sub_main_003F08F8(f32 *pitch, f32 *yaw, const Vec3 *dir);
 
-static __forceinline void Sub(Vec3 *out, const Vec3 &a, const Vec3 &b) {
-    f32 x = a.x - b.x;
-    f32 y = a.y - b.y;
-    f32 z = a.z - b.z;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 extern "C" void sub_main_004EDD64(void *unused, Mtx33f *out, f32 *len, const Unk_sub_main_004EDD64_Src *src) {
     Vec3 dir;
-    Sub(&dir, src->m_10, src->m_4);
+    {
+        f32 x = src->m_10.x - src->m_4.x;
+        f32 y = src->m_10.y - src->m_4.y;
+        f32 z = src->m_10.z - src->m_4.z;
+        dir.x = x;
+        dir.y = y;
+        dir.z = z;
+    }
     if (sub_main_003F0440(&dir, len, &dir) != 0) {
         Vec3 rot;
         rot.Set(0.0f, 0.0f, src->m_20 * 0.017453292f);

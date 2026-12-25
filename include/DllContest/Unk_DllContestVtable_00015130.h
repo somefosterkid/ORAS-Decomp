@@ -1,9 +1,12 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_DLLCONTESTVTABLE_00015130_H
 #define INCLUDE_UNK_DLLCONTESTVTABLE_00015130_H
 
 #include "types.h"
 #include "Unk_main_vtable_005DE89C.h"
+
+struct Unk_ContestPosEntry;
+struct Unk_ContestAppealNames;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllContestVtable_00015130_Poly {
@@ -159,7 +162,7 @@ public:
     virtual void vf93();  // slot 93
     virtual void vf94(u32 a1);  // slot 94 (parameters: lower bound from code)
     virtual void vf95();  // slot 95
-    virtual void vf96();  // slot 96
+    virtual s32 vf96();  // slot 96
     virtual void vf97();  // slot 97
     virtual void vf98();  // slot 98
     virtual void vf99();  // slot 99
@@ -202,9 +205,8 @@ public:
     u8 unk_ED[0xf];
     u16 m_fc;  // +0xfc, 1 fn
     u8 unk_FE[0x2];
-    void * m_100;  // +0x100, 1 fn
-    void * m_104;  // +0x104, 1 fn
-    u8 unk_108[0x20];
+    Unk_ContestPosEntry *m_100[5];  // +0x100, DllContest:0000E7BC
+    u8 unk_114[0x14];
     Unk_DllContestVtable_00015130_Poly *m_128;  // +0x128, 1 fn, slots called 0x4
     u8 unk_12C[0x4];
     void * m_130;  // +0x130, 1 fn
@@ -292,14 +294,10 @@ public:
     u8 m_ce6;  // +0xce6, 1 fn
     u8 m_ce7;  // +0xce7, 1 fn
     u8 m_ce8;  // +0xce8, 1 fn
-    u8 m_ce9;  // +0xce9, 1 fn
-    u8 m_cea;  // +0xcea, 2 fn
-    u8 m_ceb;  // +0xceb, 1 fn
-    u8 m_cec;  // +0xcec, 1 fn
-    u8 m_ced;  // +0xced, 1 fn
+    u8 m_ce9[5];  // +0xce9, record index of each place (from 1)
     u8 unk_CEE[0x2];
     Unk_main_vtable_005DE89C *m_cf0;  // +0xcf0, 2 fn, slots called 0x8
-    void * m_cf4;  // +0xcf4, 4 fn
+    Unk_ContestAppealNames *m_cf4;  // +0xcf4, 4 fn
 };
 
 // 32-bit layout: at least 0xcf8 bytes (highest member seen); allocation sites disagree or are absent

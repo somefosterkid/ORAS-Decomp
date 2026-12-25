@@ -7,6 +7,9 @@ struct Unk_main_001F109C_State {
     u32 m_heapSize;
     u32 m_heapUsed;
     u32 m_blockCount;
+    s32 m_10;  // set to -1 by sub_main_004FBDEC
+    s32 m_14;  // set to -1 by sub_main_004FBDEC
 };
 extern "C" Unk_main_001F109C_State data_005F66A0;
+extern "C" u64 data_005F66B8;
 #endif

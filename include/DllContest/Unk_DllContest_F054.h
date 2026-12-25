@@ -1,6 +1,7 @@
 #pragma once
 #include "types.h"
 #include "DllContest/Unk_DllContestVtable_000150D0.h"
+struct Unk_ContestFx;
 
 // The DllContest screen object set up at DllContest:0x0000F054; the class name is not known, only the offsets are the game's.
 struct Unk_DllContest_F054_Group {
@@ -31,9 +32,9 @@ struct Unk_DllContest_F054 {
     u32 m_8;
     Unk_DllContest_F054_Data* m_c;
     u32 m_10;
-    s32 m_14;
-    s32 m_18;
-    s32 m_1c;
+    Unk_ContestFx* m_14;
+    Unk_ContestFx* m_18;
+    Unk_ContestFx* m_1c;
     u8 unk_20[0x10];
     void* m_30;
     u32 m_34;

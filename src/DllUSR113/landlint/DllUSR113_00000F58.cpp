@@ -19,14 +19,11 @@ extern "C" void sub_DllUSR113_00000F58(Unk_DllUSR113_vtable_00002060 *self) {
     self->m_28 = mem;
     sub_DllUSR113_00000248(mem, self->m_2c * sizeof(void *));
     sub_DllUSR113_00000660(self, self->m_30, self->m_2c);
-    {
-        u16 *g_50 = &self->m_50;
-        (*g_50) = self->m_8->m_f0;
-        temp = sub_DllUSR113_00000218(sub_DllUSR113_00000198(self->m_8)->m_c);
-        if (temp == 0) {
-            sub_DllUSR113_00000250(0, 0, 0);
-        }
-        sub_DllUSR113_00000220(temp, &self->m_44);
-        self->m_11 = 1;
+    (self->m_50) = self->m_8->m_f0;
+    temp = sub_DllUSR113_00000218(sub_DllUSR113_00000198(self->m_8)->m_c);
+    if (temp == 0) {
+        sub_DllUSR113_00000250(0, 0, 0);
     }
+    sub_DllUSR113_00000220(temp, &self->m_44);
+    self->m_11 = 1;
 }

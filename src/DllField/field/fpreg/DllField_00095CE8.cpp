@@ -14,16 +14,14 @@ extern "C" s32 sub_DllField_00095CE8(s32 unused, FieldScriptArgs *arg1) {
     s32 var_z;
     u16 temp_r6;
     u8 var_r4;
-    FieldSysMgr *temp_r0;
     FieldSysGlobal *temp_r5;
 
     var_r4 = (u8) arg1->m_word[1];
     temp_r6 = (u16) arg1->m_word[2];
     temp_r5 = sub_DllField_00001048();
     temp_s16 = sub_DllField_000013E0(temp_r5)->m_90f;
-    temp_r0 = temp_r5->m_0c;
-    temp_s17 = temp_r0->m_64f;
-    { FieldMgr48 *c19_0 = temp_r0->m_48; FieldMgr60 *c19_1 = c19_0->m_60; temp_r7 = c19_1->m_18events; }
+    temp_s17 = temp_r5->m_0c->m_64f;
+    {  FieldMgr60 *c19_1 = temp_r5->m_0c->m_48->m_60; temp_r7 = c19_1->m_18events; }
     Unk_DllField_Event_00095CE8 *ev = new (sub_DllField_00000C18(temp_r7)) Unk_DllField_Event_00095CE8(sub_DllField_00000C18(temp_r7));
     sub_DllField_00000C28(temp_r7, ev);
     Unk_DllField_Event_00095CE8 *made = ev;

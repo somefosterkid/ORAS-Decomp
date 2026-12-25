@@ -23,7 +23,7 @@ extern "C" int sub_DllContest_00006CEC(Task* t)
     else if (t->m_48 < 8) v = 0x28;
     else if (t->m_48 < 9) v = 0x3C;
     else if (t->m_48 < 10) v = 0x50;
-    { const u8* p = t->m_70; sub_DllContest_0000A244(t, v + t->m_18, *p, t->m_20); }
+    {  sub_DllContest_0000A244(t, v + t->m_18, *t->m_70, t->m_20); }
     t->m_state++; break;
   }
   case 1:
