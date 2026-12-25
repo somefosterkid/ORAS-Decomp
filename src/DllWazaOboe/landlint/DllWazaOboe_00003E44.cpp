@@ -8,7 +8,7 @@ typedef unsigned long long u64;
 
 
 #include "proto/sub_DllWazaOboe_000001D8.h"
-extern "C" s32 sub_DllWazaOboe_00000230(Unk_DllWazaOboe_vtable_00007A08_Poly *);
+extern "C" s32 sub_DllWazaOboe_00000230(PokeListMessageBox *);
 extern "C" s32 sub_DllWazaOboe_00003E70(u8 *);
 
 
