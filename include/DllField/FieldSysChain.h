@@ -42,6 +42,10 @@ public:
     union {
         u8 m_20400;             // first byte of the block the DllField script commands hand on
         Unk_sub_main_0045AA78_Arg0_Arr m_20400block;
+        struct {
+            u8 m_unk20400[0x2F798 - 0x20400];
+            u8 m_2f798[1];      // the boxes DllField 0005A7AC takes a monster from
+        };
     };
 };
 
@@ -224,7 +228,8 @@ public:
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp);
     // "mov r0, rX; ldr r0, [r0, #0x100]; ldr r0, [r0, #0xaa0]" is Get100()->GetAA0()
     FieldMgr100* Get100() const;
-    u8 m_unk104[0x10C - 0x104];
+    u8 m_unk104[0x108 - 0x104];
+    u8* m_108;                  // handed to sub_DllField_0001DDC8
     FieldMoveMapData* m_10c;    // the grid map (DllField 000896E0)
     u8 m_unk110[0x14C - 0x110];
     void* m_14c;                // the input of the move codes (DllField 000E1C38)

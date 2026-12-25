@@ -36,7 +36,7 @@ extern "C" void sub_DllField_000E38A0(void *self, Unk_DllField_GroundTarget_E38A
     Vec3 offset;
     sub_DllField_00005BA8(t->m_0, &offset);
     if (!sub_DllField_00005BB0(sub_DllField_00000C00(t->m_0))) {
-        FieldMoveMapData *map = t->m_0->m_8B4->m_10->m_10C;
+        FieldMoveMapData *map = t->m_0->m_8b4->m_10->m_10c;
         FieldMoveQuery from;
         sub_DllField_00090314(&from, map->m_7C, map);
         FieldMoveQuery hit;

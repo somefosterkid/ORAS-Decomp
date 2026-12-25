@@ -8,7 +8,7 @@
 extern "C" s32 sub_DllField_000454B8(FieldEventState *s) {
     s->m_step.m_0 = 0x16;
     Unk_DllField_GroundActor_E38A0 *actor = static_cast<Unk_DllField_GroundActor_E38A0 *>(s->m_0);
-    sub_DllField_00090648(actor->m_8B4->m_36C0, s->m_step.m_0, actor);
+    sub_DllField_00090648(actor->m_8b4->m_36c0, s->m_step.m_0, actor);
     if (s->m_c + 1 >= 0) {
         s->m_c++;
     }
