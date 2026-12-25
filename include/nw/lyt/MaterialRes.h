@@ -168,6 +168,12 @@ inline AlphaCompare *Material::GetAlphaComparePtr() const { return OffsetToPtr<A
 inline BlendMode *Material::GetBlendModePtr() const { return OffsetToPtr<BlendMode>(m_mem, BlendModeOffset(m_cap)); }
 inline TevStage *Material::GetTevStageAry() const { return OffsetToPtr<TevStage>(m_mem, TevStageOffset(m_cap)); }
 
+inline const TexMap &Material::GetTexMap(u32 idx) const { return GetTexMapPtr()[idx]; }
+inline void Material::SetTexMap(u32 idx, const TexMap &texMap) {
+    GetTexMapPtr()[idx] = texMap;
+    ut::SetBit(&m_flags4D, 2, false);
+}
+
 inline void Material::SetTexMapNum(u32 num) {
     if (num) {
         TexMap *ary = GetTexMapAry();
