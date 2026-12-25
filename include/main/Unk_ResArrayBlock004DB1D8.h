@@ -104,7 +104,13 @@ struct Unk_ResList004DB1D8 {
     virtual void Unk_18(f32 *out0C, f32 *out08, s32 flag, f32 a, f32 b, s32 value);
     u32 m_count;
     Unk_ResEntry004DB1D8 *m_entries;
-    u8 m_0C[0x804];
+    // the last 32 places worked out by 0x004D74F8 and their frames, filled round robin by 0x003C8E84
+    Unk_ResHit004DB1D8 m_places[32];     // 0x00C
+    Vec3 m_placePos[32];                 // 0x20C
+    Vec3 m_placeUp[32];                  // 0x38C
+    Vec3 m_placeSide[32];                // 0x50C
+    Vec3 m_placeDir[32];                 // 0x68C
+    s32 m_placeNext;                     // 0x80C
     Unk_ResCache004DB1D8 m_cache[32];    // the last lookups, filled round robin
     s32 m_cacheNext;
 
