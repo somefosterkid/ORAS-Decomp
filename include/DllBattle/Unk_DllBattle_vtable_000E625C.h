@@ -94,7 +94,7 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     virtual void vf45(u32 a1, u32 a2);
     virtual void vf46(u32 a1, u32 a2, u32 a3);
     virtual void vf47(u32 a1);
-    virtual void vf48(u32 a1, u32 a2);
+    virtual void vf48(u32 a1, void *a2);
     virtual void vf49(u32 a1, u32 a2);
     virtual void vf50(u32 a1);
     virtual void vf51(u32 index, f32 val);

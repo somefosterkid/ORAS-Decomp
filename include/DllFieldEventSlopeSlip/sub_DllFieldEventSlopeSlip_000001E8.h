@@ -1,0 +1,9 @@
+// callee prototype (g6t4612)
+#ifndef INCLUDE_DLLFIELDEVENTSLOPESLIP_SUB_DLLFIELDEVENTSLOPESLIP_000001E8_H
+#define INCLUDE_DLLFIELDEVENTSLOPESLIP_SUB_DLLFIELDEVENTSLOPESLIP_000001E8_H
+
+#include "types.h"
+
+extern "C" void sub_DllFieldEventSlopeSlip_000001E8(s32 a0, s32 a1, s32 a2, s32 a3);
+
+#endif
