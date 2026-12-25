@@ -4,6 +4,12 @@
 
 #include "types.h"
 struct Unk_main_vtable_005DD86C_8;
+// what m_4 points to (by hand)
+struct Unk_main_vtable_005DD86C_4 {
+    u32 m_0;
+    s16 m_4;
+    s16 m_6;
+};
 
 
 // module code.bin; vtable of 22 slots
@@ -18,9 +24,9 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7();  // slot 7
+    virtual u32 vf7();  // slot 7 (result by hand)
     virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
-    virtual void vf9();  // slot 9
+    virtual s16 vf9();  // slot 9 (result by hand)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
@@ -33,7 +39,7 @@ public:
     virtual void vf19(u32 a1);  // slot 19 (parameters: lower bound from code)
     virtual void vf20(u32 a1);  // slot 20 (parameters: lower bound from code)
     virtual void vf21();  // slot 21
-    void * m_4;  // +0x4, 17 fn
+    Unk_main_vtable_005DD86C_4 *m_4;  // +0x4, 17 fn
     Unk_main_vtable_005DD86C_8 *m_8;  // +0x8, 1 fn
 };
 

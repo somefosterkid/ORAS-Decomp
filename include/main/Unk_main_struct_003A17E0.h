@@ -2,6 +2,8 @@
 #define UNK_MAIN_STRUCT_003A17E0_H
 #include "types.h"
 #include "Unk_main_0039DE78.h"
+#include "Unk_main_vtable_005DE48C.h"
+#include "main/Unk_main_FileWork_0036C294.h"
 #include "Unk_SysHandleOwners.h"
 #include "nn/nex/Unk_ScopedRecursiveMutexLock.h"
 // the archive as sub_main_003A17E0 reads it; member meanings unknown
@@ -18,7 +20,13 @@ struct Unk_main_ArcStream_001287EC {
     virtual void vf8();
     virtual void vf9();
     virtual bool vf10();
-    u8 unk_4[0xc];
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual s32 vf15();
+    Unk_main_FileWork_0036C294 *m_4;
+    u8 unk_8[8];
     Unk_SysFileStream m_10;
     u8 unk_14[0x14];
 };
@@ -27,7 +35,12 @@ struct Unk_main_0039DAACArc {
     Unk_main_Heap *m_4;
     Unk_main_ArcStream_001287EC m_8;
     s32 m_30;
-    u8 unk_34[0x2c];
+    u16 m_34;
+    u8 unk_36[0xa];
+    Unk_main_vtable_005DE48C *m_40;  // the reading thread
+    u8 unk_44[8];
+    Unk_main_Event_00170414 m_4c;
+    u8 unk_54[0xc];
     nn::nex::RecursiveMutex m_60;
 };
 extern "C" s32 sub_main_001287EC(Unk_main_0039DAACArc *arc, u32 size, void *buf);

@@ -21,7 +21,7 @@ static __forceinline void Read(Unk_main_0049A658_Player *player, Unk_main_0049D0
 extern "C" s32 sub_main_004A3F14(Unk_main_0049A658_Player *player, Unk_main_0049D034_Work *work)
 {
     s32 result = 0;
-    void *arc = sub_main_0049521C(data_0062F818, player->m_4);
+    Unk_main_0039DAACArc *arc = sub_main_0049521C(data_0062F818, player->m_4);
     bool again;
     do {
         again = false;

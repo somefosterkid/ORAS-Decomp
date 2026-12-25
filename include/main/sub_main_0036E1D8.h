@@ -4,6 +4,10 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0036E1D8(s32 a0, s32 a1, s32 a2, s32 a3);
+struct Unk_main_0012F9EC;
+struct Unk_main_Heap13;
+struct Unk_main_Heap;
+
+extern "C" s32 sub_main_0036E1D8(Unk_main_0012F9EC *table, u32 key, Unk_main_Heap13 *heap, Unk_main_Heap *workHeap);
 
 #endif
