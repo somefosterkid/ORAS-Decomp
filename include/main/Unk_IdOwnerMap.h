@@ -34,12 +34,21 @@ static __forceinline Unk_NexLockSet *Unk_GetNexLockSet()
 
 class Unk_NexScopedLock {
 public:
-    __forceinline Unk_NexScopedLock(void *mutex) : m_mutex(mutex), m_locked(1) { sub_main_0017E9BC(mutex); }
+    __forceinline Unk_NexScopedLock(void *mutex) : m_mutex(mutex), m_locked(1) { sub_main_0017E9BC(m_mutex); }
     __forceinline ~Unk_NexScopedLock() { if (m_locked) sub_main_0017EA10(m_mutex); }
 
 private:
     void *m_mutex;
     s8 m_locked;
+};
+
+// a fixed list of items behind its own lock (sub_00182210 finds an item's index)
+struct Unk_sub_main_00182210 {
+    u8 unk_0[4];
+    u8 m_lock[0x34];
+    void **m_items;
+    u8 unk_3c[4];
+    u16 m_count;
 };
 
 struct Unk_IdOwner {
