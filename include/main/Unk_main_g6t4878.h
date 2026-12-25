@@ -16,12 +16,14 @@ struct Unk_main_Obj_003C10A8 {
 
 // sub_main_003BF1C0
 struct Unk_main_Obj_003BF1C0 {
-    u8 unk_0[0x24];
+    Unk_InterestPos003C31B0 m_0;
+    Unk_InterestPos003C31B0 m_c;
+    Unk_InterestPos003C31B0 m_18;
     s32 m_24;
     s32 m_28;
     s32 m_2c;
     f32 m_30;
-    u8 unk_34[4];
+    f32 m_34;
     Unk_InterestPos003C31B0 m_38;
     u8 unk_44[4];
     s32 m_48;
