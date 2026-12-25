@@ -5,7 +5,8 @@
 #include "types.h"
 
 struct Unk_main_struct_003BA604_A1_0 {
-    void (*m_0)(void *, void *, s32);
+    void (*m_0)(void *, void *, s32);  // read
+    void (*m_4)(void *, const void *, s32);  // write
 };
 
 #endif

@@ -20,8 +20,8 @@ struct Unk_main_0046BEA0_Elem : Unk_main_0046BEA0_ElemBase, Unk_IntrusiveNode {
     u8 pad_1D8[0x338 - 0x1D4 - sizeof(void *)];
     u8 m_338;                       // +0x338
     u8 pad_339[0x342 - 0x339];
-    u8 m_342;
-    u8 m_343;
+    bool m_342;                     // +0x342
+    bool m_343;                     // +0x343
     u8 pad_344[0x364 - 0x344];
     s32 m_364;
 };

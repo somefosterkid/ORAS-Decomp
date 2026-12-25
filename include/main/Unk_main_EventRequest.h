@@ -33,8 +33,10 @@ struct Unk_main_EventState {
     Unk_main_vtable_005DEF6C *m_1c;
 };
 struct Unk_main_EventPlayer {
-    u8 unk_00[0x19];
+    u8 unk_00[0x18];
+    u8 m_18;
     u8 m_19;
+    u8 Get18() const;  // removed getter of m_18 (src/main/removed/EventPlayerGet18.cpp)
     u8 Get19() const;  // removed getter of m_19
 };
 struct Unk_main_EventScreen {

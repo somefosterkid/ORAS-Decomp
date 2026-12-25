@@ -3,6 +3,8 @@
 
 #include "types.h"
 #include "Unk_SoundThread_PlayerCallback.h"
-extern "C" void sub_main_0018CC74(u32 a0, Unk_SoundThread_PlayerCallback *a1);
+struct Unk_main_0066E9A0;
+
+extern "C" void sub_main_0018CC74(Unk_main_0066E9A0 *a0, Unk_SoundThread_PlayerCallback *a1);
 
 #endif

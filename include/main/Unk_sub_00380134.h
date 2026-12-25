@@ -74,7 +74,7 @@ struct Unk_sub_00380134 {
     f32 m_2c;
     f32 m_30;
     f32 m_34;
-    u32 m_38;
+    f32 m_38;
 };
 
 extern "C" {

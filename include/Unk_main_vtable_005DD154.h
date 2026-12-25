@@ -29,7 +29,7 @@ public:
     virtual void vf14();  // slot 14
     Unk_main_vtable_005DD198_4 *m_4;  // +0x4, 8 fn  // fieldinfer: was u32, 7 fn (asm)
     Unk_main_vtable_005DD198_8 *m_8;  // +0x8, 8 fn
-    u32 m_c;  // +0xc, 9 fn
+    u8 m_c;   // +0xc, 9 fn, byte
     u32 m_10;  // +0x10, 8 fn
 };
 

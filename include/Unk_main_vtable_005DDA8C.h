@@ -6,12 +6,11 @@
 #include "HeapNew.h"
 #include "nw_ut_MoveArray_g6t697.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
+// an owned object of the render system: destroyed through its vtable; the allocator it keeps at +4 takes it back
 struct Unk_main_vtable_005DDA8C_Poly {
-    virtual void vf0(u32 a1);
-    virtual void vf1(u32 a1);
-    virtual void vf2(u32 a1);
-    u32 unk_4;
+    virtual ~Unk_main_vtable_005DDA8C_Poly();
+    virtual void vf2();
+    nw::os::IAllocator *m_Allocator;  // +0x4
     Unk_main_vtable_005DDA8C_Poly *m_8;  // +0x8
 };
 

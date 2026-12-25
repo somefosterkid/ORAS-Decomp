@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0018CA80(void);
+struct Unk_StreamVoice;
+
+extern "C" s32 sub_main_0018CA80(Unk_StreamVoice *voice);
 
 #endif

@@ -16,7 +16,7 @@ extern "C" void sub_main_00410EF4(Unk_DllField_vtable_00107604 *param_1, int par
   
   sub_main_003016E0(param_1_c,0x6c);
   sub_main_0040F054((Unk_main_vtable_005E1930 *)param_1_c);
-  param_1_c->m_unk04[9] = 4;
+  param_1_c->m_unk08[5] = 4;
   if (param_2 == 1 || param_2 == 2) {
     bVar1 = 0;
   }
@@ -26,7 +26,7 @@ extern "C" void sub_main_00410EF4(Unk_DllField_vtable_00107604 *param_1, int par
     }
     bVar1 = 9;
   }
-  param_1_c->m_unk04[0x1c] = bVar1;
+  param_1_c->m_unk08[24] = bVar1;
   return;
 }
 
