@@ -17,7 +17,7 @@ public:
     u8 unk_6D[0x9f];
     u32 m_10C;  // 1 fn
     u8 unk_110[0xd];
-    u8 m_11D;  // 1 fn
+    bool m_11D;  // 1 fn
 };
 
 // 32-bit layout: at least 0x11e bytes (highest member seen); allocation size unknown

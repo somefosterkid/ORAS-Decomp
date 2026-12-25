@@ -108,7 +108,7 @@ public:
     u16 m_112;  // +0x112, classgrow: game access sites
     u32 m_114;  // +0x114, classgrow: game access sites
     u32 m_118;  // +0x118, index of the scroll speed table
-    u8 m_11c;  // +0x11c, 2 fn
+    bool m_11c;  // +0x11c, 2 fn
     u8 m_11d;  // +0x11d, classgrow: game access sites
     u8 m_11e;  // +0x11e, classgrow: game access sites
     u8 m_11f;  // +0x11f, 1 fn

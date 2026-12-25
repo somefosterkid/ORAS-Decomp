@@ -35,8 +35,8 @@ struct Unk_DllField_0010ADEC_Panel {
     u32 m_23c;  // +0x23c, classgrow: game access sites
     u8 unk_240[0x10];
     u8 m_250;  // +0x250, 1 fn
-    u8 m_251;  // +0x251, 1 fn
-    u8 m_252;  // +0x252, 1 fn
+    bool m_251;  // +0x251, 1 fn
+    bool m_252;  // +0x252, 1 fn
     u8 m_253;  // +0x253, 1 fn
     u8 m_254;  // +0x254, 1 fn
 };

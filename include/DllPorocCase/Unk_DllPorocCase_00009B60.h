@@ -53,13 +53,13 @@ struct Unk_DllPorocCase_00009B60 {
     u8 m_padE4[0x102 - 0xE4];
     s16 m_102;
     u8 m_pad104[0x11C - 0x104];
-    u8 m_11c;
+    bool m_11c;
     u8 m_11d;
-    u8 m_11e;
+    bool m_11e;
     u8 m_pad11f;
     u8 m_120;
     u8 m_121;
-    u8 m_122;
+    bool m_122;
     u8 m_pad123[0x138 - 0x123];
     void *m_138;
 };
