@@ -8,10 +8,13 @@
 #include "main/Unk_main_ToggleIface.h"
 #include "Unk_004713FC.h"
 #include "Unk_main_Member3A7FF0.h"
+#include "main/Unk_main_00471DF4_Key.h"
 
 
 class Unk_main_flow_003979D4_A0;
 class Unk_main_vtable_005DE1FC;
+struct Unk_main_Heap;
+struct Unk_main_FormTable_0046C048;
 
 class Unk_main_vtable_005E0348;
 
@@ -53,34 +56,13 @@ public:
     u8 unk_64[0x18];
     u32 m_7c;  // typeinfer: +0x7c, 1 fn
     void *m_80;  // typeinfer: +0x80, 1 fn  // fieldinfer: was u32, 3 fn (asm)
-    f32 m_84;  // fieldinfer: +0x84, 1 fn (asm)
-    f32 m_88;  // fieldinfer: +0x88, 1 fn (asm)
-    f32 m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
-    f32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
-    f32 m_94;  // fieldinfer: +0x94, 1 fn (asm)
-    f32 m_98;  // fieldinfer: +0x98, 1 fn (asm)
-    f32 m_9c;  // fieldinfer: +0x9c, 1 fn (asm)
-    f32 m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
-    f32 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
-    f32 m_a8;  // fieldinfer: +0xa8, 1 fn (asm)
-    f32 m_ac;  // fieldinfer: +0xac, 1 fn (asm)
-    f32 m_b0;  // fieldinfer: +0xb0, 1 fn (asm)
-    u32 m_b4;  // fieldinfer: +0xb4, 1 fn (asm)
-    u32 m_b8;  // fieldinfer: +0xb8, 1 fn (asm)
-    u32 m_bc;  // fieldinfer: +0xbc, 1 fn (asm)
-    u32 m_c0;  // fieldinfer: +0xc0, 1 fn (asm)
-    u32 m_c4;  // fieldinfer: +0xc4, 1 fn (asm)
-    u32 m_c8;  // fieldinfer: +0xc8, 1 fn (asm)
-    u32 m_cc;  // fieldinfer: +0xcc, 1 fn (asm)
-    u32 m_d0;  // fieldinfer: +0xd0, 1 fn (asm)
-    u32 m_d4;  // fieldinfer: +0xd4, 1 fn (asm)
-    u32 m_d8;  // fieldinfer: +0xd8, 1 fn (asm)
-    u32 m_dc;  // fieldinfer: +0xdc, 1 fn (asm)
-    u32 m_e0;  // fieldinfer: +0xe0, 1 fn (asm)
-    u32 m_e4;  // fieldinfer: +0xe4, 1 fn (asm)
-    u32 m_e8;  // fieldinfer: +0xe8, 1 fn (asm)
-    u32 m_ec;  // fieldinfer: +0xec, 1 fn (asm)
-    u32 m_f0;  // fieldinfer: +0xf0, 1 fn (asm)
+    f32 m_84[4];  // +0x84, timers of the parts 0x15..0x18 (0x00476804)
+    f32 m_94[4];  // +0x94, timers of the parts 0x19..0x1c (0x004765E4)
+    f32 m_a4[4];  // +0xa4
+    u32 m_b4[4];  // +0xb4
+    u32 m_c4[4];  // +0xc4, what the parts 0x15..0x18 show
+    u32 m_d4[4];  // +0xd4
+    u32 m_e4[4];  // +0xe4, what the parts 0x19..0x1c show
     u8 unk_F4[0x10];
     u32 m_104;  // fieldinfer: +0x104, 1 fn (asm)
     u32 m_108;  // fieldinfer: +0x108, 1 fn (asm)
@@ -108,7 +90,7 @@ public:
     void *m_1d8;  // fieldinfer: +0x1d8, 1 fn (asm)
     Unk_main_ToggleIface *m_1dc;
     void *m_1e0;  // fieldinfer: +0x1e0, 1 fn (asm)
-    void *m_1e4;  // fieldinfer: +0x1e4, 9 fn (asm)
+    Unk_main_ToggleIface *m_1e4;
     void *m_1e8;  // fieldinfer: +0x1e8, 3 fn (asm)
     void *m_1ec;  // fieldinfer: +0x1ec, 2 fn (asm)
     union {
@@ -188,7 +170,7 @@ public:
     void *m_328;  // fieldinfer: +0x328, 1 fn (asm)
     s8 m_32c;  // typeinfer: +0x32c, 1 fn
     u8 unk_32D[0x3];
-    u32 m_330;  // typeinfer: +0x330, 1 fn
+    s32 m_330;  // typeinfer: +0x330, 1 fn
     u8 m_334;  // typeinfer: +0x334, 1 fn
     u8 m_335;  // fieldinfer: +0x335, 1 fn (asm)
     bool m_336;  // typeinfer: +0x336, 1 fn
@@ -226,8 +208,8 @@ public:
     s8 m_36c;  // fieldinfer: +0x36c, 1 fn (asm)
     u8 m_36d;  // fieldinfer: +0x36d, 2 fn (asm)
     u8 unk_36E[0x6];
-    u32 m_374;  // +0x374, classgrow: game access sites
-    void *m_378;  // +0x378, classgrow: game access sites
+    Unk_main_Heap *m_374;  // +0x374, classgrow: game access sites
+    Unk_main_Heap *m_378;  // +0x378, classgrow: game access sites
     u32 m_37c;  // fieldinfer: +0x37c, 3 fn (asm)
     bool m_380;  // +0x380, classgrow: game access sites
     u8 unk_381[0x3];
@@ -262,24 +244,22 @@ public:
     u8 m_3d4;  // fieldinfer: +0x3d4, 1 fn (asm)
     u8 unk_3D5[0x3];
     u32 m_3d8;  // typeinfer: +0x3d8, 1 fn
+    union {
+    struct {
     u32 m_3dc;  // typeinfer: +0x3dc, 1 fn
     u32 m_3e0;  // +0x3e0, classgrow: game access sites
     u8 unk_3E4[0x4];
+    };
+    Unk_main_00471DF4_Key m_key;  // +0x3dc, stored as one block (0x00471DF4)
+    };
     u32 m_3e8;  // +0x3e8, classgrow: game access sites
-    f32 m_3ec;  // +0x3ec, classgrow: game access sites
+    u32 m_3ec;  // +0x3ec, classgrow: game access sites
     f32 m_3f0;  // typeinfer: +0x3f0, 1 fn
     u8 m_3f4;  // fieldinfer: +0x3f4, 1 fn (asm)
     u8 m_3f5;  // fieldinfer: +0x3f5, 5 fn (asm)
     u8 unk_3F6[0x2];
-    u32 m_3f8;  // +0x3f8, classgrow: game access sites
-    u32 m_3fc;  // +0x3fc, classgrow: game access sites
-    u32 m_400;  // +0x400, classgrow: game access sites
-    u32 m_404;  // +0x404, classgrow: game access sites
-    u32 m_408;  // +0x408, classgrow: game access sites
-    u32 m_40c;  // +0x40c, classgrow: game access sites
-    u32 m_410;  // +0x410, classgrow: game access sites
-    u32 m_414;  // +0x414, classgrow: game access sites
-    u32 m_418;  // +0x418, classgrow: game access sites
+    s32 m_3f8;  // +0x3f8, classgrow: game access sites
+    void **m_3fc[8];  // +0x3fc, where the loads in flight put their data; m_3f8 of them
     u8 unk_41C[0x4];
     u8 m_420;  // typeinfer: +0x420, 2 fn
     u8 unk_421[0x3];
@@ -292,7 +272,7 @@ public:
     u32 m_438;  // +0x438, classgrow: game access sites
     u32 m_43c;  // +0x43c, classgrow: game access sites
     Unk_main_ToggleIface *m_440[2];
-    void * m_448;  // typeinfer: +0x448, 2 fn
+    Unk_main_FormTable_0046C048 *m_448;  // typeinfer: +0x448, 2 fn
     u8 m_44c;  // typeinfer: +0x44c, 1 fn
     u8 m_44d;  // +0x44d, classgrow: game access sites
     u8 m_44e;  // typeinfer: +0x44e, 1 fn

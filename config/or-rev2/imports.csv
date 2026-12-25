@@ -15962,7 +15962,7 @@ DllStatus,00000BF0,code.bin,0041E0EC,0041E454,sub_main_0041E454,anon,moved
 DllStatus,00000BF8,code.bin,00468F80,0046917C,sub_0046917C,anon,moved
 DllStatus,00000C00,code.bin,00468ED4,004690D0,sub_004690D0,anon,moved
 DllStatus,00000C08,code.bin,004780C8,004782C4,sub_004782C4,anon,moved
-DllStatus,00000C10,code.bin,004785F8,004787F4,sub_004787F4,anon,moved
+DllStatus,00000C10,code.bin,004785F8,004787F4,sub_main_004787F4,anon,moved
 DllStatus,00000C18,code.bin,001EF080,001EF26C,Unk_sub_001EEEE0_Arg0::~Unk_sub_001EEEE0_Arg0@D1,anon,moved
 DllStatus,00000C20,code.bin,00372214,003724A0,sub_main_003724A0,anon,moved
 DllStatus,00000C28,code.bin,003958BC,00395B48,sub_main_00395B48,anon,moved
