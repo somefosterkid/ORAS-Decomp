@@ -4,8 +4,8 @@
 #include <new>
 #include "proto/sub_main_0013FA78.h"
 #include "nw_ut_Flag_g6t897.h"
-extern "C" s32 sub_main_00459F28(Unk_BoxStorage *self, s32 a, u32 b, Unk_main_vtable_005DE8D4 *reader);
-static __forceinline s32 Search(Unk_BoxStorage *self, s32 a, u32 start, Unk_main_vtable_005DE8D4 *reader)
+#include "main/sub_main_00459F28.h"
+static __forceinline s32 Search(Unk_BoxStorage *self, Unk_main_vtable_005DE8D4 *a, u32 start, Unk_main_vtable_005DE8D4 *reader)
 {
     u32 num = self->m_config->m_442;
     s32 max = 31;
@@ -27,7 +27,7 @@ static __forceinline s32 Search(Unk_BoxStorage *self, s32 a, u32 start, Unk_main
     }
     return -1;
 }
-extern "C" s32 sub_main_00459FFC(Unk_BoxStorage *self, s32 a, u32 start, void *heap)
+extern "C" s32 sub_main_00459FFC(Unk_BoxStorage *self, Unk_main_vtable_005DE8D4 *a, u32 start, void *heap)
 {
     Unk_main_vtable_005DE8D4 *reader = new (sub_main_0013FA78(sizeof(Unk_main_vtable_005DE8D4), heap, 1)) Unk_main_vtable_005DE8D4(heap);
     s32 result = Search(self, a, start, reader);
