@@ -40,13 +40,18 @@ struct Unk_DllKawaigari_PeakList {
     s32 m_y[10];
     f32 m_value[10];
 };
+// the coordinates of a double shape, x and y in turn: room for 100 points, like the 100 Q7 pairs behind each contour below
+// (0x0000B398 keeps the same 0x640 bytes on its stack and points its shape at them; it reads points 0..77)
+struct Unk_DllKawaigari_ShapePointsD {
+    double m_xy[200];
+};
 struct Unk_DllKawaigari_ShapeWork {
     Unk_DllKawaigari_GreyImage m_image;              // the crop buffer (0x0000EC28 takes its data pointer and stride)
     s32 unk_28[(0x9C68 - 0x28) / 4];  // (words: the game clears m_centered with word stores, so it is 4-aligned)
     Unk_DllKawaigari_GreyImage m_levelImage;        // +0x9C68: the crop shrunk to one pyramid level
     s32 unk_9C90[(0x27150 - 0x9C90) / 4];
     Unk_DllKawaigari_PointListD m_shape;            // +0x27150 (0x000061E8)
-    s32 unk_2715C[(0x277A0 - 0x2715C) / 4];
+    Unk_DllKawaigari_ShapePointsD m_shapePoints;    // +0x27160: up to the contour at +0x277A0
     Unk_DllKawaigari_Contour m_contour;             // +0x277A0: the shape in Q7 at one level
     s32 unk_277AC[(0x2793C - 0x277AC) / 4];
     Unk_DllKawaigari_Contour m_found;               // +0x2793C: where the search put each point (0x00007D94)
