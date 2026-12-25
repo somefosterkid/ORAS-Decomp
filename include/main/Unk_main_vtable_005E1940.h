@@ -166,6 +166,12 @@ struct Unk_main_005E1940_Source {
     const Unk_main_0049F564_Data* m_data8;
 };
 
+// a key with the data block it was given a copy of (0x0049E990 fills one from a key)
+struct Unk_main_0049F564_Store {
+    Unk_main_005E1940_Source m_key;
+    Unk_main_0049F564_Data m_data;  // +0xc
+};
+
 struct Unk_main_005E1940_Entry {
     u8 unk_0[0x14];
     Unk_main_005E1940_Source m_14;

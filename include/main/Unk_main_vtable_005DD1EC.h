@@ -24,8 +24,8 @@ public:
     virtual ~Unk_main_vtable_005DD1EC();
 
     void *m_4;  // fieldinfer: +0x4, 1 fn (asm)
-    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
-    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    Unk_InputStick *m_8;  // +0x8: sub_main_004C810C(source, 0)
+    Unk_InputPad *m_c;    // +0xc: sub_main_00117550(source, 1)
     Unk_main_005DD1EC_Owned** m_items10;
     u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
     u32 m_count18;

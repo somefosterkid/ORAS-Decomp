@@ -3,8 +3,9 @@
 #include "types.h"
 struct Unk_DllBoxSlot;
 // Layout of the box menu as DllBox:0x000159B4 uses it; names unknown.
+struct Unk_sub_004E9ED8_Arg0;
 struct Unk_DllBoxMenuSwapOwner {
-    u32 m_00;
+    Unk_sub_004E9ED8_Arg0 *m_00;
     s32 m_04;
 };
 struct Unk_DllBoxMenuSwapCursor {
