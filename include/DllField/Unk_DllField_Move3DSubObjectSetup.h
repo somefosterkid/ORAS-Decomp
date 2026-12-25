@@ -4,36 +4,30 @@
 
 #include "types.h"
 #include "MathTypes.h"
+#include "main/ModelSlotOwners.h"
 #include "DllField/Unk_DllField_vtable_0010806C.h"
 #include "DllField/Unk_DllField_vtable_0010B150.h"
 
 // stack functor (RTTI H3dToonShadeChangeFn) applied to every material of a model
 class Unk_DllField_ToonShadeChangeFn : public Unk_DllField_vtable_0010B150 {
 public:
-    __forceinline Unk_DllField_ToonShadeChangeFn(Unk_DllField_Move3DModel *model) : m_4(model) {}
+    __forceinline Unk_DllField_ToonShadeChangeFn(void *model) : m_4(model) {}
     virtual void vf0();
     virtual void vf1();
 
-    Unk_DllField_Move3DModel *m_4;
+    void *m_4;  // an H3dModel
 };
 
 // model creation parameters (four words, copied whole by the callee)
 class Unk_DllField_ModelDesc_0003B330 {
 public:
-    __forceinline Unk_DllField_ModelDesc_0003B330() : m_0(1), m_4(1), m_8(8), m_C(0) {}
-
     u32 m_0;
     u32 m_4;
     u32 m_8;
     u32 m_C;
 };
 
-// resource pair passed by value by the caller
-struct Unk_sub_main_0049226C_Arg0;
-struct Unk_DllField_ResPair_0003B330 {
-    Unk_sub_main_0049226C_Arg0 *m_0;
-    void *m_4;
-};
+typedef ModelSlotOwners Unk_DllField_ResPair_0003B330;
 
 // shader vector built member by member on the stack
 struct Unk_DllField_Vec4_0003B330 : public Vec4 {

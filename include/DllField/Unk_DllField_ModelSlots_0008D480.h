@@ -1,6 +1,7 @@
 #ifndef INCLUDE_UNK_DLLFIELD_MODELSLOTS_0008D480_H
 #define INCLUDE_UNK_DLLFIELD_MODELSLOTS_0008D480_H
 #include "types.h"
+#include "main/ModelSlotOwners.h"
 struct Unk_main_Heap;
 class Unk_main_vtable_005E118C;
 struct Unk_main_vtable_005DDCA0;
@@ -11,8 +12,7 @@ struct Unk_DllField_ModelRes_0008D480 {
 };
 struct Unk_DllField_ModelHeaps_0008D480 {
     Unk_main_Heap *m_heap;      // +0x0: the objects themselves
-    void *m_4;                  // +0x4: second argument of both setups
-    void *m_8;                  // +0x8: third argument of both setups
+    ModelSlotOwners m_owners;   // +0x4: passed on by both setups
 };
 struct Unk_DllField_ModelUnit_0008D480 {
     u32 m_visible;                          // +0x0
@@ -39,8 +39,8 @@ struct Unk_DllField_ModelSlots_0008D480 {
     Unk_DllField_ModelSlots_0008D480() : m_0(0x218), m_res(0), m_scene(0)
     {
         m_heaps.m_heap = 0;
-        m_heaps.m_4 = 0;
-        m_heaps.m_8 = 0;
+        m_heaps.m_owners.m_0 = 0;
+        m_heaps.m_owners.m_4 = 0;
         Unk_DllField_ModelSlot_0008D480 *slot = m_slots;
         for (u32 i = 0; i < 6; i++) {
             (slot++)->Reset();
