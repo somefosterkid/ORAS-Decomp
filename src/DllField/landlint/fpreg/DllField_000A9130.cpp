@@ -33,14 +33,14 @@ static __forceinline void ShowMessage(Unk_DllField_vtable_0010A878 *self, s32 nu
     Unk_DllField_vtable_0010A998 *owner = self->m_10;
     Unk_main_vtable_005DE3BC *text = self->m_58;
     sub_DllField_000002B8((Unk_main_vtable_005DE400 *)owner->m_c4, number, text);
-    sub_DllField_000012B0(sub_DllField_000012A8(owner->m_a8, pane), text, -1);
+    sub_DllField_000012B0(sub_DllField_000012A8(owner->m_98[2].m_0, pane), text, -1);
 }
 
 extern "C" s32 sub_DllField_000A9130(Unk_DllField_vtable_0010A878 *self) {
     switch (self->m_46) {
     case 0:
-        sub_DllField_00001280(self->m_10->m_a0, 0);
-        sub_DllField_00001280(self->m_10->m_a8, 1);
+        sub_DllField_00001280(self->m_10->m_98[1].m_0, 0);
+        sub_DllField_00001280(self->m_10->m_98[2].m_0, 1);
         sub_DllField_00073F7C(self, 0, 0);
         ShowMessage(self, 0x2c, 0x53);
         sub_DllField_00074158(self->m_10, 2, 0x59, 0x28);
@@ -49,7 +49,7 @@ extern "C" s32 sub_DllField_000A9130(Unk_DllField_vtable_0010A878 *self) {
         self->m_46 = 1;
         break;
     case 1:
-        if (sub_DllField_00001260(self->m_10->m_a8, 2) != 0) {
+        if (sub_DllField_00001260(self->m_10->m_98[2].m_0, 2) != 0) {
             sub_DllField_00073F7C(self, 1, 1);
             self->m_46 = 2;
         }
@@ -114,7 +114,7 @@ extern "C" s32 sub_DllField_000A9130(Unk_DllField_vtable_0010A878 *self) {
         self->m_46 = 6;
         break;
     case 6:
-        if (sub_DllField_00001260(self->m_10->m_a8, 3) != 0) {
+        if (sub_DllField_00001260(self->m_10->m_98[2].m_0, 3) != 0) {
             self->m_46 = 0;
             sub_DllField_00073EE0(self, 0);
             self->m_4->onRequest(0x13);

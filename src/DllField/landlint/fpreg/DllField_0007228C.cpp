@@ -42,8 +42,8 @@ extern "C" void sub_DllField_0007228C(Unk_DllField_vtable_0010A998 *arg0) {
     u32 var_r4 = 0;
     do {
         s32 temp_r6 = data_DllField_000FBE20[var_r4].m_0;
-        if (sub_DllField_000016F0(arg0->m_98, temp_r6) != 0) {
-            sub_DllField_00003990(arg0->m_98, temp_r6);
+        if (sub_DllField_000016F0(arg0->m_98[0].m_0, temp_r6) != 0) {
+            sub_DllField_00003990(arg0->m_98[0].m_0, temp_r6);
         }
         var_r4 += 1;
     } while (var_r4 < 4U);
