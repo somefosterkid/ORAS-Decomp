@@ -16,7 +16,7 @@ struct Unk_DllSangoZukan_vtable_00030B8C_Poly {
     virtual void vf1();
 };
 
-// The two child heaps of the list screen (its +0x2d8), copied whole into the grid.
+// The two child heaps the grid takes from the list screen (its +0x2d8 and +0x2dc).
 struct Unk_ZukanHeapPair {
     Unk_main_Heap *m_0;
     Unk_main_Heap *m_4;
@@ -49,7 +49,7 @@ struct Unk_ZukanSetup1C {
 
 class Unk_DllSangoZukan_vtable_00030B8C {
 public:
-    Unk_DllSangoZukan_vtable_00030B8C(const Unk_ZukanGridArg *arg, Unk_ZukanHeapPair heaps);  // inlined into DllSangoZukan:0001A3A4
+    Unk_DllSangoZukan_vtable_00030B8C(const Unk_ZukanGridArg *arg, Unk_main_Heap *child, Unk_main_Heap *child2);  // inlined into DllSangoZukan:0001A3A4
     virtual ~Unk_DllSangoZukan_vtable_00030B8C();  // slots 0,1 (D1,D0), DllSangoZukan:0000A2F4
     virtual void vf2();  // slot 2, DllSangoZukan:00028868
     virtual void vf3();  // slot 3, DllSangoZukan:00028860
