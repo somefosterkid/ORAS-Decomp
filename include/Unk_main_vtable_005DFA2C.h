@@ -19,7 +19,7 @@ struct Unk_main_005DFA2C_Params {
 
 class Unk_main_vtable_005DFA2C {
 public:
-    Unk_main_vtable_005DFA2C(Unk_main_Heap *heap, u32 deviceHeap, u32 count, void *archive, u32 extra);  // code.bin 0x0041F3B8
+    Unk_main_vtable_005DFA2C(Unk_main_Heap *heap, Unk_main_Heap *deviceHeap, u32 count, void *archive, u32 extra);  // code.bin 0x0041F3B8
     virtual ~Unk_main_vtable_005DFA2C();  // slots 0,1
     virtual u32 vf2(u32 index, const Unk_main_005DFA2C_Params *p, u32 extra);
     virtual u32 vf3(u32 index);
