@@ -13044,6 +13044,7 @@ where,symbol,source,key
 0x0054600C,sub_main_0054600C,src/main/landlint/main_0054600C.cpp,8951da71f7fc1778
 0x0054603C,_ZNK14Unk_RawScalerA11GetFromBitsEv,src/main/unsorted/RawScalers536.cpp,3d1d4d7797eb0222
 0x00546068,sub_main_00546068,src/main/landlint/fpreg/main_00546068.cpp,d059b4bbc3cb8779
+0x005464F0,sub_main_005464F0,src/main/Curve_005464F0.cpp,d40f846aff0e9b1d
 0x00547204,sub_main_00547204,src/main/landlint/fpreg/main_00547204.cpp,a8a157c0066f67c1
 0x00547740,sub_main_00547740,src/main/landlint/fpreg/main_00547740.cpp,a558b8d1dc9dc404
 0x00547C94,sub_main_00547C94,src/main/landlint/fpreg/main_00547C94.cpp,8186e14e4834220f
