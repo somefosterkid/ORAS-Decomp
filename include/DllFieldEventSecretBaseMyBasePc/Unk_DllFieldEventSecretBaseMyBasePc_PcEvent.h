@@ -4,11 +4,6 @@
 
 struct Unk_SecretBaseMyBasePc_Field;
 
-// the field the goods stand in, handed over by address (DllFieldEventSecretBaseMyBasePc 0x12A4)
-struct Unk_PcEvent_ActorArg {
-    Unk_SecretBaseMyBasePc_Field *m_0;
-};
-
 // the space a piece of goods takes: two sides in cells, the height in between
 struct Unk_PcEvent_ActorSize {
     u16 m_0;
@@ -33,7 +28,7 @@ struct Unk_PcEvent_Actor {
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15(Unk_PcEvent_ActorArg *arg, s32 a2);
+    virtual void vf15(Unk_SecretBaseMyBasePc_Field **field, s32 a2);
     u16 m_4;
     u8 unk_6[0x46];
     s32 m_4c;
