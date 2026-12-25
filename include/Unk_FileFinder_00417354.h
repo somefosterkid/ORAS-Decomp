@@ -5,6 +5,18 @@
 #include "Unk_PoolAlloc.h"
 #include "main/Unk_main_Directory_00411E1C.h"
 
+// the attributes word of a directory entry (nn::fs DirectoryEntry +0x21C): four flag bytes
+union Unk_FileAttributes_00417354 {
+    u32 m_word;
+    u8 m_byte[4];  // [0] directory, [3] read only
+    s8 m_signed[4];
+};
+// the entry whose name sub_main_004E68F4 returns: the name comes first, the attributes at +0x21C
+struct Unk_FileEntry_00417354 {
+    u16 m_name[0x10e];
+    Unk_FileAttributes_00417354 m_attributes;  // +0x21c
+};
+
 // The directory walker built on the caller's stack by sub_main_00417354 and torn down by sub_main_00417424.
 // Only the open flag is read by callers; the name is a guess.
 struct Unk_FileFinder_00417354 {
