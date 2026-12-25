@@ -48,11 +48,16 @@ struct Unk_DllField_0009C264_Model {
     Unk_DllField_0009C264_Node *m_1C;
 };
 
+// held by the actor at +0xaf8; only a release-empty call on it is known
+struct Unk_DllField_0009C264_ObjAF8 {
+    void Place(Unk_DllField_flow_000271A8_A3 *pos, Unk_DllField_flow_000271A8_A3 *target);  // returns at once: a NOP in 0009C264
+};
+
 struct Unk_DllField_0009C264_Actor {
     u8 unk_0[0x14];
     Unk_DllField_0009C264_Model *m_14;
     u8 unk_18[0xAE0];
-    void *m_AF8;
+    Unk_DllField_0009C264_ObjAF8 *m_AF8;
     u8 unk_AFC[0x6C];
     void *m_B68;
     u8 unk_B6C[0xE];
