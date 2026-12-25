@@ -8,10 +8,11 @@
 // The directory walker built on the caller's stack by sub_main_00417354 and torn down by sub_main_00417424.
 // Only the open flag is read by callers; the name is a guess.
 struct Unk_FileFinder_00417354 {
+    Unk_FileFinder_00417354();  // 0x004173E8, nothing open yet
     Unk_PoolAlloc **m_alloc;
     u8 m_4;  // nonzero when the directory is open
     u8 m_5[3];
-    bool m_quiet;  // +0x8: no error report
+    u8 m_quiet;  // +0x8: no error report (2 until something is opened)
     u8 m_9[3];
     Unk_main_Directory_00411E1C m_dir;  // +0xC
     void *m_buffer;                     // +0x14

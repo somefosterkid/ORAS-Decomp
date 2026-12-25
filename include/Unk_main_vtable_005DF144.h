@@ -5,6 +5,12 @@
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
 #include "Unk_main_PokemonValidationListener.h"
+#include "Unk_main_vtable_005DEE44.h"
+
+// the members this class owns, deleted through slot 1
+struct Unk_main_vtable_005DF144_Owned {
+    virtual ~Unk_main_vtable_005DF144_Owned();
+};
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DF144_Poly {
@@ -51,7 +57,9 @@ public:
     u8 m_31;  // +0x31, 1 fn
     u8 m_32;  // +0x32, 1 fn
     u8 m_33;  // fieldinfer: +0x33, 1 fn (asm)
-    u8 unk_34[0x24];
+    u8 unk_34[0x4];
+    Unk_main_Sub003B68C0 *m_38[4];
+    Unk_main_Sub003B68C0 *m_48[4];
     void * m_58;  // +0x58, 1 fn
     u8 m_5c;  // +0x5c, 1 fn
     u8 m_5d;  // +0x5d, 1 fn
@@ -86,15 +94,15 @@ public:
     void * m_a1c;  // +0xa1c, 1 fn
     u8 m_a20;  // +0xa20, 1 fn
     u8 unk_A21[0x3];
-    Unk_main_vtable_005DF144_Poly *m_a24;  // +0xa24, 2 fn, slots called 0x4
+    Unk_main_vtable_005DF144_Owned *m_a24;  // +0xa24, 2 fn, slots called 0x4
     u32 m_a28;  // +0xa28, 1 fn
     u8 unk_A2C[0x4];
     u32 m_a30;  // +0xa30, 1 fn
     u32 m_a34;  // +0xa34, 1 fn
     u8 m_a38;  // +0xa38, 1 fn
     u8 unk_A39[0x3];
-    void *m_a3c;  // fieldinfer: +0xa3c, 1 fn (asm)
-    u8 unk_A40[0x6c];
+    Unk_main_vtable_005DF144_Owned *m_a3c[4];  // fieldinfer: +0xa3c, 1 fn (asm)
+    u8 unk_A4C[0x60];
     Unk_main_vtable_005E015C *m_aac;  // fieldinfer: +0xaac, 1 fn (asm)
     u8 unk_AB0[0xc];
     u8 m_abc;  // +0xabc, 1 fn

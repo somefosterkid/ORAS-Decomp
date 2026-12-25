@@ -28,7 +28,15 @@ struct F32Blocks {
 // RTTI: gfl::grp::g3d::Object, the root; only its destructor is known.
 class Unk_iface_gfl_grp_g3d_Object {
 public:
+    Unk_iface_gfl_grp_g3d_Object() : m_4(-1), m_8(-1), m_c(-1), m_10(-1), m_14(true), m_18(-1), m_1c(false) {}
     virtual ~Unk_iface_gfl_grp_g3d_Object() {}
+    s32 m_4;   // +0x4 to +0x10: indices, -1 = none
+    s32 m_8;
+    s32 m_c;
+    s32 m_10;
+    bool m_14;
+    s32 m_18;
+    bool m_1c;
 };
 
 // RTTI: gfl::grp::g3d::H3dModel : Object (vtable 005DDFFC, 72 slots, 0x160 bytes, constructor 0x0039BAA4).
@@ -127,26 +135,23 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     }
     ModelCommand *GetCommands() const { return m_2c != 0 ? m_2c->m_c : 0; }
 
-    void* m_4;  // +0x4
-    void* m_8;  // +0x8
-    void* m_c;  // +0xC
-    u32 m_10;  // +0x10
-    void* m_14;  // +0x14
-    u8 m_pad18[0x4];  // +0x18
-    void* m_1c;  // +0x1C
     ModelResRef m_20;  // +0x20
     ModelRes* m_28;  // +0x28
     Unk_main_vtable_005DDFEC* m_2c;  // +0x2C
     ModelMaterialState* m_30;  // +0x30
     u32 m_34;  // +0x34
-    u8 m_38[0xC];  // +0x38
+    u8 m_38[0x4];  // +0x38
+    u32 m_3c;  // +0x3C
+    u32 m_40;  // +0x40
     EntryA* m_entriesA;  // +0x44
     u32 m_48;  // +0x48
     EntryB* m_entriesB;  // +0x4C
-    u8 m_pad50[0x8];  // +0x50
+    u32 m_50;  // +0x50
+    u32 m_54;  // +0x54
     u32 m_58;  // +0x58
     void* m_5c;  // +0x5C
-    u8 m_pad60[0x8];  // +0x60
+    u32 m_60;  // +0x60
+    u8 m_64;  // +0x64
     ModelColor** m_68;  // +0x68, six per material
     Unk_00399A70_Sheet* m_6c;  // +0x6C, one per material
     ModelDrawEntry* m_70;  // +0x70

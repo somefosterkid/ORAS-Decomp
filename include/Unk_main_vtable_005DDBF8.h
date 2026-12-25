@@ -9,6 +9,9 @@
 // RTTI: ...::H3dShaderExState
 class Unk_main_vtable_005DDBF8 {
 public:
+    // inlined where the object is a member (0x00381ADC)
+    Unk_main_vtable_005DDBF8()
+        : m_4(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_24(0), m_28(0) {}
     virtual ~Unk_main_vtable_005DDBF8();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
