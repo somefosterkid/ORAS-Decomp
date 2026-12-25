@@ -1,20 +1,9 @@
 #ifndef DLLSEQUENCE_UNK_SEQ_0000FB34_H
 #define DLLSEQUENCE_UNK_SEQ_0000FB34_H
 #include "types.h"
+#include "Vec3.h"
 
-struct Unk_FB34_Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-    Unk_FB34_Vec3() {}
-    Unk_FB34_Vec3(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
-    void Set(f32 ax, f32 ay, f32 az)
-    {
-        x = ax;
-        y = ay;
-        z = az;
-    }
-};
+typedef Vec3 Unk_FB34_Vec3;
 
 struct Unk_FB34_Mtx33 {
     f32 m[3][3];
