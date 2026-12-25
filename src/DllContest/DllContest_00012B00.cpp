@@ -1,0 +1,15 @@
+//! DllContest:0x00012B00 sub_DllContest_00012B00
+#include "types.h"
+#include "DllContest/Unk_ContestBatch.h"
+#include "DllContest/Unk_DllContestVtable_000150D0.h"
+#include "DllContest/ContestAppealMain.h"
+#include "DllContest/Unk_DllContestVtable_00015130.h"
+
+extern "C" s32 sub_DllContest_00012B00(Unk_DllContestVtable_000150D0 *arg0)
+{
+    Unk_ContestMoveRow *rows = arg0->m_4main->m_38->m_8;
+    if (data_DllContest_0001409C[arg0->m_8viewer->vf96()][1] != rows[arg0->m_28ids[arg0->m_30index] - 1].m_3 && data_DllContest_0001409C[arg0->m_8viewer->vf96()][2] != rows[arg0->m_28ids[arg0->m_30index] - 1].m_3) {
+        return 0;
+    }
+    return 1;
+}

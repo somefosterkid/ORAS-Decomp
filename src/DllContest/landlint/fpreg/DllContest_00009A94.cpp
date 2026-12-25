@@ -3,9 +3,9 @@
 #include "types.h"
 #include "DllContest/Unk_DllContestVtable_000152D0.h"
 #include "proto/sub_DllContest_00000238.h"
-extern "C" u32 sub_DllContest_000002E0(const void *moves, u32 slot);
-extern "C" const u16 *sub_DllContest_000003B8(void *str);
-extern "C" void sub_DllContest_000003C0(void *pane, const u16 *text, s32 len);
+#include "DllContest/sub_DllContest_000002E0.h"
+#include "DllContest/sub_DllContest_000003B8.h"
+#include "DllContest/sub_DllContest_000003C0.h"
 static __forceinline void *ReadMoveName(Unk_DllContest_152D0_List *list, u32 id)
 {
     sub_DllContest_00000238(list->m_parts8[2], id, list->m_string18);
