@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since (g6t4609: m_1c typed)
 #ifndef INCLUDE_UNK_DLLUSGYMFLIGHTVTABLE_00009848_H
 #define INCLUDE_UNK_DLLUSGYMFLIGHTVTABLE_00009848_H
 
@@ -9,6 +9,7 @@
 #include "iface/Unk_iface_field_FieldUniqueSequence.h"
 #include "DllUSGymFlight/GymFlightGrid.h"
 #include "DllUSGymFlight/GymFlightLayout.h"
+#include "DllUSGymFlight/GymFlightModel.h"
 #include "DllUSGymFlight/Unk_DllUSGymFlight_Rec_00000218.h"
 
 
@@ -48,7 +49,7 @@ public:
     u8 m_18;  // +0x18, 3 fn
     u8 m_19;  // +0x19, 2 fn
     u8 unk_1A[0x2];
-    void *m_1c[7];  // +0x1c: the model of each block (0xAA8 indexes 0..6; 0x1C14 reads m_1c[m_c4])
+    GymFlightModel *m_1c[7];  // +0x1c: the model of each block (0xAA8 indexes 0..6; 0x1C14 reads m_1c[m_c4])
     Unk_main_vtable_005DDC4C m_38;  // +0x38: member object (gfl::grp::g3d::H3dResSkeletalAnim); the destructor destroys it
     GymFlightBlock m_48[7];  // +0x48
     GymFlightCursor m_b8;  // +0xb8: where the player stands

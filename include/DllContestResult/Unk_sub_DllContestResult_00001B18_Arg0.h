@@ -59,6 +59,8 @@ struct Unk_ContestResultEntries {
     Unk_main_vtable_005DDA20* m_8;  // random source
     u8 pad_c[0x41 - 0xc];
     Unk_ContestResultEntry m_41[4];
+    u8 pad_71[0xa1 - 0x71];
+    s8 m_a1;
 };
 
 struct Unk_ContestResultInput;
@@ -110,7 +112,7 @@ struct Unk_sub_DllContestResult_00001B18_Arg0 {
     Unk_ContestResultSystem* m_4;
     u8 pad_8[4];
     Unk_ContestResultContext* m_c;
-    u8 pad_10[4];
+    Unk_ContestFx* m_10;
     Unk_ContestFx* m_14;
     u8 pad_18[4];
     Unk_sub_004C9138_Arg0* m_1c;

@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since (g6t4609: m_4 typed)
 #ifndef INCLUDE_UNK_DLLCONTESTRESULTVTABLE_0000472C_H
 #define INCLUDE_UNK_DLLCONTESTRESULTVTABLE_0000472C_H
 
 #include "types.h"
+#include "DllContestResult/ContestResultScene.h"
 
 
 // module DllContestResult; vtable of 6 slots
@@ -16,7 +17,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u32 m_4;  // +0x4, 2 fn
+    Unk_ContestResultSceneOwner *m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 3 fn
     u8 m_c;  // +0xc, 1 fn
 };
