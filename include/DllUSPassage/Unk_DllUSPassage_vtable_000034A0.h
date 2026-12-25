@@ -94,7 +94,7 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u32 m_4;  // +0x4, 1 fn
+    // +0x4, the owner, is in the base
     Unk_DllSparring_vtable_00019638 *m_8;  // +0x8, 5 fn
     u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn

@@ -8,9 +8,19 @@
 
 // Polymorphic helper object reached through members of Unk_DllTitle_vtable_0001F258: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
+class Unk_DllTitle_vtable_0001F258;
+class Unk_DllTitle_vtable_0001F2A8;
+
+// RTTI: movie::IChildScene<movie::MovieProcBase>, a part of the scene; it knows the process and the scene
 struct Unk_DllTitle_vtable_0001F258_Poly {
+    Unk_DllTitle_vtable_0001F258_Poly() : m_4(0), m_8(0) {}
+    void SetProcess(Unk_DllTitle_vtable_0001F2A8 *process) { m_4 = process; }
+    void SetScene(Unk_DllTitle_vtable_0001F258 *scene) { m_8 = scene; }
     virtual ~Unk_DllTitle_vtable_0001F258_Poly();  // slots 0,1
     virtual void vf2();
+
+    Unk_DllTitle_vtable_0001F2A8 *m_4;  // +0x4
+    Unk_DllTitle_vtable_0001F258 *m_8;  // +0x8
 };
 
 class Unk_DllTitle_vtable_0001F258 {
@@ -23,7 +33,16 @@ public:
     virtual void vf5();  // slot 5, DllTitle:0001D4E8
     virtual void vf6();  // slot 6, DllTitle:0001D434
     virtual void vf7();  // slot 7, DllTitle:0001D504
-    u8 unk_4[0x8];
+    // takes the part and tells it the process and this scene (inlined into DllTitle:00017278)
+    void SetSecond(Unk_DllTitle_vtable_0001F258_Poly *part)
+    {
+        m_10 = part;
+        part->SetScene(this);
+        m_10->SetProcess(m_4);
+    }
+
+    Unk_DllTitle_vtable_0001F2A8 *m_4;  // +0x4: the process this scene is a member of
+    u8 unk_8[0x4];
     Unk_DllTitle_vtable_0001F258_Poly *m_c;  // +0xc, 7 fn, slots called: 0x4
     Unk_DllTitle_vtable_0001F258_Poly *m_10;  // +0x10, 3 fn, slots called: 0x4,0x8
     u32 m_14;  // +0x14, 3 fn

@@ -18,7 +18,8 @@ struct Unk_main_sub_003724A0 {
 // RTTI: ...::Graphics
 class Unk_DllPoke3SelectVtable_00007A70 {
 public:
-    virtual ~Unk_DllPoke3SelectVtable_00007A70();  // slots 0,1
+    virtual ~Unk_DllPoke3SelectVtable_00007A70();
+    void Terminate();  // inlined into the destructor  // slots 0,1
     s32 m_4;  // +0x4, 2 fn
     u8 unk_8[0x4];
     Unk_main_sub_003724A0 *m_c;  // +0xc, 2 fn

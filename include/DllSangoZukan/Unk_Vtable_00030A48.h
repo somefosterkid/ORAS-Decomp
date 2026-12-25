@@ -12,9 +12,8 @@ public:
     virtual ~Unk_DllSangoZukan_vtable_00030A48();
     virtual void vf2();  // slot 2 (typeinfer: vtable of 3 slots in the binary)
 
-    Unk_main_Heap *m_04;
-    Unk_ZukanSetupBody m_08;
-    Unk_DllSangoZukan_vtable_000312B8* m_20;
+    Unk_ZukanSetup1C m_04;  // +0x4: the whole setup record, copied by the constructor
+    Unk_DllSangoZukan_vtable_000312B8* m_20;  // +0x20
 };
 
 #endif
