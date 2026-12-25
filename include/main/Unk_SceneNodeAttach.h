@@ -29,7 +29,7 @@ __forceinline void *AllocNodes(Unk_Heap *heap, s32 size) {
 template <typename T>
 __forceinline bool ReserveNodes(Unk_NodeArray<T> &a, s32 n) {
     if ((s32)(a.m_word & 0x3fffffff) >= n) return true;
-    if (a.m_heap == 0 || (a.m_word >> 30) != 1) return false;
+    if (a.m_heap == 0 || (a.m_word & 0xc0000000) != 0x40000000) return false;
     T *buf = static_cast<T *>(AllocNodes(a.m_heap, n * sizeof(T)));
     if (buf == 0) return false;
     s32 count = 0;

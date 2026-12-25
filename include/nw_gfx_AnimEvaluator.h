@@ -25,7 +25,7 @@ class AnimEvaluator {
 public:
     virtual ~AnimEvaluator();   // slots 0,1
     virtual void vf2();
-    virtual s32 vf3(void *target);    // slot 3: bind to a target (code.bin 0x002F01CC binds again after vf4)
+    virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
@@ -36,14 +36,12 @@ public:
     virtual s32 GetWorkSize();  // slot 11
 
     os::IAllocator *m_Allocator;                    // +0x04
-    void *m_Target;                                 // +0x08: what vf3 bound
-    u8 unk_0c[4];
+    u8 unk_08[8];
     ut::AllocMoveArray<void *> m_AnimObjects;       // +0x10
     ut::AllocMoveArray<void *> m_Targets;           // +0x20
     Unk_main_vtable_005DC980 m_FrameController;     // +0x30
     const AnimEvaluatorResData *m_ResData;          // +0x54
     u8 m_IsDirty;                                   // +0x58
-    u8 m_IsWorkBorrowed;                            // +0x59: 0 = m_Work comes from m_Allocator
     void *m_Work;                                   // +0x5c
     u8 unk_60[4];
     ut::AllocMoveArray<void *> m_Members;           // +0x64

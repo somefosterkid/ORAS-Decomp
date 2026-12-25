@@ -26,24 +26,4 @@ public:
     }
     virtual u32 CloneSource(Unk_Heap *heap);
 };
-// the two lights without members of their own (g6t3905): RTTI nw::gfx::AmbientLight (0x002EBFE4, vtable 0x005DB504) and
-// nw::gfx::HemiSphereLight (0x002F9B54, vtable 0x005DB740)
-class Unk_AmbientLight_002EBFE4 : public Unk_Light_002EB558 {
-public:
-    u32 m_170;
-    u32 m_174;
-    u32 m_178;
-    Unk_AmbientLight_002EBFE4(Unk_Heap *heap, Unk_Block0D0 *res, u32 arg)
-        : Unk_Light_002EB558(heap, res, arg), m_170(0), m_174(0), m_178(0) {}
-    virtual u32 CloneSource(Unk_Heap *heap);
-};
-class Unk_HemiSphereLight_002F9B54 : public Unk_Light_002EB558 {
-public:
-    u32 m_170;
-    u32 m_174;
-    u32 m_178;
-    Unk_HemiSphereLight_002F9B54(Unk_Heap *heap, Unk_Block0D0 *res, u32 arg)
-        : Unk_Light_002EB558(heap, res, arg), m_170(0), m_174(0), m_178(0) {}
-    virtual u32 CloneSource(Unk_Heap *heap);
-};
 #endif

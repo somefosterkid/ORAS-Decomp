@@ -307,29 +307,4 @@ inline SceneNodeChildren::~SceneNodeChildren() {
 }
 
 } }
-
-extern "C" bool sub_main_004B9D54(nw::gfx::SceneNode *node, nw::gfx::SceneNode *child);
-
-namespace nw { namespace gfx {
-
-// attach a child to a scene node (g6t3905: code.bin 0x0031C5B4, inlined into 0x002EAD58): never one that is above the
-// node, never one that has a parent
-__forceinline bool IsBelowNode(SceneNode *self, SceneNode *child) {
-    SceneNode *parent = self->m_Parent;
-    if (parent == 0) return false;
-    if (parent == child) return true;
-    return sub_main_004B9D54(parent, child);
-}
-__forceinline bool AppendChildNode(SceneNodeChildren *list, SceneNode *child) {
-    if (child->m_Parent != 0) return false;
-    bool ok = nw::ut::AppendInlined(&list->m_Array, child);
-    if (ok) child->m_Parent = list->m_Owner;
-    return ok;
-}
-__forceinline bool AttachNode(SceneNode *self, SceneNode *child) {
-    if (IsBelowNode(self, child)) return false;
-    return AppendChildNode(&self->m_Children, child);
-}
-
-} }
 #endif

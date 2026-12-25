@@ -436,8 +436,8 @@ template <typename T> __forceinline bool PushBackInlined(AllocMoveArray<T> *arra
     return ok;
 }
 
-// The append and the resize inlined whole into their caller when the elements are single words (g6t3905: the scene node's
-// child list, code.bin 0x0031C5B4 and its callers, and the animation evaluators' member lists, 0x002F01CC). The copy is
+// The append inlined whole into its caller when the elements are single words (g6t3905: the scene node's child list,
+// code.bin 0x0031C5B4 and 0x002EAD58). The copy is
 // CopyRange, so the source range and the new buffer meet the empty test before the buffer is named.
 template <typename T> __forceinline bool GrowInlined(AllocMoveArray<T> *array, s32 capacity) {
     if (array->Capacity() >= capacity) {
@@ -477,19 +477,6 @@ template <typename T> __forceinline bool AppendInlined(AllocMoveArray<T> *array,
         array->m_End = array->m_End + 1;
     }
     return ok;
-}
-template <typename T> __forceinline void ResizeInlined(AllocMoveArray<T> *array, s32 count) {
-    if (count < array->Size()) {
-        if (count < 0) {
-            count = 0;
-        }
-        array->m_End = array->m_Elements + count;
-    } else {
-        if (!GrowInlined(array, count)) {
-            count = array->Capacity();
-        }
-        array->m_End = array->m_Elements + count;
-    }
 }
 
 } }
