@@ -91,7 +91,8 @@ struct Unk_DllBattle_CtxCfg {
     u8 m_94;  // +0x94: width from 3 function(s)
     u8 unk_95[0xf];
     u8 m_a4;  // +0xa4: width from 1 function(s)
-    u8 unk_A5[0x7];
+    u8 unk_A5[0x3];
+    u32 m_a8;  // +0xa8: flag word (bits 8 and 9 read by Cmd steps)
     void* m_ac;  // +0xac: width from 1 function(s)
     u8 unk_B0[0xc];
     Unk_DllBattle_CtxRec m_bc[2];

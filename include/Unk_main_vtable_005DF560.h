@@ -33,7 +33,13 @@ public:
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x94];
+    union {
+        u8 unk_28[0x94];
+        struct {
+            u8 unk_28a[0x40];
+            u32 m_68;  // +0x68: low 3 bits tested by 0x65CC
+        };
+    };
     u16 m_bc;  // +0xbc
     u8 unk_BE[0x2];
     f32 m_c0;  // +0xc0, position x, y, z
