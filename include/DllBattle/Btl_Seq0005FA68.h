@@ -109,15 +109,15 @@ struct Btl_Work0005FA68 {
     u8 unk_4[0x18];
     Unk_main_Heap *m_1c;
     u8 unk_20[0xC];
-    Unk_main_Heap *m_2c;
+    void *m_2c;
     u8 unk_30[0x50];
-    f32 m_80;  // the panels' x
+    void *m_80;
 };
 struct Btl_Param0005FA68 {
     u8 unk_0[0x8E0];
     f32 m_8e0;
     u8 unk_8e4[0xE0];
-    f32 m_9c4;  // the panels' y
+    void *m_9c4;
 };
 struct Btl_Ctx0005FA68 {
     Btl_Work0005FA68 *m_work;
