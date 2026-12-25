@@ -1,0 +1,10 @@
+#ifndef INCLUDE_DLLFIELDEVENTSECRETBASEMYBASEPC_SUB_DLLFIELDEVENTSECRETBASEMYBASEPC_000004A0_H
+#define INCLUDE_DLLFIELDEVENTSECRETBASEMYBASEPC_SUB_DLLFIELDEVENTSECRETBASEMYBASEPC_000004A0_H
+
+#include "types.h"
+struct SecretBaseMyBaseSelector;
+#include "DllFieldEventSecretBaseMyBasePc/SecretBaseMyBaseEntry.h"
+
+extern "C" SecretBaseMyBaseEntry *sub_DllFieldEventSecretBaseMyBasePc_000004A0(SecretBaseMyBaseSelector *selector);
+
+#endif

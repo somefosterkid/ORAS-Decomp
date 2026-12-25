@@ -115,10 +115,13 @@ struct Poke3SelectViewInfo {
 };
 
 // The background layer of the scene (main view +0x84): loaded in two steps.
+struct Poke3SelectFxSet;
+struct Poke3SelectFxOwner;
 struct Poke3SelectBackground {
-    u8 unk_0[4];
-    void *m_4;
-    u8 unk_8[0x10];
+    virtual void vf0(u32 index);
+    Poke3SelectFxSet *m_4;
+    u8 unk_8[0xc];
+    Poke3SelectFxOwner *m_14;
     s32 m_step;  // +0x18
 };
 

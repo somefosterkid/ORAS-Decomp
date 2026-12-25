@@ -7,30 +7,29 @@
 #include "Unk_main_small_00353EDC.h"
 #include "main/Unk_main_PlainOwners.h"
 #include "DllPoke3Select/Poke3SelectScene.h"
+#include "DllPoke3Select/Unk_DllPoke3Select_Base74.h"
 #include "DllPoke3Select/Unk_DllPoke3Select_struct_00002858.h"
 #include "DllPoke3Select/Unk_DllPoke3SelectVtable_00007978.h"
 #include "DllPoke3Select/Unk_DllPoke3SelectVtable_000078BC.h"
+
+class Unk_main_vtable_005DDA9C;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_00007988_Poly {
     virtual ~Unk_DllPoke3SelectVtable_00007988_Poly();  // slots 0,1
     virtual void vf2();
     virtual void vf3();
+    Unk_main_vtable_005DDA9C *m_4;  // +0x4: the camera
+    Vec3 m_8;  // +0x8: its position
+    Vec3 m_14;  // +0x14: its target
+    s8 m_20;  // +0x20: moving
+    u8 pad_21[0x7];
+    u8 m_28[0x3c];  // +0x28: tween of the position
+    u8 m_64[0x3c];  // +0x64: tween of the target
 };
 
 // Secondary polymorphic bases at +0x74 (UIInputListener, 7 slots) and +0x78 (Listener, 1 slot).
 // Names guessed; only the offsets are the game's.
-class Unk_DllPoke3Select_Base74 {
-public:
-    virtual void if0();
-    virtual void if1();
-    virtual void if2();
-    virtual void if3();
-    virtual void if4();
-    virtual void if5();
-    virtual void if6();
-};
-
 class Unk_DllPoke3Select_Base78 {
 public:
     virtual void lf0();

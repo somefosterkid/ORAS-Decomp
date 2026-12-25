@@ -32,7 +32,7 @@ public:
     virtual void vf4();  // slot 4 (overrides the base)
     virtual u32 vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
-    virtual void vf0();  // slot 9: overrides ViewListener's vf0 (parameters unknown)
+    virtual void vf0(u32 value);  // slot 9: overrides ViewListener's vf0
     Unk_main_vtable_005DD490 m_24;  // +0x24, an app::util::Heap (was m_28 = its field_4): its destructor is called by ours
     Unk_DllPoke3SelectVtable_000078DC_Poly *m_3c;  // +0x3c, 4 fn, slots called 0x18
     Unk_DllPoke3SelectVtable_000078DC_Poly *m_40;  // +0x40, 3 fn, slots called 0x4
