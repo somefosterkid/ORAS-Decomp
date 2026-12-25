@@ -61,7 +61,9 @@ struct Unk_DllField_MsgTarget_00054308 {
     u8 m_24;    // +0x24: kind; sub_DllField_00002B58 takes the object from here
     u8 pad_25[7];
     Unk_DllField_MsgPos_00054308 m_2C;
-    u8 pad_34[0x116];
+    u8 pad_34[0x100];
+    void *m_134;
+    u8 pad_138[0x12];
     u8 m_14A;
 };
 

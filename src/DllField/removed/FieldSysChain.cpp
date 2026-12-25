@@ -25,3 +25,9 @@ void* FieldMgr48::Get14C() const
 {
     return m_14c;
 }
+
+//!removed _ZNK11FieldMgr1006GetBC0Ev
+void* FieldMgr100::GetBC0() const
+{
+    return m_bc0;
+}

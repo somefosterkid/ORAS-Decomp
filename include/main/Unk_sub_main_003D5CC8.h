@@ -101,8 +101,6 @@ struct Unk_Event_003D5CC8 : public Unk_main_vtable_005D47C0 {
 
 struct Unk_Work_003D5CC8;
 
-extern "C" void sub_main_00112C08(Unk_Work_003D5CC8 *, s32, s32);
-extern "C" void sub_main_003D9F08(Unk_Work_003D5CC8 *);
 
 // stack object built by sub_00112C08 and destroyed by sub_003D9F08; the size follows from the caller's frame
 struct Unk_Work_003D5CC8 {
@@ -110,8 +108,8 @@ struct Unk_Work_003D5CC8 {
     u8 pad_1[3];
     Unk_Held_003D5CC8 *m_4;
     u8 m_8[0xDFB4];
-    Unk_Work_003D5CC8(s32 a, s32 b) { sub_main_00112C08(this, a, b); }
-    ~Unk_Work_003D5CC8() { sub_main_003D9F08(this); }
+    Unk_Work_003D5CC8(s32 a, s32 b);  // 0x00112C08
+    ~Unk_Work_003D5CC8();             // 0x003D9F08
 };
 
 #endif
