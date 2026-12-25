@@ -28,6 +28,14 @@ public:
 __forceinline AnimFrameController::~AnimFrameController() {}
 } }
 
+// inline in every derived class; the file that owns a body out of line defines its macro empty before the include
+#ifndef NW_GFX_SCENENODE_DTOR
+#define NW_GFX_SCENENODE_DTOR __forceinline
+#endif
+#ifndef NW_GFX_TRANSFORMNODE_DTOR
+#define NW_GFX_TRANSFORMNODE_DTOR __forceinline
+#endif
+
 namespace nw { namespace gfx {
 
 template <typename T> __forceinline void DestroyResource(T *element) {
@@ -70,7 +78,7 @@ __forceinline bool DetachChild(SceneNode *parent, SceneNode *child) {
     parent->m_Children.m_Array.m_End = kept;
     return end != kept;
 }
-__forceinline SceneNode::~SceneNode() {
+NW_GFX_SCENENODE_DTOR SceneNode::~SceneNode() {
     if (m_Parent != 0) {
         SceneNode *self = this;
         const int &shorter = DetachChild(m_Parent, self);   // the reference keeps the 0 / 1 of the game
@@ -85,10 +93,13 @@ __forceinline SceneNode::~SceneNode() {
 // the destructor layout of nw::gfx::TransformNode (nw_gfx_SceneContext.h declares its matrices; the two layouts are not merged yet)
 class TransformNodeDtorView : public SceneNode {
 public:
-    __forceinline virtual ~TransformNodeDtorView() { DestroyNodeBuffer(m_Buffer130); }
+    virtual ~TransformNodeDtorView();
     u8 m_Pad4C[0x130 - 0x4C];
     ArrayBuffer<SceneNodeResource *> *m_Buffer130;   // +0x130
 };
+NW_GFX_TRANSFORMNODE_DTOR TransformNodeDtorView::~TransformNodeDtorView() {
+    DestroyNodeBuffer(m_Buffer130);
+}
 
 class ParticleEmitter : public TransformNodeDtorView {
 public:
