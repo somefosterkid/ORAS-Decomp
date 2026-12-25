@@ -7,6 +7,7 @@
 
 // g6t272 typeclus.py: the argument class of 15 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 3A8998/0 3BDF74/1 3A8934/0 3BDF3C/1 3A89FC/0 3BDFAC/1 3A84CC/0 4CFB44/0 ...
+struct Unk_Interest003C31B0;
 // one row of a 3x4 matrix read as translation part plus last column (0x003C129C copies node 0 this way)
 struct Unk_main_flow_Row34 {
     Vec3 v;
@@ -42,7 +43,8 @@ struct Unk_main_flow_003A84CC_A0 {
     Vec4 m_f8;                               // last frame's rotation, blended from
     Vec3 m_108;                              // blended translation
     Unk_main_flow_Motion *m_114;
-    u8 m_pad2[0x8];
+    Unk_Interest003C31B0 *m_118;             // the look-at link that turns this joint (0x003C31B0 makes it), or 0
+    u8 m_pad2[0x4];
 };
 
 #endif
