@@ -1,0 +1,7 @@
+#ifndef INCLUDE_DLLUSGYMELEC_SUB_DLLUSGYMELEC_000001AC_H
+#define INCLUDE_DLLUSGYMELEC_SUB_DLLUSGYMELEC_000001AC_H
+
+#include "types.h"
+extern "C" void sub_DllUSGymElec_000001AC(u32 id, s32 a1);
+
+#endif

@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLTRIALHOUSERESULT_SUB_DLLTRIALHOUSERESULT_00000330_H
+#define INCLUDE_DLLTRIALHOUSERESULT_SUB_DLLTRIALHOUSERESULT_00000330_H
+
+#include "types.h"
+struct Unk_main_struct_0034AE08;
+extern "C" void sub_DllTrialHouseResult_00000330(Unk_main_struct_0034AE08 *a0, s32 a1, u32 a2);
+
+#endif
