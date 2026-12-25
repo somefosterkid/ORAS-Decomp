@@ -15,6 +15,7 @@ struct Unk_DllField_vtable_00106F58_Poly {
     virtual void vf5();
     virtual s32 vf6();  // slot 6: its result is unused by the dtor DllField:00013338
     virtual s32 vf7();  // slot 7 (slotsig g6t956: game call sites)
+    virtual void vf8();  // slot 8: DllField:00013804
 };
 
 // one 0x10-byte entry of the table at +0x28 of the list

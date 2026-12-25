@@ -50,11 +50,20 @@ struct Unk_DllField_Zone7 {
     struct Unk_WazaOmoidashiList* m_20;
     void* m_24;
     u32 m_28;
-    u8 m_unk2c[0xc9c];
+    s32 m_2c;
+    u8 m_unk30[4];
+    s32 m_34;
+    u8 m_unk38[0xcc8 - 0x38];
     Unk_DllField_Slot7 m_slots[100];
-    u8 m_unk2c08[0x38ea - 0x2c08];
-    u8 m_38ea;
-    u8 m_unk38eb[5];
+    u8 m_unk2c08[0x3800 - 0x2c08];
+    struct Unk_DllField_ZoneState7 {
+        u8 m_unk00[0xea];
+        u8 m_38ea;
+        u8 m_unk38eb[2];
+        u8 m_38ed;
+        u8 m_38ee;
+        u8 m_unk38ef;
+    } m_state;
     void* m_38f0[10];
     u8 m_unk3918[2];
     u16 m_391a;
