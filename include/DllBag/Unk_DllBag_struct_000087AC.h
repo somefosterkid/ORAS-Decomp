@@ -7,7 +7,7 @@
 struct Unk_DllBag_struct_000087AC {
     void *m_0;  // +0x0, classgrow: game access sites
     u32 m_4;  // +0x4, classgrow: game access sites
-    u32 m_8;
+    void *m_8;
     u32 m_c;  // +0xc, classgrow: game access sites
     u16 m_10;  // +0x10, classgrow: game access sites
     u16 m_12;  // +0x12, classgrow: game access sites

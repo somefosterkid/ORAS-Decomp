@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 
 
 extern "C" void sub_DllBag_0000A608(Unk_sub_DllBag_0000A608_Arg0 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_r0;
+    void *temp_r0;
 
     temp_r0 = arg0->m_8;
     if (arg2 != 0) {

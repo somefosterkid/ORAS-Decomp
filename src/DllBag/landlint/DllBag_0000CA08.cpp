@@ -1,5 +1,6 @@
 //! DllBag:0x0000CA08 sub_DllBag_0000CA08
 #include "types.h"
+#include "DllBag/sub_DllBag_000001C0.h"
 #include "DllBag/sub_DllBag_000001C8.h"
 #include "DllBag/Unk_DllBag_struct_000087AC.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,7 +8,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBag_000001C0(s32, int, s32, int);
 
 
 
