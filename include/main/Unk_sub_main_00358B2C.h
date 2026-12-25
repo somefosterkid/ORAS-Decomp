@@ -9,7 +9,7 @@ struct Unk_sub_main_00358B2C_Entry {
 };
 struct Unk_sub_main_00358B2C {
     u8 pad_0[4];
-    s32 m_4;
+    void *m_4;
     Unk_sub_main_00358B2C_Entry *m_8;
     u8 pad_c[0xC];
     s32 m_18;

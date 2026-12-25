@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" s32 sub_main_004C90C4(Unk_sub_main_004C90C4_Arg0 *arg0, u32 arg1) {
+extern "C" void *sub_main_004C90C4(Unk_sub_main_004C90C4_Arg0 *arg0, u32 arg1) {
     Unk_sub_main_004C90C4_temp_r0 *temp_r0;
 
     temp_r0 = arg0->m_0->m_10;
