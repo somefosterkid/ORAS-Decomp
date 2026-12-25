@@ -53,9 +53,32 @@ struct Unk_DllWazaOmoidashi_Label {
     u32 m_4;
 };
 
+struct Unk_DllWazaOmoidashi_struct_00000E60;
+
+// a state of the screen's sequence: called with its own step counter, true when it is done
+typedef s32 (Unk_DllWazaOmoidashi_struct_00000E60::*Unk_DllWazaOmoidashi_State)(s32 *seq);
+
+struct Unk_DllWazaOmoidashi_StateEntry {
+    Unk_DllWazaOmoidashi_State m_func;
+    s32 m_seq;
+
+    void Set(Unk_DllWazaOmoidashi_State func)
+    {
+        m_func = func;
+        m_seq = 0;
+    }
+};
+
 struct Unk_DllWazaOmoidashi_Panel {
-    u8 unk_0[0x34];
+    Unk_DllWazaOmoidashi_StateEntry m_stack[4];
+    s32 m_count;                       // +0x30
     Unk_DllWazaOmoidashi_Label m_34;  // +0x34
+
+    void Push(Unk_DllWazaOmoidashi_State func)
+    {
+        m_stack[m_count].Set(func);
+        m_count++;
+    }
 };
 
 struct Unk_DllWazaOmoidashi_Table_00006000 {
