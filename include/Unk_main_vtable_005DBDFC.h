@@ -3,6 +3,9 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DBDFC_H
 
 #include "types.h"
+#include "Unk_DList.h"
+
+struct Unk_main_vtable_005DCAFC;
 
 
 // members only known by their out-of-line destructors (names are guesses)
@@ -25,15 +28,21 @@ class Unk_main_005DBDFC_Sub30 {
 public:
     ~Unk_main_005DBDFC_Sub30();
     u32 sub_00149EFC(u32 id, Unk_main_005DBDFC_Handle* handle);
-    u8 unk_0[0xc];
+    Unk_DList m_list;    // +0x0, count
+    Unk_DNode m_head;    // +0x4, the list's end node (g6t5032, code.bin 0x00320848)
 };
 
 // 20-byte value returned by Source::vf5 and kept at +0 of the receiver of vf4
 struct Unk_main_005DBDFC_Handle {
-    u32 m_0;
-    u32 m_4;
-    u32 m_8;
-    u32 m_c;
+    Unk_main_vtable_005DCAFC* m_0;  // the font
+    union {
+        u32 m_4;
+        u8 m_owned;  // the node owns the font (code.bin 0x00320898)
+    };
+    u16 m_8;
+    u16 m_a;
+    u16 m_c;
+    u16 m_e;
     u32 m_10;
     void sub_00320E5C(Unk_main_005DBDFC_Sub30* sub);
     void Load(class Unk_main_005DBDFC_Source* src, u32 id);

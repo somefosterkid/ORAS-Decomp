@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_MAIN_00320AF0_H
 
 #include "types.h"
+struct Unk_sub_main_00320AFC_Arg0;
 
-extern "C" s32 sub_main_00320AF0(s32 a0);
+extern "C" s32 sub_main_00320AF0(Unk_sub_main_00320AFC_Arg0 *a0);
 
 #endif

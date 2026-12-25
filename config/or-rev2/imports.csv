@@ -6129,7 +6129,7 @@ DllField,00003C28,code.bin,004D145C,004D1658,sub_main_004D1658,anon,moved
 DllField,00003C30,code.bin,003B2988,003B2C14,sub_main_003B2C14,anon,moved
 DllField,00003C38,code.bin,004C8A28,004C8C24,sub_004C8C24,anon,moved
 DllField,00003C40,code.bin,00322040,00322228,_ZN14Unk_DListOwner6RemoveEP13Unk_DListItem,anon,moved
-DllField,00003C48,code.bin,00321FF8,003221E0,sub_003221E0,anon,moved
+DllField,00003C48,code.bin,00321FF8,003221E0,sub_main_003221E0,anon,moved
 DllField,00003C50,code.bin,00408508,0040886C,sub_main_0040886C,anon,moved
 DllField,00003C58,code.bin,00408B04,00408E68,sub_00408E68,anon,moved
 DllField,00003C60,code.bin,004C8C44,004C8E40,sub_main_004C8E40,anon,moved
@@ -9659,7 +9659,7 @@ DllKawaigari,00000238,code.bin,0034AE44,0034B07C,sub_main_0034B07C,anon,moved
 DllKawaigari,00000240,code.bin,0014EA64,0014EA9C,sub_0014EA9C,anon,moved
 DllKawaigari,00000248,code.bin,004C8F3C,004C9138,sub_004C9138,anon,moved
 DllKawaigari,00000250,code.bin,00322040,00322228,_ZN14Unk_DListOwner6RemoveEP13Unk_DListItem,anon,moved
-DllKawaigari,00000258,code.bin,00321FF8,003221E0,sub_003221E0,anon,moved
+DllKawaigari,00000258,code.bin,00321FF8,003221E0,sub_main_003221E0,anon,moved
 DllKawaigari,00000260,code.bin,004EAD04,004EAF00,sub_main_004EAF00,anon,moved
 DllKawaigari,00000268,code.bin,004C8A8C,004C8C88,sub_main_004C8C88,anon,moved
 DllKawaigari,00000270,code.bin,00354930,00354B68,sub_00354B68,anon,moved
@@ -13686,7 +13686,7 @@ DllSangoZukan,000001D0,code.bin,0012BB5C,0012BCA4,sub_main_0012BCA4,anon,moved
 DllSangoZukan,000001D8,code.bin,0046C938,0046CB34,sub_0046CB34,anon,moved
 DllSangoZukan,000001E0,code.bin,00470B50,00470D4C,sub_main_00470D4C,anon,moved
 DllSangoZukan,000001E8,code.bin,002FF8C0,002FFAAC,_ZdlPv,anon,moved
-DllSangoZukan,000001F0,code.bin,00321FF8,003221E0,sub_003221E0,anon,moved
+DllSangoZukan,000001F0,code.bin,00321FF8,003221E0,sub_main_003221E0,anon,moved
 DllSangoZukan,000001F8,code.bin,0012344C,00123574,_Z12sub_00123574jP13Unk_main_Heap,anon,moved
 DllSangoZukan,00000200,code.bin,0010018D,0010018C,sub_0010018C,anon,same
 DllSangoZukan,00000208,code.bin,001120B4,001120AC,_Z12sub_001120ACP13Unk_main_Heapjjji,anon,moved
@@ -16096,7 +16096,7 @@ DllStrInput,00000548,code.bin,004F2B9C,004F2D98,sub_main_004F2D98,anon,moved
 DllStrInput,00000550,code.bin,00362010,00362248,sub_main_00362248,anon,moved
 DllStrInput,00000558,code.bin,002FF10C,002FF2F8,sub_002FF2F8,anon,moved
 DllStrInput,00000560,code.bin,00322040,00322228,_ZN14Unk_DListOwner6RemoveEP13Unk_DListItem,anon,moved
-DllStrInput,00000568,code.bin,00321FF8,003221E0,sub_003221E0,anon,moved
+DllStrInput,00000568,code.bin,00321FF8,003221E0,sub_main_003221E0,anon,moved
 DllStrInput,00000570,code.bin,0034CC64,0034CE9C,sub_0034CE9C,anon,moved
 DllStrInput,00000578,code.bin,0034B888,0034BAC0,sub_main_0034BAC0,anon,moved
 DllStrInput,00000580,code.bin,0034D334,0034D56C,sub_main_0034D56C,anon,moved

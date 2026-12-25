@@ -25,20 +25,18 @@ struct Unk_0039CEC8_List {
     void **m_end;
 };
 
-struct Unk_0031C77C_Node {
-    u8 unk_0[0xc];
-    u32 m_c;
-};
-extern "C" void sub_main_0031C77C(Unk_0031C77C_Node *node);
-
-// what slot 9 returns: placed in memory from its allocator, holds a range of nodes
+// what slot 9 returns: placed in memory from its allocator, holds a range of nodes of its own kind (code.bin 0x0031C77C)
 struct Unk_0039CEC8_Group {
     virtual ~Unk_0039CEC8_Group();
     Unk_0039CEC8_Allocator *m_alloc;
-    u8 unk_8[0x10];
-    Unk_0031C77C_Node **m_18;
-    Unk_0031C77C_Node **m_1c;
+    u8 unk_8[0x4];
+    u32 m_c;
+    u8 unk_10[0x8];
+    Unk_0039CEC8_Group **m_18;
+    Unk_0039CEC8_Group **m_1c;
 };
+typedef Unk_0039CEC8_Group Unk_0031C77C_Node;
+extern "C" void sub_main_0031C77C(Unk_0031C77C_Node *node);
 
 // The class, its functions and names are guesses.
 // what slot 10 returns: a graphics node with its transform at +0x4c
