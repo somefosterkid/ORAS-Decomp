@@ -6,7 +6,7 @@
 extern "C" void *sub_DllConfig_000002A0(u32, void *);
 extern "C" ConfigItemList *sub_DllConfig_000002F8(void *, void *, void *, s32, s32);
 extern "C" void sub_DllConfig_00000300(ConfigItemList *, s32);
-extern "C" void sub_DllConfig_00000308(ConfigItemList *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern "C" void sub_DllConfig_00000308(ConfigItemList *, void *, s32, void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void sub_DllConfig_00000310(ConfigItemList *, s32, s32, s32);
 extern "C" void sub_DllConfig_00000318(ConfigItemList *, s32, s32);
 extern "C" void sub_DllConfig_00002054(ConfigItemScreen *);
@@ -14,7 +14,7 @@ extern const ConfigItemDesc data_DllConfig_00004144[];
 extern const ConfigItemDesc data_DllConfig_0000425C[];
 
 extern "C" void sub_DllConfig_00001898(ConfigItemScreen *self, void *heap, void *arg) {
-    s32 layout = sub_DllConfig_00000188(self, 0);
+    void *layout = sub_DllConfig_00000188(self, 0);
     u8 list = 0;
     do {
         u8 count = list == 0 ? 0xE : 2;

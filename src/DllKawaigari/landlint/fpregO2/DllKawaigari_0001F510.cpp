@@ -8,7 +8,7 @@
 #include "DllKawaigari/sub_DllKawaigari_000003C0.h"
 #include "DllKawaigari/sub_DllKawaigari_0001EED0.h"
 
-extern "C" void sub_DllKawaigari_0001F510(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_DllKawaigari_0001F510(Vec3 *arg0, s32 arg1, s32 arg2) {
     s32 var_r5;
     s32 var_r4;
     KgParam *temp_r4 = data_DllKawaigari_0010CD64.m_48->m_20;

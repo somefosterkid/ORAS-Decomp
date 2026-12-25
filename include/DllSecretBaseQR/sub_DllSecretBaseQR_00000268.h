@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLSECRETBASEQR_SUB_DLLSECRETBASEQR_00000268_H
+#define INCLUDE_DLLSECRETBASEQR_SUB_DLLSECRETBASEQR_00000268_H
+
+#include "types.h"
+
+extern "C" void sub_DllSecretBaseQR_00000268(s32 a0, s32 a1, s32 a2, s32 a3);
+
+#endif
