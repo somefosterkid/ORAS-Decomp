@@ -26,7 +26,7 @@ struct Unk_main_RailWork {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_c;
+    s32 *m_c;  // where the value came from
     void Clear() {
         m_0 = 0;
         m_c = 0;
@@ -53,7 +53,7 @@ public:
     u8 unk_20C[0x600];
     u32 m_80c;  // typeinfer: +0x80c, 2 fn
     Unk_main_RailWork m_810[32];
-    u32 m_a10;  // typeinfer: +0xa10, 1 fn
+    s32 m_a10;  // typeinfer: +0xa10, 1 fn
 };
 
 #endif
