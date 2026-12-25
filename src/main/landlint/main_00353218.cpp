@@ -3,7 +3,6 @@
 #include "types.h"
 #include "Unk_main_vtable_005DD2F8.h"
 #include "gdata/main.h"
-#include "main/sub_main_0030093C.h"
 
 extern "C" void sub_main_00353218(Unk_main_vtable_005DD2F8 *self) {
     f32 cur;
@@ -35,8 +34,7 @@ extern "C" void sub_main_00353218(Unk_main_vtable_005DD2F8 *self) {
         self->m_c8 = (s16) (s32) cur;
         if (self->m_tween.m_done != 0) {
             s32 count = self->m_90;
-            s64 div = sub_main_0030093C(self->m_ec, count);
-            self->m_ee = (s16) (((s32) (s16) div * count) + (s32) (div >> 32));
+            self->m_ee = (s16) ((s16) (self->m_ec / count) * count + self->m_ec % count);
             self->m_109 = 1;
             self->ChangeState(reinterpret_cast<const Unk_main_vtable_005DD2F8::StateTable *>(data_0057B454)->m_1c);
         }
