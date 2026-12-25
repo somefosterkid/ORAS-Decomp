@@ -2,6 +2,7 @@
 #ifndef DLLBOXSEARCH_UNK_BOXSEARCHMENU_H
 #define DLLBOXSEARCH_UNK_BOXSEARCHMENU_H
 #include "types.h"
+struct Unk_DllBoxSearch_Condition;
 
 // the conditions being edited
 struct Unk_BoxSearchCondition {
@@ -75,18 +76,18 @@ s32 sub_DllBoxSearch_00000190(void *layout, int b, int c, int d);
 s32 sub_DllBoxSearch_00000198(void *layout, u32 b, u32 c, u32 d);
 s16 sub_DllBoxSearch_000001B0(void *table, s8 index);
 s32 sub_DllBoxSearch_000001B8(u32 a, u32 b, u32 c);
-s32 sub_DllBoxSearch_00000208(void *layout, int b);
+void *sub_DllBoxSearch_00000208(void *layout, int b);
 s32 sub_DllBoxSearch_00000270(void);
 s32 sub_DllBoxSearch_000002E0(Unk_BoxSearchList *list, u8 *a, u8 *b);
 s8 sub_DllBoxSearch_00000300(Unk_BoxSearchList *list);
 void sub_DllBoxSearch_00000308(void *p);
 void sub_DllBoxSearch_00000310(Unk_BoxSearchList *list);
-void sub_DllBoxSearch_00000318(int mask, s32 pane, s32 *data);
+void sub_DllBoxSearch_00000318(u32 mask, void *pane, const void *data);
 void *sub_DllBoxSearch_00000320(Unk_BoxSearchList *list);
 void sub_DllBoxSearch_00000328(void *layout, int a, int b, int c, int d);
 s32 sub_DllBoxSearch_00002048(Unk_BoxSearchMenu *menu, s32 index);
 void sub_DllBoxSearch_00002DC4(Unk_BoxSearchMenu *menu, int a);
-void sub_DllBoxSearch_0000314C(Unk_BoxSearchView *view, Unk_BoxSearchCondition *cond);
+void sub_DllBoxSearch_0000314C(Unk_BoxSearchView *view, const Unk_DllBoxSearch_Condition *cond);
 }
 
 __forceinline void Unk_BoxSearchWork::ReleaseIds() {
