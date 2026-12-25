@@ -1,6 +1,7 @@
 #ifndef DLLKAWAIGARI_UNK_DLLKAWAIGARI_FACESCAN_00010B68_H
 #define DLLKAWAIGARI_UNK_DLLKAWAIGARI_FACESCAN_00010B68_H
 #include "types.h"
+#include "DllKawaigari/Unk_DllKawaigari_Smooth_0000561C.h"
 // g6t1000: DllKawaigari 0x00010B68 (where-space) slides a 24x24 window over an 8-bit image at 15 scales and runs a
 // staged cascade of 5-neighbour pixel tests (each feature compares 5 pixels with its centre pixel minus 8, the 5-bit
 // code indexes a pair-of-votes table); windows that pass every stage are recorded. Offsets are the game's; names
@@ -12,10 +13,7 @@ struct Unk_DllKawaigari_Cascade {
     s32 m_center[0x230];            // +0xF8: the centre pixel offset of each feature
     s32 m_nbr[0x230][5];            // +0x9B8: the five compared pixel offsets of each feature
 };
-struct Unk_DllKawaigari_ScanImage {
-    u32 m_00;
-    u8 m_px[320 * 240];             // +0x4 (size a guess)
-};
+typedef Unk_DllKawaigari_Smooth Unk_DllKawaigari_ScanImage;
 struct Unk_DllKawaigari_FaceHit {
     s32 m_x;
     s32 m_y;
