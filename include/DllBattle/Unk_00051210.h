@@ -19,10 +19,14 @@ struct Unk_00051210 {
         m_x = 0;
     }
     // the same two, inlined by the battle flow's functions (0x000259E4, 0x000A869C)
+    // (the count goes through its own inline: the game keeps the two bit field writes apart, 0x000304C0)
+    __forceinline void ClearArgs() {
+        m_y = 0;
+    }
     __forceinline void Setup(u16 type, u16 id) {
         m_x = type;
         m_a = id;
-        m_y = 0;
+        ClearArgs();
     }
     __forceinline void AddArg(u32 value) {
         if (m_y < 8) {

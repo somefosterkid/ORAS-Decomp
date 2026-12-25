@@ -166,11 +166,24 @@ struct BtlFlowIdList {
     u8 m_id[4];
 };
 
+// the object at BtlServer +0x38
+struct BtlServerRef38 {
+    u8 m_0[0x40];
+    void *m_40;                            // third argument of the import 0x00000BB0
+};
+
 // the owner of the flow (flow +4)
 struct BtlServer {
-    u8 m_0[0x10];
+    void *m_0;                             // handed to the imports 0x00000BA8 and 0x00000BB0 as their last argument
+    u8 m_4[0x10 - 0x4];
     Unk_DllBattle_BtlRule *m_rule;         // +0x10
-    u8 m_14[0x815 - 0x14];
+    u8 m_14[0x38 - 0x14];
+    BtlServerRef38 *m_38;                  // +0x38
+    u8 m_3c[0x88 - 0x3c];
+    BtlPartyList m_88;                     // +0x88: the pokemon as the client sees them
+    u8 m_16c[0x428 - 0x16c];
+    BtlPartyList m_428;                    // +0x428: the second set of the same pokemon
+    u8 m_50c[0x815 - 0x50c];
     u8 m_815;                              // id of the client whose hits are counted (0x00026CB0)
     u8 m_816[0x81c - 0x816];
     u8 m_81c;                              // bit 2: 0x00026760 looks for a partner slot (00072018)
