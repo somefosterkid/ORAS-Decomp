@@ -4,10 +4,15 @@
 
 #include "types.h"
 
+struct Unk_sub_main_0035BF90_Row {
+    u32 m_0;
+    u8 pad_4[0x18];
+};
+
 struct Unk_sub_main_0035BF90_Arg0 {
     u8 pad_0[4];
     u32 m_4;
-    u8 *m_8;
+    Unk_sub_main_0035BF90_Row *m_8;
     u8 pad_C[12];
     u32 m_18;
     u32 m_1c;

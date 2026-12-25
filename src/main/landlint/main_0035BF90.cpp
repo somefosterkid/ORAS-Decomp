@@ -22,7 +22,7 @@ extern "C" void sub_main_0035BF90(Unk_sub_main_0035BF90_Arg0 *param_1, Unk_sub_m
   if (param_1->m_50 != 0) {
     iVar2 = sub_main_0035A444(param_1,uVar1);
     sub_main_003471A0(param_1->m_50,param_1->m_4,
-                      *(u32 *)(param_1->m_8 + iVar2 * 0x1c));
+                      param_1->m_8[iVar2].m_0);
   }
   sub_main_00358E8C(param_1);
   return;

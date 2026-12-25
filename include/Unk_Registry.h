@@ -38,7 +38,9 @@ struct Unk_Registry {
     u32 m_fileFlags;                    // +0x3C bit n-1: m_files[n-1] overrides the list entry of type n
     u8 m_unk40[4];
     Unk_main_0039DE78Obj* m_files[3];   // +0x44
-    u8 m_unk50[0x18];
+    u8 m_unk50[0xc];
+    Unk_main_0039DE78Obj* m_file5C;       // +0x5C overrides the type-5 entry (bit 4)
+    u8 m_unk60[8];
     Unk_RegistryFileNode* m_fileNodes;  // +0x68
 };
 
