@@ -22,6 +22,20 @@ public:
 
 class Unk_main_vtable_005DDCE4;
 
+// The sink pointer and its ownership flag, destroyed through the sink's own allocator when owned.
+struct Unk_EntrySinkRef {
+    nw::gfx::GfxObject* m_p;
+    nw::gfx::GfxDeleter m_owns;
+    explicit Unk_EntrySinkRef(nw::gfx::GfxObject* p) : m_p(p), m_owns(true) {}
+    ~Unk_EntrySinkRef() {
+        nw::gfx::GfxObject* sink = m_p;
+        if (sink != 0 && m_owns.m_IsOwner) {
+            sink->~GfxObject();
+            sink->m_Allocator->Free(sink);
+        }
+    }
+};
+
 // Guessed: forwards the entries of a list to its sink, and owns the sink when m_c is set.
 class Unk_main_vtable_005DB83C : public nw::gfx::GfxObject {
 public:
@@ -46,7 +60,7 @@ public:
     void SendEntries(Unk_EntryList* list);
     void SendEntriesB(Unk_EntryList* list);
     void SendEntriesC(Unk_EntryList* list);
-    nw::gfx::MovePtr<nw::gfx::GfxObject> m_8;  // +0x8: the sink and whether this object owns it
+    Unk_EntrySinkRef m_8;  // +0x8: the sink and whether this object owns it
 };
 
 #endif
