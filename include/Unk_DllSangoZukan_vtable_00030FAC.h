@@ -94,7 +94,9 @@ struct Unk_DllSangoZukan_vtable_00030FAC {
     u8 unk_31D[0x3];
     Unk_main_struct_0034AE08 *m_320;  // +0x320
     Unk_DllSangoZukan_vtable_00030E24 *m_324;  // fieldinfer: +0x324, 3 fn (asm)
-    u8 unk_328[0x8];
+    s32 m_328;  // +0x328: frames the touch has lasted
+    u16 m_32c;  // +0x32c: where it began
+    u16 m_32e;  // +0x32e
     Unk_DllSangoZukan_flow_0000AC48_A0 *m_330;  // fieldinfer: +0x330, 6 fn (asm)
     Unk_ZukanPane *m_334[7];  // +0x334
     void *m_350;  // fieldinfer: +0x350, 3 fn (asm)
