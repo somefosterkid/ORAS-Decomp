@@ -6,15 +6,7 @@
 #include "Unk_main_vtable_005DC360.h"
 #include "main/Unk_StrmPrepare.h"
 #include "nw/snd/SoundPlayer.h"
-
-// What a 3D engine hands over with a sound (0x0032EC9C copies it into the sound's +0x1c). The names are guesses.
-struct Unk_AmbientInfo {
-    void *m_0;  // asked for the priority (0x0032EE24)
-    void *m_4;
-    void *m_8;  // gives the memory for the copy
-    const void *m_c;
-    u32 m_10;  // size of m_c
-};
+#include "nw/snd/AmbientInfo.h"
 
 // While a sound is set up the file hook is locked; hooks that were switched off for an item without a file of its own are
 // switched on again before the lock goes (the same two steps stand before every return of 0x0032C1A4).

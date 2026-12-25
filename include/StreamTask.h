@@ -12,6 +12,7 @@ struct StreamCommand {
 struct StreamMsg : StreamCommand {
     u32 m_10;
     s8 m_14;
+    u8 m_15;
 };
 struct Unk_main_StreamUser {
     virtual void Slot0();

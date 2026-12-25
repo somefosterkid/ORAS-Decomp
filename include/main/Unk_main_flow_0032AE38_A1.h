@@ -13,6 +13,12 @@ struct Unk_main_flow_0032AE38_A1 {
     u8 m_pad2[0x4];
     f32 m_24;
     f32 m_28;
+    u8 m_pad3[0x20];
+    f32 m_4c;
+    f32 m_50;
+    u8 m_pad4[0x4];
+    f32 m_58;
+    f32 m_5c;
 };
 
 #endif
