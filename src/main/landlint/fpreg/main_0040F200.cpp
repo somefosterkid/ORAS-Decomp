@@ -13,7 +13,7 @@ static __forceinline bool Ask1(s64 time) {
     return false;
 }
 
-extern "C" bool sub_main_0040F200(PointerStamp *out, s32 year, s32 month, s32 day, s32 hour, s32 minute, s32 second) {
+extern "C" s32 sub_main_0040F200(PointerStamp *out, s32 year, s32 month, s32 day, s32 hour, s32 minute, s32 second) {
     if (!sub_main_00201FB8(year, month, day, hour, minute, second, 0)) {
         return false;
     }

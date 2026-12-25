@@ -40,4 +40,15 @@ extern "C" void sub_DllField_00002130(void *model, const Vec3 *key, Vec3 *a, Vec
 extern "C" void sub_DllField_000021B0(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t, Vec3 *d);
 extern "C" void sub_DllField_000021C0(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t, Vec3 *d);
 extern "C" void sub_DllField_00002230(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t, s32 c, Vec3 *d);
+// the setters of 0x000E7054 and 0x000E7240
+extern "C" void sub_DllField_00005BF0(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t);
+extern "C" void sub_DllField_00005BF8(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t);
+extern "C" void sub_DllField_00005C00(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t);
+extern "C" void sub_DllField_00005C10(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t);
+extern "C" void sub_DllField_00005C18(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t);
+extern "C" void sub_DllField_00005C20(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t);
+extern "C" void sub_DllField_00005C08(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t, s32 c);
+extern "C" void sub_DllField_000021F8(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t, s32 c);
+extern "C" void sub_DllField_00002250(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t, s32 c);
+extern "C" void sub_DllField_00005C28(void *model, const Vec3 *key, Vec3 *a, Vec3 *b, Vec3 *t, s32 c);
 #endif

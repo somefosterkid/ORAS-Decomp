@@ -25,10 +25,10 @@ static __forceinline const Unk_data_DllField_000FA7D4 *Row(u32 kind) {
 
 // the panel on show: 1 = object 0x14, 2 = object 0x12, 0 = none
 static __forceinline s32 ShownPanel(Unk_DllField_vtable_0010A998 *self) {
-    if (sub_DllField_00001300((void *)self->m_98, 0x14)->m_b7 & 1) {
+    if (sub_DllField_00001300((void *)self->m_98[0].m_0, 0x14)->m_b7 & 1) {
         return 1;
     }
-    return (sub_DllField_00001300((void *)self->m_98, 0x12)->m_b7 & 1) ? 2 : 0;
+    return (sub_DllField_00001300((void *)self->m_98[0].m_0, 0x12)->m_b7 & 1) ? 2 : 0;
 }
 
 extern "C" void sub_DllField_0006A1D8(Unk_DllField_vtable_0010A998 *self, const Unk_main_00407A74_Rec *rec, u32 level, u32 kind,

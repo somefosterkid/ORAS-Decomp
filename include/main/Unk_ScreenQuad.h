@@ -109,6 +109,8 @@ struct Unk_QuadSource {
 
 typedef Unk_main_BlendState Unk_QuadSamplerDesc;
 
+class Unk_CameraOwner_0039487C;
+#include "main/Unk_Mtx44Copy.h"
 struct Unk_QuadCamera;
 
 extern "C" {
@@ -124,7 +126,7 @@ void sub_00176C10(Unk_QuadImage *image, f32 *left, f32 *top, f32 *right, f32 *bo
 void sub_00175A58(Unk_QuadImage *image);
 const Mtx44 *sub_main_0017A4A8();
 void sub_main_0015EB50(Mtx44 *dst, const Mtx44 *source);
-void sub_main_004CBDD4(Unk_QuadCamera *camera, Mtx34 *view, Mtx44 *proj);
+void sub_main_004CBDD4(Unk_CameraOwner_0039487C *camera, Mtx34 *view, Mtx44 *proj);
 void sub_001452B4(Mtx34 *dst, const Mtx34 *src);
 void sub_main_002DB98C(Mtx44 *dst, const Mtx44 *src);
 void sub_main_003AA8FC(Vec4 *dst, const Mtx34 *view, const Mtx44 *proj, f32 x, f32 y);

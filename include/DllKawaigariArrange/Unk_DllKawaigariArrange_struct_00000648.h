@@ -4,13 +4,14 @@
 
 #include "types.h"
 
+struct Unk_main_vtable_005E0DA8;
 struct Unk_DllKawaigariArrange_struct_00000648_34;
 
 struct Unk_DllKawaigariArrange_struct_00000648 {
     u8 pad_0[0xc];
     u32 m_c;
     void *m_10;
-    void *m_14;
+    Unk_main_vtable_005E0DA8 *m_14;
     void *m_18;
     u16 m_1c;
     u16 m_1e;

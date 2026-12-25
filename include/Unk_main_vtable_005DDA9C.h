@@ -2,7 +2,9 @@
 #define UNK_MAIN_VTABLE_005DDA9C_H
 
 #include "types.h"
+namespace nw { namespace gfx { class CameraNode; } }
 #include "Unk_main_vtable_005DDF5C.h"
+#include "main/Unk_CameraScale_0039487C.h"
 
 void* sub_00126174(void* p);                       // code.bin: bx lr (inlined by the linker)
 
@@ -20,7 +22,7 @@ public:
     virtual void vf6();  // slot 6 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf7();  // slot 7 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf8();  // slot 8 (typeinfer: vtable of 27 slots in the binary)
-    virtual void vf9();  // slot 9 (typeinfer: vtable of 27 slots in the binary)
+    virtual nw::gfx::CameraNode *vf9();  // slot 9 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf10();  // slot 10 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf11(void *a1, void *a2, void *a3, u32 a4, const struct Unk_DllSkyTrip_SetupOpt *a5);  // slot 11
     virtual void vf12(u32 a1, u32 a2);  // slot 12 (typeinfer: vtable of 27 slots in the binary)
@@ -40,7 +42,7 @@ public:
     virtual void vf26(u32 a1, u32 a2, u32 a3);  // slot 26 (typeinfer: vtable of 27 slots in the binary)
 
     u32 m_90;
-    Unk_Deletable* m_94;
+    Unk_CameraOwner_0039487C* m_94;
     Unk_Deletable* m_98;
     Unk_Deletable* m_9c;
     void* m_a0;

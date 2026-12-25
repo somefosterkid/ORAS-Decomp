@@ -4,6 +4,7 @@
 #include "Vec3.h"
 
 #include "types.h"
+namespace nw { namespace gfx { class CameraNode; } }
 #include "Unk_Deletable.h"
 #include "Unk_main_vtable_005DE1FC.h"
 #include "MainFloat8.h"
@@ -31,7 +32,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
+    virtual nw::gfx::CameraNode *vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(void *a1, void *a2, void *a3, u32 a4, const struct Unk_DllSkyTrip_SetupOpt *a5);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)

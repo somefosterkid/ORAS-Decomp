@@ -181,6 +181,8 @@ public:
     virtual const u32 *v4() const;  // a resource whose first word is its type bits
     virtual const void *GetResource() const;    // slot 5
     virtual s32 GetKind() const;                // slot 6
+    u8 m_4[4];
+    u8 m_8;                                     // screen orientation of a projection updater (code.bin 0x004CBE44)
 };
 
 // ---- scene nodes

@@ -7,12 +7,12 @@
 struct Unk_main_struct_0044B774_4_10;
 struct Unk_main_struct_0044B774_4_14;
 struct Unk_main_struct_0044B774_4_18;
-struct Unk_main_struct_0044B774_4_4;
+namespace gfl { namespace snd { struct SoundSystem; } }
 
 struct Unk_main_struct_0044B774_4 {
     u8 m_0;
     u8 pad_1[0x3];
-    Unk_main_struct_0044B774_4_4 *m_4;
+    gfl::snd::SoundSystem *m_4;
     u8 pad_8[0x8];
     Unk_main_struct_0044B774_4_10 *m_10;
     Unk_main_struct_0044B774_4_14 *m_14;
