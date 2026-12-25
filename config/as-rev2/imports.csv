@@ -8583,7 +8583,7 @@ DllGift,000008F8,code.bin,00173F28,00173EB0,sub_00173EB0,anon,moved
 DllGift,00000900,code.bin,00476A04,00476C08,sub_main_00476C08,anon,moved
 DllGift,00000908,code.bin,00475C1C,00475E20,sub_main_00475E20,anon,moved
 DllGift,00000910,code.bin,0044FEBC,004500C0,sub_004500C0,anon,moved
-DllGift,00000918,code.bin,004CDE94,004CE098,sub_004CE098,anon,moved
+DllGift,00000918,code.bin,004CDE94,004CE098,sub_main_004CE098,anon,moved
 DllGift,00000920,code.bin,004C4B48,004C4D4C,sub_main_004C4D4C,anon,moved
 DllGift,00000928,code.bin,0035E1A8,0035E3E0,sub_0035E3E0,anon,moved
 DllGift,00000930,code.bin,00362EB0,003630E8,sub_main_003630E8,anon,moved
