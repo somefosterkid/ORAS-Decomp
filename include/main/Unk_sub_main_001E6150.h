@@ -30,4 +30,5 @@ struct Unk_sub_main_001E6150_Arg0 {
     s32 m_24;
     u32 m_28;
 };
+typedef Unk_main_NetWork_001E6150 Unk_sub_main_001E6150_Work;
 #endif

@@ -81,4 +81,5 @@ struct Unk_sub_003DFDD4_Context {
     u8 pad_0[0x1c];
     Unk_sub_003DFDD4_Work *m_1c;
 };
+typedef Unk_main_Msg_003DFDD4 Unk_sub_003DFDD4_Msg;
 #endif

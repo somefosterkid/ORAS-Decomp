@@ -14,4 +14,5 @@ struct Unk_main_TextRec_0040FEA0 {
     s8 Get28() const;  // removed getter of m_28
 };
 
+typedef Unk_main_TextRec_0040FEA0 Unk_sub_0040FEA0_Local;
 #endif
