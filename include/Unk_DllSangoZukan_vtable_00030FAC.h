@@ -67,7 +67,8 @@ struct Unk_DllSangoZukan_vtable_00030FAC {
     Unk_DllSangoZukan_vtable_00030AF4 *m_2cc;  // fieldinfer: +0x2cc, 3 fn (asm)
     u32 m_2d0;  // +0x2d0, classgrow: game access sites
     u32 m_2d4;  // +0x2d4, classgrow: game access sites
-    Unk_ZukanHeapPair m_2d8;  // +0x2d8: handed whole to the grid at +0x2c8
+    Unk_main_Heap *m_2d8;  // +0x2d8: child heaps, handed to the grid at +0x2c8
+    Unk_main_Heap *m_2dc;  // +0x2dc
     u32 m_2e0;  // +0x2e0, classgrow: game access sites
     Unk_DllSangoZukan_vtable_00031070 *m_2e4;  // fieldinfer: +0x2e4, 4 fn (asm)
     Unk_DllSangoZukan_vtable_00030A5C *m_2e8;  // fieldinfer: +0x2e8, 4 fn (asm)
