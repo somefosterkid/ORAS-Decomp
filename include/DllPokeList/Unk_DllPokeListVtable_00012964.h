@@ -27,9 +27,17 @@ static __forceinline void Unk_DllPokeList_Delete(Unk_DllPokeListVtable_00012964_
 //   base app::util::Controller at +0x20 (Unk_main_vtable_005DD470)
 // secondary vptr at +0xc (vtable DllPokeList:00012974, 2 slots)
 // secondary vptr at +0x20 (vtable DllPokeList:00012984, 2 slots)
+// the layout files and the one layout item of the view (DllPokeList:00011CF8)
+struct Unk_DllPokeListVtable_00012964_Tables {
+    Unk_main_G2dLayoutFile m_files[2];
+    Unk_main_G2dLayoutItem m_items[1];
+};
+class Unk_main_vtable_005DF938;
+
 class Unk_DllPokeListVtable_00012964 : public Unk_DllPokeListVtable_00012954, public Unk_main_vtable_005DD480, public Unk_main_vtable_005DD470 {
 public:
     using Unk_DllPokeListVtable_00012954::m_4;  // all three bases have an m_4
+    Unk_DllPokeListVtable_00012964(Unk_main_Heap *heap, Unk_main_Heap *deviceHeap, void *renderer, void *a4, void *a5);  // DllPokeList:00000918
     virtual ~Unk_DllPokeListVtable_00012964();  // slots 0,1
     Unk_DllPokeListVtable_00012964_Poly *m_28;  // +0x28: owned
 };

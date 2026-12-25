@@ -9,6 +9,12 @@
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
 
+// the layout files and the one layout item of the view (DllStatus:00010900)
+struct Unk_DllStatus_vtable_00011360_Tables {
+    Unk_main_G2dLayoutFile m_files[7];
+    Unk_main_G2dLayoutItem m_items[1];
+};
+
 class Unk_DllStatus_vtable_00011360 : public Unk_DllStatus_vtable_000113A8, public Unk_main_vtable_005DD480 {
 public:
     Unk_DllStatus_vtable_00011360(Unk_main_Heap *heap, Unk_main_Heap *deviceHeap);  // constructor, DllStatus:0000A00C

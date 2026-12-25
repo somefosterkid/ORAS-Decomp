@@ -7,6 +7,7 @@
 struct Unk_DllPssCharaMenu_vtable_000042BC_4 {
     u8 pad_0[24];
     u32 *m_18;
+    u8 m_1c;
 };
 
 #endif
