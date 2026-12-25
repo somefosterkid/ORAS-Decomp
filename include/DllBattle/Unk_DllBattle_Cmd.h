@@ -5,11 +5,7 @@
 
 #include "proto/f_DllBattle_000003A8.h"
 struct Unk_DllBattle_Slot;
-// the flow's owner as the script commands see it (BtlServer of BtlEventVar.h: +0x81c is a flag byte)
-struct Unk_DllBattle_Ctx {
-    u8 m_unk00[0x81c];
-    u8 m_81c;
-};
+struct Unk_DllBattle_Ctx;
 struct Unk_DllBattle_Target;
 struct Unk_DllBattle_SlotTable;
 struct Unk_DllBattle_Obj2;
@@ -111,7 +107,7 @@ struct Unk_DllBattle_SlotTable {
 };
 
 // sixteen slot ids and their number: the built-in list of the command object and the one that can replace it
-struct Unk_DllBattle_IdList {
+struct Unk_DllBattle_CmdIdList {
     u32 m_ids[16];
     u8 m_num;
 };
@@ -132,8 +128,8 @@ public:
     u8 m_unkCC[0x94];
     u32 m_160;
     u8 m_unk164[0x1c];
-    Unk_DllBattle_IdList m_list180;
-    Unk_DllBattle_IdList *m_list1C4;
+    Unk_DllBattle_CmdIdList m_list180;
+    Unk_DllBattle_CmdIdList *m_list1C4;
     u8 m_unk1C8[0xb0];
     u8 m_278[16];
 
