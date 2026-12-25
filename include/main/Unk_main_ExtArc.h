@@ -10,5 +10,9 @@ struct Unk_main_ExtArcInfo {
 };
 struct Unk_main_ExtArc {
     Unk_main_ExtArcInfo *m_00;
+    u8 unk_04[0xA];
+    u8 m_0E;
+    u8 unk_0F;
+    u8 m_10[1];
 };
 #endif

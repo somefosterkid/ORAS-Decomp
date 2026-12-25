@@ -671,7 +671,7 @@ DllBattle,000007B0,code.bin,004EA960,004EAB5C,sub_004EAB5C,anon,moved
 DllBattle,000007B8,code.bin,00464924,00464B20,sub_00464B20,anon,moved
 DllBattle,000007C0,code.bin,004A76A8,004A78A4,sub_004A78A4,anon,moved
 DllBattle,000007C8,code.bin,0013F48C,0013FA78,sub_main_0013FA78,anon,moved
-DllBattle,000007D0,code.bin,001F036C,001F0558,sub_001F0558,anon,moved
+DllBattle,000007D0,code.bin,001F036C,001F0558,sub_main_001F0558,anon,moved
 DllBattle,000007D8,code.bin,001F003C,001F0228,sub_001F0228,anon,moved
 DllBattle,000007E0,code.bin,001F041C,001F0608,sub_main_001F0608,anon,moved
 DllBattle,000007E8,code.bin,0048AFC4,0048B1C0,sub_0048B1C0,anon,moved
@@ -8673,7 +8673,7 @@ DllGts,00000254,code.bin,003617D8,00361A10,sub_00361A10,anon,moved
 DllGts,0000025C,code.bin,0033BD44,0033BF2C,sub_0033BF2C,anon,moved
 DllGts,00000264,code.bin,0017A8E8,0017A868,sub_0017A868,anon,moved
 DllGts,0000026C,code.bin,004E6D0C,004E6F08,sub_004E6F08,anon,moved
-DllGts,00000274,code.bin,0033BEA8,0033C090,sub_0033C090,anon,moved
+DllGts,00000274,code.bin,0033BEA8,0033C090,sub_main_0033C090,anon,moved
 DllGts,0000027C,code.bin,003630FC,00363334,sub_00363334,anon,moved
 DllGts,00000284,code.bin,003611D8,00361410,sub_00361410,anon,moved
 DllGts,0000028C,code.bin,0033BDD8,0033BFC0,sub_0033BFC0,anon,moved
@@ -10429,7 +10429,7 @@ DllLiveCup,00000688,code.bin,00165D30,00165CAC,sub_00165CAC,anon,moved
 DllLiveCup,00000690,code.bin,004D3424,004D3620,sub_004D3620,anon,moved
 DllLiveCup,00000698,code.bin,0045B7E0,0045B9DC,sub_0045B9DC,anon,moved
 DllLiveCup,000006A0,code.bin,0045B900,0045BAFC,sub_main_0045BAFC,anon,moved
-DllLiveCup,000006A8,code.bin,001ECF88,001ED174,sub_001ED174,anon,moved
+DllLiveCup,000006A8,code.bin,001ECF88,001ED174,sub_main_001ED174,anon,moved
 DllLiveCup,000006B0,code.bin,001EC658,001EC844,sub_main_001EC844,anon,moved
 DllLiveCup,000006B8,code.bin,0043A790,0043A970,_ZN6netapp2ir15IrConnectRunner9StartSendEPvjht,anon,moved
 DllLiveCup,000006C0,code.bin,004EA960,004EAB5C,sub_004EAB5C,anon,moved
@@ -16598,7 +16598,7 @@ DllTownmap,00000780,code.bin,0033B738,0033B920,sub_0033B920,anon,moved
 DllTownmap,00000788,code.bin,0034ACE4,0034AF1C,sub_0034AF1C,anon,moved
 DllTownmap,00000790,code.bin,003666C8,00366900,sub_00366900,anon,moved
 DllTownmap,00000798,code.bin,0034D0CC,0034D304,sub_0034D304,anon,moved
-DllTownmap,000007A0,code.bin,0033C864,0033CA4C,sub_0033CA4C,anon,moved
+DllTownmap,000007A0,code.bin,0033C864,0033CA4C,sub_main_0033CA4C,anon,moved
 DllTownmap,000007A8,code.bin,004C8F3C,004C9138,sub_004C9138,anon,moved
 DllTownmap,000007B0,code.bin,004C8A28,004C8C24,sub_004C8C24,anon,moved
 DllTownmap,000007B8,code.bin,00347488,003476C0,sub_main_003476C0,anon,moved
@@ -16616,7 +16616,7 @@ DllTownmap,00000810,code.bin,00361140,00361378,sub_00361378,anon,moved
 DllTownmap,00000818,code.bin,00361544,0036177C,sub_0036177C,anon,moved
 DllTownmap,00000820,code.bin,004C507C,004C5278,sub_004C5278,anon,moved
 DllTownmap,00000828,code.bin,00301FBC,003016E0,sub_003016E0,anon,moved
-DllTownmap,00000830,code.bin,001F036C,001F0558,sub_001F0558,anon,moved
+DllTownmap,00000830,code.bin,001F036C,001F0558,sub_main_001F0558,anon,moved
 DllTownmap,00000838,code.bin,00454434,00454630,sub_00454630,anon,moved
 DllTownmap,00000840,code.bin,004CF164,004CF360,sub_main_004CF360,anon,moved
 DllTownmap,00000848,code.bin,001F041C,001F0608,sub_main_001F0608,anon,moved

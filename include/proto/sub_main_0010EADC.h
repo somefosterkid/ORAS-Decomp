@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0010EADC(s32 a0, void *a1);
+struct Unk_main_ExtArc;
+
+extern "C" s32 sub_main_0010EADC(Unk_main_ExtArc * a0, void *a1);
 
 #endif
