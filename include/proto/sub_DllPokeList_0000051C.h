@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPokeList_0000051C(void);
+extern "C" void *sub_DllPokeList_0000051C(void);
 
 #endif
