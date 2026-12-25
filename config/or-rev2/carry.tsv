@@ -27,7 +27,7 @@ DllDialogCommon	28	28	1144	0	0	0	0
 DllEggDemo	23	23	2308	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	11	11	884	0	0	0	0
-DllField	3651	3650	182784	0	1	0	0
+DllField	3656	3655	184288	0	1	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	33	33	2972	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -37,8 +37,8 @@ DllFieldEventFlash	8	8	332	0	0	0	0
 DllFieldEventPlayer	92	92	2244	0	0	0	0
 DllFieldEventPokeRideAction	5	5	376	0	0	0	0
 DllFieldEventScreenEffect	8	8	396	0	0	0	0
-DllFieldEventSecretBaseMyBasePc	51	51	2880	0	0	0	0
-DllFieldEventSecretBaseOthersBasePc	18	18	1108	0	0	0	0
+DllFieldEventSecretBaseMyBasePc	52	52	3196	0	0	0	0
+DllFieldEventSecretBaseOthersBasePc	19	19	1360	0	0	0	0
 DllFieldEventSkatePipe	37	37	1908	0	0	0	0
 DllFieldEventSlopeSlip	20	20	1016	0	0	0	0
 DllFieldEventTakinobori	8	8	760	0	0	0	0
