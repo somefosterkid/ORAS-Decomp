@@ -55,7 +55,7 @@ public:
     u32 m_38[8];
     u8 m_58;
     u32 m_5c[8];
-    void* m_7c;
+    Unk_ZukanSlot *m_7c;
 };
 
 #endif
