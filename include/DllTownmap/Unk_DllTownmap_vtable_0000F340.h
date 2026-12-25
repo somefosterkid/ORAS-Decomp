@@ -33,7 +33,11 @@ struct Unk_DllTownmap_vtable_0000F340_Poly {
 // secondary vptr at +0x78 (vtable DllTownmap:0000F3B4, 4 slots)
 // secondary vptr at +0x7c (vtable DllTownmap:0000F3CC, 3 slots)
 // one marker spot of the secret-base map: 31 of them at +0xB8 (CallBack::Draw, DllTownmap:0x00004CB8)
-// what m_5ac points at: only slot 0 is seen called (g6t1281)
+// what m_5ac points at: only slot 0 is seen called, with the name of a spot
+struct Unk_DllTownmap_TextListener {
+    virtual void vf0(class Unk_main_vtable_005DE3BC *text);
+};
+// what m_5a8 points at: only slot 0 is seen called (g6t1281)
 class Unk_DllTownmap_SpotListener {
 public:
     virtual void vf0(s32 id);
@@ -95,7 +99,7 @@ public:
     s16 m_59c;  // +0x59c, 2 fn
     u8 unk_59E[0xa];
     Unk_DllTownmap_SpotListener *m_5a8;  // +0x5a8, told the entry chosen
-    Unk_DllTownmap_SpotListener *m_5ac;  // +0x5ac, 2 fn
+    Unk_DllTownmap_TextListener *m_5ac;  // +0x5ac, 2 fn
     Unk_DllTownmap_vtable_0000F340_Poly *m_5b0;  // +0x5b0, 3 fn, slots called 0x4
 };
 

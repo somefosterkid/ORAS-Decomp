@@ -1,0 +1,5 @@
+#ifndef INCLUDE_DLLPOROCCASE_DATA_DLLPOROCCASE_0000FC00_H
+#define INCLUDE_DLLPOROCCASE_DATA_DLLPOROCCASE_0000FC00_H
+#include "types.h"
+extern "C" const u32 data_DllPorocCase_0000FC00[];
+#endif

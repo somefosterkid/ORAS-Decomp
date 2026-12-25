@@ -11,7 +11,7 @@ struct SparringPlaneHost {
 // places screen icons (320x240 touch coordinates) through the layout target
 class SparringIconPlacer {
 public:
-    s32 m_handle;               // +0
+    void *m_handle;              // +0
     void *m_target;             // +4
     SparringPlaneHost *m_host;  // +8
 };
