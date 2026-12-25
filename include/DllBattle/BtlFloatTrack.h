@@ -51,6 +51,35 @@ struct BtlValueParamWork : public BtlTaskWork {
     BtlFloatTrack *m_track;   // +0x14
 };
 
+// Task sub_DllBattle_0007EC1C: the view's camera offset shaking along one axis.
+struct BtlViewShakeWork : public BtlTaskWork {
+    BtlFloatTrack *m_size;  // +0x08
+    BtlFloatTrack *m_wave;  // +0x0c
+    s32 m_axis;             // +0x10
+};
+
+// Task sub_DllBattle_0007F8A4: the same for a model's offset.
+struct BtlActorShakeWork : public BtlTaskWork {
+    Unk_DllBattle_Actor *m_actor;  // +0x08
+    BtlFloatTrack *m_size;         // +0x0c
+    BtlFloatTrack *m_wave;         // +0x10
+    s32 m_axis;                    // +0x14
+};
+
+// Task sub_DllBattle_0007EEBC: a model moved by a flight and then back.
+struct BtlActorBounceWork : public BtlTaskWork {
+    Unk_DllBattle_Actor *m_actor;  // +0x08
+    BtlBallMotion *m_motion;       // +0x0c
+    s32 m_returning;               // +0x10
+};
+
+// Task sub_DllBattle_0008B6C0: a model's colour following a flight.
+struct BtlActorColorWork : public BtlTaskWork {
+    Unk_DllBattle_Actor *m_actor;  // +0x08
+    BtlBallMotion *m_motion;       // +0x0c
+    u8 m_clear;                    // +0x10: turn the colour off at the end
+};
+
 // new BtlBallMotion(from, to, duration): the constructor is not declared in the class, so it is spelled out.
 // The frames are converted after the allocation, as a new-expression's arguments are.
 template <class T>

@@ -38,7 +38,7 @@ struct Unk_SoundArgs004C0A64 {
 struct Unk_VoiceFields004C0A64 {
     u8 m_0[0x90];
     Unk_VoiceChan90 m_90;
-    u8 m_a9[0x8C];
+    u8 unk_ac[0x89];
     u8 m_135;
     u8 m_136[0x36];
     f32 m_16c;

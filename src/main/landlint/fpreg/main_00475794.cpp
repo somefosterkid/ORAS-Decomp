@@ -54,9 +54,9 @@ extern "C" void sub_main_00475794(Unk_00475794 *self) {
     self->m_2E0 = 1;
     self->m_342 = 0;
     self->m_343 = 0;
-    self->m_2E4 = -1.0f;
-    self->m_2E8 = -1.0f;
-    self->m_2EC = -1.0f;
+    self->m_2E4.x = -1.0f;
+    self->m_2E4.y = -1.0f;
+    self->m_2E4.z = -1.0f;
     self->m_2F0 = 0.0f;
     sub_main_001452B4(dst, &Mtx34Identity());
     self->m_44C = 0;
