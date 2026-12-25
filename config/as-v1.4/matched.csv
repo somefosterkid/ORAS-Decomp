@@ -5320,6 +5320,7 @@ where,symbol,source,key
 0x00392DF4,_ZN24Unk_main_vtable_005DDF40C1Ev,src/main/landlint/main_00392DF4.cpp,390ccd0c3de18fd9
 0x00392E88,24Unk_main_vtable_005DDF40D0Ev,src/main/fpreg/Unk_main_vtable_005DDF40.cpp,1715adf682d86371
 0x00392EC4,_ZN24Unk_main_vtable_005DDF40D1Ev,src/main/fpreg/Unk_main_vtable_005DDF40.cpp,536fba2a9eb451f9
+0x0039321C,sub_main_0039321C,src/main/main_0039321C.cpp,d1f83cba2fb8bba1
 0x003932CC,sub_main_003932CC,src/main/m2c/main_00393040.cpp,c329c996209499ae
 0x003932F4,sub_main_003932F4,src/main/m2c/main_00393068.cpp,353ec3267e1be07f
 0x003933C0,sub_003933C0,src/main/upstream/AnimationSlots.cpp,6fcd02dd001e46ce
@@ -5346,6 +5347,7 @@ where,symbol,source,key
 0x00394B1C,sub_00394B1C,src/main/generated/tiny_002.cpp,ca0b4c36e1868215
 0x00394B20,sub_00394B20,src/main/unsorted/sub_00394B20.cpp,bc635c77eff8d525
 0x0039533C,sub_main_0039533C,src/main/landlint/main_0039533C.cpp,f16d375a9a64c36a
+0x00395B48,sub_main_00395B48,src/main/main_00395B48.cpp,ea0b01f406d39af0
 0x00395D98,sub_00395D98,src/main/generated/tiny_002.cpp,1bb21b60c54a983a
 0x00395EFC,sub_00395EFC,src/main/generated/tiny_002.cpp,68019dfd2f31a856
 0x00395F0C,_ZN24Unk_main_vtable_005DDFBCC1Ev,src/main/landlint/main_00395F0C.cpp,866bc21d2e63524f
@@ -5419,6 +5421,7 @@ where,symbol,source,key
 0x00399CD0,sub_main_00399CD0,src/main/autoport/main_00399CD0.cpp,c72d5276ba50e218
 0x00399D0C,sub_main_00399D0C,src/main/landlint/main_00399D0C.cpp,7a7753e1cd82a710
 0x0039AE98,Unk_main_vtable_005E118C::vf5,src/main/unsorted/Unk_main_vtable_005E118C_slots.cpp,0c25ab8e16ed2a80
+0x0039AED4,Unk_main_vtable_005DDFFC::sub_0039AED4,src/main/main_0039AED4.cpp,9fcfdcd023e6c4ff
 0x0039B514,sub_main_0039B514,src/main/landlint/main_0039B514.cpp,307618ab3920173e
 0x0039B580,_ZN3gfl3grp3g3d8H3dModel8SetPosE8EPK4Vec3,src/main/gfl/grp/g3d/H3dModel.cpp,34336c05c4c40c21
 0x0039B594,sub_0039B594,src/main/unsorted/Vec3At0E8.cpp,9a639517055f8a48
@@ -5433,7 +5436,9 @@ where,symbol,source,key
 0x0039C0CC,_ZN24Unk_main_vtable_005DE1209SetRotateERK4Vec3,src/main/gfl/grp/g3d/SceneNode.cpp,267f4ea2b7c0a279
 0x0039C104,_ZN24Unk_main_vtable_005DE1209SetRotateEfff,src/main/gfl/grp/g3d/SceneNode.cpp,ef0952c30ab647bd
 0x0039C1E8,sub_main_0039C1E8,src/main/autoport/main_0039BF5C.cpp,094396c28fc2e76d
+0x0039C2A0,sub_main_0039C2A0,src/main/main_0039C2A0.cpp,9dea07acc128383c
 0x0039C3DC,_Z12sub_0039C3DCP18Unk_0039C3DC_Ownerf,src/main/landlint/main_0039C3DC.cpp,145069840333563c
+0x0039D160,sub_main_0039D160,src/main/main_0039D160.cpp,bf0c2eadcca8fab4
 0x0039D210,sub_main_0039D210,src/main/autoport/main_0039CF84.cpp,878c0cdfcf655857
 0x0039D2B8,_ZN24Unk_main_vtable_005DE120C1Ev,src/main/landlint/fpreg/main_0039D2B8.cpp,c0aaabb0d6b6ca1d
 0x0039D304,_ZN24Unk_main_vtable_005DE120D0Ev,src/main/unsorted/Unk_main_vtable_005DE120.cpp,aa2068041f7d7382
