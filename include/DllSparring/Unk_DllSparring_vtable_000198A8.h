@@ -82,7 +82,11 @@ public:
     Unk_DllSparring_Owned* m_owned0C;
     Vec3 m_10;  // +0x10, DllSparring:000172B4
     Vec3 m_1c;  // +0x1c, offset added to m_10 and m_98
-    u8 unk_28[0x28];
+    u8 unk_28[0x18];
+    f32 m_40;  // +0x40, DllSparring:00013D24
+    f32 m_44;  // +0x44, DllSparring:00013D24
+    f32 m_48;  // +0x48, DllSparring:00013D24
+    u8 unk_4c[0x4];
     f32 m_50;  // +0x50, DllSparring:000142E8
     u8 unk_54[0x3c];
     u32 m_90;  // +0x90, DllSparring:000170AC
