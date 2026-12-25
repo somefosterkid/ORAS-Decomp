@@ -11110,7 +11110,7 @@ DllPoke3Select,0000055C,code.bin,004C8768,004C896C,sub_main_004C896C,anon,moved
 DllPoke3Select,00000564,code.bin,0038BB54,0038BDE0,sub_main_0038BDE0,anon,moved
 DllPoke3Select,0000056C,code.bin,00389358,003895E4,sub_003895E4,anon,moved
 DllPoke3Select,00000574,code.bin,0038CEA4,0038D130,sub_0038D130,anon,moved
-DllPoke3Select,0000057C,code.bin,0038F69C,0038F928,sub_0038F928,anon,moved
+DllPoke3Select,0000057C,code.bin,0038F69C,0038F928,sub_main_0038F928,anon,moved
 DllPoke3Select,00000584,code.bin,003899AC,00389C38,sub_00389C38,anon,moved
 DllPoke3Select,0000058C,code.bin,00391E0C,00392098,sub_00392098,anon,moved
 DllPoke3Select,00000594,code.bin,0038A75C,0038A9E8,sub_0038A9E8,anon,moved
@@ -13923,7 +13923,7 @@ DllSangoZukan,00000938,code.bin,004EB9D0,004EBBD4,sub_main_004EBBD4,anon,moved
 DllSangoZukan,00000940,code.bin,004EB438,004EB63C,sub_004EB63C,anon,moved
 DllSangoZukan,00000948,code.bin,004EB564,004EB768,sub_main_004EB768,anon,moved
 DllSangoZukan,00000950,code.bin,004EB888,004EBA8C,sub_004EBA8C,anon,moved
-DllSangoZukan,00000958,code.bin,00372104,00372390,sub_00372390,anon,moved
+DllSangoZukan,00000958,code.bin,00372104,00372390,sub_main_00372390,anon,moved
 DllSangoZukan,00000960,code.bin,0013868C,00138C78,sub_00138C78,anon,moved
 DllSangoZukan,00000968,code.bin,00138628,00138C14,sub_00138C14,anon,moved
 DllSangoZukan,00000970,code.bin,004C87B0,004C89B4,sub_004C89B4,anon,moved

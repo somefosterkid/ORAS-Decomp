@@ -121,9 +121,17 @@ struct Unk_ParticleSystem {
     void* m_3c;
 };
 
+struct Unk_TextureCopy {
+    s32 x;
+    s32 y;
+    s32 z;
+};
 struct Unk_TextureEntry {
     void* m_data;
-    u8 m_4[0x18];
+    u32 m_4;
+    u8* m_8;
+    Unk_TextureCopy m_c;
+    s32 m_18;
 };
 
 struct Unk_TextureSet {
@@ -135,7 +143,8 @@ struct Unk_TextureSet {
 };
 
 struct Unk_RenderEnv {
-    u8 m_0[0xc];
+    u8 m_0[8];
+    u32 m_8;
     Unk_TextureSet* m_textures;
     u8 m_10[0x28 - 0x10];
     u32 m_index[3];  // +0x28, the image table of sub_main_0013EFB8
