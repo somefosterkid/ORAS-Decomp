@@ -134,7 +134,7 @@ struct ResAnimGroupData {
     const s32 *BlendOperations() { return ResOffset<const s32>(&m_BlendOperationsOffset); }
 };
 struct ResAnimGroupMemberData {
-    u32 m_00;
+    u32 m_00;                    // the type bits
     s32 m_PathOffset;            // +0x04: name of the animated object (a bone, code.bin 0x002F6278)
     s32 m_FieldOffset;           // +0x08: where the value lies in the object's resource (code.bin 0x0030C400)
     s32 m_BlendOperationIndex;   // +0x0c
@@ -145,6 +145,23 @@ struct ResAnimGroupMemberData {
 struct ResAnimGroupBoneMemberData : public ResAnimGroupMemberData {
     u8 m_Pad18[4];
     s32 m_BoneNameOffset;        // +0x1c
+};
+// the members of a model's visibility group (code.bin 0x00313DE8): a mesh by its index, a mesh node by its name. The type bit
+// of the member's first word says which one it is
+struct ResAnimGroupMeshMemberData : public ResAnimGroupMemberData {
+    enum { TYPE = 0x01000000 };
+    u8 m_Pad18[4];
+    s32 m_MeshIndex;             // +0x1c
+};
+struct ResAnimGroupMeshNodeMemberData : public ResAnimGroupMemberData {
+    enum { TYPE = 0x00080000 };
+    u8 m_Pad18[4];
+    s32 m_NodeNameOffset;        // +0x1c
+};
+// the members of a model's material group (code.bin 0x0031397C), one class per object kind: which material it is in, by name
+template <s32 KIND> struct ResAnimGroupMaterialMemberData : public ResAnimGroupMemberData {
+    u8 m_Pad18[4];
+    s32 m_MaterialNameOffset;    // +0x1c
 };
 // the handle the member functions take
 struct ResAnimGroupMember {
