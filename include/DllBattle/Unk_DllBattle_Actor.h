@@ -87,7 +87,7 @@ public:
     virtual void vf56(s32 no);    // 0xE0: start a motion
     virtual u32 vf57();           // 0xE4: nonzero: the motion ended
     virtual void vf58();
-    virtual void vf59();
+    virtual void vf59(struct Unk_DllBattle_PokeParam *poke);  // 0xEC: the member the model shows (0x00046AA4)
     virtual void vf60(s32 a1, s32 a2, s32 a3, s32 a4);  // 0xF0 (0x000822BC)
     virtual void vf61(s32 kind, Vec3 *pos);  // 0xF4: the position of attach point kind (g6t1005, sub_DllBattle_0005AA20)
     virtual void vf62(s32 motion, s32 a2);  // 0xF8 (g6t4899, sub_DllBattle_0008E904)
