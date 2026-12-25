@@ -1,3 +1,4 @@
+//@flags: fpregO2
 //! DllSparringMenu:0x00003108 sub_DllSparringMenu_00003108
 #include "types.h"
 #include "Unk_DllSparringMenu_vtable_00006ACC.h"
