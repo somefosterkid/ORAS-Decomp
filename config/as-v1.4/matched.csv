@@ -6279,6 +6279,7 @@ where,symbol,source,key
 0x003BAC9C,sub_main_003BAC9C,src/main/landlint/main_003BAC9C.cpp,ce2d11b0188c2e54
 0x003BACB8,sub_main_003BACB8,src/main/landlint/main_003BACB8.cpp,65d35f704f6ae66a
 0x003BACFC,sub_main_003BACFC,src/main/landlint/main_003BACFC.cpp,f2488a541d729b3b
+0x003BAD48,sub_main_003BAD48,src/main/landlint/main_003BAD48.cpp,8321bca86e0319a4
 0x003BADB0,sub_003BADB0,src/main/generated/tiny_003.cpp,c165fd815949d901
 0x003BADB4,sub_003BADB4,src/main/generated/tiny_004.cpp,ed69bf0a66d9ff6e
 0x003BADB8,sub_main_003BADB8,src/main/landlint/fpreg/main_003BADB8.cpp,a66050d71378cbed
