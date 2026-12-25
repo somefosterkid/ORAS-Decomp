@@ -25,6 +25,15 @@ struct UsGymOption {
     UsGymOption(s32 a, s32 b);  // out of line: src/<program>/removed/UsGymOption.cpp
 };
 
+// the 16-byte block a model is set up with: the game's own defaults end in {4, 0} (see Unk_main_SetupOpt_00488578)
+struct UsGymModelSetup {
+    s32 m_0;  // number of animation layers (guess)
+    s32 m_4;
+    s32 m_8;
+    s32 m_c;
+    UsGymModelSetup() : m_0(0), m_4(1), m_8(4), m_c(0) {}
+};
+
 // an animation or effect bound to a model
 struct UsGymAnim {
     virtual void vf0();
@@ -68,7 +77,7 @@ struct UsGymModel {
     virtual bool IsAnimEnd(s32 index);  // slot 61 (name guess)
     virtual void vf62(); virtual void vf63();
     virtual void SetLoop(bool loop, s32 index);  // slot 64
-    virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3, const UsGymOption &opt);  // slot 65
+    virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3, const UsGymModelSetup &opt);  // slot 65
     virtual void Bind(UsGymAlloc *alloc, UsGymAnim *anim, s32 a2, s32 index, s32 a4, s32 a5);  // slot 66
     u8 m_4[0x178];
 };
