@@ -44,6 +44,33 @@ struct Unk_Registry {
 
 extern Unk_Registry* data_0062F82C;
 
+// an object a registry list holds (0x0037A420: its slot in the bit set at +4, the list's kind at +0x1C)
+struct Unk_RegistryObject {
+    u32 m_unk0;
+    s32 m_slot;                  // +0x4, -1 once removed
+    u8 m_unk8[0x14];
+    u8 m_type;                   // +0x1C
+};
+
+struct Unk_RegistryArray {
+    Unk_RegistryObject** m_data;
+    u32 m_unk4;
+    u32 m_count;                 // +0x8
+};
+
+// which slots are taken, one bit each
+struct Unk_RegistryBits {
+    u32 m_size;
+    u8* m_data;
+};
+
+struct Unk_RegistryList {
+    u8 m_unk0[8];
+    u8 m_type;                   // +0x8
+    Unk_RegistryArray* m_objects;  // +0xC
+    Unk_RegistryBits* m_slots;     // +0x10
+};
+
 // removes an object from a registry list
 void sub_0037A420(Unk_RegistryList* list, void* object);
 void sub_0037A504(Unk_RegistryList* list, void* object);
