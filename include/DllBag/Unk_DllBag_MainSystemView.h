@@ -107,7 +107,7 @@ struct Unk_DllBag_MainSystemView {
     u8 m_1c;
     u8 unk_1D[0x3];
     u32 m_20;
-    u32 m_24;
+    void *m_24;  // the sort menu, first argument of the calls that run it and read the pick
     Unk_main_sub_0035E5D8 *m_28;  // the yes/no window while it is open
     u8 m_2c;  // set to 1 with every state change to 4
     u8 unk_2D[0x3];
@@ -139,6 +139,11 @@ struct Unk_DllBag_MainSystemView {
     u8 m_124[2];  // 1: m_114[i] waits to be written back
     u8 unk_126[0x2];
     s32 m_128;
+    u8 unk_12C[0x8];
+    void *m_134;  // the name order handed to the item sort (DllBag:000051F0)
+    void *m_138;  // the same for pocket 2
+    u32 m_13c[400];  // as in DllBagSelectCtx
+    s32 m_77c;  // frames to wait, 16.16 (0x60000 with every start of a message)
 };
 
 #endif
