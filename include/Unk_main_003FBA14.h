@@ -42,7 +42,7 @@ extern "C" Unk_3FBA_Heap *sub_main_0012BC9C(Unk_3FBA_Mgr *mgr);
 extern "C" void *sub_main_001235A8(u32 size, Unk_main_Heap *heap);
 extern "C" Unk_3FBA_Event *sub_main_003D098C(void *mem, Unk_3FBA_Heap *heap);
 extern "C" void sub_main_00108D40(Unk_3FBA_Mgr *mgr, Unk_3FBA_Event *event);
-extern "C" void sub_main_0050630C(u32 *p, s32 n);
+#include "main/sub_main_0050630C.h"
 extern "C" u8 *sub_main_003D05E4(Unk_3FBA_Event *event, s32 a, s32 b, s32 c, s32 d);
 extern "C" void sub_main_003FBB70();
 extern "C" u8 *sub_main_003D0658(Unk_3FBA_Event *event, s32 a, s32 b, void (*fn)(), s32 d);
