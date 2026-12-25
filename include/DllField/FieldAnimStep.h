@@ -49,7 +49,7 @@ extern "C" void sub_DllField_00003990(FieldAnimTarget *, int);
 extern "C" void *sub_DllField_000003D0(FieldAnimTarget *, int);
 extern "C" void sub_DllField_00069378(FieldAnimPlayer *, int, FieldAnimPaneRef);
 extern "C" void sub_DllField_000699C4(FieldAnimStep *, int);
-extern "C" void sub_DllField_00074630(FieldAnimStep *, int, int, int);
+extern "C" void sub_DllField_00074630(void *, int, int, int);
 
 /* stops the target's animation of this kind if it is playing (inlined into the callers) */
 inline void FieldAnimStopIfPlaying(FieldAnimStep *self, int kind)
