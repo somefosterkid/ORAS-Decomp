@@ -10,13 +10,18 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 // Functions of other classes called with a pointer (probably this or a field): Unk_main_vtable_005DE3CC
 
+namespace nw { namespace font { struct Font; } }
+// the object behind m_e4: only its first virtual is called (0x00419BAC)
+struct Unk_main_005DF938_Listener {
+    virtual s32 vf0(u16 id);
+};
 struct Unk_main_vtable_005DF938 : public Unk_main_vtable_005DE3CC {
     virtual ~Unk_main_vtable_005DF938();   // slots 0 and 1
     void* m_98;   // +0x98 [ldr]
     Unk_main_vtable_005DF96C m_9c;  // +0x9c, ends at +0xc4
     u8 m_c4;   // +0xc4 [ldrb]
     u8 unk_c5[0x3];
-    void* m_c8;   // +0xc8 [ldr]
+    nw::font::Font* m_c8;   // +0xc8 [ldr]
     f32 m_cc;   // +0xcc [vf]
     f32 m_d0;   // +0xd0 [vf]
     u32 m_d4;   // +0xd4 [ldr,str]
@@ -28,7 +33,7 @@ struct Unk_main_vtable_005DF938 : public Unk_main_vtable_005DE3CC {
     u8 m_dd;   // +0xdd [ldrb]
     u8 unk_de[0x2];
     u32 m_e0;   // +0xe0 [ldr,str,strgt]
-    void *m_e4;   // +0xe4 [ldr]  // fieldinfer: was u32, 1 fn (asm)
+    Unk_main_005DF938_Listener *m_e4;   // +0xe4 [ldr]
     u8 m_e8;   // +0xe8 [ldrb,strb]
     u8 unk_e9[0x1];
     u16 m_ea;   // +0xea [ldrh,strh]

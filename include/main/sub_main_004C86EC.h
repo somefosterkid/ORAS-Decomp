@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" int sub_main_004C86EC(u32 a0, s32 a1, s32 a2);
+struct Unk_InputPad;
+extern "C" bool sub_main_004C86EC(Unk_InputPad *pad, u32 buttons, u32 index);
 
 #endif
