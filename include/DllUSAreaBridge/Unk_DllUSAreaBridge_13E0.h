@@ -142,8 +142,9 @@ struct Unk_USAreaBridge_Rec {
 };
 
 struct Unk_USAreaBridge_RecTable {
-    Unk_USAreaBridge_Rec *m_0;
+    const Unk_USAreaBridge_Rec *m_0;
     u32 m_4;
+    Unk_USAreaBridge_RecTable(const Unk_USAreaBridge_Rec *recs, u32 count) : m_0(recs), m_4(count) {}
 };
 
 struct Unk_USAreaBridge_Layout {
