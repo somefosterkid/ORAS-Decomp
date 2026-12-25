@@ -86,6 +86,6 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 #include "proto/sub_main_004A5A70.h"
 
-extern "C" void sub_main_004A5A64(u8 *arg0, s32 arg1) {
+extern "C" void sub_main_004A5A64(u8 *arg0, Unk_sub_main_0041DD0C_Info *arg1) {
     sub_main_004A5A70(1, arg1, arg0 + 0x38);
 }

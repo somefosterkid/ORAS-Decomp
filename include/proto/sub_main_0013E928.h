@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s8 sub_main_0013E928(s32 a0);
+struct Unk_Time64;
+
+extern "C" s8 sub_main_0013E928(const Unk_Time64 *t);
 
 #endif

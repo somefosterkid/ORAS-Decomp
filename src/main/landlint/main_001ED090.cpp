@@ -9,10 +9,10 @@ typedef double f64;
 
 
 #include "proto/sub_main_0013E928.h"
-extern "C" s8 sub_main_0013E984(s32);
+#include "main/sub_main_0013E984.h"
 #include "proto/sub_main_0013E9F0.h"
-extern "C" s8 sub_main_0013EA4C(s32);
-extern "C" s8 sub_main_0013EABC(s32);
+#include "main/sub_main_0013EA4C.h"
+#include "main/sub_main_0013EABC.h"
 #include "main/sub_main_0014EA9C.h"
 #include "proto/sub_main_0016AC24.h"
 
@@ -22,8 +22,8 @@ extern "C" s8 sub_main_0013EABC(s32);
 
 
 
-extern "C" void sub_main_001ED090(Unk_main_struct_001ED090 *arg0, s32 arg1) {
-    s32 arg1_c = arg1;
+extern "C" void sub_main_001ED090(Unk_main_struct_001ED090 *arg0, const Unk_Time64 *arg1) {
+    const Unk_Time64 *arg1_c = arg1;
     if (arg0->m_8 != 0) {
         arg0->m_8->m_2e58 = sub_main_0016AC24(arg1_c);
         arg0->m_8->m_2e5a = sub_main_0013E9F0(arg1_c);
