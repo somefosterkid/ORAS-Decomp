@@ -10,14 +10,18 @@ struct Unk_main_vtable_005E14A8_Poly {
     virtual void vf1(u32 a1);
 };
 
+struct Unk_main_vtable_005E14A8_Part {
+    virtual ~Unk_main_vtable_005E14A8_Part();
+};
+
 // module code.bin; vtable of 2 slots
 // RTTI: ...::Skybox
 class Unk_main_vtable_005E14A8 {
 public:
     Unk_main_vtable_005E14A8();  // ctor code.bin:0010D9E0
     virtual ~Unk_main_vtable_005E14A8();  // slots 0,1
-    f32 m_4;  // +0x4, 1 fn
-    f32 m_8;  // +0x8, 1 fn
+    Unk_main_vtable_005E14A8_Part *m_4;  // +0x4, owned (deleted by 0048D054, 0048D914)
+    Unk_main_vtable_005E14A8_Part *m_8;  // +0x8, owned
     f32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
     u8 m_10;  // +0x10, 1 fn
     u8 unk_11[0x3];
