@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107898_H
 
 #include "types.h"
+struct Unk_main_Heap;
 #include "Unk_main_vtable_005D47C0.h"
 #include "Unk_main_vtable_005DDFBC.h"
 #include "DllField/Unk_DllField_00030670.h"
@@ -42,7 +43,7 @@ struct Unk_DllField_vtable_00107898_Poly {
 // RTTI: base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0, g6t958: the D1 tail-calls its destructor)
 class Unk_DllField_vtable_00107898 : public Unk_main_vtable_005D47C0 {
 public:
-    Unk_DllField_vtable_00107898();  // constructor, DllField:00030378
+    Unk_DllField_vtable_00107898(Unk_main_Heap *heap);  // constructor, DllField:00030378
     virtual ~Unk_DllField_vtable_00107898();  // slots 0,1 (D1,D0), DllField:00030408
     virtual void vf2();  // slot 2, DllField:0002FEB4
     virtual void vf3(u32 a1);  // slot 3, DllField:0002FF60

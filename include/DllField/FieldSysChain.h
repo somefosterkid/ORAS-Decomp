@@ -20,7 +20,8 @@ class FieldWork {
 public:
     u8 m_unk00[0xE80];
     u32 m_e80;
-    u8 m_unkE84[0x129A0 - 0xE84];
+    u8 m_unkE84[0x3418 - 0xE84];
+    u8 m_3418[0x129A0 - 0x3418];  // DllField 000581B0 puts its address in an event slot
     u32 m_129a0;
     u8 m_unk129A4[0x13140 - 0x129A4];
     u8 m_eventFlags[0x195E0 - 0x13140];  // +0x13140: event flags start here (sub_0012FE90 tests one by id); their number is not known
@@ -58,7 +59,7 @@ public:
     FieldWork* m_work;  // 0x00
     void* GetEventFlags() { return m_work->m_eventFlags; }
     u8 m_unk04[0x14 - 0x04];
-    void* m_14;                 // the party (sub_004D3630 counts its members)
+    struct Unk_main_EventPlayer* m_14;  // the party (sub_004D3630 counts its members)
     u8 m_unk18[0x1C - 0x18];
     struct Unk_DllField_EffectSys48Holder_1C_1C* m_1c;
     void* m_20;                 // handed on by DllField 0005B1E8
@@ -110,7 +111,11 @@ public:
 
 // read through FieldMgr48::m_164
 struct FieldMgr164 {
-    u8 m_00[0xc];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3(s32 a1, s32 a2);
+    u8 m_04[8];
     FieldMoveActor* m_c;        // the player's actor; passed to the calls through DllField stubs 00001B40 and 00000BE0
     u8 m_10[4];
     u8 m_14;                    // the move kind sub_DllField_00069570 tests (DllField 000DE430)
@@ -160,7 +165,7 @@ struct FieldMgr60 {
     u8 m_20[0x2c - 0x20];
     struct FieldMgr60Mode* m_2c;    // may be missing (DllField 000DE430)
     u8 m_30[0x36c0 - 0x30];
-    void* m_36c0;               // handed to the calls of DllField 0005BE50
+    struct FieldEvTable* m_36c0; // handed to the calls of DllField 0005BE50
 };
 
 struct FieldBasePcData {        // DllField 00026E28, 00026EE0
@@ -206,7 +211,7 @@ public:
     u8 m_unk00[0x60];
     FieldMgr60* m_60;
     u8 m_unk64[0xf4 - 0x64];
-    void* m_f4;                 // asked by sub_004D8778 (DllField 000DE430), read by sub_004D88E8 (000577E4)
+    struct Unk_Work_003D5CC8* m_f4;  // asked by sub_004D8778 (DllField 000DE430), read by sub_004D88E8 (000577E4)
     u8 m_unkF8[0x100 - 0xf8];
     FieldMgr100* m_100;
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp);
