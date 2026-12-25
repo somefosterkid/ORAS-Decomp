@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLPSSRULESELECT_SUB_DLLPSSRULESELECT_000001B8_H
+#define INCLUDE_DLLPSSRULESELECT_SUB_DLLPSSRULESELECT_000001B8_H
+
+#include "types.h"
+
+extern "C" void sub_DllPssRuleSelect_000001B8(void *memory, u32 size);
+
+#endif

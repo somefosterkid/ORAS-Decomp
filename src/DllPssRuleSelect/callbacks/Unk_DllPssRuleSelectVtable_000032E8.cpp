@@ -1,4 +1,5 @@
 #include "DllPssRuleSelect/Unk_DllPssRuleSelectVtable_000032E8.h"
+#include "DllPssRuleSelect/Unk_DllPssRuleSelectVtable_000032A0.h"
 #include "proto/sub_DllPssRuleSelect_000001F0.h"
 #include "proto/sub_DllPssRuleSelect_00000220.h"
 #include "proto/sub_DllPssRuleSelect_00000228.h"

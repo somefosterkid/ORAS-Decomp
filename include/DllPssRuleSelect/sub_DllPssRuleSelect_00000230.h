@@ -1,0 +1,10 @@
+#ifndef INCLUDE_DLLPSSRULESELECT_SUB_DLLPSSRULESELECT_00000230_H
+#define INCLUDE_DLLPSSRULESELECT_SUB_DLLPSSRULESELECT_00000230_H
+
+#include "types.h"
+
+class Unk_DllPssRuleSelectVtable_000032E8;
+struct Unk_DllUSSecretBase_Layout;
+extern "C" Unk_DllUSSecretBase_Layout *sub_DllPssRuleSelect_00000230(Unk_DllPssRuleSelectVtable_000032E8 *self);
+
+#endif
