@@ -5242,6 +5242,7 @@ where,symbol,source,key
 0x0037858C,_ZN24Unk_main_vtable_005DDA9CC1Ev,src/main/unsorted/Unk_main_vtable_005DDA9C_Ctor.cpp,8ac9ea2b7f6dbc65
 0x00378608,_ZN24Unk_main_vtable_005DDA9CD0Ev,src/main/Unk_main_vtable_005DDA9C.cpp,3bc0f1fde43f6664
 0x0037865C,_ZN24Unk_main_vtable_005DDA9CD1Ev,src/main/Unk_main_vtable_005DDA9C.cpp,f6140d19ddbc2de2
+0x003786AC,sub_main_003786AC,src/main/main_003786AC.cpp,634543d267a5fbb4
 0x003787B0,sub_main_003787B0,src/main/landlint/main_003787B0.cpp,5cc7c24bd90ccfdd
 0x003790D4,sub_main_003790D4,src/main/main_003790D4.cpp,7dd971bd791b128a
 0x003791F0,Unk_main_ResHolder::Reset,src/main/ResHolder.cpp,22673e9ad41aad92
