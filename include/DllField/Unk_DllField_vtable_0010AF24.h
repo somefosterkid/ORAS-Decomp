@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010AF24_H
 
 #include "types.h"
+#include "Unk_Key16_0016BD7C.h"
+class Unk_FieldUnitSet_00441A7C;
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
 #include "DllField/Unk_DllField_vtable_0010ABCC.h"
 
@@ -45,10 +47,11 @@ public:
     u8 unk_63[0x1];
     u16 m_64;  // +0x64, classgrow: game access sites
     u8 unk_66[0x2];
-    void * m_68;  // +0x68, 1 fn
+    Unk_FieldUnitSet_00441A7C *m_68;  // +0x68, the unit set the keys are looked up in
     u32 m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x54];
+    u8 unk_74[0x14];
+    Unk_Key16_0016BD7C m_88[4];  // +0x88, keys of the units (DllField:0x000C1C94)
     u32 m_c8;  // +0xc8, 1 fn
     Unk_DllField_vtable_0010AF24_Poly *m_cc;  // +0xcc, 2 fn, slots called 0x4
     u32 m_d0;  // +0xd0, 1 fn
