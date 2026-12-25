@@ -179,7 +179,7 @@ struct Unk_DllTownmap_vtable_0000F1A4 : public Unk_main_vtable_005DCCE8,
     virtual void l78_3(s32 spot);  // slot 16: overrides Unk_DllTownmap_Listener78 (its slot 3)
     virtual void vf17();
     virtual void vf18();
-    virtual void vf19();
+    virtual void l80_0(s32 cmd);  // slot 19: overrides Unk_DllTownmap_Listener80
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
