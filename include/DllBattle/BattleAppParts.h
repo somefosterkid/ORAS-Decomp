@@ -22,7 +22,7 @@ public:
     virtual ~Unk_main_Obj0041A21C();  // slots 0,1
     virtual void vf2(u32 a);
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a);
     virtual s32 vf5();
     u8 unk_4[0xec];
 };
