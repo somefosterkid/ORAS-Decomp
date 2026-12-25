@@ -1,0 +1,4 @@
+# sequence track modulators
+_ZN12Unk_TrackLfoC1Ev = 0x00330130
+_ZN12Unk_TrackLfoC2Ev = 0x00330130
+_ZN24Unk_main_vtable_005DC6684InitEv = 0x00333754
