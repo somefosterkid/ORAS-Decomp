@@ -5116,6 +5116,7 @@ where,symbol,source,key
 0x00371564,sub_00371564,src/main/generated/tiny_002.cpp,046ed114954dca8a
 0x0037158C,sub_main_0037158C,src/main/landlint/main_0037158C.cpp,8fdc9e1ac9bf0810
 0x0037164C,sub_main_0037164C,src/main/landlint/main_0037164C.cpp,2c2a084ea4b32a2a
+0x00371690,sub_main_00371690,src/main/g6t6749/main_00371690.cpp,b47dd9890a8af190
 0x00371734,sub_main_00371734,src/main/landlint/main_00371734.cpp,450270de0188557b
 0x00371778,sub_00371778,src/main/unsorted/Unk_main_small_00353EDC.cpp,056aa8f58819cb29
 0x003717B8,sub_main_003717B8,src/main/main_003717B8.cpp,1221c62055616ff4
@@ -5160,6 +5161,7 @@ where,symbol,source,key
 0x003721EC,sub_003721EC,src/main/generated/tiny_002.cpp,92fafe741c1d06b3
 0x0037236C,sub_0037236C,src/main/generated/tiny_002.cpp,98b2c4d7fdc409a5
 0x00372374,sub_00372374,src/main/generated/tiny_003.cpp,4d770f60499fbcfa
+0x00372390,sub_main_00372390,src/main/g6t6749/main_00372390.cpp,a9410c4d7cb068a7
 0x00372494,sub_00372494,src/main/generated/tiny_002.cpp,c70f24286f910686
 0x003724A0,sub_main_003724A0,src/main/autoport/main_00372214.cpp,fe06087bed140faf
 0x00372960,Unk_main_vtable_005DD9ACD0Ev,src/main/unsorted/Structors.cpp,71baf56da775ba2e
@@ -5408,6 +5410,7 @@ where,symbol,source,key
 0x0038F620,sub_main_0038F620,src/main/m2c/main_0038F394.cpp,b77cb608df4b2945
 0x0038F740,sub_main_0038F740,src/main/landlint/main_0038F740.cpp,c03be0aa7b102356
 0x0038F8C0,sub_main_0038F8C0,src/main/main_0038F8C0.cpp,97a8c8ff444eb67a
+0x0038F928,sub_main_0038F928,src/main/g6t6749/main_0038F928.cpp,953af43b8745e71a
 0x0038FB78,sub_main_0038FB78,src/main/m2c/main_0038F8EC.cpp,f63d03354490d56a
 0x0038FBC0,_ZN10Unk_KeyMap6Touch2Ej,src/main/unsorted/Unk_KeyMap.cpp,1eaf0775fb411662
 0x00390274,sub_00390274,src/main/generated/tiny_002.cpp,6eeca72597399e8b
@@ -6007,6 +6010,7 @@ where,symbol,source,key
 0x003B177C,sub_003B177C,src/main/generated/tiny_003.cpp,705e5267a3320905
 0x003B1780,sub_003B1780,src/main/generated/tiny_003.cpp,ae5785e00bb762e5
 0x003B22F8,sub_main_003B22F8,src/main/landlint/main_003B22F8.cpp,b7aaa7106b97c3fd
+0x003B23B0,sub_main_003B23B0,src/main/g6t6749/main_003B23B0.cpp,0f447ae032b99538
 0x003B2620,sub_003B2620,src/main/generated/tiny_003.cpp,a0d87e7e18be0f9a
 0x003B2650,sub_main_003B2650,src/main/autoport/main_003B23C4.cpp,51d516361e94d2dd
 0x003B26D0,sub_main_003B26D0,src/main/landlint/O2/main_003B26D0.cpp,489fd98081207d98
