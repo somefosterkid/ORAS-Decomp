@@ -340,8 +340,16 @@ struct SparringShotCmd {
     s32 m_index;
 };
 
+struct Unk_SparringScene;
+struct SparringShotCounts;
 struct SparringEffectQueue {
-    u8 unk_0[0x28];
+    u8 unk_0[0xC];
+    SparringShotCounts *m_actors;  // +0xC
+    u8 unk_10[0x4];
+    s32 m_14;       // +0x14
+    u8 unk_18[0x8];
+    Unk_SparringScene *m_scene;  // +0x20
+    u8 unk_24[0x4];
     u32 m_serial;  // +0x28, bits 8..15
     u32 m_owner;   // +0x2C
     s32 m_member;  // +0x30, index of the opponent on the field
@@ -401,7 +409,9 @@ struct SparringPlayState {
     SparringMemberTable *m_members;  // +0x160
     u8 unk_164[0xC];
     SparringEffectQueue *m_effects;  // +0x170
-    u8 unk_174[0x20];
+    u8 unk_174[0x14];
+    void *m_188;               // +0x188
+    u8 unk_18C[0x8];
     f32 m_pitch;               // +0x194
     f32 m_yaw;                 // +0x198
     f32 m_distance;            // +0x19C
@@ -417,7 +427,9 @@ struct SparringPlayState {
     s32 m_recoilBack;          // +0x1F0
     f32 m_recoilSpeed;         // +0x1F4
     s32 m_timeUpWait;          // +0x1F8
-    u8 unk_1FC[0x6C];
+    u8 unk_1FC[0xC];
+    bool m_208;                // +0x208
+    u8 unk_209[0x5F];
     s32 m_effectGroup;         // +0x268
     s32 m_chargeState;         // +0x26C
     bool m_charged;            // +0x270
@@ -443,6 +455,7 @@ struct SparringPlayState {
     s32 m_retireFrames;        // +0x2AC
     u8 unk_2B0[0x4];
     s32 m_limitFrames;         // +0x2B4
+    s32 m_2b8;                 // +0x2B8
 
     __forceinline bool IsGuard() const {
         return (m_guardFrames != 0) | m_guardOn; }
