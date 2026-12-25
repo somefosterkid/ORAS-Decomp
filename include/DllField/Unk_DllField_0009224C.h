@@ -10,4 +10,6 @@ struct Unk_DllField_0009224C {
     Unk_DllField_0009224C& f_DllField_0009224C(const Unk_DllField_0009224C& v);
 };
 
+extern "C" void sub_DllField_0009224C(Unk_DllField_0009224C *out, const Unk_DllField_0009224C *in);
+
 #endif

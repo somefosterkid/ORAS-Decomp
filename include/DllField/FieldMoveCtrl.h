@@ -153,7 +153,6 @@ extern "C" u32 sub_DllField_0008E220(FieldMoveCtrl *, Unk_DllField_MoveInputRec 
 extern "C" u32 sub_004D7A00(FieldMoveGrid *, u32 *, void **, s32 *, s32 *);
 extern "C" u32 sub_003F0440(Unk_DllField_0009224C *, int, const Vec3 *);
 extern "C" u32 sub_004D6114(FieldMoveGrid *, Unk_DllField_0009224C *, void *);
-extern "C" void sub_DllField_0009224C(Unk_DllField_0009224C *out, const Unk_DllField_0009224C *in);
 extern "C" u8 sub_003D41BC(const Unk_DllField_0009224C *);
 extern "C" void sub_DllField_000A6EFC(FieldMoveCtrl *, void *);
 extern "C" u32 sub_DllField_000E63DC(FieldMoveCtrl *, u32, u32);
