@@ -179,6 +179,13 @@ struct Unk_DllBattle_Obj {
     virtual void vf23();
     virtual void vf24();
     virtual s32 vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32(s32 a1);
     struct Unk_DllBattle_Gfx *m_4;  // +0x4: the heap its users allocate from (0x00038E18)
     u8 unk_8[0x4];
     s32 m_c;  // +0xc, proved by a matching draft
@@ -922,7 +929,13 @@ public:
     u8 unk_735[0x3];  // +0x735: nothing seen to use it
     Unk_DllBattle_Pair m_738;  // +0x738
     u8 m_740;  // +0x740: width from 1 function(s)
-    u8 unk_741[0xa];
+    u8 unk_741[0x3];
+    u8 m_744;    // +0x744: the member id of the first of the pair
+    u8 m_745;    // +0x745: the member id of the second
+    u16 m_746;   // +0x746: the move number
+    u8 unk_748;
+    u8 m_749;    // +0x749
+    u8 unk_74A;
     u8 m_74b;  // fieldinfer: +0x74b, 1 fn (asm)
     u8 m_74c;  // +0x74c
     u8 m_74d;  // +0x74d: width from 1 function(s)
