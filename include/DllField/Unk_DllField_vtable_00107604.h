@@ -43,8 +43,8 @@ struct Unk_DllField_Base {
         u8 m_unk98[0xc];
         Unk_DllField_Base* m_98s[2];  // +0x98, +0x9c: two more cameras that are set with m_94
     };
-    u32 m_a4;
-    u32 m_a8;
+    f32 m_a4;
+    f32 m_a8;
     u8 m_unkac[0x4];
     //    // the rest of the base: gfl::grp::g3d::StereoCamera ends at +0xb0 (Unk_main_vtable_005DDA9C.h: m_98..m_ac)
 };

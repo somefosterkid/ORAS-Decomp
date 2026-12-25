@@ -7,6 +7,8 @@
 
 #include "types.h"
 
+class Unk_DllContestOhirome_vtable_000032E4;
+
 class Unk_iface_N7contest6ISceneINS_11OhiromeMainEEE {
 public:
     virtual void vf0() = 0;  // slot 0
@@ -15,6 +17,7 @@ public:
     virtual void vf3() = 0;  // slot 3
     virtual void vf4() = 0;  // slot 4
     virtual void vf5();  // slot 5
+    Unk_DllContestOhirome_vtable_000032E4 *m_4;  // +0x4: OhiromeMain, set to 0 before the derived vtable store (DllContestOhirome:000004D4)
 };
 
 #endif

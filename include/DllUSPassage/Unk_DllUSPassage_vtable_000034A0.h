@@ -80,8 +80,7 @@ struct Unk_DllUSPassage_vtable_000034A0_Poly {
 //   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSPassage_vtable_000034A0 : public Unk_iface_field_FieldUniqueSequence {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllUSPassage_vtable_000034A0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

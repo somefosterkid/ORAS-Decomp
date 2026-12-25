@@ -13,8 +13,7 @@ class Unk_iface_field_FieldUniqueSequence {
 public:
     Unk_iface_field_FieldUniqueSequence() {}
     explicit Unk_iface_field_FieldUniqueSequence(Unk_Pokecen_Owner *owner) : m_4(owner) {}
-    virtual void vf0() = 0;  // slot 0
-    virtual void vf1() = 0;  // slot 1
+    virtual ~Unk_iface_field_FieldUniqueSequence() {}  // slots 0,1
     virtual void vf2() = 0;  // slot 2
     virtual void vf3() = 0;  // slot 3
     virtual void vf4() = 0;  // slot 4

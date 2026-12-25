@@ -1,0 +1,2 @@
+_ZN24Unk_main_vtable_005DDC4CC1Ev = 0x00381F48
+_ZN14GymFlightBlockC1Ev = DllUSGymFlight:0x00000340
