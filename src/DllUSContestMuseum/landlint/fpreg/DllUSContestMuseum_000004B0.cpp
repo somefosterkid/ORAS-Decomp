@@ -25,12 +25,12 @@ static __forceinline void SetQuery(Unk_DllUSContestMuseum_Query* query, const Un
 extern "C" s32 sub_DllUSContestMuseum_000004B0(Unk_DllUSContestMuseum_vtable_000010A4* self)
 {
     u32 state = self->m_08;
-    Unk_Rec28_Source* source = static_cast<Unk_DllUSContestMuseum_ParentFull*>(self->m_04)->m_10;
-    Unk_DllUSContestMuseum_Heap* heap = static_cast<Unk_DllUSContestMuseum_ParentFull*>(self->m_04)->m_heap;
+    Unk_Rec28_Source* source = static_cast<Unk_DllUSContestMuseum_ParentFull*>(self->Parent())->m_10;
+    Unk_DllUSContestMuseum_Heap* heap = static_cast<Unk_DllUSContestMuseum_ParentFull*>(self->Parent())->m_heap;
     switch (state) {
     case 0:
         {
-            Unk_DllUSContestMuseum_SaveData* block = static_cast<Unk_DllUSContestMuseum_ParentFull*>(self->m_04)->m_60->m_1c->m_00;
+            Unk_DllUSContestMuseum_SaveData* block = static_cast<Unk_DllUSContestMuseum_ParentFull*>(self->Parent())->m_60->m_1c->m_00;
             for (u32 i = 0; i < 15; i++) {
                 Unk_DllUSContestMuseum_Entry rec;
                 sub_DllUSContestMuseum_000001E0(&block->m_1fff8, i, &rec);
