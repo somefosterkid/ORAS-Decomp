@@ -1,6 +1,7 @@
 //@flags: fpreg
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000EF60.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
+#include "main/Unk_sub_003DEB6C.h"   // the heap with slot 13
 
 extern "C" void sub_00139DA4(void *p);
 extern "C" void sub_002FF2F8(void *p);
@@ -15,7 +16,7 @@ Unk_DllHologramMail_vtable_0000EF60::Unk_DllHologramMail_vtable_0000EF60(ModelSl
 {
     sub_0049E884(context->m_4, context->m_4, context->m_8);
     Unk_sub_00453A28_Desc desc;
-    desc.m_4 = context->m_4->vf13();
+    desc.m_4 = static_cast<Unk_Heap_003DEB6C *>(context->m_4)->vf13();
     desc.m_8 = context->m_c.m_0;
     desc.m_c = context->m_c.m_4;
     desc.m_10 = a5;

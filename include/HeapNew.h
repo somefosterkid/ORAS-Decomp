@@ -21,7 +21,6 @@ struct Unk_main_Heap {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void *vf13();   // passed on as a set-up value (DllHologramMail 0x4690)
     void *m_4;
 };
 
