@@ -1,7 +1,7 @@
 #ifndef MAIN_UNK_MAIN_SUB_00346FA8_H
 #define MAIN_UNK_MAIN_SUB_00346FA8_H
 #include "types.h"
-#include "Unk_TextureFileLoader_g6t996.h"
+#include "Unk_TextureFileLoader.h"
 
 // The 0x28-byte footer of a CLIM texture file: the file header and its "imag" block (magic words in the data).
 struct Unk_ClimHeader {

@@ -9,7 +9,7 @@
 #include "nw_gfx_TextureSettings.h"
 #include "nw_gfx_FragmentLighting_g6t996.h"
 #include "nw_gfx_SceneContext.h"
-#include "nw_gfx_ShaderUniform_g6t996.h"
+#include "nw_gfx_ShaderUniform.h"
 #include "main/gfx_CommandCursor.h"
 
 namespace nw { namespace gfx {

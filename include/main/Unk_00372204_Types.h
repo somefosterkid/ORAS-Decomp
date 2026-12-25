@@ -1,7 +1,7 @@
 #ifndef MAIN_UNK_00372204_TYPES_H
 #define MAIN_UNK_00372204_TYPES_H
 #include "types.h"
-#include "Unk_TextureFileLoader_g6t996.h"
+#include "Unk_TextureFileLoader.h"
 
 // Names are ours: only the layout and the use in 0x00372204 are the game's.
 class Unk_00372204_Accessor {
