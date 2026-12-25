@@ -39,7 +39,7 @@ public:
     virtual void vf21(s32 a1, s32 a2, struct BtlNodePlace *out);  // 0x54: the place of a node
     virtual void vf22(Vec3 *rot);  // 0x58: set the turn vector at once (g6t1005, sub_DllBattle_00092650)
     virtual void vf23(f32 rot);  // 0x5C: set the turn
-    virtual void vf24();
+    virtual void vf24(f32 turn);  // 0x60
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
@@ -84,6 +84,7 @@ public:
     virtual void vf66();
     virtual void vf67(f32 speed);  // 0x10C (sub_DllBattle_00084818)
     virtual void vf68(s32 a, s32 b);  // 0x110 (sub_DllBattle_00084818)
+    virtual void vf69(s32 on);  // 0x114 (0x000413F8)
 
     u8 unk_4[0xac];
     Unk_DllBattle_ActorRes *m_b0;  // +0xb0
