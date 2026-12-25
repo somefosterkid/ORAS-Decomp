@@ -6,7 +6,7 @@ typedef unsigned long long u64;
 typedef double f64;
 
 //! 0x00416230 sub_main_00416230
-extern "C" s32 sub_main_00416230(s32 *arg0, s8 *arg1, s32 arg2) {
+extern "C" s32 sub_main_00416230(s32 *arg0, const char *arg1, s32 arg2) {
     s8 c;
     if (arg2 <= 0) {
         return 0;

@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_004E62DC(s32 a0);
+struct Unk_List_0062ACA8;
+extern "C" s32 sub_main_004E62DC(const Unk_List_0062ACA8 *list);
 
 #endif

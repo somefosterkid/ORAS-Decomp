@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/sub_main_004EA3C4.h"
 #include "Unk_GroupLists_004416FC.h"
-extern "C" Unk_IdEntry * sub_main_004EA600(s32 arg0, s32 arg1, s32 id) {
+extern "C" Unk_IdEntry * sub_main_004EA600(Unk_IdLists *arg0, s32 arg1, s32 id) {
     u32 count;
     Unk_IdEntry *entries = sub_main_004EA3C4(arg0, arg1, &count);
     if (entries == 0) {

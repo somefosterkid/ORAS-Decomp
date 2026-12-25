@@ -4,20 +4,34 @@
 
 #include "types.h"
 
+// read by 0x000756E0 through m_34->m_100
+struct Unk_DllField_this_00075638_State {
+    u8 unk_0[0xe54];
+    s8 m_e54;
+    u8 unk_e55[0x173];
+    u8 m_fc8;
+};
+struct Unk_DllField_this_00075638_Work {
+    u8 unk_0[0x100];
+    Unk_DllField_this_00075638_State *m_100;
+};
+
 // module DllField; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   00075638 0008F08C
 class Unk_DllField_this_00075638 {
 public:
     u8 unk_0[0xc];
-    u32 m_C;  // 1 fn
+    void *m_C;  // 1 fn, the actor model (0x0007C0D8)
     u8 unk_10[0x4];
     u8 m_14;  // 1 fn
     u8 m_15;  // 1 fn
     u8 m_16;  // 1 fn
-    u8 unk_17[0xd];
+    u8 unk_17[0x1];
+    u16 m_18;  // 0x0007C0D8
+    u8 unk_1A[0xa];
     u8 m_24;  // 1 fn
     u8 unk_25[0xf];
-    void *m_34;  // 2 fn
+    Unk_DllField_this_00075638_Work *m_34;  // 2 fn
     u8 unk_38[0x78];
     u32 m_B0;  // 1 fn
     u32 m_B4;  // 1 fn

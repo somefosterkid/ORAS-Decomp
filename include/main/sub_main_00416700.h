@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_00416700(u32 a0);
+extern "C" s32 sub_main_00416700(s32 index);
 
 #endif

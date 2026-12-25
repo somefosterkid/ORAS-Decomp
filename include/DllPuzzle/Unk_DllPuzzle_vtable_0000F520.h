@@ -1,8 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_DLLPUZZLE_VTABLE_0000F520_H
 #define INCLUDE_UNK_DLLPUZZLE_VTABLE_0000F520_H
 
 #include "types.h"
+
+struct Unk_DllPuzzle_vtable_0000F520_4;
 
 
 // module DllPuzzle; vtable of 2 slots
@@ -11,9 +13,9 @@ class Unk_DllPuzzle_vtable_0000F520 {
 public:
     Unk_DllPuzzle_vtable_0000F520();  // ctor DllPuzzle:0000B018
     virtual ~Unk_DllPuzzle_vtable_0000F520();  // slots 0,1
-    void * m_4;  // +0x4, 2 fn
+    Unk_DllPuzzle_vtable_0000F520_4 *m_4;  // +0x4, 2 fn
     u8 unk_8[0x4];
-    u32 m_c;  // +0xc, 2 fn
+    void *m_c;  // +0xc, 2 fn
     u8 unk_10[0x10];
     u8 m_20;  // +0x20, 1 fn
     u8 unk_21[0x3];

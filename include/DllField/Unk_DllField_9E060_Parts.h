@@ -10,7 +10,7 @@
 #include "DllField/sub_DllField_00000330.h"
 
 // the objects DllField 0x0009D7B4 makes for the field
-extern "C" void *sub_DllField_00000F80(Unk_DllField_MapBlockArc *arc, u32 id);
+extern "C" void *sub_DllField_00000F80(void *arc, u32 id);
 extern "C" Unk_DllField_Heap *sub_DllField_00000278(s32 id);
 
 inline void *Unk_DllField_9E060_Args::GetFile(u32 id)

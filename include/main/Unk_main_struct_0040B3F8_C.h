@@ -11,7 +11,7 @@ struct Unk_main_struct_0040B3F8_C {
     u32 m_10;
     u16 m_14;
     u16 m_16;
-    u32 m_18;
+    void *m_18;
     u8 pad_1C[0x14];
     u32 m_30;
 };

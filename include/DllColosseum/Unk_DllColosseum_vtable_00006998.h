@@ -30,6 +30,8 @@ struct Unk_DllColosseum_vtable_00006998_Sub28 {
     u32 m_4;
     u8 unk_8[0x10];
     Unk_main_004E7BA0 *m_18[4];
+    u8 unk_28[0x4];
+    u8 m_2c;
 };
 
 // module DllColosseum; vtable of 9 slots

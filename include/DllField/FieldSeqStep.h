@@ -10,6 +10,13 @@ struct FieldSeqStep {
     u8 m_state;
 };
 
+// same effect with two owned objects (vtable 0x0010A458)
+struct FieldSeqStep2 {
+    FieldOwnerObj* m_0;
+    FieldOwnerObj* m_4;
+    u8 m_state;
+};
+
 // same effect with three owned objects (vtables 0x0010A13C and 0x0010A26C, slot 6)
 struct FieldSeqStep3 {
     FieldOwnerObj* m_0;

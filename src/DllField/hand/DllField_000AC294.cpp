@@ -17,13 +17,13 @@ static __forceinline bool SearchOn(Unk_DllField_vtable_0010A878 *self) {
 static __forceinline s32 Closing(Unk_DllField_vtable_0010A878 *self) {
     switch (self->m_46) {
     case 0:
-        if (sub_DllField_000016F0(self->m_10->m_a0, 3) == 0) {
+        if (sub_DllField_000016F0(self->m_10->m_98[1].m_0, 3) == 0) {
             sub_DllField_00074630(self->m_10, 1, 3, 1);
         }
         sub_DllField_00073EE0(self, 0);
         self->m_46++;
     case 1:
-        if (sub_DllField_00001260(self->m_10->m_a0, 3) != 0) {
+        if (sub_DllField_00001260(self->m_10->m_98[1].m_0, 3) != 0) {
             if (self->m_110 == 1) {
                 while (self->m_54->vf5() != 4) {
                 }

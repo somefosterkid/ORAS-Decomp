@@ -2,8 +2,10 @@
 #ifndef INCLUDE_UNK_MAIN_FIELDHOLDER_H
 #define INCLUDE_UNK_MAIN_FIELDHOLDER_H
 
+#include "main/Unk_sub_0012FF58_Arg0.h"
 #include "DllField/Unk_FieldScript.h"
 #include "types.h"
+#include "main/Unk_batch_00460F28.h"
 #include "main/Unk_004CEF2C.h"
 #include "main/Unk_main_UnitRecordList.h"
 #include "proto/sub_0014E380.h"
@@ -25,9 +27,11 @@ struct Unk_main_FieldWorld {
     Unk_main_UnitRecordList m_8d40;
     Unk_main_UnitRecordList m_db70;
     Unk_main_UnitOwnData m_129a0;
-    u8 m_pad129d0[0x13588 - 0x129d0];
+    u8 m_pad129d8[0x13588 - 0x129d8];
     u8 m_13588;   // bit 0: sub_main_0045E480 records nothing while set
-    u8 m_pad13589[0x17788 - 0x13589];
+    u8 m_pad13589[0x14f68 - 0x13589];
+    Unk_sub_0012FF58_Arg0 m_14f68;
+    u8 m_pad14f70[0x17788 - 0x14f70];
     u8 m_17788;   // first byte of the object handed to f_main_004606C0
     u8 m_pad17789[0x1c8d4 - 0x17789];
     u8 m_1c8d4;   // first byte of the object handed to sub_main_00176540
@@ -36,7 +40,7 @@ struct Unk_main_FieldWorld {
     u8 m_pad1eab7[0x1f7b0 - 0x1eab7];
     Unk_004CEF2C m_1f7b0;   // a sized data block
     u8 m_pad1f7b0[0x27ed8 - 0x1f7b0 - sizeof(Unk_004CEF2C)];
-    u8 m_27ed8;   // first byte of the object handed to sub_main_00460F28
+    Unk_sub_main_00460F28_Obj m_27ed8;   // the object handed to sub_main_00460F28
 };
 
 struct Unk_main_FieldRefs {
@@ -48,6 +52,7 @@ struct Unk_main_FieldRefs {
 struct Unk_main_FieldHolder {
     u8 m_pad00[0x1c];
     Unk_main_FieldRefs m_1c;
+    struct Unk_main_00176130_Obj *m_3c;
 };
 
 // the list at +0xDB70 of the world block: look a key up, take its record out

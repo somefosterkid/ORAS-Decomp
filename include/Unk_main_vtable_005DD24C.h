@@ -61,8 +61,8 @@ public:
     virtual nw::lyt::TextBox *GetTextBox(u32 id) = 0;    // slot 9
     virtual nw::lyt::Pane *vf10(u32 id) = 0;
     virtual nw::lyt::Pane *vf11(u32 id) = 0;
-    virtual void vf12(u32 a1) = 0;
-    virtual void vf13(u32 a1) = 0;
+    virtual s32 vf12(u32 index) = 0;                     // slot 12: the pane id of a button
+    virtual s32 *vf13(u32 *count) = 0;                   // slot 13: the pane ids that can be touched
     virtual nw::lyt::Pane *vf14(u32 id) = 0;
     virtual void vf15(u32 a1) = 0;
     virtual void vf16(u32 a1) = 0;

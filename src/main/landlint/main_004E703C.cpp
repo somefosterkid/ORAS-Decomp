@@ -14,7 +14,7 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_main_004E703C(Unk_sub_main_004E703C_Arg0 *arg0) {
     if (arg0->m_24 != 0) {
-        return sub_main_004E8B78();
+        return sub_main_004E8B78(arg0->m_24);
     }
     sub_00126174(0, 0, 0);
     return 0;
