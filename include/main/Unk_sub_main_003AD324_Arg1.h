@@ -9,8 +9,7 @@ struct Unk_sub_main_003AD324_Arg1 {
     u32 m_4;
     u8 unk_8[4];
     u32 m_c;
-    u8 m_10;
-    u8 m_11;
+    s16 m_10;
     u8 unk_12[4];
     u8 unk_16[12];
 };
