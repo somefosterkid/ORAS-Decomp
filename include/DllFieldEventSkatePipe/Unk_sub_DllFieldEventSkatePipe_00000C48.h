@@ -24,7 +24,7 @@ struct Unk_DllFieldEventSkatePipe_00000C48_Record {
         Unk_DllFieldEventSkatePipe_00000C48_Float4 v4;
     } m_4;
     Unk_DllFieldEventSkatePipe_00000C48_Float3 m_14;
-    Unk_DllFieldEventSkatePipe_00000C48_Pair m_20;
+    u64 m_20;
     u32 m_28;
 
     Unk_DllFieldEventSkatePipe_00000C48_Record(const Unk_DllFieldEventSkatePipe_00000C48_Record &other) {
@@ -32,8 +32,8 @@ struct Unk_DllFieldEventSkatePipe_00000C48_Record {
         m_4.v3 = other.m_4.v3;
         m_4.v4 = other.m_4.v4;
         m_14 = other.m_14;
-        m_20 = other.m_20;
         m_28 = other.m_28;
+        m_20 = other.m_20;
     }
 };
 

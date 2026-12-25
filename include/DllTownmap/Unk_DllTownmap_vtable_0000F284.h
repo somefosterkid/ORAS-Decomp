@@ -41,6 +41,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     inline void SetListener(Unk_DllTownmap_vtable_0000F1A4* view);
+    __forceinline void SetSelected(bool on) { m_7c = on ? 1 : 0; }
     Unk_DllTownmap_Context *m_78;
     u8 m_7c;  // +0x7c, 2 fn
     u8 unk_7D[0x3];
