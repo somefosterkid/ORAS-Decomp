@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "iface/Unk_iface_xy_system_sequence_ICommand.h"
+#include "DllSequence/Unk_SeqModelLoad.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_00018A64_Poly {
@@ -28,13 +29,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     Unk_DllSequence_vtable_00018A64_Poly *m_2c;  // +0x2c, 3 fn, slots called 0x4
-    u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 1 fn
-    u32 m_38;  // +0x38, 1 fn
-    u32 m_3c;  // +0x3c, 1 fn
-    u32 m_40;  // +0x40, 1 fn
-    void * m_44;  // +0x44, 1 fn
-    void * m_48;  // +0x48, 2 fn
+    Unk_SeqModelLoad m_30;  // the load request (DllSequence:0x0000DBB4)
 };
 
 // 32-bit layout: 0x4c bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x11)

@@ -23,7 +23,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u8 unk_2B[0x1];
-    u8 m_2c;  // +0x2c, landlint_m2c owner fold
+    u32 m_2c;  // +0x2c, read from the script (DllSequence:0x0000ED78)
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 2 fn
