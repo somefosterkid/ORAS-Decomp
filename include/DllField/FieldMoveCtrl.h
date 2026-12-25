@@ -7,6 +7,7 @@
 #include "DllField/Unk_DllField_0009224C.h"
 #include "DllField/Unk_DllField_MoveInputRec.h"
 #include "DllField/FieldMovePair.h"
+#include "DllField/FieldMoveQuery.h"
 #include "proto/sub_004C8604.h"
 
 struct FieldMoveActor;
@@ -71,17 +72,6 @@ struct FieldMoveSlot {
     u8 pad_24[0x18];
 };
 
-// what sub_DllField_00090314 builds for sub_DllField_0008DC8C
-struct FieldMoveQuery {
-    void *m_0;
-    void *m_4;
-    u8 m_8[0x8];
-    f32 m_10;
-    u8 m_14[0x20];
-    u8 m_34;
-    u8 m_35[3];
-};
-
 struct FieldMoveSub58 {
     u8 pad_0[0x46];
 };
@@ -128,7 +118,9 @@ struct FieldMoveCtrl {
     u8 m_6BD;
     u8 pad_6BE;
     u8 m_6BF;
-    u8 pad_6C0[0x80];
+    FieldMoveQuery m_6C0;
+    FieldMoveQuery m_6F8;  // the cell the actor moves to (DllField 0x000DDDB0)
+    u8 pad_730[0x10];
     FieldMoveSlot m_740;
     FieldMoveSlot m_77C;
     u8 pad_7B8[9];
