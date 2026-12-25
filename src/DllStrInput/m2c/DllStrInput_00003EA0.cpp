@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "types.h"
 #include "DllStrInput/Unk_StrInputCtx.h"
-extern "C" s32 sub_DllStrInput_000003C8(StrInputOwned *, s32, s32, s32);
+extern "C" s32 sub_DllStrInput_000003C8(StrInputOwned *, StrInputAnim *, s32, s32);
 extern "C" void *sub_DllStrInput_000003D0(void *);
 extern "C" s32 sub_DllStrInput_00002294(StrInputScreen *);
 extern "C" s32 sub_DllStrInput_000003D8(void *, u32);

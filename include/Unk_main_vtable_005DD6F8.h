@@ -7,6 +7,11 @@
 #include "proto/sub_main_0013FA78.h"
 
 struct Unk_main_Heap;
+// reached through m_1c: only the address of the part at +0x129A0 is taken (DllStrInput:0x0000647C)
+struct Unk_main_ArcImage {
+    u8 m_0[0x129A0];
+    u8 m_129A0[4];
+};
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DD6F8_Poly {
@@ -30,7 +35,8 @@ public:
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x4];
     u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x8];
+    Unk_main_ArcImage **m_1c;  // +0x1c
+    u8 unk_20[0x4];
     u32 m_24;  // +0x24, 1 fn
     u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 1 fn
