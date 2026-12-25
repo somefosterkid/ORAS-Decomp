@@ -63,10 +63,11 @@ struct Unk_DllBattle_Cmd_00070644 {
     u16 m_rest : 2;
     u32 m_args[8];
 
+    void Clear() { m_num = 0; }
     void Init(u16 id, u16 kind) {
-        m_id = id;
         m_kind = kind;
-        m_num = 0;
+        m_id = id;
+        Clear();
     }
     void Add(u32 v) {
         if (m_num < 8) {

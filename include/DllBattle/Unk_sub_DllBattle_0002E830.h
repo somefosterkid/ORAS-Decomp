@@ -10,10 +10,11 @@ struct Unk_DllBattle_0002E830_Str {
     u16 m_flags : 2;
     u32 m_args[8];
 
+    void ClearArgs() { m_argCount = 0; }
     void Setup(u32 type, u32 id) {
-        m_id = id;
         m_type = type;
-        m_argCount = 0;
+        m_id = id;
+        ClearArgs();
     }
     void AddArg(u32 arg) {
         if (m_argCount < 8) {

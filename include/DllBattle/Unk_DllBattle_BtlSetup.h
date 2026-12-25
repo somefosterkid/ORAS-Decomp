@@ -40,13 +40,22 @@ struct Unk_DllBattle_BtlWorkRef {
     FieldWork *m_0;
 };
 
+// the block at BtlRule +4
+struct Unk_DllBattle_BtlRuleField {
+    u8 unk_0[0x16];
+    u16 m_16;                         // handed on with a pokemon that used a special move (0x0002ED6C)
+};
+
 struct Unk_DllBattle_BtlRule {
     u8 m_0;
-    u8 m_1;
-    u8 unk_2[0x4b - 2];
+    u8 m_1;                           // 3 = three pokemon a side (0x0002ED6C)
+    u8 unk_2[2];
+    Unk_DllBattle_BtlRuleField m_4;
+    u8 unk_1c[0x4b - 0x1c];
     u8 m_4b;                          // +0x4b: 1 = no record is counted (0x0006A73C)
     u8 unk_4c[0x7c - 0x4c];
     Unk_DllBattle_BtlWorkRef *m_7c;
+    struct Unk_FSPart *m_80;          // the player's counters: import 0x00000BA8 (sub_004637CC) counts a used move there
 };
 
 // g6t1002: the object at BtlSetup +0x4 (passed with +0x8 to sub_DllBattle_0007969C).
