@@ -11,7 +11,7 @@
 
 static __forceinline void Place(u8 *data, u32 size, u32 *pos)
 {
-    u32 image[3];
+    void *image[3];
     image[0] = 0;
     image[1] = 0;
     image[2] = 0;

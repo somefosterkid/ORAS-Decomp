@@ -4,15 +4,28 @@
 
 #include "types.h"
 #include "Unk_Deletable.h"
+#include "Unk_main_vtable_005DE400.h"
+#include "main/Unk_sub_001EEEE0_Arg0.h"
 
 // element of Unk_main_vtable_005E1014::field_10 (slots guessed from the callers)
 struct Unk_PoolItem : Unk_Deletable {
-    virtual void vf2();
+    virtual s32 vf2();
     virtual void vf3();
     virtual void vf4();
     virtual s32 vf5();
     virtual s32 vf6();
     virtual void vf7();
+};
+
+// what field_14 points at (0x0047CDB8): the archive and the entry loaded from it
+struct Unk_PoolArchiveHandle;
+struct Unk_PoolArchive : Unk_Deletable {
+    Unk_PoolArchiveHandle *m_4;
+    Unk_sub_001EEEE0_Entry m_8;
+};
+struct Unk_PoolArchiveHandle {
+    u32 m_0;
+    Unk_PoolArchiveHandle *m_4;
 };
 
 // element of field_18
@@ -35,7 +48,7 @@ public:
     u8 field_C;  // +0xc, a guess: from 3 functions
     u8 unk_D[0x3];  // +0xd: nothing seen to use it
     Unk_PoolItem **field_10;  // +0x10, a guess: a pointer, from 7 functions
-    Unk_Deletable *field_14;  // +0x14, a guess: a pointer, from 7 functions
+    Unk_PoolArchive *field_14;  // +0x14, a guess: a pointer, from 7 functions
     Unk_SlotListener **field_18;  // +0x18, a guess: from 4 functions
 };
 
