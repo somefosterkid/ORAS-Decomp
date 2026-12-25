@@ -32,8 +32,14 @@ public:
     u8 m_39;  // +0x39, classgrow: game access sites
     u8 m_3a;
     u32 m_3c;
-    u32 m_40;
-    u32 m_44;
+    union {
+        u32 m_40;
+        f32 m_40f;  // PssProc copies it as a float (DllField 0x00070A80)
+    };
+    union {
+        u32 m_44;
+        f32 m_44f;
+    };
     u8 m_48;  // +0x48, classgrow: game access sites
     u8 unk_49[0x7];  // the allocation is 0x50 bytes
 };
