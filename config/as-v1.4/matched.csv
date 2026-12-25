@@ -12185,6 +12185,7 @@ where,symbol,source,key
 0x004EC874,sub_004EC874,src/main/unsorted/sub_004EC874.cpp,32255aea3d844e06
 0x004EC87C,sub_004EC87C,src/main/unsorted/sub_004EC87C.cpp,652ac67965bfd8bb
 0x004EC884,sub_004EC884,src/main/unsorted/sub_004EC884.cpp,3ae516632ffa80d5
+0x004EC88C,sub_main_004EC88C,src/main/g6t7172/main_004EC88C.cpp,118dddcf20eac250
 0x004ECA48,sub_main_004ECA48,src/main/landlint/fpreg/main_004ECA48.cpp,8d48cf618b469827
 0x004ECBBC,sub_main_004ECBBC,src/main/landlint/fpreg/main_004ECBBC.cpp,904e5bb47ad916b2
 0x004ED824,sub_main_004ED824,src/main/landlint/main_004ED824.cpp,aa695627b3b273b2
