@@ -4,7 +4,7 @@
 #include "DllBattle/BtlFxSlide.h"
 #include "DllBattle/sub_DllBattle_00000E08.h"
 
-extern "C" void sub_DllBattle_00089354(s32 arg0, BtlFxSlide *slide)
+extern "C" void sub_DllBattle_00089354(BtlTask *arg0, BtlFxSlide *slide)
 {
     BtlFxSlide *slide_c = slide;
     slide_c->m_value += slide_c->m_speed;
