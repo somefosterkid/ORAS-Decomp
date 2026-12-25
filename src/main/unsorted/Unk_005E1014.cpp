@@ -31,3 +31,9 @@ void Unk_main_vtable_005E1014::vf2()
     field_14 = 0;
     field_18 = 0;
 }
+
+//! 0x0047DBF8 _ZN24Unk_main_vtable_005E1014D1Ev
+Unk_main_vtable_005E1014::~Unk_main_vtable_005E1014()
+{
+    Unk_main_vtable_005E1014::vf2();
+}

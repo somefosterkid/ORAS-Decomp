@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DDC24.h"
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
+#include "Unk_DllUSPokecen_vtable_00001094.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSGymEsper_vtable_00002178_Poly {
@@ -79,9 +81,9 @@ struct Unk_DllUSGymEsper_vtable_00002178_Poly {
 // module DllUSGymEsper; vtable of 14 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::FieldUniqueSequence at +0x0
-class Unk_DllUSGymEsper_vtable_00002178 {
+class Unk_DllUSGymEsper_vtable_00002178 : public Unk_iface_field_FieldUniqueSequence {
 public:
-    Unk_DllUSGymEsper_vtable_00002178();  // ctor DllUSGymEsper:00001288
+    Unk_DllUSGymEsper_vtable_00002178(Unk_Pokecen_Owner *owner);  // ctor DllUSGymEsper:00001288
     virtual ~Unk_DllUSGymEsper_vtable_00002178();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -95,15 +97,15 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u32 m_4;  // +0x4, 1 fn
-    void * m_8;  // +0x8, 3 fn
-    void * m_c;  // +0xc, 3 fn
+    Unk_Pokecen_Owner *m_8;  // +0x8, 3 fn
+    Unk_Pokecen_Object *m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 4 fn
     Unk_DllUSGymEsper_vtable_00002178_Poly *m_14;  // +0x14, 1 fn, slots called 0xcc,0xd4,0xe8,0x100,0x108
     u32 m_18;  // +0x18, 1 fn
     u8 unk_1C[0x4];
-    Unk_main_vtable_005DDC24 m_20[13];  // +0x20..0x16c: H3dContent array, the destructor destroys it (g6t944)
-    u8 unk_16C[0x25];
+    Unk_main_vtable_005DDC24 m_20[13];  // +0x20..0x18c: H3dContent array, the destructor destroys it (g6t944)
+    u8 unk_18C[0x4];
+    u8 m_190;  // +0x190
     u8 m_191;  // +0x191, 2 fn
 };
 

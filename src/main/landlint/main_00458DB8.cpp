@@ -1,4 +1,5 @@
 //! 0x00458DB8 _ZN24Unk_main_vtable_005E06ACD1Ev
+//! 0x00458CC0 _ZN24Unk_main_vtable_005E06ACD0Ev
 #include "types.h"
 #include "Unk_main_vtable_005E06AC.h"
 #include "proto/_ZdlPv.h"

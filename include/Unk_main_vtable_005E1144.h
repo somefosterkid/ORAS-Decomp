@@ -12,6 +12,7 @@ u32 sub_00133218(u32 a, u32 b);
 // HeroIcon (RTTI), derived from PlayerIcon (Unk_main_vtable_005E0FD0, fields +0x4..+0x17)
 class Unk_main_vtable_005E1144 : public Unk_main_vtable_005E0FD0 {
 public:
+    Unk_main_vtable_005E1144();  // 0x0047F1B8
     virtual ~Unk_main_vtable_005E1144();  // slots 0,1
     virtual void vf9();
     virtual void vf11();  // slot 11

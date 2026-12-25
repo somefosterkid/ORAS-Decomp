@@ -40,7 +40,10 @@ public:
         u32 m_24;
         f32 m_24f;  // most creators copy it as a word
     };
-    u32 m_28;
+    union {
+        u32 m_28;
+        f32 m_28f;
+    };
     u32 m_2c;
     u8 m_30[0x400];
     Unk_DllField_vtable_0010AA50 *m_430;  // the running sub-process
