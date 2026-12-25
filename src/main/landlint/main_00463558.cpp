@@ -9,26 +9,26 @@ static __forceinline bool IsIndexValid(u32 i, u32 n) {
     }
     return true;
 }
-extern "C" u32 sub_main_00463558(Unk_IdLists *arg0, s32 arg1) {
-    u32 sp0;
-    Unk_IdEntry *temp_r1_c;
-    Unk_IdEntry *temp_r1;
-    s32 var_hi;
-    u16 temp_r3;
-    u32 var_r0;
-    sub_main_00463474(arg0, arg1);
-    temp_r1 = sub_main_004EA3C4(arg0, arg1, &sp0);
-    temp_r1_c = temp_r1;
-    var_r0 = 0;
-    if (IsIndexValid(0, sp0)) {
+extern "C" u32 sub_main_00463558(Unk_IdLists *idLists, s32 value) {
+    u32 value2;
+    Unk_IdEntry *idEntry;
+    Unk_IdEntry *idEntry2;
+    s32 value3;
+    u16 value4;
+    u32 index;
+    sub_main_00463474(idLists, value);
+    idEntry2 = sub_main_004EA3C4(idLists, value, &value2);
+    idEntry = idEntry2;
+    index = 0;
+    if (IsIndexValid(0, value2)) {
         do {
-            temp_r3 = temp_r1_c[var_r0].m_id;
-            var_hi = (u32) temp_r3 > 0U;
-            if (temp_r3 != 0) {
-                var_r0 += 1;
-                var_hi = sp0 > var_r0;
+            value4 = idEntry[index].m_id;
+            value3 = (u32) value4 > 0U;
+            if (value4 != 0) {
+                index += 1;
+                value3 = value2 > index;
             }
-        } while (var_hi);
+        } while (value3);
     }
-    return var_r0;
+    return index;
 }

@@ -40,7 +40,7 @@ extern "C" s32 sub_main_0034A7E4(Unk_main_vtable_005DD0C0 *self) {
             req.m_1c = static_cast<Unk_main_Heap_Slot13 *>(sub_0012BCA4(0xC))->vf13();
             self->m_38->vf1(self, &req);
             self->m_14 = sub_main_0046CB34(self->m_10, &self->m_1c, self->m_8, self->m_c, &req);
-            { u32 *at = &self->m_28; *at = self->m_2c; }
+            { u32 *at = &self->m_28; *at = self->m_2c; }  // needed for the match
             result = 1;
         }
     }

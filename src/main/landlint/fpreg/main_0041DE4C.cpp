@@ -9,18 +9,18 @@
 #include "main/sub_main_0041E194.h"
 
 // softfp-evidence: DllSecretBaseQR 0x00003B4C puts the float at [sp] (core registers) before bl 0041DE4C
-extern "C" __softfp Unk_sub_0041DE4C_Obj *sub_main_0041DE4C(Unk_sub_0041DE4C_List *self, Unk_main_Heap *heap, void *arg2, Unk_main_Heap *nodeHeap, void *arg4, f32 value, u32 *arg6, Unk_sub_0041DE4C_Vec2 pos)
+extern "C" __softfp Unk_sub_0041DE4C_Obj *sub_main_0041DE4C(Unk_sub_0041DE4C_List *self, Unk_main_Heap *heap, void *ptr, Unk_main_Heap *nodeHeap, void *ptr2, f32 value, u32 *ptr3, Unk_sub_0041DE4C_Vec2 pos)
 {
-  Unk_main_Heap * nodeHeap_l = nodeHeap;
+  Unk_main_Heap * nodeHeap2 = nodeHeap;  // needed for the match
     Unk_sub_0041DE4C_Obj *obj = 0;
     if (self->m_4 != 0) {
         void *mem = sub_001235A8(sizeof(Unk_sub_0041DE4C_Obj), heap);
         if (mem != 0) {
-            obj = sub_main_0041DA90(mem, heap, arg2, *arg6);
+            obj = sub_main_0041DA90(mem, heap, ptr, *ptr3);
         }
-        void** p_data = &obj->m_c;
+        void** p_data = &obj->m_c;  // needed for the match
         void* data = *p_data;
-        s32 index = sub_main_0041DD0C(self, nodeHeap_l, arg4, data, value, pos.x, pos.y);
+        s32 index = sub_main_0041DD0C(self, nodeHeap2, ptr2, data, value, pos.x, pos.y);
         if (index != -1) {
             obj->m_4 = index;
             int const &c0 = 1; obj->m_7 = c0;
@@ -30,7 +30,7 @@ extern "C" __softfp Unk_sub_0041DE4C_Obj *sub_main_0041DE4C(Unk_sub_0041DE4C_Lis
                 }
             }
             if (obj != 0) {
-                Unk_sub_0041DE4C_Node *node = static_cast<Unk_sub_0041DE4C_Node *>(sub_001235A8(sizeof(Unk_sub_0041DE4C_Node), nodeHeap_l));
+                Unk_sub_0041DE4C_Node *node = static_cast<Unk_sub_0041DE4C_Node *>(sub_001235A8(sizeof(Unk_sub_0041DE4C_Node), nodeHeap2));
                 if (node != 0) {
                     node->m_0 = 0;
                     node->m_4 = 0;

@@ -7,7 +7,7 @@
 extern "C" __softfp void sub_main_004987FC(Unk_main_vtable_005E19E4 *self, Unk_main_vtable_005DE60C *, Unk_main_vtable_005DE60C *,
                                           u32 a3,  f32 u0, f32 v0, f32 f0, f32 f1, f32 f2, f32 f3, f32 v1, f32 u1, f32 f4, f32 w0, f32 w1) {
     f32 a = v0, b = f0;
-    f32 c = f3;
+    f32 c = f3;  // needed for the match
     if (data_0062F818 != 0) {
         self->m_c = 1;
         if (self->m_10 == 0) {

@@ -9,10 +9,9 @@ extern "C" void sub_main_00416864(void) {
     if (data_0062ACA8 != 0) {
         Unk_PoolAlloc **pool = sub_main_0040B000();
         Unk_List_0062ACA8 *list = data_0062ACA8;
-        Unk_PoolAlloc **pool_c = pool;
         if (list != 0) {
             Unk_Pair_004E56B0 *begin = list->m_8.m_10;
-            Unk_Ids_0062ACA8 *ids = &list->m_8;
+            Unk_Ids_0062ACA8 *ids = &list->m_8;  // needed for the match
             if (begin != 0) {
                 s32 bytes = reinterpret_cast<const char *>(ids->m_14) - reinterpret_cast<const char *>(begin);
                 u32 i = 0;
@@ -24,7 +23,7 @@ extern "C" void sub_main_00416864(void) {
                 ids->m_10 = 0;
                 ids->m_8 = 0;
             }
-            (*pool_c)->Free(list);
+            (*pool)->Free(list);
         }
         data_0062ACA8 = 0;
     }

@@ -43,7 +43,7 @@ extern "C" void sub_main_003F4710(Unk_sub_main_003F4710_Arg0 *self, void *param)
     if (self->m_E8.m_0 == 1) {
         field_RailLine *entry = sub_main_004D551C(self->m_8A0->m_7C, self->m_E8.m_4);
         if (entry) {
-            Vec3 &dir = self->m_FC;
+            Vec3 &dir = self->m_FC;  // needed for the match
             field_RailSystem *list = self->m_8A0->m_7C;
             field_RailPoint *from = sub_main_004D5D90(list, entry->from, entry->m_4);
             field_RailPoint *to = sub_main_004D5D90(list, entry->to, entry->m_4);

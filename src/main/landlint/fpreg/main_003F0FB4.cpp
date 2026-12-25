@@ -40,7 +40,7 @@ extern "C" s32 sub_main_003F0FB4(Unk_sub_main_003F0FB4_Arg0 *self, Unk_Time64 *n
     if (minutes > 2628000) {
         minutes = 2628000;
     }
-    u32 lastDay_in = lastDay;
+    u32 lastDay_in = lastDay;  // needed for the match
     sub_main_004649AC(self, now);
     if (minutes > 0) {
         *outMinutes = (s32)minutes;

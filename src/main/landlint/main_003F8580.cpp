@@ -10,7 +10,7 @@
 #include "gdata/main.h"
 
 extern "C" void sub_main_003F8580(field::mmodel::MoveModel *self, s32 id, u32 a2) {
-    s32 id_c = id;
+    s32 id2 = id;  // needed for the match
     u8 kind;
     if (a2 < 8U) {
         kind = data_00581CA0[a2];
@@ -31,8 +31,8 @@ extern "C" void sub_main_003F8580(field::mmodel::MoveModel *self, s32 id, u32 a2
             actor->m_1b0 = false;
         }
     }
-    sub_main_0019C740(self->sub_8fc, id_c, kind);
-    if (id_c != 0x52) {
+    sub_main_0019C740(self->sub_8fc, id2, kind);
+    if (id2 != 0x52) {
         self->unk_144 = 0.0f;
     }
 }

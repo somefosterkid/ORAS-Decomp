@@ -6,19 +6,19 @@
 #include "main/sub_main_0018F378.h"
 #include "main/sub_main_0033662C.h"
 
-extern "C" void sub_main_00333688(Unk_main_vtable_005DC668 *self, int param_2)
+extern "C" void sub_main_00333688(Unk_main_vtable_005DC668 *self, int value)
 {
   Unk_main_vtable_005DC668_Node *n;
 
-  if (param_2 == 0) {
+  if (value == 0) {
     self->m_param.m_muteFlag = 0;
   }
-  else if (param_2 == 1) {
+  else if (value == 1) {
     self->m_param.m_muteFlag = 1;
   }
   else {
-    if (!(param_2 == 2)) {
-      if (param_2 != 3) {
+    if (!(value == 2)) {
+      if (value != 3) {
         return;
       }
       for (n = self->m_head; n != 0; n = n->m_next) {

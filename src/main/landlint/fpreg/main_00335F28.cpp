@@ -34,15 +34,15 @@ extern "C" void sub_main_00335F28(Unk_SeqPlayer_0033600C *self) {
     if (buffer != 0) {
         lists = self->m_174;
         if (sub_main_001242E0(buffer->m_c) == 0) {
-            Unk_DList *list = &lists->m_20.m_list;
-            Unk_DNode *head = &lists->m_20.m_head;
+            Unk_DList *list = &lists->m_20.m_list;  // needed for the match
+            Unk_DNode *head = &lists->m_20.m_head;  // needed for the match
             sub_0017A868(list, head, &buffer->m_80);
         } else {
             if (buffer->m_78 != 0) {
                 sub_main_0032AAD4(buffer->m_24, buffer->m_78);
             }
-            Unk_DList *list = &lists->m_14.m_list;
-            Unk_DNode *head = &lists->m_14.m_head;
+            Unk_DList *list = &lists->m_14.m_list;  // needed for the match
+            Unk_DNode *head = &lists->m_14.m_head;  // needed for the match
             sub_0017A868(list, head, &buffer->m_80);
         }
         self->m_178 = 0;

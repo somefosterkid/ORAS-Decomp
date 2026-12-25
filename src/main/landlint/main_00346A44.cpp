@@ -10,7 +10,7 @@ extern "C" Unk_StrBuf_00139A34 *sub_main_00346A44(Unk_main_struct_00346554 *self
     u32 id;
     Unk_main_Entry_00346554 *entry;
     entry = &self->m_0[index];
-    Unk_main_Entry_00346554 *held = entry;
+    Unk_main_Entry_00346554 *held = entry;  // needed for the match
     mode = self->m_1e4;
     id = held->m_4;
     if (mode == 4) {

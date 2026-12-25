@@ -9,6 +9,6 @@ extern "C" void *sub_main_00184910(u32 size) {
     Unk_main_Block_00184910 *p;
     p = static_cast<Unk_main_Block_00184910 *>((data_006124E0.m_58 != 0) ? data_006124E0.m_58(total) : sub_main_002FE12C(total));
     Unk_main_Block_00184910 *user = p + 1;
-    { Unk_main_Block_00184910 *at_0 = p; at_0->m_0 = data_006124E0.m_5c; }
+    Unk_main_Block_00184910 *at_0 = p; at_0->m_0 = data_006124E0.m_5c;  // needed for the match
     return user;
 }

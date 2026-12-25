@@ -2,9 +2,9 @@
 #include "types.h"
 #include "proto/sub_main_004EA32C.h"
 
-extern "C" u16 sub_main_004EA314(Unk_IdLists *arg0, s32 arg1) {
+extern "C" u16 sub_main_004EA314(Unk_IdLists *idLists, s32 value) {
     u32 count;
-    Unk_IdEntry *entry = sub_main_004EA32C(arg0, arg1, &count);
+    Unk_IdEntry *entry = sub_main_004EA32C(idLists, value, &count);
     if (entry == 0) {
         return 0;
     }

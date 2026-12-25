@@ -10,23 +10,23 @@
 #include "main/sub_main_00410FB4.h"
 #include "main/sub_main_00412B34.h"
 #include "main/sub_main_004155CC.h"
-extern "C" s8 sub_main_004103F0(Unk_sub_main_00410760_Arg0 *self, s32 arg1, const u16 *name, s32 arg3) {
+extern "C" s8 sub_main_004103F0(Unk_sub_main_00410760_Arg0 *self, s32 value, const u16 *name, s32 value2) {
     s8 result = 0;
     if (self->m_20.m_0 != 0) {
         self->m_2c.m_0->m_8++;
         sub_main_00410FB4(self->m_2c.m_0, self->m_4);
         sub_main_0040B288(&self->m_2c);
-        if (arg3 != 0) {
+        if (value2 != 0) {
             self->m_2c.m_0->m_14++;
         }
         s32 len = Unk_WStrLen(name) + 1;
         void *buf = self->m_0->m_0->Alloc(len * sizeof(u16), 0x20);
         sub_main_004155CC(buf, len, name);
-        result = sub_main_00412B34(arg1, buf, 0);
+        result = sub_main_00412B34(value, buf, 0);
         if (result == 0) {
             Unk_Writer_00409940 writer;
             sub_main_00409CAC(&writer, self->m_0);
-            sub_main_004099D4(&writer, arg1, name, self->m_20.m_0, self->m_20.m_4);
+            sub_main_004099D4(&writer, value, name, self->m_20.m_0, self->m_20.m_4);
             result = writer.Result();
         }
         if (buf != 0) {

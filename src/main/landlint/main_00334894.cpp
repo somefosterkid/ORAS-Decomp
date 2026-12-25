@@ -13,10 +13,8 @@ extern "C" void sub_main_00334894(Unk_main_vtable_005DC73C *self) {
     self->m_54 = 0;
     self->m_55 = 0;
     self->m_52 = 0;
-    {
-        u32 *at = &self->m_58;
-        *at = 0;
-    }
+    u32 *at = &self->m_58;
+    *at = 0;
     self->m_f4 = 1.0f;
     self->m_f8 = 0x7F;
     self->m_f9 = 0;

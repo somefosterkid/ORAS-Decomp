@@ -2,7 +2,7 @@
 #include "Unk_FrameValueTable.h"
 
 static __forceinline const Unk_FrameValue* FindKey(const Unk_FrameValueTable* curve, f32 frame) {
-    f32 time = frame;
+    f32 time = frame;  // needed for the match
     const Unk_FrameValue* key = curve->m_keys;
     if (key->m_frame > frame) {
         return key;

@@ -12,7 +12,7 @@ static inline void FreeMemory_003254D8(void *memory) {
 }
 
 extern "C" void sub_main_003254D8(Unk_main_vtable_005DBED8 *self, nw::lyt::AnimTransform *anim) {
-    Unk_DList *list = &self->m_animTransList;
+    Unk_DList *list = &self->m_animTransList;  // needed for the match
     f_main_0017A828(list, &anim->m_link);
     if (anim != 0) {
         anim->Slot00();

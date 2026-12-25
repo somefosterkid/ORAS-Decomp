@@ -16,7 +16,7 @@ extern "C" s32 sub_main_0048E978(Unk_main_struct_0048EC18 *self) {
     u8 id = self->m_10.m_1;
     if (id != 9) {
         if (self->m_10.m_0 != 0) callEntry(id);
-        { u8 z = 0; if (self->m_10.m_0 != z) self->m_10.m_0 = z; }
+        { u8 z = 0; if (self->m_10.m_0 != z) self->m_10.m_0 = z; }  // needed for the match
     }
     u8 id2 = self->m_12.m_1;
     if (id2 != 9 && self->m_12.m_0 != 0) {

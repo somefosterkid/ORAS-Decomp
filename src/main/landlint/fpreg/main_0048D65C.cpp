@@ -16,7 +16,7 @@ static __forceinline void Reset(Unk_main_0048D65C_Self *s) {
     s->m_28.m_10 = 0.0f;
 }
 extern "C" void sub_main_0048D65C(Unk_main_0048D65C_Self *self, Unk_main_Heap13 *a1, Unk_main_Heap13 *a2, u8 a3, const Unk_main_0048D65C_Param *a4) {
-    Unk_main_Heap13 *second = a2;
+    Unk_main_Heap13 *second = a2;  // needed for the match
     if (self->m_48 == 0) {
         Unk_main_Heap *heap = sub_001120AC(a1->vf13(), 0x66, 0x7000, 0, 0);
         void *mem = sub_main_001235A8(sizeof(Unk_main_0048D65C_Holder), heap);

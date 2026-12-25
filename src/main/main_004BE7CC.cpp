@@ -16,9 +16,9 @@ extern "C" u32 *sub_main_004BE7CC(Unk_main_vtable_005DC048 *self, u32 *cmd, s32 
     if (self->m_fa != 0 && self->m_e0 != 0 && self->m_100 != 0) {
         u32 *next = adj(gfx, cmd);
         Unk_main_vtable_005DC048_104 *m = self->m_104;
-        Unk_main_vtable_005DC048_104 *mat = m;
+        Unk_main_vtable_005DC048_104 *mat = m;  // needed for the match
         if (!(mat->m_9 & 1)) {
-            Unk_main_vtable_005DBEB4 *a3 = gfx;
+            Unk_main_vtable_005DBEB4 *a3 = gfx;  // needed for the match
             u8 k = self->m_fe;
             if (k != 0 || (mat->m_8 == 0 && a3 != 0)) sub_main_00327190(self, a3, k);
         }

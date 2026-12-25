@@ -5,32 +5,32 @@
 #include "main/Unk_main_0049A658.h"
 
 //! 0x00461714 sub_main_00461714
-extern "C" s32 sub_main_00461714(Unk_main_struct_00461714 *arg0, s32 arg1, s32 arg2) {
-    Unk_main_struct_00461714 *arg0_c94 = arg0;
-    Unk_main_struct_00461714 *arg0_c = arg0_c94;
-    u32 temp_r0;
-    u32 temp_r3;
-    u32 var_r1;
-    Unk_main_struct_00461714_0 *temp_r0_2;
+extern "C" s32 sub_main_00461714(Unk_main_struct_00461714 *object, s32 result, s32 value) {
+    Unk_main_struct_00461714 *object2 = object;  // needed for the match
+    Unk_main_struct_00461714 *object3 = object2;  // needed for the match
+    u32 value2;
+    u32 value3;
+    u32 value4;
+    Unk_main_struct_00461714_0 *object4;
 
-    if (arg0_c->m_0 == 0) {
+    if (object3->m_0 == 0) {
         sub_main_0011F074(0, 0, 0);
     }
-    if (arg2 != 0) {
-        temp_r0_2 = arg0_c->m_0;
-        s32 arg1_t74 = arg1;
-        var_r1 = temp_r0_2->m_30c + arg1_t74;
-        if (var_r1 > 0xFFU) {
-            var_r1 = 0xFF;
+    if (value != 0) {
+        object4 = object3->m_0;
+        s32 value5 = result;  // needed for the match
+        value4 = object4->m_30c + value5;
+        if (value4 > 0xFFU) {
+            value4 = 0xFF;
         }
-        { u8 *g_30c = &temp_r0_2->m_30c; (*g_30c) = (u8) var_r1; }
+        { u8 *g_30c = &object4->m_30c; (*g_30c) = (u8) value4; }  // needed for the match
 }
-    temp_r0 = arg0_c->m_0->m_308;
-    temp_r3 = temp_r0 + arg1;
-    if (temp_r3 > 0xF423FU) {
-        { u32 *g_308 = &arg0_c->m_0->m_308; (*g_308) = 0xF423FU;
-        return 0xF423F - temp_r0; }
+    value2 = object3->m_0->m_308;
+    value3 = value2 + result;
+    if (value3 > 0xF423FU) {
+        { u32 *ptr = &object3->m_0->m_308; (*ptr) = 0xF423FU;  // needed for the match
+        return 0xF423F - value2; }
 }
-    { u32 *g_308 = &arg0_c->m_0->m_308; (*g_308) = temp_r3;
-    return arg1; }
+    { u32 *ptr = &object3->m_0->m_308; (*ptr) = value3;  // needed for the match
+    return result; }
 }

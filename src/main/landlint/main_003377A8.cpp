@@ -3,7 +3,7 @@
 #include "main/sub_main_00337A90.h"
 extern "C" void sub_main_003377A8(Vec3 *out, u32 *flags, Unk_Rec337330 *rec, f32 t) {
     const f32 *at1;
-    u32 *flags_c = flags;
+    u32 *flags2 = flags;
     f32 frac;
     f32 frame;
     u32 result;
@@ -22,12 +22,12 @@ extern "C" void sub_main_003377A8(Vec3 *out, u32 *flags, Unk_Rec337330 *rec, f32
     frac = frame - (f32) i;
     if (frac == 0.0f) {
         *out = k0->m_value;
-        result = k0->m_flags | *flags_c;
+        result = k0->m_flags | *flags2;
     } else {
         if (rec->m_04 == frame) {
             next = i + 1;
             *out = rec->m_keys[next].m_value;
-            u32 *f = flags_c;
+            u32 *f = flags2;
             *f |= rec->m_keys[next].m_flags;
             return;
         }
@@ -37,7 +37,7 @@ extern "C" void sub_main_003377A8(Vec3 *out, u32 *flags, Unk_Rec337330 *rec, f32
         at1 = &k0->m_value.y;
         out->y = *at1 + (frac * (k1->m_value.y - *at1));
         out->z = k0->m_value.z + (frac * (k1->m_value.z - k0->m_value.z));
-        result = (k0->m_flags & k1->m_flags) | *flags_c;
+        result = (k0->m_flags & k1->m_flags) | *flags2;
     }
-    *flags_c = result;
+    *flags2 = result;
 }

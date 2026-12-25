@@ -45,11 +45,9 @@ extern "C" s32 sub_main_001FDD38(Unk_main_vtable_005D4C40 *self, u32 id, u32 key
     self->field_A = 0;
     self->field_B = 0;
     sub_00145334(self->m_block, &block, sizeof(block));
-    {
-        Unk_main_vtable_005D4C40 *s = self;
-        s32 rc = sub_main_001FD148(s, &s->m_h1fc, s->unk_21C, s->m_3a8, 0);
-        result = rc;
-    }
+    Unk_main_vtable_005D4C40 *s = self;  // needed for the match
+    s32 rc = sub_main_001FD148(s, &s->m_h1fc, s->unk_21C, s->m_3a8, 0);
+    result = rc;
     if ((s32)(result & 0x80000000) < 0) {
         self->field_4 = 0;
         sub_main_001FDF2C(self, 1);
@@ -58,7 +56,7 @@ extern "C" s32 sub_main_001FDD38(Unk_main_vtable_005D4C40 *self, u32 id, u32 key
         }
         return result;
     }
-    Unk_main_vtable_005D4C40 *t = self;
+    Unk_main_vtable_005D4C40 *t = self;  // needed for the match
     result = sub_main_001FD148(t, &t->m_h3ac, t->unk_3CC, t->m_558, 1);
     if ((s32)(result & 0x80000000) < 0) {
         self->field_4 = 0;

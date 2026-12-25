@@ -5,13 +5,13 @@
 #include "main/sub_main_0031C7E4.h"
 #include "main/sub_main_0031CBEC.h"
 #include "main/sub_main_0031CD3C.h"
-extern "C" s32 sub_main_0031C55C(nw::gfx::SceneNode *arg0, nw::os::IAllocator *arg1, s32 arg2) {
+extern "C" s32 sub_main_0031C55C(nw::gfx::SceneNode *node, nw::os::IAllocator *allocator, s32 value) {
     nw::gfx::Result result;
-    result |= sub_main_0031C7E4(arg0, arg1, arg2);
+    result |= sub_main_0031C7E4(node, allocator, value);
     if (result.IsFailure()) return result.m_Code;
-    arg0->m_Children.m_Owner = arg0;
-    result |= sub_main_0031CBEC(arg0, arg1);
+    node->m_Children.m_Owner = node;
+    result |= sub_main_0031CBEC(node, allocator);
     if (result.IsFailure()) return result.m_Code;
-    result |= sub_main_0031CD3C(arg0, arg1);
+    result |= sub_main_0031CD3C(node, allocator);
     return result.m_Code;
 }

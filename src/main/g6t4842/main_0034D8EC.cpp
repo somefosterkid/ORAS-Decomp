@@ -7,8 +7,8 @@
 
 extern "C" void sub_main_0034D8EC(Unk_main_struct_0034D768 *self, u32 visible) {
     sub_main_0034D964(self, data_005F3DC0[self->m_1c].m_0->m_0, visible);
-    const int &k50 = 0x50;
-    const int &k52 = 0x52;
+    const int &k50 = 0x50;  // needed for the match
+    const int &k52 = 0x52;  // needed for the match
     sub_main_0034D964(self, k50, visible);
     sub_main_0034D964(self, k52, visible);
     if (self->m_34 != 0) {

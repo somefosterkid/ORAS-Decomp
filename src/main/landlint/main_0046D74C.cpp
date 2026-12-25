@@ -7,27 +7,26 @@
 #include "main/sub_main_004D3078.h"
 #include "main/sub_main_004D34C0.h"
 #include "main/sub_main_004D3464.h"
-extern "C" int sub_main_0046D74C(Unk_ActorHandle *param_1)
+extern "C" int sub_main_0046D74C(Unk_ActorHandle *actorHandle)
 {
-  Unk_ActorHandle *param_1_c = param_1;
-  u8 bVar1;
+  u8 count;
   Unk_main_vtable_005DE8D4 *mon;
-  int iVar2;
-  int iVar3;
-  u32 uVar4;
-  int iVar5;
+  int value;
+  int value2;
+  u32 index;
+  int result;
   
-  bVar1 = param_1_c->GetMemberCount();
-  iVar5 = 0;
-  for (uVar4 = 0; uVar4 < bVar1; uVar4 = uVar4 + 1) {
-      mon = sub_main_004D38E0(reinterpret_cast<Unk_003B62C8 *>(param_1_c),uVar4);
-      if ((((mon != 0) && (iVar3 = sub_main_004D3078(mon), iVar3 == 0)) &&
-          (iVar3 = sub_main_004D3024(mon,2), iVar3 == 0)) &&
-         ((iVar3 = sub_main_004D34C0(mon), iVar3 == 0 &&
-          (iVar2 = sub_main_004D3464(mon), iVar2 == 0)))) {
-        iVar5 = iVar5 + 1;
+  count = actorHandle->GetMemberCount();
+  result = 0;
+  for (index = 0; index < count; index = index + 1) {
+      mon = sub_main_004D38E0(reinterpret_cast<Unk_003B62C8 *>(actorHandle),index);
+      if ((((mon != 0) && (value2 = sub_main_004D3078(mon), value2 == 0)) &&
+          (value2 = sub_main_004D3024(mon,2), value2 == 0)) &&
+         ((value2 = sub_main_004D34C0(mon), value2 == 0 &&
+          (value = sub_main_004D3464(mon), value == 0)))) {
+        result = result + 1;
       }
   }
-  return iVar5;
+  return result;
 }
 

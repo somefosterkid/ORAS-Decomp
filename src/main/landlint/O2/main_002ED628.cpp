@@ -7,7 +7,7 @@
 
 extern "C" void *sub_main_002ED628(Unk_ResRef_002ED628 *res, Unk_Heap *heap)
 {
-    Unk_Heap *allocator = heap;
+    Unk_Heap *allocator = heap;  // needed for the match
     s32 n = 0;
     switch (*res->m_Data) {
     case 0x100000: n = 0x24; break;

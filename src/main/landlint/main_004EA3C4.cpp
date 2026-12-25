@@ -18,8 +18,7 @@ extern "C" Unk_IdEntry *sub_main_004EA3C4(Unk_IdLists *a, s32 kind, u32 *count) 
     default: {
         sub_00126174(0, 0, 0);
         u32 n = 0;
-        Unk_IdEntry *l = 0;
-        return Give(l, n, count);
+        return Give(0, n, count);
     }
     }
 }

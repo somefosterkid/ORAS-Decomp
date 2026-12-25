@@ -31,8 +31,8 @@ void sub_0036B2B0(Unk_FactorySlot* self, Unk_main_Heap* heap) {
         sub_main_001F393C(self->m_10.m_30, *self->m_0);
         break;
     case 0x40: {
-        s32 val_2 = 0x8A8;
-        self->m_10.m_40 = static_cast<Unk_main_001F38BC*>(AllocObj(heap, val_2));
+        s32 size2 = 0x8A8;
+        self->m_10.m_40 = static_cast<Unk_main_001F38BC*>(AllocObj(heap, size2));
         sub_main_001F38BC(self->m_10.m_40, *self->m_0);
         break;
     }

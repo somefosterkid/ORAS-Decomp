@@ -15,7 +15,7 @@ static inline Unk_main_flow_0011CE58_Object *At(Unk_main_flow_0011CE58_Table *ta
     }
     return 0;
 }
-extern "C" void sub_main_003896D4(Unk_main_vtable_005DDF40 *self, Unk_main_vtable_005DECDC *node, Unk_DllField_vtable_00107604 *camera, u32 param_4) {
+extern "C" void sub_main_003896D4(Unk_main_vtable_005DDF40 *self, Unk_main_vtable_005DECDC *node, Unk_DllField_vtable_00107604 *camera, u32 value) {
     s32 a;
     s32 b;
     sub_main_0038C070(self, camera, 0, &a, &b);
@@ -27,6 +27,6 @@ extern "C" void sub_main_003896D4(Unk_main_vtable_005DDF40 *self, Unk_main_vtabl
     if (camera->m_94 != 0) {
         main = camera->m_94;
     }
-    sub_main_0038D400(self, node, camera->m_98s[0], first, camera->m_98s[1], second, 0, main, param_4);
+    sub_main_0038D400(self, node, camera->m_98s[0], first, camera->m_98s[1], second, 0, main, value);
     sub_main_0038CFE0(self, camera, 0, a, b);
 }

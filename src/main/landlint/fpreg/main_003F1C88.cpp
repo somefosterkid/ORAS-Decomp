@@ -21,7 +21,7 @@ extern "C" void sub_main_003F1C88(field::mmodel::MoveModel *model, FieldMoveQuer
         u32 *at_0 = &model->flags_08.bits;
         *at_0 = model->flags_08.bits | 0x04000000;
     }
-    field::mmodel::MoveModel *model_s = model;
+    field::mmodel::MoveModel *model_s = model;  // needed for the match
     model_s->sub_90 = model_s->sub_bc;
     model_s->unk_14c = model_s->unk_148;
     sub_main_0019C570(&rec_38, model_s->ptr_8a0->m_7c, model_s->ptr_8a0, &model_s->sub_bc);

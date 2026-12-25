@@ -9,7 +9,7 @@
 extern "C" s32 sub_main_004E4440(Unk_004E43CC *p, s32 id) {
     s32 i = p->FindIndex(id);
     if (i != 12) {
-        Unk_004E43CC_Entry &e = p->m_8[i];
+        Unk_004E43CC_Entry &e = p->m_8[i];  // needed for the match
         if (!e.m_8) {
         Unk_MoveModel_004E3FCC *o = sub_main_004E3870(p->m_0, e.m_4);
         if (o != 0) {

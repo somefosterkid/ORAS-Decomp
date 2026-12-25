@@ -22,7 +22,7 @@ extern "C" void sub_main_0045E1C0(Unk_main_vtable_005E091C *self, const Unk_Time
     SetMonth(self, date);
     SetDay(self, date);
     self->m_448 = Clamp<u32>(score, 0, 9999999);
-    Unk_main_vtable_005E091C *self_s_s = self;
+    Unk_main_vtable_005E091C *self_s_s = self;  // needed for the match
     self_s_s->m_44c = (u8)Clamp<u32>(count, 0, 99);
     self_s_s->m_447 = 1;
 }

@@ -6,14 +6,14 @@
 extern "C" void sub_main_00337918(Unk_CamFocusMtx_00482B70 *out, u32 *flags, Unk_Rec337330 *rec, f32 frame) {
     f32 t;
     u32 result;
-    Unk_Rec337330 *src = rec;
+    Unk_Rec337330 *src = rec;  // needed for the match
     if (rec->m_flags & 1) {
         t = rec->m_00;
     } else {
         t = sub_main_00337A90(src, frame);
     }
     u32 i = (u32) t;
-    Unk_CurveKey *k = &src->m_keys[i];
+    Unk_CurveKey *k = &src->m_keys[i];  // needed for the match
     f32 frac = t - (f32) i;
     if (frac == 0.0f) {
         out->m[0][3] = k->m_value.x;

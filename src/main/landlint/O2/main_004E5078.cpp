@@ -4,19 +4,19 @@
 #include "main/Unk_batch_004D3964.h"
 #include "Unk_GroupLists_004416FC.h"
 
-extern "C" u16 sub_main_004E5078(const Unk_004E5078_Grid *arg0, u32 arg1, u32 arg2) {
-    u32 arg2_c = arg2;
-    u32 var_r5;
-    u32 var_r6;
-    var_r6 = arg1;
-    var_r5 = arg2_c;
-    if (arg1 >= (u32) (arg0->m_e * 4)) {
+extern "C" u16 sub_main_004E5078(const Unk_004E5078_Grid *grid, u32 value, u32 value2) {
+    u32 value3 = value2;  // needed for the match
+    u32 value4;
+    u32 value5;
+    value5 = value;
+    value4 = value3;
+    if (value >= (u32) (grid->m_e * 4)) {
         sub_00126174(0, 0, 0);
-        var_r6 = 0;
+        value5 = 0;
     }
-    if (var_r5 >= (u32) (arg0->m_10 * 4)) {
+    if (value4 >= (u32) (grid->m_10 * 4)) {
         sub_00126174(0, 0, 0);
-        var_r5 = 0;
+        value4 = 0;
     }
-    return arg0->m_14[var_r6 + (arg0->m_e * var_r5 * 4)];
+    return grid->m_14[value5 + (grid->m_e * value4 * 4)];
 }

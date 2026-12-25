@@ -6,9 +6,9 @@
 #include "proto/sub_main_003B4458.h"
 #include "main/sub_main_003B2F34.h"
 #include "main/sub_main_003B30B0.h"
-extern "C" void sub_main_0046E9A8(Unk_main_vtable_005DE8D4 *self, u32 arg1, u32 arg2, u32 arg3) {
+extern "C" void sub_main_0046E9A8(Unk_main_vtable_005DE8D4 *self, u32 kind, u32 value, u32 value2) {
     if (sub_main_00153310(self) == 0x2A4) {
-        if (arg1 >= 0xAU) {
+        if (kind >= 0xAU) {
             sub_00126174(0, 0, 0);
             sub_main_003B4458(reinterpret_cast<Unk_main_CueReader *>(self), 0);
             /* Duplicate return node #5. Try simplifying control flow for better match */
@@ -16,8 +16,8 @@ extern "C" void sub_main_0046E9A8(Unk_main_vtable_005DE8D4 *self, u32 arg1, u32 
             sub_main_003B30B0(self, 0);
             return;
         }
-        sub_main_003B4458(reinterpret_cast<Unk_main_CueReader *>(self), arg1);
-        if (arg1 != 0) {
+        sub_main_003B4458(reinterpret_cast<Unk_main_CueReader *>(self), kind);
+        if (kind != 0) {
             sub_main_003B30B0(self, 5);
             return;
         }

@@ -3,28 +3,28 @@
 #include "DllBattleVideoPlayer/Sheet.h"
 #include "main/Unk_main_data_006179FC.h"
 
-extern "C" u32 sub_main_0014EAA0(u32 param_1, u32 param_2)
+extern "C" u32 sub_main_0014EAA0(u32 count, u32 value)
 {
-    u32 uVar2;
+    u32 value2;
     u32 xo_r1;
-    u32 uVar3;
-    bool bVar4;
+    u32 count2;
+    bool flag;
     Unk_main_Rec_006179FC rec;
-    if ((param_1 == 0x2d2 || ((int) ((param_1 == 0x2d2) ? 0 : param_1 - 0x200)) == 0xd3) || (((int)0x2D1) < param_1)) {
+    if ((count == 0x2d2 || ((int) ((count == 0x2d2) ? 0 : count - 0x200)) == 0xd3) || (((int)0x2D1) < count)) {
         return 0;
     }
-    if (param_2 != 0) {
-        sub_00145334(&rec, data_006179FC.m_4 + param_1, sizeof(rec));
-        uVar2 = (u32)rec.m_1c;
-        bVar4 = uVar2 == 0;
-        uVar3 = xo_r1;
-        if (!bVar4) {
-            uVar3 = (u32)rec.m_20;
+    if (value != 0) {
+        sub_00145334(&rec, data_006179FC.m_4 + count, sizeof(rec));
+        value2 = (u32)rec.m_1c;
+        flag = value2 == 0;
+        count2 = xo_r1;
+        if (!flag) {
+            count2 = (u32)rec.m_20;
         }
-        if (!bVar4 && param_2 < uVar3) {
+        if (!flag && value < count2) {
             s32 val = 1;
-            return uVar2 + (param_2 - val);
+            return value2 + (value - val);
         }
     }
-    return param_1;
+    return count;
 }

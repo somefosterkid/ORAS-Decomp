@@ -18,7 +18,7 @@ static __forceinline u32 OptionSize(s32 kind) {
     return size;
 }
 extern "C" void sub_main_002EDBDC(nw::os::MemorySizeCalculator *calc, const nw::gfx::ResSizedOptionData *const *option) {
-    const nw::gfx::ResSizedOptionData *const *option_c = option;
-    u32 size = OptionSize((*option_c)->m_Kind);
+    const nw::gfx::ResSizedOptionData *const *option2 = option;
+    u32 size = OptionSize((*option2)->m_Kind);
     calc->Add(size, 4);
 }

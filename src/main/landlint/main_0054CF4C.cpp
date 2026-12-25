@@ -7,9 +7,6 @@ static __forceinline s32 CountOf(Unk_main_GridView *view) {
     }
     return 0;
 }
-static __forceinline f32 PageW(Unk_main_GridView *view) {
-    return view->m_fixedPage48 ? view->m_pageW38 : sub_main_004C41B0(view);
-}
 extern "C" s32 sub_main_0054CF4C(s32 self, s32 msg, Unk_main_GridBoundsArg *arg) {
     switch (msg) {
     case 9:
@@ -17,8 +14,8 @@ extern "C" s32 sub_main_0054CF4C(s32 self, s32 msg, Unk_main_GridBoundsArg *arg)
             Unk_main_GridView *view = arg->m_view0;
             s32 pages = view->m_pages58;
             if (pages > 0) {
-                f32 w = PageW(view);
-                f32 n = pages;
+                f32 w = view->m_fixedPage48 ? view->m_pageW38 : sub_main_004C41B0(view);
+                f32 n = pages;  // needed for the match
                 view->m_x2c = arg->m_x8 + n * w * (f32)((s32)((view->m_x2c - arg->m_x8) / (n * w)) + 1);
             }
             return 1;
@@ -29,10 +26,10 @@ extern "C" s32 sub_main_0054CF4C(s32 self, s32 msg, Unk_main_GridBoundsArg *arg)
             f32 x = arg->m_x8;
             f32 cnt = (f32) CountOf(view);
             f32 y = view->m_offset54 + cnt * view->m_cellH28;
-            Unk_main_GridView * view_in = view;
+            Unk_main_GridView * view_in = view;  // needed for the match
             f32 yo = view_in->m_y30;
             view_in->m_x2c = x;
-            f32 rhs = yo;
+            f32 rhs = yo;  // needed for the match
             view_in->m_y30 = y + rhs;
             return 3;
         }

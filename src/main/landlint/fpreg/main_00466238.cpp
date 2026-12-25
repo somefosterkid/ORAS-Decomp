@@ -12,7 +12,7 @@ static __forceinline bool IsUsed(Unk_main_vtable_005DE8D4_Table *table, u32 inde
     return sub_004D3078(reader) == 0;
 }
 static __forceinline u32 Count(Unk_main_vtable_005DE8D4_Table *table, Unk_main_vtable_005DE8D4 *reader) {
-    Unk_main_vtable_005DE8D4 *r = reader;
+    Unk_main_vtable_005DE8D4 *r = reader;  // needed for the match
     u32 count = 0;
     for (u32 i = 0; i < 6; i++) {
         if (IsUsed(table, i, r)) {

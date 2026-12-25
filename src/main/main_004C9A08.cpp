@@ -11,6 +11,6 @@ extern "C" nw::gfx::CameraNode *sub_main_004C9A08(Unk_main_vtable_005DDA9C *self
         return owner->vf21();
     }
     nw::gfx::CameraNode *node = self->vf9();
-    const nw::ut::RuntimeTypeInfo *type = &data_006172D8;
+    const nw::ut::RuntimeTypeInfo *type = &data_006172D8;  // needed for the match
     return nw::ut::CheckedCast(node, type);
 }

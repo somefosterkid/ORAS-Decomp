@@ -36,8 +36,8 @@ void Unk_00362F5C::sub_00361C28(void* a1, u32 screen, u32 lyt, const Unk_00362F5
                                 const Unk_main_LytUtil_Res* res, bool a6)
 {
     Unk_main_CursorSetUp setUp;
-    void* a1_l = a1;
-    setUp.m_0 = a1_l;
+    void* a12 = a1;  // needed for the match
+    setUp.m_0 = a12;
     setUp.m_lytSys = m_08;
     setUp.m_heap = res->m_4;
     setUp.m_3c = res->m_8;

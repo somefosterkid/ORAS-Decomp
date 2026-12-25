@@ -4,7 +4,7 @@
 
 extern "C" void sub_main_003FC364(Unk_main_003FC424_Holder *self, s32 a1, s8 a2) {
     Unk_main_003FC424_Slots *held = self->m_18;
-    Unk_main_003FC424_Slots *slots = held;
+    Unk_main_003FC424_Slots *slots = held;  // needed for the match
     u32 i = 0;
     for (;;) {
         if (slots->m_8[i] != 0) {

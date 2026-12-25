@@ -10,7 +10,7 @@
 
 extern "C" u8 data_00586ED8[];
 
-extern "C" u32 sub_main_003CBB48(Unk_main_Obj_003CBB48 *self, s32, u32 param_3)
+extern "C" u32 sub_main_003CBB48(Unk_main_Obj_003CBB48 *self, s32, u32 value)
 {
     Unk_main_Rec_003CBB48 buf;
     u32 rec[25][6];
@@ -22,19 +22,19 @@ extern "C" u32 sub_main_003CBB48(Unk_main_Obj_003CBB48 *self, s32, u32 param_3)
     Unk_main_FieldHolder *game = static_cast<Unk_main_FieldHolder *>(sub_0014E380());
     Unk_sub_main_004E81CC_Arg0_Arr *save = &(*game->m_1c.m_00)->m_20400;
     sub_main_003016E0(&buf, sizeof(buf));
-    found = sub_main_004E8350(save, param_3 & 0xffff, &buf);
+    found = sub_main_004E8350(save, value & 0xffff, &buf);
     if (found != 0) {
-        param_3 = buf.m_3cc;
+        value = buf.m_3cc;
     }
-    if (found != 0 && param_3 != 0) {
+    if (found != 0 && value != 0) {
         sub_00145334(rec, data_00586ED8, sizeof(rec));
         i = 0;
         do {
             v = rec[i][0];
-            if (param_3 != 1) {
-                if (param_3 == 2) {
+            if (value != 1) {
+                if (value == 2) {
                     v -= 0x100;
-                } else if (param_3 == 3) {
+                } else if (value == 3) {
                     v -= 0x200;
                 }
             }

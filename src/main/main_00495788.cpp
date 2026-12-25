@@ -31,7 +31,7 @@ void Unk_main_vtable_005E1930::Finalize() {
     delete m_3c;
     Unk_main_Heap *heap8 = m_8->m_childHeap;
     Unk_main_Heap *source = m_4->m_childHeap;
-    Unk_main_Heap *heap4 = source;
+    Unk_main_Heap *heap4 = source;  // needed for the match
     delete m_8;
     delete m_4;
     sub_003AA244(heap8);

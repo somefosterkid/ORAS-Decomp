@@ -3,7 +3,7 @@
 #include "Unk_main_vtable_005E073C.h"
 #include "main/Unk_main_004949C0.h"
 extern "C" s32 sub_main_0045B454(Unk_main_vtable_005E073C *self, u32 score) {
-    Unk_main_vtable_005E073C *ranks = self;
+    Unk_main_vtable_005E073C *ranks = self;  // needed for the match
     s32 i = 0;
     for (;;) {
         if ((u32)ranks->m_cc[i].m_head.m_0 <= score) {

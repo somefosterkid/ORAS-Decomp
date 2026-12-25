@@ -9,7 +9,7 @@ extern "C" void sub_main_0047FFD0(Unk_main_0047FFD0 *self)
         if (item->m_14 != 0) {
             item->m_14->Release();
         }
-        Unk_main_0047FFD0_List *list = &self->m_list;
+        Unk_main_0047FFD0_List *list = &self->m_list;  // needed for the match
         it = Unk_main_0047FFD0_List::Iter(sub_00165F10(list, it.Get()));
         delete item;
     }

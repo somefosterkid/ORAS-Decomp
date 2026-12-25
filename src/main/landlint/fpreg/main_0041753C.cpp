@@ -6,48 +6,48 @@
 static __forceinline char Up(int c) { if (c >= 'a' && c <= 'z') c -= 0x20; return c; }
 extern "C" void sub_main_0041753C(void *a0, s32 a1, void *a2)
 {
-  char *param_1 = static_cast<char *>(a0);
-  const char *param_3 = static_cast<const char *>(a2);
-  u32 uVar1;
-  int iVar2;
-  char cVar3;
-  char *iVar4;
-  bool bVar5;
+  char *ptr = static_cast<char *>(a0);
+  const char *name = static_cast<const char *>(a2);
+  u32 index;
+  int i;
+  char value;
+  char *ptr2;
+  bool flag;
 
-  sub_main_002FF220(param_3);
+  sub_main_002FF220(name);
   if (!((int)a1 <= 0)) {
-    uVar1 = a1 & 1;
-    for (iVar2 = 0; iVar2 < (int)uVar1; iVar2 = iVar2 + 1) {
-        int iVar2_t12 = iVar2;
-        cVar3 = param_3[iVar2_t12];
-        cVar3 = Up(cVar3);
-        param_1[iVar2] = cVar3;
-        if (cVar3 == '\0') {
+    index = a1 & 1;
+    for (i = 0; i < (int)index; i = i + 1) {
+        int index2 = i;  // needed for the match
+        value = name[index2];
+        value = Up(value);
+        ptr[i] = value;
+        if (value == '\0') {
           return;
         }
     }
   } else {
-    uVar1 = 0;
+    index = 0;
   }
-  if ((int)uVar1 < (int)a1) {
+  if ((int)index < (int)a1) {
     do {
-      cVar3 = param_3[uVar1];
-      cVar3 = Up(cVar3);
-      param_1[uVar1] = cVar3;
-      if (cVar3 == '\0') {
+      value = name[index];
+      value = Up(value);
+      ptr[index] = value;
+      if (value == '\0') {
         return;
       }
-      cVar3 = param_3[uVar1 + 1];
-      cVar3 = Up(cVar3);
-      iVar4 = param_1 + uVar1;
-      bVar5 = cVar3 != '\0';
-      iVar2 = 0;
-      if (bVar5) {
-        uVar1 = uVar1 + 2;
-        iVar2 = a1 - uVar1;
+      value = name[index + 1];
+      value = Up(value);
+      ptr2 = ptr + index;
+      flag = value != '\0';
+      i = 0;
+      if (flag) {
+        index = index + 2;
+        i = a1 - index;
       }
-      { char *at_2 = iVar4 + 1; *at_2 = cVar3; }
-        } while (cVar3 != '\0' && (int)a1 > (int)uVar1);
+      char *at_2 = ptr2 + 1; *at_2 = value;
+        } while (value != '\0' && (int)a1 > (int)index);
   }
   return;
 }

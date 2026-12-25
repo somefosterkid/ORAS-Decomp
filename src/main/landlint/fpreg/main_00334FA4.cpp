@@ -11,7 +11,7 @@ extern "C" void sub_main_00334FA4(Unk_main_vtable_005DC73C *self)
 {
     if (!self->m_d) {
         for (u32 i = 0; i < self->m_100; i++) {
-            Unk_StreamChannelSlot &slot = self->m_channelSlots[i];
+            Unk_StreamChannelSlot &slot = self->m_channelSlots[i];  // needed for the match
             if (slot.m_0) {
                 Unk_StreamWaveInfo info;
                 info.m_0 = self->m_80;

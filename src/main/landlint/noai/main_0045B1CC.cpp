@@ -1,11 +1,6 @@
 //@flags: noai
 #include "types.h"
 #include "main/Unk_main_RecordList_0045A9F4.h"
-static __forceinline void SetFlag(s32 *p, s32 v) {
-    if (p != 0) {
-        *p = v;
-    }
-}
 extern "C" void *sub_main_0045A920(Unk_main_RecordList_0045A9F4 *self, u32 id, s32 *current) {
     if (id != 0xFFFF) {
         if (self->m_32e == id) {
@@ -23,7 +18,9 @@ extern "C" void *sub_main_0045A920(Unk_main_RecordList_0045A9F4 *self, u32 id, s
             }
         }
         if (rec != 0) {
-            SetFlag(current, list);
+            if (current != 0) {
+                *current = list;
+            }
             return rec;
         }
     }

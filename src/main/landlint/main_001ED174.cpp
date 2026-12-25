@@ -13,42 +13,42 @@
 #include "Unk_main_0039DE78.h"
 #include "main/Unk_main_struct_001EC7D4.h"
 
-extern "C" s32 sub_main_001ED174(Unk_main_struct_001EC7D4 *arg0, Unk_main_Heap *arg1) {
-    Unk_main_struct_001EC7D4 *arg0_s = arg0;
-    void *temp_r0;
-    s32 temp_r0_3;
-    Unk_main_Heap *var_r0;
-    s32 var_r6;
-    Unk_main_ExtArc *temp_r0_2;
-    Unk_main_ExtArc *temp_r0_4;
-    var_r0 = arg1;
-    var_r6 = 1;
-    if (var_r0 == 0) {
-        var_r0 = arg0->m_0;
+extern "C" s32 sub_main_001ED174(Unk_main_struct_001EC7D4 *object, Unk_main_Heap *heap) {
+    Unk_main_struct_001EC7D4 *object2 = object;  // needed for the match
+    void *to;
+    s32 value;
+    Unk_main_Heap *heap2;
+    s32 result;
+    Unk_main_ExtArc *extArc;
+    Unk_main_ExtArc *unused;
+    heap2 = heap;
+    result = 1;
+    if (heap2 == 0) {
+        heap2 = object->m_0;
     }
-    temp_r0 = sub_0012BAFC(var_r0, 0x2E60);
-    sub_main_00300CDC(temp_r0, arg0->m_8, 0x2E60);
-    temp_r0_2 = sub_main_0010E090(arg0->m_4);
-    if (sub_main_001EA3C8(temp_r0_2, 0, 0x64) != 0) {
-        temp_r0_3 = sub_main_001EC9A0(arg0, sub_main_001EAB1C(temp_r0_2, 0, 0x64, arg0->m_8, 0x2E60), 0);
-        if (temp_r0_3 == 0) {
-            arg0->m_c = 1;
-        } else if (temp_r0_3 == 6) {
-            var_r6 = 0;
-            temp_r0_4 = sub_main_0010E090(arg0->m_4);
-            {
+    to = sub_0012BAFC(heap2, 0x2E60);
+    sub_main_00300CDC(to, object->m_8, 0x2E60);
+    extArc = sub_main_0010E090(object->m_4);
+    if (sub_main_001EA3C8(extArc, 0, 0x64) != 0) {
+        value = sub_main_001EC9A0(object, sub_main_001EAB1C(extArc, 0, 0x64, object->m_8, 0x2E60), 0);
+        if (value == 0) {
+            object->m_c = 1;
+        } else if (value == 6) {
+            result = 0;
+            unused = sub_main_0010E090(object->m_4);
+            {  // needed for the match
                 int k0 = 0;
-                sub_main_001EA688(temp_r0_4, temp_r0_4->m_10, k0, 0x64);
+                sub_main_001EA688(unused, unused->m_10, k0, 0x64);
             }
-            temp_r0_4->m_0E = sub_main_0036BD6C(temp_r0_4->m_00, temp_r0_4->m_10);
-            if (sub_main_00117FF0(temp_r0_4->m_0E) != 0) {
-                temp_r0_4->m_00->GetM468();
+            unused->m_0E = sub_main_0036BD6C(unused->m_00, unused->m_10);
+            if (sub_main_00117FF0(unused->m_0E) != 0) {
+                unused->m_00->GetM468();
             }
-            sub_main_001EC9A0(arg0, temp_r0_4->m_0E, 0);
+            sub_main_001EC9A0(object, unused->m_0E, 0);
         }
     }
-    sub_main_00300CDC(arg0->m_8, temp_r0, 0x2E60);
-    arg0_s->m_10 = -1;
-    sub_main_00139DA4(temp_r0);
-    return var_r6;
+    sub_main_00300CDC(object->m_8, to, 0x2E60);
+    object2->m_10 = -1;
+    sub_main_00139DA4(to);
+    return result;
 }

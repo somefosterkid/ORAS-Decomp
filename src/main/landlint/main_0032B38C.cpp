@@ -12,10 +12,10 @@ static inline void clr(Unk_main_vtable_005DC238 *self) {
     self->m_34 = 0;
 }
 extern "C" u8 sub_main_0032B38C(Unk_main_vtable_005DC238 *self) {
-    u8 var_r0;
+    u8 result;
 
-    var_r0 = self->m_38;
-    if (var_r0 != 0) {
+    result = self->m_38;
+    if (result != 0) {
         self->m_1c = 0x20;
         self->m_20 = 0.9f;
         self->m_24 = 0.0f;
@@ -28,7 +28,7 @@ extern "C" u8 sub_main_0032B38C(Unk_main_vtable_005DC238 *self) {
         sub_main_00336B88(&self->m_8, self->m_2c, self->m_30);
         clr(self);
         self->m_38 = 0U;
-        var_r0 = 1;
+        result = 1;
     }
-    return var_r0;
+    return result;
 }

@@ -10,7 +10,7 @@ static __forceinline u32 Get(Unk_main_vtable_005DDD98_List *list) {
     return rec.m_0;
 }
 extern "C" u32 sub_main_004CDF70(Unk_sub_main_004CDAD8_Arg0 *self, s32 index, u32 slot) {
-    Unk_sub_main_004CDAD8_Entry &e = self->m_80[index];
+    Unk_sub_main_004CDAD8_Entry &e = self->m_80[index];  // needed for the match
     u32 ret = 0;
     switch ((e.m_0 >> (slot * 8)) & 0xff) {
     case 1: {

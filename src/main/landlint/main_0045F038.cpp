@@ -3,6 +3,6 @@
 #include "Unk_main_vtable_005E097C.h"
 #include "main/sub_main_0045F040.h"
 
-extern "C" s32 sub_main_0045F038(Unk_main_vtable_005E097C *arg0) {
-    return sub_main_0045F040(arg0->m_8);
+extern "C" s32 sub_main_0045F038(Unk_main_vtable_005E097C *object) {
+    return sub_main_0045F040(object->m_8);
 }

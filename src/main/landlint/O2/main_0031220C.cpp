@@ -5,10 +5,6 @@
 #include "nw_gfx_ResPtr.h"
 #include "nw_gfx_ResGroupSet_g6t906.h"
 
-static inline Unk_31220C_Res *Unk_31220C_Get(Unk_31220C_Res *res) {
-    return (res != 0 && (~res->m_0 & 0x400000a2) != 0) ? 0 : res;
-}
-
 static inline void Unk_31220C_Release(const void *p) {
     nw::gfx::ResTypedHandle ref;
     ref.m_Data = static_cast<nw::gfx::ResTypedData *>(const_cast<void *>(p));
@@ -18,7 +14,7 @@ static inline void Unk_31220C_Release(const void *p) {
 }
 
 extern "C" void sub_main_0031220C(Unk_31220C_Owner *self) {
-    Unk_31220C_Res *res = Unk_31220C_Get(self->m_0);
+    Unk_31220C_Res *res = (self->m_0 != 0 && (~self->m_0->m_0 & 0x400000a2) != 0) ? 0 : self->m_0;
     if (res != 0) {
         Unk_31220C_Release(nw::gfx::ResOffsetHandle<const void>(&res->m_118.m_offset).m_Data);
         const Unk_31220C_Sub *sub = static_cast<const Unk_31220C_Sub *>(nw::gfx::ResOffsetHandle<const void>(&res->m_11C.m_offset).m_Data);

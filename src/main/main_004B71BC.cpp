@@ -17,7 +17,7 @@ extern "C" s32 sub_main_004B71BC(Unk_main_vtable_005DB9B4 *self, void *target_, 
         result->m_Flags.bits = result->m_Flags.bits | 1;
     }
     Unk_main_vtable_005DBB8C *op = &self->m_8;
-    nw::gfx::CalculatedTransform *target = &result->m_Transform;
+    nw::gfx::CalculatedTransform *target = &result->m_Transform;  // needed for the match
     const nw::gfx::CalculatedTransform *from = &source->m_Transform;
     f32 w = *weight;
     sub_main_004B7818(op, target, from, *weight);

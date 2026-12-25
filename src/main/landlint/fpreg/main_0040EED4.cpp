@@ -26,7 +26,7 @@ extern "C" void sub_main_0040EED4(s32 arg, Unk_Entry_0056B920 *entry)
     Unk_Obj_0040EED4 *obj = sub_main_004E5FE0(entry);
     sub_main_00410E9C(obj);
     obj->m_C |= 1;
-    {
+    {  // needed for the match
     Unk_main_DcfNumber value;
     value.m_all = sub_main_004E6A90(const_cast<Unk_Table_0056B920 *>(table));
     sub_main_00410EB8(obj, &value.m_pair);

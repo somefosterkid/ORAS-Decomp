@@ -4,8 +4,8 @@
 #include "proto/sub_001235A8.h"
 #include "proto/sub_main_0012BCA4.h"
 #include "gdata/main.h"
-extern "C" void sub_main_00367FE8(CroSceneOwner *owner, s32 arg1) {
-    if (arg1 != 0) {
+extern "C" void sub_main_00367FE8(CroSceneOwner *owner, s32 value) {
+    if (value != 0) {
         sub_main_0012BCA4(0xF1);
         owner->m_14->m_4c->m_74 = sub_main_0036F518(data_00580B58, 0);
     }

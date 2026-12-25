@@ -25,10 +25,8 @@ extern "C" void sub_main_003F6194(Unk_MoveModel_Owner8B4 *self, field::mmodel::M
         MoveModel *other = model->link_a24[index];
         if (other != 0) {
             sub_main_0019C2E8(&query, self->m_18->m_7c, self->m_18);
-            {
-                FieldMoveQuery *out = &query;
-                sub_main_0019C3F0(out, &model->sub_bc, 1);
-            }
+            FieldMoveQuery *out = &query;  // needed for the match
+            sub_main_0019C3F0(out, &model->sub_bc, 1);
             sub_main_003F1C88(other, &query);
             sub_main_003F189C(&model->vec_1c, &direction);
             sub_main_003F4BA8(other, direction);

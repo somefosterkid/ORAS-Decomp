@@ -5,16 +5,14 @@ extern "C" void sub_main_00464E44(Unk_00464E18 *o, s32 which, bool on) {
     switch (which) {
     case 2:
         {
-        Unk_00464E18_Flags f = o->m_bits;
-        f.m_b2 = on;
-        o->m_bits = f;
+        o->m_bits.m_b2 = on;
+        o->m_bits = o->m_bits;
     }
         break;
     case 0:
         {
-        Unk_00464E18_Flags f = o->m_bits;
-        f.m_b0 = on;
-        o->m_bits = f;
+        o->m_bits.m_b0 = on;
+        o->m_bits = o->m_bits;
     }
         break;
     case 1:

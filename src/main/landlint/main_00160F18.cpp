@@ -4,12 +4,12 @@
 #include "main/Unk_main_BlockHead.h"
 #include "main/sub_main_0030182C.h"
 
-extern "C" void sub_main_00160F18(void *param_1)
+extern "C" void sub_main_00160F18(void *ptr)
 {
-  if (param_1 == 0) {
+  if (ptr == 0) {
     return;
   }
-  Unk_main_BlockHead *h = static_cast<Unk_main_BlockHead *>(param_1) - 1;
+  Unk_main_BlockHead *h = static_cast<Unk_main_BlockHead *>(ptr) - 1;
   void (*f)(Unk_main_BlockHead *) = h->m_0;
   if (f != 0) {
     f(h);

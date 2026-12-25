@@ -19,7 +19,7 @@ extern "C" void sub_main_00347DA4(Unk_00347DA4 *self) {
         sub_main_0011F074(0, 0, 0);
     }
     sub_main_003A6B3C(self->m_1C);
-    Unk_main_struct_0034D768 *sub = &self->m_20;
+    Unk_main_struct_0034D768 *sub = &self->m_20;  // needed for the match
     bool f = true;
     sub_main_0034D964(sub, data_005F3DC0[self->m_20.m_1c].m_0->m_0, f);
     Two(sub, 0x50, 0x52, f);

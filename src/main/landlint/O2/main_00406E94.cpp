@@ -7,7 +7,7 @@
 
 extern "C" void sub_main_00406E94(Unk_00407034 *self, u32 id)
 {
-    u32 id_s = id;
+    u32 id_s = id;  // needed for the match
     u8 *flags;
 
     if (id != 0) {

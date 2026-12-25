@@ -5,6 +5,6 @@
 
 extern "C" void sub_main_0045CE68(Unk_main_vtable_005E08BC *item, const void *src)
 {
-    const void *src_c = src;
-    sub_main_00300CDC(item->m_4, src_c, item->vf4());
+    const void *src2 = src;  // needed for the match
+    sub_main_00300CDC(item->m_4, src2, item->vf4());
 }

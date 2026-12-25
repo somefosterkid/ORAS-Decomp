@@ -9,7 +9,7 @@
 
 extern "C" s32 sub_main_003F0DE8(Unk_sub_main_0046DB04_temp_r5 *self) {
     Unk_Time64 time;
-    Unk_sub_main_003F0FB4_Arg0 *clock = &self->m_0->m_EB0_clock;
+    Unk_sub_main_003F0FB4_Arg0 *clock = &self->m_0->m_EB0_clock;  // needed for the match
     sub_main_001399F0(&time);
     sub_main_00177288(clock, &time);
     s32 value = sub_main_001E8060(sub_main_0013E984(&time), 1);

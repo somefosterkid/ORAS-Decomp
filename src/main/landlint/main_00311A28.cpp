@@ -8,7 +8,7 @@
 
 // the function after this one (a tail call the linker made a NOP)
 extern "C" u8 *sub_main_00311A38(Unk_main_struct_0030F1CC_0 *, Unk_main_struct_0030F1CC_0_4 *, Unk_main_struct_0030F1CC_0 *);
-extern "C" u8 *sub_main_00311A28(Unk_main_struct_0030F1CC *arg0) {
-    Unk_main_struct_0030F1CC *arg0_s = arg0;
-    return sub_main_00311A38(arg0_s->m_0, arg0->m_0->m_4, arg0->m_0);
+extern "C" u8 *sub_main_00311A28(Unk_main_struct_0030F1CC *object) {
+    Unk_main_struct_0030F1CC *object2 = object;  // needed for the match
+    return sub_main_00311A38(object2->m_0, object->m_0->m_4, object->m_0);
 }

@@ -4,11 +4,9 @@
 
 extern "C" void sub_main_00407958(Unk_main_00407958 *self, s32 id)
 {
-    s32 old;
     s32 i;
 
-    old = self->m_4[0];
-    if (old != id) {
+    if (self->m_4[0] != id) {
         i = 0;
         if (self->m_4[1] == id) {
             i = 1;
@@ -17,7 +15,7 @@ extern "C" void sub_main_00407958(Unk_main_00407958 *self, s32 id)
         } else if (self->m_4[3] == id) {
             i = 3;
         }
-        self->m_4[i] = old;
+        self->m_4[i] = self->m_4[0];
         self->m_4[0] = id;
     }
 }

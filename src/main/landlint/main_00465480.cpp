@@ -4,7 +4,7 @@
 #include "proto/sub_main_0011F074.h"
 
 extern "C" void* sub_main_00465480(Unk_main_vtable_005E0D14* self, u32 index) {
-    Unk_main_vtable_005E0D14* obj = self;
+    Unk_main_vtable_005E0D14* obj = self;  // needed for the match
     if (index == 0x3A) {
         return obj->m_block;
     }

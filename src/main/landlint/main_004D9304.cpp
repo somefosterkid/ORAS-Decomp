@@ -4,27 +4,27 @@
 #include "main/sub_main_003CD5B0.h"
 #include "main/sub_main_003CD6E0.h"
 
-extern "C" s32 sub_main_004D9304(Unk_004D9304_Table *arg0, PositionRequest *arg1) {
-    s32 var_r5;
-    Unk_004D9304_Entry *var_r4;
-    var_r4 = arg0->m_14;
-    var_r5 = 0;
-    {
-        s32 val = arg0->m_6;
+extern "C" s32 sub_main_004D9304(Unk_004D9304_Table *table, PositionRequest *pos) {
+    s32 count;
+    Unk_004D9304_Entry *entry;
+    entry = table->m_14;
+    count = 0;
+    {  // needed for the match
+        s32 val = table->m_6;
         if (!(val <= 0)) {
             for (;;) {
-                if (var_r4->m_6 == 0) {
-                    if (sub_main_0019C2E0(arg1) == 0) {
-                        if (sub_main_003CD5B0(var_r4, arg1) != 0) return var_r5;
+                if (entry->m_6 == 0) {
+                    if (sub_main_0019C2E0(pos) == 0) {
+                        if (sub_main_003CD5B0(entry, pos) != 0) return count;
                     }
                 } else {
-                    if (sub_main_0019C2E0(arg1) == 1) {
-                        if (sub_main_003CD6E0(var_r4, arg1) != 0) return var_r5;
+                    if (sub_main_0019C2E0(pos) == 1) {
+                        if (sub_main_003CD6E0(entry, pos) != 0) return count;
                     }
                 }
-                var_r5 += 1;
-                var_r4++;
-                if (arg0->m_6 > var_r5) continue;
+                count += 1;
+                entry++;
+                if (table->m_6 > count) continue;
                 break;
             }
         }

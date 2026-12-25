@@ -9,13 +9,13 @@ static inline void Terminate(Unk_main_vtable_005E1014 *self) {
         operator delete[](self->field_18);
     }
     if (self->field_10 != 0) {
-        s32 var_r5;
-        var_r5 = 0;
+        s32 index;
+        index = 0;
         if ((s32) self->field_8 > 0) {
             do {
-                delete self->field_10[var_r5];
-                var_r5 += 1;
-            } while ((s32) self->field_8 > var_r5);
+                delete self->field_10[index];
+                index += 1;
+            } while ((s32) self->field_8 > index);
         }
         operator delete[](self->field_10);
     }

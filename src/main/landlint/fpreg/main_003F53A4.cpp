@@ -9,7 +9,7 @@ extern "C" void sub_main_003F53A4(Unk_g6t5019_List *list) {
 
     i = 0;
     while (list->m_c > i) {
-        Unk_g6t5019_Entry *entry = &list->m_8[i];
+        Unk_g6t5019_Entry *entry = &list->m_8[i];  // needed for the match
         if (entry->m_10 != 0) {
             if (list->m_10 != 0) {
                 list->m_10->vf1(entry);
@@ -22,7 +22,7 @@ extern "C" void sub_main_003F53A4(Unk_g6t5019_List *list) {
             entry->m_20 = 0;
             entry->m_24 = 0;
         }
-        Unk_g6t5019_Entry *cleared = &list->m_8[i];
+        Unk_g6t5019_Entry *cleared = &list->m_8[i];  // needed for the match
         i += 1;
         cleared->m_0 = 0;
         cleared->m_c = 0;

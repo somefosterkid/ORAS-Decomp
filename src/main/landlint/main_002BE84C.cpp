@@ -4,26 +4,26 @@
 #include "main/sub_main_002C25B4.h"
 #include "main/sub_main_002C2640.h"
 
-extern "C" void sub_main_002BE84C(Unk_main_002BE84C *arg0, s8 arg1) {
-    u16 var_r1;
-    s32 temp_r1;
-    u16 temp_r1_2;
-    u32 temp_r1_3;
-    u8 *lock = data_00695820;
-    arg0->m_3EF0 = arg1;
+extern "C" void sub_main_002BE84C(Unk_main_002BE84C *object, s8 value) {
+    u16 value2;
+    s32 value3;
+    u16 value4;
+    u32 value5;
+    u8 *lock = data_00695820;  // needed for the match
+    object->m_3EF0 = value;
     sub_main_002C25B4(lock);
-    if ((u32)arg1 > 1U) {
-        temp_r1 = arg1 - 2;
-        switch (arg0->m_2ED1) {
+    if ((u32)value > 1U) {
+        value3 = value - 2;
+        switch (object->m_2ED1) {
         case 1: {
-            temp_r1_3 = arg0->m_2EC8 * temp_r1;
-            var_r1 = arg0->m_2EC8 + ((s32)(temp_r1_3 + (temp_r1_3 >> 0x1F)) >> 1);
-            arg0->m_2ECA = var_r1;
+            value5 = object->m_2EC8 * value3;
+            value2 = object->m_2EC8 + ((s32)(value5 + (value5 >> 0x1F)) >> 1);
+            object->m_2ECA = value2;
         } break;
         case 2: {
-            temp_r1_2 = (arg0->m_2EC8 * temp_r1) / 3;
-            var_r1 = (temp_r1_2 - (temp_r1_2 >> 0x1F)) + arg0->m_2EC8;
-            arg0->m_2ECA = var_r1;
+            value4 = (object->m_2EC8 * value3) / 3;
+            value2 = (value4 - (value4 >> 0x1F)) + object->m_2EC8;
+            object->m_2ECA = value2;
         } break;
         }
     }

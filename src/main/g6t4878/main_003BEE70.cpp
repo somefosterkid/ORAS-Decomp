@@ -19,7 +19,7 @@ extern "C" void sub_main_003BEE70(Unk_main_vtable_005DED08 *self, Unk_main_vtabl
                 }
             }
             i++;
-            Unk_main_vtable_005DED08 *owner = self;
+            Unk_main_vtable_005DED08 *owner = self;  // needed for the match
             joint = reinterpret_cast<Unk_main_Joint_005DED90 *>(reinterpret_cast<u8 *>(joint) + owner->m_4c);
         } while (self->m_48 > i);
     } else {
@@ -32,7 +32,7 @@ extern "C" void sub_main_003BEE70(Unk_main_vtable_005DED08 *self, Unk_main_vtabl
                 }
             }
             i++;
-            Unk_main_vtable_005DED08 *owner = self;
+            Unk_main_vtable_005DED08 *owner = self;  // needed for the match
             joint = reinterpret_cast<Unk_main_Joint_005DED90 *>(reinterpret_cast<u8 *>(joint) + owner->m_4c);
         } while (self->m_48 > i);
     }

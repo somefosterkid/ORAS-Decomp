@@ -15,7 +15,7 @@ extern "C" void sub_main_003B69A4(Unk_NexBlock *block) {
             sub_00160294(&heap->m_10->m_4);
         }
     }
-    Unk_NexBlock *node = block;
+    Unk_NexBlock *node = block;  // needed for the match
     Unk_NexPool *pool = node->m_pool;
     node->m_0.m_next = pool->m_10;
     pool->m_10 = node;

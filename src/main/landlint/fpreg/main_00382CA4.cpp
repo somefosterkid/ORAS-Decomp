@@ -13,7 +13,7 @@
 #include "main/sub_main_0014C804.h"
 #include "main/sub_main_00175C90.h"
 static __forceinline void *AllocBytes(Unk_main_Heap *heap, u32 size) {
-    u32 n = size;
+    u32 n = size;  // needed for the match
     s32 align = heap->vf7();
     return sub_0012BB30(heap, n, align, 1);
 }
@@ -36,7 +36,7 @@ static __forceinline s32 AllocVram(s32 size, u32 area, u32 mode, u32 count) {
     u32 kind = area | mode;
     return sub_main_00137FF4(data_006173F0.m_d0, size, kind, count);
 }
-extern "C" void sub_main_00382CA4(Unk_Owner_00382CA4 *self, Unk_Source_00382CA4 *src, Unk_Env_00382CA4 *env,                                   Unk_Res_00382CA4 *arg3, Unk_sub_main_00167A7C_Arg0 *init) {
+extern "C" void sub_main_00382CA4(Unk_Owner_00382CA4 *self, Unk_Source_00382CA4 *src, Unk_Env_00382CA4 *env,                                   Unk_Res_00382CA4 *res, Unk_sub_main_00167A7C_Arg0 *init) {
     Unk_sub_main_00167A7C_Arg0 rec;
     Unk_sub_main_00167A7C_Arg0 rec2;
     sub_main_00167A7C(&rec);
@@ -58,12 +58,12 @@ extern "C" void sub_main_00382CA4(Unk_Owner_00382CA4 *self, Unk_Source_00382CA4 
     rec.m_44 = 0;
     rec.m_10 = 0x88F0;
     self->m_0 = NewPane(env->m_4);
-    sub_main_0014C804(self->m_0, env, arg3, &rec);
+    sub_main_0014C804(self->m_0, env, res, &rec);
     rec.m_1c = self->m_0->m_1C->GetInfo()->m_14;
     rec.m_20 = self->m_0->m_1C->GetInfo()->m_18;
     rec.m_44 = 2;
     self->m_8 = NewPane(env->m_4);
-    sub_main_0014C804(self->m_8, env, arg3, &rec);
+    sub_main_0014C804(self->m_8, env, res, &rec);
     sub_main_00175C90(self->m_8, a, b, c, d);
     sub_main_00175C90(self->m_0, a, b, c, d);
     self->m_4 = NewPane(env->m_4);
@@ -72,7 +72,7 @@ extern "C" void sub_main_00382CA4(Unk_Owner_00382CA4 *self, Unk_Source_00382CA4 
     SetSize(rec, (s32)w, (s32)h);
     rec.m_44 = 1;
     rec.m_10 = 0x88F0;
-    sub_main_0014C804(self->m_4, env, arg3, &rec);
+    sub_main_0014C804(self->m_4, env, res, &rec);
     sub_main_00176C10(Unk_FindQuadImage(table, self->m_18->m_178->m_2C), &a, &b, &c, &d);
     sub_main_00175C90(self->m_4, a, b, c, d);
     u32 count = (u32)(w * 0.5f * (h * 0.5f) * 4.0f);

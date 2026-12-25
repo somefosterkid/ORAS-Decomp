@@ -2,23 +2,23 @@
 //! 0x0031C77C sub_main_0031C77C
 #include "types.h"
 #include "Unk_main_vtable_005DE120.h"
-extern "C" void sub_main_0031C77C(Unk_0031C77C_Node *arg0) {
-    Unk_0031C77C_Node **temp_r5;
-    Unk_0031C77C_Node **var_r4;
-    Unk_0031C77C_Node *temp_r0;
-    var_r4 = arg0->m_18;
-    temp_r5 = arg0->m_1c;
-    if (var_r4 != temp_r5) {
+extern "C" void sub_main_0031C77C(Unk_0031C77C_Node *node) {
+    Unk_0031C77C_Node **node2;
+    Unk_0031C77C_Node **node3;
+    Unk_0031C77C_Node *node4;
+    node3 = node->m_18;
+    node2 = node->m_1c;
+    if (node3 != node2) {
         do {
-            temp_r0 = *var_r4;
-            if (temp_r0 != 0) {
-                temp_r0->m_c = 0;
-                sub_main_0031C77C(*var_r4);
-                *var_r4 = 0;
+            node4 = *node3;
+            if (node4 != 0) {
+                node4->m_c = 0;
+                sub_main_0031C77C(*node3);
+                *node3 = 0;
             }
-            var_r4 += 1;
-        } while (var_r4 != temp_r5);
+            node3 += 1;
+        } while (node3 != node2);
     }
-    arg0->~Unk_0039CEC8_Group();
-    arg0->m_alloc->Free(arg0);
+    node->~Unk_0039CEC8_Group();
+    node->m_alloc->Free(node);
 }

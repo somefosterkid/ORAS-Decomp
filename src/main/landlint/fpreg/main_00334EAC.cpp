@@ -10,11 +10,11 @@
 
 extern "C" void sub_main_00334EAC(Unk_main_vtable_005DC73C *self)
 {
-  void *pvVar2;
+  void *ptr;
   u32 i;
 
-  pvVar2 = self->m_60;
-  sub_main_0032FA34(sub_main_00174D58(), pvVar2);
+  ptr = self->m_60;
+  sub_main_0032FA34(sub_main_00174D58(), ptr);
   for (i = 0; i < self->m_fc; i = i + 1) {
       if (self->m_tracks[i].m_30 != 0) {
         sub_main_0018CA80(self->m_tracks[i].m_30);

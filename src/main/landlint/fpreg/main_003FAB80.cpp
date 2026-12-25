@@ -43,13 +43,11 @@ extern "C" void sub_main_003FAB80(field::mmodel::MoveModel *model) {
                     v = data_005F4634[idx](v, idx);
                 }
                 model->unk_58 = v;
-                {
-                    FieldMoveQuery query;
-                    sub_main_0019C2E8(&query, model->ptr_8bc->m_7c, model->ptr_8bc);
-                    sub_main_0019C818(&query, &model->m_a04);
-                    sub_main_003F4BA8(model, model->m_a01);
-                    sub_main_003F1C88(model, &query);
-                }
+                FieldMoveQuery query;
+                sub_main_0019C2E8(&query, model->ptr_8bc->m_7c, model->ptr_8bc);
+                sub_main_0019C818(&query, &model->m_a04);
+                sub_main_003F4BA8(model, model->m_a01);
+                sub_main_003F1C88(model, &query);
                 FieldEvActor *p = sub_main_004E3F90(model);
                 if (p != 0) {
                     p->m_1b0 = false;

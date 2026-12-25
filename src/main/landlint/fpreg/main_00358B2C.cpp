@@ -69,11 +69,9 @@ extern "C" s32 sub_main_00358B2C(Unk_sub_main_00358B2C *self) {
             self->m_c8 = 0;
         } else {
             id = self->m_8[self->m_94].m_8;
-            { u8 *g_de = &self->m_de; if ((*g_de) != 0 && self->m_d5 != 0) {
-                {
-                    void * rc = sub_main_004C810C(self->m_4c, 0);
-                    input = rc;
-                }
+            { u8 *g_de = &self->m_de; if ((*g_de) != 0 && self->m_d5 != 0) {  // needed for the match
+                void * rc = sub_main_004C810C(self->m_4c, 0);
+                input = rc;
                 if (input != 0 && sub_main_004C79F8(input) != 0) {
                     Vec3 pos;
                     sub_main_004C799C(input, &x, &y);
@@ -85,12 +83,10 @@ extern "C" s32 sub_main_00358B2C(Unk_sub_main_00358B2C *self) {
                     if (pos.x - halfW <= touchX && pos.x + halfW > touchX && pos.y - halfH <= touchY && pos.y + halfH > touchY) {
                         if (self->m_35 == kHeld1 && ++self->m_c8 == 0x14) {
                             sub_main_0034AF0C(self->m_78);
-                            {
-                                s32 index = self->m_18;
+                            s32 index = self->m_18;
 if (self->m_50 != 0) {
-    sub_main_003471A0(self->m_50, self->m_4, self->m_8[sub_main_0035A444(self, index)].m_0);
+sub_main_003471A0(self->m_50, self->m_4, self->m_8[sub_main_0035A444(self, index)].m_0);
 }
-                            }
                             SetShown(self->m_50, kHeld1);
                             self->m_70 = 0;
                             return 9;

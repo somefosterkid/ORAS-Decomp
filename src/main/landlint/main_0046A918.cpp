@@ -11,7 +11,7 @@ static inline u16 Unk_at(Unk_main_IdTable_005E0E38 *t, u32 n) {
     return t->m_18[n];
 }
 
-extern "C" s32 sub_main_0046A918(Unk_main_vtable_005E0E38 *self, u32 arg1) {
-    u32 id = self->m_source->Get(arg1);
+extern "C" s32 sub_main_0046A918(Unk_main_vtable_005E0E38 *self, u32 index) {
+    u32 id = self->m_source->Get(index);
     return Unk_at(self->m_c, id) ? 1 : 0;
 }

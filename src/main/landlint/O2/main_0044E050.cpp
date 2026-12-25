@@ -5,13 +5,13 @@
 #include "main/Unk_main_0044E830.h"
 #include "gdata/main.h"
 #include "main/sub_main_0014EA9C.h"
-extern "C" void sub_main_0044E050(u32 arg0, f32 value)
+extern "C" void sub_main_0044E050(u32 index, f32 value)
 {
-    if (data_005F4F88.m_0C <= arg0) {
+    if (data_005F4F88.m_0C <= index) {
         sub_main_0014EA9C(0, 0, 0);
         return;
     }
-    Unk_main_0044E830 *entry = data_00630F2C[arg0];
+    Unk_main_0044E830 *entry = data_00630F2C[index];
     u8 state = entry->m_18;
     if ((state != 2) && (state != 4)) {
         return;

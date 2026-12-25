@@ -7,7 +7,7 @@ extern "C" void sub_main_003A78EC(Unk_main_List_003A78EC *list, Unk_main_Node_00
     if (list->m_30 == node) {
         list->m_d = 1;
     } else {
-        Unk_main_Node_003A78EC *n = node;
+        Unk_main_Node_003A78EC *n = node;  // needed for the match
         n->m_14 = 0;
         if (n->m_18 == 1) {
             sub_main_00139DA4(n->m_10);

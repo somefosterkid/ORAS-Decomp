@@ -12,7 +12,7 @@ extern "C" void sub_main_00322C18(nw::lyt::Pane *self) {
     self->m_flag = 0;
     self->m_extUserDataList = 0;
     if (!(data_0062F878 & 1) && sub_main_003031FE(&data_0062F878) != 0) {
-        Mtx34 *identity = &data_006AD54C;
+        Mtx34 *identity = &data_006AD54C;  // needed for the match
         identity->m[0][0] = 1.0f;
         identity->m[0][1] = 0.0f;
         identity->m[0][2] = 0.0f;

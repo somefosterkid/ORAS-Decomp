@@ -5,7 +5,7 @@
 #include "Unk_main_00339894.h"
 
 extern "C" void *sub_main_00339998(Unk_main_vtable_005DC9E8 *self) {
-    Unk_main_vtable_005DC9E8 *font = self;
+    Unk_main_vtable_005DC9E8 *font = self;  // needed for the match
     Unk_339894_Slot *slots = font->m_c;
     if (slots != 0) {
         s32 count = font->vf26();

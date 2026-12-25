@@ -11,7 +11,7 @@ extern "C" void sub_main_0039D160(Unk_main_vtable_005DE120 *self, f32 step)
     if (it != end) {
         do {
             Unk_0039D160_ItemA *item = static_cast<Unk_0039D160_ItemA *>(*it);
-            Unk_main_BoundAnimFrame *anim = &item->m_frame;
+            Unk_main_BoundAnimFrame *anim = &item->m_frame;  // needed for the match
             f32 frame = anim->m_play(item->m_frame.m_arg, anim->m_start, anim->m_end, step);
             ++it;
             anim->m_last = anim->m_frame;
@@ -23,7 +23,7 @@ extern "C" void sub_main_0039D160(Unk_main_vtable_005DE120 *self, f32 step)
     if (it != end) {
         do {
             Unk_0039D160_ItemB *item = static_cast<Unk_0039D160_ItemB *>(*it);
-            Unk_main_BoundAnimFrame *anim = &item->m_frame;
+            Unk_main_BoundAnimFrame *anim = &item->m_frame;  // needed for the match
             f32 frame = anim->m_play(item->m_frame.m_arg, anim->m_start, anim->m_end, step);
             ++it;
             anim->m_last = anim->m_frame;

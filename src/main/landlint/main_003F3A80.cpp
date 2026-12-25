@@ -14,32 +14,32 @@ static __forceinline f32 Sin(f32 r) {
     return sub_main_00164794(r * 40.743664f); }
 static __forceinline f32 Cos(f32 r) {
     return sub_main_00173EB0(r * 40.743664f); }
-extern "C" void sub_main_003F3A80(Unk_main_struct_003F3A80 *arg0, s32 arg1, s32 arg2, Unk_main_struct_003F3A80_A3 *arg3) {
-    f32 var_s0;
-    f32 var_s16;
-    f32 var_s17;
-    f32 var_s1;
-    var_s16 = 0.0f;
-    arg0->m_0 = 0.0f;
-    arg0->m_4 = 0.0f;
-    var_s17 = 0.0f;
-    arg0->m_8 = 0.0f;
-    if (!(arg1 & 1)) {
-        var_s16 = 9.0f;
+extern "C" void sub_main_003F3A80(Unk_main_struct_003F3A80 *object, s32 value, s32 value2, Unk_main_struct_003F3A80_A3 *object2) {
+    f32 value3;
+    f32 value4;
+    f32 value5;
+    f32 value6;
+    value4 = 0.0f;
+    object->m_0 = 0.0f;
+    object->m_4 = 0.0f;
+    value5 = 0.0f;
+    object->m_8 = 0.0f;
+    if (!(value & 1)) {
+        value4 = 9.0f;
     }
-    if (!(arg2 & 1)) {
-        var_s17 = 9.0f;
+    if (!(value2 & 1)) {
+        value5 = 9.0f;
     }
-    if (fabsf(var_s16 - var_s17) > data_005A4310) {
-    var_s0 = arg3->m_0;
-    var_s0 = var_s0 >= 0.0f ? var_s0 : -var_s0;
-    var_s1 = arg3->m_8;
-    var_s1 = var_s1 >= 0.0f ? var_s1 : -var_s1;
-    f32 rad = sub_main_002DBEFC(var_s0, var_s1) * 0.024543693f;
-    arg0->m_0 = Sin(rad) * var_s17 + Cos(rad) * var_s16;
-    arg0->m_8 = Sin(rad) * var_s16 + Cos(rad) * var_s17;
+    if (fabsf(value4 - value5) > data_005A4310) {
+    value3 = object2->m_0;
+    value3 = value3 >= 0.0f ? value3 : -value3;
+    value6 = object2->m_8;
+    value6 = value6 >= 0.0f ? value6 : -value6;
+    f32 rad = sub_main_002DBEFC(value3, value6) * 0.024543693f;
+    object->m_0 = Sin(rad) * value5 + Cos(rad) * value4;
+    object->m_8 = Sin(rad) * value4 + Cos(rad) * value5;
     } else {
-        arg0->m_0 = var_s16;
-        arg0->m_8 = var_s17;
+        object->m_0 = value4;
+        object->m_8 = value5;
     }
 }

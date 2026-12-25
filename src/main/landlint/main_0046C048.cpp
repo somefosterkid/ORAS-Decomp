@@ -2,31 +2,31 @@
 #include "types.h"
 #include "main/Unk_main_FormTable_0046C048.h"
 
-extern "C" s32 sub_main_0046C048(Unk_main_FormTable_0046C048 *self, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_r4;
-    s32 var_gt;
-    s32 var_ip;
-    u8 temp_r1;
-    Unk_main_FormEntry_0046C048 *first = &self->m_30[arg1 - 1];
-    var_ip = 0;
-    { u8 *g_3 = &first->m_3; temp_r1 = (*g_3);
-    temp_r4 = temp_r1 & 4;
-    if (temp_r4 != 0) {
-        var_gt = arg2 > 0;
+extern "C" s32 sub_main_0046C048(Unk_main_FormTable_0046C048 *self, s32 value, s32 value2, s32 value3) {
+    s32 value4;
+    s32 value5;
+    s32 count;
+    u8 value6;
+    Unk_main_FormEntry_0046C048 *first = &self->m_30[value - 1];
+    count = 0;
+    { u8 *ptr = &first->m_3; value6 = (*ptr);  // needed for the match
+    value4 = value6 & 4;
+    if (value4 != 0) {
+        value5 = value2 > 0;
     } else {
-        var_gt = temp_r4 > 0;
+        value5 = value4 > 0;
     }
-    if (var_gt) {
-        if (temp_r1 & 2) {
-            var_ip = arg2 + 1;
+    if (value5) {
+        if (value6 & 2) {
+            count = value2 + 1;
         } else {
-            var_ip = arg2;
+            count = value2;
         }
-    } else if ((arg3 == 1) && (temp_r1 & 2)) {
-        var_ip = 1;
+    } else if ((value3 == 1) && (value6 & 2)) {
+        count = 1;
     }
-    if (first->m_2 <= var_ip) {
-        var_ip = 0;
+    if (first->m_2 <= count) {
+        count = 0;
     }
-    return first->m_0 + var_ip; }
+    return first->m_0 + count; }
 }

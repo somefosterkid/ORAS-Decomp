@@ -32,7 +32,7 @@ extern "C" void sub_main_00336794(Unk_StreamBufferingOwner *self, u32 begin, u32
     bool found = false;
     for (s32 i = 0; i < count; i++) {
         for (s32 j = 0; j < 2; j++) {
-            Unk_StreamRegion &r = self->m_c->m_pairs[i].m_regions[j];
+            Unk_StreamRegion &r = self->m_c->m_pairs[i].m_regions[j];  // needed for the match
             if (r.m_11 != 0 && r.m_11 != 3) {
                 u32 first = r.m_0;
                 s32 samples = sub_main_003314B4(r.m_4, sub_main_004C094C(self->m_c->m_1a4));

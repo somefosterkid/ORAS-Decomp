@@ -5,6 +5,6 @@
 /* Warning: missing "bx $lr" in last block of sub_main_0045F08C (initial). */
 
 extern "C" s32 sub_main_0045F094(void *);
-extern "C" s32 sub_main_0045F08C(Unk_main_vtable_005E097C *arg0) {
-    return sub_main_0045F094(arg0->m_8);
+extern "C" s32 sub_main_0045F08C(Unk_main_vtable_005E097C *object) {
+    return sub_main_0045F094(object->m_8);
 }

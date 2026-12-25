@@ -5,6 +5,6 @@
 
 /* Warning: missing "bx $lr" in last block of sub_main_0045F0E0 (initial). */
 
-extern "C" u8 sub_main_0045F0E0(Unk_main_vtable_005E097C *arg0, s32 index) {
-    return sub_main_0045F0E8(arg0->m_8flags, index);
+extern "C" u8 sub_main_0045F0E0(Unk_main_vtable_005E097C *object, s32 index) {
+    return sub_main_0045F0E8(object->m_8flags, index);
 }

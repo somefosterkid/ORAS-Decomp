@@ -3,16 +3,16 @@
 #include "main/Unk_main_0045EEEC.h"
 #include "proto/sub_00126174.h"
 
-extern "C" s32 sub_main_0045EEEC(Unk_main_0045EEEC *arg0, s32 arg1) {
-    s32 var_r0;
+extern "C" s32 sub_main_0045EEEC(Unk_main_0045EEEC *object, s32 count) {
+    s32 result;
 
-    if (arg1 >= 6) {
+    if (count >= 6) {
         sub_00126174(0, 0, 0);
         return 0;
     }
-    var_r0 = arg0->m_A & (1 << arg1);
-    if (var_r0 != 0) {
-        var_r0 = 1;
+    result = object->m_A & (1 << count);
+    if (result != 0) {
+        result = 1;
     }
-    return var_r0;
+    return result;
 }

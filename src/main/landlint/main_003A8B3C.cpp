@@ -58,19 +58,18 @@ extern "C" void sub_main_004CF93C(const Mtx34 *m, Vec4 *q) {
     }
 }
 
-
 static inline void ToQuat(Vec4 *q, const Mtx34 *m) { sub_main_004CF93C(m, q); }
 // interpolates the rotations of two 3x4 matrices through quaternions
 //! 0x003A8B3C sub_main_003A8B3C
 extern "C" Mtx34 *sub_main_003A8B3C(Mtx34 *out, const Mtx34 *a, const Mtx34 *b, f32 t) {
-    Mtx34 *out_t99 = out;
+    Mtx34 *out2 = out;  // needed for the match
     Vec4 qa;
     Vec4 qb;
-    const Mtx34 *a_c = a;
+    const Mtx34 *mtx34 = a;  // needed for the match
     Vec4 q;
     ToQuat(&qb, b);
-    ToQuat(&qa, a_c);
+    ToQuat(&qa, mtx34);
     sub_main_003A82EC(&q, &qa, &qb, t);
-    sub_main_003A8544(out_t99, &q);
-    return out_t99;
+    sub_main_003A8544(out2, &q);
+    return out2;
 }

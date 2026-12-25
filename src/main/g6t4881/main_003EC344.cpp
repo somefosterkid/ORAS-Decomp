@@ -20,10 +20,8 @@ extern "C" s32 sub_main_003EC344(Unk_main_vtable_005DF3D4 *self, Unk_main_EventC
             Unk_main_EventView *view = ctx->m_54;
             view->m_69 = 1;
         }
-        {
-            Unk_main_EventCursor *cursor = &ctx->m_1c->m_120;
-            cursor->m_8 = 0;
-        }
+        Unk_main_EventCursor *cursor = &ctx->m_1c->m_120;  // needed for the match
+        cursor->m_8 = 0;
         sub_main_0044F0EC(ctx->m_1c->m_24);
         self->m_18++;
     case 2:

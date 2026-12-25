@@ -8,17 +8,17 @@
 #include "proto/sub_main_00168DCC.h"
 
 extern "C" void sub_main_003B2F3C(Unk_main_vtable_005DE8D4_Child *child, s8 value) {
-    Unk_main_vtable_005DE8D4_Child_4 *var_r0;
+    Unk_main_vtable_005DE8D4_Child_4 *child2;
 
     if (child->m_4 != 0) {
         sub_main_00168E3C(child);
         bool on = (child->m_8->m_4 & 4) >> 2;
         if (!on) {
-            var_r0 = child->m_4;
+            child2 = child->m_4;
         } else {
-            var_r0 = &data_00694418;
+            child2 = &data_00694418;
         }
-        var_r0->m_6 = value;
+        child2->m_6 = value;
         sub_main_00168DCC(child);
     }
 }

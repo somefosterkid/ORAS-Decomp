@@ -11,6 +11,6 @@ Unk_main_vtable_005DDCC8::~Unk_main_vtable_005DDCC8() {
         p->m_pool->vf3(p);
         m_item20 = 0;
     }
-    Unk_main_vtable_005DDCC8 *self = this;
+    Unk_main_vtable_005DDCC8 *self = this;  // needed for the match
     sub_0037A420(data_0062F82C->m_list0, self);
 }

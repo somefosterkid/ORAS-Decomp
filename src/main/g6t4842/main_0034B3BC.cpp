@@ -12,7 +12,7 @@ extern "C" void sub_main_0034B3BC(Unk_WidgetList *list) {
         nw::lyt::Pane *a = (nw::lyt::Pane *)sub_main_004C9138(w->m_pane, w->m_paneC);
         nw::lyt::Pane *b = (nw::lyt::Pane *)sub_main_004C9138(w->m_pane, w->m_paneD);
         i = i + 1;
-        nw::lyt::Pane *first = a;
+        nw::lyt::Pane *first = a;  // needed for the match
         first->SetVisible(false);
         b->SetVisible(false);
     }

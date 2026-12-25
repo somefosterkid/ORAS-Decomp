@@ -35,6 +35,6 @@ static __forceinline s32 Use(Unk_003B62C8 *party, u32 i, u32 n) {
 
 extern "C" s32 sub_main_00478A2C(Unk_003B62C8 *party) {
     u32 n = sub_main_004C5018(party);
-    u32 arg1_2 = n;
-    return Use(party, sub_main_004D3628(party), arg1_2);
+    u32 value = n;  // needed for the match
+    return Use(party, sub_main_004D3628(party), value);
 }

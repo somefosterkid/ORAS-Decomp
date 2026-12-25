@@ -5,36 +5,36 @@
 #include "Unk_main_vtable_005DCAFC.h"
 #include "Unk_main_vtable_005DBEA4.h"
 #include "main/sub_main_0014B8C8.h"
-extern "C" Unk_main_005DBDFC_Sub30 *sub_main_00320898(Unk_main_005DBDFC_Sub30 *arg0) {
-    Unk_FontNode *temp_r5;
-    void *temp_r6;
-    Unk_main_vtable_005DCAFC *temp_r6_2;
+extern "C" Unk_main_005DBDFC_Sub30 *sub_main_00320898(Unk_main_005DBDFC_Sub30 *sub30) {
+    Unk_FontNode *fontNode;
+    void *ptr;
+    Unk_main_vtable_005DCAFC *object;
 
-    Unk_main_005DBDFC_Sub30 *arg0_c = arg0;
-    Unk_main_005DBDFC_Sub30 *arg0_t = arg0_c;
-    Unk_main_005DBDFC_Sub30 *arg0_u = arg0_t;
-    Unk_main_005DBDFC_Sub30 *arg0_v = arg0_u;
+    Unk_main_005DBDFC_Sub30 *sub302 = sub30;  // needed for the match
+    Unk_main_005DBDFC_Sub30 *sub303 = sub302;  // needed for the match
+    Unk_main_005DBDFC_Sub30 *sub304 = sub303;  // needed for the match
+    Unk_main_005DBDFC_Sub30 *sub305 = sub304;  // needed for the match
 
-    if (arg0_v->m_list.m_count != 0) {
+    if (sub305->m_list.m_count != 0) {
         do {
-            temp_r5 = static_cast<Unk_FontNode *>(arg0_v->m_head.m_prev);
-            f_main_0017A828(&arg0->m_list, temp_r5);
-            if (temp_r5 != 0) {
-                if (temp_r5->m_88.m_owned != 0) {
-                    if ((temp_r5->m_88.m_0 != 0) && (temp_r6 = temp_r5->m_88.m_0->m_c, (temp_r6 != 0))) {
-                        sub_main_0014B8C8(temp_r5->m_88.m_0, 0);
-                        sub_00166864(temp_r6);
+            fontNode = static_cast<Unk_FontNode *>(sub305->m_head.m_prev);
+            f_main_0017A828(&sub30->m_list, fontNode);
+            if (fontNode != 0) {
+                if (fontNode->m_88.m_owned != 0) {
+                    if ((fontNode->m_88.m_0 != 0) && (ptr = fontNode->m_88.m_0->m_c, (ptr != 0))) {
+                        sub_main_0014B8C8(fontNode->m_88.m_0, 0);
+                        sub_00166864(ptr);
                     }
-                    temp_r6_2 = temp_r5->m_88.m_0;
-                    if (temp_r6_2 != 0) {
-                        temp_r6_2->~Unk_main_vtable_005DCAFC();
-                        sub_00166864(temp_r6_2);
+                    object = fontNode->m_88.m_0;
+                    if (object != 0) {
+                        object->~Unk_main_vtable_005DCAFC();
+                        sub_00166864(object);
                     }
-                    temp_r5->m_88.m_0 = 0;
+                    fontNode->m_88.m_0 = 0;
                 }
-                sub_00166864(temp_r5);
+                sub_00166864(fontNode);
             }
-        } while (arg0->m_list.m_count != 0);
+        } while (sub30->m_list.m_count != 0);
     }
-    return arg0;
+    return sub30;
 }
