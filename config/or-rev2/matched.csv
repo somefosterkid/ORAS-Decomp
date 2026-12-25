@@ -4347,10 +4347,14 @@ where,symbol,source,key
 0x00364260,sub_00364260,src/main/generated/tiny_002.cpp,9039c3d559d54062
 0x00364270,sub_main_00364270,src/main/landlint/main_00364270.cpp,2d95f0771a6a5065
 0x00364398,sub_00364398,src/main/unsorted/sub_00364398.cpp,5d2f2b77467332b1
+0x003643A0,sub_main_003643A0,src/main/GfxLayerSetup.cpp,60bbdb84f03e07d9
 0x00364640,sub_main_00364640,src/main/landlint/main_00364640.cpp,9025340e1c622996
+0x00364698,sub_main_00364698,src/main/GfxLayerSetup.cpp,ba141ccdbd04a537
+0x003648B0,sub_main_003648B0,src/main/GfxLayerSetup.cpp,535ee4ec47b2bf95
 0x00364AC0,sub_main_00364AC0,src/main/landlint/main_00364AC0.cpp,4d3ab39b5330fbc1
 0x00364AFC,sub_main_00364AFC,src/main/landlint/main_00364AFC.cpp,97d504068eef1d61
 0x00364BA0,sub_00364BA0,src/main/unsorted/Unk_main_small_00353EDC.cpp,0f506d8c690bacae
+0x00364BC0,sub_main_00364BC0,src/main/GfxLayerSetup.cpp,c247ac58660ffafd
 0x00364DE8,sub_00364DE8,src/main/unsorted/Unk_main_small_00353EDC.cpp,dbee8d8d54c7e197
 0x00364E1C,sub_00364E1C,src/main/generated/tiny_002.cpp,e59291de8309893a
 0x00364E2C,sub_00364E2C,src/main/unsorted/Unk_main_small_00353EDC.cpp,da7bc22b9258a612
