@@ -1,6 +1,7 @@
 #ifndef DLLBATTLE_BTLSENDOUTTASK_H
 #define DLLBATTLE_BTLSENDOUTTASK_H
 
+#include "DllBattle/BtlMessageWait.h"
 #include "types.h"
 #include "Vec3.h"
 #include "Unk_Vec3Stepper.h"
@@ -164,12 +165,6 @@ __forceinline T *AddBtlTask(BtlTaskMgr *mgr, BtlTaskFunc func, s32 priority) {
     work->m_view = mgr->m_view;
     return work;
 }
-
-// What a message waits for; its test is a one-line function the linker inlined.
-class BtlMessageWait {
-public:
-    bool IsEnd(u8 kind);
-};
 
 // The message text's state inside the window record (+0x3dc).
 struct BtlMessageState {

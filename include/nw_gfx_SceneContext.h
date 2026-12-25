@@ -113,12 +113,14 @@ struct ResFragmentLight {
     u32 m_DiffuseWord;                          // +0x100
     u32 m_Specular0Word;                        // +0x104
     u32 m_Specular1Word;                        // +0x108
-    u8 m_Pad10c[0xc];
+    Vec3 m_Direction;                           // +0x10c: normalized (0x004C3AC4)
     ResField<ResLookupTable> m_DistanceSampler;        // +0x118
     ResField<ResLightingLookupTable> m_AngleSampler;   // +0x11c
     f32 m_AttenuationStart;                     // +0x120
     f32 m_AttenuationEnd;                       // +0x124
-    u32 m_AttenuationBiasWord;                  // +0x128: as written to the command list
+    // 20-bit floats as written to the command list; 0x004C3AC4 stores 1 / (end - start) in the first word and
+    // -start / (end - start) in the second one, so the two names are the wrong way round
+    u32 m_AttenuationBiasWord;                  // +0x128
     u32 m_AttenuationScaleWord;                 // +0x12c
 };
 

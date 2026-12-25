@@ -42,6 +42,7 @@ public:
     void *m_48;  // +0x48, constructor
     Unk_DllField_vtable_0010A954_Poly *m_4c;  // +0x4c, 7 fn, slots called 0x4
     u8 m_50;  // +0x50, 1 = open (constructor), 0 when FM_Pmn closes it
+    void Set50(u8 v);  // removed setter of m_50
     u32 m_54;  // +0x54, 1 fn
     u8 m_58;  // +0x58, 1 fn
     u16 m_5a;

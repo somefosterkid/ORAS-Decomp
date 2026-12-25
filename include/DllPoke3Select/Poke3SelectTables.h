@@ -18,23 +18,30 @@ struct Poke3SelectQuad : public Poke3SelectQuadBase {
 
 // A vector copied as a whole from another one.
 struct Poke3SelectVecCopy : public Vec3 {
+    Poke3SelectVecCopy() {}
     Poke3SelectVecCopy(const Vec3 &o) : Vec3(o) {}
 };
 
 // A table vector copied from one of the named vectors.
 struct Poke3SelectVec : public Poke3SelectVecCopy {
     Poke3SelectVec(const Vec3 &o) : Poke3SelectVecCopy(o) {}
+    // component by component: a copied starter lives in float registers (DllPoke3Select:00002130)
+    Poke3SelectVec(const Poke3SelectVec &o) { x = o.x; y = o.y; z = o.z; }
 };
 
 // One starter of the "choose one of three" scene (the species numbers are the first partners of four regions).
-struct Poke3SelectStarter {
+struct Poke3SelectSpecies {
     u16 m_species;
     s32 m_4;
     s32 m_8;
-    Poke3SelectVec m_c;
-    Poke3SelectVec m_18;
-    Poke3SelectVec m_24;
-    Poke3SelectVec m_30;
+};
+
+struct Poke3SelectStarter {
+    Poke3SelectSpecies m_species;
+    Poke3SelectVec m_c;   // position while another starter is chosen (or none)
+    Poke3SelectVec m_18;  // its rotation
+    Poke3SelectVec m_24;  // position while chosen
+    Poke3SelectVec m_30;  // its rotation
     Poke3SelectVec m_3c;
     Poke3SelectVec m_48;
 };

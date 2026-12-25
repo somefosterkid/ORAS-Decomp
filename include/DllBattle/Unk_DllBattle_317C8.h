@@ -7,6 +7,8 @@ struct Unk_DllBattle_317C8_Rule {
     u8 m_0;
     u8 unk_1[0x84 - 1];
     void *m_84;
+    u8 unk_88[4];
+    bool m_8c;      // everybody in the party gains experience (0x00031998)
 };
 struct Unk_DllBattle_317C8_Main {
     u8 unk_0[0x10];

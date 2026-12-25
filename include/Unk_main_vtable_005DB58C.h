@@ -1,30 +1,53 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// Layout from the code of code.bin 0x002F0AC8 (constructor), 0x002F01CC, 0x002F03E0 and 0x002F0864; member names are ours.
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DB58C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DB58C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DC980.h"
+#include <new>
+#include "Unk_main_vtable_005DB8C8.h"
 
+class Unk_main_vtable_005DB58C;
 
-// module code.bin; vtable of 13 slots
-// RTTI: nw::gfx::AnimEvaluator
-//   base ...::BaseAnimEvaluator at +0x0 (Unk_main_vtable_005DB8C8)
-class Unk_main_vtable_005DB58C : public Unk_main_vtable_005DC980 {
-public:
-    virtual ~Unk_main_vtable_005DB58C();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual s32 vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
-    virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
-    virtual void vf10();  // slot 10
-    virtual s32 vf11();  // slot 11
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
-    u8 unk_8[0x88];  // typeinfer: highest offset the code touches
+extern "C" {
+s32 sub_002F0A40(const nw::gfx::ResAnimData *const *animData);   // the bytes the results of an animation need
+void sub_002F09AC(Unk_main_vtable_005DB58C *self);               // points m_Results into m_Work
+}
+
+namespace nw { namespace gfx {
+
+// one evaluated member animation, in the evaluator's work memory
+struct AnimResult {
+    s32 unk_0;
+    s32 m_Flags;   // +0x04: 0 until evaluated
 };
 
-// 32-bit layout: at least 0x188 bytes (highest member seen); allocation sites disagree or are absent
+// the frame a work memory several evaluators share was evaluated for (code.bin 0x002F0864)
+struct AnimSharedState {
+    u8 unk_0[0x10];
+    f32 m_Frame;       // +0x10
+    f32 m_StepFrame;   // +0x14
+    bool m_IsDirty;    // +0x18
+};
+
+} }
+
+// RTTI nw::gfx::AnimEvaluator
+class Unk_main_vtable_005DB58C : public Unk_main_vtable_005DB8C8 {
+public:
+    explicit Unk_main_vtable_005DB58C(nw::os::IAllocator *allocator);   // code.bin 0x002F0AC8
+    virtual ~Unk_main_vtable_005DB58C();
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;
+    virtual const void *GetResult(void *target, s32 member);
+    virtual bool HasMemberAnim(s32 member);
+    virtual void UpdateCache();
+    virtual bool ChangeAnim(const nw::gfx::ResAnimData *animData);
+    virtual void *GetWork();
+    virtual s32 GetWorkSize();
+    virtual void SetWork(void *work);
+
+    void *m_Work;                                          // +0x5c: the results; freed here unless m_IsWorkExternal
+    nw::gfx::AnimSharedState *m_SharedState;               // +0x60
+    nw::ut::AllocMoveArray<nw::gfx::AnimResult *> m_Results;   // +0x64: per animation member, its result in m_Work
+};
+
 #endif

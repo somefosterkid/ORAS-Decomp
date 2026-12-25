@@ -2,12 +2,17 @@
 #define UNK_MAIN_VTABLE_005DD0C0_H
 
 #include "types.h"
+#include "HeapNew.h"
+#include "main/Unk_BoxPokeModelListener.h"
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 struct Unk_main_vtable_005DD0C0 {
+    // 0x0034AA0C: deviceHeap and a3 go to m_8/m_c, gfx to the drawer m_10
+    Unk_main_vtable_005DD0C0(Unk_main_Heap *heap, u32 a2, u32 a3, void *gfx, bool a5);
+    void SetListener(Unk_BoxPokeModelListener *listener);  // 0x0034A6D4 (m_38)
     virtual ~Unk_main_vtable_005DD0C0();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3(u32 a1);

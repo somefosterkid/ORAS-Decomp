@@ -8,6 +8,7 @@
 #include "MemberRecords.h"
 #include "DllBattle/BtlTimeDisplay.h"
 #include "Unk_main_vtable_005DE3BC.h"
+#include "DllBattle/BtlActOrder.h"
 
 struct Unk_DllBattle_SlotTable;
 struct Unk_DllBattle_flow_00033140_A0;
@@ -212,9 +213,13 @@ struct Unk_DllBattle_Rec444Sub {
     u8 unk_0[0x14];
     u32 m_14;
 };
+struct Unk_DllBattle_Rec444C {
+    u8 unk_0[0x8];
+    s32 m_8;  // +0x8: the steps wait until it is 0 (0x00045104, 0x0005D954)
+};
 struct Unk_DllBattle_Rec444 {
     u8 unk_0[0xc];
-    void *m_c;
+    Unk_DllBattle_Rec444C *m_c;
     Unk_DllBattle_Rec444Sub *m_10;
     u8 m_14;
 };
@@ -372,7 +377,7 @@ struct Unk_DllBattle_Sub190_80;
 // 6 bytes at an odd place, cleared by their own routine
 struct Unk_DllBattle_Sub190_43 {
     void Clear();  // DllBattle:00077C40
-    u8 m_0[6];
+    bool m_0[6];
 };
 // the battle screen: the menus, windows and gauges of btl::BattleViewSystem (constructor 0x000AD1A8, 0xa20 bytes)
 struct Unk_DllBattle_Sub190 {
@@ -390,9 +395,11 @@ struct Unk_DllBattle_Sub190 {
     u8 unk_35[0x7];
     u32 m_3c;
     u8 m_40;
-    u8 unk_41[0x2];
-    Unk_DllBattle_Sub190_43 m_43;
-    u8 unk_49[0x3];
+    u8 m_41;  // +0x41: what the menu returned
+    u8 unk_42;
+    Unk_DllBattle_Sub190_43 m_43;  // by m_40
+    u8 unk_49[0x2];
+    bool m_4b;   // +0x4b
     u8 m_4c[6];  // +0x4c: one byte per party member (0004175C)
     u8 m_52;     // +0x52
     u8 unk_53[0x9];
@@ -626,13 +633,15 @@ public:
     bool f_000485F0();
     void f_00046854();
     bool f_000418B4();
-    void f_00041A34(u32 a, u32 b);
+    void f_00041A34(u32 a, BtlMessageWait *b);
     void f_0003DA0C();
     void f_0004263C();
     void f_0003F7B4();
     void f_0003EB90(u32 which);
-    void f_00047D48(int idx, Unk_DllBattle_Pair *tbl, u32 b);
-    void f_00045D80(u32 a, u32 b, u32 c);
+    void f_00047D48(int idx, BtlRotationSelect *tbl, BtlActOrderAction *b);
+    void f_00045D80(Unk_DllBattle_PokeParam *a, u32 b, BtlActOrderAction *c);
+    bool f_00044B7C();  // the fight menu
+    bool f_00045104();
     void f_00047314();
     void f_000478B8();
     void f_00047858();
@@ -718,7 +727,7 @@ public:
     };
     Unk_DllBattle_ActorBase *m_118[4];  // [1]: a model with a joint "pSphere1"
     Unk_DllBattle_Obj *field_128;  // slots called through it: 0x4 | +0x128, a guess: a pointer, from 3 functions
-    u8 m_12c;  // +0x12c: width from 1 function(s)
+    bool m_12c;  // +0x12c: the gauges follow the size of their model (0x00045104)
     u8 unk_12D[0x3];
     u32 field_130;  // +0x130, a guess: from 1 function
     u8 unk_134[0x4];
@@ -837,7 +846,7 @@ public:
     u32 field_6A0;  // +0x6a0, a guess: from 1 function
     Unk_DllBattle_Obj *field_6A4;  // slots called through it: 0x4 | +0x6a4, a guess: a pointer, from 2 functions
     u8 m_6a8;  // fieldinfer: +0x6a8, 1 fn (asm)
-    u8 m_6a9;  // +0x6a9
+    bool m_6a9;  // +0x6a9: the switch the menu returned with the choice
     u8 unk_6AA[0x2];
     bool (Unk_DllBattle_vtable_000E57E0::*m_6ac)();  // +0x6ac: the running part of the opening
     u8 m_6b4;  // +0x6b4: width from 1 function(s)
@@ -897,9 +906,9 @@ public:
     u8 unk_756[0x2];
     s32 field_758;
     u8 unk_75C[0x4];
-    u32 m_760;  // +0x760
-    u32 m_764;  // +0x764
-    void* m_768;  // +0x768
+    Unk_DllBattle_PokeParam *m_760;  // +0x760: whose moves the fight menu shows
+    BtlActOrderAction *m_764;  // +0x764: where the choice goes
+    BtlRotationSelect *m_768;  // +0x768: only in a rotation battle
     u8 unk_76C[0x4];
     u32 m_770;  // +0x770
     u8 unk_774[0x18];

@@ -10,7 +10,10 @@ union BtlActOrderAction {
         u32 m_cmd : 4;
         u32 m_target : 4;
         u32 m_waza : 16;
-        u32 m_rest : 8;
+        u32 m_rotDir : 3;  // the m_dir of the rotation chosen in the same turn (0x00044B7C)
+        u32 m_27 : 1;      // the menu's switch at +0x4b of the battle screen
+        u32 m_28 : 1;      // the view's byte at +0x6a9
+        u32 m_rest : 3;
     } m_fight;
     struct {
         u32 m_cmd : 4;
@@ -29,6 +32,17 @@ union BtlActOrderAction {
         u32 m_index : 4;
         u32 m_rest : 24;
     } m_kind8;
+};
+
+// what the player picks in a rotation battle: the three members in front, a rotation and an attack
+struct BtlRotationMember {
+    Unk_DllBattle_PokeParam *m_mon;
+    u32 m_4;
+};
+struct BtlRotationSelect {
+    BtlRotationMember m_member[3];  // the middle one, then by m_dir
+    BtlActOrderAction m_rotate;     // +0x18, m_kind6
+    BtlActOrderAction m_attack;     // +0x1c, m_fight
 };
 
 struct BtlActOrderInput {

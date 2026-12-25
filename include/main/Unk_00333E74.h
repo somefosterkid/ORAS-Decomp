@@ -37,6 +37,7 @@ struct Unk_VoiceDesc88 {
 struct Unk_VoiceChan90 {
     u8 m_0[0x18];
     u8 m_18;
+    void Set18(u8 v);  // removed setter of m_18
 };
 
 struct Unk_VoiceStart {

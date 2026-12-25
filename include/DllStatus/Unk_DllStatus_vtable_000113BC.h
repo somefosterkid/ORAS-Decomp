@@ -30,6 +30,7 @@ struct Unk_DllStatus_vtable_000113BC_Poly {
     virtual void vf8();
     virtual void vf9();
     bool m_4;  // +0x4: non-zero when the child is active
+    void Set4(bool v);  // removed setter of m_4
 };
 
 // the child at +0x68 (guessed layout: only the offsets are the game's)

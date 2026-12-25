@@ -41,6 +41,11 @@ struct AnimResultBuffer {
     u8 m_Value[sizeof(CalculatedTransform)];
 };
 
+// a result of float components (vector, colour): the bit of a component in m_Flags tells that it has a value
+struct AnimFloatResult : public Unk_main_vtable_005DC898 {
+    f32 m_Values[1];  // +0x08: as many as the operation has components
+};
+
 class TransformAnimEvaluator : public Unk_main_vtable_005DB46C {
 public:
     static const ut::RuntimeTypeInfo *GetTypeInfo() { return &data_0062B140; }

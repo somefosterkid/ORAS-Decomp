@@ -11,18 +11,35 @@
 struct Unk_main_vtable_005DE89C;    // pml::pokepara::PokemonParam
 typedef Unk_main_vtable_005DE89C Unk_DllBattle_PokeCore;
 
-// one move slot (4 at +0x116)
-struct Unk_DllBattle_PokeMove {
+// what a move slot holds twice: the pokemon's own move and the one shown in battle (0x00022994 picks one by a flag)
+struct Unk_DllBattle_MoveData {
     u16 m_0;        // move id
-    u8 m_2;
-    u8 m_3;
+    u8 m_2;         // pp left
+    u8 m_3;         // pp when full
     u8 m_4;
     u8 m_5;
-    u16 m_6;
-    u8 m_8;
-    u8 m_9;
-    u8 unk_a[2];
-    u8 m_c;
+};
+
+// one move slot (4 at +0x116)
+struct Unk_DllBattle_PokeMove {
+    union {
+        struct {
+            u16 m_0;        // move id
+            u8 m_2;
+            u8 m_3;
+            u8 m_4;
+            u8 m_5;
+            u16 m_6;
+            u8 m_8;
+            u8 m_9;
+            u8 unk_a[2];
+        };
+        struct {
+            Unk_DllBattle_MoveData m_own;
+            Unk_DllBattle_MoveData m_shown;
+        };
+    };
+    u8 m_c;         // both are the same move: a pp change goes to both
     u8 unk_d;
 };
 
@@ -60,7 +77,10 @@ struct Unk_DllBattle_PokeParam {
     u8 m_bd;
     u8 unk_BE[0xa];
     u8 m_c8;
-    u8 unk_C9[0x2b];
+    u8 unk_C9[0x11];
+    u8 m_da;        // number of ids in m_db
+    u8 m_db[24];    // ids (m_19) of the pokemon this one has met; 24 slots like the owner's table
+    u8 unk_f3;
     s16 m_f4;
     s16 m_f6;
     s16 m_f8;
@@ -97,6 +117,17 @@ struct Unk_DllBattle_PokeParam {
     u8 m_20c;
     u8 unk_20d[3];
     u32 m_210;
+
+    // whether this pokemon has met the one with that id (0x00031998)
+    __forceinline bool HasMet(u8 id) const {
+        u8 count = m_da;
+        for (u8 i = 0; i < count; i++) {
+            if (m_db[i] == id) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     // getters armlink inlined at every call and then dropped (src/DllBattle/removed/PokeParamCore.cpp)
     Unk_main_vtable_005DE89C *GetCore() const;
