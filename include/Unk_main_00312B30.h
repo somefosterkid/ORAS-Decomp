@@ -20,6 +20,23 @@ struct Unk_main_00312B30_Node {
     u8 unk_4[0x10];
 };
 
+// 0x00316680: two sources whose slot 6 answers the numbers a leaf wants
+struct Unk_main_00316680_Source {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual s32 vf6();  // slot 6
+};
+struct Unk_main_00316680 {
+    u8 unk_0[0x258];
+    Unk_main_00316680_Source *m_258;
+    u8 unk_25C[4];
+    Unk_main_00316680_Source *m_260;
+};
+
 extern "C" const nw::ut::RuntimeTypeInfo data_0062AFD0;
 extern "C" const nw::ut::RuntimeTypeInfo data_0062AFD4;
 
