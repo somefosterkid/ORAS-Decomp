@@ -85,6 +85,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 #include "DllField/sub_DllField_000008A0.h"
 #include "DllField/sub_DllField_00003A00.h"
+#include "DllField/sub_DllField_00073F7C.h"
 static inline void TwinHeld(s32 arg1, Unk_DllField_vtable_0010A878_Poly * temp_r0, int kHeld)
 {
     if (arg1 != kHeld) {

@@ -8,7 +8,7 @@
 // calls slot 7 of it.
 class Unk_DllField_Heap : public Unk_main_Heap {
 public:
-    virtual s32 GetHandle34();      // vtable +0x34: stored into the request (DllField 0x0005D008)
+    virtual Unk_main_Heap *GetHandle34();      // vtable +0x34: stored into the request (DllField 0x0005D008)
 };
 
 #endif
