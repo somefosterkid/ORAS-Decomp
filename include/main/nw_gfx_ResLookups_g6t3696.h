@@ -7,6 +7,14 @@
 
 namespace nw { namespace gfx {
 
+// the value of a dictionary's entry, 0 without a dictionary (code.bin 0x004C4178, 0x004CE868, 0x004CB1EC, 0x00313158)
+template <typename T> inline T *ResDicValue(ResDicData *dic, s32 index) {
+    if (dic == 0) {
+        return 0;
+    }
+    return dic->ValueRef<T>(index).m_Data;
+}
+
 // code.bin 0x00311804: a pointer and a word that is cleared before the target is visited
 struct ResTargetHolder {
     u8 m_Pad00[8];
@@ -20,6 +28,31 @@ struct ResDicOwner {
     u8 m_Pad00[0x18];
     s32 m_Count;                             // +0x18
     ResPtr<ResDicData> m_Dic;                // +0x1c
+};
+
+// code.bin 0x004CE868: an animation resource with a dictionary at +0x80, and the entry it finds
+struct ResMemberAnim {
+    u8 m_Pad00[0x18];
+    s32 m_18;
+};
+struct ResAnimOwner {
+    u8 m_Pad00[0x80];
+    ResPtr<ResDicData> m_MembersDic;         // +0x80
+};
+struct AnimHolder {
+    u8 m_Pad00[0x20];
+    ResAnimOwner **m_Anim;                   // +0x20
+};
+
+// code.bin 0x004CB1EC: a material's user data entry and the value byte taken from it
+struct MaterialUserData {
+    u8 m_Pad00[8];
+    s32 m_Count;                             // +0x08
+};
+struct MaterialUserDataSlot {
+    u8 m_Pad00[4];
+    u8 m_Count;                              // +0x04, 0xfe without an entry
+    const MaterialUserData *m_Entry;         // +0x08
 };
 
 // code.bin 0x00311B34: the skeleton of a skeletal model
