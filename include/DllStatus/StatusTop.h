@@ -6,6 +6,7 @@
 #include "Unk_main_vtable_005DD480.h"
 
 struct Unk_main_Heap;
+struct Unk_KeyList004C5AE0;
 
 struct StatusTopPanel : Unk_DllStatus_vtable_000113BC_Poly {
     Unk_main_vtable_005DD480 m_layout;  // +0x8
@@ -23,7 +24,7 @@ struct StatusTopMain : Unk_DllStatus_vtable_000113BC_Poly {
 // the list's layout, followed by the current entry
 struct StatusTopSource : Unk_main_vtable_005DD480 {
     u8 unk_14[0x8];
-    void *m_1c;  // +0x1c
+    Unk_KeyList004C5AE0 *m_1c;  // +0x1c
     u8 unk_20[0x68];
     s32 m_88;  // +0x88
 };
