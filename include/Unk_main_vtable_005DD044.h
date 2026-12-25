@@ -25,6 +25,7 @@ public:
     u32 m_28;  // +0x28
     u32 m_2c;  // +0x2c
     u32 m_30;  // +0x30, 2 fn
+    void *m_34;  // +0x34
 };
 
 // 32-bit layout: at least 0x34 bytes (highest member seen); allocation size 0xc is smaller than the members seen
