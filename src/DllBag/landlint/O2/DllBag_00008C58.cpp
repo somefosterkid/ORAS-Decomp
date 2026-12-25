@@ -1,7 +1,8 @@
 //@flags: O2
 //! DllBag:0x00008C58 sub_DllBag_00008C58
 #include "types.h"
-#include "DllBag/Unk_DllBag_this_00008C58.h"
+#include "DllBag/sub_DllBag_00008C58.h"
+#include "DllBag/Unk_DllBag_vtable_00015C88.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -98,7 +99,7 @@ extern "C" s32 sub_DllBag_0000A04C(u8 *, int);
 
 extern s32 data_DllBag_0001568C;
 
-extern "C" void sub_DllBag_00008C58(Unk_DllBag_this_00008C58 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void sub_DllBag_00008C58(Unk_DllBag_vtable_00015C88 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_r0;
     s32 temp_r0_c;
     s32 temp_r6;

@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllBag_000001D8(u32 a0, s32 a1, s32 a2, s32 a3, u32 a4);
+extern "C" int sub_DllBag_000001D8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4);
 
 #endif
