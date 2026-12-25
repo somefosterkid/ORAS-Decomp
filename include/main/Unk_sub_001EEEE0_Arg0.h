@@ -7,7 +7,8 @@
 struct Unk_sub_001EEEE0_Entry {
     void* m_00;
     u32 m_04;
-    u32 m_08;
+    u16 m_08;  // the key sub_main_001EEC0C searches
+    u16 m_0a;
     Unk_Deletable* m_0c;
 };
 
