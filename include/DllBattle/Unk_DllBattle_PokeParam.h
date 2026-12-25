@@ -56,6 +56,7 @@ struct Unk_DllBattle_PokeParam {
     Unk_main_vtable_005DE89C *m_4;  // f_DllBattle_00063F7C returns it in place of m_0 while m_1b & 0x40
     u32 m_8;
     u16 m_c;
+    u16 GetC() const;  // removed getter of m_c
     u16 m_e;
     u16 m_10;       // hp: cleared when a hit faints it (0x0001F384)
     u16 m_12;
