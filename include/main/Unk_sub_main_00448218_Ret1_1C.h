@@ -4,8 +4,10 @@
 
 #include "types.h"
 
+struct Unk_main_SaveBlock;
+
 struct Unk_sub_main_00448218_Ret1_1C {
-    s32 m_0;
+    Unk_main_SaveBlock *m_0;
 };
 
 #endif
