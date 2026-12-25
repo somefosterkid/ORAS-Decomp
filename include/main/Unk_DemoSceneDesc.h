@@ -81,16 +81,6 @@ struct Unk_SceneDesc_00392D40 {
     s32 m_3c;
 };
 
-// The stack description the demo setups fill: the scene's description and what they keep behind it.
-struct Unk_DemoSceneDesc : public Unk_SceneDesc_00392D40 {
-    Unk_DemoSceneDesc() : m_40(0xE), m_48(0x80), m_4c(1) {}
-
-    s32 m_40;
-    s32 m_44;
-    s32 m_48;
-    u8 m_4c;
-};
-
 // The 0x54-byte object built from the description (constructor code.bin 0x00392D40; the modules' import).
 class Unk_main_00392D40 {
 public:
