@@ -26,7 +26,10 @@ public:
     virtual void vf5();  // slot 5 (overrides the base)
     u8 m_18;  // +0x18, 1 fn
     u8 unk_19[0x3];
-    void * m_1c;  // +0x1c, 1 fn
+    union {
+        void * m_1c;  // +0x1c, 1 fn
+        f32 m_1c_float;    // as DllField 00095A00 stores it
+    };
     u32 m_20;  // +0x20, 1 fn
     u8 m_24[0xc40];  // +0x24, cleared by the constructor
     u32 m_c64;  // +0xc64, 1 fn

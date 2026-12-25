@@ -15,9 +15,11 @@ struct FieldMoveGrid;
 struct FieldMoveNet;
 
 struct FieldMoveNetRoot {
-    s32 m_0;  // +0x0, landlint_m2c owner fold
+    class FieldWork *m_0;  // +0x0: the field work area (DllField 0009058C)
     u8 pad_4[0x24];
     FieldMoveNet *m_28;
+    u8 pad_2C[0x1E4 - 0x2C];
+    struct Unk_DllField_Result1E4 *m_1E4;  // DllField 000934F4
 };
 
 struct FieldMoveNetOwner {
@@ -135,7 +137,8 @@ struct FieldMoveCtrl {
     u8 pad_7DA[2];
     u32 m_7DC;
     u8 m_7E0;
-    u8 pad_7E1[8];
+    u8 pad_7E1[7];
+    s8 m_7E8;
     u8 m_7E9;
     u8 m_7EA;
 };

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_0010704C.h"
 #include "Unk_main_vtable_005DD490.h"
-void sub_DllField_0009228C(class Unk_DllField_vtable_0010702C *view);
+extern "C" void sub_DllField_0009228C(class Unk_DllField_vtable_0010702C *view);
 
 // Unk_DllField_vtable_0010702C (module DllField, as-rev2 vtable): generated from the code of its 6 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -14,9 +14,12 @@ void sub_DllField_0009228C(class Unk_DllField_vtable_0010702C *view);
 typedef Unk_DllField_vtable_0010704C Unk_DllField_vtable_0010702C_Poly;  // the view: RTTI app::ui::UIView, slots 5,6 = its destructor
 
 struct Unk_DllField_Flagged {
-    u8 unk_0[0xc];
+    void *m_0;  // +0x0, +0x4, +0x8: handed to the view (DllField 0009228C)
+    void *m_4;
+    void *m_8;
     u8 m_c[0x10];
     u8 m_1c;
+    s8 m_1d;
 };
 class Unk_DllField_vtable_0010702C {
 public:
