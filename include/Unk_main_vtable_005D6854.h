@@ -2,6 +2,7 @@
 #ifndef UNK_MAIN_VTABLE_005D6854_H
 #define UNK_MAIN_VTABLE_005D6854_H
 
+#include "debug_out.h"
 #include "types.h"
 #include "Unk_main_RootObject.h"
 
@@ -11,9 +12,8 @@ public:
 #ifdef UNK_MAIN_VTABLE_005D6854_DTOR_OUT_OF_LINE  // the file of the destructor itself
     virtual ~Unk_main_vtable_005D6854();
 #else
-    virtual ~Unk_main_vtable_005D6854() { Finalize(); }
+    virtual ~Unk_main_vtable_005D6854() { DEBUG_OUT(); }
 #endif
-    __forceinline void Finalize() {}  // no code: only an empty destructor body would drop the vtable store
 
     // data members, from how the class's functions use this (tools/fields.py)
     u8 unk_4[0x90];  // +0x4: nothing seen to use it

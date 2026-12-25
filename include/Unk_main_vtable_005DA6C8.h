@@ -1,6 +1,7 @@
 #ifndef UNK_MAIN_VTABLE_005DA6C8_H
 #define UNK_MAIN_VTABLE_005DA6C8_H
 
+#include "debug_out.h"
 #include "types.h"
 #include "Unk_main_RootObject.h"
 
@@ -12,9 +13,8 @@ struct Unk_main_vtable_005DA6C8 : public Unk_main_RootObject {
 #ifdef UNK_MAIN_VTABLE_005DA6C8_DTOR_OUT_OF_LINE  // the file of the destructor itself
     virtual ~Unk_main_vtable_005DA6C8();   // slots 0 and 1
 #else
-    virtual ~Unk_main_vtable_005DA6C8() { Finalize(); }
+    virtual ~Unk_main_vtable_005DA6C8() { DEBUG_OUT(); }
 #endif
-    __forceinline void Finalize() {}  // no code: only an empty destructor body would drop the vtable store
     virtual void vf2(u32 a1, u32 a2);
     virtual void vf3();
     virtual void vf4();

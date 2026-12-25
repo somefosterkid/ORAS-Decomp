@@ -2,6 +2,7 @@
 #ifndef UNK_MAIN_VTABLE_005D9A1C_H
 #define UNK_MAIN_VTABLE_005D9A1C_H
 
+#include "debug_out.h"
 #include "Unk_main_RootObject.h"
 
 class Unk_main_vtable_005D9A1C : public Unk_main_RootObject {
@@ -10,9 +11,8 @@ public:
 #ifdef UNK_MAIN_VTABLE_005D9A1C_DTOR_OUT_OF_LINE  // the file of the destructor itself
     virtual ~Unk_main_vtable_005D9A1C();
 #else
-    virtual ~Unk_main_vtable_005D9A1C() { Finalize(); }
+    virtual ~Unk_main_vtable_005D9A1C() { DEBUG_OUT(); }
 #endif
-    __forceinline void Finalize() {}  // no code: only an empty destructor body would drop the vtable store
 };
 
 #endif
