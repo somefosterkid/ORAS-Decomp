@@ -57,6 +57,8 @@ struct Unk_DllSparring_vtable_00019188_Target {
     void *m_1d0;
 };
 
+struct Unk_DllSparring_SceneHolder_000069D4;
+
 class Unk_DllSparring_this_0000A460;
 
 class Unk_DllSparring_vtable_00019378;
@@ -89,7 +91,7 @@ public:
     void *m_c;  // +0xc, 5 fn
     Unk_DllSparring_vtable_00019188_Target *m_10;  // +0x10, 15 fn
     u32 m_14;
-    void *m_18;  // +0x18, 2 fn
+    Unk_DllSparring_SceneHolder_000069D4 *m_18;  // +0x18, 2 fn: the scene holder (its m_0 is the scene)
     u8 m_1c;  // +0x1c, 4 fn
     u8 m_1d;  // +0x1d, 1 fn
     u8 m_1e;  // +0x1e, 1 fn
