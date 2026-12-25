@@ -61,7 +61,9 @@ public:
     u32 m_6c;
     s32 m_70;
     Func m_74;
-    u32 unk_7c[3];
+    bool m_7c;
+    u32 unk_80;
+    s32 m_84;  // +0x84: frames to wait
     Unk_DllSangoStaffroll_Obj_00004780 *m_88[20];
 
     void SetFunc(Func func)
