@@ -25,8 +25,14 @@ struct Unk_sub_DllField_0006B910_Arg0 {
         f32 m_24;
         u32 m_24word;
     };
-    f32 m_28;
-    f32 m_2c;
+    union {  // copied as words by 0x000B33E8 / 0x000B34A8
+        f32 m_28;
+        u32 m_28word;
+    };
+    union {
+        f32 m_2c;
+        u32 m_2cword;
+    };
     u8 m_30[0x400];
     union {  // the process started here (DllField:0x0006C5AC, 0x0006C6AC) and polled by 0x0006B910
         Unk_sub_DllField_0006B910_temp_r0 *m_430;
@@ -34,6 +40,8 @@ struct Unk_sub_DllField_0006B910_Arg0 {
     };
     u8 pad_434[1];
     u8 m_435;
+    u8 pad_436[2];
+    u8 m_438;  // passed by address to DllField:0x000C3D54
 };
 
 #endif
