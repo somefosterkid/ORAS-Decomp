@@ -2,6 +2,7 @@
 #define MAIN_UNK_SUB_MAIN_003E9CE4_H
 #include <stddef.h>
 #include "types.h"
+#include "MathTypes.h"
 #include "proto/sub_002FF2F8.h"
 #include "proto/sub_002FFAAC.h"
 
@@ -57,23 +58,55 @@ struct Unk_003E9CE4_Link {
     s32 m_0;
     s32 m_4;
 };
+struct Unk_003E9CE4_Table;
+struct Unk_003E9CE4_Data {
+    u8 m_0[0x28];
+    Unk_003E9CE4_Table *m_28;
+    u8 m_2c[0x40 - 0x2c];
+    s32 m_40;
+    u8 m_44[0x4c - 0x44];
+    Mtx34 *m_4c;  // +0x4c, joint matrices
+};
+extern "C" void sub_main_001452D4(Unk_003E9CE4_Vec *out, const Mtx34 *m, const Unk_003E9CE4_Vec *v);
 struct Unk_003E9CE4_Item {
-    u8 m_0[0x9c];
+    u8 m_0[8];
+    s32 m_8;  // +0x8, matrix of the model the item follows
+    u8 m_c[0x44 - 0xc];
+    Unk_003E9CE4_Vec m_44;
+    u8 m_50[4];
+    Unk_003E9CE4_Vec m_54;
+    s32 m_60[15];
+    __forceinline void Update(const Unk_003E9CE4_Data *data) {
+        sub_main_001452D4(&m_54, &data->m_4c[m_8], &m_44);
+        m_60[0] = 0;
+        m_60[1] = 0;
+        m_60[2] = 0;
+        m_60[3] = 0;
+        m_60[4] = 0;
+        m_60[5] = 0;
+        m_60[6] = 0;
+        m_60[7] = 0;
+        m_60[8] = 0;
+        m_60[9] = 0;
+        m_60[10] = 0;
+        m_60[11] = 0;
+        m_60[12] = 0;
+        m_60[13] = 0;
+        m_60[14] = 0;
+    }
 };
 struct Unk_003E9CE4_Entry {
     u8 m_0[4];
     u16 m_4;
     u8 m_6[0x64 - 6];
 };
+struct Unk_003E9CE4_Dic {
+    u32 m_count;
+    u32 m_ofs;
+};
 struct Unk_003E9CE4_Table {
     u8 m_0[0x70];
-    Unk_003E9CE4_Entry *m_70;
-};
-struct Unk_003E9CE4_Data {
-    u8 m_0[0x28];
-    Unk_003E9CE4_Table *m_28;
-    u8 m_2c[0x40 - 0x2c];
-    s32 m_40;
+    Unk_003E9CE4_Dic m_70;  // the joints
 };
 
 struct Unk_003E9CE4_Config {
@@ -96,6 +129,12 @@ struct Unk_003E9CE4_Sub {
     Unk_003E9CE4_Vec m_2c;
     __forceinline Unk_003E9CE4_Sub()
         : m_0(0), m_10(data_00672DA0), m_1c(data_00672DA0), m_28(0), m_2c(data_00672DA0) {}
+    __forceinline void SetPos(f32 x, f32 y, f32 z) {
+        m_2c.x = x;
+        m_2c.y = y;
+        m_2c.z = z;
+        m_28 = 1;
+    }
 };
 
 struct Unk_003E9CE4_Obj {
