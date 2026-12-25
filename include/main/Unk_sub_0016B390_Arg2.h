@@ -5,7 +5,10 @@
 #include "types.h"
 
 struct Unk_sub_0016B390_Arg2 {
-    u32 m_0;
+    union {
+        u32 m_0;
+        u8 m_format;
+    };
     u32 m_4;
     u32 m_8;
 };
