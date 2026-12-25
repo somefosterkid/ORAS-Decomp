@@ -45,6 +45,14 @@ public:
 };
 
 struct Unk_DllBattle_Child;
+// what Sub::m_f8 points at, as far as sub_DllKawaigari_000407CC writes it
+struct Unk_KawaigariF8 {
+    u8 unk_0[0x244];
+    f32 m_244;
+    u8 unk_248[0xEF];
+    u8 m_337;
+};
+
 class Unk_KawaigariSub {
 public:
     u8 unk_0[0x14];
@@ -57,8 +65,14 @@ public:
     Unk_KawaigariNode* m_68;
     Unk_KawaigariNode* GetNode40(s32 i) const { return m_40[i]; }
     u8 unk_6c[0x8C];
-    Unk_DllBattle_Child* m_f8;
-    u8 unk_fc[0x42];
+    union {
+        Unk_DllBattle_Child* m_f8;
+        Unk_KawaigariF8* m_f8Obj;
+    };
+    u8 unk_fc[0x2C];
+    u8* m_128[2];                   // picture records (sub_DllKawaigari_00040C04)
+    s32 m_130;                      // the one of m_128 in use
+    u8 unk_134[0xA];
     u8 m_13e;                       // reaction state (sub_DllKawaigari_00040EEC)
 };
 
@@ -125,7 +139,8 @@ public:
 
 // the face-reaction values that lie inside the range of the slot table
 struct KgMainFace {
-    u8 unk_0[0xD8];
+    u8 unk_0[0xD4];
+    f32 m_d4;  // main +0x130
     f32 m_d8;  // main +0x134
     u8 unk_dc[8];
     u32 m_e4;  // main +0x140
@@ -152,6 +167,13 @@ public:
     Unk_KawaigariLink* m_1bc;
     u8 unk_1c0[8];
     f32 m_1c8;                      // time left until the next blink (sub_DllKawaigari_0001F850)
+    u8 unk_1cc[0x18];
+    u16 m_1e4;                      // column and row of a picture (sub_DllKawaigari_00040C04)
+    u16 m_1e6;
+    u8 unk_1e8;
+    u8 m_1e9;
+    u8 unk_1ea[2];
+    u8 m_1ec;
 };
 
 // the object the module keeps at data_DllKawaigari_0010CD64
