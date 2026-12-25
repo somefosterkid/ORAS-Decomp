@@ -123,7 +123,7 @@ struct Unk_main_flow_003AD7E4_A0 {
     u8 m_149;
     u8 m_14a;
     u8 m_14b;
-    s8 m_14c;
+    u8 m_14c;
     u8 m_14d;
     u8 m_pad10[0x2];
 };
