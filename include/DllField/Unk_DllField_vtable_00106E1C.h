@@ -56,7 +56,7 @@ public:
     void SetupConfirmButtons(Unk_main_vtable_005DD490 *res);
     void HideButton(s32 id);
     Unk_main_vtable_005DD490 *m_res;  // +0x78, the constructor's resource argument
-    void *m_7c;
+    u32 m_7c;  // no method seen touching it
     Unk_DllField_Releasable* m_80;  // the object that made the view (DllField:0x00010F78 stores itself)
     u32 m_84;  // +0x84, the animation running
     u8 m_kind;  // +0x88, which buttons and texts it shows (2..6)
