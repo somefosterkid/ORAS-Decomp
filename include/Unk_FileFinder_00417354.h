@@ -11,7 +11,7 @@ struct Unk_FileFinder_00417354 {
     Unk_PoolAlloc **m_alloc;
     u8 m_4;  // nonzero when the directory is open
     u8 m_5[3];
-    bool m_quiet;  // +0x8: no error report
+    u8 m_quiet;  // +0x8: no error report (the constructor 0x004173E8 stores 2)
     u8 m_9[3];
     Unk_main_Directory_00411E1C m_dir;  // +0xC
     void *m_buffer;                     // +0x14

@@ -1,6 +1,8 @@
 #pragma once
 #include "types.h"
 #include "main/ModelInstanceData.h"
+#include "main/Handle00.h"
+#include "Unk_main_vtable_005DDBF8.h"
 
 // Tables reached through Unk_main_vtable_005E1318::m_6c, read by sub_00399A70 (shape from its index math)
 struct Unk_00399A70_Slot {
@@ -46,6 +48,7 @@ public:
         m_samplers[unit].m_4 = res.m_8;
         m_samplers[unit].m_levelNum = levelNum;
     }
+    void sub_00381630();  // clears the rows, the samplers and the words behind them
     void ClearDirty() {
         for (s32 i = 0; i < 6; i++) {
             m_rows[i].m_slots[0].m_dirty = 0;
@@ -74,5 +77,7 @@ public:
     u8 m_unkF4[4];
     ModelSampler m_samplers[3];  // +0xF8
     u32 m_110;
-    u8 m_unk114[0x60];
+    u8 m_unk114[0x1c];
+    nw::gfx::Handle00 m_130[6];
+    Unk_main_vtable_005DDBF8 m_148;  // to +0x174
 };
