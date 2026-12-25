@@ -35,6 +35,17 @@ struct Unk_DllBattle_00074AFC_Setup {
     u8 m_7ec[10];  // pairs: the two client ids of each slot
     u8 unk_7f6[0x815 - 0x7f6];
     u8 m_815;  // bit 0: our side
+    bool HasClient(u8 id) const {
+        if (id >= 4) {
+            return false;
+        }
+        for (u32 i = 0; i < 10; i += 2) {
+            if (m_7ec[i] == id || m_7ec[i + 1] == id) {
+                return true;
+            }
+        }
+        return false;
+    }
 };
 
 // a 0x31-byte record: a count and a list of values at +0x19
