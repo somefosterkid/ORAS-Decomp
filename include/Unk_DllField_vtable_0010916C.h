@@ -31,61 +31,6 @@ public:
     u32 m_54;  // typeinfer: +0x54, 1 fn
     u8 unk_58[0x4];
     u32 m_5c;  // typeinfer: +0x5c, 1 fn
-    u32 m_60;  // typeinfer: +0x60, 1 fn
-    u8 unk_64[0x13];
-    u8 m_77;  // typeinfer: +0x77, 1 fn
-    u32 m_78;  // typeinfer: +0x78, 1 fn
-    u8 m_7c;  // typeinfer: +0x7c, 1 fn
-    u8 unk_7D[0x3];
-    u32 m_80;  // typeinfer: +0x80, 1 fn
-    u32 m_84;  // typeinfer: +0x84, 1 fn
-    u32 m_88;  // typeinfer: +0x88, 1 fn
-    u8 unk_8C[0x4c];
-    u32 m_d8;  // typeinfer: +0xd8, 1 fn
-    u32 m_dc;  // typeinfer: +0xdc, 1 fn
-    u32 m_e0;  // typeinfer: +0xe0, 1 fn
-    u32 m_e4;  // typeinfer: +0xe4, 1 fn
-    u32 m_e8;  // typeinfer: +0xe8, 1 fn
-    u32 m_ec;  // typeinfer: +0xec, 1 fn
-    u32 m_f0;  // typeinfer: +0xf0, 1 fn
-    u32 m_f4;  // typeinfer: +0xf4, 1 fn
-    u32 m_f8;  // typeinfer: +0xf8, 1 fn
-    u32 m_fc;  // typeinfer: +0xfc, 1 fn
-    u32 m_100;  // typeinfer: +0x100, 1 fn
-    u32 m_104;  // typeinfer: +0x104, 1 fn
-    u32 m_108;  // typeinfer: +0x108, 1 fn
-    u32 m_10c;  // typeinfer: +0x10c, 1 fn
-    u8 unk_110[0x24];
-    f32 m_134;  // typeinfer: +0x134, 1 fn
-    f32 m_138;  // typeinfer: +0x138, 1 fn
-    u8 unk_13C[0xf];
-    u8 m_14b;  // typeinfer: +0x14b, 1 fn
-    u8 m_14c;  // typeinfer: +0x14c, 1 fn
-    u8 m_14d;  // typeinfer: +0x14d, 1 fn
-    u8 unk_14E[0x2];
-    u32 m_150;  // typeinfer: +0x150, 1 fn
-    u32 m_154;  // typeinfer: +0x154, 1 fn
-    u32 m_158;  // typeinfer: +0x158, 1 fn
-    u32 m_15c;  // typeinfer: +0x15c, 1 fn
-    u32 m_160;  // typeinfer: +0x160, 1 fn
-    u32 m_164;  // typeinfer: +0x164, 1 fn
-    f32 m_168;  // typeinfer: +0x168, 1 fn
-    f32 m_16c;  // typeinfer: +0x16c, 1 fn
-    f32 m_170;  // typeinfer: +0x170, 1 fn
-    u32 m_174;  // typeinfer: +0x174, 1 fn
-    f32 m_178;  // typeinfer: +0x178, 1 fn
-    u8 unk_17C[0x4];
-    u8 m_180;  // typeinfer: +0x180, 1 fn
-    u8 unk_181[0x3];
-    u32 m_184;  // typeinfer: +0x184, 1 fn
-    u32 m_188;  // typeinfer: +0x188, 1 fn
-    u32 m_18c;  // typeinfer: +0x18c, 1 fn
-    u32 m_190;  // typeinfer: +0x190, 1 fn
-    u32 m_194;  // typeinfer: +0x194, 1 fn
-    u32 m_198;  // typeinfer: +0x198, 1 fn
-    f32 m_19c;  // typeinfer: +0x19c, 1 fn
-    f32 m_1a0;  // typeinfer: +0x1a0, 1 fn
-    f32 m_1a4;  // typeinfer: +0x1a4, 1 fn
 };
 
 #endif
