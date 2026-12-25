@@ -1,5 +1,6 @@
 #ifndef UNK_MAIN_VTABLE_005E1318_H
 #define UNK_MAIN_VTABLE_005E1318_H
+#include "Vec4Val.h"
 #include "MathTypes.h"
 
 #include "types.h"
@@ -23,7 +24,7 @@ public:
 class Unk_sub_00149850 {
 public:
     Unk_sub_00149850();
-    u8 unk_0[0x10];
+    Vec4Val m_value;
 };
 
 // four floats set together
@@ -74,7 +75,7 @@ public:
     Unk_sub_00380C6C m_1C44[0x33];
     u8 unk_29D0[0x298];
     Unk_sub_00149850 m_2C68[0x66];
-    Unk_sub_00149850 m_32C8[0x66];
+    Unk_sub_00149850 m_32C8[0x11][6];  // +0x32C8: six four-float values per row (0x00489934)
     u32 m_3928;
     u32 m_392c;
     Vec4 m_3930;
