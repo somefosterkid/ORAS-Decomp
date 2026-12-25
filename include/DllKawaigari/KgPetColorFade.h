@@ -3,7 +3,8 @@
 
 #include "types.h"
 
-struct KgPetModel;
+class Unk_KawaigariMain;
+typedef Unk_KawaigariMain KgPetModel;
 
 // the object DllKawaigari 0x0001EE04 updates; only the offsets are the game's
 struct KgPetColorFade {
