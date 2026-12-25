@@ -169,8 +169,14 @@ public:
     f32 m_Near;                      // +0x158: the depths the fog table runs over (code.bin 0x0030C59C)
     f32 m_Far;                       // +0x15c
     f32 m_WScale;                    // +0x160: 0 = the depth comes from the projection matrix
-    AnimGroup *m_AnimGroup;          // +0x164 (code.bin 0x0030C400)
-    ResFogData *m_OriginalValue;     // +0x168: copy of the resource (code.bin 0x0030C834)
+    union {                          // the destructor treats both as plain owned storage
+        AnimGroup *m_AnimGroup;      // +0x164 (code.bin 0x0030C400)
+        GfxObject *m_Object164;      // the group as its base (RTTI: nw::gfx::GfxObject)
+    };
+    union {
+        ResFogData *m_OriginalValue; // +0x168: copy of the resource (code.bin 0x0030C834)
+        void *m_Work168;
+    };
 };
 
 // class not named yet: its vtable is at 0x005DBCA8
