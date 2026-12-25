@@ -4,6 +4,8 @@
 #include "types.h"
 #include "gflnet/Manager.h"
 
+struct Unk_main_Heap;
+
 // The singleton returned by sub_0012BA8C (fields used here only).
 struct NetGlobal28 {
     u8 m_pad0[0xc];
@@ -34,7 +36,7 @@ struct NetScanDefaults {
 class Unk_main_vtable_005E02E8 {
 public:
     // sub_0043A39C; the last argument is taken from the stack, the first three are unused.
-    Unk_main_vtable_005E02E8(u32 a1, u32 a2, u32 a3, u8 a4);
+    Unk_main_vtable_005E02E8(Unk_main_Heap *a1, u32 a2, u32 a3, u32 a4);
     virtual ~Unk_main_vtable_005E02E8();
 
     gflnet::scan::Manager* m_4;
