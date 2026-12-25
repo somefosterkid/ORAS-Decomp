@@ -7542,7 +7542,7 @@ DllFieldEventPlayer,00000388,code.bin,00144D28,00145334,sub_00145334,anon,moved
 DllFieldEventPlayer,00000390,code.bin,003F2C88,003F2FF4,sub_003F2FF4,anon,moved
 DllFieldEventPlayer,00000398,DllField,000A6204,000A62AC,sub_DllField_000A62AC,anon,moved
 DllFieldEventPlayer,000003A0,code.bin,003F37F8,003F3B64,sub_003F3B64,anon,moved
-DllFieldEventPlayer,000003A8,DllField,000DA6E8,000DA790,f_DllField_000DA790,anon,moved
+DllFieldEventPlayer,000003A8,DllField,000DA6E8,000DA790,sub_DllField_000DA790,anon,moved
 DllFieldEventPlayer,000003B0,code.bin,004DBE14,004DC018,sub_004DC018,anon,moved
 DllFieldEventPlayer,000003B8,code.bin,00403708,00403A74,sub_00403A74,anon,moved
 DllFieldEventPlayer,000003C0,code.bin,00302F53,003031FE,sub_003031FE,anon,guess
@@ -17796,7 +17796,7 @@ DllUSGymEsper,000001E0,DllField,0008974C,000897F4,f_DllField_000897F4,anon,moved
 DllUSGymEsper,000001E8,DllField,0008BFD0,0008C078,f_DllField_0008C078,anon,moved
 DllUSGymEsper,000001F0,DllField,0008F644,0008F6EC,f_DllField_0008F6EC,anon,moved
 DllUSGymEsper,000001F8,DllField,0007F3C8,0007F470,f_DllField_0007F470,anon,moved
-DllUSGymEsper,00000200,DllField,000DA6E8,000DA790,f_DllField_000DA790,anon,moved
+DllUSGymEsper,00000200,DllField,000DA6E8,000DA790,sub_DllField_000DA790,anon,moved
 DllUSGymEsper,00000208,code.bin,003F16EC,003F1A58,sub_003F1A58,anon,moved
 DllUSGymEsper,00000210,code.bin,003F191C,003F1C88,sub_003F1C88,anon,moved
 DllUSGymEsper,00000218,code.bin,0037128C,00371518,sub_00371518,anon,moved
