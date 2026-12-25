@@ -15,6 +15,11 @@ struct Unk_Work_001EB290 {
     u8 m_unk_0f;
     u8 m_10[4];
 };
+// The first halfword of a slot buffer and of the record it is compared with.
+struct Unk_SlotHead_001EB290 {
+    u16 m_id : 15;
+    u16 m_flag : 1;
+};
 // 32 fixed-size buffers with a state byte each, filled one per pass.
 struct Unk_Slots_001EB290 {
     u32 m_unk_00;
