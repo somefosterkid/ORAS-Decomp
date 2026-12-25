@@ -39,8 +39,10 @@ extern "C" s32 sub_DllKawaigariArrange_00005618(Unk_DllKawaigariArrange_struct_0
         return Next(self, 6, 0);
     case 2:
         sub_DllKawaigariArrange_00000198(0x60003, 0, -1, 0);
-        Unk_DllKawaigariArrange_struct_00000648_34_C *c = sub->m_c;
-        sub_DllKawaigariArrange_00000180(c->m_4, 0, 0x13, 1, 1);
+        {
+            Unk_DllKawaigariArrange_struct_00000648_34_C *c = sub->m_c;
+            sub_DllKawaigariArrange_00000180(c->m_4, 0, 0x13, 1, 1);
+        }
         return 0x13;
     case 3:
         if (sub_DllKawaigariArrange_00004678(self, 0xF1)) {

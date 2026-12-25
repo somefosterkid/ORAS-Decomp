@@ -21,8 +21,10 @@ extern "C" s32 sub_DllTownmap_00003D34(Unk_DllTownmap_vtable_0000F284 *object) {
         break;
     case 1:
         pad = sub_DllTownmap_00000560(object->m_84, 0);
-        Unk_InputStick *rc = sub_DllTownmap_000003E0(object->m_84, 0);
-        stick = rc;
+        {
+            Unk_InputStick *rc = sub_DllTownmap_000003E0(object->m_84, 0);
+            stick = rc;
+        }
         if (sub_DllTownmap_00000568(pad, 0x10, 0) != 0 || sub_DllTownmap_00000568(pad, 0x20, 0) != 0 || sub_DllTownmap_000003E8(stick) != 0) {
             sub_DllTownmap_000001C8(0x60000, 0, -1, 0);
             sub_DllTownmap_00000278(object->m_5c, 0, 0xCD, 0);

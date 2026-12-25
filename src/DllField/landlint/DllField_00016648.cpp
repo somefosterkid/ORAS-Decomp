@@ -42,7 +42,7 @@ extern "C" void sub_DllField_00016648(Unk_DllField_Parts_00091E44 *parts, s8 val
         ApplyGroup(parts, 1);
         { u8 *at_3 = &parts->m_1c.m_1; { s32 *ptr = &parts->m_20; *at_3 = (*ptr); }  // needed for the match
 }
-        u8 *at_4 = &parts->m_1c.m_3; *at_4 = 2;
+        { u8 *at_4 = &parts->m_1c.m_3; *at_4 = 2; }
         return;
     case 2:
         t = parts->m_1c.m_2;
@@ -59,7 +59,7 @@ extern "C" void sub_DllField_00016648(Unk_DllField_Parts_00091E44 *parts, s8 val
         ApplyGroup(parts, 2);
         { u8 *at_7 = &parts->m_1c.m_1; { s32 *ptr = &parts->m_20; *at_7 = (*ptr); }  // needed for the match
 }
-        u8 *at_8 = &parts->m_1c.m_3; *at_8 = 4;
+        { u8 *at_8 = &parts->m_1c.m_3; *at_8 = 4; }
         return;
     case 4:
         t = parts->m_1c.m_2;
