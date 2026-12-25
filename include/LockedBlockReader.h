@@ -12,8 +12,8 @@ struct LockedBlockReader {
     u32 ReadBits15();
     u32 ReadBits05();
     u32 ReadBits10();
-    u8 ReadByte1A();
-    u8 ReadByte1B();
+    u32 ReadByte1A();
+    u32 ReadByte1B();
     u32 ReadBits20();
     u32 ReadBits25();
     u32 ReadWord08();

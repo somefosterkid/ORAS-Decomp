@@ -194,7 +194,8 @@ struct ModelMaterialState {
         u32 m_diffuseWord;
     };
     ModelColorU8 m_ambient;  // +0x44
-    u8 m_unk48[8];
+    ModelColorU8 m_color48;
+    ModelColorU8 m_color4C;
     ModelColorBits m_blendColor;  // +0x50
     ModelMaterialParams m_params;  // +0x54
     ModelColorBits m_borderColors[3];  // +0x130

@@ -35,7 +35,10 @@ struct Unk_NexHeap;
 struct Unk_main_Registry {
     u8 m_0[4];
     u8 m_4;                  // nonzero: the heap needs no lock
-    u8 m_5[0x164 - 5];
+    u8 m_5[0x58 - 5];
+    void *(*m_58)(u32 size);  // +0x58, allocation hook
+    u32 m_5c;                 // +0x5c, stored in front of each block
+    u8 m_60[0x164 - 0x60];
     Unk_main_SlotTable *m_164;
     u8 m_168[0x1d0 - 0x168 - sizeof(Unk_main_SlotTable*) + 4];
     Unk_NexHeap* m_1d0;

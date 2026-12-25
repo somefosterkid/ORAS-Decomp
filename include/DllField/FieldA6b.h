@@ -198,11 +198,21 @@ struct FieldSignal
     virtual void Signal(int code);
 };
 
-struct FieldPhase
+struct FieldPhaseHead
 {
     u8 m_00[4];
     FieldSignal* m_sig04;
-    u8 m_08[0x20 - 0x8];
+};
+
+// the second base, at 8: DllField:000EA654 receives a pointer to it
+struct FieldPhaseSub08
+{
+    u8 m_00[4];
+};
+
+struct FieldPhase : FieldPhaseHead, FieldPhaseSub08
+{
+    u8 m_0C[0x20 - 0xC];
     void* m_obj20;
 };
 

@@ -5,9 +5,11 @@
 
 #include "types.h"
 
+struct Unk_sub_00440310_Arg0;
+
 struct Unk_sub_DllField_000B82F8_Arg0 {
     u8 pad_0[36];
-    u32 m_24;
+    Unk_sub_00440310_Arg0* m_24;
 };
 
 #endif

@@ -38,6 +38,12 @@ struct FieldLoadHandle {
     u32 m_word[5];
 };
 
+// The reference and the work area live in one stack record (ref at +0, work at +8).
+struct FieldLoadSource {
+    FieldLoadRef m_ref;
+    FieldLoadWork m_work;
+};
+
 struct FieldLoadArgs {
     u32 m_0;
     u32 m_id;   // +0x4

@@ -4,6 +4,10 @@
 
 #include "types.h"
 
-extern "C" int sub_main_0017F424(int param_1,int param_2);
+// 8-byte member that 0017F424 copies (name is a guess)
+struct Unk_main_Part_0017F424 {
+    u8 m_0[8];
+};
+extern "C" int sub_main_0017F424(Unk_main_Part_0017F424 *dst, const Unk_main_Part_0017F424 *src);
 
 #endif
