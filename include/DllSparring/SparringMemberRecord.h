@@ -185,6 +185,8 @@ struct SparringMemberHead {
     u16 m_seconds;  // +0x2
     u8 unk_4[0x8];
     SparringMemberEntry m_members[4];  // +0xC
+    u16 m_1c;
+    u8 unk_1E[0x2];
 };
 
 struct Unk_main_Heap;

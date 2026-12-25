@@ -4,15 +4,18 @@
 #include "types.h"
 #include "HeapNew.h"
 
-// The archive reader of code.bin as the sparring module uses it: made by 0x0011CA2C, files read by 0x00128E4C.
+// The archive reader of code.bin as the sparring module uses it (constructor 0x0011CA2C).
 class SparringArchive {
 public:
+    SparringArchive(Unk_main_Heap *heap, u32 archive, s32 mode);
     virtual ~SparringArchive();
+
+    static void *operator new(size_t size, Unk_main_Heap *heap, s32 front) throw();
+    static void operator delete(void *p);
+
+    void Read(u32 file, void *dst);  // 0x00128E4C
+
     u8 unk_4[0x74];
 };
-
-extern "C" void *sub_DllSparring_000001C0(u32 size, Unk_main_Heap *heap, s32 front);
-extern "C" SparringArchive *sub_DllSparring_000001A0(void *mem, Unk_main_Heap *heap, u32 archive, s32 mode);
-extern "C" void sub_DllSparring_000001C8(SparringArchive *archive, u32 file, void *dst);
 
 #endif
