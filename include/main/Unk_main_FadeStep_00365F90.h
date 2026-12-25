@@ -4,10 +4,7 @@
 // g6t961: the stepper updated by code.bin 0x00365D58 (rev2): a 0..1 position advanced by a signed speed, a queue
 // of pending commands (2 = run forward, 3 = run back once past 0.7), and a target the position is applied to.
 // Offsets, widths and the constants are the game's; the names are guesses.
-struct Unk_main_FadeTarget_00365F90 {
-    u8 m_0[0x28];
-    u8 m_28;  // nonzero: takes a position
-};
+struct Unk_main_FadeTarget_00365F90;
 struct Unk_main_FadeStep_00365F90 {
     Unk_main_FadeTarget_00365F90 *m_target0;
     s32 m_4;
