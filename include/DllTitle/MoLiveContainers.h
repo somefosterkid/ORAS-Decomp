@@ -145,6 +145,13 @@ class Vector : public Buffer<T> {
 public:
     __forceinline Vector(Allocator *alloc) : Buffer<T>(alloc), m_size(0) {}
 
+    // destroy: the function of this T that destroys the elements [from, to) of a buffer
+    __forceinline void Clear(void (*destroy)(Buffer<T> *buffer, u32 from, u32 to))
+    {
+        destroy(this, 0, m_size);
+        m_size = 0;
+    }
+
     u32 m_size;
 };
 
