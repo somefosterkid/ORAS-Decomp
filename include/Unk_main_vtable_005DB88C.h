@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); vf2 edited by hand since (g6t3986)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DB88C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DB88C_H
 
@@ -12,7 +12,7 @@
 class Unk_main_vtable_005DB88C : public Unk_main_vtable_005DBD04 {
 public:
     virtual ~Unk_main_vtable_005DB88C();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void *vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)

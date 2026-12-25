@@ -17,8 +17,7 @@ struct Unk_SBOwner1;
 // the animation object of a part: one class per part kind, slot 3 attaches it to the model
 class Unk_SBPartAnim {
 public:
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_SBPartAnim();  // slots 0,1: DllHologramMail 0xC1CC deletes 0x381D8C objects through slot 1
     virtual void vf2();
     virtual void vf3(Unk_SBOwner0 *a1, Unk_SBOwner1 *a2, Unk_sub_00374E7C *model, u32 a4);
 };
@@ -26,18 +25,21 @@ public:
 class Unk_sub_00381F48 : public Unk_SBPartAnim {  // kind 0, 0x10 bytes
 public:
     Unk_sub_00381F48();
+    virtual ~Unk_sub_00381F48();
     u8 unk_4[0xc];
 };
 
 class Unk_sub_00381D8C : public Unk_SBPartAnim {  // kind 1, 0x1c bytes
 public:
     Unk_sub_00381D8C();
+    virtual ~Unk_sub_00381D8C();
     u8 unk_4[0x18];
 };
 
 class Unk_sub_00382BD0 : public Unk_SBPartAnim {  // kind 2, 0x10 bytes
 public:
     Unk_sub_00382BD0();
+    virtual ~Unk_sub_00382BD0();
     u8 unk_4[0xc];
 };
 

@@ -4,6 +4,7 @@
 #include "types.h"
 
 #include "Unk_main_vtable_005DE1FC.h"
+#include "main/Unk_Obj3035F4.h"
 
 // the allocator a list gave its array to
 struct Unk_0039CEC8_Allocator {
@@ -40,6 +41,11 @@ struct Unk_0039CEC8_Group {
 };
 
 // The class, its functions and names are guesses.
+// what slot 10 returns: a graphics node with its transform at +0x4c
+struct Unk_SceneNodeResource {
+    u8 unk_0[0x4c];
+    Unk_Obj3035F4 m_4c;  // +0x4c
+};
 struct Unk_main_vtable_005DE120 : Unk_main_vtable_005DE1FC {
     Unk_main_vtable_005DE120();
     virtual ~Unk_main_vtable_005DE120();
@@ -51,18 +57,14 @@ struct Unk_main_vtable_005DE120 : Unk_main_vtable_005DE1FC {
     virtual void vf7(int state);  // slot +0x1c: DllField 0x000E10A8 calls it with 0 then 1
     virtual void vf8();
     virtual Unk_0039CEC8_Group *vf9();
+    virtual Unk_SceneNodeResource *vf10();  // the graphics node this one drives
+    void SetRotate(const Vec3 &angles);           // code.bin 0x0039C0CC (name guessed)
+    void SetRotate(f32 x, f32 y, f32 z);          // code.bin 0x0039C104 (name guessed)
     void sub_0039CEC8();
     u8 unk_4[0x1c];
     u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
     u8 unk_24[0x10];
-    Vec3 m_34;  // fieldinfer: +0x34, 1 fn (asm, moved as one)
-    f32 m_40;  // +0x40, classgrow: game access sites
-    Vec3 m_44;  // fieldinfer: +0x44, 1 fn (asm, moved as one)
-    f32 m_50;  // +0x50, classgrow: game access sites
-    Vec3 m_54;  // fieldinfer: +0x54, 1 fn (asm, moved as one)
-    f32 m_60;  // +0x60, classgrow: game access sites
-    Vec3 m_64;  // fieldinfer: +0x64, 2 fn (asm, moved as one)
-    u32 m_70;  // +0x70, classgrow: game access sites
+    Unk_Obj3035F4 m_34;  // +0x34, the node's own transform (0x0039C0CC turns it together with the resource's)
     u8 unk_74[0xc];
     u32 m_80;  // fieldinfer: +0x80, 1 fn (asm)
     Unk_0039CEC8_List *m_84;  // +0x84, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
