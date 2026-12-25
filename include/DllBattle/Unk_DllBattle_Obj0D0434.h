@@ -119,6 +119,7 @@ struct Unk_DllBattle_Source0D0434 {
 struct Unk_DllBattle_Setting0D0434 {
     u8 m_pad00[0xd6];
     u8 m_d6;
+    u8 GetD6() const;  // removed getter of m_d6
 };
 
 struct Unk_DllBattle_Obj0D0434 {

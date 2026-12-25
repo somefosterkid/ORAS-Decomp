@@ -75,6 +75,7 @@ public:
     u16 m_14e;  // typeinfer: +0x14e, 3 fn
     u16 m_150;  // typeinfer: +0x150, 3 fn
     u8 m_152;  // typeinfer: +0x152, 3 fn
+    u8 Get152() const;  // removed getter of m_152
     u8 m_153;  // typeinfer: +0x153, 5 fn
     u8 unk_154[0x3];
     u8 m_157;  // typeinfer: +0x157, 2 fn
