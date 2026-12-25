@@ -42,6 +42,7 @@ class FieldScriptVm {
 public:
     u8 m_unk00[0x44];
     FieldScriptSys* m_44;
+    class FieldMgr48* m_48;  // the world (DllField 0005BD44, 0005C32C)
 };
 
 #endif

@@ -82,7 +82,7 @@ struct Unk_DllField_NumArg_00052798 {
     s32 m_digits;
     u32 m_attr;
 };
-extern "C" s32 sub_DllField_00000200(s32 kind);
+#include "DllField/sub_DllField_00000200.h"
 #include "DllField/sub_DllField_000029D8.h"
 extern "C" Unk_DllField_EffectWork *sub_DllField_00001048(void);
 #include "DllField/sub_DllField_0008886C.h"

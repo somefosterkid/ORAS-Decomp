@@ -86,7 +86,8 @@ struct FieldRecSrc {
 
 // read through FieldSysGlobal::m_1c: two saved records
 struct FieldRecWork {
-    u8 m_unk00[0x28];
+    struct Unk_DllField_MsgFont_00054308 *m_0;  // the font of the script message windows (DllField 00059510)
+    u8 m_unk04[0x28 - 0x04];
     FieldRec m_28;
     FieldRec m_50;
     u8 m_unk78[0xA4 - 0x78];
