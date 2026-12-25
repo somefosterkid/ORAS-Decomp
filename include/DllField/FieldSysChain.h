@@ -69,6 +69,12 @@ struct FieldPos1D0 {
     u16 m_10;
 };
 
+struct FieldSysActorId {
+    u8 m_00[4];
+    u16 m_4;
+    u16 GetId() const { return m_4; }
+};
+
 class FieldSysSub1C {
 public:
     FieldWork* m_work;  // 0x00
@@ -79,8 +85,16 @@ public:
     struct Unk_DllField_EffectSys48Holder_1C_1C* m_1c;
     void* m_20;                 // handed on by DllField 0005B1E8
     void* m_24;
-    u8 m_unk28[0x124 - 0x28];
-    u16 m_124;                  // the actor id 0xFF stands for (DllField 0004D110)
+    union {
+        struct {
+            u8 m_unk28[0x124 - 0x28];
+            u16 m_124;          // the actor id 0xFF stands for (DllField 0004D110)
+        };
+        struct {
+            u8 m_unk28Id[0x120 - 0x28];
+            FieldSysActorId m_120;  // the same id, read through its sub-object (DllField 0004CCAC)
+        };
+    };
     u8 m_unk126[0x1D0 - 0x126];
     FieldPos1D0 m_1d0;
 };
