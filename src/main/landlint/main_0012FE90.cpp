@@ -1,0 +1,30 @@
+//! 0x0012FE90 sub_main_0012FE90
+#include "types.h"
+#include "main/Unk_00407034.h"
+
+static __forceinline u8 *GetFlagPtr(Unk_00407034 *self, u32 flag) {
+    if (flag < 0x3000) {
+        if (flag >= 0xD00) {
+            sub_00126174(0, 0, 0);
+            return 0;
+        }
+        return &self->m_2F4[flag >> 3];
+    }
+    if ((s32)(flag - 0x3000) >= 0x40) {
+        sub_00126174(0, 0, 0);
+        return 0;
+    }
+    return &data_005F4F80[(s32)(flag - 0x3000) / 8];
+}
+
+extern "C" s32 sub_main_0012FE90(Unk_00407034 *self, u32 flag) {
+    if (flag != 0) {
+        u8 *p = GetFlagPtr(self, flag);
+        if (p != 0) {
+            if (*p & (1 << (flag & 7))) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}

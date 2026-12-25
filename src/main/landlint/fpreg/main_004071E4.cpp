@@ -1,0 +1,36 @@
+//@flags: fpreg
+//! 0x004071E4 sub_main_004071E4 //@flags: fpreg
+#include "types.h"
+#include "main/Unk_00407034.h"
+static __forceinline void Reset(Unk_00407034 *w, u16 flag) {
+    u16 flag_s = flag;
+    if (flag == 0) {
+        return;
+    }
+    u8 *p;
+    if (flag < 0x3000) {
+        if (flag >= 0xD00) {
+            sub_00126174(0, 0, 0);
+            return;
+        }
+        p = &w->m_2F4[flag >> 3];
+    } else {
+        if (flag - 0x3000 >= 0x40) {
+            sub_00126174(0, 0, 0);
+            return;
+        }
+        p = &data_005F4F80[(flag_s - 0x3000) / 8];
+    }
+    if (p != 0) {
+        *p &= (1 << (flag_s & 7)) ^ 0xFF;
+    }
+}
+static __forceinline void ResetRange(Unk_00407034 *w, s32 first, s32 last) {
+    for (s32 i = first; i <= last; i++) {
+        Reset(w, i);
+    }
+}
+extern "C" void sub_main_004071E4(Unk_00407034 *self) {
+    Unk_00407034 *self_c = self;
+    ResetRange(self_c, 0xC30, 0xC4F);
+}
