@@ -7,6 +7,11 @@
 class Unk_DllBattle_vtable_000E57E0;
 struct Unk_DllBattle_Sub190;
 
+struct Unk_DllBattle_vtable_000E51EC_Poly {
+    virtual void vf0();
+    virtual void Release();
+};
+
 // module DllBattle; vtable of 2 slots
 // RTTI: btl::BtlvUiYesno
 class Unk_DllBattle_vtable_000E51EC {
@@ -20,11 +25,13 @@ public:
     Unk_DllBattle_vtable_000E57E0 *m_4;
     Unk_DllBattle_Sub190 *m_8;
     u32 m_c;
-    u32 m_10;
+    Unk_DllBattle_vtable_000E51EC_Poly *m_10;
     u8 m_14;
     u8 m_15;
     u8 m_16;
-    u8 unk_17[0x5];
+    u8 unk_17[0x1];
+    s8 m_18;
+    u8 unk_19[0x3];
     u32 m_1c;
     u32 m_20;
     u32 m_24;

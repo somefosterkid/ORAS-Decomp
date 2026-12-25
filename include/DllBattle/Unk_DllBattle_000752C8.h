@@ -24,8 +24,13 @@ struct Unk_DllBattle_000752C8_Obj {
     u8 m_1780;
     u8 m_1781;
     u8 m_1782;
-    u8 m_1783_lo : 4;
-    u8 m_1783_hi : 4;
+    union {
+        u8 m_1783;
+        struct {
+            u8 m_1783_lo : 4;
+            u8 m_1783_hi : 4;
+        };
+    };
     void Start(u32 id, const void *data, u32 size) {
         if (m_1782 != 0) {
             sub_DllBattle_000003A8(0, 0, 0);
