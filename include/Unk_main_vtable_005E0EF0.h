@@ -186,7 +186,7 @@ public:
     u32 m_330;  // typeinfer: +0x330, 1 fn
     u8 m_334;  // typeinfer: +0x334, 1 fn
     u8 m_335;  // fieldinfer: +0x335, 1 fn (asm)
-    u8 m_336;  // typeinfer: +0x336, 1 fn
+    bool m_336;  // typeinfer: +0x336, 1 fn
     u8 m_337;  // typeinfer: +0x337, 1 fn
     u8 m_338;  // typeinfer: +0x338, 1 fn
     u8 m_339;  // typeinfer: +0x339, 4 fn
@@ -224,7 +224,7 @@ public:
     u32 m_374;  // +0x374, classgrow: game access sites
     void *m_378;  // +0x378, classgrow: game access sites
     u32 m_37c;  // fieldinfer: +0x37c, 3 fn (asm)
-    u8 m_380;  // +0x380, classgrow: game access sites
+    bool m_380;  // +0x380, classgrow: game access sites
     u8 unk_381[0x3];
     u32 m_384;  // fieldinfer: +0x384, 1 fn (asm)
     u8 m_388;  // +0x388, classgrow: game access sites
