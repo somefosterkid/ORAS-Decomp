@@ -1,0 +1,2 @@
+# DllSangoZukan@00001014: names for match.py (tools/g6/symbols.py add)
+_ZN28Unk_DllSangoZukan_MotionSlotC1Ev = DllSangoZukan:0x00027584

@@ -18,8 +18,27 @@ void sub_0046BF20(Unk_ZukanHelper68* h);
 #include "proto/sub_001235A8.h"
 #include "proto/sub_0014EA9C.h"
 
+// what the owner hands the constructor by value (five words, copied as one block)
+struct Unk_DllSangoZukan_vtable_000311FC_Setup {
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+};
+
+// base of the object (RTTI: zk_util::WaitFlowBase): its members are stored before the final vtable pointer
+struct Unk_DllSangoZukan_vtable_000311FC_State {
+    Unk_DllSangoZukan_vtable_000311FC_State() : m_index(0) {}
+    virtual ~Unk_DllSangoZukan_vtable_000311FC_State() {}
+    u8 m_index;  // +4: steps through twelve values
+    u8 unk_5[3];
+    Unk_main_Heap *m_heap;  // +8
+};
+
 // Guessed class: only the offsets are the game's. Slots 0 and 1 are the destructors.
-struct Unk_DllSangoZukan_vtable_000311FC {
+struct Unk_DllSangoZukan_vtable_000311FC : Unk_DllSangoZukan_vtable_000311FC_State {
+    Unk_DllSangoZukan_vtable_000311FC(Unk_main_Heap *heap, u32 c, u32 v10, Unk_DllSangoZukan_vtable_000311FC_Setup setup);  // DllSangoZukan:00028758
     virtual ~Unk_DllSangoZukan_vtable_000311FC();
     virtual int vf2();
     virtual int vf3();
@@ -36,16 +55,9 @@ struct Unk_DllSangoZukan_vtable_000311FC {
     virtual int vf14();
     virtual int vf15();
     virtual int vf16();
-    u8 m_index;  // +4: steps through twelve values
-    u8 unk_5[3];
-    Unk_main_Heap *m_heap;  // +8
     u32 m_c;
     u32 m_10;
-    u32 m_14;
-    u32 m_18;
-    u32 m_1c;
-    u32 m_20;
-    u32 m_24;
+    Unk_DllSangoZukan_vtable_000311FC_Setup m_setup;  // +0x14
     Unk_ZukanHelper68* m_helper;  // +0x28
 };
 
