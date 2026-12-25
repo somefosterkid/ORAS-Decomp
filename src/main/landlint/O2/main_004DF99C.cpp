@@ -12,7 +12,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 
 
-extern "C" void sub_main_004DF99C(Unk_sub_main_004DF99C_Arg0 *param_1, u32 param_2, u32 param_3) {
+extern "C" void sub_main_004DF99C(Unk_sub_main_004DF99C_Arg0 *param_1, u32 param_2, Unk_004DF248_Attrs *param_3) {
   u8 auStack_48 [56];
   
   sub_main_0019C2E8(auStack_48,param_1->m_8a0->m_7c, param_1->m_8a0);
