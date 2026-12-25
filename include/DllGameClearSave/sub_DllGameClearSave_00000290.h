@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLGAMECLEARSAVE_SUB_DLLGAMECLEARSAVE_00000290_H_
+#define INCLUDE_DLLGAMECLEARSAVE_SUB_DLLGAMECLEARSAVE_00000290_H_
+
+#include "types.h"
+struct Unk_Tiny65_E;
+extern "C" void sub_DllGameClearSave_00000290(Unk_Tiny65_E *a0, u32 a1);
+
+#endif

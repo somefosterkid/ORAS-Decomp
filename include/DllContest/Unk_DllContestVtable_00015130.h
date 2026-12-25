@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLCONTESTVTABLE_00015130_H
 
 #include "types.h"
+#include "Vec3.h"
 #include "Unk_main_vtable_005DE89C.h"
 
 struct Unk_ContestPosEntry;
@@ -144,7 +145,7 @@ public:
     virtual void vf75();  // slot 75
     virtual void vf76(u32 a1, u32 a2);  // slot 76 (parameters: lower bound from code)
     virtual void vf77();  // slot 77
-    virtual void vf78(u32 a1, u32 a2, u32 a3);  // slot 78 (parameters: lower bound from code)
+    virtual void vf78(s32 a1, Vec3 *a2, s32 *a3);  // slot 78 (parameters: lower bound from code)
     virtual void vf79(u32 a1, u32 a2);  // slot 79 (parameters: lower bound from code)
     virtual void vf80(u32 a1, u32 a2, u32 a3);  // slot 80 (parameters: lower bound from code)
     virtual void vf81();  // slot 81
