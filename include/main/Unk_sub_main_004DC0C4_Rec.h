@@ -14,7 +14,7 @@ struct Unk_sub_main_0012ADF8 {
 
 struct Unk_sub_main_004DC0C4_Rec {
     Unk_sub_main_0012ADF8 m_0[16];
-    u32 m_180[2];
+    u32 m_180;   // 0x184 bytes: the size 0x004DCB44 copies
 };
 
 #endif
