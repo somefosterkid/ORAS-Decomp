@@ -89,8 +89,14 @@ struct VertexAttributeIterator {
 };
 
 // a program description of a shader binary
+struct ResProgramSymbol {
+    ResPtr<const char> m_Name;          // +0x00: compared with the material's shader parameter names (0x0030D83C)
+};
 struct ResProgramDescription {
-    u8 m_Pad00[0x4c];
+    u8 m_Pad00[0x14];
+    s32 m_SymbolsCount;                 // +0x14
+    ResPtr<ResPtr<ResProgramSymbol> > m_Symbols;    // +0x18: table of self-relative symbol pointers
+    u8 m_Pad1C[0x4c - 0x1c];
     s8 m_AttributeIndices[0x14];        // +0x4c: input register of each attribute usage, -1 = unused
 };
 struct ResShaderBinary {
