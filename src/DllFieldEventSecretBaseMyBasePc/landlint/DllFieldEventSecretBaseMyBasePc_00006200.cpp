@@ -4,7 +4,7 @@
 #include "DllFieldEventSecretBaseMyBasePc/sub_DllFieldEventSecretBaseMyBasePc_000001E8.h"
 #include "DllFieldEventSecretBaseMyBasePc/sub_DllFieldEventSecretBaseMyBasePc_00000230.h"
 #include "DllFieldEventSecretBaseMyBasePc/Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC.h"
-#include "DllFieldEventSecretBaseMyBasePc/Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC_24.h"
+#include "DllFieldEventSecretBaseMyBasePc/Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074B0.h"
 #include "DllFieldEventSecretBaseMyBasePc/Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -18,7 +18,7 @@ extern "C" u32 sub_DllFieldEventSecretBaseMyBasePc_00006200(Unk_DllFieldEventSec
   switch (param_1->m_28) {
   case 0:
       {
-    if (param_1->m_24->m_259 != '\0') {
+    if (param_1->m_24->m_flag259 != '\0') {
       int afret0 = sub_DllFieldEventSecretBaseMyBasePc_000001E0(param_1->m_18);
       sub_DllFieldEventSecretBaseMyBasePc_000001E8(afret0);
       param_1->m_28 = param_1->m_28 + 1;

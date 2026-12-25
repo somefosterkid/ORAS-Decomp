@@ -83,6 +83,7 @@ public:
     virtual void v0();
     virtual void v4();
     virtual void v8(void *arg);
+    virtual void vC(void *arg);
 };
 
 // Unknown class: a virtual destructor that releases m_20 through f_DllField_000708C4.
