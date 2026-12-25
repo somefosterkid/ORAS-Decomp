@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+struct Unk_DllTitle_MapOwner;
+
 struct Unk_DllTitle_struct_00012608 {
-    u8 unk_0[0x4];
-    s32 m_4;
+    void *m_0;
+    Unk_DllTitle_MapOwner *m_4;
 };
 
 #endif
