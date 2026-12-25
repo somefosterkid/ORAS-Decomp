@@ -2,6 +2,7 @@
 #define INCLUDE_DLLHOLOGRAMMAIL_UNK_DLLHOLOGRAMMAIL_OBJECTS4602_H
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
+struct Unk_main_Heap;
 // objects only known by the fields and vtable slots these functions touch; names are guesses
 // slots 0xC and 0x10 are called
 struct Unk_DllHologramMail_Obj2D24_88 {
@@ -67,6 +68,6 @@ struct Unk_DllHologramMail_vtable_0000F184_C {
 };
 struct Unk_DllHologramMail_vtable_0000F2F8_8310 {
     u8 unk_0[4];
-    void *m_4;
+    Unk_main_Heap *m_4;
 };
 #endif

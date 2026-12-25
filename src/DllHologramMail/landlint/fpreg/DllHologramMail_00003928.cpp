@@ -19,7 +19,7 @@ extern "C" void sub_DllHologramMail_00003928(Unk_DllHologramMail_vtable_0000EEDC
             if (temp_r5->id == arg1) {
                 var_r6 = 0;
             }
-            sub_DllHologramMail_00000210(sub_DllHologramMail_00000558(arg0), 0, temp_r5->pane, var_r6 ^ 1);
+            sub_DllHologramMail_00000210(sub_DllHologramMail_00000558(arg0, temp_r5->id), 0, temp_r5->pane, var_r6 ^ 1);
             sub_DllHologramMail_00000560(arg0, temp_r5->id, var_r6);
             var_r4 += 1;
         } while (var_r4 < 3U);
