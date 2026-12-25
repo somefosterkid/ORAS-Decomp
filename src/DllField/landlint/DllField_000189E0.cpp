@@ -3,7 +3,7 @@
 #include "types.h"
 #include "HeapNew.h"
 #include "DllField/Unk_DllField_vtable_00107774.h"
-#include "DllField/Unk_DllField_189E0.h"
+#include "DllField/FieldSysChain.h"
 #include "DllField/FieldMoveProbe.h"
 #include "DllField/sub_DllField_00000C18.h"
 #include "DllField/sub_DllField_00000C28.h"
@@ -16,7 +16,7 @@ static __forceinline Unk_DllField_vtable_00107774 *CallEvent(void *gm)
     return event;
 }
 
-extern "C" void sub_DllField_000189E0(Unk_DllField_189E0 *self, void *gm, s32 way, s32 force)
+extern "C" void sub_DllField_000189E0(FieldMgr164 *self, void *gm, Unk_main_CueReader *way, s32 force)
 {
     s32 kind = sub_DllField_00090008(self, sub_DllField_00000C30(self->m_c));
     if (force != 0) {

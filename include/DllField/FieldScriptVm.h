@@ -10,7 +10,9 @@ public:
     u16 m_4;       // step of the running command (DllField 0005A8D4)
     u8 m_unk06[0xa];
     void *m_10;    // the actor object the handlers act on (DllField 000535A8)
-    u8 m_unk14[0x134 - 0x14];
+    u8 m_unk14[0x1c - 0x14];
+    u16 m_1c;      // actor id (DllField 00057500)
+    u8 m_unk1e[0x134 - 0x1e];
     union {
         u32 m_134;
         void *m_134text;  // the same word as DllField 00051CE8 hands to 00000438

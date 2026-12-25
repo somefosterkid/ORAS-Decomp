@@ -18,6 +18,7 @@ union Unk_main_EventSlot {
     u8 m_byte;
     u32 m_word;
     f32 m_float;
+    u8 *m_data;    // a block of the field work area (DllField 000581B0)
 };
 struct Unk_main_EventRequest {
     u8 unk_00[0x80];
