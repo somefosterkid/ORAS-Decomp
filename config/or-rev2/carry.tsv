@@ -22,12 +22,12 @@ DllContestResult	92	92	3672	0	0	0	0
 DllDebugPokeMake	1	1	172	0	0	0	0
 DllDebugProcLoop	1	1	172	0	0	0	0
 DllDendouDemo	29	29	3388	0	0	0	0
-DllDendouPC	40	40	3668	0	0	0	0
+DllDendouPC	41	41	3960	0	0	0	0
 DllDialogCommon	29	29	1288	0	0	0	0
 DllEggDemo	25	25	2868	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	12	12	928	0	0	0	0
-DllField	4117	4116	269592	0	1	0	0
+DllField	4129	4128	270928	0	1	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	34	34	3348	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -51,7 +51,7 @@ DllHeading	62	62	9396	0	0	0	0
 DllHologramMail	233	233	18892	0	0	0	0
 DllKawaigari	299	299	137184	0	0	0	0
 DllKawaigariArrange	42	42	7172	0	0	0	0
-DllLangSelect	21	21	1960	0	0	0	0
+DllLangSelect	22	22	2280	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
 DllNumberInput	24	24	3356	0	0	0	0
 DllNuts	64	64	9056	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	63	63	4348	0	0	0	0
 DllWazaOboe	63	63	7592	0	0	0	0
 DllWazaOmoidashi	89	89	9936	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	12948	12944	713800	0	4	0	0
+code.bin	12961	12957	715028	0	4	0	0
