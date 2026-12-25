@@ -84,7 +84,7 @@ DllBackGround,00000408,code.bin,0048CCC4,0048CEC8,sub_0048CEC8,anon,moved
 DllBackGround,00000410,code.bin,004CE498,004CE69C,sub_main_004CE69C,anon,moved
 DllBackGround,00000418,code.bin,00389C90,00389F1C,sub_main_00389F1C,anon,moved
 DllBackGround,00000420,code.bin,0048E318,0048E51C,sub_main_0048E51C,anon,moved
-DllBackGround,00000428,code.bin,0048E8E0,0048EAE4,sub_0048EAE4,anon,moved
+DllBackGround,00000428,code.bin,0048E8E0,0048EAE4,sub_main_0048EAE4,anon,moved
 DllBackGround,00000430,code.bin,0048E524,0048E728,sub_main_0048E728,anon,moved
 DllBackGround,00000438,code.bin,0013E2E4,0013E8D0,sub_0013E8D0,anon,moved
 DllBackGround,00000440,code.bin,0013E4D0,0013EABC,sub_0013EABC,anon,moved
@@ -6624,7 +6624,7 @@ DllField,00004BA0,code.bin,003F51B8,003F5524,sub_003F5524,anon,moved
 DllField,00004BA8,code.bin,003F5CEC,003F6058,sub_main_003F6058,anon,moved
 DllField,00004BB0,code.bin,004E33A0,004E35A4,sub_004E35A4,anon,moved
 DllField,00004BB8,code.bin,003F7538,003F78A4,sub_main_003F78A4,anon,moved
-DllField,00004BC0,code.bin,0048E8E0,0048EAE4,sub_0048EAE4,anon,moved
+DllField,00004BC0,code.bin,0048E8E0,0048EAE4,sub_main_0048EAE4,anon,moved
 DllField,00004BC8,code.bin,001EEA20,001EEC0C,sub_main_001EEC0C,anon,moved
 DllField,00004BD0,code.bin,00371AE8,00371D74,sub_main_00371D74,anon,moved
 DllField,00004BD8,code.bin,0048A7E0,0048A9E4,sub_main_0048A9E4,anon,moved
