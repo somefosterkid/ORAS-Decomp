@@ -11,6 +11,7 @@
 //   base nn::boss::TaskAction at +0x0 (Unk_main_vtable_005DB140)
 class Unk_main_vtable_005DB1A4 : public Unk_main_vtable_005DB140 {
 public:
+    Unk_main_vtable_005DB1A4();  // ctor code.bin:002C72C0
     virtual ~Unk_main_vtable_005DB1A4();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)

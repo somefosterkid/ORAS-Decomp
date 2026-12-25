@@ -4,7 +4,8 @@
 #include "types.h"
 struct Unk_main_0012F9EC_Entry {
     u32 m_key;
-    u8 unk_4[0xc];
+    u32 m_4;
+    u8 unk_8[8];
 };
 struct Unk_main_0012F9EC {
     u8 unk_0[0x2c];

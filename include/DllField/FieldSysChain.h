@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllField/FieldSmall.h"
+#include "DllField/FieldMoveQuery.h"
 
 struct FieldMoveActor;
 struct FieldMoveMapData;
@@ -85,6 +86,11 @@ public:
 struct FieldMgr164 {
     u8 m_00[0xc];
     FieldMoveActor* m_c;        // the player's actor; passed to the calls through DllField stubs 00001B40 and 00000BE0
+    u8 m_10[4];
+    u8 m_14;                    // the move kind sub_DllField_00069570 tests (DllField 000DE430)
+    u8 m_15[0x6c0 - 0x15];
+    FieldMoveQuery m_6c0;       // where the player stands (DllField 000DDDB0)
+    FieldMoveQuery m_6f8;       // the cell the player moves to
 };
 
 class FieldMgr100 {
@@ -116,15 +122,28 @@ public:
 struct FieldMgr60 {
     u8 m_00[0x18];
     FieldMoveMapData* m_18;
+    u8 m_1c[0x2c - 0x1c];
+    struct FieldMgr60Mode* m_2c;    // may be missing (DllField 000DE430)
+};
+
+struct FieldMgr60Mode {
+    u8 m_00[0x1c];
+    u8 m_1c;                    // 7 and 8 switch the attached effect on and off (DllField 000DE430)
+};
+
+// read through FieldMgr48::m_178 (DllField 000DE430)
+struct FieldMgr178 {
+    u8 m_00[0x40];
+    void* m_40;
 };
 
 class FieldMgr48 {
 public:
     u8 m_unk00[0x60];
     FieldMgr60* m_60;
-    u8 m_unk64[0xF4 - 0x64];
-    void* m_f4;                 // read by sub_004D88E8 (DllField 000577E4)
-    u8 m_unkF8[0x100 - 0xF8];
+    u8 m_unk64[0xf4 - 0x64];
+    void* m_f4;                 // asked by sub_004D8778 (DllField 000DE430), read by sub_004D88E8 (000577E4)
+    u8 m_unkF8[0x100 - 0xf8];
     FieldMgr100* m_100;
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp);
     // "mov r0, rX; ldr r0, [r0, #0x100]; ldr r0, [r0, #0xaa0]" is Get100()->GetAA0()
@@ -141,7 +160,9 @@ public:
     struct FieldMgr164* Get164() const;
     u8 m_unk168[0x170 - 0x168];
     void* m_170;
-    u8 m_unk174[0x19C - 0x174];
+    u8 m_unk174[4];
+    FieldMgr178* m_178;
+    u8 m_unk17C[0x19C - 0x17C];
     void* m_19c;
     void* m_1a0;                // what the gym warp events start (DllField 00028A40, stub 000018B0) and end (00028930, stub 00001878)
 };
