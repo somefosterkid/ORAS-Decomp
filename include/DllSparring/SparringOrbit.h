@@ -55,7 +55,9 @@ public:
     virtual void vf12(); virtual void vf13();
     virtual Vec3Ret GetPosition();
     virtual void vf15(); virtual void vf16(); virtual void vf17(); virtual void vf18();
-    virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22();
+    virtual void vf19(); virtual void vf20();
+    virtual void SetMatrix(const Mtx34 *mtx);
+    virtual void vf22();
     virtual void vf23(); virtual void vf24(); virtual void vf25(); virtual void vf26();
     virtual void vf27(); virtual void vf28(); virtual void vf29(); virtual void vf30();
     virtual void vf31(); virtual void vf32(); virtual void vf33(); virtual void vf34();
@@ -107,6 +109,21 @@ struct SparringOrbitTarget {
 struct SparringShotArg {
     u8 pad_0[0xC];
     SparringOrbitTarget *m_target;  // +0x0C
+};
+
+// argument of 0x0001686C, which puts a shot in front of the camera and turns it to the viewer
+struct SparringViewCamera {
+    u8 pad_0[0x8];
+    void *m_camera;    // +0x08
+};
+
+struct SparringView {
+    u8 pad_0[0x8];
+    SparringViewCamera *m_camera;  // +0x08
+};
+
+struct SparringViewArg {
+    SparringView **m_view;  // +0x00
 };
 
 extern "C" bool sub_DllSparring_0000AEC4(void *actors, s32 kind, s32 index);
