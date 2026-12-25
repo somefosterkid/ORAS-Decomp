@@ -11,8 +11,8 @@
 struct Unk_main_vtable_005DDA50 : public Unk_main_vtable_005DD9BC {
     Unk_main_vtable_005DDA50();  // ctorgen g6t1011: code.bin:00375AA0 (stores the vptr, in no vtable slot)
     virtual ~Unk_main_vtable_005DDA50();   // slots 0 and 1
-    virtual int v5(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, const char *d);
-    virtual int v6(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, int d);
+    virtual int v5(void *a, void *b, Unk_main_vtable_005DD9BC_Owner *c, const char *d);
+    virtual int v6(void *a, void *b, Unk_main_vtable_005DD9BC_Owner *c, int d);
     virtual void v7();
 
     u32 m_c;   // +0xc [str]

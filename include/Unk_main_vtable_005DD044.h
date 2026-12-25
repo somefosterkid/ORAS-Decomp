@@ -5,6 +5,7 @@
 #include "types.h"
 #include "proto/sub_002FFAAC.h"
 #include "proto/sub_00139DA4.h"
+#include "Unk_Rec20_00134AD8.h"
 extern "C" void sub_main_00174A14(void *);
 
 // module code.bin; vtable of 2 slots
@@ -16,12 +17,15 @@ public:
     static void operator delete(void *p) { sub_002FFAAC(p); }
     u8 m_4;  // +0x4, 3 fn
     u8 unk_5[3];
-    u8 m_8[0x14];  // +0x8, released by sub_00174A14 while m_1c is 1
+    Unk_Rec20_00134AD8 m_8;  // +0x8, released by sub_00174A14 while m_1c is 1
     u8 m_1c;  // +0x1c, 2 fn
     u8 unk_1D[0x3];
     void * m_20;  // +0x20, 2 fn
-    u8 unk_24[0xc];
+    u32 m_24;  // +0x24
+    u32 m_28;  // +0x28
+    u32 m_2c;  // +0x2c
     u32 m_30;  // +0x30, 2 fn
+    void *m_34;  // +0x34
 };
 
 // 32-bit layout: at least 0x34 bytes (highest member seen); allocation size 0xc is smaller than the members seen

@@ -75,16 +75,6 @@ template <typename T> inline T ResDynamicCast(ResSceneNode node) {
     return T((node.m_Data->m_Type & type) == type ? node.m_Data : 0);
 }
 
-// what a node is built with; the size functions take it by value
-struct SceneNodeDescription {
-    bool m_IsFixedSize;
-    bool m_WithAnimations;      // +0x01
-    s32 m_MaxChildren;          // +0x04
-    s32 m_MaxCallbacks;         // +0x08
-    s32 m_MaxAnimObjects;       // +0x0c
-    SceneNodeDescription()
-        : m_IsFixedSize(true), m_WithAnimations(true), m_MaxChildren(4), m_MaxCallbacks(8), m_MaxAnimObjects(1) {}
-};
 struct ModelDescription : SceneNodeDescription {
     s32 m_10;
     s32 m_14;

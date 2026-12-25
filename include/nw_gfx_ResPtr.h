@@ -79,6 +79,14 @@ template <typename T> struct ResPtr {
     ResHandle<T> Handle() { return ResOffsetHandle<T>(&m_Offset); }
     ResRef<T> Ref() { return ResOffsetRef<T>(&m_Offset); }
     void Set(const T *target) { SetResOffset(&m_Offset, target); }
+    // point at target, or keep the word (already 0) when there is none; the field address is taken before the test
+    // (code.bin 0x0030E5B4: cmp r4, #0; add r1, r0, #0x1c; beq)
+    void SetIfAny(const T *target) {
+        s32 *field = &m_Offset;
+        if (target != 0) {
+            *field = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(field));
+        }
+    }
     // point at a target known not to be null: no test (code.bin 0x00311858: add rN, rX, #K; sub r0, r0, rN; str)
     void SetNonNull(const T *target) {
         m_Offset = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(this));

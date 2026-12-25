@@ -153,7 +153,9 @@ struct ResAnimGroupMember {
 };
 struct ResSceneNodeData {
     u32 m_Type;                  // +0x00: one bit per class level (ResNodeType, nw_gfx_SceneBuilder.h)
-    u8 m_Pad04[0x20 - 0x04];
+    u8 m_Pad04[0x18 - 0x04];
+    u32 m_Flags;                 // +0x18: bit 0 the node starts visible (code.bin 0x002F7D04)
+    u8 m_Pad1C[0x20 - 0x1c];
     s32 m_ChildrenCount;         // +0x20
     s32 m_ChildrenOffset;        // +0x24: table of self-relative node pointers
     s32 m_AnimGroupsCount;       // +0x28
@@ -172,6 +174,9 @@ struct ResSceneNodeData {
 class SceneNodeChildren {
 public:
     SceneNodeChildren() : m_Owner(0) {}
+    // the owner is set by whoever attaches the array to its node; capacity and kind are cleared one after the other
+    struct Empty {};
+    explicit SceneNodeChildren(Empty) : m_Array(nw::ut::AllocMoveArray<SceneNode *>::Empty()) {}
     explicit SceneNodeChildren(os::IAllocator *allocator) : m_Owner(0), m_Array(allocator) {}
     SceneNodeChildren(SceneNode **elements, s32 count, os::IAllocator *allocator)
         : m_Owner(0), m_Array(elements, count, allocator) {}
@@ -203,8 +208,29 @@ public:
     virtual void Visit17(SceneNode *node);
 };
 
+// what a node is built with; the size functions take it by value, every node keeps a copy (16 bytes copied as a whole,
+// code.bin 0x002F7D04)
+struct SceneNodeOptions {
+    bool m_IsFixedSize;
+    bool m_WithAnimations;      // +0x01
+    s32 m_MaxChildren;          // +0x04: in a node this sizes m_Buffer34 (code.bin 0x0031CBEC)
+    s32 m_MaxCallbacks;         // +0x08: in a node this sizes m_Children (code.bin 0x0031C7E4)
+    s32 m_MaxAnimObjects;       // +0x0c
+};
+struct SceneNodeDescription : SceneNodeOptions {
+    SceneNodeDescription() {
+        m_IsFixedSize = true;
+        m_WithAnimations = true;
+        m_MaxChildren = 4;
+        m_MaxCallbacks = 8;
+        m_MaxAnimObjects = 1;
+    }
+};
+
 class SceneNode {
 public:
+    SceneNode() {}
+    __forceinline SceneNode(os::IAllocator *allocator, ResSceneNodeData *res, const SceneNodeOptions &description);
     virtual ~SceneNode();
     virtual void vf2();
     virtual void vf3();
@@ -219,13 +245,16 @@ public:
     u8 m_Pad31[0x34 - 0x31];
     ArrayBuffer<SceneNodeResource *> *m_Buffer34;// +0x34: sized like the children (fixed: m_MaxBuffer34 slots)
     u32 m_BranchFlags;                   // +0x38: bit 0 visible through the parents, bit 1 cleared with each update
-    bool m_IsFixedSizeChildren;          // +0x3c
-    bool m_IsAnimationEnabled;           // +0x3d
-    u8 m_Pad3E[0x40 - 0x3E];
-    s32 m_MaxBuffer34;                   // +0x40
-    s32 m_MaxChildren;                   // +0x44
-    s32 m_MaxAnimObjectsPerGroup;        // +0x48
+    SceneNodeOptions m_Description;  // +0x3c
 };
+__forceinline SceneNode::SceneNode(os::IAllocator *allocator, ResSceneNodeData *res, const SceneNodeOptions &description)
+    : m_Allocator(allocator), m_Res(res), m_Children(SceneNodeChildren::Empty()), m_Visible(1), m_Buffer34(0), m_BranchFlags(3) {
+    m_Parent = 0;
+    m_Description = description;
+    if (res != 0) {
+        m_Visible = res->m_Flags & 1;
+    }
+}
 
 // the walk over a node's children (the shape of Accept, 14 node classes from 0x002E9C24 to 0x0031D174): a range over
 // the children and a functor, both by const reference; the loop reads the element as part of its condition
