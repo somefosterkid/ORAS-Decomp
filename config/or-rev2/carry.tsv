@@ -77,7 +77,7 @@ DllRandomTrade	38	38	1292	0	0	0	0
 DllReport	41	41	2632	0	0	0	0
 DllSangoIntro	62	62	6536	0	0	0	0
 DllSangoStaffroll	49	49	3404	0	0	0	0
-DllSangoZukan	352	352	36116	0	0	0	0
+DllSangoZukan	360	360	37284	0	0	0	0
 DllSecretBaseQR	63	63	2976	0	0	0	0
 DllSequence	789	789	29992	0	0	0	0
 DllShinkaDemo	25	25	2320	0	0	0	0
@@ -138,7 +138,7 @@ DllUSMirror	15	15	292	0	0	0	0
 DllUSPassage	43	43	2132	0	0	0	0
 DllUSPokecen	16	16	944	0	0	0	0
 DllUSR113	12	12	400	0	0	0	0
-DllUSSecretBase	338	338	18044	0	0	0	0
+DllUSSecretBase	348	348	19436	0	0	0	0
 DllUSShrine	16	16	708	0	0	0	0
 DllVSDemo	57	57	2944	0	0	0	0
 DllWazaOboe	60	60	5780	0	0	0	0
