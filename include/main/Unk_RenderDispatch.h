@@ -1,6 +1,7 @@
 #ifndef MAIN_UNK_RENDERDISPATCH_H
 #define MAIN_UNK_RENDERDISPATCH_H
 
+#include <stddef.h>
 #include "types.h"
 
 // Dispatch of the sorted render queue (code.bin 0x0054DC6C / 0x0054DF58): each element is a render command, a
@@ -98,7 +99,7 @@ struct Unk_ParticleNode {
     s16 m_4;
     s16 m_6;
     Unk_ParticleNode() : next(0), m_4(-1), m_6(-1) {}
-    static void* operator new(u32, void* memory) throw() { return memory; }
+    static void* operator new(size_t, void* memory) throw() { return memory; }
 };
 
 struct Unk_ParticleShader {
