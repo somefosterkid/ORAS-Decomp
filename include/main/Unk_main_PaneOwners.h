@@ -30,7 +30,10 @@ struct Unk_main_PaneClamp {
     void* m_8;
     u8 unk_C[0x10];
     u16 m_1c;
-    u8 unk_1E[0x28 - 0x1E];
+    s16 m_1e;
+    s16 m_20;
+    s8 m_22;
+    u8 unk_23[0x28 - 0x23];
     f32 m_28;
     f32 m_2c;
     Unk_PaneSize* m_30;

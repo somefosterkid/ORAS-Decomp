@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_003517C0(s32 a0);
+struct Unk_AnimViewOwner34;
+extern "C" void sub_main_003517C0(Unk_AnimViewOwner34 *a0, s32 a1);
 
 #endif
