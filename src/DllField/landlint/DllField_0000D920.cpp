@@ -9,7 +9,7 @@ static inline void Visit(Unk_DllField_vtable_00106CE0 *p, u8 i, int arg1) {
             Unk_DllField_Zone7 *e = p->m_zones[i];
             if (e != 0) {
                 Unk_WazaOmoidashiList *h = e->m_20;
-                if (h != 0 && !((s8)e->m_38ea & (arg1 - 1))) {
+                if (h != 0 && !((s8)e->m_state.m_38ea & (arg1 - 1))) {
                     sub_DllField_00000370(h, 1);
                 }
             }

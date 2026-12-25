@@ -10,7 +10,7 @@ static inline void Visit(Unk_DllField_vtable_00106CE0 *p, u8 i) {
         } else {
             temp_r1 = p->m_zones[i];
             if ((temp_r1 != 0) && (temp_r0_2 = temp_r1->m_20, (temp_r0_2 != 0))) {
-                if (temp_r1->m_38ea != 0) {
+                if (temp_r1->m_state.m_38ea != 0) {
                     if (temp_r1->m_list.m_count > 4U) {
                         sub_DllField_00000370(temp_r0_2, 0);
                     }

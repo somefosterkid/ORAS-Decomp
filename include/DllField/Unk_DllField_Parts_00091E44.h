@@ -57,9 +57,9 @@ public:
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
-    virtual void vf51();
+    virtual void vf51(u32 id, f32 value);
     virtual f32 GetFrame(u32 id);
-    virtual void vf53();
+    virtual void vf53(u32 id, f32 value);
     virtual f32 vf54(u32 id);
     virtual void vf55();
     virtual void vf56();
@@ -70,6 +70,9 @@ public:
     virtual void vf61();
     virtual s32 vf62(u32 id);
     virtual s32 vf63(u32 id);
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66(s32 a1, s32 a2, s32 a3, u32 id, s32 a5, s32 a6);  // slot 66 (DllField 00016120)
 };
 
 // +0x1C: the four state bytes
@@ -81,14 +84,17 @@ struct Unk_DllField_PartsState_00091E44 {
 };
 
 struct Unk_DllField_Parts_00091E44 {
-    u8 m_00[0x1C];
+    u8 m_00[0xC];
+    s32 m_0c;
+    u8 m_10[0x1C - 0x10];
     Unk_DllField_PartsState_00091E44 m_1c;
     s32 m_20;
     u32 m_24;
     u8 m_28[4];
     Unk_DllField_Anim_00091E44 *m_2c;
-    u8 m_30[0x70 - 0x30];
+    s32 m_30[0x10];
     u8 m_70[0x10];
+    f32 m_80[0x10];
 };
 
 #endif
