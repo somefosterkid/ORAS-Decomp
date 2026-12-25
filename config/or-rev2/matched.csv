@@ -9703,6 +9703,7 @@ where,symbol,source,key
 0x0048BAB4,sub_0048BAB4,src/main/unsorted/Twins.cpp,ff5e1d26f091caf5
 0x0048BAC4,sub_0048BAC4,src/main/unsorted/sub_0048BAC4.cpp,01a8410503229c62
 0x0048BCB4,sub_main_0048BCB4,src/main/landlint/main_0048BCB4.cpp,243088e49e9093ee
+0x0048BE18,sub_main_0048BE18,src/main/g6t7212/main_0048BE18.cpp,e3ca8bb90896b275
 0x0048C3C0,_ZN24Unk_main_vtable_005E1488D0Ev,src/main/landlint/main_0048C3C0.cpp,4fb9a5247025b90f
 0x0048C3FC,_ZN24Unk_main_vtable_005E1488D1Ev,src/main/ctorgen/main_0048C3FC.cpp,c067dca3b8a63455
 0x0048C788,sub_main_0048C788,src/main/landlint/main_0048C788.cpp,634a44d6372f1ab7
