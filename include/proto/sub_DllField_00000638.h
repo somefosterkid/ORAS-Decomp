@@ -4,6 +4,9 @@
 
 #include "types.h"
 
-extern "C" int sub_DllField_00000638(s32 a0, s32 a1);
+class Unk_main_vtable_005DE3BC;
+
+// a0: the string that is filled (0x0002CD58)
+extern "C" int sub_DllField_00000638(Unk_main_vtable_005DE3BC *a0, s32 a1);
 
 #endif

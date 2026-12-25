@@ -8,7 +8,8 @@
 
 namespace nw { namespace gfx {
 
-class Light;
+// the base of the light nodes (RTTI: a SceneNode); no member of its own is known
+class Light : public SceneNode {};
 
 // the members below the first array
 class LightSetObjectBase : public GfxObject {

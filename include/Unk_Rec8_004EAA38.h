@@ -16,6 +16,6 @@ struct Unk_Rec8_004EAA38 {
 struct Unk_Rec20_004EAA38 {
     u32 m_0;
     u8 m_4;
-    u16 m_6[13];
+    wchar_t m_6[13];
 };
 #endif

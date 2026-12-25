@@ -9,7 +9,7 @@ struct Unk_003FAA38_Entry {
     s8 m_2;
     s8 m_3;
     s16 m_4;
-    u16 m_6;
+    s16 m_6;
     s32 m_8;
 };
 struct Unk_003FAA38_State {

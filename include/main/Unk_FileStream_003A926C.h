@@ -29,7 +29,6 @@ struct Unk_FileImpl_003A926C {
     u32 m_10;
 
     __forceinline Unk_FileImpl_003A926C() : m_handle(0) {}
-    __forceinline ~Unk_FileImpl_003A926C() { Close(); }
     __forceinline void Close() {
         if ((m_handle & ~1u) != 0) {
             if (m_handle & 1)
@@ -37,6 +36,34 @@ struct Unk_FileImpl_003A926C {
             sub_main_0012403C(m_handle & ~1u);
             m_handle = 0;
         }
+    }
+    __forceinline Unk_Result Open(const wchar_t *path, u32 mode) {
+        m_C = 0;
+        m_10 = 0;
+        m_4 = 0;
+        m_8 = 0;
+        return sub_main_00123FA8(this, path, mode);
+    }
+    // The narrow path is converted first; code.bin 0x001F7B44 is the copy of this member that is not inlined.
+    __forceinline Unk_Result Open(const char *path, u32 mode) {
+        wchar_t wide[0x105];
+        Unk_MbState_003A926C state;
+        state.m_0 = 0;
+        state.m_4 = 0;
+        sub_main_00304C02(&state);
+        wchar_t *dst = wide;
+        const char *src = path;
+        for (;;) {
+            s32 n = sub_main_00100078(src, 0x105, &state);
+            if (n == 0)
+                break;
+            if (sub_main_002FEC7C(dst, src, n, &state) == 0)
+                break;
+            src += n;
+            dst++;
+        }
+        *dst = 0;
+        return Open(wide, mode);
     }
     __forceinline s64 GetSize() {
         s64 size;
@@ -81,26 +108,7 @@ public:
     Unk_FileImpl_003A926C m_file;
 
     __forceinline Unk_FileReader_003A926C(const char *path) {
-        wchar_t wide[0x110];
-        Unk_MbState_003A926C state;
-        state.m_0 = 0;
-        state.m_4 = 0;
-        sub_main_00304C02(&state);
-        const char *src = path;
-        wchar_t *dst = wide;
-        for (;;) {
-            s32 n = sub_main_00100078(src, 0x105, &state);
-            if (n == 0 || sub_main_002FEC7C(dst, src, n, &state) == 0)
-                break;
-            dst++;
-            src += n;
-        }
-        *dst = 0;
-        m_file.m_C = 0;
-        m_file.m_10 = 0;
-        m_file.m_4 = 0;
-        m_file.m_8 = 0;
-        Unk_Result result = sub_main_00123FA8(&m_file, wide, 1);
+        Unk_Result result = m_file.Open(path, 1);
         if (result.IsFailure())
             Unk_PanicIfFailed(result, UNK_CURRENT_PC());
     }
@@ -109,6 +117,7 @@ public:
 class Unk_FileInputStream_003A926C : public Unk_FileReader_003A926C {
 public:
     __forceinline Unk_FileInputStream_003A926C(const char *path) : Unk_FileReader_003A926C(path) {}
+    __forceinline ~Unk_FileInputStream_003A926C() { m_file.Close(); }
 };
 
 #endif

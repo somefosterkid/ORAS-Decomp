@@ -21,6 +21,7 @@ struct Unk_DllField_Sys_00032F8C {
     Unk_DllField_Obj100_00032F8C *m_100;
     u8 pad_104[0x60];
     Unk_DllField_Obj164_00032F8C *m_164;
+    Unk_DllField_Obj164_00032F8C *Get164() const;  // removed getter of m_164
     u8 pad_168[8];
     Unk_DllField_Grid_00032F8C *m_170;
 };

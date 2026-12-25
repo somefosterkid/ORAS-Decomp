@@ -9,6 +9,18 @@
 #include "Unk_main_vtable_005D47C0.h"
 
 
+class Unk_main_vtable_005DE3BC;
+struct FieldClamp;
+struct Unk_DllField_struct_000935C8;
+
+// One of the twelve capture effects at .data 0x000F3FEC.
+struct Unk_DllField_CaptureEffect {
+    u8 m_kind;   // +0x0, 0: to black, 1: to white (0x0002C948)
+    s32 m_type;  // +0x4, compared with the event's m_78
+    u16 m_8;     // +0x8, the frames of the fade out (0x00088298)
+    u16 m_a;     // +0xa, the frames of the fade in
+};
+
 // module DllField; vtable of 6 slots
 // RTTI: ...::EventFieldCaptureDemo
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
@@ -26,7 +38,7 @@ public:
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
-    void * m_1c;  // +0x1c, 3 fn
+    Unk_DllField_struct_000935C8 *m_1c;  // +0x1c, 3 fn
     Unk_DllField_struct_000881A4 m_20;  // +0x20, destroyed by the destructor
     u32 m_78;  // +0x78, 2 fn
     u32 m_7c;  // +0x7c, 1 fn
@@ -36,9 +48,9 @@ public:
     s8 m_91;  // +0x91, 1 fn
     u8 m_92;  // +0x92, 1 fn
     u8 unk_93[0x1];
-    void * m_94;  // +0x94, 2 fn
+    FieldClamp *m_94;  // +0x94, 2 fn
     u32 m_98;  // +0x98, 2 fn
-    u8 *m_9c;  // +0x9c, 2 fn
+    Unk_main_vtable_005DE3BC **m_9c;  // +0x9c, m_98 strings of 0x100 characters (made by 0x0002C7E0)
 };
 
 // 32-bit layout: 0xa0 bytes (allocation sites 0x0001F41C, 0x0007E7C0)

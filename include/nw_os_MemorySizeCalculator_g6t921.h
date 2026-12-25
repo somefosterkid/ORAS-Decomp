@@ -11,8 +11,12 @@ namespace nw { namespace os {
 inline u32 RoundUpSize(u32 value, u32 alignment) { u32 end = value + alignment; return (end - 1) & ~(alignment - 1); }
 // the larger value; the arguments by const reference make armcc read a member again after a store (the game's form)
 inline u32 MaxSize(const u32 &a, const u32 &b) { return a >= b ? a : b; }
+template <typename T> inline T LargerSize(T a, T b) { return a >= b ? a : b; }
 
 struct MemorySizeCalculator {
+    MemorySizeCalculator() {}
+    // an empty calculator (code.bin 0x00318004: the size of one copy, multiplied by the number of copies)
+    explicit MemorySizeCalculator(u32 alignment) : m_Size(0), m_Alignment(alignment), m_MaxAlignment(alignment) {}
     u32 m_Size;
     u32 m_Alignment;        // +0x04
     u32 m_MaxAlignment;     // +0x08
@@ -25,12 +29,18 @@ struct MemorySizeCalculator {
         m_Alignment = alignment;
         m_MaxAlignment = MaxSize(m_MaxAlignment, alignment);
     }
+    // the same with the larger alignment from a template by value: armcc then reads m_MaxAlignment again after the size is stored
+    // (code.bin 0x002F7938, 0x004B2EB4), where ChangeAlignment() keeps it (code.bin 0x002F3B78)
+    void SetAlignment(u32 alignment) {
+        m_Alignment = alignment;
+        m_MaxAlignment = LargerSize(m_MaxAlignment, alignment);
+    }
     // a block with an alignment of its own (code.bin 0x004B2EB4)
     MemorySizeCalculator &Add(u32 size, u32 alignment) {
         u32 previous = m_Alignment;
-        ChangeAlignment(alignment);
+        SetAlignment(alignment);
         Add(size);
-        ChangeAlignment(previous);
+        SetAlignment(previous);
         return *this;
     }
 };
