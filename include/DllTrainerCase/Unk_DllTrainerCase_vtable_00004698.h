@@ -31,6 +31,28 @@ struct Unk_DllTrainerCase_vtable_00004698_Poly {
     virtual void vf12();
 };
 
+// the card's texture holder (0x40 bytes), its two card pictures (0x94 bytes) and their animations (8 bytes)
+struct Unk_DllTrainerCase_Tex {
+    virtual ~Unk_DllTrainerCase_Tex();
+};
+struct Unk_DllTrainerCase_Card {
+    virtual ~Unk_DllTrainerCase_Card();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11(s32 a, s32 b, Unk_DllTrainerCase_Tex* tex, s32 index, s32 flag);
+};
+struct Unk_DllTrainerCase_Anim {
+    virtual ~Unk_DllTrainerCase_Anim();
+    virtual void vf2(s32 res, s32 flag);
+};
+
 // Records reached through +0x78 / +0x7c. Names guessed; only the offsets are the game's.
 struct Unk_DllTrainerCase_Rec78 {
     u8 unk_0[0x38];
@@ -108,11 +130,9 @@ public:
     u16 m_168;  // typeinfer: +0x168, 1 fn
     u8 m_16a;  // typeinfer: +0x16a, 1 fn
     u8 m_16b;  // typeinfer: +0x16b, 1 fn
-    u32 m_16c;  // typeinfer: +0x16c, 1 fn
-    u32 m_170;  // typeinfer: +0x170, 1 fn
-    void * m_174;  // typeinfer: +0x174, 1 fn
-    void * m_178;  // typeinfer: +0x178, 1 fn
-    void * m_17c;  // typeinfer: +0x17c, 1 fn
+    Unk_DllTrainerCase_Card* m_16c[2];
+    Unk_DllTrainerCase_Tex* m_174;
+    Unk_DllTrainerCase_Anim* m_178[2];
     Vec3 m_180;  // +0x180
     Unk_DllTrainerCase_vtable_00004698_Poly *m_18c;  // +0x18c, 1 fn, slots called 0x4
     u32 m_190;  // fieldinfer: +0x190, 1 fn (asm)
