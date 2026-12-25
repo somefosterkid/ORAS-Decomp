@@ -5309,6 +5309,7 @@ where,symbol,source,key
 0x00381F6C,Unk_main_vtable_005DDC4CD0Ev,src/main/unsorted/Unk_main_vtable_005DDC4C.cpp,17a90def01bb2e7c
 0x00381FD0,Unk_main_vtable_005DDC4CD1Ev,src/main/unsorted/Unk_main_vtable_005DDC4C.cpp,975e440f0da8fb58
 0x003821DC,_ZN3gfl3grp3g3d16PostEffectConfig5ResetEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,22b77bdb78c4e903
+0x00382680,_ZN24Unk_main_vtable_005DDC80D1Ev,src/main/fpreg/Unk_main_vtable_005DDC80.cpp,14a299999b1dd3e4
 0x00382704,sub_main_00382704,src/main/landlint/main_00382704.cpp,402095698597d4ef
 0x0038298C,_ZN24Unk_main_vtable_005DDC90D0Ev,src/main/landlint/main_0038298C.cpp,04296e4fd84fe91e
 0x00382A4C,_ZN24Unk_main_vtable_005DDC90C2Ev,src/main/g6t4866/main_00382A4C.cpp,a71f8d75f0a56384
