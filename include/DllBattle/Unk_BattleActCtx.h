@@ -40,9 +40,29 @@ struct Unk_BattleActOwnerData {
     s8 m_a50[2];
 };
 
+// one of the four slots of the owner (000624E0, 0006B408)
+struct Unk_BattleActSlot {
+    u32 m_0;
+    struct BtlPartyList_Party* m_4;
+    u8 m_8;
+    u8 m_9;                         // number of members to look at
+    u8 m_a;
+    u8 m_b;                         // 0xff: the slot is empty
+};
+
 struct Unk_BattleActOwner {
     u8 m_0[0x10];
     Unk_BattleActOwnerData* m_10;
+    u8 m_14[8];
+    Unk_BattleActSlot m_1c[4];
+
+    Unk_BattleActSlot* GetSlot(u32 i)
+    {
+        if (i < 4 && m_1c[i].m_b != 0xff) {
+            return &m_1c[i];
+        }
+        return 0;
+    }
 };
 
 // Battle context for action checks: member table at +8, id table at +0x120C (guessed).
