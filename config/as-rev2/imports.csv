@@ -15412,7 +15412,7 @@ DllSparringMenu,000002D8,code.bin,00362BAC,00362DE4,sub_00362DE4,anon,moved
 DllSparringMenu,000002E0,code.bin,0046354C,00463750,sub_main_00463750,anon,moved
 DllSparringMenu,000002E8,code.bin,00450704,00450908,sub_00450908,anon,moved
 DllSparringMenu,000002F0,code.bin,0041E300,0041E670,sub_0041E670,anon,moved
-DllSparringMenu,000002F8,code.bin,0045EAB0,0045ECB4,sub_0045ECB4,anon,moved
+DllSparringMenu,000002F8,code.bin,0045EAB0,0045ECB4,sub_main_0045ECB4,anon,moved
 DllSparringMenu,00000300,code.bin,0045EB08,0045ED0C,sub_0045ED0C,anon,moved
 DllSparringMenu,00000308,code.bin,00370778,00370A04,sub_00370A04,anon,moved
 DllSparringMenu,00000310,code.bin,0045ECE0,0045EEE4,sub_0045EEE4,anon,moved
