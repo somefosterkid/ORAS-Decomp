@@ -1,6 +1,7 @@
 #ifndef INCLUDE_UNK_MAIN_NEARBY_003F323C_H
 #define INCLUDE_UNK_MAIN_NEARBY_003F323C_H
 
+#include "Unk_TriMesh_004EE128.h"
 #include "types.h"
 #include "Vec3.h"
 #include "main/Unk_main_Result_004DCD68.h"
@@ -31,8 +32,8 @@ struct Unk_main_Box_003F323C {
 extern "C" {
 s32 sub_main_0019C588(Unk_main_flow_0019C348_A2 *map, const Vec3 *pos);
 Unk_main_Object_004DCD68 *sub_main_0019C590(Unk_main_flow_0019C348_A2 *map, s32 id);
-s32 sub_main_0019C598(Unk_main_Object_004DCD68 *object, s32 index);
-s32 sub_main_0048096C(Unk_main_Entry_0048096C *out, s32 room, const Unk_main_Box_003F323C *box, s32 *ids, s32 count);
+const Unk_TriMesh_004EE128<Vec4> *sub_main_0019C598(Unk_main_Object_004DCD68 *object, s32 index);
+s32 sub_main_0048096C(Unk_main_Entry_0048096C *out, s32 room, const Unk_main_Box_003F323C *box, const Unk_TriMesh_004EE128<Vec4> *const *meshes, s32 count);
 extern s32 data_00586C14[];
 }
 
