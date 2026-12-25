@@ -10,19 +10,19 @@ static __forceinline void Create(Unk_main_vtable_005DDC80 *m, Unk_SBOwner0 *cont
     if (count > 0) {
         u32 size = count * sizeof(void *);
         Unk_main_Heap *h = context->m_4;
-        m->m_8 = sub_0012BB30(h, size, h->vf7(), 1);
+        m->m_8 = static_cast<Unk_main_vtable_005DDC80_Item **>(sub_0012BB30(h, size, h->vf7(), 1));
     }
     if (static_cast<int>(m->m_4) > 0) {
         int done = m->m_4 & 1;
         int i = 0;
         if (done == 1) {
             i = 1;
-            static_cast<void **>(m->m_8)[0] = 0;
+            m->m_8[0] = 0;
         }
         for (; static_cast<int>(m->m_4) > done; done += 2) {
-            static_cast<void **>(m->m_8)[i] = 0;
+            m->m_8[i] = 0;
             i++;
-            static_cast<void **>(m->m_8)[i] = 0;
+            m->m_8[i] = 0;
             i++;
         }
     }
