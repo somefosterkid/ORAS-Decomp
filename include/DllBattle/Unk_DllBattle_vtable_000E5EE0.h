@@ -8,6 +8,7 @@
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 #include "Unk_main_small_00353EDC.h"
 #include "DllField/Unk_DllField_Misc3.h"
+#include "DllBattle/Unk_DllBattle_ItemListPockets_000A1A24.h"
 
 // 28-byte rows of the table at data_DllBattle_000D81C0 (only +8 is read here)
 struct Unk_DllBattle_CategoryRow28 {
@@ -25,23 +26,6 @@ struct Unk_DllBattle_CategoryRow28 {
     u32 m_18;
 };
 extern const Unk_DllBattle_CategoryRow28 data_DllBattle_000D81C0[];
-
-// one owned item of a bag pocket, and the pocket itself (copied whole from the parameters by DllBattle:000A16B8)
-struct Unk_DllBattle_ItemSlot {
-    u16 m_id;
-    u16 m_num;
-};
-struct Unk_DllBattle_ItemPocket {
-    u32 m_count;
-    Unk_DllBattle_ItemSlot m_items[32];
-
-    // pages of six items, at least one
-    u8 GetPageNum() const {
-        u8 n = (m_count + 5) / 6;
-        return n ? n : 1;
-    }
-    const Unk_DllBattle_ItemSlot &GetItem(u8 i) const { return m_items[i]; }
-};
 
 // message ids of the rows that show items
 struct Unk_DllBattle_ItemRowMsgs {
