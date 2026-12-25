@@ -21,7 +21,14 @@ struct Unk_main_State_0045AC9C {
     u16 m_3d4;
     u8 m_3d6;
     u8 m_3d7;
-    u8 m_3d8 : 8;
+    u8 m_3d8_0 : 1;
+    u8 m_3d8_1 : 1;
+    u8 m_3d8_2 : 1;
+    u8 m_3d8_3 : 1;
+    u8 m_3d8_4 : 1;
+    u8 m_3d8_5 : 1;
+    u8 m_3d8_6 : 1;
+    u8 m_3d8_7 : 1;
     u8 m_3d9 : 3;
     u8 m_3d9_3 : 5;
     u8 unk_3da[6];
