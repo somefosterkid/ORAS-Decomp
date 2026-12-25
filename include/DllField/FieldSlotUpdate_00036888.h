@@ -1,16 +1,10 @@
 #ifndef DLLFIELD_FIELDSLOTUPDATE_00036888_H
 #define DLLFIELD_FIELDSLOTUPDATE_00036888_H
 #include "types.h"
+#include "Vec3.h"
 #include "DllField/FieldOwnerTeardown.h"
 
-struct FieldSlotVec3Data
-{
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-struct FieldSlotVec3 : public FieldSlotVec3Data
+struct FieldSlotVec3 : public Vec3
 {
     FieldSlotVec3() {}
     FieldSlotVec3(f32 x_, f32 y_, f32 z_)
