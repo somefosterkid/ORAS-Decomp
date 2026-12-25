@@ -32,6 +32,8 @@ struct NexHttpClient {
     NexHttpListener* m_listeners[4]; // +0x10..+0x1C
     NexHttpData* m_20;
 
+    NexHttpClient();
+    bool Initialize();
     bool AddListener(NexHttpListener* listener);
     void RemoveListener(NexHttpListener* listener);
     void SetField0C(u32 unused, u32 value);

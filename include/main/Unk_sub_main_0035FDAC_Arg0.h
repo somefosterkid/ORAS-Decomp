@@ -4,11 +4,13 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005DFA2C;
+
 struct Unk_sub_main_0035FDAC_Arg0 {
     u8 pad_0[12];
     s32 m_c;
     u8 pad_10[52];
-    s32 m_44;
+    Unk_main_vtable_005DFA2C *m_44;
 };
 
 #endif

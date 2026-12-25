@@ -1,3 +1,7 @@
 # code.bin@0041C318: names for match.py (tools/g6/symbols.py add)
 _ZN24Unk_main_vtable_005DFD28D1Ev = code.bin:0x00428524
 _ZN24Unk_main_vtable_005DFD50D1Ev = code.bin:0x00429230
+_ZN24Unk_main_vtable_005E02E8C1EP13Unk_main_Heapjjj = code.bin:0x0043A39C
+_ZN6netapp4http13NexHttpClient10InitializeEv = code.bin:0x004424A0
+_ZN6netapp4http13NexHttpClient11AddListenerEPNS0_15NexHttpListenerE = code.bin:0x00442738
+_ZN6netapp4http13NexHttpClientC1Ev = code.bin:0x00442A4C

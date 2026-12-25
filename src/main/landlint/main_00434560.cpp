@@ -1,5 +1,6 @@
 //! 0x00434560 sub_main_00434560
 #include "types.h"
+#include "main/sub_main_00434560.h"
 #include "Unk_main_vtable_005E015C.h"
 #include "Unk_main_0039DE78.h"
 #include "main/sub_main_004427AC.h"
@@ -7,7 +8,7 @@
 #include "main/sub_main_002DFCB8.h"
 extern "C" void sub_main_00434560(Unk_main_vtable_005E015C *param_1)
 {
-  void **ppvVar1;
+  netapp::http::NexHttpClient **ppvVar1;
 
   ppvVar1 = &param_1->m_1598;
   if (param_1->m_4 != 0) {

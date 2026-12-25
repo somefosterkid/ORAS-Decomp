@@ -3,6 +3,9 @@
 #define INCLUDE_MAIN_UNK_MAIN_IMAGESLOTS_0041F2B0_H
 #include "types.h"
 
+struct Unk_main_struct_00346D34;
+struct Unk_main_00354D34_Gfx;
+
 // one bit per image in m_20: set once the image has been drawn
 struct Unk_main_ImageBits_0041F2B0 {
     u8 unk_0[0xc];
@@ -22,8 +25,8 @@ struct Unk_main_ImageSlots_0041F878 {
     u32 m_0;
     Unk_main_ImageSlot_0041F878 *m_4;
     u32 m_8;
-    void *m_c;
-    void *m_10;
+    Unk_main_struct_00346D34 *m_c;
+    Unk_main_00354D34_Gfx *m_10;
     void *m_14;
 };
 #endif

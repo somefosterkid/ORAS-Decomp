@@ -35,7 +35,7 @@ struct Unk_NexSession {
     Unk_NexEntryList *m_entries;
     u8 m_pad20[0x33C - 0x20];
     Unk_NexListener *m_listener;
-    u8 m_pad340[0x380 - 0x340];
+    Unk_NexReplyMsg *m_340[0x10];
     s32 m_380;
 };
 
