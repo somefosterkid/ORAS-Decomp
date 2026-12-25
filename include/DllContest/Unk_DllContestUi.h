@@ -22,10 +22,12 @@ struct Unk_ContestV3 {
 
 // a layout pane as handed out by sub_004C9138 (only the touched fields)
 struct Unk_ContestPane {
-    u8 unk_0[0x28];
+    u8 unk_0[0xc];
+    Unk_ContestPane* m_c;  // the pane it hangs under (DllContest:00009CF8)
+    u8 unk_10[0x18];
     Unk_ContestV3 m_28;  // copied with the loads first (vldmia/vstmia)
     u8 unk_34[0xb7 - 0x34];
-    u8 m_b7;
+    u8 m_b7;         // bits 4..5 are cleared after a move (DllContest:00009CF8)
 };
 
 void sub_0044FC88(u32 a, u32 b, s32 c, u32 d);
@@ -88,7 +90,9 @@ public:
     void* m_20;      // shown and hidden by part number (DllContest:0000B550)
     u8 unk_24[0xc];
     void* m_30;
-    u8 unk_34[0x90 - 0x34];
+    u8 unk_34[4];
+    Unk_ContestPane* m_38;  // moved over a part (DllContest:00009CF8)
+    u8 unk_3c[0x90 - 0x3c];
     Unk_ContestSlot m_90[4];
     u8 unk_220[0x24c - 0x220];
     s32 m_24c;       // place on the stage the screen shows (DllContest:00009D5C)
