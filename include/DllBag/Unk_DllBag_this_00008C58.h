@@ -9,7 +9,7 @@
 class Unk_DllBag_this_00008C58 {
 public:
     u8 unk_0[0x8];
-    u32 m_8;  // 11 fn
+    void *m_8;  // 11 fn
     u8 unk_C[0x8];
     u8 m_14;  // 10 fn
     u8 unk_15[0x9];

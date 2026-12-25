@@ -1,0 +1,24 @@
+//! DllBag:0x0000FC90 sub_DllBag_0000FC90
+#include "types.h"
+#include "DllBag/Unk_DllBag_vtable_00015C68.h"
+#include "proto/sub_DllBag_0000C990.h"
+#include "proto/sub_DllBag_00009DD0.h"
+#include "DllBag/sub_DllBag_000001E0.h"
+#include "DllBag/sub_DllBag_000001E8.h"
+
+extern "C" void sub_DllBag_0000FC90(Unk_DllBag_vtable_00015C68 *self) {
+    s32 var_r1;
+    Unk_DllBag_MainSystemView *view;
+    view = self->m_58;
+    Unk_DllBag_vtable_00015C68 *self_in = self;
+    if (self->m_8.m_34 != 5) {
+        var_r1 = 1;
+        sub_DllBag_0000C990(view->m_0, var_r1);
+    } else {
+        var_r1 = 0;
+        sub_DllBag_0000C990(view->m_0, var_r1);
+    }
+    sub_DllBag_000001E0(view->m_0->m_58, 1);
+    sub_DllBag_000001E8(view->m_0->m_8, 2, 3, 0);
+    sub_DllBag_00009DD0(self_in);
+}

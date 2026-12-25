@@ -105,10 +105,10 @@ extern "C" u64 sub_DllBag_0000A04C(Unk_DllBag_this_00008C58 *self, s32);
 
 static inline void show_DllBag_00013170(Unk_DllBag_this_00008C58 *self, const int &id) {
     s32 msg = id;
-    s32 handle;
+    void *handle;
     handle = sub_DllBag_00000300(self->m_8, 1);
     sub_DllBag_00000308(self->m_8, handle, msg);
-    s32 handle_s = handle;
+    void *handle_s = handle;
     sub_DllBag_00000310(self->m_8, handle_s);
     sub_DllBag_0000A04C(self, 1);
 }
