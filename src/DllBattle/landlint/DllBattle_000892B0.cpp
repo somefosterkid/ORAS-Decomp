@@ -16,7 +16,7 @@ extern "C" s32 sub_DllBattle_00058E28(s32, s32 *, s32, f32);
 
 
 
-extern "C" void sub_DllBattle_000892B0(s32 arg0, Unk_DllBattle_struct_000892B0 *arg1) {
+extern "C" void sub_DllBattle_000892B0(BtlTask *arg0, Unk_DllBattle_struct_000892B0 *arg1) {
     Vec3 v0;
     Vec3 v1;
     Unk_DllBattle_struct_000892B0_8 *temp_r0;

@@ -77,37 +77,21 @@ public:
     u8 m_13e;                       // reaction state (sub_DllKawaigari_00040EEC)
 };
 
-class Unk_KawaigariBufInfo {
-public:
-    u8 unk_0[0xC];
-    u32 m_c;
-};
-
 class Unk_KawaigariTable {
 public:
     u8 unk_0[0x20];
     u32 m_entries[1];
 };
 
-class Unk_KawaigariBuf {
-public:
-    u8 unk_0[0x20];
-    void* m_20;
-    u8 unk_24[0x14];
-    Unk_KawaigariBufInfo* m_38;
-    u8 unk_3c[0x38];
-    s32 m_74;
-    Unk_KawaigariTable* m_78;
-};
-
 class KgParam;
+struct KgHost;
 class Unk_KawaigariEnv {
 public:
     u8 unk_0[0x20];
     KgParam *m_20;
     Unk_DllKawaigari_vtable_000E1FF4 *m_24;  // face recognition thread
     Unk_KawaigariEnv_28 *m_28;  // +0x28, landlint_m2c owner fold
-    Unk_KawaigariBuf* m_2c;
+    KgHost* m_2c;
     u8 unk_30[0x10];
     void* m_40;                     // sub_DllKawaigari_0001F510 hands it to 000003C0
     u16 m_44;                       // the species shown (sub_DllKawaigari_0001F850 compares it with 0x206)
@@ -137,7 +121,10 @@ public:
 class Unk_KawaigariMsg {
 public:
     u32 unk_0;
-    s32 m_4;
+    union {
+        s32 m_4;
+        f32 m_4f;
+    };
     u32 m_8;
 };
 
@@ -216,7 +203,9 @@ public:
     u8 unk_14[0x1C];
     u32 m_30;                       // guard word of m_34 (sub_00000458 / sub_00000460)
     s32 m_34;                       // entries of Sub::m_40
-    u8 unk_38[0x10];
+    u8 unk_38[8];
+    s32 m_40;                       // the entry that is on (sub_DllKawaigari_000411C0)
+    s32 m_44;                       // whether it is on
     Unk_KawaigariEnv* m_48;
     s32 GetNum40() const { return m_34; }
 };

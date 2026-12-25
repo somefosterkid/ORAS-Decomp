@@ -5,10 +5,10 @@
 #include "proto/sub_DllField_00000D98.h"
 
 extern "C" void sub_DllField_000897F4(Unk_CamActor *actor, Vec3 *pos) {
-    Unk_DllField_UnitState_8EF9C state;
+    FieldMoveAttr state;
     sub_DllField_0008EF9C(actor, &state);
     if (state.m_0 != 1) {
-        *pos = state.m_4;
+        *pos = state.m_pos;
         return;
     }
     sub_DllField_00000D98(actor->m_c, &pos->x);

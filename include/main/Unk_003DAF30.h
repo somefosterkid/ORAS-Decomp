@@ -29,11 +29,11 @@ struct Unk_003DAF30_Event {
     void *m_48;
 };
 
-struct FieldGameSys;
+struct FieldEvGameSys;
 
 struct Unk_003DAF30_Link {
     u8 unk_0[0xc];
-    FieldGameSys *m_c;
+    FieldEvGameSys *m_c;
 };
 
 class Unk_003DAF30 {

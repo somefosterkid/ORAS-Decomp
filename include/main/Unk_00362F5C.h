@@ -64,7 +64,7 @@ struct Unk_00362F5C {
 extern "C" void sub_003666D4(u32 a, u32 b, u32 c);
 nw::lyt::Layout* sub_004C8C24(gfl::grp::RenderTargetController* lyt);
 nw::lyt::Pane* sub_004C9138(gfl::grp::RenderTargetController* lyt, u32 pane);
-void sub_0011F074(u32 a, u32 b, u32 c);
+#include "proto/sub_0011F074.h"
 // create a layout: with two heaps of the caller, or with the layout system's own
 gfl::grp::RenderTargetController* sub_003720D0(void* sys, Unk_main_Heap* heap, Unk_main_Heap* heap2, u32 resId, u32 a4,
                                                const u32* a5, u32 a6, u32 a7, const Unk_main_LytSetUp* setUp, u32 a9,

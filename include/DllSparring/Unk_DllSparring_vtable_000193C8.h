@@ -25,7 +25,6 @@ public:
     Unk_DllSparring_vtable_000193C8() : m_a4(0), m_a8(0), m_ac(0) {}  // inline in the factory DllSparring:00010C94
     virtual ~Unk_DllSparring_vtable_000193C8();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
-    u8 unk_10[0x94];
     u32 m_a4;  // +0xa4
     u32 m_a8;  // +0xa8, 1 fn
     u32 m_ac;  // +0xac, 1 fn

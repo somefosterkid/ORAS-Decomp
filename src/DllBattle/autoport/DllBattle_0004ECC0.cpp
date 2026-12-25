@@ -91,7 +91,7 @@ extern "C" u8 *sub_DllBattle_0006FCC0(...);
 
 
 //! DllBattle:0x0004ECC0 sub_DllBattle_0004ECC0
-extern "C" void sub_DllBattle_0004ECC0(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 arg4) {
+extern "C" void sub_DllBattle_0004ECC0(Unk_BattleActCtx *arg0, s32 arg1, s8 arg2, s32 arg3, s32 arg4) {
     s32 arg4_c = arg4;
     s16 var_r4;
     u8 *temp_r0;

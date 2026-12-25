@@ -17,7 +17,6 @@ class Unk_DllSparring_vtable_00019568 : public Unk_DllSparring_vtable_000198A8 {
 public:
     static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_001235A8(size, heap); }
     Unk_DllSparring_vtable_00019568() {}  // inline in the factory DllSparring:00010D54
-    u8 unk_10[0x94];  // to 0xA4, the size the factory allocates
     virtual ~Unk_DllSparring_vtable_00019568();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
 };

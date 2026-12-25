@@ -17,36 +17,9 @@ struct Unk_DllSparring_vtable_00019708_Owned {
 };
 
 // The class and field names are guesses: only the offsets are the game's.
-// Base 0x10 bytes (vptr, m_4, m_8, the owned object at +0xC); members from the slots follow.
+// Base 0xA4 bytes; members from the slots follow.
 struct Unk_DllSparring_vtable_00019708 : Unk_DllSparring_vtable_000198A8 {
     virtual ~Unk_DllSparring_vtable_00019708();
-    void* m_10;
-    f32 m_14;
-    u32 m_18;
-    f32 m_1c;
-    f32 m_20;
-    f32 m_24;  // fieldinfer: was u32, 1 fn (asm)
-    u8 unk_28[0x8];
-    u32 m_30;
-    f32 m_34;  // +0x34, classgrow: game access sites
-    f32 m_38;  // +0x38, classgrow: game access sites
-    u32 m_3c;
-    f32 m_40;  // +0x40, classgrow: game access sites
-    f32 m_44;  // +0x44, classgrow: game access sites
-    f32 m_48;  // +0x48, classgrow: game access sites
-    u8 m_4c;
-    s8 m_4d;
-    u8 unk_4E[0x2];
-    f32 m_50;
-    u32 m_54;
-    s8 m_58;
-    u8 unk_59[0x3];
-    u32 m_5c;
-    u8 unk_60[0x30];
-    u32 m_90;
-    u8 m_94;
-    s8 m_95;
-    u8 unk_96[0xe];
     Unk_DllSparring_vtable_00019708_Owned* m_a4;
     u32 m_a8;
     u8 unk_AC[0x4];

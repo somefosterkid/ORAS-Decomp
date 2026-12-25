@@ -9,7 +9,7 @@ struct Unk_DllSangoZukan_Slot_00017DC8 {
 };
 struct Unk_sub_DllSangoZukan_00017DC8_Arg0 {
     u8 unk_0[0x30];
-    s32 m_30;
+    void *m_30;  // +0x30: the layout
     u8 unk_34[0x20];
     s32 m_54;
     u8 unk_58[0x24];

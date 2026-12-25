@@ -48,7 +48,7 @@ struct FieldEvActor
 // context of a field script command (game system, then per-command bytes)
 struct FieldCmdCtx
 {
-    FieldGameSys* m_00;
+    FieldEvGameSys* m_00;
     u8 m_04;
     u8 m_05;
     u8 m_06[10];
@@ -67,7 +67,7 @@ struct FieldResultSlot
 // command context that receives a result byte
 struct FieldCmdResult
 {
-    FieldGameSys* m_00;
+    FieldEvGameSys* m_00;
     u8 m_04[8];
     FieldResultSlot m_0c;
 };
@@ -75,25 +75,25 @@ struct FieldCmdResult
 #include "DllField/FieldEvMgr.h"
 
 // command context whose +0x10 word receives a value
-struct FieldCmdOut
+struct FieldCmdValueOut
 {
-    FieldGameSys* m_00;
+    FieldEvGameSys* m_00;
     u8 m_04[0xc];
     u32 m_10;
 };
 
-u32 f_DllField_00090648(FieldEvTable* t, u32 id, FieldGameSys* g);
-void f_DllField_00000BD0(FieldGameSys* g);
+u32 f_DllField_00090648(FieldEvTable* t, u32 id, FieldEvGameSys* g);
+void f_DllField_00000BD0(FieldEvGameSys* g);
 u32 f_DllField_00081394(FieldCmdCtx* c, u32 a, u32 b, u32 d);
 
-u8 sub_004DC00C(FieldGameSys* g);
+u8 sub_004DC00C(FieldEvGameSys* g);
 
 struct Vec3;
 typedef Vec3 Unk_Vec3f;   // g6t978: see field/mmodel/MoveModel.h
 void sub_003F1840(u32 a, Unk_Vec3f *b);
 #include "proto/f_DllField_0006F9F8.h"
 
-FieldEvActor* sub_004E3F90(FieldGameSys* g);
+FieldEvActor* sub_004E3F90(FieldEvGameSys* g);
 void sub_004DC968(u32 a);
 int sub_003F297C();
 

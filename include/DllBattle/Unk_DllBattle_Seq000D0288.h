@@ -61,7 +61,7 @@ struct Unk_DllBattle_Seq000D0288 {
 
     u32 m_0;
     Unk_DllBattle_Source000D0288 *m_4;
-    u32 m_8;
+    struct Unk_DllBattle_Sub190 *m_8;
     u8 unk_c[0x8];
     u8 m_14;
     u8 m_15;

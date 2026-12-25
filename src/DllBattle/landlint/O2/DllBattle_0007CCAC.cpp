@@ -4,7 +4,7 @@
 #include "DllBattle/sub_DllBattle_00000E08.h"
 #include "DllBattle/Unk_DllBattle_Task7CCAC.h"
 #include "DllBattle/Btl_SeGate.h"
-extern "C" void sub_DllBattle_0007CCAC(s32 arg0, Unk_DllBattle_Task7CCAC *task)
+extern "C" void sub_DllBattle_0007CCAC(BtlTask *arg0, Unk_DllBattle_Task7CCAC *task)
 {
     s32 left = task->m_8 - 1;
     task->m_8 = left;

@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_DLLSPARRING_000008D8_H
 
 #include "types.h"
+#include "Vec3.h"
 
-extern "C" int sub_DllSparring_000008D8(void *a0, u32 a1);
+extern "C" void sub_DllSparring_000008D8(void *particle, const Vec3 *value);
 
 #endif

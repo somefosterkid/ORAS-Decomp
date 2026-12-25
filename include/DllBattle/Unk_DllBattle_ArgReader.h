@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "types.h"
 #include "Vec3.h"
+#include "DllBattle/Unk_DllBattle_ArgCtx.h"
 #include "DllBattle/BtlXform.h"
 #include "DllBattle/BtlLeafMisc.h"
 #include "DllBattle/BtlEffObj.h"
@@ -15,20 +16,6 @@ inline void *Unk_DllBattle_FxLink::operator new(size_t size, Unk_DllBattle_Gfx *
 // Script argument stream: sub_003C4Exx/4Fxx read typed values out of it.
 struct Unk_DllBattle_ArgReader;
 struct Unk_DllBattle_FxEntity;
-
-struct Unk_DllBattle_Range {
-    s32 m_begin;
-    s32 m_end;
-
-    s32 length() const { return m_end - m_begin; }
-};
-
-struct Unk_DllBattle_ArgCtx {
-    u8 m_pad0[4];
-    Unk_DllBattle_Range m_4;
-    u32 m_c;
-    u32 m_10;
-};
 
 struct Unk_DllBattle_FxTarget {
     u8 m_pad0[0x1bc];

@@ -13,7 +13,9 @@ struct FieldEvEntry
 
 struct FieldEvMgr
 {
-    u8 m_00[0x10];
+    u8 m_00[4];
+    struct FieldMoveNetRoot* m_4;
+    u8 m_8[8];
     class FieldMgr48* m_10;
     u8 m_14[4];
     struct FieldMoveMapData* m_18;

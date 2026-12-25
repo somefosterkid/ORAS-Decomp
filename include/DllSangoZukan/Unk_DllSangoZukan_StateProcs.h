@@ -64,7 +64,7 @@ struct Unk_DllSangoZukan_Param00029E30 {
     u32 m_c;
     u32 m_10;
     u32 m_14;
-    u32 m_18;
+    void *m_18;
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_1c;
     u8 m_20;
 };
