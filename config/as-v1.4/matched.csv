@@ -19772,6 +19772,7 @@ DllField:0x0005F0D0,f_DllField_0005F0D0,src/DllField/field/FieldCmdsB.cpp,042dac
 DllField:0x0005F130,f_DllField_0005F130,src/DllField/unsorted/f_DllField_0005F130.cpp,7e4addec57b43353
 DllField:0x0005F148,sub_DllField_0005F148,src/DllField/landlint/DllField_0005F148.cpp,347e9f766bdb4f2b
 DllField:0x0005F194,f_DllField_0005F194,src/DllField/misc/FieldSmall.cpp,09f8fc99fb362e30
+DllField:0x0005F484,sub_DllField_0005F484,src/DllField/landlint/fpreg/DllField_0005F484.cpp,7731f29cf282a691
 DllField:0x0005F514,f_DllField_0005F514,src/DllField/field/Field57.cpp,e538326d441e2d78
 DllField:0x0005F550,f_DllField_0005F550,src/DllField/misc/FieldSmall4.cpp,67dae5b30d83591b
 DllField:0x0005F5C8,sub_DllField_0005F5C8,src/DllField/landlint/DllField_0005F5C8.cpp,50ea43b51ada3346
@@ -19781,11 +19782,13 @@ DllField:0x0005F778,sub_DllField_0005F778,src/DllField/autoport/DllField_0005F77
 DllField:0x0005F7AC,f_DllField_0005F7AC,src/DllField/misc/FieldSmall.cpp,3042355484438b99
 DllField:0x0005F7DC,f_DllField_0005F7DC,src/DllField/misc/FieldSmall.cpp,de29ae24b975174a
 DllField:0x0005F7F8,f_DllField_0005F7F8,src/DllField/field/Field57.cpp,4b273e6460569ed2
+DllField:0x0005F82C,sub_DllField_0005F82C,src/DllField/landlint/fpreg/DllField_0005F82C.cpp,73ec2d2a9a893ee8
 DllField:0x0005F8F4,sub_DllField_0005F8F4,src/DllField/landlint/DllField_0005F8F4.cpp,40f3f2a1650c6cd3
 DllField:0x0005F9B0,f_DllField_0005F9B0,src/DllField/unsorted/f_DllField_0005F9B0.cpp,4aae84d5abcf9826
 DllField:0x0005F9D8,f_DllField_0005F9D8,src/DllField/misc/FieldSmall4.cpp,1b1f45b84a545120
 DllField:0x0005FA28,sub_DllField_0005FA28,src/DllField/landlint/DllField_0005FA28.cpp,e4b5f3d36f0ee34b
 DllField:0x0005FAB0,sub_DllField_0005FAB0,src/DllField/autoport/DllField_0005FAB0.cpp,f74e92e0be8e323d
+DllField:0x0005FAE4,sub_DllField_0005FAE4,src/DllField/landlint/DllField_0005FAE4.cpp,435e89610ddb8e44
 DllField:0x0005FB40,f_DllField_0005FB40,src/DllField/unsorted/f_DllField_0005FB40.cpp,a9b7228f3b077e00
 DllField:0x0005FBC8,sub_DllField_0005FBC8,src/DllField/landlint/DllField_0005FBC8.cpp,cb9d347d1edfc4d3
 DllField:0x0005FD44,sub_DllField_0005FD44,src/DllField/landlint/DllField_0005FD44.cpp,bd1320e751a43571

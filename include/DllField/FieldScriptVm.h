@@ -18,7 +18,10 @@ public:
         void *m_134text;  // the same word as DllField 00051CE8 hands to 00000438
         class Unk_main_vtable_005DE3BC *m_134str;  // compared with a string by DllField 0005251C
     };
-    f32 m_138;     // copied into an event slot (DllField 00061618)
+    union {
+        f32 m_138;     // copied into an event slot (DllField 00061618)
+        void *m_138buffer;  // 0x80000-byte block DllField 0005F484 allocates
+    };
     u8 m_unk13c[4];
     u32 m_140;     // first word of the values copied after it
     u8 m_unk144[0x14C - 0x144];
