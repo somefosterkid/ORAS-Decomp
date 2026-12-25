@@ -34,6 +34,12 @@ struct Unk_main_vtable_005DDDFC_State {
     s32 m_b8;
 };
 
+// what vf28, vf29 and vf31 hand out
+struct Unk_main_vtable_005DDDFC_Value {
+    u8 m_0[8];
+    u32 m_8;
+};
+
 struct Unk_main_vtable_005DDDFC_Entry {
     u8 m_unk0[6];
     s16 m_type;
@@ -79,10 +85,10 @@ public:
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual s32 vf28();
-    virtual s32 vf29();
+    virtual Unk_main_vtable_005DDDFC_Value *vf28();
+    virtual Unk_main_vtable_005DDDFC_Value *vf29();
     virtual s32 vf30();
-    virtual s32 vf31();
+    virtual Unk_main_vtable_005DDDFC_Value *vf31();
     virtual void vf32();
     virtual Unk_main_vtable_005DDDFC_State *vf33();
     virtual void vf34();
