@@ -4,6 +4,12 @@
 #include "types.h"
 
 struct FieldRes;
+struct Unk_main_Entry_004E436C;
+// the object at Unk_004E43CC +0x4; only its entry pointer is known
+struct Unk_004E43CC_Source {
+    u8 unk_0[0x10];
+    Unk_main_Entry_004E436C *m_10;
+};
 
 // 12-slot table of sub_main_004E43CC / sub_main_004E4440; name and field meanings unknown
 struct Unk_004E43CC_Entry {
@@ -27,7 +33,7 @@ struct Unk_004E43CC_Entry {
 
 struct Unk_004E43CC {
     FieldRes *m_0;
-    s32 m_4;
+    Unk_004E43CC_Source *m_4;
     Unk_004E43CC_Entry *m_8;
 
     s32 FindIndex(s32 id) const {

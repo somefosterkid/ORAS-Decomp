@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_003F189C(s32 a0, void *a1);
+#include "Vec3.h"
+extern "C" s32 sub_main_003F189C(const Vec3 *a0, u8 *a1);
 
 #endif
