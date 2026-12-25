@@ -47,6 +47,7 @@ public:
     union {
         Unk_main_vtable_005DCC80_Target* m_5c;  // +0x5c
         Unk_DllTownmap_Window* m_window5c;  // the same object as the town map view's code names it
+        struct Unk_00362F5C* m_layout5c;    // the same object as code.bin:0x0033D7D8 creates and fills it
     };
     void* m_60;
     u8 m_64;

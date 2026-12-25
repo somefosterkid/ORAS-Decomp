@@ -52,6 +52,9 @@ struct Unk_00362F5C {
     u32 m_20;                 // +0x20 entries of m_1c
     u8 m_24[0x14];
     Unk_main_vtable_005DD42C* m_38;  // +0x38 app::tool::MsgCursor
+    u32 m_3c;                        // the object is 0x40 bytes (its allocation in code.bin:0x0033D7D8)
+
+    void SetLayoutSystem(void* sys);  // removed setter of m_08
 
     void sub_0036183C(Unk_main_Heap* heap, Unk_main_Heap* heap2, const Unk_00362F5C_LytData* tbl, u32 start, u32 n,
                       u32 a5, u32 a6);
