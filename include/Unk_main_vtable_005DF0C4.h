@@ -10,8 +10,17 @@ struct Unk_main_Heap;
 
 // member at +0x5b0; its destructor is empty (StructorBases.cpp), the game still calls it
 struct Unk_main_vtable_005DF0C4_Member5B0 {
+    Unk_main_vtable_005DF0C4_Member5B0();  // empty too: the call is a NOP in the constructor
     ~Unk_main_vtable_005DF0C4_Member5B0();
     u8 m_0;
+};
+
+void sub_003016E0(void *dst, u32 size);  // clears size bytes
+
+// a block of plain data that clears itself
+template <u32 SIZE> struct Unk_main_vtable_005DF0C4_Block {
+    u8 m_data[SIZE];
+    Unk_main_vtable_005DF0C4_Block() { sub_003016E0(m_data, sizeof(m_data)); }
 };
 
 // module code.bin; vtable of 6 slots
@@ -26,7 +35,8 @@ public:
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x4];
+    u8 m_1c;
+    u8 unk_1D[0x3];
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
     void * m_28;  // +0x28, 1 fn
@@ -36,31 +46,23 @@ public:
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn
-    u8 m_44;  // +0x44, 1 fn
-    u8 m_45;  // +0x45, 1 fn
-    u8 m_46;  // +0x46, 1 fn
-    u8 unk_47[0x9];
+    u32 m_44;  // +0x44
+    u32 m_48;
+    u32 m_4c;
     u32 m_50;  // +0x50, 1 fn
-    u8 m_54;  // +0x54, 1 fn
-    u8 m_55;  // +0x55, 1 fn
-    u8 m_56;  // +0x56, 1 fn
-    u8 unk_57[0x1];
-    u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 1 fn
-    u8 unk_60[0x104];
-    u8 m_164;  // +0x164, 1 fn
-    u8 m_165;  // +0x165, 1 fn
-    u8 m_166;  // +0x166, 1 fn
-    u8 m_167;  // +0x167, 1 fn
-    u8 unk_168[0x440];
+    u32 m_54;  // +0x54
+    Unk_main_vtable_005DF0C4_Block<0x110> m_58;  // +0x58
+    Unk_main_vtable_005DF0C4_Block<0x440> m_168;  // +0x168
     u32 m_5a8;  // +0x5a8, 1 fn
     u32 m_5ac;  // +0x5ac, 1 fn
     Unk_main_vtable_005DF0C4_Member5B0 m_5b0;  // +0x5b0
     u8 unk_5B1[0xf];
     u8 m_5c0;  // +0x5c0, 1 fn
-    u8 unk_5C1[0x3];
+    u8 m_5c1;
+    u8 unk_5C2[0x2];
     u32 m_5c4;  // +0x5c4, 1 fn
-    u8 unk_5C8[0x8];  // DllField 0x00051E0C allocates 0x5d0
+    u32 m_5c8;
+    u8 unk_5CC[0x4];  // DllField 0x00051E0C allocates 0x5d0
 };
 
 // 32-bit layout: at least 0x5c8 bytes (highest member seen); allocation sites disagree or are absent

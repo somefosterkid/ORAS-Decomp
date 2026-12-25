@@ -8,20 +8,19 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 struct Unk_main_vtable_005D47E0 {
+    Unk_main_vtable_005D47E0(u32 a1);  // 0x001EA0C4
     virtual ~Unk_main_vtable_005D47E0();   // slots 0 and 1
 
     u32 m_4;  // +0x4, classgrow: game access sites
     u8* m_8;    // owned block, kept when m_c is not 1   // +0x8 [ldr,str]
     u8 m_c;   // +0xc [ldrb]
-    u8 unk_d[0x33];
-    u32 m_40;   // +0x40 [str]
-    u8 unk_44[0x8];
-    void* m_4c;   // +0x4c [ldr]
-    u8 unk_50[0x46];
-    u16 m_96;   // +0x96 [strh]
-    u16 m_98;   // +0x98 [strh]
-    u8 m_9a;   // +0x9a [strb]
-    u8 unk_9b[0x5];
+    // six lists of six words, all cleared by the constructor
+    u32 m_10[6];  // +0x10
+    u32 m_28[6];  // +0x28
+    u32 m_40[6];  // +0x40
+    u32 m_58[6];  // +0x58
+    u32 m_70[6];  // +0x70
+    u32 m_88[6];  // +0x88
 };
 
 #endif

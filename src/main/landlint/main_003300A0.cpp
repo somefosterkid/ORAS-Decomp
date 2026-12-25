@@ -1,4 +1,5 @@
 //! 0x003300A0 _ZN24Unk_main_vtable_005DC424D1Ev
+//! 0x0033000C _ZN24Unk_main_vtable_005DC424D0Ev
 #include "Unk_main_vtable_005DC424.h"
 
 Unk_main_vtable_005DC424::~Unk_main_vtable_005DC424()

@@ -11,6 +11,7 @@ struct Unk_CameraParam_00377F00;
 // Names are guesses; the offsets are the game's.
 class Unk_main_vtable_005DDA9C : public Unk_main_vtable_005DDF5C {
 public:
+    Unk_main_vtable_005DDA9C();  // 0x0037858C
     virtual ~Unk_main_vtable_005DDA9C();
     virtual void vf2();
     virtual void vf3();

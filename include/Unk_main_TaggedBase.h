@@ -64,6 +64,7 @@ public:
 
 class Unk_FsFileStream : public Unk_FsStream, public Unk_FsFileBase {
 public:
+    virtual ~Unk_FsFileStream();  // 0x001F4238
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
