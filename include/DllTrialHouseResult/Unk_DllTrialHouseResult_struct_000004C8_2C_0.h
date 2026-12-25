@@ -17,6 +17,9 @@ struct Unk_DllTrialHouseResult_struct_000004C8_2C_0 {
     Unk_DllTrialHouseResult_struct_000004C8_2C_0_10 *m_10;
     u8 pad_14[0x1e0];
     u32 m_1f4;
+
+    // made by 0x00000B28 with placement new: only m_8 is set
+    Unk_DllTrialHouseResult_struct_000004C8_2C_0() : m_8(0) {}
 };
 
 #endif
