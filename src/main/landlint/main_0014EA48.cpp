@@ -1,5 +1,7 @@
 //! 0x0014EA48 sub_main_0014EA48
 #include "types.h"
+#include "main/Unk_main_ArcCheckTypes.h"
+#include "main/Unk_main_EventRequest.h"
 #include "main/sub_main_001176DC.h"
 #include "main/sub_main_004EAB9C.h"
 #include "main/sub_main_0014EA9C.h"
@@ -95,12 +97,12 @@ extern "C" s32 sub_main_001F4B48(void);
 
 // the function after this one (a tail call the linker made a NOP)
 
-extern "C" s32 sub_main_0014EA48(s32 *arg0) {
-    sub_main_001176DC(*arg0);
+extern "C" s32 sub_main_0014EA48(Unk_main_EventWorld *arg0) {
+    sub_main_001176DC(arg0->m_00);
     if (sub_main_001F4B48() == 0) {
-        sub_main_004EAB9C(*arg0);
+        sub_main_004EAB9C(arg0->m_00);
         if (sub_main_001F4B48() != 0) {
-            sub_main_001176DC(*arg0);
+            sub_main_001176DC(arg0->m_00);
             return sub_main_0010EC40();
         }
     }

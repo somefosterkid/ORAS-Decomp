@@ -21,12 +21,17 @@ public:
     virtual void v_2c();
     virtual void v_30();
     virtual void v_34(const Vec3 *pos);
+    u8 unk_4[0xE0 - 4];
+    f32 m_e0;
 };
 
 struct Unk_DllFieldFollow_0002C51C {
     Unk_DllFieldCamera_0002C51C *m_0;
     u32 m_4;          // bit 1: moving
-    u8 m_8[0x10];
+    f32 m_8;          // limit (0x0002C6FC)
+    u8 m_c;
+    f32 m_10;         // target (0x0002C6FC)
+    f32 m_14;         // blend rate (0x0002C6FC)
     Vec3 m_18;        // goal offset
     u8 m_24;
     f32 m_28;         // overshoot

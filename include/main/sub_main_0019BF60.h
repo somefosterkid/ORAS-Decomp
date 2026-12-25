@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_main_0019BF60(s32 a0);
+struct FieldRes;
+struct Unk_main_struct_0010AE5C_C_48;
+extern "C" FieldRes *sub_main_0019BF60(Unk_main_struct_0010AE5C_C_48 *a0);
 
 #endif

@@ -23,8 +23,12 @@ struct Unk_DllTownmap_Listener7C {
 struct Unk_DllTownmap_Listener80 {
     virtual void l80_0(s32 a1);
 };
+struct Unk_DllTownmap_Record0035E938 {
+    s32 m_id;
+    u8 pad_4[0x18];
+};
 struct Unk_DllTownmap_Listener84 {
-    virtual void l84_0();
+    virtual void l84_0(const Unk_DllTownmap_Record0035E938 *record);
 };
 struct Unk_DllTownmap_Listener88 {
     virtual void f_00002E70(u32 n);

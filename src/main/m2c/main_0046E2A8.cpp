@@ -1,5 +1,6 @@
 //! 0x0046E4AC sub_main_0046E4AC
 #include "types.h"
+#include "main/sub_main_004D2C68.h"
 #include "proto/sub_main_00467B5C.h"
 #include "proto/sub_main_0016A720.h"
 #include "proto/sub_main_003B5588.h"
@@ -9,7 +10,6 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-extern "C" s32 sub_main_004D2C68(...);
 
 
 
@@ -17,7 +17,7 @@ extern "C" s32 sub_main_004D2C68(...);
 
 
 
-extern "C" void sub_main_0046E4AC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void sub_main_0046E4AC(Unk_main_vtable_005DE8D4 *arg0, Unk_main_vtable_005DE8D4 *arg1, Unk_main_struct_00402734_A1 *arg2, Unk_main_Obj_0016A720 *arg3) {
     u16 sp0;
     s32 sp4;
 

@@ -54,7 +54,7 @@ extern s32 data_00587260;
 extern s32 data_00587420;
 extern u8 data_00587658[];
 extern s32 data_005885D0;
-extern s32 data_005886AC;
+extern u8 data_005886AC[4][0x18];
 extern u8 data_0058870C[];
 extern "C" u8 data_00589100[];
 extern "C" u8 data_00589120[];
@@ -349,7 +349,8 @@ extern Unk_main_0044E830 * data_00630F2C[];
 extern s32 data_0063104C;
 extern s32 data_0063105C;
 extern s32 data_00631130;
-extern "C" u8 data_00631140[];
+class Unk_main_struct_0048EC18_Entry;
+extern "C" Unk_main_struct_0048EC18_Entry *data_00631140[];  // table of the loaded effect entries
 extern "C" u8 data_00631208[];
 extern "C" u8 data_00631224[];
 extern "C" u8 data_006344B4[];

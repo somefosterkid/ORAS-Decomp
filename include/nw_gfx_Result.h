@@ -8,6 +8,7 @@ namespace nw { namespace gfx {
 // the builders' result word: bit 31 set = failure (the game ORs it in and tests it as a bit)
 struct Result {
     Result() : m_Code(0) {}
+    explicit Result(u32 code) : m_Code(code) {}
     union {
         u32 m_Code;
         struct {

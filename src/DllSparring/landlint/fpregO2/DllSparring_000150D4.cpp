@@ -4,9 +4,8 @@
 #include "Vec3.h"
 #include "DllSparring/Unk_DllSparring_000150D4.h"
 #include "DllSparring/sub_DllSparring_0000D9CC.h"
-
-extern "C" Unk_DllSparring_000150D4_Obj *sub_DllSparring_0000AF50(Tbl *t, int a, int b);
-extern "C" void sub_DllSparring_0000D690(Unk_DllSparring_000150D4_Obj *obj, Vec3 *pos, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+#include "DllSparring/sub_DllSparring_0000AF50.h"
+#include "DllSparring/sub_DllSparring_0000D690.h"
 
 static __forceinline f32 Clamp01Max(f32 v) {
     if (v > 1.0f) {
@@ -26,7 +25,7 @@ extern "C" s32 sub_DllSparring_000150D4(Unk_DllSparring_000150D4_Self *self, Unk
         Vec3 pos;
         self->GetPosition(5, &pos);
         sub_DllSparring_0000D9CC(res->m_tbl, 3, 0);
-        Unk_DllSparring_000150D4_Obj *obj = sub_DllSparring_0000AF50(res->m_tbl, 3, 0);
+        Unk_DllSparring_000150D4_Obj *obj = static_cast<Unk_DllSparring_000150D4_Obj *>(sub_DllSparring_0000AF50(res->m_tbl, 3, 0));
         sub_DllSparring_0000D690(obj, &pos, res->m_8, 0x68, 0, -1, 0);
         f32 s = self->m_scale * 1.5f;
         obj->SetScale(Vec3Init(s, s, s));

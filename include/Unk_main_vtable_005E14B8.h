@@ -72,6 +72,10 @@ struct Unk_main_vtable_005E14B8_Poly {
     virtual void vf63();
 };
 
+struct Unk_main_vtable_005E14B8_Particle {
+    u8 unk_0[0x90];
+};
+
 class Unk_main_vtable_005DDCC8;
 class Unk_main_vtable_005E0348;
 
@@ -109,8 +113,10 @@ public:
     u32 m_30;  // +0x30, 3 fn
     u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn
-    u32 m_3c;  // +0x3c, 3 fn
-    u32 m_40;  // +0x40, 1 fn
+    u16 m_3c;  // +0x3c
+    u16 m_3e;  // +0x3e
+    u16 m_40;  // +0x40
+    u16 m_42;
     u32 m_44;  // +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 2 fn
@@ -128,7 +134,7 @@ public:
     void * m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
     u32 m_84;  // +0x84, 1 fn
-    u32 m_88;  // +0x88, 3 fn
+    Unk_main_vtable_005E14B8_Particle *m_88;  // +0x88, array
     u32 m_8c;  // +0x8c, 1 fn
     Unk_main_vtable_005E0348 *m_90;  // +0x90, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     void *m_94;  // +0x94, 2 fn  // fieldinfer: was u32, 2 fn (asm)
@@ -141,7 +147,7 @@ public:
     u8 unk_A1[0x3];
     Unk_main_vtable_005E14B8_Poly *m_a4;  // +0xa4, 1 fn, slots called 0x4
     Unk_main_vtable_005E14B8_Poly *m_a8;  // +0xa8, 1 fn, slots called 0x4
-    u8 unk_AC[0x20];
+    void *m_ac[8];  // +0xac
     f32 m_cc;  // +0xcc, 1 fn
     f32 m_d0;  // +0xd0, 4 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_d4;  // +0xd4, 4 fn

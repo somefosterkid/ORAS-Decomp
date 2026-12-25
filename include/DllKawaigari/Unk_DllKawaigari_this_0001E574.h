@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005E0EF0;
+
 // module DllKawaigari; 4 functions pass this pointer to each other unchanged (4 unmatched), no vtable/ctor seed:
 //   0001E574 0001E694 0001E75C 0003C7C0
 class Unk_DllKawaigari_this_0001E574 {
@@ -11,9 +13,9 @@ public:
     void *m_0;  // 3 fn
     u32 m_4;  // 3 fn
     u8 unk_8[0x4];
-    u32 m_C;  // 1 fn
+    void *m_C;  // 1 fn
     u8 unk_10[0x4];
-    u32 m_14;  // 1 fn
+    void *m_14;  // 1 fn
     u8 unk_18[0x8];
     u32 m_20;  // 1 fn
     u8 unk_24[0x30];
@@ -24,7 +26,7 @@ public:
     u32 m_EC;  // 1 fn
     u8 unk_F0[0x4];
     u32 m_F4;  // 2 fn
-    void *m_F8;  // 3 fn
+    Unk_main_vtable_005E0EF0 *m_F8;  // 3 fn
 };
 
 // 32-bit layout: at least 0xfc bytes (highest member seen); allocation size unknown

@@ -12,6 +12,7 @@ struct Unk_main_vtable_005DCC10_Poly;
 void sub_00126174(s32 a, s32 b, s32 c);
 extern "C" Unk_main_vtable_005DCC10_Poly *sub_main_0011CA2C(void *mem, Unk_main_Heap *heap, int a2, int a3);
 struct Unk_main_vtable_005DCC10_Poly {
+    Unk_main_vtable_005DCC10_Poly(Unk_main_Heap *heap, int a2, int a3);  // code.bin 0x0011CA2C
     virtual ~Unk_main_vtable_005DCC10_Poly();  // slots 0,1
     u8 unk_4[0x74];
 };

@@ -1,0 +1,2 @@
+_ZTVN3app4tool13ButtonManager20SingleProcessManagerE = code.bin:0x005DD14C
+_ZTVN3app4tool13ButtonManager22MultipleProcessManagerE = code.bin:0x005DD190

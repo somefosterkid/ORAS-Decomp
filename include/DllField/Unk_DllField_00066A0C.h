@@ -2,10 +2,9 @@
 #define INCLUDE_DLLFIELD_UNK_DLLFIELD_00066A0C_H
 #include "types.h"
 struct FieldMoveActor;
-struct Unk_DllField_00066A0C_Map;
 // Guessed layout: only the offsets are the game's.
 struct Unk_DllField_00066A0C_Work {
-    Unk_DllField_00066A0C_Map *m_0;
+    const u8 *m_0;
     u8 m_4;
     u8 m_5;
     u16 m_6;
