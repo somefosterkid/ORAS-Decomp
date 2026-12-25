@@ -36,6 +36,7 @@ struct Unk_Obj_0040B288 {
 // handle of the first table (code.bin:0040B188 formats it, 0040B270 attaches it to a buffer)
 struct Unk_Pictures_0040B188 {
     Unk_Obj_0040B288 *m_0;
+    u32 m_4;
 
     Unk_Table_0056B920 *At(s32 i) const {
         Unk_Table_0056B920 *records = m_0->GetRecords();
@@ -74,6 +75,7 @@ struct Unk_Writer_00409940 {
     s8 m_8;
     u8 pad_9[7];
 
+    ~Unk_Writer_00409940();   // linker-deleted call (src/main/removed/Writer00409940Result.cpp)
     s8 Result() const;  // linker-inlined (src/main/removed/Writer00409940Result.cpp)
 };
 
@@ -107,7 +109,6 @@ struct Unk_sub_main_00410760_Arg0 {
     Unk_Buf_00410694 m_20;  // picture table as read from the file
     s32 m_28;  // capacity
     Unk_Pictures_0040B188 m_2c;
-    u8 pad_30[0x4];
     Unk_Buf_00410694 m_34;  // second table as read from the file, m_0 is 0 when there is none
     s32 m_3c;  // capacity
     Unk_Entries_0040AE08 m_40;

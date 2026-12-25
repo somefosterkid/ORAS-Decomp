@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllSangoZukan_00000330(s32 a0, s32 a1, s32 a2);
+extern "C" s32 sub_DllSangoZukan_00000330(void *layout, u32 id, u32 on);
 
 #endif

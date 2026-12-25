@@ -1,9 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_DLLNUTS_VTABLE_0000E6E4_H
 #define INCLUDE_UNK_DLLNUTS_VTABLE_0000E6E4_H
 
 #include "types.h"
 #include "main/Unk_0014D580.h"
+#include "Unk_main_Pair371E20.h"
 #include "Unk_main_LytUtil.h"
 
 
@@ -17,7 +18,7 @@ public:
     Unk_main_LytUtil_Res* m_c;  // +0xc, 2 fn
     Unk_0014D580 *m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 2 fn
+    Unk_main_Pair371E20* m_18;  // +0x18, deleted by the destructor
 };
 
 // 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent

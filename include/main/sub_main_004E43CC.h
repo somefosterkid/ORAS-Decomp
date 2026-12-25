@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_004E43CC(s32 a0, s32 a1, s32 a2, s32 a3);
+struct Unk_004E43CC;
+
+extern "C" s32 sub_main_004E43CC(Unk_004E43CC *p, u32 limit, s32 id);
 
 #endif

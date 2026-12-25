@@ -7,6 +7,7 @@
 
 class Unk_DllField_vtable_0010702C;
 struct Unk_DllField_Flagged;
+struct Unk_main_Heap;
 // module DllField; vtable of 9 slots
 // RTTI: ...::Proc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
@@ -22,7 +23,7 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     // g6t958: the GameProc base ends at +0x20; a pad unk_18[0x8] here put every member 8 bytes late
-    u32 m_20;  // +0x20, 1 fn
+    Unk_main_Heap *m_20;  // +0x20, child heap of the view
     Unk_DllField_vtable_0010702C *m_24;  // +0x24, the view (deleted through slot 0x14)
 };
 

@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+struct Unk_004E43CC;
+
 struct Unk_sub_main_004E43B4_Arg0_89C {
     u8 pad_0[8];
-    s32 m_8;
+    Unk_004E43CC *m_8;
 };
 
 #endif

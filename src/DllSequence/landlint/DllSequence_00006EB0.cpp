@@ -1,7 +1,7 @@
 //! DllSequence:0x00006EB0 sub_DllSequence_00006EB0
 #include "types.h"
 #include "DllSequence/Seq_TrackCommand.h"
-extern "C" void sub_DllSequence_00000490(s32 camera, u32 a1, u32 a2, const Vec3 *pos);
+#include "DllSequence/sub_DllSequence_00000490.h"
 extern "C" void sub_DllSequence_00006EB0(Seq_CameraMove *self) {
     Vec3 pos;
     Seq_CameraPos(&pos, self->m_base, self->m_step, (f32)self->ElapsedRefs());

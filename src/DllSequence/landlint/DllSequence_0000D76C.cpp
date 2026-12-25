@@ -1,21 +1,12 @@
 //! DllSequence:0x0000D76C sub_DllSequence_0000D76C
 #include "types.h"
+#include "DllSequence/Seq_TrackCommand.h"
 #include "proto/sub_DllSequence_00000830.h"
-
-// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
-typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
-typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
-typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" void sub_DllSequence_0000D76C(u8 *param_1)
-{
-  int iVar1;
-  
-  iVar1 = *(int *)(*(u8 **)(param_1 + 0x10) + *(int *)(param_1 + 0x18) * 0x18 + 0x10);
-  if (iVar1 != 0) {
-    sub_DllSequence_00000830(iVar1,param_1 + 0x2c);
+extern "C" void sub_DllSequence_0000D76C(Seq_ItemMove *self) {
+    void *particle = self->m_10[self->m_18].m_particle;
+    if (particle != 0) {
+        sub_DllSequence_00000830(particle, &self->m_base);
+        return;
+    }
     return;
-  }
-  return;
 }
-

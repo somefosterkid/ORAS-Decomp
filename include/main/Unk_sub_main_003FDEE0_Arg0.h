@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+struct FieldRes;
+
 struct Unk_sub_main_003FDEE0_Entry {
     u8 m_0;
     u8 m_1;
@@ -42,7 +44,7 @@ struct Unk_sub_main_003FDEE0_Entry {
 };
 
 struct Unk_sub_main_003FDEE0_Arg0 {
-    s32 m_0;
+    FieldRes *m_0;
     s32 m_4;
     Unk_sub_main_003FDEE0_Entry *m_8;
 

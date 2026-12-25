@@ -5,6 +5,7 @@
 #include "DllNuts/Unk_DllNuts_vtable_0000E684.h"
 #include "proto/sub_00139404.h"
 #include "proto/sub_00372174.h"
+//! DllNuts:0x0000117C _ZN27Unk_DllNuts_vtable_0000E684D1Ev
 Unk_DllNuts_vtable_0000E684::~Unk_DllNuts_vtable_0000E684()
 {
     void* res = m_14->m_18;

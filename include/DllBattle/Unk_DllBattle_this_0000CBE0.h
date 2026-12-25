@@ -17,7 +17,9 @@ public:
     void *m_14;  // fieldinfer: +0x14, 2 fn (asm)
     u8 unk_18[0x28];
     void *m_40;  // fieldinfer: +0x40, 5 fn (asm)
-    u8 unk_44[0x38];
+    u8 unk_44[0x24];
+    u32 m_68;  // +0x68, a random generator state (0000CC50, 0000A66C)
+    u8 unk_6c[0x10];
     u16 m_7c;  // fieldinfer: +0x7c, 1 fn (asm)
     u8 m_7e;  // fieldinfer: +0x7e, 1 fn (asm)
     u8 unk_7F[0x1];

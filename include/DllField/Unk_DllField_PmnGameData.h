@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+struct Unk_NamedDataList;
+
 struct Unk_DllField_SaveData_000B06B4 {
     u8 unk_0[0xEB0];
     u8 m_eb0;
@@ -25,7 +27,9 @@ struct Unk_DllField_GameData_000B06B4 {
     Unk_DllField_SaveData_000B06B4 *m_0;
     u8 unk_4[0x188];
     void *m_18c;  // to 0x004E493C
-    u8 unk_190[0x60];
+    u8 unk_190[0x18];
+    Unk_NamedDataList *m_1a8;  // 0x0033C128 looks a player's picture up in it (0x00441FF0)
+    u8 unk_1ac[0x44];
     void *m_1f0;
 };
 

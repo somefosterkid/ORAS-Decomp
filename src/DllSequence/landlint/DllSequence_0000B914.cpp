@@ -1,5 +1,5 @@
 //@flags: fpreg
-//! DllSequence:0x0000A904 sub_DllSequence_0000A904
+//! DllSequence:0x0000EAA8 sub_DllSequence_0000EAA8
 //! DllSequence:0x0000B914 sub_DllSequence_0000B914
 //! DllSequence:0x00011C38 sub_DllSequence_00011C38
 #include "types.h"
@@ -8,6 +8,7 @@
 extern "C" void sub_DllSequence_000007E0(void *target, f32 x, f32 y, f32 z, f32 w);
 extern "C" void sub_DllSequence_00000B08(void *target);
 extern "C" void sub_DllSequence_00000B10(void *target, f32 *v, f32 w);
+extern "C" void sub_DllSequence_000009A0(void *target, s32 a, s32 b, u8 value);
 
 extern "C" f32 sub_DllSequence_0000A904(Unk_DllSequence_TweenBase *p)
 {
@@ -54,4 +55,12 @@ extern "C" void sub_DllSequence_00011C38(Unk_DllSequence_Tween4 *p)
     v[3] = a + (b - a) * sub_DllSequence_0000A904(p);
     sub_DllSequence_00000B08(target);
     sub_DllSequence_00000B10(target, v, v[3]);
+}
+
+extern "C" void sub_DllSequence_0000EAA8(Unk_DllSequence_TweenByte *p)
+{
+    f32 a = (f32)p->m_from34;
+    f32 b = (f32)p->m_to38;
+    u32 v = (u32)(a + (b - a) * sub_DllSequence_0000A904(p));
+    sub_DllSequence_000009A0(p->m_C->m_38, p->m_2C, p->m_30, (u8)v);
 }

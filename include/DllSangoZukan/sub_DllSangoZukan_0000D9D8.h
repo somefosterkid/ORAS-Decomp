@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllSangoZukan_0000D9D8(void *a0);
+class Unk_DllSangoZukan_vtable_00030F04;
+extern "C" void sub_DllSangoZukan_0000D9D8(Unk_DllSangoZukan_vtable_00030F04 *self);
 
 #endif
