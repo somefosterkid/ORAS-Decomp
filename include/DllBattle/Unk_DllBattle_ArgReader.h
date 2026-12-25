@@ -7,6 +7,10 @@
 #include "DllBattle/BtlXform.h"
 #include "DllBattle/BtlLeafMisc.h"
 #include "DllBattle/BtlEffObj.h"
+#include "DllBattle/BtlFxLink.h"
+
+extern "C" void *sub_DllBattle_000001E8(u32 size, void *heap);
+inline void *Unk_DllBattle_FxLink::operator new(size_t size, Unk_DllBattle_Gfx *gfx) throw() { return sub_DllBattle_000001E8(size, gfx); }
 
 // Script argument stream: sub_003C4Exx/4Fxx read typed values out of it.
 struct Unk_DllBattle_ArgReader;
@@ -40,43 +44,6 @@ struct Unk_DllBattle_FxTarget {
 struct Unk_DllBattle_FxObj;
 struct Unk_DllBattle_Gfx;
 
-extern "C" void *sub_DllBattle_000001E8(u32 size, void *heap);
-
-// one 0x14-byte part of an FxLink (built by the array constructor sub_DllBattle_00002168, g6t999)
-struct Unk_DllBattle_FxLinkPart {
-    Unk_DllBattle_FxLinkPart();     // DllBattle:00002168
-    u32 m_0;
-    u32 m_4;
-    u32 m_8;
-    u32 m_c;
-    u32 m_10;
-};
-
-// the 0xb0-byte link object FxObj::m_418[] points to (built in 0x000817CC; released with sub_DllBattle_000648E8)
-struct Unk_DllBattle_FxLink {
-#ifdef UNK_DLLBATTLE_FXLINK_CTOR_OUT_OF_LINE
-    Unk_DllBattle_FxLink();   // DllBattle:00012E6C
-#else
-    Unk_DllBattle_FxLink() : m_4(0xFFFF), m_8(0) { m_ac = -1; }
-#endif
-    static void *operator new(size_t size, Unk_DllBattle_Gfx *gfx) throw() { return sub_DllBattle_000001E8(size, gfx); }
-
-    Unk_DllBattle_FxObj* m_0;
-    u32 m_4;
-    void* m_8;
-    void* m_c;
-    void* m_10;
-    u32 m_14;
-    u32 m_18;
-    u32 m_1c;
-    u32 m_20;
-    u32 m_24;
-    u32 m_28;
-    Unk_DllBattle_FxLinkPart m_2c[6];
-    float m_a4;
-    float m_a8;
-    s32 m_ac;
-};
 
 // the task queue FxObj::m_194 points to (same class as 0x0005AD04's arg0): a node pool at +4, a count at +0x3c
 struct Unk_sub_DllBattle_0005AD04_Arg0;
