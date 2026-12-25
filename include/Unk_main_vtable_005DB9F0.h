@@ -10,8 +10,8 @@
 
 class Unk_main_vtable_005DB9F0 : public Unk_iface_nw_gfx_CameraProjectionUpdater {
 public:
-    Unk_main_vtable_005DB9F0(nw::os::IAllocator *allocator, void *resource)
-        : Unk_iface_nw_gfx_CameraProjectionUpdater(allocator), m_1c(resource) {}
+    Unk_main_vtable_005DB9F0(nw::os::IAllocator *allocator, void *resource, bool ownsResource = false)
+        : Unk_iface_nw_gfx_CameraProjectionUpdater(allocator, ownsResource), m_1c(resource) {}
     virtual ~Unk_main_vtable_005DB9F0();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3(u32 a1);
