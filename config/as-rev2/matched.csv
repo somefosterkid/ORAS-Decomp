@@ -5608,10 +5608,12 @@ where,symbol,source,key
 0x0039C0CC,_ZN24Unk_main_vtable_005DE1209SetRotateERK4Vec3,src/main/gfl/grp/g3d/SceneNode.cpp,267f4ea2b7c0a279
 0x0039C104,_ZN24Unk_main_vtable_005DE1209SetRotateEfff,src/main/gfl/grp/g3d/SceneNode.cpp,ef0952c30ab647bd
 0x0039C1E8,sub_main_0039C1E8,src/main/autoport/main_0039BF5C.cpp,094396c28fc2e76d
+0x0039C240,sub_main_0039C240,src/main/g6t6827/main_0039C240.cpp,7ea34cb971bd613d
 0x0039C2A0,sub_main_0039C2A0,src/main/main_0039C2A0.cpp,9dea07acc128383c
 0x0039C3DC,_Z12sub_0039C3DCP18Unk_0039C3DC_Ownerf,src/main/landlint/main_0039C3DC.cpp,145069840333563c
 0x0039D160,sub_main_0039D160,src/main/main_0039D160.cpp,c616759c328e49b3
 0x0039D210,sub_main_0039D210,src/main/autoport/main_0039CF84.cpp,878c0cdfcf655857
+0x0039D260,sub_main_0039D260,src/main/g6t6827/main_0039D260.cpp,396790545aeaec8b
 0x0039D2B8,_ZN24Unk_main_vtable_005DE120C1Ev,src/main/landlint/fpreg/main_0039D2B8.cpp,c0aaabb0d6b6ca1d
 0x0039D304,_ZN24Unk_main_vtable_005DE120D0Ev,src/main/unsorted/Unk_main_vtable_005DE120.cpp,aa2068041f7d7382
 0x0039D358,_ZN24Unk_main_vtable_005DE120D1Ev,src/main/unsorted/Unk_main_vtable_005DE120.cpp,77da3f89a2d19114
