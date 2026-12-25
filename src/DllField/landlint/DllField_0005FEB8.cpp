@@ -7,11 +7,11 @@
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 struct Unk_DllField_EffectSys48Holder_1C;
-struct Unk_DllField_C62E0_Src;
+struct Unk_main_EventPlayer;
 struct Unk_DllField_EffectSys48Holder;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
-extern "C" int sub_DllField_00001BD0(int, int, Unk_DllField_C62E0_Src *, Unk_DllField_EffectSys48Holder_1C *, int);
+extern "C" int sub_DllField_00001BD0(int, int, Unk_main_EventPlayer *, Unk_DllField_EffectSys48Holder_1C *, int);
 extern "C" int sub_DllField_00003348(void *, int);
 extern "C" u32 sub_DllField_0005FEB8(u32 param_1, Unk_DllField_struct_0005FEB8_A1 *param_2, u32 param_3, Unk_main_vtable_005DF560 *param_4) {
   Unk_DllField_EffectWork *iVar1;

@@ -3,13 +3,13 @@
 #define INCLUDE_UNK_DLLFIELD_EFFECTSYS48HOLDER_1C_H
 
 #include "types.h"
-struct Unk_DllField_C62E0_Src;
+struct Unk_main_EventPlayer;
 struct Unk_DllField_EffectSys48Holder_1C_1C;
 
 struct Unk_DllField_EffectSys48Holder_1C {
     u8 *m_0;
     u8 pad_4[0x10];
-    Unk_DllField_C62E0_Src *m_14;  // +0x14, landlint_m2c owner fold
+    Unk_main_EventPlayer *m_14;  // +0x14, landlint_m2c owner fold
     u8 pad_18[0x4];
     Unk_DllField_EffectSys48Holder_1C_1C *m_1c;  // +0x1c, landlint_m2c owner fold
     u8 pad_20[0x4];

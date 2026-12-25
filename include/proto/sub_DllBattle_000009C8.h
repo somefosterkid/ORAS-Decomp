@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_000009C8(s32 a0);
+struct Unk_main_CueReader;
+extern "C" u32 sub_DllBattle_000009C8(Unk_main_CueReader *a0);
 
 #endif
