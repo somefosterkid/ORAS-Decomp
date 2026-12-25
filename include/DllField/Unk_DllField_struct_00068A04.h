@@ -10,6 +10,12 @@ class Unk_main_vtable_005DE400;
 struct FieldAnimPlayer;
 struct Unk_main_EventPlayer;
 
+// +0x3c of Unk_DllField_struct_00068A04: a polymorphic object, slot 1 called (DllField:0x000D8604)
+struct Unk_DllField_struct_00068A04_3C {
+    virtual void vf0();
+    virtual void vf1();
+};
+
 struct Unk_DllField_struct_00068A04 {
     u8 unk_0[0x4];
     Unk_main_Heap *m_4;  // +0x4, heap of the number strings (DllField:0x000D8664)
@@ -23,7 +29,7 @@ struct Unk_DllField_struct_00068A04 {
     FieldAnimPlayer *m_30;  // +0x30, classgrow: game access sites
     Unk_main_vtable_005DE400 *m_34;  // +0x34, message the numbers are set on (DllField:0x000D8664)
     u32 m_38;  // +0x38, classgrow: game access sites
-    void *m_3c;  // +0x3c, classgrow: game access sites
+    Unk_DllField_struct_00068A04_3C *m_3c;  // +0x3c, classgrow: game access sites
     u8 unk_40[0x4];
     u32 m_44;  // +0x44, classgrow: game access sites
     u8 m_48;  // +0x48, classgrow: game access sites
