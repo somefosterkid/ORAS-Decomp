@@ -54,6 +54,8 @@ struct Unk_main_vtable_005DE154 : Unk_main_005DE154_Base {
     //softfp-evidence: 0x0039E040 (vldr s16 and s17 from the caller stack, vstmia to [sp] before bl 0x0039DAAC)
     __softfp Unk_main_vtable_005DE154(Unk_main_00395220Env *env, Unk_main_0039D3A8Src *src,
                                       const Unk_Rec12_0039D3A8 *rec, f32 a5, s32 draw, s32 flags, f32 a8);
+    // 0x0039DE78: both sources may be null, then nothing is loaded
+    Unk_main_vtable_005DE154(Unk_main_00395220Env *env, Unk_main_0039D3A8Src *src, const Unk_Rec12_0039D3A8 *rec, s32 draw, s32 flags);
     virtual ~Unk_main_vtable_005DE154();   // slots 0 and 1
     virtual void vf2();
 

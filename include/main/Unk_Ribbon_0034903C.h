@@ -19,6 +19,9 @@ extern f32 data_005F3D98[];
 // curve through the corners (five segments of eight points each, three vertices per point).
 struct Unk_Ribbon_0034903C {
     Unk_Ribbon_0034903C();                     // 0x00349AD4
+    ~Unk_Ribbon_0034903C();                    // 0x00349BE8, releases m_vertices
+    // 0x00349564: the five corners and the middle
+    void SetPoints(const Vec3 &p0, const Vec3 &p1, const Vec3 &p2, const Vec3 &p3, const Vec3 &p4, const Vec3 &p5);
 
     Vec3Ctor m_0[6];                           // +0x00: [5] is the middle
     Vec4Ctor m_48[6];                          // +0x48: their colours
