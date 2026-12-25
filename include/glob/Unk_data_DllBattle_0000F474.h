@@ -20,7 +20,7 @@ struct Unk_data_DllBattle_0000F474 {
     Unk_main_vtable_005DE400 *m_14[8];   // the message files
     u8 *m_34[8];
     s32 m_54[8];  // +0x54: the message arguments (sub_DllBattle_00064200)
-    s32 m_74;
+    Unk_main_Heap *m_74;
     s32 m_78;
     s16 m_7c;
     s16 m_7e;

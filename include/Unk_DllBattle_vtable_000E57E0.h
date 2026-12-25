@@ -514,6 +514,8 @@ struct Unk_DllBattle_ViewPlayer {
 struct Unk_DllBattle_Field10_0005B8B0 {
     u8 unk_00[0x90];
     u8 m_90;  // +0x90
+    u8 unk_91[0x17];
+    u32 m_a8;  // +0xa8: flags; bit 9 is read by DllBattle:0x000A5E30
     u8 Get90() const;  // src/DllBattle/removed/BtlField10.cpp
 };
 
