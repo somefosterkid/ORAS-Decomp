@@ -27,6 +27,8 @@ public:
     Unk_main_vtable_005DD044(u32 a1, u32 a2);  // ctor code.bin:00354D94
     __forceinline Unk_main_vtable_005DD044(Unk_main_Heap *heap, u32 a2, u32 a3)  // inlined at code.bin:0034FAB8
         : m_4(0), m_8(), m_1c(0), m_20(0), m_24(a2), m_28(a3), m_2c(heap), m_34(0), m_38(0) {}
+    __forceinline Unk_main_vtable_005DD044(Unk_main_Heap *heap, u32 a2, u32 a3, void *a4)  // inlined at code.bin:00354FCC
+        : m_4(0), m_8(), m_1c(0), m_20(0), m_24(a2), m_28(a3), m_2c(heap), m_34(a4), m_38(0) {}
     virtual ~Unk_main_vtable_005DD044();  // slots 0,1
     static void operator delete(void *p) { sub_002FFAAC(p); }
     u8 m_4;  // +0x4, 3 fn

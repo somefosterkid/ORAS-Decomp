@@ -1,4 +1,5 @@
 #include "Unk_main_vtable_005DD3D4.h"
+#include "Unk_main_vtable_005DD044.h"
 
 //! 0x00355100 Unk_main_vtable_005DD3D4D1Ev
 Unk_main_vtable_005DD3D4::~Unk_main_vtable_005DD3D4() {

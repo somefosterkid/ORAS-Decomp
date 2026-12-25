@@ -8,6 +8,7 @@
 
 // owns an array of m_8 owned objects (m_4), destroyed in order, then the array
 class Unk_main_vtable_005DD5D4;
+class Unk_main_vtable_005DD044;
 
 class Unk_main_vtable_005DD3D4 {
 public:
@@ -15,7 +16,7 @@ public:
     Unk_main_vtable_005DD3D4(Unk_main_Heap *heap, Unk_main_Heap *bufferHeap, u32 size, u32 count, Unk_main_vtable_005DD5D4 *files);
     virtual ~Unk_main_vtable_005DD3D4();
 
-    Unk_main_Owned **m_4;
+    Unk_main_vtable_005DD044 **m_4;
     u32 m_8;
 
     void Release(u32 i);
