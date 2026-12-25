@@ -1,0 +1,5 @@
+#ifndef INCLUDE_DLLPOROCCASE_SUB_DLLPOROCCASE_0000092C_H
+#define INCLUDE_DLLPOROCCASE_SUB_DLLPOROCCASE_0000092C_H
+#include "types.h"
+extern "C" u32 sub_DllPorocCase_0000092C(void *object);
+#endif

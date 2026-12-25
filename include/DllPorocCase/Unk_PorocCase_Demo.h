@@ -17,12 +17,6 @@ struct Unk_PorocCase_Place {
     s32 m_kind;
     s32 m_value;
 };
-// where the cursor stands (the object DllPorocCase:00008F68 reads; its other members are not known)
-struct Unk_PorocCase_Cursor {
-    u8 unk_0[0xd0];
-    s32 m_kind;   // +0xd0
-    s32 m_value;  // +0xd4
-};
 
 struct Unk_PorocCase_HandlerTable {
     u32 m_0[3];
