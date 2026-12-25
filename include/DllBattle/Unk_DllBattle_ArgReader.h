@@ -179,15 +179,15 @@ struct Unk_DllBattle_FxEntity {
     virtual void vf22(const float* v);      // 0x58: sets the turn
     virtual void vf23(float scale);
     virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
+    virtual const float* vf25();            // 0x64: a turn added to vf19's (g6t3565: 0x00092270)
+    virtual void vf26(const float* v);      // 0x68: sets it (0x00092270 clears it)
     virtual void vf27();
     virtual void vf28();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
     virtual void vf32();
-    virtual void vf33();
+    virtual bool vf33();                    // 0x84: turned to the mirrored side (g6t3565: 0x00091E1C compares it with FxFlags::m_61)
     virtual void vf34(bool a);
     virtual void vf35();
     virtual void vf36();
