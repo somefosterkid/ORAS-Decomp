@@ -4,3 +4,9 @@
 
 //!removed _ZNK24Unk_DllField_33F3C_World6Get164Ev
 Unk_DllField_33F3C_Mgr *Unk_DllField_33F3C_World::Get164() const { return m_164; }
+
+//!removed _ZNK24Unk_DllField_33F3C_World6Get100Ev
+Unk_DllField_33F3C_Sys *Unk_DllField_33F3C_World::Get100() const
+{
+    return m_100;
+}
