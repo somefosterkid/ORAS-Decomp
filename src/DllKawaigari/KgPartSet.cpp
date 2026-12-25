@@ -6,34 +6,16 @@ extern "C" void sub_DllKawaigari_00000310(void *p);
 //! DllKawaigari:0x000389C0 Unk_DllKawaigari_this_000385D4::f_DllKawaigari_000389C0
 void Unk_DllKawaigari_this_000385D4::f_DllKawaigari_000389C0()
 {
-    s32 i;
     if (m_C) {
-        m_C->vf4();
+        m_C->Release();
     }
-    KgPart **arr = m_0;
-    if (arr) {
-        for (i = 0; i < 2; i++) {
-            KgPart *p = arr[i];
-            if (p && p->vf4()) {
-                break;
-            }
-        }
+    if (m_0) {
+        m_0->Release();
     }
-    if (m_C) {
-        m_C->vf1();
-    }
-    arr = m_0;
-    if (arr) {
-        for (i = 0; i < 2; i++) {
-            KgPart *p = arr[i];
-            if (p) {
-                p->vf1();
-            }
-        }
-        ::operator delete(arr);
-    }
-    ::operator delete(m_4);
-    ::operator delete(m_8);
+    delete m_C;
+    delete m_0;
+    delete m_4;
+    delete m_8;
     if (m_20) {
         sub_DllKawaigari_00000310(m_20);
         m_20 = 0;

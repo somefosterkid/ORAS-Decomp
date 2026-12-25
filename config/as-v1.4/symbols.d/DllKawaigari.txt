@@ -1,0 +1,4 @@
+# DllKawaigari: names for match.py (tools/g6/symbols.py add)
+_ZTV8PFIDFunc = DllKawaigari:0x000E1E5C
+_ZTV9BlinkFunc = DllKawaigari:0x000E1E78
+_ZTV9SmileFunc = DllKawaigari:0x000E1E94
