@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005DC49C_H
 
 #include "types.h"
+#include "Unk_DListOwner.h"
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
@@ -15,12 +16,9 @@ struct Unk_main_vtable_005DC49C {
     u8 unk_4[0x8];
     u32 m_c;   // +0xc [str]
     u32 m_10;   // +0x10 [str]
-    u32 m_14;   // +0x14 [str]
-    u32 m_18;   // +0x18 [str]
-    u32 m_1c;   // +0x1c [str]
-    u32 m_20;   // +0x20 [str]
-    void* m_24;   // +0x24 [ldr,str]
-    u8 unk_28[0x14];
+    Unk_DListHead m_14;   // +0x14: the free items
+    Unk_DListHead m_20;   // +0x20: the items in use
+    u8 unk_2c[0x10];
     u32 m_3c;   // +0x3c [str]
     u32 m_40;   // +0x40 [str]
     u32 m_44;   // +0x44 [str]

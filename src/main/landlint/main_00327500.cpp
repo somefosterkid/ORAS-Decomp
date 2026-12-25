@@ -23,7 +23,7 @@ extern "C" void sub_main_00327500(Unk_main_vtable_005DC048 *self, nw::lyt::DrawI
             sub_main_00329EA4();
             temp_r5 = drawInfo->m_80;
             sub_main_00320AF0(temp_r5);
-            const s32 *q = &temp_r5->m_8;
+            const s32 *q = &temp_r5->m_8.m_0;
             sub_main_0054CF08(&p);
             p.m_40 = q;
             sub_main_00326FB8(self, &p);

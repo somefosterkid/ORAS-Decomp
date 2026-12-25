@@ -3,11 +3,12 @@
 #define INCLUDE_UNK_SUB_00320AF0_ARG0_H
 
 #include "types.h"
+#include "Unk_main_004C4664_Obj.h"
 
 struct Unk_sub_00320AF0_Arg0 {
     u8 pad_0[8];
-    s32 m_8;
-    u8 pad_c[0x150];
+    Unk_main_004C4664_Obj m_8;   // a program and its matrix uniform
+    u8 pad_64[0xf8];
     s32 m_15c;
     s32 m_160;
     u8 pad_164[0x38];

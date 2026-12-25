@@ -6,12 +6,18 @@
 
 // The 0x64-byte object built by sub_main_0054CF08 (it writes up to +0x60) and destroyed by sub_main_00338AD0.
 // Name and field meanings are unknown.
+struct Unk_CursorPos0054CF08 {
+    f32 x;
+    f32 y;
+};
+
 struct Unk_Obj_0054CF08 {
     u32 m_00[2];
     u8 unk_08[0x1c];
     u32 m_24;
     u32 m_28;
-    u8 unk_2c[0x10];
+    Unk_CursorPos0054CF08 m_2c;   // where the next glyph goes: copied as one object (0x0054CA04)
+    u8 unk_34[8];
     const void *m_3c;  // the font
     const s32 *m_40;
     Unk_main_vtable_005DC048_104 *m_44;
