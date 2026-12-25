@@ -36,6 +36,7 @@ class Unk_DllField_vtable_0010AEB8 : public Unk_DllField_vtable_0010AA50, public
     public Unk_iface_app_pss_pss_ir_menu_PssIrMenuUIListener {
 public:
     virtual ~Unk_DllField_vtable_0010AEB8();  // slots 0,1
+    void Terminate();  // the cleanup, inlined into the destructor
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5

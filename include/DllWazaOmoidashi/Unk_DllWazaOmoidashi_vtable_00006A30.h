@@ -15,7 +15,7 @@ struct Unk_DllWazaOmoidashi_vtable_00006A30_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6(u32 a1);
+    virtual void vf6();
 };
 
 // module DllWazaOmoidashi; vtable of 12 slots

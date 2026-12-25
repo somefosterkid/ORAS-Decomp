@@ -8,7 +8,7 @@ struct Unk_main_Heap;
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 void f_DllTownmap_00000928(void* allocation); // frees a heap allocation (code.bin:00139DA4)
-void sub_003AA244(void* p);                   // code.bin:003AA244
+#include "proto/sub_003AA244.h"
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 struct Unk_DllTownmap_vtable_0000F638 {

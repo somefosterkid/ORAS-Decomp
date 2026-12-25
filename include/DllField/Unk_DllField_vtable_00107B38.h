@@ -21,8 +21,7 @@ extern "C" u8 sub_DllField_00001D70(s32 item);  // import stub: number of the nu
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00107B38_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllField_vtable_00107B38_Poly();
 };
 
 // module DllField; vtable of 2 slots
@@ -42,7 +41,8 @@ public:
         m_3c = 0;
         m_40 = 0;
     }
-    virtual ~Unk_DllField_vtable_00107B38();  // slots 0,1
+    virtual ~Unk_DllField_vtable_00107B38();
+    void Terminate();  // the cleanup, inlined into the destructor DllField:00035550  // slots 0,1
 
     void SetPosition(const Vec3 &pos) {
         if (m_30 == 0) {

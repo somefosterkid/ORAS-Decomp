@@ -20,8 +20,7 @@ extern "C" s32 sub_DllField_00000970(void *scene, void *model, u32 a);
 // The 0x10-byte animation objects (ctors code.bin 0x00382BD0 and 0x00381F48); slot 3 loads the resource.
 class Unk_DllField_NutsAnim {
 public:
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllField_NutsAnim();
     virtual void vf2();
     virtual void vf3(void *a1, void *a2, void *data, s32 a4);
     u8 m_4[0xc];
@@ -31,6 +30,8 @@ public:
 // RTTI: ...::FieldNutsEffectModel
 class Unk_DllField_vtable_00107B48 {
 public:
+    virtual ~Unk_DllField_vtable_00107B48();  // DllField:000356C8
+    void Terminate();  // the cleanup, inlined into the destructor
     static __forceinline void *operator new(size_t size, Unk_main_Heap *heap) throw() {
         return sub_DllField_000001F8(size, heap);
     }

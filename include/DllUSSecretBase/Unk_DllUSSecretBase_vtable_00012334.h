@@ -5,18 +5,17 @@
 
 #include "types.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
+// parts owned at +0x30..+0x38: only the virtual destructor is known
 struct Unk_DllUSSecretBase_vtable_00012334_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllUSSecretBase_vtable_00012334_Poly();
 };
 
 // module DllUSSecretBase; vtable of 2 slots
 // RTTI: ...::SecretBasePCModel
 class Unk_DllUSSecretBase_vtable_00012334 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllUSSecretBase_vtable_00012334();  // slots 0,1; DllUSSecretBase:00001334
+    void Terminate();  // the cleanup, inlined into the destructor
     u32 m_4;  // +0x4, 2 fn
     Vec3 m_8;  // fieldinfer: +0x8, 2 fn (asm, moved as one)
     u8 unk_14[0x18];

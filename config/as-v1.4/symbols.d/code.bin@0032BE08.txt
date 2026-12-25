@@ -14,6 +14,7 @@ _ZN16Unk_main_Part3ACD1Ev = code.bin:0x00337158
 _ZN27Unk_main_005DCAFC_BaseClassD1Ev = code.bin:0x00339D2C
 _Z12sub_0033B918P35Unk_DllField_vtable_00106F58_Polyj = code.bin:0x0033B918
 _Z12sub_0033B918P35Unk_DllField_vtable_0010702C_Polyj = code.bin:0x0033B918
+_ZN24Unk_main_vtable_005DCC80D1Ev = code.bin:0x0033D6E0
 _ZN24Unk_main_vtable_005DD2F812sub_0033DE28Ev = code.bin:0x0033DE28
 _ZN23Unk_DllBattleMatch_Base7CleanupEv = code.bin:0x0033E088
 _ZN23Unk_DllBattleMatch_BaseD1Ev = code.bin:0x0033E2D8

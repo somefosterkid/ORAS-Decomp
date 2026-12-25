@@ -11,8 +11,7 @@ struct Unk_DllSkyTrip_vtable_0000DFA0_AC;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSkyTrip_vtable_0000DFA0_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllSkyTrip_vtable_0000DFA0_Poly();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4(u32 a1, u32 a2);
@@ -25,6 +24,14 @@ class Unk_DllSkyTrip_vtable_0000DF70;
 // module DllSkyTrip; vtable of 9 slots
 // RTTI: app::skyTrip::MainProc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// 12-byte records of Unk_DllSkyTrip_vtable_0000DFA0, destroyed by DllSkyTrip:0000B8DC
+struct Unk_f_DllSkyTrip_0000B8DC {
+    ~Unk_f_DllSkyTrip_0000B8DC();
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+};
+
 class Unk_DllSkyTrip_vtable_0000DFA0 : public Unk_main_vtable_005D4794 {
 public:
     virtual ~Unk_DllSkyTrip_vtable_0000DFA0();  // slots 0,1
@@ -34,7 +41,10 @@ public:
     virtual u32 vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     Unk_DllSkyTrip_vtable_0000DFA0_20 *m_20;  // +0x20, classgrow: game access sites
-    u8 unk_24[0x6c];
+    Unk_f_DllSkyTrip_0000B8DC m_24[4];  // +0x24
+    Unk_f_DllSkyTrip_0000B8DC m_54[1];  // +0x54
+    Unk_f_DllSkyTrip_0000B8DC m_60[2];  // +0x60
+    Unk_f_DllSkyTrip_0000B8DC m_78[2];  // +0x78
     u32 m_90;  // +0x90, 1 fn
     u32 m_94;  // +0x94, 1 fn
     u32 m_98;  // +0x98, 1 fn
@@ -50,8 +60,8 @@ public:
     Unk_DllSkyTrip_vtable_0000DFA0_B0 *m_b0;  // +0xb0, 1 fn
     Unk_DllSkyTrip_vtable_0000DF70 *m_b4;  // +0xb4, 2 fn
     void * m_b8;  // +0xb8, 2 fn
-    Unk_main_vtable_005E1930 *m_bc;  // +0xbc, 2 fn  // fieldinfer: was u32, 8 fn (asm)
-    u32 m_c0;  // +0xc0, 1 fn
+    void *m_bc;  // +0xbc, 2 fn  // fieldinfer: was u32, 8 fn (asm)
+    void *m_c0;  // +0xc0, 1 fn
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_c4;  // +0xc4, 1 fn, slots called 0x4
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_c8;  // +0xc8, 1 fn, slots called 0x4
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_cc;  // +0xcc, 1 fn, slots called 0x4
