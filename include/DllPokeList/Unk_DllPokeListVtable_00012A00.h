@@ -27,7 +27,7 @@ public:
     u8 unk_5[0x3];
     void *m_8;  // +0x8: the heap vf2 is given
     void *m_c;  // +0xc: owned object (0x38 bytes, made by vf2), D1 = DllPokeList:0000067C, deleted by the destructor
-    u32 m_10;  // +0x10: the key/input handle the steps poll (0x47BC, 0x5014, 0x5194)
+    struct Unk_sub_004C5EC0_Arg0 *m_10;  // +0x10: the key/input handle the steps poll (0x47BC, 0x5014, 0x5194)
     void *m_14;  // +0x14: 0 in the constructor
     u8 m_18;  // +0x18: 0 in the constructor
     PokeListPageState *m_1c;  // +0x1c: the page list state (DllPokeList/PokeListCursor.h)

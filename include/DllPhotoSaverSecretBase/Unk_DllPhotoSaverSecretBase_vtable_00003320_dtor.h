@@ -28,8 +28,11 @@ static inline void Finalize(Unk_DllPhotoSaverSecretBase_vtable_00003320 *self)
     sub_DllPhotoSaverSecretBase_000002F8(self);
 }
 
+// the file that emits the out-of-line copy defines the destructor itself
+#ifndef PHOTOSAVER_3320_DTOR_OUT_OF_LINE
 inline Unk_DllPhotoSaverSecretBase_vtable_00003320::~Unk_DllPhotoSaverSecretBase_vtable_00003320() {
     Finalize(this);
 }
+#endif
 
 #endif
