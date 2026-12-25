@@ -27,7 +27,7 @@ void SoundSystem::SetPan(u32 idx, s32 pan, s32 arg) {
             pan = 0x3F;
         }
         SoundHandle* h = &m_handles[idx];
-        u32 id = h->m_sound != 0 ? h->m_sound->m_bankId : 0;
+        u32 id = h->m_sound != 0 ? h->m_sound->m_ac : 0;
         if (h->m_sound != 0) {
             if (sub_00152EFC(m_mgr, id) == 1) {
                 SoundTemp t;
@@ -44,7 +44,7 @@ void SoundSystem::SetPan(u32 idx, s32 pan, s32 arg) {
 void SoundSystem::SetHandleParam(u32 idx, s32 v) {
     if (idx < m_handleCount) {
         SoundHandle* h = &m_handles[idx];
-        u32 id = h->m_sound != 0 ? h->m_sound->m_bankId : 0;
+        u32 id = h->m_sound != 0 ? h->m_sound->m_ac : 0;
         if (h->m_sound != 0) {
             SoundTemp t;
             switch (sub_00152EFC(m_mgr, id)) {

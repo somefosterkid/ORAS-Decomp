@@ -330,10 +330,16 @@ struct Unk_main_PairQueue {
 struct Unk_main_PairQueueHolder {
     Unk_main_PairQueue *m_queue;
 };
+struct Unk_main_Obj_00142C10;
+struct Unk_main_Obj_00142C10Source {
+    virtual Unk_main_Obj_00142C10 *vf0();
+};
 struct Unk_main_Globals006173F0 {
     u8 m_unk0[0x3];
     u8 m_3;  // +0x3, landlint_m2c owner fold
-    u8 m_unk4[0x44];
+    u8 m_unk4[0x14];
+    struct Unk_main_Obj_00142C10Source *m_18;  // +0x18
+    u8 m_unk1c[0x2c];
     Unk_main_PairQueueHolder *m_48;
     u8 m_unk4C[0x10];
     void* m_5c;  // +0x5c, landlint_m2c owner fold

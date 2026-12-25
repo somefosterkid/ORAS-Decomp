@@ -5,7 +5,8 @@
 #include "nn/nex/RecursiveMutex.h"
 
 // The object of sub_main_0044DC54 (address name: no RTTI); only what it touches.
-struct Unk_main_struct_0044CD1C_4_4;
+namespace gfl { namespace snd { struct SoundSystem; } }
+typedef gfl::snd::SoundSystem Unk_main_struct_0044CD1C_4_4;
 struct Unk_main_0044DC54_Source {
     u8 m_00[0x10];
     u32 m_10;

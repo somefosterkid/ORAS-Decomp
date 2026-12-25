@@ -20,7 +20,7 @@ extern "C" void sub_main_003A518C(gfl::snd::SoundSystem *arg0, u32 arg1, s32 arg
     if (temp_r5->m_sound == 0) {
         return;
     }
-    switch (sub_main_00152EFC(arg0->m_mgr, temp_r5->m_sound ? temp_r5->m_sound->m_bankId : 0)) {
+    switch (sub_main_00152EFC(arg0->m_mgr, temp_r5->m_sound ? temp_r5->m_sound->m_ac : 0)) {
     case 1: {
         nw::snd::SoundBHandle sp0;
         sub_main_0032DF1C(&sp0, reinterpret_cast<nw::snd::AttachedSound *>(temp_r5));

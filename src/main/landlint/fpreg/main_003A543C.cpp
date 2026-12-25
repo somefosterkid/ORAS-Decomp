@@ -50,7 +50,7 @@ extern "C" void sub_main_003A543C(gfl::snd::SoundSystem *arg0, u32 arg1, s32 arg
         gfl::snd::SoundHandle *h = &arg0->m_handles[arg1_l];
         gfl::snd::SoundInstance *snd = h->m_sound;
         u32 bank;
-        if (snd) bank = snd->m_bankId;
+        if (snd) bank = snd->m_ac;
         if (!snd || sub_main_00152EFC(arg0->m_mgr, bank) != 1) {
             return;
         }

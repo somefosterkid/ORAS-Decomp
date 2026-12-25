@@ -51,7 +51,9 @@ struct StreamNode {
     u8 m_0c[4];
 };
 struct StreamTarget {
-    u8 m_00[0x18];
+    u8 m_00[0x10];
+    s32 m_10;
+    u8 m_14[4];
     u8 m_18;
 };
 #endif
