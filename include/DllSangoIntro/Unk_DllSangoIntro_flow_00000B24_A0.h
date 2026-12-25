@@ -5,17 +5,26 @@
 
 // g6t272 typeclus.py: the argument class of 3 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 114C/0 B24/0 C68/0
+struct Unk_DllSequence_Player_00013EE0;
+struct Unk_DllSangoZukan_29CF4_Model;
+struct Unk_DllSangoZukan_29CF4_Source;
+
+struct Unk_DllSangoIntro_Stage {
+    u8 unk_0[0x38];
+    Unk_DllSangoZukan_29CF4_Model *m_38;
+};
+
 struct Unk_DllSangoIntro_flow_00000B24_A0 {
     u8 m_pad0[0x4];
     s32 m_4;
     s32 m_8;
-    void *m_c;  // fieldinfer: was s32, 1 fn (asm)
+    Unk_DllSangoIntro_Stage *m_c;
     s32 m_10;
-    void *m_14;  // fieldinfer: was s32, 1 fn (asm)
+    Unk_DllSequence_Player_00013EE0 *m_14;
     u8 m_pad1[0x10];
     s8 m_28;
     u8 m_pad2[0x7];
-    u32 m_30;
+    Unk_DllSangoZukan_29CF4_Source *m_30;
     u8 m_pad3[0x60];
     u8 m_94;
     u8 m_pad4[0x3];

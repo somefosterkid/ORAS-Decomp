@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSANGOINTRO_VTABLE_00008330_H
 #define INCLUDE_UNK_DLLSANGOINTRO_VTABLE_00008330_H
 
 #include "types.h"
+#include "DllSangoIntro/Unk_DllSangoIntro_Sys.h"
 
 
 // module DllSangoIntro; vtable of 17 slots
@@ -29,7 +30,7 @@ public:
     virtual void vf16();  // slot 16
     u32 m_4;  // +0x4, 11 fn
     u8 unk_8[0x10];
-    void * m_18;  // +0x18, 1 fn
+    Unk_DllSangoIntro_Sys *m_18;  // +0x18
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 1 fn

@@ -77,9 +77,11 @@ struct Unk_DllSequence_List_00013E44 {
     Unk_DllSequence_Link_00013EE0 *End() { return &m_c; }
 };
 
+struct Unk_DllSangoZukan_29CF4_Source;
+
 struct Unk_DllSequence_Context_00013EE0 {
     u8 m_pad0[0x10];
-    void *m_10;
+    Unk_DllSangoZukan_29CF4_Source *m_10;
     u8 m_pad14[0x2c];
     void *m_40;
     u8 m_pad44[0x100];
