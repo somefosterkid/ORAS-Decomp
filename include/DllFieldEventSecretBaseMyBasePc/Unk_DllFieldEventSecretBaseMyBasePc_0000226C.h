@@ -18,7 +18,9 @@ struct Unk_SecretBaseMyBasePc_Game {
 };
 
 struct Unk_SecretBaseMyBasePc_Base {
-    u8 pad_0[0x2c];
+    u8 pad_0[0x1c];
+    void *m_1C;
+    u8 pad_20[0xc];
     void *m_2C;
 };
 
