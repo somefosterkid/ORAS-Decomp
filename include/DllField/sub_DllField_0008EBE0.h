@@ -3,6 +3,6 @@
 
 #include "types.h"
 struct FieldEvActor;
-extern "C" void sub_DllField_0008EBE0(FieldEvActor *part, s32 a, s32 b);
+extern "C" void sub_DllField_0008EBE0(FieldEvActor *self, s32 a, s32 b);
 
 #endif
