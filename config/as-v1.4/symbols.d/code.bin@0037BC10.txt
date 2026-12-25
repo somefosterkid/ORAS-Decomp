@@ -2,6 +2,7 @@
 _ZN24Unk_main_vtable_005DDC24D1Ev = 0x00381E20
 _ZN24Unk_main_vtable_005DDC4CD1Ev = 0x00381FD0
 _ZN24Unk_main_vtable_005DDCA0D1Ev = 0x00382C5C
+_ZN24Unk_main_vtable_005DDBF8D1Ev = code.bin:0x00380990
 _ZN16Unk_sub_00380C6CD1Ev = code.bin:0x00380D48
 _ZN16Unk_sub_00381D8CC1Ev = code.bin:0x00381D8C
 _ZN18Unk_Pokecen_Elem1CC1Ev = code.bin:0x00381D8C

@@ -29,6 +29,7 @@ struct Unk_AnimSetupCounts {
 };
 struct Unk_AnimSlot_0039E260;
 struct Unk_Shared_0038827C;
+struct Unk_main_vtable_005E0F20_Node;  // what vf10 hands out
 
 // one entry of the model's table at +0xB0, made in 0x0047B27C (0x3C bytes): the per-material records
 // (0xA8 bytes each) and the animation resource it plays
@@ -72,7 +73,7 @@ public:
     virtual void vf7(u32 a1) = 0;  // code.bin:00387AC4
     virtual void vf8() = 0;  // code.bin:004CB6F0
     virtual nw::gfx::SceneObject *vf9() = 0;  // code.bin:004CEE44
-    virtual void vf10() = 0;  // code.bin:004CEE4C
+    virtual Unk_main_vtable_005E0F20_Node *vf10() = 0;  // code.bin:004CEE4C
     virtual void vf11(u32 a1) = 0;  // code.bin:0047A5C8
     virtual void vf12(u32 a1, u32 a2, u32 a3) = 0;  // code.bin:003888C4
     virtual void vf13(u32 a1, u32 a2, u32 a3) = 0;  // code.bin:0047A8E4

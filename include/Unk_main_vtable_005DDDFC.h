@@ -30,7 +30,9 @@ public:
 
 // what vf33 and vf35 hand out (sub_main_00387324 reads its state)
 struct Unk_main_vtable_005DDDFC_State {
-    u8 m_unk0[0xb8];
+    u8 m_unk0[0xb4];
+    s8 m_b4;  // set by 0x003878FC
+    u8 m_unkb5[3];
     s32 m_b8;
 };
 
@@ -89,9 +91,9 @@ public:
     virtual Unk_main_vtable_005DDDFC_Value *vf29();
     virtual s32 vf30();
     virtual Unk_main_vtable_005DDDFC_Value *vf31();
-    virtual void vf32();
+    virtual Unk_main_vtable_005DDDFC_State *vf32();
     virtual Unk_main_vtable_005DDDFC_State *vf33();
-    virtual void vf34();
+    virtual Unk_main_vtable_005DDDFC_State *vf34();
     virtual Unk_main_vtable_005DDDFC_State *vf35();
     virtual void vf36();
 

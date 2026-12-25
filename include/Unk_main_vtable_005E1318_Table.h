@@ -35,7 +35,7 @@ struct ModelSampler {
 class Unk_00399A70_Sheet {
 public:
     Unk_00399A70_Sheet();  // code.bin 0x00381ADC
-    ~Unk_00399A70_Sheet() {}
+    ~Unk_00399A70_Sheet();  // code.bin 0x00381B44
     static void *operator new[](size_t size, Unk_main_Heap *heap) throw() { return sub_0012BB30(heap, size, heap->vf7(), 1); }
     static void operator delete[](void *, Unk_main_Heap *) {}
     void SetSampler(s32 unit, const ModelSamplerRes &res, u32 levelNum) {
