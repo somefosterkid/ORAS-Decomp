@@ -21,6 +21,19 @@ struct Unk_DllBoxSearch {
     u8 m_ability;     // +0xb, 0: any (sub_004D192C)
 };
 
+// What the box screen was opened to look for (sub_DllBox_0000DE94 tests one Pokemon against it).
+struct Unk_DllBoxWanted {
+    u16 m_species;    // +0x0, 0: any
+    u8 m_sex;         // +0x2, 3: any
+    u32 m_level;      // +0x4, 0: any, 1..9 are refused (assert), else m_level - 9 .. m_level
+};
+
+// The filter kept at +0x4 of the cursor (sub_DllBox_000107D4).
+struct Unk_DllBoxFilter {
+    const Unk_DllBoxWanted *m_0;  // 0: none
+    u8 m_4;                       // 1: only Pokemon for which code.bin 004D3094 gives 0
+};
+
 // The grid view of the box screen: writes the slots of a box or of the party into the layout.
 // module DllBox; 8 functions pass this pointer to each other unchanged:
 //   0000CF28 000107D4 00011928 000125DC 00017998 0001860C 00019A24 0001A014
