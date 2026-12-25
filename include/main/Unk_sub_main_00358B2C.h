@@ -8,6 +8,10 @@ struct Unk_sub_main_00358B2C_Entry {
     u8 pad_c[0xC];
     s32 m_18;  // +0x18, a layout pane of the row (0x0035B784)
 };
+struct Unk_sub_main_00358B2C_Listener {
+    virtual void vf0();
+    virtual void vf1(s32 a, Unk_sub_main_00358B2C_Entry *entries, s32 row, u32 value);
+};
 struct Unk_sub_main_00358B2C {
     u8 pad_0[4];
     void *m_4;
@@ -22,14 +26,16 @@ struct Unk_sub_main_00358B2C {
     f32 m_28;
     u8 pad_2c[9];
     u8 m_35;
-    u8 pad_36[0x16];
+    u8 pad_36[0xE];
+    Unk_sub_main_00358B2C_Listener *m_44;
+    s32 m_48;
     void *m_4c;
     void *m_50;
     f32 m_54;
     f32 m_58;
     f32 m_5c;
     f32 m_60;
-    u8 pad_64[4];
+    f32 m_64;
     f32 m_68;
     u8 pad_6c[4];
     s32 m_70;
