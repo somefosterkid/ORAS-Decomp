@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" int sub_DllHologramMail_00000870(s32 a0, s32 a1);
+#include "Unk_main_vtable_005DE3BC.h"
+extern "C" int sub_DllHologramMail_00000870(Unk_main_vtable_005DE3BC *a0, Unk_main_vtable_005DE3BC *a1);
 
 #endif

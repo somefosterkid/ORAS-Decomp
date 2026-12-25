@@ -17,7 +17,7 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
+    virtual void vf7(struct Unk_DllField_000DF144_Arg *a1);  // slot 7
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

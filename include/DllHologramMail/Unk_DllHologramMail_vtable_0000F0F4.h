@@ -19,6 +19,11 @@ struct Unk_DllHologramMail_vtable_0000F0F4_Poly {
 };
 
 class Unk_DllTownmap_flow_000044F8_A0;
+struct Unk_DllHologramMail_Entry {
+    s8 m_0;
+    u8 unk_1[3];
+    class Unk_main_vtable_005DE3BC *m_4;
+};
 
 // module DllHologramMail; vtable of 25 slots
 // RTTI: ...::NetworkMailListView
@@ -94,7 +99,7 @@ public:
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_b8;  // +0xb8, 3 fn, slots called 0x4
     void * m_bc;  // +0xbc, 4 fn
     void * m_c0;  // +0xc0, 4 fn
-    u32 m_c4;  // +0xc4, 2 fn
+    Unk_DllHologramMail_Entry *m_c4;  // +0xc4, 2 fn, m_c8 entries
     u32 m_c8;  // +0xc8, 3 fn
     u8 m_cc;  // +0xcc, 1 fn
     u8 m_cd;  // +0xcd, 1 fn
