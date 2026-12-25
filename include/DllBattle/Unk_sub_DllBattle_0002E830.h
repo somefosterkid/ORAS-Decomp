@@ -38,6 +38,12 @@ struct Unk_DllBattle_0002E830_Request3E {
     Unk_DllBattle_0002E830_Str m_str;  // +0x8
 };
 
+// g6t4460: a request that is only a header word and a message (0x2FCB0)
+struct Unk_DllBattle_0002E830_Request0 {
+    u32 m_header;
+    Unk_DllBattle_0002E830_Str m_str;  // +0x4
+};
+
 struct Unk_DllBattle_0002E830_Flow {
     u32 unk_0;
     void *unk_4;
