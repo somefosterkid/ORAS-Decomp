@@ -23,7 +23,7 @@ extern "C" s32 sub_DllStatus_0000A7F0(Unk_DllStatus_vtable_000113BC *self) {
         return 0;
     case 1: {
         if (sub_DllStatus_00000AA8() == 0) return 0;
-        Unk_DllStatus_vtable_000113BC_2C *result = self->m_2c;
+        Unk_DllStatus_vtable_000113BC_2C *result = self->m_20.m_c;
         if (result != 0) {
             result->m_0 = self->m_7c;
             result->m_4 = IsDone(self->m_5c) || IsDone(self->m_64) || IsDone(self->m_60);

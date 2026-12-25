@@ -31,8 +31,8 @@ static void sub_DllField_00071AFC_body(Unk_DllField_vtable_0010A998 *param_1, in
               ((FieldSlotPairs *)param_1,0,(Unk_main_vtable_005DE89C *)0x5,
                (Unk_main_vtable_005DE89C *)0x1);
     const int &k5 = 5;
-    fVar1 = (float)sub_DllField_00003C68(param_1->m_98,k5);
-    sub_DllField_00001318(fVar1 - 2.0f,param_1->m_98,k5);
+    fVar1 = (float)sub_DllField_00003C68(param_1->m_98[0].m_0,k5);
+    sub_DllField_00001318(fVar1 - 2.0f,param_1->m_98[0].m_0,k5);
   }
   param_1->m_1c8 = k0;
   return;

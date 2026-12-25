@@ -1390,7 +1390,7 @@ DllBattle,00001E28,code.bin,003AAFC8,003AB254,sub_main_003AB254,anon,moved
 DllBattle,00001E30,code.bin,00112354,0011234C,sub_0011234C,anon,moved
 DllBattle,00001E38,code.bin,001286C8,00128858,sub_00128858,anon,moved
 DllBattle,00001E40,code.bin,00440BD8,00440DB8,sub_main_00440DB8,anon,moved
-DllBattle,00001E48,code.bin,00440C08,00440DE8,sub_00440DE8,anon,moved
+DllBattle,00001E48,code.bin,00440C08,00440DE8,sub_main_00440DE8,anon,moved
 DllBattle,00001E50,code.bin,00441128,00441308,sub_00441308,anon,moved
 DllBattle,00001E58,code.bin,004C77FC,004C79F8,sub_main_004C79F8,anon,moved
 DllBattle,00001E60,code.bin,004D183C,004D1A38,sub_004D1A38,anon,moved
@@ -6835,7 +6835,7 @@ DllField,00005238,code.bin,004E78F4,004E7AF0,sub_004E7AF0,anon,moved
 DllField,00005240,DllPssMessageWindow,000016A4,000016A4,sub_DllPssMessageWindow_000016A4,anon,same
 DllField,00005248,code.bin,0043EFB4,0043F194,sub_main_0043F194,anon,moved
 DllField,00005250,code.bin,004E75FC,004E77F8,sub_main_004E77F8,anon,moved
-DllField,00005258,code.bin,004407A4,00440984,sub_00440984,anon,moved
+DllField,00005258,code.bin,004407A4,00440984,sub_main_00440984,anon,moved
 DllField,00005260,code.bin,00440A20,00440C00,sub_00440C00,anon,moved
 DllField,00005268,code.bin,004E7788,004E7984,sub_main_004E7984,anon,moved
 DllField,00005270,code.bin,004E71C0,004E73BC,sub_004E73BC,anon,moved
@@ -7484,7 +7484,7 @@ DllFieldEventPlayer,000001B8,code.bin,0044FA8C,0044FC88,sub_main_0044FC88,anon,m
 DllFieldEventPlayer,000001C0,code.bin,003C802C,003C82EC,sub_main_003C82EC,anon,moved
 DllFieldEventPlayer,000001C8,code.bin,001E8294,001E838C,Unk_main_vtable_005D47C0D2Ev,anon,moved
 DllFieldEventPlayer,000001D0,code.bin,002FF8C0,002FFAAC,_ZdlPv,anon,moved
-DllFieldEventPlayer,000001D8,DllField,000E6C20,000E6CC8,f_DllField_000E6CC8,anon,moved
+DllFieldEventPlayer,000001D8,DllField,000E6C20,000E6CC8,sub_DllField_000E6CC8,anon,moved
 DllFieldEventPlayer,000001E0,code.bin,003C7FC8,003C8288,sub_main_003C8288,anon,moved
 DllFieldEventPlayer,000001E8,code.bin,004E3D94,004E3F90,sub_004E3F90,anon,moved
 DllFieldEventPlayer,000001F0,DllField,0008714C,000871F4,f_DllField_000871F4,anon,moved
@@ -7972,7 +7972,7 @@ DllFieldEventSlopeSlip,00000200,code.bin,0014EA64,0014EA9C,sub_0014EA9C,anon,mov
 DllFieldEventSlopeSlip,00000208,code.bin,001E8294,001E838C,Unk_main_vtable_005D47C0D2Ev,anon,moved
 DllFieldEventSlopeSlip,00000210,code.bin,002FF8C0,002FFAAC,_ZdlPv,anon,moved
 DllFieldEventSlopeSlip,00000218,code.bin,00403860,00403BC4,sub_00403BC4,anon,moved
-DllFieldEventSlopeSlip,00000220,DllField,00075638,000756E0,f_DllField_000756E0,anon,moved
+DllFieldEventSlopeSlip,00000220,DllField,00075638,000756E0,sub_DllField_000756E0,anon,moved
 DllFieldEventSlopeSlip,00000228,code.bin,003F15B4,003F1918,sub_003F1918,anon,moved
 DllFieldEventSlopeSlip,00000230,code.bin,004DBDBC,004DBFB8,sub_004DBFB8,anon,moved
 DllFieldEventSlopeSlip,00000238,code.bin,003F14B4,003F1818,sub_003F1818,anon,moved
@@ -9489,7 +9489,7 @@ DllHologramMail,00000918,code.bin,001EAF58,001EB144,sub_main_001EB144,anon,moved
 DllHologramMail,00000920,code.bin,003AB55C,003AB7E8,sub_003AB7E8,anon,moved
 DllHologramMail,00000928,code.bin,003ACBC8,003ACE54,sub_main_003ACE54,anon,moved
 DllHologramMail,00000930,code.bin,00356270,003564A8,sub_main_003564A8,anon,moved
-DllHologramMail,00000938,code.bin,00443160,00443340,sub_00443340,anon,aligned
+DllHologramMail,00000938,code.bin,00443160,00443340,sub_main_00443340,anon,aligned
 DllHologramMail,00000940,code.bin,003A6500,003A678C,sub_003A678C,anon,moved
 DllHologramMail,00000948,code.bin,0035C320,0035C558,sub_0035C558,anon,moved
 DllHologramMail,00000950,code.bin,0035C1FC,0035C434,sub_0035C434,anon,moved
@@ -9603,7 +9603,7 @@ DllHologramMail,00000CA8,code.bin,0013AC78,0013B264,sub_0013B264,anon,moved
 DllHologramMail,00000CB0,code.bin,004437E4,004439C4,sub_004439C4,anon,aligned
 DllHologramMail,00000CB8,code.bin,00102825,00102824,sub_00102824,anon,same
 DllHologramMail,00000CC0,code.bin,004604A4,004606A0,f_main_004606A0,anon,moved
-DllHologramMail,00000CC8,code.bin,00449320,0044951C,sub_0044951C,anon,moved
+DllHologramMail,00000CC8,code.bin,00449320,0044951C,sub_main_0044951C,anon,moved
 DllHologramMail,00000CD0,code.bin,0012B90C,0012BA9C,sub_0012BA9C,anon,aligned
 DllHologramMail,00000CD8,code.bin,0012C888,0012C9D0,sub_0012C9D0,anon,moved
 DllHologramMail,00000CE0,code.bin,0047A1C8,0047A3C4,sub_0047A3C4,anon,moved
@@ -17672,7 +17672,7 @@ DllUSAreaFriendShip,00000298,code.bin,00381B00,00381D8C,sub_00381D8C,anon,moved
 DllUSAreaFriendShip,000002A0,code.bin,00381CBC,00381F48,_ZN24Unk_main_vtable_005DDC4CC1Ev,anon,moved
 DllUSAreaFriendShip,000002A8,DllField,000E5D20,000E5DC8,f_DllField_000E5DC8,anon,moved
 DllUSAreaFriendShip,000002B0,code.bin,004DC690,004DC88C,sub_main_004DC88C,anon,moved
-DllUSAreaFriendShip,000002B8,DllField,0007C030,0007C0D8,f_DllField_0007C0D8,anon,moved
+DllUSAreaFriendShip,000002B8,DllField,0007C030,0007C0D8,sub_DllField_0007C0D8,anon,moved
 DllUSAreaTenji,00000180,code.bin,0012FD48,0012FE90,sub_main_0012FE90,anon,moved
 DllUSAreaTenji,00000188,DllField,00087194,0008723C,f_DllField_0008723C,anon,moved
 DllUSAreaTenji,00000190,code.bin,003DC640,003DC8FC,sub_003DC8FC,anon,moved

@@ -31,7 +31,7 @@ static __forceinline void SetButton(Unk_DllField_vtable_0010A878 *self, const u3
 }
 
 static __forceinline bool Visible(Unk_DllField_vtable_0010A878 *self, s32 pane) {
-    return sub_DllField_00001300(self->m_10->m_a0, pane)->m_b7 & 1;
+    return sub_DllField_00001300(self->m_10->m_98[1].m_0, pane)->m_b7 & 1;
 }
 
 static __forceinline void HideCount(Unk_DllField_vtable_0010A878 *self) {
