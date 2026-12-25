@@ -471,13 +471,13 @@ void f_DllBattle_0005EBD0(void *p, int a);
 void f_DllBattle_0005D7B0(Unk_DllBattle_Sub190 *s, u32 a);
 void f_DllBattle_00061A18(Unk_DllBattle_vtable_000E57E0 *self, u32 a, u32 b);
 void f_DllBattle_0005BC68(Unk_DllBattle_Sub190 *s);
-void f_DllBattle_0004DE0C(u8 *a, u8 *b);
+void f_DllBattle_0004DE0C(Unk_DllBattle_vtable_000E5A68 *a, Unk_DllBattle_4DE0C_Param *b);
 #include "proto/f_DllBattle_0005D648.h"
 #include "proto/sub_0014D580.h"
 void sub_0011DA9C(void *p, int a, int b);
 int f_DllBattle_00039F08(Unk_DllBattle_vtable_000E57E0 *self);
 int f_DllBattle_000AC00C(Unk_DllBattle_Sub190 *o, u32 v);
-void f_DllBattle_0004E1BC(u8 *s);
+void f_DllBattle_0004E1BC(Unk_DllBattle_vtable_000E5A68 *s);
 
 class Unk_DllBattle_this_00037334;
 // The view's effect resources (+0x1a0); only the loader's queue is known.

@@ -4,7 +4,6 @@
 #include "types.h"
 
 struct Unk_DllBattle_FxObj;
-struct Unk_main_flow_00111AFC_A0;
 struct Unk_DllBattle_Gfx;
 
 // one 0x14-byte part of an FxLink (built by the array constructor sub_DllBattle_00002168, g6t999)
@@ -28,7 +27,7 @@ struct Unk_DllBattle_FxLink {
 
     Unk_DllBattle_FxObj* m_0;
     u32 m_4;
-    Unk_main_flow_00111AFC_A0* m_8;  // the layout (panes shown with sub_DllBattle_000004D8 in 0x00064604)
+    void* m_8;
     void* m_c;
     void* m_10;
     u32 m_14;

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5A68_H
 
 #include "types.h"
+#include "DllBattle/BtlPokeSelectParam.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E57D0.h"
 
 struct Unk_DllBattle_Sub190;
@@ -13,8 +14,9 @@ struct Unk_DllBattle_Sub190;
 class Unk_DllBattle_vtable_000E5A68 : public Unk_DllBattle_vtable_000E57D0 {
 public:
     Unk_DllBattle_vtable_000E5A68(Unk_DllBattle_vtable_000E57E0 *view, Unk_DllBattle_Sub190 *ui)
-        : Unk_DllBattle_vtable_000E57D0(view), m_38(view), m_3c(ui), m_40(0), m_44(0), m_48(0), m_4c(0), m_50(0), m_54(0), m_58(0), m_5c(0), m_60(0), m_64(0), m_68(0), m_6c(0), m_70(4), m_71(3), m_72(7), m_73(0), m_75(0), m_82(2)
-        { m_84[0] = 0; m_84[1] = 0; m_84[2] = 0; m_84[3] = 0; }
+        : Unk_DllBattle_vtable_000E57D0(view), m_38(view), m_3c(ui), m_40(0), m_44(0), m_48(0), m_4c(0), m_50(0), m_54(0), m_58(0), m_5c(0), m_60(0), m_64(0), m_68(0), m_6c(0), m_70(4), m_71(3), m_72(7), m_73(0), m_75(0), m_82(2) {
+        m_84.m_0 = 0; m_84.m_flags = 0; m_84.m_8 = 0; m_84.m_c = 0;
+    }
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     Unk_DllBattle_vtable_000E57E0 *m_38;
@@ -39,7 +41,7 @@ public:
     u8 m_75;
     u8 unk_76[0xc];
     u8 m_82;
-    u32 m_84[4];
+    Unk_DllBattle_4DE0C_Param m_84;
 };
 
 #endif

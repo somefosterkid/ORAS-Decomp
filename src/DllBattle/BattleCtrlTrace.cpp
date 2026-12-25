@@ -201,11 +201,11 @@ void Unk_DllBattle_vtable_000E57E0::f_00042714(u8 a, u8 b) {
     Unk_DllBattle_Sub190 *s = m_190;
     f_DllBattle_0005BC68(s);
     s->m_8 = 0;
-    s->m_1cd = 1;
-    s->m_1ce = a;
-    s->m_1cf = b;
-    s->m_1d0 = 1;
-    f_DllBattle_0004DE0C(&s->m_144, &s->m_1c8);
+    s->m_144.m_84.m_5 = 1;
+    s->m_144.m_84.m_6 = a;
+    s->m_144.m_84.m_7 = b;
+    s->m_144.m_84.m_8 = 1;
+    f_DllBattle_0004DE0C(&s->m_144, &s->m_144.m_84);
 }
 
 // DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x00041A74 f_00041A74
@@ -225,7 +225,7 @@ bool Unk_DllBattle_vtable_000E57E0::f_000485F0() {
 void Unk_DllBattle_vtable_000E57E0::f_0003F7B4() {
     TraceStep(0x1555);
     Unk_DllBattle_Sub190 *s = m_190;
-    Unk_DllBattle_Rec234 *r = &s->m_234;
+    Unk_DllBattle_vtable_000E51EC *r = &s->m_234;
     r->m_c = 0;
     r->m_14 = 0;
     f_DllBattle_0005BB9C(0);
