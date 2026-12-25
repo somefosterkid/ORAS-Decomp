@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllField_000522CC_iVar1 {
     u8 pad_0[12];
-    u32 m_c;
+    void *m_c;
 };
 
 #endif
