@@ -56,7 +56,7 @@ public:
     virtual void vf47();
     virtual void vf48();
     virtual void vf49();
-    virtual void vf50();
+    virtual s32 vf50(u32 id);
     virtual void vf51(u32 id, f32 value);
     virtual f32 GetFrame(u32 id);
     virtual void vf53(u32 id, f32 value);
@@ -70,7 +70,7 @@ public:
     virtual void vf61();
     virtual s32 vf62(u32 id);
     virtual s32 vf63(u32 id);
-    virtual void vf64();
+    virtual void vf64(s32 a1, u32 id);
     virtual void vf65();
     virtual void vf66(s32 a1, s32 a2, s32 a3, u32 id, s32 a5, s32 a6);  // slot 66 (DllField 00016120)
 };

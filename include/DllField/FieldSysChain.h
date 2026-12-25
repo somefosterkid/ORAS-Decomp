@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllField/FieldSmall.h"
+#include "DllField/sub_DllField_000022A8.h"
 #include "DllField/FieldSmall2.h"
 #include "DllField/FieldMoveQuery.h"
 #include "main/upstream/SwitchValues.h"
@@ -20,11 +21,14 @@ class FieldWork {
 public:
     u8 m_unk00[0xE80];
     u32 m_e80;
-    u8 m_unkE84[0x3418 - 0xE84];
+    u8 m_unkE84[0xEF0 - 0xE84];
+    u8 m_ef0[0x3418 - 0xEF0];    // handed to sub_DllField_000011C8
     u8 m_3418[0x129A0 - 0x3418];  // DllField 000581B0 puts its address in an event slot
     u32 m_129a0;
     u8 m_unk129A4[0x13140 - 0x129A4];
-    u8 m_eventFlags[0x195E0 - 0x13140];  // +0x13140: event flags start here (sub_0012FE90 tests one by id); their number is not known
+    u8 m_eventFlags[0x15394 - 0x13140];  // +0x13140: event flags start here (sub_0012FE90 tests one by id); their number is not known
+    Unk_FieldWork_15394 m_15394;
+    u8 m_unk153D9[0x195E0 - 0x15394 - sizeof(Unk_FieldWork_15394)];
     Unk_main_Pairs m_195e0;      // +0x195E0: searched by sub_0045D0E4 (DllField 00095058)
     u8 m_unk197CC[0x19DDC - 0x197CC];
     Unk_QuadTable100 m_19ddc;   // looked up by DllField 0005FBC8
@@ -64,7 +68,9 @@ public:
     struct Unk_DllField_EffectSys48Holder_1C_1C* m_1c;
     void* m_20;                 // handed on by DllField 0005B1E8
     void* m_24;
-    u8 m_unk28[0x1D0 - 0x28];
+    u8 m_unk28[0x124 - 0x28];
+    u16 m_124;                  // the actor id 0xFF stands for (DllField 0004D110)
+    u8 m_unk126[0x1D0 - 0x126];
     FieldPos1D0 m_1d0;
 };
 
@@ -86,7 +92,8 @@ struct FieldRecSrc {
 
 // read through FieldSysGlobal::m_1c: two saved records
 struct FieldRecWork {
-    u8 m_unk00[0x28];
+    struct Unk_DllField_MsgFont_00054308 *m_0;  // the font of the script message windows (DllField 00059510)
+    u8 m_unk04[0x28 - 0x04];
     FieldRec m_28;
     FieldRec m_50;
     u8 m_unk78[0xA4 - 0x78];

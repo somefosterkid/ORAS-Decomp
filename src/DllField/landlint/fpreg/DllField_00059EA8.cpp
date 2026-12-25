@@ -5,8 +5,8 @@
 #include "Pawn/amx.h"
 #include "DllField/Unk_DllField_MsgStart_00054308.h"
 #include "DllField/FieldMonMessage.h"
+#include "DllField/sub_DllField_00002F68.h"
 
-extern "C" void sub_DllField_00002F68(Unk_DllField_MsgFont_00054308 *font, u32 slot, Unk_main_vtable_005DE400 *msg, s32 id, u32 name);
 extern "C" u32 sub_DllField_00002FD8(s32 id);
 
 extern "C" cell sub_DllField_00059EA8(Unk_DllField_MsgCmd_00054308 *cmd, const cell *params)

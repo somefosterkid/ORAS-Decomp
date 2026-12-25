@@ -49,11 +49,27 @@ struct Unk_DllNuts_View4E78 {
 };
 struct Unk_DllNuts_Pane10 {
     u32 m_0;
-    u8 unk_4[0xc];
+    u32 m_4;
+    u8 unk_8[4];
+    u8 m_c;
+    u8 m_d;
+    u8 unk_e[2];
 };
 struct Unk_DllNuts_Pane8 {
     u32 m_0;
     u8 m_4;
+};
+// DllNuts:00004F04: ten falling pieces, 0x24 bytes each
+struct Unk_DllNuts_Drop {
+    Vec3 m_start;    // +0x0
+    Vec3 m_pos;      // +0xc
+    u8 m_active;     // +0x18
+    u8 unk_19[0xb];
+};
+struct Unk_DllNuts_View4F04 {
+    u8 unk_0[0x20];
+    Unk_DllNuts_Drop m_drops[10];    // +0x20
+    void SetDropPos(s32 i, Vec3 p) { m_drops[i].m_pos.x = p.x; m_drops[i].m_pos.y = p.y; m_drops[i].m_pos.z = p.z; }
 };
 extern Unk_DllNuts_Pane10 data_DllNuts_0000D064[];
 extern Unk_DllNuts_Pane8 data_DllNuts_0000E284[];

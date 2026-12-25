@@ -12,7 +12,7 @@ struct Unk_DllField_vtable_0010ABB0_Poly {
     virtual void vf2();
 };
 
-struct FieldPlainOwned;
+#include "main/Unk_main_PlainOwners.h"
 struct Unk_main_Heap;
 extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);  // import stub of the allocating new
 
@@ -45,7 +45,7 @@ public:
     u8 unk_3A[0x2];
     u32 m_3c;
     Unk_DllField_vtable_0010ABB0_Poly *m_40;  // +0x40, 2 fn, slots called 0x4
-    FieldPlainOwned * m_44;  // +0x44, 2 fn
+    Unk_main_sub_00120D7C *m_44;  // +0x44, 2 fn, deleted by the destructor (code.bin 0x00120D7C)
     Unk_DllField_vtable_0010ABB0_Poly *m_48;  // +0x48, 3 fn, slots called 0x8
     u32 m_4c;  // fieldinfer: +0x4c, 2 fn (asm)
     u32 m_50;  // fieldinfer: +0x50, 1 fn (asm)

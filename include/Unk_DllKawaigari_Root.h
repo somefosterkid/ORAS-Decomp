@@ -54,9 +54,12 @@ struct Unk_KawaigariF8 {
     u8 m_337;
 };
 
+struct Unk_InputDeviceSet;
 class Unk_KawaigariSub {
 public:
-    u8 unk_0[0x14];
+    u8 unk_0[8];
+    Unk_InputDeviceSet* m_8;
+    u8 unk_c[8];
     void* m_14;
     Unk_QuadCamera* m_18;           // the lower screen's camera
     Unk_QuadCamera* m_1c;           // the upper screen's camera
@@ -97,6 +100,7 @@ public:
     u16 m_44;                       // the species shown (sub_DllKawaigari_0001F850 compares it with 0x206)
     u8 unk_46;
     u8 m_47;                        // table index (sub_DllKawaigari_000406F8, 0..8)
+    u8 m_48;                        // DllKawaigari:00040E9C tests it for 1
 };
 
 class Unk_KawaigariSlotObj {

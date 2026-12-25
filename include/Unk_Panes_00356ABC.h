@@ -9,9 +9,12 @@ struct Unk_Pane_00356ABC {
     u8 m_b7;
 };
 
+struct Unk_LytHandle;
+struct Unk_sub_main_004C90C4_Arg0;
 struct Unk_View_00356ABC {
-    u8 unk_0[0x1c];
-    void *m_1c;
+    u8 unk_0[0x18];
+    Unk_sub_main_004C90C4_Arg0 *m_18;
+    Unk_LytHandle *m_1c;
     u8 unk_20[4];
     s32 m_24;
 };

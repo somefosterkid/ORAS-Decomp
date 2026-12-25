@@ -17,7 +17,7 @@ class Unk_DllField_vtable_00107B38;
 extern "C" void sub_DllField_0008630C(Unk_DllField_vtable_00107B38 *obj);  // places the model at m_8 and updates m_18
 extern "C" s32 sub_DllField_00000968(void *scene, void *model, u32 a);  // import stub: adds the model to the scene
 extern "C" s32 sub_DllField_00000970(void *scene, void *model, u32 a);
-extern "C" u8 sub_DllField_00001D70(s32 item);  // import stub: number of the nut of an item
+#include "DllField/sub_DllField_00001D70.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00107B38_Poly {

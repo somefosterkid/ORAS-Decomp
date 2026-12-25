@@ -456,7 +456,8 @@ struct Unk_DllBattle_Sub190 {
     Unk_main_vtable_005DE3BC *m_8fc;  // gfl::str::StrBuf, 0x640 characters
     Unk_main_vtable_005DE3BC *m_900;  // the second one
     Unk_DllBattle_FxLink m_904;
-    u8 unk_9B4[0x68];
+    s32 m_9b4;
+    u8 unk_9B8[0x64];
     bool m_a1c;  // false when the two shoulder buttons are held at the start (0x100, 0x200)
     u8 m_a1d;
 };

@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_00001710(s32 a0);
+struct Unk_Tiny65_E;
+extern "C" s32 sub_DllBattle_00001710(Unk_Tiny65_E *a0);
 
 #endif

@@ -3,13 +3,11 @@
 
 #include "types.h"
 #include "DllWazaOboe/Unk_DllWazaOboe_vtable_00007AE0.h"
+#include "DllWazaOboe/Unk_DllWazaOboe_Owned.h"
+#include "DllWazaOboe/Unk_DllWazaOboe_vtable_00007A08.h"
+#include "DllWazaOboe/Unk_DllWazaOboe_vtable_0000797C.h"
 
 struct Unk_main_vtable_005DE60C;
-
-// Anything the task owns and releases through its virtual destructor (vtable slot 1).
-struct Unk_DllWazaOboe_Owned {
-    virtual ~Unk_DllWazaOboe_Owned();
-};
 
 // Move-relearn (waza oboe) task. Names are guesses; the offsets are the game's.
 // ctor 0x6724 zeroes +0x20..+0x6D; vf3 (0x608C) is the 5-state setup, vf5 (0x5BD4) the teardown/step.
@@ -32,9 +30,9 @@ struct Unk_DllWazaOboe_vtable_00007A38 : Unk_DllWazaOboe_vtable_00007AE0 {
     u16 m_value3C;
     u8 unk_3E[2];
     Unk_DllWazaOboe_Owned* m_owned40;  // +0x40 owned, deleted through slot 1
-    Unk_DllWazaOboe_Owned* m_owned44;
+    Unk_DllWazaOboe_vtable_00007A08* m_owned44;  // app::wazaoboe::Lower
     Unk_DllWazaOboe_Owned* m_owned48;
-    Unk_DllWazaOboe_Owned* m_owned4C;
+    Unk_DllWazaOboe_vtable_0000797C* m_owned4C;  // app::wazaoboe::LowerContest
     Unk_DllWazaOboe_Owned* m_owned50;
     void* m_ptr54;                     // +0x54
     u8 m_flag58;

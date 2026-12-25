@@ -99,7 +99,7 @@ extern "C" s32 sub_DllField_0008B968(...);
 
 
 
-extern "C" s32 sub_DllField_0001DDC8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" s32 sub_DllField_0001DDC8(u8 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 sp8;
     s32 temp_r0;
     s32 temp_r4;

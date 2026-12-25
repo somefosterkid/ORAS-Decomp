@@ -23,6 +23,15 @@ struct Unk_SeqContext_40 {
     u32 m_18;  // passed on when a ball model is loaded (DllSequence:0x0000AA8C)
 };
 
+// Entry of the resource table of a sequence (0xc bytes). Names are guesses.
+struct Unk_SeqResRec {
+    u16 m_0;
+    u8 m_2;
+    u8 m_3[2];
+    u8 m_5;  // not 0: nothing is created from the entry when the command starts
+    u8 m_6[6];
+};
+
 // Shared state of a running sequence. Names are guesses; only the offsets are the game's.
 struct Unk_SeqContext {
     Unk_main_Heap *m_0;  // the models of the commands come from it
@@ -39,7 +48,8 @@ struct Unk_SeqContext {
     Unk_main_00362814Obj *m_38;  // +0x38, the message window (DllSequence:0x00008A60)
     u8 m_pad3C[0x4];
     Unk_SeqContext_40 *m_40;
-    u8 m_pad44[0x8];
+    Unk_SeqResRec *m_44;  // the resources the commands name by index (DllSequence:0x000059D8)
+    u8 m_pad48[0x4];
     Unk_SeqContext_4C *m_4c;  // +0x4c, landlint_m2c owner fold
     u8 m_pad50[0x4];
     Vec3* m_positions;

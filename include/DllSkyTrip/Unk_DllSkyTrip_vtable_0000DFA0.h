@@ -5,6 +5,9 @@
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
 struct Unk_DllSkyTrip_vtable_0000DFA0_20;
+struct Unk_main_Heap;
+struct Unk_SkyTripBuildSet;
+struct Unk_SkyTripBuildSrc;
 struct Unk_DllSkyTrip_vtable_0000DFA0_160;
 struct Unk_DllSkyTrip_vtable_0000DFA0_B0;
 struct Unk_DllSkyTrip_vtable_0000DFA0_AC;
@@ -86,7 +89,7 @@ public:
     void *m_118;  // +0x118, classgrow: game access sites
     u8 unk_11C[0x20];
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_13c;  // +0x13c, 2 fn, slots called 0x4
-    void *m_140;  // +0x140, 2 fn  // fieldinfer: was u32, 6 fn (asm)
+    Unk_SkyTripBuildSrc *m_140;  // +0x140, 2 fn  // fieldinfer: was u32, 6 fn (asm)
     Unk_main_vtable_005DECDC *m_144;  // +0x144, 2 fn
     u32 m_148;  // +0x148, 1 fn
     u32 m_14c;  // +0x14c, 1 fn
