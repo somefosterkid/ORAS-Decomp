@@ -23,6 +23,7 @@ union Unk_000BF8D4_Mem {
         s32 m_28;
         u8 m_2c;
         u8 m_2d;
+        u8 m_2e;
         s32 m_30;
         u8 m_34;
     } f;
