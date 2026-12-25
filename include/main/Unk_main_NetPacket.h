@@ -1,12 +1,7 @@
 #ifndef INCLUDE_MAIN_UNK_MAIN_NETPACKET_H
 #define INCLUDE_MAIN_UNK_MAIN_NETPACKET_H
 #include "types.h"
-
-// the bytes of a received packet: first byte and one past the last
-struct Unk_main_ByteRange {
-    u8 *m_begin;
-    u8 *m_end;
-};
+#include "Unk_main_vtable_005E0178.h"   // Unk_main_ByteRange
 
 // what sub_main_00434290 is handed: the getters are one-instruction functions armlink puts in place of the call
 class Unk_main_NetPacket {
