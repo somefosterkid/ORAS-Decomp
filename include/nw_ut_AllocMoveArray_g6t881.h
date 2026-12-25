@@ -33,6 +33,12 @@ public:
         m_SizeWord = (m_SizeWord & 0xC0000000) | count;
         m_Size.m_Kind = ARRAY_WRAPPER;
     }
+    // code.bin 0x0039C5F4: the same, elements and end both taken from the new buffer (m_Elements is not read back)
+    AllocMoveArray(os::IAllocator *allocator, s32 count) : m_Allocator(allocator) {
+        m_End = m_Elements = count == 0 ? 0 : static_cast<T *>(allocator->Alloc(sizeof(T) * count, 0x20));
+        m_SizeWord = (m_SizeWord & 0xC0000000) | count;
+        m_Size.m_Kind = ARRAY_WRAPPER;
+    }
     // g6t888: wrap a buffer the caller allocated (code.bin 0x00318F00): allocator, elements, end, capacity, kind cleared
     AllocMoveArray(T *elements, s32 count, os::IAllocator *allocator)
         : m_Allocator(allocator), m_Elements(elements), m_End(elements) {
