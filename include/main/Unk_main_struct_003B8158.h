@@ -7,9 +7,9 @@
 struct Unk_main_struct_003B8158 {
     s32 m_0;     // cleared
     s32 m_4;     // capacity
-    s32 *m_8;    // storage
+    void **m_8;  // storage (entry pointers)
 };
 
-extern "C" void sub_main_003B8158(Unk_main_struct_003B8158 *self, s32 capacity, s32 *storage);
+extern "C" void sub_main_003B8158(Unk_main_struct_003B8158 *self, s32 capacity, void **storage);
 
 #endif

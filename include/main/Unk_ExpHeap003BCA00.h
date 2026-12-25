@@ -35,6 +35,13 @@ struct Unk_CondLock003BCA00 {
     }
 };
 
+// holds the lock for a whole scope
+struct Unk_ScopedLock003BCA00 {
+    Unk_CritSec003BCA00 *m_cs;
+    __forceinline explicit Unk_ScopedLock003BCA00(Unk_CritSec003BCA00 *cs) : m_cs(cs) { sub_main_003B81F4(cs); }
+    __forceinline ~Unk_ScopedLock003BCA00() { m_cs->leave(); }
+};
+
 struct Unk_MemBlock003BCA00 {
     Unk_DLink m_link;
     u32 m_size;
