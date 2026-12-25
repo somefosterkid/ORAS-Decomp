@@ -6382,6 +6382,7 @@ where,symbol,source,key
 0x003C0C40,sub_main_003C0C40,src/main/landlint/main_003C0C40.cpp,54f50680d9e2e8a4
 0x003C10A8,sub_main_003C10A8,src/main/g6t4878/main_003C10A8.cpp,c045af08157954b4
 0x003C10F4,sub_main_003C10F4,src/main/landlint/fpreg/main_003C10F4.cpp,e0919cb199dee460
+0x003C1220,sub_main_003C1220,src/main/main_003C1220.cpp,7fbf4c6bf1f53a6d
 0x003C18BC,sub_main_003C18BC,src/main/landlint/main_003C18BC.cpp,84df2f034eadadac
 0x003C1C40,sub_003C1C40,src/main/generated/tiny_003.cpp,46227323a42b2b43
 0x003C1CC4,sub_003C1CC4,src/main/generated/tiny_004.cpp,7d2486f224723cea
