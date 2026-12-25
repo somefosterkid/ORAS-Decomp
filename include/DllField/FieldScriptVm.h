@@ -9,7 +9,10 @@ public:
     u8 m_unk00[4];
     u16 m_4;       // step of the running command (DllField 0005A8D4)
     u8 m_unk06[0xa];
-    void *m_10;    // the actor object the handlers act on (DllField 000535A8)
+    union {
+        void *m_10;    // the actor object the handlers act on (DllField 000535A8)
+        struct FieldMoveActor *m_actor;  // the same word, typed
+    };
     u8 m_unk14[0x1c - 0x14];
     u16 m_1c;      // actor id (DllField 00057500)
     u8 m_unk1e[0x134 - 0x1e];

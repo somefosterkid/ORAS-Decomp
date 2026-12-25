@@ -4,11 +4,11 @@
 #include "types.h"
 #include "Unk_Rec12_DllField_00001F78.h"
 
-struct Unk_FieldActorOwner;
+struct FieldMoveActor;
 
 // the step object: whose actor (+0), and which step's place it walks to (+0xA)
 struct Unk_FieldStepMove {
-    Unk_FieldActorOwner *m_0;
+    FieldMoveActor *m_0;
     u8 m_4[6];
     u8 m_a;
 };
