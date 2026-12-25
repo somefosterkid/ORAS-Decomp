@@ -25,6 +25,13 @@ public:
     }
 };
 
+// what every container has first or last: where its memory comes from
+struct AllocatorHolder {
+    __forceinline AllocatorHolder(Allocator *alloc) : m_alloc(alloc) {}
+
+    Allocator *m_alloc;
+};
+
 // All pointers to one object hang in a ring; the last one to leave it destroys the object.
 template <class T>
 class LinkedPtr {
@@ -200,13 +207,18 @@ struct TreeIter {
     TreeNode<V> *m_node;
 };
 
+template <class K, class T>
+class Tree;
+
 // a sorted map as an AA tree: m_nil stands for every missing child and is End()
 template <class K, class T>
-class Tree {
+class TreeCore {
 public:
     typedef Pair<const K, T> Value;
     typedef TreeNode<Value> Node;
     typedef TreeIter<Value> Iter;
+
+    TreeCore(void (*destroyNode)(Tree<K, T> *tree, Node *node));  // DllTitle:0x0000E8B0 for every K and T
 
     __forceinline Node *End() { return static_cast<Node *>(&m_nil); }
 
@@ -232,8 +244,16 @@ public:
     Node *m_first;
     Node *m_last;
     u32 m_count;
-    void (*m_destroyNode)(Tree *tree, Node *node);
-    Allocator *m_alloc;
+    void (*m_destroyNode)(Tree<K, T> *tree, Node *node);
+};
+
+template <class K, class T>
+class Tree : public TreeCore<K, T>, public AllocatorHolder {
+public:
+    __forceinline Tree(Allocator *alloc, void (*destroyNode)(Tree *tree, typename TreeCore<K, T>::Node *node))
+        : TreeCore<K, T>(destroyNode), AllocatorHolder(alloc)
+    {
+    }
 };
 
 // the red-black tree map of the compiler's own library
@@ -244,6 +264,14 @@ struct MapNode {
     MapNode *m_left;
     MapNode *m_right;
     V m_value;
+};
+
+// a block of nodes of a map
+template <class V>
+struct MapBlock {
+    MapBlock *m_nextBlock;
+    u32 m_capacity;
+    MapNode<V> *m_nodes;
 };
 
 template <class V>
@@ -274,12 +302,30 @@ struct MapIter {
 };
 
 
+template <class K>
+struct Less {
+    __forceinline bool operator()(const K &a, const K &b) const { return a < b; }
+};
+
 template <class K, class T>
-class Map {
+class Map : public AllocatorHolder {
 public:
     typedef Pair<const K, T> Value;
     typedef MapNode<Value> Node;
     typedef MapIter<Value> Iter;
+
+    // newNode: the function of this Map that takes a node from the free list or from a new block
+    __forceinline Map(Allocator *alloc, bool multi, const Less<K> &less, Node *(*newNode)(Map *map))
+        : AllocatorHolder(alloc), m_blocks(0), m_header(0), m_count(0), m_multi(multi), m_less(less)
+    {
+        m_last = 0;
+        m_next = 0;
+        m_free = 0;
+        m_header = newNode(this);
+        m_header->m_parent = 0;
+        m_header->m_left = m_header;
+        m_header->m_right = m_header;
+    }
 
     __forceinline Iter End() { return Iter(m_header); }
     __forceinline Pair<Iter, Iter> EqualRange(const K &key) { return Pair<Iter, Iter>(LowerBound(key), UpperBound(key)); }
@@ -313,10 +359,14 @@ public:
         return Iter(y);
     }
 
-    u8 unk_0[0x14];
+    MapBlock<Value> *m_blocks;
+    Node *m_free;  // linked through m_right
+    Node *m_next;  // the first node of the newest block that was never used
+    Node *m_last;
     Node *m_header;
     u32 m_count;
     bool m_multi;
+    Less<K> m_less;
 };
 
 }  // namespace MoLive

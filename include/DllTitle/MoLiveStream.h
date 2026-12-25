@@ -17,6 +17,8 @@ struct StreamInfo {
 };
 
 struct StreamTable {
+    __forceinline StreamTable() : m_count(0) {}
+
     u32 m_count;
     StreamInfo m_infos[256];
 };
@@ -175,9 +177,26 @@ struct StreamMaker {
     Stream *(*m_make)(Allocator *alloc, StreamBuffer *buffer);
 };
 
+struct StreamFactory;
+typedef Tree<u32, StreamMaker> StreamMakerTree;
+
+}  // namespace MoLive
+
+extern "C" void sub_DllTitle_00018E0C(MoLive::StreamFactory *factory);  // enters the makers of all known streams
+extern "C" void sub_DllTitle_0001D5D8(MoLive::StreamMakerTree *tree, MoLive::StreamMakerTree::Node *node);
+extern "C" void sub_DllTitle_0001D5E8(MoLive::StreamTree *tree, MoLive::StreamTree::Node *node);
+extern "C" MoLive::StreamMap::Node *sub_DllTitle_0000E8EC(MoLive::StreamMap *map);
+
+namespace MoLive {
+
 struct StreamFactory {
+    __forceinline StreamFactory(Allocator *alloc) : m_alloc(alloc), m_makers(alloc, sub_DllTitle_0001D5D8)
+    {
+        sub_DllTitle_00018E0C(this);
+    }
+
     Allocator *m_alloc;
-    Tree<u32, StreamMaker> m_makers;
+    StreamMakerTree m_makers;
 };
 
 }  // namespace MoLive
