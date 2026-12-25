@@ -22,7 +22,7 @@ struct Unk_DllPorocCase_Case68D4 {
     s8 m_38c;
     u8 unk_38D[0xb];
     u8 m_398;
-    u8 m_399;
+    bool m_399;
     u8 unk_39A[0x2];
     f32 m_39c;
 };

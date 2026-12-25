@@ -122,7 +122,7 @@ public:
     u32 m_198;  // +0x198, 1 fn
     f32 m_19c;  // +0x19c, 1 fn
     u32 m_1a0;  // +0x1a0, 1 fn
-    u8 m_1a4;  // +0x1a4, 1 fn
+    bool m_1a4;  // +0x1a4, 1 fn
 };
 
 // 32-bit layout: at least 0x1a5 bytes (highest member seen); allocation sites disagree or are absent

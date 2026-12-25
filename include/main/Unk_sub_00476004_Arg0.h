@@ -40,7 +40,7 @@ struct Unk_sub_00476004_Arg0 {
     u8 unk_1a8[0x191];
     u8 m_339;  // +0x339
     u8 unk_33a[0x3];
-    u8 m_33d;  // +0x33d
+    bool m_33d;  // +0x33d
     u8 unk_33e[0xa];
     f32 m_348;  // +0x348
     u8 unk_34c[0x90];

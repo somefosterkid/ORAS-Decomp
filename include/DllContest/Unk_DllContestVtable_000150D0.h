@@ -172,8 +172,8 @@ public:
     u32 m_24c;  // +0x24c, 1 fn
     u32 m_250;  // +0x250, 1 fn
     u8 unk_254[0x1];
-    u8 m_255;  // +0x255, 1 fn
-    u8 m_256;  // +0x256, 1 fn
+    bool m_255;  // +0x255, 1 fn
+    bool m_256;  // +0x256, 1 fn
     u8 unk_257[0x3];
     u8 m_25a;  // +0x25a, 2 fn
     u8 unk_25B[0x1];
