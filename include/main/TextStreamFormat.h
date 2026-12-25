@@ -12,6 +12,7 @@
 class TextStreamFormat : public Unk_main_vtable_005DEA20 {
 public:
     TextStreamFormat();
+    ~TextStreamFormat();  // code.bin:003BA368
     Unk_main_vtable_005DE9E0 m_delimiters;  // +0x4
 };
 
