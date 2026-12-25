@@ -3,8 +3,8 @@
 #include "DllContest/Unk_DllContestVtable_000152D0.h"
 #include "proto/sub_DllContest_00000238.h"
 extern "C" void *sub_DllContest_000003B0(void *lyt, u32 pane);
-extern "C" const u16 *sub_DllContest_000003B8(void *str);
-extern "C" void sub_DllContest_000003C0(void *pane, const u16 *text, s32 len);
+#include "DllContest/sub_DllContest_000003B8.h"
+#include "DllContest/sub_DllContest_000003C0.h"
 extern "C" void *sub_DllContest_0000A0F4(Unk_DllContest_152D0_List *list, u32 id, const void *name);
 //! DllContest:0x000095BC sub_DllContest_000095BC
 extern "C" void sub_DllContest_000095BC(Unk_DllContestVtable_000152D0 *self)
