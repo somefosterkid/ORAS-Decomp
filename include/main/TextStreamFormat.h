@@ -16,8 +16,7 @@ public:
     Unk_main_vtable_005DE9E0 m_delimiters;  // +0x4
 };
 
-// printf into a buffered string (cuts the text at the buffer size)
-extern "C" int sub_main_003BACFC(pead::BufferedSafeStringBase<char> *self, const char *format, ...);
+#include "main/sub_main_003BACFC.h"
 
 // The string, followed by the first delimiter character.
 __forceinline void TextStreamFormat_WriteString(TextStreamFormat *self, TextStreamSource *out, const pead::SafeString &str) {
