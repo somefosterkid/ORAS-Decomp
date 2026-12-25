@@ -10,5 +10,6 @@ _ZdaPv = code.bin:0x002FF2F8
 __aeabi_idivmod = code.bin:0x0030093C
 __aeabi_vec_delete = code.bin:0x00300BDC
 __aeabi_memcpy = code.bin:0x00300CDC
+_ZN13Unk_Obj3035F49SetRotateEfff = code.bin:0x00302F48
 __cxa_guard_acquire = code.bin:0x003031FE
 _ZN22Unk_main_005DBDFC_BaseD1Ev = code.bin:0x00320E58
