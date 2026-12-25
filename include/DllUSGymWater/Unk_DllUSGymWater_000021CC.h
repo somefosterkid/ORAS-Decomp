@@ -9,7 +9,7 @@ struct Unk_DllUSGymWater_000021CC_Area {
     u8 m_3;
     u32 pad_4;
     u32 m_8;
-    s32 m_C;
+    void *m_C;
 };
 
 struct Unk_DllUSGymWater_000021CC_Cell {

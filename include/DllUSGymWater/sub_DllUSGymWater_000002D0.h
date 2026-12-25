@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLUSGYMWATER_SUB_DLLUSGYMWATER_000002D0_H
+#define INCLUDE_DLLUSGYMWATER_SUB_DLLUSGYMWATER_000002D0_H
+
+#include "types.h"
+
+extern "C" void sub_DllUSGymWater_000002D0(void *p);
+
+#endif

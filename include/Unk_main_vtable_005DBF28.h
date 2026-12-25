@@ -6,6 +6,8 @@
 #include "nw/lyt/Material.h"
 #include "nw/lyt/WindowFrame.h"
 #include "main/TexCoordArray.h"
+#include "MathTypes.h"
+#include "main/Vec2.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DBF28_Poly {
@@ -62,11 +64,13 @@ public:
     virtual void vf27(u32 a1);  // slot 27 (parameters: lower bound from code)
     virtual void vf28(u32 a1);  // slot 28 (parameters: lower bound from code)
     virtual void vf29(u32 a1, u32 a2, u32 a3);  // slot 29 (parameters: lower bound from code)
-    virtual void vf30(u32 a1);  // slot 30 (parameters: lower bound from code)
-    virtual void vf31(u32 a1, u32 a2, u32 a3);  // slot 31 (parameters: lower bound from code)
-    virtual void vf32(u32 a1, u32 a2, u32 a3);  // slot 32 (parameters: lower bound from code)
-    virtual void vf33(u32 a1, u32 a2, u32 a3);  // slot 33 (parameters: lower bound from code)
-    virtual void vf34(u32 a1, u32 a2, u32 a3);  // slot 34 (parameters: lower bound from code)
+    virtual void vf30(void *drawInfo);  // slot 30: before the content and frame (code.bin 0x00326240)
+    // slot 31: the content quad at base, size is what 0x004BD3C8 returns for the frames
+    virtual void vf31(void *drawInfo, const nw::lyt::Vec2 &base, const Vec4 &size, u8 alpha);
+    // slots 32 to 34: the frame, one of them by m_168 (1, 4 or 8 frame parts)
+    virtual void vf32(void *drawInfo, const nw::lyt::Vec2 &base, nw::lyt::WindowFrame *frames, const Vec4 &size, u8 alpha);
+    virtual void vf33(void *drawInfo, const nw::lyt::Vec2 &base, nw::lyt::WindowFrame *frames, const Vec4 &size, u8 alpha);
+    virtual void vf34(void *drawInfo, const nw::lyt::Vec2 &base, nw::lyt::WindowFrame *frames, const Vec4 &size, u8 alpha);
     u8 unk_4[0x8];
     u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0x4];

@@ -22,14 +22,18 @@ struct Unk_main_FieldWorld {
     s32 m_70;
     u8 m_pad74[0x2d4 - 0x74];
     Unk_FSPart m_2d4;   // the bag sub_00463750 puts an item into
-    u8 m_pad2d8[0x3f10 - 0x2d8];
+    u8 m_pad2d8[0xeb0 - 0x2d8];
+    u8 m_eb0[0x3418 - 0xeb0];
+    u8 m_3418[0x3f10 - 0x3418];
     Unk_main_UnitRecordList m_3f10;
     Unk_main_UnitRecordList m_8d40;
     Unk_main_UnitRecordList m_db70;
     Unk_main_UnitOwnData m_129a0;
-    u8 m_pad129d8[0x13588 - 0x129d8];
+    u8 m_pad129d8[0x13140 - 0x129d8];
+    u8 m_13140[0x13588 - 0x13140];   // flag bits read by sub_0012FE90
     u8 m_13588;   // bit 0: sub_main_0045E480 records nothing while set
-    u8 m_pad13589[0x14f68 - 0x13589];
+    u8 m_pad13589[0x13648 - 0x13589];
+    u8 m_13648[0x14f68 - 0x13648];
     Unk_sub_0012FF58_Arg0 m_14f68;
     u8 m_pad14f70[0x17788 - 0x14f70];
     u8 m_17788;   // first byte of the object handed to f_main_004606C0
@@ -39,7 +43,8 @@ struct Unk_main_FieldWorld {
     Unk_main_Recent0045BE70 m_1eaac;
     u8 m_pad1eab7[0x1f7b0 - 0x1eab7];
     Unk_004CEF2C m_1f7b0;   // a sized data block
-    u8 m_pad1f7b0[0x27ed8 - 0x1f7b0 - sizeof(Unk_004CEF2C)];
+    u8 m_pad1f7b0[0x1fde0 - 0x1f7b0 - sizeof(Unk_004CEF2C)];
+    u8 m_1fde0[0x27ed8 - 0x1fde0];
     Unk_sub_main_00460F28_Obj m_27ed8;   // the object handed to sub_main_00460F28
 };
 

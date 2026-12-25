@@ -18,7 +18,7 @@ extern "C" s32 sub_DllField_000486A8(FieldEventState *s) {
     FieldMoveQuery seat;
     FieldEventSitStep *step = &s->m_sit;
     Unk_DllField_GroundActor_E38A0 *actor = static_cast<Unk_DllField_GroundActor_E38A0 *>(s->m_0);
-    FieldMoveMapData *map = actor->m_8B4->m_18;
+    FieldMoveMapData *map = actor->m_8b4->m_18;
     sub_DllField_00001F00(actor, 0xA4);
     sub_DllField_000020F8(static_cast<field::mmodel::MoveModelBase *>(s->m_0), s->m_a);
     step->m_0 = 0;

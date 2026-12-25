@@ -23,7 +23,9 @@ struct Unk_main_00470D4C {
     u8 m_pad2c1[0x335 - 0x2c1];
     bool m_335;
     char m_336;
-    u8 m_pad337[0x37c - 0x337];
+    u8 m_pad337[0x344 - 0x337];
+    u8 m_344;                                 // DllDendouPC:00002088
+    u8 m_pad345[0x37c - 0x345];
     s32 m_37c;
     char m_380;
     u8 m_pad381[0x3f8 - 0x381];

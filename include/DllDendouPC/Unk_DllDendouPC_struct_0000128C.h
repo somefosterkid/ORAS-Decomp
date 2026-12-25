@@ -7,9 +7,10 @@
 struct Unk_DllDendouPC_struct_0000128C_B8;
 struct Unk_DllDendouPC_struct_0000128C_8C;
 struct Unk_DllDendouPC_struct_0000128C_8;
+struct Unk_sub_004C8860_Arg0;
 
 struct Unk_DllDendouPC_struct_0000128C {
-    u32 m_0;  // +0x0, classgrow: game access sites
+    Unk_sub_004C8860_Arg0 *m_0;  // +0x0, classgrow: game access sites
     Unk_DllDendouPC_Owned *m_4;
     Unk_DllDendouPC_struct_0000128C_8 *m_8;  // +0x8, classgrow: game access sites
     u8 m_c;  // +0xc, classgrow: game access sites

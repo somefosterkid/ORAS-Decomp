@@ -22,6 +22,8 @@ struct Unk_main_Global_00617A04 {
     s32 m_38;  // +0x38, landlint_m2c owner fold
     u8 unk_3C[0x4];
     s32 m_40;  // +0x40, passed on by sub_main_003B10EC
+    u8 unk_44[0xc];
+    u16 **m_50;  // +0x50, four lists of 32 ids (searched by sub_main_004D0480)
 };
 
 extern "C" Unk_main_Global_00617A04 data_00617A04;

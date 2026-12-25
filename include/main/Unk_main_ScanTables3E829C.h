@@ -36,7 +36,7 @@ struct Unk_Entry10 {
     u16 m_00;
     u16 m_02;
     u16 m_04;
-    u8 pad_06[2];
+    u16 m_06;
     u16 m_08;
 };
 

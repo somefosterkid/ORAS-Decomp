@@ -2,6 +2,7 @@
 #define DLLUSAREAFRIENDSHIP_UNK_DLLUSAREAFRIENDSHIP_000020B8_H
 #include "types.h"
 #include "Unk_Rec24_Vec3.h"
+#include "main/Unk_main_Batch00402A7C.h"
 
 class Unk_FriendShip20B8_Model {
 public:
@@ -81,11 +82,12 @@ struct Unk_FriendShip20B8_Self {
     void *m_c;
     s32 m_10;
     s32 m_14;
-    s32 m_18;
+    Unk_main_00402A7C *m_18;
     Unk_FriendShip20B8_Data *m_1c;
     u32 m_20;
     u8 m_24[0xc];
-    u8 m_30[0x12];
+    u8 m_30[0x11];
+    u8 m_41;
     u8 m_42;
 };
 

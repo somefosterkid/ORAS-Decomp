@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_main_struct_001F21B8 {
-    u32 m_0;
+    void* m_0;
     u32 m_4;
     u32 m_8;
     u32 m_c;

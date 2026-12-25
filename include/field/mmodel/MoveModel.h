@@ -256,7 +256,7 @@ struct Unk_MoveModel_Owner8B4 {
     u16 m_modelMax_36a0;                      // +0x36A0: its length
     u8 unk_36a2[0xA];
     u16 m_36ac;                               // +0x36AC: count of models with flag bit 19 (0x003F6FD4)
-    u8 unk_36ae[2];
+    s16 m_36ae;                               // +0x36AE: models made by the last table (0x003F8358)
     Unk_BitFlag m_flags_36b0;                 // +0x36B0
     u8 unk_36b4[8];
     Unk_MoveModel_Owner36BC* m_36bc;          // +0x36BC

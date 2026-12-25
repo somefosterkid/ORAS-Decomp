@@ -13,6 +13,6 @@ typedef unsigned long long u64;
 
 // the function after this one (a tail call the linker made a NOP)
 
-extern "C" s32 sub_main_003B3BFC(Unk_main_vtable_005DE8D4 *arg0) {
-    return sub_main_003B3C04(arg0->m_c);
+extern "C" void sub_main_003B3BFC(Unk_main_vtable_005DE8D4 *arg0) {
+    sub_main_003B3C04(arg0->m_c);
 }
