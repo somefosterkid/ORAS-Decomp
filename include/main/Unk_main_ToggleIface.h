@@ -52,7 +52,7 @@ public:
     virtual void vf45();  // slot 45 (slotsig g6t956: game call sites)
     virtual void vf46();  // slot 46 (slotsig g6t956: game call sites)
     virtual void vf47();  // slot 47 (slotsig g6t956: game call sites)
-    virtual void vf48();  // slot 48 (slotsig g6t956: game call sites)
+    virtual void vf48(s32 a1, u32 a2);  // slot 48 (slotsig g6t956: game call sites)
     virtual void vf49();  // slot 49 (slotsig g6t956: game call sites)
     virtual s32 vf50(s32 a1);  // slot 50 (slotsig g6t956: game call sites)
     virtual void vf51(s32 a1, f32 a2);  // slot 51 (slotsig g6t956: game call sites)
@@ -64,5 +64,10 @@ public:
     virtual void vf57();  // slot 57 (slotsig g6t956: game call sites)
     virtual void vf58();  // slot 58 (slotsig g6t956: game call sites)
     virtual void vf59(s32 a1, f32 a2, f32 a3);  // slot 59 (slotsig g6t956: game call sites)
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64(s32 a1, s32 a2);  // slot 64 (0x004765E4, 0x00476804)
 };
 #endif
