@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_SUB_DLLBATTLE_000A1048_ARG0_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
+
 
 struct Unk_sub_DllBattle_000A1048_Arg0 {
     u8 pad_0[232];
-    s32 m_e8;
+    Unk_0014D580 *m_e8;
 };
 
 #endif

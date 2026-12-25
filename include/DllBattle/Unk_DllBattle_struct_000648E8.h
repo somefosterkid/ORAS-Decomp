@@ -18,7 +18,7 @@ struct Unk_DllBattle_struct_000648E8_Entry {
 
 struct Unk_DllBattle_struct_000648E8 {
     Unk_DllBattle_struct_000648E8() : m_4(0xffff), m_8(0), m_ac(-1) {}  // inlined into DllBattle:00033140
-    void *m_0;  // +0x0, classgrow: game access sites
+    class Unk_DllBattle_vtable_000E57E0 *m_0;  // +0x0, classgrow: game access sites
     s32 m_4;
     Unk_0014D580 *m_8;  // released with the layout manager
     s32 m_c;
