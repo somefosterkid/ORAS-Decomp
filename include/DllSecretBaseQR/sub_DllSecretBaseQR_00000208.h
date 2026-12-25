@@ -1,0 +1,10 @@
+#ifndef INCLUDE_DLLSECRETBASEQR_SUB_DLLSECRETBASEQR_00000208_H
+#define INCLUDE_DLLSECRETBASEQR_SUB_DLLSECRETBASEQR_00000208_H
+
+#include "types.h"
+
+struct Unk_DllSecretBaseQR_vtable_000054D8_Poly;
+struct Unk_main_vtable_005DCC80_Target;
+extern "C" Unk_main_vtable_005DCC80_Target * sub_DllSecretBaseQR_00000208(Unk_DllSecretBaseQR_vtable_000054D8_Poly *a0);
+
+#endif
