@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+struct Unk_StreamVoice;
+
 struct Unk_main_struct_003331C4_130;
 
 struct Unk_main_struct_003331C4_130 {
@@ -11,7 +13,7 @@ struct Unk_main_struct_003331C4_130 {
     u8 m_130;
     u8 m_131;
     u8 pad_132[114];
-    s32 m_1a4;
+    Unk_StreamVoice *m_1a4;
     Unk_main_struct_003331C4_130 *m_1a8;
 };
 
