@@ -19,6 +19,9 @@ extern "C" s32 sub_DllField_00000CE0(u8 from, u8 to);
 // the module's assert stub
 extern "C" void sub_DllField_00000330(u32 a, u32 b, u32 c);
 
+// the module's free stub
+extern "C" void sub_DllField_00000530(void *p);
+
 // a ring: the oldest entry at m_head, m_count entries in use
 template <typename T>
 struct FieldRing {
@@ -33,6 +36,7 @@ struct FieldRing {
         m_head = 0;
         m_count = 0;
     }
+    ~FieldRing() { sub_DllField_00000530(m_data); }
     u32 GetCount() const { return m_count; }
     T &operator[](u32 i) { return m_data[(m_head + i) % m_capacity]; }
     void DropFirst()
