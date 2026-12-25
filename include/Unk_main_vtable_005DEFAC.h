@@ -16,7 +16,7 @@ extern "C" u32 sub_main_003EF9B4(void *arg, Unk_main_EventContext *ctx);
 class Unk_main_vtable_005DEFAC : public Unk_main_vtable_005D47C0 {
 public:
     // g6t3067: inlined by the factory at code.bin 0x0052B1FC
-    Unk_main_vtable_005DEFAC(void *heap) : Unk_main_vtable_005D47C0(heap), m_18(0), m_1c(2), m_28(0) {
+    __forceinline Unk_main_vtable_005DEFAC(void *heap) : Unk_main_vtable_005D47C0(heap), m_18(0), m_1c(2), m_28(0) {
         m_20 = sub_main_003EFAFC;
         m_24 = sub_main_003EF9B4;
     }
