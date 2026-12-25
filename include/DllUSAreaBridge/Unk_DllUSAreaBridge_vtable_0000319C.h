@@ -4,79 +4,34 @@
 
 #include "types.h"
 #include "Vec3.h"
+struct Unk_Pokecen_Object;
 #include "iface/Unk_iface_field_CBridgeBase.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllUSAreaBridge_vtable_0000319C_Poly {
-    virtual void vf0();
-    virtual void vf1();
+// an object the bridge owns
+struct Unk_DllUSAreaBridge_Obj {
+    virtual ~Unk_DllUSAreaBridge_Obj();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66(u32 a1, u32 a2, u32 a3);
+    virtual void Release();   // +0x10
 };
-
+// one of the m_20 pieces of the water bridge
+struct Unk_DllUSAreaBridge_WaterPiece {
+    Unk_DllUSAreaBridge_Obj *m_0;
+    Unk_DllUSAreaBridge_Obj *m_4;
+    Unk_DllUSAreaBridge_Obj *m_8;
+    Unk_DllUSAreaBridge_Obj *m_c;
+    Unk_DllUSAreaBridge_Obj *m_10;
+    Unk_DllUSAreaBridge_Obj *m_14;
+    Unk_DllUSAreaBridge_Obj *m_18;
+    Unk_DllUSAreaBridge_Obj *m_1c;
+    Unk_DllUSAreaBridge_Obj *m_20;
+    Unk_DllUSAreaBridge_Obj *m_24;
+    Unk_DllUSAreaBridge_Obj *m_28;
+    u32 m_2c;
+    void *m_30;
+    void *m_34;
+    u8 m_38[0x10];
+};
 // module DllUSAreaBridge; vtable of 10 slots
 // RTTI: field::CWaterBridge
 //   base field::CBridgeBase at +0x0
@@ -92,10 +47,10 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    void * m_8;  // +0x8, 5 fn
+    Unk_Pokecen_Object *m_8;  // +0x8, 5 fn
     Vec3 m_c;  // +0xc, the actor position (g6t4611: was m_c, m_10, m_14)
     u8 unk_18[0x4];
-    Unk_DllUSAreaBridge_vtable_0000319C_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x108
+    Unk_DllUSAreaBridge_WaterPiece *m_1c;  // +0x1c, 3 fn
     u32 m_20;  // +0x20, 3 fn
 };
 

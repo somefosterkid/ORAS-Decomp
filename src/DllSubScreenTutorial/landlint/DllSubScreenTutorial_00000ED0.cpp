@@ -34,5 +34,5 @@ extern "C" void sub_DllSubScreenTutorial_00000ED0(Unk_DllSubScreenTutorial_vtabl
         }
     }
     sub_DllSubScreenTutorial_000002C8(arg0->m_78, 0, var_r2_2);
-    sub_DllSubScreenTutorial_00000D70(((u8 *)arg0), arg1_c);
+    sub_DllSubScreenTutorial_00000D70(arg0, arg1_c);
 }

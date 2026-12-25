@@ -7,6 +7,7 @@ public:
     virtual ~StrInputOwned();
 };
 struct Unk_EntryTable8;
+struct Unk_LytHandle;
 struct StrInputAnim;
 struct StrInputPad;
 struct StrInputBufA {
@@ -20,12 +21,18 @@ struct StrInputBufA {
 };
 // the software keyboard's caret (positions in characters)
 struct StrInputCaret {
-    u8 m_00[0x12];
+    u32 *m_0;                // +0x00: pane of each character position
+    u16 *m_4;                // +0x04: the text
+    u32 m_8;                 // +0x08: its length
+    Unk_LytHandle *m_c;      // +0x0C
+    u8 m_10;                 // +0x10: set while selecting
+    u8 m_11;
     u16 m_12;                // +0x12: the two ends of the selection
     u16 m_14;
     u16 m_16;                // +0x16
-    u8 m_18[2];
+    u16 m_18;                // +0x18
     u16 m_1a;                // +0x1A
+    u16 m_1c;                // +0x1C
 };
 struct StrInputLangEntry {
     u32 m_0;

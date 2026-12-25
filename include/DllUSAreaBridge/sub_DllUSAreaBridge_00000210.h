@@ -1,0 +1,5 @@
+#ifndef DLLUSAREABRIDGE_SUB_DLLUSAREABRIDGE_00000210_H
+#define DLLUSAREABRIDGE_SUB_DLLUSAREABRIDGE_00000210_H
+#include "types.h"
+extern "C" void sub_DllUSAreaBridge_00000210(void *p);
+#endif

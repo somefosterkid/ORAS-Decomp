@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" void sub_DllSubScreenTutorial_00000D70(void *a0, s32 a1);
+class Unk_DllSubScreenTutorial_vtable_000022B0;
+extern "C" void sub_DllSubScreenTutorial_00000D70(Unk_DllSubScreenTutorial_vtable_000022B0 *view, s8 a1);
 
 #endif
