@@ -50,7 +50,10 @@ struct FieldSlideOwner {
     u8 m_f2[0x100 - 0xF2];
     FieldMgr100 *m_100;          // +0x100
     u8 m_104[0x10C - 0x104];
-    FieldSlideOwnerData *m_10c;  // +0x10C
+    union {
+        FieldSlideOwnerData *m_10c;  // +0x10C
+        struct FieldMoveMapData *m_map;  // the same block as the movement code reads it
+    };
     u8 m_110[0x14C - 0x110];
     void *m_14c;                 // +0x14C: the player's model (00017614, 00017A68)
     u8 m_150[0x164 - 0x150];
