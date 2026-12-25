@@ -25,7 +25,7 @@ struct FieldSelectGridOwner {     // +0x10
 };
 struct FieldSelectHolder {        // +0x14
     u8 unk_0[0xc];
-    s32 m_c;
+    u8 *m_c;
 };
 struct FieldSelectWork {
     u8 unk_0[4];

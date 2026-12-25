@@ -6,7 +6,7 @@
 
 struct Unk_DllFieldEventPlayer_vtable_00004400_1C {
     u8 pad_0[12];
-    u32 m_c;
+    void *m_c;
     u8 pad_10[20];
     s8 m_24;
     u8 pad_25[0x3];
