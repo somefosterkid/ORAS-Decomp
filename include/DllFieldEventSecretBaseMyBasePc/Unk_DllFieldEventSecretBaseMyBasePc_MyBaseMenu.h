@@ -3,6 +3,7 @@
 #ifndef DLLFIELDEVENTSECRETBASEMYBASEPC_MYBASEMENU_H
 #define DLLFIELDEVENTSECRETBASEMYBASEPC_MYBASEMENU_H
 
+#include "Unk_SubWindowContext.h"
 #include "types.h"
 #include "Vec3.h"
 #include "HeapNew.h"
@@ -36,8 +37,8 @@ struct Unk_MyBasePc_BaseScene;
 struct Unk_MyBasePc_FieldSub1F0;
 
 // what m_value1C of the event points at
-struct Unk_MyBasePc_Field {
-    u8 unk_0[0x1a0];
+struct Unk_MyBasePc_Field : Unk_SubWindowField {
+    u8 unk_178[0x1a0 - 0x178];
     Unk_MyBasePc_BaseScene *m_1A0;
     u8 unk_1A4[0x4c];
     Unk_MyBasePc_FieldSub1F0 *m_1F0;

@@ -7,8 +7,10 @@
 void f_DllFieldEventSecretBaseMyBasePc_00000180(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
+struct Unk_MyBasePc_Field;
+
 struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073B0 {
-    Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073B0();
+    explicit Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073B0(Unk_MyBasePc_Field *field) : m_value4(0), m_value8(0), m_valueC(0), m_value10(0), m_allocation(0), m_value18(0), m_value1C(field), m_value20(0) {}
     virtual ~Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073B0() {
         if (m_allocation) {
             f_DllFieldEventSecretBaseMyBasePc_00000180(m_allocation);
@@ -27,6 +29,7 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073B0 {
     void* m_allocation;
     u32 m_value18;
     struct Unk_MyBasePc_Field* m_value1C;  // the field the event runs in
+    u8 m_value20;  // set by the base before the derived vtable
 };
 
 #endif

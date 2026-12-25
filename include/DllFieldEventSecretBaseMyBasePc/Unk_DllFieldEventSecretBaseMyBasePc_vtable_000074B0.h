@@ -27,7 +27,11 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_Sub {
     virtual void vf9();
 };
 
+extern "C" void *sub_DllFieldEventSecretBaseMyBasePc_00000248(u32 size, Unk_main_Heap *heap);  // import stub of the allocating new
+
 struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074B0 : Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073B0 {
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_DllFieldEventSecretBaseMyBasePc_00000248(size, heap); }
+    explicit Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074B0(Unk_MyBasePc_Field *field) : Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073B0(field), m_value236(false), m_value237(true), m_sub238(0), m_counter23C(0), m_flag259(false) {}
     virtual ~Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074B0();
     virtual void vf2();
     virtual void vf3();
@@ -36,8 +40,6 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074B0 : Unk_DllFieldEventSe
     virtual u32 vf6();
     virtual void vf7();
     virtual void vf8();
-    u8 m_value20;                   // +0x20 ldrb in vf3: the owner may close it
-    u8 unk_21[3];
     Unk_main_vtable_005DD490 m_heap;
     Unk_main_Heap* m_ptr3C;         // +0x3C the heap of every string vf3 builds
     u32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
