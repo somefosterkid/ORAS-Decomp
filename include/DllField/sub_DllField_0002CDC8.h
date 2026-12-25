@@ -3,6 +3,8 @@
 
 #include "types.h"
 
-extern "C" void sub_DllField_0002CDC8(void *event, void *self, u32 a2, s32 a3, s32 a4);
+struct Unk_main_CueReader;
+
+extern "C" void sub_DllField_0002CDC8(void *event, void *self, u32 a2, s32 a3, Unk_main_CueReader *way);
 
 #endif

@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-extern "C" void sub_main_0050C140(s32 a0, s32 a1, s32 a2);
+extern "C" void sub_main_0050C140(s32 location, s32 count, const f32 *v);
 
 #endif

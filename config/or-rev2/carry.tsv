@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	37	37	7716	0	0	0	0
 DllBag	134	134	21200	0	0	0	0
-DllBattle	3186	3186	275000	0	0	0	0
+DllBattle	3195	3195	276508	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	32	32	2316	0	0	0	0
@@ -27,7 +27,7 @@ DllDialogCommon	29	29	1288	0	0	0	0
 DllEggDemo	25	25	2868	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	12	12	928	0	0	0	0
-DllField	4059	4058	259912	0	1	0	0
+DllField	4066	4065	261088	0	1	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	34	34	3348	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -72,7 +72,7 @@ DllPssMainMenu	41	41	3572	0	0	0	0
 DllPssMessageWindow	37	37	3228	0	0	0	0
 DllPssPlaySelect	39	39	2532	0	0	0	0
 DllPssRuleSelect	48	48	4144	0	0	0	0
-DllPuzzle	74	74	8096	0	0	0	0
+DllPuzzle	77	77	9140	0	0	0	0
 DllRandomTrade	38	38	1292	0	0	0	0
 DllReport	43	43	2972	0	0	0	0
 DllSangoIntro	65	65	7228	0	0	0	0
@@ -113,7 +113,7 @@ DllTestSuzuki	2	2	216	0	0	0	0
 DllTestTamada	1	1	172	0	0	0	0
 DllTestTaya	1	1	172	0	0	0	0
 DllTestTomoya	1	1	172	0	0	0	0
-DllTitle	218	218	11948	0	0	0	0
+DllTitle	220	220	12468	0	0	0	0
 DllTownmap	153	153	13892	0	0	0	0
 DllTradeDemo	21	21	2156	0	0	0	0
 DllTradelist	48	48	1876	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	61	61	3568	0	0	0	0
 DllWazaOboe	60	60	5780	0	0	0	0
 DllWazaOmoidashi	86	86	8280	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	12732	12728	686776	0	4	0	0
+code.bin	12793	12789	694920	0	4	0	0

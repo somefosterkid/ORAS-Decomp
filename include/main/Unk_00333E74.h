@@ -2,17 +2,12 @@
 #define INCLUDE_MAIN_UNK_00333E74_H
 
 #include "types.h"
+#include "main/Unk_WaveInfo74.h"
+#include "main/UnkSmallHelpers.h"
+#include "main/Unk_StreamVoice.h"
+#include "main/Unk_sub_main_00336B18_Arg0.h"
 
 // Types of the sound voice start at 0x00333E74 (offsets are the game's, names are guesses).
-
-struct Unk_WaveInfo74 {
-    u32 m_0;
-    s32 m_4;    // channel count, at most 2
-    s32 m_8;    // sample rate
-    u32 m_c;
-    u32 m_10;   // length in samples
-    u8 m_14[0x60];
-};
 
 struct Unk_WaveFile8;
 
@@ -46,7 +41,8 @@ struct Unk_VoiceDesc88 {
 
 // Playback channel parameters inside a voice (+0x90).
 struct Unk_VoiceChan90 {
-    u8 m_0[0x18];
+    Unk_Scaled10 m_0;
+    u8 m_8[0x10];
     u8 m_18;
     void Set18(u8 v);  // removed setter of m_18
 };
@@ -54,10 +50,21 @@ struct Unk_VoiceChan90 {
 struct Unk_VoiceStart {
     u8 m_0[0x90];
     Unk_VoiceChan90 m_90;
-    u8 m_a9[0x8B];
+    Unk_sub_main_00336B18_Arg0 m_ac[4];
+    u8 unk_12c[5];
+    bool m_131;
+    u8 unk_132[2];
     u8 m_134;
-    u8 m_135[0x6F];
-    u8* m_1a4;
+    u8 unk_135[0x2f];
+    s32 m_164;
+    u8 unk_168[0x20];
+    s32 m_188;
+    u8 m_18c;
+    u8 m_18d;
+    u8 unk_18e[3];
+    u8 m_191;
+    u8 unk_192[0x12];
+    Unk_StreamVoice* m_1a4;
 };
 
 struct Unk_VoiceOwner {
@@ -91,7 +98,7 @@ extern "C" void sub_main_0032F398(Unk_VoiceChan90* c, u32 v);
 extern "C" void sub_main_0032F300(Unk_VoiceChan90* c, s32 v);
 extern "C" void sub_main_0032F320(Unk_VoiceChan90* c, s32 v);
 extern "C" void sub_main_0032F26C(Unk_VoiceChan90* c, s32 v);
-extern "C" void sub_main_00187BA4(u8* p, u32 v);
+extern "C" void sub_main_00187BA4(Unk_StreamVoice* voice, u32 v);
 extern "C" void sub_main_0033669C(Unk_VoiceStart* v, Unk_WaveInfo74* info, s32 a, u32 pos);
 
 #endif
