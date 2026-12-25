@@ -12,6 +12,7 @@ namespace nex {
 
 class Job : public Unk_main_vtable_005D6B90 {  // RefCountedObject
 public:
+    static void operator delete(void *p);  // code.bin:001609E0, RootObject's: the deleting destructors of the jobs end there
     virtual ~Job();
     virtual void vf2();
     virtual void vf3();

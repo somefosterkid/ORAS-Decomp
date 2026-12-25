@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D9040_H
 
 #include "types.h"
+#include "Unk_main_NexBases.h"
 
 
 // module code.bin; vtable of 8 slots

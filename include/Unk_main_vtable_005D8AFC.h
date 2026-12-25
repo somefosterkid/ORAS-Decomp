@@ -9,7 +9,12 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 struct Unk_main_vtable_005D8AFC : public Unk_main_RootObject {
+#ifdef UNK_MAIN_VTABLE_005D8AFC_DTOR_OUT_OF_LINE  // the file of the destructor itself
     virtual ~Unk_main_vtable_005D8AFC();   // slots 0 and 1
+#else
+    virtual ~Unk_main_vtable_005D8AFC() { Finalize(); }
+#endif
+    __forceinline void Finalize() {}  // no code: only an empty destructor body would drop the vtable store
 
     u32 m_4;  // +0x4, classgrow: game access sites
     f32 m_8;   // +0x8 [vf]

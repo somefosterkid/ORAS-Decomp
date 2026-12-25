@@ -5,12 +5,13 @@
 #include "types.h"
 #include "Unk_main_RootObject.h"
 #include "Unk_main_vtable_005DA894.h"
+#include "Unk_main_NexBases.h"
 
 
 // module code.bin; vtable of 8 slots
 // RTTI: ...::_DDL_UserMessage
 //   base nn::nex::Data at +0x0
-class Unk_main_vtable_005D6D08 : public Unk_main_RootObject {
+class Unk_main_vtable_005D6D08 : public Unk_main_Data_002A0B0C {
 public:
 #ifdef UNK_MAIN_VTABLE_005D6D08_DTOR_OUT_OF_LINE  // the file of the destructor itself
     virtual ~Unk_main_vtable_005D6D08();  // slots 0,1

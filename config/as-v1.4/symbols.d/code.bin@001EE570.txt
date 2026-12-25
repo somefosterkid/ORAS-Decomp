@@ -11,3 +11,5 @@ _ZN21Unk_main_ThreadHandleD1Ev = code.bin:0x001FC424
 _ZN24Unk_main_vtable_005D4E30D1Ev = code.bin:0x00204290
 _ZN24Unk_main_vtable_005D4EACD1Ev = code.bin:0x00205618
 sub_00205C84 = code.bin:0x00205C84
+_ZN21Unk_main_Member205E28D1Ev = code.bin:0x00205E28
+_ZN24Unk_main_vtable_005D5394D1Ev = code.bin:0x0020BA7C

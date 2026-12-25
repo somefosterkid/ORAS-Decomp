@@ -1,2 +1,4 @@
 # code.bin@0023DDB0: names for match.py (tools/g6/symbols.py add)
 sub_002406FC = code.bin:0x002406FC
+_ZN2nn3nex15StepSequenceJobD2Ev = code.bin:0x00240CC4
+_ZN24Unk_main_RootDO_002A35D8dlEPv = code.bin:0x00258274
