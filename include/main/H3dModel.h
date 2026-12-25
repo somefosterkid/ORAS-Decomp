@@ -31,6 +31,7 @@ struct H3dModel {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
+    //softfp-evidence: 0x0039A284 loads the float it passes to slot 4 from the caller stack (vldr s16, [sp, #0x34])
     virtual __softfp void vf4(s32 a, s32 b, Unk_H3dAnim_Res *res, Unk_H3dAnim_Play play);
 
     u8 m_pad4[0x68];
