@@ -63,13 +63,8 @@ struct Unk_DrawSource_0039B1E0 {
 
 // sort key of an entry, low word first
 struct Unk_DrawKey_0039B1E0 {
-    union {
-        u64 m_value;
-        struct {
-            u32 m_low;
-            u32 m_high;
-        };
-    };
+    u32 m_low;
+    u32 m_high;
 
     Unk_DrawKey_0039B1E0() {}
     explicit Unk_DrawKey_0039B1E0(u64 key) : m_low(0), m_high(0) {}
