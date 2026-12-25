@@ -58,6 +58,7 @@ struct Unk_00362F5C {
     void sub_00361C28(void* a1, u32 screen, u32 lyt, const Unk_00362F5C_PaneRef* ref, const Unk_main_LytUtil_Res* res,
                       bool a6);
     void sub_00362F5C(Unk_00362F5C_Ent* ents, u32 n);
+    void sub_00362740(void* a1, u32 a2, const u32* tbl, const Unk_main_LytUtil_Res* res, u32 a5);
 };
 
 extern "C" void sub_003666D4(u32 a, u32 b, u32 c);
