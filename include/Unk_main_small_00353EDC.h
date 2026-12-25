@@ -2,6 +2,7 @@
 #define UNK_MAIN_SMALL_00353EDC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE3BC.h"
 #include "MathTypes.h"
 #include "HeapNew.h"
 
@@ -99,16 +100,117 @@ struct Unk_main_LytPane {
     u8 m_unkb5[2];
     u8 m_b7;
 };
+struct Unk_main_vtable_005DE89C;
+struct Unk_main_vtable_005DE400;
+struct Unk_main_sub_00120D7C;
+struct Unk_main_LytFonts;
+
 struct Unk_main_LytRow {
-    void *m_pane;
+    Unk_main_vtable_005DE89C *m_pane;  // the layout of the row
     u32 m_4;
+};
+// the two work strings of a holder
+struct Unk_main_LytStrBufs {
+    Unk_main_vtable_005DE3BC *m_0[2];
+};
+struct Unk_main_LytBlock {
+    u32 m_0;
+    u32 m_4;
+    u8 *m_8;  // allocation
+    u32 m_c;
+};
+// the object a model row drives: only the slots called are typed
+struct Unk_main_LytModel {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48(s32 kind, s32 anim);
+    virtual void vf49();
+    virtual s32 vf50(s32 kind);
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual s32 vf61(s32 kind);
+};
+struct Unk_main_LytAnim {
+    s32 m_0;
+    u32 m_4;
+};
+struct Unk_main_LytModelRow {
+    Unk_main_LytModel *m_0;
+    u32 m_4;
+    Unk_main_LytAnim *m_8;
+    Unk_main_LytAnim *m_c;
+    u32 m_10[3];
 };
 struct Unk_main_LytHolder {
     u8 m_unk0[4];
     void *m_4;
-    u8 m_unk8[0x1c - 8];
+    Unk_main_LytFonts *m_8;
+    s32 *m_c;
+    Unk_main_LytBlock *m_10;
+    u8 m_unk14[0x1c - 0x14];
     Unk_main_LytRow *m_rows;  // +0x1c
-    u8 m_unk20[0x78 - 0x20];
+    u8 m_unk20[0x24 - 0x20];
+    u32 m_24;  // entries of m_c and m_10
+    Unk_main_vtable_005DE400 *m_28;  // message data
+    u8 m_unk2c[0x30 - 0x2c];
+    Unk_main_sub_00120D7C *m_30;  // word set
+    u8 m_unk34[0x48 - 0x34];
+    Unk_main_LytModelRow *m_48;
+    u8 m_unk4c[0x78 - 0x4c];
     u32 m_78;
 };
 void sub_003564E8(Unk_main_LytHolder *o, u8 v);
