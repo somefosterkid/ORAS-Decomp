@@ -1,7 +1,7 @@
 #include "Unk_DllBattle_vtable_000E57E0.h"
 #include "proto/sub_0014EA9C.h"
 
-u32 Btl_FilterEvent(Unk_DllBattle_Ctx *c, Unk_DllBattle_SlotTable *a, u8 b);
+#include "DllBattle/Btl_FilterEvent.h"
 u8 Btl_ApplyFiltered(Unk_DllBattle_Ctx *c, u32 a);
 
 //! DllBattle:0x000D13E4 _ZN17Unk_DllBattle_Ctx12f_FilterOrFFEP23Unk_DllBattle_SlotTableh
