@@ -5,6 +5,7 @@ class Unk_Tiny65_E;
 #include "DllBox/Unk_DllBoxDispatch.h"
 #include "DllBox/Unk_DllBoxTriple.h"
 class Unk_main_vtable_005E0D68;
+struct Unk_sub_004E9ED8_Arg0;
 struct Unk_DllBoxUiCtx {
     u32 m_00;       // what the yes/no window takes first (sub_DllBox_00010F50)
     void *m_04;
@@ -22,16 +23,20 @@ public:
     virtual void Release();
 };
 struct Unk_DllBoxMenuHolder {
-    u8 pad_00[0x2C];
+    u8 pad_00[4];
+    s32 m_04;
+    u16 m_08;
+    u16 m_0a;
+    u8 pad_0c[0x20];
     Unk_DllBoxMenuObj *m_2c;
 };
 struct Unk_DllBoxMenuOwner {
-    u32 m_00;
+    Unk_sub_004E9ED8_Arg0 *m_00;
     u32 m_04;
     Unk_main_vtable_005E0D68 *m_08;
     u8 pad_0c[0x18];
     u32 m_24;
-    u8 pad_28[8];
+    u8 m_28[8];
     u16 m_30;
 };
 // object at +0x28 of the slot state; only vtable slot 8 (+0x20) is called
@@ -93,7 +98,8 @@ struct Unk_DllBoxMenuView {
     };
     Unk_DllBoxDispatch m_504;
     Unk_DllBoxSink *m_520;
-    u8 pad_524[4];
+    u8 pad_524[2];
+    u16 m_526;
     u16 m_528;
     u16 m_52a;
     u8 pad_52c[4];
@@ -111,22 +117,27 @@ struct Unk_DllBoxMenuView {
     Unk_DllBoxTouchPick m_544;
     f32 m_54c;      // height between the two panes, while m_550 is 1
     u8 m_550;
-    u8 pad_551[7];
+    u8 pad_551[3];
+    s32 m_554;
     s32 m_558;      // step of the running state (C308, C7B8 switch on it)
-    u8 pad_55c[8];
+    s32 m_55c;
+    u8 pad_560[4];
     s32 m_564;      // g6t900: cleared as one word by AD50
 };
 // sub-object at Unk_DllBoxMenu+4
 struct Unk_DllBoxMenuCursor {
     Unk_DllBoxMenuOwner *m_00;
-    u8 pad_04[0x19];
+    u8 pad_04[0x18];
+    u8 m_1c;
     u8 m_1d;
     u8 m_1e;
     u8 pad_1f;
     s16 m_20;
     u8 pad_22[2];
     u32 m_24;
-    u8 pad_28[0x14];
+    u8 pad_28[0xc];
+    s32 m_34;
+    u8 pad_38[4];
     u32 m_3c;
 };
 struct Unk_DllBoxMenu {
