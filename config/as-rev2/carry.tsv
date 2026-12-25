@@ -21,8 +21,8 @@ DllContestPortrait	5	5	320	0	0	0	0
 DllContestResult	90	90	2984	0	0	0	0
 DllDebugPokeMake	1	1	172	0	0	0	0
 DllDebugProcLoop	1	1	172	0	0	0	0
-DllDendouDemo	22	22	2144	0	0	0	0
-DllDendouPC	35	35	2844	0	0	0	0
+DllDendouDemo	26	26	2804	0	0	0	0
+DllDendouPC	38	38	3528	0	0	0	0
 DllDialogCommon	28	28	1144	0	0	0	0
 DllEggDemo	24	24	2432	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
@@ -54,7 +54,7 @@ DllKawaigariArrange	34	34	4764	0	0	0	0
 DllLangSelect	17	17	1304	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
 DllNumberInput	21	21	2752	0	0	0	0
-DllNuts	55	55	6052	0	0	0	0
+DllNuts	56	56	6340	0	0	0	0
 DllPCMenu	32	32	3456	0	0	0	0
 DllPhotoSaver	3	3	360	0	0	0	0
 DllPhotoSaverSecretBase	51	51	3096	0	0	0	0
@@ -141,7 +141,7 @@ DllUSR113	12	12	400	0	0	0	0
 DllUSSecretBase	338	338	18044	0	0	0	0
 DllUSShrine	16	16	708	0	0	0	0
 DllVSDemo	57	57	2944	0	0	0	0
-DllWazaOboe	59	59	5600	0	0	0	0
+DllWazaOboe	60	60	5780	0	0	0	0
 DllWazaOmoidashi	74	74	6196	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
 code.bin	12026	12026	599460	0	0	0	0
