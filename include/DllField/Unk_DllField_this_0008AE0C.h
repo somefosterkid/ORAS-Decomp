@@ -12,11 +12,19 @@ struct Unk_DllField_JointLimit {
     f32 m_58;
     f32 m_5c;
 };
+struct Unk_main_Joint_003ADA70;
 struct Unk_DllField_JointNode {
-    u8 unk_0[0x10];
+    u8 unk_0[0xc];
+    Unk_main_Joint_003ADA70 *m_c;
+
     Unk_DllField_JointLimit *m_10;
 };
-struct Unk_DllField_JointSet;
+struct Unk_DllField_JointSet {
+    u8 unk_0[0x10];
+    Unk_DllField_JointNode **m_10;  // m_20 nodes
+    u8 unk_14[0xc];
+    u8 m_20;
+};
 // the part of the model at +0x100
 struct Unk_DllField_MotionState {
     u8 unk_0[0x28];

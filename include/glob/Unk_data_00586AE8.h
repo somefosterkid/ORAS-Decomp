@@ -17,7 +17,11 @@ struct Unk_data_00586AE8 {
     u16 m_10;
     u8 m_12;
     u8 m_13;
-    u8 unk_14[0xC];
+    u8 m_14;
+    u8 m_15;
+    u16 m_16;
+    u8 m_18;
+    u8 unk_19[0x7];
     u16 m_20;
     u8 m_22;
     u8 unk_23[0x1];
