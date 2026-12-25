@@ -6,8 +6,11 @@
 #include "main/Unk_sub_003DC7F0_Arg0.h"
 #include "main/sub_main_0014EA9C.h"
 
+struct Unk_main_EventManager;
+
 struct Unk_sub_003D2D78_Target {
-    u8 pad_0[0x1c];
+    u8 pad_0[0x18];
+    Unk_main_EventManager *m_18;
     Unk_sub_003DC7F0_Arg0 *m_1c;
 };
 
@@ -27,9 +30,17 @@ struct Unk_sub_0019C3D0_Entry {
 };
 
 struct Unk_sub_003D2D78_Arg0 {
-    u16 m_0;
-    u16 m_2;
+    union {
+        struct {
+            u16 m_0;
+            u16 m_2;
+        };
+        u32 m_code;  // the whole first word (sub_main_003D1ABC switches on it)
+    };
     Unk_sub_003D2D78_Owner *m_4;
+    Unk_main_EventManager *m_8;
+    u8 pad_c[8];
+    u32 m_14;  // flags
 };
 
 extern "C" u32 sub_main_0019C368(u8 *a0);
