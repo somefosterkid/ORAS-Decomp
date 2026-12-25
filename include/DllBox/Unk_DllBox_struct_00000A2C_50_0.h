@@ -6,7 +6,7 @@
 
 struct Unk_DllBox_struct_00000A2C_50_0 {
     u8 pad_0[4];
-    s32 m_4;
+    void *m_4;
 };
 
 #endif
