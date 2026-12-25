@@ -3,22 +3,13 @@
 
 #include "types.h"
 
-// Guessed: slot 3 of an allocator frees a block.
-class Unk_EntryAllocator {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void Free(void* ptr);
-};
+#include "nw_gfx_SceneNode_g6t888.h"
 
-// Guessed: the receiver of a list's entries (slot 3 takes one entry); owned through an allocator.
-class Unk_EntrySink {
+// Guessed: the receiver of a list's entries (slot 3 takes one entry); a gfx object, so it is owned through its allocator.
+class Unk_EntrySink : public nw::gfx::GfxObject {
 public:
-    virtual ~Unk_EntrySink();
     virtual void vf2();
     virtual void OnEntry(void* entry);
-    Unk_EntryAllocator* m_4;
 };
 
 // Guessed: a list owner holding a vector of entry pointers at +0x164.
@@ -29,22 +20,12 @@ public:
     void** m_end;
 };
 
-// Guessed: the sink pointer and its ownership flag.
-struct Unk_EntrySinkRef {
-    Unk_EntrySink* m_p;
-    bool m_owns;
-    ~Unk_EntrySinkRef() {
-        Unk_EntrySink* sink = m_p;
-        if (sink != 0 && m_owns) {
-            sink->~Unk_EntrySink();
-            sink->m_4->Free(sink);
-        }
-    }
-};
+class Unk_main_vtable_005DDCE4;
 
 // Guessed: forwards the entries of a list to its sink, and owns the sink when m_c is set.
-class Unk_main_vtable_005DB83C {
+class Unk_main_vtable_005DB83C : public nw::gfx::GfxObject {
 public:
+    Unk_main_vtable_005DB83C(nw::os::IAllocator* allocator, nw::gfx::GfxObject* sink) : nw::gfx::GfxObject(allocator), m_8(sink) {}
     virtual ~Unk_main_vtable_005DB83C();
     virtual void vf2_();  // slot 2 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf3();  // slot 3 (typeinfer: vtable of 18 slots in the binary)
@@ -65,8 +46,7 @@ public:
     void SendEntries(Unk_EntryList* list);
     void SendEntriesB(Unk_EntryList* list);
     void SendEntriesC(Unk_EntryList* list);
-    u32 m_4;
-    Unk_EntrySinkRef m_8;
+    nw::gfx::MovePtr<nw::gfx::GfxObject> m_8;  // +0x8: the sink and whether this object owns it
 };
 
 #endif
