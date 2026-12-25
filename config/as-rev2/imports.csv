@@ -7972,7 +7972,7 @@ DllFieldEventSlopeSlip,00000200,code.bin,0014EA64,0014EA9C,sub_0014EA9C,anon,mov
 DllFieldEventSlopeSlip,00000208,code.bin,001E8294,001E838C,Unk_main_vtable_005D47C0D2Ev,anon,moved
 DllFieldEventSlopeSlip,00000210,code.bin,002FF8C0,002FFAAC,_ZdlPv,anon,moved
 DllFieldEventSlopeSlip,00000218,code.bin,00403858,00403BC4,sub_00403BC4,anon,moved
-DllFieldEventSlopeSlip,00000220,DllField,00075638,000756E0,f_DllField_000756E0,anon,moved
+DllFieldEventSlopeSlip,00000220,DllField,00075638,000756E0,sub_DllField_000756E0,anon,moved
 DllFieldEventSlopeSlip,00000228,code.bin,003F15AC,003F1918,sub_003F1918,anon,moved
 DllFieldEventSlopeSlip,00000230,code.bin,004DBDB4,004DBFB8,sub_004DBFB8,anon,moved
 DllFieldEventSlopeSlip,00000238,code.bin,003F14AC,003F1818,sub_003F1818,anon,moved
@@ -17672,7 +17672,7 @@ DllUSAreaFriendShip,00000298,code.bin,00381B00,00381D8C,sub_00381D8C,anon,moved
 DllUSAreaFriendShip,000002A0,code.bin,00381CBC,00381F48,_ZN24Unk_main_vtable_005DDC4CC1Ev,anon,moved
 DllUSAreaFriendShip,000002A8,DllField,000E5D20,000E5DC8,f_DllField_000E5DC8,anon,moved
 DllUSAreaFriendShip,000002B0,code.bin,004DC688,004DC88C,sub_main_004DC88C,anon,moved
-DllUSAreaFriendShip,000002B8,DllField,0007C030,0007C0D8,f_DllField_0007C0D8,anon,moved
+DllUSAreaFriendShip,000002B8,DllField,0007C030,0007C0D8,sub_DllField_0007C0D8,anon,moved
 DllUSAreaTenji,00000180,code.bin,0012FD48,0012FE90,sub_main_0012FE90,anon,moved
 DllUSAreaTenji,00000188,DllField,00087194,0008723C,f_DllField_0008723C,anon,moved
 DllUSAreaTenji,00000190,code.bin,003DC63C,003DC8FC,sub_003DC8FC,anon,moved

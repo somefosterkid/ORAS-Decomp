@@ -14,7 +14,7 @@ extern "C" s32 sub_DllField_000AFC7C(Unk_DllField_vtable_0010A998 *arg0, s32 arg
     u16 temp_r1;
     u32 var_r0;
     s32 one;
-    if (sub_DllField_00001300(arg0->m_98, 0x53)->m_b7 & 1) {
+    if (sub_DllField_00001300(arg0->m_98[0].m_0, 0x53)->m_b7 & 1) {
         var_r6 = 1;
     } else {
         var_r6 = 0;

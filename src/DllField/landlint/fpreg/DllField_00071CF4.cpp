@@ -9,11 +9,11 @@
 
 extern "C" s32 sub_DllField_00071CF4(Unk_DllField_vtable_0010A998 *self)
 {
-    FieldAnimTarget *target = static_cast<FieldAnimTarget *>(self->m_98);
+    FieldAnimTarget *target = self->m_98[0].m_0;
     u32 val = self->m_1c8;
     if (val == 0) {
         if (!(sub_DllField_00001260(target, 5) != 0)) {
-            if (sub_DllField_00003E40(static_cast<FieldAnimTarget *>(self->m_98), 5) < 50.0f) return 1;
+            if (sub_DllField_00003E40(self->m_98[0].m_0, 5) < 50.0f) return 1;
         }
         return 0;
     }
