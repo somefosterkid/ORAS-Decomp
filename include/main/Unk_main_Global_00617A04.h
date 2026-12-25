@@ -9,12 +9,13 @@ struct Unk_main_Work_00617A30;
 struct Unk_main_SortCache_0046B354;
 struct Unk_main_vtable_005DE86C_Item;
 class Unk_main_vtable_005DE86C;
+struct Unk_main_vtable_005DE80C;
 struct Unk_main_Global_00617A04 {
     u8 unk_0[0x8];
     s32 m_8;
     s32 m_c;
     u8 unk_10[0x4];
-    Unk_main_SortCache_0046B354 *m_14;
+    Unk_main_vtable_005DE80C *m_14;
     u8 unk_18[0xc];
     u16 *m_24;               // +0x24
     u16 *m_28;               // +0x28

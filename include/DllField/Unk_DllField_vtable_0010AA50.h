@@ -121,8 +121,14 @@ public:
     u32 m_10[2];
     Unk_DllField_AA50Owner *m_18;
     void *m_1c;
-    void *m_20;
-    u32 m_24;  // +0x24, game access (vtable 0010ACCC)
+    union {
+        void *m_20;
+        struct Unk_000C3168_Obj *m_20obj;  // the same object, made by a factory
+    };
+    union {
+        u32 m_24;  // +0x24, game access (vtable 0010ACCC)
+        struct Unk_main_obj_0043F078 *m_24win;  // the same word as sub_main_0043F078 takes it (DllField:0x000BFFB0)
+    };
     union {  // +0x28 work buffer: it holds one of these records at a time
         Unk_DllField_AA50Req *m_28;
         Unk_DllField_AA50Pick *m_28pick;

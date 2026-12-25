@@ -2,6 +2,7 @@
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005E0E70_H
 #define INCLUDE_UNK_MAIN_VTABLE_005E0E70_H
 
+#include "Unk_main_vtable_005DE80C.h"
 #include "types.h"
 #include "main/Unk_main_vtable_005E0E38.h"
 
@@ -29,7 +30,7 @@ public:
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
     virtual void vf16();  // slot 16 (parameters: lower bound from code)
     virtual u32 vf17();  // slot 17: the number of objects
-    Unk_Deletable **m_10cc;  // +0x10cc, 6 fn
+    Unk_main_vtable_005DE80C **m_10cc;  // +0x10cc, 6 fn
     u8 *m_10d0;  // +0x10d0, 2 fn: byte table indexed by the caller (0x0046B5F4, 0x004F0EB4)
     u8 unk_10D4[0x8];
     void (Unk_main_vtable_005E0E70::*m_10dc)();  // +0x10dc: run by the destructor

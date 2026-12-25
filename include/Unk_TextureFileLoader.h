@@ -3,12 +3,13 @@
 // Names are ours; meanings beyond what the update does with a field are unknown.
 #ifndef UNK_TEXTUREFILELOADER_H
 #define UNK_TEXTUREFILELOADER_H
+#include "HeapNew.h"
 #include "types.h"
 #include "nw/lyt/Material.h"
 #include "nw/lyt/Pane.h"
 
 class Unk_FileDevice;      // the file device the loader reads through (opaque here)
-struct Unk_LoadName;       // what sub_main_004583E0 turns into the file id of an item (opaque here)
+struct Unk_main_Heap;
 
 // where a read goes: the heap the buffer comes from and the words that get the buffer and its size
 struct FileReadTarget {
@@ -52,21 +53,43 @@ struct TextureFileInfo {
     u8 m_Format;           // +0x10
 };
 
-// one load of the list
-struct TextureLoadItem {
+struct TextureLoadHead {
     s32 m_Id;                      // +0x0
-    void *m_Heap;                  // +0x4
+};
+// what a caller of the loader asks for; copied into the item as one block
+struct TextureLoadParams {
+    Unk_main_Heap *m_Heap;         // +0x4
     void *m_Data;                  // +0x8, the texture is unpacked to here
     u8 m_NameStorage[0xc];         // +0xc, read through sub_main_004583E0
     nw::lyt::Pane *m_Pane;         // +0x18
     u32 m_MaterialIndex;           // +0x1c
     u32 m_TexMapIndex;             // +0x20
+};
+
+// one load of the list
+struct TextureLoadItem : public TextureLoadHead, public TextureLoadParams {
     void *m_Buffer;                // +0x24
     u32 m_BufferSize;              // +0x28
     s16 m_State;                   // +0x2c
     u16 m_DefaultSet;              // +0x2e, 1 once the texture map shows the loader's own texture
     TextureLoadItem *m_Prev;       // +0x30
     TextureLoadItem *m_Next;       // +0x34
+
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return ::operator new(size, heap); }
+    TextureLoadItem() {
+        m_Buffer = 0;
+        m_Id = -1;
+        m_BufferSize = 0;
+        m_State = 0;
+        m_DefaultSet = 0;
+        m_Prev = 0;
+        m_Next = 0;
+        m_Heap = 0;
+        m_Data = 0;
+        m_Pane = 0;
+        m_MaterialIndex = 0;
+        m_TexMapIndex = 0;
+    }
 };
 
 // the loader
