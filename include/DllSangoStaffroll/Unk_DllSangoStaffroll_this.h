@@ -8,7 +8,9 @@
 struct Unk_DllSangoStaffroll_Node {
     u8 unk_0[0x28];
     Vec3 m_28;
-    u8 unk_34[0x83];
+    u8 unk_34[0x80];
+    u8 m_alpha;  // +0xb4
+    u8 unk_b5[0x2];
     u8 m_b7;
 
     const Vec3 &GetTranslate() const { return m_28; }
@@ -26,6 +28,8 @@ struct Unk_DllSangoStaffroll_this {
     u8 unk_44[0x16];
     u8 m_5a;
     s32 m_5c;
+    u8 unk_60[0x20];
+    f32 m_80;  // +0x80: frame timer
 };
 
 #endif

@@ -5034,7 +5034,7 @@ DllField,000019F0,code.bin,0045A3E8,0045A5EC,sub_0045A5EC,anon,moved
 DllField,000019F8,code.bin,003F6260,003F65CC,sub_003F65CC,anon,moved
 DllField,00001A00,code.bin,003F5E28,003F6194,sub_003F6194,anon,moved
 DllField,00001A08,DllUSGymFlight,00001B30,00001B30,f_DllUSGymFlight_00001B30,anon,same
-DllField,00001A10,DllUSGymFlight,00001AB0,00001AB0,f_DllUSGymFlight_00001AB0,anon,same
+DllField,00001A10,DllUSGymFlight,00001AB0,00001AB0,sub_DllUSGymFlight_00001AB0,anon,same
 DllField,00001A18,DllUSGymFlight,00001FC8,00001FC8,sub_DllUSGymFlight_00001FC8,anon,edge
 DllField,00001A20,code.bin,0013F48C,0013FA78,sub_main_0013FA78,anon,moved
 DllField,00001A28,code.bin,0013222C,00132374,sub_00132374,anon,guess
