@@ -5,7 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
 #include "Unk_main_PokemonValidationListener.h"
-#include "Unk_main_vtable_005DEE44.h"
+#include "Unk_main_Sub003B68C0.h"
 
 // the members this class owns, deleted through slot 1
 struct Unk_main_vtable_005DF144_Owned {
