@@ -13814,7 +13814,7 @@ DllSangoZukan,000005D0,code.bin,0011EA14,0011EAF4,sub_0011EAF4,anon,moved
 DllSangoZukan,000005D8,code.bin,004C8EC8,004C90C4,sub_main_004C90C4,anon,moved
 DllSangoZukan,000005E0,code.bin,00371C04,00371E90,_ZN3gfl3grp22RenderTargetController9SetFlag05Eh,anon,moved
 DllSangoZukan,000005E8,code.bin,0033CA4C,0033CC6C,sub_0033CC6C,anon,moved
-DllSangoZukan,000005F0,code.bin,0033C968,0033CB50,sub_main_0033CB50,anon,moved
+DllSangoZukan,000005F0,code.bin,0033C968,0033CB50,sub_0033CB50,anon,moved
 DllSangoZukan,000005F8,code.bin,0014E3AC,0014E3E4,sub_main_0014E3E4,anon,moved
 DllSangoZukan,00000600,code.bin,0013F2F0,0013F8DC,sub_0013F8DC,anon,moved
 DllSangoZukan,00000608,code.bin,0015EBCC,0015EBE0,sub_0015EBE0,anon,moved
