@@ -17372,6 +17372,7 @@ DllBox:0x00002148,sub_DllBox_00002148,src/DllBox/landlint/DllBox_00002148.cpp,b1
 DllBox:0x000024E0,sub_DllBox_000024E0,src/DllBox/landlint/fpreg/DllBox_000024E0.cpp,76aec7eb21b291ba
 DllBox:0x000039E8,sub_DllBox_000039E8,src/DllBox/landlint/O2/DllBox_000039E8.cpp,87cae189cb6062a8
 DllBox:0x00003DC8,sub_DllBox_00003DC8,src/DllBox/landlint/fpreg/DllBox_00003DC8.cpp,bc712baf49fc62e4
+DllBox:0x00004510,sub_DllBox_00004510,src/DllBox/g6t6770/DllBox_00004510.cpp,b4b9bb4483e0136a
 DllBox:0x00004778,f_DllBox_00004778,src/DllBox/generated/tiny_000.cpp,4294da2d0f2b7ca9
 DllBox:0x00004C04,sub_DllBox_00004C04,src/DllBox/landlint/DllBox_00004C04.cpp,a3ddc15b5fd56071
 DllBox:0x00005CA8,sub_DllBox_00005CA8,src/DllBox/landlint/fpreg/DllBox_00005CA8.cpp,2fbe8d64bdb2695f
@@ -17428,6 +17429,7 @@ DllBox:0x00010748,sub_DllBox_00010748,src/DllBox/landlint/DllBox_00010748.cpp,d4
 DllBox:0x00010BC0,sub_DllBox_00010BC0,src/DllBox/m2c/DllBox_00010BC0.cpp,0c7dd8ae61bce489
 DllBox:0x00010C3C,sub_DllBox_00010C3C,src/DllBox/landlint/DllBox_00010C3C.cpp,024689110e1d7878
 DllBox:0x00010D08,sub_DllBox_00010D08,src/DllBox/landlint/fpreg/DllBox_00010D08.cpp,faa30a3d0028bd13
+DllBox:0x0001114C,sub_DllBox_0001114C,src/DllBox/g6t6770/DllBox_0001114C.cpp,bce839168d0b9e37
 DllBox:0x00011198,sub_DllBox_00011198,src/DllBox/landlint/O2/DllBox_00011198.cpp,1d476630a4798af8
 DllBox:0x000111F8,sub_DllBox_000111F8,src/DllBox/landlint/fpreg/DllBox_000111F8.cpp,a510fbd212decab7
 DllBox:0x000112B0,sub_DllBox_000112B0,src/DllBox/landlint/DllBox_000112B0.cpp,70fdf9e13feb8bc3
@@ -17763,6 +17765,7 @@ DllContest:0x0000A654,sub_DllContest_0000A654,src/DllContest/m2c/DllContest_0000
 DllContest:0x0000AC0C,sub_DllContest_0000AC0C,src/DllContest/landlint/fpreg/DllContest_0000AC0C.cpp,c0c530a9da705827
 DllContest:0x0000AD0C,sub_DllContest_0000AD0C,src/DllContest/landlint/fpreg/DllContest_0000AD0C.cpp,2935f3d643397db0
 DllContest:0x0000AE84,sub_DllContest_0000AE84,src/DllContest/DllContest_0000AE84.cpp,58a81d3764876549
+DllContest:0x0000B0E8,sub_DllContest_0000B0E8,src/DllContest/DllContest_0000B0E8.cpp,77b2ef601100a502
 DllContest:0x0000B15C,sub_DllContest_0000B15C,src/DllContest/landlint/DllContest_0000B15C.cpp,28ab70a830d487ff
 DllContest:0x0000B334,_ZN16Unk_DllContestUi21f_DllContest_0000B334Ejij,src/DllContest/DllContest_0000B334.cpp,bcaa15fb98586038
 DllContest:0x0000B3B0,sub_DllContest_0000B3B0,src/DllContest/landlint/fpreg/DllContest_0000B3B0.cpp,9ae0fac26bde0afb
@@ -23682,6 +23685,7 @@ DllKawaigari:0x0001B51C,sub_DllKawaigari_0001B51C,src/DllKawaigari/landlint/fpre
 DllKawaigari:0x0001C130,sub_DllKawaigari_0001C130,src/DllKawaigari/landlint/DllKawaigari_0001C130.cpp,22bb63c24c6c5f1a
 DllKawaigari:0x0001CB38,sub_DllKawaigari_0001CB38,src/DllKawaigari/landlint/fpreg/DllKawaigari_0001CB38.cpp,be2083c9912a751b
 DllKawaigari:0x0001D7C8,_ZN6KgHost4PlayEiji,src/DllKawaigari/KgHost.cpp,4b2ef9a474a05f46
+DllKawaigari:0x0001D838,sub_DllKawaigari_0001D838,src/DllKawaigari/DllKawaigari_0001D838.cpp,1eb8163f453e13ee
 DllKawaigari:0x0001DD28,sub_DllKawaigari_0001DD28,src/DllKawaigari/landlint/fpreg/DllKawaigari_0001DD28.cpp,c499bdcad4d769dd
 DllKawaigari:0x0001DE44,_ZN6KgHost8SetScaleEf,src/DllKawaigari/KgHost.cpp,5200afd10424cfb3
 DllKawaigari:0x0001DE80,_ZN6KgHost12SetFlag0PairEij,src/DllKawaigari/KgHost.cpp,3e363c9046635ff3
@@ -23882,6 +23886,7 @@ DllKawaigari:0x00040E04,sub_DllKawaigari_00040E04,src/DllKawaigari/landlint/fpre
 DllKawaigari:0x00040E80,f_DllKawaigari_00040E80,src/DllKawaigari/generated/tiny_000.cpp,f80a9eab497e218a
 DllKawaigari:0x00040E9C,sub_DllKawaigari_00040E9C,src/DllKawaigari/landlint/DllKawaigari_00040E9C.cpp,e3ac5107821b072e
 DllKawaigari:0x00040EEC,sub_DllKawaigari_00040EEC,src/DllKawaigari/landlint/DllKawaigari_00040EEC.cpp,191645554ab85dc1
+DllKawaigari:0x00040F50,sub_DllKawaigari_00040F50,src/DllKawaigari/DllKawaigari_00040F50.cpp,0daa0049766d9f31
 DllKawaigari:0x00040FE0,f_DllKawaigari_00040FE0,src/DllKawaigari/generated/tiny_000.cpp,7d77cbbeef27a72b
 DllKawaigari:0x0004100C,sub_DllKawaigari_0004100C,src/DllKawaigari/landlint/DllKawaigari_0004100C.cpp,06835ee1defa33fa
 DllKawaigari:0x0004108C,sub_DllKawaigari_0004108C,src/DllKawaigari/landlint/DllKawaigari_0004108C.cpp,25d2ef00e3557ef2
@@ -24647,6 +24652,7 @@ DllPorocCase:0x000082E4,sub_DllPorocCase_000082E4,src/DllPorocCase/landlint/DllP
 DllPorocCase:0x00008430,sub_DllPorocCase_00008430,src/DllPorocCase/landlint/DllPorocCase_00008430.cpp,15459454b4fb4ebd
 DllPorocCase:0x00008EE8,sub_DllPorocCase_00008EE8,src/DllPorocCase/DllPorocCase_00008EE8.cpp,74baa842d7dd852c
 DllPorocCase:0x00008F68,sub_DllPorocCase_00008F68,src/DllPorocCase/landlint/O2/DllPorocCase_00008F68.cpp,e761a58295fab008
+DllPorocCase:0x00009184,sub_DllPorocCase_00009184,src/DllPorocCase/DllPorocCase_00009184.cpp,3c4c3930e11d4443
 DllPorocCase:0x000095D0,sub_DllPorocCase_000095D0,src/DllPorocCase/landlint/DllPorocCase_000095D0.cpp,1c9c99c4a8561346
 DllPorocCase:0x000096C4,sub_DllPorocCase_000096C4,src/DllPorocCase/landlint/DllPorocCase_000096C4.cpp,1904ceed47e60966
 DllPorocCase:0x00009B4C,sub_DllPorocCase_00009B4C,src/DllPorocCase/m2c/DllPorocCase_00009B4C.cpp,e38e4350e58b06c1
@@ -26243,6 +26249,7 @@ DllSequence:0x0000B9DC,f_DllSequence_0000B9DC,src/DllSequence/generated/tiny_000
 DllSequence:0x0000B9E0,f_DllSequence_0000B9E0,src/DllSequence/generated/tiny_000.cpp,1973a5cb422fcb36
 DllSequence:0x0000B9E4,sub_DllSequence_0000B9E4,src/DllSequence/landlint/DllSequence_0000B9E4.cpp,1abf54959a875630
 DllSequence:0x0000BA4C,sub_DllSequence_0000BA4C,src/DllSequence/landlint/DllSequence_0000BA4C.cpp,f81637088351e765
+DllSequence:0x0000BA90,sub_DllSequence_0000BA90,src/DllSequence/DllSequence_0000BA90.cpp,7e6605c0b8f62f45
 DllSequence:0x0000BAD8,f_DllSequence_0000BAD8,src/DllSequence/generated/tiny_000.cpp,ef060437aeb106b0
 DllSequence:0x0000BADC,f_DllSequence_0000BADC,src/DllSequence/unsorted/f_DllSequence_0000BADC.cpp,0dbb49f7497dbc5e
 DllSequence:0x0000BB28,sub_DllSequence_0000BB28,src/DllSequence/landlint/DllSequence_0000BB28.cpp,a9f3ed3ae85deda2
@@ -26354,6 +26361,7 @@ DllSequence:0x0000E15C,sub_DllSequence_0000E15C,src/DllSequence/landlint/DllSequ
 DllSequence:0x0000E190,f_DllSequence_0000E190,src/DllSequence/generated/tiny_000.cpp,bd5a3d0a54afde56
 DllSequence:0x0000E194,f_DllSequence_0000E194,src/DllSequence/generated/tiny_000.cpp,72098340bb9e5e12
 DllSequence:0x0000E198,f_DllSequence_0000E198,src/DllSequence/unsorted/f_DllSequence_0000E198.cpp,2f178d228a52a1bc
+DllSequence:0x0000E1AC,sub_DllSequence_0000E1AC,src/DllSequence/fpreg/DllSequence_0000E1AC.cpp,fb7247d297ecf8f2
 DllSequence:0x0000E244,sub_DllSequence_0000E244,src/DllSequence/autoport/DllSequence_0000E244.cpp,6bb3578c292426c5
 DllSequence:0x0000E30C,f_DllSequence_0000E30C,src/DllSequence/generated/tiny_000.cpp,9a5af54fd637d865
 DllSequence:0x0000E310,f_DllSequence_0000E310,src/DllSequence/generated/tiny_000.cpp,b50e7e60589e4c09
@@ -26462,6 +26470,7 @@ DllSequence:0x0000FA88,sub_DllSequence_0000FA88,src/DllSequence/autoport/SeqStep
 DllSequence:0x0000FAE8,f_DllSequence_0000FAE8,src/DllSequence/generated/tiny_000.cpp,8d3d91b32a5ad4ca
 DllSequence:0x0000FAEC,f_DllSequence_0000FAEC,src/DllSequence/generated/tiny_000.cpp,66d1e063645b52c1
 DllSequence:0x0000FAF0,sub_DllSequence_0000FAF0,src/DllSequence/m2c/DllSequence_0000FAF0.cpp,60bca130406341cf
+DllSequence:0x0000FB34,sub_DllSequence_0000FB34,src/DllSequence/fpreg/DllSequence_0000FB34.cpp,4ef16221a894f7f3
 DllSequence:0x0000FD50,f_DllSequence_0000FD50,src/DllSequence/generated/tiny_000.cpp,9af7af876424c4b3
 DllSequence:0x0000FD54,f_DllSequence_0000FD54,src/DllSequence/generated/tiny_000.cpp,771dcdd3612a848c
 DllSequence:0x0000FD58,f_DllSequence_0000FD58,src/DllSequence/generated/tiny_000.cpp,c469f7c4d2af4985
@@ -26600,6 +26609,7 @@ DllSequence:0x000121B0,f_DllSequence_000121B0,src/DllSequence/unsorted/f_DllSequ
 DllSequence:0x000121C0,sub_DllSequence_000121C0,src/DllSequence/landlint/DllSequence_000121C0.cpp,9befa7841944117a
 DllSequence:0x0001230C,f_DllSequence_0001230C,src/DllSequence/generated/tiny_000.cpp,46b8ba6317b305bf
 DllSequence:0x00012310,f_DllSequence_00012310,src/DllSequence/generated/tiny_000.cpp,363ad92f939a8514
+DllSequence:0x00012314,sub_DllSequence_00012314,src/DllSequence/fpreg/DllSequence_00012314.cpp,8fad2f60b3ff022e
 DllSequence:0x000123D8,sub_DllSequence_000123D8,src/DllSequence/DllSequence_000123D8.cpp,ddeecfecda9c3622
 DllSequence:0x000124C8,f_DllSequence_000124C8,src/DllSequence/generated/tiny_000.cpp,cfab22bb569cb99e
 DllSequence:0x000124F0,Unk_DllSequence_vtable_00019398D0Ev,src/DllSequence/unsorted/Structors.cpp,42644c1d35b483d8
