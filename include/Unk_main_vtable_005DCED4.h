@@ -11,7 +11,7 @@ void sub_00126174(s32 a, s32 b, s32 c);
 //   base PssProfileCategory at +0x0 (Unk_main_vtable_005DCE84)
 class Unk_main_vtable_005DCED4 : public Unk_main_vtable_005DCE84 {
 public:
-    Unk_main_vtable_005DCED4(const Unk_main_ProfileLinePos &pos, u32 height, u32 question, u32 answer, u8 selectable, u8 index)
+    Unk_main_vtable_005DCED4(const Unk_main_ProfileLinePos &pos, u32 height, u32 question, u32 answer, s32 selectable, u32 index)
         : Unk_main_vtable_005DCE84(pos, height, 0)
     {
         if (question >= 0x11) {
