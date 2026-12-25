@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBag_0000628C(void *a0);
+class Unk_DllBag_vtable_00015C68;
+extern "C" s32 sub_DllBag_0000628C(Unk_DllBag_vtable_00015C68 *self);
 
 #endif
