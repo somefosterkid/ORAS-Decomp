@@ -26,6 +26,17 @@ struct Unk_main_00345B98_Screen {
     Unk_main_00345B98_System *m_5c;
 };
 
+// Text colour, read as one word by sub_main_00362828 and set byte by byte by its callers.
+union Unk_main_00345B98_Color {
+    u32 m_value;
+    struct {
+        u8 r;
+        u8 g;
+        u8 b;
+        u8 a;
+    } m_rgba;
+};
+
 // The checker of an actor list: sub_main_001EA0C4 constructs it, sub_main_001EA158 destroys it (0xa0 bytes).
 struct Unk_main_00345B98_Checker {
     const void *m_vtable;
@@ -65,6 +76,7 @@ Unk_main_00345B98_Layout *sub_main_004C4DE0(Unk_main_00345B98_Screen *screen, u3
 void sub_main_00365720(Unk_main_00345B98_Drawer *drawer, Unk_main_00345B98_Layout *layout, u32 pane, u32 texture, u32 id);
 void sub_main_0033DD4C(Unk_main_00345B98_Screen *screen, u32 layout, u32 pane, s32 message);
 void sub_main_00361A10(Unk_main_00345B98_System *system, u32 layout, u32 pane, u32 visible);
+void sub_main_00362828(Unk_main_00345B98_System *system, u32 layout, u32 pane, const Unk_main_00345B98_Color *upper, const Unk_main_00345B98_Color *lower);
 Unk_main_00345B98_Pane *sub_main_004C8C88(Unk_main_00345B98_Layout *layout, u32 pane);
 
 Unk_main_vtable_005DFA2C *sub_main_0041F3B8(void *self, Unk_main_Heap *heap, Unk_main_Heap *deviceHeap, u32 count, void *archive, u32 extra);
