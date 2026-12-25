@@ -26,7 +26,7 @@ struct Unk_main_FieldWorld {
     Unk_main_UnitRecordList m_8d40;
     Unk_main_UnitRecordList m_db70;
     Unk_main_UnitOwnData m_129a0;
-    u8 m_pad129d0[0x13588 - 0x129d0];
+    u8 m_pad129d8[0x13588 - 0x129d8];
     u8 m_13588;   // bit 0: sub_main_0045E480 records nothing while set
     u8 m_pad13589[0x14f68 - 0x13589];
     Unk_sub_0012FF58_Arg0 m_14f68;
@@ -51,6 +51,7 @@ struct Unk_main_FieldRefs {
 struct Unk_main_FieldHolder {
     u8 m_pad00[0x1c];
     Unk_main_FieldRefs m_1c;
+    struct Unk_main_00176130_Obj *m_3c;
 };
 
 // the list at +0xDB70 of the world block: look a key up, take its record out
