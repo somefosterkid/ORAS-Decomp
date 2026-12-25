@@ -1,5 +1,6 @@
 //! 0x0048AA28 sub_main_0048AA28
 #include "types.h"
+#include "Unk_main_vtable_005DE154.h"
 #include "proto/sub_main_0039D828.h"
 #include "proto/sub_main_0039E1B8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
