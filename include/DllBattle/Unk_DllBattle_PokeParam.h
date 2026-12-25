@@ -88,7 +88,8 @@ struct Unk_DllBattle_PokeParam {
     s16 m_fa;
     s16 m_fc;
     s16 m_fe;
-    u8 m_100[11];
+    u8 m_100[4];
+    s8 m_rank[7];   // +0x104: stat stages, 6 = neutral (00024290)
     u8 unk_10b;
     u8 m_10c[10];
     Unk_DllBattle_PokeMove m_116[4];
