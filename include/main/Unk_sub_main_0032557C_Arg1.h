@@ -5,11 +5,12 @@
 #include "types.h"
 #include "main/Unk_sub_main_0032557C_Arg0.h"
 
+struct Unk_sub_00320AF0_Arg0;
 struct Unk_sub_main_0032557C_Arg1 {
     u8 pad_0[4];
     u8 m_4;
     u8 pad_5[123];
-    s32 m_80;
+    Unk_sub_00320AF0_Arg0 *m_80;
     Unk_sub_main_0032557C_Arg0 *m_84;
 };
 
