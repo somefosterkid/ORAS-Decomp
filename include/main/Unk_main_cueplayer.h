@@ -10,7 +10,7 @@ struct Unk_main_Cue {
     u8 m_1c;
     u8 m_1d[7];
     u32 m_id;      // +0x24
-    u8 m_28;
+    s8 m_28;
     u8 m_29;
 };
 
@@ -19,7 +19,10 @@ struct Unk_sub_main_003FEE80_Arg0;
 struct Unk_main_CuePlayer {
     u8 m_00[0x18];
     void *m_pool;  // +0x18
-    u8 m_1c[0x38];
+    struct Unk_DllField_000245F8_Link *m_1c;  // +0x1c
+    u8 m_20[0x28];
+    class FieldMgr48 *m_48;  // +0x48
+    u8 m_4c[8];
     Unk_sub_main_003FEE80_Arg0 *m_target;  // +0x54
 };
 

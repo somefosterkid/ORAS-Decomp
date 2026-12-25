@@ -73,4 +73,6 @@ public:
     u8 m_110;  // +0x110, a print is running
 };
 
+void f_DllField_0007444C(void *self);
+
 #endif

@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLUSSECRETBASE_SUB_DLLUSSECRETBASE_000003E8_H
+#define INCLUDE_DLLUSSECRETBASE_SUB_DLLUSSECRETBASE_000003E8_H
+
+#include "types.h"
+
+extern "C" void *sub_DllUSSecretBase_000003E8(void);
+
+#endif

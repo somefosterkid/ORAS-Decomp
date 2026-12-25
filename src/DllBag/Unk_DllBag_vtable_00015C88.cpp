@@ -13,6 +13,7 @@ static void DestroySlot(Unk_DllBag_vtable_00015C88_Poly **slot) {
 }
 
 //! DllBag:0x00013B80 Unk_DllBag_vtable_00015C88::~Unk_DllBag_vtable_00015C88@D0
+//! DllBag:0x00013C04 Unk_DllBag_vtable_00015C88::~Unk_DllBag_vtable_00015C88@D1
 Unk_DllBag_vtable_00015C88::~Unk_DllBag_vtable_00015C88() {
     DestroySlot(&m_60);
     sub_DllBag_00000C30(m_c);

@@ -1,4 +1,7 @@
 // from lovinitvernon/oras-decomp (CC0), src/main/gfl/grp/g3d/AnimationSlots.cpp
+#include "Unk_main_vtable_005E0F20.h"
+#include "main/sub_main_004CB0AC.h"
+#include "main/sub_main_004CB458.h"
 #include "types.h"
 #include "main/upstream/AnimationSlots.h"
 
@@ -292,7 +295,7 @@ extern "C" bool sub_004CBD78(Unk_main_Object8C* object) {
 }
 
 //! 0x004CB0AC sub_004CB0AC
-extern "C" bool sub_004CB0AC(Unk_main_Object90* model, u32 index) {
+extern "C" bool sub_004CB0AC(Unk_main_vtable_005E0F20* model, u32 index) {
     return AskAt17(model, index);
 }
 
@@ -307,6 +310,6 @@ extern "C" bool sub_004CB5EC(Unk_main_Object90* model, u32 index) {
 }
 
 //! 0x004CB458 sub_main_004CB458
-extern "C" bool sub_main_004CB458(Unk_main_Object90* model, u32 index) {
+extern "C" bool sub_main_004CB458(Unk_main_vtable_005E0F20* model, u32 index) {
     return AskAt15(model, index);
 }

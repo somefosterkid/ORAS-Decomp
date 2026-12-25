@@ -6,11 +6,11 @@
 #include "proto/sub_main_001399F0.h"
 #include "main/Unk_main_struct_0043E278.h"
 #include "main/Unk_main_struct_0043E278_A1.h"
-#include "Unk_Rec12_001399F0.h"
+#include "Unk_Time64.h"
 
 extern "C" void sub_main_0043E278(Unk_main_struct_0043E278 *arg0, Unk_main_struct_0043E278_A1 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 *rt_1;
-    Unk_Rec12_001399F0 rec_0;
+    Unk_Time64 rec_0;
     s32 temp_r5;
     s32 var_r0;
     s32 head = arg0->m_0 & ~0x7F000000;
@@ -36,10 +36,10 @@ extern "C" void sub_main_0043E278(Unk_main_struct_0043E278 *arg0, Unk_main_struc
             g_78[1] = hi;
         }
         arg0->m_80 = (s8) arg4;
-        sub_main_001399F0((s32 *)&rec_0);
-        sub_main_0012B724((s32 *)&rec_0);
-        temp_r5 = sub_main_0012FBDC((s32 *)&rec_0);
-        sub_00126174((s32 *)&rec_0);
+        sub_main_001399F0(&rec_0);
+        sub_main_0012B724(&rec_0);
+        temp_r5 = sub_main_0012FBDC(&rec_0);
+        sub_00126174(&rec_0);
         arg0->m_4 = temp_r5;
     }
 }

@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_MAIN_003F65CC_H
 
 #include "types.h"
+#include "field/mmodel/MoveModel.h"
 
-extern "C" void sub_main_003F65CC(void *a0, void *a1, s32 a2);
+extern "C" void sub_main_003F65CC(Unk_MoveModel_Owner8B4 *owner, field::mmodel::MoveModel *model, s32 index);
 
 #endif

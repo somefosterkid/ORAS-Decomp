@@ -44,7 +44,8 @@ struct FieldTblEnt
 {
     u16 m_00;
     u16 m_02;
-    u16 m_04;
+    u8 m_04;
+    u8 m_05;
     u16 m_06;
     u16 m_08;
     u16 m_0a;
@@ -58,8 +59,8 @@ extern FieldTblEnt data_DllField_000F1E24[];
 struct FieldTblUser
 {
     u8* m_00;
-    u32 m_04;
-    u32 m_08;
+    void* m_04;
+    void* m_08;
     u32 m_0c;
 };
 

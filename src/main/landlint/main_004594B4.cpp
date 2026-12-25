@@ -5,10 +5,10 @@
 #include "HeapNew.h"
 #include "Unk_main_vtable_005E02F8.h"
 #include "Unk_main_0039DE78.h"
-#include "main/Unk_main_BoxData.h"
+#include "main/Unk_BoxStorage.h"
 #include "proto/sub_main_003B3BFC.h"
 #include "proto/sub_main_004D2B98.h"
-extern "C" void sub_main_004594B4(Unk_main_BoxData *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6, Unk_main_vtable_005DE8D4 *arg7, Unk_main_Heap *arg8) {
+extern "C" void sub_main_004594B4(Unk_BoxStorage *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6, Unk_main_vtable_005DE8D4 *arg7, Unk_main_Heap *arg8) {
     void *sp0;
     void *temp_r0;
     Unk_main_vtable_005DE8D4_Record *temp_sl;
@@ -26,7 +26,7 @@ extern "C" void sub_main_004594B4(Unk_main_BoxData *arg0, s32 arg1, s32 arg2, s3
     while (arg6 > var_fp) {
             var_r4 = 0;
             while (var_r4 < arg5) {
-                temp_sl = &arg0->m_4[arg1][arg2 + (var_fp * 6) + var_r4];
+                temp_sl = &arg0->m_boxes[arg1][arg2 + (var_fp * 6) + var_r4];
                 memcpy(var_r6, temp_sl, sizeof(Unk_main_vtable_005DE8D4_Record));
                 sub_main_004D2B98(arg7, temp_sl);
                 var_r4 += 1;
@@ -41,7 +41,7 @@ extern "C" void sub_main_004594B4(Unk_main_BoxData *arg0, s32 arg1, s32 arg2, s3
             while (var_r4_2 < arg5) {
                 arg7->Load(var_r6_2);
                 if (sub_004D3078(arg7) == 0) {
-                    memcpy(&arg0->m_4[arg3][arg4 + (var_sl * 6) + var_r4_2], var_r6_2, sizeof(Unk_main_vtable_005DE8D4_Record));
+                    memcpy(&arg0->m_boxes[arg3][arg4 + (var_sl * 6) + var_r4_2], var_r6_2, sizeof(Unk_main_vtable_005DE8D4_Record));
                 }
                 var_r4_2 += 1;
                 var_r6_2 += 1;

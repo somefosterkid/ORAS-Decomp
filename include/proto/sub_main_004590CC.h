@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_004590CC(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
+struct Unk_BoxStorage;
+struct Unk_main_vtable_005DE8D4;
+extern "C" s32 sub_main_004590CC(Unk_BoxStorage *self, Unk_main_vtable_005DE8D4 *out, u32 box, u32 slot, Unk_main_vtable_005DE8D4 *reader);
 
 #endif

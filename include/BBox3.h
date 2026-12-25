@@ -7,6 +7,10 @@
 struct BBox3 {
     Vec3 min;
     Vec3 max;
+    void Set(const Vec3 &mn, const Vec3 &mx) {
+        min = mn;
+        max = mx;
+    }
 };
 
 #endif

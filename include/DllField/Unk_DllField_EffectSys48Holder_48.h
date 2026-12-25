@@ -4,6 +4,7 @@
 
 #include "types.h"
 struct FieldCmdsBEntTable;
+struct Unk_DllField_Obj_0001E110;
 struct Unk_DllField_EffectSys48Holder_48_164;
 struct Unk_DllField_EffectSys48Holder_48_1A0;
 struct Unk_DllField_EffectSys48Holder_48_60;
@@ -15,7 +16,7 @@ struct Unk_DllField_EffectSys48Holder_48 {
     u8 pad_64[0x9c];
     u8 *m_100;  // +0x100, landlint_m2c owner fold
     s32 m_104;  // +0x104, landlint_m2c owner fold
-    s32 m_108;
+    Unk_DllField_Obj_0001E110 *m_108;
     u8 *m_10c;  // +0x10c, landlint_m2c owner fold
     u8 pad_110[0x54];
     Unk_DllField_EffectSys48Holder_48_164 *m_164;  // +0x164, landlint_m2c owner fold

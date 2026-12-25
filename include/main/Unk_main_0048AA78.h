@@ -3,8 +3,15 @@
 #include "Unk_main_0039DE78.h"
 
 // one of the six 0x28-byte cells that follow the 0x40-byte base object
+// a resource with a name dictionary at the self-relative offset +0x1C (0x004CCA8C)
+struct Unk_main_0048AA78_Res {
+    u8 m_0[0x1C];
+    s32 m_dicOffset;
+};
+
 struct Unk_main_0048AA78_Cell {
-    u8 unk_00[0x24];
+    u8 unk_00[0x20];
+    Unk_main_0048AA78_Res *m_20;
     s8 m_24;
     s8 m_25;
     s8 m_26;

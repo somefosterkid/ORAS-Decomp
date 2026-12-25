@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_DllTownmap_000003B8(s32 a0, s32 a1);
+struct Unk_Table3C;
+struct Unk_Table3C_Rec;
+extern "C" Unk_Table3C_Rec *sub_DllTownmap_000003B8(Unk_Table3C *table, u32 index);
 
 #endif

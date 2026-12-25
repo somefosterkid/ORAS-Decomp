@@ -1,4 +1,6 @@
 //! DllField:0x000C0FFC _ZN28Unk_DllField_vtable_0010AEB8D1Ev
+//@flags: fpreg
+//! DllField:0x000EA08C _ZThn56_N28Unk_DllField_vtable_0010AEB8D0Ev
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_0010AEB8.h"
 #include "DllField/Unk_DllField_Misc3.h"

@@ -3,8 +3,6 @@
 #include "types.h"
 #include "DllUSSecretBase/SecretBaseRayHits.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_struct_0000702C.h"
-extern "C" void sub_DllUSSecretBase_0000712C(void *, u32, u32, SecretBaseRay *);
-extern "C" s32 sub_DllUSSecretBase_00000460(u32, const SecretBaseRay *, SecretBaseRayHits *, u32);
 
 extern "C" s32 sub_DllUSSecretBase_0000702C(Unk_DllUSSecretBase_struct_0000702C *self, u32 a, u32 b, f32 *out) {
     SecretBaseRayHits hits;
