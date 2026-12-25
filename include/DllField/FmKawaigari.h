@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "HeapNew.h"
+#include "gfl/grp/RenderTargetController.h"
 #include "Vec3.h"
 #include "DllField/Unk_DllField_CamUpdate.h"
 
@@ -15,8 +16,10 @@ struct Unk_DllField_FM_Heaps {
 };
 
 struct Unk_DllField_FM_Env {
-    u32 m_0;
+    void *m_0;  // the layout system (first argument of sub_003720D0, DllField:0x000C5F64)
     Unk_DllField_FM_Heaps m_4;
+    u32 m_c;
+    Unk_main_Heap *m_10;  // the heap of the layouts (DllField:0x000C5F64)
 };
 
 // the resource block; only the addresses of these places are taken
@@ -97,9 +100,11 @@ struct Unk_DllField_FM_Entry {
     s32 m_10;
 };
 
+// one of the four layouts of a menu (DllField:0x000C5F64)
 struct Unk_DllField_FM_Word {
-    u32 m_0;
-    u32 unk_4;
+    gfl::grp::RenderTargetController *m_0;
+    u8 m_4;  // the screen, Unk_DllField_struct_00073794_A1::m_18
+    u8 m_5;  // 1 once created
 };
 
 class Unk_DllField_sub_00071524 {
