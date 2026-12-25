@@ -6,11 +6,7 @@
 
 #include "proto/f_DllBattle_000003A8.h"
 struct Unk_DllBattle_Slot;
-// only the flag byte the command steps test is known here
-struct Unk_DllBattle_Ctx {
-    u8 m_unk00[0x81c];
-    u8 m_81c;
-};
+struct Unk_DllBattle_Ctx;
 struct Unk_DllBattle_Target;
 struct Unk_DllBattle_SlotTable;
 struct Unk_DllBattle_Obj2;
