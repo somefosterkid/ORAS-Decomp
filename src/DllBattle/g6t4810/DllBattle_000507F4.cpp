@@ -7,7 +7,7 @@
 #include "DllBattle/sub_DllBattle_000508A8.h"
 #include "DllBattle/sub_DllBattle_00050884.h"
 
-extern "C" void sub_DllBattle_000507F4(Btl_Rec38 *factor, Unk_BattleActCtx *ctx, s32 monId) {
+extern "C" void sub_DllBattle_000507F4(Unk_000508A8 *factor, Unk_BattleActCtx *ctx, s32 monId) {
     if (sub_DllBattle_00071668(2) != monId) {
         return;
     }

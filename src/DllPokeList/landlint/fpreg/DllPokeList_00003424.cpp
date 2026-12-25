@@ -4,7 +4,7 @@
 #include "DllPokeList/Unk_DllPokeListVtable_000129D4.h"
 #include "DllPokeList/Unk_DllPokeList_ListParam.h"
 #include "DllPokeList/PokeListCursor.h"
-extern "C" void sub_DllPokeList_0000040C(u32 h, u32 flag);
+extern "C" void sub_DllPokeList_0000040C(PokeListMessageBox *h, u32 flag);
 extern "C" s32 sub_DllPokeList_00008378(Unk_DllPokeListVtable_000129D4 *m);
 extern "C" void sub_DllPokeList_000083DC(Unk_DllPokeListVtable_000129D4 *m, u32 a, int b, int c);
 extern "C" void sub_DllPokeList_00008A40(Unk_DllPokeListVtable_000129D4 *m);

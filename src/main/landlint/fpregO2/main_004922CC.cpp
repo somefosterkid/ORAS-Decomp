@@ -11,7 +11,7 @@ extern "C" Unk_Object_004922CC *sub_main_00380C6C(void *memory);
 extern "C" void *sub_main_004C8810(Unk_Image_004922CC *image);
 extern "C" const Unk_Rodata_00595CC4 data_00595CC4;
 
-extern "C" Unk_Object_004922CC *sub_main_004922CC(Unk_Owner_004922CC *owner, s32 arg1, Unk_Image_004922CC *image)
+extern "C" Unk_Object_004922CC *sub_main_004922CC(Unk_Owner_004922CC *owner, Unk_Source_004922CC *arg1, Unk_Image_004922CC *image)
 {
     Unk_Desc_004922CC desc;
     desc.m_0 = sub_main_00164A34(sub_main_004C8810(image));

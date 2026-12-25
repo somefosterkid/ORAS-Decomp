@@ -7,8 +7,6 @@
 
 extern "C" s32 sub_main_0016FE88(void);
 extern "C" void sub_main_001F1818(u32);
-extern u32 data_0066E1A8;
-extern Unk_001F11D4State data_00616DD0;
 extern u8 data_0061E408;
 extern const char data_0059EEBC[];
 
