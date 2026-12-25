@@ -9,8 +9,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSPassage_vtable_000034E0_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllUSPassage_vtable_000034E0_Poly();  // slots 0,1 (deleted through slot 1)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -28,6 +27,11 @@ struct Unk_DllUSPassage_vtable_000034E0_Poly {
     virtual void vf16(u32 a1, u32 a2);
     virtual void vf17();
     virtual void vf18(u32 a1, u32 a2);
+};
+
+// objects of +0xa4/+0xa8, only known to be deleted through their virtual destructor
+struct Unk_DllUSPassage_000034E0_ItemA4 {
+    virtual ~Unk_DllUSPassage_000034E0_ItemA4();
 };
 
 // module DllUSPassage; vtable of 14 slots
@@ -63,8 +67,7 @@ public:
     u8 unk_29[0x33];
     u32 m_5c[6];  // +0x5c: filled one per matching list entry (00001D5C)
     u8 unk_74[0x30];
-    void * m_a4;  // +0xa4, 1 fn
-    void * m_a8;  // +0xa8, 1 fn
+    Unk_DllUSPassage_000034E0_ItemA4 *m_a4[2];  // +0xa4, deleted by 00001994
     Unk_DllUSPassage_vtable_000034E0_Poly *m_ac;  // +0xac, 1 fn, slots called 0x4
     Unk_DllUSPassage_vtable_000034E0_Poly *m_b0;  // +0xb0, 1 fn, slots called 0x4
     void * m_b4;  // +0xb4, 1 fn
