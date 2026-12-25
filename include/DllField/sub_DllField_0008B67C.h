@@ -5,6 +5,6 @@
 #include "MathTypes.h"
 #include "DllField/FieldTrainerEye.h"
 
-extern "C" void sub_DllField_0008B67C(FieldMoveQuery *query, Vec4 *out, s32 a2);
+extern "C" void sub_DllField_0008B67C(FieldMoveQuery *query, Vec4 *out);
 
 #endif

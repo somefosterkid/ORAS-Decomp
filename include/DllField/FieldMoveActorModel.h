@@ -14,7 +14,10 @@ class FieldMgr48;
 // the manager object at +0x8b4 is the one FieldEvActor.h declares
 typedef struct FieldEvMgr FieldMoveActorSys;
 
-struct FieldMoveActor {
+// the placeholder name some callees give the actor
+struct Unk_DllField_A5858_Obj {};
+
+struct FieldMoveActor : Unk_DllField_A5858_Obj {
     u8 pad_0[0x87C];
     f32 m_87c;
     u8 pad_880[0xE];

@@ -14,8 +14,8 @@
 static __forceinline bool IsName(char *name, const char *s) {
     return sub_DllField_00002308(name, s) == 0;
 }
-extern "C" u32 sub_DllField_0004D1F8(FieldScriptCtx *ctx, const Unk_DllField_MenuArgs_0004D1F8 *args) {
-    void *text = 0;
+extern "C" u32 sub_DllField_0004D1F8(FieldScriptVm *ctx, const Unk_DllField_MenuArgs_0004D1F8 *args) {
+    cell *text = 0;
     sub_DllField_000022E8(ctx, args->m_4, &text);
     char name[8];
     sub_DllField_000022F0(name, text, 0, 8);

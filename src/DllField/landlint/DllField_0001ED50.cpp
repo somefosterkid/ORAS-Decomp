@@ -21,7 +21,7 @@ extern "C" void sub_DllField_0001ED50(Unk_DllField_vtable_001073B0 *arg0, Unk_Dl
         arg2->m_14 = 0;
         Vec4 sp0;
         FieldMoveQuery *arg3_c_t54 = arg3;
-        sub_DllField_0008B67C(arg3_c_t54, &sp0, 0);
+        sub_DllField_0008B67C(arg3_c_t54, &sp0);
         temp_r0 = sub_DllField_00001150(temp_r6_c, &sp0);
         if (temp_r0 == -1) {
             var_r0 = arg2_s->m_180;
