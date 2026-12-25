@@ -30,6 +30,14 @@ struct Unk_FieldUnit_Item_004E7428 {
     u64 m_8;
 };
 
+// The block as sub_004E7260 returns it: DllField:0x0000E1AC builds a key from the word at 4 and the id at 0x10.
+struct Unk_FieldUnit_Item_004E7260 {
+    u32 m_0;
+    u32 m_4;
+    u64 m_8;
+    u64 m_10;
+};
+
 // The block as sub_004E7554 returns it (kind 17): the same shape, read one word later.
 struct Unk_FieldUnit_Item_004E7554 {
     u32 m_0;
@@ -49,6 +57,7 @@ u32 sub_DllField_000005C0(Unk_FieldUnit_0016BD7C* unit);
 Unk_FieldUnit_Group_004E73AC* sub_DllField_00003D08(Unk_FieldUnit_0016BD7C* unit);
 Unk_FieldUnit_Item_004E7428* sub_DllField_000050A8(Unk_FieldUnit_0016BD7C* unit);
 Unk_FieldUnit_Item_004E7554* sub_DllField_000050B0(Unk_FieldUnit_0016BD7C* unit);
+Unk_FieldUnit_Item_004E7260* sub_DllField_00000760(Unk_FieldUnit_0016BD7C* unit);
 bool sub_DllField_000005B0(Unk_FieldUnit_0016BD7C* unit);
 void sub_DllField_00000880(Unk_FieldUnit_0016BD7C* unit);
 void sub_DllField_00000890(Unk_FieldUnit_0016BD7C* unit);
