@@ -3978,6 +3978,8 @@ where,symbol,source,key
 0x003455A4,sub_003455A4,src/main/generated/tiny_002.cpp,915b3243255d3784
 0x0034562C,Unk_main_vtable_005DD024D0Ev,src/main/unsorted/DeletingDtors.cpp,2461533dec284bcf
 0x00345630,sub_00345630,src/main/generated/tiny_002.cpp,e3bc74681d0171af
+0x00345964,sub_main_00345964,src/main/landlint/fpreg/main_00345964.cpp,a06026b02c9ab61f
+0x00345B98,sub_main_00345B98,src/main/landlint/fpreg/main_00345B98.cpp,fc6761472bb85af5
 0x00346444,Unk_main_vtable_005DD034::~Unk_main_vtable_005DD034@D0,src/main/unsorted/Unk_main_vtable_005DD034.cpp,a107d7b14ddce08d
 0x003464D0,Unk_main_vtable_005DD034::~Unk_main_vtable_005DD034@D1,src/main/unsorted/Unk_main_vtable_005DD034.cpp,c787623957939e14
 0x00346978,sub_main_00346978,src/main/landlint/main_00346978.cpp,c4949daf6dc86780
