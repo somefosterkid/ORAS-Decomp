@@ -27,6 +27,6 @@ _ZN24Unk_main_vtable_005DF8A04SaveEv = code.bin:0x00417A40
 _ZN24Unk_main_vtable_005DF8A010SetPictureEPK14Unk_PixelRgba815Unk_PictureSizeh = code.bin:0x00417D90
 _ZN24Unk_main_vtable_005DF8A0C1Ev = code.bin:0x00417DA4
 _ZN24Unk_main_vtable_005DF8A0C2Ev = code.bin:0x00417DA4
-_ZN24Unk_main_vtable_005DF8B0C1Ejj = code.bin:0x004188CC
+_ZN24Unk_main_vtable_005DF8B0C1EPKvj = code.bin:0x004188CC
 _ZN24Unk_main_vtable_005DF8B0D1Ev = code.bin:0x00418B20
 _Z12sub_004195F4Pvji = code.bin:0x004195F4
