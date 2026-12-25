@@ -5360,7 +5360,7 @@ where,symbol,source,key
 0x003A6C0C,sub_main_003A6C0C,src/main/landlint/main_003A6C0C.cpp,b8b8d1ff873231f8
 0x003A72FC,_ZN24Unk_main_vtable_005DE3CCC1EPvjhP29Unk_main_vtable_005DE3CC_Polyjh,src/main/landlint/fpreg/main_003A72FC.cpp,e18d637eb0fdb0ea
 0x003A750C,_ZN24Unk_main_vtable_005DE3CCD1Ev,src/main/StrWinDtor.cpp,e15c78c77944bce4
-0x003A75F8,_ZN24Unk_main_vtable_005DE400C1EP21Unk_main_Res_005DE400j,src/main/landlint/main_003A75F8.cpp,fb28603dabf8b703
+0x003A75F8,_ZN24Unk_main_vtable_005DE400C1EP21Unk_main_Res_005DE400P13Unk_main_Heap,src/main/landlint/main_003A75F8.cpp,fb28603dabf8b703
 0x003A7654,Unk_main_vtable_005DE400::~Unk_main_vtable_005DE400@D0,src/main/unsorted/Unk_main_vtable_005DE400.cpp,1456f56b791cad49
 0x003A76B0,Unk_main_vtable_005DE400::~Unk_main_vtable_005DE400@D1,src/main/unsorted/Unk_main_vtable_005DE400.cpp,355e19b06059f458
 0x003A77A0,sub_003A77A0,src/main/generated/tiny_003.cpp,3da182e4841e15ab
