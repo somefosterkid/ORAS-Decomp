@@ -11,7 +11,8 @@ struct Unk_ModelMaterialRes_g6t1190 {
     u32 m_10;        // +0x10, returned by 0x004CB304
     u32 m_14;
     u32 m_18;        // +0x18, returned by 0x004CAF10 (through the skeleton's +8)
-    u8 unk_1c[0xc];
+    s32 m_BoneDicOffset;   // +0x1c, self-relative (the skeleton's bone name dictionary, 0x004CAF6C)
+    u8 unk_20[8];
     u32 m_28;        // +0x28, bit 0 tested by 0x005418D4
 };
 struct Unk_ModelMaterialColor_g6t1190 {
