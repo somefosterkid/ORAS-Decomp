@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DE48C.h"
 #include "HeapNew.h"
+#include "main/Unk_main_FileWork_0036C294.h"
 
 // module code.bin; vtable of 6 slots
 // RTTI: ...::NGWordCheckThread
@@ -23,7 +24,8 @@ public:
     u8 unk_4[0x8];
     u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
     u8 unk_10[0x4];
-    u8 m_14[0x10];  // passed to sub_00170414 while m_24 is set
+    Unk_main_Event_00170414 m_14;  // signalled while m_24 is set
+    u8 unk_1c[0x8];
     u8 m_24;  // +0x24, 1 fn
     u8 unk_25[0x1];
     u8 m_26;  // +0x26, 1 fn
