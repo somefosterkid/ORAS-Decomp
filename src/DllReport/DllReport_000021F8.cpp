@@ -3,6 +3,7 @@
 #include "types.h"
 #include "DllReport/Unk_DllReportVtable_000041EC.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_Ctx.h"
+#include "main/Unk_main_FieldHolder.h"
 #include "DllReport/sub_DllReport_000002F0.h"
 #include "DllReport/sub_DllReport_00000568.h"
 #include "DllReport/sub_DllReport_00000570.h"
@@ -19,7 +20,7 @@ extern "C" void sub_DllReport_000021F8(Unk_DllReportVtable_000041EC *self, u32 a
             }
         }
     }
-    sub_DllReport_00000570(sub_DllReport_000002F0()->m_1c->m_0->m_1fde0);
+    sub_DllReport_00000570((*sub_DllReport_000002F0()->m_1c.m_00)->m_1fde0);
     sub_DllReport_00000578(self->m_a8);
     self->m_74 = 1;
 }
