@@ -14,20 +14,27 @@ class SparringEnemy {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v08(); virtual void v09(s32 motion, s32 a1, s32 a2, s32 a3);  // +0x24
+    virtual void v0A(); virtual void v0B();
     virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v14(); virtual void v15(const Vec3 *rotation);  // +0x54
+    virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19();
     virtual void v1A(s32 value);  // +0x68
     virtual void v1B();
     virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v24(); virtual void v25(); virtual void v26(s32 on);  // +0x98
+    virtual void v27();
     virtual void v28(); virtual void v29();
     virtual void GetJointPosition(s32 joint, Vec3 *out);  // +0xA8
 
-    u8 unk_4[0x118];
+    u8 unk_4[0xc];
+    Vec3 m_10;        // +0x10
+    u8 unk_1C[0x18];
+    Vec3 m_34;        // +0x34
+    u8 unk_40[0xdc];
     f32 m_scaleFrom;  // +0x11C
     u8 unk_120[0x8];
     f32 m_scaleTo;    // +0x128
@@ -82,5 +89,6 @@ extern "C" bool sub_DllSparring_0000AEC4(void *actors, s32 kind, s32 index);
 extern const s32 data_DllSparring_0001855C[8];  // marker panes
 extern const s32 data_DllSparring_000185B8[1];  // pane of the circling marker
 extern const s32 data_DllSparring_000185F0[8];  // damage number panes
+extern const s32 data_DllSparring_0001859C[];  // icon panes
 
 #endif

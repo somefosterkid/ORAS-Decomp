@@ -6,7 +6,7 @@
 void Unk_DllTownmap_vtable_0000F340::navi2(s32 step)
 {
     Unk_DllTownmap_Spot *spot = &m_spots[m_596 + step];
-    s32 h = sub_DllTownmap_00000468(m_5c, 0);
+    Unk_main_vtable_005DE3BC *h = sub_DllTownmap_00000468(m_5c, 0);
     sub_DllTownmap_00000470(m_5b0, spot->m_08, h);
     m_5ac->vf0(h);
 }
