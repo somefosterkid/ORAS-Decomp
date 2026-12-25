@@ -3,7 +3,6 @@
 
 #include "types.h"
 #include "Vec3.h"
-#include "main/Unk_main_Vec2fSet.h"
 
 // g6t272 typeclus.py: the argument class of 5 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 476CBC/0 476CB4/0 47FE70/1 480108/0 480238/0
@@ -23,11 +22,10 @@ struct Unk_main_flow_00476CBC_274 {
 
 struct Unk_main_flow_00476CBC_A0 {
     u8 m_pad0[0x228];
-    Vec3 m_228;
-    Vec3 m_234;
-    f32 m_240;
-    Unk_main_Vec2fSet m_244;
-    Vec3 m_24c;
+    Vec3 m_228;  // position
+    Vec3 m_234;  // up vector or offset, set from data_00672DA0
+    Vec3 m_240;  // rotation: (0, angle, 0) in 0x0048043C
+    Vec3 m_24c;  // scale
     u8 m_pad1[0x1c];
     Unk_main_flow_00476CBC_274 m_274;
     u8 m_pad2[0x93];
