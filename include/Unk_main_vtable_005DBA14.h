@@ -30,8 +30,12 @@ struct CalculatedTransformElement : public CalculatedTransform {
 } }
 
 namespace nw { namespace ut {
+template <class T> __forceinline void DestroyElements(T *first, T *last) {
+    for (T *it = first; it < last; ++it) first[it - first].~T();
+}
 template <> inline AllocMoveArray<nw::gfx::CalculatedTransformElement>::~AllocMoveArray() {
-    Clear();
+    DestroyElements(m_Elements, m_End);
+    m_End = m_Elements;
     if (m_Allocator != 0 && m_Elements != 0) {
         m_Allocator->Free(m_Elements);
     }
