@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllReport_00000188(u32 a0);
+struct Unk_sub_004EA29C_Arg0;
+
+extern "C" u32 sub_DllReport_00000188(Unk_sub_004EA29C_Arg0 *a0);
 
 #endif
