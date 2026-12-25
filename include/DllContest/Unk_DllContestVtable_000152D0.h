@@ -72,6 +72,8 @@ public:
     virtual void vf4();
     virtual void vf5(u32 a1);
 
+    bool f_DllContest_0000B4D8();  // runs the step function; true when none is left
+
     u8 GetContestantButton() const { return m_contestant24C; }
     u8 GetMoveButton() const { return m_move250; }
 

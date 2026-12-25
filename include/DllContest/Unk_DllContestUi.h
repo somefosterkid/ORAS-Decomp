@@ -54,7 +54,7 @@ struct Unk_ContestUiPair {
 
 // Step function of the points display: a member function of the appeal screen (contest::AppealUi).
 class Unk_DllContestVtable_000152D0;
-typedef void (Unk_DllContestVtable_000152D0::*Unk_ContestUiStep)();
+typedef bool (Unk_DllContestVtable_000152D0::*Unk_ContestUiStep)();  // true when the step is finished
 
 // Constant block at data_DllContest_00014000: the screen slot of each entry, then the step functions.
 struct Unk_ContestSlotData {
