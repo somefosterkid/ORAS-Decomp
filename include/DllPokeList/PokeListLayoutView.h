@@ -39,7 +39,9 @@ struct PokeListLayoutView {
     u32 unk_8;
     Unk_sub_004C6588_Arg0 m_c;  // +0xc: the pane-animation part (0x590C stops it: 0x1A4(part, 0), 0x1C4(part))
     u8 m_3c;
-    u8 unk_3d[0x17];
+    u8 unk_3d[0x3];
+    u32 m_40;
+    u8 unk_44[0x10];
     u32 m_54;  // +0x54: the handle 0x54D0 hands to sub_DllPokeList_0000052C / 534 / 53C / 544
     u8 unk_58[0x64];
     u8 m_bc[8];  // +0xbc: per party slot, set to 1 by 0x7C3C

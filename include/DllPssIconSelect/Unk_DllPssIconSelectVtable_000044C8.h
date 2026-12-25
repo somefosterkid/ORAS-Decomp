@@ -4,11 +4,14 @@
 
 #include "types.h"
 
+struct Unk_DllPssIconSelectVtable_000044C8_Poly;
+extern "C" Unk_DllPssIconSelectVtable_000044C8_Poly *sub_0036A894(void *a, u32 *pair);
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPssIconSelectVtable_000044C8_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
-    virtual void vf2();
+    virtual void vf2(void *a1);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5(u32 a1, u32 a2);
@@ -48,7 +51,7 @@ public:
     void * m_454;  // +0x454, 2 fn
     void * m_458;  // +0x458, 1 fn
     void * m_45c;  // +0x45c, 1 fn
-    void * m_460;  // +0x460, 3 fn
+    struct Unk_DllPssIconSelect_Screen *m_460;  // +0x460, 3 fn
     u32 m_464;  // +0x464, 2 fn
     u8 unk_468[0x18];
     void * m_480;  // +0x480, 1 fn
