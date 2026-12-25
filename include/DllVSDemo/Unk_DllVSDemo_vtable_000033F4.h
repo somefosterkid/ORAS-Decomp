@@ -2,6 +2,7 @@
 #define DLLVSDEMO_UNK_DLLVSDEMO_VTABLE_000033F4_H
 
 #include "types.h"
+#include "main/Unk_sub_0041DCCC_Arg1.h"
 #include "Unk_DllUSSecretBase_vtable_00012494.h"
 
 // The same layout as Unk_DllUSSecretBase_vtable_00012494 (written by tools/g6/genfamily.py --classes:
@@ -42,7 +43,8 @@ public:
     void* m_30;         // +0x30 0x1D4-byte object
     void* m_34;         // +0x34 0x1D4-byte object
     void* m_38;         // +0x38 polymorphic object, slot 1 deletes it
-    u8 m_pad3c[0x8C - 0x3C];
+    Unk_sub_0041DCCC_Arg1* m_3c[4];  // +0x3C, items waited on through m_38
+    u8 m_pad4c[0x8C - 0x4C];
     s32 m_count8c;         // +0x8C counters bumped while scanning the table
     s32 m_count90;         // +0x90
 };

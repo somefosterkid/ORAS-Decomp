@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F2F8_H
 
 #include "types.h"
+#include "iface/Unk_iface_xy_system_event_SystemEventListener.h"
 struct Unk_DllHologramMail_vtable_0000F2F8_8310;
 struct Unk_DllHologramMail_vtable_0000F2F8_830C;
 
@@ -16,9 +17,7 @@ struct Unk_DllHologramMail_F2F8_Base0 {
 struct Unk_DllHologramMail_F2F8_Base4 {
     virtual void vf0();
 };
-struct Unk_DllHologramMail_F2F8_Base8 {
-    virtual void vf0();
-};
+typedef Unk_iface_xy_system_event_SystemEventListener Unk_DllHologramMail_F2F8_Base8;
 
 class Unk_DllHologramMail_vtable_0000F2F8 : public Unk_DllHologramMail_F2F8_Base0,
                                             public Unk_DllHologramMail_F2F8_Base4,
