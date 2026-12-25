@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include "DllField/Unk_DllField_0003BC08_Global.h"
 
 struct Unk_DllField_0003BC08_Row {
     Vec3 v;
@@ -74,11 +75,6 @@ public:
     f32 m_4f0;
     f32 m_4f4;
     f32 m_4f8;
-};
-
-struct Unk_DllField_0003BC08_Global {
-    u8 pad_0[8];
-    void *m_8;
 };
 
 #endif

@@ -8,10 +8,10 @@ struct Unk_DllKawaigariArrange_struct_00000648_34_10;
 struct Unk_DllKawaigariArrange_struct_00000648_34_C;
 
 struct Unk_DllKawaigariArrange_struct_00000648_34 {
-    u8 pad_0[0xc];
+    u32 m_0[3];
     Unk_DllKawaigariArrange_struct_00000648_34_C *m_c;
     Unk_DllKawaigariArrange_struct_00000648_34_10 *m_10;
-    u32 m_14;
+    void *m_14;
     u32 m_18;
     s32 m_1c;
     u32 m_20;

@@ -2,10 +2,10 @@
 #include "types.h"
 #include "main/UrlParamRequest.h"
 #include "Unk_GroupLists_004416FC.h"
-static __forceinline void Clear(s32 &a, s32 &b) { a = 0; b = 0; }
+static __forceinline void Clear(s32 &a, s32 &b, const s32 &z = 0) { a = z; b = z; }
 
 extern "C" u32 sub_main_0043BC30(UrlParamRequest *self) {
-    if (self->m_b4c == 0 || self->m_b58->m_05 < 0 || self->m_b58->m_05 > 0) {
+    if (self->m_b4c == 0 || self->m_b58->sub_004E6F54() != 0) {
         return 0;
     }
     sub_0043CA74(self, 4);

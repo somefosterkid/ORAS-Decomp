@@ -40,6 +40,7 @@ struct RenderTargetController {
     void SetFlag05(u8 val);
     void SetRenderMode(u32 mode);
     void sub_0014D580(u32 id);
+    void sub_00371F38(u32 v);  // bits 2.. of m_impl's word at +0x9c
 };
 
 } // namespace grp
