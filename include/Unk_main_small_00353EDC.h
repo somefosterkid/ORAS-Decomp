@@ -146,11 +146,20 @@ void sub_0035DA00(Unk_main_Ptr4 *o);
 void sub_00365234(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3 *v);
 void sub_00365C1C(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3 *v);
 
+#include "main/Unk_main_ClearBits.h"
+
 struct Unk_main_Ctl {
     u8 m_0;
     u8 m_1;
-    u8 m_unk2[0x1c - 2];
+    u8 m_unk2[8 - 2];
+    u32 m_8;       // the used range of m_20
+    s32 m_C;
+    u32 m_10;      // the used range of m_34
+    s32 m_14;
+    u8 m_unk18[4];
     u32 m_1c;
+    Unk_main_ClearBits m_20;
+    Unk_main_ClearBits m_34;
 };
 struct Unk_main_Entry8 {
     u32 m_00;
