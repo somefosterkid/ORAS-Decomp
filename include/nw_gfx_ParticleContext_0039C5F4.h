@@ -38,17 +38,6 @@ inline void *operator new(size_t size, SegAllocHeap *heap) throw() {
     return sub_main_0012BB30(heap, size, heap->DefaultAlign(), 1);
 }
 
-// an allocator-first array living in the allocator's heap
-template <typename T> struct Unk_HeapArray : public nw::ut::AllocMoveArray<T> {
-    static void *operator new(size_t size, Unk_HeapAllocator *allocator) throw() {
-        return sub_main_0012BB30(allocator->m_Heap, size, allocator->m_Heap->DefaultAlign(), 1);
-    }
-    static void *operator new(size_t size, SegAllocHeap *heap) throw() {
-        return sub_main_0012BB30(heap, size, heap->DefaultAlign(), 1);
-    }
-    Unk_HeapArray(s32 count, Unk_HeapAllocator *const &allocator) : nw::ut::AllocMoveArray<T>(allocator, count) {}
-};
-
 // the three counts the caller may pass (defaults 16)
 struct Unk_ParticleContextSizes {
     s32 m_Count[3];         // callbacks of the root node, of every model node, of every emitter node
