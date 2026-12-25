@@ -11665,7 +11665,7 @@ DllPorocCase,00000A9C,code.bin,004C4DE0,004C4FE4,sub_004C4FE4,anon,moved
 DllPorocCase,00000AA4,code.bin,00347AD4,00347D0C,sub_main_00347D0C,anon,moved
 DllPorocCase,00000AAC,code.bin,0017A8E8,0017A868,sub_0017A868,anon,moved
 DllPorocCase,00000AB4,code.bin,00347A84,00347CBC,sub_00347CBC,anon,moved
-DllPorocCase,00000ABC,code.bin,004C4D14,004C4F18,sub_004C4F18,anon,moved
+DllPorocCase,00000ABC,code.bin,004C4D14,004C4F18,sub_main_004C4F18,anon,moved
 DllPorocCase,00000AC4,code.bin,00347B08,00347D40,sub_00347D40,anon,moved
 DllPorocCase,00000ACC,code.bin,004C4D0C,004C4F10,sub_004C4F10,anon,moved
 DllPorocCase,00000AD4,code.bin,004C4DF0,004C4FF4,sub_004C4FF4,anon,moved
