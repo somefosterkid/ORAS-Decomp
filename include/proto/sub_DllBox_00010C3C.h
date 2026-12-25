@@ -6,6 +6,6 @@
 
 struct Unk_DllBoxUiCtx;
 
-extern "C" void sub_DllBox_00010C3C(Unk_DllBoxUiCtx *, u8 *, u32, u32 *);
+extern "C" void sub_DllBox_00010C3C(Unk_DllBoxUiCtx *, const void *, s32, u32 *);
 
 #endif
