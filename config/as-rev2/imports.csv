@@ -5601,7 +5601,7 @@ DllField,00002BA8,code.bin,003ED61C,003ED988,sub_003ED988,anon,moved
 DllField,00002BB0,code.bin,003FE078,003FE3E4,sub_main_003FE3E4,anon,moved
 DllField,00002BB8,code.bin,003FE0E4,003FE450,sub_003FE450,anon,moved
 DllField,00002BC0,code.bin,001E7210,001E7308,sub_001E7308,anon,moved
-DllField,00002BC8,code.bin,001E7588,001E7680,sub_001E7680,anon,moved
+DllField,00002BC8,code.bin,001E7588,001E7680,sub_main_001E7680,anon,moved
 DllField,00002BD0,code.bin,004533A8,004535AC,sub_004535AC,anon,moved
 DllField,00002BD8,code.bin,0045070C,00450910,sub_00450910,anon,moved
 DllField,00002BE0,code.bin,004507F0,004509F4,sub_004509F4,anon,moved
@@ -10205,7 +10205,7 @@ DllLangSelect,00000240,code.bin,003610EC,00361324,sub_main_00361324,anon,moved
 DllLangSelect,00000248,code.bin,003716C4,00371950,sub_main_00371950,anon,moved
 DllLangSelect,00000250,code.bin,0010E098,0010E090,sub_0010E090,anon,moved
 DllLangSelect,00000258,code.bin,001EA344,001EA530,sub_001EA530,anon,moved
-DllLangSelect,00000260,code.bin,001EA2D8,001EA4C4,sub_001EA4C4,anon,moved
+DllLangSelect,00000260,code.bin,001EA2D8,001EA4C4,sub_main_001EA4C4,anon,moved
 DllLangSelect,00000268,code.bin,004A7130,004A7334,sub_004A7334,anon,moved
 DllLangSelect,00000270,code.bin,003711EC,00371478,sub_00371478,anon,moved
 DllLangSelect,00000278,code.bin,0037128C,00371518,sub_00371518,anon,moved
