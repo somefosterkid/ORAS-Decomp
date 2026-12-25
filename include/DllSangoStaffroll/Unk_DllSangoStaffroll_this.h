@@ -28,8 +28,13 @@ struct Unk_DllSangoStaffroll_this {
     u8 unk_44[0x16];
     u8 m_5a;
     s32 m_5c;
-    u8 unk_60[0x20];
-    f32 m_80;  // +0x80: frame timer
+    u8 unk_60[0x1c];
+    u8 m_7c;  // +0x7c: the fade is running
+    u8 unk_7d[0x3];
+    union {
+        f32 m_80;  // +0x80: frame timer
+        s32 m_80b;  // its bits: the end test compares them as an integer
+    };
 };
 
 #endif
