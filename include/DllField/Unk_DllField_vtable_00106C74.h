@@ -1,35 +1,77 @@
 #ifndef UNK_DLLFIELD_VTABLE_00106C74_H
 #define UNK_DLLFIELD_VTABLE_00106C74_H
 
+#include <stddef.h>
 #include "types.h"
+#include "Unk_Key16_0016BD7C.h"
+#include "main/ListNode.h"
 
-// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
-// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
-// from what the code does with them (loaded and dereferenced; the class of the function called with it).
+// Links of an object in a list, empty when built.
+struct Unk_DllField_LinkNode : nn::nex::ListNode {
+    Unk_DllField_LinkNode() { m_next = 0; m_prev = 0; }
+};
 
-struct Unk_DllField_vtable_00106C74 {
-    Unk_DllField_vtable_00106C74();  // ctorgen g6t1011: DllField:000099A0 (stores the vptr, in no vtable slot)
+// A place on the lower screen in pixels.
+struct Unk_DllField_PanePos {
+    s16 x;
+    s16 y;
+};
+
+// RTTI: app::pss::pss_top_list::CharacterPane (0x50 bytes; the manager holds 100 of them).
+// Bits and slot ids: DllField:00092F1C clears them, 0000A930..0000B2F0 and 0000C978 read them.
+class Unk_DllField_vtable_00106C74 {
+public:
+    Unk_DllField_vtable_00106C74();            // DllField:000099A0
     virtual ~Unk_DllField_vtable_00106C74();   // slots 0 and 1
 
-    u8 unk_4[0x4];
-    u32 m_8;  // +0x8, classgrow: game access sites
-    u8 unk_C[0x4];
-    u32 m_10;  // +0x10, classgrow: game access sites
-    u32 m_14;  // +0x14, classgrow: game access sites
-    u8 unk_18[0xe];
-    u16 m_26;  // +0x26, classgrow: game access sites
-    u16 m_28;  // +0x28, classgrow: game access sites
-    u16 m_2a;  // +0x2a, classgrow: game access sites
-    u16 m_2c;  // +0x2c, classgrow: game access sites
-    u16 m_2e;  // +0x2e, classgrow: game access sites
-    u16 m_30;  // +0x30, classgrow: game access sites
-    u16 m_32;  // +0x32, classgrow: game access sites
-    u16 m_34;  // +0x34, classgrow: game access sites
-    u8 unk_36[0x6];
-    u32 m_3c;  // +0x3c, classgrow: game access sites
-    u8 unk_40[0x8];
-    u32 m_48;   // +0x48 [str]
-    u32 m_4c;   // +0x4c [str]
+    static Unk_DllField_vtable_00106C74 *FromNode(nn::nex::ListNode *node)
+    {
+        return reinterpret_cast<Unk_DllField_vtable_00106C74 *>(reinterpret_cast<u8 *>(node) - offsetof(Unk_DllField_vtable_00106C74, m_48));
+    }
+
+    Unk_Key16_0016BD7C m_08;      // who is shown
+    u32 m_18;
+    Unk_DllField_PanePos m_1C;    // where it is
+    Unk_DllField_PanePos m_20;    // where it moves to
+    u16 m_24;                     // slot of the pane itself; the others are slots of its marks
+    u16 m_26;
+    u16 m_28;
+    u16 m_2A;
+    u16 m_2C;
+    u16 m_2E;
+    u16 m_30;
+    u16 m_32;
+    u16 m_34;
+    u16 m_36;
+    u32 m_38_0 : 8;
+    u32 m_38_8 : 1;
+    u32 m_38_9 : 1;
+    u32 m_38_10 : 1;
+    u32 m_38_11 : 1;
+    u32 m_38_12 : 1;
+    u32 m_38_13 : 1;
+    u32 m_38_14 : 1;
+    u32 m_38_15 : 1;
+    u32 m_38_16 : 1;
+    u32 m_38_17 : 1;
+    u32 m_38_18 : 1;  // in use
+    u32 m_38_19 : 1;  // has a pane slot (m_24)
+    u32 m_38_20 : 1;  // m_2E
+    u32 m_38_21 : 1;  // m_30
+    u32 m_38_22 : 1;  // m_32
+    u32 m_38_23 : 1;  // m_34
+    u32 m_38_24 : 1;  // m_2A
+    u32 m_38_25 : 1;  // m_28
+    u32 m_38_26 : 1;  // m_36
+    u32 m_38_27 : 1;  // m_26
+    u32 m_38_28 : 1;  // m_2C
+    u32 m_38_29 : 1;
+    u32 m_38_30 : 1;
+    u32 m_38_31 : 1;  // picture to be drawn again
+    u32 m_3C_0 : 1;
+    u32 m_3C_1 : 31;
+    u64 m_40;
+    Unk_DllField_LinkNode m_48;
 };
 
 #endif
