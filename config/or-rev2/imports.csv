@@ -7982,7 +7982,7 @@ DllFieldEventTakinobori,00000180,code.bin,003F1324,003F1688,sub_003F1688,anon,mo
 DllFieldEventTakinobori,00000188,code.bin,004EDC54,004EDE50,sub_main_004EDE50,anon,moved
 DllFieldEventTakinobori,00000190,code.bin,00144D28,00145334,sub_00145334,anon,moved
 DllFieldEventTakinobori,00000198,DllField,0008F00C,0008F0B4,f_DllField_0008F0B4,anon,moved
-DllFieldEventTakinobori,000001A0,code.bin,00483E88,00484084,sub_00484084,anon,moved
+DllFieldEventTakinobori,000001A0,code.bin,00483E88,00484084,sub_main_00484084,anon,moved
 DllFieldEventTakinobori,000001A8,code.bin,00483118,00483314,sub_00483314,anon,moved
 DllFieldEventTakinobori,000001B0,code.bin,00483EEC,004840E8,sub_004840E8,anon,moved
 DllFieldEventTakinobori,000001B8,DllField,000E5D20,000E5DC8,f_DllField_000E5DC8,anon,moved
