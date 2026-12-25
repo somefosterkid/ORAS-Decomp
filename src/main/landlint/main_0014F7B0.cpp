@@ -18,7 +18,7 @@ typedef unsigned long long u64;
 
 extern s32 data_00694514;
 
-extern "C" void sub_main_0014F7B0(Unk_main_vtable_005DE8D4_Child *arg0, s16 arg1) {
+extern "C" void sub_main_0014F7B0(Unk_main_vtable_005DE8D4_Child *arg0, s32 arg1) {
     Unk_main_vtable_005DE8D4_Child_4 *var_r0;
 
     if (arg0->m_4 != 0) {

@@ -8,7 +8,7 @@ struct LockedBlockReader {
     u8 ReadByte14();
     u8 ReadByte19();
     u8 ReadByte17();
-    u8 ReadByte18();
+    u32 ReadByte18();
     u32 ReadBits15();
     u32 ReadBits05();
     u32 ReadBits10();

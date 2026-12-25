@@ -3,6 +3,7 @@
 #include "types.h"
 #include "proto/sub_DllWazaOmoidashi_00000700.h"
 #include "proto/sub_DllWazaOmoidashi_00000338.h"
+#include "DllWazaOmoidashi/Unk_DllWazaOmoidashi_struct_00002A70.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -100,7 +101,7 @@ extern "C" s32 sub_DllWazaOmoidashi_000053B8(u8 *arg0) {
     } else {
         var_r5 = 0;
     }
-    var_r0 = sub_DllWazaOmoidashi_00000338(M2C_FIELD(arg0_c49, s32 *, 0x98));
+    var_r0 = sub_DllWazaOmoidashi_00000338(static_cast<Unk_DllWazaOmoidashi_struct_00002A70 *>(static_cast<void *>(arg0_c49))->m_98);
     if (var_r0 != 0) {
         var_r0 = 1;
     }
