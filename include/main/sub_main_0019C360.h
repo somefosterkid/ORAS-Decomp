@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_main_0019C360(s32 a0);
+struct Unk_main_struct_0010AE5C_C_48;
+extern "C" u8 * sub_main_0019C360(Unk_main_struct_0010AE5C_C_48 *a0);
 
 #endif

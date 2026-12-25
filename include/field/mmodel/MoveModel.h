@@ -111,7 +111,7 @@ public:
     Unk_Vec3f vec_120;           // +0x120: 3-float vector (0x003F1C08)
     Unk_Vec3f vec_12c;           // +0x12C: 3-float offset (0x004DE818 adds vec_138 + vec_12c + vec_120)
     Unk_Vec3f vec_138;           // +0x138: 3-float offset (0x004DE818)
-    s32 unk_144;                 // +0x144
+    f32 unk_144;                 // +0x144
     u32 unk_148;                 // +0x148
     u32 unk_14c;                 // +0x14C
     u8 unk_150;                  // +0x150: clamped <= 5 in 0x003F19DC
@@ -166,7 +166,11 @@ public:
     MoveCodeWork moveWork_8c0;   // +0x8C0..+0x8DB: state of moveCode_a10 (0x003F86C0)
     EvTypeWork evWork_8dc;       // +0x8DC..+0x8FB: state of evType_a14 (0x003F86C0)
     u8 sub_8fc[0x70];            // +0x8FC..+0x96B: set up by sub_main_0019C748, handed to both work inits (0x003F86C0)
-    u8 sub_96c[0xA4];            // +0x96C..+0xA0F (Unk_DrawWork passed to iface_a18 vtable slots)
+    u8 sub_96c[0x8C];            // +0x96C..+0x9F7 (Unk_DrawWork passed to iface_a18 vtable slots)
+    u8 m_9f8;                    // +0x9F8: tested by 0x003F8580
+    u8 pad_9f9[3];
+    s32 m_9fc;                   // +0x9FC: tested by 0x003F8580
+    u8 pad_a00[0x10];            // +0xA00..+0xA0F
     MoveCodeBase* moveCode_a10;  // +0xA10: looked up by unk_12 (0x003F86C0)
     EvTypeBase* evType_a14;      // +0xA14: looked up by unk_14 (0x003F86C0)
     DrawCodeBase* iface_a18;     // +0xA18: borrowed field::mmodel::DrawCodeBase* (DllField .bss+0x87C)
