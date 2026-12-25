@@ -63,10 +63,61 @@ public:
 
     u32 m_4;
     u32 m_size;
-    u32 m_C;
+    Allocator *m_alloc;
     StreamBuffer *m_buffer;
     u32 m_index;
 };
+
+// StreamVideo, StreamAudio and StreamCodec are RTTI names, the member names are guesses. The numbers of the file are
+// big endian.
+enum VideoCodec {
+    VIDEO_CODEC_0
+};
+enum AudioCodec {
+    AUDIO_CODEC_0
+};
+
+template <class C>
+class StreamCodec : public Stream {
+public:
+    u8 m_codec;  // a C
+};
+
+class StreamVideo : public StreamCodec<VideoCodec> {
+public:
+    virtual int Write(u8 *to);
+
+    u16 m_1A;
+    u16 m_1C;
+    u16 m_1E;
+    u16 m_20;
+    u8 m_22;
+    u8 m_23;
+};
+
+class StreamAudio : public StreamCodec<AudioCodec> {
+public:
+    virtual int Write(u8 *to);
+
+    u32 m_rate;
+    u32 m_channels;
+};
+
+__forceinline void WriteBe16(u8 *to, u16 v)
+{
+    const u8 *from = reinterpret_cast<const u8 *>(&v);
+    to[0] = from[1];
+    to[1] = from[0];
+}
+
+__forceinline void WriteBe32(u8 *to, u32 v)
+{
+    const u8 *from = reinterpret_cast<const u8 *>(&v);
+    to[0] = from[3];
+    to[1] = from[2];
+    to[2] = from[1];
+    to[3] = from[0];
+}
 
 typedef LinkedPtr<Stream> StreamPtr;
 }  // namespace MoLive
@@ -124,6 +175,7 @@ extern "C" void sub_DllTitle_00010738(MoLive::StreamPtrBuffer *buffer, u32 from,
 extern "C" void sub_DllTitle_00010B34(MoLive::StreamTree *tree, MoLive::StreamTree::Node *node);
 extern "C" MoLive::StreamTree::Node *sub_DllTitle_0001B7C0(MoLive::StreamTree::Node *node);
 extern "C" MoLive::StreamTree::Node *sub_DllTitle_0001B844(MoLive::StreamTree::Node *node);
+extern "C" int sub_DllTitle_0000E65C(const MoLive::Stream *self, u8 *to);  // Stream::Write
 extern "C" void sub_DllTitle_0000EF74(MoLive::StreamTree::Node **link);
 
 #endif
