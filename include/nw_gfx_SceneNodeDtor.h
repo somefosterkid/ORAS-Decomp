@@ -58,16 +58,24 @@ template <typename T> __forceinline void DestroyNodeBuffer(ArrayBuffer<T *> *&sl
 
 // drop every copy of child from the parent's list, keeping the order; true when the list became shorter
 __forceinline bool DetachChild(SceneNode *parent, SceneNode *child) {
-    SceneNode **kept = std::remove(parent->m_Children.m_Array.m_Elements, parent->m_Children.m_Array.m_End, child);
     SceneNode **end = parent->m_Children.m_Array.m_End;
+    SceneNode **kept = std::remove(parent->m_Children.m_Array.m_Elements, end, child);
+    SceneNode **last = parent->m_Children.m_Array.m_End;
     parent->m_Children.m_Array.m_End = kept;
-    return end != kept ? true : false;
+    bool removed;
+    if (last != kept) {
+        removed = true;
+    } else {
+        removed = false;
+    }
+    return removed;
 }
+// the result is stored before it is tested: the game makes a 0 or 1 of it first (code.bin 0x00316E2C)
+__forceinline bool IsSet(const bool &value) { return value; }
 __forceinline SceneNode::~SceneNode() {
     if (m_Parent != 0) {
-        SceneNode *self = this;
-        if (DetachChild(m_Parent, self)) {
-            self->m_Parent = 0;
+        if (IsSet(DetachChild(m_Parent, this))) {
+            m_Parent = 0;
         }
     }
     DestroyNodeBuffer(m_Buffer34);
