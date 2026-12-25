@@ -45,6 +45,14 @@ struct ProjectionRectDefaultData {
     ProjectionValue m_Height;
     ProjectionDefaultCenter m_Center;
 };
+// ResPerspectiveProjectionData as the builder makes it (0x0030A784): plain data, cleared by new T()
+struct ProjectionPerspectiveDefaultData {
+    u32 m_TypeInfo;
+    ProjectionValue m_Near;
+    ProjectionValue m_Far;
+    ProjectionValue m_AspectRatio;
+    ProjectionValue m_Fovy;
+};
 class ProjectionResSource {
 public:
     virtual ~ProjectionResSource();
