@@ -11,7 +11,9 @@ struct Unk_DllField_EffectSys48Holder_48_60;
 struct Unk_DllField_EffectSys48Holder_48_174;
 
 struct Unk_DllField_EffectSys48Holder_48 {
-    u8 pad_0[0x60];
+    u8 pad_0[0x24];
+    s32 m_24;  // +0x24, read by DllField 0005E388
+    u8 pad_28[0x38];
     Unk_DllField_EffectSys48Holder_48_60 *m_60;  // +0x60, landlint_m2c owner fold
     u8 pad_64[0x9c];
     u8 *m_100;  // +0x100, landlint_m2c owner fold
