@@ -8,18 +8,6 @@ extern "C" const Unk_DllBattle_000DABC4_Entry data_DllBattle_000DABC4[];
 
 static inline void SetByte(u8 &d, u8 v) { d = v; }
 
-static __forceinline s32 CallVf34(Unk_DllBattle_vtable_000E5E8C_Poly *obj) {
-    return obj ? obj->vf13() : 0;
-}
-
-static __forceinline void NotifyIfIdle(Unk_DllBattle_vtable_000E5E8C_Poly *obj, u32 i) {
-    const u32 msg = i;
-    const int &busy = CallVf34(obj);
-    if (!busy) {
-        sub_DllBattle_00000240(msg, 0, -1, 0);
-    }
-}
-
 static __forceinline const Unk_DllBattle_000DABC4_Entry &Entry(u8 index) {
     return data_DllBattle_000DABC4[index];
 }
@@ -61,7 +49,13 @@ void Unk_DllBattle_vtable_000E5AC0::Begin() {
                    sub_DllBattle_00001BD0(m_f8) == -3) {
             u8 index = sub_DllBattle_00001D68(m_f8);
             SendEntry(Entry(index), m_ec);
-            NotifyIfIdle(m_20, 0x6000F);
+            {
+                const u32 msg = 0x6000F;
+                const int &busy = m_20 ? m_20->vf13() : 0;
+                if (!busy) {
+                    sub_DllBattle_00000240(msg, 0, -1, 0);
+                }
+            }
         }
     }
 }

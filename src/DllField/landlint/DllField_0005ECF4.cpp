@@ -12,24 +12,9 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "glob/Unk_data_DllField_00142288.h"
 extern "C" Unk_data_DllField_00142288 data_DllField_00142288;
 extern "C" s32 sub_DllField_0005ECF4(s32 arg0) {
-    s32 temp_r0_2;
     Unk_main_EventPlayer *temp_r8;
     s32 var_r5;
     u32 temp_r0;
@@ -48,9 +33,8 @@ extern "C" s32 sub_DllField_0005ECF4(s32 arg0) {
     var_r5 = 0;
     for (var_r4 = 0; var_r4 < temp_r0; var_r4 = var_r4 + 1) {
             if (sub_DllField_00000B38(sub_DllField_00000B30(temp_r8, var_r4), 2) == 0) {
-                temp_r0_2 = temp_r7->m_7c;
-                if (temp_r0_2 != 0) {
-                    sub_DllField_000031F8(temp_r0_2, temp_r7->m_64[var_r5], 0);
+                if (temp_r7->m_7c != 0) {
+                    sub_DllField_000031F8(temp_r7->m_7c, temp_r7->m_64[var_r5], 0);
                 }
                 var_r5 += 1;
             }

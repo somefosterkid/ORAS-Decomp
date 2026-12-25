@@ -8,11 +8,9 @@ extern "C" u32 sub_DllField_0008E220(FieldMoveCtrl *self, Unk_DllField_MoveInput
     if (self->m_24 == 1 || self->m_24 == 2) {
         FieldMoveWorkFlags *work = self->m_34->m_100;
         bool valid = work->m_E54 != -1;
-        u32 state;
         if (valid) {
-            state = work->m_FC8;
         }
-        if (valid && state != 1) {
+        if (valid && work->m_FC8 != 1) {
             return input->m_05_0 != 0;
         }
     }

@@ -27,11 +27,10 @@ extern "C" void sub_DllConfig_00001898(ConfigItemScreen *self, void *heap, void 
         sub_DllConfig_00000300(made, 1);
         for (u8 i = 0; i < count; i++) {
             const ConfigItemDesc *table = list == 0 ? data_DllConfig_00004144 : data_DllConfig_0000425C;
-            const ConfigItemDesc &desc = table[i];
-            sub_DllConfig_00000308(self->m_30[list], heap, i, layout, desc.m_8, desc.m_c, desc.m_d, desc.m_e,
-                                   desc.m_f, desc.m_10, 0);
+            sub_DllConfig_00000308(self->m_30[list], heap, i, layout, table[i].m_8, table[i].m_c, table[i].m_d, table[i].m_e,
+                                   table[i].m_f, table[i].m_10, 0);
             sub_DllConfig_00000310(self->m_30[list], i, table[i].m_name, 0);
-            sub_DllConfig_00000318(self->m_30[list], i, desc.m_4);
+            sub_DllConfig_00000318(self->m_30[list], i, table[i].m_4);
         }
         if (list == 0) {
             sub_DllConfig_00002054(self);

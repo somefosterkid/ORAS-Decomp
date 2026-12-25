@@ -12,24 +12,18 @@
 #include "DllContestResult/sub_DllContestResult_00003088.h"
 
 extern "C" void sub_DllContestResult_00001E60(Unk_DllContestResultVtable_0000472C *self) {
-    Unk_DllContestResultActor *temp_r0_2;
     Unk_DllContestResultVtable_0000455C *temp_r5;
     Unk_ContestResultWork *temp_r7;
-    Unk_ContestResultSceneOwner *temp_r0;
-    u32 temp_r1;
     u32 var_r4;
-    temp_r0 = self->m_4;
-    temp_r1 = self->m_8;
-    temp_r5 = temp_r0->m_1c.m_0;
-    temp_r7 = temp_r0->m_1c.m_10;
-    switch (temp_r1) {
+    temp_r5 = self->m_4->m_1c.m_0;
+    temp_r7 = self->m_4->m_1c.m_10;
+    switch (self->m_8) {
     case 2:
         if (sub_DllContestResult_000001A8(temp_r5) == 0) {
             sub_DllContestResult_00001360(temp_r5, (u32) (sub_DllContestResult_00000330(temp_r5) >> 32));
             var_r4 = 0;
             do {
-                temp_r0_2 = temp_r5->m_actors[var_r4];
-                temp_r0_2->vf68(0, 1);
+                temp_r5->m_actors[var_r4]->vf68(0, 1);
                 var_r4 += 1;
             } while (var_r4 < 4U);
             sub_DllContestResult_00003088(temp_r7);
@@ -44,7 +38,7 @@ extern "C" void sub_DllContestResult_00001E60(Unk_DllContestResultVtable_0000472
         return;
     case 1:
         if (sub_DllContestResult_00000300(temp_r5, 0) != 0) {
-            { u32 *g_8 = &self->m_8; (*g_8) += 1;
+            {  (self->m_8) += 1;
             return; }
 }
         break;

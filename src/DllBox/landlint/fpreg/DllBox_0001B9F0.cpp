@@ -9,9 +9,7 @@
 
 static inline void TwinHeld(Unk_DllBox_struct_0000CE78 *self, u16 sVar3, int kHeld)
 {
-    {
-        sub_DllBox_00000708(self->m_4,2,0x24b,0x7b,sVar3,2,0,0,kHeld);
-    }
+    sub_DllBox_00000708(self->m_4,2,0x24b,0x7b,sVar3,2,0,0,kHeld);
     return;
 }
 
@@ -40,8 +38,7 @@ extern "C" void sub_DllBox_0001B9F0(Unk_DllBox_struct_0000CE78 *self, Unk_DllBox
     for (uVar7 = 0; uVar7 < bVar2; uVar7 = uVar7 + 1) {
         for (uVar6 = 0; uVar6 < bVar1; uVar6 = uVar6 + 1) {
             sub_DllBox_000132B4(param_3,poke,uVar9,uVar7 * iVar4 + uVar8 + uVar6);
-            int iVar5 = sub_DllBox_00000180(poke);
-            if (iVar5 == 0) {
+            if ((sub_DllBox_00000180(poke)) == 0) {
                 sVar3 = sVar3 + 1;
             }
         }

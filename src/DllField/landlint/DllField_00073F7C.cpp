@@ -13,9 +13,6 @@ typedef double f64;
  * that the output is compilable without human intervention.
  */
 
-
-
-
 /* Unknown types */
 typedef s32 M2C_UNK;
 typedef s8  M2C_UNK8;
@@ -82,7 +79,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-
 #include "DllField/sub_DllField_000008A0.h"
 #include "DllField/sub_DllField_00003A00.h"
 #include "DllField/sub_DllField_00073F7C.h"
@@ -96,17 +92,12 @@ static inline void TwinHeld(s32 arg1, Unk_DllField_vtable_0010A878_Poly * temp_r
 }
 
 extern "C" void sub_DllField_00073F7C(Unk_DllField_vtable_0010A878 *self, s32 arg1, s32 arg2) {
-    Unk_DllField_vtable_0010A878_Poly *temp_r0;
-    Unk_DllField_vtable_0010A878_Poly *temp_r0_2;
 
-    temp_r0 = self->m_3c;
-    TwinHeld(arg1, temp_r0, 0);
-    temp_r0_2 = self->m_3c;
+    TwinHeld(arg1, self->m_3c, 0);
     const u32 &k1 = 1U;
-    const u32 &k0 = 0U;
     if (arg2 != 0) {
-        sub_DllField_00003A00(temp_r0_2, k1, k0);
+        sub_DllField_00003A00(self->m_3c, k1, 0U);
         return;
     }
-    sub_DllField_000008A0(temp_r0_2, k1, k0);
+    sub_DllField_000008A0(self->m_3c, k1, 0U);
 }

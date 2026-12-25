@@ -30,10 +30,6 @@ static __forceinline Unk_main_vtable_005DE89C *Core(Unk_DllBattle_PokeParam *pp)
     return (Unk_main_vtable_005DE89C *)pp->GetCore();
 }
 
-static __forceinline void ShowBar(Btl_PanelE0 *p, u32 bar, const u32 &a, const u32 &b)
-{
-    sub_DllBattle_000016E8(p->unk_4, p->unk_E0, bar, a, b);
-}
 static __forceinline s32 Call1(Unk_main_vtable_005DE89C * a0) { return sub_DllBattle_00000A08(a0); }
 extern "C" void sub_DllBattle_000977B4(Btl_PanelE0 *p)
 {
@@ -57,10 +53,8 @@ extern "C" void sub_DllBattle_000977B4(Btl_PanelE0 *p)
     u32 max = sub_DllBattle_0007A934(pp, 0xE);
     u32 value = sub_DllBattle_000009F8(sub_DllBattle_0007A934(pp, 0xD), max, 0x64);
     {
-        int k0 = 5;
-        int k1 = 1;
         int k2 = 1;
-        ShowBar(p, k0, k1, k2);
+        sub_DllBattle_000016E8(p->unk_4, p->unk_E0, 5, 1, k2);
     }
     sub_DllBattle_00001700(p->unk_4, p->unk_E0, 5, 0);
     sub_DllBattle_000016F8(p->unk_4, p->unk_E0, 5, value);

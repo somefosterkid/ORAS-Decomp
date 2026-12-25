@@ -40,8 +40,7 @@ bool Unk_DllField_this_00033430::f_DllField_00032A2C(u32 a1)
         break;
     }
     case 4: {
-        Unk_DllField_CamOwner_00033430* o = m_20;
-        Unk_DllField_CamCtl_00033430* p = &o->m_1a4;
+        Unk_DllField_CamCtl_00033430* p = &m_20->m_1a4;
         if (sub_DllField_00000550() != 0) {
             sub_DllField_00000328(0xA001D, 0, -1, 0);
             sub_DllField_00001568(p, 0);
@@ -54,7 +53,6 @@ bool Unk_DllField_this_00033430::f_DllField_00032A2C(u32 a1)
     }
     return false;
 }
-
 
 static void SetFirstFlag(Unk_DllField_this_00033430* self);
 //! DllField:0x00032708 Unk_DllField_this_00033430::f_DllField_00032708

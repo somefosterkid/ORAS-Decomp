@@ -6,7 +6,6 @@
 #include "DllBattle/sub_DllBattle_00076E3C.h"
 #include "DllBattle/sub_DllBattle_00076EF4.h"
 
-
 //! DllBattle:0x00076E3C sub_DllBattle_00076E3C
 static __forceinline bool SlotListed(Unk_DllBattle_this_0000CBE0 *self, u8 slot) {
     u8 slot_in = slot;
@@ -29,8 +28,7 @@ extern "C" s32 sub_DllBattle_00076E3C(Unk_DllBattle_this_0000CBE0 *self, void *o
                 continue;
             }
             {
-                BtlSlotList *list = self->m_B8;
-                Unk_main_vtable_005DF560 *item = ((u8)slot < list->m_count) ? list->m_items[(u8)slot] : 0;
+                Unk_main_vtable_005DF560 *item = ((u8)slot < self->m_B8->m_count) ? self->m_B8->m_items[(u8)slot] : 0;
                 if (sub_DllBattle_00076EF4(self, item, other, kind) != 0) {
                     return 1;
                 }

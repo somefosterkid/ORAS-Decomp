@@ -16,7 +16,6 @@
 
 extern "C" u32 sub_DllFieldEventSecretBaseMyBasePc_000037C4(Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007494 *self, Unk_InputDeviceSet *devices)
 {
-    u32 soundId;
     Unk_InputPad *pad;
     SecretBaseMyBaseEntry *entry;
     Unk_DllUSSecretBase_vtable_00012344 *piece;
@@ -28,7 +27,6 @@ extern "C" u32 sub_DllFieldEventSecretBaseMyBasePc_000037C4(Unk_DllFieldEventSec
     }
     pad = sub_DllFieldEventSecretBaseMyBasePc_00000460(devices, 1);
     if (sub_DllFieldEventSecretBaseMyBasePc_00000570(self->m_48) != 0) {
-        soundId = 0x60020;
         if (sub_DllFieldEventSecretBaseMyBasePc_00000470(pad, 0x200, 1) != 0) {
                 entry = sub_DllFieldEventSecretBaseMyBasePc_000004A0(self->m_48);
                 piece = entry->m_4;
@@ -40,7 +38,7 @@ extern "C" u32 sub_DllFieldEventSecretBaseMyBasePc_000037C4(Unk_DllFieldEventSec
                     sub_DllFieldEventSecretBaseMyBasePc_00000560(piece, value);
                 }
                 sub_DllFieldEventSecretBaseMyBasePc_000004C0(self->m_48);
-                sub_DllFieldEventSecretBaseMyBasePc_000001B0(soundId, 0, -1, 0);
+                sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60020, 0, -1, 0);
                 return 1;
         } else if (sub_DllFieldEventSecretBaseMyBasePc_00000470(pad, 0x100, 1) != 0) {
                 entry = sub_DllFieldEventSecretBaseMyBasePc_000004A0(self->m_48);
@@ -53,7 +51,7 @@ extern "C" u32 sub_DllFieldEventSecretBaseMyBasePc_000037C4(Unk_DllFieldEventSec
                     sub_DllFieldEventSecretBaseMyBasePc_00000560(piece, value);
                 }
                 sub_DllFieldEventSecretBaseMyBasePc_000004C0(self->m_48);
-                sub_DllFieldEventSecretBaseMyBasePc_000001B0(soundId, 0, -1, 0);
+                sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60020, 0, -1, 0);
                 return 1;
         }
     }

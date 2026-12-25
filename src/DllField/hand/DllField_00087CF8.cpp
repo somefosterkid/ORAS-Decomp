@@ -37,13 +37,6 @@ static __forceinline void BlendEdge(Unk_DllField_GridAreaSet *set, const Unk_Dll
         }
         sub_DllField_00068590(set, result, fromId, from, toId, to, weight);
     }
-static __forceinline void BlendCircle(Unk_DllField_GridAreaSet *set, const Unk_DllField_GridArea *area, Out *result, f32 weight)
-{
-    Out *to = result;
-    Out own;
-    sub_DllField_000879FC(&set->m_5c, &own);
-    sub_DllField_00068590(set, to, set->m_5c.m_id, &own, area->m_id, &area->m_18, weight);
-}
 extern "C" void sub_DllField_00087CF8(Unk_DllField_GridAreaSet *set, Unk_DllField_GridAreaState *state, s32 index, f32 weight)
 {
     sub_DllField_00000E68(reinterpret_cast<Unk_CamKey *>(state), reinterpret_cast<Unk_CamKey *>(&set->m_5c), sizeof(Unk_DllField_GridAreaState));
@@ -65,7 +58,12 @@ extern "C" void sub_DllField_00087CF8(Unk_DllField_GridAreaSet *set, Unk_DllFiel
             if (area->m_kind != 0) {
                 sub_DllField_00000330(0, 0, 0);
             }
-            BlendCircle(set, area, &result, weight);
+            {
+                Out *to = &result;
+                Out own;
+                sub_DllField_000879FC(&set->m_5c, &own);
+                sub_DllField_00068590(set, to, set->m_5c.m_id, &own, area->m_id, &area->m_18, weight);
+            }
         }
         sub_DllField_00087CA0(state, &result, 1, area);
     }

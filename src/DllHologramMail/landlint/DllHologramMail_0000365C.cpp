@@ -11,9 +11,8 @@ extern "C" void sub_DllHologramMail_0000365C(Unk_DllHologramMail_vtable_0000EE4C
         s32 sp4;
         sub_DllHologramMail_000003D0(arg0->m_5c, arg0->m_input58, 0);
         if (arg0->m_a9 == 0) {
-            void *temp_r0 = arg0->m_88;
-            if (temp_r0 != 0) {
-                sub_DllHologramMail_000004F8(temp_r0, &sp4, &sp0);
+            if (arg0->m_88 != 0) {
+                sub_DllHologramMail_000004F8(arg0->m_88, &sp4, &sp0);
                 if ((arg0->m_a0 != 0) && (arg0->m_b0 == 0)) {
                     sub_DllHologramMail_00000500(arg0->m_98, sp0);
                 }

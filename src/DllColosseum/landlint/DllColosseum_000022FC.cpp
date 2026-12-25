@@ -28,13 +28,11 @@ extern "C" void sub_DllColosseum_000022FC(Unk_DllColosseum_vtable_000069C4 *para
     void *uVar2;
     s32 anim2;
     void *uVar3;
-    u8 bVar1;
     uVar2 = sub_DllColosseum_00000268(param_1);
     sub_DllColosseum_00000300(uVar2,0,1);
     uVar2 = sub_DllColosseum_00000268(param_1);
     sub_DllColosseum_00000300(uVar2,1,0);
-    bVar1 = param_1_c59->m_a0;
-    if (0 == bVar1) {
+    if (0 == param_1_c59->m_a0) {
         {
             s32 anim = param_1->m_ad == 1 ? 3 : 1;
     TwinHeld(param_1, 1);
@@ -42,10 +40,10 @@ extern "C" void sub_DllColosseum_000022FC(Unk_DllColosseum_vtable_000069C4 *para
     sub_DllColosseum_00003038(reinterpret_cast<Unk_sub_DllColosseum_00003038_Arg0 *>(param_1), anim);
         }
         anim2 = 0x21;
-    } else if (bVar1 == 1) {
+    } else if (param_1_c59->m_a0 == 1) {
         SetState000022FC(param_1, 0, 6);
         anim2 = 0x21;
-    } else if (bVar1 == 2) {
+    } else if (param_1_c59->m_a0 == 2) {
         SetState000022FC(param_1, 2, 8);
         anim2 = 0x27;
     } else {

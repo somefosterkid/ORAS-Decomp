@@ -10,13 +10,11 @@
 
 extern "C" s32 sub_DllBox_00001AE4(Unk_DllBoxMenu *arg0) {
     s32 var_r4;
-    Unk_DllBoxMenuView *temp_r7;
     Unk_DllBoxMenuView *temp_r7_c;
     Unk_DllBoxMenuCursor *temp_r0;
     Unk_DllBoxUiCtx *temp_r5;
     temp_r0 = &arg0->m_04;
-    temp_r7 = arg0->m_50;
-    temp_r7_c = temp_r7;
+    temp_r7_c = arg0->m_50;
     if (((u16) temp_r0->m_20 == 0xFF) && ((u32) temp_r0->m_1e < 0x1EU) && (sub_DllBox_00000190(temp_r0->m_00->m_08, 3) != 0)) {
         sub_DllBox_000122D0(arg0, 0, 0, -1);
         temp_r5 = temp_r7_c->m_00;

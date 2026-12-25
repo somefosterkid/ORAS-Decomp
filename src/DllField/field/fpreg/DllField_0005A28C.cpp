@@ -14,9 +14,8 @@ extern "C" u32 sub_DllField_0005A28C(FieldScriptVm *vm, FieldScriptArgs *args)
     u32 sum;
     u32 mx;
     u16 key;
-    FieldScriptArgs *args_l = args;
-    key = args_l->m_word[1];
-    sel = args_l->m_word[2];
+    key = args->m_word[1];
+    sel = args->m_word[2];
     FieldSysGlobal *g = sub_DllField_00001048();
     void *mon = sub_DllField_000010A8(g->m_0c->m_1c->m_14, key);
     if (mon != 0) {
