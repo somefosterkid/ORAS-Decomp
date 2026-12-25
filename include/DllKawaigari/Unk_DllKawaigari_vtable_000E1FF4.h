@@ -177,10 +177,7 @@ public:
     s32 m_30;  // blink sum
     u32 m_34;  // blink frames
     u32 m_38;  // +0x38, blink period
-    s32 m_3c[4];  // smoothing histories
-    s32 m_4c[4];
-    s32 m_5c[4];
-    s32 m_6c[4];
+    s32 m_3c[16];  // smoothing histories, four of four entries each (+0x3c, +0x4c, +0x5c, +0x6c)
     f32 m_7c[4];
     f32 m_8c[4];
     u32 m_9c;  // frame counter
