@@ -25,18 +25,31 @@ struct Unk_SlotSource_003988C8 {
 };
 struct Unk_SlotEntry_003988C8 {   // 8 bytes
     u32 m_flags;            // 4: m_value was set
-    u8 m_unk4[2];
+    u8 m_value4;
+    u8 m_value5;
     u8 m_value;             // +0x6
-    u8 m_unk7;
+    u8 m_value7;
 };
 struct Unk_SlotRow_003988C8 {     // 0x24 bytes
-    u32 m_unk0[2];
+    u32 m_flags;            // 1, 4, 8: m_value4, m_value6, m_value7 was set
+    u8 m_value4;
+    u8 m_value5;
+    u8 m_value6;
+    u8 m_value7;
     Unk_SlotEntry_003988C8 m_entries[3];
     u32 m_unk20;
 
     void SetEntry(s32 entry, u8 value) {
         m_entries[entry].m_value = value;
         m_entries[entry].m_flags |= 4;
+    }
+    void SetEntry4(s32 entry, u8 value) {
+        m_entries[entry].m_value4 = value;
+        m_entries[entry].m_flags |= 1;
+    }
+    void SetEntry7(s32 entry, u8 value) {
+        m_entries[entry].m_value7 = value;
+        m_entries[entry].m_flags |= 8;
     }
 };
 // four words a parameter holds (read as floats by 0x00397C60)
@@ -79,14 +92,43 @@ struct Unk_SlotParams_00397BCC {
         }
     }
 };
+// a number with its flags (bit 2: m_value was set)
+struct Unk_SlotFloat_00397EDC {
+    u32 m_flags;
+    f32 m_value;
+};
 struct Unk_SlotState_003988C8 {
-    Unk_SlotRow_003988C8 m_rows[7];
-    u8 m_unkFC[0x118 - 0xfc];
+    Unk_SlotRow_003988C8 m_rows[6];
+    u8 m_unkD8[0xec - 0xd8];
+    u32 m_ecDirty : 8;      // +0xec
+    u32 m_ec8 : 1;
+    u32 m_ec9 : 7;
+    u32 m_ec16 : 16;
+    u8 m_unkF0[4];
+    u32 m_f4_0 : 2;         // +0xf4
+    u32 m_f4_2 : 1;
+    u32 m_f4_3 : 29;
+    Unk_SlotFloat_00397EDC m_floats[3];     // +0xf8
+    u8 m_unk110[8];
     s32 m_slots[6];
     Unk_SlotColor_003988C8 m_colors[6];
     Unk_SlotParams_00397BCC m_params;       // +0x148
 
     void SetEntry(s32 row, s32 entry, u8 value) { m_rows[row].SetEntry(entry, value); }
+    void SetEntry4(s32 row, s32 entry, u8 value) { m_rows[row].SetEntry4(entry, value); }
+    void SetEntry7(s32 row, s32 entry, u8 value) { m_rows[row].SetEntry7(entry, value); }
+    void SetValue4(s32 row, u8 value) {
+        m_rows[row].m_value4 = value;
+        m_rows[row].m_flags |= 1;
+    }
+    void SetValue6(s32 row, u8 value) {
+        m_rows[row].m_value6 = value;
+        m_rows[row].m_flags |= 4;
+    }
+    void SetValue7(s32 row, u8 value) {
+        m_rows[row].m_value7 = value;
+        m_rows[row].m_flags |= 8;
+    }
 };
 // the resource's own three channel values of a slot (0x2c bytes)
 struct Unk_SlotDefaults_003994EC {

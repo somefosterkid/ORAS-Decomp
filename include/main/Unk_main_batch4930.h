@@ -53,6 +53,11 @@ struct Unk_main_Obj00486D18 {
 extern "C" s32 sub_main_003998B4(Unk_SlotColors_003988C8 *self, s32 state, s32 row);
 extern "C" void sub_main_00399880(Unk_SlotColors_003988C8 *self, s32 state, s32 row, s32 entry, u8 value);
 extern "C" void sub_main_0039994C(Unk_SlotColors_003988C8 *self, s32 state, s32 row, s32 entry, u8 value);
+extern "C" void sub_main_00397EDC(Unk_SlotColors_003988C8 *self, s32 state, s32 index, s32 value);
+extern "C" void sub_main_00398D68(Unk_SlotColors_003988C8 *self, s32 state, s32 mode);
+extern "C" void sub_main_003997AC(Unk_SlotColors_003988C8 *self, s32 state, s32 row, s8 value);
+extern "C" void sub_main_00399980(Unk_SlotColors_003988C8 *self, s32 state, s32 row, s8 value);
+extern "C" void sub_main_00399A94(Unk_SlotColors_003988C8 *self, s32 state, s32 row, s32 entry, u8 value);
 extern "C" void sub_main_0039B798(Unk_SlotColors_003988C8 *self, s32 state, s32 a2, s32 a3);
 extern "C" void sub_main_00397C60(Unk_SlotColors_003988C8 *self, s32 state, s32 param, Unk_Vec4f *value);
 
