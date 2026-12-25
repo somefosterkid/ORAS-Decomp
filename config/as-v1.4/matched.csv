@@ -5421,7 +5421,6 @@ where,symbol,source,key
 0x00399CD0,sub_main_00399CD0,src/main/autoport/main_00399CD0.cpp,c72d5276ba50e218
 0x00399D0C,sub_main_00399D0C,src/main/landlint/main_00399D0C.cpp,7a7753e1cd82a710
 0x0039AE98,Unk_main_vtable_005E118C::vf5,src/main/unsorted/Unk_main_vtable_005E118C_slots.cpp,0c25ab8e16ed2a80
-0x0039AED4,Unk_main_vtable_005DDFFC::sub_0039AED4,src/main/main_0039AED4.cpp,9fcfdcd023e6c4ff
 0x0039B514,sub_main_0039B514,src/main/landlint/main_0039B514.cpp,307618ab3920173e
 0x0039B580,_ZN3gfl3grp3g3d8H3dModel8SetPosE8EPK4Vec3,src/main/gfl/grp/g3d/H3dModel.cpp,34336c05c4c40c21
 0x0039B594,sub_0039B594,src/main/unsorted/Vec3At0E8.cpp,9a639517055f8a48
