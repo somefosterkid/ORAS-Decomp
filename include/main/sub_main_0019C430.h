@@ -5,6 +5,6 @@
 #include "types.h"
 
 struct field_RailSystem;
-extern "C" void sub_main_0019C430(void *record, s32 rails, void *owner, void *place);
+extern "C" void sub_main_0019C430(void *record, field_RailSystem *rails, void *owner, void *place);
 
 #endif
