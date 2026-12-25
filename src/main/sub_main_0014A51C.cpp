@@ -10,5 +10,5 @@ extern "C" int sub_main_0014A51C(Unk_main_struct_0014A51C *object)
     u8 *ptr = &object->m_38;
     Call1((void *)ptr);
     int result = sub_main_0015E4A0((void *)ptr);
-    return result - 0x38;
+    return result - (int)(ptr - (u8 *)object);
 }
