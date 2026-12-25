@@ -5,9 +5,10 @@
 #include "types.h"
 
 struct Unk_main_Heap;
+struct Unk_DllField_LytSys;
 
 struct Unk_DllField_vtable_0010A998_4 {
-    u32 m_0;
+    Unk_DllField_LytSys *m_0;
     Unk_main_Heap *m_4;  // +0x4, the heap (DllField:0x000B0C44, 0x000B06B4)
     u32 m_8;  // +0x8, sharedmint: other game functions
     u8 pad_C[0x4];

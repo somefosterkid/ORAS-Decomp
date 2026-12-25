@@ -18,6 +18,7 @@ class Unk_DllField_vtable_0010A8CC;
 class Unk_DllField_vtable_0010A910;
 
 struct FieldAnimTarget;
+struct Unk_main_004EBB0C_Arg0;
 class Unk_main_vtable_005DE89C;
 class Unk_main_vtable_005DE3BC;
 struct Unk_main_00407A74;
@@ -97,7 +98,7 @@ public:
     u8 unk_FA[0x2];
     Unk_DllField_GameManager_000B06B4 *m_fc;  // +0xfc, game manager (constructor)
     Unk_DllField_GameData_000B06B4 *m_100;  // +0x100, game data (constructor)
-    void *m_104;  // +0x104, owner of the search levels (0x004EBB0C(owner, id) -> level, 0x004EB490)
+    Unk_main_004EBB0C_Arg0 *m_104;  // +0x104, owner of the search levels (0x004EBB0C(owner, id) -> level, 0x004EB490)
     void *m_108;  // +0x108, save data +0x16ab8 (constructor)
     void *m_10c;  // +0x10c, 1 fn  // fieldinfer: was u32, 10 fn (asm)
     Unk_main_00407A74 *m_110;  // +0x110, encounter state (its accessors 0x00407C38 .. 0x00407ED0)
