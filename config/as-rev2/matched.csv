@@ -4790,7 +4790,7 @@ where,symbol,source,key
 0x0037D6CC,sub_main_0037D6CC,src/main/landlint/main_0037D6CC.cpp,91bbbdaf6178a71c
 0x0037DCE8,sub_main_0037DCE8,src/main/landlint/main_0037DCE8.cpp,433438b50985cd3f
 0x0037F2A8,sub_main_0037F2A8,src/main/GridFree.cpp,ca7eee9d73c35268
-0x0037F4C8,24Unk_main_vtable_005DDBD0C1Ev,src/main/generated/dtors_001.cpp,ae77a2e71e63fd6b
+0x0037F4C8,_ZN24Unk_main_vtable_005DDBD0C1Ev,src/main/generated/dtors_001.cpp,ae77a2e71e63fd6b
 0x0037F508,_ZN24Unk_main_vtable_005DDBD0D0Ev,src/main/landlint/main_0037F508.cpp,deeb918a18dfda2f
 0x0037F52C,Unk_main_vtable_005DDBD0D1Ev,src/main/unsorted/Unk_main_vtable_005DDBD0.cpp,caca059881030828
 0x0037FF00,sub_main_0037FF00,src/main/landlint/main_0037FF00.cpp,34b2d667be300cd6

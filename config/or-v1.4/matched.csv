@@ -16469,7 +16469,7 @@ code.bin:0x00376868,sub_00376868,src/main/unsorted/sub_00376868.cpp,f3e1d8886906
 0x0037D6A8,Unk_main_vtable_005DDBC0D1Ev,src/main/unsorted/Unk_main_vtable_005DDBC0.cpp,aadaf62a505a225e
 0x0037D6CC,sub_main_0037D6CC,src/main/landlint/main_0037D6CC.cpp,ffa444bb0db796ce
 0x0037F2A8,sub_main_0037F2A8,src/main/GridFree.cpp,f8bfbc7691b335e8
-0x0037F4C8,24Unk_main_vtable_005DDBD0C1Ev,src/main/generated/dtors_001.cpp,03bdd9e09252e761
+0x0037F4C8,_ZN24Unk_main_vtable_005DDBD0C1Ev,src/main/generated/dtors_001.cpp,03bdd9e09252e761
 0x0037F508,_ZN24Unk_main_vtable_005DDBD0D0Ev,src/main/landlint/main_0037F508.cpp,b27caa7837b87099
 0x0037F52C,Unk_main_vtable_005DDBD0D1Ev,src/main/unsorted/Unk_main_vtable_005DDBD0.cpp,27822ace58262d22
 0x0037FF00,sub_main_0037FF00,src/main/landlint/main_0037FF00.cpp,16b30b8713d200d4
