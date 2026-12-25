@@ -153,6 +153,8 @@ struct Unk_main_vtable_005DDF40_Base {
 // The classes, their functions and names are guesses.
 struct Unk_main_vtable_005DDF40 : Unk_main_vtable_005DDF40_Base {
     Unk_main_vtable_005DDF40();  // code.bin 0x00392B68
+    Unk_main_vtable_005DDF40(s32 a, s32 b, s32 c);  // code.bin 0x00392AB4
+    void sub_00392184(s32 a, s32 b, s32 c);
     virtual ~Unk_main_vtable_005DDF40();
     virtual void vf2();
     virtual void vf3();

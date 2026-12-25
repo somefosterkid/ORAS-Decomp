@@ -17,7 +17,7 @@ struct Unk_DllSangoStaffroll_vtable_00006660_Poly {
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllSangoStaffroll_vtable_00006660 : public Unk_DllSangoStaffroll_vtable_000066AC {
 public:
-    Unk_DllSangoStaffroll_vtable_00006660();  // ctor DllSangoStaffroll:000053A4
+    Unk_DllSangoStaffroll_vtable_00006660(void *arg);  // ctor DllSangoStaffroll:000053A4
     virtual ~Unk_DllSangoStaffroll_vtable_00006660();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -28,7 +28,7 @@ public:
     virtual void vf8();  // slot 8
     u8 unk_18[0x4];
     void * m_1c;  // +0x1c, 1 fn
-    f32 m_20;  // +0x20, 1 fn
+    void *m_20;  // +0x20: the constructor argument
     u32 m_24;  // +0x24, 2 fn
     void * m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 2 fn
