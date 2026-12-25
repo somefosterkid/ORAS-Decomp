@@ -7,7 +7,7 @@
 
 
 #include "Unk_DList.h"
-struct Unk_sub_main_004E7328_Arg0;
+#include "main/Unk_sub_main_004E7328_Arg0.h"
 
 // module code.bin; vtable of 8 slots
 // RTTI: app::pss::pss_profile::PssProfileHistoryCategory (code.bin 0x00340E18 makes it)
@@ -21,8 +21,8 @@ public:
     virtual void vf7();  // slot 7
     u32 m_20;     // +0x20, 3 fn
     u8 unk_24[0x18];
-    Unk_sub_main_004E7328_Arg0 *m_3c;  // +0x3c: the profile the lines are read from
-    Unk_main_vtable_005DCF0C(const Unk_main_ProfileLinePos &pos, u32 height, s32 label, Unk_sub_main_004E7328_Arg0 *source)
+    Unk_main_ProfileData *m_3c;  // +0x3c: the profile the lines are read from
+    Unk_main_vtable_005DCF0C(const Unk_main_ProfileLinePos &pos, u32 height, s32 label, Unk_main_ProfileData *source)
         : Unk_main_vtable_005DCE84(pos, height, label), m_20(0), m_3c(source) {}
 };
 
