@@ -57,6 +57,7 @@ struct BtlWazaRef {
     u16 m_2;
     u16 m_4;
     u8 m_type;                             // +6: event variable 0x16
+    u8 m_7;                                // +7: event variable 0x1b
 };
 
 // one hit of a damage record (stride 6)
@@ -241,12 +242,16 @@ struct BtlServerFlow {
 // saves the state word of the flow for one event and puts it back at the end of the block (0001ECE4, 00064B20)
 class BtlStateSave {
 public:
-    explicit BtlStateSave(Unk_DllBattle_Bits_00070FD0 *state) : m_state(state), m_saved(sub_DllBattle_00070FD0(state)) {}
+    explicit BtlStateSave(Unk_DllBattle_Bits_00070FD0 *state)
+    {
+        m_state = state;
+        m_saved = sub_DllBattle_00070FD0(state);
+    }
     ~BtlStateSave() { m_state->m_raw = m_saved; }
 
 private:
-    Unk_DllBattle_Bits_00070FD0 *m_state;
     u32 m_saved;
+    Unk_DllBattle_Bits_00070FD0 *m_state;
 };
 
 // one event of the flow: saves the state word, opens a level of the variable stack, calls the handlers and puts the state
