@@ -7545,6 +7545,7 @@ where,symbol,source,key
 0x004113D8,24Unk_main_vtable_005DF8F0C1Ev,src/main/generated/dtors_001.cpp,471c98ad3c82a02b
 0x004113E8,sub_004113E8,src/main/generated/tiny_003.cpp,0e1e68ecc7bebc89
 0x00411400,sub_00411400,src/main/generated/tiny_003.cpp,c35b9a79243a2ade
+0x00411418,sub_main_00411418,src/main/main_00411418.cpp,171cbebd6c314f35
 0x0041143C,sub_main_0041143C,src/main/landlint/fpreg/main_0041143C.cpp,9ff064afc8a0ae9e
 0x004114AC,Unk_main_vtable_005DF810D0Ev,src/main/unsorted/Unk_main_vtable_005DF868.cpp,c38f12e21ceff8d7
 0x00411504,Unk_main_vtable_005DF810D1Ev,src/main/unsorted/Unk_main_vtable_005DF868.cpp,a17eeb8c232ce60e
