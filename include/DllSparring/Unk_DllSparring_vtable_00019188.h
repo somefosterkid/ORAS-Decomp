@@ -175,7 +175,7 @@ public:
     Vec3 m_1bc;  // +0x1bc: second rotation
     Vec3 m_1c8;  // +0x1c8: second position
     u32 m_1d4;  // +0x1d4, classgrow: game access sites
-    u8 m_1d8;  // +0x1d8, classgrow: game access sites
+    bool m_1d8;  // +0x1d8, shake on
     u8 unk_1D9[0x3];
     u32 m_1dc;  // +0x1dc, 1 fn
     u8 unk_1E0[0x4];
@@ -186,8 +186,8 @@ public:
     f32 m_1f4;  // +0x1f4, classgrow: game access sites
     u32 m_1f8;  // +0x1f8, classgrow: game access sites
     u8 unk_1FC[0xc];
-    u8 m_208;  // fieldinfer: +0x208, 1 fn (asm)
-    u8 m_209;  // fieldinfer: +0x209, 1 fn (asm)
+    bool m_208;  // +0x208
+    bool m_209;  // +0x209: the second position and rotation are used
     u8 unk_20A[0x2];
     void *m_20c;  // fieldinfer: +0x20c, 1 fn (asm)
     f32 m_210;  // fieldinfer: +0x210, 1 fn (asm)
@@ -210,7 +210,7 @@ public:
     u8 unk_2A5[0x3];
     u32 m_2a8;  // fieldinfer: +0x2a8, 1 fn (asm)
     u32 m_2ac;  // fieldinfer: +0x2ac, 1 fn (asm)
-    u8 m_2b0;  // fieldinfer: +0x2b0, 1 fn (asm)
+    bool m_2b0;  // +0x2b0
     u8 m_2b1;  // +0x2b1, classgrow: game access sites
     u8 unk_2B2[0x2];
     u32 m_2b4;  // +0x2b4, classgrow: game access sites
