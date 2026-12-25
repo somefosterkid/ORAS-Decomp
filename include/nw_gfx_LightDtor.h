@@ -5,10 +5,6 @@
 #define NW_GFX_LIGHTDTOR_H
 #include "nw_gfx_SceneNodeDtor.h"
 
-#ifndef NW_GFX_LIGHT_DTOR
-#define NW_GFX_LIGHT_DTOR __forceinline
-#endif
-
 namespace nw { namespace gfx {
 
 class LightDtorView : public TransformNodeDtorView {
@@ -17,7 +13,8 @@ public:
     u8 m_Pad134[0x170 - 0x134];
     GfxObject *m_Object170;              // +0x170
 };
-NW_GFX_LIGHT_DTOR LightDtorView::~LightDtorView() {
+#ifndef NW_GFX_OWN_LIGHT_DTOR
+__forceinline LightDtorView::~LightDtorView() {
     LightDtorView *self = this;
     GfxObject *const &object = m_Object170;
     if (object != 0) {
@@ -25,6 +22,7 @@ NW_GFX_LIGHT_DTOR LightDtorView::~LightDtorView() {
         self->m_Object170 = 0;
     }
 }
+#endif
 
 // a light resource as far as the destructors read it: where its name lies
 struct ResLightNameData {
