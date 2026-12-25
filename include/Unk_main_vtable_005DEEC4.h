@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since (g6t4981), do not re-run the tool
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DEEC4_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DEEC4_H
 
@@ -30,7 +30,7 @@ public:
     u32 m_18;  // +0x18, 1 fn
     u32 (*m_1c)(void *arg, Unk_main_EventContext *ctx);  // +0x1c, done yet (before)
     u32 (*m_20)(void *arg, Unk_main_EventContext *ctx);  // +0x20, done yet (after)
-    u32 m_24;  // +0x24, 3 fn
+    void *m_24;  // +0x24, their argument
 };
 
 // 32-bit layout: at least 0x28 bytes (highest member seen); allocation sites disagree or are absent
