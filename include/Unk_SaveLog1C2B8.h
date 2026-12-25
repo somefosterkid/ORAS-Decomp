@@ -67,14 +67,26 @@ struct Unk_SaveLog {
 extern "C" Unk_SaveLogEntry *sub_0045F5DC(Unk_SaveLogEntry *list, s32 count);
 
 struct Unk_SaveLogSection129A0 {
-    u8 m_00[0x38];
+    u8 m_00[0x8];
+    u32 m_08;
+    u8 m_0C[0x2C];
     Unk_SaveLogPlace m_38;
 
     const Unk_SaveLogPlace &GetPlace() const { return m_38; }
+    u32 Get08() const { return m_08; }
+};
+
+struct Unk_SaveLogSection1044 {
+    u32 m_00;
+    u32 m_04;
+
+    u32 Get04() const { return m_04; }
 };
 
 struct Unk_SaveLogSaveData {
-    u8 m_00000[0x129A0];
+    u8 m_00000[0x1044];
+    Unk_SaveLogSection1044 m_01044;
+    u8 m_0104C[0x129A0 - 0x104C];
     Unk_SaveLogSection129A0 m_129A0;
     u8 m_129E8[0x1C2B8 - 0x129E8];
     Unk_SaveLog m_1C2B8;
