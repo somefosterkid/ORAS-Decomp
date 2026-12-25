@@ -43,7 +43,8 @@ public:
     }
     virtual ~Unk_main_0017874C_Base();
     void Release() {
-        if (AtomicDec(&m_4) == 0 && m_8 == 0) {
+        s32 left = AtomicDec(&m_4);
+        if (left == 0 && m_8 == 0) {
             m_8 = 1;
             delete this;
         }

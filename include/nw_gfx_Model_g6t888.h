@@ -62,6 +62,7 @@ struct ResDicEntry {
     s32 m_NameOffset;
     s32 m_ValueOffset;
     template <typename T> T *ValuePtr() { return ResOffsetOr<T>(&m_ValueOffset, 0); }
+    template <typename T> ResRef<T> ValueRef() { return ResOffsetRef<T>(&m_ValueOffset); }
 };
 struct ResDicData {
     u32 m_Signature;
@@ -71,6 +72,8 @@ struct ResDicData {
     ResDicEntry m_Entries[1];
     template <typename T> T *Value(s32 i) { return ResOffset<T>(&m_Entries[i].m_ValueOffset); }
     template <typename T> T *ValuePtr(s32 i) { return m_Entries[i].ValuePtr<T>(); }
+    // the value as a handle (g6t3696): a lookup of both kinds shares the zero register, a missing dictionary returns a literal 0
+    template <typename T> ResRef<T> ValueRef(s32 i) { return ResOffsetRef<T>(&m_Entries[i].m_ValueOffset); }
 };
 
 struct ResModelData {
