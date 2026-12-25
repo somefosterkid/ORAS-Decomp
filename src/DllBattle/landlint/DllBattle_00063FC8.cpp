@@ -10,24 +10,24 @@ typedef unsigned long long u64;
 
 extern "C" void sub_DllBattle_00063FC8(Unk_DllBattle_struct_0001E45C_A1 *arg0) {
     arg0->m_152 = 0U;
-    sub_DllBattle_00063FA0(&arg0->m_11c, &arg0->m_116);
-    if (arg0->m_11c != 0) {
+    sub_DllBattle_00063FA0(&arg0->m_116[0].m_6, &arg0->m_116[0].m_0);
+    if (arg0->m_116[0].m_6.m_0 != 0) {
         arg0->m_152 = (u8) (arg0->m_152 + 1);
     }
-    arg0->m_122 = 1;
-    sub_DllBattle_00063FA0(&arg0->m_12a, &arg0->m_124);
-    if (arg0->m_12a != 0) {
+    arg0->m_116[0].m_c = 1;
+    sub_DllBattle_00063FA0(&arg0->m_116[1].m_6, &arg0->m_116[1].m_0);
+    if (arg0->m_116[1].m_6.m_0 != 0) {
         arg0->m_152 = (u8) (arg0->m_152 + 1);
     }
-    arg0->m_130 = 1;
-    sub_DllBattle_00063FA0(&arg0->m_138, &arg0->m_132);
-    if (arg0->m_138 != 0) {
+    arg0->m_116[1].m_c = 1;
+    sub_DllBattle_00063FA0(&arg0->m_116[2].m_6, &arg0->m_116[2].m_0);
+    if (arg0->m_116[2].m_6.m_0 != 0) {
         arg0->m_152 = (u8) (arg0->m_152 + 1);
     }
-    arg0->m_13e = 1;
-    sub_DllBattle_00063FA0(&arg0->m_146, &arg0->m_140);
-    if (arg0->m_146 != 0) {
+    arg0->m_116[2].m_c = 1;
+    sub_DllBattle_00063FA0(&arg0->m_116[3].m_6, &arg0->m_116[3].m_0);
+    if (arg0->m_116[3].m_6.m_0 != 0) {
         arg0->m_152 = (u8) (arg0->m_152 + 1);
     }
-    arg0->m_14c = 1;
+    arg0->m_116[3].m_c = 1;
 }
