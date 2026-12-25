@@ -58,7 +58,9 @@ struct ResGroupSetHolderData {
 };
 struct ResGroupSetHolder { ResGroupSetHolderData *m_Data; };
 struct ResHashedData {
-    u8 m_Pad000[0x288];
+    u8 m_Pad000[0x18];
+    u32 m_Flags18;                              // +0x18: bit 0 the use state is checked (code.bin 0x0030F500)
+    u8 m_Pad01C[0x288 - 0x1c];
     ResPtr<ResGroupSetHolderData> m_Holder;     // +0x288
     u8 m_Pad28C[0x2bc - 0x28c];
     u32 m_HolderChecked;                        // +0x2bc: cleared when a holder's flags change (0x0030F290)

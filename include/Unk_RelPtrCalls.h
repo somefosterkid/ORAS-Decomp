@@ -5,7 +5,9 @@
 #include "nw_gfx_ResPtr.h"
 
 // The classes and their fields are guesses.
-struct Unk_RelTarget;
+struct Unk_RelTarget {
+    u32 m_TypeInfo;   // the kind bit (0x80000000 / 0x40000000, code.bin 0x0030F25C)
+};
 
 // A self-relative pointer: 0 = null, else the address of this field plus the offset.
 struct Unk_RelPtr {

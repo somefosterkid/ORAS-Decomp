@@ -16,7 +16,7 @@ struct Unk_main_Heap {
     virtual void vf5();
     virtual void vf6();
     virtual int vf7();      // default alignment
-    virtual void vf8();
+    virtual int vf8();      // the id a block header holds (code.bin 0x0030182C)
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();

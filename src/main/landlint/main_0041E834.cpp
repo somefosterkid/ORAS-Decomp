@@ -13,7 +13,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_main_0041E834(Unk_sub_main_0041E834_Arg0 *arg0) {
-    s32 temp_r0;
+    Unk_main_0012F9EC *temp_r0;
 
     temp_r0 = arg0->m_4;
     if (temp_r0 != 0) {

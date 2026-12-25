@@ -4,7 +4,9 @@
 #include "types.h"
 
 // A DllPuzzle screen helper (names are guesses; offsets are the game's).
+#include "Unk_main_LytUtil.h"
 class Unk_main_vtable_005DE89C;
+namespace gfl { namespace grp { class RenderTargetController; } }
 
 struct PuzzleMenuData {   // +0x2C target of PuzzleMenuSrc
     u8 m_00;              // 3: the screen variant without per-row times
@@ -14,11 +16,18 @@ struct PuzzleMenuData {   // +0x2C target of PuzzleMenuSrc
     s32 m_18;
     u8 m_pad1c[0x58 - 0x1c];
     s32 m_58;
+    u8 m_pad5c[4];
+    u8 m_60;
+    u8 m_61;
+    u8 m_pad62[3];
+    u8 m_65;
 };
 
 struct PuzzleMenuSrc {   // +0xC target: carries the two values handed to the draw call
-    u8 m_pad00[0x20];
-    s32 m_20;
+    u8 m_pad00[0x14];
+    void *m_14;           // handle of the input devices
+    u8 m_pad18[8];
+    void *m_20;
     Unk_main_vtable_005DE89C *m_24;
     u8 m_pad28[4];
     PuzzleMenuData *m_2c;
@@ -38,7 +47,7 @@ struct PuzzleMenuColor {
 
 struct PuzzleMenu {
     u8 m_pad00[4];
-    u8 m_04[8];          // +0x04 embedded sub-object, its address is passed to the draw calls
+    Unk_main_LytUtil m_04;   // +0x04 passed to the draw calls
     PuzzleMenuSrc *m_0c;
     u16 m_10[5];         // row times in seconds
     u16 m_1a[5];
@@ -46,7 +55,7 @@ struct PuzzleMenu {
     u16 m_2e[5];
     s8 m_38;             // the selected row
     u8 m_pad39[3];
-    s32 m_3c;
+    gfl::grp::RenderTargetController *m_3c;
     u8 m_pad40[0x54 - 0x40];
     s32 m_54;            // -1 until drawn
 };

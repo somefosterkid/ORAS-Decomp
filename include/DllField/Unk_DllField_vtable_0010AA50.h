@@ -35,10 +35,15 @@ struct Unk_DllField_AA50Req {
         u32 m_0c;
         f32 m_0cf;
     };
-    u8 m_10;
-    u8 m_11;
-    u8 unk_12;
-    u8 m_13;
+    union {
+        u32 m_10word;  // the four bytes where a setup clears them at once
+        struct {
+            u8 m_10;
+            u8 m_11;
+            u8 unk_12;
+            u8 m_13;
+        };
+    };
     u32 m_14;
     Unk_Key16_0016BD7C m_18;
     u32 m_28;
@@ -83,6 +88,8 @@ struct Unk_DllField_AA50Owner {
     u32 m_24;
     u8 unk_28[0x10];
     u32 m_38;
+    u8 unk_3c[4];
+    u32 m_40;
 };
 
 // object created from a request and kept in m_20

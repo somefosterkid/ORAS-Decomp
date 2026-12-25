@@ -4,6 +4,7 @@
 
 #include "types.h"
 
+struct Unk_main_Heap;
 struct Unk_sub_00470EC0_Arg0 {
     // the same values as the reset function 0x00470EC0; inlined where a member is constructed (DllSequence:0x00001B70)
     Unk_sub_00470EC0_Arg0()
@@ -21,9 +22,9 @@ struct Unk_sub_00470EC0_Arg0 {
     u8 m_10;
     u8 m_11;
     u8 pad_12[2];
-    u32 m_14;
-    u32 m_18;
-    u32 m_1c;
+    void *m_14;
+    Unk_main_Heap *m_18;
+    Unk_main_Heap *m_1c;
     u32 m_20;
     u8 m_24;
     u8 pad_25[3];

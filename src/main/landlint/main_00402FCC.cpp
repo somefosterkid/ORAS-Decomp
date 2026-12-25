@@ -1,6 +1,6 @@
 //! 0x00402FCC sub_main_00402FCC
 #include "types.h"
-#include "proto/sub_main_0012BCA4.h"
+#include "HeapNew.h"
 #include "main/sub_main_0036ED74.h"
 #include "main/sub_main_0036EEFC.h"
 #include "main/Unk_main_struct_00402D54.h"
@@ -25,7 +25,7 @@ extern "C" s32 sub_main_00402FCC(Unk_main_struct_00402D54 *arg0, u8 arg1, u8 arg
         if ((arg0->m_30 == arg1) && (arg0->m_31 == arg2) && (arg3 == 0)) {
             return 1;
         }
-        sub_main_0036ED74(arg0->m_0, sub_main_0012BCA4(0xC), 0xE4, (arg1 + arg2) * 0x2C, 0x2C, &arg0->m_4, 0x11, 0, 0);
+        sub_main_0036ED74(arg0->m_0, sub_0012BCA4(0xC), 0xE4, (arg1 + arg2) * 0x2C, 0x2C, &arg0->m_4, 0x11, 0, 0);
         arg0->m_30 = arg1;
         var_r0 = 1;
         arg0->m_31 = arg2;

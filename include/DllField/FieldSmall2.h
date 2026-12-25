@@ -94,7 +94,7 @@ struct FieldFadePrm
     f32 m_c;
     union { u32 m_10; f32 m_10f; };    // the fade kinds write either a word or a float here
     union { f32 m_14; u32 m_14u; };    // and the other way round here
-    f32 m_18;
+    union { f32 m_18; u32 m_18u; };    // a script word in the fade-out kind
 };
 
 // two words of the script arguments, copied together

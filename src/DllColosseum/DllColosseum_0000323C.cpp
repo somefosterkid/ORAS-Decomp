@@ -8,10 +8,8 @@
 extern "C" s32 sub_DllColosseum_0000323C(Unk_DllColosseum_vtable_00006998 *arg0) {
     s32 var_r4;
     s32 var_r7;
-    u8 temp_r0;
     var_r7 = 0;
-    temp_r0 = arg0->m_28->m_2c;
-    switch (temp_r0) {
+    switch (arg0->m_28->m_2c) {
     case 2:
         break;
     case 1:

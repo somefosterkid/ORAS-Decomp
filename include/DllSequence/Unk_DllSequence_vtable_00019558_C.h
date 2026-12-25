@@ -5,6 +5,10 @@
 #include "types.h"
 
 struct Unk_DllSequence_vtable_00019558_C;
+struct Unk_CaptureViewer_Msg;
+struct Unk_CaptureViewer_Win;
+class Unk_main_vtable_005DE3BC;
+struct Unk_sub_main_004A5D18_Arg0;
 
 struct Unk_DllSequence_vtable_00019558_C {
     u8 pad_0[0x4];
@@ -15,7 +19,7 @@ struct Unk_DllSequence_vtable_00019558_C {
     u8 pad_14[0x2c];
     u32 m_40;  // +0x40, sharedmint: other game functions
     u8 pad_44[0x8];
-    u32 m_4c;  // +0x4c, sharedmint: other game functions
+    Unk_main_vtable_005DE3BC **m_4c;  // +0x4c, sharedmint: other game functions
     u32 m_50;  // +0x50, sharedmint: other game functions
     u8 pad_54[0x24];
     u32 m_78;
@@ -58,7 +62,7 @@ struct Unk_DllSequence_vtable_00019558_C {
     void *m_25c;  // +0x25c, sharedmint: other game functions
     u32 m_260;  // +0x260, sharedmint: other game functions
     u32 m_264;  // +0x264, sharedmint: other game functions
-    u32 m_268;  // +0x268, sharedmint: other game functions
+    Unk_sub_main_004A5D18_Arg0 *m_268;  // +0x268, sharedmint: other game functions
     u8 m_26c;  // +0x26c, sharedmint: other game functions
     u8 m_26d;  // +0x26d, sharedmint: other game functions
     u8 m_26e;  // +0x26e, sharedmint: other game functions
@@ -73,10 +77,10 @@ struct Unk_DllSequence_vtable_00019558_C {
     u8 pad_28B[1];
     Unk_DllSequence_vtable_00019558_C *m_28c;
     u8 pad_290[0x20];
-    void *m_2b0;  // +0x2b0, sharedmint: other game functions
-    u32 m_2b4;  // +0x2b4, sharedmint: other game functions
+    Unk_CaptureViewer_Msg *m_2b0;  // +0x2b0, sharedmint: other game functions
+    Unk_main_vtable_005DE3BC **m_2b4;  // +0x2b4, sharedmint: other game functions
     u32 m_2b8;  // +0x2b8, sharedmint: other game functions
-    u32 m_2bc;  // +0x2bc, sharedmint: other game functions
+    Unk_CaptureViewer_Win *m_2bc;  // +0x2bc, sharedmint: other game functions
     f32 m_2c0;  // +0x2c0, sharedmint: other game functions
     u8 pad_2C4[0x10];
     u32 m_2d4;  // +0x2d4, sharedmint: other game functions

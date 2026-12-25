@@ -30,12 +30,12 @@ extern "C" u32 sub_DllBattle_00045818(Unk_DllBattle_vtable_000E57E0 *self)
         return 2;
     }
     if (state == 2) {
-        self->unk_882[0] = 1;
+        self->unk_882 = 1;
         return 1;
     }
     if (state != 3) {
         return 0xffffffff;
     }
-    self->unk_882[0] = 1;
+    self->unk_882 = 1;
     return 0;
 }

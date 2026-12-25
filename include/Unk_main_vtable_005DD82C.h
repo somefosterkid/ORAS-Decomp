@@ -41,8 +41,7 @@ public:
     Unk_main_vtable_005DD82C_Poly *m_24;  // +0x24, 1 fn, slots called 0x8
     u8 unk_28[0x8];
     Unk_main_vtable_005DD82C_Poly *m_30;  // +0x30, 1 fn, slots called 0x8
-    Unk_main_vtable_005DD82C_Poly *m_34;  // +0x34, 1 fn, slots called 0x8
-    u8 unk_38[0x68];
+    Unk_main_vtable_005DD82C_Poly *m_34[0x1b];  // +0x34, indexed by 0x003701BC (by hand)
     void * m_a0;  // +0xa0, 1 fn
     void * m_a4;  // +0xa4, 1 fn
 };

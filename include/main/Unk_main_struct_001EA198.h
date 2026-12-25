@@ -4,15 +4,14 @@
 
 #include "types.h"
 
-struct Unk_main_struct_001EA198_0;
+struct Unk_main_FileTask_0036CCE4;
 
 struct Unk_main_struct_001EA198 {
-    Unk_main_struct_001EA198_0 *m_0;
+    Unk_main_FileTask_0036CCE4 *m_0;
     u8 pad_4[0xa];
     u8 m_e;
     u8 pad_F[0x1];
-    u8 m_10;  // +0x10, landlint_m2c owner fold
-    u8 pad_11[0x41b];
+    s16 m_10[0x20e];  // +0x10, a wide path
     u8 m_42c;
 };
 

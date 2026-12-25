@@ -11,7 +11,11 @@ public:
     u8 m_unk06[0xa];
     void *m_10;    // the actor object the handlers act on (DllField 000535A8)
     u8 m_unk14[0x134 - 0x14];
-    u32 m_134;
+    union {
+        u32 m_134;
+        void *m_134text;  // the same word as DllField 00051CE8 hands to 00000438
+        class Unk_main_vtable_005DE3BC *m_134str;  // compared with a string by DllField 0005251C
+    };
     f32 m_138;     // copied into an event slot (DllField 00061618)
     u8 m_unk13c[4];
     u32 m_140;     // first word of the values copied after it

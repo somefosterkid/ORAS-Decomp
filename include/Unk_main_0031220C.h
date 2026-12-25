@@ -2,6 +2,7 @@
 #define UNK_MAIN_0031220C_H
 
 #include "types.h"
+#include "nw_gfx_ResGroupSet_g6t906.h"
 
 // g6t1186: resource with self-relative offsets (nw::ut style), seen from 0x0031220C. Names unknown.
 struct Unk_31220C_Offset {
@@ -27,10 +28,6 @@ struct Unk_31220C_Owner {
     Unk_31220C_Res *m_0;
 };
 
-struct Unk_31220C_Ref {
-    const void *m_p;
-};
-
-extern "C" void sub_main_0030E580(Unk_31220C_Ref *ref);
+extern "C" void sub_main_0030E580(nw::gfx::ResTypedHandle *ref);
 
 #endif
