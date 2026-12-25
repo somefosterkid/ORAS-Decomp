@@ -19,7 +19,7 @@ public:
     virtual void v0C(); virtual Vec3Ret v0D();  // +0x34
     virtual void v0E(); virtual void v0F();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    // softfp: the game returns the quaternion through r0 (hidden result), not in s0-s3 (DllSparring:0x102A0)
+    //softfp-evidence: DllSparring:0x000102A0 (the quaternion comes back through r0, a hidden result, not in s0-s3)
     virtual __softfp Unk_DllSparring_Quat v14();  // +0x50
     virtual void v15(const Vec3 *rotation);  // +0x54
     virtual void v16(); virtual void v17();
