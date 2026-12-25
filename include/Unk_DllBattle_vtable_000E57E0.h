@@ -287,8 +287,8 @@ struct Unk_DllBattle_Gfx {
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
+    virtual u8 vf45();
+    virtual u8 vf46();
     virtual void vf47();
     virtual void vf48();
     virtual void vf49();
@@ -589,8 +589,8 @@ public:
     virtual u8 vf42();  // slot 42, DllBattle:000D2A98; the return type is a guess from its code
     virtual void vf43();  // slot 43, DllBattle:000D2E40
     virtual void vf44();  // slot 44, DllBattle:000D2EE4
-    virtual void vf45();  // slot 45, DllBattle:000D1DDC
-    virtual void vf46();  // slot 46, DllBattle:000D2EB8
+    virtual u8 vf45();  // slot 45, DllBattle:000D1DDC
+    virtual u8 vf46();  // slot 46, DllBattle:000D2EB8
     virtual s8 vf47();  // slot 47, DllBattle:000D2B60; the return type is a guess from its code
     virtual void vf48(u32 a1);  // slot 48, DllBattle:000D14AC; the parameters are a guess from its code (types too)
     virtual void vf49();  // slot 49, DllBattle:000D14F4
