@@ -7,6 +7,7 @@
 #include "Unk_main_Member3A7FF0.h"
 #include "Unk_sub_00461B94.h"
 struct Unk_DllUSSecretBase_vtable_0001339C_Poly_4;
+class Unk_main_vtable_005DDFFC;
 struct Unk_DllUSSecretBase_Manager_0000DF98;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -26,7 +27,14 @@ struct Unk_DllUSSecretBase_vtable_0001339C_Poly {
     virtual void vf12();
     virtual void vf13(u32 a1);
     Unk_DllUSSecretBase_vtable_0001339C_Poly_4 *m_4;  // +0x4, landlint_m2c owner fold
-    u32 m_8;  // +0x8, landlint_m2c owner fold
+    f32 m_8;  // +0x8 .. +0x1c: a position and an offset added to it (DllUSSecretBase:0x000070C0)
+    f32 m_c;
+    f32 m_10;
+    f32 m_14;
+    f32 m_18;
+    f32 m_1c;
+    u8 pad_20[0x10];
+    Unk_main_vtable_005DDFFC *m_30;
 };
 
 // module DllUSSecretBase; vtable of 14 slots
