@@ -77,7 +77,7 @@ public:
     virtual void vf6();  // slot 6
     inline void RequestForm(u8 form, u16 arg);  // 00088138, FieldUnitForm.h
     Unk_DllField_vtable_00107254_8 *m_8;  // +0x8, classgrow: game access sites
-    void * m_c;  // +0xc, 3 fn
+    struct FieldMoveActor * m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, classgrow: game access sites
     u8 m_14;  // +0x14, 2 fn
     u8 m_15;  // fieldinfer: +0x15, 9 fn (asm)
