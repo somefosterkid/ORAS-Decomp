@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_MAIN_0040EED4_H
 #include "types.h"
 #include "main/Unk_sub_main_0040F510_Arg0.h"
+#include "main/Unk_sub_main_00409D7C.h"
 // Locals and objects of sub_main_0040EED4. Names are unknown; offsets and sizes are the game's.
 struct Unk_Releasable;
 
@@ -18,13 +19,10 @@ struct Unk_Obj_0040EED4 {
     u32 m_8;
     u32 m_C;
 };
-struct Unk_Rec_0040EED4 {
-    u8 m_0[0x14];
-    const void *m_14;
-    u32 m_18;
-    u8 m_1C[0x24];
-    const void *Get14() const;
-    u32 Get18() const;
+// a file object built by sub_main_00411218 instead of the base's constructor; 0x40 bytes
+struct Unk_Rec_0040EED4 : public Unk_main_LoadedFile {
+    u8 m_38[8];
+    Unk_Rec_0040EED4() {}
 };
 struct Unk_Work_0040EED4 {
     u32 m_0[0x14];
