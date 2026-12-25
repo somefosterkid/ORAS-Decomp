@@ -25,9 +25,17 @@ struct TownmapShared {
     u32 m_1f0;
 };
 
+// what the worker was made with (the name is a guess)
+struct Unk_DllTownmap_Param {
+    u8 pad_0[0x20];
+    s8 m_20;  // state
+    u8 pad_21;
+    s16 m_22;
+};
+
 // the worker's step: what it was made with and which step runs next (the name is a guess)
 struct Unk_DllTownmap_Step {
-    void* m_param;
+    Unk_DllTownmap_Param* m_param;
     int m_state;
 };
 
@@ -54,7 +62,7 @@ struct Unk_DllTownmap_Request {
 
 // Object of 0x70 bytes made by Unk_DllTownmap_vtable_0000F488::vf2; only the offsets are the game's.
 struct Unk_DllTownmap_vtable_0000F168 {
-    Unk_DllTownmap_vtable_0000F168(void* param, const TownmapShared* shared) {
+    Unk_DllTownmap_vtable_0000F168(Unk_DllTownmap_Param* param, const TownmapShared* shared) {
         m_3c.Set(shared->m_base + 0x13140, shared->m_table);
         m_44 = shared->m_1f0;
         m_48 = 0;

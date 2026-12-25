@@ -85,5 +85,5 @@ extern "C" s32 sub_DllTownmap_00000278(...);
 
 
 extern "C" void sub_DllTownmap_0000A530(u8 *arg0, s32 arg1, s32 arg2) {
-    sub_DllTownmap_00000278(M2C_FIELD(arg0, s32 *, 0x5C), 0, M2C_FIELD(sub_DllTownmap_000003B8(M2C_FIELD(arg0, s32 *, 0x7C), arg1), u16 *, 0xC), arg2);
+    sub_DllTownmap_00000278(M2C_FIELD(arg0, s32 *, 0x5C), 0, M2C_FIELD(sub_DllTownmap_000003B8(M2C_FIELD(arg0, Unk_Table3C **, 0x7C), arg1), u16 *, 0xC), arg2);
 }

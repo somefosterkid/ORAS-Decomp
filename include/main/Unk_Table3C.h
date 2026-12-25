@@ -3,7 +3,10 @@
 #define INCLUDE_MAIN_UNK_TABLE3C_H
 #include "types.h"
 struct Unk_Table3C_Rec {
-    u8 unk_0[0x3c];
+    u8 unk_0[4];
+    u16 m_4;
+    u16 m_6;
+    u8 unk_8[0x34];
 };
 struct Unk_Table3C_Data {
     u32 m_count;                  // +0x0
