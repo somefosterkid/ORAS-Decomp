@@ -297,9 +297,11 @@ __forceinline void AcceptChildren(SceneNode *node, ISceneVisitor *visitor) {
 
 inline SceneNodeChildren::~SceneNodeChildren() {
     SceneNode **it = m_Array.m_Elements;
-    s32 end = m_Array.Size() + 1;
-    for (s32 i = 1; i < end; i++) {
-        SceneNode *child = *it++;
+    s32 i = 1;
+    s32 end = i + m_Array.Size();
+    for (; end > i; ++i) {
+        SceneNode *child = *it;
+        ++it;
         if (child != 0) {
             child->m_Parent = 0;
         }

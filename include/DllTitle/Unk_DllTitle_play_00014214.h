@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLTITLE_PLAY_00014214_H
 #include "types.h"
 #include "DllTitle/Unk_DllTitle_struct_00012608.h"
+#include "DllTitle/Unk_DllTitle_VideoTex.h"
 // stream object driven through its vtable by sub_DllTitle_00014214 (slots 0x10, 0x14, 0x1c, 0x20)
 class Unk_DllTitle_stream_00014214 {
 public:
@@ -30,11 +31,7 @@ union Unk_DllTitle_key_00014214 {
         }
     } f;
 };
-struct Unk_DllTitle_entry_00014214 {
-    u8 pad_0[8];
-    s32 m_8;
-    u8 pad_c[0x1c];
-};
+typedef Unk_DllTitle_VideoInfo Unk_DllTitle_entry_00014214;
 struct Unk_DllTitle_play_00014214 {
     u8 pad_0[0xc];
     s32 m_c;

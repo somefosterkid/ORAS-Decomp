@@ -40,6 +40,7 @@ struct Btl_Step0005FA68_58 : Btl_Step0005FA68 {
 struct Btl_Step0005FA68_5C : Btl_Step0005FA68 {
     u8 unk_4[0xD8];
     u8 m_dc;  // +0xDC
+    u8 GetDC() const;  // removed getter of m_dc
 };
 struct Btl_Step0005FA68_68 : Btl_Step0005FA68 {
     // one-instruction getters armlink inlined and dropped (bodies: src/DllBattle/removed/BtlSeqStepGetters.cpp)

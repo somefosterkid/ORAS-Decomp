@@ -52,9 +52,10 @@ struct Unk_sub_003DFDD4_State {
     u8 pad_02[10];
     u8 m_0c;
 };
-struct Unk_sub_003DFDD4_Msg {
+struct Unk_main_Msg_003DFDD4 {
     s32 m_00;
     u32 m_04;
+    u32 Get04() const;  // removed getter of m_04
 };
 struct Unk_sub_003DFDD4_Self {
     u8 pad_0[0x28];
@@ -63,7 +64,7 @@ struct Unk_sub_003DFDD4_Self {
     u8 pad_30[0x5c1 - 0x30];
     u8 m_5c1;
     u8 pad_5c2[2];
-    Unk_sub_003DFDD4_Msg *m_5c4;
+    Unk_main_Msg_003DFDD4 *m_5c4;
     s32 m_5c8;
 };
 struct Unk_sub_003DFDD4_Save {
@@ -80,4 +81,5 @@ struct Unk_sub_003DFDD4_Context {
     u8 pad_0[0x1c];
     Unk_sub_003DFDD4_Work *m_1c;
 };
+typedef Unk_main_Msg_003DFDD4 Unk_sub_003DFDD4_Msg;
 #endif

@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E51A0_H
 
 #include "types.h"
+#include "DllBattle/BtlvUiWork.h"
+#include "DllBattle/BtlFxLink.h"
 #include "DllBattle/BtlPair.h"
 
 class Unk_DllBattle_vtable_000E57E0;
@@ -41,19 +43,16 @@ struct Unk_DllBattle_vtable_000E51A0_Poly {
 // module DllBattle; vtable of 6 slots
 // RTTI: btl::BtlvUiGauge
 //   base btl::BtlvUiWork at +0x0
-class Unk_DllBattle_vtable_000E51A0 {
+class Unk_DllBattle_vtable_000E51A0 : public Unk_iface_btl_BtlvUiWork {
 public:
+    Unk_DllBattle_vtable_000E51A0(Unk_DllBattle_vtable_000E57E0 *view, Unk_DllBattle_Sub190 *ui) : Unk_iface_btl_BtlvUiWork(view, ui), m_150(0) {}
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    Unk_DllBattle_vtable_000E57E0 *m_4;  // +0x4: the view; slot 25 called through it
-    void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0x8];
-    Unk_DllField_vtable_00107604 *m_14;  // classgrow: game access sites: was void *
-    u8 unk_18[0xa4];
+    Unk_DllBattle_FxLink m_c;
     void * m_bc;  // +0xbc, 2 fn
     void * m_c0;  // +0xc0, 2 fn
     void * m_c4;  // +0xc4, 2 fn
@@ -74,39 +73,28 @@ public:
     u8 m_fd;  // +0xfd, 1 fn
     u8 m_fe;  // +0xfe, 1 fn
     u8 m_ff;  // +0xff, 1 fn
-    BtlPair m_100;
-    BtlPair m_108;
-    BtlPair m_110;
-    BtlPair m_118;
-    u32 m_120;  // +0x120, 2 fn
-    f32 m_124;  // +0x124, 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_128;  // +0x128, 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_12c;  // +0x12c, 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    u32 m_130;  // +0x130, 2 fn
-    f32 m_134;  // +0x134, 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_138;  // +0x138, 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_13c;  // +0x13c, 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_140;  // +0x140, 1 fn
-    f32 m_144;  // +0x144, 1 fn
-    f32 m_148;  // +0x148, 1 fn
-    f32 m_14c;  // +0x14c, 1 fn
+    BtlPair m_100[2];
+    BtlPair m_110[2];
+    BtlPair m_120[2];
+    BtlPair m_130[2];
+    BtlPair m_140[2];
     Unk_DllBattle_vtable_000E51A0_Poly *m_150;  // +0x150, 1 fn, slots called 0x4
 
     void Place0(const BtlPair &p) {
         m_fc = 1;
-        m_100 = p;
+        m_100[0] = p;
     }
     void Place1(const BtlPair &p) {
         m_fd = 1;
-        m_108 = p;
+        m_100[1] = p;
     }
     void Place2(const BtlPair &p) {
         m_fe = 1;
-        m_110 = p;
+        m_110[0] = p;
     }
     void Place3(const BtlPair &p) {
         m_ff = 1;
-        m_118 = p;
+        m_110[1] = p;
     }
 };
 

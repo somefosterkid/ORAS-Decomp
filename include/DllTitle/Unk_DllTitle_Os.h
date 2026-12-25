@@ -12,6 +12,7 @@ struct Unk_DllTitle_CriticalSection {
     s32 m_counter;    // +0x0
     u32 m_threadTag;  // +0x4
     s32 m_lockCount;  // +0x8
+    Unk_DllTitle_CriticalSection() : m_counter(0), m_threadTag(0), m_lockCount(-1) {}
 };
 
 // Event without a kernel object: the calls behind stubs 430, 438 and 2D8 take the state word with
@@ -42,6 +43,7 @@ struct Unk_DllTitle_ThreadArgType {
 struct Unk_DllTitle_Thread : public Unk_DllTitle_WaitObject {
     bool m_4;
     bool m_5;  // the stack was allocated by the thread itself
+    Unk_DllTitle_Thread() : m_4(true) {}
 };
 
 // Memory block used as a thread stack.

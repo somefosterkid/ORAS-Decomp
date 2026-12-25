@@ -132,6 +132,8 @@ struct Material {
     // +0x28: programs the shader for this material (textures, colour stages, alpha test, blending)
     virtual void Slot28(Drawer* drawer, u32 alpha, u32 clearVertexColor);
 
+    void SetColor(u32 idx, const ColorRgba &color) { m_colors[idx] = color; }
+
     void InitFields();
     void ReserveMem(u8 texMapNum, u8 texSrtNum, u8 texCoordGenNum, u8 tevStageNum, u8 alphaCompare, u8 blendMode);
     void SetTevStageNum(u8 num);

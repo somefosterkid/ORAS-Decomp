@@ -47,6 +47,7 @@ struct Unk_DllField_33F3C_World {
     Unk_DllField_33F3C_Map *m_10c;
     u8 m_110[0x54];
     Unk_DllField_33F3C_Mgr *m_164;
+    Unk_DllField_33F3C_Mgr *Get164() const;  // removed getter of m_164
 };
 
 struct Unk_DllField_33F3C_Script {
