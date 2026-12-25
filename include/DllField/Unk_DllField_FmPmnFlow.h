@@ -176,6 +176,7 @@ public:
     Unk_DllField_PmnWork *m_5d0;
     u32 m_5d4;
     u32 m_5d8;
+    s8 m_5dc;  // +0x5dc, set once the flow is closed (DllField:0x0006D34C)
 
     // one-instruction getters armlink inlined (src/DllField/removed/FmPmnGetters.cpp)
     Unk_DllField_PmnSlot *GetSlots();

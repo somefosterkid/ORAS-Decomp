@@ -34,12 +34,16 @@ struct Unk_000C3168_Src {
 
 // The block the object fills (0x58 bytes, cleared first).
 struct Unk_000C3168_Mem {
-    s32 m_0[2];
+    s32 m_0;
+    union {
+        s32 m_4;
+        u16 m_4half;
+    };
     s32 m_8;
     nw::lyt::Vec2 m_c;
     f32 m_14;
     Vec4 m_18;
-    u32 m_28[8];
+    f32 m_28[8];
     s32 m_48;
     u32 m_4c;
     u8 m_50;

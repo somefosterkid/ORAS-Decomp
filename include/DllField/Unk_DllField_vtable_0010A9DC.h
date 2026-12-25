@@ -19,6 +19,8 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     Slot m_4[8];  // +0x4
+    Slot *m_44[8];  // +0x44 (DllField:0x0006C158)
+    Slot *m_64;  // +0x64, the active one
 
     __forceinline Unk_DllField_PMN_UiListener *Find(Unk_DllField_PMN_UiListener *listener) {
         for (u32 i = 0; i < 8; i++) {

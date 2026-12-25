@@ -22,17 +22,24 @@ struct Unk_DllField_AA50Req {
         f32 m_00;
         u32 m_00word;  // the same word where a setup copies it as an integer
     };
-    u32 m_04;
+    union {
+        u32 m_04;
+        struct Unk_DllField_Heap *m_04heap;
+    };
     union {
         u32 m_08;
         f32 m_08f;
+        struct Unk_DllField_Heap *m_08heap;
     };
     union {
         u32 m_0c;
         f32 m_0cf;
     };
     u8 m_10;
-    u8 unk_11[0x7];
+    u8 m_11;
+    u8 unk_12;
+    u8 m_13;
+    u32 m_14;
     Unk_Key16_0016BD7C m_18;
     u32 m_28;
     u8 m_2c;
