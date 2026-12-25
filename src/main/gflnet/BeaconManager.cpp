@@ -10,7 +10,7 @@ void sub_003016E0(void* dst, u32 size);
 
 // stores val into m_52b4
 //! 0x0042DB54 sub_0042DB54
-void gflnet::beacon::BeaconManager::sub_0042DB54(u32 val) {
+void gflnet::beacon::BeaconManager::sub_0042DB54(Unk_main_obj_0043F078 *val) {
     m_52b4 = val;
 }
 

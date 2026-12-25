@@ -4,7 +4,7 @@
 #include "main/sub_main_004EB094.h"
 #include "proto/sub_main_001687C0.h"
 
-extern "C" Unk_main_SortCache_0046B354 *sub_main_0046B354(Unk_main_PokemonSortSingle *self, s32 index) {
+extern "C" Unk_main_vtable_005DE80C *sub_main_0046B354(Unk_main_PokemonSortSingle *self, s32 index) {
     u8 flag;
     s32 sp8;
     s32 spC;

@@ -4,10 +4,10 @@
 #include "main/Unk_main_0045D554.h"
 #include "main/Unk_sub_0036BC0C.h"
 #include "Unk_GroupLists_004416FC.h"
+#include "main/sub_main_0045DCC8.h"
 extern "C" s32 sub_main_0036C360(Unk_main_struct_0036C360 *);
 extern "C" s32 sub_main_0036C530(u8 *);
-extern "C" u8 sub_main_0045DCC8(Unk_main_0045D554 *, Unk_sub_0036BC0C *, s32, Unk_main_Heap *);
-extern "C" u8 sub_main_0045D554(Unk_main_0045D554 *self, Unk_main_Heap *heap, s32 arg2) {
+extern "C" u8 sub_main_0045D554(Unk_main_0045D554 *self, Unk_main_Heap *heap, Unk_main_SaveData *arg2) {
     if (sub_main_0036C360(self->m_0) != 0) {
         sub_00126174(0, 0, 0);
         Unk_PanicIfFailed(self->m_0->m_state10a00.GetResult(), UNK_CURRENT_PC());
