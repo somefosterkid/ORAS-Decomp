@@ -58,6 +58,7 @@ void f_DllBattle_0003EE2C(Unk_DllBattle_Target *p, u8 id);
 bool f_DllBattle_00045784(Unk_DllBattle_Target *p);
 void f_DllBattle_000788E8(Unk_DllBattle_Target *p, u16 id, u32 *o);
 bool f_DllBattle_0007B274(Unk_DllBattle_Target *p);
+extern "C" void sub_DllBattle_00078968(Unk_DllBattle_Target *p, u16 id, const u32 *o);
 void f_DllBattle_000449F8(Unk_DllBattle_Target *p, u32 n, u8 *list);
 bool f_DllBattle_00042778(Unk_DllBattle_Target *p);
 struct Unk_DllBattle_Slot;
@@ -166,6 +167,10 @@ public:
     static bool IsBusy();
 
     bool Step92A8(int *seq);
+    // m_next is the sync step: the steps below then answer "done" at once
+    bool IsNextSync() const { return m_next == &Unk_DllBattle_Cmd::Step7608; }
+    bool Step6DF0(int *seq, const u32 *args);
+    bool Step6E84(int *seq, const u32 *args);
     bool Step86E4(int *seq, const u32 *args);
     bool Step9B54(int *seq, const u32 *args);
     bool StepB050(int *seq, const u32 *args);
