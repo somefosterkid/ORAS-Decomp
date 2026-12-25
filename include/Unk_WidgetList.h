@@ -2,6 +2,7 @@
 #define UNK_WIDGETLIST_H
 
 #include "types.h"
+#include "Vec3.h"
 
 struct Unk_DllBattle_Obj8;
 
@@ -10,7 +11,8 @@ struct Unk_Widget {
     u8 m_unk0[4];
     u32 m_id;  // +0x4
     Unk_DllBattle_Obj8* m_pane;  // +0x8 the pane holder the mode switch drives
-    u8 m_unkC[0x14 - 0xC];
+    u32 m_paneC;  // +0xc
+    u32 m_paneD;  // +0x10
     u32 m_shown;  // +0x14 the pane id on show
     u8 m_unk18[0x24 - 0x18];
     u32 m_paneA;  // +0x24
@@ -24,8 +26,10 @@ struct Unk_Widget {
     s8 m_44;   // +0x44
     u8 m_flag45;  // +0x45
     u8 m_flag46;  // +0x46
-    u8 m_unk47[0x5c - 0x47];
+    u8 m_unk47[0x50 - 0x47];
+    Vec3 m_50;  // +0x50, position in the layout
     u8 m_flag5c;  // +0x5c
+    u8 m_flag5d;  // +0x5d
 
     void SetFlag5c(u8 v);
     void SetFlag36(u8 v) { m_flag36 = v; }
