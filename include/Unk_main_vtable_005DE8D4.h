@@ -31,6 +31,7 @@ struct Unk_main_vtable_005DE8D4_Child {
 struct Unk_main_vtable_005DE8D4 {
     Unk_main_vtable_005DE8D4(void* heap);   // code.bin:0x003B59E4
     Unk_main_vtable_005DE8D4(void* heap, const void* spec);  // code.bin:0x0011F754
+    Unk_main_vtable_005DE8D4(void* heap, const Unk_main_vtable_005DE8D4* src);  // code.bin:0x003B5A44, a copy
     Unk_main_vtable_005DE8D4(void* heap, u32 monsNo, u32 level, u64 id);  // code.bin:0x0012C3D0
     virtual void Load(Unk_main_vtable_005DE8D4_Record* record);   // slot 0
     virtual ~Unk_main_vtable_005DE8D4();     // slots 1 (0x003B5B38) and 2 (0x003B5ACC, deleting): the game's vtable has 3 slots
