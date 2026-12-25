@@ -8,6 +8,8 @@ struct Unk_StreamVoice;
 
 // a ramped byte value of a channel (names are guesses)
 struct Unk_ChannelRamp {
+    Unk_ChannelRamp() : m_from(0), m_to(0), m_length(0), m_count(0) {}
+
     u8 m_from;
     u8 m_to;
     u16 m_length;
@@ -44,6 +46,12 @@ struct Unk_main_vtable_005DC668_Node {
 
 class Unk_main_vtable_005DC79C;  // SequenceSoundPlayer
 
+// one of a track's four modulators (guess); ctor at code.bin:00330130
+struct Unk_TrackLfo {
+    Unk_TrackLfo();
+    u8 m_unk0[0x10];
+};
+
 // what the sequence parser keeps per track
 struct Unk_main_vtable_005DC668_Param {
     const u8 *m_base;      // +0x0
@@ -58,7 +66,15 @@ struct Unk_main_vtable_005DC668_Param {
     u8 m_noteFinishWait;   // +0x64
     u8 m_unk65;
     u8 m_66;
-    u8 m_unk67[0x71];
+    u8 m_unk67[9];
+    Unk_ChannelRamp m_ramp0;     // +0x70
+    Unk_ChannelRamp m_ramp1;     // +0x76
+    Unk_ChannelRamp m_ramp2;     // +0x7c
+    Unk_ChannelRamp m_ramp3;     // +0x82
+    Unk_ChannelRamp m_ramp4;     // +0x88
+    u8 m_unk8E[2];
+    Unk_TrackLfo m_lfos[4];      // +0x90
+    u8 m_unkD0[8];
     s8 m_transpose;        // +0xd8
     u8 m_unkD9[0x37];
 };
@@ -77,6 +93,7 @@ public:
     Unk_main_vtable_005DC668_Node *m_head;  // +0x130
 
     void sub_00333174();
+    void Init();  // code.bin:00333754
 };
 
 #endif
