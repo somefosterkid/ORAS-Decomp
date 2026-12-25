@@ -4,8 +4,7 @@
 #include "types.h"
 #include "DllPuzzle/Unk_DllPuzzle_vtable_0000F530.h"
 
-#include "main/Unk_main_0049F088.h"
-
+struct Unk_main_Heap;
 namespace gfl { namespace grp { class RenderTargetController; } }
 // archive reader on the stack (opened by code.bin 0x0011CA2C, closed by 0x0036F060), 0x7c bytes
 struct Unk_DllPuzzle_Arc {
@@ -16,13 +15,10 @@ struct Unk_DllPuzzle_Kind {
     u8 m_1;
 };
 struct Unk_DllPuzzle_Setup {
-    Unk_main_Heap13 *m_0;
-    Unk_main_Heap13 *m_4;       // the second heap
-    u8 unk_8[0x4];
+    Unk_main_Heap *m_0;
+    u8 unk_4[0x8];
     s32 m_c;                   // archive number of the layout
-    u8 unk_10[0x4];
-    void *m_14;                // handle of the effect tables
-    u8 unk_18[0x4];
+    u8 unk_10[0xc];
     void *m_1c;                // layout system
     u8 unk_20[0xc];
     Unk_DllPuzzle_Kind *m_2c;

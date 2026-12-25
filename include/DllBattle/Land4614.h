@@ -11,8 +11,8 @@ struct Unk_DllBattle_4614_EffectReq {
     u32 m_res;
     s32 m_id;
     u8 m_flag;
-    Unk_main_Heap *m_handle;
-    Unk_main_Heap *m_14;
+    s32 m_handle;
+    s32 m_14;
     Unk_main_Heap *m_heap;
     s32 m_size;
     u32 *m_data;
