@@ -19,7 +19,7 @@ extern "C" void sub_DllKawaigariArrange_0000659C(Unk_DllKawaigariArrange_flow_00
         Vec3 pos;
         Call1(&pos, self->m_4, 0, 0x175);
         u32 pane = data_DllKawaigariArrange_0000827C[self->m_30][0];
-        sub_DllKawaigariArrange_00000350(self->m_4, 0, pane, reinterpret_cast<Unk_main_V3 *>(&pos));
+        sub_DllKawaigariArrange_00000350(self->m_4, 0, pane, &pos);
     }
     sub_DllKawaigariArrange_000002F8(self->m_4, 0, -1, data_DllKawaigariArrange_0000827C[self->m_30][0], 2, 0xE);
     self->m_30 ^= 1;
@@ -29,7 +29,7 @@ extern "C" void sub_DllKawaigariArrange_0000659C(Unk_DllKawaigariArrange_flow_00
         pos.x = 0.0f;
         pos.y = -440.0f;
         pos.z = 0.0f;
-        sub_DllKawaigariArrange_00000350(self->m_4, 0, data_DllKawaigariArrange_0000827C[self->m_30][0], reinterpret_cast<Unk_main_V3 *>(&pos));
+        sub_DllKawaigariArrange_00000350(self->m_4, 0, data_DllKawaigariArrange_0000827C[self->m_30][0], &pos);
     }
     for (s32 i = 0; i < 2; i++) {
         sub_DllKawaigariArrange_000001B8(self->m_4, 0, data_DllKawaigariArrange_0000827C[self->m_30][i], 0);
