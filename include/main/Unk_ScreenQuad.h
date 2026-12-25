@@ -77,10 +77,7 @@ static inline Unk_QuadImage *Unk_FindQuadImage(const Unk_QuadImageList *list, u3
     return 0;
 }
 
-struct Unk_QuadImageTable {
-    u8 m_0[0x28];
-    u32 m_index[3];
-};
+typedef Unk_RenderEnv Unk_QuadImageTable;  // one object: the environment of the scene
 
 struct Unk_QuadScene {
     u8 m_0[0x178];

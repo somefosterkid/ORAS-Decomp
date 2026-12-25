@@ -137,7 +137,9 @@ struct Unk_TextureSet {
 struct Unk_RenderEnv {
     u8 m_0[0xc];
     Unk_TextureSet* m_textures;
-    u8 m_10[0x90 - 0x10];
+    u8 m_10[0x28 - 0x10];
+    u32 m_index[3];  // +0x28, the image table of sub_main_0013EFB8
+    u8 m_34[0x90 - 0x34];
     u32 m_textureIndex;
 };
 
@@ -146,6 +148,19 @@ struct Unk_RenderScene {
     Unk_RenderEnv* m_env;
 };
 
+// an image a pass draws with, and the id it is bound with
+struct Unk_RenderPassImage {
+    u8 m_0[8];
+    s32 m_8;
+    u8 m_c[0x10];
+    u32 m_1c;
+    u8 m_20[8];
+    u8 m_28[4];
+};
+struct Unk_RenderPassSlot {
+    Unk_RenderPassImage* m_image;
+    u32 m_next;
+};
 // the callback a pass runs before it draws (code.bin 0x00375FDC)
 struct Unk_RenderHandler {
     u8 m_0[0x18];
@@ -160,7 +175,7 @@ struct Unk_CommandRange {
 struct Unk_RenderPass {
     Unk_RenderScene* m_scene;
     Unk_ParticleSystem* m_particles;
-    u8 m_8[0x10];
+    Unk_RenderPassSlot m_slots[2];  // +0x8
     Unk_RenderHandler* m_handler;
     Unk_CommandRange* m_range;
     u8 m_state;  // 0 = none, 2 = particle program bound
