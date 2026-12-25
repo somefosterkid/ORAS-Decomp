@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_THIS_000116F8_H
 
 #include "types.h"
+#include "HeapNew.h"
 #include "main/Unk_sub_0046BB7C_Arg0.h"
 
 // the module's import stub of 0x0046D94C: same kind?
@@ -22,6 +23,8 @@ struct Unk_DllSangoZukan_KindNode {
     Unk_DllSangoZukan_KindKey m_key;
     Unk_DllSangoZukan_KindNode *m_prev;  // +0x10
     Unk_DllSangoZukan_KindNode *m_next;  // +0x14
+
+    Unk_DllSangoZukan_KindNode() : m_prev(0), m_next(0) {}
 };
 
 struct Unk_DllSangoZukan_KindList {
@@ -30,6 +33,25 @@ struct Unk_DllSangoZukan_KindList {
     Unk_DllSangoZukan_KindNode *m_tail;  // +0x8
     s32 m_count;                         // +0xc
 
+    Unk_DllSangoZukan_KindNode *Find(const Unk_DllSangoZukan_KindKey &key) const {
+        for (Unk_DllSangoZukan_KindNode *n = m_head; n != 0; n = n->m_next) {
+            if (n->m_key == key) {
+                return n;
+            }
+        }
+        return 0;
+    }
+    void PushBack(Unk_DllSangoZukan_KindNode *node) {
+        node->m_prev = m_tail;
+        if (m_tail != 0) {
+            m_tail->m_next = node;
+        }
+        m_tail = node;
+        if (m_head == 0) {
+            m_head = node;
+        }
+        m_count++;
+    }
     void Remove(Unk_DllSangoZukan_KindNode *node) {
         for (Unk_DllSangoZukan_KindNode *n = m_head; n != 0; n = n->m_next) {
             if (n == node) {
@@ -71,7 +93,8 @@ struct Unk_DllSangoZukan_KindItem {
 //   000116F8 0001279C 000128E0 00012914 00027F00
 class Unk_DllSangoZukan_this_000116F8 {
 public:
-    u8 unk_0[0x10];
+    u8 unk_0[0xc];
+    Unk_main_Heap *m_c;  // +0xc, the heap the queued requests come from
     s32 m_10;  // number of items
     void *m_14;  // 1 fn
     u8 unk_18[0x4];
