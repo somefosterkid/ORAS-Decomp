@@ -947,7 +947,7 @@ DllBattle,00001050,code.bin,00389EE8,0038A174,sub_0038A174,anon,moved
 DllBattle,00001058,code.bin,00389D60,00389FEC,sub_00389FEC,anon,moved
 DllBattle,00001060,code.bin,00476910,00476B0C,sub_00476B0C,anon,moved
 DllBattle,00001068,code.bin,0036DF28,0036E1B4,sub_main_0036E1B4,anon,moved
-DllBattle,00001070,code.bin,004C7004,004C7200,sub_004C7200,anon,moved
+DllBattle,00001070,code.bin,004C7004,004C7200,sub_main_004C7200,anon,moved
 DllBattle,00001078,DllBackGround,000043E4,000043E4,sub_DllBackGround_000043E4,anon,same
 DllBattle,00001080,DllBackGround,00000F80,00000F80,f_DllBackGround_00000F80,anon,same
 DllBattle,00001088,DllBackGround,0000259C,0000259C,f_DllBackGround_0000259C,anon,same
@@ -3478,7 +3478,7 @@ DllContestPhoto,00000710,code.bin,0033DF38,0033E120,sub_main_0033E120,anon,moved
 DllContestPhoto,00000718,code.bin,00360E78,003610B0,sub_main_003610B0,anon,moved
 DllContestPhoto,00000720,code.bin,00112098,00112090,Unk_main_vtable_005DE60CC2Ej,anon,moved
 DllContestPhoto,00000728,code.bin,001EBC4C,001EBE38,Unk_main_vtable_005D4800C2Ej,anon,moved
-DllContestPhoto,00000730,code.bin,001EBBA8,001EBD94,sub_001EBD94,anon,moved
+DllContestPhoto,00000730,code.bin,001EBBA8,001EBD94,sub_main_001EBD94,anon,moved
 DllContestPhoto,00000738,code.bin,001E7C0C,001E7D04,sub_001E7D04,anon,moved
 DllContestPhoto,00000740,code.bin,00361064,0036129C,24Unk_main_vtable_005DD490C1Ev,anon,moved
 DllContestPhoto,00000748,code.bin,0012BB5C,0012BCA4,sub_main_0012BCA4,anon,moved
@@ -5580,7 +5580,7 @@ DllField,00002B00,code.bin,0010FC5C,0010FC54,sub_0010FC54,anon,moved
 DllField,00002B08,code.bin,00164794,00164710,sub_00164710,anon,moved
 DllField,00002B10,code.bin,003AA62C,003AA8B8,sub_003AA8B8,anon,moved
 DllField,00002B18,code.bin,001EBC4C,001EBE38,Unk_main_vtable_005D4800C2Ej,anon,moved
-DllField,00002B20,code.bin,001EBBA8,001EBD94,sub_001EBD94,anon,moved
+DllField,00002B20,code.bin,001EBBA8,001EBD94,sub_main_001EBD94,anon,moved
 DllField,00002B28,code.bin,001EBC6C,001EBE58,sub_001EBE58,anon,moved
 DllField,00002B30,code.bin,004A6CE8,004A6EE4,sub_004A6EE4,anon,moved
 DllField,00002B38,code.bin,00464E78,00465074,sub_00465074,anon,moved
@@ -5806,7 +5806,7 @@ DllField,00003210,code.bin,004D35A8,004D37A4,sub_004D37A4,anon,moved
 DllField,00003218,code.bin,004A6D80,004A6F7C,sub_main_004A6F7C,anon,moved
 DllField,00003220,code.bin,004448AC,00444A8C,sub_00444A8C,anon,aligned
 DllField,00003228,code.bin,004D127C,004D1478,sub_main_004D1478,anon,moved
-DllField,00003230,code.bin,003FDC60,003FDFC4,sub_003FDFC4,anon,moved
+DllField,00003230,code.bin,003FDC60,003FDFC4,sub_main_003FDFC4,anon,moved
 DllField,00003238,code.bin,001E7B24,001E7C1C,sub_001E7C1C,anon,moved
 DllField,00003240,code.bin,00465110,0046530C,sub_0046530C,anon,moved
 DllField,00003248,code.bin,00465230,0046542C,sub_0046542C,anon,moved
@@ -5996,7 +5996,7 @@ DllField,00003800,code.bin,003FC8B4,003FCC18,sub_003FCC18,anon,moved
 DllField,00003808,code.bin,003FDB7C,003FDEE0,sub_003FDEE0,anon,moved
 DllField,00003810,code.bin,003FCABC,003FCE20,sub_003FCE20,anon,moved
 DllField,00003818,code.bin,004E4244,004E4440,sub_004E4440,anon,moved
-DllField,00003820,code.bin,003FC794,003FCAF8,sub_003FCAF8,anon,moved
+DllField,00003820,code.bin,003FC794,003FCAF8,sub_main_003FCAF8,anon,moved
 DllField,00003828,code.bin,003FC89C,003FCC00,sub_003FCC00,anon,moved
 DllField,00003830,code.bin,003FC450,003FC7B4,sub_003FC7B4,anon,moved
 DllField,00003838,code.bin,00400B30,00400E94,_ZNK11Unk_Slots404FindEj,anon,moved
@@ -10947,7 +10947,7 @@ DllPhotoViewer,00000230,code.bin,0037128C,00371518,sub_00371518,anon,moved
 DllPhotoViewer,00000238,code.bin,0012BB5C,0012BCA4,sub_main_0012BCA4,anon,moved
 DllPhotoViewer,00000240,code.bin,00360E78,003610B0,sub_main_003610B0,anon,moved
 DllPhotoViewer,00000248,code.bin,001EBC4C,001EBE38,Unk_main_vtable_005D4800C2Ej,anon,moved
-DllPhotoViewer,00000250,code.bin,001EBBA8,001EBD94,sub_001EBD94,anon,moved
+DllPhotoViewer,00000250,code.bin,001EBBA8,001EBD94,sub_main_001EBD94,anon,moved
 DllPhotoViewer,00000258,code.bin,003716C4,00371950,sub_main_00371950,anon,moved
 DllPhotoViewer,00000260,code.bin,001E7C0C,001E7D04,sub_001E7D04,anon,moved
 DllPhotoViewer,00000268,code.bin,00361064,0036129C,24Unk_main_vtable_005DD490C1Ev,anon,moved
@@ -14608,7 +14608,7 @@ DllSequence,00000AB0,code.bin,004720F4,004722F0,sub_004722F0,anon,moved
 DllSequence,00000AB8,code.bin,00457108,00457304,sub_00457304,anon,moved
 DllSequence,00000AC0,code.bin,004C91C4,004C93C0,sub_main_004C93C0,anon,moved
 DllSequence,00000AC8,code.bin,004C9450,004C964C,sub_004C964C,anon,moved
-DllSequence,00000AD0,code.bin,004C9324,004C9520,sub_004C9520,anon,moved
+DllSequence,00000AD0,code.bin,004C9324,004C9520,sub_main_004C9520,anon,moved
 DllSequence,00000AD8,code.bin,004C91F8,004C93F4,sub_main_004C93F4,anon,moved
 DllSequence,00000AE0,code.bin,004C95C8,004C97C4,sub_main_004C97C4,anon,moved
 DllSequence,00000AE8,code.bin,004C957C,004C9778,sub_main_004C9778,anon,moved

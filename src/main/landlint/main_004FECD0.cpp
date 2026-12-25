@@ -1,0 +1,4 @@
+//! 0x004FECD0 __sti__
+#include "Unk_main_Bytes5.h"
+
+Unk_main_Bytes5 data_0062F26C(0x7F, 0x7F, 0x7F, 0x7F, 0x7F);
