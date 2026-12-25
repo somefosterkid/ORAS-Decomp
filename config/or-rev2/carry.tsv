@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	37	37	7716	0	0	0	0
 DllBag	95	95	11224	0	0	0	0
-DllBattle	2962	2962	232124	0	0	0	0
+DllBattle	2965	2965	232828	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	30	30	1788	0	0	0	0
@@ -11,9 +11,9 @@ DllBox	116	116	21420	0	0	0	0
 DllBoxSearch	37	37	3412	0	0	0	0
 DllColosseum	35	35	4604	0	0	0	0
 DllCommWait	16	16	864	0	0	0	0
-DllCommendation	25	25	1316	0	0	0	0
-DllConfig	28	28	2216	0	0	0	0
-DllContest	205	205	17500	0	0	0	0
+DllCommendation	26	26	1364	0	0	0	0
+DllConfig	29	29	2520	0	0	0	0
+DllContest	207	207	18384	0	0	0	0
 DllContestCommon	2	2	248	0	0	0	0
 DllContestOhirome	86	86	2496	0	0	0	0
 DllContestPhoto	35	35	1908	0	0	0	0
@@ -21,13 +21,13 @@ DllContestPortrait	5	5	320	0	0	0	0
 DllContestResult	90	90	2984	0	0	0	0
 DllDebugPokeMake	1	1	172	0	0	0	0
 DllDebugProcLoop	1	1	172	0	0	0	0
-DllDendouDemo	21	21	1696	0	0	0	0
+DllDendouDemo	22	22	2144	0	0	0	0
 DllDendouPC	35	35	2844	0	0	0	0
 DllDialogCommon	28	28	1144	0	0	0	0
 DllEggDemo	24	24	2432	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	12	12	928	0	0	0	0
-DllField	3668	3667	187276	0	1	0	0
+DllField	3676	3675	189616	0	1	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	34	34	3348	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -49,7 +49,7 @@ DllGift	53	53	1408	0	0	0	0
 DllGts	319	319	12060	0	0	0	0
 DllHeading	62	62	9396	0	0	0	0
 DllHologramMail	202	202	12020	0	0	0	0
-DllKawaigari	260	260	131588	0	0	0	0
+DllKawaigari	261	261	131672	0	0	0	0
 DllKawaigariArrange	30	30	3748	0	0	0	0
 DllLangSelect	16	16	1140	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
@@ -82,7 +82,7 @@ DllSecretBaseQR	60	60	2204	0	0	0	0
 DllSequence	749	749	25476	0	0	0	0
 DllShinkaDemo	25	25	2320	0	0	0	0
 DllSkyTrip	73	73	6028	0	0	0	0
-DllSparring	193	193	10280	0	0	0	0
+DllSparring	195	195	10896	0	0	0	0
 DllSparringMenu	39	38	2508	0	1	0	0
 DllStartMenu	41	41	2052	0	0	0	0
 DllStatus	105	105	8052	0	0	0	0
@@ -141,7 +141,7 @@ DllUSR113	12	12	400	0	0	0	0
 DllUSSecretBase	333	333	17356	0	0	0	0
 DllUSShrine	15	15	588	0	0	0	0
 DllVSDemo	49	49	2136	0	0	0	0
-DllWazaOboe	56	56	4476	0	0	0	0
+DllWazaOboe	57	57	5180	0	0	0	0
 DllWazaOmoidashi	68	68	5276	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	11799	11795	565460	0	4	0	0
+code.bin	11803	11799	566700	0	4	0	0
