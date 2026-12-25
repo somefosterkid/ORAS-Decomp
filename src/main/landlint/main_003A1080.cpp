@@ -18,7 +18,7 @@ extern "C" u8 sub_main_003A1080(Unk_main_vtable_005DE230 *param_1)
   param_1->m_24 = (void *)0x0;
   param_1->m_28 = 0;
   param_1->m_30 = 0;
-  param_1->m_34 = (Unk_main_vtable_005DE230_Poly *)0x0;
+  param_1->m_34 = 0;
   param_1->m_38 = (void *)0x0;
   param_1->m_3c = 0;
   param_1->m_40 = 0;
