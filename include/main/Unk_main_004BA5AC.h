@@ -12,6 +12,12 @@ struct Unk_main_004BA5AC_Color {
     union {
         u32 m_Word;
         struct {
+            u32 r : 8;
+            u32 g : 8;
+            u32 b : 8;
+            u32 a : 8;
+        } m_Rgba;
+        struct {
             u32 m_Rgb : 24;
             u32 m_A : 8;
         } m_Bits;
