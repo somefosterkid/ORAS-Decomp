@@ -63,8 +63,13 @@ struct Unk_DrawSource_0039B1E0 {
 
 // sort key of an entry, low word first
 struct Unk_DrawKey_0039B1E0 {
-    u32 m_low;
-    u32 m_high;
+    union {
+        u64 m_value;
+        struct {
+            u32 m_low;
+            u32 m_high;
+        };
+    };
 
     Unk_DrawKey_0039B1E0() {}
     explicit Unk_DrawKey_0039B1E0(u64 key) : m_low(0), m_high(0) {}
@@ -79,6 +84,7 @@ template <typename T>
 struct Unk_DrawRef_0039B1E0 {
     T *m_ptr;
 
+    Unk_DrawRef_0039B1E0() {}
     Unk_DrawRef_0039B1E0(T *ptr) : m_ptr(ptr) {}
 };
 
@@ -87,6 +93,7 @@ struct Unk_DrawEntry_0039B1E0 {
     Unk_DrawRef_0039B1E0<Unk_DrawItem_0039B1E0> m_item;
     Unk_DrawRef_0039B1E0<Unk_DrawSource_0039B1E0> m_source;
 
+    Unk_DrawEntry_0039B1E0() {}
     Unk_DrawEntry_0039B1E0(const Unk_DrawKey_0039B1E0 &key, Unk_DrawItem_0039B1E0 *item, Unk_DrawSource_0039B1E0 *source)
         : m_key(key), m_item(item), m_source(source) {}
     Unk_DrawEntry_0039B1E0(const Unk_DrawEntry_0039B1E0 &other)
