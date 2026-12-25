@@ -3,7 +3,7 @@
 #include "proto/sub_main_0041EC98.h"
 
 extern void sub_0014EA9C(u32, u32, u32);
-extern u32 sub_00354EEC(Unk_main_Deletable *, u32, u32, u32, u32, u32);
+extern u32 sub_00354EEC(Unk_main_Deletable *, Unk_main_00354D34_Gfx *, u32, u32, u32, u32);
 extern u32 sub_00354F50(Unk_main_Deletable *, u32);
 
 //! 0x0041EADC Unk_main_vtable_005DFA2C::vf2

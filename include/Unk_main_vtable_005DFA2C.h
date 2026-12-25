@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Unk_main_small_00353EDC.h"
 #include "HeapNew.h"
+#include "main/Unk_main_00354D34.h"
 
 // Unk_main_vtable_005DFA2C: owns a table object (+0xC) with a heap id (+4) and a bit mask (+0x20).
 // Names and types are guesses; only the offsets are the game's.
@@ -28,9 +29,9 @@ public:
     u8 unk_9[3];
     Unk_main_Deletable *m_c;
     Unk_main_Deletable *m_10;
-    u32 m_14;
+    Unk_main_00354D34_Gfx *m_14;
     Unk_main_Deletable *m_18;
-    u32 unk_1c;
+    u32 m_1c;
     u8 *m_mask;  // +0x20
 };
 

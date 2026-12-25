@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u32 sub_main_0014DFEC(void *a0);
+extern "C" u32 sub_main_0014DFEC(const void *a0);
 
 #endif
