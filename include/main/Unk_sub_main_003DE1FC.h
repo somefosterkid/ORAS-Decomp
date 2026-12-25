@@ -18,7 +18,8 @@ struct Unk_main_AllocHeap : public Unk_main_Heap {
 };
 
 // the string buffer the messages are read into
-struct Unk_StrBuf_00139A34;
+class Unk_main_vtable_005DE3BC;
+typedef Unk_main_vtable_005DE3BC Unk_StrBuf_00139A34;  // gfl::str::StrBuf
 
 // one of the 0x24-byte records of the opponent table
 struct Unk_OpponentEntry_003DE1FC {
