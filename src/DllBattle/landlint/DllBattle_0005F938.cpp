@@ -6,9 +6,8 @@
 #include "DllBattle/Unk_DllBattle_0005F938.h"
 #include "DllBattle/sub_DllBattle_00061A04.h"
 
-extern "C" void *sub_DllBattle_0005F938(void *view, u32 index)
+static __forceinline void *Member(Unk_DllBattle_0005F938 *self, u32 index)
 {
-    Unk_DllBattle_0005F938 *self = static_cast<Unk_DllBattle_0005F938 *>(view);
     Unk_DllBattle_0005F938 *s = self;
     Unk_00061A04_0007C71C *party;
     u8 *entry;
@@ -18,4 +17,9 @@ extern "C" void *sub_DllBattle_0005F938(void *view, u32 index)
     else party = s->m_4->vf18();
     if (6 <= index) sub_DllBattle_000003A8(0, 0, 0);
     return sub_DllBattle_00061A04(party, entry[1]);
+}
+
+extern "C" void *sub_DllBattle_0005F938(void *view, u32 index)
+{
+    return Member(static_cast<Unk_DllBattle_0005F938 *>(view), index);
 }
