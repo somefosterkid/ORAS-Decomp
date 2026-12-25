@@ -5,6 +5,7 @@
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_0010A848.h"
 #include "DllField/Unk_DllField_CCameraGameTargetInterface.h"
+#include "DllField/FieldMovePair.h"
 
 
 // What DllField:0x0008A7D8 takes its grid position from (the fields it reads; the rest unknown).
@@ -24,13 +25,6 @@ struct Unk_DllField_GridSrc_6F8 {
 struct Unk_DllField_PlayerGridJoint {
     void *m_p;
 };
-
-// two words copied together from data_00617500
-struct Unk_DllField_PlayerGridPair {
-    s32 m_0;
-    s32 m_4;
-};
-extern "C" Unk_DllField_PlayerGridPair data_00617500;
 
 // what 00017614 is started from; the form is written back
 struct Unk_DllField_PlayerGridState {
@@ -55,7 +49,7 @@ struct Unk_DllField_PlayerGridProbe {
     u32 m_28;
     f32 m_2c;
     f32 m_30;
-    Unk_DllField_PlayerGridPair m_34;
+    FieldMovePair m_34;
 
     void Reset(Unk_DllField_PlayerGridJoint joint) {
         m_0 = 0;
@@ -115,7 +109,7 @@ public:
     u32 m_7b8;  // +0x7b8, 1 fn
     s16 m_7bc;  // +0x7bc, direction bits while turned (9 = none), 00017A68
     u16 m_7be;  // +0x7be, 00017A68
-    u8 m_7c0;  // +0x7c0, sixth parameter of 00017614
+    bool m_7c0;  // +0x7c0, sixth parameter of 00017614; 00017A68 turns only when set
     s8 m_7c1;  // +0x7c1, 3 fn
     u8 m_7c2;  // +0x7c2, 2 fn
     u8 m_7c3;  // +0x7c3, 2 fn

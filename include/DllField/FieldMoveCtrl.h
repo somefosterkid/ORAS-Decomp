@@ -6,6 +6,7 @@
 #include "Vec3.h"
 #include "DllField/Unk_DllField_0009224C.h"
 #include "DllField/Unk_DllField_MoveInputRec.h"
+#include "DllField/FieldMovePair.h"
 #include "proto/sub_004C8604.h"
 
 struct FieldMoveActor;
@@ -77,11 +78,6 @@ struct FieldMoveQuery {
     u8 m_14[0x20];
     u8 m_34;
     u8 m_35[3];
-};
-
-struct FieldMovePair {
-    f32 x;
-    f32 y;
 };
 
 struct FieldMoveSub58 {
@@ -186,7 +182,6 @@ extern "C" u32 sub_004DC968(FieldMoveActor *);
 extern "C" u32 sub_0048AF80(u32);
 extern "C" void sub_DllField_00017ED8(FieldMoveCtrl *);
 
-extern const FieldMovePair data_00617500;
 extern "C" const Unk_DllField_0009224C data_00672DC4;
 extern const FieldMoveHandler data_DllField_000F3418[];
 extern const FieldMoveHandler data_DllField_000F3424[];
