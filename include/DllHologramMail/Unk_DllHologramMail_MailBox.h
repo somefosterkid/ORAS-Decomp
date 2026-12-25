@@ -5,7 +5,7 @@
 #include "main/upstream/sub_003F0E34.h"
 
 // the received-mail box DllHologramMail:00008F60 walks; names are guesses, offsets are the game's
-struct Unk_DllHologramMail_Mail {
+struct Unk_DllHologramMail_BoxEntry {
     struct Body {
         u8 unk_0[0x1c];
         u32 m_1c;
@@ -18,25 +18,25 @@ struct Unk_DllHologramMail_Mail {
     Body m_40;
 };
 
-struct Unk_DllHologramMail_MailList {
+struct Unk_DllHologramMail_BoxList {
     s32 m_count;
     u8 unk_4[4];
-    Unk_DllHologramMail_Mail m_mail[1];
+    Unk_DllHologramMail_BoxEntry m_mail[1];
 };
 
-struct Unk_DllHologramMail_MailData {
+struct Unk_DllHologramMail_BoxData {
     u8 unk_0[0xc];
-    Unk_DllHologramMail_MailList m_list;
+    Unk_DllHologramMail_BoxList m_list;
 };
 
 // what the state's parent work holds at +0x14
-struct Unk_DllHologramMail_MailParent {
+struct Unk_DllHologramMail_BoxParent {
     u8 unk_0[0x1c];
     Unk_GameManager3F0E34 *m_1c;
 };
-struct Unk_DllHologramMail_MailWork {
+struct Unk_DllHologramMail_BoxWork {
     u8 unk_0[0x14];
-    Unk_DllHologramMail_MailParent *m_14;
+    Unk_DllHologramMail_BoxParent *m_14;
 };
 
 #endif
