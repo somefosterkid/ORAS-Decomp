@@ -31,6 +31,7 @@ struct Unk_DllField_vtable_00107440_Poly {
 class Unk_DllField_vtable_00107440 : public Unk_iface_app_tool_ButtonManager_IButtonCallback {
 public:
     // g6t4460: the constructor (0x20CC4) takes its floats on the stack, so it is __softfp
+    //softfp-evidence: the game code at 0x20CC4 loads both floats from the stack (vldr s1, [sp, #0x10]; vldr s0, [sp, #0x1c])
     __softfp Unk_DllField_vtable_00107440(Unk_DllField_vtable_00107440_Poly *a, Unk_DllField_vtable_00107440_8 *b, void *c, f32 d, u32 e, const Vec3 &pos, f32 f);
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
