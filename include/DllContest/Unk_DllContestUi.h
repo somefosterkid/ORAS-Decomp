@@ -85,13 +85,20 @@ public:
     u8 unk_10[8];
     Unk_ContestFx* m_18;
     Unk_ContestFx* m_1c;
-    u8 unk_20[0x10];
+    void* m_20;      // shown and hidden by part number (DllContest:0000B550)
+    u8 unk_24[0xc];
     void* m_30;
     u8 unk_34[0x90 - 0x34];
     Unk_ContestSlot m_90[4];
     u8 unk_220[0x24c - 0x220];
     s32 m_24c;       // place on the stage the screen shows (DllContest:00009D5C)
-    u8 unk_250[0x260 - 0x250];
+    u8 unk_250[0x255 - 0x250];
+    bool m_255;      // the result animation was asked for
+    bool m_256;      // skip it
+    u8 unk_257[3];
+    u8 m_25a;
+    u8 unk_25b;
+    s32 m_25c;
     s32 m_260;
     u8 m_264;
     u8 unk_265[3];
