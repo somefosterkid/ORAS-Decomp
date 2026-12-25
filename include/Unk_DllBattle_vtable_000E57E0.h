@@ -93,6 +93,7 @@ struct Unk_DllBattle_CtxCfg {
     u8 unk_B0[0xc];
     Unk_DllBattle_CtxRec m_bc[2];
 };
+class Unk_DllBattle_Cmd;
 struct Unk_DllBattle_Ctx {
     void* m_0;  // +0x0: width from 35 function(s)
     u8 m_4;  // +0x4: width from 2 function(s)
@@ -114,10 +115,14 @@ struct Unk_DllBattle_Ctx {
     Unk_DllBattle_Ctx2 *m_38;
     u8 unk_3c[0x48];
     u8 m_84[4];
-    u8 unk_88[0x78d];
+    u8 unk_88[0x764];
+    u8 m_7ec[10];  // +0x7ec: five pairs of viewer numbers (Cmd::Step7608 looks a number up in both halves)
+    u8 unk_7f6[0x1f];
     u8 m_815;
     u8 unk_816[6];
     u8 m_81c;  // +0x81c: bit 2 read by Cmd::StepF414
+    u8 unk_81d[0xb];
+    Unk_DllBattle_Cmd *m_828[4];  // +0x828: one command object per number
     bool FlagMatches(u32 f);
     bool SlotUsed(u32 i);
     u8 f_FilterOrFF(Unk_DllBattle_SlotTable *a, u8 b);  // DllBattle:000D13E4

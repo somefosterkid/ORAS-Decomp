@@ -2,6 +2,7 @@
 #define DLLBATTLE_UNK_CMD_H
 
 #include "types.h"
+#include "DllBattle/Unk_sub_DllBattle_00086A00.h"
 
 #include "proto/f_DllBattle_000003A8.h"
 struct Unk_DllBattle_Slot;
@@ -112,25 +113,53 @@ struct Unk_DllBattle_CmdIdList {
     u8 m_num;
 };
 
+// a view of words owned by someone else: Step7608 points it at the command's own m_b0 before asking for new data
+struct Unk_DllBattle_CmdSpan {
+    void *m_data;
+    u32 m_size;
+    Unk_DllBattle_CmdSpan() {}
+    Unk_DllBattle_CmdSpan(void *data, u32 size) : m_data(data), m_size(size) {}
+};
+struct Unk_DllBattle_CmdLink;  // the object at +0x54 the commands arrive through (0x7ABBC, 0xADC30)
+
 // Battle script command handler object (unknown identity).
 class Unk_DllBattle_Cmd {
 public:
     typedef bool (Unk_DllBattle_Cmd::*StepFn)(int *seq, const u32 *args);
+    typedef bool (Unk_DllBattle_Cmd::*HandlerFn)(int *seq);
+    // 0x1C-byte rows of data_DllBattle_000DBC68: a command id and its handler per m_91
+    struct HandlerRow {
+        u8 m_id;
+        bool m_1;
+        HandlerFn m_fn[3];
+    };
     Unk_DllBattle_Ctx *m_ctx;
     u8 m_unk04[4];
     Unk_DllBattle_SlotTable *m_table;
-    u8 m_unk0C[0x24];
+    u8 m_unk0C[0x14];
+    Unk_sub_DllBattle_00086A00_Arg1 m_text;
     StepFn m_next;
     u8 m_unk38[8];
     Unk_DllBattle_Snd40 *m_snd40;
-    u8 m_unk44[0x84];
+    u8 m_unk44[0x10];
+    Unk_DllBattle_CmdLink *m_link;
+    u8 m_unk58[0x39];
+    u8 m_91;
+    u8 m_92;  // sequence number of Step7608
+    u8 m_unk93[0x15];
+    Unk_DllBattle_CmdSpan m_a8;
+    u32 m_b0;
+    u8 m_unkB4[0x14];
     Unk_DllBattle_Target *m_target;
     u8 m_unkCC[0x94];
     u32 m_160;
     u8 m_unk164[0x1c];
     Unk_DllBattle_CmdIdList m_list180;
     Unk_DllBattle_CmdIdList *m_list1C4;
-    u8 m_unk1C8[0xb0];
+    u8 m_unk1C8[0x18];
+    HandlerFn m_handler;
+    int m_handlerSeq;
+    u8 m_unk1EC[0x8c];
     u8 m_278[16];
 
     // true while the command still has to wait (compiled to a constant and removed by the linker)
@@ -145,6 +174,7 @@ public:
     bool StepF604(int *seq, const u32 *args);
     bool StepF414(int *seq, const u32 *args);
     bool CmdSlotRaise6(u32 unused, const u32 *args);
+    static int Zero7608();   // removed: armlink put its mov r0,#0 in place of the call in Step7608
     bool Step7608(int *seq, const u32 *args);
     bool Step10344(int *seq, const u32 *args);
     bool CmdSlotClearFlags(u32 unused, const u32 *args);
