@@ -3538,9 +3538,11 @@ where,symbol,source,key
 0x00310028,sub_main_00310028,src/main/landlint/fpreg/main_00310028.cpp,824fc1812fdb0975
 0x0031010C,sub_0031010C,src/main/generated/tiny_002.cpp,dfba927a3d1eba55
 0x00310110,sub_main_00310110,src/main/landlint/main_00310110.cpp,ac4dab3307ce9783
+0x00310184,sub_main_00310184,src/main/g6t6798/main_00310184.cpp,3fdb3bd57a0ae885
 0x00310204,sub_00310204,src/main/generated/tiny_002.cpp,4c174929a6c34463
 0x00310710,sub_main_00310710,src/main/g6t5031/main_00310710.cpp,744908e976f87c8e
 0x00310884,sub_00310884,src/main/generated/tiny_002.cpp,a26177cb3f3f5b73
+0x00310888,sub_main_00310888,src/main/g6t6798/main_00310888.cpp,72ebf2545307bf8e
 0x00310C04,sub_main_00310C04,src/main/g6t5031/main_00310C04.cpp,166d48295dd61ea3
 0x00311268,sub_00311268,src/main/generated/tiny_002.cpp,46b21c87c5751d1f
 0x0031135C,sub_0031135C,src/main/generated/tiny_002.cpp,adb96b741b7d91aa
@@ -28975,6 +28977,8 @@ DllWazaOmoidashi:0x00005A40,sub_DllWazaOmoidashi_00005A40,src/DllWazaOmoidashi/D
 DllZkUtil:0x00000180,f_DllZkUtil_00000180,src/DllZkUtil/unsorted/f_DllZkUtil_00000180.cpp,b98151592a029d31
 DllZkUtil:0x000001AC,sub_DllZkUtil_000001AC,src/DllZkUtil/DllZkUtil_000001AC.cpp,e947b18a07477d56
 main:0x0014A51C,sub_main_0014A51C,src/main/sub_main_0014A51C.cpp,50845d7d5f534e3c
+main:0x0036D8D0,sub_main_0036D8D0,src/main/sub_main_0036D8D0.cpp,60b6c5b9ed4d4664
+main:0x0036D914,sub_main_0036D914,src/main/sub_main_0036D914.cpp,890e5be10d08959d
 main:0x00399C44,sub_main_00399C44,src/main/main_00399C44.cpp,9003286c5bf9bdfe
 main:0x00399CA4,sub_main_00399CA4,src/main/main_00399CA4.cpp,1de96d6c17f74fc0
 main:0x00399D60,sub_main_00399D60,src/main/main_00399D60.cpp,cb782e7f328a1cd7
