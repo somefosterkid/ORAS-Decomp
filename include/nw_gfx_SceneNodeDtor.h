@@ -6,6 +6,8 @@
 #include "types.h"
 #include "nw_gfx_SceneNode_g6t888.h"
 #include "nw_gfx_ParticleSetLink.h"
+#include "nw_gfx_AnimObject.h"
+#include "nw_gfx_ResFogData.h"
 
 namespace nw { namespace anim {
 // held by value in the particle nodes: only its vtable is put back on destruction
@@ -116,14 +118,34 @@ extern "C" void sub_main_0030C338(nw::os::IAllocator *allocator, void *memory);
 namespace nw { namespace gfx {
 
 // storage that goes back to its allocator when the holder dies
+struct NodeMemoryFree {
+    void operator()(void *memory) const { m_Allocator->Free(memory); }
+    os::IAllocator *m_Allocator;
+};
 struct NodeMemory {
+    NodeMemory(void *memory, os::IAllocator *allocator) : m_Memory(memory) { m_Free.m_Allocator = allocator; }
     __forceinline ~NodeMemory() {
         if (m_Memory != 0) {
-            m_Allocator->Free(m_Memory);
+            m_Free(m_Memory);
+        }
+    }
+    // hold memory instead; the old block goes with the temporary (code.bin 0x0030C240)
+    void Reset(void *memory, os::IAllocator *allocator) {
+        NodeMemory other(memory, allocator);
+        Swap(other);
+    }
+    void Swap(NodeMemory &other) {
+        if (this != &other) {
+            void *memory = other.m_Memory;
+            NodeMemoryFree release = other.m_Free;
+            other.m_Memory = m_Memory;
+            other.m_Free = m_Free;
+            m_Memory = memory;
+            m_Free = release;
         }
     }
     void *m_Memory;
-    os::IAllocator *m_Allocator;
+    NodeMemoryFree m_Free;
 };
 // the same, released through code.bin 0x0030C150
 struct NodeHandleMemory {
@@ -136,16 +158,19 @@ struct NodeHandleMemory {
     os::IAllocator *m_Allocator;
 };
 
-// class not named yet: its vtable is at 0x005DBC04
+// nw::gfx::Fog under its vtable's address (0x005DBC04; the RTTI name is taken by the typeinfer class of that vtable)
 class SceneNode005DBC04 : public TransformNodeDtorView {
 public:
     virtual ~SceneNode005DBC04();
+    ResFogData *ResFog() const { return static_cast<ResFogData *>(m_Res); }
     u8 m_Pad134[0x148 - 0x134];
     NodeHandleMemory m_Work148;      // +0x148
-    NodeMemory m_Work150;            // +0x150
-    u8 m_Pad158[0x164 - 0x158];
-    GfxObject *m_Object164;          // +0x164
-    void *m_Work168;                 // +0x168
+    NodeMemory m_Work150;            // +0x150: 0x10 bytes, cleared (code.bin 0x0030C240)
+    f32 m_Near;                      // +0x158: the depths the fog table runs over (code.bin 0x0030C59C)
+    f32 m_Far;                       // +0x15c
+    f32 m_WScale;                    // +0x160: 0 = the depth comes from the projection matrix
+    AnimGroup *m_AnimGroup;          // +0x164 (code.bin 0x0030C400)
+    ResFogData *m_OriginalValue;     // +0x168: copy of the resource (code.bin 0x0030C834)
 };
 
 // class not named yet: its vtable is at 0x005DBCA8
