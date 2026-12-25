@@ -69,7 +69,7 @@ struct Unk_MyBasePc_Ref;
 struct Unk_MyBasePc_OwnRef;
 struct Unk_MyBasePc_Owner;
 struct Unk_MyBasePc_Badge;
-struct Unk_MyBasePc_Model;
+struct Unk_MyBasePc_NameLoader;
 
 struct Unk_MyBasePc_TrainerRow {
     u8 unk_0[0x10];
@@ -120,11 +120,11 @@ s32 sub_DllFieldEventSecretBaseMyBasePc_000006A8(Unk_MyBasePc_OwnRef *ref);
 u16 *sub_DllFieldEventSecretBaseMyBasePc_000006B0(u32 work, u16 id);
 const Unk_MyBasePc_TrainerRow *sub_DllFieldEventSecretBaseMyBasePc_000006B8(u16 id);
 void *sub_DllFieldEventSecretBaseMyBasePc_000006C0(size_t size, Unk_main_Heap *heap, s32 a) throw();
-Unk_MyBasePc_Model *sub_DllFieldEventSecretBaseMyBasePc_000006C8(Unk_MyBasePc_Model *self, Unk_main_Heap *heap, s32 a);
-void sub_DllFieldEventSecretBaseMyBasePc_000006D0(Unk_MyBasePc_Model *self, u16 number);
-const Unk_MyBasePc_StrBuf *sub_DllFieldEventSecretBaseMyBasePc_000006D8(Unk_MyBasePc_Model *self);
+Unk_MyBasePc_NameLoader *sub_DllFieldEventSecretBaseMyBasePc_000006C8(Unk_MyBasePc_NameLoader *self, Unk_main_Heap *heap, s32 a);
+void sub_DllFieldEventSecretBaseMyBasePc_000006D0(Unk_MyBasePc_NameLoader *self, u16 number);
+const Unk_MyBasePc_StrBuf *sub_DllFieldEventSecretBaseMyBasePc_000006D8(Unk_MyBasePc_NameLoader *self);
 void sub_DllFieldEventSecretBaseMyBasePc_000006E0(Unk_DllFieldEventSecretBaseMyBasePc_NonVirtual *words, s32 slot, const Unk_MyBasePc_StrBuf *word);
-Unk_MyBasePc_Model *sub_DllFieldEventSecretBaseMyBasePc_000006E8(Unk_MyBasePc_Model *self);
+Unk_MyBasePc_NameLoader *sub_DllFieldEventSecretBaseMyBasePc_000006E8(Unk_MyBasePc_NameLoader *self);
 s32 sub_DllFieldEventSecretBaseMyBasePc_000006F0(u16 id);
 s32 sub_DllFieldEventSecretBaseMyBasePc_000006F8(Unk_MyBasePc_Ref *ref, u64 *out);
 void sub_DllFieldEventSecretBaseMyBasePc_00000700(Unk_MyBasePc_Badge *self, u8 *data);
@@ -178,9 +178,9 @@ struct Unk_MyBasePc_Badge {
 };
 
 // built on the heap for its text alone (code.bin 0x00112C08, 0x003D9F08)
-struct Unk_MyBasePc_Model {
-    Unk_MyBasePc_Model(Unk_main_Heap *heap, s32 a) { sub_DllFieldEventSecretBaseMyBasePc_000006C8(this, heap, a); }
-    ~Unk_MyBasePc_Model() { sub_DllFieldEventSecretBaseMyBasePc_000006E8(this); }
+struct Unk_MyBasePc_NameLoader {
+    Unk_MyBasePc_NameLoader(Unk_main_Heap *heap, s32 a) { sub_DllFieldEventSecretBaseMyBasePc_000006C8(this, heap, a); }
+    ~Unk_MyBasePc_NameLoader() { sub_DllFieldEventSecretBaseMyBasePc_000006E8(this); }
     static void *operator new(size_t size, Unk_main_Heap *heap, s32 a) throw() { return sub_DllFieldEventSecretBaseMyBasePc_000006C0(size, heap, a); }
     static void operator delete(void *p) { sub_DllFieldEventSecretBaseMyBasePc_00000188(p); }
     u8 unk_0[0xdfa4];
