@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 
 /* Warning: missing "bx $lr" in last block of sub_main_004C0498 (initial). */
 
-extern "C" s32 sub_main_004C04A0(s32);
+extern "C" s32 sub_main_004C04A0(Unk_sub_004C0540_Arg0 *);
 extern "C" s32 sub_main_004C0498(Unk_main_vtable_005DC32C *arg0) {
     return sub_main_004C04A0(arg0->m_4);
 }
