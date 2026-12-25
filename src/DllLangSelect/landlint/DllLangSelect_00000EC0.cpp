@@ -19,7 +19,7 @@ extern "C" s32 sub_DllLangSelect_00000EC0(Unk_DllLangSelect_Obj0EC0 *obj0EC0) {
     { Unk_DllLangSelect_Obj0EC0_4 *obj0EC02 = obj0EC0->m_4; obj = obj0EC02->m_1c; }  // needed for the match
     switch (work->m_18) {
     case 0:
-        sub_DllLangSelect_00000280(obj, obj0EC0->m_20);
+        sub_DllLangSelect_00000280(obj, obj0EC0->m_1c.m_4);
         work->m_18 = work->m_18 + 1;
         break;
     case 1: {
