@@ -40,14 +40,14 @@ public:
     virtual void vf30();
     virtual void vf31();
     virtual void vf32();
-    virtual void vf33();
+    virtual int vf33(int a1);
     virtual void vf34();
     virtual void vf35(u32 a1);
     virtual void vf36(u32 a1);
     virtual void vf37(u32 a1);
     virtual void vf38(u32 a1);
     virtual void vf39();
-    virtual void vf40();
+    virtual int vf40(int a1);
     virtual void vf41(u32 a1);
     virtual void vf42();
     virtual void vf43();
