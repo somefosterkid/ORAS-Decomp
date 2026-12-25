@@ -1,17 +1,17 @@
 //! DllFieldEventPlayer:0x000006D8 sub_DllFieldEventPlayer_000006D8
 #include "types.h"
+#include "DllFieldEventPlayer/sub_DllFieldEventPlayer_000001A0.h"
+#include "DllFieldEventPlayer/sub_DllFieldEventPlayer_000001F8.h"
+#include "DllFieldEventPlayer/sub_DllFieldEventPlayer_00000190.h"
 #include "DllField/FieldEvActor.h"
 #include "DllFieldEventPlayer/Unk_DllFieldEventPlayer_vtable_000042C0.h"
 #include "DllFieldEventPlayer/Unk_DllFieldEventPlayer_CycleCtx.h"
 #include "DllFieldEventPlayer/sub_DllFieldEventPlayer_00000198.h"
 #include "DllFieldEventPlayer/sub_DllFieldEventPlayer_000001A8.h"
 extern "C" void sub_DllFieldEventPlayer_000001E0(Unk_sub_main_003C8288_Arg0 *a0);
-extern "C" u32 sub_DllFieldEventPlayer_00000190(FieldGameSys *a0);
 extern "C" FieldEvActor *sub_DllFieldEventPlayer_000001E8(FieldGameSys *a0);
 extern "C" void sub_DllFieldEventPlayer_000001F0(FieldEvActor *a0, s32 a1);
-extern "C" bool sub_DllFieldEventPlayer_000001F8(FieldGameSys *a0);
 extern "C" void sub_DllFieldEventPlayer_00000200(FieldEvActor *a0);
-extern "C" void sub_DllFieldEventPlayer_000001A0(Unk_DllFieldEventPlayer_vtable_000042C0_Poly *a0);
 extern "C" s32 sub_DllFieldEventPlayer_000006D8(Unk_DllFieldEventPlayer_vtable_000042C0 *self, Unk_DllFieldEventPlayer_CycleCtx *ctx)
 {
     FieldGameSys *gameSys = self->m_1c->m_c;

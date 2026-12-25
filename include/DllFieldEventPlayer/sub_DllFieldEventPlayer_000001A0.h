@@ -1,0 +1,9 @@
+#ifndef INCLUDE_DLLFIELDEVENTPLAYER_SUB_DLLFIELDEVENTPLAYER_000001A0_H
+#define INCLUDE_DLLFIELDEVENTPLAYER_SUB_DLLFIELDEVENTPLAYER_000001A0_H
+
+#include "types.h"
+
+struct Unk_DllFieldEventPlayer_vtable_000042C0_Poly;
+extern "C" void sub_DllFieldEventPlayer_000001A0(Unk_DllFieldEventPlayer_vtable_000042C0_Poly *player);
+
+#endif

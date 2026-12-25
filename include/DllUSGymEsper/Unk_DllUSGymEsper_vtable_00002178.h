@@ -9,8 +9,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSGymEsper_vtable_00002178_Poly {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllUSGymEsper_vtable_00002178_Poly();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -75,7 +74,7 @@ struct Unk_DllUSGymEsper_vtable_00002178_Poly {
     virtual void vf63();
     virtual void vf64(u32 a1, u32 a2, u32 a3);
     virtual void vf65();
-    virtual void vf66(u32 a1, u32 a2, u32 a3, u32 a4, s32 a5, s32 a6);
+    virtual void vf66(void *a1, Unk_main_vtable_005DDC24 *a2, s32 a3);
 };
 
 // module DllUSGymEsper; vtable of 14 slots
@@ -100,9 +99,7 @@ public:
     Unk_Pokecen_Owner *m_8;  // +0x8, 3 fn
     Unk_Pokecen_Object *m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 4 fn
-    Unk_DllUSGymEsper_vtable_00002178_Poly *m_14;  // +0x14, 1 fn, slots called 0xcc,0xd4,0xe8,0x100,0x108
-    u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x4];
+    Unk_DllUSGymEsper_vtable_00002178_Poly *m_14[3];  // +0x14, the three models
     Unk_main_vtable_005DDC24 m_20[13];  // +0x20..0x18c: H3dContent array, the destructor destroys it (g6t944)
     u8 unk_18C[0x4];
     u8 m_190;  // +0x190
