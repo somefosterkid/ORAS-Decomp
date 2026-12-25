@@ -25,6 +25,7 @@ struct Unk_sub_main_003D4AC0_Sub129A0 {
     u8 unk_0[0xd];
     u8 m_d;
     u32 GetD() const { return m_d; }
+    u8 GetD8() const;  // removed getter of m_d (0x003D443C)
 };
 struct Unk_sub_main_003D4AC0_Data {
     u8 unk_0[8];
