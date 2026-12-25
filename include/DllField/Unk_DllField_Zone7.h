@@ -91,6 +91,9 @@ struct Unk_DllField_Tail7 {
 struct Unk_DllField_Holder7 {
     u8 m_unk00[4];
     Unk_DllField_Fld7* m_04;
+    u8 m_unk08[0x31 - 8];
+    u8 m_31;  // +0x31, the opposite of the flag of DllField 00071008
+    u8 m_32;
 };
 
 struct Unk_DllField_Host7 {
