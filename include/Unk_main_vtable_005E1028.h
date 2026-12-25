@@ -17,6 +17,7 @@ public:
     virtual bool vf13();   // load finished
     virtual void vf14();
     virtual void vf15(u32 a1);
+    virtual void vf7();    // slot 7
     void Finish();
     s32 m_18;
     u32 m_1c;

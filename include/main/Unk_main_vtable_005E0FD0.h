@@ -3,9 +3,19 @@
 #include "types.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
+struct Unk_main_Heap;
+// each subclass reads the two words its own way (heap and image, or a position)
 struct Unk_main_vtable_005E1100_Pair {
-    u32 m_first;
-    u32 m_second;
+    union {
+        u32 m_first;
+        Unk_main_Heap *m_heap;
+        f32 m_x;
+    };
+    union {
+        u32 m_second;
+        void *m_image;
+        f32 m_y;
+    };
     void Set(u32 a, u32 b) { m_first = a; m_second = b; }
     Unk_main_vtable_005E1100_Pair& operator=(const Unk_main_vtable_005E1100_Pair& o)
     {
@@ -15,7 +25,7 @@ struct Unk_main_vtable_005E1100_Pair {
 };
 
 struct Unk_main_vtable_005E1100;
-struct Unk_main_Heap;
+struct Unk_PoolArchive;
 
 // the owner of the icons: m_10 has m_8 places, the free ones are 0
 struct Unk_main_vtable_005E0FD0_Source {
@@ -24,6 +34,7 @@ struct Unk_main_vtable_005E0FD0_Source {
     s16 m_8;
     u8 unk_a[6];
     Unk_main_vtable_005E1100 **m_10;
+    Unk_PoolArchive *m_14;
 
     // makes an icon in the first free place; gives its index or -1
     s32 f_0047D270(Unk_main_Heap *heap, Unk_main_vtable_005E1100_Pair pair, u32 a4);
