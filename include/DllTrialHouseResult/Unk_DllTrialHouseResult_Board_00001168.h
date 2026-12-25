@@ -38,8 +38,8 @@ struct Unk_DllTrialHouseResult_Mon_00001168 {
     Unk_DllTrialHouseResult_Mon_00001168() { m_4.m_0 = 0; m_4.m_1 = 0; m_4.m_4 = 0; }
 };
 
-struct Unk_DllTrialHouseResult_Slot_00001168 {
-    Unk_DllTrialHouseResult_Mon_00001168 m_0;
+// a shown Pokemon: the record itself, then its pane and two flags
+struct Unk_DllTrialHouseResult_Slot_00001168 : public Unk_DllTrialHouseResult_Mon_00001168 {
     void *m_c;
     u8 m_10;
     u8 m_11;
