@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSANGOINTRO_VTABLE_0000837C_H
 
 #include "types.h"
+#include "iface/Unk_iface_zk_util_WaitFlowBase.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSangoIntro_vtable_0000837C_Poly {
@@ -22,13 +23,22 @@ struct Unk_DllSangoIntro_vtable_0000837C_Poly {
     virtual void vf13(u32 a1);
 };
 
+// what the flow is made from; the constructor copies it to +0x8 .. +0x18
+struct Unk_DllSangoIntro_FlowSetup {
+    Unk_DllSangoIntro_vtable_0000837C_Poly *m_0;
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    void *m_10;
+};
+
 // module DllSangoIntro; vtable of 17 slots
 // RTTI: ...::IntroNavi
 //   base zk_util::WaitFlowBase at +0x0
-class Unk_DllSangoIntro_vtable_0000837C {
+class Unk_DllSangoIntro_vtable_0000837C : public Unk_iface_zk_util_WaitFlowBase {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    explicit Unk_DllSangoIntro_vtable_0000837C(const Unk_DllSangoIntro_FlowSetup &setup);  // ctor DllSangoIntro:000050F0
+    virtual ~Unk_DllSangoIntro_vtable_0000837C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -40,12 +50,10 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
-    virtual void vf13();  // slot 13
+    virtual s32 vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
     virtual void vf16();  // slot 16
-    u8 m_4;  // +0x4, 10 fn
-    u8 unk_5[0x3];
     Unk_DllSangoIntro_vtable_0000837C_Poly *m_8;  // +0x8, 1 fn, slots called 0x34
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 1 fn

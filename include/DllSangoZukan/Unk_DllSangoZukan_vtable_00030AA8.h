@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030AA8_H
 
 #include "types.h"
+#include "iface/Unk_iface_zk_util_WaitFlowBase.h"
 #include "proto/sub_00139404.h"
 
 // Unk_DllSangoZukan_vtable_00030AA8 (module DllSangoZukan, as-rev2 vtable): generated from the code of its 17 vtable slots and its constructor/destructor.
@@ -59,29 +60,6 @@ struct Unk_DllSangoZukan_Owner {
 void sub_003471BC(void* p, s32 a);
 #include "proto/sub_00372174.h"
 void sub_00139DA4(void* p);
-
-// RTTI: the base of every flow, zk::util::WaitFlowBase
-class Unk_iface_zk_util_WaitFlowBase {
-public:
-    Unk_iface_zk_util_WaitFlowBase() : m_4(0) {}
-    virtual ~Unk_iface_zk_util_WaitFlowBase() {}
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
-    virtual void vf6() = 0;
-    virtual void vf7() = 0;
-    virtual void vf8() = 0;
-    virtual void vf9() = 0;
-    virtual void vf10() = 0;
-    virtual void vf11() = 0;
-    virtual void vf12() = 0;
-    virtual s32 vf13() = 0;
-    virtual void vf14() = 0;
-    virtual void vf15() = 0;
-    virtual void vf16() = 0;
-    u8 m_4;  // +0x4
-};
 
 // what a flow is made from; the constructor copies it to +0x8 .. +0x20
 struct Unk_DllSangoZukan_FlowSetup {
