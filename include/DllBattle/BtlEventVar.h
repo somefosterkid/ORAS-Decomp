@@ -223,7 +223,9 @@ struct BtlServerFlow {
     BtlDamageRec *m_1270;                   // +0x1270
     u8 m_1274[0x433c - 0x1274];
     BtlHandRecord m_record;               // +0x433c
-    u8 m_4360[0x437c - 0x4360];
+    u8 m_4360[0x4378 - 0x4360];
+    u8 m_4378;                             // 3: the sleep message only (000215C8)
+    u8 m_4379[0x437c - 0x4379];
     Unk_DllBattle_Bits_00070FD0 m_state;  // +0x437c
     u8 m_4380[0x4668 - 0x4380];
     u32 m_4668;                           // written by 00064BE0 for the first hit
