@@ -4,6 +4,7 @@
 
 #include "DllField/Unk_FieldScript.h"
 #include "types.h"
+#include "main/Unk_batch_00460F28.h"
 #include "main/Unk_004CEF2C.h"
 #include "main/Unk_main_UnitRecordList.h"
 #include "proto/sub_0014E380.h"
@@ -36,7 +37,7 @@ struct Unk_main_FieldWorld {
     u8 m_pad1eab7[0x1f7b0 - 0x1eab7];
     Unk_004CEF2C m_1f7b0;   // a sized data block
     u8 m_pad1f7b0[0x27ed8 - 0x1f7b0 - sizeof(Unk_004CEF2C)];
-    u8 m_27ed8;   // first byte of the object handed to sub_main_00460F28
+    Unk_sub_main_00460F28_Obj m_27ed8;   // the object handed to sub_main_00460F28
 };
 
 struct Unk_main_FieldRefs {

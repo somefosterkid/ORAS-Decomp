@@ -3,6 +3,7 @@
 
 #include "types.h"
 
-extern "C" u32 sub_main_00460F28(u8 *p);
+struct Unk_sub_main_00460F28_Obj;
+extern "C" void sub_main_00460F28(Unk_sub_main_00460F28_Obj *p);
 
 #endif
