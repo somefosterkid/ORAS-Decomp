@@ -6,28 +6,27 @@
 #include "DllField/sub_DllField_00002078.h"
 #include "DllField/FieldMonMessage.h"
 
-
 extern "C" void sub_DllField_000434B8(Unk_DllField_vtable_00109150 *self, const Unk_DllField_Name2D54 *name) {
-    u32 var_r0;
-    u32 var_r4;
+    u32 index;
+    u32 index2;
 
-    var_r4 = 0;
+    index2 = 0;
     do {
-        if (sub_DllField_00002068(&self->m_2d50[var_r4].m_4, name) != 0) {
-            if (self->m_2d50[var_r4].m_1 != 0 && self->m_2d50[var_r4].m_1 != 5) {
-                self->m_2d50[var_r4].m_0 = 0;
+        if (sub_DllField_00002068(&self->m_2d50[index2].m_4, name) != 0) {
+            if (self->m_2d50[index2].m_1 != 0 && self->m_2d50[index2].m_1 != 5) {
+                self->m_2d50[index2].m_0 = 0;
             } else {
-                self->m_2d50[var_r4].m_0 = 1;
+                self->m_2d50[index2].m_0 = 1;
             }
             return;
         }
-        var_r4 += 1;
-    } while (var_r4 < 0x14U);
-    var_r0 = 0;
+        index2 += 1;
+    } while (index2 < 0x14U);
+    index = 0;
     for (;;) {
-        if (self->m_2d50[var_r0].m_0 != 0 || self->m_2d50[var_r0].m_1 != 0) {
-            var_r0 += 1;
-            if (var_r0 >= 0x14U) {
+        if (self->m_2d50[index].m_0 != 0 || self->m_2d50[index].m_1 != 0) {
+            index += 1;
+            if (index >= 0x14U) {
                 sub_DllField_00000330(0, 0, 0);
                 return;
             }
@@ -35,6 +34,6 @@ extern "C" void sub_DllField_000434B8(Unk_DllField_vtable_00109150 *self, const 
             break;
         }
     }
-    self->m_2d50[var_r0].m_0 = 1;
-    sub_DllField_00002078(self->m_4, &self->m_2d50[var_r0].m_4, name);
+    self->m_2d50[index].m_0 = 1;
+    sub_DllField_00002078(self->m_4, &self->m_2d50[index].m_4, name);
 }

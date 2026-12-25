@@ -25,7 +25,7 @@ extern "C" void sub_DllPorocCase_0000069C(void *p, s32 a, s32 b);
 extern "C" s32 data_DllPorocCase_0000F274[];
 
 static __forceinline void HideParts(Unk_DllPorocCase_CaseView *self, Unk_DllPorocCase_Obj94 *obj, s32 off) {
-    s32 off_s = off;
+    s32 off_s = off;  // needed for the match
     sub_DllPorocCase_0000062C(obj, off);
     if (obj->m_bc != 0) {
         sub_DllPorocCase_00009208(obj->m_bc, off);
@@ -56,13 +56,11 @@ extern "C" void sub_DllPorocCase_00003E80(Unk_DllPorocCase_CaseView *self) {
     sub_DllPorocCase_00000224(self, 0, 0x2E5, 0x13);
     sub_DllPorocCase_00003494(self, self->m_7c, sub_DllPorocCase_000001C4(self));
     Unk_DllPorocCase_RowDesc desc;
-    {
-        desc.Set(0);
-        void *pane = Call1(sub_DllPorocCase_000004DC(self), 0);
-        sub_DllPorocCase_0000068C(sub_DllPorocCase_000004DC(self), pane, 0x20);
-        sub_DllPorocCase_00000694(self->m_d8, &desc, pane);
-    }
-    {
+    desc.Set(0);
+    void *pane = Call1(sub_DllPorocCase_000004DC(self), 0);
+    sub_DllPorocCase_0000068C(sub_DllPorocCase_000004DC(self), pane, 0x20);
+    sub_DllPorocCase_00000694(self->m_d8, &desc, pane);
+    {  // needed for the match
         desc.Set(1);
         void *pane = Call1(sub_DllPorocCase_000004DC(self), 1);
         sub_DllPorocCase_0000068C(sub_DllPorocCase_000004DC(self), pane, 0x21);

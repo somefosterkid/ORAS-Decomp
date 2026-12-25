@@ -19,54 +19,54 @@ static inline void ApplyGroup(Unk_DllField_Parts_00091E44 *self, u32 g) {
     }
 }
 
-extern "C" void sub_DllField_00016648(Unk_DllField_Parts_00091E44 *arg0, s8 arg1) {
+extern "C" void sub_DllField_00016648(Unk_DllField_Parts_00091E44 *parts, s8 value2) {
     u32 k;
     u8 t;
-    Unk_DllField_PartsState_00091E44 *p = &arg0->m_1c;
+    Unk_DllField_PartsState_00091E44 *p = &parts->m_1c;  // needed for the match
 
-    if (!(p->m_1 == arg1)) {
-        p->m_2 = arg1;
+    if (!(p->m_1 == value2)) {
+        p->m_2 = value2;
     }
-    switch (arg0->m_1c.m_3) {
+    switch (parts->m_1c.m_3) {
     case 0:
-        arg0->m_1c.m_3 = 1U;
-        arg0->m_20 = arg0->m_1c.m_2;
-        ApplyGroup(arg0, 0);
+        parts->m_1c.m_3 = 1U;
+        parts->m_20 = parts->m_1c.m_2;
+        ApplyGroup(parts, 0);
         return;
     case 1:
         k = 7;
         do {
-            if (sub_DllField_00091E44(arg0, k) == 0) return;
+            if (sub_DllField_00091E44(parts, k) == 0) return;
             k += 1;
         } while (k <= 9U);
-        ApplyGroup(arg0, 1);
-        { u8 *at_3 = &arg0->m_1c.m_1; { s32 *g_20 = &arg0->m_20; *at_3 = (*g_20); }
+        ApplyGroup(parts, 1);
+        { u8 *at_3 = &parts->m_1c.m_1; { s32 *ptr = &parts->m_20; *at_3 = (*ptr); }  // needed for the match
 }
-        { u8 *at_4 = &arg0->m_1c.m_3; *at_4 = 2; }
+        u8 *at_4 = &parts->m_1c.m_3; *at_4 = 2;
         return;
     case 2:
-        t = arg0->m_1c.m_2;
+        t = parts->m_1c.m_2;
         if (t == 5 || t == 2) return;
-        arg0->m_20 = t;
-        arg0->m_1c.m_3 = 3U;
+        parts->m_20 = t;
+        parts->m_1c.m_3 = 3U;
         return;
     case 3:
         k = 0xA;
         do {
-            if (sub_DllField_00091E44(arg0, k) == 0) return;
+            if (sub_DllField_00091E44(parts, k) == 0) return;
             k += 1;
         } while (k <= 0xCU);
-        ApplyGroup(arg0, 2);
-        { u8 *at_7 = &arg0->m_1c.m_1; { s32 *g_20 = &arg0->m_20; *at_7 = (*g_20); }
+        ApplyGroup(parts, 2);
+        { u8 *at_7 = &parts->m_1c.m_1; { s32 *ptr = &parts->m_20; *at_7 = (*ptr); }  // needed for the match
 }
-        { u8 *at_8 = &arg0->m_1c.m_3; *at_8 = 4; }
+        u8 *at_8 = &parts->m_1c.m_3; *at_8 = 4;
         return;
     case 4:
-        t = arg0->m_1c.m_2;
+        t = parts->m_1c.m_2;
         if (t == 5) return;
         if (t != 2) return;
-        arg0->m_20 = t;
-        arg0->m_1c.m_3 = 0U;
+        parts->m_20 = t;
+        parts->m_1c.m_3 = 0U;
         return;
     default:
         return;

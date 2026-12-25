@@ -10,7 +10,7 @@
 #include "DllSequence/sub_DllSequence_00000C28.h"
 #include "DllSequence/sub_DllSequence_00000C30.h"
 
-extern "C" void sub_DllSequence_00013D34(Unk_DllSequence_vtable_00019558 *self, s32 arg1) {
+extern "C" void sub_DllSequence_00013D34(Unk_DllSequence_vtable_00019558 *self, s32 value) {
     Unk_SeqBuildDesc desc;
     desc.m_0 = 0;
     desc.m_4 = 0;
@@ -18,7 +18,7 @@ extern "C" void sub_DllSequence_00013D34(Unk_DllSequence_vtable_00019558 *self, 
     desc.m_c = 0;
     desc.m_10 = 0;
     s32 first;
-    if (0 == arg1) {
+    if (0 == value) {
         first = 1;
     } else {
         first = 0;
@@ -34,8 +34,8 @@ extern "C" void sub_DllSequence_00013D34(Unk_DllSequence_vtable_00019558 *self, 
         obj = sub_DllSequence_00000C28(mem, self->m_4, sub_DllSequence_00000C20(self->m_8), &desc);
     }
     self->m_c->m_268 = obj;
-    if (arg1 != 0) {
-        sub_DllSequence_00000C30(obj, arg1);
+    if (value != 0) {
+        sub_DllSequence_00000C30(obj, value);
     }
     self->m_c->m_26c = 1;
 }

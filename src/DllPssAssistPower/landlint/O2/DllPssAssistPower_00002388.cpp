@@ -10,22 +10,22 @@ extern "C" void sub_DllPssAssistPower_00002388(Unk_PssAssistPower_Screen *self, 
     Unk_PssAssistPower_Tail *tail = &self->m_100;
     if (self->m_ad == 1) {
         if (self->m_a5 != 1) {
-            f32 sp0;
-            s32 sp4;
-            sp0 = 0.0f;
+            f32 value;
+            s32 value2;
+            value = 0.0f;
             if (self->m_98 != 0) {
-                sub_DllPssAssistPower_00000468(self->m_98, &sp4, &sp0);
+                sub_DllPssAssistPower_00000468(self->m_98, &value2, &value);
             }
             if (self->m_9c != 0 && tail->m_9e != 1) {
-                sub_DllPssAssistPower_00000548(self->m_9c, sp0);
+                sub_DllPssAssistPower_00000548(self->m_9c, value);
             }
         }
         sub_DllPssAssistPower_00000540(self->m_5c, self->m_58, 0);
         sub_DllPssAssistPower_00000540(self->m_5c, self->m_58, 1);
         self->m_90->vf9();
     } else {
-        f32 sp0;
-        s32 sp4;
+        f32 value;
+        s32 value2;
         if (self->m_a5 != 1) {
             sub_DllPssAssistPower_00000540(self->m_5c, self->m_58, 0);
             sub_DllPssAssistPower_00000540(self->m_5c, self->m_58, 1);
@@ -33,12 +33,12 @@ extern "C" void sub_DllPssAssistPower_00002388(Unk_PssAssistPower_Screen *self, 
             if (self->m_a5 == 1) {
                 return;
             }
-            sp0 = 0.0f;
+            value = 0.0f;
             if (self->m_98 != 0) {
-                sub_DllPssAssistPower_00000468(self->m_98, &sp4, &sp0);
+                sub_DllPssAssistPower_00000468(self->m_98, &value2, &value);
             }
             if (self->m_9c != 0 && tail->m_9e != 1) {
-                sub_DllPssAssistPower_00000548(self->m_9c, sp0);
+                sub_DllPssAssistPower_00000548(self->m_9c, value);
             }
         } else {
             self->m_90->vf9();
@@ -47,12 +47,12 @@ extern "C" void sub_DllPssAssistPower_00002388(Unk_PssAssistPower_Screen *self, 
             if (self->m_a5 == 1) {
                 return;
             }
-            sp0 = 0.0f;
+            value = 0.0f;
             if (self->m_98 != 0) {
-                sub_DllPssAssistPower_00000468(self->m_98, &sp4, &sp0);
+                sub_DllPssAssistPower_00000468(self->m_98, &value2, &value);
             }
             if (self->m_9c != 0 && tail->m_9e != 1) {
-                sub_DllPssAssistPower_00000548(self->m_9c, sp0);
+                sub_DllPssAssistPower_00000548(self->m_9c, value);
             }
         }
     }

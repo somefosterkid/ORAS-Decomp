@@ -5,43 +5,43 @@
 #include "DllField/sub_DllField_00004718.h"
 #include "DllField/sub_DllField_00004720.h"
 
-extern "C" void sub_DllField_000909A8(Unk_DllField_vtable_00107218 *arg0, const Vec3 *arg1, s32 arg2) {
-    Vec3 sp0;
-    f32 temp_s18;
-    f32 var_s16;
-    f32 var_s17;
+extern "C" void sub_DllField_000909A8(Unk_DllField_vtable_00107218 *object, const Vec3 *vec3, s32 value) {
+    Vec3 vec32;
+    f32 value2;
+    f32 value3;
+    f32 value4;
 
-    if (arg0->m_b6 != 0) {
-        f32 sp10[2];
-        var_s16 = arg1->x;
-        var_s17 = arg1->y;
-        temp_s18 = arg1->z;
-        sp10[0] = 0.8f;
-        sp10[1] = 0.5f;
-        if (arg2 != 0) {
-            switch (arg0->m_69) {                      /* irregular */
+    if (object->m_b6 != 0) {
+        f32 size[2];
+        value3 = vec3->x;
+        value4 = vec3->y;
+        value2 = vec3->z;
+        size[0] = 0.8f;
+        size[1] = 0.5f;
+        if (value != 0) {
+            switch (object->m_69) {                      /* irregular */
             case 0:
-                var_s17 -= 4.0f;
+                value4 -= 4.0f;
                 break;
             case 1:
-                var_s17 += 4.0f;
+                value4 += 4.0f;
                 break;
             case 2:
-                var_s16 += 4.0f;
+                value3 += 4.0f;
                 break;
             case 3:
-                var_s16 -= 4.0f;
+                value3 -= 4.0f;
                 break;
             }
         }
-        sub_DllField_00004718(arg0->m_20, sp10, arg2);
-        sp0.x = var_s16;
-        sp0.y = var_s17;
-        sp0.z = temp_s18;
-        sub_DllField_00004720(arg0->m_20, &sp0.x);
+        sub_DllField_00004718(object->m_20, size, value);
+        vec32.x = value3;
+        vec32.y = value4;
+        vec32.z = value2;
+        sub_DllField_00004720(object->m_20, &vec32.x);
         return;
     }
-    sp0.x = 1.0f;
-    sp0.y = 1.0f;
-    sub_DllField_00004718(arg0->m_20, &sp0.x, arg2);
+    vec32.x = 1.0f;
+    vec32.y = 1.0f;
+    sub_DllField_00004718(object->m_20, &vec32.x, value);
 }

@@ -11,7 +11,7 @@
 #include "proto/sub_DllField_0007412C.h"
 
 extern "C" u32 sub_DllField_000697F0(Unk_DllField_struct_00069260 *self, u32 value) {
-    u32 kind = value;
+    u32 kind = value;  // needed for the match
     if (kind != -1) {
         u32 i = 0;
         for (;;) {
@@ -38,7 +38,7 @@ extern "C" u32 sub_DllField_000697F0(Unk_DllField_struct_00069260 *self, u32 val
             Vec3 pos;
             sub_DllField_00073FD0(&pos, self, 0, 8);
             u32 id = parts[0];
-            Vec3 *at = &pos;
+            Vec3 *at = &pos;  // needed for the match
             sub_DllField_000735FC(sub_DllField_00001300(self->m_98, id), at);
             return i;
         }

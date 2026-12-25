@@ -61,9 +61,9 @@ extern "C" s32 sub_DllField_000A9130(Unk_DllField_vtable_0010A878 *self) {
             sub_DllField_0007412C(self->m_10, 2, 0x68, 1);
             sub_DllField_00074630(self->m_10, 2, 4, 1);
             u32 count = SearchCount();
-            {
-                void * arg1_0 = self->m_10->m_d0;
-                sub_DllField_00001030(arg1_0, 0, count, 2, 0, 1);
+            {  // needed for the match
+                void * words2 = self->m_10->m_d0;
+                sub_DllField_00001030(words2, 0, count, 2, 0, 1);
             }
             sub_DllField_00073D84(self->m_10, 2, 0x53, 0x30, 0x80);
             sub_DllField_00074158(self->m_10, 2, 0x59, 0x2a);
@@ -89,24 +89,22 @@ extern "C" s32 sub_DllField_000A9130(Unk_DllField_vtable_0010A878 *self) {
             self->m_46 = 5;
             break;
         }
-        {
-            u32 i = 0;
-            do {
-                if (self->m_fe & (1 << i)) {
-                    u32 left = self->m_fe ^ (1 << i);
-                    ShowMessage(self, data_DllField_000FB9D4[i], 0x53);
-                    if (left == 0) {
-                        s32 kept = 0x2b;
-                        sub_DllField_00074158(self->m_10, 2, 0x59, kept);
-                    } else {
-                        sub_DllField_00074158(self->m_10, 2, 0x59, 0x2a);
-                    }
-                    self->m_fe = left;
-                    break;
+        u32 i = 0;
+        do {
+            if (self->m_fe & (1 << i)) {
+                u32 left = self->m_fe ^ (1 << i);
+                ShowMessage(self, data_DllField_000FB9D4[i], 0x53);
+                if (left == 0) {
+                    s32 kept = 0x2b;
+                    sub_DllField_00074158(self->m_10, 2, 0x59, kept);
+                } else {
+                    sub_DllField_00074158(self->m_10, 2, 0x59, 0x2a);
                 }
-                i++;
-            } while (i < 4);
-        }
+                self->m_fe = left;
+                break;
+            }
+            i++;
+        } while (i < 4);
         self->m_46 = 3;
         break;
     case 5:

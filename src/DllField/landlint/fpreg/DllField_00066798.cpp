@@ -33,7 +33,7 @@ static __forceinline void SetOwnFrame(Unk_DllField_DrawMotion_000677FC *self, f3
 }
 
 static __forceinline void SetOwnFrame(Unk_DllField_MotionChild_000677FC *self, f32 v) {
-    f32 value = v;
+    f32 value = v;  // needed for the match
     if (self->m_1CC) {
         sub_DllField_00001E90(self, value);
     }
@@ -67,11 +67,9 @@ extern "C" bool sub_DllField_00066798(Unk_DllField_DrawMotion_000677FC *self, Un
             if (self->m_1D8) {
                 sub_DllField_00001E90(self, frame);
             }
-            {
-                f32 value = frame;
-                if (self->m_1D8) {
-                    self->m_124 = value;
-                }
+            f32 value = frame;  // needed for the match
+            if (self->m_1D8) {
+                self->m_124 = value;
             }
             for (u32 i = 0; i < 2; i++) {
                 Unk_DllField_MotionChild_000677FC *child = GetChild(self, i);

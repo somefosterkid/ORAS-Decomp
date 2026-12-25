@@ -12,17 +12,17 @@ void Unk_DllFieldEventFishing_vtable_00002198::Finalize() {
         m_c4->vf1();
         m_c4 = 0;
     }
-    s32 var_r4 = 0;
+    s32 index = 0;
     do {
-        if (m_64[var_r4] != 0) {
-            m_64[var_r4]->vf4();
-            if (m_64[var_r4] != 0) {
-                m_64[var_r4]->vf1();
-                m_64[var_r4] = 0;
+        if (m_64[index] != 0) {
+            m_64[index]->vf4();
+            if (m_64[index] != 0) {
+                m_64[index]->vf1();
+                m_64[index] = 0;
             }
         }
-        var_r4 += 1;
-    } while (var_r4 < 0x18);
+        index += 1;
+    } while (index < 0x18);
     if (m_cc != 0) {
         sub_DllFieldEventFishing_00000328(m_cc);
         m_cc = 0;

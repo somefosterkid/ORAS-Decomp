@@ -49,8 +49,8 @@ extern "C" s32 sub_DllField_0001F41C(Unk_DllField_vtable_001073D0 *self, Unk_Dll
             void *mon = sub_DllField_00000B30((Unk_main_EventPlayer *)sys->m_1c->m_14, self->m_20);
             Unk_DllField_vtable_00107754 *demo = NewCaptureDemo(sys->m_18);
             Unk_DllField_Msg_0005C034 msg;
-            void * arg1_1 = mon;
-            sub_DllField_000011A0(&msg, arg1_1);
+            void * ptr = mon;  // needed for the match
+            sub_DllField_000011A0(&msg, ptr);
             SetMon(demo, &msg, 0x25, -1, -1);
         }
         self->m_1c++;

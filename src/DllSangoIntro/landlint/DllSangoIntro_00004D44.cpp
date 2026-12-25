@@ -12,7 +12,7 @@ static s32 sub_DllSangoIntro_00004D44_body(Unk_DllSangoIntro_vtable_0000837C *se
     }
     if ((self->m_48 != 0) && (self->m_9c != 0)) {
         Unk_DllSangoIntro_Node *found = sub_DllSangoIntro_00000408(self->m_48);
-        Unk_DllSangoIntro_Node *node = found;
+        Unk_DllSangoIntro_Node *node = found;  // needed for the match
         sub_DllSangoIntro_00000410(node, self->m_8c);
         sub_DllSangoIntro_00000418(node, self->m_98);
         self->m_9c = k0;

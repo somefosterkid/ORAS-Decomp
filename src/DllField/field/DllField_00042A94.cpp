@@ -3,31 +3,30 @@
 #include "DllField/Unk_DllField_vtable_00109150.h"
 #include "DllField/FieldMonMessage.h"
 
+extern "C" void sub_DllField_00042A94(Unk_DllField_vtable_00109150 *self, u16 *ptr) {
+    u16 **ptr2;
+    u16 *ptr3;
+    u16 value;
+    u8 value2;
 
-extern "C" void sub_DllField_00042A94(Unk_DllField_vtable_00109150 *self, u16 *arg1) {
-    u16 **var_r0;
-    u16 *var_r1;
-    u16 temp_r2;
-    u8 temp_r2_2;
-
-    var_r1 = arg1;
-    temp_r2 = *var_r1;
-    if (!((u32) (u8) temp_r2 >= 0x22U)) {
-        temp_r2_2 = self->m_14e0[(u8) temp_r2].m_a0;
-        if (temp_r2_2 == 0) {
-            var_r0 = &self->m_14e0[(u8) temp_r2].m_ac;
-            self->m_14e0[(u8) temp_r2].m_a8 = 1;
-            *var_r0 = var_r1;
+    ptr3 = ptr;
+    value = *ptr3;
+    if (!((u32) (u8) value >= 0x22U)) {
+        value2 = self->m_14e0[(u8) value].m_a0;
+        if (value2 == 0) {
+            ptr2 = &self->m_14e0[(u8) value].m_ac;
+            self->m_14e0[(u8) value].m_a8 = 1;
+            *ptr2 = ptr3;
         } else {
-            if (temp_r2_2 == 5) {
-                self->m_14e0[(u8) temp_r2].m_a8 = 1;
-                self->m_14e0[(u8) temp_r2].m_ac = var_r1;
+            if (value2 == 5) {
+                self->m_14e0[(u8) value].m_a8 = 1;
+                self->m_14e0[(u8) value].m_ac = ptr3;
                 return;
             }
-            var_r1 = 0;
-            var_r0 = &self->m_14e0[(u8) temp_r2].m_ac;
-            self->m_14e0[(u8) temp_r2].m_a8 = 0;
-            *var_r0 = var_r1;
+            ptr3 = 0;
+            ptr2 = &self->m_14e0[(u8) value].m_ac;
+            self->m_14e0[(u8) value].m_a8 = 0;
+            *ptr2 = ptr3;
         }
         return;
     }

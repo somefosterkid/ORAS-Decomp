@@ -9,53 +9,51 @@
 #include "DllField/sub_DllField_00070CA8.h"
 #include "DllField/sub_DllField_00003B98.h"
 
-extern "C" void sub_DllField_0006C6AC(Unk_sub_DllField_0006B910_Arg0 *arg0) {
-    Unk_DllField_vtable_0010AB68 *var_r0;
-    f32 temp_s16;
-    f32 temp_s17;
-    f32 temp_s18;
-    f32 temp_s19;
-    f32 temp_s20;
-    Unk_DllField_AB68Req *temp_r1;
+extern "C" void sub_DllField_0006C6AC(Unk_sub_DllField_0006B910_Arg0 *value) {
+    Unk_DllField_vtable_0010AB68 *object;
+    f32 value2;
+    f32 value3;
+    f32 value4;
+    f32 value5;
+    f32 value6;
+    Unk_DllField_AB68Req *req;
 
-    if (arg0->m_20 != 0) {
-        sub_DllField_00071260(arg0->m_20);
+    if (value->m_20 != 0) {
+        sub_DllField_00071260(value->m_20);
     }
-    var_r0 = new (arg0->m_4) Unk_DllField_vtable_0010AB68;
-    temp_s19 = arg0->m_1c;
-    temp_s20 = arg0->m_28;
-    temp_s16 = arg0->m_2c;
-    temp_s18 = arg0->m_c;
-    temp_s17 = arg0->m_24;
-    Unk_000C3168_Src *arg1_125 = arg0->m_10;
-    Unk_DllField_vtable_0010AB68 *var_r0_c = var_r0;
-    s32 arg2_125 = arg0->m_8;
-    s32 arg3_125 = arg0->m_14;
-    sub_DllField_00070CA8(var_r0_c, arg1_125, arg2_125, arg3_125, arg0->m_30);
-    {
-        Unk_DllField_000B9614_Field1C *d = var_r0_c->m_18->m_1c;
-        var_r0_c->m_3c = var_r0_c->m_18->m_40;
-        var_r0_c->m_40 = &d->m_0->m_15394;
-    }
-    var_r0_c->m_54 = temp_s20;
-    var_r0_c->m_44 = temp_s19;
-    var_r0_c->m_4c = temp_s18;
-    var_r0_c->m_50 = temp_s17;
-    var_r0_c->m_58 = temp_s16;
-    var_r0_c->m_48 = var_r0_c->m_18->m_38;
-    temp_r1 = static_cast<Unk_DllField_AB68Req *>(var_r0_c->m_28any);
-    temp_r1->m_00word = 0;
-    temp_r1->m_04 = 0;
-    temp_r1->m_08 = 0;
-    temp_r1->m_0c = 0;
-    temp_r1->m_10 = 0;
-    temp_r1->m_00 = 0;
-    temp_r1->m_04 = var_r0_c->m_3c;
-    temp_r1->m_08 = var_r0_c->m_40;
-    temp_r1->m_0c = var_r0_c->m_2c;
-    Unk_DllField_AA50Sub *temp_r0_3 = sub_DllField_00003B98(var_r0_c->m_1c, temp_r1);
-    var_r0_c->m_20 = temp_r0_3;
-    temp_r0_3->v8(var_r0_c->m_1c);
-    var_r0_c->m_38 = 0;
-    arg0->m_430proc = var_r0_c;
+    object = new (value->m_4) Unk_DllField_vtable_0010AB68;
+    value5 = value->m_1c;
+    value6 = value->m_28;
+    value2 = value->m_2c;
+    value4 = value->m_c;
+    value3 = value->m_24;
+    Unk_000C3168_Src *src = value->m_10;
+    Unk_DllField_vtable_0010AB68 *object2 = object;  // needed for the match
+    s32 value7 = value->m_8;
+    s32 value8 = value->m_14;
+    sub_DllField_00070CA8(object2, src, value7, value8, value->m_30);
+    Unk_DllField_000B9614_Field1C *d = object2->m_18->m_1c;
+    object2->m_3c = object2->m_18->m_40;
+    object2->m_40 = &d->m_0->m_15394;
+    object2->m_54 = value6;
+    object2->m_44 = value5;
+    object2->m_4c = value4;
+    object2->m_50 = value3;
+    object2->m_58 = value2;
+    object2->m_48 = object2->m_18->m_38;
+    req = static_cast<Unk_DllField_AB68Req *>(object2->m_28any);
+    req->m_00word = 0;
+    req->m_04 = 0;
+    req->m_08 = 0;
+    req->m_0c = 0;
+    req->m_10 = 0;
+    req->m_00 = 0;
+    req->m_04 = object2->m_3c;
+    req->m_08 = object2->m_40;
+    req->m_0c = object2->m_2c;
+    Unk_DllField_AA50Sub *object3 = sub_DllField_00003B98(object2->m_1c, req);
+    object2->m_20 = object3;
+    object3->v8(object2->m_1c);
+    object2->m_38 = 0;
+    value->m_430proc = object2;
 }

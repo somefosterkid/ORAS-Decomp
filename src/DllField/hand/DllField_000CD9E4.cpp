@@ -18,7 +18,7 @@
 
 static __forceinline void SetupEntries(Unk_DllField_vtable_0010B094 *self) {
     self->m_a0 = 0x1F;
-    const s32 &k = 1;
+    const s32 &k = 1;  // needed for the match
     for (u32 i = 0; i < 4; i++) {
         sub_DllField_0006D1EC(self, self->m_74, data_DllField_000FAB48[i], k);
     }

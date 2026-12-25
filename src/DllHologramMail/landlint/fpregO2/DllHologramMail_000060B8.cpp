@@ -4,10 +4,10 @@
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 #include "DllHologramMail/HologramViewCalls.h"
 
-extern "C" int sub_DllHologramMail_000060B8(Unk_DllHologramMail_vtable_0000F0F4 *param_1, u32 param_2)
+extern "C" int sub_DllHologramMail_000060B8(Unk_DllHologramMail_vtable_0000F0F4 *object, u32 index)
 {
-  if (param_1->m_c8 <= param_2) {
+  if (object->m_c8 <= index) {
     sub_DllHologramMail_000001F0(0, 0, 0);
   }
-  return param_1->m_c4[param_2].m_0;
+  return object->m_c4[index].m_0;
 }

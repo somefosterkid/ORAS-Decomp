@@ -5,9 +5,9 @@
 #include "DllSangoStaffroll/Unk_SangoStaffroll_Demo.h"
 #include "DllSangoStaffroll/sub_DllSangoStaffroll_000001F0.h"
 
-extern "C" s32 sub_DllSangoStaffroll_000042D8(Unk_DllSangoStaffroll_vtable_00006650 *self, s32 arg1, s32 arg2) {
+extern "C" s32 sub_DllSangoStaffroll_000042D8(Unk_DllSangoStaffroll_vtable_00006650 *self, s32 value, s32 value2) {
     self->m_84 = 0x78;
-    if (arg2 != 0) {
+    if (value2 != 0) {
         sub_DllSangoStaffroll_000001F0(0, 0, 0);
     }
     self->m_7c = 2;

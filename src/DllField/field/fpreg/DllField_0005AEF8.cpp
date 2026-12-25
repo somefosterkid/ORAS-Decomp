@@ -6,7 +6,7 @@
 
 extern "C" FieldMgr100 *sub_DllField_000E5D98(const void *world);
 extern "C" void sub_DllField_00003058(void *obj, FieldPosReq *req);
-extern "C" s32 sub_DllField_0005AEF8(u32 arg0, const FieldPosSrc *src)
+extern "C" s32 sub_DllField_0005AEF8(u32 value, const FieldPosSrc *src)
 {
     FieldPosReq req;
     f32 x = (f32)src->m_4;

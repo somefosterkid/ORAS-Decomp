@@ -31,8 +31,8 @@ extern "C" u32 sub_DllField_0005A28C(FieldScriptVm *vm, FieldScriptArgs *args)
             if (mx < ((u32) values[i])) {
                 mx = ((u32) values[i]);
             }
-            u32 i_t98 = i;
-            sum = (sum + ((u32) values[i_t98])) & 0xffff;
+            u32 index2 = i;  // needed for the match
+            sum = (sum + ((u32) values[index2])) & 0xffff;
             if (((u32) values[i]) < mn) {
                 mn = ((u32) values[i]);
             }

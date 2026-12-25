@@ -7,8 +7,8 @@
 #include "DllSangoZukan/sub_DllSangoZukan_0001CA94.h"
 #include "DllSangoZukan/sub_DllSangoZukan_0001A530.h"
 
-extern "C" s32 sub_DllSangoZukan_0001AED0(Unk_DllSangoZukan_vtable_00030FAC *self, s32 arg1, s32 arg2, s32 arg3) {
-    sub_DllSangoZukan_000145E8(self, arg1, arg2, arg3);
+extern "C" s32 sub_DllSangoZukan_0001AED0(Unk_DllSangoZukan_vtable_00030FAC *self, s32 value, s32 value2, s32 value3) {
+    sub_DllSangoZukan_000145E8(self, value, value2, value3);
     if ((self->m_2f3 == 0) && (self->m_308 == 3)) {
         self->m_2f3 = 1;
     }
@@ -19,11 +19,11 @@ extern "C" s32 sub_DllSangoZukan_0001AED0(Unk_DllSangoZukan_vtable_00030FAC *sel
         sub_DllSangoZukan_0001AF68(self);
         break;
     case 2: {
-        Unk_DllSangoZukan_vtable_00030FAC *self_c = self;
-        if (self_c->m_link284->m_4c.m_14 != 0) {
-            sub_DllSangoZukan_0001C910(self_c);
+        Unk_DllSangoZukan_vtable_00030FAC *self2 = self;  // needed for the match
+        if (self2->m_link284->m_4c.m_14 != 0) {
+            sub_DllSangoZukan_0001C910(self2);
         } else {
-            sub_DllSangoZukan_0001CA94(self_c);
+            sub_DllSangoZukan_0001CA94(self2);
         }
         break;
     }

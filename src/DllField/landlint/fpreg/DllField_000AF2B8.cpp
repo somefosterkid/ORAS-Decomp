@@ -10,48 +10,46 @@
 
 extern s32 data_DllField_000FBEB0[];
 
-extern "C" s32 sub_DllField_000AF2B8(Unk_DllField_vtable_0010A998 *self, s32 arg1, s32 arg2) {
-    s32 var_r3;
-    s32 temp_r2;
-    s32 var_r8;
-    u32 var_r4;
-    Unk_main_00407A74_Rec *temp_r5;
+extern "C" s32 sub_DllField_000AF2B8(Unk_DllField_vtable_0010A998 *self, s32 value, s32 value2) {
+    s32 value3;
+    s32 value4;
+    u32 index;
+    Unk_main_00407A74_Rec *rec;
     if (sub_DllField_00001300(self->m_98[0].m_0, 0x59)->m_b7 & 1) {
-        var_r8 = 1;
+        value4 = 1;
     } else {
-        var_r8 = 0;
+        value4 = 0;
     }
-    if (arg1 != 0) {
-        var_r3 = 1;
+    if (value != 0) {
+        value3 = 1;
     } else {
-        var_r3 = 0;
+        value3 = 0;
     }
-    sub_DllField_0007412C(self, 0, 0x59, var_r3);
-    temp_r5 = sub_DllField_00003A68(self->m_110);
-    if (arg1 == 1) {
-        if (sub_DllField_00003E70(self->m_104, temp_r5->m_id) < 5U) {
+    sub_DllField_0007412C(self, 0, 0x59, value3);
+    rec = sub_DllField_00003A68(self->m_110);
+    if (value == 1) {
+        if (sub_DllField_00003E70(self->m_104, rec->m_id) < 5U) {
             sub_DllField_0007412C(self, 0, 0x59, 0);
             return 1;
         }
-        if (arg2 != 0) {
-            var_r4 = 0;
+        if (value2 != 0) {
+            index = 0;
             do {
-                temp_r2 = data_DllField_000FBEB0[var_r4];
-                if ((u32) temp_r5->m_f > var_r4) {
-                    sub_DllField_0007412C(self, 0, temp_r2, 1);
+                if ((u32) rec->m_f > index) {
+                    sub_DllField_0007412C(self, 0, data_DllField_000FBEB0[index], 1);
                 } else {
-                    sub_DllField_0007412C(self, 0, temp_r2, 0);
+                    sub_DllField_0007412C(self, 0, data_DllField_000FBEB0[index], 0);
                 }
-                var_r4 += 1;
-            } while (var_r4 < 3U);
-            if ((u32) temp_r5->m_f >= 3U) {
+                index += 1;
+            } while (index < 3U);
+            if ((u32) rec->m_f >= 3U) {
                 sub_DllField_0007412C(self, 0, 0x51, 1);
             } else {
                 sub_DllField_0007412C(self, 0, 0x51, 0);
             }
         }
     }
-    if ((var_r8 == 0) && (arg1 == 1)) {
+    if ((value4 == 0) && (value == 1)) {
         return 0;
     }
     return 1;

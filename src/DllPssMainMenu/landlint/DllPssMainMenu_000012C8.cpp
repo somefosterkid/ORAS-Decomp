@@ -7,35 +7,35 @@
 #include "DllPssMainMenu/sub_DllPssMainMenu_000001C8.h"
 #include "DllPssMainMenu/sub_DllPssMainMenu_000012C8.h"
 
-extern "C" void sub_DllPssMainMenu_000012C8(Unk_DllPssMainMenu_vtable_000033D0 *param_1, s32 param_2, s32 param_3)
+extern "C" void sub_DllPssMainMenu_000012C8(Unk_DllPssMainMenu_vtable_000033D0 *object, s32 value, s32 value2)
 {
-  Unk_DllPssMainMenu_Layout *iVar1;
-  u32 uVar2;
-  PssMainMenuHandler *piVar3;
+  Unk_DllPssMainMenu_Layout *layout;
+  u32 value3;
+  PssMainMenuHandler *pssMainMenuHandler;
 
-  param_1->m_50 = 0;
-  { Unk_DllPssMainMenu_Pair *rt_2 = &param_1->m_54; rt_2->m_0 = 0; rt_2->m_4 = 0; }
-  param_1->m_5c = 0;
-  param_1->m_60 = 0;
-  param_1->m_64 = 0;
-  param_1->m_68 = 0;
-  param_1->m_6c = 0;
-  param_1->m_70 = 0;
-  param_1->m_74 = 0;
-  param_1->m_78 = 0;
-  param_1->m_7c = 0;
-  param_1->m_80 = 0;
-  param_1->m_84 = 0;
-  iVar1 = sub_DllPssMainMenu_000001A8(param_1->m_4);
-  { u32 *g_58 = &param_1->m_54.m_4; (*g_58) = iVar1->m_28;
-  uVar2 = sub_DllPssMainMenu_000001B8();
-  param_1->m_5c = uVar2;
-  param_1->m_54.m_0 = param_1->m_20->m_0;
-  param_1->m_60b = (u8)param_3;
-  param_1->m_78 = param_2;
-  piVar3 = sub_DllPssMainMenu_000002E0(param_1->m_28, &param_1->m_50);
-  param_1->m_4c = piVar3;
-  piVar3->vf2(param_1->m_28);
-  sub_DllPssMainMenu_000001C8(param_1->m_4, 0);
+  object->m_50 = 0;
+  { Unk_DllPssMainMenu_Pair *rt_2 = &object->m_54; rt_2->m_0 = 0; rt_2->m_4 = 0; }  // needed for the match
+  object->m_5c = 0;
+  object->m_60 = 0;
+  object->m_64 = 0;
+  object->m_68 = 0;
+  object->m_6c = 0;
+  object->m_70 = 0;
+  object->m_74 = 0;
+  object->m_78 = 0;
+  object->m_7c = 0;
+  object->m_80 = 0;
+  object->m_84 = 0;
+  layout = sub_DllPssMainMenu_000001A8(object->m_4);
+  { u32 *ptr = &object->m_54.m_4; (*ptr) = layout->m_28;  // needed for the match
+  value3 = sub_DllPssMainMenu_000001B8();
+  object->m_5c = value3;
+  object->m_54.m_0 = object->m_20->m_0;
+  object->m_60b = (u8)value2;
+  object->m_78 = value;
+  pssMainMenuHandler = sub_DllPssMainMenu_000002E0(object->m_28, &object->m_50);
+  object->m_4c = pssMainMenuHandler;
+  pssMainMenuHandler->vf2(object->m_28);
+  sub_DllPssMainMenu_000001C8(object->m_4, 0);
   return; }
 }

@@ -16,7 +16,7 @@ static __forceinline void SetPanes(Unk_DllField_vtable_0010B094 *const &self, u8
     self->m_9c = shown;
 }
 static __forceinline void ClearFlags(Unk_DllField_vtable_0010B094 *self) {
-    u32 *f = &self->m_b0;
+    u32 *f = &self->m_b0;  // needed for the match
     f[0] = 0;
     self->m_b4 = 0;
     self->m_b8 = 0;

@@ -9,9 +9,9 @@
 typedef s32 (Unk_DllLangSelect_Holder::*Unk_DllLangSelect_State)();
 extern Unk_DllLangSelect_State data_DllLangSelect_00002048[];
 
-extern "C" s32 sub_DllLangSelect_00001918(Unk_DllLangSelectVtable_00002284 *arg0) {
-    Unk_DllLangSelect_Holder *work = arg0->m_24;
-    {
+extern "C" s32 sub_DllLangSelect_00001918(Unk_DllLangSelectVtable_00002284 *object) {
+    Unk_DllLangSelect_Holder *work = object->m_24;
+    {  // needed for the match
         Unk_DllLangSelect_Item **slot = work->m_18;
         s32 state = (work->*data_DllLangSelect_00002048[work->m_c])();
         work->m_c = state;

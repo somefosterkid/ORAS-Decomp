@@ -24,7 +24,7 @@ extern "C" bool sub_DllSangoStaffroll_00004218(Unk_DllSangoStaffroll_this *p)
   if (p->m_80 < 40.0f) return false;
   p->m_80 = 0.0f;
   sub_DllSangoStaffroll_00002CE8(p);
-  { u8 *at_4 = &p->m_34->m_alpha; *at_4 = 0xff; }
-  { u8 *at_5 = &p->m_40->m_alpha; *at_5 = 0xff; }
+  { u8 *at_4 = &p->m_34->m_alpha; *at_4 = 0xff; }  // needed for the match
+  { u8 *at_5 = &p->m_40->m_alpha; *at_5 = 0xff; }  // needed for the match
   return true;
 }

@@ -6,30 +6,30 @@
 
 static inline u16 ihget_llField_0001BBCC_0_c(FieldTblEnt *p) { return p->m_06; }
 static inline u16 ihget_llField_0001BBCC_1_c(FieldTblEnt *p) { return p->m_0e[0]; }
-extern "C" void sub_DllField_0001BBCC(u8 **arg0, s32 arg1, s32 arg2) {
-    u32 var_r3;
-    u8 *temp_r0;
-    FieldTblEnt *temp_ip;
-    u8 **arg0_l = arg0;
-    s32 arg1_l = arg1;
-    s32 arg2_l = arg2;
+extern "C" void sub_DllField_0001BBCC(u8 **ptr, s32 value, s32 value2) {
+    u32 index;
+    u8 *ptr2;
+    FieldTblEnt *fieldTblEnt;
+    u8 **ptr3 = ptr;  // needed for the match
+    s32 value3 = value;  // needed for the match
+    s32 value4 = value2;  // needed for the match
     int kHeld4C = 0x4C;
-    var_r3 = 0;
+    index = 0;
     for (;;) {
-        temp_ip = &data_DllField_000F1E24[var_r3];
-        if ((ihget_llField_0001BBCC_0_c(temp_ip) == arg2_l) && (ihget_llField_0001BBCC_1_c(temp_ip) == arg1_l)) {
-            if (var_r3 < 0x5AU) {
-                temp_r0 = *arg0_l + var_r3;
-                if (temp_r0 != 0) {
-                    *temp_r0 |= 1;
+        fieldTblEnt = &data_DllField_000F1E24[index];
+        if ((ihget_llField_0001BBCC_0_c(fieldTblEnt) == value4) && (ihget_llField_0001BBCC_1_c(fieldTblEnt) == value3)) {
+            if (index < 0x5AU) {
+                ptr2 = *ptr3 + index;
+                if (ptr2 != 0) {
+                    *ptr2 |= 1;
                 }
                 return;
             }
             sub_DllField_00000330(0, 0, 0);
             return;
         }
-        var_r3 += 1;
-        if (var_r3 >= kHeld4C) {
+        index += 1;
+        if (index >= kHeld4C) {
             return;
         }
     }

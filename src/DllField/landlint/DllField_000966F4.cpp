@@ -15,7 +15,7 @@ extern "C" void sub_DllField_000966F4(Unk_DllField_SeqArgs_000966F4 *args)
     } else {
         value = 6;
     }
-    int value_t = value;
+    int value_t = value;  // needed for the match
     sub_DllField_000028A0(work, args->m_c, (u16)value_t);
     if (args->m_8 != 0) {
         sub_DllField_000002D8(args->m_8);

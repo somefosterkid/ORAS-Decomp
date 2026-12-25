@@ -11,10 +11,10 @@
 
 extern "C" void sub_DllField_0006B97C(Unk_DllField_vtable_0010B094 *menu)
 {
-    const int &k = false;
+    const int &k = false;  // needed for the match
     sub_DllField_0006D1EC(menu, menu->m_70, 0x4C, k != 0);
     sub_DllField_0006D1EC(menu, menu->m_70, 0x49, k);
-    { Unk_DllField_vtable_0010B094 *p = menu; sub_DllField_0006D1EC(p, p->m_70, 0x43, 0); }
+    Unk_DllField_vtable_0010B094 *p = menu; sub_DllField_0006D1EC(p, p->m_70, 0x43, 0);  // needed for the match
     sub_DllField_00001280(menu->m_6c, 1);
     FieldAnimTarget *target = menu->m_6c;
     for (int slot = 0; slot < 1; slot++) {

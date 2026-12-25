@@ -11,7 +11,7 @@
 extern "C" s32 sub_DllField_00059810(void)
 {
     void *heap = sub_DllField_00001048()->m_sys0C->m_18;
-    void *heap_s = heap;
+    void *heap_s = heap;  // needed for the match
     Unk_DllField_EffectWork *sys = sub_DllField_00001048();
     Unk_main_vtable_005DF2CC *event = new (sub_DllField_00000C18(heap_s)) Unk_main_vtable_005DF2CC(sub_DllField_00000C18(heap_s));
     sub_DllField_00000C28(heap_s, event);

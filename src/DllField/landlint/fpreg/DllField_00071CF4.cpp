@@ -9,15 +9,13 @@
 
 extern "C" s32 sub_DllField_00071CF4(Unk_DllField_vtable_0010A998 *self)
 {
-    FieldAnimTarget *target = self->m_98[0].m_0;
-    u32 val = self->m_1c8;
-    if (val == 0) {
-        if (!(sub_DllField_00001260(target, 5) != 0)) {
+    if (self->m_1c8 == 0) {
+        if (!(sub_DllField_00001260(self->m_98[0].m_0, 5) != 0)) {
             if (sub_DllField_00003E40(self->m_98[0].m_0, 5) < 50.0f) return 1;
         }
         return 0;
     }
-    if (!(sub_DllField_00001260(target, 0x15) == 0)) {
+    if (!(sub_DllField_00001260(self->m_98[0].m_0, 0x15) == 0)) {
         if (--self->m_1c8 == 0) {
             sub_DllField_00000328(0x6006C, 0, -1, 0);
             sub_DllField_00074630(self, 0, 5, 1);

@@ -7,7 +7,7 @@
 
 extern "C" Unk_DllField_000DCF38_Work *sub_DllField_000DCF38(Unk_DllField_vtable_00107E6C *, Unk_DllField_000DCF38_Work *work)
 {
-  Unk_DllField_000DCF38_Work *result = work;
+  Unk_DllField_000DCF38_Work *result = work;  // needed for the match
   Unk_DllField_000DCF38_Slot *slot = &work->m_1c;
   Unk_DllField_flow_00039068_A0 *obj = slot->m_4;
   if (obj != 0) {

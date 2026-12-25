@@ -3,17 +3,17 @@
 #include "DllNuts/Unk_DllNuts_Row7780.h"
 #include "DllNuts/sub_DllNuts_00000188.h"
 
-extern "C" void sub_DllNuts_00000CE8(Unk_DllNuts_Row7780_ObjBC *self, s32 arg1) {
-    if (arg1 != 0 && self->m_5c[0].m_11 == 1) {
+extern "C" void sub_DllNuts_00000CE8(Unk_DllNuts_Row7780_ObjBC *self, s32 value) {
+    if (value != 0 && self->m_5c[0].m_11 == 1) {
         self->m_a4 = 0;
     }
-    if (arg1 != 1 && self->m_5c[1].m_11 == 1) {
+    if (value != 1 && self->m_5c[1].m_11 == 1) {
         self->m_a4 = 1;
     }
-    if (arg1 != 2 && self->m_5c[2].m_11 == 1) {
+    if (value != 2 && self->m_5c[2].m_11 == 1) {
         self->m_a4 = 2;
     }
-    if (self->m_a4 == arg1) {
+    if (self->m_a4 == value) {
         self->m_a0 = 0;
         self->m_a4 = -1;
         if (self->m_4 == 3) {
@@ -43,7 +43,7 @@ extern "C" void sub_DllNuts_00000CE8(Unk_DllNuts_Row7780_ObjBC *self, s32 arg1) 
         if (self->m_4 == 3) {
             index = data_DllNuts_0000CE28[self->m_9c];
         }
-        const Unk_DllNuts_Row7780_TableEntry *table = data_DllNuts_00009048;
+        const Unk_DllNuts_Row7780_TableEntry *table = data_DllNuts_00009048;  // needed for the match
         const Unk_DllNuts_Row7780_Row *row = &table[self->m_4].m_rows[index];
         self->m_ac = row->m_c;
         self->m_b0 = row->m_1c;

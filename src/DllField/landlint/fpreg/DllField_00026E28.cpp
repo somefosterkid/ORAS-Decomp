@@ -10,7 +10,7 @@ extern "C" s32 sub_DllField_00026E28(FieldBasePc26E28 *self, s32 kind, u32 value
         FieldBasePcProc *proc = new (self->m_c) FieldBasePcProc(self->m_4, kind, value, a3, data->m_15);
         sub_DllField_0008A3D8(proc, data->m_14);
         sub_DllField_00000570(self->m_0)->m_20 = 1;
-        {
+        {  // needed for the match
             s8 *flag = &self->m_14;
             *flag = 1;
         }

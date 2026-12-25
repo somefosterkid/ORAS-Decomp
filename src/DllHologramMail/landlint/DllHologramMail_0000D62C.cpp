@@ -6,9 +6,9 @@
 
 static s32 OpenPage(Unk_sub_DllHologramMail_0000D62C_Arg0_7FF8 *sub);
 
-extern "C" s32 sub_DllHologramMail_0000D62C(Unk_sub_DllHologramMail_0000D62C_Arg0 *arg0)
+extern "C" s32 sub_DllHologramMail_0000D62C(Unk_sub_DllHologramMail_0000D62C_Arg0 *value)
 {
-    return OpenPage(&arg0->m_7ff8);
+    return OpenPage(&value->m_7ff8);
 }
 
 static s32 OpenPage(Unk_sub_DllHologramMail_0000D62C_Arg0_7FF8 *sub)

@@ -7,21 +7,21 @@
 #include "DllField/sub_DllField_00000F90.h"
 #include "DllField/FieldMonMessage.h"
 
-extern "C" u8 *sub_DllField_0007C72C(Unk_DllField_0007C72C *self, s32 arg1, u32 arg2) {
+extern "C" u8 *sub_DllField_0007C72C(Unk_DllField_0007C72C *self, s32 value, u32 value2) {
     u8 *data;
     u32 size;
     u32 column;
     u32 row;
-    column = arg2;
+    column = value2;
     Unk_DllField_Arc990C4 arc;
     sub_DllField_00000F68(&arc.m_00, self->m_184);
     size = sub_DllField_00000F90(&arc.m_00, 1);
     data = static_cast<u8 *>(sub_DllField_00000F80(&arc.m_00, 1));
-    if (arg1 == 0) {
+    if (value == 0) {
         sub_DllField_00000330(0U, 0U, 0U);
-        arg1 = 1;
+        value = 1;
     }
-    row = arg1 - 1;
+    row = value - 1;
     if (column >= 0xCU) {
         sub_DllField_00000330(0U, 0U, 0U);
         column = 0xB;

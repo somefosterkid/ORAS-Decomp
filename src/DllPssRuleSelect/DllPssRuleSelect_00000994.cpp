@@ -10,56 +10,52 @@
 #include "DllPssRuleSelect/sub_DllPssRuleSelect_0000183C.h"
 #include "DllPssRuleSelect/sub_DllPssRuleSelect_00001764.h"
 
-static __forceinline void Step1(Unk_DllPssRuleSelectVtable_000032E8 *arg0, s32 var_r0, s32 var_r6) {
-    if (arg0->m_78->m_0 == 4) {
-        var_r0 = 1;
+static __forceinline void Step1(Unk_DllPssRuleSelectVtable_000032E8 *object, s32 value, s32 value2) {
+    if (object->m_78->m_0 == 4) {
+        value = 1;
     } else {
-        var_r0 = 0;
+        value = 0;
     }
-    {
-        s32 flag = var_r0 ^ 1;
-        sub_DllPssRuleSelect_00000238(sub_DllPssRuleSelect_00000230(arg0), 1, 0x65, flag);
-    }
-    if (arg0->m_78->m_0 == 4) {
-        var_r6 = 1;
+    s32 flag = value ^ 1;
+    sub_DllPssRuleSelect_00000238(sub_DllPssRuleSelect_00000230(object), 1, 0x65, flag);
+    if (object->m_78->m_0 == 4) {
+        value2 = 1;
     } else {
-        var_r6 = 0;
+        value2 = 0;
     }
-    sub_DllPssRuleSelect_00000238(sub_DllPssRuleSelect_00000230(arg0), 1, 0x67, var_r6);
+    sub_DllPssRuleSelect_00000238(sub_DllPssRuleSelect_00000230(object), 1, 0x67, value2);
 }
-extern "C" void sub_DllPssRuleSelect_00000994(Unk_DllPssRuleSelectVtable_000032E8 *arg0) {
-    Unk_DllPssRuleSelectVtable_000032E8 * arg0_self = arg0;
-    s32 var_r3;
-    s32 var_r5;
-    s32 var_r0;
-    s32 var_r6;
-    sub_DllPssRuleSelect_000001C8(arg0_self, 1, 6, 0x4D);
-    sub_DllPssRuleSelect_000001C8(arg0_self, 1, 2, 0x4E);
-    sub_DllPssRuleSelect_000001C8(arg0_self, 1, 8, 0x51);
-    sub_DllPssRuleSelect_000001C8(arg0_self, 1, 0xC, 0x57);
-    sub_DllPssRuleSelect_000001C8(arg0_self, 1, 0x10, 0x5E);
-    sub_DllPssRuleSelect_000001C8(arg0_self, 1, 0x2A, 0x4E);
-    sub_DllPssRuleSelect_000001C8(arg0_self, 1, 0x31, 0x57);
-    sub_DllPssRuleSelect_000001C8(arg0_self, 1, 0x38, 0x5E);
-    if (arg0_self->m_78->m_0 == 4) {
-        var_r5 = 0x50;
+extern "C" void sub_DllPssRuleSelect_00000994(Unk_DllPssRuleSelectVtable_000032E8 *object) {
+    Unk_DllPssRuleSelectVtable_000032E8 * object2 = object;  // needed for the match
+    s32 value3;
+    s32 value4;
+    s32 value;
+    s32 value2;
+    sub_DllPssRuleSelect_000001C8(object2, 1, 6, 0x4D);
+    sub_DllPssRuleSelect_000001C8(object2, 1, 2, 0x4E);
+    sub_DllPssRuleSelect_000001C8(object2, 1, 8, 0x51);
+    sub_DllPssRuleSelect_000001C8(object2, 1, 0xC, 0x57);
+    sub_DllPssRuleSelect_000001C8(object2, 1, 0x10, 0x5E);
+    sub_DllPssRuleSelect_000001C8(object2, 1, 0x2A, 0x4E);
+    sub_DllPssRuleSelect_000001C8(object2, 1, 0x31, 0x57);
+    sub_DllPssRuleSelect_000001C8(object2, 1, 0x38, 0x5E);
+    if (object2->m_78->m_0 == 4) {
+        value4 = 0x50;
     } else {
-        var_r5 = 0x4F;
+        value4 = 0x4F;
     }
-    sub_DllPssRuleSelect_000001C8(arg0_self, 1, 4, var_r5);
-    sub_DllPssRuleSelect_000001C8(arg0_self, 1, 0x2C, var_r5);
-    Step1(arg0, var_r0, var_r6);
-    sub_DllPssRuleSelect_0000183C(arg0_self);
-    sub_DllPssRuleSelect_00001764(arg0_self);
-    Unk_DllPssRuleSelectVtable_000032E8 * arg1_0 = arg0_self;
-    if (arg0_self->m_78->m_2 != 0) {
-        var_r3 = 0x5C;
+    sub_DllPssRuleSelect_000001C8(object2, 1, 4, value4);
+    sub_DllPssRuleSelect_000001C8(object2, 1, 0x2C, value4);
+    Step1(object, value, value2);
+    sub_DllPssRuleSelect_0000183C(object2);
+    sub_DllPssRuleSelect_00001764(object2);
+    Unk_DllPssRuleSelectVtable_000032E8 * object3 = object2;  // needed for the match
+    if (object2->m_78->m_2 != 0) {
+        value3 = 0x5C;
     } else {
-        var_r3 = 0x5D;
+        value3 = 0x5D;
     }
-    const s32 &k = 1;
-    const s32 &k_2 = 0x61;
-    sub_DllPssRuleSelect_000001C8(arg1_0, k, k_2, var_r3);
-    sub_DllPssRuleSelect_00000240(arg0_self->m_80);
-    sub_DllPssRuleSelect_000001B8(arg0_self->m_80, sizeof(*arg0_self->m_80));
+    sub_DllPssRuleSelect_000001C8(object3, 1, 0x61, value3);
+    sub_DllPssRuleSelect_00000240(object2->m_80);
+    sub_DllPssRuleSelect_000001B8(object2->m_80, sizeof(*object2->m_80));
 }

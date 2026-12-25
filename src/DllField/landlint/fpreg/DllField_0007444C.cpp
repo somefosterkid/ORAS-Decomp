@@ -9,18 +9,17 @@ static inline void ClearIfSet(Unk_DllField_vtable_0010A998 *menu, s32 id) {
         sub_DllField_00003990(menu->m_98[1].m_0, id);
     }
 }
-extern "C" void sub_DllField_0007444C(Unk_DllField_vtable_0010A878 *self, s32 arg1) {
+extern "C" void sub_DllField_0007444C(Unk_DllField_vtable_0010A878 *self, s32 value) {
     s32 id = 0x16;
     do {
-        Unk_DllField_vtable_0010A998 *menu = self->m_10;
-        ClearIfSet(menu, id);
+        ClearIfSet(self->m_10, id);
         id += 1;
     } while (id <= 0x19);
     ClearIfSet(self->m_10, 0xE);
     ClearIfSet(self->m_10, 0xF);
     ClearIfSet(self->m_10, 0x12);
     ClearIfSet(self->m_10, 0x13);
-    switch (arg1) {
+    switch (value) {
     case 0:
     case 3:
         sub_DllField_00074630(self->m_10, 1, 0xF, 1);
@@ -37,5 +36,5 @@ extern "C" void sub_DllField_0007444C(Unk_DllField_vtable_0010A878 *self, s32 ar
         sub_DllField_00074630(self->m_10, 1, 0x12, 1);
         break;
     }
-    sub_DllField_00074630(self->m_10, 1, arg1 + 0x16, 1);
+    sub_DllField_00074630(self->m_10, 1, value + 0x16, 1);
 }

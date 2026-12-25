@@ -16,11 +16,11 @@ extern "C" void sub_DllHologramMail_00008B14(Unk_DllHologramMail_vtable_0000F0F4
     if (self->m_a9 == 0) {
         void *obj = self->m_88;
         if (obj != 0) {
-            f32 sp0;
-            s32 sp4;
-            sub_DllHologramMail_000004F8(obj, &sp4, &sp0);
+            f32 value;
+            s32 value2;
+            sub_DllHologramMail_000004F8(obj, &value2, &value);
             if (self->m_a0 != 0 && self->m_b0 == 0) {
-                sub_DllHologramMail_00000500(self->m_98, sp0);
+                sub_DllHologramMail_00000500(self->m_98, value);
             }
         }
     }

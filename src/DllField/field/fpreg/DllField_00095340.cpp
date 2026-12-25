@@ -8,23 +8,23 @@
 #include "HeapNew.h"
 #include "Unk_main_vtable_005D46C4.h"
 
-extern "C" s32 sub_DllField_00095340(s32 arg0, FieldScriptArgs *arg1) {
-    u16 temp_r5 = (u16) arg1->m_word[1];
-    u8 var_r6 = (arg1->m_word[2] != 0) ? 1 : 0;
-    FieldSysGlobal *temp_r4;
-    f32 temp_s16;
-    f32 temp_s17;
-    Unk_main_EventManager *temp_r7;
+extern "C" s32 sub_DllField_00095340(s32 value, FieldScriptArgs *fieldScriptArgs) {
+    u16 value2 = (u16) fieldScriptArgs->m_word[1];
+    u8 value3 = (fieldScriptArgs->m_word[2] != 0) ? 1 : 0;
+    FieldSysGlobal *fieldSysGlobal;
+    f32 value4;
+    f32 value5;
+    Unk_main_EventManager *events;
 
-    temp_r4 = sub_DllField_00001048();
-    temp_s17 = sub_DllField_000013E0(temp_r4)->m_90f;
-    temp_s16 = temp_r4->m_0c->m_64f;
-    { FieldMgr48 *c16_0 = temp_r4->m_0c->m_48; temp_r7 = c16_0->m_60->m_18events; }
-    Unk_main_vtable_005D46C4 *obj = new (sub_DllField_00000C18(temp_r7)) Unk_main_vtable_005D46C4(sub_DllField_00000C18(temp_r7));
-    sub_DllField_00000C28(temp_r7, obj);
-    obj->m_22 = temp_r5;
-    obj->m_24 = temp_s17;
-    obj->m_1c = temp_s16;
-    obj->m_20 = var_r6;
+    fieldSysGlobal = sub_DllField_00001048();
+    value5 = sub_DllField_000013E0(fieldSysGlobal)->m_90f;
+    value4 = fieldSysGlobal->m_0c->m_64f;
+    { FieldMgr48 *fieldMgr48 = fieldSysGlobal->m_0c->m_48; events = fieldMgr48->m_60->m_18events; }  // needed for the match
+    Unk_main_vtable_005D46C4 *obj = new (sub_DllField_00000C18(events)) Unk_main_vtable_005D46C4(sub_DllField_00000C18(events));
+    sub_DllField_00000C28(events, obj);
+    obj->m_22 = value2;
+    obj->m_24 = value5;
+    obj->m_1c = value4;
+    obj->m_20 = value3;
     return 0;
 }

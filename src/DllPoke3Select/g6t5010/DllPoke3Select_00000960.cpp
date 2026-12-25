@@ -22,31 +22,31 @@ static inline bool Load(Unk_Poke3Select_Loader *data) {
     }
     return false;
 }
-extern "C" s32 sub_DllPoke3Select_00000960(Unk_DllPoke3SelectVtable_000078DC *arg0) {
-    switch (arg0->m_value4) {
+extern "C" s32 sub_DllPoke3Select_00000960(Unk_DllPoke3SelectVtable_000078DC *object) {
+    switch (object->m_value4) {
     case 0: {
-        Unk_DllPoke3SelectVtable_000078DC_Poly *work = arg0->m_3c;
+        Unk_DllPoke3SelectVtable_000078DC_Poly *work = object->m_3c;
         bool ready = Load(work->m_84);
         ready &= sub_DllPoke3Select_00003634(work->m_7c);
         if (sub_DllPoke3Select_00001BF0(work->m_80) & ready) {
-            arg0->m_value4++;
+            object->m_value4++;
         }
         break;
     }
     case 1: {
-        if (arg0->m_3c != 0) {
-            arg0->m_3c->vf6();
-            arg0->m_3c = 0;
+        if (object->m_3c != 0) {
+            object->m_3c->vf6();
+            object->m_3c = 0;
         }
-        Unk_DllPoke3SelectVtable_000078DC_Poly *b = arg0->m_40;
+        Unk_DllPoke3SelectVtable_000078DC_Poly *b = object->m_40;
         if (b != 0) {
             delete b;
-            arg0->m_40 = 0;
+            object->m_40 = 0;
         }
-        arg0->m_value4++;
+        object->m_value4++;
     }
     case 2:
-        arg0->m_value4 = 0;
+        object->m_value4 = 0;
         return 1;
     }
     return 0;

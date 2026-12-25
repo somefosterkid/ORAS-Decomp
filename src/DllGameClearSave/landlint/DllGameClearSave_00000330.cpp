@@ -8,36 +8,36 @@
 #include "DllGameClearSave/sub_DllGameClearSave_00000198.h"
 #include "DllGameClearSave/sub_DllGameClearSave_00000454.h"
 
-extern "C" s32 sub_DllGameClearSave_00000330(Unk_DllGameClearSave_vtable_000010C4 *arg0) {
-    Vec4 sp0;
-    switch (arg0->m_value4) {
+extern "C" s32 sub_DllGameClearSave_00000330(Unk_DllGameClearSave_vtable_000010C4 *object) {
+    Vec4 vec4;
+    switch (object->m_value4) {
     case 0: {
         const f32 one = 1.0f;
-        sp0.x = 0.0f;
-        sp0.y = 0.0f;
-        sp0.z = 0.0f;
-        sp0.w = one;
-        sub_DllGameClearSave_00000180(0, &sp0);
+        vec4.x = 0.0f;
+        vec4.y = 0.0f;
+        vec4.z = 0.0f;
+        vec4.w = one;
+        sub_DllGameClearSave_00000180(0, &vec4);
         sub_DllGameClearSave_00000188(0, 0, 8);
-        sub_DllGameClearSave_00000180(1, &sp0);
-        arg0->m_value4++;
+        sub_DllGameClearSave_00000180(1, &vec4);
+        object->m_value4++;
     }
     case 1:
-        if (sub_DllGameClearSave_00000190() != 0) arg0->m_value4++;
+        if (sub_DllGameClearSave_00000190() != 0) object->m_value4++;
         break;
     case 2:
-        if (sub_DllGameClearSave_00000454(arg0) != 0) arg0->m_value4++;
+        if (sub_DllGameClearSave_00000454(object) != 0) object->m_value4++;
         break;
     case 3:
         sub_DllGameClearSave_00000198(0, 0, 8, 0);
-        arg0->m_value4++;
+        object->m_value4++;
     case 4:
         if (sub_DllGameClearSave_00000190() != 0) {
-            arg0->m_value4 = 0;
+            object->m_value4 = 0;
             return 1;
         }
         break;
     }
-    arg0->m_38->vf8();
+    object->m_38->vf8();
     return 0;
 }

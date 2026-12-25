@@ -19,7 +19,7 @@ extern "C" s32 sub_DllField_00059118(void *cmd, const cell *params)
     u8 type = params[1];
     Unk_DllField_EffectWork *sys = sub_DllField_00001048();
     void *heap = sys->m_sys0C->m_18;
-    void *heap_s = heap;
+    void *heap_s = heap;  // needed for the match
     FieldMgr48 *mgr = sys->m_sys0C->m_world48;
     u32 model = sub_DllField_00000C10(data_005F46D0, 0);
     Unk_DllField_EffectWork *sys2 = sub_DllField_00001048();

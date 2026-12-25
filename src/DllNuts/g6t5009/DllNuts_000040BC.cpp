@@ -18,7 +18,7 @@ extern "C" void sub_DllNuts_000040BC(Unk_DllNuts_Row7780_Obj3C *self) {
     sub_DllNuts_00000230(&self->m_4, self->m_10, 0x6E);
     sub_DllNuts_00000240(&self->m_4, self->m_10, 0x66);
     u8 i = 0;
-    {
+    {  // needed for the match
         Vec3 pos;
         do {
             sub_DllNuts_000004E8(&self->m_4, self->m_10, 0x81, &pos);

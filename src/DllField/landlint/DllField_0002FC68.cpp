@@ -11,13 +11,13 @@ extern "C" void sub_DllField_0002FC68(Unk_DllField_vtable_00107878 *self, Unk_Dl
     Unk_Rec16_DllField_000886AC rec;
     FieldMgr48 *sys = arg->m_48;
     self->m_1c = sys->Get100();
-    void *r5 = sub_DllField_0008886C(sys);
+    void *ptr = sub_DllField_0008886C(sys);
     rec.m_4 = self->m_90 != 0 ? &self->m_84 : 0;
     rec.m_8 = self->m_7c;
     rec.m_C = self->m_80;
     rec.m_0 = self->m_78;
     Unk_DllField_Heap *workHeap = sub_DllField_00000278(9);
-    sub_DllField_000886AC(&self->m_20, sub_DllField_00000278(8), workHeap, &rec, self->m_1c, r5);
+    sub_DllField_000886AC(&self->m_20, sub_DllField_00000278(8), workHeap, &rec, self->m_1c, ptr);
     u32 count = self->m_94;
     if (count != 0 && self->m_80 == -1) {
         sub_DllField_0008868C(&self->m_20, count, self->m_98);

@@ -25,11 +25,11 @@ extern "C" void sub_DllSangoZukan_0001ACF4(Unk_DllSangoZukan_vtable_00030FAC *se
     }
     sub_DllSangoZukan_00000320(self->m_2a8, 4, 1);
     for (int i = 0; i < 9; i++) {
-        const Unk_ZukanLinkEntry &entry = self->m_link284->m_4c.m_1c[i];
+        const Unk_ZukanLinkEntry &entry = self->m_link284->m_4c.m_1c[i];  // needed for the match
         Unk_ZukanLinkData *data = self->m_link284->m_3c;
         u16 no = self->m_link284->m_4c.m_1c[i].m_no;
         Unk_ZukanDexInfo info;
-        {
+        {  // needed for the match
             Unk_ZukanDexKey key;
             key.m_no = no;
             key.m_form = entry.m_form;

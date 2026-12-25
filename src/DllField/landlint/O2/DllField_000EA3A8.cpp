@@ -7,9 +7,9 @@
 #include "DllField/sub_DllField_00003D00.h"
 #include "DllField/sub_DllField_000055D8.h"
 
-extern "C" void sub_DllField_000EA3A8(Unk_DllField_000EA3A8_Listener *arg0, const void *data, u32 size) {
+extern "C" void sub_DllField_000EA3A8(Unk_DllField_000EA3A8_Listener *listener, const void *data, u32 size) {
     Unk_Key16_0016BD7C twinVec[2];
-    Unk_DllField_000EA3A8 &self = static_cast<Unk_DllField_000EA3A8 &>(*arg0);
+    Unk_DllField_000EA3A8 &self = static_cast<Unk_DllField_000EA3A8 &>(*listener);
     Unk_FieldUnit_0016BD7C *unit = sub_DllField_000005C8(self.m_60);
     sub_DllField_000054C0(&twinVec[0], data, size);
     if (!sub_DllField_00000768(unit, twinVec[0])) {

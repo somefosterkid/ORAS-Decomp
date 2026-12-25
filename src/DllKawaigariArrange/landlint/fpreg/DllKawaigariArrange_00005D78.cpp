@@ -26,7 +26,7 @@ static __forceinline int GroupOf(int kind) {
 }
 
 extern "C" s16 sub_DllKawaigariArrange_00005D78(KgArrangePages *self, void *save) {
-    KgArrangePageStart start = data_DllKawaigariArrange_000085DC;
+    KgArrangePageStart start = data_DllKawaigariArrange_000085DC;  // needed for the match
     for (int j = 0; j < KgArrangePages::PAGE_NUM; j++) {
         self->m_Count[j] = 0;
     }

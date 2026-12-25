@@ -5,55 +5,55 @@
 #include "DllField/FieldMoveProbe.h"
 #include "DllField/sub_DllField_00001D00.h"
 extern "C" s32 sub_DllField_00032BBC(Unk_DllField_Event_00032BBC *self) {
-    s32 var_r5;
-    s32 temp_r0_4;
-    s32 var_r0;
-    u8 temp_r0_3;
+    s32 value;
+    s32 value2;
+    s32 result;
+    u8 value3;
     if (self->m_18 != 0) {
         if (self->m_18 != 1) {
-            var_r0 = 0;
+            result = 0;
         } else {
-            var_r0 = self->vf7();
-            if (var_r0 == 2) {
-                var_r0 = 1;
-            } else if (var_r0 != 0) {
-                var_r0 = 0x21;
+            result = self->vf7();
+            if (result == 2) {
+                result = 1;
+            } else if (result != 0) {
+                result = 0x21;
             }
         }
-        return var_r0;
+        return result;
     }
     if ((self->m_20 != 8) && (self->m_20 != 9)) {
-        var_r5 = 0;
-        temp_r0_3 = data_DllField_000F39AC[self->m_21 - 1][self->m_22 - 1];
-        switch (temp_r0_3) {
+        value = 0;
+        value3 = data_DllField_000F39AC[self->m_21 - 1][self->m_22 - 1];
+        switch (value3) {
         default:
             break;
         case 1:
-            var_r5 = 1;
+            value = 1;
             break;
         case 2:
-            var_r5 = 5;
+            value = 5;
             break;
         case 3:
-            var_r5 = 6;
+            value = 6;
             break;
         case 4:
-            temp_r0_4 = sub_DllField_00000C30(sub_DllField_000E5DC8(self->m_1c)->m_c);
-            if (temp_r0_4 == 0) {
-                var_r5 = 7;
-            } else if (temp_r0_4 == 1) {
-                var_r5 = 8;
-            } else if (temp_r0_4 == 2) {
-                var_r5 = 9;
-            } else if (temp_r0_4 == 3) {
-                var_r5 = 0xA;
+            value2 = sub_DllField_00000C30(sub_DllField_000E5DC8(self->m_1c)->m_c);
+            if (value2 == 0) {
+                value = 7;
+            } else if (value2 == 1) {
+                value = 8;
+            } else if (value2 == 2) {
+                value = 9;
+            } else if (value2 == 3) {
+                value = 0xA;
             }
             break;
         case 5:
-            var_r5 = 0xB;
+            value = 0xB;
             break;
         }
-        sub_DllField_00001D00(0, var_r5, self->m_40);
+        sub_DllField_00001D00(0, value, self->m_40);
     }
     self->m_18 = self->m_18 + 1;
     return 0x21;

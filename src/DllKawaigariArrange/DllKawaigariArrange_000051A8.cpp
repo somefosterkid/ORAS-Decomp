@@ -7,9 +7,9 @@
 
 static inline int WrapIndex(const Unk_DllKawaigariArrange_struct_00000648_34_C *a) { int i = a->m_40; int n = a->m_42; if (i < 0) i += n; else if (n <= i) i -= n; return i; }
 
-extern "C" void sub_DllKawaigariArrange_000051A8(Unk_DllKawaigariArrange_struct_00000648 *param_1)
+extern "C" void sub_DllKawaigariArrange_000051A8(Unk_DllKawaigariArrange_struct_00000648 *object)
 {
-    Unk_DllKawaigariArrange_struct_00000648_34 *p = param_1->m_34;
+    Unk_DllKawaigariArrange_struct_00000648_34 *p = object->m_34;
     if (p->m_3b == 0) {
         p->m_3c = (char)WrapIndex(p->m_c);
         p->m_3f = (char)p->m_c->m_2c->m_0;

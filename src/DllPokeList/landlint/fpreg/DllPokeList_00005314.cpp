@@ -8,7 +8,7 @@
 #include "DllPokeList/PokeListItemCalls.h"
 static __forceinline void SetStep(Op *self, const Step &src, const u32 &count = 0)
 {
-    Step step = src;
+    Step step = src;  // needed for the match
     sub_DllPokeList_00008A40(reinterpret_cast<PokeListCursor *>(self));
     self->m_40 = count;
     self->m_38 = step;

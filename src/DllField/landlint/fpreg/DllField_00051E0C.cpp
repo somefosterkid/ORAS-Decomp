@@ -27,12 +27,12 @@ extern "C" u32 sub_DllField_00051E0C(AMX *amx, const cell *params)
     rec.m_A = params[11];
     Unk_DllField_EffectWork *work = sub_DllField_00001048();
     void *manager = work->m_sys0C->m_18;
-    void *events = manager;
+    void *events = manager;  // needed for the match
     Unk_DllField_EffectWork *current = sub_DllField_00001048();
     Unk_main_vtable_005DF0C4 *event = new (sub_DllField_00000C18(events)) Unk_main_vtable_005DF0C4(sub_DllField_00000C18(events));
     sub_DllField_00000C28(events, event);
     sub_DllField_00002940(current);
-    Unk_main_vtable_005DF0C4 *sent = event;
+    Unk_main_vtable_005DF0C4 *sent = event;  // needed for the match
     sub_DllField_00002968(sent, &rec);
     sub_DllField_00002940(work);
     return 0;

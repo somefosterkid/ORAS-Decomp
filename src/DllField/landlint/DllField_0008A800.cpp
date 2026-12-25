@@ -11,8 +11,8 @@ extern "C" s32 sub_DllField_0008A800(PositionRequest *request, s32 dx, s32 dz) {
     if (request->m_record.m_type == field::POSITION_VECTOR) {
         field::GridVector grid(request->m_context, request->m_record);
         moved = true;
-        f32 fz = dz;
-        f32 fx = dx;
+        f32 fz = dz;  // needed for the match
+        f32 fx = dx;  // needed for the match
         grid.m_c.m_pos.x += fx;
         grid.m_c.m_pos.z += fz;
         sub_DllField_00086AD4(&grid, &request->m_record);

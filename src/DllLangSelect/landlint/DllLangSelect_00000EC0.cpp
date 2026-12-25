@@ -11,15 +11,15 @@ static __forceinline s32 Query(Unk_main_struct_0045D4D4 *obj, u8 &out) {
     if (ok != 0) out = v;
     return ok;
 }
-extern "C" s32 sub_DllLangSelect_00000EC0(Unk_DllLangSelect_Obj0EC0 *arg0) {
+extern "C" s32 sub_DllLangSelect_00000EC0(Unk_DllLangSelect_Obj0EC0 *obj0EC0) {
     s32 zero = 0;
     Unk_main_struct_0045D4D4 *obj;
     Unk_DllLangSelect_Obj0EC0_18 *work;
-    work = arg0->m_18;
-    { Unk_DllLangSelect_Obj0EC0_4 *c9_0 = arg0->m_4; obj = c9_0->m_1c; }
+    work = obj0EC0->m_18;
+    { Unk_DllLangSelect_Obj0EC0_4 *obj0EC02 = obj0EC0->m_4; obj = obj0EC02->m_1c; }  // needed for the match
     switch (work->m_18) {
     case 0:
-        sub_DllLangSelect_00000280(obj, arg0->m_20);
+        sub_DllLangSelect_00000280(obj, obj0EC0->m_20);
         work->m_18 = work->m_18 + 1;
         break;
     case 1: {
@@ -31,7 +31,7 @@ extern "C" s32 sub_DllLangSelect_00000EC0(Unk_DllLangSelect_Obj0EC0 *arg0) {
             }
                 work->m_18 = zero;
                 work->m_14 = zero;
-                return sub_DllLangSelect_00000F54(arg0);
+                return sub_DllLangSelect_00000F54(obj0EC0);
         }
         break;
     }

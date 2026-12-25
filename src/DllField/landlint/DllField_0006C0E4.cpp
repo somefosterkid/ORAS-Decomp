@@ -9,7 +9,7 @@
 extern "C" void sub_DllField_0006C0E4(Unk_DllField_vtable_0010B094 *menu, s32 anim)
 {
     s32 last;
-    s32 next = anim;
+    s32 next = anim;  // needed for the match
     last = menu->m_c4;
     if ((last != 0xD) && (sub_DllField_000016F0(menu->m_70, last) != 0)) {
         sub_DllField_00003990(menu->m_70, last);

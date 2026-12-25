@@ -20,7 +20,7 @@ extern "C" void sub_DllField_000AEFD0(Unk_DllField_vtable_0010A998 *self) {
     u32 next;
     Unk_main_00407A74_Rec *rec;
     Unk_DllField_Obj65 *part;
-    Unk_DllField_vtable_0010A998 *menu = self;
+    Unk_DllField_vtable_0010A998 *menu = self;  // needed for the match
     sub_DllField_000AEBA0(self);
     if (self->m_1cc != 0) {
         left = self->m_1cc - 1;

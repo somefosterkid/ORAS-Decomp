@@ -11,96 +11,96 @@
 #include "DllHologramMail/sub_DllHologramMail_00000D88.h"
 #include "DllHologramMail/sub_DllHologramMail_00000D90.h"
 
-extern "C" void sub_DllHologramMail_0000BE7C(Unk_DllHologramMail_AnimOwner *param_1,void *param_2,void *param_3,void *param_4)
+extern "C" void sub_DllHologramMail_0000BE7C(Unk_DllHologramMail_AnimOwner *animOwner,void *ptr,void *ptr2,void *ptr3)
 {
-  void *uVar1;
-  void *uVar2;
-  Unk_DllHologramMail_Anim *iVar3;
-  Unk_DllHologramMail_AnimList *piVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
+  void *ptr4;
+  void *ptr5;
+  Unk_DllHologramMail_Anim *anim;
+  Unk_DllHologramMail_AnimList *animList;
+  int count;
+  int index;
+  int index2;
+  int count2;
 
-  uVar1 = sub_DllHologramMail_00000708(param_3,0);
-  uVar2 = sub_DllHologramMail_00000708(param_3,2);
-  iVar3 = sub_DllHologramMail_00000608(param_1->m_10);
-  piVar4 = sub_DllHologramMail_00000610(param_1->m_10);
-  if (iVar3 != 0) {
-    iVar6 = 0;
-    iVar5 = sub_DllHologramMail_000009B8(iVar3);
-    if (0 < iVar5) {
+  ptr4 = sub_DllHologramMail_00000708(ptr2,0);
+  ptr5 = sub_DllHologramMail_00000708(ptr2,2);
+  anim = sub_DllHologramMail_00000608(animOwner->m_10);
+  animList = sub_DllHologramMail_00000610(animOwner->m_10);
+  if (anim != 0) {
+    index = 0;
+    count = sub_DllHologramMail_000009B8(anim);
+    if (0 < count) {
       do {
-        sub_DllHologramMail_000009D0(iVar3,iVar6,3);
-        sub_DllHologramMail_00000D80(iVar3,iVar6,6);
-        iVar6 = iVar6 + 1;
-        iVar5 = sub_DllHologramMail_000009B8(iVar3);
-      } while (iVar6 < iVar5);
+        sub_DllHologramMail_000009D0(anim,index,3);
+        sub_DllHologramMail_00000D80(anim,index,6);
+        index = index + 1;
+        count = sub_DllHologramMail_000009B8(anim);
+      } while (index < count);
     }
   } else {
-    if (piVar4 != 0) {
-      iVar5 = 0;
-      iVar8 = piVar4->Count();
-      if (0 < iVar8) {
+    if (animList != 0) {
+      count = 0;
+      count2 = animList->Count();
+      if (0 < count2) {
         do {
-          iVar3 = piVar4->Get((s16)iVar5);
-          if (iVar3 != 0) {
-            iVar7 = 0;
-            iVar6 = sub_DllHologramMail_000009B8(iVar3);
-            if (0 < iVar6) {
+          anim = animList->Get((s16)count);
+          if (anim != 0) {
+            index2 = 0;
+            index = sub_DllHologramMail_000009B8(anim);
+            if (0 < index) {
               do {
-                sub_DllHologramMail_000009D0(iVar3,iVar7,3);
-                sub_DllHologramMail_00000D80(iVar3,iVar7,6);
-                iVar7 = iVar7 + 1;
-                iVar6 = sub_DllHologramMail_000009B8(iVar3);
-              } while (iVar6 > iVar7);
+                sub_DllHologramMail_000009D0(anim,index2,3);
+                sub_DllHologramMail_00000D80(anim,index2,6);
+                index2 = index2 + 1;
+                index = sub_DllHologramMail_000009B8(anim);
+              } while (index > index2);
             }
           }
-          iVar5 = iVar5 + 1;
-          iVar8 = piVar4->Count();
-        } while (iVar8 > iVar5);
+          count = count + 1;
+          count2 = animList->Count();
+        } while (count2 > count);
       }
     }
   }
-  sub_DllHologramMail_00000D88(param_2,param_3,param_4,uVar1,uVar2,param_1->m_38,0);
-  iVar3 = sub_DllHologramMail_00000608(param_1->m_10);
-  piVar4 = sub_DllHologramMail_00000610(param_1->m_10);
-  if (iVar3 != 0) {
-    iVar6 = 0;
-    iVar5 = sub_DllHologramMail_000009B8(iVar3);
-    if (0 < iVar5) {
+  sub_DllHologramMail_00000D88(ptr,ptr2,ptr3,ptr4,ptr5,animOwner->m_38,0);
+  anim = sub_DllHologramMail_00000608(animOwner->m_10);
+  animList = sub_DllHologramMail_00000610(animOwner->m_10);
+  if (anim != 0) {
+    index = 0;
+    count = sub_DllHologramMail_000009B8(anim);
+    if (0 < count) {
       do {
-        sub_DllHologramMail_000009D0(iVar3,iVar6,1);
-        sub_DllHologramMail_00000D90(iVar3,iVar6,5);
-        iVar6 = iVar6 + 1;
-        iVar5 = sub_DllHologramMail_000009B8(iVar3);
-      } while (iVar6 < iVar5);
+        sub_DllHologramMail_000009D0(anim,index,1);
+        sub_DllHologramMail_00000D90(anim,index,5);
+        index = index + 1;
+        count = sub_DllHologramMail_000009B8(anim);
+      } while (index < count);
     }
   } else {
-    if (piVar4 != 0) {
-      iVar5 = 0;
-      iVar8 = piVar4->Count();
-      if (0 < iVar8) {
+    if (animList != 0) {
+      count = 0;
+      count2 = animList->Count();
+      if (0 < count2) {
         do {
-          iVar3 = piVar4->Get((s16)iVar5);
-          if (iVar3 != 0) {
-            iVar7 = 0;
-            iVar6 = sub_DllHologramMail_000009B8(iVar3);
-            if (0 < iVar6) {
+          anim = animList->Get((s16)count);
+          if (anim != 0) {
+            index2 = 0;
+            index = sub_DllHologramMail_000009B8(anim);
+            if (0 < index) {
               do {
-                sub_DllHologramMail_000009D0(iVar3,iVar7,1);
-                sub_DllHologramMail_00000D90(iVar3,iVar7,5);
-                iVar7 = iVar7 + 1;
-                iVar6 = sub_DllHologramMail_000009B8(iVar3);
-              } while (iVar6 > iVar7);
+                sub_DllHologramMail_000009D0(anim,index2,1);
+                sub_DllHologramMail_00000D90(anim,index2,5);
+                index2 = index2 + 1;
+                index = sub_DllHologramMail_000009B8(anim);
+              } while (index > index2);
             }
           }
-          iVar5 = iVar5 + 1;
-          iVar8 = piVar4->Count();
-        } while (iVar8 > iVar5);
+          count = count + 1;
+          count2 = animList->Count();
+        } while (count2 > count);
       }
     }
   }
-  sub_DllHologramMail_00000D88(param_2,param_3,param_4,uVar1,uVar2,param_1->m_38,0);
+  sub_DllHologramMail_00000D88(ptr,ptr2,ptr3,ptr4,ptr5,animOwner->m_38,0);
   return;
 }

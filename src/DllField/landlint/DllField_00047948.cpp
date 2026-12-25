@@ -11,7 +11,7 @@ extern "C" s32 sub_DllField_00047948(FieldEventState *self) {
     sub_DllField_00001F78(self->m_0, &key);
     Vec3 a, b, t;
     sub_DllField_00002178(self->m_0, &key, &a, &b, &t, 1, 0, speed);
-    FieldEventState * self_in = self;
+    FieldEventState * self_in = self;  // needed for the match
     Vec3 sum;
     nw::math::VEC3Add(&sum, &b, &t);
     sub_DllField_000814B4(self_in->m_0, &sum, &a, &a, &key, &key);

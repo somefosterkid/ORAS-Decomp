@@ -10,52 +10,52 @@
 #include "DllField/sub_DllField_000046F8.h"
 #include "DllField/sub_DllField_00068884.h"
 
-extern "C" u32 sub_DllField_00090008(FieldMoveCtrl *param_1,u32 param_2)
+extern "C" u32 sub_DllField_00090008(FieldMoveCtrl *fieldMoveCtrl,u32 value)
 {
-  bool bVar2;
-  int iVar3;
-  FieldMoveQuery auStack_c0;
-  FieldMoveQuery auStack_88;
-  FieldMoveQuery auStack_50;
-  u32 auStack_18;
+  bool flag;
+  int value2;
+  FieldMoveQuery auStack;
+  FieldMoveQuery fieldMoveQuery;
+  FieldMoveQuery fieldMoveQuery2;
+  u32 value3;
   
-  if ((((param_1->m_24 != '\x04' && param_1->m_24 != '\r') && (param_1->m_24 != '\x0e' && param_1->m_24 != '\x0f')) &&
-      (param_1->m_24 != '\x10' && param_1->m_24 != '\x11')) && (param_1->m_24 != '\x12' && param_1->m_24 != '\x13')) {
-    {  sub_DllField_0008F6EC(&auStack_c0,param_1->m_34->m_10C->m_7C,param_1->m_34->m_10C); }
-    {  sub_DllField_0008F6EC(&auStack_50,param_1->m_34->m_10C->m_7C,param_1->m_34->m_10C); }
-    {  sub_DllField_0008F6EC(&auStack_88,param_1->m_34->m_10C->m_7C,param_1->m_34->m_10C); }
-    bVar2 = false;
-    sub_DllField_00000DC0(param_1->m_C,&auStack_88);
-    sub_DllField_00000CA8(param_1->m_C,param_2,&auStack_50,1);
-    sub_DllField_0008F50C(&auStack_c0,&auStack_50);
-    iVar3 = sub_DllField_00000D60(param_1->m_C,&auStack_c0,&auStack_18);
-    if (iVar3 == 0) {
+  if ((((fieldMoveCtrl->m_24 != '\x04' && fieldMoveCtrl->m_24 != '\r') && (fieldMoveCtrl->m_24 != '\x0e' && fieldMoveCtrl->m_24 != '\x0f')) &&
+      (fieldMoveCtrl->m_24 != '\x10' && fieldMoveCtrl->m_24 != '\x11')) && (fieldMoveCtrl->m_24 != '\x12' && fieldMoveCtrl->m_24 != '\x13')) {
+    sub_DllField_0008F6EC(&auStack,fieldMoveCtrl->m_34->m_10C->m_7C,fieldMoveCtrl->m_34->m_10C);
+    sub_DllField_0008F6EC(&fieldMoveQuery2,fieldMoveCtrl->m_34->m_10C->m_7C,fieldMoveCtrl->m_34->m_10C);
+    sub_DllField_0008F6EC(&fieldMoveQuery,fieldMoveCtrl->m_34->m_10C->m_7C,fieldMoveCtrl->m_34->m_10C);
+    flag = false;
+    sub_DllField_00000DC0(fieldMoveCtrl->m_C,&fieldMoveQuery);
+    sub_DllField_00000CA8(fieldMoveCtrl->m_C,value,&fieldMoveQuery2,1);
+    sub_DllField_0008F50C(&auStack,&fieldMoveQuery2);
+    value2 = sub_DllField_00000D60(fieldMoveCtrl->m_C,&auStack,&value3);
+    if (value2 == 0) {
       return 0;
     }
-    iVar3 = sub_DllField_000046F0(auStack_18);
-    if (iVar3 != 0) {
-      bVar2 = true;
-      sub_DllField_00000CF8(param_2,&auStack_c0,1);
-      iVar3 = sub_DllField_00000D60(param_1->m_C,&auStack_c0,&auStack_18);
-      if (iVar3 == 0) {
+    value2 = sub_DllField_000046F0(value3);
+    if (value2 != 0) {
+      flag = true;
+      sub_DllField_00000CF8(value,&auStack,1);
+      value2 = sub_DllField_00000D60(fieldMoveCtrl->m_C,&auStack,&value3);
+      if (value2 == 0) {
         return 0;
       }
     }
-    iVar3 = sub_DllField_00000D68(auStack_18);
-    if (iVar3 == 0) {
-      iVar3 = sub_DllField_000046F8(auStack_18);
-      if (iVar3 == 0) {
+    value2 = sub_DllField_00000D68(value3);
+    if (value2 == 0) {
+      value2 = sub_DllField_000046F8(value3);
+      if (value2 == 0) {
         return 0;
       }
-      if (bVar2) {
-        iVar3 = sub_DllField_00068884(param_1,&auStack_88,param_2,2);
-        if (iVar3 == 0) {
+      if (flag) {
+        value2 = sub_DllField_00068884(fieldMoveCtrl,&fieldMoveQuery,value,2);
+        if (value2 == 0) {
           return 2;
         }
       }
       else {
-        iVar3 = sub_DllField_00068884(param_1,&auStack_88,param_2,1);
-        if (iVar3 == 0) {
+        value2 = sub_DllField_00068884(fieldMoveCtrl,&fieldMoveQuery,value,1);
+        if (value2 == 0) {
           return 1;
         }
       }

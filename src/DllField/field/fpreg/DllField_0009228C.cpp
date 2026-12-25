@@ -7,17 +7,17 @@
 #include "DllField/sub_DllField_000141A8.h"
 #include "DllField/sub_DllField_00000810.h"
 
-extern "C" void sub_DllField_0009228C(Unk_DllField_vtable_0010702C *arg0) {
-    Unk_main_Heap *temp_r5;
-    void *var_r0;
-    Unk_DllField_Flagged *temp_r0;
+extern "C" void sub_DllField_0009228C(Unk_DllField_vtable_0010702C *object) {
+    Unk_main_Heap *heap;
+    void *mem;
+    Unk_DllField_Flagged *flagged;
 
-    temp_r5 = sub_DllField_00000278(0xEE);
-    sub_DllField_00000590(&arg0->m_heap, sub_DllField_00000278(0xED), temp_r5, 0xC9, 0x10000, 0xCA, 0xC0000);
-    var_r0 = sub_DllField_000001F8(0x98, arg0->m_heap.field_4);
-    arg0->m_4 = var_r0 == 0 ? 0 : (temp_r0 = arg0->m_20, sub_DllField_000141A8(var_r0, &arg0->m_heap, temp_r0->m_0, temp_r0->m_4, temp_r0->m_8, arg0->m_28, temp_r0->m_1d));
-    arg0->m_4->m_84owner = arg0;
-    arg0->m_4->vf8();
+    heap = sub_DllField_00000278(0xEE);
+    sub_DllField_00000590(&object->m_heap, sub_DllField_00000278(0xED), heap, 0xC9, 0x10000, 0xCA, 0xC0000);
+    mem = sub_DllField_000001F8(0x98, object->m_heap.field_4);
+    object->m_4 = mem == 0 ? 0 : (flagged = object->m_20, sub_DllField_000141A8(mem, &object->m_heap, flagged->m_0, flagged->m_4, flagged->m_8, object->m_28, flagged->m_1d));
+    object->m_4->m_84owner = object;
+    object->m_4->vf8();
     sub_DllField_00000810(1);
-    arg0->m_24 = 1;
+    object->m_24 = 1;
 }

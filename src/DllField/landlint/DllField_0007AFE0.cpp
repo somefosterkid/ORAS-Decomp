@@ -5,7 +5,7 @@
 
 extern "C" void sub_DllField_0007AFE0(Unk_DllField_0007AFE0 *self) {
     if ((self->m_518 != 0) && (self->m_519 != 0)) {
-        Unk_DllField_0007AFE0_Sub *sub = &self->m_1d0;
+        Unk_DllField_0007AFE0_Sub *sub = &self->m_1d0;  // needed for the match
         sub->vf51(0);
         return;
     }
