@@ -101,7 +101,7 @@ struct Unk_003E9CE4_Entry {
     u8 m_6[0x64 - 6];
 };
 struct Unk_003E9CE4_Dic {
-    u32 m_count;
+    Unk_003E9CE4_Entry *m_entries;
     u32 m_ofs;
 };
 struct Unk_003E9CE4_Table {
