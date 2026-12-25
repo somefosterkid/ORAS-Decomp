@@ -62,7 +62,8 @@ struct Unk_SeqContext {
     Unk_SeqLight **m_164;  // +0x164, landlint_m2c owner fold
     s32 m_168;  // +0x168, the number of part models (DllSequence:0x0000656C)
     s32 m_16c;  // +0x16c
-    u8 m_pad170[0x268 - 0x170];
+    void *m_170;  // +0x170, told the height of a named model node (DllSequence:0x00012544)
+    u8 m_pad174[0x268 - 0x174];
     Unk_SeqContext_268 *m_268;
     u8 m_pad26C[0x2];
     u8 m_26e;  // +0x26e, landlint_m2c owner fold
