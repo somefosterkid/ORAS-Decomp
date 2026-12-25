@@ -13,7 +13,9 @@ struct Unk_Rec60_00411218 {
     s32 m_C;
     s32 m_10;
     s32 m_14;
+    s32 Get14() const;  // removed getter of m_14
     s32 m_18;
+    s32 Get18() const;  // removed getter of m_18
     s32 m_1C;
     s32 m_20;
     s32 m_24;

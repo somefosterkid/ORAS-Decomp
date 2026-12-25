@@ -25,8 +25,8 @@ extern "C" void sub_DllField_00010708(Unk_DllField_vtable_00106D68 *param_1)
   if (param_1->m_owned != (Unk_DllField_Releasable *)0x0) {
     iVar1 = sub_DllField_00000708();
     if (iVar1 == 0) {
-      if (param_1->unk_8C[0] != 0) {
-        param_1->unk_8C[0] = 0;
+      if (param_1->m_8c != 0) {
+        param_1->m_8c = 0;
         sub_DllField_00000508(param_1->m_5c,0,3, 0);
         sub_DllField_00000498(param_1->m_5c,0,0x10,1);
         sub_DllField_00000498(param_1->m_5c, 0, 0x39, 0);

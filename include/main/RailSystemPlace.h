@@ -11,19 +11,4 @@ struct field_RailPlace {
     f32 length;         // +0x8
     f32 width;          // +0xc
 };
-
-// Two floats passed by value on to 0x004D61B8.
-struct field_RailPairBase {
-    f32 x;
-    f32 y;
-};
-struct field_RailPair : public field_RailPairBase {
-    field_RailPair() {}
-};
-struct field_RailPairCtor {
-    f32 x;
-    f32 y;
-    field_RailPairCtor() {}
-    field_RailPairCtor(f32 ax, f32 ay) : x(ax), y(ay) {}
-};
 #endif

@@ -17,11 +17,15 @@ struct Unk_DllField_vtable_0010AFE8_Poly {
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
 //   base ...::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
+struct Unk_main_Heap;
+extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);  // import stub of the allocating new
+
 class Unk_DllField_vtable_0010AFE8 : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC {
 public:
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_DllField_000001F8(size, heap); }
+    Unk_DllField_vtable_0010AFE8() {}
     virtual ~Unk_DllField_vtable_0010AFE8();  // slots 0,1
     virtual void vf3();  // slot 3 (overrides the base)
-    u8 unk_40[0x10];
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0x3];
     u32 m_54;

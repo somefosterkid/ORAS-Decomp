@@ -23,4 +23,8 @@ struct Unk_DllField_struct_00038BD4 {
     u32 m_220;
 };
 
+// The actor's motion (m_1ac); src/DllField/removed/ActorMotionGetters.cpp. No member function: its mangled name would
+// hold the class's address, which match.py takes for the function there.
+extern "C" Unk_DllField_struct_00038BD4_1AC *GetActorMotion(const Unk_DllField_struct_00038BD4 *actor);
+
 #endif

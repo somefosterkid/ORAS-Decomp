@@ -147,9 +147,9 @@ struct ModelResRef {
 // how one texture unit gets its coordinates
 struct ModelTextureCoord {
     u8 m_flags;    // bit 0: changed
-    u8 m_unk1;
-    u8 m_mapping;  // 0: from the vertices, 1 and 2: generated
-    u8 m_unk3;
+    u8 m_convention;  // 0..2: which tool's order of scale, rotation and translation; other: no transformation
+    u8 m_mapping;  // 0: from the vertices, 1: view, 2: normals, 3 and 4: projected by a camera
+    s8 m_camera;   // the camera that projects, -1: the scene's own
     nw::lyt::Vec2 m_scale;
     f32 m_rotation;
     nw::lyt::Vec2 m_translation;
