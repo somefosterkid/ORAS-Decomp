@@ -11,6 +11,7 @@ struct DllBagListHost {
     void *m_58;
     u8 pad3[0xd];
     u8 m_69;
+    void Set69(u8 v);  // removed setter of m_69
 };
 
 struct DllBagSortEntry {

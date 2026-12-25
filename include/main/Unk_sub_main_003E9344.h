@@ -32,6 +32,7 @@ struct Unk_003E9344_Request {
 struct Unk_003E9344_Window {
     u8 pad_0[0x49];
     u8 m_49;
+    void Set49(u8 v);  // removed setter of m_49
 };
 
 struct Unk_003E9344_Holder {

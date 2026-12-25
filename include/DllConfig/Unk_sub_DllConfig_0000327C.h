@@ -11,6 +11,7 @@ class Unk_DllConfig_0000327C_Child {
 public:
     virtual ~Unk_DllConfig_0000327C_Child();
     u8 m_4;
+    void Set4(u8 v);  // removed setter of m_4
     u8 pad_5[0x17];
     void *m_1c;
     u8 m_20;

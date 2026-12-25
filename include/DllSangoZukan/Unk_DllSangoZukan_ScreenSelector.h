@@ -23,6 +23,7 @@ struct Unk_DllSangoZukan_ScreenArg4Flag : Unk_DllSangoZukan_ScreenArg4 {
 struct Unk_DllSangoZukan_Screen {
     virtual ~Unk_DllSangoZukan_Screen();
     u8 m_4;
+    void Set4(u8 v);  // removed setter of m_4
     void SetState(u8 state) { m_4 = state; }
 };
 
