@@ -14,7 +14,7 @@ Unk_main_vtable_005DF9FC::~Unk_main_vtable_005DF9FC()
         sub_002FF2F8(m_8);
     }
     if (m_10) {
-        sub_00174A14(&m_14);
+        sub_00174A14(&m_14.m_0);
     }
     if (m_c) {
         sub_00139DA4(m_c);
