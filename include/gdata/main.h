@@ -52,7 +52,7 @@ extern s32 data_00587420;
 extern u8 data_00587658[];
 extern s32 data_005885D0;
 extern s32 data_005886AC;
-extern s32 data_0058870C;
+extern u8 data_0058870C[];
 extern "C" u8 data_00589100[];
 extern "C" u8 data_00589120[];
 extern "C" u8 data_00589CC4[];

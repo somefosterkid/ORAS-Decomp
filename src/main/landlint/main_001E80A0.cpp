@@ -93,5 +93,5 @@ extern "C" u8 sub_main_001E80A0(s32 arg0) {
         sub_00126174(0, 0, 0);
         var_r0 = 0;
     }
-    return *((u8 *)&data_0058870C + var_r0);
+    return data_0058870C[var_r0];
 }
