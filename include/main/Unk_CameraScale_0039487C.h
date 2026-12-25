@@ -2,14 +2,15 @@
 #define INCLUDE_MAIN_UNK_CAMERASCALE_0039487C_H
 
 #include "types.h"
+#include "Unk_Deletable.h"
 
 namespace nw { namespace gfx { class CameraNode; } }
 struct Vec3;
 
 // The object 0x0039487C and 0x004CBA84 take: slot 21 (+0x54) returns the camera. Names are guesses.
-class Unk_CameraOwner_0039487C {
+class Unk_CameraOwner_0039487C : public Unk_Deletable {
 public:
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf2(); virtual void vf3();
     virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
     virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
     virtual void vf12(); virtual void vf13(); virtual void vf14();

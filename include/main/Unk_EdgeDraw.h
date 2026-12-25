@@ -10,7 +10,11 @@
 
 // A user-data entry: 0xc bytes, found by name in a material's set.
 struct Unk_ResSetItem {
-    u8 m_0[0xc];
+    u8 m_0[4];
+    u8 m_type;          // +0x4: 1 for floats
+    u8 m_5;
+    u16 m_count;        // +0x6
+    const f32 *m_values;  // +0x8
 };
 
 extern "C" u8 data_005DDA30[];  // vtable of the user-data view

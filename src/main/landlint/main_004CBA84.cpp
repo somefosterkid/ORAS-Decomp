@@ -30,7 +30,7 @@ extern "C" s32 sub_main_004CBA84(Unk_CameraOwner_0039487C *camera) {
         return 2;
     }
     for (;;) {
-        s32 (*fn)(s32 *) = data_006173F0.m_6c;
+        void (*fn)(const void *) = data_006173F0.m_6c;
         if (fn != 0) {
             fn(data_005A55FC);
         }
