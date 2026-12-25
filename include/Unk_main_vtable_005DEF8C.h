@@ -11,6 +11,7 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DEF8C : public Unk_main_vtable_005D47C0 {
 public:
+    Unk_main_vtable_005DEF8C(void *heap);
     virtual ~Unk_main_vtable_005DEF8C();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
@@ -31,9 +32,9 @@ public:
     u8 m_27a;  // fieldinfer: +0x27a, 2 fn (draft)
     u8 unk_27B[0x1];
     u32 m_27c;  // +0x27c, 1 fn
-    u8 unk_280[0x4];
+    s32 m_280;  // +0x280, set to -1 by the constructor
     u32 m_284;  // +0x284, 1 fn
-    u8 unk_288[0x4];
+    u32 m_288;
     u32 m_28c;  // +0x28c, 1 fn
 };
 
