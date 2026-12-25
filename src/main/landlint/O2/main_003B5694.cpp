@@ -53,6 +53,6 @@ extern "C" void sub_main_003B5694(Unk_sub_main_003B5694_Arg0 *arg0, s32 arg1) {
         }
         u32 a_97 = var_r0;
         sub_main_00168EF0(arg0->m_c, a_97);
-        sub_main_0012C2F8(arg0, 0);
+        sub_main_0012C2F8((struct Unk_main_CueReader *)arg0, 0);
     }
 }

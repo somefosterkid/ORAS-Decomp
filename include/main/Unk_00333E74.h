@@ -18,9 +18,16 @@ struct Unk_WaveHandle {
     u32 m_0;
 };
 
-struct Unk_WaveReader8 {
-    u32 m_0;
+// A 'CWSD' file and the reader over it (0x0014AD80).
+struct Unk_WaveFile8 {
+    u32 m_magic;
     u32 m_4;
+    u32 m_version;
+};
+
+struct Unk_WaveReader8 {
+    Unk_WaveFile8* m_0;
+    u8* m_4;
 };
 
 struct Unk_VoiceDesc88 {
@@ -58,7 +65,7 @@ struct Unk_VoiceOwner {
     u8 m_5e;
     s8 m_5f;
     u8 m_60[4];
-    u32 m_64;
+    Unk_WaveFile8* m_64;
     u32 m_68;
     u32 m_6c;
     u8 m_70;
@@ -71,7 +78,7 @@ struct Unk_VoiceOwner {
 
 extern "C" void sub_main_003306A4(Unk_WaveHandle* out, u32 a, s32 b);
 extern "C" s32 sub_main_004BF464(Unk_WaveHandle* h, Unk_WaveInfo74* info, s32 a);
-extern "C" void sub_main_0014AD80(Unk_WaveReader8* out, u32 a);
+extern "C" Unk_WaveReader8* sub_main_0014AD80(Unk_WaveReader8* out, Unk_WaveFile8* file);
 extern "C" s32 sub_main_004C0154(Unk_WaveReader8* r, Unk_VoiceDesc88* desc, u32 a);
 extern "C" void sub_main_00334258(void* voice, s32 mode, void* owner);
 extern "C" Unk_VoiceStart* sub_main_00336334(s32 ch, s32 prio,
