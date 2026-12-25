@@ -18,6 +18,8 @@ class Unk_main_vtable_005E0348;
 // module code.bin; vtable of 3 slots
 // base object Unk_main_vtable_005DB6D4 at +0x3c (its constructor is called on this before the vptr store)
 class Unk_main_vtable_005DDA20;  // classgrow: pointee of a member
+class Unk_main_vtable_005DED90;  // proj::motion::Motion
+struct Unk_main_struct_003C4E64;  // the script player
 class Unk_main_vtable_005E0EF0 {
 public:
     virtual ~Unk_main_vtable_005E0EF0();  // slots 0,1
@@ -29,8 +31,8 @@ public:
     u8 unk_15[0x3];
     void *m_18;  // +0x18, classgrow: game access sites
     void *m_1c;  // +0x1c, classgrow: game access sites
-    s32 m_20;  // +0x20, classgrow: game access sites
-    s32 Get20() const;  // removed getter of m_20
+    Unk_main_vtable_005DED90 *m_20;  // +0x20: the motion being played (0x004728E8 reads its frame and end frame)
+    Unk_main_vtable_005DED90 *Get20() const;  // removed getter of m_20
     void *m_24;  // +0x24, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
     u8 *m_28;  // +0x28, classgrow: game access sites
     void *m_2c;  // +0x2c, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
@@ -189,13 +191,13 @@ public:
     u8 m_338;  // typeinfer: +0x338, 1 fn
     u8 m_339;  // typeinfer: +0x339, 4 fn
     u8 m_33a;  // typeinfer: +0x33a, 2 fn
-    u8 m_33b;  // typeinfer: +0x33b, 3 fn
+    bool m_33b;  // +0x33b: read through the +0x300 base (0x004728E8)
     u8 m_33c;  // +0x33c, 1 fn
     u8 m_33d;  // typeinfer: +0x33d, 1 fn
     u8 m_33e;  // typeinfer: +0x33e, 2 fn
     u8 m_33f;  // typeinfer: +0x33f, 2 fn
     u8 m_340;  // typeinfer: +0x340, 2 fn
-    u8 m_341;  // typeinfer: +0x341, 1 fn
+    bool m_341;  // +0x341: a motion is set (0x004728E8 loads it signed)
     u8 m_342;  // typeinfer: +0x342, 1 fn
     u8 m_343;  // +0x343, landlint_m2c owner fold
     s8 m_344;  // typeinfer: +0x344, 1 fn
@@ -204,7 +206,7 @@ public:
     u8 m_347;  // typeinfer: +0x347, 2 fn
     f32 m_348;  // typeinfer: +0x348, 4 fn  // fieldinfer: was u32, 5 fn (asm)
     u32 m_34c;  // typeinfer: +0x34c, 1 fn
-    u8 m_350;  // typeinfer: +0x350, 2 fn
+    bool m_350;  // +0x350: read through the +0x300 base (0x004728E8)
     u8 m_351;  // typeinfer: +0x351, 2 fn
     u8 m_352;  // typeinfer: +0x352, 2 fn
     u8 m_353;  // typeinfer: +0x353, 1 fn
@@ -277,7 +279,7 @@ public:
     u8 m_420;  // typeinfer: +0x420, 2 fn
     u8 unk_421[0x3];
     u8 *m_424;  // +0x424, classgrow: game access sites
-    void * m_428;  // typeinfer: +0x428, 2 fn
+    Unk_main_struct_003C4E64 *m_428;  // +0x428: the script that runs along the motion (0x004728E8)
     u32 m_42c;  // +0x42c, 1 fn
     u32 m_430;  // +0x430, 1 fn
     u8 m_434;  // typeinfer: +0x434, 1 fn
