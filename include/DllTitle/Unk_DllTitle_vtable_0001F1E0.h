@@ -33,6 +33,18 @@ struct Unk_DllTitle_FileBase {
 class Unk_DllTitle_vtable_0001F1E0 : public Unk_DllTitle_FileBase, public Unk_DllTitle_ReadFile {
 public:
     Unk_DllTitle_vtable_0001F1E0() {}
+    virtual void vf00();
+    virtual void vf04();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
+    virtual u32 GetSize();  // slot 9
+    virtual void vf28();
+    virtual u32 Read(void *buffer, u32 size);  // slot 11
 };
 
 #endif

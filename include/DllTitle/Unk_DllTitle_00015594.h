@@ -70,7 +70,7 @@ struct Unk_DllTitle_00015594 {
 
     // the stream in use, 0 = none
     Unk_DllTitle_VideoInfo *GetVideoInfo(s32 kind) {
-        s32 i = m_videoStream[kind];
+        const s32 &i = m_videoStream[kind];
         return i >= 0 && i < m_2f0 ? &m_314[i] : 0;
     }
     Unk_DllTitle_FileInfo *GetSoundInfo() {
