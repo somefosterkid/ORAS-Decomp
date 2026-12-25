@@ -88,7 +88,9 @@ struct Unk_NewTransform : public CalculatedTransform {
         m_Scale.x = 1.0f;
         m_Scale.y = 1.0f;
         m_Scale.z = 1.0f;
-        m_Flags.bits = 0x801;
+        Unk_BitFlag flags;
+        flags.bits = 0x801;
+        m_Flags = flags;
     }
 };
 
