@@ -57,6 +57,7 @@ public:
     virtual void vf2() = 0;  // slot 2
     virtual void vf3() = 0;  // slot 3
     virtual void vf4(u8 a1) = 0;  // slot 4, called with 0 and 1 (DllBattle:0005971C)
+    s8 Get24() const;  // removed getter of m_24, read signed (DllBattle:000AC1BC)
     // releases the handle at +0x30; inlined in the destructors of the derived classes
     void ReleaseHandle30() {
         if (m_30 != 0xFFFF) {
