@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 
 extern s32 data_DllUSSecretBase_00011016;
 
-extern "C" void sub_DllUSSecretBase_0000568C(void * arg0, s32 arg1, Unk_DllUSSecretBase_struct_0000568C *arg2) {
+extern "C" void sub_DllUSSecretBase_0000568C(Unk_DllUSSecretBase_vtable_00012DC4 *arg0, s32 arg1, Unk_DllUSSecretBase_struct_0000568C *arg2) {
     u8 temp_r1;
     Unk_DllUSSecretBase_struct_0000568C_4 *temp_r3;
 

@@ -126,6 +126,16 @@ struct Btl_PanelMessage {
     u32 unk_0;
     u32 unk_4;
     u32 unk_8;
+    u8 unk_C[8];
+    u32 unk_14;
+};
+
+// message entry whose first word is read as a byte (the move kind): tables DllBattle:DAD28 and DB0B0
+struct Btl_PanelKindMessage {
+    u8 unk_0;
+    u8 unk_1[3];
+    u32 unk_4;
+    u32 unk_8;
     u8 unk_C[0xC];
 };
 
@@ -169,9 +179,9 @@ extern const Btl_PanelMessage data_DllBattle_000DA594[];
 extern const Btl_PanelMessage data_DllBattle_000DA670[];
 extern const Btl_PanelMessage data_DllBattle_000DA754[];
 extern const Btl_PanelMessage data_DllBattle_000DA978[];
-extern const Btl_PanelMessage data_DllBattle_000DAD28[];
+extern const Btl_PanelKindMessage data_DllBattle_000DAD28[];
 extern const Btl_PanelMessage data_DllBattle_000DAE6C[];
-extern const Btl_PanelMessage data_DllBattle_000DB0B0[];
+extern const Btl_PanelKindMessage data_DllBattle_000DB0B0[];
 }
 
 static inline void SetDone(Btl_PanelStep* panel, bool done) {

@@ -3,9 +3,31 @@
 
 #include "types.h"
 #include <string.h>
+#include "Unk_main_BoundNodes.h"
 
 struct Unk_main_vtable_005DDF40_Item;
 struct Unk_main_vtable_005DDFFC;
+struct Unk_main_vtable_005DDC74;
+struct Unk_Deletable;
+
+// what Unk_main_vtable_005DDF40 keeps at +0x50; names are guesses
+struct Unk_main_vtable_005DDF40_Set {
+    Unk_Deletable *m_0[3];
+    Unk_Deletable *m_c[3];
+    u32 m_18;
+    void *m_1c;
+};
+class Unk_main_vtable_005DECDC;
+
+// the 0x115c-byte object at +0x48 (built by 0x0037FF18, set up by 0x0037F550)
+struct Unk_main_vtable_005DDF40_Work {
+    Unk_main_vtable_005DECDC *m_0;
+    u8 m_4[0x10EC];
+    s32 m_10F0;
+    u8 m_10F4[0x4];
+    s32 m_10F8;
+    u8 m_10FC[0x60];
+};
 
 // a set of flags, one bit each
 struct Unk_main_vtable_005DDF40_Flags {
@@ -108,18 +130,15 @@ struct Unk_main_vtable_005DDF40_List {
 
 struct Unk_main_vtable_005DDF40_Entry {
     Unk_main_vtable_005DDF40_Item* m_item;
-    u8 m_unk4[0x14];
+    Unk_main_BoundLists m_lists;
     Unk_main_vtable_005DDF40_List* m_list;
     u32 m_field1C;
 };
 
-// The classes, their functions and names are guesses.
-struct Unk_main_vtable_005DDF40 {
-    Unk_main_vtable_005DDF40();  // code.bin 0x00392B68
-    virtual ~Unk_main_vtable_005DDF40();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(s32 index);
+// The base: vtable and the fields its inline constructor sets before the derived vtable is stored.
+struct Unk_main_vtable_005DDF40_Base {
+    Unk_main_vtable_005DDF40_Base() : m_4(-1), m_8(-1), m_c(-1), m_10(-1), m_14(1), m_18(-1), m_1c(0) {}
+    virtual ~Unk_main_vtable_005DDF40_Base() {}
 
     u32 m_4;  // +0x4, classgrow: game access sites
     u32 m_8;  // +0x8, classgrow: game access sites
@@ -129,7 +148,16 @@ struct Unk_main_vtable_005DDF40 {
     u8 m_unk15[0x3];
     u32 m_18;  // +0x18, classgrow: game access sites
     u8 m_1c;  // +0x1c, classgrow: game access sites
-    u8 m_unk1D[0x1];
+};
+
+// The classes, their functions and names are guesses.
+struct Unk_main_vtable_005DDF40 : Unk_main_vtable_005DDF40_Base {
+    Unk_main_vtable_005DDF40();  // code.bin 0x00392B68
+    virtual ~Unk_main_vtable_005DDF40();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(s32 index);
+
     s16 m_count;
     s16 m_20;  // +0x20, classgrow: game access sites
     u8 m_unk22[0x2];
@@ -149,16 +177,17 @@ struct Unk_main_vtable_005DDF40 {
     void SetEntryField1C(s32 index, u32 value);
 
     void sub_003922EC();
-    u8 unk_28[0x8];
+    u32 m_28;
+    u32 m_2c;
     void *m_30;  // +0x30, classgrow: game access sites  // fieldinfer: was u32, 4 fn (asm)
     u32 m_34;  // +0x34, classgrow: game access sites
     void *m_38;  // fieldinfer: +0x38, 5 fn (asm)
     u32 m_3c;  // +0x3c, classgrow: game access sites
     void *m_40;  // fieldinfer: +0x40, 5 fn (asm)
     void *m_44;  // +0x44, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
-    u32 m_48;  // +0x48, classgrow: game access sites
-    u32 m_4c;  // +0x4c, classgrow: game access sites
-    u32 m_50;  // +0x50, classgrow: game access sites
+    Unk_main_vtable_005DDF40_Work *m_48;  // +0x48
+    Unk_main_vtable_005DDC74 *m_4c;  // +0x4c, classgrow: game access sites
+    Unk_main_vtable_005DDF40_Set *m_50;  // +0x50, classgrow: game access sites
 };
 
 #endif

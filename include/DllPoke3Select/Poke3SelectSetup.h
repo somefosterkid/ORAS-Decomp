@@ -15,7 +15,7 @@ struct Unk_main_Heap;
 struct Unk_Poke3Select_SetupArgs {
     u32 m_0;
     Unk_main_Heap *m_4;
-    u32 m_8;
+    Unk_main_Heap *m_8;  // the second heap: the models are allocated from it (DllPoke3Select:00001CE0)
     void *m_c;
     void *m_10;
 };

@@ -16,6 +16,7 @@ struct Unk_sub_main_00483114_Rec {
 };
 
 struct Unk_sub_main_00483114_Arg0 {
+    Unk_sub_main_00483114_Arg0();  // code.bin 0x00484654
     u8 m_0[0x28];
     u8 m_28[0x28];
     u8 m_50[0x12];

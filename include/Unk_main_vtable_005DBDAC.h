@@ -7,7 +7,7 @@
 class Unk_main_vtable_005DBDAC {
 public:
     virtual ~Unk_main_vtable_005DBDAC();
-    virtual void vf2();
+    virtual void *vf2(u32 tag, const char *name, s32 *size);  // loads a resource (code.bin 0x00320DA8)
     virtual void vf3();
     virtual void vf4();
     virtual void vf5(u32 a1);

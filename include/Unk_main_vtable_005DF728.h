@@ -2,13 +2,16 @@
 #define UNK_MAIN_VTABLE_005DF728_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DF7B8.h"
+#include "Unk_main_vtable_005DF66C.h"
+#include "glob/Unk_data_0062AC80.h"
 
-// The same layout as Unk_main_vtable_005DF7B8 (written by tools/g6/genfamily.py --classes:
-// a family sibling's class, its functions matched with this class's values).
+extern Unk_data_0062AC80 data_0062AC80;
+
+// A reader for photo files (RTTI: imgdb::PhotoFileReader); its own destructor adds nothing.
 struct Unk_main_vtable_005DF728 : Unk_main_vtable_005DF66C {
+    explicit Unk_main_vtable_005DF728(Unk_Releasable **pool);  // code.bin:0040F73C
     virtual ~Unk_main_vtable_005DF728();
-    u8 unk_1C[0x14];  // typeinfer: highest offset the code touches
+    u32 m_30;  // +0x30, from the table at 0x0062AC80
 };
 
 #endif

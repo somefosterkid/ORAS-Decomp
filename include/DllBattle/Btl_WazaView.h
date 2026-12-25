@@ -55,10 +55,10 @@ public:
 };
 
 extern "C" {
-void sub_DllBattle_00000190(void);
-s32 sub_DllBattle_00000200(void);
-u8 *sub_DllBattle_00000208(s32 sys, u32 i);
-void *sub_DllBattle_00000210(s32 sys, u32 i);
+u8 *sub_DllBattle_00000190(void);
+void *sub_DllBattle_00000200(void);
+u8 *sub_DllBattle_00000208(void *sys, u32 i);
+void *sub_DllBattle_00000210(void *sys, u32 i);
 void sub_DllBattle_00000240(s32 id, s32 a1, s32 a2, s32 a3);
 s32 sub_DllBattle_00000248(u8 *pad, u32 mask, s32 a2);
 s32 sub_DllBattle_00000250(void *touch);
@@ -83,7 +83,6 @@ s32 sub_DllBattle_00001D68(Unk_Tiny65_E *cursor);
 s32 sub_DllBattle_00001D70(Unk_main_LytUtil &lyt, gfl::grp::RenderTargetController *ctrl, u32 a2);
 s32 sub_DllBattle_00001DC0(u32 a0);
 void sub_DllBattle_000584D4(gfl::grp::RenderTargetController *ctrl, u32 msg);
-extern Unk_data_DllBattle_00104AC8 data_DllBattle_00104AC8;
 }
 
 // keys the other input source holds, 0 without one

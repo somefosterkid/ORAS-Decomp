@@ -12,5 +12,5 @@ struct CmdPacketBuf {
 extern "C" void sub_DllBattle_000003B8(u32 a, u32 b, u32 c);
 extern "C" void sub_DllBattle_00051AAC(CmdPacketBuf *buf, u32 value);
 extern "C" void sub_DllBattle_000677E0(CmdPacketBuf *buf, u32 value);
-extern "C" void sub_DllBattle_0007132C(CmdPacketBuf *buf, u8 cmd, u16 arg, ...);
+extern "C" void sub_DllBattle_0007132C(CmdPacketBuf *buf, u8 cmd, ...);  // the first variadic word is written as u16
 #endif

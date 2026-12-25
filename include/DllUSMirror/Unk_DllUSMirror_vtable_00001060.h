@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+struct Unk_Pokecen_Owner;
+
 class Unk_DllUSMirror_vtable_00001060 {
 public:
     virtual ~Unk_DllUSMirror_vtable_00001060();
@@ -21,7 +23,7 @@ public:
     void SetValue(s32 v);
 
     void* m_04;
-    void* m_08;
+    Unk_Pokecen_Owner* m_08;
     s32* m_0c;
     u32 m_10;
 };

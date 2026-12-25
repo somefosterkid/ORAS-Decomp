@@ -10,7 +10,8 @@ public:
     virtual void OnCursorPlace(bool valid, s32 id);  // vtable +8
 };
 struct Unk_DllTownmap_PlaceRecord {
-    u8 unk_0[4];
+    u16 m_0;  // id of the spot entry, -1 = none
+    u8 unk_2[2];
     u16 m_id4;
 };
 struct Unk_DllTownmap_MapView {

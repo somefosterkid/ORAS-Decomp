@@ -1,4 +1,5 @@
 // from lovinitvernon/oras-decomp (CC0), src/main/unsorted/SwitchValues.cpp
+#include "Unk_main_vtable_005DF24C.h"
 #include "types.h"
 #include "main/upstream/SwitchValues.h"
 #include "proto/sub_0014E380.h"
@@ -141,8 +142,8 @@ s32 sub_00176540(void*, u32);
 }
 
 //! 0x003E5D44 sub_003E5D44
-extern "C" s32 sub_003E5D44(const Unk_main_Kinded2A4* object) {
-    switch (object->kind) {
+extern "C" s32 sub_003E5D44(const Unk_main_vtable_005DF24C* event) {
+    switch (event->m_2a4) {
     case 1:
     case 2:
         return sub_004EA220(static_cast<Unk_main_Game*>(sub_0014E380())->unk_1C->m_gameData->m_3418);

@@ -12,7 +12,7 @@ struct Unk_sub_DllSequence_0000FA14_Arg0 {
     u8 m_38;
     u8 pad_39[7];
     s32 m_40;
-    s32 m_44;
+    void *m_44;
 };
 
 #endif

@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_004C810C(s32 a0, s32 a1);
+struct Unk_InputStick;
+extern "C" Unk_InputStick *sub_main_004C810C(void *a0, s32 a1);
 
 #endif

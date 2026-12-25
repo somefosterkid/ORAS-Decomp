@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_SUB_MAIN_00405ED4_ARG0_H
 
 #include "types.h"
+struct Unk_003FE270_Obj;
 #include "main/Unk_sub_main_00405ED4_temp_r4.h"
 
 struct Unk_sub_main_00405ED4_Arg0 {
     u8 pad_0[4];
     Unk_sub_main_00405ED4_temp_r4 *m_4;
-    s32 m_8;
+    Unk_003FE270_Obj *m_8;
     u16 m_c;
     u16 m_e;
     u16 m_10;

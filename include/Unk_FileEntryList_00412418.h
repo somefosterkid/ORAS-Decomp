@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include "types.h"
+#include "Unk_FileEntryEndings.h"
 #include "Unk_PoolAlloc.h"
 #include "Unk_FileFinder_00417354.h"
 
@@ -25,7 +26,6 @@ bool sub_main_004E689C(Unk_FileFinder_00417354 *finder);          // the entry i
 bool sub_main_0041629C(s32 *value, const u16 *digits, s32 count);  // reads a decimal number
 bool sub_004179A4(u32 index);
 extern const u16 *data_0062C200;           // the name start every listed file has
-extern const u16 *const data_0062C208[];   // the four name endings
 extern const u32 data_005B9C1C[];          // their lengths
 }
 

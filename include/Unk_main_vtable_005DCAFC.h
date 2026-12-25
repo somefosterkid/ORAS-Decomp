@@ -10,10 +10,12 @@
 
 // the empty base destructor is code.bin:00339D30 (bx lr)
 struct Unk_main_005DCAFC_BaseClass {
+    Unk_main_005DCAFC_BaseClass();  // code.bin:0011C354
     virtual ~Unk_main_005DCAFC_BaseClass();
 };
 
 struct Unk_main_vtable_005DCAFC : Unk_main_005DCAFC_BaseClass {
+    Unk_main_vtable_005DCAFC();  // ctor code.bin:0011C428
     virtual ~Unk_main_vtable_005DCAFC();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3();

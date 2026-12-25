@@ -21,8 +21,14 @@ public:
     virtual void vf8();  // slot 8
     u8 unk_CC[0x4];
     Unk_DllBattle_vtable_000E5E8C_Part *m_d0;  // +0xd0
-    u32 m_d4;
-    u32 m_d8;
+    union {
+        u32 m_d4;
+        u8 m_d4b[4];
+    };
+    union {
+        u32 m_d8;
+        u8 m_d8b[4];
+    };
     u32 m_dc;
     u16 m_e0;
     u8 m_e2;  // signed in SingleWazaSelect's readers

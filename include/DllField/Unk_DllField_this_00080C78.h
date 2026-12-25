@@ -5,6 +5,7 @@
 #include "Vec3.h"
 #include "BBox3.h"
 #include "DllField/FieldHeap.h"
+#include "main/ModelSlotOwners.h"
 #include "DllField/Unk_DllField_this_00043B04.h"
 
 // An entry of the 8-byte table at DllField data 000F6FB8; the meaning of the words is unknown.
@@ -13,16 +14,7 @@ struct Unk_DllField_Entry_000F6FB8 {
     u32 m_4;
 };
 
-struct Unk_DllField_HeapOwner_00080C78 {
-    u32 m_0;
-    Unk_DllField_Heap *m_4;
-};
-
-// The two words the caller passes by value: an owner of a heap and one more word.
-struct Unk_DllField_OwnerArg_00080C78 {
-    Unk_DllField_HeapOwner_00080C78 *m_0;
-    u32 m_4;
-};
+typedef ModelSlotOwners Unk_DllField_OwnerArg_00080C78;
 
 // The object DllField:00080C78 initialises; its address is also passed to the functions that take
 // Unk_DllField_this_00038CF8 (that header has no virtual functions, which this view needs).

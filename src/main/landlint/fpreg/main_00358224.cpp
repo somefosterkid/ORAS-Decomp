@@ -21,15 +21,16 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 extern "C" u32 sub_main_00358224(Unk_main_struct_00357D00 *param_1) {
   u32 uVar1;
+  Unk_InputPad *pad;
   int iVar2;
   
-  uVar1 = sub_main_00117550(param_1->m_c,0);
-  iVar2 = sub_main_004C86EC(uVar1,0x10,0);
+  pad = sub_main_00117550(param_1->m_c,0);
+  iVar2 = sub_main_004C86EC(pad,0x10,0);
   if (iVar2 != 0) {
     sub_main_0044FC88(0x6003b,0,0xffffffff, 0);
     return 0xfffffffd;
   }
-  iVar2 = sub_main_004C86EC(uVar1,0x20,0);
+  iVar2 = sub_main_004C86EC(pad,0x20,0);
   if (iVar2 != 0) {
     if (param_1->m_5c == -1) {
       sub_main_0044FC88(0x6003c,0,0xffffffff, 0);

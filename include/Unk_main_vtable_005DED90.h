@@ -18,7 +18,7 @@ struct Unk_main_vtable_005DED90_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void vf6(s32 a1);
     u8 pad_4[0xBC];
     Unk_main_vtable_005DED90_Poly *m_c0;  // +0xc0: next in the m_e0 list
 };
@@ -47,7 +47,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1, f32 f0);  // slot 6 (parameters: lower bound from code)
+    virtual bool vf6(u32 index);  // slot 6: play motion index (no f32: s0 is not set at its calls, DllField 0x0003B330, 0x0003BC08)
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
@@ -92,7 +92,7 @@ public:
     u32 m_13c;  // +0x13c, 1 fn
     u32 m_140;  // +0x140, 1 fn
     u16 m_144;  // +0x144, 1 fn
-    u8 unk_146[0x2];
+    u16 m_146;
     u8 m_148;  // +0x148, 2 fn
     u8 m_149;  // +0x149, 1 fn
     u8 m_14a;  // +0x14a, 1 fn

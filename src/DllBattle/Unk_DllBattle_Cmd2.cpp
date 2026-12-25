@@ -14,11 +14,11 @@ bool Unk_DllBattle_Cmd::StepF8C8(int *seq, const u32 *args) {
             u32 idx = (u8)i;
             u32 v;
             if (m_list1C4) {
-                const u32 *q = m_list1C4;
+                const u32 *q = m_list1C4->m_ids;
                 if (idx < 16) v = q[idx];
                 else { f_DllBattle_000003A8(0, 0, 0); v = 0; }
             } else {
-                const u32 *p = m_list180;
+                const u32 *p = m_list180.m_ids;
                 if (idx < 16) v = p[idx];
                 else { f_DllBattle_000003A8(0, 0, 0); v = 0; }
             }

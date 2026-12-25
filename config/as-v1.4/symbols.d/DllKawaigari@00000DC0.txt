@@ -1,2 +1,5 @@
 # DllKawaigari@00000DC0: names for match.py (tools/g6/symbols.py add)
+_ZN6KgHost6SetPosEiiPK4Vec3 = DllKawaigari:0x0001DECC
+_ZN6KgHost8SetEntryEib = DllKawaigari:0x0001DF04
 _ZN6KgHost8SetFlag0Eiij = DllKawaigari:0x0001DF7C
+_ZNK10PfidOutput7GetFaceEiP8PfidFace = DllKawaigari:0x0001FA34

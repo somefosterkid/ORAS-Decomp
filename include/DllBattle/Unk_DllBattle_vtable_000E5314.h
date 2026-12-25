@@ -3,6 +3,11 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5314_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_TintedValue.h"
+#include "nw/lyt/Pane.h"
+
+class Unk_DllBattle_vtable_000E57E0;
+struct Unk_DllBattle_PokeParam;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE89C;  // classgrow: pointee of a member
@@ -63,7 +68,7 @@ struct Unk_DllBattle_vtable_000E5314_Poly {
     virtual void vf53();
     virtual void vf54();
     virtual void vf55();
-    virtual void vf56();
+    virtual bool vf56();
     virtual void vf57();
     virtual void vf58();
     virtual void vf59();
@@ -101,18 +106,18 @@ public:
     virtual void vf8(u32 a1);  // slot 8
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     virtual s32 vf10();  // slot 10
-    Unk_DllBattle_vtable_000E5314_Poly *m_4;  // +0x4, 2 fn, slots called 0x60,0x64,0x130
+    Unk_DllBattle_vtable_000E57E0 *m_4;  // +0x4, the battle view
     void * m_8;  // +0x8, 1 fn
-    Unk_main_vtable_005DE89C *m_c;  // classgrow: game access sites: was void *
+    Unk_DllBattle_PokeParam *m_c;  // +0xc, the pokemon shown
     u8 m_10;  // +0x10, 1 fn
     u8 unk_11[0x7];
-    void * m_18;  // +0x18, 1 fn
+    nw::lyt::Pane *m_18;  // +0x18
     u32 m_1c;  // +0x1c, 1 fn
     u8 unk_20[0x4];
     void * m_24;  // +0x24, 1 fn
     Unk_DllBattle_vtable_000E5314_Poly *m_28;  // +0x28, 1 fn, slots called 0x28
     void * m_2c;  // +0x2c, 1 fn
-    void * m_30;  // +0x30, 1 fn
+    Unk_DllBattle_TintedValue *m_30;  // +0x30
     u8 m_34;  // +0x34, 1 fn
     u8 m_35;  // +0x35, 2 fn
     u8 unk_36[0x6];

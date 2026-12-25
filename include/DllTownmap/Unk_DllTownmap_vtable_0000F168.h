@@ -25,30 +25,58 @@ struct TownmapShared {
     u32 m_1f0;
 };
 
+// what the worker was made with (the name is a guess)
+struct Unk_DllTownmap_Param {
+    u8 pad_0[0x20];
+    s8 m_20;  // state
+    u8 pad_21;
+    s16 m_22;
+};
+
 // the worker's step: what it was made with and which step runs next (the name is a guess)
 struct Unk_DllTownmap_Step {
-    void* m_param;
+    Unk_DllTownmap_Param* m_param;
     int m_state;
+};
+
+// the two words at +0x3C of the worker, stored together
+struct Unk_DllTownmap_Source {
+    u8* m_data;
+    const u8* m_table;
+    Unk_DllTownmap_Source() {}
+    void Set(u8* data, const u8* table) {
+        m_data = data;
+        m_table = table;
+    }
+};
+
+// the 12 bytes at +0x4C of the worker, set together by DllTownmap:0x000017E8 (member names are guesses)
+struct Unk_DllTownmap_Request {
+    u16 m_0;
+    u8 m_2;
+    u8 m_3;
+    u8 m_4;
+    u8 m_5;
+    u32 m_8;
 };
 
 // Object of 0x70 bytes made by Unk_DllTownmap_vtable_0000F488::vf2; only the offsets are the game's.
 struct Unk_DllTownmap_vtable_0000F168 {
     Unk_DllTownmap_vtable_0000F168(void* param, const TownmapShared* shared) {
-        m_3c = shared->m_base + 0x13140;
-        m_40 = shared->m_table;
+        m_3c.Set(shared->m_base + 0x13140, shared->m_table);
         m_44 = shared->m_1f0;
         m_48 = 0;
         m_58 = 0;
         m_5c = 1;
-        m_4c = 0;
-        m_4e = 0;
-        m_4f = 0;
-        m_50 = 0;
-        m_51 = 0;
-        m_54 = 0;
+        m_4c.m_0 = 0;
+        m_4c.m_2 = 0;
+        m_4c.m_3 = 0;
+        m_4c.m_4 = 0;
+        m_4c.m_5 = 0;
+        m_4c.m_8 = 0;
         m_buf18 = 0;
         m_1c = 0;
-        m_step.m_param = param;
+        m_step.m_param = static_cast<Unk_DllTownmap_Param*>(param);
         m_38 = 0;
         m_6c = 0;
         m_step.m_state = 0;
@@ -64,17 +92,11 @@ struct Unk_DllTownmap_vtable_0000F168 {
     u32 m_1c;
     Unk_main_vtable_005DD490 m_heap;
     u8 m_38;
-    u8* m_3c;
-    const u8* m_40;
+    Unk_DllTownmap_Source m_3c;
     u32 m_44;
     u8 m_48;
     u8 unk_49[3];
-    u16 m_4c;
-    u8 m_4e;
-    u8 m_4f;
-    u8 m_50;
-    u8 m_51;
-    u32 m_54;
+    Unk_DllTownmap_Request m_4c;
     u32 m_58;
     u8 m_5c;
     u8 unk_5D[0x3];

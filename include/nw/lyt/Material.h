@@ -1,11 +1,13 @@
 #ifndef NW_LYT_MATERIAL_H
 #define NW_LYT_MATERIAL_H
 
+#include "Unk_DList.h"
 #include "types.h"
 
 namespace nw {
 namespace lyt {
 
+struct Drawer;
 struct Material;
 
 struct ColorRgba {
@@ -18,7 +20,13 @@ struct ColorRgba {
 // One register colour of a Material. Its constructor is the folded empty one (0x002E7000).
 struct MaterialColor : ColorRgba {
     MaterialColor();
-    MaterialColor &operator=(ColorRgba c) {
+    MaterialColor(u32 r_, u32 g_, u32 b_, u32 a_) {
+        r = r_;
+        g = g_;
+        b = b_;
+        a = a_;
+    }
+    MaterialColor &operator=(const ColorRgba &c) {
         static_cast<ColorRgba &>(*this) = c;
         return *this;
     }
@@ -39,6 +47,7 @@ namespace res {
 struct Material;
 }
 struct ResBlockSet;
+class ResourceAccessor;
 struct TexMap;
 struct TexSRT;
 struct TexCoordGen;
@@ -50,13 +59,15 @@ struct BlendMode;
 struct AnimTransform {
     virtual void Slot00();
     virtual void Slot04();
-    virtual void Slot08();
+    virtual void Animate(u32 idx, struct Pane* pane); // +0x08, called from Pane::Animate (0x00322128)
     virtual void Animate(u32 idx, Material* mat); // +0x0C, called from Material::NotifyAnimations
-    virtual void Slot10();
-    virtual void Slot14();
+    virtual void SetResource(const void *block, ResourceAccessor *accessor); // +0x10
+    virtual void SetResource(const void *block, ResourceAccessor *accessor, u16 linkNum); // +0x14
     virtual void Slot18();
     virtual void Slot1C();
     virtual void Unbind(void* target, u32 a); // +0x20
+
+    Unk_DNode m_link; // +0x04, the node in the layout's list
 };
 
 // Node of Material::m_animList, linked by next/prev (a circular list whose head sits inside the Material).
@@ -68,6 +79,18 @@ struct AnimLink {
     u8 m_disabled;               // +0x0E
 };
 
+// Iterator of the animation list (nw::ut::LinkList style: compared by value).
+struct AnimLinkIter {
+    AnimLink* m_node;
+    explicit AnimLinkIter(AnimLink* node) : m_node(node) {}
+    AnimLinkIter& operator++() {
+        m_node = m_node->m_next;
+        return *this;
+    }
+    AnimLink* operator->() const { return m_node; }
+    friend bool operator!=(AnimLinkIter a, AnimLinkIter b) { return a.m_node != b.m_node; }
+};
+
 struct AnimLinkHead {
     AnimLink* m_next;  // +0x00 (first node, or the head itself when empty)
     AnimLink* m_prev;  // +0x04
@@ -76,6 +99,9 @@ struct AnimLinkHead {
         m_next = reinterpret_cast<AnimLink*>(this);
         m_prev = reinterpret_cast<AnimLink*>(this);
     }
+
+    AnimLinkIter Begin() { return AnimLinkIter(m_next); }
+    AnimLinkIter End() { return AnimLinkIter(reinterpret_cast<AnimLink*>(this)); }
 };
 
 // nw::lyt::Material, 0x50 bytes in the 32-bit build (the vtable is Unk_main_vtable_005DC170).
@@ -106,7 +132,10 @@ struct Material {
     virtual AnimLink* FindAnimLink2(void* res);      // +0x1C
     virtual void SetAnimationEnable(void* anim, bool enable);      // +0x20
     virtual void SetAnimationEnableByRes(void* res, bool enable);  // +0x24
-    virtual void Slot28(void* drawer, u32 a, u32 b);               // +0x28 (0x1220-byte draw setup)
+    // +0x28: programs the shader for this material (textures, colour stages, alpha test, blending)
+    virtual void Slot28(Drawer* drawer, u32 alpha, u32 clearVertexColor);
+
+    void SetColor(u32 idx, const ColorRgba &color) { m_colors[idx] = color; }
 
     void InitFields();
     void ReserveMem(u8 texMapNum, u8 texSrtNum, u8 texCoordGenNum, u8 tevStageNum, u8 alphaCompare, u8 blendMode);
@@ -115,6 +144,9 @@ struct Material {
     inline void SetTexSrtNum(u32 num);
     inline void SetTexCoordGenNum(u32 num);
     TexMap *GetTexMapAry() const { return reinterpret_cast<TexMap *>(m_mem); }
+    TexMap *GetTexMapPtr() const;   // the same, out of line: armlink puts its one ldr at the call sites (0x004586AC)
+    inline const TexMap &GetTexMap(u32 idx) const;
+    inline void SetTexMap(u32 idx, const TexMap &texMap);
     inline TexSRT *GetTexSrtAry() const;
     inline TexCoordGen *GetTexCoordGenAry() const;
     inline AlphaCompare *GetAlphaComparePtr() const;

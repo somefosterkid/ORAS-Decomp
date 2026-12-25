@@ -25,9 +25,21 @@ struct Unk_WinMaterial_004BD540 {
     u8 m_0[0x30];
     u32 m_30;  // low two bits: number of textures
     Unk_WinTexImage_004BD540 *m_34;
+    Unk_WinTexImage_004BD540 *Get34() const;  // removed getter of m_34
     u8 m_38[0x15];
-    u8 m_4d_0 : 2;
-    u8 m_4d_2 : 1;  // vertex data cached
+    union {
+        u8 m_4d;  // flags
+        struct {
+            u8 m_4d_0 : 2;
+            u8 m_4d_2 : 1;  // vertex data cached
+        };
+    };
+
+    void SetFlag(s32 pos, bool on) {
+        const u8 mask = static_cast<u8>(1 << pos);
+        m_4d &= ~mask;
+        m_4d |= on ? mask : 0;
+    }
 
     Unk_WinTexSize_004BD540 TexSize() const {
         return Unk_WinTexSize_004BD540(m_34->m_8.w, m_34->m_8.h);

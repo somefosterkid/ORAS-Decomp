@@ -7,6 +7,7 @@ struct GymFlightCell {
     s32 z;
 };
 struct GymFlightBlock {
+    GymFlightBlock();  // DllUSGymFlight:00000340
     s32 m_type;  // +0x0: selects the route table
     s32 m_4;
     s32 m_8;  // +0x8: the path index, -1 = use m_c

@@ -2,7 +2,10 @@
 #ifndef INCLUDE_DLLBATTLE_BTLPANELS_H
 #define INCLUDE_DLLBATTLE_BTLPANELS_H
 
+#include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
 #include "DllBattle/BtlEventHandlers.h"
+#include "Unk_main_LytUtil.h"
+#include "gfl/grp/RenderTargetController.h"
 
 // The battle's bottom-screen panels that show pokemon and moves. A panel has one or more layouts; a function
 // that shows something takes the layout and the number of a pane in it. Every class and field name is a guess.
@@ -11,13 +14,34 @@ struct Btl_String {
     u32 unk_0[5];
 };
 
+// the pokemon a panel shows in one of its places
+struct Btl_PanelPoke {
+    u16 m_species;
+    u8 m_form;
+    u8 m_sex;
+    u8 m_4;
+    s8 m_5;  // what value 2 of the pokemon reads
+    u8 unk_6[2];
+    u32 m_8;
+};
+
 struct Btl_Panel {
-    void* unk_0;
-    u8 unk_4[0x18];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    // number value into a pane of the layout (digits, then two flags)
+    virtual void setPaneNumber(gfl::grp::RenderTargetController* lyt, u32 pane, u32 value, u32 digits, u32 a, u32 b);
+    Unk_main_LytUtil unk_4;
+    u8 unk_C[0x10];
     void* unk_1C;
     u8 unk_20[0xc];
     u32 unk_2C;
-    u8 unk_30[0xa4];
+    u8 unk_30[8];
+    Unk_DllBattle_vtable_000E5E8C_Part* m_38;
+    Btl_PanelPoke m_3c[12];
+    u8 unk_CC[8];
 };
 
 // The panels that show one pokemon differ in where the pokemon and the layout are.
@@ -34,10 +58,13 @@ struct Btl_PanelDC : Btl_Panel {
     void* unk_DC;  // the layout
 };
 
-struct Btl_PanelE0 : Btl_Panel {
+struct Btl_PanelE0Head {
     Unk_DllBattle_PokeParam* unk_D4;
-    u8 unk_D8[8];
-    void* unk_E0;  // the layout
+    u32 unk_D8;
+};
+struct Btl_PanelE0 : Btl_Panel, Btl_PanelE0Head {
+    u8 unk_DC[4];
+    gfl::grp::RenderTargetController* unk_E0;  // the layout
 };
 
 struct Btl_PanelE8 : Btl_Panel {
@@ -66,8 +93,22 @@ struct Btl_PanelRow {
 
 struct Btl_Client {
     virtual void* v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual u32 v34();
 };
 
+struct Unk_main_Sheet0034CE9C;
 struct Btl_MovePanel {
     Btl_Client* Client() const {
         if (unk_20 == 0) {
@@ -84,7 +125,7 @@ struct Btl_MovePanel {
     u8 unk_DB[0xb];
     u8 unk_E6;
     u8 unk_E7[0x15];
-    void* unk_FC;
+    Unk_main_Sheet0034CE9C* unk_FC;
 };
 
 extern "C" {

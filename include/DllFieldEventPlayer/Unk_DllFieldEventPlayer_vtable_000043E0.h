@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+#include "DllField/Unk_DllField_Obj000350D8.h"
+#include "DllFieldEventPlayer/Unk_DllFieldEventPlayer_SitDown.h"
 
 
 // module DllFieldEventPlayer; vtable of 6 slots
@@ -17,36 +19,21 @@ public:
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
     virtual void vf4(u32 a1);  // slot 4 (overrides the base)
     virtual void vf5(u32 a1);  // slot 5 (overrides the base)
-    u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x98];
-    u8 m_b8;  // +0xb8, 1 fn
-    u8 m_b9;  // +0xb9, 1 fn
-    u8 m_ba;  // +0xba, 1 fn
-    u8 unk_BB[0x1];
-    void * m_bc;  // +0xbc, 1 fn
-    void * m_c0;  // +0xc0, 2 fn
-    u32 m_c4;  // +0xc4, 1 fn
-    u32 m_c8;  // +0xc8, 1 fn
-    u32 m_cc;  // +0xcc, 1 fn
-    u32 m_d0;  // +0xd0, 1 fn
-    u32 m_d4;  // +0xd4, 1 fn
-    u32 m_d8;  // +0xd8, 1 fn
-    u32 m_dc;  // +0xdc, 1 fn
-    u32 m_e0;  // +0xe0, 1 fn
-    u32 m_e4;  // +0xe4, 1 fn
-    u32 m_e8;  // +0xe8, 1 fn
-    u32 m_ec;  // +0xec, 1 fn
-    f32 m_f0;  // +0xf0, 1 fn
+    s32 m_18;  // +0x18: step
+    s32 m_1c;  // +0x1c: frames of the slide back from the seat (8)
+    u8 unk_20[0x6c];
+    Unk_DllField_Desc000350D8 m_8c;  // +0x8c: place record the player is put on
+    u8 m_b8;  // +0xb8: direction of the player
+    u8 m_b9;  // +0xb9: direction to get off to
+    u8 m_ba;  // +0xba: which of the two sides
+    Unk_DllFieldEventPlayer_Chara *m_bc;  // +0xbc: the player
+    FieldMoveActor *m_c0;  // +0xc0: the ridden character's model
+    Unk_DllField_Desc000350D8 m_c4;  // +0xc4: place record of the spot beside the ride
+    f32 m_f0;  // +0xf0: height of that spot
     u8 unk_F4[0x34];
-    u16 m_128;  // +0x128, 1 fn
-    u8 m_12a;  // +0x12a, 1 fn
-    u8 m_12b;  // +0x12b, 1 fn
-    u8 unk_12C[0x6];
-    u8 m_132;  // +0x132, 1 fn
-    u8 m_133;  // +0x133, 1 fn
-    u8 unk_134[0x4];
-    u8 m_138;  // +0x138, 1 fn
+    Unk_DllFieldEventPlayer_Req m_128[2];  // +0x128: motions for the player
+    Unk_DllFieldEventPlayer_Req m_130[2];  // +0x130: motions for the ridden character
+    u8 m_138;  // +0x138: ride kind (5, 6, 7 have their own motions)
 };
 
 // 32-bit layout: at least 0x139 bytes (highest member seen); allocation sites disagree or are absent

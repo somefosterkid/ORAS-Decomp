@@ -1,9 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DA6E4_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DA6E4_H
 
+#include "debug_out.h"
 #include "types.h"
 #include "Unk_main_vtable_005D787C.h"
+#include "Unk_main_RootObject.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DA6E4_Poly {
@@ -18,9 +20,13 @@ struct Unk_main_vtable_005DA6E4_Poly {
 //   base (long name, see classgraph.json) at +0x0
 //   base nn::nex::RootObject at +0x0
 //   base nn::nex::NonCopyable at +0x0
-class Unk_main_vtable_005DA6E4 {
+class Unk_main_vtable_005DA6E4 : public Unk_main_RootObject {
 public:
+#ifdef UNK_MAIN_VTABLE_005DA6E4_DTOR_OUT_OF_LINE  // the file of the destructor itself
     virtual ~Unk_main_vtable_005DA6E4();  // slots 0,1
+#else
+    virtual ~Unk_main_vtable_005DA6E4() { DEBUG_OUT(); }
+#endif
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

@@ -99,6 +99,12 @@ struct nw_CurveKey64 {
     s16 m_outSlope;
 };
 
+// float frame and an integer value (code.bin 0x0054B090).
+struct nw_CurveKeyU {
+    f32 m_frame;
+    u32 m_value;
+};
+
 // 48-bit key: frame in 1/32, one slope in 1/256.
 struct nw_CurveKey48 {
     u16 m_frame;

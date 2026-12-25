@@ -20,16 +20,39 @@ struct Unk_main_struct_0062B524 {
     }
 };
 
+// an entry of the lists below; slot 4 releases it (and the entry is then popped)
+struct Unk_main_ListItem003BCF58 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void Release();
+};
+
 // a list with room for four entries in itself
 struct Unk_main_FixedList4 {
     Unk_main_struct_003B8158 m_0;
-    s32 m_c[4];
+    void *m_c[4];
     void Init()
     {
         m_0.m_0 = 0;
         m_0.m_4 = 0;
         m_0.m_8 = 0;
         sub_main_003B8158(&m_0, 4, m_c);
+    }
+    // m_0.m_0 is the count, m_0.m_8 the entry array (this object's m_c)
+    u32 Size() const { return m_0.m_0; }
+    Unk_main_ListItem003BCF58 *At(u32 index) const {
+        if (Size() > index) {
+            return static_cast<Unk_main_ListItem003BCF58 *>(m_0.m_8[index]);
+        }
+        return 0;
+    }
+    Unk_main_ListItem003BCF58 *Back() const { return At(Size() - 1); }
+    void PopBack() {
+        if (static_cast<s32>(m_0.m_0) > 0) {
+            --m_0.m_0;
+        }
     }
 };
 

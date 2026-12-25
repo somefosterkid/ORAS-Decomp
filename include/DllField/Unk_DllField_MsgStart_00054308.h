@@ -3,6 +3,7 @@
 #define INCLUDE_DLLFIELD_UNK_DLLFIELD_MSGSTART_00054308_H
 
 #include "types.h"
+#include "DllField/sub_DllField_00002A30.h"
 #include "DllField/Unk_DllField_Sys48Item.h"
 #include "DllField/Unk_sub_DllField_0001F670_Arg0.h"
 #include "Unk_Rec80_DllField_00016BA0.h"
@@ -61,7 +62,9 @@ struct Unk_DllField_MsgTarget_00054308 {
     u8 m_24;    // +0x24: kind; sub_DllField_00002B58 takes the object from here
     u8 pad_25[7];
     Unk_DllField_MsgPos_00054308 m_2C;
-    u8 pad_34[0x116];
+    u8 pad_34[0x100];
+    void *m_134;
+    u8 pad_138[0x12];
     u8 m_14A;
 };
 
@@ -124,7 +127,6 @@ void sub_DllField_000002B8(Unk_main_vtable_005DE400 *msg, s32 number, Unk_main_v
 void sub_DllField_00001238(Unk_DllField_MsgFont_00054308 *font, Unk_main_vtable_005DE3BC *out, Unk_main_vtable_005DE3BC *in);
 void sub_DllField_0007E504(Unk_Rec80_DllField_00016BA0 *rec, u8 window, u32 flags);
 u16 sub_DllField_00002898(Unk_DllField_MsgTarget_00054308 *target, u32 key);
-void sub_DllField_00002A30(Unk_DllField_MsgScript_00054308 *script, s32 a);
 void sub_DllField_00037DEC(Unk_DllField_MsgWinSet *set, u32 actor);
 u32 sub_DllField_0007FC1C(Unk_DllField_MsgWinSet *set, const Unk_Rec80_DllField_00016BA0 *rec);
 }

@@ -8,21 +8,28 @@
 #include "MathTypes.h"
 #include "Vec3.h"
 #include "game/Unk_GameData3F0E34.h"
+#include "Unk_main_vtable_005DD974.h"
 
 struct UsGymHeap;
 struct UsGymAlloc;
 
-// a loaded file
-struct UsGymFile {
-    u8 m_0[0x4c];
+// a loaded file: the object is the base, released through its virtual destructor
+struct UsGymFile : public Unk_main_vtable_005DDA20 {
 };
 
-// the 8-byte option record passed when an object is set up
+// the 8-byte option record the instanced model (slot 4) is set up with
 struct UsGymOption {
     s32 m_0;
     s32 m_4;
-    UsGymOption() {}
-    UsGymOption(s32 a, s32 b);  // out of line: src/<program>/removed/UsGymOption.cpp
+};
+
+// the 16-byte block a model is set up with: the game's own defaults end in {4, 0} (see Unk_main_SetupOpt_00488578)
+struct UsGymModelSetup {
+    s32 m_0;  // number of animation layers (guess)
+    s32 m_4;
+    s32 m_8;
+    s32 m_c;
+    UsGymModelSetup() : m_0(0), m_4(1), m_8(4), m_c(0) {}
 };
 
 // an animation or effect bound to a model
@@ -31,6 +38,7 @@ struct UsGymAnim {
     virtual void vf1();
     virtual void vf2();
     virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3);  // slot 3
+    virtual void vf4();  // called before an animation is deleted
 };
 
 // the two sizes the modules allocate
@@ -41,9 +49,14 @@ struct UsGymAnim10 : public UsGymAnim {
     u8 m_4[0xc];
 };
 
+// what is added to and removed from the field scene
+struct UsGymSceneNode {
+    virtual void vf0(); virtual void vf1();
+};
+
 // a model
-struct UsGymModel {
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
+struct UsGymModel : public UsGymSceneNode {
+    virtual void vf2(); virtual void vf3(); virtual void vf4();
     virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9();
     virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
     virtual void GetWorldMtx(Mtx34 *out);  // slot 15 (name guess)
@@ -68,14 +81,14 @@ struct UsGymModel {
     virtual bool IsAnimEnd(s32 index);  // slot 61 (name guess)
     virtual void vf62(); virtual void vf63();
     virtual void SetLoop(bool loop, s32 index);  // slot 64
-    virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3, const UsGymOption &opt);  // slot 65
+    virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3, const UsGymModelSetup &opt);  // slot 65
     virtual void Bind(UsGymAlloc *alloc, UsGymAnim *anim, s32 a2, s32 index, s32 a4, s32 a5);  // slot 66
     u8 m_4[0x178];
 };
 
 // a model drawn many times over
-struct UsGymInstances {
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+struct UsGymInstances : public UsGymSceneNode {
+    virtual void vf2(); virtual void vf3();
     virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3, const UsGymOption &opt);  // slot 4
     virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9();
     virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();

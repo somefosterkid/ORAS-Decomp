@@ -15,7 +15,7 @@ static bool SetUp(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, 
     if (self->m_20 == 0) {
         if (self->m_1c == 0) {
             if (registerNow != 0) {
-                sub_main_0049EC38(self, a1->m_4, a2->m_4);
+                sub_main_0049EC38(self, a1->m_childHeap, a2->m_childHeap);
                 self->m_18 = 1;
             } else {
                 self->m_18 = 0;

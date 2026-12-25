@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_main_003588C4(void);
+extern "C" void *sub_main_003588C4(void *self);  // a destructor, returns its object
 
 #endif

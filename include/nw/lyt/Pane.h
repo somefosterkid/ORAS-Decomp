@@ -7,11 +7,15 @@
 #include "main/Vec2.h"
 #include "nw_ut_Flag_g6t897.h"
 #include "nw_gfx_SceneObject.h"  // nw::ut::RuntimeTypeInfo
+#include "nw/lyt/Material.h"  // AnimLinkHead
 
 namespace nw {
 namespace lyt {
 
 struct Material;
+namespace res {
+struct ExtUserDataList;
+}
 
 // The links that chain a pane into its parent's list of children; the list's end is a bare node.
 struct Pane;
@@ -64,8 +68,7 @@ struct Pane : PaneNode { // links at +0x04
     Pane* m_parent;      // +0x0C
     PaneList m_children; // +0x10
     u8 unk_1C[4];
-    void* m_ptr20;       // +0x20
-    u8 unk_24[4];
+    AnimLinkHead m_animList; // +0x20
     Vec3 m_translate;    // +0x28..+0x33
     Vec3 m_rotate;       // +0x34..+0x3F
     Vec2 m_scale;        // +0x40
@@ -73,7 +76,7 @@ struct Pane : PaneNode { // links at +0x04
     f32 m_height;        // +0x4C
     Mtx34 m_localMtx;    // +0x50 (built by 0x0032224C)
     Mtx34 m_globalMtx;   // +0x80 parent's matrix * m_localMtx
-    u8 unk_B0[4];
+    const res::ExtUserDataList* m_extUserDataList;  // +0xB0
     u8 m_alpha;          // +0xB4
     u8 m_globalAlpha;    // +0xB5
     u8 m_flagB6;         // +0xB6

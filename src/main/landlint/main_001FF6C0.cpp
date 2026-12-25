@@ -84,12 +84,11 @@ typedef s64 M2C_UNK64;
 
 
 extern s32 data_0062B550;
-extern s32 data_00989680;
 
 extern "C" s32 sub_main_001FF6C0(void) {
     if (data_0062B550 == 0) {
         do {
-            sub_main_00133218(&data_00989680, 0);
+            sub_main_00133218(Unk_main_TimeSpan::Nanoseconds(10000000));
         } while (data_0062B550 == 0);
     }
     return 0;

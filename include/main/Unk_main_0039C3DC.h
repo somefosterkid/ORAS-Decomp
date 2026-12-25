@@ -7,6 +7,8 @@
 struct Unk_0039C3DC_Params {
     u32 m_00;
     f32 m_04;
+    u8 m_pad8[0xC];
+    bool m_14;                          // set for every item by sub_0039C45C
 };
 
 // Self-relative name string, 0 = none.

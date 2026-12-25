@@ -19,6 +19,11 @@ public:
             mIndex = mIndex + 1;
             return *this;
         }
+        iterator& operator+=(s32 n) {
+            mIndex = mIndex + n;
+            return *this;
+        }
+        __forceinline s32 getIndex() const { return mIndex; }
 
     private:
         const SafeStringBase* mString;
@@ -45,7 +50,10 @@ public:
     }
     __forceinline const T& at(s32 index) const {
         s32 length = calcLength();
-        return index >= 0 && index <= length ? mStringTop[index] : data_005BFF38;
+        if (index < 0 || index > length) {
+            return data_005BFF38;
+        }
+        return mStringTop[index];
     }
 
 protected:
@@ -61,7 +69,6 @@ template <typename T>
 class BufferedSafeStringBase : public SafeStringBase<T> {
 public:
     BufferedSafeStringBase() {}
-
 protected:
     s32 mBufferSize;
 };

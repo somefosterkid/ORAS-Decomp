@@ -17,7 +17,7 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x4];
-    void * m_8;  // +0x8, 1 fn
+    const u32 *m_8;  // +0x8, the button bits of the pad it reads (sub_main_004C75EC, by hand)
     u8 m_c;  // +0xc, 1 fn
 };
 

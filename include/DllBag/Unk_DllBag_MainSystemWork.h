@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLBAG_MAINSYSTEMWORK_H
 
 #include "types.h"
+class Unk_main_vtable_005DE8D4;
 
 // g6t374: the object app::bag::MainSystem (Unk_DllBag_vtable_00015C68) keeps at +0x8 (m_8).
 // Fields from the access widths of every MainSystem method's draft (both games); the four
@@ -13,13 +14,13 @@ struct Unk_DllBag_MainSystemWork {
     u16 m_2;
     u8 unk_4[0x20];
     s32 m_24;
-    u8 unk_28[0x4];
-    void *m_2c;
+    s32 m_28;
+    Unk_main_vtable_005DE8D4 *m_2c;
     void *m_30;
     void *m_34;
     void *m_38;
     u32 m_3c;
-    u8 unk_40[0x2];
+    u16 m_40;  // item number handed back
     u16 m_42;
 };
 

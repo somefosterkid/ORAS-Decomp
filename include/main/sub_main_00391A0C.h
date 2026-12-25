@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_MAIN_00391A0C_H
 
 #include "types.h"
+#include "main/Unk_main_AnimApply_00391A0C.h"
 
-extern "C" u8 ** sub_main_00391A0C(void *a0);
+extern "C" void sub_main_00391A0C(Unk_main_AnimOwner_00391A0C *self);
 
 #endif

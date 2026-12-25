@@ -1,7 +1,9 @@
 #ifndef UNK_LYT_SHAREANIM_H
 #define UNK_LYT_SHAREANIM_H
 
+#include <stddef.h>
 #include "types.h"
+#include "main/data_006173B4.h"
 #include "Unk_lyt_AnimLink_00329C5C.h"
 #include "main/Unk_main_struct_00111AF4_4.h"
 #include "nw/lyt/MaterialRes.h"
@@ -54,16 +56,30 @@ struct Unk_lyt_GroupContainer;
 
 // The layout at Unk_main_struct_00111AF4_4::m_10.
 struct Unk_main_struct_00111AF4_4_10 {
-    u8 unk_0[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual nw::lyt::AnimTransform *CreateAnimTransform();  // +0x10
+    u8 unk_4[0xc];
     nw::lyt::Pane *m_10;            // root pane
     Unk_lyt_GroupContainer *m_14;
 };
+
+extern "C" s32 sub_main_00102DB2(const char *a, const char *b);
 
 struct Unk_lyt_NameTable {
     u32 m_0;
     char m_4[1][32];                // m_0 names follow
 
-    const char *Get(u32 i) const { return i < m_0 ? m_4[i] : 0; }
+    // The game adds the entry's offset to the table's address (mov r3, #4; add r1, r3, i, lsl #5).
+    __forceinline const char *Get(u32 i) const {
+        if (i < m_0) {
+            u32 ofs = offsetof(Unk_lyt_NameTable, m_4) + i * sizeof(m_4[0]);
+            return reinterpret_cast<const char *>(this) + ofs;
+        }
+        return 0;
+    }
 };
 
 struct Unk_main_struct_00111AF4_4_BC {
@@ -72,6 +88,19 @@ struct Unk_main_struct_00111AF4_4_BC {
     const char (*m_c)[64];          // animation names
     u8 unk_10[4];
     nw::lyt::ResourceAccessor *m_14;
+
+    // Index of name in m_8, 0xFFFF if it is not there.
+    __forceinline u32 FindName(const char *name) const {
+        u32 ofs = 0;
+        if (name != 0) {
+            for (u32 i = 0; i < m_8->m_0; i++, ofs += sizeof(m_8->m_4[0])) {
+                if (sub_main_00102DB2(m_8->m_4[0] + ofs, name) == 0) {
+                    return i;
+                }
+            }
+        }
+        return 0xFFFF;
+    }
 };
 
 // One entry of Unk_main_struct_00111AF4_4::m_a8.
@@ -102,7 +131,6 @@ void *sub_main_004BE99C(const Unk_lyt_AnimLink *link, Unk_main_struct_00111AF4_4
                         nw::lyt::ResourceAccessor *accessor);
 void sub_main_00134F10(void *a);
 void sub_main_00134F44(void *a);
-extern void *data_006173B4;
 extern void *data_006173B8;
 }
 

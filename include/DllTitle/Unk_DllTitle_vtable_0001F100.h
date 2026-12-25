@@ -14,7 +14,8 @@ struct Unk_DllTitle_vtable_0001F100_Poly {
 
 // Description of the file being opened: only its two dimension words are read.
 struct Unk_DllTitle_FileInfo {
-    u8 unk_00[8];
+    u8 unk_00[4];
+    u32 m_4;     // +0x4: stream format (3: AAC)
     u32 m_8;
     u32 m_c;
 };
@@ -24,6 +25,7 @@ struct Unk_DllTitle_FileInfo {
 //   base ...::AudioPresentationBuffer at +0x0
 class Unk_DllTitle_vtable_0001F100 {
 public:
+    Unk_DllTitle_vtable_0001F100() : m_4(0), m_8(0), m_c(-1), m_10(0), m_24(0), m_25(0) {}
     virtual bool vf0(Unk_DllTitle_vtable_0001F100_Poly* heap, Unk_DllTitle_FileInfo* info, u32 count, u32 mode);  // open
     virtual void vf1();  // slot 1
     virtual bool vf2(const void* src, u32 size);  // write

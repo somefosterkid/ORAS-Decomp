@@ -4,6 +4,8 @@
 #include "types.h"
 #include "Unk_Deletable.h"
 
+struct Unk_main_Heap;
+
 // Plain objects (no vtable) with a destructor of their own in code.bin. The views hold them by pointer and delete them:
 // null check, destructor, operator delete. A class is named by its destructor's v1.4 address. Fields: what the destructor
 // reads; the whole size is not known here, so allocate one only after its constructor has given the size.
@@ -14,10 +16,16 @@ struct Unk_main_sub_00366324 {
     ~Unk_main_sub_00366324();
 };
 
+// a small window with its own layout text (yes/no question): 0xc bytes, made by code.bin:0035E3E0
 struct Unk_main_sub_0035E5D8 {
     Unk_Deletable *m_0;
     Unk_Deletable *m_4;
+    bool m_8;  // set by the constructor
 
+    // two heaps, the arc, then what the inner window takes (order of the words from the constructor's code);
+    // x and y are kept as 16-bit values
+    Unk_main_sub_0035E5D8(Unk_main_Heap *heap, u32 workHeap, void *arc, u32 lower, u32 camera, u32 res, s32 a7,
+                          s32 a8, s32 x, s32 y, s32 a11, s32 a12, s32 a13);
     ~Unk_main_sub_0035E5D8();
 };
 
@@ -44,7 +52,11 @@ struct Unk_main_sub_00120D7C {
     Unk_Deletable *m_0;
     u32 m_4;  // entries of m_8
     Unk_main_sub_00120D7C_Entry *m_8;
+    u32 unk_c;
+    u8 m_10;
+    u8 unk_11[0x17];
 
+    Unk_main_sub_00120D7C(Unk_main_Heap *heap);  // code.bin 0x00120D18
     ~Unk_main_sub_00120D7C();
 };
 

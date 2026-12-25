@@ -21,18 +21,18 @@ extern "C" void sub_DllBattle_0007B610(Unk_DllBattle_vtable_000E57E0 *arg0) {
         data_DllBattle_00109364.m_64 = 0x93E;
     }
     temp_r0 = arg0->m_190;
-    temp_r1 = temp_r0->m_93;
+    temp_r1 = temp_r0->m_5c.m_37;
     switch (temp_r1) {                              /* irregular */
     case 1:
-        temp_r0->m_93 = 5U;
+        temp_r0->m_5c.m_37 = 5U;
         return;
     case 3:
-        temp_r0->m_93 = 7U;
-        temp_r0->m_84->m_0->m_20(temp_r0->m_84);
+        temp_r0->m_5c.m_37 = 7U;
+        temp_r0->m_5c.m_28->m_0->m_20(temp_r0->m_5c.m_28);
         return;
     case 2:
-        temp_r0->m_93 = 6U;
-        temp_r0->m_80->m_0->m_20(temp_r0->m_80);
+        temp_r0->m_5c.m_37 = 6U;
+        temp_r0->m_5c.m_24->m_0->m_20(temp_r0->m_5c.m_24);
         return;
     }
 }

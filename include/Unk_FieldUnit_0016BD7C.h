@@ -8,10 +8,17 @@
 struct Unk_FieldUnit_Group_004E73AC {
     u64 m_ids[3];
     u32 m_18;
-    u32 m_count : 2;
-    u32 : 5;
-    u32 m_type : 8;
-    u32 : 17;
+    union {
+        u32 m_bits;  // the whole word (DllField:0x00070040 tests bit 6)
+        struct {
+            u32 m_count : 2;
+            u32 : 5;
+            u32 m_type : 8;
+            u32 m_bits15 : 8;  // DllField:0x00070040 hands bits 15..22 on
+            u32 : 9;
+        };
+    };
+    u16 m_20;
 
     bool IsType4() const { return m_type == 4; }
 };
@@ -21,6 +28,14 @@ struct Unk_FieldUnit_Item_004E7428 {
     u32 m_0;
     u32 m_4;
     u64 m_8;
+};
+
+// The block as sub_004E7260 returns it: DllField:0x0000E1AC builds a key from the word at 4 and the id at 0x10.
+struct Unk_FieldUnit_Item_004E7260 {
+    u32 m_0;
+    u32 m_4;
+    u64 m_8;
+    u64 m_10;
 };
 
 // The block as sub_004E7554 returns it (kind 17): the same shape, read one word later.
@@ -42,6 +57,7 @@ u32 sub_DllField_000005C0(Unk_FieldUnit_0016BD7C* unit);
 Unk_FieldUnit_Group_004E73AC* sub_DllField_00003D08(Unk_FieldUnit_0016BD7C* unit);
 Unk_FieldUnit_Item_004E7428* sub_DllField_000050A8(Unk_FieldUnit_0016BD7C* unit);
 Unk_FieldUnit_Item_004E7554* sub_DllField_000050B0(Unk_FieldUnit_0016BD7C* unit);
+Unk_FieldUnit_Item_004E7260* sub_DllField_00000760(Unk_FieldUnit_0016BD7C* unit);
 bool sub_DllField_000005B0(Unk_FieldUnit_0016BD7C* unit);
 void sub_DllField_00000880(Unk_FieldUnit_0016BD7C* unit);
 void sub_DllField_00000890(Unk_FieldUnit_0016BD7C* unit);

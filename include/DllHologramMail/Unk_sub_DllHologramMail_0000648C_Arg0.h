@@ -3,10 +3,10 @@
 #define INCLUDE_UNK_SUB_DLLHOLOGRAMMAIL_0000648C_ARG0_H
 
 #include "types.h"
+#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F2F8_830C.h"
 #include "DllHologramMail/Unk_sub_DllHologramMail_0000648C_Arg0_8C.h"
 
-struct Unk_sub_DllHologramMail_0000648C_Arg0 {
-    u8 pad_0[140];
+struct Unk_sub_DllHologramMail_0000648C_Arg0 : Unk_DllHologramMail_vtable_0000F2F8_830C {
     Unk_sub_DllHologramMail_0000648C_Arg0_8C *m_8c;
 };
 

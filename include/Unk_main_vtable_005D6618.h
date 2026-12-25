@@ -24,6 +24,7 @@ public:
     u32 m_14;  // +0x14, classgrow: game access sites
     u8 unk_18[0x20];
     void * m_38;  // +0x38, 3 fn
+    u8 unk_3C[0x8];  // DOSelections places these 0x44 bytes apart
 };
 
 // 32-bit layout: at least 0x3c bytes (highest member seen); allocation sites disagree or are absent

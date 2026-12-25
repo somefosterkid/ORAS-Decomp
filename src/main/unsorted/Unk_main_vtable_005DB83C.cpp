@@ -5,7 +5,7 @@ void Unk_main_vtable_005DB83C::SendEntries(Unk_EntryList* list) {
     if (m_8.m_p) {
         void** end = list->m_end;
         for (void** p = list->m_begin; p != end; p++) {
-            m_8.m_p->OnEntry(*p);
+            static_cast<Unk_EntrySink*>(m_8.m_p)->OnEntry(*p);
         }
     }
 }
@@ -15,7 +15,7 @@ void Unk_main_vtable_005DB83C::SendEntriesB(Unk_EntryList* list) {
     if (m_8.m_p) {
         void** end = list->m_end;
         for (void** p = list->m_begin; p != end; p++) {
-            m_8.m_p->OnEntry(*p);
+            static_cast<Unk_EntrySink*>(m_8.m_p)->OnEntry(*p);
         }
     }
 }
@@ -25,7 +25,7 @@ void Unk_main_vtable_005DB83C::SendEntriesC(Unk_EntryList* list) {
     if (m_8.m_p) {
         void** end = list->m_end;
         for (void** p = list->m_begin; p != end; p++) {
-            m_8.m_p->OnEntry(*p);
+            static_cast<Unk_EntrySink*>(m_8.m_p)->OnEntry(*p);
         }
     }
 }

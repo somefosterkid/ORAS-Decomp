@@ -1,13 +1,13 @@
 //! DllWazaOmoidashi:0x00002A70 sub_DllWazaOmoidashi_00002A70
 #include "types.h"
 #include "DllWazaOmoidashi/sub_DllWazaOmoidashi_00002A9C.h"
+#include "DllWazaOmoidashi/sub_DllWazaOmoidashi_00000358.h"
 #include "DllWazaOmoidashi/Unk_DllWazaOmoidashi_struct_00002A70.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllWazaOmoidashi_00000358(s32, s32);
 
 
 

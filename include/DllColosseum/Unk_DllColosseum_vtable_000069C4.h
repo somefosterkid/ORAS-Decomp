@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
+#include "Unk_main_vtable_005DCD20.h"
+struct Unk_sub_0041DCF8_Arg1;
 // the argument pair of the record at +0x78
 struct Unk_DllColosseum_vtable_000069C4_Pair {
     s32 m_0;
@@ -44,10 +46,10 @@ public:
     Unk_DllColosseum_vtable_000069C4_78 *m_78;
     Unk_DllColosseum_vtable_000069C4_Poly *m_7c;  // +0x7c, 2 fn, slots called 0x4
     Unk_DllColosseum_vtable_000069C4_Poly *m_80;  // +0x80, 2 fn, slots called 0x4
-    Unk_DllColosseum_vtable_000069C4_Poly *m_84;  // +0x84, 2 fn, slots called 0x4
+    Unk_main_vtable_005DCD20_Obj *m_84;  // +0x84, 2 fn, slots called 0x4
     Unk_DllColosseum_vtable_000069C4_Poly *m_88;  // +0x88, 2 fn, slots called 0x4
-    void * m_8c;  // +0x8c, 1 fn
-    u32 m_90[4];
+    Unk_DllColosseum_vtable_000069C4_Poly *m_8c;  // +0x8c, 1 fn
+    Unk_sub_0041DCF8_Arg1 *m_90[4];
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];
     u32 m_a4;  // +0xa4, 1 fn

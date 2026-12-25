@@ -1,6 +1,7 @@
 #ifndef INCLUDE_DLLFIELD_UNK_DLLFIELD_0002E534_H
 #define INCLUDE_DLLFIELD_UNK_DLLFIELD_0002E534_H
 #include "types.h"
+#include "DllField/FieldSysChain.h"
 
 struct Unk_DllField_0002E534_Key {
     s32 m_0;
@@ -98,20 +99,9 @@ public:
     Unk_DllField_0002E534_Mtx34 m_100;
 };
 
-struct Unk_DllField_0002E534_Sys {
-    u8 pad_0[0x34];
-    void *m_34;
-};
-
-struct Unk_DllField_0002E534_World {
-    u8 pad_0[0x100];
-    Unk_DllField_0002E534_Sys *m_100;
-    Unk_DllField_0002E534_Sys *GetSys() { return m_100; }
-};
-
 struct Unk_DllField_0002E534_Arg1 {
     u8 pad_0[0x48];
-    Unk_DllField_0002E534_World *m_48;
+    FieldMgr48 *m_48;
 };
 
 struct Unk_DllField_0002E534_Self {

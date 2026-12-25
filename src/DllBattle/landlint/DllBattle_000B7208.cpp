@@ -99,7 +99,7 @@ extern "C" s32 sub_DllBattle_0006FCC0(...);
 
 
 
-extern "C" void sub_DllBattle_000B7208(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_DllBattle_000B7208(s32 arg0, BtlServerFlow *arg1, s32 arg2) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 var_r5;

@@ -15,7 +15,7 @@ struct CommendationWorkSub {
 
 // The first 0x74 bytes of CommendationWork.
 struct CommendationWorkHead {
-    const u8 *m_vtbl;
+    virtual void vh0();
     u8 unk_4[0x58];
     void *m_5c;
     u8 unk_60[0x14];
@@ -24,12 +24,13 @@ struct CommendationWorkHead {
 // The second base of CommendationWork, at +0x74: the functions at DllCommendation 0x00001204 and 0x00001234 are
 // reached through it (they step back 0x74 bytes to the object).
 struct CommendationWorkListener {
-    const u8 *m_vtbl2;
+    virtual s32 vf0(void *arg);        // DllCommendation 0x00001204 (thunk)
 };
 
 // 0xA8-byte object; only the offsets are the game's
 struct CommendationWork : CommendationWorkHead, CommendationWorkListener {
     typedef s32 (CommendationWork::*Step)();
+    virtual s32 vf0(void *arg);
     union {
         u64 m_78;
         Step m_step;               // +0x78, run while m_80 is set; true moves on

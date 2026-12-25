@@ -11,4 +11,11 @@ struct Unk_Rec8_004EAA38 {
     s32 m_4;
 };
 
+// What sub_main_004EAA38 writes: an id word, one byte and a 13-character name (0x20 bytes; the callers that
+// pass it on to sub_main_003B4BC8 keep it on the stack). Field meanings are guesses.
+struct Unk_Rec20_004EAA38 {
+    u32 m_0;
+    u8 m_4;
+    wchar_t m_6[13];
+};
 #endif

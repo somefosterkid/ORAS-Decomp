@@ -8,7 +8,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 extern "C" void sub_DllBag_000072A8(Unk_DllBag_vtable_00015C68 *param_1, int param_2, int param_3, int param_4)
 {
-  sub_DllBag_00000580(param_1->m_8->m_30,param_1->m_3c,param_3,param_4);
+  sub_DllBag_00000580(param_1->m_8.m_0->m_30,param_1->m_8.m_34,param_3,param_4);
   return;
 }
 

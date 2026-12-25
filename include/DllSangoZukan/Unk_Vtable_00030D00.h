@@ -5,7 +5,7 @@
 #include "Unk_main_vtable_005DE48C.h"
 #include "HeapNew.h"
 
-struct Unk_DllSangoZukan_Context;
+struct Unk_ZukanLink;
 
 struct Unk_ZukanSlot {  // 0xc-byte block the list object owns at +0x7c
     static void *operator new(size_t size, Unk_main_Heap *heap) throw();
@@ -26,7 +26,7 @@ extern "C" Unk_DllSangoZukan_vtable_00030D00 *sub_DllSangoZukan_000005A8(void *m
 class Unk_DllSangoZukan_vtable_00030D00 : public Unk_main_vtable_005DE48C {
 public:
     static void *operator new(size_t size, Unk_main_Heap *heap) throw();
-    Unk_DllSangoZukan_vtable_00030D00(Unk_main_Heap *heap, Unk_DllSangoZukan_Context *ctx)
+    Unk_DllSangoZukan_vtable_00030D00(Unk_main_Heap *heap, Unk_ZukanLink *ctx)
         : m_28(ctx), m_2c(0), m_30(0), m_34(0), m_35(0), m_36(1), m_37(0),
           m_58(0) {
         for (int i = 0; i < 8; i++) {
@@ -45,7 +45,7 @@ public:
     virtual void vf5();  // slot 5, DllSangoZukan:0000B4D0
 
     u32 m_04[9];
-    Unk_DllSangoZukan_Context *m_28;
+    Unk_ZukanLink *m_28;
     u16 *m_2c;
     u16 *m_30;
     u8 m_34;
@@ -55,7 +55,7 @@ public:
     u32 m_38[8];
     u8 m_58;
     u32 m_5c[8];
-    void* m_7c;
+    Unk_ZukanSlot *m_7c;
 };
 
 #endif

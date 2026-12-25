@@ -1,18 +1,8 @@
 #ifndef INCLUDE_DLLSANGOZUKAN_UNK_DLLSANGOZUKAN_000094FC_H
 #define INCLUDE_DLLSANGOZUKAN_UNK_DLLSANGOZUKAN_000094FC_H
 #include "types.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_PaneGrid.h"  // Unk_ZukanPos
 // Names are guesses from access widths and use.
-struct Unk_ZukanPos {
-    f32 x;
-    f32 y;
-    Unk_ZukanPos(const Unk_ZukanPos &o) {
-        f32 a = o.x;
-        f32 b = o.y;
-        x = a;
-        y = b;
-    }
-    Unk_ZukanPos(f32 a, f32 b) : x(a), y(b) {}
-};
 struct Unk_ZukanPane {
     u8 unk_00[0xc];
     Unk_ZukanPane *m_parent; // +0xc

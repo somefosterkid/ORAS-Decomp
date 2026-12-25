@@ -1,9 +1,10 @@
-// callee prototype (g6t195): parameter count from paramcount.json, types from the call sites
+// g6t4828: types for functions that match the game; names are guesses, offsets are the game's
 #ifndef INCLUDE_SUB_DLLWAZAOMOIDASHI_000003E0_H
 #define INCLUDE_SUB_DLLWAZAOMOIDASHI_000003E0_H
 
 #include "types.h"
 
-extern "C" int sub_DllWazaOmoidashi_000003E0(s32 a0);
+struct Unk_DllWazaOmoidashi_List;
+extern "C" s32 sub_DllWazaOmoidashi_000003E0(Unk_DllWazaOmoidashi_List *a0);
 
 #endif

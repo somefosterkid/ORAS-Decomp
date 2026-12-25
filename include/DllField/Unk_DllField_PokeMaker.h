@@ -14,7 +14,8 @@ struct Unk_DllField_PokeRec {
     u8 m_11;        // +0x11
 };
 struct Unk_DllField_PokeMaker {
-    u8 unk_0[0x93];
+    u8 unk_0[0x92];
+    u8 m_92;        // +0x92 (0, 1: which ability slot to force when flag 0x8000 is set)
     u8 m_93;        // +0x93
     u8 unk_94[4];
     u32 m_98;       // +0x98

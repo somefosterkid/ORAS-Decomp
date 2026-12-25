@@ -4,7 +4,8 @@
 #include "types.h"
 struct Unk_DllField_Record_004E8194 {
     u8 m_0;
-    u8 unk_1[5];
+    u8 unk_1[3];
+    u16 m_4;
     u16 m_6;
     u8 unk_8[8];
 };

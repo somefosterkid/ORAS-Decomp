@@ -5,11 +5,14 @@
 #include "types.h"
 #include "nw/lyt/Pane.h"
 struct Unk_main_vtable_005DC048_104;
+namespace nw { namespace lyt { class DrawInfo; } }
 
 // what the text box holds at +0x100: polymorphic (slot 0), a flags byte at +0x4D (name guessed)
 struct Unk_main_vtable_005DC048_Poly {
     virtual void vf0();
-    u8 unk_4[0x49];
+    u8 unk_4[0xc];
+    u32 m_10[2];
+    u8 unk_18[0x35];
     u8 m_4d;
 };
 
@@ -19,8 +22,13 @@ struct Unk_main_vtable_005DC048_Poly {
 class Unk_main_vtable_005DC048 : public nw::lyt::Pane {
 public:
     virtual ~Unk_main_vtable_005DC048();  // slots 0,1
+    virtual void Slot6C();
+    virtual void Slot70();
+    virtual void Slot74();
+    virtual void Slot78(nw::lyt::DrawInfo *drawInfo);  // +0x78
+    virtual void Slot7C(void *a1, u32 a2);             // +0x7C
     u8 unk_D0[4];
-    u8 *m_d4;  // +0xd4, 5 fn
+    u16 *m_d4;  // +0xd4, 5 fn
     u32 m_d8;  // +0xd8, 1 fn
     u32 m_dc;  // +0xdc, 1 fn
     void *m_e0;  // +0xe0, 2 fn  // fieldinfer: was u32, 6 fn (asm)

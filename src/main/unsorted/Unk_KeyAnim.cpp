@@ -1,6 +1,6 @@
 //@flags: fpreg
 //! code.bin:0x004BC03C sub_main_004BC03C
-#include "Unk_KeyLerp.h"
+#include "main/sub_main_004BC03C.h"
 
 extern "C" f32 sub_main_004BC03C(Unk_KeyAnim *anim, f32 time)
 {

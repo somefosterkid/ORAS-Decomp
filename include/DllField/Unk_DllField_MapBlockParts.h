@@ -32,7 +32,7 @@ struct Unk_DllField_MapBlockCtx {
 
 extern s32 data_DllField_000F10D8[13];
 
-extern "C" void *sub_DllField_00000F80(Unk_DllField_MapBlockArc *arc, u32 id);
+extern "C" void *sub_DllField_00000F80(void *arc, u32 id);
 extern "C" s32 sub_DllField_00001740(Unk_sub_DllField_00005CC0 *obj, Unk_DllField_MapBlockSys *sys, void *buffer, s32 a3, s32 a4, s32 a5);
 extern "C" void sub_DllField_00001A40(Unk_sub_00374E7C *model, Unk_DllField_MapBlockCtx ctx, void *buffer, s32 a4, s32 a5);
 extern "C" void sub_DllField_00000420(u32 a, u32 b, u32 c);

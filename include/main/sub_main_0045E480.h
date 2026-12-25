@@ -4,6 +4,9 @@
 
 #include "types.h"
 
-extern "C" void sub_main_0045E480(s32 a0, s32 a1, void *a2);
+struct Unk_main_SaveRecords_0045E480;
+struct Unk_sub_0046BB7C_Arg0;
+
+extern "C" void sub_main_0045E480(Unk_main_SaveRecords_0045E480 *obj, s32 index, const Unk_sub_0046BB7C_Arg0 *src);
 
 #endif

@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" f32 sub_DllSequence_0000A904();
+class Unk_DllSequence_TweenBase;
+
+extern "C" f32 sub_DllSequence_0000A904(Unk_DllSequence_TweenBase *tween);
 
 #endif

@@ -13,13 +13,18 @@ public:
     u16 m_34;
     u16 m_36;
     u8 m_38;
+    u16 m_3a;  // +0x3a: the placed tile rectangle (x, y, width, height)
+    u16 m_3c;
+    u16 m_3e;
+    u16 m_40;
 };
 struct Unk_sub_DllUSSecretBase_0000781C_Arg1 {
     u32 m_0;
     Unk_sub_DllUSSecretBase_0000781C_Obj *m_4;
 };
 struct Unk_sub_DllUSSecretBase_0000781C_Slot {
-    u16 m_0;
+    u8 m_0;
+    u8 m_1;
     u16 m_2;
     Unk_sub_DllUSSecretBase_0000781C_Arg1 *m_4;
 };

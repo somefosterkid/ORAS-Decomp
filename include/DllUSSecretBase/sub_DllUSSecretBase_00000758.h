@@ -1,0 +1,9 @@
+#ifndef INCLUDE_DLLUSSECRETBASE_SUB_DLLUSSECRETBASE_00000758_H
+#define INCLUDE_DLLUSSECRETBASE_SUB_DLLUSSECRETBASE_00000758_H
+
+#include "types.h"
+
+struct SBSaveBlock;
+extern "C" s16 sub_DllUSSecretBase_00000758(SBSaveBlock *block);
+
+#endif

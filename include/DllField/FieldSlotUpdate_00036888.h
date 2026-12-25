@@ -1,16 +1,10 @@
 #ifndef DLLFIELD_FIELDSLOTUPDATE_00036888_H
 #define DLLFIELD_FIELDSLOTUPDATE_00036888_H
 #include "types.h"
+#include "Vec3.h"
 #include "DllField/FieldOwnerTeardown.h"
 
-struct FieldSlotVec3Data
-{
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-struct FieldSlotVec3 : public FieldSlotVec3Data
+struct FieldSlotVec3 : public Vec3
 {
     FieldSlotVec3() {}
     FieldSlotVec3(f32 x_, f32 y_, f32 z_)
@@ -112,14 +106,36 @@ struct FieldSlot
     u8 done;
 };
 
+// width and height of one map block
+struct FieldBlockSize
+{
+    f32 width;
+    f32 height;
+};
+
+// map size in blocks; the readers take the low halves
+struct FieldBlockCount
+{
+    u32 cols;
+    u32 rows;
+};
+
+// the map blocks kept around the player: which are listed, loaded and drawn
 struct FieldSlotSet
 {
     FieldSlotWork* m_00;
-    u8 unk_04[0x2C];
+    u8 unk_04[8];
+    FieldBlockSize m_0c;
+    u16 m_14;               // blocks listed along x
+    u16 m_16;               // blocks listed along z
+    u8 unk_18[8];
+    u32 m_20;               // layers of the map
+    u8 unk_24[8];
+    void* m_2c;             // map matrix resource
     u16 count;
     u8 unk_32[6];
-    u32 m_38;
-    u8 unk_3c[0x3C];
+    FieldBlockCount m_38;
+    u8 unk_40[0x38];
     FieldSlot* slots;
     void* m_7c;
 };

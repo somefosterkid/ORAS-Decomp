@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// g6t3466: completed by hand; first generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py)
 #ifndef INCLUDE_UNK_DLLSANGOSTAFFROLL_VTABLE_0000668C_H
 #define INCLUDE_UNK_DLLSANGOSTAFFROLL_VTABLE_0000668C_H
 
@@ -15,11 +15,22 @@ public:
     void Reset() {
         m_4 = 0;
         m_8 = 0;
-        m_c = 0;
+        m_c = false;
     }
-    u32 m_4;
-    u32 m_8;
-    u8 m_c;
+    void SetState(u32 state) {
+        m_8 = 0;
+        m_4 = state;
+    }
+    void Go(u32 state) {
+        SetState(state);
+        m_c = true;
+    }
+    void Next() { Go(m_4 + 1); }
+    void Wait() { m_c = false; }
+
+    u32 m_4;  // state
+    u32 m_8;  // step inside the state
+    bool m_c;   // the next state runs in the same frame
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

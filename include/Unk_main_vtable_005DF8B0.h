@@ -11,6 +11,7 @@
 //   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DF8B0 : public Unk_main_vtable_005DF6A8_Base {
 public:
+    Unk_main_vtable_005DF8B0(const void *data, u32 size);  // code.bin:004188CC
     virtual ~Unk_main_vtable_005DF8B0();  // slots 0,1
     void* m_18;  // +0x18, the block given back to the pool
     u8 unk_1C[0x10];

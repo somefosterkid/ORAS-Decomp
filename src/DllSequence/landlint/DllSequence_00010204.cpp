@@ -18,8 +18,8 @@ extern "C" void sub_DllSequence_00010204(Unk_DllSequence_vtable_00018F6C *param_
   
   uVar1 = param_1->m_10[param_1->m_18].m_c;
   sub_DllSequence_00000A18
-            (uVar1,param_1->m_2c,param_1->m_a4,
-             param_1->m_a8,param_1->m_ac,0,1);
+            (uVar1,param_1->m_2c,param_1->m_a4[0],
+             param_1->m_a4[1],param_1->m_a4[2],0,1);
   sub_DllSequence_00000968(uVar1);
   sub_DllSequence_00000970(uVar1,param_1->m_30 != 0);
   if ((param_1->m_c->m_80 != 0) &&

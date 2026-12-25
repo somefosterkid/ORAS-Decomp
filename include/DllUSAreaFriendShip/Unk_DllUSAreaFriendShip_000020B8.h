@@ -1,6 +1,8 @@
 #ifndef DLLUSAREAFRIENDSHIP_UNK_DLLUSAREAFRIENDSHIP_000020B8_H
 #define DLLUSAREAFRIENDSHIP_UNK_DLLUSAREAFRIENDSHIP_000020B8_H
 #include "types.h"
+#include "Unk_Rec24_Vec3.h"
+#include "main/Unk_main_Batch00402A7C.h"
 
 class Unk_FriendShip20B8_Model {
 public:
@@ -27,34 +29,36 @@ public:
 
 struct Unk_FriendShip20B8_Row {
     Unk_FriendShip20B8_Model *m_0;
-    void *m_4[4][3];
+    void *m_4[3];
+    void *m_10[3];
+    void *m_1c[3];
+    void *m_28[3];  // 2A04 plays these instead of m_1c when the kind is 3, 4 or 9
     u32 m_34;
 };
 
 struct Unk_FriendShip20B8_Rec {
     u8 m_0;
     u8 m_1;
-    u8 m_2[0xe];
+    s8 m_2;  // motion index handed to v100 (2A04)
+    u8 m_3;
+    u32 m_4;  // 0xffff in every table
+    s32 m_8;  // sound id, -1 = none (2A04)
+    s32 m_c;
 };
 
 struct Unk_FriendShip20B8_Entry {
     s32 m_0;
     u32 m_4;
     u32 m_8;
-    Unk_FriendShip20B8_Rec *m_c;
-    Unk_FriendShip20B8_Rec *m_10;
-    Unk_FriendShip20B8_Rec *m_14;
-    Unk_FriendShip20B8_Rec *m_18;
+    const Unk_FriendShip20B8_Rec *m_c;
+    const Unk_FriendShip20B8_Rec *m_10;
+    const Unk_FriendShip20B8_Rec *m_14;
+    const Unk_FriendShip20B8_Rec *m_18;
 };
 
-struct Unk_FriendShip20B8_Data {
-    s32 m_0;
-    s32 m_4;
-    s32 m_8;
-    s32 m_c;
-    Unk_FriendShip20B8_Entry *m_10;
-    s32 m_14;
-};
+// The record a character is built from: one of the 0x24-byte records DllUSAreaFriendShip:0x2E90 fills
+// (m_0 index, m_4 number of entries, m_10 the entries, m_14 position).
+typedef const Unk_Rec24_Vec3 Unk_FriendShip20B8_Data;
 
 struct Unk_FriendShip20B8_Heap {
     s32 m_0;
@@ -78,11 +82,12 @@ struct Unk_FriendShip20B8_Self {
     void *m_c;
     s32 m_10;
     s32 m_14;
-    s32 m_18;
+    Unk_main_00402A7C *m_18;
     Unk_FriendShip20B8_Data *m_1c;
     u32 m_20;
     u8 m_24[0xc];
-    u8 m_30[0x12];
+    u8 m_30[0x11];
+    u8 m_41;
     u8 m_42;
 };
 

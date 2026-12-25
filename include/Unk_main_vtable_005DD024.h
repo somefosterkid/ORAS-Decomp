@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (the second constructor)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DD024_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DD024_H
 
@@ -10,6 +10,7 @@
 class Unk_main_vtable_005DD024 {
 public:
     Unk_main_vtable_005DD024(u32 a1);  // ctor code.bin:003453C8
+    Unk_main_vtable_005DD024(u8 a1, s16 a2);  // ctor code.bin:003455B0
     virtual ~Unk_main_vtable_005DD024();  // slots 0,1
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x2];

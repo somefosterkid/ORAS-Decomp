@@ -2,8 +2,8 @@
 #include "types.h"
 #include "DllFieldEventSkatePipe/sub_DllFieldEventSkatePipe_00000190.h"
 #include "DllFieldEventSkatePipe/Unk_DllFieldEventSkatePipe_vtable_00002164.h"
-#include "DllField/Unk_DllField_vtable_00107728_18.h"
-#include "DllField/Unk_DllField_vtable_00107728_18_10C.h"
+#include "DllField/FieldSysChain.h"
+#include "DllField/FieldMoveCtrl.h"
 #include "DllFieldEventSkatePipe/Unk_DllFieldEventSkatePipe_vtable_00002164.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -24,7 +24,7 @@ extern "C" void sub_DllFieldEventSkatePipe_00000D54(Unk_DllFieldEventSkatePipe_v
     s32 sp38;
 
     {
-        s32 ha = arg0->m_18->m_10c->m_7c;
+        FieldMoveGrid *ha = arg0->m_18->m_10c->m_7C;
         sub_DllFieldEventSkatePipe_00000190(sp0, ha, arg0->m_18->m_10c);
     }
     sub_DllFieldEventSkatePipe_000001C0((*(s32 *)&arg0->m_20), arg1, sp0, 1);

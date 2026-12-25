@@ -1,4 +1,7 @@
 # code.bin@00304628: names for match.py (tools/g6/symbols.py add)
+_ZN21Unk_sub_0031F9F0_Arg012SetupShadersEP23Unk_sub_0031F9F0_MemoryS1_PhS2_ = code.bin:0x0031F9F0
+_ZN21Unk_sub_0031F9F0_Arg05SetupEP13Unk_RelocInfoPK14Unk_RelocBases = code.bin:0x0031FE10
+_ZN21Unk_sub_0031F9F0_Arg08RelocateEPKjjPK14Unk_RelocBasesPK13Unk_RelocInfoP23Unk_sub_0031F9F0_Memory = code.bin:0x0031FFC4
 _ZN23Unk_main_005DBDFC_Sub24D1Ev = code.bin:0x00320898
 _ZN24Unk_main_005DBDFC_Handle12sub_00320E5CEP23Unk_main_005DBDFC_Sub30 = code.bin:0x00320E5C
 _ZN23Unk_main_005DBDFC_Sub30D1Ev = code.bin:0x00320EEC

@@ -13,8 +13,8 @@ class Unk_main_vtable_005DDB28 : public Unk_main_vtable_005DD9BC {
 public:
     Unk_main_vtable_005DDB28();  // ctor code.bin:0037A0DC
     virtual ~Unk_main_vtable_005DDB28();  // slots 0,1
-    virtual int v5(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, const char *d);  // slot 5 (parameters: lower bound from code)
-    virtual int v6(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, int d);  // slot 6
+    virtual int v5(void *a, void *b, Unk_main_vtable_005DD9BC_Owner *c, const char *d);  // slot 5 (parameters: lower bound from code)
+    virtual int v6(void *a, void *b, Unk_main_vtable_005DD9BC_Owner *c, int d);  // slot 6
     virtual void v7();  // slot 7
     u32 m_c;  // +0xc, 3 fn
 };

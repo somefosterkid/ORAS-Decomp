@@ -21,6 +21,7 @@ struct Unk_DllTitle_CodecParams {
 //   base ...::CodecInstantiation at +0x0
 class Unk_DllTitle_vtable_0001F114 {
 public:
+    Unk_DllTitle_vtable_0001F114() : m_4(0) {}
     virtual bool vf0(Unk_DllTitle_vtable_0001F100_Poly* alloc, Unk_DllTitle_CodecParams* params, Unk_DllTitle_vtable_0001F150** out);  // create
     virtual void vf1(u32 a1, u32 a2);  // slot 1 (parameters: lower bound from code)
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)

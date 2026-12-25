@@ -1,6 +1,7 @@
 #ifndef INCLUDE_UNK_DLLSANGOZUKAN_STRUCT_00025F04_H
 #define INCLUDE_UNK_DLLSANGOZUKAN_STRUCT_00025F04_H
 #include "types.h"
+#include "DllSangoZukan/Unk_ZukanSearchOption.h"
 
 struct Unk_DllSangoZukan_struct_00025F04_Sub {
     u32 m_0;
@@ -20,30 +21,7 @@ struct Unk_DllSangoZukan_struct_00025F04_Entry {
     s16 m_2;
 };
 
-struct Unk_DllSangoZukan_struct_00025F04_Option {
-    s32 m_0;
-    s32 m_4;
-    s32 m_8;
-    s32 m_c;
-    s32 m_10;
-    s32 m_14;
-    s32 m_18;
-    s32 m_1c;
-
-    void Init() {
-        m_0 = 0;
-        m_4 = 0x32;
-        m_8 = 0x12;
-        m_c = 0x12;
-        m_10 = 10;
-        m_14 = 0xe;
-        m_18 = 2;
-        m_1c = 2;
-    }
-    bool IsInitial() const {
-        return m_4 == 0x32 && m_8 == 0x12 && m_c == 0x12 && m_10 == 10 && m_14 == 0xe && m_18 == 2 && m_1c == 2;
-    }
-};
+typedef Unk_ZukanSearchOption Unk_DllSangoZukan_struct_00025F04_Option;
 
 struct Unk_DllSangoZukan_struct_00025F04_Work {
     u8 unk_0[0x10];

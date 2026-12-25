@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_THIS_00043B04_H
 
 #include "types.h"
+#include "Unk_main_vtable_005E118C.h"
 
 // module DllField; 3 functions pass this pointer to each other unchanged (3 unmatched), no vtable/ctor seed:
 //   00043B04 00043F4C 000803D4
@@ -25,12 +26,12 @@ public:
     u8 unk_0[0x4];
     u8 m_4;  // 3 fn
     u8 unk_5[0x3];
-    void *m_8;  // 2 fn
+    Unk_main_vtable_005E118C *m_8;  // the model of state 1
     Unk_DllField_ResList_00043B04 *m_C;  // 2 fn
-    u32 m_10;  // 3 fn
-    u32 m_14;  // 3 fn
+    Unk_main_vtable_005E118C *m_10;  // second model (layer 6)
+    Unk_main_vtable_005E118C *m_14;  // third model (layer 6)
     u8 unk_18[0x4];
-    u32 m_1C;  // 3 fn
+    u32 m_1C;  // layer of m_8
 };
 
 // 32-bit layout: at least 0x20 bytes (highest member seen); allocation size unknown

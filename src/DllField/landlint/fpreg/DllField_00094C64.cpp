@@ -12,10 +12,10 @@ typedef unsigned long long u64;
 #include "DllField/Unk_DllField_EffectReq_0005D008.h"
 
 extern "C" void sub_DllField_00094C64(Unk_DllField_struct_00094C64 *arg0, u32 arg1) {
-    s32 temp_r2;
-    s32 temp_r2_2;
-    s32 temp_r2_3;
-    s32 temp_r2_4;
+    Unk_SBPartAnim *temp_r2;
+    Unk_SBPartAnim *temp_r2_2;
+    Unk_SBPartAnim *temp_r2_3;
+    Unk_SBPartAnim *temp_r2_4;
     Unk_DllField_struct_00094C64_80 *temp_r0;
     Unk_DllField_struct_00094C64_80 *temp_r0_3;
     Unk_DllField_struct_00094C64_80 *temp_r0_5;

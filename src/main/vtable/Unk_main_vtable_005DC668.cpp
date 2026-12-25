@@ -1,3 +1,4 @@
+//@flags: O2
 #include "Unk_main_vtable_005DC668.h"
 #include "proto/sub_0018F378.h"
 #include "proto/sub_0018EF2C.h"
@@ -5,6 +6,7 @@
 void sub_0018F360(Unk_main_vtable_005DC668_Node *);
 void sub_0018F360(Unk_main_vtable_005DC668_Node *);
 
+//! 0x00333974 _ZN24Unk_main_vtable_005DC668D0Ev
 //! 0x003339F4 Unk_main_vtable_005DC668D1Ev
 Unk_main_vtable_005DC668::~Unk_main_vtable_005DC668() {
     sub_0018EF2C(this);

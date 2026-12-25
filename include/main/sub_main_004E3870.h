@@ -4,6 +4,9 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_004E3870(s32 a0, s32 a1);
+struct FieldRes;
+struct Unk_MoveModel_004E3FCC;
+
+extern "C" Unk_MoveModel_004E3FCC *sub_main_004E3870(FieldRes *res, s32 id);
 
 #endif

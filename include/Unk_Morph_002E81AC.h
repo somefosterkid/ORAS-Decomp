@@ -8,11 +8,19 @@
 struct Unk_Morph;
 struct Unk_MorphCtx;
 
+struct Unk_MorphCapacity {
+    u32 m_capacity : 30;
+    u32 m_mode : 2;      // 1: the array may grow
+};
+
 struct Unk_MorphFlagArray {
     u32 m_00;
     u32 *m_04;
     u32 m_08;
-    u32 m_0C;        // capacity, top two bits = mode
+    union {
+        u32 m_0C;
+        Unk_MorphCapacity m_size;
+    };
 };
 
 struct Unk_MorphCtx {

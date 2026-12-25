@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_MAIN_00133218_H
 
 #include "types.h"
+#include "Unk_main_TimeSpan.h"
 
-extern "C" s32 sub_main_00133218(void *a0, s32 a1);
+extern "C" void sub_main_00133218(Unk_main_TimeSpan span);
 
 #endif

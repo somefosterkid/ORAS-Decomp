@@ -1,6 +1,7 @@
 #ifndef DLLKAWAIGARI_UNK_DLLKAWAIGARI_EXTREMA_0002273C_H
 #define DLLKAWAIGARI_UNK_DLLKAWAIGARI_EXTREMA_0002273C_H
 #include "types.h"
+#include "DllKawaigari/sub_DllKawaigari_000001B0.h"
 // g6t991: the peak / valley table that DllKawaigari 0x0002273C measures over a sample array (s32 per sample).
 // Record layout (48 bytes) and the two arrays at +0x8 and +0x3C8 are the game's; names are guesses.
 struct Unk_DllKawaigari_Extremum {
@@ -23,5 +24,4 @@ struct Unk_DllKawaigari_Extrema {
     Unk_DllKawaigari_Extremum m_peaks[20];
     Unk_DllKawaigari_Extremum m_valleys[20];
 };
-extern "C" s32 sub_DllKawaigari_000001B0(s32 num, s32 den);
 #endif

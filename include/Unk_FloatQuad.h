@@ -11,7 +11,8 @@ struct Unk_FloatQuad {
     f32 m_y;
     f32 m_z;
     f32 m_w;
-    Unk_FloatQuad(f32 x, f32 y, f32 z, f32 w) : m_x(x), m_y(y), m_z(z), m_w(w) {}
+    // forced: files built for size (//@flags: Os) store the floats directly as well (DllField 0x000EB228, 0x000EB104)
+    __forceinline Unk_FloatQuad(f32 x, f32 y, f32 z, f32 w) : m_x(x), m_y(y), m_z(z), m_w(w) {}
 };
 
 #endif

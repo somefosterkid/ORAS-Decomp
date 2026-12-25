@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_SUB_MAIN_0046FCA0_ARG0_H
 
 #include "types.h"
+struct Unk_main_struct_003C4E64;
 #include "main/Unk_sub_main_0046FCA0_temp_r0.h"
 
 struct Unk_sub_main_0046FCA0_Arg0 {
@@ -14,7 +15,7 @@ struct Unk_sub_main_0046FCA0_Arg0 {
     s32 m_34c;
     s8 m_350;
     u8 pad_351[215];
-    s32 m_428;
+    Unk_main_struct_003C4E64 *m_428;
 };
 
 #endif

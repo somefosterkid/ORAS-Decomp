@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLPOKELIST_SUB_DLLPOKELIST_00000724_H
+#define INCLUDE_DLLPOKELIST_SUB_DLLPOKELIST_00000724_H
+
+#include "types.h"
+
+extern "C" s32 sub_DllPokeList_00000724(u32 a, u32 b);
+
+#endif

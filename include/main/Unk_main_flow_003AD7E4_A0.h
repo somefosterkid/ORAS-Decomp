@@ -7,6 +7,7 @@
 #include "main/Unk_main_flow_Motion.h"
 
 class Unk_main_flow_003A84CC_A0;
+struct Unk_Interest003C31B0;
 
 // the object at +0x5C (sub_main_003BF9BC): its owner, key count and on flag
 struct Unk_main_flow_Morph {
@@ -29,12 +30,18 @@ struct Unk_main_flow_Chain {
 };
 
 // g6t1662: the object behind +0xD8 as 0x003C1CDC tests it (current and end frame, forced flag); names are guesses.
+// g6t3438: one look-at channel of the array at +0xD8 (0x24 bytes, 0x003C3DE8 steps through it).
 struct Unk_main_flow_Playback {
-    u8 m_pad0[0x18];
-    f32 m_18;
-    f32 m_1c;
-    u8 m_20;
+    u8 m_pad0[0xC];
+    const Vec3 *m_c;                 // look-at target, or 0
+    Unk_Interest003C31B0 **m_10;     // the links, from the end joint back to the first
+    f32 m_14;                        // turn speed factor, below 1 while it starts
+    f32 m_18;                        // fade-out frame
+    f32 m_1c;                        // fade-out length
+    u8 m_20;                         // link count
     u8 m_21;
+    u8 m_22;                         // follow the target at any angle
+    u8 m_23;                         // restart
 
     bool IsActive() const {
         if (m_21)
@@ -60,7 +67,9 @@ struct Unk_main_flow_003AD7E4_A0 {
     u8 m_12;
     u8 m_pad1[0x1];
     f32 m_14;
-    u8 m_pad2[0xE];
+    u8 m_pad2[0x8];
+    f32 m_20;                        // frame step
+    u8 m_pad12[0x2];
     u8 m_26;
     u8 m_pad3[0x19];
     Unk_main_flow_003A84CC_A0 *m_40;  // fieldinfer: was s32, 10 fn (asm)
@@ -93,8 +102,8 @@ struct Unk_main_flow_003AD7E4_A0 {
         Vec3 m_c8v;                      // the root's translation
     };
     s32 m_d4;
-    Unk_main_flow_Playback *m_d8;
-    u8 m_pad6[0x4];
+    Unk_main_flow_Playback *m_d8;    // m_14b look-at channels
+    void *m_dc;
     Unk_main_flow_Chain *m_e0;
     Unk_main_flow_Motion *m_e4[8];
     u8 m_pad11[0x14];
@@ -113,8 +122,8 @@ struct Unk_main_flow_003AD7E4_A0 {
     u8 m_148;
     u8 m_149;
     u8 m_14a;
-    u8 m_pad9[0x1];
-    s8 m_14c;
+    u8 m_14b;
+    u8 m_14c;
     u8 m_14d;
     u8 m_pad10[0x2];
 };

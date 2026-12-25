@@ -1,12 +1,16 @@
 #ifndef INCLUDE_DLLSANGOZUKAN_UNK_DLLSANGOZUKAN_00020288_H
 #define INCLUDE_DLLSANGOZUKAN_UNK_DLLSANGOZUKAN_00020288_H
 #include "types.h"
+#include "Unk_ZukanLink.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_Parts.h"
 
 struct Unk_DllSangoZukan_00020288_Screen {
     virtual void vf0();
     virtual void vf4();
     virtual u32 vf8();
     virtual void vfC();
+    virtual void vf10();
+    virtual void vf14(void *archive, s32 a);
 };
 
 struct Unk_DllSangoZukan_00020288_Save {
@@ -34,6 +38,8 @@ struct Unk_DllSangoZukan_00020288_Views {
     u8 unk_00[0xd8];
     void *m_d8;
     void *m_dc;
+    u8 m_e0;
+    u8 m_e1;
 };
 
 struct Unk_DllSangoZukan_00020288_Link {
@@ -45,7 +51,8 @@ struct Unk_DllSangoZukan_00020288_Link {
     u8 unk_20[0x10];
     Unk_DllSangoZukan_00020288_Ui *m_30;
     Unk_DllSangoZukan_00020288_Views *m_34;
-    u8 unk_38[0x18];
+    Unk_ZukanLinkIcons *m_38;
+    u8 unk_3c[0x14];
     void *m_50;
 };
 
@@ -62,9 +69,14 @@ struct Unk_DllSangoZukan_00020288_Obj {
     void *m_38;
     u8 unk_03c[0x608];
     u32 m_644;              // +0x644: screen of the per-frame step (0x0001E678)
-    u8 unk_648[0x14];
+    Unk_DllSangoZukan_Obj648 *m_648;
+    Unk_DllSangoZukan_Deletable *m_64c;
+    Unk_DllSangoZukan_Deletable *m_650[3];
     s32 m_65c;
-    u8 unk_660[0x14];
+    s32 m_660;
+    u8 unk_664[0x4];
+    s32 m_668;
+    u8 unk_66c[0x8];
     Unk_DllSangoZukan_00020288_Pair m_674;
     u32 m_67c;
     u8 unk_680[4];

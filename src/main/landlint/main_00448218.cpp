@@ -15,7 +15,7 @@ extern "C" void sub_main_00448218(void) {
     u8 temp_r1;
     Unk_sub_main_00448218_temp_r0 *temp_r0;
 
-    temp_r0 = (Unk_sub_main_00448218_temp_r0 *)((u8 *) (((Unk_sub_main_00448218_Ret1 *)sub_main_0014E380())->m_1c->m_0 + 0x2DC00 + 0x2D8));
+    temp_r0 = &((Unk_sub_main_00448218_Ret1 *)sub_main_0014E380())->m_1c->m_0->m_2ded8;
     temp_r1 = (temp_r0->m_3b8 + 1);
     temp_r0->m_3b8 = temp_r1;
     if ((u32) temp_r1 > 0x63U) {

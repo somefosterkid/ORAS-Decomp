@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010A910_H
 
 #include "types.h"
-struct Unk_DllField_vtable_0010A910_C;
+class Unk_DllField_vtable_0010A998;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010A910_Poly {
@@ -20,7 +20,7 @@ class Unk_DllField_vtable_0010A910 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual s32 vf2(u32 *a1);  // slot 2 (DllField:0x0007159C)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
@@ -32,7 +32,7 @@ public:
     virtual void vf11();  // slot 11
     Unk_DllField_vtable_0010A910_Poly *m_4;  // +0x4, 1 fn, slots called 0x0
     u8 unk_8[0x4];
-    Unk_DllField_vtable_0010A910_C *m_c;  // +0xc, 4 fn
+    Unk_DllField_vtable_0010A998 *m_c;  // +0xc, 4 fn, the owner (FM_Pmn)
     void * m_10;  // +0x10, 2 fn
     s8 m_14;  // +0x14, 2 fn
     u8 m_15;  // +0x15, 1 fn

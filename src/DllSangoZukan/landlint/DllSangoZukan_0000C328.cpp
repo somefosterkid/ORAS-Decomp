@@ -9,7 +9,7 @@ extern "C" s32 sub_DllSangoZukan_0000C328(Unk_DllSangoZukan_vtable_00030DF8* sel
         *self->m_8 = 5;
         *self->m_c = 1;
     } else if (key == 1) {
-        if (self->m_4->m_4c == 0) {
+        if (self->m_4->m_4c.m_0 == 0) {
             *self->m_8 = 1;
             *self->m_c = 0;
         } else {

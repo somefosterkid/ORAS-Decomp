@@ -1,6 +1,7 @@
 // An element of nw::gfx::Model's +0x164 array and the data it points to (g6t1190; offsets only).
 #ifndef UNK_MODELMATERIAL_G6T1190_H
 #define UNK_MODELMATERIAL_G6T1190_H
+#include "nw_gfx_FragmentLighting_g6t996.h"
 #include "types.h"
 #include "nw_gfx_Model_g6t888.h"   // nw::gfx::ResOffsetOr
 struct Unk_ModelMaterialRes_g6t1190 {
@@ -10,11 +11,14 @@ struct Unk_ModelMaterialRes_g6t1190 {
     u32 m_10;        // +0x10, returned by 0x004CB304
     u32 m_14;
     u32 m_18;        // +0x18, returned by 0x004CAF10 (through the skeleton's +8)
-    u8 unk_1c[0xc];
+    s32 m_BoneDicOffset;   // +0x1c, self-relative (the skeleton's bone name dictionary, 0x004CAF6C)
+    u8 unk_20[8];
     u32 m_28;        // +0x28, bit 0 tested by 0x005418D4
 };
 struct Unk_ModelMaterialColor_g6t1190 {
-    u8 unk_000[0x158];
+    u8 unk_000[0x24];
+    nw::gfx::MaterialColorData m_Color;      // +0x24, its colours (0x00379C7C)
+    u8 unk_104[0x54];
     u32 m_158;       // +0x158, 0x0047A81C replaces bits 16..23
     u8 unk_15C[0x10];
     nw::gfx::ResTextureCoordinatorData m_Coordinators[3];  // +0x16c, set by 0x00379E3C

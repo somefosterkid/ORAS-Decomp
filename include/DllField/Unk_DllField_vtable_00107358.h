@@ -3,14 +3,15 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107358_H
 
 #include "types.h"
+#include "MathTypes.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00107358_Poly {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(u32 a1, u32 a2, u32 a3);
-    virtual void vf3(u32 a1, u32 a2, u32 a3);
-    virtual void vf4(u32 a1, u32 a2, u32 a3);
+    virtual s32 vf3(Vec4 *pos, f32 *t, u32 a, Vec4 *out, s32 a5, s32 a6, s32 a7, s32 a8, f32 y, f32 x);
+    virtual void vf4(Vec4 *pos, s32 a2, Vec3 *out, Vec3 *a4, Vec3 *a5, s32 a6);
     virtual void vf5(u32 a1, u32 a2, u32 a3);
 };
 
@@ -42,16 +43,9 @@ public:
     Unk_DllField_vtable_00107358_Poly *m_4;  // +0x4, 12 fn, slots called 0x8,0xc,0x10,0x14
     u32 m_8;  // +0x8, 2 fn
     f32 m_c;  // +0xc, 3 fn
-    void * m_10;  // +0x10, 10 fn
-    u32 m_14;  // +0x14, 11 fn
-    f32 m_18;  // +0x18, 12 fn  // fieldinfer: was u32, 5 fn (asm)
-    f32 m_1c;  // +0x1c, 12 fn  // fieldinfer: was u32, 5 fn (asm)
-    f32 m_20;  // +0x20, 9 fn  // fieldinfer: was u32, 7 fn (asm)
-    f32 m_24;  // +0x24, 9 fn  // fieldinfer: was u32, 3 fn (asm)
-    f32 m_28;  // +0x28, 9 fn  // fieldinfer: was u32, 3 fn (asm)
-    u32 m_2c;  // +0x2c, 9 fn
-    u32 m_30;  // +0x30, 9 fn
-    u32 m_34;  // +0x34, 9 fn
+    Vec4 m_10;  // +0x10
+    Vec3 m_20;  // +0x20
+    Vec3 m_2c;  // +0x2c
     u8 unk_38[0x4];
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn

@@ -33,7 +33,7 @@ public:
     virtual void vf3();
     virtual void vf4(u32 a1);
     virtual void vf5();
-    virtual void vf6(u32 a1, f32 f0);
+    virtual bool vf6(u32 index);  // slot 6: play motion index (no f32: s0 is not set at its calls, DllField 0x0003B330, 0x0003BC08)
     virtual void vf7(u32 a1, u32 a2);
     virtual void vf8(u32 a1, u32 a2, u32 a3);
 

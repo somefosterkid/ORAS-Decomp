@@ -11,6 +11,6 @@ extern "C" s32 sub_DllSequence_000002F8(...);
 
 
 extern "C" void sub_DllSequence_00004FE0(Unk_sub_DllSequence_00004FE0_Arg0 *arg0) {
-    arg0->m_38 = sub_DllSequence_0000A904();
+    arg0->m_38 = sub_DllSequence_0000A904(reinterpret_cast<Unk_DllSequence_TweenBase *>(arg0));
     sub_DllSequence_000002F8(arg0->m_3c, &arg0->m_2c);
 }

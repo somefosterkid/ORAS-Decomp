@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLKAWAIGARI_SUB_DLLKAWAIGARI_000009E0_H
+#define INCLUDE_DLLKAWAIGARI_SUB_DLLKAWAIGARI_000009E0_H
+
+#include "types.h"
+
+extern "C" u32 sub_DllKawaigari_000009E0(u32 time);
+
+#endif

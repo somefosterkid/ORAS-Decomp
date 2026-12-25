@@ -7,8 +7,7 @@
 struct Unk_DllBoxSearch_struct_000005C0_28_0;
 struct Unk_DllBoxSearch_struct_000005C0_28_4;
 struct Unk_DllBoxSearch_struct_000005C0_28_48;
-struct Unk_DllBoxSearch_struct_000005C0_28_4C;
-struct Unk_DllBoxSearch_struct_000005C0_28_58;
+struct Unk_main_struct_004EDC68;
 
 struct Unk_DllBoxSearch_struct_000005C0_28 {
     Unk_DllBoxSearch_struct_000005C0_28_0 *m_0;
@@ -38,14 +37,13 @@ struct Unk_DllBoxSearch_struct_000005C0_28 {
     u16 m_44;
     s16 m_46;
     Unk_DllBoxSearch_struct_000005C0_28_48 *m_48;
-    Unk_DllBoxSearch_struct_000005C0_28_4C *m_4c;
-    u32 m_50;
-    u32 m_54;
-    Unk_DllBoxSearch_struct_000005C0_28_58 *m_58;
-    u32 m_5c;
-    u32 m_60;
-    u32 m_64;
-    u8 pad_68[0x68];
+    Unk_main_struct_004EDC68 *m_4c;  // code table of the u8 list (sub_004EDCE4, sub_004EDC68)
+    u8 *m_50;   // codes found by sub_DllBoxSearch_000038B8
+    u32 m_54;   // number of entries in m_50
+    Unk_main_struct_004EDC68 *m_58;  // code table of the u16 list
+    u16 *m_5c;  // codes found by sub_DllBoxSearch_00002BA0
+    u32 m_60;   // number of entries in m_5c
+    u32 m_64[27];
     u8 m_d0;
     u8 m_d1;
     u8 m_d2;

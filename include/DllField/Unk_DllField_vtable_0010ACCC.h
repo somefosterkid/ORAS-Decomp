@@ -22,6 +22,21 @@ struct Unk_DllField_0010ACCC_Link {
 };
 
 // bases: PssSubProcBase at +0x0, two interfaces at +0x38 and +0x50
+// the record DllField:0x00070040 writes into m_28any
+struct Unk_DllField_ACCCReq {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u8 m_0c;
+    u8 m_0d;
+    u8 m_0e;
+    u16 m_10;
+    u8 *m_14;
+    u32 m_18;
+    u8 m_1c;
+    u8 m_1d;
+};
+
 struct Unk_DllField_vtable_0010ACCC : public Unk_DllField_vtable_0010AA50,
                                       public Unk_DllField_SubProcIface38,
                                       public Unk_DllField_SubProcListener50 {
@@ -36,7 +51,7 @@ struct Unk_DllField_vtable_0010ACCC : public Unk_DllField_vtable_0010AA50,
     void* m_5c;   // +0x5c [ldr]
     u32 m_60;   // +0x60 [ldr]
     u32 m_64;   // +0x64 [ldr]
-    u8 unk_68[0x4];
+    class Unk_FieldUnit_0016BD7C *m_68;   // +0x68 (DllField:0x00070040)
     void* m_6c;   // +0x6c [ldr]
     f32 m_70;  // fieldinfer: +0x70, 1 fn (asm)
     u8 unk_74[0x3bc];

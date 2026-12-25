@@ -41,9 +41,12 @@ public:
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9();
 };
-class Unk_main_FileStream_0041457C : public Unk_main_FileBase_0041457C, public virtual Unk_main_IStream_0041457C {
+// the level in between: the game's table of tables has the final virtual base entry at index 3
+class Unk_main_InStream_0041457C : public virtual Unk_main_IStream_0041457C {
+};
+
+class Unk_main_FileStream_0041457C : public Unk_main_FileBase_0041457C, public Unk_main_InStream_0041457C {
 public:
     Unk_main_FileStream_0041457C() {}
 };

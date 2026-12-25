@@ -17,24 +17,28 @@ struct Unk_DllField_vtable_0010AFE8_Poly {
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
 //   base ...::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
+struct Unk_main_Heap;
+extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);  // import stub of the allocating new
+
 class Unk_DllField_vtable_0010AFE8 : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC {
 public:
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_DllField_000001F8(size, heap); }
+    Unk_DllField_vtable_0010AFE8() {}
     virtual ~Unk_DllField_vtable_0010AFE8();  // slots 0,1
     virtual void vf3();  // slot 3 (overrides the base)
-    u8 unk_40[0x10];
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0x3];
-    u32 m_54;
+    f32 m_54;
     u8 unk_58[0x4];
-    u8 m_5c;  // +0x5c, 1 fn
-    u8 m_5d;  // fieldinfer: +0x5d, 1 fn (asm)
-    s8 m_5e;  // fieldinfer: +0x5e, 1 fn (asm)
-    u8 unk_5F[0x1];
+    union {  // +0x5c, a word that is also tested by its low byte (DllField:0x0006F33C)
+        u32 m_5c;
+        u8 m_5cbyte;
+    };
     u16 m_60;  // +0x60, classgrow: game access sites
     u8 unk_62[0x2];
     void * m_64;  // +0x64, 1 fn
-    u32 m_68;  // +0x68, 1 fn
-    u32 m_6c;  // +0x6c, 1 fn
+    f32 m_68;  // +0x68
+    f32 m_6c;  // +0x6c
     void *m_70;  // +0x70, classgrow: game access sites
     u8 unk_74[0x14];
     f32 m_88;  // fieldinfer: +0x88, 2 fn (asm)
@@ -45,7 +49,11 @@ public:
     f32 m_9c;  // fieldinfer: +0x9c, 1 fn (asm)
     f32 m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
     f32 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
-    u8 unk_A8[0x14];
+    f32 m_a8;  // +0xa8
+    f32 m_ac;
+    f32 m_b0;
+    f32 m_b4;
+    u8 unk_B8[0x4];
     u32 m_bc;  // +0xbc, 1 fn
     u8 m_c0;  // +0xc0, 1 fn
     u8 unk_C1[0x7];

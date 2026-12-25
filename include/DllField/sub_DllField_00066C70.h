@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllField_00066C70(s32 a0, s32 a1);
+struct Unk_DllField_00066C70;
+
+extern "C" void sub_DllField_00066C70(Unk_DllField_00066C70 *self, s32 arg);
 
 #endif

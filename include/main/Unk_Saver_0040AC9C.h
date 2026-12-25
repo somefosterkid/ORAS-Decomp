@@ -2,36 +2,14 @@
 #define INCLUDE_UNK_SAVER_0040AC9C_H
 #include "types.h"
 #include "main/Unk_sub_main_00410C78_Arg0.h"
+#include "Unk_main_vtable_005DF6B8.h"
 
-struct Unk_Saver_0040AC9C;
 struct Unk_Rec16_00410DD8 {
     u32 m_0[4];
 };
 
-extern "C" void sub_main_0040AC9C(Unk_Saver_0040AC9C *self, s32 a, u8 b, s32 c, s32 d);
-extern "C" void sub_main_0040ADB8(Unk_Saver_0040AC9C *self);
-
-// stack object built by sub_0040AC9C and torn down by sub_0040ADB8
-struct Unk_Saver_0040AC9C {
-    u32 m_0;
-    u8 m_4;
-    s32 m_8;
-    u8 pad_c[0x14];
-    Unk_sub_main_00410C78_Arg0 m_20;
-    u8 pad_28[8];
-    Unk_Rec16_00410DD8 *m_30;
-    u8 pad_34[0x45];
-    s8 m_79;
-    u8 m_7a;
-    u8 pad_7b[0x11];
-    s32 m_8c;
-    s32 m_90;
-    s32 m_94;
-
-    Unk_Saver_0040AC9C(s32 a, u8 b, s32 c, s32 d) { sub_main_0040AC9C(this, a, b, c, d); }
-    ~Unk_Saver_0040AC9C() { sub_main_0040ADB8(this); }
-    void SetRec(Unk_Rec16_00410DD8 *rec) { m_30 = rec; }
-};
+// the writer object, one definition in Unk_main_vtable_005DF6B8.h
+typedef Unk_main_vtable_005DF6B8 Unk_Saver_0040AC9C;
 
 struct Unk_Pair_00410DA8 {
     u32 m_0;
@@ -56,7 +34,7 @@ struct Unk_Arg_00417A40 {
     s32 m_14;
     u8 m_18;
     u8 m_19;
-    s32 m_1c;
+    const void *m_1c;  // picture data, first argument of the writer's constructor
     s32 m_20;
     s32 m_24;
     u8 m_28;

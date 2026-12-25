@@ -5,6 +5,8 @@
 #include "types.h"
 #include "iface/Unk_iface_tool_seqeditor_SeqFileCallback.h"
 struct Unk_DllSequence_vtable_00019558_C;
+struct Unk_main_Heap;
+struct Unk_SeqPlayerSys;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_00019558_Poly {
@@ -21,8 +23,8 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, classgrow: game access sites
-    void *m_8;  // +0x8, classgrow: game access sites
+    Unk_main_Heap *m_4;  // +0x4, classgrow: game access sites
+    Unk_SeqPlayerSys *m_8;  // +0x8, classgrow: game access sites
     Unk_DllSequence_vtable_00019558_C *m_c;  // +0xc, 3 fn
     void * m_10;  // +0x10, 2 fn
     Unk_DllSequence_vtable_00019558_Poly *m_14;  // +0x14, 1 fn, slots called 0x4

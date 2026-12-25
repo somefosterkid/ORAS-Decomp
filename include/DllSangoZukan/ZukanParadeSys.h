@@ -64,10 +64,17 @@ struct ZukanParadeMons {
     u32 unk_c;
 };
 
+// object released through its virtual destructor
+struct ZukanParadePart {
+    virtual ~ZukanParadePart();
+};
+
 struct ZukanParadeEntry {
-    u8 unk_0[0x10];
-    u32 m_10;
-    u32 m_14;
+    u8 unk_0[0x8];
+    Unk_main_Heap *m_8;
+    Unk_main_Heap *m_c;
+    ZukanParadePart *m_10;
+    ZukanParadePart *m_14;
     ZukanParadeMons m_18;
     u8 m_28;
     u8 m_29;

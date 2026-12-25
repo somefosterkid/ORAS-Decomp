@@ -10,7 +10,8 @@ struct Unk_sub_main_0041DD0C_Src {
 struct Unk_sub_main_0041DD0C_Info {
     u32 m_0;
     s16 m_4;
-    u8 pad_6[0x12];
+    u8 pad_6[0x10];
+    s16 m_16;
     s16 m_18;
     s16 m_1A;
     u8 pad_1C[0x24];

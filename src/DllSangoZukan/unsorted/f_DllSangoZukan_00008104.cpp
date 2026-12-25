@@ -4,9 +4,9 @@
 #include "gdata/DllSangoZukan.h"
 
 void* Zukan_BufferInit(void* mem, u32 a, void* heap);
-void Zukan_BufferBind(u32 a, u32 b, void* c);
+void Zukan_BufferBind(Unk_ZukanLinkMsg *a, u32 b, void* c);
 void* sub_00352478(void* mem);
-void sub_00347E48(void* obj, void* heap, void* a, void* host, u32 b, u32 c);
+void sub_00347E48(void* obj, void* heap, void* a, void* host, void* b, void* c);
 void sub_00352194(void* obj, void* a, u32 b, void* data);
 
 // step function of the Zukan list screen: starts the player and advances the step at +0x4C
@@ -21,15 +21,15 @@ void f_DllSangoZukan_00008104(Unk_DllSangoZukan_vtable_00030B40* s) {
         p = Zukan_BufferInit(p, 0x200, s->m_heap);
     }
     s->m_199c = p;
-    Unk_ZukanCtx34* c34 = s->m_ctx->m_34;
-    Zukan_BufferBind(c34->m_slots[c34->m_e0], 0x76, p);
+    Unk_ZukanLinkList* c34 = s->m_ctx->m_34;
+    Zukan_BufferBind(c34->Msg(), 0x76, p);
     void* q = sub_001235A8(0x74, s->m_heap);
     if (q) {
         q = sub_00352478(q);
     }
     s->m_1990 = (Unk_ZukanPlayer*)q;
-    Unk_DllSangoZukan_Context* c = s->m_ctx;
-    sub_00347E48(q, s->m_heap, s->m_14, c->m_host, c->m_1c->m_50, c->m_0);
+    Unk_ZukanLink* c = s->m_ctx;
+    sub_00347E48(q, s->m_heap, s->m_14, c->m_8, c->m_target->m_50, c->m_0);
     sub_00352194(s->m_1990, s->m_c, 1, &data_DllSangoZukan_00037EC0);
     s->m_1990->vf4(0);
     s->m_1998 = 0;

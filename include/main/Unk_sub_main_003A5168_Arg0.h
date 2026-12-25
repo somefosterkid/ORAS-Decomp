@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+struct Unk_main_vtable_005DC398;
+
 struct Unk_sub_main_003A5168_Arg0 {
     u8 pad_0[1624];
-    s32 *m_658;   // m_65c entries
+    Unk_main_vtable_005DC398 **m_658;   // m_65c entries
     u8 m_65c;
 };
 

@@ -27,33 +27,12 @@ struct BGSeason {
     f32 m_rate; // +0x04
 };
 
-struct BGColor : Vec4 {
-    BGColor() {
-        x = 0.0f;
-        y = 0.0f;
-        z = 0.0f;
-        w = 1.0f;
-    }
-};
-
 // a color built from a table row
 struct BGRgba {
     Vec3 m_rgb;
     f32 m_a;
+    BGRgba() {}
     BGRgba(const Vec3 &v) : m_rgb(v), m_a(1.0f) {}
-};
-
-struct BGColorPair {
-    BGColor m_0;
-    BGColor m_1;
-};
-
-struct BGPos : Vec3 {
-    BGPos(const f32 &x_, const f32 &y_, const f32 &z_) {
-        x = x_;
-        y = y_;
-        z = z_;
-    }
 };
 
 struct BGFadeParam {

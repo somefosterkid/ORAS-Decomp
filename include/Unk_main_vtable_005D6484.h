@@ -3,14 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D6484_H
 
 #include "types.h"
+#include "Unk_main_NexBases.h"
 
 
 // module code.bin; vtable of 16 slots
 // RTTI: ...::DirectTransport
 //   base ...::SystemComponent at +0x0
-class Unk_main_vtable_005D6484 {
+class Unk_main_vtable_005D6484 : public Unk_main_SystemComponent_00241490 {
 public:
     virtual ~Unk_main_vtable_005D6484();  // slots 0,1
+    void sub_0024127C();  // code.bin:0024127C, first thing the destructor does
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
@@ -25,10 +27,6 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    u8 unk_4[0x10];
-    u16 m_14;  // +0x14, 3 fn
-    u8 unk_16[0x2];
-    u32 m_18;  // +0x18, 1 fn
 };
 
 // 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent

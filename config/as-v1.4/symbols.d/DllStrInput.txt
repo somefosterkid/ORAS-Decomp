@@ -1,0 +1,3 @@
+# DllStrInput: names for match.py (tools/g6/symbols.py add)
+__cxa_guard_acquire = DllStrInput:0x000003E8
+__cxa_guard_release = DllStrInput:0x000003F0

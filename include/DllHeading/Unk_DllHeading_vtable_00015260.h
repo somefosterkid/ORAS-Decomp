@@ -5,6 +5,7 @@
 #include "types.h"
 #include "main/Unk_0014D580.h"
 #include "Unk_main_LytUtil.h"
+#include "DllHeading/PartDraw.h"
 
 
 // module DllHeading; vtable of 2 slots
@@ -19,6 +20,9 @@ public:
     s32 m_14;  // +0x14, released with sub_00372174
     u8 m_18;  // +0x18, cleared by the ctor
     s32 m_1c;  // +0x1c, -1 from the ctor
+    Unk_DllHeading_Core* Core() const { return static_cast<Unk_DllHeading_Core*>(m_c); }
+    const Unk_DllHeading_Info* Info() const { return Core()->m_info; }
+    void Draw() { Unk_DllHeading_DrawBoth(m_10, m_c->m_10); }
 };
 
 // 32-bit layout: at least 0x20 bytes (highest member seen); allocation sites disagree or are absent

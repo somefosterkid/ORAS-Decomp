@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLE_STRUCT_000D26E8_H
 
 #include "types.h"
+struct Unk_DllBattle_PokeParam;
 
 struct Unk_DllBattle_struct_000D26E8 {
     u8 m_0;
@@ -13,7 +14,7 @@ struct Unk_DllBattle_struct_000D26E8 {
     u8 m_5;
     u8 m_6;
     u8 pad_7[0x1];
-    u32 m_8;
+    Unk_DllBattle_PokeParam *m_8;
     u32 m_c;
     u32 m_10;
     u32 m_14;

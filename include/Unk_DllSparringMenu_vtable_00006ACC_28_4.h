@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+struct Unk_main_vtable_005DCC80_Target;
+
 struct Unk_DllSparringMenu_vtable_00006ACC_28_4 {
     u8 pad_0[24];
-    s32 m_18;
+    Unk_main_vtable_005DCC80_Target *m_18;
 };
 
 #endif

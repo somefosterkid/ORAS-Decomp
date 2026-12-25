@@ -123,7 +123,7 @@
 #include "main/Unk_sub_003AB5A0_Arg0.h"
 #include "main/Unk_sub_003AB5B0_Arg0.h"
 #include "main/Unk_sub_003AB5C4_Arg0.h"
-#include "main/Unk_sub_003AB610_Arg0.h"
+#include "CroSceneTypes.h"
 #include "main/Unk_sub_003B0788_Arg0.h"
 #include "main/Unk_sub_003BB1F4_Arg0.h"
 #include "main/Unk_sub_003BB214_Arg0.h"
@@ -997,7 +997,7 @@ u32 sub_003AB5C4(Unk_sub_003AB5C4_Arg0 *a0)
 }
 
 //! 0x003AB610 sub_003AB610
-u32 sub_003AB610(Unk_sub_003AB610_Arg0 *a0, u32 a1)
+CroScene *sub_003AB610(CroSceneOwner *a0, CroScene *a1)
 {
     a0->m_8 = (u8)1;
     a0->m_c = a1;

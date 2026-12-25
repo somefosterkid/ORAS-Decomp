@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPssMainMenu_000001C8(s32 a0);
+struct PssMainMenuSub;
+
+extern "C" s32 sub_DllPssMainMenu_000001C8(PssMainMenuSub *a0, s32 a1);
 
 #endif

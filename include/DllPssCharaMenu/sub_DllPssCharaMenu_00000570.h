@@ -1,0 +1,5 @@
+#ifndef DLLPSSCHARAMENU_SUB_DLLPSSCHARAMENU_00000570_H
+#define DLLPSSCHARAMENU_SUB_DLLPSSCHARAMENU_00000570_H
+#include "types.h"
+extern "C" s32 sub_DllPssCharaMenu_00000570(void *self);
+#endif

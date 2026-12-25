@@ -2,6 +2,7 @@
 //! DllPssRuleSelect:0x00000B2C sub_DllPssRuleSelect_00000B2C
 #include "types.h"
 #include "DllPssRuleSelect/Unk_DllPssRuleSelectVtable_000032E8.h"
+#include "DllPssRuleSelect/Unk_DllPssRuleSelectVtable_000032A0.h"
 extern "C" void sub_DllPssRuleSelect_00000248(void *lyt, int id, s32 msg, int flag);
 extern "C" void sub_DllPssRuleSelect_00000250(void *lyt, int a, s32 msg, int b, int c);
 extern "C" void sub_DllPssRuleSelect_000016DC(Unk_DllPssRuleSelectVtable_000032E8 *self, int v);

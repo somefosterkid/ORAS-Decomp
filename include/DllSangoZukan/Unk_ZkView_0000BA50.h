@@ -74,6 +74,7 @@ struct Unk_ZkSub1C_0000BA50 {
     void *m_38;
     u8 pad_3c[0x44 - 0x3C];
     u8 m_44;
+    void Set44(u8 v);  // removed setter of m_44
 };
 
 struct Unk_ZkSelf_0000BA50 {

@@ -3,15 +3,15 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D8B0C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D6470.h"
 
 
 // module code.bin; vtable of 3 slots
 // RTTI: ...::RankingDDLDeclarations
 //   base ...::DDLDeclarations at +0x0 (Unk_main_vtable_005D6470)
-class Unk_main_vtable_005D8B0C {
+class Unk_main_vtable_005D8B0C : public Unk_main_vtable_005D6470 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    Unk_main_vtable_005D8B0C();  // ctor code.bin:0027CA54
     virtual void vf2();  // slot 2
 };
 

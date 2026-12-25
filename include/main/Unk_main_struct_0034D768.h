@@ -4,11 +4,19 @@
 
 #include "types.h"
 
+class Unk_main_Heap;
+struct Unk_main_vtable_005DE89C;
+
 struct Unk_main_struct_0034D768 {
-    u8 unk_0[0x4];
-    Unk_DllField_vtable_00107604 *m_4;  // +0x4, classgrow: game access sites
-    void *m_8;
-    u8 unk_C[0xc];
+    Unk_main_Heap *m_0;  // +0x0
+    s32 m_4;                          // +0x4, classgrow: game access sites
+    Unk_main_vtable_005DE89C *m_8;  // +0x8, the view object
+    u32 *m_c;                       // +0xc, m_10 entries
+    u32 m_10;
+    u8 m_14;
+    u8 m_15;
+    u8 m_16;
+    u8 m_17;
     u32 m_18;  // +0x18, classgrow: game access sites
     u16 m_1c;  // +0x1c, classgrow: game access sites
     u16 m_1e;  // +0x1e, classgrow: game access sites

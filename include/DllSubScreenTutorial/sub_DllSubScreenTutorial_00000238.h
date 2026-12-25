@@ -1,0 +1,7 @@
+#ifndef DLLSUBSCREENTUTORIAL_SUB_DLLSUBSCREENTUTORIAL_00000238_H
+#define DLLSUBSCREENTUTORIAL_SUB_DLLSUBSCREENTUTORIAL_00000238_H
+#include "types.h"
+
+struct Unk_DllSubScreenTutorial_vtable_000022B0_Poly;
+extern "C" s16 sub_DllSubScreenTutorial_00000238(Unk_DllSubScreenTutorial_vtable_000022B0_Poly *p);
+#endif

@@ -8,7 +8,7 @@ extern "C" void sub_main_004427F0(void *p);
 extern "C" void sub_main_0043CA1C(netapp::pgl::PGLConnector *self)
 {
   if (self->m_initialized != '\0') {
-    void *&c = self->m_httpClient;
+    Unk_004E6F54 *&c = self->m_httpClient;
     if (c != 0) {
       sub_main_004427AC(c,self);
       sub_main_004427F0(c);

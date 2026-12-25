@@ -52,9 +52,12 @@ struct Unk_DllBattle_Target_000AB904 {
     virtual int vf10(u8 id);
     u8 unk_4[0x20];
     signed char m_24 : 8;
+    signed char Get24() const;  // removed getter of m_24
     u8 unk_25[0xb4];
     u8 m_d9;
+    u8 GetD9() const;  // removed getter of m_d9
     u8 m_da;
+    u8 GetDA() const;  // removed getter of m_da
 };
 struct Unk_DllBattle_Sel_000AB904 {
     Unk_DllBattle_Mode_000AB904 *m_0;

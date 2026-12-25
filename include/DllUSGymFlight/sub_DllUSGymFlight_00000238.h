@@ -1,0 +1,7 @@
+#ifndef INCLUDE_DLLUSGYMFLIGHT_SUB_DLLUSGYMFLIGHT_00000238_H
+#define INCLUDE_DLLUSGYMFLIGHT_SUB_DLLUSGYMFLIGHT_00000238_H
+#include "types.h"
+
+extern "C" s32 sub_DllUSGymFlight_00000238(void *p, void *obj, u32 a);
+
+#endif

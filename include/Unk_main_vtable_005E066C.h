@@ -5,19 +5,19 @@
 #include "types.h"
 
 
-class Unk_main_vtable_005DF63C;
 
 // module code.bin; vtable of 2 slots
 // RTTI: xy_snd::VoicePlayer
+struct Unk_MainStateSub;
 class Unk_main_vtable_005DD5D4;  // classgrow: pointee of a member
 class Unk_main_vtable_005E066C {
 public:
     virtual ~Unk_main_vtable_005E066C();  // slots 0,1
-    void * m_4;  // +0x4, 1 fn
+    Unk_MainStateSub *m_4;  // +0x4, the main state record
     u8 m_8;  // +0x8, 1 fn
     u8 unk_9[0x3];
     Unk_main_vtable_005DD5D4 *m_c;  // +0xc, classgrow: game access sites
-    Unk_main_vtable_005DF63C *m_10;  // +0x10, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    s32 m_10;  // +0x10, message id given to sub_main_00115904
     u8 unk_14[0x4];
     u8 m_18;  // +0x18, 1 fn
     u8 m_19;  // +0x19, 1 fn

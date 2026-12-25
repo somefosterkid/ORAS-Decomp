@@ -33,7 +33,9 @@ struct Unk_main_vtable_005DDC90_Poly {
 class Unk_main_vtable_005DDC90 {
 public:
     static void *operator new(size_t size, Unk_main_Heap *heap) throw() {
-        return sub_0012BB30(heap, size, heap->vf7(), 1);
+        u32 n = size;   // the size stays in a register across the alignment call
+        int align = heap->vf7();
+        return sub_0012BB30(heap, n, align, 1);
     }
     // 0x00382794: builds the three contexts from a settings record
     Unk_main_vtable_005DDC90(nw::os::IAllocator *allocator, const Unk_main_Build_003904B8_Rec *rec);

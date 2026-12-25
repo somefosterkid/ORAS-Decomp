@@ -4,6 +4,9 @@
 
 #include "types.h"
 
+struct Unk_SoundParamHook;
+struct Unk_sub_004C0540_Arg0;
+
 
 // module code.bin; vtable of 6 slots
 // RTTI: nw::snd::SoundArchive
@@ -15,8 +18,8 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
+    Unk_sub_004C0540_Arg0 *m_4;  // +0x4, reads the item records
+    Unk_SoundParamHook *m_8;  // +0x8, replaces the parameters of single items (0x001529E0)
     u8 m_c;  // +0xc, 1 fn
     u8 m_d;  // +0xd, 1 fn
     u8 unk_E[0xfe];

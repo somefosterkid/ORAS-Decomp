@@ -22,6 +22,11 @@ inline s32 AtomicAdd(s32* p, s32 v) {
 }
 #endif
 
+// Plain store of a new count (g6t3478): the NEX constructors store 0 and then 1.
+inline void AtomicSet(s32* p, s32 v) {
+    *p = v;
+}
+
 inline s32 AtomicInc(s32* p) {
     return AtomicAdd(p, 1);
 }

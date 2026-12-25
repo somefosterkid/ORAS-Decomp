@@ -31,7 +31,7 @@ extern "C" s32 sub_DllTitle_00017078(Unk_sub_DllTitle_00017078_Arg0 *arg0) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r5;
-    s32 temp_r5_2;
+    void *temp_r5_2;
     s32 temp_r6;
     s32 var_r0;
     s32 var_r0_2;

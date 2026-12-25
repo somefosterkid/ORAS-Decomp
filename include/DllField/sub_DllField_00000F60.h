@@ -1,0 +1,5 @@
+#ifndef INCLUDE_DLLFIELD_SUB_DLLFIELD_00000F60_H
+#define INCLUDE_DLLFIELD_SUB_DLLFIELD_00000F60_H
+#include "types.h"
+extern "C" f32 sub_DllField_00000F60(f32 x);
+#endif

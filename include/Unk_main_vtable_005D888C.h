@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D888C_H
 
 #include "types.h"
+#include "Unk_main_NexBases.h"
 
 
 class Unk_main_vtable_005DEF6C;

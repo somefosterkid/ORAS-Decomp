@@ -4,6 +4,20 @@
 
 #include "types.h"
 
+// what an entry points at
+struct Unk_DllTitle_FrameInfo_0000E3D8 {
+    u64 m_0;
+    u8 unk_8[8];
+    u8 m_10;
+    s8 m_11;
+};
+
+struct Unk_DllTitle_struct_0000E3D8_Entry {
+    u32 m_0;
+    Unk_DllTitle_FrameInfo_0000E3D8 *m_4;
+    u8 m_8[8];
+};
+
 struct Unk_DllTitle_struct_0000E3D8 {
     u8 unk_0[0x8];
     u32 m_8;  // +0x8, classgrow: game access sites
@@ -11,7 +25,7 @@ struct Unk_DllTitle_struct_0000E3D8 {
     u32 m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, classgrow: game access sites
     u8 unk_18[0x18];
-    u8 *m_30;
+    Unk_DllTitle_struct_0000E3D8_Entry *m_30;
     u32 m_34;
     u32 m_38;  // +0x38, classgrow: game access sites
     u32 m_3c;

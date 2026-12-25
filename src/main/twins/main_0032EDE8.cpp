@@ -125,7 +125,6 @@
 #include "main/Unk_sub_003AB5A0_Arg0.h"
 #include "main/Unk_sub_003AB5B0_Arg0.h"
 #include "main/Unk_sub_003AB5C4_Arg0.h"
-#include "main/Unk_sub_003AB610_Arg0.h"
 #include "main/Unk_sub_003B0788_Arg0.h"
 #include "main/Unk_sub_003BB1F4_Arg0.h"
 #include "main/Unk_sub_003BB214_Arg0.h"

@@ -31,19 +31,17 @@ public:
     u32 m_4;  // 1 fn
     u32 m_8;  // 2 fn
     u32 m_C;  // 3 fn
-    u8 unk_10[0x4];
+    u32 m_10;  // the receive event's handle (its address goes to sub_002DDF14)
     u32 m_14;  // 2 fn
     u32 m_18;  // 2 fn
-    u8 unk_1C[0x4];
+    u32 m_1C;  // the picture's buffer (sub_DllKawaigari_0001F5C8)
     u32 m_20;  // 1 fn
     u32 m_24;  // 1 fn
     u32 m_28;  // 3 fn
     Unk_DllKawaigari_LockedState m_2C;  // 3 fn
-    u32 m_3C;  // 1 fn
-    u8 unk_40[0xc];
-    u32 m_4C;  // 1 fn
-    u32 m_50;  // 1 fn
-    u8 unk_54[0xc];
+    Unk_DllKawaigari_LockedState m_3C;  // set to 1 with each picture (sub_DllKawaigari_0001F5C8)
+    Unk_DllKawaigari_LockedState m_4C;  // the camera is stopped: start it again (sub_DllKawaigari_0001F5C8)
+    u8 unk_5C[0x4];
     u32 m_60;  // 1 fn
     u8 unk_64[0x4];
     u32 m_68;  // 1 fn

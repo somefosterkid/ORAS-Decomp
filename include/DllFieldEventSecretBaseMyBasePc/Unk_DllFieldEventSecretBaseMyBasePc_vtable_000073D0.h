@@ -17,7 +17,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073D0_4 *m_4;  // +0x4, 2 fn
+    // m_4, the owner, is the base class's member
     u8 m_8;  // +0x8, 1 fn
     u8 unk_9[0x3];
     u32 m_c;  // +0xc, 1 fn

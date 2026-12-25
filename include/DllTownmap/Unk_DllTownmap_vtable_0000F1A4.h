@@ -10,6 +10,7 @@
 
 // Names are guesses; only the offsets are the game's.
 struct Unk_DllTownmap_vtable_0000F2E0_Poly;
+struct Unk_Table3C;
 struct Unk_DllTownmap_vtable_0000F1A4;
 class Unk_DllTownmap_vtable_0000F4B4;
 
@@ -18,7 +19,8 @@ struct Unk_DllTownmap_Sink {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3(u32 a, u32 b);
-    virtual void vf4(const Unk_DllTownmap_Touch *touch);
+    virtual void vf4(s32 spot);
+    virtual void vf5(s32 spot);
 };
 
 struct Unk_DllTownmap_Entry00005EE4 {
@@ -51,35 +53,49 @@ struct Unk_DllTownmap_Listeners88 {
 };
 
 struct Unk_DllTownmap_Table {
-    u8 pad_0[0xb4];
-    u8 m_b4;                 // selected flag
+    u8 pad_0[0x98];
+    void* m_98;              // +0x98 scroll cursor (main:004C64A4 gives the line in view)
+    u8 pad_9c[0xa4 - 0x9c];
+    s32 m_a4;
+    u8 pad_a8[0xb4 - 0xa8];
+    s8 m_b4;                 // selected flag (read with ldrsb)
     u8 pad_b5[3];
     Unk_DllTownmap_Row m_rows[31];
-    u32 m_590;
-    u8 pad_594[0x5a8 - 0x594];
+    u32 m_590;               // number of rows
+    u8 pad_594[2];
+    u16 m_596;               // row of the first line in view
+    u8 pad_598[0x5a8 - 0x598];
     Unk_DllTownmap_Listeners8C m_5a8;
     u8 pad_5b0[4];
+    __forceinline void SetSelected(bool on) { m_b4 = on ? 1 : 0; }
     inline void SetListeners(Unk_DllTownmap_vtable_0000F1A4* view);
 };
 
 struct Unk_DllTownmap_RowB {
+    u8 pad_0[4];
     u16 m_id;
-    u8 pad_2[2];
+    u8 pad_6[2];
     u32 m_flag;
-    u8 pad_8[0xa0 - 8];
+    u8 pad_c[0xa0 - 0xc];
 };
 
 struct Unk_DllTownmap_TableB {
-    u8 pad_0[0xac];
-    u8 m_ac;                 // selected flag
-    u8 pad_ad[0xb4 - 0xad];
-    Unk_DllTownmap_RowB m_rows[1];
-    u8 pad_154[0x32b0 - 0xb4 - 0xa0];
-    u32 m_32b0;
-    u8 pad_32b4[0x6308 - 0x32b4];
+    u8 pad_0[0x98];
+    void* m_98;              // +0x98 scroll cursor
+    u8 pad_9c[0xa4 - 0x9c];
+    s32 m_a4;
+    u8 pad_a8[0xac - 0xa8];
+    s8 m_ac;                 // selected flag (read with ldrsb)
+    u8 pad_ad[0xb0 - 0xad];
+    Unk_DllTownmap_RowB m_rows[80];
+    u32 m_32b0;              // number of rows
+    u8 pad_32b4[0x32ca - 0x32b4];
+    u16 m_32ca;              // row of the first line in view
+    u8 pad_32cc[0x6308 - 0x32cc];
     Unk_DllTownmap_Listener84* m_6308;
     Unk_DllTownmap_Listener90* m_630c;
     u8 pad_6310[0x10];
+    __forceinline void SetSelected(bool on) { m_ac = on ? 1 : 0; }
     inline void SetFirstListener(Unk_DllTownmap_vtable_0000F1A4* view);
     inline void SetSecondListener(Unk_DllTownmap_vtable_0000F1A4* view);
 };
@@ -87,22 +103,42 @@ struct Unk_DllTownmap_TableB {
 // the view made by DllTownmap:0000BFC0
 struct Unk_DllTownmap_Part0000BFC0 {
     u8 pad_0[0x7c];
-    u8 m_7c;                 // selected flag
-    u8 pad_7d[0xb8 - 0x7d];
+    s8 m_7c;                 // selected flag (read with ldrsb)
+    u8 pad_7d[0xb4 - 0x7d];
+    u16 m_b4;                // id of the place shown
+    u8 pad_b6[2];
     Unk_DllTownmap_Listener84* m_b8;
     u8 pad_bc[0xc4 - 0xbc];
     Unk_DllTownmap_Listener90* m_c4;
-    u8 pad_c8[0xd4 - 0xc8];
+    u8 pad_c8[0xd0 - 0xc8];
+    s32 m_d0;
+    __forceinline void SetSelected(bool on) { m_7c = on ? 1 : 0; }
     inline void SetFirstListener(Unk_DllTownmap_vtable_0000F1A4* view);
     inline void SetSecondListener(Unk_DllTownmap_vtable_0000F1A4* view);
 };
 
+struct Unk_DllTownmap_RowC {
+    u32 m_id;
+    u8 pad_4[8];
+    u32 m_c;
+};
+
 // the view made by DllTownmap:0000B484
 struct Unk_DllTownmap_Part0000B484 {
-    u8 pad_0[0xac];
-    u8 m_ac;                 // selected flag
-    u8 pad_ad[0x708 - 0xad];
+    u8 pad_0[0x98];
+    void* m_98;              // +0x98 scroll cursor
+    u8 pad_9c[0xa4 - 0x9c];
+    s32 m_a4;
+    u8 pad_a8[0xac - 0xa8];
+    s8 m_ac;                 // selected flag (read with ldrsb)
+    u8 pad_ad[3];
+    Unk_DllTownmap_RowC m_rows[100];
+    u32 m_6f0;               // number of rows
+    u8 pad_6f4[2];
+    u16 m_6f6;               // row of the first line in view
+    u8 pad_6f8[0x708 - 0x6f8];
     Unk_DllTownmap_Listeners88 m_708;
+    __forceinline void SetSelected(bool on) { m_ac = on ? 1 : 0; }
     inline void SetListeners(Unk_DllTownmap_vtable_0000F1A4* view);
 };
 
@@ -140,10 +176,10 @@ struct Unk_DllTownmap_vtable_0000F1A4 : public Unk_main_vtable_005DCCE8,
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void l78_3(const Unk_DllTownmap_Touch *touch);  // slot 16: overrides Unk_DllTownmap_Listener78 (its slot 3)
+    virtual void l78_3(s32 spot);  // slot 16: overrides Unk_DllTownmap_Listener78 (its slot 3)
     virtual void vf17();
     virtual void vf18();
-    virtual void vf19();
+    virtual void l80_0(s32 cmd);  // slot 19: overrides Unk_DllTownmap_Listener80
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
@@ -151,7 +187,7 @@ struct Unk_DllTownmap_vtable_0000F1A4 : public Unk_main_vtable_005DCCE8,
     void finish(Unk_DllTownmap_Context* a1, u8 a3);  // inlined: the end of both arms of the constructor
     Unk_DllTownmap_Window* window5c() const { return static_cast<Unk_DllTownmap_Window*>(m_5c); }
 
-    void* m_list94;          // +0x94 lookup table (queried with an id)
+    Unk_Table3C* m_list94;        // +0x94 lookup table (queried with an id)
     void* m_98;
     Unk_DllTownmap_Sink* m_sink9c;
     Unk_DllTownmap_vtable_0000F2E0_Poly* m_a0; // +0xA0 flag/effect holder (called with ids 0x24, 0xE, 0xF)
@@ -170,7 +206,7 @@ struct Unk_DllTownmap_vtable_0000F1A4 : public Unk_main_vtable_005DCCE8,
     u8 unk_cd[3];
     Unk_DllTownmap_Context* m_d0;
     s32 m_d4;                // +0xD4 mode (3 = special)
-    u32 m_d8;  // +0xd8, classgrow: game access sites
+    s32 m_d8;                // +0xD8 entry of the chosen spot (DllTownmap:00005FC4)
     s32 m_dc;                // +0xDC state (0 / 1)
     u32 m_e0;
     u8 m_e4;

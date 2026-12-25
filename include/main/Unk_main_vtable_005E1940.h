@@ -2,6 +2,7 @@
 #define MAIN_UNK_MAIN_VTABLE_005E1940_H
 
 #include "types.h"
+#include "main/Unk_main_0049F564.h"
 #include "main/Unk_00494C08.h"
 #include <stddef.h>
 #include "Unk_Rec8_00396570.h"
@@ -23,7 +24,7 @@ public:
     virtual void vf18(u32 flag);
     virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22();
     virtual s32 vf23(s32 id); virtual void vf24(); virtual void vf25();
-    virtual u32 vf26();
+    virtual u32 vf26(s32 index);
     virtual void vf27();
     virtual void vf28(s32 a, u32 b);
     virtual void vf29(); virtual void vf30(); virtual void vf31(); virtual void vf32();
@@ -154,8 +155,26 @@ public:
     };
 };
 
+// the 0xC-byte key of a table entry, also what a screen is opened with (0x0049F564 compares two)
+struct Unk_main_005E1940_Source {
+    s8 m_0;
+    s8 m_1;
+    s8 m_2;
+    u8 m_3;
+    s16 m_index4;
+    s16 m_6;
+    const Unk_main_0049F564_Data* m_data8;
+};
+
+// a key with the data block it was given a copy of (0x0049E990 fills one from a key)
+struct Unk_main_0049F564_Store {
+    Unk_main_005E1940_Source m_key;
+    Unk_main_0049F564_Data m_data;  // +0xc
+};
+
 struct Unk_main_005E1940_Entry {
-    u8 unk_0[0x20];
+    u8 unk_0[0x14];
+    Unk_main_005E1940_Source m_14;
     Unk_main_005E1940_Device* m_device20;
 };
 
@@ -170,11 +189,6 @@ struct Unk_main_005E1940_Manager {
     Unk_main_005E1940_Table* m_table3C;
 };
 
-struct Unk_main_005E1940_Source {
-    u8 unk_0[4];
-    s16 m_index4;
-    const void* m_data8;
-};
 struct Unk_main_005E1940_Matrix { u8 unk_0[0x10]; };
 extern "C" Unk_main_005E1940_Matrix data_0062FC34[];
 s32 sub_0049F564(Unk_main_005E1940_Table* table, const Unk_main_005E1940_Source* src);
@@ -197,6 +211,19 @@ public:
 inline void* Unk_sub_0039BAA4::operator new(size_t size, Unk_main_Heap* heap) throw() { return sub_001235A8(size, heap); }
 extern "C" void sub_00396570(Unk_Rec8_00396570* rec);
 extern "C" const s32 data_005F4180[];
+
+// one of the model entries cleared by code.bin:004936BC (13, at +0x70 of 005E17F0) and 00497144 (14): 0xac bytes
+struct Unk_main_00497144_Entry {
+    s32 m_0;
+    s32 m_4;
+    s32 m_8;
+    s32 m_C[4];
+    s32 m_1C[4];
+    s32 m_2C[8];
+    s32 m_4C[8];
+    s32 m_6C[8];
+    s32 m_8C[8];
+};
 
 class Unk_main_vtable_005E1940 : public Unk_Base00494C08 {
 public:

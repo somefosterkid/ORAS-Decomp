@@ -2,12 +2,9 @@
 #define DLLPOKE3SELECT_POKE3SELECTTWEEN_H
 
 #include "types.h"
+#include "DllPoke3Select/Unk_DllPoke3SelectVtable_00007898.h"
 
 // A position tween (0x3c bytes), started by DllPoke3Select:00002814. The name is a guess.
-struct Poke3SelectTween {
-    u8 unk_0[0x30];
-    u8 m_30;
-    u8 unk_31[0xb];
-};
+typedef Unk_DllPoke3SelectVtable_00007898 Poke3SelectTween;
 
 #endif

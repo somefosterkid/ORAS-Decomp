@@ -4,7 +4,8 @@
 struct Unk_DllField_0008ADEC {
     u32 m_00;
     u32 m_04;
-    u8 pad_08[0x24];
+    u32 m_08;  // a direction (DllField:0x00021064 compares its low byte with the actor's)
+    u8 pad_0C[0x20];
 };
 struct Unk_DllField_0008ACC0_Elem {
     u8 pad_00[0x7C];

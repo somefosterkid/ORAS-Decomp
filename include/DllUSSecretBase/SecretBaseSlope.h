@@ -15,7 +15,8 @@
 
 struct SBTileCell {
     u8 m_kind;
-    u8 unk_1[3];
+    u8 unk_1[1];
+    u16 m_2;  // +0x2: attribute of the cell (0000FC88 hands it to stub 000008F0)
 };
 
 struct SBSlopeGrid {

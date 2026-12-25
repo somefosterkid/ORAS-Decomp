@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_Member3A7FF0.h"
 #include "UsGym.h"
+struct Unk_main_0012F9EC;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSGymWater_vtable_00003310_Poly {
@@ -96,7 +97,7 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     u8 unk_4[0x4];
-    UsGymCtx *m_8;              // +0x8, the field context
+    UsGymCtx *m_8;                           // +0x8, the field context
     u32 m_c;
     UsGymInstances *m_10;       // +0x10, the floor panels
     UsGymAnim **m_14;           // +0x14, one animation per panel
@@ -106,7 +107,7 @@ public:
     UsGymAnim *m_34[3];         // +0x34, bound to m_28
     UsGymModel *m_40;
     UsGymAnim *m_44;
-    void * m_48;
+    Unk_main_0012F9EC *m_48;
     Unk_main_Member3A7FF0 m_4c;  // +0x4c: member object, the destructor destroys it
     u8 unk_4D[0x3];
     void * m_50;

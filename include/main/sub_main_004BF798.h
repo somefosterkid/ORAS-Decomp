@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_main_004BF798(u32 a0, u32 a1);
+struct Unk_SndRefTable;
+
+extern "C" u8 *sub_main_004BF798(Unk_SndRefTable *table, u32 index);
 
 #endif

@@ -77,8 +77,8 @@ struct CurveKeys {
 
 struct CurveTarget {
     u8 m_00[0xD0];
-    u8 m_D0;              // current buffer bank
-    u8 m_D1[12];          // per slot: buffer has one bank per frame
+    bool m_D0;            // current buffer bank
+    s8 m_D1[12];          // per slot: buffer has one bank per frame
     u8 m_DD[7];
     void* m_E4[12][2];
     u8 m_144[0x60];
@@ -90,10 +90,18 @@ struct CurveTarget {
         return banks[m_D0 != 0];
     }
 
+    // the slot's current buffer, or 0 when the slot has one constant value
     void* GetBuffer(u32 slot) const {
         return m_D1[slot] ? m_E4[slot][m_D0 != 0] : 0;
     }
 };
+
+// *dst from a slot's constant value, when it has one
+inline void CurveLoadConst(f32* dst, const void* src) {
+    if (src) {
+        *dst = *static_cast<const f32*>(src);
+    }
+}
 
 inline f32 CurveFetch(const f32* values, u32 i, const f32& def) {
     return values ? values[i] : def;
@@ -115,6 +123,14 @@ inline CurveVec3 CurveScale(const CurveVec3& v, f32 w) {
     r.x = v.x * w;
     r.y = v.y * w;
     r.z = v.z * w;
+    return r;
+}
+
+inline CurveVec3 CurveAdd(const CurveVec3& a, const CurveVec3& b) {
+    CurveVec3 r;
+    r.x = a.x + b.x;
+    r.y = a.y + b.y;
+    r.z = a.z + b.z;
     return r;
 }
 

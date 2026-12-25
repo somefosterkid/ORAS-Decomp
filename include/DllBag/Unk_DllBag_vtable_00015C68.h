@@ -3,9 +3,47 @@
 
 #include "types.h"
 #include "DllBag/Unk_DllBag_MainSystemWork.h"
+#include "DllBag/Unk_DllBag_MainSystemView.h"
 #include "HeapNew.h"
 #include "Unk_main_vtable_005DD490.h"
 
+// What app::bag::MainSystem keeps from +0x8 to +0x57. The functions take its address once
+// (add rX, this, #8) and read work, item and page through it; the same members are also read
+// straight from this, so it is a member object and not a base.
+// +0x4 of the environment: only the list at +0x1c is read through it
+struct Unk_DllBag_MainSystemData {
+    u8 unk_0[0x1c];
+    void *m_1c;
+};
+
+struct Unk_DllBag_MainSystemEnv {
+    Unk_DllBag_MainSystemWork *m_0;
+    Unk_DllBag_MainSystemData *m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+    u32 m_14;
+    u32 m_18;
+    void *m_1c;  // the item list
+    void *m_20;
+    u32 m_24;
+    u8 unk_28[0x4];
+    u8 m_2c;
+    u8 m_2d;
+    u8 m_2e;
+    u8 unk_2F[0x1];
+    u16 m_30;  // 16 reads: != 0 is handed on as a flag
+    u8 unk_32[0x2];
+    s32 m_34;  // the open pocket (0..5), set by the constructor
+    s32 m_38;
+    s32 m_3c;  // the state to go to after the wait (31 writes)
+    s32 m_40;  // set to 1 once the fade of a state change has started
+    s32 m_44;  // set to 0 with it
+    void *m_48;  // argument of the next process, 0 from the constructor
+    s32 m_4c;  // its kind (3, 4), 0 from the constructor
+};
+
+// RTTI: app::bag::MainSystem
 // Unk_DllBag_vtable_00015C68 (module DllBag, as-rev2 vtable): generated from the code of its 6 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
@@ -18,40 +56,11 @@ public:
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2, DllBag:0000A0B4; parameters: lower bound from its code
     virtual void vf3();  // slot 3, DllBag:000072A8
     virtual ~Unk_DllBag_vtable_00015C68();  // slots 4,5 (D1,D0), DllBag:00011D98
-    u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
-    Unk_DllBag_MainSystemWork *m_8;  // +0x8, 28 fn (g6t374)
-    void *m_c;  // fieldinfer: +0xc, 1 fn (asm)
-    u32 m_10;  // fieldinfer: +0x10, 2 fn (asm)
-    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
-    u32 m_18;  // fieldinfer: +0x18, 3 fn (asm)
-    u32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
-    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
-    u32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
-    u8 unk_28[0xc];
-    u8 m_34;
-    u8 m_35;  // fieldinfer: +0x35, 1 fn (asm)
-    u8 m_36;  // fieldinfer: +0x36, 1 fn (asm)
-    u8 unk_37[0x1];
-    u16 m_38;  // typeinfer: +0x38, 1 fn
-    u8 unk_3A[0x2];
-    u32 m_3c;  // +0x3c, 2 fn
-    u32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
-    u8 m_44;  // set to 0x22 / 0x4d (g6t374: byte stores at +0x44..+0x4f)
-    u8 m_45;
-    u8 m_46;
-    u8 m_47;
-    u8 m_48;
-    u8 m_49;
-    u8 m_4a;
-    u8 m_4b;
-    u8 m_4c;
-    u8 m_4d;
-    u8 m_4e;
-    u8 m_4f;
-    u8 unk_50[0x8];
-    void *m_58;  // +0x58, 26 fn (a polymorphic object, class not known yet)
+    Unk_main_Heap *m_4;  // +0x4, the constructor's second argument
+    Unk_DllBag_MainSystemEnv m_8;  // +0x8
+    Unk_DllBag_MainSystemView *m_58;  // +0x58, 119 reads
     Unk_main_vtable_005DD490 m_5c;  // +0x5c, destroyed by the destructor (code.bin:003612E8)
 };
 
-// 32-bit build: the object is at least 0x5c bytes (highest member seen).
+// 32-bit build: 0x74 bytes (the new in app::bag::Proc's constructor).
 #endif

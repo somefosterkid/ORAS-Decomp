@@ -10,6 +10,7 @@ struct Unk_DllBoxNumberParam {
     u32 m_0;
     u32 m_4;
     u32 m_8;
+    u32 Get8() const;  // removed getter of m_8
     Unk_DllBoxNumberPool *m_c;
     u8 pad_10[0x14];
     u32 m_24;

@@ -9,7 +9,7 @@
 class Unk_DllBox_this_0000CE78 {
 public:
     u8 unk_0[0x4];
-    u32 m_4;  // 4 fn
+    void *m_4;  // 4 fn
     u8 unk_8[0x36];
     u16 m_3e;  // fieldinfer: +0x3e, 1 fn (asm)
     f32 m_40;  // 1 fn

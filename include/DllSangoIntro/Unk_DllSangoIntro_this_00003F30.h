@@ -5,6 +5,7 @@
 #include "proto/sub_DllSangoIntro_00000440.h"
 #include "proto/sub_DllSangoIntro_00000450.h"
 #include "proto/sub_DllSangoIntro_00000458.h"
+#include "DllSangoIntro/Unk_DllSangoIntro_Sys.h"
 
 // a layout pane as handed out by sub_DllSangoIntro_00000438 (only the touched field; bit 0 of m_B7 looks like "visible")
 struct Unk_DllSangoIntro_Pane {
@@ -25,7 +26,9 @@ void sub_DllSangoIntro_00000448(Unk_DllBattle_Obj8 *set, u32 id);
 // the arg-0 object of DllSangoIntro:0x00003F30 (state at +0x20, step at +0x24)
 class Unk_DllSangoIntro_this_00003F30 {
 public:
-    u8 unk_0[0x20];
+    u8 unk_0[0x18];
+    Unk_DllSangoIntro_Sys *m_18;
+    u8 unk_1c[4];
     s32 m_20;
     s32 m_24;
     u8 unk_28[0x1c];

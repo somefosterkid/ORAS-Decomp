@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DDC24.h"
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
+#include "Unk_DllUSPokecen_vtable_00001094.h"
 struct Unk_main_Heap;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -63,20 +65,12 @@ struct Unk_DllUSGymFighting_vtable_00001174_Poly {
 };
 
 // what m_8 points to: only +0x4 (heap) and +0x10 are seen used
-struct Unk_DllUSGymFighting_00001174_Arg {
-    u32 m_0;
-    Unk_main_Heap *m_4;
-    u32 m_8;
-    u32 m_c;
-    u32 m_10;
-};
-
 // module DllUSGymFighting; vtable of 14 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::FieldUniqueSequence at +0x0
-class Unk_DllUSGymFighting_vtable_00001174 {
+class Unk_DllUSGymFighting_vtable_00001174 : public Unk_iface_field_FieldUniqueSequence {
 public:
-    Unk_DllUSGymFighting_vtable_00001174(Unk_DllUSGymFighting_00001174_Arg *arg);  // ctor DllUSGymFighting:00000B98
+    Unk_DllUSGymFighting_vtable_00001174(Unk_Pokecen_Owner *arg);  // ctor DllUSGymFighting:00000B98
     virtual ~Unk_DllUSGymFighting_vtable_00001174();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -90,15 +84,11 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u32 m_4;  // +0x4, 1 fn
-    Unk_DllUSGymFighting_00001174_Arg *m_8;  // +0x8, 5 fn
-    void * m_c;  // +0xc, 3 fn
-    void * m_10;  // +0x10, 3 fn
+    Unk_Pokecen_Owner *m_8;  // +0x8, 5 fn
+    Unk_Pokecen_Object *m_c;  // +0xc, 3 fn
+    struct Unk_DllUSGymFighting_State *m_10;  // +0x10, 3 fn
     Unk_main_vtable_005DDC24 m_14[9];  // +0x14..0x110: H3dContent array, the destructor destroys it (g6t958)
-    u8 unk_110[0x10];
-    Unk_DllUSGymFighting_vtable_00001174_Poly *m_120;  // +0x120, 1 fn, slots called 0xcc
-    u8 unk_124[0xc];
-    Unk_DllUSGymFighting_vtable_00001174_Poly *m_130;  // +0x130, 1 fn, slots called 0xcc
+    Unk_DllUSGymFighting_vtable_00001174_Poly *m_110[9];  // +0x110: deleted on release (slot 1); [4] and [8] get slot 0xcc calls
     u8 m_134;  // +0x134, 3 fn
 };
 

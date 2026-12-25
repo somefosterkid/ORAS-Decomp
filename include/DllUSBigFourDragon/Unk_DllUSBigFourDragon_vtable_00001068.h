@@ -11,9 +11,8 @@
 //   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSBigFourDragon_vtable_00001068 : public Unk_iface_field_FieldUniqueSequence {
 public:
-    Unk_DllUSBigFourDragon_vtable_00001068();  // ctor DllUSBigFourDragon:000001D0
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    explicit Unk_DllUSBigFourDragon_vtable_00001068(Unk_Pokecen_Owner *owner);  // ctor DllUSBigFourDragon:000001D0
+    virtual ~Unk_DllUSBigFourDragon_vtable_00001068();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -26,8 +25,8 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
+    // +0x4, the owner, is in the base
+    Unk_Pokecen_Owner *m_8;  // +0x8, 1 fn
 };
 
 // 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent

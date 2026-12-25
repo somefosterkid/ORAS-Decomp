@@ -7,6 +7,14 @@
 
 // module DllUSSecretBase; vtable of 2 slots
 // RTTI: ...::HoldGoodsSet
+// one of the 25 records of Unk_DllUSSecretBase_vtable_00012310 (12 bytes)
+struct Unk_DllUSSecretBase_12310Record {
+    u16 m_0;
+    u16 m_2;
+    u8 m_4;
+    u32 m_8;
+};
+
 class Unk_DllUSSecretBase_vtable_00012310 {
 public:
     Unk_DllUSSecretBase_vtable_00012310();  // ctor DllUSSecretBase:00000E58
@@ -18,9 +26,8 @@ public:
     f32 m_c;  // +0xc, 1 fn
     u8 m_10;  // +0x10, 1 fn
     u8 unk_11[0x3];
-    u16 m_14;  // +0x14, 1 fn
-    u16 m_16;  // +0x16, 1 fn
-    u8 m_18;  // +0x18, 1 fn
+    Unk_DllUSSecretBase_12310Record m_14[25];  // +0x14
+    u16 m_140;  // +0x140: record count
 };
 
 // 32-bit layout: at least 0x19 bytes (highest member seen); allocation sites disagree or are absent

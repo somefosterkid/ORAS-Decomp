@@ -1,6 +1,7 @@
 #ifndef UNK_DLLFIELD_2F594_H
 #define UNK_DLLFIELD_2F594_H
 #include "types.h"
+#include "DllField/FieldSysChain.h"
 struct Unk_main_Heap;
 struct Unk_DllField_2F594_Party {
     u8 unk_0;
@@ -14,27 +15,11 @@ struct Unk_DllField_2F594_Ctx {
     u8 unk_4[0x10];
     void *m_14;
 };
-struct Unk_DllField_2F594_Mgr100 {
-    u8 unk_0[0x18];
-    void *m_18;
-    u8 unk_1c[0xA88];
-    void *m_aa4;
-};
-struct Unk_DllField_2F594_Mgr164 {
-    u8 unk_0[0xC];
-    void *m_c;
-};
-struct Unk_DllField_2F594_Mgr {
-    u8 unk_0[0x100];
-    Unk_DllField_2F594_Mgr100 *m_100;
-    u8 unk_104[0x60];
-    Unk_DllField_2F594_Mgr164 *m_164;
-};
 struct Unk_DllField_2F594_Arg {
     u8 unk_0[0x1C];
     Unk_DllField_2F594_Ctx *m_1c;
     u8 unk_20[0x28];
-    Unk_DllField_2F594_Mgr *m_48;
+    FieldMgr48 *m_48;
 };
 struct Unk_DllField_2F594_Item {
     virtual void v_00();

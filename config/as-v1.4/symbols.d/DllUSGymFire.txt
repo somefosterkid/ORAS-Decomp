@@ -1,0 +1,3 @@
+# DllUSGymFire: names for match.py (tools/g6/symbols.py add)
+_ZN23Unk_DllUSGymFire_Elem18C1Ev = DllUSGymFire:0x00000320
+_ZTV32Unk_DllUSGymFire_vtable_00002208 = DllUSGymFire:0x00002200

@@ -4,6 +4,8 @@
 #include "types.h"
 #include "DllBox/Unk_DllBoxMenu.h"
 #include "DllBox/Unk_DllBoxMenuRename.h"
+#include "Unk_main_vtable_005DD490.h"
+#include "main/Unk_main_PlainOwners.h"
 
 // object at work->m_04->m_28; its slot 8 (+0x20) is run once a frame
 class Unk_DllBoxBrowseTask {
@@ -23,12 +25,22 @@ struct Unk_DllBoxBrowseParent : Unk_DllBoxSlot {
     Unk_DllBoxBrowseTask *m_28;
 };
 
+// one pane move still to do (up to 30 per frame)
+struct Unk_DllBoxBrowseMove {
+    u32 m_00;       // place (>= 30: the party table; -1, -2: the held one)
+    u16 m_04;       // table of the other end
+    u16 m_06;       // its record (0xFFFF: unused)
+    u8 pad_08[0x18];
+};
+
 struct Unk_DllBoxBrowseUi : Unk_DllBoxUiCtx {
     u8 pad_08[0xC];
     void *m_14;     // layout the panes are set on
     u8 pad_18[0x1C];
     void *m_34;
-    u8 pad_38[0xDFC];
+    Unk_DllBoxBrowseMove m_38[30];
+    u32 m_3f8;      // moves queued
+    u8 pad_3fc[0xA38];
     u8 m_e34;
 };
 
@@ -40,8 +52,7 @@ struct Unk_DllBoxBrowseIcons {
     void *m_08;     // the boxes (sub_DllBox_000003D8 counts one)
     s32 m_0c;       // tray being loaded
     u32 m_10;       // slots still to load, 5 bits each (slot + 1)
-    Unk_DllBoxHost *m_14;
-    u8 pad_18[4];
+    Unk_main_Heap *m_14;
 };
 
 struct Unk_DllBoxBrowseRec {
@@ -74,6 +85,7 @@ struct Unk_DllBoxBrowseWork {
     Unk_DllBoxBrowseParent *m_04;
     Unk_DllBoxBrowsePanes m_08;
     Unk_DllBoxBrowseIcons m_504;
+    Unk_main_sub_0035E5D8 *m_51c;  // the yes/no window (sub_DllBox_00010F50)
     Unk_DllBoxSink *m_520;
     u8 pad_524[4];
     u16 m_528;      // cursor tray
@@ -98,7 +110,7 @@ struct Unk_DllBoxBrowseWork {
 };
 
 struct Unk_DllBoxBrowseParam {
-    u32 m_00;       // owner handle
+    Unk_sub_004E9ED8_Arg0 *m_00;  // what sub_DllBox_000003A0 asks for the owner handle
     void *m_04;
     void *m_08;
     void *m_0c;
@@ -121,7 +133,9 @@ struct Unk_DllBoxBrowseFlags {
 // sub-object at +4 of the screen
 struct Unk_DllBoxBrowseCursor {
     Unk_DllBoxBrowseParam *m_00;
-    u8 m_04[0x19];
+    u8 m_04[0xC];
+    void *m_10;     // the layout arc of the yes/no window (sub_DllBox_00010F50)
+    u8 pad_14[9];
     u8 m_1d;
     u8 m_1e;        // current slot
     u8 pad_1f;
@@ -142,6 +156,5 @@ struct Unk_DllBoxBrowse {
     s32 m_40;       // message of the menu to open
     u8 pad_44[0xC];
     Unk_DllBoxBrowseWork *m_50;
-    u32 m_54;
-    Unk_DllBoxHost *m_58;
+    Unk_main_vtable_005DD490 m_54;  // the heaps (sub_DllBox_000129A0 makes them)
 };

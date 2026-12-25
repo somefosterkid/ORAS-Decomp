@@ -2,12 +2,13 @@
 #define UNK_MAIN_VTABLE_005D67AC_H
 
 #include "types.h"
+#include "Unk_main_NexBases.h"
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
-struct Unk_main_vtable_005D67AC {
+struct Unk_main_vtable_005D67AC : public Unk_main_RootDO_002A35D8 {
     virtual ~Unk_main_vtable_005D67AC();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3();

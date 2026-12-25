@@ -30,6 +30,14 @@ template <typename T, typename S> inline T *DynamicCast(S *object) {
     }
     return none;
 }
+// the same with a literal null: the game then shares that zero with the function's other zeros (code.bin 0x001395E4)
+template <typename T, typename S> inline T *DynamicCastOrNull(S *object) {
+    const RuntimeTypeInfo *type = T::GetTypeInfo();
+    if (object && object->GetRuntimeTypeInfo()->IsDerivedFrom(type)) {
+        return static_cast<T *>(object);
+    }
+    return 0;
+}
 }  // namespace ut
 namespace gfx {
 // RTTI: base of nw::gfx::SceneNode and nw::gfx::SceneEnvironmentSetting; itself derives from nw::gfx::GfxObject,
@@ -50,6 +58,14 @@ template <typename P> inline P *CheckedCast(P *object, const void *type) {
         return object;
     }
     return none;
+}
+// the same with a literal null, shared with the function's other zeros (code.bin 0x0039C5F4)
+template <typename P> inline P *CheckedCastOrNull(P *object, const void *type) {
+    const RuntimeTypeInfo *wanted = static_cast<const RuntimeTypeInfo *>(type);
+    if (object && reinterpret_cast<const nw::gfx::SceneObject *>(object)->GetRuntimeTypeInfo()->IsDerivedFrom(wanted)) {
+        return object;
+    }
+    return 0;
 }
 }  // namespace ut
 }  // namespace nw

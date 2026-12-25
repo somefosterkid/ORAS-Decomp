@@ -33,7 +33,7 @@ struct Unk_DllSparring_Select_000042BC {
     void *m_170;
     u8 unk_174[0x18];
     s32 m_18c;
-    u8 m_190;
+    bool m_190;
     u8 unk_191[0xb];
     f32 m_19c;
     u8 unk_1A0[0x4c];

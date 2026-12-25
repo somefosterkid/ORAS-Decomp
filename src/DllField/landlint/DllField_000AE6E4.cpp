@@ -3,7 +3,7 @@
 #include "DllField/sub_DllField_00003A60.h"
 #include "DllField/sub_DllField_00003B18.h"
 #include "DllField/sub_DllField_00004B38.h"
-#include "DllField/Unk_DllField_flow_00072EE4_A0.h"
+#include "DllField/Unk_DllField_vtable_0010A954.h"
 #include "DllField/Unk_DllField_vtable_0010A998.h"
 #include "Unk_main_vtable_005DE89C.h"
 
@@ -18,12 +18,12 @@ extern "C" void sub_DllField_0007295C(Unk_DllField_vtable_0010A998 *, int param_
 extern "C" void sub_DllField_000729F0(Unk_DllField_vtable_0010A998 *);
 extern "C" void sub_DllField_00072B30(Unk_DllField_vtable_0010A998 *);
 extern "C" u32 sub_DllField_00072D98(Unk_DllField_vtable_0010A998 *, int param_2);
-extern "C" void sub_DllField_00072F8C(Unk_DllField_flow_00072EE4_A0 *);
+extern "C" void sub_DllField_00072F8C(Unk_DllField_vtable_0010A954 *);
 extern "C" u32 sub_DllField_000AE6E4(Unk_DllField_vtable_0010A998 *param_1)
 {
   u32 uVar1;
   u32 uVar2;
-  Unk_DllField_flow_00072EE4_A0 *pUVar3;
+  Unk_DllField_vtable_0010A954 *pUVar3;
   
   uVar1 = param_1->m_1b4;
   if (uVar1 == 1) {
@@ -61,7 +61,7 @@ extern "C" u32 sub_DllField_000AE6E4(Unk_DllField_vtable_0010A998 *param_1)
     sub_DllField_0007295C
               (param_1,0,(Unk_main_vtable_005DE89C *)0x12,(Unk_main_vtable_005DE89C *)0x0);
     pUVar3 = param_1->m_134;
-    if ((pUVar3 != (Unk_DllField_flow_00072EE4_A0 *)0x0) && (pUVar3[1].m_pad0[0] == 0)) {
+    if ((pUVar3 != (Unk_DllField_vtable_0010A954 *)0x0) && (pUVar3->m_5c == 0)) {
       sub_DllField_00072F8C(pUVar3);
     }
     sub_DllField_000724F4(param_1);

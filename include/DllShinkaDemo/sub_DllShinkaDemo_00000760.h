@@ -1,0 +1,7 @@
+#ifndef INCLUDE_DLLSHINKADEMO_SUB_DLLSHINKADEMO_00000760_H
+#define INCLUDE_DLLSHINKADEMO_SUB_DLLSHINKADEMO_00000760_H
+
+#include "types.h"
+extern "C" u16 sub_DllShinkaDemo_00000760(void *a0, u32 a1);
+
+#endif

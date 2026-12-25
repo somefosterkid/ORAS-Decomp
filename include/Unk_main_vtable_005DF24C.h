@@ -14,8 +14,7 @@ struct Unk_main_vtable_005DF24C_Poly_1C;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE89C;  // classgrow: pointee of a member
 struct Unk_main_vtable_005DF24C_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_main_vtable_005DF24C_Poly();  // slots 0,1
     virtual void vf2(u32 a1);
     virtual void vf3();
     virtual void vf4(u32 a1);
@@ -63,7 +62,7 @@ public:
     s32 m_24;  // +0x24, classgrow: game access sites
     Unk_main_ShopItemList m_28;  // +0x28, the goods; its count is at +0x210
     u8 unk_214[0x1c];
-    void * m_230;  // +0x230, 2 fn
+    Unk_main_vtable_005DF24C_Poly * m_230;  // +0x230, 2 fn
     u8 m_234;  // +0x234, 1 fn
     u8 m_235;  // +0x235, classgrow: game access sites
     u8 unk_236[0x2];
@@ -79,23 +78,27 @@ public:
     void * m_254;  // +0x254, 1 fn
     void * m_258;  // +0x258, 1 fn
     Unk_main_vtable_005DD490 m_25c;  // +0x25c, the heaps; field_4 (+0x260) is the heap of the states
-    Unk_main_vtable_005DF24C_Poly *m_274;  // +0x274, 2 fn, slots called 0x4
+    Unk_main_vtable_005DF24C_Poly *m_274;  // +0x274, the layouts of the screen, 2 fn, slots called 0x4
     void *m_278;  // +0x278, the pad input 004C86EC / 004C863C test
-    u8 unk_27C[0x10];
+    Unk_main_vtable_005DF24C_Poly *m_27c[4];  // +0x27c, deleted by 0x003E787C
     u32 m_28c;  // +0x28c, classgrow: game access sites
-    u8 unk_290[0x8];
+    u32 m_290;  // +0x290, DllField:0x0005A3E0 stores six words from +0x28c on
+    u32 m_294;  // +0x294
     s32 m_298;  // +0x298, ThankYouState hands it to 003E5BFC
     u32 m_29c;  // +0x29c, classgrow: game access sites
-    u8 unk_2A0[0x4];
+    u32 m_2a0;  // +0x2a0
     u8 m_2a4;  // +0x2a4, 1 fn
     u8 m_2a5;  // +0x2a5, 1 fn
-    u8 unk_2A6[0x6];
+    u8 unk_2A6[0x2];
+    s32 m_2a8;  // +0x2a8, a message number shown with the total
     u32 m_2ac;  // +0x2ac, classgrow: game access sites
     Unk_main_vtable_005DF24C_Poly *m_2b0;  // +0x2b0, 2 fn, slots called 0x4
     Unk_main_vtable_005DE89C *m_2b4;  // classgrow: game access sites: was void *
     void *m_2b8;  // +0x2b8, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void *m_2bc;  // +0x2bc, cleared by the constructor
+    u16 m_2c0;  // +0x2c0, set with m_2c2 and m_2bc by code.bin 0x003E5410
+    u16 m_2c2;  // +0x2c2; the event's allocation is 0x2c4 bytes (DllField:0x00052DE8)
 };
 
-// 32-bit layout: at least 0x2c0 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x2c4 bytes (DllField allocation sites)
 #endif

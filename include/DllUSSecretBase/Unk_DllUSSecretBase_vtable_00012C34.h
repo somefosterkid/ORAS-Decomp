@@ -9,11 +9,9 @@
 // code.bin 0x003AA8B4 constructs it, then 0x001122E4 sets it up
 class Unk_sub_003AA8B4 : public Unk_main_Member3AA8B8 {
 public:
+    __forceinline Unk_sub_003AA8B4() : Unk_main_Member3AA8B8() {}
     void sub_001122E4();
     u8 unk_0[0x10];
-};
-struct Unk_SBSound : public Unk_sub_003AA8B4 {
-    Unk_SBSound() { sub_001122E4(); }
 };
 
 // module DllUSSecretBase; vtable of 22 slots
@@ -21,13 +19,13 @@ struct Unk_SBSound : public Unk_sub_003AA8B4 {
 //   base ...::SecretBaseGoodsModel at +0x0 (Unk_DllUSSecretBase_vtable_00012344)
 class Unk_DllUSSecretBase_vtable_00012C34 : public Unk_DllUSSecretBase_vtable_00012344 {
 public:
-    Unk_DllUSSecretBase_vtable_00012C34() : Unk_DllUSSecretBase_vtable_00012344(), m_54(0) {}
+    Unk_DllUSSecretBase_vtable_00012C34() : Unk_DllUSSecretBase_vtable_00012344(), m_54(0) { m_58.sub_001122E4(); }
     virtual ~Unk_DllUSSecretBase_vtable_00012C34();  // slots 0,1
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
-    virtual void vf21(u32 a1, u32 a2);  // slot 21
+    virtual void vf21(u32 a1, const SBSpawn *a2);  // slot 21
     u32 m_54;  // +0x54, 1 fn
-    Unk_SBSound m_58;  // +0x58
+    Unk_sub_003AA8B4 m_58;  // +0x58
     u16 m_68;  // +0x68, classgrow: game access sites
     u8 m_6a;  // +0x6a, classgrow: game access sites
     u8 m_6b;  // +0x6b, classgrow: game access sites

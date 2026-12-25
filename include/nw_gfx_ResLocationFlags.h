@@ -20,14 +20,33 @@ struct ResPixelTextureData {
     f32 m_LocationFlag;                 // +0x30
 };
 
+// a command cache and its size in bytes, set together (code.bin 0x0030DF2C)
+struct ResCommandCache {
+    void *m_Buffer;
+    u32 m_Size;
+};
 struct ResIndexStreamData {
-    u8 m_Pad00[0x14];
-    f32 m_LocationFlag;                 // +0x14
+    u8 m_Pad00[8];
+    u32 m_Size;                         // +0x08: bytes of the index stream
+    ResPtr<u8> m_Stream;                // +0x0c
+    u8 m_Pad10[4];
+    union {
+        f32 m_LocationFlag;             // +0x14: as 0x0039D3A8 writes it
+        u32 m_LocationBits;             // as 0x0030DF2C reads it: upper half = memory area and copy mode, 0 = default
+    };
+    ResCommandCache m_CommandCache;     // +0x18
+    void *m_LocationAddress;            // +0x20: where the stream was put
+    u32 m_MemoryArea;                   // +0x24: area of m_LocationAddress when it was allocated, else 0
 };
 struct ResPrimitiveData {
-    s32 m_IndexStreamsCount;            // +0x00
+    u32 m_IndexStreamsCount;            // +0x00
     s32 m_IndexStreamsOffset;           // +0x04: table of self-relative index stream pointers
+    u8 m_Pad08[4];
+    ResPtr<ResIndexStreamData *> m_IndexStreamPointers;     // +0x0c: the same streams as plain pointers
+    u8 m_Pad10[4];
+    nw::os::IAllocator *m_Allocator;    // +0x14: owner of the command caches
 };
+struct ResPrimitive { ResPrimitiveData *m_Data; };
 struct ResPrimitiveSetPrimitivesData {
     u8 m_Pad00[0x0c];
     s32 m_PrimitivesCount;              // +0x0c

@@ -14,15 +14,9 @@ struct Unk_DllSequence_Ctx_00009E1C {
 
 // The parameter record DllSequence:0x00009E1C builds on its stack. Names are guesses.
 struct Unk_DllSequence_PlayParam_00009E1C {
-    Unk_DllSequence_PlayParam_00009E1C()
-    {
-        m_0 = 0x3c;
-        m_4.Set(1.0f, 1.0f, 1.0f);
-        m_10 = 0.0f;
-        m_14 = 0x10000;
-    }
+    Unk_DllSequence_PlayParam_00009E1C() : m_0(0x3c), m_4(1.0f, 1.0f, 1.0f), m_10(0.0f), m_14(0x10000) {}
     s32 m_0;
-    Vec3 m_4;
+    Vec3Init m_4;
     f32 m_10;
     u32 m_14;
 };

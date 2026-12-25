@@ -105,16 +105,23 @@ struct Poke3SelectSceneOwner {
     void *m_38;  // the 3D scene the models are added to
 };
 struct Poke3SelectViewInfo {
-    u8 unk_0[0x10];
+    u8 unk_0[4];
+    u32 m_4;   // +4: goes to UIView::m_58 and to the message window
+    void *m_8;  // +8: the archive of the model files
+    u32 m_c;   // +0xc: the archive of the layouts
+
     Poke3SelectTextures *m_10;
     Poke3SelectSceneOwner *m_14;
 };
 
 // The background layer of the scene (main view +0x84): loaded in two steps.
+struct Poke3SelectFxSet;
+struct Poke3SelectFxOwner;
 struct Poke3SelectBackground {
-    u8 unk_0[4];
-    void *m_4;
-    u8 unk_8[0x10];
+    virtual void vf0(u32 index);
+    Poke3SelectFxSet *m_4;
+    u8 unk_8[0xc];
+    Poke3SelectFxOwner *m_14;
     s32 m_step;  // +0x18
 };
 

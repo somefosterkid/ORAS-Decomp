@@ -9,4 +9,16 @@ struct Unk_main_CroArgs {
     u32 m_08;
     u32 m_0c;
 };
+// the 8-byte pair sub_main_00368318 passes by address to sub_main_0019C048, after the argument pointer
+struct Unk_main_CroPair {
+    u32 m_00;
+    s32 m_04;
+    Unk_main_CroPair() : m_04(0) {}
+    Unk_main_CroPair(u32 a, s32 b) : m_00(a), m_04(b) {}
+};
+// the 12-byte block sub_main_00368318 builds on its stack
+struct Unk_main_CroArgs3 {
+    void *m_00;
+    Unk_main_CroPair m_04;
+};
 #endif

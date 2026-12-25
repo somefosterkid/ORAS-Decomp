@@ -2,9 +2,8 @@
 #include "types.h"
 #include "Unk_sub_main_0041CD80_Arg0.h"
 #include "proto/sub_main_00160280.h"
-#include "proto/_ZN2nn3nex14RecursiveMutex6UnlockEv.h"
+#include "main/Unk_main_0066E9A0.h"
 #include "proto/sub_main_00125818.h"
-#include "proto/sub_main_00160294.h"
 #include "main/sub_main_001753A4.h"
 
 extern "C" void sub_main_0018EC70(s32 a, s32 b);
@@ -15,7 +14,7 @@ static __forceinline void Lock()
     if (data_006173D4 != 0) {
         sub_main_00160280();
     } else {
-        sub_main_00160294(sub_main_001753A4() + 0x1c4);
+        sub_00160294(&sub_main_001753A4()->m_1c4);
     }
 }
 
@@ -24,7 +23,7 @@ static __forceinline void Unlock()
     if (data_006173D4 != 0) {
         sub_main_00125818();
     } else {
-        _ZN2nn3nex14RecursiveMutex6UnlockEv(sub_main_001753A4() + 0x1c4);
+        sub_main_001753A4()->m_1c4.Unlock();
     }
 }
 

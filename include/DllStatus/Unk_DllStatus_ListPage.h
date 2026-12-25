@@ -8,13 +8,15 @@
 
 struct Unk_DllStatus_ListWork {
     u8 m_00[0x14];
-    u8 m_14[0xE8];                  // the list's drawing part, address passed to sub_004C6A24
+    u8 m_14[0xC];                   // the list's drawing part (to 0xFC), address passed to sub_004C6A24
+    u8 m_20[0xD8];                  // input object
+    f32 m_F8;                       // cursor alpha
     s32 m_FC[0x2F];                 // the entry of each row
     s32 m_1B8;                      // selected row
     u8 m_1BC[0xC];
     s32 m_1C8;                      // number of rows
-    u8 m_1CC[4];
-    u8 m_1D0;                       // selection changed
+    struct Unk_DllStatus_ListText *m_1CC;
+    s8 m_1D0;                       // selection changed
 
     void Select(s32 row)
     {

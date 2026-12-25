@@ -3,12 +3,12 @@
 
 #include "types.h"
 
-// g6t916 (tools/g6/stackagg.py): the 13-byte stack record a caller builds and hands to sub_main_001752C0 by address.
-// Fields are the caller's stack words behind the pointer that it initialises for the callee or reads after
-// the call, typed as that draft's locals; the name and the field meanings are unknown: named by the callee.
+// Reader of a wave archive file (signature CWAR); 0x001752C0 fills it, 0x0016B1A8 gives the address of one wave.
 struct Unk_Rec13_001752C0 {
-    u8 m_0[12];
-    char m_C;
+    const void *m_0;  // file
+    const u32 *m_4;  // info block: number of waves, then the table
+    const void *const *m_8;  // addresses of loaded waves, if the archive is loaded wave by wave
+    bool m_C;  // the file is valid
 };
 
 #endif

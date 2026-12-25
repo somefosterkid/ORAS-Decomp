@@ -1,19 +1,16 @@
 //! 0x004C094C sub_main_004C094C
 #include "types.h"
+#include "main/sub_main_004C094C.h"
 
-// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
-typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-
-extern "C" u8 sub_main_004C094C(int *param_1)
+extern "C" u8 sub_main_004C094C(Unk_StreamVoice *voice)
 {
   u8 uVar1;
-  
-  if (*param_1 == 0) {
+
+  if (voice->m_voices.m_voices[0] == 0) {
     uVar1 = 1;
   }
   else {
-    uVar1 = (*(u8 *)&param_1[0x14]);
+    uVar1 = voice->m_50;
   }
   return uVar1;
 }
-

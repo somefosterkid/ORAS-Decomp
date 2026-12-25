@@ -51,38 +51,3 @@ Unk_main_vtable_005E1100::~Unk_main_vtable_005E1100()
 }
 
 // 0x0047E518 Unk_main_vtable_005E1100::~Unk_main_vtable_005E1100@D0
-
-// 0x0047E3C8 (2 words off: r5/r6 6/4 swapped; permute no better) Unk_main_vtable_005E1100::vf7
-void Unk_main_vtable_005E1100::vf7()
-{
-    if (m_flag == 1) {
-        if (m_state == 2) {
-            vf9();
-            m_state = 6;
-        } else if (m_state == 3) {
-            m_state = 4;
-        } else if (m_state == 5) {
-            vf9();
-            m_state = 6;
-        }
-    }
-    m_flag = 0;
-    s8 st = m_state;
-    switch (st) {
-    case 2:
-        sub_00126174(0, 0, 0);
-        m_state = 4;
-        break;
-    case 3:
-        if (m_allocation && m_size)
-            sub_0047C6E0(m_allocation, m_pair.m_second);
-        vf13();
-        m_state = 5;
-        break;
-    case 4:
-        m_state = 7;
-        vf9();
-        m_state = 6;
-        break;
-    }
-}

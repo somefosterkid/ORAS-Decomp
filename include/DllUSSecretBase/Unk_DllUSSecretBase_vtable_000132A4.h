@@ -18,7 +18,7 @@ public:
     virtual void vf18(u32 a1);  // slot 18
     virtual void vf19(u32 a1);  // slot 19
     virtual void vf20(u32 a1);  // slot 20
-    virtual void vf21(u32 a1, u32 a2);  // slot 21
+    virtual void vf21(u32 a1, const SBSpawn *a2);  // slot 21
     u16 m_54;  // +0x54, 2 fn
 };
 

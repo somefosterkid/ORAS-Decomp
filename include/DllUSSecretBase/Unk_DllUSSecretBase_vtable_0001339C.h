@@ -7,6 +7,9 @@
 #include "Unk_main_Member3A7FF0.h"
 #include "Unk_sub_00461B94.h"
 struct Unk_DllUSSecretBase_vtable_0001339C_Poly_4;
+struct SBGoodsSetView;
+struct Unk_SBScriptWork;
+class Unk_main_vtable_005DDFFC;
 struct Unk_DllUSSecretBase_Manager_0000DF98;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -26,7 +29,14 @@ struct Unk_DllUSSecretBase_vtable_0001339C_Poly {
     virtual void vf12();
     virtual void vf13(u32 a1);
     Unk_DllUSSecretBase_vtable_0001339C_Poly_4 *m_4;  // +0x4, landlint_m2c owner fold
-    u32 m_8;  // +0x8, landlint_m2c owner fold
+    f32 m_8;  // +0x8 .. +0x1c: a position and an offset added to it (DllUSSecretBase:0x000070C0)
+    f32 m_c;
+    f32 m_10;
+    f32 m_14;
+    f32 m_18;
+    f32 m_1c;
+    u8 pad_20[0x10];
+    Unk_main_vtable_005DDFFC *m_30;
 };
 
 // module DllUSSecretBase; vtable of 14 slots
@@ -60,7 +70,7 @@ public:
     Unk_main_Member3A7FF0 m_24;  // +0x24: member object, the destructor destroys it
     u8 unk_25[0x3];
     void * m_28;  // +0x28, 2 fn
-    Unk_DllUSSecretBase_vtable_0001339C_Poly *m_2c;  // +0x2c, 5 fn, slots called 0x4
+    SBGoodsSetView *m_2c;  // +0x2c, 5 fn, slots called 0x4
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_30;  // +0x30, 2 fn, slots called 0x14
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_34;  // +0x34, 3 fn, slots called 0x4
     void * m_38;  // +0x38, 5 fn
@@ -82,7 +92,7 @@ public:
     u8 unk_78[0x144];
     void * m_1bc;  // +0x1bc, 2 fn
     Unk_DllUSSecretBase_Manager_0000DF98 *m_1c0;  // +0x1c0, 3 fn
-    void * m_1c4;  // +0x1c4, 5 fn
+    Unk_SBScriptWork *m_1c4;  // +0x1c4, 5 fn
 };
 
 // 32-bit layout: at least 0x1c8 bytes (highest member seen); allocation sites disagree or are absent

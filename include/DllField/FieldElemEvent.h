@@ -38,4 +38,21 @@ public:
     FieldElemEventList m_24;
 };
 
+// 0xD4 bytes: the owner, then a list whose head holds the event id (made at DllField 0x0005D8F8)
+struct FieldElemEventIdList {
+    FieldElemEventIdList() : m_0(0) {}
+    u32 m_0;
+    s32 m_id;
+    FieldElemEventElem m_elems[11];
+};
+
+class FieldElemEventB : public Unk_main_vtable_005D47C0 {
+public:
+    FieldElemEventB(void* heap) : Unk_main_vtable_005D47C0(heap), m_owner(0) {}
+    virtual ~FieldElemEventB();
+    void Set(void* owner, s32 id) { m_owner = owner; m_list.m_id = id; }
+    void* m_owner;
+    FieldElemEventIdList m_list;
+};
+
 #endif

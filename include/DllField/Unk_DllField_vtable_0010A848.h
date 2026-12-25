@@ -6,43 +6,10 @@
 #include "Vec3.h"
 #include "HeapNew.h"
 #include "DllField/FieldUnitOwner.h"
+#include "DllField/FieldStickCommand.h"
 struct Unk_DllField_vtable_00107254_8;
 class Unk_DllField_vtable_0010A848;
-
-// the module's allocation stub: (size, heap)
-extern "C" void *sub_DllField_000004B0(u32 size, Unk_main_Heap *heap);
-
-// a heap table: pointer, capacity, two counters cleared
-struct Unk_DllField_FieldUnitList {
-    void **m_data;
-    u32 m_capacity;
-    u32 m_count;
-    u32 m_c;
-    Unk_DllField_FieldUnitList(u32 capacity, Unk_main_Heap *heap)
-    {
-        m_data = static_cast<void **>(sub_DllField_000004B0(capacity * sizeof(void *), heap));
-        m_capacity = capacity;
-        m_count = 0;
-        m_c = 0;
-    }
-};
-
-// m_owner points back at the unit (set at the end of its constructor); the rest is not read by it
-struct Unk_DllField_FieldUnitRef {
-    u32 m_0;
-    Unk_DllField_vtable_0010A848 *m_owner;
-    u32 m_8;
-    u32 m_c;
-    Unk_DllField_FieldUnitRef() : m_0(0x20), m_owner(0), m_8(0), m_c(0) {}
-};
-
-// the two tables of the unit (16 and 2 entries) and the back reference
-struct Unk_DllField_FieldUnitTables {
-    Unk_DllField_FieldUnitList m_0;   // unit +0x58
-    Unk_DllField_FieldUnitList m_10;  // unit +0x68
-    Unk_DllField_FieldUnitRef m_20;   // unit +0x78
-    Unk_DllField_FieldUnitTables(Unk_main_Heap *heap) : m_0(16, heap), m_10(2, heap) {}
-};
+struct FieldMoveActor;
 
 // position and two axes behind a u16
 struct Unk_DllField_FieldUnitBasis {
@@ -66,11 +33,13 @@ struct Unk_DllField_FieldUnitBasis {
 class Unk_elem_sub_DllField_00005CC0 {
 public:
     Unk_elem_sub_DllField_00005CC0();
+    ~Unk_elem_sub_DllField_00005CC0();
     u8 unk_0[0x40];
 };
 class Unk_elem_sub_main_00395F0C {
 public:
     Unk_elem_sub_main_00395F0C();
+    ~Unk_elem_sub_main_00395F0C();
     u8 unk_0[0x24];
 };
 class Unk_elem_sub_DllField_0001CA98 {
@@ -81,9 +50,8 @@ public:
 
 // the unit's primary vtable (7 slots) and the AttrCheckInterface vtable at +4
 struct Unk_DllField_FieldUnitVt {
-    virtual void vf0(u32 a1);
-    virtual void vf1();
-    virtual void vf2();
+    virtual s32 vf0(u32 command);
+    virtual ~Unk_DllField_FieldUnitVt() {}  // slots 1,2
     virtual void vf3(u32 a1, u32 a2);
     virtual void vf4(u32 a1, u32 a2);
     virtual void vf5(u32 a1);
@@ -102,15 +70,21 @@ struct Unk_DllField_FieldUnitAttrCheck {
 class Unk_DllField_vtable_0010A848 : public Unk_DllField_FieldUnitVt, public Unk_DllField_FieldUnitAttrCheck {
 public:
     Unk_DllField_vtable_0010A848(Unk_DllField_vtable_00107254_34 *src);
-    virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
+    virtual s32 vf0(u32 command);  // slot 0: whether the unit takes this stick command (0x00029530)
+    virtual ~Unk_DllField_vtable_0010A848();  // slots 1,2
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
-    Unk_DllField_vtable_00107254_8 *m_8;  // +0x8, classgrow: game access sites
-    void * m_c;  // +0xc, 3 fn
+    inline void RequestForm(u8 form, u16 arg);  // 00088138, FieldUnitForm.h
+    union {
+        Unk_DllField_vtable_00107254_8 *m_8;  // +0x8, classgrow: game access sites
+        struct Unk_MoveModel_Owner8B4 *m_8models;
+    };
+    union {
+        FieldMoveActor * m_c;  // +0xc, 3 fn
+        struct MoveModel *m_cmodel;
+    };
     u32 m_10;  // +0x10, classgrow: game access sites
     u8 m_14;  // +0x14, 2 fn
     u8 m_15;  // fieldinfer: +0x15, 9 fn (asm)
@@ -124,7 +98,7 @@ public:
     u8 m_25;  // fieldinfer: +0x25, 3 fn (asm)
     u8 m_26;  // fieldinfer: +0x26, 2 fn (asm)
     u8 unk_27[0x1];
-    u16 m_28;  // +0x28, classgrow: game access sites
+    s16 m_28;  // +0x28, classgrow: game access sites; -1 = none (00088138)
     u16 m_2a;  // fieldinfer: +0x2a, 1 fn (asm)
     u32 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
     u8 m_30;  // +0x30, classgrow: game access sites
@@ -138,7 +112,7 @@ public:
     u8 m_52;  // fieldinfer: +0x52, 1 fn (asm)
     u8 unk_53[0x1];
     u32 m_54;  // fieldinfer: +0x54, 2 fn (asm)
-    Unk_DllField_FieldUnitTables m_58;  // +0x58..+0x87
+    FieldStickCommand m_58;  // +0x58..+0x87
     u16 m_88;  // fieldinfer: +0x88, 2 fn (asm)
     u8 unk_8A[0x2];
     u32 m_8c;  // fieldinfer: +0x8c, 2 fn (asm)
@@ -182,7 +156,7 @@ public:
     u32 m_488;  // fieldinfer: +0x488, 3 fn (asm)
     u16 m_48c;  // fieldinfer: +0x48c, 3 fn (asm)
     u8 unk_48E[0x2];
-    u8 m_490;  // fieldinfer: +0x490, 2 fn (asm)
+    bool m_490;  // +0x490: set = the look is not changed (000197BC, 0001898C)
     u8 unk_491[0x3];
     f32 m_494;  // fieldinfer: +0x494, 1 fn (asm)
     f32 m_498;  // fieldinfer: +0x498, 1 fn (asm)

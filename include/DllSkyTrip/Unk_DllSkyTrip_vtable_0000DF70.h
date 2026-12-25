@@ -31,6 +31,8 @@ public:
         m_40 = data_DllSkyTrip_000000F0;
         m_4c.Set(0.0f, 0.0f, 0.0f);
     }
+    typedef void (Unk_DllSkyTrip_vtable_0000DF70::*Func)();
+
     virtual ~Unk_DllSkyTrip_vtable_0000DF70();  // slots 0 (D1) and 1 (D0)
 
     u8 m_4;  // +0x4

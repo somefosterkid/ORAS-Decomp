@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_003517B8_Arg0 {
     u8 pad_0[4];
-    s32 m_4;
+    struct Unk_AnimViewOwner34 *m_4;
 };
 
 #endif

@@ -5,9 +5,11 @@
 
 #include "types.h"
 
+struct Unk_316C24_Obj;
+
 struct Unk_sub_main_00316C4C_Arg0_0 {
     u8 pad_0[84];
-    s32 (*m_54)(...);
+    Unk_316C24_Obj *(*m_54)(...);
 };
 
 #endif

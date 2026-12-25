@@ -15,15 +15,15 @@ struct Unk_000193B0_Slot {
 
 struct Unk_000193B0 {
     u32 m_0;
-    s32 m_4;
+    void *m_4;
     u8 m_8[0x414];
     Unk_000193B0_Slot m_41c[2];
     u16 m_454;
     u16 m_456;
 };
 
-extern "C" void sub_DllBox_00000390(Vec3 *out, s32 layout, s32 kind, u32 pane);
-extern "C" void sub_DllBox_00000398(s32 layout, s32 kind, u32 pane, const void *pos);
-extern "C" void sub_DllBox_00000410(s32 layout, s32 kind, s32 anim, u32 pane, s32 x, s32 y);
+extern "C" void sub_DllBox_00000390(Vec3 *out, void *layout, s32 kind, u32 pane);
+extern "C" void sub_DllBox_00000398(void *layout, s32 kind, u32 pane, const void *pos);
+extern "C" void sub_DllBox_00000410(void *layout, s32 kind, s32 anim, u32 pane, s32 x, s32 y);
 
 #endif

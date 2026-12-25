@@ -7,7 +7,8 @@
 struct Unk_data_0057BA44 {
     u8 unk_0[0x4];
     s32 m_4;
-    u8 unk_8[0x8];
+    s32 m_8;
+    u8 unk_c[0x4];
 };
 
 #if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */

@@ -12,9 +12,9 @@ extern "C" s16 sub_DllBattle_00001A38(...);
 
 
 
-extern "C" void sub_DllBattle_000D1FD4(s32 *arg0, Unk_sub_DllBattle_000D1FD4_Arg1 *arg1) {
+extern "C" void sub_DllBattle_000D1FD4(Unk_main_CueReader **arg0, Unk_sub_DllBattle_000D1FD4_Arg1 *arg1) {
     s32 var_r1;
-    s32 temp_r6;
+    u32 temp_r6;
 
     temp_r6 = sub_DllBattle_000009C8(*arg0);
     arg1->m_2 = sub_DllBattle_00001A38(*arg0, 0);

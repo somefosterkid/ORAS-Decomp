@@ -6,6 +6,8 @@
 #include "main/Unk_main_struct_00346978_4.h"
 
 struct Unk_main_struct_00346978_1EC;
+struct Unk_main_struct_00346978_1FC;
+struct Unk_main_struct_00346978_204;
 
 struct Unk_main_struct_00346978 {
     u8 pad_0[0x4];
@@ -13,6 +15,13 @@ struct Unk_main_struct_00346978 {
     u32 m_1e4;
     u8 pad_1E8[0x4];
     Unk_main_struct_00346978_1EC *m_1ec;
+    u8 pad_1F0[0x4];
+    u32 m_1f4;
+    u8 pad_1F8[0x4];
+    Unk_main_struct_00346978_1FC *m_1fc;
+    u8 pad_200[0x4];
+    Unk_main_struct_00346978_204 *m_204;
+    s32 IdAt(s32 i) const { return m_4[i].m_0; }
 };
 
 #endif

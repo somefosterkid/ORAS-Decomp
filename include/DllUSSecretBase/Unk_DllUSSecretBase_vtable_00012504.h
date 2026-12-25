@@ -4,7 +4,7 @@
 #include "types.h"
 #include "Unk_Deletable.h"
 
-void sub_003AA244(void *p);
+#include "proto/sub_003AA244.h"
 
 // Names are guesses; the offsets are the game's.
 struct Unk_DllUSSecretBase_vtable_00012504_Slot {

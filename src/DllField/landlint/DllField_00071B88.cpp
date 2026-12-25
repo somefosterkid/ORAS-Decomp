@@ -8,7 +8,7 @@ typedef unsigned long long u64;
 typedef double f64;
 
 
-extern "C" s8 sub_DllField_00002380(s32, u16);
+extern "C" s8 sub_DllField_00002380(void *, u16);
 extern "C" u16 *sub_DllField_00003A68(void *);
 extern "C" s32 sub_DllField_00072348(u8 *, s32);
 

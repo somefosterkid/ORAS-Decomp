@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_0033F280_temp_r4 {
     u8 pad_0[4];
-    s32 m_4;
+    void *m_4;
     u8 pad_8[33];
     s8 m_29;
 };

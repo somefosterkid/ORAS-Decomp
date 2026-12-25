@@ -25,11 +25,14 @@ struct Unk_main_Global_006173F0 {
     u32 m_64;
 };
 
+struct Unk_main_Heap;
+
 struct Unk_main_vtable_005DE400 {
-    Unk_main_vtable_005DE400(Unk_main_Res_005DE400* res, u32 arg);
+    Unk_main_vtable_005DE400(Unk_main_Res_005DE400* res, Unk_main_Heap* heap);
+    Unk_main_vtable_005DE400(u32 a, u32 b, Unk_main_Heap* heap, u32 c, u32 d);   // 0x0011EAF4
     virtual ~Unk_main_vtable_005DE400();   // slots 0 and 1
 
-    u32 m_4;   // +0x4 [str]
+    Unk_main_Heap* m_4;   // +0x4 [str]
     Unk_main_Obj_005DE400* m_8;   // +0x8 [ldr,str]
     u8 m_c;   // +0xc [strb]
     u8 unk_d[0x3];

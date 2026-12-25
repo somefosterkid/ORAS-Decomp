@@ -1,12 +1,12 @@
 //@flags: fpreg
 //! 0x0033545C sub_main_0033545C
 #include "types.h"
+#include "main/sub_main_00127FB8.h"
 #include "StreamTask.h"
 #include "main/Unk_sub_0033545C_Arg0.h"
 
 extern "C" void sub_main_00331108(StreamWork *work);
 extern "C" void sub_main_00330BDC(StreamWork *work, u32 arg);
-extern "C" s32 sub_main_00127FB8(u8 *arc, s32 id, StreamTarget *target, s32 kind, s32 flag);
 extern "C" s32 sub_main_004BFF8C(u8 *arc, s32 id);
 extern "C" s32 sub_main_00331524(Unk_sub_0033545C_Entry *entry, u8 *flag, s32 handle, u32 arg, u8 *arc);
 extern "C" s32 sub_main_00330C34(u8 *arc, s32 handle, StreamTarget *target);

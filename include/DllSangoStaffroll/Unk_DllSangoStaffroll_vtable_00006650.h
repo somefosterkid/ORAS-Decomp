@@ -1,40 +1,95 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLSANGOSTAFFROLL_VTABLE_00006650_H
 #define INCLUDE_UNK_DLLSANGOSTAFFROLL_VTABLE_00006650_H
 
 #include "types.h"
+#include "DllSangoStaffroll/StaffrollArc.h"
+#include "DllSangoStaffroll/StaffrollTextBox.h"
 #include "DllSangoStaffroll/Unk_DllSangoStaffroll_vtable_0000668C.h"
 
+struct Unk_DllSangoStaffroll_Layout;
 
-// module DllSangoStaffroll; vtable of 2 slots
-// RTTI: ...::StaffrollName
-// five floats handed over by value (ctor DllSangoStaffroll:000051A8)
-struct Unk_StaffrollNameRect {
-    f32 m_0[5];
+struct StaffrollConfig {
+    s32 m_0;
+    s32 m_4;
 };
 
-class Unk_DllSangoStaffroll_vtable_00006650 {
-public:
-    typedef void (Unk_DllSangoStaffroll_vtable_00006650::*Step)();
-    Unk_DllSangoStaffroll_vtable_00006650(u32 a1, u32 a2, u32 a3, Unk_StaffrollNameRect rect);  // ctor DllSangoStaffroll:000051A8
-    virtual ~Unk_DllSangoStaffroll_vtable_00006650();  // slots 0,1
+// What StaffrollMain hands to its parts, by value (ctor DllSangoStaffroll:000051A8).
+struct StaffrollContext {
+    s32 m_0;                  // the layout system's second argument
+    void* m_4;                // owner of the file and graphics managers
+    u32 m_8;
+    void* m_c;                // the layout system is asked from it
+    StaffrollConfig* m_10;
+};
+
+// The layout file and the two screens' layouts made from it.
+struct StaffrollNameLayouts {
+    void* m_data;
+    void* m_resource;
+    Unk_DllSangoStaffroll_Layout* m_upper;
+    nw::lyt::PaneImpl* m_upperRoot;
+    nw::lyt::PaneImpl* m_upperPane;
+    Unk_DllSangoStaffroll_Layout* m_lower;
+    nw::lyt::PaneImpl* m_lowerRoot;
+    nw::lyt::PaneImpl* m_lowerPane;
+};
+
+// One line of the credits file (0x28 bytes).
+struct StaffrollLine {
+    s32 m_message;
     u32 m_4;
     u32 m_8;
+    s32 m_height;
+    s32 m_align;
+    s32 m_x;
+    s32 m_offsetX;
+    u32 m_font;
+    u32 m_colorAlpha;   // the colour row in version 0x1A
+    u32 m_colorOmega;
+};
+
+struct StaffrollNameData {
+    s32 m_scroll;                               // 1: lines are still on the screens, 2: all gone
+    Unk_DllSangoStaffroll_Obj_00004780* m_message;
+    StaffrollLine* m_lines;
+    u32 m_lineCount;
+    u32 m_6c;
+    u32 m_70;
+};
+
+// module DllSangoStaffroll; vtable of 2 slots
+// RTTI: app::sango_staffroll::StaffrollName
+class Unk_DllSangoStaffroll_vtable_00006650 {
+public:
+    typedef bool (Unk_DllSangoStaffroll_vtable_00006650::*Step)();
+    Unk_DllSangoStaffroll_vtable_00006650(Unk_DllSangoStaffroll_Heap* heap, u32 a2, u32 a3, StaffrollContext context);  // ctor DllSangoStaffroll:000051A8
+    virtual ~Unk_DllSangoStaffroll_vtable_00006650();  // slots 0,1
+
+    void ScrollOut();  // 0x00003CE4
+    void Load();       // 0x0000436C
+    void Update();     // 0x00004780
+
+    void SetStep(Step step) {
+        m_5c.m_70 = 0;
+        m_74 = step;
+    }
+
+    Unk_DllSangoStaffroll_Heap* m_4;
+    u32 m_8;
     u32 m_c;
-    Unk_StaffrollNameRect m_10;
-    u32 m_24[8];
+    StaffrollContext m_10;
+    StaffrollNameLayouts m_24;
     Unk_DllSangoStaffroll_vtable_0000668C m_44;
-    u32 m_54;
+    s32 m_54;   // 1: load, 2: close
     u8 m_58;
     u8 m_59;
     u8 m_5a;
-    u32 m_5c[6];
+    StaffrollNameData m_5c;
     Step m_74;
     u8 m_7c;
     f32 m_80;
-    u32 m_84;
-    u8 m_88[0x50];
+    s32 m_84;   // the height the next line starts at
+    app::sango_staffroll::StaffrollTextBox* m_texts[20];
 };
 
-// 32-bit layout: at least 0x88 bytes (highest member seen); allocation sites disagree or are absent
 #endif

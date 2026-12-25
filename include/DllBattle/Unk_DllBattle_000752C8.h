@@ -18,14 +18,19 @@ struct Unk_DllBattle_000752C8_Msg {
     }
 };
 struct Unk_DllBattle_000752C8_Obj {
-    u32 m_0;
+    const u8 *m_0;  // received answer, first byte 0 = none (DllBattle 0x12838)
     u32 m_4;
     Unk_DllBattle_000752C8_Msg m_msg;
     u8 m_1780;
     u8 m_1781;
     u8 m_1782;
-    u8 m_1783_lo : 4;
-    u8 m_1783_hi : 4;
+    union {
+        u8 m_1783;
+        struct {
+            u8 m_1783_lo : 4;
+            u8 m_1783_hi : 4;
+        };
+    };
     void Start(u32 id, const void *data, u32 size) {
         if (m_1782 != 0) {
             sub_DllBattle_000003A8(0, 0, 0);

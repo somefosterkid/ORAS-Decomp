@@ -10,10 +10,11 @@ struct Unk_DllBattle_0002E830_Str {
     u16 m_flags : 2;
     u32 m_args[8];
 
+    void ClearArgs() { m_argCount = 0; }
     void Setup(u32 type, u32 id) {
-        m_id = id;
         m_type = type;
-        m_argCount = 0;
+        m_id = id;
+        ClearArgs();
     }
     void AddArg(u32 arg) {
         if (m_argCount < 8) {
@@ -35,6 +36,12 @@ struct Unk_DllBattle_0002E830_Request3E {
     u8 m_pokemon;   // +0x4
     u8 m_flag;      // +0x5
     Unk_DllBattle_0002E830_Str m_str;  // +0x8
+};
+
+// g6t4460: a request that is only a header word and a message (0x2FCB0)
+struct Unk_DllBattle_0002E830_Request0 {
+    u32 m_header;
+    Unk_DllBattle_0002E830_Str m_str;  // +0x4
 };
 
 struct Unk_DllBattle_0002E830_Flow {

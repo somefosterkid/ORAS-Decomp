@@ -4,7 +4,6 @@
 #include "main/sub_main_001FC450.h"
 #include "main/sub_main_001FC49C.h"
 #include "main/Unk_main_struct_00133194.h"
-#include "Unk_main_vtable_005D79E8.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
@@ -17,7 +16,9 @@ extern "C" void sub_main_001FBD54(Unk_main_struct_00133194 *param_1, int param_2
   iVar1 = sub_main_001FC450();
   if (((iVar1 != 0) && (param_1->m_8 == 0)) &&
      (iVar1 = sub_main_001FC49C(param_1,param_2 + 0xfffU & 0xfffff000), iVar1 == 0)) {
-    sub_main_0016037C((Unk_main_vtable_005D79E8 *)0xd8601837);
+    Unk_Result result;
+    result.m_value = 0xd8601837;
+    sub_main_0016037C(result);
     return;
   }
   return;

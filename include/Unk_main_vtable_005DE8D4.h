@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005DE8D4_H
 
 #include "types.h"
+#include "LockedBlockReader.h"
 struct Unk_main_vtable_005DE8D4_Child_8;
 struct Unk_main_vtable_005DE8D4_Child_4;
 
@@ -17,7 +18,8 @@ struct Unk_main_vtable_005DE8D4_Table {
 };
 
 // The object held at +0xC: destroyed through its virtual destructor (vtable slot 1 is the deleting one).
-struct Unk_main_vtable_005DE8D4_Child {
+// The nn::nex block reader's field getters are called on it.
+struct Unk_main_vtable_005DE8D4_Child : nn::nex::LockedBlockReader {
     virtual ~Unk_main_vtable_005DE8D4_Child();
     Unk_main_vtable_005DE8D4_Child_4 *m_4;  // +0x4, classgrow: game access sites
     Unk_main_vtable_005DE8D4_Child_8 *m_8;  // +0x8, classgrow: game access sites
@@ -31,6 +33,8 @@ struct Unk_main_vtable_005DE8D4_Child {
 struct Unk_main_vtable_005DE8D4 {
     Unk_main_vtable_005DE8D4(void* heap);   // code.bin:0x003B59E4
     Unk_main_vtable_005DE8D4(void* heap, const void* spec);  // code.bin:0x0011F754
+    Unk_main_vtable_005DE8D4(void* heap, const Unk_main_vtable_005DE8D4* src);  // code.bin:0x003B5A44, a copy
+    Unk_main_vtable_005DE8D4(void* heap, u32 monsNo, u32 level, u64 id);  // code.bin:0x0012C3D0
     virtual void Load(Unk_main_vtable_005DE8D4_Record* record);   // slot 0
     virtual ~Unk_main_vtable_005DE8D4();     // slots 1 (0x003B5B38) and 2 (0x003B5ACC, deleting): the game's vtable has 3 slots
     u8* m_4;

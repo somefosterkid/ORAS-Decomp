@@ -35,7 +35,9 @@ struct Unk_RowInfo {
 };
 struct Unk_Row34 {
     Unk_RowInfo* m_0;
-    u8 unk_4[0xC];
+    u32 unk_4;
+    u32 m_8;
+    u32 m_c;
     Vec2f m_10;  // +0x10, passed by value (0x0034EA20)
     u8 unk_18;
     s8 m_19;

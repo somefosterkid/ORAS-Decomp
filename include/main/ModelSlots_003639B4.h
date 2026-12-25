@@ -5,6 +5,7 @@
 
 #include "types.h"
 #include "HeapNew.h"
+#include "main/ModelSlotOwners.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_Goods.h"
 #include "DllField/Unk_DllField_000E2B1C.h"
 
@@ -13,8 +14,7 @@ struct ModelSlotContext {
     u32 m_0;
     Unk_main_Heap *m_4;
     Unk_main_Heap *m_8;
-    Unk_SBOwner0 *m_c;
-    Unk_SBOwner1 *m_10;
+    ModelSlotOwners m_c;
 };
 
 // one animation and the resource it plays
@@ -54,7 +54,7 @@ struct ModelSlots {
 extern "C" bool sub_main_00374310(Unk_sub_00374E7C *res, void *file);
 extern "C" bool sub_main_00374768(Unk_sub_00374E7C *res, Unk_SBOwner0 *a1, Unk_SBOwner1 *a2, void *a3, s32 a4);
 extern "C" bool sub_main_00374C80(Unk_sub_00374E7C *res, Unk_SBOwner0 *a1, Unk_SBOwner1 *a2, void *a3, s32 a4);
-extern "C" void sub_main_003979EC(Unk_E2B1C_Model *model, Unk_SBOwner0 *a1, u32 a2);
+extern "C" int sub_main_003979EC(Unk_E2B1C_Model *model, Unk_SBOwner0 *a1, u32 a2);
 extern "C" u32 sub_main_004C9344(Unk_SBPartAnim *anim);
 void sub_00126174(s32 a, s32 b, s32 c);   // return-only (inlined by the linker)
 #include "proto/sub_0038B600.h"

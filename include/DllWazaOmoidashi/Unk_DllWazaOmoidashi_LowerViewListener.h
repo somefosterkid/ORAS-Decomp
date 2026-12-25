@@ -8,9 +8,9 @@
 // own secondary vtable at its offset). Slot signatures unknown.
 class Unk_DllWazaOmoidashi_LowerViewListener {
 public:
-    virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
+    virtual void vfL0() = 0;
+    virtual void vfL1() = 0;
+    virtual void vfL2() = 0;
 };
 
 #endif

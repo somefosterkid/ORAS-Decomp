@@ -2,7 +2,7 @@
 #include "types.h"
 #include "DllBox/Unk_DllBoxMenu.h"
 
-extern "C" s32 sub_DllBox_000003A0(u32);
+extern "C" s32 sub_DllBox_000003A0(Unk_sub_004E9ED8_Arg0 *);
 extern "C" void sub_DllBox_00001818(Unk_DllBoxMenu *, s32);
 
 //! DllBox:0x0000FE38 sub_DllBox_0000FE38

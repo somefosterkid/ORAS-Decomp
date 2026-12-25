@@ -16,7 +16,6 @@ struct Btl_CmdKind21 {
     u8 m_a;
     u8 pad_B[0x1];
     Unk_00051210 m_c;
-    u8 pad_10[0x20];
 };
 
 #endif

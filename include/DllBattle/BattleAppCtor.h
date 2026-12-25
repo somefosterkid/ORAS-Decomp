@@ -47,7 +47,7 @@ extern "C" Unk_0014D580 *sub_DllBattle_000018B0(void *mgr, Unk_DllBattle_vtable_
 extern "C" void sub_DllBattle_000004F8(Unk_0014D580 *ctrl, u32 pane, u32 id, s32 a, Unk_DllBattle_PanePos pos);
 extern "C" void sub_DllBattle_00001720(Unk_main_Sheet0034CE9C *sheet, Unk_main_Heap *heap, u32 index, Unk_0014D580 *ctrl,
                                        u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
-extern "C" void sub_DllBattle_000016D8(Unk_main_Sheet0034CE9C *sheet, u32 index, u32 value);
+#include "DllBattle/sub_DllBattle_000016D8.h"
 extern "C" void sub_DllBattle_00057C44(Unk_DllBattle_vtable_000E5E8C *self, Unk_0014D580 *ctrl, u32 a);
 extern "C" void sub_DllBattle_00057D1C(Unk_DllBattle_vtable_000E5E8C *self);
 extern "C" void sub_DllBattle_00057D98(Unk_DllBattle_vtable_000E5E8C *self, u32 handle);

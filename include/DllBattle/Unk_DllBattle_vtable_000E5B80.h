@@ -26,6 +26,20 @@ struct Unk_DllBattle_vtable_000E5B80_Poly {
     virtual void vf13(u32 a1);
 };
 
+// 16 bytes slot 6 of CommandSelect copies into +0xd4: a 12-byte head (ldm/stm) and one word
+struct Unk_DllBattle_CommandSelectHead {
+    u32 m_0;
+    u32 m_4;
+    union {
+        u32 m_8word;  // +8, cleared as one word by the constructor
+        u8 m_8[4];    // per-button flags read at +1..+3
+    };
+};
+struct Unk_DllBattle_CommandSelectData {
+    Unk_DllBattle_CommandSelectHead m_0;
+    u32 m_c;
+};
+
 // module DllBattle; vtable of 7 slots
 // RTTI: btl::app::CommandSelect
 //   base ...::ICommandSelect at +0x0
@@ -41,10 +55,7 @@ public:
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     u8 unk_CC[0x4];
     Unk_DllBattle_vtable_000E5B80_Poly *m_d0;  // +0xd0, 1 fn, slots called 0x4
-    u32 m_d4;  // +0xd4, 1 fn
-    u32 m_d8;  // +0xd8, 1 fn
-    u32 m_dc;  // +0xdc, 2 fn
-    u32 m_e0;  // +0xe0, 2 fn
+    Unk_DllBattle_CommandSelectData m_d4;  // +0xd4, copied as a whole in slot 6
     u8 m_e4;  // +0xe4, 2 fn
     u8 unk_E5[0x3];
     Unk_0014D580 *m_e8;  // +0xe8, 5 fn

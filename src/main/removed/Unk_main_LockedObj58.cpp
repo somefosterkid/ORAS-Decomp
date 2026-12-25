@@ -4,3 +4,6 @@
 
 //!removed _ZN20Unk_main_LockedObj586IsKindEi
 s32 Unk_main_LockedObj58::IsKind(s32 kind) { return 1; }
+
+//!removed _ZN20Unk_main_LockedObj584FreeEPvi
+s32 Unk_main_LockedObj58::Free(void *p, s32 kind) { return 1; }

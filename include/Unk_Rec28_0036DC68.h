@@ -33,6 +33,11 @@ struct Unk_Rec28_Tail {
     u32 m_0;
     u32* m_4;
     u32* m_8;
+    void Set(u32 align, u32* data, u32* size) {
+        m_0 = align;
+        m_4 = data;
+        m_8 = size;
+    }
 };
 
 struct Unk_Rec28_0036DC68 {

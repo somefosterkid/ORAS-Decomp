@@ -4,8 +4,9 @@
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
 #include "HeapNew.h"
+#include "DllDendouPC/Unk_DllDendouPC_batch4607.h"
 
-void sub_003AA244(void* p);  // code.bin:003AA244
+#include "proto/sub_003AA244.h"
 void f_DllDendouPC_000005C8(void* allocation);
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
@@ -44,7 +45,7 @@ struct Unk_DllDendouPC_Work {
     u8 unk_14[0x8];
     u32 m_1c;
     u8 unk_20[0x8];
-    u32 m_28;
+    Unk_DllDendouPC_Obj28 *m_28;
     Unk_main_vtable_005DD490 m_2c;
 };
 

@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Vec3.h"
 #include "Unk_Vec4f.h"
+#include "Vec2f.h"
 #include "main/Vec2.h"
 
 // The shared float vector/matrix types (g6t191). A whole-object copy of one of these is a plain
@@ -29,6 +30,29 @@ struct Vec4 {
 // "vstmia r0, {s0-s3}" with the four values in s0-s3 (src/<program>/removed/Vec4Init.cpp).
 struct Vec4Init : public Vec4 {
     Vec4Init(f32 x_, f32 y_, f32 z_, f32 w_);
+};
+
+// A Vec2f built in place by an inline constructor (Vec3Init's twin; two stores, so armlink never inlined it).
+struct Vec2fInit : public Vec2f {
+    Vec2fInit(f32 x_, f32 y_)
+    {
+        x = x_;
+        y = y_;
+    }
+};
+
+// A Vec4 with a user-declared default constructor that is out of line and empty (code.bin 0x0054EBE4, "bx lr"): arrays of
+// it are built through __aeabi_vec_ctor_nocookie_nodtor (Vec3Ctor's twin).
+struct Vec4Ctor : public Vec4 {
+    Vec4Ctor();
+};
+
+// A Vec4 with a user-written copy constructor (Vec3Copy's twin): passed by value it goes by address, each argument copied
+// into its own temporary, the last one first (DllKawaigari 0x0001EF64: ldm/stm to sp+0xf0, +0x100, +0x110).
+struct Vec4Copy : public Vec4 {
+    Vec4Copy() {}
+    Vec4Copy(const Vec4 &o) : Vec4(o) {}
+    Vec4Copy(const Vec4Copy &o) : Vec4(o) {}
 };
 
 // A 3x4 float matrix (rows of four: a 3x3 rotation and a translation column).

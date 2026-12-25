@@ -1,6 +1,6 @@
 //! 0x001ED458 sub_main_001ED458
 #include "types.h"
-#include "proto/sub_main_0010E090.h"
+#include "main/Unk_main_ArcCheckTypes.h"
 #include "proto/sub_main_001EAB1C.h"
 #include "proto/sub_main_001EC9A0.h"
 #include "proto/sub_main_001EA3C8.h"
@@ -15,7 +15,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_main_001ED458(Unk_main_struct_001EC7D4 *arg0, s32 arg1) {
-    s32 temp_r0;
+    Unk_main_ExtArc *temp_r0;
     s32 var_r5;
 
     var_r5 = 4;

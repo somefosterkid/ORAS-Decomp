@@ -1,0 +1,3 @@
+# gfl::grp::g3d::UserData: called out of line by 0x0047A8E4 and 0x0047AAD4
+_ZN24Unk_main_vtable_005DE168C1Ev = code.bin:0x0039E238
+_ZN24Unk_main_vtable_005DE168D1Ev = code.bin:0x0039E25C

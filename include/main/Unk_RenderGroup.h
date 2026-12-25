@@ -5,6 +5,7 @@
 #include <new>
 #include "nw_gfx_ResPtr.h"
 #include "nw_ut_AllocMoveArray_g6t881.h"
+#include "nw_gfx_Model_g6t888.h"
 
 // The two sorted lists code.bin 0x00384534 builds to number the materials of the render items (names are guesses).
 struct Unk_main_RenderMaterial {
@@ -26,6 +27,8 @@ struct Unk_main_RenderItem {
     Unk_main_RenderMaterial *m_material;
     u8 m_c[0x14];
     Unk_main_RenderMaterialRes *m_res;
+    u8 m_24[0x18];
+    nw::gfx::ResMaterialData *m_3c;  // +0x3c: the material whose texture mappers 0x0039F0A4 compares
 };
 
 struct Unk_main_RenderGroup {
@@ -37,6 +40,21 @@ struct Unk_main_RenderGroup {
     Unk_main_RenderGroup(u32 id, Unk_main_RenderShaderRes *key, u32 order, Unk_main_RenderItem *item)
         : m_id(id), m_key(key), m_order(order), m_item(item) {}
     ~Unk_main_RenderGroup() {}
+};
+
+// the distinct textures one group's material binds (code.bin 0x0039F0A4)
+struct Unk_main_RenderTextureSet {
+    Unk_main_RenderGroup *m_group;
+    s32 m_unitCount;
+    s32 m_count;
+    nw::gfx::ResTextureData *m_textures[4];
+
+    Unk_main_RenderTextureSet() : m_group(0), m_unitCount(0), m_count(0) {
+        m_textures[0] = 0;
+        m_textures[1] = 0;
+        m_textures[2] = 0;
+        m_textures[3] = 0;
+    }
 };
 
 struct Unk_main_RenderGroupRange {
@@ -58,7 +76,7 @@ template <typename T> inline bool Unk_main_ReserveMasked(nw::ut::AllocMoveArray<
     if (array->Capacity() >= capacity) {
         return true;
     }
-    if (array->m_Allocator == 0 || (array->m_SizeWord & 0xC0000000) != (static_cast<u32>(nw::ut::ARRAY_VARIABILITY) << 30)) {
+    if (array->m_Allocator == 0 || (array->m_Size.m_Word & 0xC0000000) != (static_cast<u32>(nw::ut::ARRAY_VARIABILITY) << 30)) {
         return false;
     }
     T *elements = static_cast<T *>(array->m_Allocator->Alloc(sizeof(T) * capacity, 0x20));
@@ -75,7 +93,7 @@ template <typename T> inline bool Unk_main_ReserveMasked(nw::ut::AllocMoveArray<
     }
     array->m_End = elements + size;
     array->m_Elements = elements;
-    u32 *word = &array->m_SizeWord;
+    u32 *word = &array->m_Size.m_Word;
     *word = (*word & 0xC0000000) | capacity;
     return true;
 }

@@ -5,6 +5,9 @@
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_00107190.h"
 
+struct Unk_DllField_4614_Sound;
+struct Unk_DllField_4614_Work;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00106C0C_Poly {
     virtual void vf0();
@@ -28,14 +31,15 @@ public:
     virtual void vf8();  // slot 8
     u8 unk_18[0xc];
     u32 m_24;  // +0x24, 1 fn
-    u32 m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 2 fn
-    u8 m_30;  // +0x30, 1 fn
-    u8 unk_31[0x7];
-    u32 m_38;  // +0x38, 1 fn
-    u32 m_3c;  // +0x3c, 1 fn
-    u32 m_40;  // +0x40, 1 fn
-    u8 unk_44[0x1c];
+    // g6t4614: from here the offsets are those DllField 000086C0 uses (the base is 0x20 bytes: m_24 is at +0x2c)
+    u8 m_28;  // +0x30
+    u8 unk_29[0x3];
+    u32 m_2c;
+    long long m_30;  // +0x38
+    s32 m_38;  // +0x40
+    u16 m_3c[14];  // +0x44
+    Unk_DllField_4614_Sound *m_44;  // +0x60
+    Unk_DllField_4614_Work *m_48;   // +0x64
     void * m_60;  // +0x60, 1 fn
     Unk_DllField_vtable_00106C0C_Poly *m_64;  // +0x64, 3 fn, slots called 0xc
     u32 m_68;  // +0x68, 2 fn

@@ -9,7 +9,7 @@
 class Unk_DllField_this_0001B350 {
 public:
     u8 unk_0[0xc];
-    u32 m_C;  // 1 fn
+    void *m_C;  // 1 fn, passed as an object to 0x00000C60..0x00003F98
     u8 unk_10[0x4];
     u8 m_14;  // 1 fn
     u8 unk_15[0xf];

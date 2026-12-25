@@ -1,10 +1,11 @@
 #include "types.h"
+#include "DllField/Unk_DllField_EffectWork.h"
 #include "DllField/FieldScriptArgs.h"
 #include "DllField/FieldSysChain.h"
 #include "DllField/Unk_FieldStepper.h"
 
 // Names of the callees and the exact signatures are guesses; the call shapes are the game's.
-extern FieldSysGlobal* sub_003FE92C();
+extern Unk_DllField_EffectWork* sub_003FE92C();
 extern void* f_DllField_0008C078(void* obj);
 extern void sub_00463D68(u32* p, u32 a, u32 b);
 extern void sub_00463E00(u32* p, u32 a, u32 b);
@@ -14,7 +15,7 @@ extern void sub_00436510(void* p, u32 a, u32 b, u32 c, u32 d);
 extern void sub_00437DB8(void* p, u32 a);
 extern u32 sub_004373F0(void* p);
 extern void f_DllField_0008A0C4(FieldSysMgr* p, u32 id, u32 b, u32 c);
-extern void sub_00400294(FieldSysGlobal* g);
+extern void sub_00400294(Unk_DllField_EffectWork* g);
 extern void sub_0046210C(u32* p, u32 a, u32 b);
 extern u32 sub_004E3870(void* p, u32 id);
 extern u32 sub_004E43B4(u32 r);
@@ -64,7 +65,7 @@ u32 f_DllField_00054D44(void* vm, const FieldScriptArgs* a) {
 //! DllField:0x00053DE0 f_DllField_00053DE0
 u32 f_DllField_00053DE0(void* vm, const FieldScriptArgs* a) {
     u32 id = (u16)a->m_word[1];
-    FieldSysGlobal* g = sub_003FE92C();
+    Unk_DllField_EffectWork* g = sub_003FE92C();
     f_DllField_0008A0C4(g->m_0c, id, 0, 0xFFFFFFFF);
     sub_00400294(g);
     return 0;

@@ -7,6 +7,7 @@ struct Unk_DllBag_0000316C_Sel {
     u16 m_48;
     u8 pad_4a[0xA];
     s32 m_54;
+    void Set54(s32 v);  // removed setter of m_54
 };
 struct Unk_DllBag_0000316C_Work {
     void *m_0;

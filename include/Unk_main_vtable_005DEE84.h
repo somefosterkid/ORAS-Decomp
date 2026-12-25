@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+#include "Unk_Rec8_003821DC.h"
 
 
 // module code.bin; vtable of 6 slots
@@ -17,8 +18,7 @@ public:
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
     virtual void vf5();  // slot 5
     u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
-    u32 m_20;  // +0x20, 1 fn
+    Unk_Rec8_003821DC m_1c;  // +0x1c, handed by value to sub_main_00367E08
     u8 m_24;  // +0x24, 1 fn
 };
 

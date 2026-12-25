@@ -2,7 +2,10 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030B8C_H
 
 #include "types.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_GridList.h"
 struct Unk_main_Heap;
+struct Unk_ZukanLink;
+namespace nw { namespace lyt { class Pane; } }
 
 // Unk_DllSangoZukan_vtable_00030B8C (module DllSangoZukan, as-rev2 vtable): generated from the code of its 17 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -14,10 +17,19 @@ struct Unk_DllSangoZukan_vtable_00030B8C_Poly {
     virtual void vf1();
 };
 
-// Object at +0x10: only the word at +0x20 is read (by the init).
-struct Unk_ZukanSrc10 {
-    u8 unk_00[0x20];
-    u32 m_20;
+// The two child heaps the grid takes from the list screen (its +0x2d8 and +0x2dc).
+struct Unk_ZukanHeapPair {
+    Unk_main_Heap *m_0;
+    Unk_main_Heap *m_4;
+};
+
+// What the creator of the grid (DllSangoZukan:0001A3A4) hands to its constructor.
+struct Unk_ZukanGridArg {
+    Unk_main_Heap *m_heap;
+    Unk_main_Heap *m_heap2;
+    Unk_ZukanLink *m_link;
+    void *m_c;
+    u8 m_kind;  // 0: search result, 1 and 2: the two orders of the full list, 2 with a selected range
 };
 
 // Setup block the init builds on the stack for the object it stores at +0x1c.
@@ -28,7 +40,7 @@ struct Unk_ZukanSetupBody {
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_p2c;
     u8 m_flag;
     u32 m_src20;
-    u32 m_14;
+    void *m_14;
 };
 
 struct Unk_ZukanSetup1C {
@@ -38,7 +50,7 @@ struct Unk_ZukanSetup1C {
 
 class Unk_DllSangoZukan_vtable_00030B8C {
 public:
-    Unk_DllSangoZukan_vtable_00030B8C();  // constructor, DllSangoZukan:0001A3A4
+    Unk_DllSangoZukan_vtable_00030B8C(const Unk_ZukanGridArg *arg, Unk_main_Heap *child, Unk_main_Heap *child2);  // inlined into DllSangoZukan:0001A3A4
     virtual ~Unk_DllSangoZukan_vtable_00030B8C();  // slots 0,1 (D1,D0), DllSangoZukan:0000A2F4
     virtual void vf2();  // slot 2, DllSangoZukan:00028868
     virtual void vf3();  // slot 3, DllSangoZukan:00028860
@@ -58,39 +70,27 @@ public:
     u8 m_4;  // +0x4, 8 fn
     u8 unk_5[0x3];
     Unk_main_Heap *m_8;  // +0x8, 1 fn
-    void *m_c;  // +0xc, 1 fn
-    Unk_ZukanSrc10 *m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 1 fn
-    u8 m_18;  // +0x18, 1 fn
-    u8 unk_19[0x3];
+    Unk_main_Heap *m_c;  // +0xc
+    Unk_ZukanLink *m_10;  // +0x10
+    void *m_14;  // +0x14
+    u8 m_18;  // +0x18
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_1c;  // +0x1c, 5 fn, slots called: 0x4
-    void *m_20;  // +0x20, 1 fn
-    void *m_24;  // +0x24, 1 fn
+    union {
+        Unk_ZukanHeapPair m_20;  // +0x20
+        Unk_DllSangoZukan_GridList *m_list;  // +0x20: the same word once the grid runs
+    };
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_28;  // +0x28, 2 fn, slots called: 0x4
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_2c;  // +0x2c, 2 fn, slots called: 0x4
-    Unk_DllSangoZukan_vtable_00030B8C *m_30;  // +0x30, 1 fn  // fieldinfer: was u32, 3 fn (asm)
-    u8 unk_34[0x240];
-    f32 m_274;  // +0x274, 1 fn
-    f32 m_278;  // +0x278, 1 fn
-    u8 unk_27C[0x8];
-    u32 m_284;  // +0x284, 1 fn
-    u8 unk_288[0x28];
-    f32 m_2b0;  // +0x2b0, 1 fn
-    u8 unk_2B4[0x14];
-    void *m_2c8;  // +0x2c8, 1 fn
-    u8 unk_2CC[0xc];
-    u32 m_2d8;  // typeinfer: +0x2d8, 1 fn
-    u32 m_2dc;  // typeinfer: +0x2dc, 1 fn
-    u8 unk_2E0[0x8f2];
-    u8 m_bd2;  // +0xbd2, 1 fn
-    u8 m_bd3;  // +0xbd3, 1 fn
-    u8 unk_BD4[0xdc8];
+    u32 m_30;  // +0x30: the init has run
+    u32 m_34;  // +0x34
+    nw::lyt::Pane *m_38[0x2d2];  // +0x38: one per number
+    u8 unk_b80[0xe1c];
     u32 m_199c;  // +0x199c, classgrow: game access sites
-    s16 m_19a0;  // +0x19a0, classgrow: game access sites
-    u16 m_19a2;  // +0x19a2, classgrow: game access sites
+    s16 m_19a0;  // +0x19a0: range shown
+    u16 m_19a2;  // +0x19a2: range wanted
     u32 m_19a4;  // +0x19a4, classgrow: game access sites
     u32 m_19a8;  // +0x19a8, classgrow: game access sites
 };
 
-// 32-bit build: the object is at least 0xbd4 bytes (highest member seen).
+// 32-bit build: 0x19ac bytes (allocation in DllSangoZukan:0001A3A4).
 #endif

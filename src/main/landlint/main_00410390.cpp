@@ -2,6 +2,8 @@
 #include "types.h"
 #include "main/sub_main_00410074.h"
 #include "main/sub_main_004103F0.h"
+#include "Unk_main_vtable_005DF6F4.h"
+#include "proto/sub_main_00410390.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -87,21 +89,20 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 
-extern "C" s32 sub_main_00413660(s32, s32, s32);
-extern "C" s32 sub_main_00414EE0(s32, s32, s32);
+extern "C" const u16 *sub_main_00413660(s32, s32, s32);
+extern "C" const u16 *sub_main_00414EE0(s32, s32, s32);
 
 
 
 
-extern "C" void sub_main_00410390(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" s32 sub_main_00410390(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_r1;
-    s32 temp_r5;
+    Unk_sub_main_00410760_Arg0 *temp_r5;
 
     temp_r1 = arg1 * 9;
-    temp_r5 = arg0 + (arg1 * 0x48) + 8;
+    temp_r5 = &static_cast<Unk_main_vtable_005DF6F4 *>(arg0)->m_8[arg1];
     if (arg2 != 0) {
-        sub_main_00410074(temp_r5, arg1, sub_main_00414EE0(arg1, temp_r1, arg2), arg3);
-        return;
+        return sub_main_00410074(temp_r5, arg1, sub_main_00414EE0(arg1, temp_r1, arg2), arg3);
     }
-    sub_main_004103F0(temp_r5, arg1, sub_main_00413660(arg1, temp_r1, arg2), arg3);
+    return sub_main_004103F0(temp_r5, arg1, sub_main_00413660(arg1, temp_r1, arg2), arg3);
 }

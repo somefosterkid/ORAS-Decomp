@@ -10,6 +10,7 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllPhotoViewer_vtable_0000238C {
 public:
+    Unk_DllPhotoViewer_vtable_0000238C();  // a constructor, sub_DllPhotoViewer_00000260 (main:001E7D04)
 #ifndef UNK_DLLPHOTOVIEWER_238C_DTOR_OUT_OF_LINE
     // inline in the subclass destructor (DllPhotoViewer:00000F9C); own D0/D2 from the src file
     virtual ~Unk_DllPhotoViewer_vtable_0000238C() {

@@ -5,15 +5,18 @@
 #include "types.h"
 
 struct Unk_DllField_struct_000099D8 {
-    u8 unk_0[0x14];
+    u8 unk_0[0x8];
+    void *m_08;  // +0x8, argument of sub_DllField_00000228
+    u8 unk_C[0x4];
+    s32 m_10;  // +0x10
     s16 m_14;
     s16 m_16;
-    s16 m_18;
-    s8 m_1a;
-    s8 m_1b;
-    s8 m_1c;
-    s8 m_1d;
-    s8 m_1e;
+    u16 m_18;
+    u8 m_1a;
+    u8 m_1b;
+    u8 m_1c;
+    u8 m_1d;
+    u8 m_1e;
     u8 m_1f;  // +0x1f, classgrow: game access sites
     u8 m_20;  // +0x20, classgrow: game access sites
     u8 unk_21[0x100b];

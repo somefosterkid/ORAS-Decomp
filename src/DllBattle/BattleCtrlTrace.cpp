@@ -16,19 +16,19 @@ void Unk_DllBattle_vtable_000E57E0::f_00042448() {
 //! DllBattle:0x00046DE0 f_00046DE0
 u8 Unk_DllBattle_vtable_000E57E0::f_00046DE0() {
     TraceStep(0x144f);
-    return m_190->m_229;
+    return m_190->m_1d8.m_51;
 }
 
 //! DllBattle:0x000472CC f_000472CC
 u8 Unk_DllBattle_vtable_000E57E0::f_000472CC() {
     TraceStep(0x1447);
-    return m_190->m_228;
+    return m_190->m_1d8.m_50;
 }
 
 //! DllBattle:0x00046828 f_00046828
 u16 Unk_DllBattle_vtable_000E57E0::f_00046828() {
     TraceStep(0x1438);
-    return m_190->m_224;
+    return m_190->m_1d8.m_4c;
 }
 
 //! DllBattle:0x00046D20 f_00046D20
@@ -86,34 +86,34 @@ void Unk_DllBattle_vtable_000E57E0::f_00046854() {
 //! DllBattle:0x000418B4 f_000418B4
 bool Unk_DllBattle_vtable_000E57E0::f_000418B4() {
     TraceStep(0x15a2);
-    return sub_0012FAD8(m_190->m_59c, 0) != 0;
+    return sub_0012FAD8(m_190->m_584.m_10.m_8, 0) != 0;
 }
 
 // DIFFER regs (r0/r2/r3 order), 6 tries: 0x00041A34 f_00041A34
-void Unk_DllBattle_vtable_000E57E0::f_00041A34(u32 a, u32 b) {
+void Unk_DllBattle_vtable_000E57E0::f_00041A34(u32 a, BtlMessageWait *b) {
     TraceStep(0xa37);
     f_DllBattle_000AB7B8(m_190, a, 0);
-    m_190->m_4b8 = b;
+    m_190->m_3dc.m_dc = b;
 }
 
 // DIFFER arg-load order of last call, 6 tries: 0x0003DA0C f_0003DA0C
 void Unk_DllBattle_vtable_000E57E0::f_0003DA0C() {
     TraceStep(0x1242);
     Unk_DllBattle_Sub190 *s = m_190;
-    sub_0014D580(s->m_774, 3);
-    sub_0011DA9C(s->m_774, 2, 1);
+    sub_0014D580(s->m_770.m_4, 3);
+    sub_0011DA9C(s->m_770.m_4, 2, 1);
 }
 
 // DIFFER same as 3DA0C: 0x0004263C f_0004263C
 void Unk_DllBattle_vtable_000E57E0::f_0004263C() {
     TraceStep(0x124f);
     Unk_DllBattle_Sub190 *s = m_190;
-    sub_0014D580(s->m_774, 2);
-    sub_0011DA9C(s->m_774, 3, 1);
+    sub_0014D580(s->m_770.m_4, 2);
+    sub_0011DA9C(s->m_770.m_4, 3, 1);
 }
 
 //! DllBattle:0x00045D80 f_00045D80
-void Unk_DllBattle_vtable_000E57E0::f_00045D80(u32 a, u32 b, u32 c) {
+void Unk_DllBattle_vtable_000E57E0::f_00045D80(Unk_DllBattle_PokeParam *a, u32 b, BtlActOrderAction *c) {
     TraceStep(0x7bf);
     m_6c4 = b;
     m_6bc = 0;
@@ -127,22 +127,22 @@ void Unk_DllBattle_vtable_000E57E0::f_00045D80(u32 a, u32 b, u32 c) {
 void Unk_DllBattle_vtable_000E57E0::f_00047314() {
     TraceStep(0x8ec);
     Unk_DllBattle_Sub190 *s = m_190;
-    s->m_88->vf4(0);
-    s->m_88 = 0;
-    s->m_93 = 0;
+    s->m_5c.m_2c->vf4(0);
+    s->m_5c.m_2c = 0;
+    s->m_5c.m_37 = 0;
     f_DllBattle_0005BB9C(0);
-    f_DllBattle_0005EBD0(s->m_74, 1);
+    f_DllBattle_0005EBD0(s->m_5c.m_18, 1);
 }
 
 //! DllBattle:0x000478B8 f_000478B8
 void Unk_DllBattle_vtable_000E57E0::f_000478B8() {
     TraceStep(0x92f);
     Unk_DllBattle_Sub190 *s = m_190;
-    s->m_88->vf4(0);
-    s->m_88 = 0;
-    s->m_93 = 0;
+    s->m_5c.m_2c->vf4(0);
+    s->m_5c.m_2c = 0;
+    s->m_5c.m_37 = 0;
     f_DllBattle_0005BB9C(0);
-    f_DllBattle_0005EBD0(s->m_74, 1);
+    f_DllBattle_0005EBD0(s->m_5c.m_18, 1);
 }
 
 // DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x00047858 f_00047858
@@ -151,11 +151,11 @@ void Unk_DllBattle_vtable_000E57E0::f_00047858() {
     m_760 = 0;
     m_764 = 0;
     Unk_DllBattle_Sub190 *s = m_190;
-    s->m_88->vf4(0);
-    s->m_88 = 0;
-    s->m_93 = 0;
+    s->m_5c.m_2c->vf4(0);
+    s->m_5c.m_2c = 0;
+    s->m_5c.m_37 = 0;
     f_DllBattle_0005BB9C(0);
-    f_DllBattle_0005EBD0(s->m_74, 1);
+    f_DllBattle_0005EBD0(s->m_5c.m_18, 1);
 }
 
 // DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x0003A284 f_0003A284
@@ -171,7 +171,7 @@ bool Unk_DllBattle_vtable_000E57E0::f_0003A284() {
 void Unk_DllBattle_vtable_000E57E0::f_00047CA8(u8 idx) {
     TraceStep(0x17e7);
     f_DllBattle_0005D7B0(m_190, idx);
-    Unk_DllBattle_Obj *o = m_190->m_8e4[idx];
+    Unk_DllBattle_PokeWin *o = m_190->m_8e4[idx];
     if (o) o->vf5();
 }
 
@@ -179,7 +179,7 @@ void Unk_DllBattle_vtable_000E57E0::f_00047CA8(u8 idx) {
 void Unk_DllBattle_vtable_000E57E0::f_00045900(u8 idx, int a) {
     TraceStep(0x17d1);
     f_DllBattle_0005D7B0(m_190, idx);
-    Unk_DllBattle_Obj *o = m_190->m_8e4[idx];
+    Unk_DllBattle_PokeWin *o = m_190->m_8e4[idx];
     if (o) o->vf4(a);
 }
 
@@ -188,7 +188,7 @@ bool Unk_DllBattle_vtable_000E57E0::f_000473C0() {
     TraceStep(0x17bf);
     Unk_DllBattle_Sub190 *s = m_190;
     for (int i = 0; i < 6; i++) {
-        Unk_DllBattle_Obj *o = s->m_8e4[i];
+        Unk_DllBattle_PokeWin *o = s->m_8e4[i];
         if (o && o->vf6()) return true;
     }
     return false;
@@ -201,11 +201,11 @@ void Unk_DllBattle_vtable_000E57E0::f_00042714(u8 a, u8 b) {
     Unk_DllBattle_Sub190 *s = m_190;
     f_DllBattle_0005BC68(s);
     s->m_8 = 0;
-    s->m_1cd = 1;
-    s->m_1ce = a;
-    s->m_1cf = b;
-    s->m_1d0 = 1;
-    f_DllBattle_0004DE0C(&s->m_144, &s->m_1c8);
+    s->m_144.m_84.m_5 = 1;
+    s->m_144.m_84.m_6 = a;
+    s->m_144.m_84.m_7 = b;
+    s->m_144.m_84.m_8 = 1;
+    f_DllBattle_0004DE0C(&s->m_144, &s->m_144.m_84);
 }
 
 // DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x00041A74 f_00041A74
@@ -225,23 +225,23 @@ bool Unk_DllBattle_vtable_000E57E0::f_000485F0() {
 void Unk_DllBattle_vtable_000E57E0::f_0003F7B4() {
     TraceStep(0x1555);
     Unk_DllBattle_Sub190 *s = m_190;
-    Unk_DllBattle_Rec234 *r = &s->m_234;
+    Unk_DllBattle_vtable_000E51EC *r = &s->m_234;
     r->m_c = 0;
     r->m_14 = 0;
     f_DllBattle_0005BB9C(0);
     f_DllBattle_0005EBD0(r->m_8, 1);
-    s->m_88->vf4(0);
-    s->m_88 = 0;
-    s->m_93 = 0;
+    s->m_5c.m_2c->vf4(0);
+    s->m_5c.m_2c = 0;
+    s->m_5c.m_37 = 0;
     f_DllBattle_0005BB9C(0);
-    f_DllBattle_0005EBD0(s->m_74, 1);
+    f_DllBattle_0005EBD0(s->m_5c.m_18, 1);
 }
 
 //! DllBattle:0x00047D48 f_00047D48
-void Unk_DllBattle_vtable_000E57E0::f_00047D48(int idx, Unk_DllBattle_Pair *tbl, u32 b) {
+void Unk_DllBattle_vtable_000E57E0::f_00047D48(int idx, BtlRotationSelect *tbl, BtlActOrderAction *b) {
     TraceStep(0x7e9);
     m_768 = tbl;
-    m_760 = tbl[idx].m_first;
+    m_760 = tbl->m_member[idx].m_mon;
     m_764 = b;
     m_6bc = (idx == 0) ? 0 : 3;
     m_6c4 = idx;

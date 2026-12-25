@@ -22,22 +22,6 @@ public:
     virtual void vf6();  // slot 6 (overrides the base)
     virtual void vf7();  // slot 7 (overrides the base)
     virtual void vf8();  // slot 8 (overrides the base)
-    u32 m_10;  // +0x10, classgrow: game access sites
-    u8 unk_14[0x8];
-    PokeListPageState* m_1c;  // +0x1c: the page list state (DllPokeList/PokeListCursor.h)
-    u8 unk_20[0x4];
-    PokeListWork* m_24;  // +0x24
-    u8 m_28;  // +0x28, 1 fn
-    u8 m_29;  // +0x29, 1 fn
-    u8 unk_2A[0x2];
-    u32 m_2c;  // +0x2c, classgrow: game access sites
-    u8 m_30;  // +0x30, classgrow: game access sites
-    u8 m_31;  // +0x31, classgrow: game access sites
-    u8 m_32;  // +0x32, classgrow: game access sites
-    u8 unk_33[0x2];
-    u8 m_35;  // +0x35, 1 fn
-    u8 m_36;  // +0x36, 3 fn
-    u8 unk_37[0x1];
     bool (Unk_DllPokeListVtable_00012ADC::*m_38)();  // +0x38: the pending step, null when idle (vf5)
     u32 m_40;  // +0x40, 1 fn
     u8 m_44;  // +0x44, classgrow: game access sites

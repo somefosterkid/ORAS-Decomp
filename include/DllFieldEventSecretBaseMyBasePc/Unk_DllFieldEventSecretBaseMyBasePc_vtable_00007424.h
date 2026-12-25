@@ -12,12 +12,13 @@
 //   base ...::IState at +0x0
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007424 : public Unk_iface_field_secretBase_layout_IState {
 public:
+    Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007424(Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC *owner) : Unk_iface_field_secretBase_layout_IState(owner), m_8(0) {}
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC *m_4;  // +0x4, 1 fn
+    // m_4, the owner, is the base class's member
     u8 m_8;  // +0x8, 1 fn
 };
 

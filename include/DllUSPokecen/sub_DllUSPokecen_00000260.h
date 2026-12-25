@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLUSPOKECEN_SUB_DLLUSPOKECEN_00000260_H
+#define INCLUDE_DLLUSPOKECEN_SUB_DLLUSPOKECEN_00000260_H
+
+#include "types.h"
+
+extern "C" s32 sub_DllUSPokecen_00000260(void *a0);
+
+#endif

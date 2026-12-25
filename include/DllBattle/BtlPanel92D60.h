@@ -2,17 +2,7 @@
 #define INCLUDE_DLLBATTLE_BTLPANEL92D60_H
 #include "types.h"
 
-struct Unk_DllBattle_PokeCore;
-
-// the pokemon a panel shows; names are guesses
-struct Unk_DllBattle_PanelMon92D60 {
-    Unk_DllBattle_PokeCore *GetCore() const;
-    u32 GetUnk12() const;
-
-    Unk_DllBattle_PokeCore *unk_0;
-    u8 unk_4[0xe];
-    u16 unk_12;
-};
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
 struct Unk_DllBattle_PanelString92D60 {
     u32 unk_0[5];
@@ -33,7 +23,7 @@ struct Unk_DllBattle_Panel92D60 {
     u8 unk_20[0xc];
     u32 unk_2C;
     u8 unk_30[0xa4];
-    Unk_DllBattle_PanelMon92D60 *unk_D4;
+    Unk_DllBattle_PokeParam *unk_D4;  // the pokemon the panel shows
     u8 unk_D8[8];
     void *unk_E0;
 };

@@ -10,8 +10,17 @@ struct Unk_000BF8D4_Ctx {
 };
 
 // The 0x38-byte block handed to DllField:0x00003C78; cleared as words first.
+struct Unk_DllField_vtable_0010ABB0_Poly;
+struct Unk_main_sub_00120D7C;
+
 union Unk_000BF8D4_Mem {
     u32 m_words[14];
+    struct {
+        u32 m_0;
+        u32 m_4;
+        Unk_DllField_vtable_0010ABB0_Poly *m_8;
+        Unk_main_sub_00120D7C *m_c;
+    } objs;  // the record DllField:0x000704D8 fills
     struct {
         f32 m_0;
         s32 m_4;
@@ -23,6 +32,7 @@ union Unk_000BF8D4_Mem {
         s32 m_28;
         u8 m_2c;
         u8 m_2d;
+        u8 m_2e;
         s32 m_30;
         u8 m_34;
     } f;
@@ -50,7 +60,7 @@ struct Unk_000BF8D4 : Unk_FieldBase_00070CA8 {
 };
 
 extern "C" s32 sub_DllField_00000660(void);
-extern "C" s32 sub_DllField_00000808(u32 *link);
+extern "C" s32 sub_DllField_00000808(void *link);
 extern "C" s32 sub_DllField_00003C70(s32 handle);
 extern "C" s32 sub_DllField_00003CA8(s32 handle);
 extern "C" Unk_000C3168_Obj *sub_DllField_00003C78(Unk_000C3168_Src *src, Unk_000BF8D4_Mem *mem);

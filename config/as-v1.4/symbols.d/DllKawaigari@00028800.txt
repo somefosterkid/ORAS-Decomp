@@ -4,3 +4,4 @@ _ZN22Unk_DllKawaigari_Rec1CC1Ev = DllKawaigari:0x00037C70
 _ZN19Unk_DllField_Rec120C1Ev = DllKawaigari:0x00037DE4
 _ZN23Unk_DllKawaigari_Rec120C1Ev = DllKawaigari:0x00037DE4
 _ZN18Unk_DllField_Rec60C1Ev = DllKawaigari:0x00037EC4
+_ZN12PfidPointS32C1Ev = DllKawaigari:0x000385D0

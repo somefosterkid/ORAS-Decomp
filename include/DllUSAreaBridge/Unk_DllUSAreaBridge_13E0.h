@@ -71,14 +71,14 @@ struct Unk_USAreaBridge_Model {
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
-    virtual void vf51();
+    virtual void vf51(s32 index, f32 value);
     virtual void vf52();
     virtual void vf53(s32 index, f32 value);
     virtual void vf54();
     virtual void vf55();
     virtual void vf56();
     virtual void vf57();
-    virtual void vf58();
+    virtual f32 vf58(s32 index);
     virtual void vf59();
     virtual void vf60();
     virtual void vf61();
@@ -94,7 +94,7 @@ struct Unk_USAreaBridge_Item {
     s32 m_4;
     s32 m_8;
     Unk_USAreaBridge_Vec3 m_c;
-    u32 m_18;
+    u8 m_18;
 };
 
 struct Unk_USAreaBridge_Set {
@@ -142,8 +142,9 @@ struct Unk_USAreaBridge_Rec {
 };
 
 struct Unk_USAreaBridge_RecTable {
-    Unk_USAreaBridge_Rec *m_0;
+    const Unk_USAreaBridge_Rec *m_0;
     u32 m_4;
+    Unk_USAreaBridge_RecTable(const Unk_USAreaBridge_Rec *recs, u32 count) : m_0(recs), m_4(count) {}
 };
 
 struct Unk_USAreaBridge_Layout {

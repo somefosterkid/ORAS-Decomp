@@ -17,6 +17,7 @@ struct Unk_DllField_B6638_Data27ED8 {
 struct Unk_DllField_B6638_Data2E1D8 {
     u8 unk_0[0xBA];
     u8 m_ba;
+    u8 GetBA() const;  // removed getter of m_ba
 };
 struct Unk_DllField_B6638_GameData {
     u8 unk_0[0xEB0];

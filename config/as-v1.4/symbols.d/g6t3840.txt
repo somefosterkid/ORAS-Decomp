@@ -1,0 +1,5 @@
+# g6t3840: names for match.py (tools/g6/symbols.py add)
+_ZN24Unk_main_vtable_005DE154C1Ev = DllField:0x00005CC0
+_ZN10RideHandleC1Ev = code.bin:0x0011EC58
+_ZN10RideHandleD1Ev = code.bin:0x003A7FF0
+_ZN12RideAnimCtrlC1Ev = code.bin:0x0047BFE0

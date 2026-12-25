@@ -16,6 +16,12 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
+    u8 unk_4[0x4];
+    u8 m_8[0x51D0];
+    struct { u8 m_0[0x2C]; u8 m_2C; u8 m_2D; } m_51D8;  // +0x51D8
+    u8 unk_5206[0x78B8 - 0x5206];
+    u32 m_78B8;
+    u32 m_78BC;
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

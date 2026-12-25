@@ -42,7 +42,7 @@ void sub_00365E4C(Unk_main_00365E4CObj *o, int v) {
 }
 
 extern u32 sub_0045079C(void *, u32, u32, u32, u32);
-extern u32 sub_004506F0(void *, u32, u32, u32, u32);
+extern u32 sub_004506F0(void *, u32, Unk_main_vtable_005DE400 *, u32, u32);
 extern void *sub_00395B48(void *);
 extern void *sub_00138D54(void *);
 extern void *sub_0012BAEC(void *);

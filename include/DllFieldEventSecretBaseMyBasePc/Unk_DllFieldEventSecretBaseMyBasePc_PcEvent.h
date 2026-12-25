@@ -2,8 +2,33 @@
 #define INCLUDE_UNK_DLLFIELDEVENTSECRETBASEMYBASEPC_PCEVENT_H
 #include "types.h"
 
+struct Unk_SecretBaseMyBasePc_Field;
+
+// the space a piece of goods takes: two sides in cells, the height in between
+struct Unk_PcEvent_ActorSize {
+    u16 m_0;
+    f32 m_4;
+    u16 m_8;
+};
+
+// one piece of goods as a model (item number at +0x4)
 struct Unk_PcEvent_Actor {
-    u8 unk_0[0x4];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15(Unk_SecretBaseMyBasePc_Field **field, s32 a2);
     u16 m_4;
     u8 unk_6[0x46];
     s32 m_4c;
@@ -25,6 +50,7 @@ struct Unk_PcEvent_Panel {
     u8 unk_20[0xc];
     void *m_2c;
     void *m_30;
+    void *m_34;
 };
 
 struct Unk_PcEvent_PanelOwner {

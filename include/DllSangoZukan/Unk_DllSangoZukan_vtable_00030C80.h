@@ -43,9 +43,9 @@ public:
     u32 m_28;  // +0x28, 1 fn
     u32 m_2c;  // +0x2c, 1 fn
     void * m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 1 fn
+    void *m_34;  // +0x34: layout, 1 fn
     void * m_38;  // +0x38, 1 fn
-    u32 m_3c;  // +0x3c, 2 fn
+    void *m_3c;  // +0x3c: layout, 2 fn
     u32 m_40;  // +0x40, 1 fn
     void * m_44;  // +0x44, 1 fn
     void * m_48;  // +0x48, 1 fn
@@ -140,7 +140,7 @@ public:
     u32 m_65c;  // fieldinfer: +0x65c, 1 fn (asm)
     u8 unk_660[0x8];
     u32 m_668;  // +0x668, 1 fn
-    u8 unk_66C[0x1];
+    u8 m_66c;  // +0x66c
     u8 m_66d;  // +0x66d, 1 fn
     u8 m_66e;  // +0x66e, 1 fn
     u8 unk_66F[0x21];
@@ -148,7 +148,8 @@ public:
     u32 m_694;  // +0x694, 1 fn
     Unk_DllSangoZukan_vtable_00030C80_Poly *m_698;  // +0x698, 1 fn, slots called 0x10
     void * m_69c;  // +0x69c, 1 fn
-    u8 unk_6A0[0xa];
+    u8 unk_6A0[0x9];
+    s8 m_6a9;  // +0x6a9
     u8 m_6aa;  // +0x6aa, 1 fn
     u8 unk_6AB[0x1];
     void * m_6ac;  // +0x6ac, 1 fn

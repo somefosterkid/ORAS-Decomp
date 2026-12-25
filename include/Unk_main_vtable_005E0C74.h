@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005E0C74_H
 #define INCLUDE_UNK_MAIN_VTABLE_005E0C74_H
 
@@ -14,17 +14,21 @@ public:
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual u32 vf4();  // slot 4: size of the block
     virtual void vf5();  // slot 5
     u8 m_4;  // fieldinfer: +0x4, 1 fn (asm)
-    u8 unk_5[0x193];
+    u8 unk_5[0x3];
+    struct Unk_GameSyncEntry {
+        s16 m_0;   // species
+        s16 m_2;   // form
+    } m_8[100];
     u32 m_198;  // +0x198, 2 fn
     u8 unk_19C[0x4];
-    u32 m_1a0;  // +0x1a0, 2 fn
-    u32 m_1a4;  // +0x1a4, 2 fn
+    union { u32 m_1a0; u8 m_1a0b[4]; };  // +0x1a0: a date, stored as bytes
+    union { u32 m_1a4; u8 m_1a4b[4]; };  // +0x1a4
     u16 m_1a8;  // +0x1a8, 1 fn
     u8 unk_1AA[0x5a];
-    u32 m_204;  // +0x204, 1 fn
+    union { u32 m_204; u8 m_204b[4]; };  // +0x204: the saved date
     u32 m_208;  // +0x208, 1 fn
     u8 unk_20C[0x4];
     u32 m_210;  // +0x210, 1 fn

@@ -250,12 +250,13 @@ struct Unk_main_vtable_005D6C50 : public Unk_main_RootObject {
 struct Unk_main_vtable_005DC5AC {
     Unk_main_vtable_005DC5AC();
     virtual ~Unk_main_vtable_005DC5AC();
-    virtual void vf2();
-    virtual void vf3();
+    virtual u32 vf3(s32 key, u32 value);  // slot 2
+    virtual void vf2();                   // slot 3
     virtual void vf4();
     void SetState(u32 value);  // out of line: armlink inlined it at its calls (str r1,[r0,#4])
     u32 m_4;
-    u8 unk_8[0x202];
+    u8 unk_8[0x200];
+    u16 m_208;  // +0x208
     u8 m_20a;  // +0x20a, classgrow: game access sites
 };
 

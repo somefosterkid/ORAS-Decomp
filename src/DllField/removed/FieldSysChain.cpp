@@ -19,3 +19,15 @@ FieldMgr164* FieldMgr48::Get164() const
 {
     return m_164;
 }
+
+//!removed _ZNK10FieldMgr486Get14CEv
+void* FieldMgr48::Get14C() const
+{
+    return m_14c;
+}
+
+//!removed _ZNK11FieldMgr1006GetBC0Ev
+void* FieldMgr100::GetBC0() const
+{
+    return m_bc0;
+}

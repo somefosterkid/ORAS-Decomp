@@ -19,7 +19,8 @@ struct PokeParaBlockA {
     u8 abilityFlag1 : 1;
     u8 abilityFlag2 : 1;
     u8 : 5;
-    u8 unk_e[2];
+    u8 m_e;                 // +0x0e
+    u8 m_f;                 // +0x0f
     u32 personalValue;      // +0x10
     u8 nature;              // +0x14
     u8 fatefulFlag : 1;     // +0x15
@@ -29,10 +30,11 @@ struct PokeParaBlockA {
     u8 contest[6];          // +0x1c
     u8 markings;            // +0x22
     u8 pokerus;             // +0x23
-    u8 unk_24[4];
+    u32 m_24;               // +0x24  32 flags, tested one by one (0x004D1C64)
     u32 ribbonBits0;        // +0x28  ribbons 0..31
     u32 ribbonBits1;        // +0x2c  ribbons 32..63
-    u8 unk_30[4];
+    u8 m_30[2];             // +0x30  read by index (0x004D1D50), cleared with the ribbons
+    u16 m_32;               // +0x32
     u32 formArgument;       // +0x34
 };
 
@@ -42,7 +44,10 @@ struct PokeParaBlockB {
     u8 movePp[4];           // +0x22
     u8 movePpUps[4];        // +0x26
     u16 relearnMoves[4];    // +0x2a
-    u8 unk_32[2];
+    u8 m_32_0 : 1;          // +0x32
+    u8 m_32_1 : 1;
+    u8 : 6;
+    u8 unk_33;
     u32 individual;         // +0x34  six values of 5 bits each and two flags, read and written with the masks below
 };
 
@@ -57,7 +62,8 @@ struct PokeParaBlockC {
     u16 handlerName[13];    // +0x00
     u8 handlerGender;       // +0x1a
     u8 isHandled;           // +0x1b  the handler, not the original trainer, has it now
-    u8 unk_1c[0xc];
+    u16 m_1c[5];            // +0x1c  newest first (sub_main_003B398C shifts a new value in)
+    u16 m_26;               // +0x26
     u16 unk_28;             // +0x28
     u8 handlerFriendship;   // +0x2a
     u8 handlerAffection;    // +0x2b
@@ -68,7 +74,7 @@ struct PokeParaBlockC {
     u16 handlerMemoryArg;   // +0x30
     u8 unk_32[4];
     u8 fullness;            // +0x36
-    u8 unk_37;
+    u8 m_37;                // +0x37
 };
 
 struct PokeParaBlockD {

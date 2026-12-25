@@ -4,6 +4,9 @@
 #include "DllField/Unk_DllField_flow_000271A8_A3.h"
 
 struct Unk_004CEEF4;
+struct Unk_main_Heap;
+class Unk_DllField_vtable_001076AC;
+struct SwapSlots;
 
 class Unk_DllField_0009C264_Task {
 public:
@@ -45,15 +48,21 @@ struct Unk_DllField_0009C264_Model {
     Unk_DllField_0009C264_Node *m_1C;
 };
 
+// held by the actor at +0xaf8; only a release-empty call on it is known
+struct Unk_DllField_0009C264_ObjAF8 {
+    void Place(Unk_DllField_flow_000271A8_A3 *pos, Unk_DllField_flow_000271A8_A3 *target);  // returns at once: a NOP in 0009C264
+};
+
 struct Unk_DllField_0009C264_Actor {
     u8 unk_0[0x14];
     Unk_DllField_0009C264_Model *m_14;
     u8 unk_18[0xAE0];
-    void *m_AF8;
+    Unk_DllField_0009C264_ObjAF8 *m_AF8;
     u8 unk_AFC[0x6C];
     void *m_B68;
     u8 unk_B6C[0xE];
     s16 m_B7A;
+    void *m_B7C;
 };
 
 struct Unk_DllField_0009C264_Screen {
@@ -72,7 +81,11 @@ struct Unk_DllField_0009C264_Save {
 };
 
 struct Unk_DllField_0009C264_Id {
-    u8 unk_0[0x2C];
+    u8 unk_0[4];
+    u16 m_4;  // entries at m_10 (0x30 bytes each)
+    u8 unk_6[0xA];
+    void *m_10;
+    u8 unk_14[0x18];
     u32 m_2C;
     u32 m_30;
 };
@@ -122,7 +135,9 @@ struct Unk_DllField_0009C264_Unit {
     u8 unk_0[8];
     Unk_DllField_0009C264_Heap *m_8;
     void *m_C;
-    u8 unk_10[0x688];
+    u8 unk_10[0x686];
+    u8 m_696;
+    u8 unk_697;
     Unk_DllField_0009C264_Anchor m_698;
     u32 m_738;
     u32 m_73C;
@@ -136,9 +151,19 @@ struct Unk_DllField_0009C264_Obj160 {
     u8 m_14;
 };
 
+// the place name window
+struct Unk_DllField_0009C264_Obj168 {
+    u8 unk_0[0x18];
+    void *m_18;
+    void *m_1C;
+    u8 m_20;
+    u8 m_21;
+};
+
 struct Unk_DllField_0009C264_Obj174 {
     u8 unk_0[0xA4];
-    signed char m_A4 : 8;
+    s8 m_A4;
+    s8 GetA4();  // out of line in the game: armlink put its one load in place of the bl (0009C264)
 };
 
 struct Unk_DllField_0009C264_Obj1D0 {
@@ -163,14 +188,18 @@ struct Unk_DllField_0009C264_Target {
 
 struct Unk_DllField_0009C264_Self {
     u8 unk_0[4];
-    u32 m_4;
-    u8 unk_8[0x58];
+    Unk_main_Heap *m_4;
+    u8 unk_8[8];
+    void *m_10;
+    u8 unk_14[0x4C];
     Unk_DllField_0009C264_Sys *m_60;
     u8 unk_64[0x7A];
     u16 m_DE;
     u8 unk_E0[8];
     s32 m_E8;
-    u8 unk_EC[8];
+    u8 unk_EC[4];
+    u16 m_F0;
+    u8 unk_F2[2];
     void *m_F4;
     u8 unk_F8[8];
     Unk_DllField_0009C264_Actor *m_100;
@@ -181,7 +210,8 @@ struct Unk_DllField_0009C264_Self {
     u8 unk_14C[0x14];
     Unk_DllField_0009C264_Obj160 *m_160;
     Unk_DllField_0009C264_Unit *m_164;
-    u8 unk_168[0xC];
+    Unk_DllField_0009C264_Obj168 *m_168;
+    u8 unk_16C[8];
     Unk_DllField_0009C264_Obj174 *m_174;
     void *m_178;
     u8 unk_17C[0x20];
@@ -189,18 +219,22 @@ struct Unk_DllField_0009C264_Self {
     Unk_DllField_0009C264_Task *m_1A0;
     u8 unk_1A4[4];
     Unk_DllField_0009C264_Task *m_1A8[4];
-    u8 unk_1B8[0x18];
+    u8 unk_1B8[0x10];
+    void *m_1C8;
+    u8 unk_1CC[4];
     Unk_DllField_0009C264_Obj1D0 *m_1D0;
     Unk_DllField_0009C264_Camera *m_1D4;
-    u8 unk_1D8[4];
+    Unk_DllField_vtable_001076AC *m_1D8;  // FieldReverbManager
     u8 m_1DC;
-    u8 unk_1DD[0x1B];
+    u8 unk_1DD[0x13];
+    SwapSlots *m_1F0;
+    u8 unk_1F4[4];
     Unk_DllField_0009C264_Anchor *m_1F8;
 };
 
 struct Unk_DllField_0009C264_Context {
     u8 m_0;
-    u32 m_4;
+    Unk_main_Heap *m_4;
     Unk_DllField_0009C264_Sys *m_8;
     Unk_DllField_0009C264_Core *m_C;
     void *m_10;

@@ -1,4 +1,4 @@
-// thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); do not edit by hand, re-run the tool
+// thisflow: first generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py), since edited by hand
 #ifndef INCLUDE_UNK_DLLSKYTRIP_THIS_000041CC_H
 #define INCLUDE_UNK_DLLSKYTRIP_THIS_000041CC_H
 
@@ -60,7 +60,7 @@ struct SkyTripModelCtl {
     virtual void vf49();
     virtual void vf50();
     virtual void vf51();
-    virtual void vf52();
+    virtual f32 GetFrame(u32 which);
     virtual void vf53();
     virtual void vf54();
     virtual void vf55();
@@ -105,9 +105,7 @@ public:
     u8 m_3;  // 1 fn
     u8 unk_4[0x8];
     Vec3 m_C;  // 8 fn: scale handed to the models
-    u32 m_18;  // 1 fn
-    u32 m_1C;  // 1 fn
-    u32 m_20;  // 1 fn
+    Vec3 m_18;  // previous position
     f32 m_24;  // 10 fn
     f32 m_28;  // 4 fn
     f32 m_2C;  // 1 fn

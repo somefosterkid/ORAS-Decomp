@@ -7,6 +7,12 @@
 
 // module code.bin; vtable of 2 slots
 // RTTI: xynet::vct::XyNetVct
+// the object at +0x11c: a vtable of one slot at code.bin 0x005DF9D0
+class Unk_main_vtable_005DF9D0 {
+public:
+    virtual void vf0();
+};
+
 class Unk_main_vtable_005DF9DC {
 public:
     Unk_main_vtable_005DF9DC();  // ctor code.bin:0041CE10
@@ -16,7 +22,7 @@ public:
     u8 unk_E8[0x30];
     u8 m_118;  // +0x118, 1 fn
     u8 unk_119[0x3];
-    u32 m_11c;  // +0x11c, 1 fn
+    Unk_main_vtable_005DF9D0 m_11c;  // +0x11c
 };
 
 // 32-bit layout: at least 0x120 bytes (highest member seen); allocation sites disagree or are absent

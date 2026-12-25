@@ -4,11 +4,13 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005DD154;
+
 struct Unk_DllBattle_struct_00053D38 {
     u32 m_0;  // +0x0, classgrow: game access sites
     u8 m_4;  // +0x4, landlint_m2c owner fold
     u8 unk_5[0x17];
-    u32 m_1c;  // +0x1c, classgrow: game access sites
+    void *m_1c;  // +0x1c, the manager the handles belong to
     void *m_20;  // +0x20, classgrow: game access sites
     u8 m_24;  // +0x24, classgrow: game access sites
     u8 unk_25[0x3];

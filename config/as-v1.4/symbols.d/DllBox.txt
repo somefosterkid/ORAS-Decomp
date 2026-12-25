@@ -1,3 +1,5 @@
 # DllBox: names for match.py (tools/g6/symbols.py add)
 _ZN23Unk_DllBox_129A0_Elem20C1Ev = DllBox:0x00018290
 _ZN23Unk_DllBox_129A0_Elem1CC1Ev = DllBox:0x000194F8
+_ZnwjP13Unk_main_Heapj = DllBox:0x00000540
+_ZN21Unk_main_sub_0035E5D8C1EP13Unk_main_HeapjPvjjjiiiiiii = DllBox:0x00000558

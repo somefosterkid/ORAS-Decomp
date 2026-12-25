@@ -7,6 +7,10 @@
 struct Unk_main_BlendNode_003BD8B4 {
     u8 m_pad0[0x30];
     Mtx34 m_30;
+    u8 m_pad60[0x34];
+    f32 m_94;                               // +0x94: angle
+    u8 m_pad98[0x1c];
+    Unk_main_BlendNode_003BD8B4 *m_b4;      // +0xb4: parent
 };
 struct Unk_main_Blend_003BD8B4 {
     u8 m_pad0[8];

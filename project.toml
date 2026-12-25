@@ -62,6 +62,11 @@ thumbOs = "--cpu=MPCore --thumb --fpmode=fast --apcs=/interwork -O3 -Ospace --sp
                                  # (0x001003E8 matches under thumb5Os, 1 word off under thumbOs)
 thumb5 = "--cpu=5TE --thumb --fpmode=fast --apcs=/interwork -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
 thumb5Os = "--cpu=5TE --thumb --fpmode=fast --apcs=/interwork -O3 -Ospace --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
+                                 # libm (g6t3548): the ARM math library objects (acosf 0x004F34B0 .. 0x00509F50) were built for
+                                 # ARMv5TE + VFPv2, --fpmode=ieee_full (0.0f / 0.0f stays a vdiv) and /fpic (add r2,pc,r2):
+                                 # of 28 cpu names x 3 fpus only the v5TE ones with VFPv2 come near (asinf 0x004F35DC: one
+                                 # instruction out of place, 36 lines with the build's own flags)
+libm = "--cpu=5TE --fpu=VFPv2 --arm --fpmode=ieee_full --apcs=/interwork/fpic -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
 
 [libraries]                      # the first namespace of a name -> the library it is from
 nn = "sdk"

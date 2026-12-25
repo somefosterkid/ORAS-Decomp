@@ -9,11 +9,11 @@
 // RTTI: app::tool::MenuCursor
 class Unk_main_vtable_005DD054 {
 public:
-    Unk_main_vtable_005DD054();  // ctor code.bin:00347528
+    Unk_main_vtable_005DD054(void *a1);  // ctor code.bin:00347528
     virtual ~Unk_main_vtable_005DD054();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    void *m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 1 fn
 };

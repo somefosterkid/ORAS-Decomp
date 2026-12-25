@@ -23,10 +23,10 @@ extern "C" u32 sub_main_003639B4(ModelSlots *self, Unk_sub_00374E7C *res, ModelS
     slot->m_4 = res;
     slot->m_0 = new (context->m_8) Unk_E2B1C_Model;
     if (a7 != 0) {
-        sub_main_00374768(slot->m_4, context->m_c, context->m_10, a7, 0);
+        sub_main_00374768(slot->m_4, context->m_c.m_0, context->m_c.m_4, a7, 0);
     }
-    slot->m_0->vf4(context->m_c, context->m_10, slot->m_4, 0, 0);
-    sub_main_003979EC(slot->m_0, context->m_c, 2);
+    slot->m_0->vf4(context->m_c.m_0, context->m_c.m_4, slot->m_4, 0, 0);
+    sub_main_003979EC(slot->m_0, context->m_c.m_0, 2);
     if (anims != 0) {
         slot->m_8 = static_cast<ModelSlotAnim *>(sub_00123574(count * sizeof(ModelSlotAnim), context->m_4));
         slot->m_c = static_cast<ModelSlotAnim *>(sub_00123574(count * sizeof(ModelSlotAnim), context->m_4));
@@ -40,14 +40,14 @@ extern "C" u32 sub_main_003639B4(ModelSlots *self, Unk_sub_00374E7C *res, ModelS
             if (anims[i].m_0 != 0) {
                 slot->m_8[i].m_4 = anims[i].m_0;
                 slot->m_8[i].m_0 = new (context->m_4) Unk_sub_00381D8C;
-                slot->m_8[i].m_0->vf3(context->m_c, context->m_10, slot->m_8[i].m_4, 0);
+                slot->m_8[i].m_0->vf3(context->m_c.m_0, context->m_c.m_4, slot->m_8[i].m_4, 0);
                 u32 length = sub_main_004C9344(slot->m_8[i].m_0);
                 slot->m_14 = slot->m_14 > length ? slot->m_14 : length;
             }
             if (anims[i].m_4 != 0) {
                 slot->m_c[i].m_4 = anims[i].m_4;
                 slot->m_c[i].m_0 = new (context->m_4) Unk_sub_00381F48;
-                slot->m_c[i].m_0->vf3(context->m_c, context->m_10, slot->m_c[i].m_4, 0);
+                slot->m_c[i].m_0->vf3(context->m_c.m_0, context->m_c.m_4, slot->m_c[i].m_4, 0);
                 u32 length = sub_main_004C9344(slot->m_c[i].m_0);
                 slot->m_14 = slot->m_14 > length ? slot->m_14 : length;
             }
@@ -55,10 +55,10 @@ extern "C" u32 sub_main_003639B4(ModelSlots *self, Unk_sub_00374E7C *res, ModelS
         Unk_E2B1C_Record record;
         record.m_0 = 2;
         record.m_4 = slot->m_14;
-        slot->m_0->vf46(context->m_c, 0, &record);
+        slot->m_0->vf46(context->m_c.m_0, 0, &record);
         record.m_0 = 1;
         record.m_4 = slot->m_14;
-        slot->m_0->vf46(context->m_c, 1, &record);
+        slot->m_0->vf46(context->m_c.m_0, 1, &record);
     } else {
         slot->m_8 = 0;
         slot->m_c = 0;
@@ -90,11 +90,11 @@ extern "C" u32 sub_main_00363CE4(ModelSlots *self, void *file, ModelSlotContext 
     slot->m_0 = new (context->m_8) Unk_E2B1C_Model;
     sub_main_00374310(slot->m_4, file);
     if (a7 != 0) {
-        sub_main_00374768(slot->m_4, context->m_c, context->m_10, a7, 0);
+        sub_main_00374768(slot->m_4, context->m_c.m_0, context->m_c.m_4, a7, 0);
     }
-    sub_main_00374C80(slot->m_4, context->m_c, context->m_10, a8, 1);
-    slot->m_0->vf4(context->m_c, context->m_10, slot->m_4, 0, 0);
-    sub_main_003979EC(slot->m_0, context->m_c, 2);
+    sub_main_00374C80(slot->m_4, context->m_c.m_0, context->m_c.m_4, a8, 1);
+    slot->m_0->vf4(context->m_c.m_0, context->m_c.m_4, slot->m_4, 0, 0);
+    sub_main_003979EC(slot->m_0, context->m_c.m_0, 2);
     if (anims != 0) {
         slot->m_8 = static_cast<ModelSlotAnim *>(sub_00123574(count * sizeof(ModelSlotAnim), context->m_4));
         slot->m_c = static_cast<ModelSlotAnim *>(sub_00123574(count * sizeof(ModelSlotAnim), context->m_4));
@@ -108,18 +108,18 @@ extern "C" u32 sub_main_00363CE4(ModelSlots *self, void *file, ModelSlotContext 
             if (anims[i].m_0 != 0) {
                 slot->m_8[i].m_4 = new (context->m_4) Unk_sub_00374E7C;
                 sub_main_00374310(slot->m_8[i].m_4, anims[i].m_0);
-                sub_main_00374C80(slot->m_8[i].m_4, context->m_c, context->m_10, 0, 0);
+                sub_main_00374C80(slot->m_8[i].m_4, context->m_c.m_0, context->m_c.m_4, 0, 0);
                 slot->m_8[i].m_0 = new (context->m_4) Unk_sub_00381D8C;
-                slot->m_8[i].m_0->vf3(context->m_c, context->m_10, slot->m_8[i].m_4, 0);
+                slot->m_8[i].m_0->vf3(context->m_c.m_0, context->m_c.m_4, slot->m_8[i].m_4, 0);
                 u32 length = sub_main_004C9344(slot->m_8[i].m_0);
                 slot->m_14 = slot->m_14 > length ? slot->m_14 : length;
             }
             if (anims[i].m_4 != 0) {
                 slot->m_c[i].m_4 = new (context->m_4) Unk_sub_00374E7C;
                 sub_main_00374310(slot->m_c[i].m_4, anims[i].m_4);
-                sub_main_00374C80(slot->m_c[i].m_4, context->m_c, context->m_10, 0, 0);
+                sub_main_00374C80(slot->m_c[i].m_4, context->m_c.m_0, context->m_c.m_4, 0, 0);
                 slot->m_c[i].m_0 = new (context->m_4) Unk_sub_00381F48;
-                slot->m_c[i].m_0->vf3(context->m_c, context->m_10, slot->m_c[i].m_4, 0);
+                slot->m_c[i].m_0->vf3(context->m_c.m_0, context->m_c.m_4, slot->m_c[i].m_4, 0);
                 u32 length = sub_main_004C9344(slot->m_c[i].m_0);
                 slot->m_14 = slot->m_14 > length ? slot->m_14 : length;
             }
@@ -127,10 +127,10 @@ extern "C" u32 sub_main_00363CE4(ModelSlots *self, void *file, ModelSlotContext 
         Unk_E2B1C_Record record;
         record.m_0 = 2;
         record.m_4 = slot->m_14;
-        slot->m_0->vf46(context->m_c, 0, &record);
+        slot->m_0->vf46(context->m_c.m_0, 0, &record);
         record.m_0 = 1;
         record.m_4 = slot->m_14;
-        slot->m_0->vf46(context->m_c, 1, &record);
+        slot->m_0->vf46(context->m_c.m_0, 1, &record);
     } else {
         slot->m_8 = 0;
         slot->m_c = 0;

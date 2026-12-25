@@ -1,6 +1,8 @@
 # code.bin@002DCD70: names for match.py (tools/g6/symbols.py add)
+_ZN18Unk_main_RingEntryC1Ev = code.bin:0x002E1FA0
 _ZN10Unk_Pair087SetPairEPK11Unk_U32Pair = code.bin:0x002E247C
 _ZN2nw3lyt11VertexColorC1Ev = code.bin:0x002E7000
+_ZN2nw3lyt13MaterialColorC1Ev = code.bin:0x002E7000
 _Z14sub_002EBCD8P8Unk_HeapPKc = code.bin:0x002EBCD8
 _ZN14Unk_Obj17CBaseC1EP8Unk_HeapP12Unk_Block0D0j = code.bin:0x002F7D04
 _ZN14Unk_Obj17CBaseC2EP8Unk_HeapP12Unk_Block0D0j = code.bin:0x002F7D04
@@ -8,5 +10,6 @@ _ZdaPv = code.bin:0x002FF2F8
 __aeabi_idivmod = code.bin:0x0030093C
 __aeabi_vec_delete = code.bin:0x00300BDC
 __aeabi_memcpy = code.bin:0x00300CDC
+_ZN13Unk_Obj3035F49SetRotateEfff = code.bin:0x00302F48
 __cxa_guard_acquire = code.bin:0x003031FE
 _ZN22Unk_main_005DBDFC_BaseD1Ev = code.bin:0x00320E58

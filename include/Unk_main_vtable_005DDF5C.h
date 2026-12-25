@@ -4,6 +4,8 @@
 #include "Vec3.h"
 
 #include "types.h"
+namespace nw { namespace gfx { class CameraNode; } }
+#include "Unk_Deletable.h"
 #include "Unk_main_vtable_005DE1FC.h"
 #include "MainFloat8.h"
 
@@ -12,12 +14,6 @@ class Unk_main_vtable_005DBCA8;
 struct Unk_main_CameraSrc {
     u8 _00[0x1A8];
     MainFloat8Pair m_1A8;
-};
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005DDF5C_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
-    virtual void vf2();
 };
 
 // module code.bin; vtable of 22 slots
@@ -36,9 +32,9 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
+    virtual nw::gfx::CameraNode *vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, u32 a3);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(void *a1, void *a2, void *a3, u32 a4, const struct Unk_DllSkyTrip_SetupOpt *a5);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
@@ -77,16 +73,8 @@ public:
     u32 m_80;  // +0x80, 3 fn
     u32 m_84;  // +0x84, 3 fn
     u32 m_88;  // +0x88, 3 fn
-    Unk_main_vtable_005DDF5C_Poly *m_8c;  // +0x8c, 3 fn, slots called 0x4
-    u8 unk_90[0x14];
-    f32 m_a4;  // +0xa4, 5 fn
-    f32 m_a8;  // +0xa8, 5 fn
-    u32 m_ac;  // +0xac, 5 fn
-    u8 unk_B0[0x154];
+    Unk_Deletable *m_8c;  // +0x8c, 3 fn, slots called 0x4
 };
 
-// allocated with size 0x204 at 1 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_main_vtable_005DDF5C_size_check[(sizeof(Unk_main_vtable_005DDF5C) == 0x204) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: 0x90 bytes (the fields of Unk_main_vtable_005DDA9C start there)
 #endif

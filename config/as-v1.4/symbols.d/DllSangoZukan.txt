@@ -1,2 +1,6 @@
 # DllSangoZukan: names for match.py (tools/g6/symbols.py add)
+_ZnwjP13Unk_main_Heap = DllSangoZukan:0x00000210
 _ZN21Unk_main_Member3A7FF0D1Ev = DllSangoZukan:0x000002B8
+_ZTV26Unk_DllSangoZukan_Member90 = DllSangoZukan:0x000310D8
+_ZN12Unk_00365E68C1EP13Unk_main_HeapPvPK18Unk_00365E68_Paramj19Unk_00365E68_Counts = DllSangoZukan:0x00000650
+__aeabi_memclr4 = DllSangoZukan:0x00000670

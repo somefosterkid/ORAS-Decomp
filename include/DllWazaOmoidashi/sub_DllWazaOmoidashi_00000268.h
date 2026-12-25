@@ -1,0 +1,7 @@
+#ifndef INCLUDE_DLLWAZAOMOIDASHI_SUB_DLLWAZAOMOIDASHI_00000268_H
+#define INCLUDE_DLLWAZAOMOIDASHI_SUB_DLLWAZAOMOIDASHI_00000268_H
+#include "types.h"
+#include "DllWazaOmoidashi/Unk_DllWazaOmoidashi_struct_00000E60.h"
+struct Unk_main_vtable_005DCC80_Target;
+extern "C" Unk_main_vtable_005DCC80_Target * sub_DllWazaOmoidashi_00000268(Unk_DllWazaOmoidashi_ButtonsBase *view);
+#endif

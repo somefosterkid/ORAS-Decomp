@@ -14,8 +14,27 @@
 
 namespace nw { namespace gfx {
 
+// handles of the material's parts, passed by value like ResMaterial (names guessed)
+struct ResRasterization { ResRasterizationData *m_Data; };
+struct ResFragmentLighting { ResFragmentLightingData *m_Data; };
+struct ResDepthOperation { ResDepthOperationData *m_Data; };
+struct ResBlendOperation { ResBlendOperationData *m_Data; };
+struct ResStencilOperation { ResStencilOperationData *m_Data; };
+struct ResFragmentOperation {
+    ResFragmentOperationData *m_Data;
+    ResDepthOperation Depth() const { ResDepthOperation part = { &m_Data->m_Depth }; return part; }
+    ResBlendOperation Blend() const { ResBlendOperation part = { &m_Data->m_Blend }; return part; }
+    ResStencilOperation Stencil() const { ResStencilOperation part = { &m_Data->m_Stencil }; return part; }
+};
+
 // the frame buffer access registers 0x110..0x115 as five commands
-struct FrameBufferAccessCommand { u32 m_Word[10]; };
+struct FrameBufferAccessCommand {
+    u32 m_Word[10];
+    void SetColorRead(u32 bits) { m_Word[4] = bits; }
+    void SetColorWrite(u32 bits) { m_Word[6] = bits; }
+    void SetDepthRead(u32 bits) { m_Word[7] = bits; }
+    void SetDepthWrite(u32 bits) { m_Word[8] = bits; }
+};
 
 // w buffer switch (register 0x6d), depth scale and depth offset (registers 0x4d, 0x4e)
 struct DepthRangeCommand {
@@ -67,8 +86,8 @@ __forceinline u32 FloatToF24(f32 value) {
     word.m_Float = value;
     u32 bits = word.m_Bits;
     u32 result = (bits & 0x80000000) != 0 ? 0x800000 : 0;
-    u32 fraction = (bits << 9) >> 9;
     u32 biased = (bits << 1) >> 24;
+    u32 fraction = (bits << 9) >> 9;
     s32 exponent = bits & 0x7fffffff;
     if (exponent != 0) {
         exponent = biased - 0x40;
@@ -153,11 +172,13 @@ __forceinline void PutDepthRange() {
     PutCommandWords6(s_Command.m_Word);
 }
 
-__forceinline void PutRasterization(const ResRasterizationData &raster) {
-    data_0062B07A = CheckFlag(raster.m_Flags, 1);
-    data_0062B0D0 = raster.m_PolygonOffsetUnit;
+__forceinline void SetPolygonOffsetUnit(f32 unit) { data_0062B0D0 = unit; }
+
+__forceinline void PutRasterization(ResRasterization raster) {
+    data_0062B07A = CheckFlag(raster.m_Data->m_Flags, 1);
+    SetPolygonOffsetUnit(raster.m_Data->m_PolygonOffsetUnit);
     PutDepthRange();
-    PutCommandWords2(raster.m_Command);
+    PutCommandWords2(raster.m_Data->m_Command);
 }
 
 __forceinline void SetDepthTest(bool on) {
@@ -187,28 +208,32 @@ __forceinline void SetFragmentMode(u8 mode) {
     }
 }
 
-__forceinline void PutDepthOperation(const ResDepthOperationData &depth) {
-    SetDepthTest(CheckFlag(depth.m_Flags, 1));
-    SetDepthWrite(CheckFlag(depth.m_Flags, 2));
-    PutCommand(data_0062B07C << 8 | data_0062B079 << 12, 0x20107);
-    PutCommand(data_0062B07B << 8, 0x20105);
-    PutCommandWords4(depth.m_Command);
+__forceinline void PutDepthOperation(ResDepthOperation depth) {
+    SetDepthTest(CheckFlag(depth.m_Data->m_Flags, 1));
+    SetDepthWrite(CheckFlag(depth.m_Data->m_Flags, 2));
+    u32 command[4];
+    command[1] = 0x20107;
+    command[3] = 0x20105;
+    command[0] = data_0062B07C << 8 | data_0062B079 << 12;
+    command[2] = data_0062B07B << 8;
+    PutCommandWords4(command);
+    PutCommandWords4(depth.m_Data->m_Command);
 }
 
-__forceinline void PutStencilOperation(const ResStencilOperationData *stencil) {
-    if (stencil != 0) {
-        if ((stencil->m_Command[0] & 1) != 0) {
+__forceinline void PutStencilOperation(ResStencilOperation stencil) {
+    if (stencil.m_Data != 0) {
+        if ((stencil.m_Data->m_Command[0] & 1) != 0) {
             SetStencilTest(true);
         } else {
             SetStencilTest(false);
         }
-        PutCommandWords4(stencil->m_Command);
+        PutCommandWords4(stencil.m_Data->m_Command);
     }
 }
 
-__forceinline void PutBlendOperation(const ResBlendOperationData &blend) {
-    SetBlend(!CheckFlag(blend.m_Mode, 0x80000000));
-    PutCommandWords6(blend.m_Command);
+__forceinline void PutBlendOperation(ResBlendOperation blend) {
+    SetBlend(!CheckFlag(blend.m_Data->m_Mode, 0x80000000));
+    PutCommandWords6(blend.m_Data->m_Command);
 }
 
 // which of the frame buffer's colour and depth words the current state reads and writes
@@ -216,36 +241,36 @@ __forceinline void PutFrameBufferAccess() {
     FrameBufferAccessCommand &command = data_0062B08C;
     if (data_0062B075) {
         data_0062B075 = false;
-        command.m_Word[4] = 0;
-        command.m_Word[6] = 0;
+        command.SetColorRead(0);
+        command.SetColorWrite(0);
         if (data_0062B074 != 0) {
-            command.m_Word[4] = 0xf;
-            command.m_Word[6] = 0xf;
+            command.SetColorRead(0xf);
+            command.SetColorWrite(0xf);
         } else if (data_0062B07C != 0) {
             if (data_0062B076 || data_0062B07C != 0xf) {
-                command.m_Word[4] = 0xf;
+                command.SetColorRead(0xf);
             }
-            command.m_Word[6] = 0xf;
+            command.SetColorWrite(0xf);
         }
-        command.m_Word[7] = 0;
-        command.m_Word[8] = 0;
+        command.SetDepthRead(0);
+        command.SetDepthWrite(0);
         if (data_0062B074 == 1) {
-            command.m_Word[7] = 3;
+            command.SetDepthRead(3);
         } else if (data_0062B074 == 0) {
             if (data_0062B077) {
                 if (data_0062B079) {
-                    command.m_Word[7] = 2;
-                    command.m_Word[8] = 2;
+                    command.SetDepthRead(2);
+                    command.SetDepthWrite(2);
                 } else if (data_0062B07C != 0) {
-                    command.m_Word[7] = 2;
+                    command.SetDepthRead(2);
                 }
             }
             if (data_0062B078) {
                 if (data_0062B07B != 0) {
-                    command.m_Word[7] |= 1;
-                    command.m_Word[8] |= 1;
+                    command.SetDepthRead(command.m_Word[7] | 1);
+                    command.SetDepthWrite(command.m_Word[8] | 1);
                 } else if (data_0062B07C != 0) {
-                    command.m_Word[7] |= 1;
+                    command.SetDepthRead(command.m_Word[7] | 1);
                 }
             }
         }
@@ -253,11 +278,14 @@ __forceinline void PutFrameBufferAccess() {
     PutCommandBytes(command.m_Word, sizeof(FrameBufferAccessCommand));
 }
 
-__forceinline void PutFragmentOperation(const ResFragmentOperationData &operation) {
-    PutDepthOperation(operation.m_Depth);
-    PutStencilOperation(&operation.m_Stencil);
-    PutBlendOperation(operation.m_Blend);
-    SetFragmentMode(operation.m_Blend.m_Command[0] & 3);
+__forceinline void PutFragmentOperation(ResFragmentOperation operation) {
+    ResDepthOperation depth = operation.Depth();
+    ResStencilOperation stencil = operation.Stencil();
+    ResBlendOperation blend = operation.Blend();
+    PutDepthOperation(depth);
+    PutStencilOperation(stencil);
+    PutBlendOperation(blend);
+    SetFragmentMode(blend.m_Data->m_Command[0] & 3);
     PutFrameBufferAccess();
 }
 

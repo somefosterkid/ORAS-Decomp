@@ -7,8 +7,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_0000745C_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllFieldEventSecretBaseMyBasePc_vtable_0000745C_Poly();
 };
 
 // module DllFieldEventSecretBaseMyBasePc; vtable of 5 slots
@@ -21,11 +20,14 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    void * m_4;  // +0x4, 2 fn
+    // m_4, the owner, is the base class's member
     u32 m_8;  // +0x8, 2 fn
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_0000745C_Poly *m_c;  // +0xc, 3 fn, slots called 0x4
     u8 m_10;  // +0x10, 2 fn
-    u8 unk_11[0x9f];
+    u8 unk_11[0x3];
+    Unk_DllFieldEventSecretBaseMyBasePc_vtable_0000745C_Poly *m_14[12];  // +0x14
+    Unk_DllFieldEventSecretBaseMyBasePc_vtable_0000745C_Poly *m_44[12];  // +0x44
+    u8 unk_74[0x3c];
     u32 m_b0;  // +0xb0, 2 fn
 };
 

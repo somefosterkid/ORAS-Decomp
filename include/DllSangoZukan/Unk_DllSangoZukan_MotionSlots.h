@@ -25,8 +25,9 @@ struct Unk_DllSangoZukan_MotionQueueReq {
     s32 m_slot;     // +0xc
 };
 struct Unk_DllSangoZukan_MotionSlot {
+    Unk_DllSangoZukan_MotionSlot();             // DllSangoZukan:00027584, clears the texture
     s32 m_motion;   // +0x0 (owner +0x68)
-    u32 m_04;
+    void *m_04;  // +0x4: released by 0x0002A5C4
     union {                       // +0x8, 0x14 bytes: the texture the motion brings (26CF0)
         u32 m_08;
         nw::lyt::TextureInfo m_tex;
@@ -83,7 +84,7 @@ struct Unk_DllSangoZukan_MotionOwner {
     u8 m_pad136[0x2];
     Unk_DllSangoZukan_MotionEntry *m_table;     // +0x138
 };
-extern "C" void sub_DllSangoZukan_0002A5E8(u32 anim, u32 player, u32 model, Unk_DllSangoZukan_MotionReq *req, u32 *out0,
+extern "C" void sub_DllSangoZukan_0002A5E8(u32 anim, u32 player, u32 model, Unk_DllSangoZukan_MotionReq *req, void **out0,
                                            u32 *out1, Unk_DllSangoZukan_MotionResSet *res, int index, int frame);
 extern "C" void sub_DllSangoZukan_00012914(u32 queue, Unk_DllSangoZukan_MotionQueueReq *req);
 #endif

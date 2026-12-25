@@ -40,6 +40,7 @@ struct Unk_001ECB70_Data {
     Unk_001ECB70_Triple m_1E0;
     Unk_001ECB70_Pair m_1EC;
     u32 m_1F4;
+    u32 Get1F4() const;  // removed getter of m_1F4
     u8 m_1F8[4];
     u8 m_1FC[8];
     u8 m_204;
@@ -63,6 +64,7 @@ struct Unk_001ECB70_Source {
     void *m_4;
     Unk_001ECB70_Data *m_8;
     u8 m_C;
+    u8 GetC() const;  // removed getter of m_C
 };
 
 struct Unk_001ECB70_Obj1C;
@@ -70,6 +72,7 @@ struct Unk_001ECB70_Obj1C;
 struct Unk_001ECB70_Obj180 {
     u8 pad_0[0xC];
     u8 m_C;
+    u8 GetC() const;  // removed getter of m_C
 };
 
 struct Unk_001ECB70_Obj38 {

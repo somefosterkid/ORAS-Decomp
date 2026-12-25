@@ -9,7 +9,7 @@ Unk_main_vtable_005DDC4C::~Unk_main_vtable_005DDC4C() {
 }
 
 // 0x00381E80 v5: same C++ but registers differ (this/a/b/c/d allocation), unmatched
-int Unk_main_vtable_005DDC4C::v5(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, const char *d) {
+int Unk_main_vtable_005DDC4C::v5(void *a, void *b, Unk_main_vtable_005DD9BC_Owner *c, const char *d) {
     int index;
     if (c->m_holder) {
         Unk_ResTable *table = &c->m_holder->m_data->m_table60;
@@ -23,8 +23,8 @@ int Unk_main_vtable_005DDC4C::v5(int a, int b, Unk_main_vtable_005DD9BC_Owner *c
     return v6(a, b, c, index);
 }
 
-//! 0x00381EF8 _ZN24Unk_main_vtable_005DDC4C2v6EiiP30Unk_main_vtable_005DD9BC_Owneri
-int Unk_main_vtable_005DDC4C::v6(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, int d) {
+//! 0x00381EF8 _ZN24Unk_main_vtable_005DDC4C2v6EPvS0_P30Unk_main_vtable_005DD9BC_Owneri
+int Unk_main_vtable_005DDC4C::v6(void *a, void *b, Unk_main_vtable_005DD9BC_Owner *c, int d) {
     m_8 = d;
     if (d >= 0 && c->m_holder) {
         m_c = c->m_holder->m_data->m_table60.m_items[d];

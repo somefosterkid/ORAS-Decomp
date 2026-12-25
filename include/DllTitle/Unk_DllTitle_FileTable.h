@@ -15,10 +15,13 @@ struct Unk_DllTitle_Allocator {
 struct Unk_DllTitle_FileSlot {
     void* m_0;
     void* m_4;
-    u8 unk_08[0x50];
+    u8 m_8[0x34];
+    s32 m_3c;  // +0x3c
+    s32 m_40;  // +0x40
+    u8 unk_44[0x14];
     s64 m_58;  // +0x58: position
     s64 m_60;  // +0x60: size
-    u8 unk_68[8];
+    u64 m_68;  // +0x68: tick
 };
 
 // The module's global file table (data_DllTitle_00022DA0).
@@ -28,6 +31,8 @@ struct Unk_DllTitle_FileTable {
     Unk_DllTitle_FileSlot* m_slots;   // +0xc
     u8 unk_10[0x20];
     u32 m_count;  // +0x30
+    u8 unk_34[0x14];
+    double m_readTime;  // +0x48: ticks the read thread's last piece took
 };
 
 extern Unk_DllTitle_FileTable data_DllTitle_00022DA0;

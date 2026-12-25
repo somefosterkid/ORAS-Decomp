@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include <stddef.h>
+#include "Unk_data_00617280.h"
 
 struct Unk_main_Heap;
 
@@ -40,7 +41,7 @@ struct Unk_main_003BD4F0 {
 
 extern "C" s32 sub_0017E28C(u32* handle, const char* name);
 extern "C" void sub_0016037C(s32 result);
-extern "C" const u8 data_00617280[];
+extern Unk_data_00617280 data_00617280;
 extern "C" const char* data_005B9778[];
 
 #endif

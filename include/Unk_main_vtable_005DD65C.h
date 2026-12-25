@@ -1,18 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// from tools/g6/typeinfer.py; m_4 and slot 15 typed by hand from the destructor (0x0036EB94)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DD65C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DD65C_H
 
 #include "types.h"
-
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005DD65C_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(u32 a1);
-};
+#include "main/Unk_main_FileWork_0036C294.h"
 
 // module code.bin; vtable of 18 slots
 // RTTI: gfl::fs::File
@@ -32,10 +23,10 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2, u32 a3);  // slot 14 (parameters: lower bound from code)
-    virtual void vf15();  // slot 15
+    virtual s32 vf15();  // slot 15
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
-    Unk_main_vtable_005DD65C_Poly *m_4;  // +0x4, 6 fn, slots called 0x4,0x14
+    Unk_main_FileWork_0036C294 *m_4;  // +0x4
 };
 
 // 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent

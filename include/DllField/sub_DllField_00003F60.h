@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" int sub_DllField_00003F60(u32 a0, s32 a1, u32 a2, u32 a3, s32 a4, s32 a5, s32 a6, u32 a7);
+struct Unk_DllField_LytSys;
+
+extern "C" int sub_DllField_00003F60(Unk_DllField_LytSys *a0, s32 a1, u32 a2, u32 a3, s32 a4, s32 a5, s32 a6, u32 a7);
 
 #endif

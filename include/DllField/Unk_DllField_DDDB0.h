@@ -3,39 +3,13 @@
 // Views used by DllField 0x000DDDB0; names are guesses, offsets are from the binary.
 #include "types.h"
 #include "Vec3.h"
-#include "DllField/FieldMoveCtrl.h"
-
-struct Unk_DDDB0_Obj164 {
-    u8 m_000[0x6c0];
-    FieldMoveQuery m_6c0;
-    FieldMoveQuery m_6f8;
-};
-
-struct Unk_DDDB0_Mgr10 {
-    u8 m_000[0x164];
-    Unk_DDDB0_Obj164 *m_164;
-};
-
-struct Unk_DDDB0_Mgr {
-    u8 m_00[0x10];
-    Unk_DDDB0_Mgr10 *m_10;
-    u8 m_14[4];
-    FieldMoveMapData *m_18;
-};
-
-struct Unk_DDDB0_Sys {
-    u8 m_000[0x8b4];
-    Unk_DDDB0_Mgr *m_8b4;
-};
-
-struct Unk_DDDB0_Ctx {
-    Unk_DDDB0_Sys *m_00;
-};
+#include "DllField/FieldMoveActorModel.h"
+#include "DllField/FieldSysChain.h"
 
 // the actor of FieldEvActor, with the members this row touches
 struct Unk_DDDB0_Actor {
     u8 m_000[0x1d8];
-    u8 m_1d8;
+    bool m_1d8;
     u8 m_1d9[0x230 - 0x1d9];
     Vec3 m_230;
     union {
@@ -45,6 +19,7 @@ struct Unk_DDDB0_Actor {
     u16 m_23e;
     u8 m_240[4];
     f32 m_244;
+    void SetPosition(const Vec3 &pos);
     void SetMotionFrame(u16 frame)
     {
         u16 f = frame;
@@ -54,5 +29,17 @@ struct Unk_DDDB0_Actor {
         }
     }
 };
+
+extern "C" void sub_DllField_00002198(Unk_DDDB0_Actor *actor, Vec3 *pos, f32 value);
+
+inline void Unk_DDDB0_Actor::SetPosition(const Vec3 &pos)
+{
+    m_230.x = pos.x;
+    m_230.y = pos.y;
+    m_230.z = pos.z;
+    if (m_1d8 != 0) {
+        sub_DllField_00002198(this, &m_230, m_244);
+    }
+}
 
 #endif

@@ -3,17 +3,22 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010AF24_H
 
 #include "types.h"
+#include "Unk_Key16_0016BD7C.h"
+class Unk_FieldUnitSet_00441A7C;
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
 #include "DllField/Unk_DllField_vtable_0010ABCC.h"
+#include "iface/Unk_iface_netapp_ir_IrConnectListener.h"
+#include "iface/Unk_iface_app_pss_pss_ir_menu_PssIrMenuUIListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010AF24_Poly {
-    virtual void vf0(u32 a1, u32 a2);
-    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual ~Unk_DllField_vtable_0010AF24_Poly();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);
     virtual void vf3(u32 a1, u32 a2);
     virtual void vf4(u32 a1, u32 a2);
-    virtual void vf5(u32 a1, u32 a2, u32 a3);
+    virtual void vf5(void *a1);
+    u8 unk_4[0xc];
+    u32 m_10;  // +0x10, the request given back after the object (DllField:0x0006F9F8)
 };
 
 // module DllField; vtable of 10 slots
@@ -24,7 +29,8 @@ struct Unk_DllField_vtable_0010AF24_Poly {
 //   base ...::PssIrMenuUIListener at +0x54
 // secondary vptr at +0x50 (vtable DllField:0010AF4C, 5 slots)
 // secondary vptr at +0x54 (vtable DllField:0010AF68, 2 slots)
-class Unk_DllField_vtable_0010AF24 : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC {
+class Unk_DllField_vtable_0010AF24 : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC,
+    public Unk_iface_netapp_ir_IrConnectListener, public Unk_iface_app_pss_pss_ir_menu_PssIrMenuUIListener {
 public:
     virtual ~Unk_DllField_vtable_0010AF24();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
@@ -34,9 +40,6 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    u8 unk_40[0x10];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
     u8 m_58;  // +0x58, 1 fn
     u8 unk_59[0x3];
     u32 m_5c;
@@ -46,10 +49,11 @@ public:
     u8 unk_63[0x1];
     u16 m_64;  // +0x64, classgrow: game access sites
     u8 unk_66[0x2];
-    void * m_68;  // +0x68, 1 fn
+    Unk_FieldUnitSet_00441A7C *m_68;  // +0x68, the unit set the keys are looked up in
     u32 m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x54];
+    u8 unk_74[0x14];
+    Unk_Key16_0016BD7C m_88[4];  // +0x88, keys of the units (DllField:0x000C1C94)
     u32 m_c8;  // +0xc8, 1 fn
     Unk_DllField_vtable_0010AF24_Poly *m_cc;  // +0xcc, 2 fn, slots called 0x4
     u32 m_d0;  // +0xd0, 1 fn

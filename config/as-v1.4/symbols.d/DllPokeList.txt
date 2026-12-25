@@ -1,2 +1,12 @@
 # DllPokeList: names for match.py (tools/g6/symbols.py add)
+_ZN24Unk_main_vtable_005DD480C2EP13Unk_main_HeapS1_Pv23Unk_main_G2dLayoutSetup = DllPokeList:0x0000018C
+_ZN24Unk_main_vtable_005DD470C1Eh = DllPokeList:0x00000194
+_ZN24Unk_main_vtable_005DD470C2Eh = DllPokeList:0x00000194
+_ZnwjP13Unk_main_Heap = DllPokeList:0x000001AC
 _ZN24Unk_main_vtable_005DD470D2Ev = DllPokeList:0x000001D4
+__aeabi_vec_ctor_nocookie_nodtor = DllPokeList:0x00000324
+_ZN22Unk_main_Sheet0034CE9CC1EP13Unk_main_HeapPvjj = DllPokeList:0x0000032C
+_ZN24Unk_main_vtable_005DFA2CC1EP13Unk_main_HeapS1_jPvj = DllPokeList:0x00000364
+_ZN24Unk_main_vtable_005DFA1CC1EP13Unk_main_HeapS1_jP24Unk_main_vtable_005DD5D4 = DllPokeList:0x00000374
+_ZN24Unk_main_vtable_005DD054C1EPv = DllPokeList:0x00000384
+_ZN19Unk_DllPokeList_PosC1Ev = DllPokeList:0x000109BC

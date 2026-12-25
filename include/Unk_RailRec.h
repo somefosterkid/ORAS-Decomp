@@ -5,11 +5,7 @@
 #include "MathTypes.h"
 #include "Vec3.h"
 #include "Unk_main_vtable_005DEDE0.h"
-
-// The two amounts 004D4B18 takes by value in s0 and s1.
-struct Unk_RailStep {
-    f32 v[2];  // [0] steps the w of the position, [1] the z
-};
+#include "Unk_RailVal.h"
 
 // Records of the rail system (field::RailSystem, Unk_main_vtable_005DEDE0) as sub_main_004D7A00 hands them out.
 // Only the members its caller 004D4B18 reads are known.
@@ -21,17 +17,6 @@ struct Unk_RailRec {
     u32 m_10;  // the low byte is the record's kind
 
     u8 GetKind() const { return (u8)m_10; }
-};
-
-struct Unk_RailRange {
-    u32 m_0;
-    f32 m_4;
-};
-
-struct Unk_RailVal {
-    u32 m_0;
-    Unk_RailRange *m_4;
-    Vec3 m_8;  // offset 004DAF18 adds to its last output
 };
 
 // looked up by id (004D5D90 and 004D7094); only passed on

@@ -15,7 +15,7 @@ extern "C" s32 sub_DllBattle_0007B5DC(Unk_DllBattle_vtable_000E57E0 *arg0) {
     if (data_DllBattle_00109364.m_step != 0x947) {
         data_DllBattle_00109364.m_step = 0x947;
     }
-    if (arg0_c->m_190->m_93 == 0) {
+    if (arg0_c->m_190->m_5c.m_37 == 0) {
         return 1;
     }
     return 0;

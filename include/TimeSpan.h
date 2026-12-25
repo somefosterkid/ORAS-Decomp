@@ -7,4 +7,7 @@ struct TimeSpan {
 
     TimeSpan() {}
     TimeSpan(s64 ns) : m_ns(ns) {}
+
+    static TimeSpan FromMilliSeconds(s64 ms) { return TimeSpan(ms * 1000 * 1000); }
+    s64 GetNanoSeconds() const { return m_ns; }
 };

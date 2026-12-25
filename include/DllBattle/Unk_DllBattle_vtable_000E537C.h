@@ -7,6 +7,8 @@
 struct Unk_000E537C_Flags {
     u8 m_pad[0x1ac];
     u8 m_flag1ac;
+    u8 m_pad1ad[0x3f];
+    u32 m_1ec;
 };
 
 struct Unk_000E537C_Vec3 {
@@ -138,6 +140,9 @@ struct Unk_000E537C_Sub {
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
     u8 m_pad4[0xf0];
     Unk_000E537C_Part* m_part;
 };
@@ -206,7 +211,9 @@ struct Unk_DllBattle_vtable_000E537C {
     Unk_000E537C_Vec3 m_pos;
     u8 m_pad10[0x3e];
     u8 m_flag4e;
-    u8 m_pad4f[0x69];
+    u8 m_pad4f[0x65];
+    u8 m_flagb4;
+    u8 m_padb5[3];
     Unk_000E537C_Flags* m_flags;
     u8 m_padbc[0x38];
     Unk_000E537C_Part* m_part;

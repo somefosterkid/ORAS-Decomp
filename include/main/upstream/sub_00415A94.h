@@ -18,6 +18,7 @@ struct Unk_Param415A94 {
     u8 m_0E;
     u8 m_0F[0x11];
     u8 m_20;
+    u8 m_21[0x4b];  // sub_main_00410F3C clears 0x6c bytes
 };
 
 struct Unk_Rule415A94 {

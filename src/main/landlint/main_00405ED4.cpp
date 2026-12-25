@@ -10,10 +10,10 @@ typedef unsigned long long u64;
 
 
 extern "C" void sub_main_00405ED4(Unk_sub_main_00405ED4_Arg0 *arg0) {
-    s16 *temp_r0;
-    s16 *temp_r6;
-    s16 *temp_r7;
-    s32 temp_r8;
+    u16 *temp_r0;
+    u16 *temp_r6;
+    u16 *temp_r7;
+    Unk_003FE270_Obj *temp_r8;
     u8 temp_r2;
     Unk_sub_main_00405ED4_temp_r4 *temp_r4;
 
@@ -29,18 +29,18 @@ extern "C" void sub_main_00405ED4(Unk_sub_main_00405ED4_Arg0 *arg0) {
         return;
     default:
         *temp_r6 = 1;
-        *temp_r7 = (s16) temp_r4->m_33;
-        *temp_r0 = (s16) temp_r4->m_32;
+        *temp_r7 = (u16) temp_r4->m_33;
+        *temp_r0 = (u16) temp_r4->m_32;
         break;
     case 0xFD:
         *temp_r6 = 1;
         *temp_r7 = 0xFF;
-        *temp_r0 = (s16) temp_r4->m_32;
+        *temp_r0 = (u16) temp_r4->m_32;
         return;
     case 0xFE:
         *temp_r6 = 1;
         *temp_r7 = 0xFE;
-        *temp_r0 = (s16) temp_r4->m_32;
+        *temp_r0 = (u16) temp_r4->m_32;
         return;
     }
 }

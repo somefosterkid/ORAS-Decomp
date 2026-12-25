@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBOX_STRUCT_0000CE78_H
 
 #include "types.h"
+#include "MathTypes.h"
 struct Unk_DllBox_struct_0000CE78_14;
 
 struct Unk_DllBox_struct_0000CE78 {
@@ -39,12 +40,8 @@ struct Unk_DllBox_struct_0000CE78 {
     u8 unk_58[0x3a0];
     u32 m_3f8;  // +0x3f8, classgrow: game access sites
     u32 m_3fc;  // +0x3fc, classgrow: game access sites
-    f32 m_400;  // +0x400, classgrow: game access sites
-    f32 m_404;  // +0x404, classgrow: game access sites
-    f32 m_408;  // +0x408, classgrow: game access sites
-    f32 m_40c;  // +0x40c, classgrow: game access sites
-    f32 m_410;  // +0x410, classgrow: game access sites
-    f32 m_414;  // +0x414, classgrow: game access sites
+    Vec3 m_400;  // +0x400, position offset added each frame (sub_DllBox_000045A0)
+    Vec3 m_40c;  // +0x40c
     u8 unk_418[0x2];
     u16 m_41a;  // +0x41a, classgrow: game access sites
     u32 m_41c;  // +0x41c, classgrow: game access sites

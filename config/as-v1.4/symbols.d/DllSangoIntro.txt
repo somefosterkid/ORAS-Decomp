@@ -1,2 +1,4 @@
 # DllSangoIntro: names for match.py (tools/g6/symbols.py add)
+__cxa_guard_acquire = DllSangoIntro:0x00000618
+__cxa_guard_release = DllSangoIntro:0x00000620
 _ZN18Unk_DemoSceneLayerC1Ev = DllSangoIntro:0x00006B90

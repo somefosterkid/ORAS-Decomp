@@ -32,6 +32,7 @@ struct Unk_3D6390_Id_003D6390 {
 union Unk_3D6390_Info {
     Unk_3D6390_Data_003D6390 data;
     Unk_3D6390_Id_003D6390 id;
+    u8 m_kind;
 };
 
 struct Unk_3D6390_Src_003D6390 {
@@ -127,6 +128,13 @@ public:
     u8 m_1C;
     u8 m_1D;
     Unk_3D6390_Sub_003D6390 m_20;
+};
+
+// RTTI: EventMapChangeTeleport (vtable data_005DF3F4): its constructor is inline at the new site
+class Unk_main_vtable_005DF3F4_003D6390 : public Unk_main_vtable_005DF38C_003D6390 {
+public:
+    __forceinline Unk_main_vtable_005DF3F4_003D6390(Unk_main_Heap *heap) : Unk_main_vtable_005DF38C_003D6390(heap) {}
+    virtual ~Unk_main_vtable_005DF3F4_003D6390();
 };
 
 #endif

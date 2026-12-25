@@ -13,7 +13,7 @@ class Unk_DllUSSecretBase_vtable_000123D4 : public Unk_DllUSSecretBase_vtable_00
 public:
     Unk_DllUSSecretBase_vtable_000123D4() : Unk_DllUSSecretBase_vtable_00012344() {}  // vtctor g6t1008: inline ctor of the game's new sites
     virtual ~Unk_DllUSSecretBase_vtable_000123D4();  // slots 0,1
-    virtual void vf12(u32 a1, u32 a2, u32 a3);  // slot 12 (parameters: lower bound from code)
+    virtual s32 vf12(Vec3 *pos, s32 x, s32 z, SBGroundHit *hit);  // slot 12: ground at a point (0000FC88)
 };
 
 // 32-bit layout: at least 0x54 bytes (highest member seen); allocation sites disagree or are absent

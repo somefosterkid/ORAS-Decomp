@@ -1,4 +1,16 @@
 #define UNK_STRUCTORS_LAYOUT_DAD0C
+#define UNK_MAIN_VTABLE_005D4E00_DTOR_OUT_OF_LINE
+#define UNK_MAIN_VTABLE_005D6854_DTOR_OUT_OF_LINE
+#define UNK_MAIN_VTABLE_005D6864_DTOR_OUT_OF_LINE
+#define UNK_MAIN_VTABLE_005D8AFC_DTOR_OUT_OF_LINE
+#define UNK_MAIN_VTABLE_005D9A1C_DTOR_OUT_OF_LINE
+#define UNK_MAIN_VTABLE_005D9F78_DTOR_OUT_OF_LINE
+#define UNK_MAIN_VTABLE_005DA320_DTOR_OUT_OF_LINE
+#define UNK_MAIN_VTABLE_005DA510_DTOR_OUT_OF_LINE
+#define UNK_MAIN_VTABLE_005DA6C8_DTOR_OUT_OF_LINE
+#define UNK_MAIN_VTABLE_005DA6E4_DTOR_OUT_OF_LINE
+#define UNK_MAIN_VTABLE_005DAD0C_DTOR_OUT_OF_LINE
+#include "debug_out.h"
 #include "Unk_StructorLayouts.h"
 #include "Unk_main_vtable_005DE4AC.h"
 #include "Unk_main_vtable_005DE524.h"
@@ -26,7 +38,7 @@ Unk_main_vtable_005D4850::Unk_main_vtable_005D4850() {}
 Unk_main_vtable_005D4D90::Unk_main_vtable_005D4D90() {}
 
 //! code.bin:0x00203B64 Unk_main_vtable_005D4E00D2Ev
-Unk_main_vtable_005D4E00::~Unk_main_vtable_005D4E00() {}
+Unk_main_vtable_005D4E00::~Unk_main_vtable_005D4E00() { DEBUG_OUT(); }
 
 //! code.bin:0x0021426C Unk_main_vtable_005D57A8D2Ev
 Unk_main_vtable_005D57A8::~Unk_main_vtable_005D57A8() {}
@@ -35,10 +47,10 @@ Unk_main_vtable_005D57A8::~Unk_main_vtable_005D57A8() {}
 Unk_main_vtable_005D6184::~Unk_main_vtable_005D6184() {}
 
 //! code.bin:0x00242374 Unk_main_vtable_005D6854D2Ev
-Unk_main_vtable_005D6854::~Unk_main_vtable_005D6854() {}
+Unk_main_vtable_005D6854::~Unk_main_vtable_005D6854() { DEBUG_OUT(); }
 
 //! code.bin:0x00242394 Unk_main_vtable_005D6864D2Ev
-Unk_main_vtable_005D6864::~Unk_main_vtable_005D6864() {}
+Unk_main_vtable_005D6864::~Unk_main_vtable_005D6864() { DEBUG_OUT(); }
 
 //! code.bin:0x0024FCF4 Unk_main_vtable_005D6BA0C2Ev
 Unk_main_vtable_005D6BA0::Unk_main_vtable_005D6BA0() {}
@@ -53,7 +65,7 @@ Unk_main_vtable_005D7668::Unk_main_vtable_005D7668() {}
 Unk_main_vtable_005D78D4::Unk_main_vtable_005D78D4() {}
 
 //! code.bin:0x0027CA40 Unk_main_vtable_005D8AFCD2Ev
-Unk_main_vtable_005D8AFC::~Unk_main_vtable_005D8AFC() {}
+Unk_main_vtable_005D8AFC::~Unk_main_vtable_005D8AFC() { DEBUG_OUT(); }
 
 //! code.bin:0x00289DFC Unk_main_vtable_005D9068D2Ev
 Unk_main_vtable_005D9068::~Unk_main_vtable_005D9068() {}
@@ -62,22 +74,22 @@ Unk_main_vtable_005D9068::~Unk_main_vtable_005D9068() {}
 Unk_main_vtable_005D9164::~Unk_main_vtable_005D9164() {}
 
 //! code.bin:0x00292D50 Unk_main_vtable_005D9A1CD2Ev
-Unk_main_vtable_005D9A1C::~Unk_main_vtable_005D9A1C() {}
+Unk_main_vtable_005D9A1C::~Unk_main_vtable_005D9A1C() { DEBUG_OUT(); }
 
 //! code.bin:0x00298220 Unk_main_vtable_005D9F78D2Ev
-Unk_main_vtable_005D9F78::~Unk_main_vtable_005D9F78() {}
+Unk_main_vtable_005D9F78::~Unk_main_vtable_005D9F78() { DEBUG_OUT(); }
 
 //! code.bin:0x0029E220 Unk_main_vtable_005DA320D2Ev
-Unk_main_vtable_005DA320::~Unk_main_vtable_005DA320() {}
+Unk_main_vtable_005DA320::~Unk_main_vtable_005DA320() { DEBUG_OUT(); }
 
 //! code.bin:0x0029F374 Unk_main_vtable_005DA510D2Ev
-Unk_main_vtable_005DA510::~Unk_main_vtable_005DA510() {}
+Unk_main_vtable_005DA510::~Unk_main_vtable_005DA510() { DEBUG_OUT(); }
 
 //! code.bin:0x002A061C Unk_main_vtable_005DA6C8D2Ev
-Unk_main_vtable_005DA6C8::~Unk_main_vtable_005DA6C8() {}
+Unk_main_vtable_005DA6C8::~Unk_main_vtable_005DA6C8() { DEBUG_OUT(); }
 
 //! code.bin:0x002A063C Unk_main_vtable_005DA6E4D2Ev
-Unk_main_vtable_005DA6E4::~Unk_main_vtable_005DA6E4() {}
+Unk_main_vtable_005DA6E4::~Unk_main_vtable_005DA6E4() { DEBUG_OUT(); }
 
 //! code.bin:0x002AD000 Unk_main_vtable_005DAAB8D2Ev
 Unk_main_vtable_005DAAB8::~Unk_main_vtable_005DAAB8() {}
@@ -86,7 +98,7 @@ Unk_main_vtable_005DAAB8::~Unk_main_vtable_005DAAB8() {}
 Unk_main_vtable_005DAC58::~Unk_main_vtable_005DAC58() {}
 
 //! code.bin:0x002B05AC Unk_main_vtable_005DAD0CD2Ev
-Unk_main_vtable_005DAD0C::~Unk_main_vtable_005DAD0C() {}
+Unk_main_vtable_005DAD0C::~Unk_main_vtable_005DAD0C() { DEBUG_OUT(); }
 
 //! code.bin:0x002C20A0 Unk_main_vtable_005DB034C2Ev
 Unk_main_vtable_005DB034::Unk_main_vtable_005DB034() : m_c(0), m_e(0) {}

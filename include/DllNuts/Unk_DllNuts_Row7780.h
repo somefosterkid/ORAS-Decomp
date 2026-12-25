@@ -3,11 +3,23 @@
 
 #include <stddef.h>
 #include "types.h"
+#include "Unk_main_LytUtil.h"
+
+struct Unk_main_LytHolder;
+class Unk_main_vtable_005DE400;
+class Unk_main_vtable_005DE89C;
 
 struct Unk_DllNuts_Row7780_Heap;
 struct Unk_DllNuts_Row7780_ObjBC;
 struct Unk_DllNuts_Row7780_ObjA8;
 struct Unk_DllNuts_Row7780_Obj3C;
+
+struct Unk_DllNuts_Row7780_Info {
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+    u16 m_c;
+};
 
 struct Unk_DllNuts_Row7780_Work {
     Unk_DllNuts_Row7780_Heap *m_0;
@@ -15,8 +27,10 @@ struct Unk_DllNuts_Row7780_Work {
     void *m_8;
     void *m_c;
     void *m_10;
-    u8 unk_14[0x38];
-    u32 *m_4c;
+    u8 unk_14[0x30];
+    Unk_main_vtable_005DE400 *m_44;
+    Unk_main_vtable_005DE89C *m_48;
+    Unk_DllNuts_Row7780_Info *m_4c;
     u32 m_50;
 };
 
@@ -30,6 +44,11 @@ struct Unk_DllNuts_Row7780_Sub1228 {
     u32 unk_0;
 };
 
+struct Unk_DllNuts_Row7780_Pane {
+    u32 m_0;
+    u32 m_4;
+};
+
 struct Unk_DllNuts_Row7780_Big {
     u8 unk_0[0x1228];
     Unk_DllNuts_Row7780_Sub1228 m_1228;
@@ -41,9 +60,21 @@ struct Unk_DllNuts_Row7780_Ctx {
     void *m_14;
 };
 
+class Unk_DllNuts_Row7780_Member : public Unk_main_LytUtil {
+public:
+    Unk_DllNuts_Row7780_Member();
+};
+
 struct Unk_DllNuts_Row7780_Part2C { u8 unk_0[0x2C]; };
 struct Unk_DllNuts_Row7780_Part24A { u8 unk_0[0x24]; };
-struct Unk_DllNuts_Row7780_Part1C { u8 unk_0[0x1C]; };
+struct Unk_DllNuts_Row7780_Part1C {
+    const void *m_vtable;
+    Unk_DllNuts_Row7780_Member m_4;
+    Unk_main_LytHolder *m_c;
+    u32 m_10;
+    Unk_DllNuts_Row7780_Work *m_14;
+    u32 m_18;
+};
 struct Unk_DllNuts_Row7780_Part34 { u8 unk_0[0x34]; };
 struct Unk_DllNuts_Row7780_Part194 { u8 unk_0[0x194]; };
 struct Unk_DllNuts_Row7780_Part24B { u8 unk_0[0x24]; };
@@ -52,18 +83,24 @@ struct Unk_DllNuts_Row7780_Part68 { u8 unk_0[0x68]; };
 struct Unk_DllNuts_Row7780_Part54 { u8 unk_0[0x54]; };
 struct Unk_DllNuts_Row7780_Part24C { u8 unk_0[0x24]; };
 
-struct Unk_DllNuts_Row7780_TableEntry {
+struct Unk_DllNuts_Row7780_Row {
     u8 unk_0[0xC];
-    u32 unk_c;
+    u32 m_c;
     u8 unk_10[0xC];
-    u32 unk_1c;
-    u8 unk_20[0xF58];
+    u32 m_1c;
+    u8 unk_20[0xC];
+};
+
+struct Unk_DllNuts_Row7780_TableEntry {
+    Unk_DllNuts_Row7780_Row m_rows[90];
 };
 
 class Unk_DllNuts_Row7780_Elem14 {
 public:
     Unk_DllNuts_Row7780_Elem14();
-    u8 unk_0[0x14];
+    u8 unk_0[0x11];
+    u8 m_11;
+    u8 unk_12[2];
 };
 
 class Unk_DllNuts_Row7780_Elem2C {
@@ -72,14 +109,14 @@ public:
     u8 unk_0[0x2C];
 };
 
-class Unk_DllNuts_Row7780_Member {
-public:
-    Unk_DllNuts_Row7780_Member();
-    u8 unk_0[8];
-};
 
 extern "C" {
 extern const Unk_DllNuts_Row7780_TableEntry data_DllNuts_00009048[];
+extern const u32 data_DllNuts_0000CE28[];
+extern const u32 data_DllNuts_0000CFFC[];
+extern const u8 data_DllNuts_0000D48C[];
+extern const u32 data_DllNuts_0000D498[][10];
+extern const Unk_DllNuts_Row7780_Pane data_DllNuts_0000E1F4[];
 extern u8 data_DllNuts_0000E6C4[];
 extern u8 data_DllNuts_0000E6D4[];
 void *sub_DllNuts_00000258(u32 size, Unk_DllNuts_Row7780_Heap *heap);
@@ -115,7 +152,7 @@ struct Unk_DllNuts_Row7780_ObjBC {
     u32 unk_b8;
 
     Unk_DllNuts_Row7780_ObjBC(Unk_DllNuts_Row7780_Work *work)
-        : m_0(work), m_4(*work->m_4c)
+        : m_0(work), m_4(work->m_4c->m_0)
     {
         m_98 = 0;
         m_9c = 0;
@@ -125,8 +162,8 @@ struct Unk_DllNuts_Row7780_ObjBC {
         m_ac = 0;
         m_b0 = 0;
         m_b4 = 1.0f;
-        m_ac = data_DllNuts_00009048[m_4].unk_c;
-        m_b0 = data_DllNuts_00009048[m_4].unk_1c;
+        m_ac = data_DllNuts_00009048[m_4].m_rows[0].m_c;
+        m_b0 = data_DllNuts_00009048[m_4].m_rows[0].m_1c;
         sub_DllNuts_00004010(this);
     }
 };
@@ -185,13 +222,13 @@ struct Unk_DllNuts_Row7780_Obj3C {
     const void *m_vtable;
     Unk_DllNuts_Row7780_Member m_4;
     Unk_DllNuts_Row7780_Work *m_c;
-    u32 m_10;
+    Unk_main_LytHolder *m_10;
     u32 m_14;
     u32 m_18;
     u8 m_1c;
     u32 m_20;
     u32 m_24;
-    u32 unk_28;
+    u32 m_28;
     u32 m_2c;
     u8 m_30;
     u8 m_31;

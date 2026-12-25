@@ -3,18 +3,23 @@
 #define INCLUDE_UNK_DLLFIELD_EFFECTSYS48HOLDER_1C_H
 
 #include "types.h"
-struct Unk_DllField_C62E0_Src;
+struct Unk_main_EventPlayer;
 struct Unk_DllField_EffectSys48Holder_1C_1C;
+struct Unk_DllField_EffectSys48Holder_1C_28;
+struct Unk_MoveModel_Owner8B4;
 
 struct Unk_DllField_EffectSys48Holder_1C {
-    u8 *m_0;
+    union {
+        u8 *m_0;
+        class FieldWork *m_work;  // the same word, typed
+    };
     u8 pad_4[0x10];
-    Unk_DllField_C62E0_Src *m_14;  // +0x14, landlint_m2c owner fold
+    Unk_main_EventPlayer *m_14;  // +0x14, landlint_m2c owner fold
     u8 pad_18[0x4];
     Unk_DllField_EffectSys48Holder_1C_1C *m_1c;  // +0x1c, landlint_m2c owner fold
-    u8 pad_20[0x4];
+    Unk_MoveModel_Owner8B4 *m_20;
     void *m_24;  // +0x24, landlint_m2c owner fold
-    s32 m_28;  // +0x28, landlint_m2c owner fold
+    Unk_DllField_EffectSys48Holder_1C_28 *m_28;  // +0x28
 };
 
 #endif

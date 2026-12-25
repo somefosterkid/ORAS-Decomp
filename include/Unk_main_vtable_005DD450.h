@@ -5,6 +5,12 @@
 #include "types.h"
 
 
+// an owned row object of the bar: only its destructor is known
+class Unk_main_ScrollBarPart {
+public:
+    virtual ~Unk_main_ScrollBarPart();
+};
+
 // module code.bin; vtable of 2 slots
 // RTTI: app::tool::ScrollBar
 class Unk_main_vtable_005DD450 {
@@ -23,21 +29,13 @@ public:
     u8 m_28;  // fieldinfer: +0x28, 2 fn (asm)
     u8 m_29;  // fieldinfer: +0x29, 2 fn (asm)
     u8 unk_2A[0x2];
-    u32 m_2c;  // fieldinfer: +0x2c, 2 fn (asm)
-    u32 m_30;  // fieldinfer: +0x30, 2 fn (asm)
-    u32 m_34;  // fieldinfer: +0x34, 2 fn (asm)
-    u32 m_38;  // fieldinfer: +0x38, 2 fn (asm)
+    void* m_2c[4];  // +0x2c, destroyed by 003A2E10 and freed
     u8 unk_3C[0x10];
-    u32 m_4c;  // fieldinfer: +0x4c, 2 fn (asm)
-    u32 m_50;  // fieldinfer: +0x50, 2 fn (asm)
-    u32 m_54;  // fieldinfer: +0x54, 2 fn (asm)
-    u32 m_58;  // fieldinfer: +0x58, 2 fn (asm)
-    u32 m_5c;  // fieldinfer: +0x5c, 2 fn (asm)
-    u32 m_60;  // fieldinfer: +0x60, 2 fn (draft)
+    void* m_4c[6];  // +0x4c, released by 003A3834
     u8 unk_64[0x1f8];
-    void * m_25c;  // +0x25c, 1 fn
+    Unk_main_ScrollBarPart** m_25c;  // +0x25c, heap array of m_260 owned objects
     u32 m_260;  // +0x260, 1 fn
-    void * m_264;  // +0x264, 1 fn
+    void** m_264;  // +0x264, heap array of m_268 objects of the m_2c class
     u32 m_268;  // +0x268, 1 fn
 };
 

@@ -25,8 +25,8 @@ extern "C" s32 sub_main_00410760(Unk_sub_main_00410760_Arg0 *arg0) {
     arg0->m_4 = 2;
     arg0->m_8 = 0;
     arg0->m_c = 0;
-    arg0->m_10 = 0;
-    arg0->m_14 = 0;
+    arg0->m_10.m_0 = 0;
+    arg0->m_10.m_4 = 0;
     temp_r0_2 = (Unk_sub_main_00410760_temp_r0_2 *)((u8 *) (sub_main_00411080(&arg0->m_18) - 0x18));
     temp_r0_2->m_20 = 0;
     temp_r0_2->m_24 = 0;

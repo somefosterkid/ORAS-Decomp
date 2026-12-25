@@ -17,6 +17,8 @@ struct Unk_main_CueReader {
     virtual void vf0();
     virtual void vf1();
     virtual void Release();
+    u8 unk_4[8];
+    struct Unk_main_ObjD *m_c;  // +0xc
 };
 
 #endif

@@ -15,7 +15,7 @@ extern "C" void sub_DllField_0002CD58(Unk_DllField_vtable_00107754 *param_1, int
     sub_DllField_00000330(0, 0, 0);
     return;
   }
-  sub_DllField_00000638(*(undefined4 *)(param_1->m_9c + param_2 * 4),param_3);
+  sub_DllField_00000638(param_1->m_9c[param_2], param_3);
   return;
 }
 

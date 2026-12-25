@@ -41,9 +41,9 @@ Unk_Slot294* sub_00349BE8(Unk_Slot294* p) {
 }
 
 //! code.bin:0x003380BC sub_003380BC
-void sub_003380BC(Unk_Slots44* p) {
+void sub_003380BC(Unk_Obj_0054CF08* p) {
     p->m_44->m_4 = 0;
-    Unk_Slots44Body* b = p->m_44;
+    Unk_main_vtable_005DC048_104* b = p->m_44;
     b->m_8 = 0;
     b->m_1c = 0;
 }

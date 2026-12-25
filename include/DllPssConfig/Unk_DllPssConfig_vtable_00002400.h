@@ -75,9 +75,22 @@ struct Unk_PssConfig_Stream {
     u32 m_10;
 };
 
+// the object at m_8 of the config object (only slot 8 is called)
+struct Unk_PssConfig_Object8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+};
+
 // the 0x78-byte object the config object builds (vtable 0x230C, second vtable at 4)
 struct Unk_DllPssConfig_vtable_0000230C : Unk_DllPssConfig_Iface0, Unk_DllPssConfig_Iface4 {
-    u32 m_8;
+    Unk_PssConfig_Object8 *m_8;
     Unk_main_vtable_005DD490 m_c;
     Unk_PssConfig_Source* m_24;
     u8 m_28;

@@ -7,13 +7,13 @@
 struct Unk_DllSparringMenu_struct_000029C8_10;
 struct Unk_DllSparringMenu_struct_000029C8_1C;
 struct Unk_DllSparringMenu_struct_000029C8_20;
-struct Unk_DllSparringMenu_struct_000029C8_4;
+struct Unk_main_vtable_005DCC80_Target;
 struct Unk_DllSparringMenu_struct_000029C8_8;
 struct Unk_DllSparringMenu_struct_000029C8_C;
 
 struct Unk_DllSparringMenu_struct_000029C8 {
     u32 m_0;
-    Unk_DllSparringMenu_struct_000029C8_4 *m_4;
+    Unk_main_vtable_005DCC80_Target *m_4;
     Unk_DllSparringMenu_struct_000029C8_8 *m_8;
     Unk_DllSparringMenu_struct_000029C8_C *m_c;
     Unk_DllSparringMenu_struct_000029C8_10 *m_10;

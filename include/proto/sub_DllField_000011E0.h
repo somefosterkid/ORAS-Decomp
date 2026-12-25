@@ -3,7 +3,9 @@
 #define INCLUDE_PROTO_SUB_DLLFIELD_000011E0_H
 
 #include "types.h"
+struct Unk_Work_003D5CC8;
+class Unk_main_vtable_005DE3BC;
 
-extern "C" s32 sub_DllField_000011E0(s32 a0);
+extern "C" Unk_main_vtable_005DE3BC *sub_DllField_000011E0(Unk_Work_003D5CC8 *work);
 
 #endif

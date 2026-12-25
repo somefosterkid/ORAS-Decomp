@@ -40,13 +40,27 @@ struct Unk_DllBattle_BtlWorkRef {
     FieldWork *m_0;
 };
 
+// the block at BtlRule +4
+struct Unk_DllBattle_BtlRuleField {
+    u8 unk_0[7];
+    u8 m_7;
+    u8 unk_8[0x16 - 0x8];
+    u16 m_16;                         // handed on with a pokemon that used a special move (0x0002ED6C)
+};
+
 struct Unk_DllBattle_BtlRule {
     u8 m_0;
-    u8 m_1;
-    u8 unk_2[0x4b - 2];
+    u8 m_1;                           // 3 = three pokemon a side (0x0002ED6C)
+    u8 unk_2[2];
+    Unk_DllBattle_BtlRuleField m_4;
+    u8 unk_1c[0x4b - 0x1c];
     u8 m_4b;                          // +0x4b: 1 = no record is counted (0x0006A73C)
     u8 unk_4c[0x7c - 0x4c];
     Unk_DllBattle_BtlWorkRef *m_7c;
+    struct Unk_FSPart *m_80;          // the player's counters: import 0x00000BA8 (sub_004637CC) counts a used move there
+    struct Unk_DllBattle_BtlDex *m_84;
+    u8 unk_88[0xa8 - 0x88];
+    u32 m_a8;
 };
 
 // g6t1002: the object at BtlSetup +0x4 (passed with +0x8 to sub_DllBattle_0007969C).
@@ -57,7 +71,10 @@ struct Unk_DllBattle_BtlMainRef {
 
 // g6t1002: the object at BtlSetup +0xDB4; bit 0 of byte +5 is set when a move hits (0x0001F384).
 struct Unk_DllBattle_BtlHitFlags {
-    u8 unk_0[5];
+    u8 unk_0[2];
+    u8 m_2;             // +2, +3: the two ids of the move effect command 0x37 (0x00026760)
+    u8 m_3;
+    u8 m_4;             // set by the effect request 0x3b (0x0001A5C0)
     u8 m_5;
 };
 
@@ -67,7 +84,9 @@ struct Unk_DllBattle_BtlSetup {
     Unk_DllBattle_BtlMainRef *m_4;   // +0x4 (g6t1002)
     void *m_8;                       // +0x8 (g6t1002): second argument of sub_DllBattle_0007969C
     CmdPacketBuf *m_c;               // +0xc (g6t1002): the command buffer sub_DllBattle_0007132C/00071F78 write
-    u8 m_pad10[0x1c - 0x10];
+    u8 m_pad10[0x14 - 0x10];
+    s32 m_14;
+    u8 m_pad18[0x1c - 0x18];
     u32 m_1c[7];
     u8 m_pad38[0x104 - 0x38];
     s8 m_104[7];

@@ -13,6 +13,10 @@ struct Unk_DllFieldEventPlayer_vtable_000042C0_Poly {
     virtual void vf3(u32 a1, u32 a2);
     u8 unk_4[8];
     struct FieldGameSys *m_c;  // +0xc
+    u8 unk_10[0x14];
+    u8 m_24;  // +0x24, the move kind
+    u8 unk_25[0x734 - 0x25];
+    u8 m_734;  // +0x734
 };
 
 // module DllFieldEventPlayer; vtable of 6 slots

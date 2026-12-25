@@ -4,16 +4,22 @@
 
 #include "types.h"
 
-struct Unk_DllPorocCase_struct_000019A0_0;
+struct Unk_0046C7C4_Obj;
+struct Unk_main_0036527Obj;
+struct Unk_sub_004C8860_Arg0;
+struct Unk_DllPorocCase_struct_000019A0_0 {
+    u8 pad_0[0x10];
+    s32 m_10;
+};
 struct Unk_DllPorocCase_struct_000019A0_14;
 struct Unk_DllPorocCase_struct_000019A0_C;
 
 struct Unk_DllPorocCase_struct_000019A0 {
     Unk_DllPorocCase_struct_000019A0_0 *m_0;
-    u32 m_4;
-    u32 m_8;
+    Unk_sub_004C8860_Arg0 *m_4;
+    Unk_main_0036527Obj *m_8;
     Unk_DllPorocCase_struct_000019A0_C *m_c;
-    u32 m_10;
+    Unk_0046C7C4_Obj *m_10;
     Unk_DllPorocCase_struct_000019A0_14 *m_14;
     u8 pad_18[0x10];
     u8 m_28;

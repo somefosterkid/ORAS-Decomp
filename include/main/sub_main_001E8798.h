@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_001E8798(s32 a0, void *a1);
+// copies the 0x25C bytes at src to dst
+extern "C" void sub_main_001E8798(const void *src, void *dst);
 
 #endif

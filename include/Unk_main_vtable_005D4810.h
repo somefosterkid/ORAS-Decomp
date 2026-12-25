@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D4810_H
 
 #include "types.h"
+#include "main/Unk_main_ExtArc.h"
 
 
 // module code.bin; vtable of 2 slots
@@ -22,7 +23,7 @@ public:
     u8 unk_355[0x3];
     u32 m_358;  // +0x358, 1 fn
     u32 m_35c;  // +0x35c, 1 fn
-    u32 m_360;  // +0x360, 1 fn
+    Unk_main_ExtArc *m_360;  // +0x360, 1 fn
     u8 unk_364[0xdb08 - 0x364];
     u32 m_db08;  // +0xdb08
     u8 unk_db0c[0xe130 - 0xdb0c];

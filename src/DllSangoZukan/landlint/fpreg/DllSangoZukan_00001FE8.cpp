@@ -8,14 +8,14 @@
 extern "C" void sub_DllSangoZukan_000001F0(void *a0, void *a1);
 extern "C" void sub_DllSangoZukan_00000230(void *a0);
 extern "C" void sub_DllSangoZukan_00000238(void *a0);
-extern "C" void sub_DllSangoZukan_0001A140(void *a0, void *a1, s32 a2, Unk_sub_DllSangoZukan_00001FE8_Arg1 *a3,
+extern "C" void sub_DllSangoZukan_0001A140(void *a0, void *a1, Unk_main_Heap *a2, Unk_sub_DllSangoZukan_00001FE8_Arg1 *a3,
                                            void **a4, void **a5, u32 a6, u32 a7);
 extern void *data_006173B4;
 
 static inline void Draw_00001FE8(Unk_sub_DllSangoZukan_00001FE8_Arg0 *self, Unk_sub_DllSangoZukan_00001FE8_Arg1 *item,
                                  u32 a, u32 b)
 {
-    s32 v = self->m_4->vf13();
+    Unk_main_Heap *v = self->m_4->vf13();
     sub_DllSangoZukan_0001A140(self->m_18, self->m_8, v, item, &item->m_10, &item->m_14, a, b);
     if (self->m_1C != 0) {
         sub_DllSangoZukan_000001F0(self->m_1C, item->m_14);

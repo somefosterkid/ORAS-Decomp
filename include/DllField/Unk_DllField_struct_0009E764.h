@@ -16,7 +16,13 @@ struct Unk_DllField_struct_0009E764 {
     Unk_DllField_struct_0009E764_18 *m_18;
     u8 pad_1C[0x18];
     Unk_DllField_struct_0009E764_34 *m_34;
-    u8 pad_38[0xa58];
+    s32 m_38;
+    s32 m_3c;
+    s32 m_40;
+    s32 m_44;
+    s32 m_48;
+    u8 pad_4C[0x44];
+    u8 m_90[0xa00];  // +0x90, address passed on by DllField 0x0009CED4
     u8 m_a90;
     u8 m_a91;
     u8 pad_A92[0x6];

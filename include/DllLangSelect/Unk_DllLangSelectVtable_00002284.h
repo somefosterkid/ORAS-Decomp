@@ -5,16 +5,17 @@
 
 #include "Unk_main_vtable_005DD490.h"
 #include "HeapNew.h"
+#include "DllLangSelect/Unk_DllLangSelect_batch4607.h"
 
 // The classes, their fields and names are guesses: only the offsets are the game's.
 
 struct Unk_DllLangSelect_Item {
     void* m_0;
-    void* m_4;
-    u8 unk_8[4];
+    Unk_DllLangSelect_Obj04* m_4;
+    Unk_DllLangSelect_Obj08* m_8;
     u8 m_c;
-    void* m_10;
-    void* m_14;
+    Unk_DllLangSelect_Obj10* m_10;
+    Unk_main_vtable_005DCD20_Obj* m_14;
     u8 m_18;
 };
 
@@ -26,7 +27,8 @@ struct Unk_DllLangSelect_Holder {
     u32 m_4;  // +0x4, classgrow: game access sites
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;
-    u8 unk_10[0x8];
+    u32 m_10;  // read by DllLangSelect:00000990
+    u8 unk_14[0x4];
     Unk_DllLangSelect_Item** m_18;
     Unk_main_vtable_005DD490 m_1c;
 };

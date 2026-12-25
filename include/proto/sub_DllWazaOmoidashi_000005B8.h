@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllWazaOmoidashi_000005B8(s32 a0);
+struct Unk_sub_main_0035E398_Arg0;
+
+extern "C" s32 sub_DllWazaOmoidashi_000005B8(Unk_sub_main_0035E398_Arg0 *a0);
 
 #endif

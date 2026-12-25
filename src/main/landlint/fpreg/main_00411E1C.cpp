@@ -4,7 +4,7 @@
 #include "main/Unk_main_Directory_00411E1C.h"
 
 //! 0x00411E1C sub_main_00411E1C
-extern "C" bool sub_main_00411E1C(s32 *out, const wchar_t *path)
+extern "C" bool sub_main_00411E1C(s32 *out, const u16 *path)
 {
     s32* out_c15 = out;
     s32*out_c = out_c15;

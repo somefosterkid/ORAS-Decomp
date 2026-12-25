@@ -21,9 +21,5 @@ struct Unk_DllUSGymFlight_Obj_00001838 {
     s32 m_7c;
 };
 
-struct Unk_DllUSGymFlight_Ctx_00001838 {
-    u8 m_0[0x10c];
-    Unk_DllUSGymFlight_Obj_00001838 *m_10c;
-};
 
 #endif

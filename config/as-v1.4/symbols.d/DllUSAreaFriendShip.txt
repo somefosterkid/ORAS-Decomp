@@ -1,2 +1,4 @@
 # DllUSAreaFriendShip: names for match.py (tools/g6/symbols.py add)
 _ZN21Unk_main_Member3AA8B8D1Ev = DllUSAreaFriendShip:0x000001E0
+_ZN14Unk_Rec24_Vec3C1ERKS_ = DllUSAreaFriendShip:0x00001C40
+_ZN14Unk_Rec24_Vec3C1EiihtiPK24Unk_FriendShip20B8_EntryRK4Vec3j = DllUSAreaFriendShip:0x00001C8C

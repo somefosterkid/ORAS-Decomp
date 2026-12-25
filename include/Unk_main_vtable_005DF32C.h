@@ -11,6 +11,7 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DF32C : public Unk_main_vtable_005D47C0 {
 public:
+    Unk_main_vtable_005DF32C(void *heap);  // ctor code.bin:003EAE68
     virtual ~Unk_main_vtable_005DF32C();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
@@ -19,11 +20,9 @@ public:
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
-    u16 m_24;  // +0x24, 1 fn
-    u8 unk_26[0x2];
+    u32 m_24;  // +0x24, the constructor clears the whole word
     u32 m_28;  // +0x28, 1 fn
-    u8 m_2c;  // +0x2c, 1 fn
-    u8 unk_2D[0x3];
+    u32 m_2c;  // +0x2c, the constructor clears the whole word
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn

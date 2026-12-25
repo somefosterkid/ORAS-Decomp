@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllSparringMenu_00000498(s32 a0, s32 a1);
+struct Unk_main_vtable_005DCC80_Target;
+
+extern "C" s32 sub_DllSparringMenu_00000498(Unk_main_vtable_005DCC80_Target *a0, s32 a1);
 
 #endif

@@ -3,7 +3,9 @@
 #include "types.h"
 // Names guessed from sub_main_00345494 (tuning values of the drag/scroll record).
 struct Unk_main_ScrollParams {
-    u8 m_pad0[6];
+    s16 m_damping;   // +0x0: numerator
+    s16 m_dampingDiv; // +0x2
+    s16 m_step;      // +0x4
     s16 m_speed;     // +0x6
     u8 m_pad8[4];
     s16 m_threshold; // +0xc

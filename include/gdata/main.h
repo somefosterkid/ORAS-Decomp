@@ -4,6 +4,9 @@
 #define INCLUDE_GDATA_MAIN_H
 
 #include "types.h"
+#include "main/Unk_main_obj_0062F7D8.h"
+
+struct Unk_main_0044E830;
 
 extern u8 data_001092B0[];
 extern int data_0017FB50;
@@ -45,14 +48,14 @@ extern const u16 data_00585396[];
 extern u16 data_005860E4[];
 extern "C" u8 data_00586B54[];
 extern f32 data_00586CB4[];
-extern "C" u8 data_00586EA8[];
-extern "C" u8 data_00586EB8[];
+extern "C" s16 data_00586EA8[];
+extern "C" s16 data_00586EB8[];
 extern s32 data_00587260;
 extern s32 data_00587420;
 extern u8 data_00587658[];
 extern s32 data_005885D0;
-extern s32 data_005886AC;
-extern s32 data_0058870C;
+extern u8 data_005886AC[4][0x18];
+extern u8 data_0058870C[];
 extern "C" u8 data_00589100[];
 extern "C" u8 data_00589120[];
 extern "C" u8 data_00589CC4[];
@@ -175,10 +178,8 @@ extern "C" u8 data_005F46C4[];
 extern s32 data_005F4894;
 extern "C" u8 data_005F4F00[];
 extern "C" u8 data_005F63F4[];
-extern "C" u8 data_005F63FC[];
 extern "C" u8 data_005F63FE[];
 extern "C" u8 data_005F63FF[];
-extern "C" u8 data_005F66A0[];
 extern "C" u8 data_005F6708[];
 extern u32 data_005F6738[];
 extern "C" u8 data_005F6754[];
@@ -311,7 +312,7 @@ extern void * data_0062F7C4;
 extern u32 data_0062F7C8;
 extern "C" u32 data_0062F7CC;
 extern u32 data_0062F7D4;
-extern u32 data_0062F7D8;
+extern Unk_main_obj_0062F7D8 *data_0062F7D8;
 extern u32 data_0062F7E8;
 extern u32 data_0062F7F0;
 extern u32 data_0062F7F4;
@@ -322,7 +323,8 @@ extern "C" u32 data_0062F804;
 extern u32 data_0062F808;
 extern u32 data_0062F824;
 extern u32 data_0062F828;
-extern u32 data_0062F84C;
+class Unk_main_vtable_005DF6F4;
+extern Unk_main_vtable_005DF6F4 *data_0062F84C;
 extern s32 data_0062F878;
 extern s32 data_0062FA40;
 extern s32 data_0062FAC0;
@@ -342,11 +344,12 @@ extern s32 data_00630C90;
 extern s32 data_00630DDC;
 extern s32 data_00630E48;
 extern s32 data_00630E58;
-extern u8 * data_00630F2C[];
+extern Unk_main_0044E830 * data_00630F2C[];
 extern s32 data_0063104C;
 extern s32 data_0063105C;
 extern s32 data_00631130;
-extern "C" u8 data_00631140[];
+class Unk_main_struct_0048EC18_Entry;
+extern "C" Unk_main_struct_0048EC18_Entry *data_00631140[];  // table of the loaded effect entries
 extern "C" u8 data_00631208[];
 extern "C" u8 data_00631224[];
 extern "C" u8 data_006344B4[];
@@ -395,7 +398,7 @@ extern s32 data_0068DE20;
 extern s32 data_0068F5CC;
 extern "C" u8 data_0068F8EC[];
 extern "C" u8 data_0068FC14[];
-extern u32 data_00694418;
+#include "main/data_00694418.h"
 extern "C" u8 data_00695AB4[];
 extern "C" u8 data_00695ADC[];
 extern const u8 data_00695D78[];

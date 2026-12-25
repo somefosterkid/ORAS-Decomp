@@ -3,7 +3,7 @@
 #include "DllField/sub_DllField_00000498.h"
 
 extern "C" void sub_DllField_000006C0(void *obj, s32 a);
-extern "C" void sub_DllField_000006C8(s32 a);
+extern "C" void sub_DllField_000006C8(Unk_DllField_vtable_00106C94_Pane *pane);
 extern "C" void sub_DllField_000006D0(void *obj, s32 a);
 extern "C" void sub_DllField_0000CBF8(Unk_DllFieldSlots *obj, s32 a);
 extern Unk_DllFieldSlotRow data_DllField_000FD0D0[][10];

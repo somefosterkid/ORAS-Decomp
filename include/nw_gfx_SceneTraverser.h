@@ -39,4 +39,63 @@ extern "C" bool sub_main_00541374(nw::gfx::SceneNodeArray *array, nw::gfx::Scene
 extern "C" bool sub_main_00541170(nw::gfx::SceneNodeArray *array, nw::gfx::SceneNode *const *value);
 extern "C" bool sub_main_0054104C(nw::gfx::SceneNodeArray *array, nw::gfx::SceneNode *const *value);
 
+namespace nw { namespace gfx {
+
+// The visits (code.bin 0x002F86EC .. 0x002F94DC) append the node to the list of every node, to the lists of its
+// classes and, when it has an animation binding, to the animatable nodes. The appends to one of the lists are inlined
+// (GrowNodes, StoreNode, PushNode), the others call the instances above. Every helper takes the node by value: armcc
+// gives each copy its own stack word, so the number of levels sets the place of the copies in the game's frame.
+template <int N> __forceinline bool GrowNodes(SceneNodeLists *lists, s32 capacity) {
+    if (lists->m_Arrays[N].Capacity() >= capacity) {
+        return true;
+    }
+    if (lists->m_Arrays[N].m_Allocator == 0 ||
+        (lists->m_Arrays[N].m_Size.m_Word & 0xC0000000) != (static_cast<u32>(nw::ut::ARRAY_VARIABILITY) << 30)) {
+        return false;
+    }
+    SceneNode **elements = static_cast<SceneNode **>(lists->m_Arrays[N].m_Allocator->Alloc(sizeof(SceneNode *) * capacity, 0x20));
+    if (elements == 0) {
+        return false;
+    }
+    s32 size = 0;
+    if (lists->m_Arrays[N].m_Elements != lists->m_Arrays[N].m_End) {
+        nw::ut::CopyRange(lists->m_Arrays[N].m_Elements, lists->m_Arrays[N].m_End, elements);
+        size = static_cast<s32>(lists->m_Arrays[N].End() - lists->m_Arrays[N].Begin());
+    }
+    if (lists->m_Arrays[N].m_Elements != 0) {
+        lists->m_Arrays[N].m_Allocator->Free(lists->m_Arrays[N].m_Elements);
+    }
+    lists->m_Arrays[N].m_End = elements + size;
+    lists->m_Arrays[N].m_Elements = elements;
+    SceneNodeArray::SetCapacityBits(lists->m_Arrays[N].m_Size.m_Word, capacity);
+    return true;
+}
+template <int N> __forceinline void StoreNode(SceneNodeLists *lists, SceneNode *node) {
+    bool ok = true;
+    s32 capacity = lists->m_Arrays[N].Capacity();
+    if (!(capacity > static_cast<s32>(lists->m_Arrays[N].m_End - lists->m_Arrays[N].m_Elements))) {
+        ok = GrowNodes<N>(lists, capacity != 0 ? capacity * 2 : 1);
+    }
+    if (ok) {
+        SceneNode **slot = lists->m_Arrays[N].m_End;
+        if (slot != 0) {
+            *slot = node;
+        }
+        ++lists->m_Arrays[N].m_End;
+    }
+}
+template <int N> __forceinline void PushNode(SceneNodeLists *lists, SceneNode *node) {
+    StoreNode<N>(lists, node);
+}
+__forceinline void PushAllNode(SceneNodeLists *lists, SceneNode *node) {
+    sub_main_00541374(&ArrayAt<SceneNodeLists::ALL_NODES>(lists), &node);
+}
+__forceinline void PushAnimatable(SceneNodeLists *lists, SceneNode *node) {
+    if (node->m_AnimBinding.m_Ptr != 0) {
+        sub_main_00541374(&lists->m_Arrays[SceneNodeLists::ANIMATABLE_NODES], &node);
+    }
+}
+
+} }
+
 #endif

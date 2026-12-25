@@ -12,6 +12,23 @@ extern "C" void sub_main_00325A64(void *texMap);
 extern "C" void sub_main_00325C64(nw::lyt::TexMap *texMap);
 
 namespace nw {
+namespace ut {
+
+// one bit of a flag word, written through its address
+template <typename T>
+inline void SetBit(T *bits, int pos, bool on) {
+    const T mask = static_cast<T>(~(1 << pos));
+    *bits = static_cast<T>((*bits & mask) | (on << pos));
+}
+
+// the len bits of a flag word from bit pos on, written through its address
+template <typename T>
+inline void SetBits(T *bits, int pos, int len, T value) {
+    const T mask = static_cast<T>(~(((1 << len) - 1) << pos));
+    *bits = static_cast<T>((*bits & mask) | (value << pos));
+}
+
+}  // namespace ut
 namespace lyt {
 
 struct TexSrtVec {
@@ -39,7 +56,11 @@ struct TexCoordGen {
     u8 type;
     u8 source;
     u8 reserve[2];
-    TexCoordGen() : type(0), source(0) {}
+    TexCoordGen() { Set(0, 0); }
+    __forceinline void Set(u8 type_, u8 source_) {
+        type = type_;
+        source = source_;
+    }
 };
 
 struct TevStage {
@@ -117,9 +138,41 @@ public:
     virtual void Slot00();
     virtual void Slot04();
     virtual const void* GetResource(u32 resType, const char* name, u32* pSize); // +0x08
-    virtual void Slot0C();
+    virtual const void* GetFont(const char* name);     // +0x0C, called from TextBox::TextBox
     virtual TextureInfo GetTexture(const char *name);  // +0x10
 };
+
+// The heap block of a material: texture maps, texture transforms, coordinate generators, alpha test, blending, colour
+// stages. The offset of each part is the end of the one before.
+__forceinline u32 TexSrtOffset(const MaterialMemNum &n) { return sizeof(TexMap) * n.texMap; }
+__forceinline u32 TexCoordGenOffset(const MaterialMemNum &n) {
+    return sizeof(TexMap) * n.texMap + sizeof(TexSRT) * n.texSrt;
+}
+__forceinline u32 AlphaCompareOffset(const MaterialMemNum &n) {
+    return TexCoordGenOffset(n) + sizeof(TexCoordGen) * n.texCoordGen;
+}
+__forceinline u32 BlendModeOffset(const MaterialMemNum &n) {
+    return AlphaCompareOffset(n) + sizeof(AlphaCompare) * n.alphaCompare;
+}
+__forceinline u32 TevStageOffset(const MaterialMemNum &n) {
+    return BlendModeOffset(n) + sizeof(BlendMode) * n.blendMode;
+}
+template <class T>
+__forceinline T *OffsetToPtr(void *base, u32 offset) {
+    return reinterpret_cast<T *>(static_cast<u8 *>(base) + offset);
+}
+
+inline TexSRT *Material::GetTexSrtAry() const { return OffsetToPtr<TexSRT>(m_mem, TexSrtOffset(m_cap)); }
+inline TexCoordGen *Material::GetTexCoordGenAry() const { return OffsetToPtr<TexCoordGen>(m_mem, TexCoordGenOffset(m_cap)); }
+inline AlphaCompare *Material::GetAlphaComparePtr() const { return OffsetToPtr<AlphaCompare>(m_mem, AlphaCompareOffset(m_cap)); }
+inline BlendMode *Material::GetBlendModePtr() const { return OffsetToPtr<BlendMode>(m_mem, BlendModeOffset(m_cap)); }
+inline TevStage *Material::GetTevStageAry() const { return OffsetToPtr<TevStage>(m_mem, TevStageOffset(m_cap)); }
+
+inline const TexMap &Material::GetTexMap(u32 idx) const { return GetTexMapPtr()[idx]; }
+inline void Material::SetTexMap(u32 idx, const TexMap &texMap) {
+    GetTexMapPtr()[idx] = texMap;
+    ut::SetBit(&m_flags4D, 2, false);
+}
 
 inline void Material::SetTexMapNum(u32 num) {
     if (num) {
@@ -132,53 +185,30 @@ inline void Material::SetTexMapNum(u32 num) {
         }
     }
     m_memNum.texMap = num;
-    m_flags4D &= 0xFB;
-}
-
-inline TexSRT *Material::GetTexSrtAry() const {
-    return reinterpret_cast<TexSRT *>(m_mem + sizeof(TexMap) * m_cap.texMap);
+    ut::SetBit(&m_flags4D, 2, false);
 }
 
 inline void Material::SetTexSrtNum(u32 num) {
-    TexSRT *ary = GetTexSrtAry();
     if (num) {
+        TexSRT *ary = GetTexSrtAry();
         for (u32 i = m_memNum.texSrt; i < num; ++i) {
             new (&ary[i]) TexSRT;
         }
     }
     m_memNum.texSrt = num;
-    m_flags4D &= 0xFB;
-}
-
-inline TexCoordGen *Material::GetTexCoordGenAry() const {
-    return reinterpret_cast<TexCoordGen *>(m_mem + sizeof(TexMap) * m_cap.texMap + sizeof(TexSRT) * m_cap.texSrt);
+    ut::SetBit(&m_flags4D, 2, false);
 }
 
 inline void Material::SetTexCoordGenNum(u32 num) {
-    TexCoordGen *ary = GetTexCoordGenAry();
     if (num) {
+        const u32 offset = TexCoordGenOffset(m_cap);
+        TexCoordGen *ary = OffsetToPtr<TexCoordGen>(m_mem, offset);
         for (u32 i = m_memNum.texCoordGen; i < num; ++i) {
             new (&ary[i]) TexCoordGen;
         }
     }
     m_memNum.texCoordGen = num;
-    m_flags4D &= 0xFB;
-}
-
-inline AlphaCompare *Material::GetAlphaComparePtr() const {
-    return reinterpret_cast<AlphaCompare *>(m_mem + sizeof(TexMap) * m_cap.texMap + sizeof(TexSRT) * m_cap.texSrt
-                                            + sizeof(TexCoordGen) * m_cap.texCoordGen);
-}
-
-inline BlendMode *Material::GetBlendModePtr() const {
-    return reinterpret_cast<BlendMode *>(m_mem + sizeof(TexMap) * m_cap.texMap + sizeof(TexSRT) * m_cap.texSrt
-                                         + sizeof(TexCoordGen) * m_cap.texCoordGen + sizeof(AlphaCompare) * m_cap.alphaCompare);
-}
-
-inline TevStage *Material::GetTevStageAry() const {
-    return reinterpret_cast<TevStage *>(m_mem + sizeof(TexMap) * m_cap.texMap + sizeof(TexSRT) * m_cap.texSrt
-                                        + sizeof(TexCoordGen) * m_cap.texCoordGen + sizeof(AlphaCompare) * m_cap.alphaCompare
-                                        + sizeof(BlendMode) * m_cap.blendMode);
+    ut::SetBit(&m_flags4D, 2, false);
 }
 
 }  // namespace lyt

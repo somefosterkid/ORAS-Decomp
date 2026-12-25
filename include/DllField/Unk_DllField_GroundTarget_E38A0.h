@@ -1,6 +1,8 @@
 #ifndef INCLUDE_DLLFIELD_UNK_DLLFIELD_GROUNDTARGET_E38A0_H
 #define INCLUDE_DLLFIELD_UNK_DLLFIELD_GROUNDTARGET_E38A0_H
 
+#include "DllField/FieldMoveActorModel.h"
+#include "DllField/FieldSysChain.h"
 #include "types.h"
 #include "DllField/Unk_DllField_SrcHolder.h"
 
@@ -9,21 +11,8 @@ struct FieldMoveMapData;
 struct FieldModel_E38A0; // the effect's model (position and rotation setters)
 
 // Guessed layouts; only the offsets are the game's (DllField:0x000E38A0, 0x000E4128).
-struct Unk_DllField_GroundField_E38A0 {
-    u8 pad_0[0x10C];
-    FieldMoveMapData *m_10C;
-};
-
-struct Unk_DllField_GroundEnv_E38A0 {
-    u8 pad_0[0x10];
-    Unk_DllField_GroundField_E38A0 *m_10;
-};
-
 // the move model the effect is attached to
-struct Unk_DllField_GroundActor_E38A0 {
-    u8 pad_0[0x8B4];
-    Unk_DllField_GroundEnv_E38A0 *m_8B4;
-};
+typedef FieldMoveActor Unk_DllField_GroundActor_E38A0;  // the same object (+0x8B4)
 
 struct Unk_DllField_GroundTarget_E38A0 {
     Unk_DllField_GroundActor_E38A0 *m_0;

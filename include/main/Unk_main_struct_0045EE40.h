@@ -7,7 +7,8 @@
 struct Unk_main_struct_0045EE40 {
     u8 unk_0[0xB];
     u8 m_b;
-    u8 unk_C[0x310];
+    u8 unk_C[0x30C];
+    s32 m_318;  // PlayData updates the party only from 5 on
 };
 
 #endif

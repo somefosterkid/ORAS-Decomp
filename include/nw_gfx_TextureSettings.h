@@ -102,11 +102,22 @@ struct ResTextureCombinerData {
 };
 
 struct ResFragmentLightingTableData;    // nw_gfx_Model_g6t888.h
+// the fragment lighting settings of the fragment shader resource (0x18 bytes); the words are PICA200 LIGHTING_CONFIG fields
+struct ResFragmentLightingData {
+    // m_Flags: 1 clamp highlight, 2 / 4 distribution 0 / 1, 8 / 0x10 geometry factor 0 / 1, 0x20 reflection
+    u32 m_Flags;                    // +0x00
+    u32 m_LayerConfig;              // +0x04
+    u32 m_FresnelConfig;            // +0x08
+    u32 m_BumpTexture;              // +0x0c
+    u32 m_BumpMode;                 // +0x10
+    u8 m_IsBumpRenormalize;         // +0x14
+};
 struct ResFragmentShaderData : public ResSceneObjectData {
-    u8 m_Pad04[0x28 - 0x04];
+    u8 m_Pad04[0x10 - 0x04];
+    ResFragmentLightingData m_FragmentLighting;                     // +0x10
     ResPtr<ResFragmentLightingTableData> m_FragmentLightingTable;   // +0x28
     ResTextureCombinerData m_Combiners[6];  // +0x2c
-    u32 m_LightingCommand[2];               // +0xd4
+    u32 m_LightingCommand[2];               // +0xd4: [0] is register 0x104, the alpha test (0x00384CC0)
     u32 m_DC;                               // +0xdc: the combiner buffer command starts here (six words)
     u32 m_E0;
     u32 m_BufferInputs;                     // +0xe4: stages 1..4 write the combiner buffer: rgb bits 8..11, alpha 12..15
@@ -119,7 +130,46 @@ struct ResFragmentShaderData : public ResSceneObjectData {
     void SetBufferInputRgb(s32 stage, u32 on) { m_BufferInputs = (m_BufferInputs & ~(1 << (stage + 7))) | ((on & 1) << (stage + 7)); }
     void SetBufferInputAlpha(s32 stage, u32 on) { m_BufferInputs = (m_BufferInputs & ~(1 << (stage + 11))) | ((on & 1) << (stage + 11)); }
 };
-struct ResFragmentShader { ResFragmentShaderData *m_Data; };
+// a register word with one bit field replaced; value is already masked. The mask by const reference and the shift read
+// back through a reference are the game's form: each field keeps its own bic/orr pair and no mask is hoisted out of a
+// loop (code.bin 0x00376BB4)
+inline u32 WithCommandField(u32 word, const u32 &mask, s32 shift, u32 value) {
+    const s32 &at = shift;
+    u32 kept = word & ~(mask << at);
+    return kept | (value << at);
+}
+// the handle of one combiner stage
+struct ResTextureCombiner {
+    ResTextureCombinerData *m_Data;
+    u32 GetSourceRgb(s32 i) const { s32 shift = i * 4; return (m_Data->m_Sources >> shift) & 0xf; }
+    u32 GetSourceAlpha(s32 i) const { s32 shift = i * 4 + 16; return (m_Data->m_Sources >> shift) & 0xf; }
+    u32 GetOperandRgb(s32 i) const { s32 shift = i * 4; return (m_Data->m_Operands >> shift) & 0xf; }
+    u32 GetOperandAlpha(s32 i) const { s32 shift = i * 4 + 12; return (m_Data->m_Operands >> shift) & 0xf; }
+    u32 GetCombineRgb() const { return m_Data->m_Combine & 0xf; }
+    u32 GetCombineAlpha() const { return (m_Data->m_Combine >> 16) & 0xf; }
+    u32 GetScaleRgb() const { return m_Data->m_Scale & 3; }
+    u32 GetScaleAlpha() const { return (m_Data->m_Scale >> 16) & 3; }
+    void SetSourceRgb(s32 i, u32 v) { m_Data->m_Sources = WithCommandField(m_Data->m_Sources, 0xf, i * 4, v & 0xf); }
+    void SetSourceAlpha(s32 i, u32 v) { m_Data->m_Sources = WithCommandField(m_Data->m_Sources, 0xf, i * 4 + 16, v & 0xf); }
+    void SetOperandRgb(s32 i, u32 v) { m_Data->m_Operands = WithCommandField(m_Data->m_Operands, 0xf, i * 4, v & 0xf); }
+    void SetOperandAlpha(s32 i, u32 v) { m_Data->m_Operands = WithCommandField(m_Data->m_Operands, 0xf, i * 4 + 12, v & 0xf); }
+    void SetCombineRgb(u32 v) { m_Data->m_Combine = WithCommandField(m_Data->m_Combine, 0xf, 0, v & 0xf); }
+    void SetCombineAlpha(u32 v) { m_Data->m_Combine = WithCommandField(m_Data->m_Combine, 0xf, 16, v & 0xf); }
+    void SetScaleRgb(u32 v) { m_Data->m_Scale = WithCommandField(m_Data->m_Scale, 3, 0, v & 3); }
+    void SetScaleAlpha(u32 v) { m_Data->m_Scale = WithCommandField(m_Data->m_Scale, 3, 16, v & 3); }
+};
+struct ResFragmentShader {
+    ResFragmentShaderData *m_Data;
+    ResTextureCombiner GetTextureCombiner(s32 i) const {
+        ResTextureCombiner stage;
+        stage.m_Data = &m_Data->m_Combiners[i];
+        return stage;
+    }
+    u32 GetBufferInputRgb(s32 stage) const { return (m_Data->m_BufferInputs >> (stage + 7)) & 1; }
+    u32 GetBufferInputAlpha(s32 stage) const { return (m_Data->m_BufferInputs >> (stage + 11)) & 1; }
+    void SetBufferInputRgb(s32 stage, u32 on) { m_Data->m_BufferInputs = WithCommandField(m_Data->m_BufferInputs, 1, stage + 7, on & 1); }
+    void SetBufferInputAlpha(s32 stage, u32 on) { m_Data->m_BufferInputs = WithCommandField(m_Data->m_BufferInputs, 1, stage + 11, on & 1); }
+};
 
 } }
 

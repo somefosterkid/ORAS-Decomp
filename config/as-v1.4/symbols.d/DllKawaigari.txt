@@ -1,0 +1,8 @@
+# DllKawaigari: names for match.py (tools/g6/symbols.py add)
+__aeabi_vec_ctor_nocookie_nodtor = DllKawaigari:0x00000360
+sub_00160294 = DllKawaigari:0x000003D8
+_ZN2nn3nex14RecursiveMutex6UnlockEv = DllKawaigari:0x000003E0
+_ZN8Vec4CtorC1Ev = DllKawaigari:0x00043FD8
+_ZTV8PFIDFunc = DllKawaigari:0x000E1E5C
+_ZTV9BlinkFunc = DllKawaigari:0x000E1E78
+_ZTV9SmileFunc = DllKawaigari:0x000E1E94

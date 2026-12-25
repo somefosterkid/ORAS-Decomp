@@ -13,12 +13,18 @@ extern "C" void sub_main_001452B4(Mtx34 *dst, const Mtx34 *src);  // out-of-line
 // a 3x4 matrix copied through the out-of-line routine
 struct Unk_CopiedMtx34 : public Mtx34 {
     Unk_CopiedMtx34() {}
+    Unk_CopiedMtx34(const Mtx34 &other) { sub_main_001452B4(this, &other); }
     Unk_CopiedMtx34(const Unk_CopiedMtx34 &other) { sub_main_001452B4(this, &other); }
     Unk_CopiedMtx34 &operator=(const Unk_CopiedMtx34 &other) { sub_main_001452B4(this, &other); return *this; }
 };
 
 // one joint's local transform (the 0x40-byte layout of nw::gfx::CalculatedTransform)
 struct Unk_PoseTransform {
+    Unk_PoseTransform() {}
+    // copied by assignment: 0x002FD268 moves the scale with ldm/stm also into its temporary
+    Unk_PoseTransform(const Unk_PoseTransform &o) { *this = o; }
+    // code.bin 0x002F6678 destroys the elements one by one (an empty body, the loop stays)
+    ~Unk_PoseTransform() {}
     Unk_CopiedMtx34 m_Matrix;   // +0x00
     Vec3 m_Scale;               // +0x30
     u32 m_Flags;                // +0x3c
@@ -28,13 +34,24 @@ extern "C" void sub_main_00540C40(nw::ut::AllocMoveArray<Unk_CopiedMtx34> *array
 
 namespace nw { namespace ut {
 template <> inline AllocMoveArray<Unk_CopiedMtx34>::~AllocMoveArray() { sub_main_00540C40(this); }
+// code.bin 0x002FD6F8: the walk over the range [first, last) indexes from first (empty destructor, loop stays)
+template <class T> __forceinline void DestroyRange(T *first, T *last) {
+    for (T *it = first; it < last; ++it) first[it - first].~T();
+}
 template <> inline AllocMoveArray<Unk_PoseTransform>::~AllocMoveArray() {
-    Clear();
+    Unk_PoseTransform *elements = m_Elements;
+    DestroyRange(elements, m_End);
+    m_End = elements;
     if (m_Allocator != 0 && m_Elements != 0) {
         m_Allocator->Free(m_Elements);
     }
 }
 } }
+
+// the matrix array whose destructor is code.bin 0x00540C40 (declared only: every destructor returns this)
+struct Unk_MtxArray_sub_00540C40 : public nw::ut::AllocMoveArray<Unk_CopiedMtx34> {
+    ~Unk_MtxArray_sub_00540C40();
+};
 
 struct Unk_SkeletonRes {
     u8 m_Pad00[0x18];

@@ -13,7 +13,7 @@ struct Unk_DllSangoZukan_Rec_0000482C {
 };
 struct Unk_DllSangoZukan_struct_0000482C {
     u8 unk_0[0x18];
-    Unk_DllSangoZukan_Context *m_18;
+    Unk_ZukanLink *m_18;
     u8 unk_1c[0x60];
     Unk_DllSangoZukan_Rec_0000482C m_7c[8];
 };

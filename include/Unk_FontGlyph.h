@@ -35,7 +35,8 @@ struct Unk_FontTextureGlyph {
 };
 
 struct Unk_FontInfo {
-    u32 m_0;
+    u16 m_0;
+    u16 m_2;    // glyph used for characters the font lacks
     Unk_FontCharWidths m_4;   // default widths
     u8 m_7;
     Unk_FontTextureGlyph* m_8;
@@ -43,7 +44,8 @@ struct Unk_FontInfo {
 };
 
 struct Unk_FontSheetTex {
-    u8 m_0[0x14];
+    u32 m_0;    // GL texture object
+    u8 m_4[0x10];
 };
 
 struct Unk_FontResource {
@@ -63,7 +65,7 @@ struct Unk_FontGlyph {
     u16 m_e;    // cell y
     u16 m_10;   // sheet format
     u8 m_12;
-    u8 m_13;    // baseline
+    s8 m_13;    // baseline
     Unk_FontSheetTex* m_14;
 };
 

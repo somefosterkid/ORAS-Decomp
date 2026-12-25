@@ -6,7 +6,7 @@
 // Holder of the s32 handle at +0x88 (a view object; names are guesses).
 struct HmMailViewRef {
     u8 unk_0[0x88];
-    s32 m_88;
+    void *m_88;
 };
 
 // The mail flow object: fields live past 0x8000 (offsets from the code).

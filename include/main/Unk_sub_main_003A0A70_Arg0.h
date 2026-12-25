@@ -4,13 +4,14 @@
 #define INCLUDE_UNK_SUB_MAIN_003A0A70_ARG0_H
 
 #include "types.h"
+#include "main/Unk_main_State_003A15CC.h"
 #include "main/Unk_sub_main_003A0A70_Arg0_0.h"
 
 struct Unk_sub_main_003A0A70_Arg0 {
     Unk_sub_main_003A0A70_Arg0_0 *m_0;
     u8 pad_4[112];
-    u8 m_74;
-    u8 pad_75[51];
+    Unk_main_State_003A15CC m_74;
+    u8 pad_a0[8];
     s32 m_a8;
 };
 

@@ -3,6 +3,7 @@
 #include "Vec3.h"
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_Anchors.h"
 
 // Unk_DllBattle_vtable_000E5FC0 (module DllBattle, as-rev2 vtable): generated from the code of its 59 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -16,10 +17,10 @@ public:
     Unk_DllBattle_vtable_000E5FC0();  // constructor, DllBattle:00063B34
     virtual void vf0();  // slot 0, DllBattle:000CFCD8
     virtual void vf1();  // slot 1, DllBattle:000CFCD4
-    virtual void vf2();  // slot 2, DllBattle:000D0F10
-    virtual void vf3(u32 a1);  // slot 3, DllBattle:00012ED4
+    virtual const Vec3 *vf2();  // slot 2, DllBattle:000D0F10
+    virtual void vf3(const Vec3 *pos);  // slot 3, DllBattle:00012ED4
     virtual void vf4(f32 f0, f32 f1, f32 f2);  // slot 4, DllBattle:00012EEC
-    virtual void vf5();  // slot 5, DllBattle:000D0F38
+    virtual const Vec3 *vf5();  // slot 5, DllBattle:000D0F38
     virtual void vf6(u32 a1);  // slot 6, DllBattle:000135B0
     virtual void vf7(f32 f0, f32 f1, f32 f2);  // slot 7, DllBattle:000135C8
     virtual void vf8();  // slot 8, DllBattle:000D0F18
@@ -36,7 +37,7 @@ public:
     virtual void vf19();  // slot 19, DllBattle:000D0F40
     virtual void vf20();  // slot 20, DllBattle:000D0F00
     virtual void vf21(f32 f0, f32 f1, f32 f2);  // slot 21, DllBattle:000135F4
-    virtual void vf22(u32 a1);  // slot 22, DllBattle:000135DC
+    virtual void vf22(const Vec3 *pos);  // slot 22, DllBattle:000135DC
     virtual void vf23(f32 f0);  // slot 23, DllBattle:00012EAC
     virtual void vf24(f32 f0);  // slot 24, DllBattle:000132E4
     virtual s32 vf25();  // slot 25, DllBattle:00013300
@@ -83,8 +84,8 @@ public:
     f32 m_28;  // typeinfer: +0x28, 1 fn
     f32 m_2c;  // typeinfer: +0x2c, 3 fn
     Vec3 m_30;  // fieldinfer: +0x30, 1 fn (asm, moved as one)
-    Vec3 m_3c;  // fieldinfer: +0x3c, 1 fn (asm, moved as one)
-    u32 m_48;  // typeinfer: +0x48, 3 fn
+    f32 m_3c;
+    Vec3 m_40;  // colour, DllBattle:0x000CF71C
     s8 m_4c;  // typeinfer: +0x4c, 22 fn
     s8 m_4d;  // typeinfer: +0x4d, 2 fn
     u8 m_4e;  // +0x4e, 1 fn
@@ -94,7 +95,7 @@ public:
     f32 m_54;  // typeinfer: +0x54, 2 fn
     f32 m_58;  // typeinfer: +0x58, 2 fn
     f32 m_5c;  // typeinfer: +0x5c, 2 fn
-    u8 unk_60[0x4];
+    Unk_DllBattle_Anchor60 *m_60;  // +0x60: the object this one follows
     u8 m_64;  // typeinfer: +0x64, 1 fn
     u8 unk_65[0x3];
     u32 m_68;  // fieldinfer: +0x68, 1 fn (asm)
@@ -108,7 +109,7 @@ public:
     f32 m_98;  // typeinfer: +0x98, 3 fn
     f32 m_9c;  // typeinfer: +0x9c, 3 fn
     f32 m_a0;  // typeinfer: +0xa0, 3 fn
-    u8 unk_A4[0x4];
+    Unk_DllBattle_AnchorA4 *m_a4;  // +0xa4
     u32 m_a8;  // typeinfer: +0xa8, 1 fn
     u8 m_ac;  // typeinfer: +0xac, 3 fn
     u8 unk_AD[0x7];

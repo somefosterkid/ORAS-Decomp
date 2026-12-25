@@ -3,11 +3,16 @@
 #include "types.h"
 
 #include "Unk_main_vtable_005DF66C.h"
+#include "glob/Unk_data_0062AC80.h"
 
-// Same layout as Unk_main_vtable_005DF66C; its own destructor adds nothing.
+extern Unk_data_0062AC80 data_0062AC80;
+
+// A reader for one archive kind (RTTI: imgdb::FileReader); its own destructor adds nothing.
 struct Unk_main_vtable_005DF810 : Unk_main_vtable_005DF66C {
+    explicit Unk_main_vtable_005DF810(Unk_Releasable **pool)
+        : Unk_main_vtable_005DF66C(pool, 0x20000, 1), m_30(data_0062AC80.m_8) {}
     virtual ~Unk_main_vtable_005DF810();
-    u8 unk_1C[0x18];  // typeinfer: highest offset the code touches
+    u32 m_30;  // +0x30, from the table at 0x0062AC80 (alignment of the buffer?)
 };
 
 #endif

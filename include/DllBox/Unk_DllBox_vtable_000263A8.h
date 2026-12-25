@@ -34,6 +34,7 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
+    inline void Push(u32 index);
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
     u8 unk_4[0xc];
     u32 m_10;  // +0x10, 1 fn
@@ -54,10 +55,19 @@ public:
     u8 unk_74[0x4];
     void * m_78;  // +0x78, 3 fn
     u8 unk_7C[0xc];
-    u32 m_88;  // +0x88, 2 fn
+    s32 m_88;  // +0x88: what was pushed on the bar, 0 none; the poll functions of Unk_DllBox_this_000112B0 switch on it
     u8 unk_8C[0x29];
     u8 m_b5;  // +0xb5, 1 fn
 };
+
+extern "C" void sub_DllBox_00000888(Unk_DllBox_vtable_000263A8 *bar, u32 index);  // code.bin 0033CB38
+
+// push a button of the bar: index is a row of the 46-row table data_00580400
+inline void Unk_DllBox_vtable_000263A8::Push(u32 index) {
+    if (index < 46) {
+        sub_DllBox_00000888(this, index);
+    }
+}
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent
 #endif

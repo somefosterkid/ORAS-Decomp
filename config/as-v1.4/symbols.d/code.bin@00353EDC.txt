@@ -1,5 +1,6 @@
 # code.bin@00353EDC: names for match.py (tools/g6/symbols.py add)
 _ZN19Unk_ShortPairHelperC1EP13Unk_main_Heapjjjj = code.bin:0x00354FCC
+_ZN24Unk_main_vtable_005DD3D4C1EP13Unk_main_HeapS1_jjP24Unk_main_vtable_005DD5D4 = code.bin:0x00354FCC
 _ZN24Unk_main_vtable_005DD470D1Ev = code.bin:0x00360B64
 _ZN24Unk_main_vtable_005DD480D1Ev = code.bin:0x00360FE4
 _ZN24Unk_main_vtable_005DD49012sub_00361208Ev = code.bin:0x00361208
@@ -11,6 +12,7 @@ _ZN16Unk_main_LytUtilD1Ev = code.bin:0x00365CF8
 _ZN16Unk_main_LytUtilD2Ev = code.bin:0x00365CF8
 _ZN34Unk_DllPuzzle_vtable_0000F500_PairD1Ev = code.bin:0x00365CF8
 _ZN34Unk_DllPuzzle_vtable_0000F500_PairD2Ev = code.bin:0x00365CF8
+_ZN12Unk_00365E68C1EP13Unk_main_HeapPvPK18Unk_00365E68_Paramj19Unk_00365E68_Counts = code.bin:0x003660DC
 _ZN15Unk_Field75Sink6AcceptEj = code.bin:0x00366D34
 _Z12sub_00370A48j = code.bin:0x00370A48
 _ZN19Unk_main_Pair371E20D1Ev = code.bin:0x00371E20

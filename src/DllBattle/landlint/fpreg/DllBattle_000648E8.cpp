@@ -14,7 +14,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 //! DllBattle:0x000648E8 sub_DllBattle_000648E8
 extern "C" void sub_DllBattle_000648E8(Unk_DllBattle_struct_000648E8 *param_1, Unk_sub_DllBattle_000648E8_Arg1 *param_2) {
-  u32 uVar1;
+  void *uVar1;
   
   uVar1 = param_2->m_80;
   if (param_1->m_8 != 0) {

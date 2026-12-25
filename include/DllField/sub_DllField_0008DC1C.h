@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllField_0008DC1C(s32 a0, s32 a1);
+struct FieldEvTable;
+extern "C" void sub_DllField_0008DC1C(FieldEvTable *self, u32 index);
 
 #endif

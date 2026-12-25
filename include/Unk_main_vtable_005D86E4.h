@@ -3,22 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D86E4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D6470.h"
 
 
 // module code.bin; vtable of 3 slots
 // RTTI: ...::STLExtDDLDeclarations
 //   base ...::DDLDeclarations at +0x0 (Unk_main_vtable_005D6470)
-class Unk_main_vtable_005D86E4 {
+class Unk_main_vtable_005D86E4 : public Unk_main_vtable_005D6470 {
 public:
     Unk_main_vtable_005D86E4();  // ctor code.bin:00278A3C
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    u32 m_4;  // +0x4, 1 fn
-    u8 m_8;  // +0x8, 1 fn
-    u8 unk_9[0x3];
-    u32 m_c;  // +0xc, 1 fn
-    u8 m_10;  // +0x10, 1 fn
 };
 
 // 32-bit layout: at least 0x11 bytes (highest member seen); allocation sites disagree or are absent

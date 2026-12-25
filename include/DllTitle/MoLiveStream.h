@@ -17,6 +17,8 @@ struct StreamInfo {
 };
 
 struct StreamTable {
+    __forceinline StreamTable() : m_count(0) {}
+
     u32 m_count;
     StreamInfo m_infos[256];
 };
@@ -33,6 +35,25 @@ struct PacketInfo {
 };
 
 typedef LinkedPtr<PacketInfo> PacketPtr;
+
+// a stretch of a buffer
+struct Span {
+    __forceinline u32 Size() const { return m_end - m_begin; }
+    __forceinline void Set(const u8 *begin, const u8 *end)
+    {
+        m_begin = begin;
+        m_end = end;
+    }
+
+    const u8 *m_begin;
+    const u8 *m_end;
+};
+
+// a packet in the ring: the second stretch is used when the packet wraps around the end of the ring
+struct SpanPair {
+    Span m_first;
+    Span m_second;
+};
 
 // what one stream index has buffered
 class StreamBuffer {
@@ -63,10 +84,61 @@ public:
 
     u32 m_4;
     u32 m_size;
-    u32 m_C;
+    Allocator *m_alloc;
     StreamBuffer *m_buffer;
     u32 m_index;
 };
+
+// StreamVideo, StreamAudio and StreamCodec are RTTI names, the member names are guesses. The numbers of the file are
+// big endian.
+enum VideoCodec {
+    VIDEO_CODEC_0
+};
+enum AudioCodec {
+    AUDIO_CODEC_0
+};
+
+template <class C>
+class StreamCodec : public Stream {
+public:
+    u8 m_codec;  // a C
+};
+
+class StreamVideo : public StreamCodec<VideoCodec> {
+public:
+    virtual int Write(u8 *to);
+
+    u16 m_1A;
+    u16 m_1C;
+    u16 m_1E;
+    u16 m_20;
+    u8 m_22;
+    u8 m_23;
+};
+
+class StreamAudio : public StreamCodec<AudioCodec> {
+public:
+    virtual int Write(u8 *to);
+
+    u32 m_rate;
+    u32 m_channels;
+};
+
+__forceinline void WriteBe16(u8 *to, u16 v)
+{
+    const u8 *from = reinterpret_cast<const u8 *>(&v);
+    to[0] = from[1];
+    to[1] = from[0];
+}
+
+__forceinline void WriteBe32(u8 *to, u32 v)
+{
+    const u8 *from = reinterpret_cast<const u8 *>(&v);
+    to[0] = from[3];
+    to[1] = from[2];
+    to[2] = from[1];
+    to[3] = from[0];
+}
 
 typedef LinkedPtr<Stream> StreamPtr;
 }  // namespace MoLive
@@ -105,9 +177,26 @@ struct StreamMaker {
     Stream *(*m_make)(Allocator *alloc, StreamBuffer *buffer);
 };
 
+struct StreamFactory;
+typedef Tree<u32, StreamMaker> StreamMakerTree;
+
+}  // namespace MoLive
+
+extern "C" void sub_DllTitle_00018E0C(MoLive::StreamFactory *factory);  // enters the makers of all known streams
+extern "C" void sub_DllTitle_0001D5D8(MoLive::StreamMakerTree *tree, MoLive::StreamMakerTree::Node *node);
+extern "C" void sub_DllTitle_0001D5E8(MoLive::StreamTree *tree, MoLive::StreamTree::Node *node);
+extern "C" MoLive::StreamMap::Node *sub_DllTitle_0000E8EC(MoLive::StreamMap *map);
+
+namespace MoLive {
+
 struct StreamFactory {
+    __forceinline StreamFactory(Allocator *alloc) : m_alloc(alloc), m_makers(alloc, sub_DllTitle_0001D5D8)
+    {
+        sub_DllTitle_00018E0C(this);
+    }
+
     Allocator *m_alloc;
-    Tree<u32, StreamMaker> m_makers;
+    StreamMakerTree m_makers;
 };
 
 }  // namespace MoLive
@@ -124,6 +213,7 @@ extern "C" void sub_DllTitle_00010738(MoLive::StreamPtrBuffer *buffer, u32 from,
 extern "C" void sub_DllTitle_00010B34(MoLive::StreamTree *tree, MoLive::StreamTree::Node *node);
 extern "C" MoLive::StreamTree::Node *sub_DllTitle_0001B7C0(MoLive::StreamTree::Node *node);
 extern "C" MoLive::StreamTree::Node *sub_DllTitle_0001B844(MoLive::StreamTree::Node *node);
+extern "C" int sub_DllTitle_0000E65C(const MoLive::Stream *self, u8 *to);  // Stream::Write
 extern "C" void sub_DllTitle_0000EF74(MoLive::StreamTree::Node **link);
 
 #endif

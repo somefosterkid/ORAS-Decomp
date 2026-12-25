@@ -3,12 +3,14 @@
 #define INCLUDE_UNK_SUB_DLLBATTLE_000031C8_ARG0_8_H
 
 #include "types.h"
+
+struct Unk_CaptureViewer_Eec;
 #include "DllBattle/Unk_sub_DllBattle_000031C8_Arg0_8_0.h"
 
 struct Unk_sub_DllBattle_000031C8_Arg0_8 {
     Unk_sub_DllBattle_000031C8_Arg0_8_0 *m_0;
     u8 pad_4[3816];
-    s32 m_eec;
+    Unk_CaptureViewer_Eec *m_eec;
 };
 
 #endif

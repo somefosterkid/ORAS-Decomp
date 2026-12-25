@@ -40,21 +40,30 @@ struct Unk_DllField_Slot7 {
 };
 
 struct Unk_DllField_Zone7 {
-    void* m_00;
+    virtual ~Unk_DllField_Zone7();  // the vtable pointer at +0x0; deleted by DllField 00092F88
     struct Unk_DllField_ZoneHolder* m_holder;
     void* m_08;
     struct Unk_DllField_vtable_00106CE0* m_owner;
     u8 m_unk10[4];
     f32 m_14;
     u8 m_unk18[8];
-    void* m_20;
+    struct Unk_WazaOmoidashiList* m_20;
     void* m_24;
     u32 m_28;
-    u8 m_unk2c[0xc9c];
+    s32 m_2c;
+    u8 m_unk30[4];
+    s32 m_34;
+    u8 m_unk38[0xcc8 - 0x38];
     Unk_DllField_Slot7 m_slots[100];
-    u8 m_unk2c08[0x38ea - 0x2c08];
-    u8 m_38ea;
-    u8 m_unk38eb[5];
+    u8 m_unk2c08[0x3800 - 0x2c08];
+    struct Unk_DllField_ZoneState7 {
+        u8 m_unk00[0xea];
+        u8 m_38ea;
+        u8 m_unk38eb[2];
+        u8 m_38ed;
+        u8 m_38ee;
+        u8 m_unk38ef;
+    } m_state;
     void* m_38f0[10];
     u8 m_unk3918[2];
     u16 m_391a;
@@ -82,6 +91,9 @@ struct Unk_DllField_Tail7 {
 struct Unk_DllField_Holder7 {
     u8 m_unk00[4];
     Unk_DllField_Fld7* m_04;
+    u8 m_unk08[0x31 - 8];
+    u8 m_31;  // +0x31, the opposite of the flag of DllField 00071008
+    u8 m_32;
 };
 
 struct Unk_DllField_Host7 {

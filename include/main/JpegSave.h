@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_PoolAlloc.h"
 #include "main/PointerEval.h"
+#include "main/Unk_JpegSize.h"
 
 struct Unk_JpegEncoder;
 
@@ -109,10 +110,6 @@ inline void Unk_RoundToMcu(s32& v, s32 mcu, s32 max) {
     }
 }
 
-struct Unk_JpegSize {
-    s32 m_w;
-    s32 m_h;
-};
 
 // shared front part of the two objects that write a picture as JPEG
 struct Unk_JpegSaverBase {

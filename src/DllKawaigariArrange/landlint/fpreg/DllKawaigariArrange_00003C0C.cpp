@@ -4,9 +4,9 @@
 #include "DllKawaigariArrange/Unk_DllKawaigariArrange_struct_00000648.h"
 #include "DllKawaigariArrange/Unk_DllKawaigariArrange_struct_00000648_34.h"
 #include "DllKawaigariArrange/Unk_DllKawaigariArrange_struct_00000648_34_C.h"
-extern "C" s32 sub_DllKawaigariArrange_00000230(u32 table, s32 idx);
-extern "C" void sub_DllKawaigariArrange_00000238(u32 a, u32 b, u32 c, u32 d);
-extern "C" void sub_DllKawaigariArrange_00000240(u32 a, u32 b);
+extern "C" s32 sub_DllKawaigariArrange_00000230(void *table, s32 idx);
+extern "C" void sub_DllKawaigariArrange_00000238(void *a, u32 b, u32 c, u32 d);
+extern "C" void sub_DllKawaigariArrange_00000240(void *a, u32 b);
 static __forceinline void Set(Unk_DllKawaigariArrange_struct_00000648_34 *sub, s32 idx, u32 on) {
     sub_DllKawaigariArrange_00000238(sub->m_c->m_c, 0, idx, on);
 }

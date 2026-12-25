@@ -35,7 +35,7 @@ public:
     virtual void vf3();  // slot 3, DllBattle:000031C8; parameters: lower bound from its code
     virtual void vf4();  // slot 4, DllBattle:00003144
     virtual void vf5();  // slot 5, DllBattle:00003060
-    u8 unk_4[0x4];
+    Unk_DllBattle_vtable_000E4EA0 *m_4;  // +0x4, itself
     Unk_DllBattle_vtable_000E4EA0_Poly *m_8;  // +0x8, 2 fn, slots called: 0x34
     Unk_DllBattle_vtable_000E4EA0_Poly *m_c;  // +0xc, 4 fn, slots called: 0x4,0x10
     Unk_DllBattle_vtable_000E5084 *m_10;  // +0x10, 2 fn, slots called: 0x8
@@ -43,8 +43,8 @@ public:
     u8 m_15;  // +0x15, 1 fn
     u8 unk_16[0x2];
     Unk_main_vtable_005DD490 m_heap;  // +0x18: the heap the scene is allocated on (m_heap.field_4)
-    u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0x4];
+    void *m_30;  // +0x30, what sub_0010E080 returns
+    void *m_34;  // +0x34
     u32 m_38;  // +0x38, 3 fn
 };
 

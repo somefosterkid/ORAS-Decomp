@@ -9,24 +9,22 @@
 // RTTI: ...::BufferManager
 class Unk_main_vtable_005DE758 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DE758();  // slots 0,1; dtor 0x003AC82C
     u8 m_4;  // +0x4, 2 fn
     u8 unk_5[0x3];
-    void * m_8;  // +0x8, 2 fn
+    void **m_8;  // +0x8, 2 fn
     u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
     u8 m_10;  // fieldinfer: +0x10, 1 fn (asm)
     u8 m_11;  // fieldinfer: +0x11, 1 fn (asm)
     u8 m_12;  // fieldinfer: +0x12, 1 fn (asm)
     u8 unk_13[0x1];
-    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
-    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    void *m_14[2];  // +0x14, two allocations freed by the dtor
     u32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
     u8 m_20;  // fieldinfer: +0x20, 1 fn (asm)
     u8 unk_21[0x3];
     u32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
     u8 unk_28[0x4];
-    u32 m_2c;  // +0x2c, 2 fn
+    s32 m_2c;  // +0x2c, 2 fn
 };
 
 // 32-bit layout: at least 0x30 bytes (highest member seen); allocation sites disagree or are absent

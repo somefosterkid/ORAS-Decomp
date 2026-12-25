@@ -13,6 +13,7 @@ struct Unk_main_vtable_005DE3CC_Poly {
     virtual void vf5();
     virtual void vf6();
     virtual int vf7();
+    const u16 *m_4;  // +0x4, the message string (0x003A6330)
 };
 
 struct Unk_main_vtable_005DE3CC_Vec3 {
@@ -113,7 +114,7 @@ public:
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
     virtual int vf6();  // slot 6
-    virtual void vf7();  // slot 7
+    virtual int vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual u8 vf10(Unk_main_vtable_005DE3CC_Cursor *cursor);  // slot 10

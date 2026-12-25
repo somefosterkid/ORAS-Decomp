@@ -1,0 +1,9 @@
+//! DllSequence:0x00006D34 sub_DllSequence_00006D34
+#include "types.h"
+#include "DllSequence/Seq_TrackCommand.h"
+#include "DllSequence/sub_DllSequence_00000490.h"
+extern "C" void sub_DllSequence_00006D34(Seq_CameraMove *self) {
+    Vec3 pos;
+    Seq_CameraPos(&pos, self->m_base, self->m_step, (f32)self->ElapsedRefs());
+    sub_DllSequence_00000490(self->m_c->m_38, self->m_2c, self->m_30, &pos);
+}

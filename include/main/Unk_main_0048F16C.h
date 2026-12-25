@@ -1,11 +1,8 @@
 #ifndef UNK_MAIN_0048F16C_H
 #define UNK_MAIN_0048F16C_H
 #include "types.h"
-#include "main/Unk_main_0049A658.h"
-// 0x40-byte element of the first range
-struct Unk_main_0048F16C_Elem {
-    u8 m_0[0x40];
-};
+#include "main/ModelSlots_003639B4.h"
+#include "Unk_main_0039DE78.h"
 struct Unk_main_0048F16C_Obj {
     u8 m_0[0x3C];
     u8 m_3c;
@@ -15,8 +12,8 @@ struct Unk_main_0048F16C_Obj {
     u16 m_44;
     u8 m_46[0x36];
     void *m_7c;
-    Unk_main_0048F16C_Elem *m_80;
-    Unk_main_0049A658_Model *m_84;
+    Unk_main_0039DE78Obj *m_80;  // the first range
+    Unk_sub_00374E7C *m_84;
     u8 m_88[0xC];
     void **m_94;
 };

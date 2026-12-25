@@ -304,15 +304,51 @@ struct Unk_F36Owner4 {
 };
 
 struct Unk_F36Entry {
-    u32 m_val;     // +0x00
+    u32 m_val;             // +0x00
     u32 m_pad4;
-    s8 m_idx;      // +0x08
-    u8 m_pad9[0x14 - 9];
+    s8 m_idx;              // +0x08
+    s8 m_9;                // +0x09 (returned by the add, DllField:0x0008BF88)
+    Unk_F36Entry* m_prev;  // +0x0C
+    Unk_F36Entry* m_next;  // +0x10
+};
+
+// head insert / node removal of the two node lists of the table below (guessed names)
+__forceinline void Unk_F36Link(Unk_F36Entry*& head, Unk_F36Entry* e) {
+    Unk_F36Entry* h = head;
+    if (h == 0) {
+        head = e;
+    } else {
+        e->m_prev = h;
+        e->m_next = h->m_next;
+        if (h->m_next != 0) {
+            h->m_next->m_prev = e;
+        }
+        h->m_next = e;
+    }
+}
+__forceinline void Unk_F36Detach(Unk_F36Entry* e) {
+    if (e->m_prev != 0) {
+        e->m_prev->m_next = e->m_next;
+    }
+    if (e->m_next != 0) {
+        e->m_next->m_prev = e->m_prev;
+    }
+    e->m_prev = 0;
+    e->m_next = 0;
+}
+
+struct Unk_F36Kind {
+    u32 m_0;
+    u8 m_pad4[0x1C - 4];
 };
 
 struct Unk_F36Table8C {
-    u8 m_pad0[0x8C];
-    Unk_F36Entry m_e[1]; // +0x8C, 0x14 each
+    Unk_F36Kind m_kind[5];   // +0x00, 0x1c each
+    Unk_F36Entry m_e[24];    // +0x8C, 0x14 each
+    Unk_F36Entry* m_used;    // +0x26C
+    Unk_F36Entry* m_free;    // +0x270
+    u32 m_274;
+    u32 m_278;               // +0x278
 };
 
 struct Unk_F36Rec24 {
@@ -335,6 +371,7 @@ struct Unk_F36Deletable {
 };
 
 struct Unk_F36Owner1B0 {
+    Unk_F36Deletable* Get1B0() const;  // src/DllField/removed/ActorMotionGetters.cpp
     u8 m_pad0[0x1B0];
     Unk_F36Deletable* m_obj1B0; // +0x1B0
     u8 m_has1B4;                // +0x1B4

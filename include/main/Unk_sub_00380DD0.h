@@ -33,10 +33,17 @@ struct Unk_sub_00380DD0_Flag {
     u8 unk_1[3];
 };
 
+struct Unk_sub_00380DD0_Shader {
+    u8 unk_0[0x24];
+    void *m_24;        // the shader program
+    const char *m_28;  // name
+};
+
 struct Unk_sub_00380DD0_Material {
     u8 unk_0[7];
     u8 m_7;
-    u8 unk_8[0xc0];
+    Unk_sub_00380DD0_Shader *m_8;
+    u8 unk_C[0xbc];
     u32 *m_c8;
     s32 m_cc;
     const u32 *m_d0;
@@ -175,7 +182,8 @@ public:
 };
 
 extern "C" {
-void sub_main_0037B738(u32 *words, s32 count, Unk_main_vtable_005DDD78 *listener);
+// walks SIZE bytes of commands; returns how many it read
+s32 sub_main_0037B738(const u32 *words, s32 size, Unk_iface_gfl_grp_g3d_H3dCommandListener *listener);
 }
 extern const u8 data_005A4305[];
 

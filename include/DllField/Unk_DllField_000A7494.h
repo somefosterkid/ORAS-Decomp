@@ -5,6 +5,7 @@
 struct Unk_DllField_000A7494_Actor {
     u8 unk_0[0x4A];
     u16 m_4a;
+    u16 Get4A() const;  // removed getter of m_4a
 };
 
 struct Unk_DllField_000A7494 {

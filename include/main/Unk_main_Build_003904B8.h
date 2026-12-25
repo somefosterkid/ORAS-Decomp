@@ -80,53 +80,82 @@ struct Unk_main_Build_003904B8_Desc {
     u32 m_38;
 };
 
+// what a pool hands to the callbacks of its nodes: the heap and the number of bits per node
 struct Unk_main_Build_003904B8_Tag {
     static void *operator new(size_t size, Unk_main_Heap *heap) throw() {
-        return sub_0012BB30(heap, size, heap->vf7(), 1);
+        u32 n = size;   // the size stays in a register across the alignment call
+        int align = heap->vf7();
+        return sub_0012BB30(heap, n, align, 1);
     }
     Unk_main_Heap *m_0;
-    u16 m_4;
+    s16 m_4;
 };
 
+// a bit array: the bit count and the bytes it owns
+struct Unk_main_Build_003904B8_Bits {
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() {
+        u32 n = size;   // the size stays in a register across the alignment call
+        int align = heap->vf7();
+        return sub_0012BB30(heap, n, align, 1);
+    }
+    ~Unk_main_Build_003904B8_Bits() { ::operator delete(m_4); }
+    u32 m_0;
+    u8 *m_4;
+
+    bool IsUsed(u32 i) const { return i < m_0 && ((m_4[i >> 3] >> (i & 7)) & 1); }
+    void Use(u32 i) {
+        if (i < m_0) {
+            m_4[i >> 3] |= 1 << (i & 7);
+        }
+    }
+};
+
+// a pool node: key, state (2 = unused) and the owner's bit array
 struct Unk_main_Build_003904B8_Node {
-    void *m_0;
+    u32 m_0;
     u32 m_4;
     s16 m_8;
-    void *m_c;
-    Unk_main_Build_003904B8_Node *m_10;
-    Unk_main_Build_003904B8_Node *m_14;
+    Unk_main_Build_003904B8_Bits *m_c;
+    Unk_main_Build_003904B8_Node *m_prev;
+    Unk_main_Build_003904B8_Node *m_next;
 
-    Unk_main_Build_003904B8_Node() {
-        m_0 = 0;
+    Unk_main_Build_003904B8_Node() {   // the state is written first (0x003904B8)
         m_4 = 2;
+        m_0 = 0;
         m_8 = -1;
         m_c = 0;
     }
 };
 
-struct Unk_main_Build_003904B8_Bits {
-    static void *operator new(size_t size, Unk_main_Heap *heap) throw() {
-        return sub_0012BB30(heap, size, heap->vf7(), 1);
-    }
+// the node without bits (the pool of vtable 005DE47C)
+struct Unk_main_Build_003904B8_Node10 {
     u32 m_0;
-    u8 *m_4;
+    u32 m_4;
+    Unk_main_Build_003904B8_Node10 *m_prev;
+    Unk_main_Build_003904B8_Node10 *m_next;
+
+    Unk_main_Build_003904B8_Node10() {
+        m_4 = 2;
+        m_0 = 0;
+    }
 };
 
-typedef void (*Unk_main_Build_003904B8_NodeFn)(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
-
-// the callbacks of a pool and their argument, handed on as one value
+// the callbacks of a pool over nodes of type Node, and their argument
+template <class Node>
 struct Unk_main_Build_003904B8_Funcs {
-    Unk_main_Build_003904B8_NodeFn m_0;
-    Unk_main_Build_003904B8_NodeFn m_4;
-    Unk_main_Build_003904B8_NodeFn m_8;
-    Unk_main_Build_003904B8_NodeFn m_c;
-    Unk_main_Build_003904B8_NodeFn m_10;
-    Unk_main_Build_003904B8_Tag *m_14;
+    typedef void (*Fn)(Node *node, Unk_main_Build_003904B8_Tag *arg);
+    typedef s32 (*CompareFn)(const Node *node, u32 key);
+    typedef void (*CopyFn)(Node *to, const Node *from);
+    Fn m_Init;
+    Fn m_Finalize;
+    Fn m_Clear;
+    CompareFn m_Compare;
+    CopyFn m_Copy;
+    Unk_main_Build_003904B8_Tag *m_Arg;
 
-    __forceinline Unk_main_Build_003904B8_Funcs(Unk_main_Build_003904B8_NodeFn f0, Unk_main_Build_003904B8_NodeFn f1,
-                                                Unk_main_Build_003904B8_NodeFn f2, Unk_main_Build_003904B8_NodeFn f3,
-                                                Unk_main_Build_003904B8_NodeFn f4, Unk_main_Build_003904B8_Tag *arg)
-        : m_0(f0), m_4(f1), m_8(f2), m_c(f3), m_10(f4), m_14(arg) {}
+    __forceinline Unk_main_Build_003904B8_Funcs(Fn init, Fn finalize, Fn clear, CompareFn compare, CopyFn copy,
+                                                Unk_main_Build_003904B8_Tag *arg)
+        : m_Init(init), m_Finalize(finalize), m_Clear(clear), m_Compare(compare), m_Copy(copy), m_Arg(arg) {}
 };
 
 extern "C" {
@@ -134,93 +163,74 @@ void *__aeabi_vec_ctor_nocookie_nodtor(void *base, void (*ctor)(void), u32 size,
 void sub_main_0038EAE4();
 void sub_main_003A7FB4();
 void sub_main_003A7F98();
+void sub_main_003A7FD0();
 Unk_main_Build_003904B8_Bits *sub_main_003A8064(Unk_main_Build_003904B8_Bits *bits, Unk_main_Heap *heap, u32 count);
 void sub_main_003913BC(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
 void sub_main_003917A0(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
 void sub_main_00391F38(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
-void sub_main_00391770(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
-void sub_main_00390278(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
+s32 sub_main_00391770(const Unk_main_Build_003904B8_Node *node, u32 key);
+void sub_main_00390278(Unk_main_Build_003904B8_Node *to, const Unk_main_Build_003904B8_Node *from);
 void sub_main_0039102C(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
 void sub_main_00391414(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
 void sub_main_00391F0C(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
-void sub_main_003913A4(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
-void sub_main_0038FB78(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
+s32 sub_main_003913A4(const Unk_main_Build_003904B8_Node *node, u32 key);
+void sub_main_0038FB78(Unk_main_Build_003904B8_Node *to, const Unk_main_Build_003904B8_Node *from);
+void sub_main_00391410(Unk_main_Build_003904B8_Node10 *node, Unk_main_Build_003904B8_Tag *arg);
+void sub_main_003917CC(Unk_main_Build_003904B8_Node10 *node, Unk_main_Build_003904B8_Tag *arg);
+void sub_main_00391F64(Unk_main_Build_003904B8_Node10 *node, Unk_main_Build_003904B8_Tag *arg);
+s32 sub_main_00391788(const Unk_main_Build_003904B8_Node10 *node, u32 key);
+void sub_main_003902C0(Unk_main_Build_003904B8_Node10 *to, const Unk_main_Build_003904B8_Node10 *from);
 }
 
-#define UNK_BUILD_003904B8_POOL(NAME, CTOR, INIT)                                                                       \
-    class NAME {                                                                                                  \
-    public:                                                                                                       \
-        static void *operator new(size_t size, Unk_main_Heap *heap) throw() {                                     \
-            return sub_0012BB30(heap, size, heap->vf7(), 1);                                                      \
-        }                                                                                                         \
-        NAME(Unk_main_Heap *heap, u32 count, const Unk_main_Build_003904B8_Funcs &funcs)                        \
-            : m_4(count), m_8(0), m_24(0), m_28(0), m_2c(funcs) {                                                 \
-            if (!m_4) Unk_Halt_003904B8();                                                                           \
-            if (!m_2c.m_0) Unk_Halt_003904B8();                                                                            \
-            if (!m_2c.m_4) Unk_Halt_003904B8();                                                                            \
-            if (!m_2c.m_8) Unk_Halt_003904B8();                                                                            \
-            if (!m_2c.m_c) Unk_Halt_003904B8();                                                                            \
-            if (!m_2c.m_10) Unk_Halt_003904B8();                                                                            \
-            INIT(&m_c, m_2c.m_14);                                                                                           \
-            m_2c.m_8(&m_c, m_2c.m_14);                                                                                     \
-            m_c.m_10 = &m_c;                                                                                      \
-            m_c.m_14 = &m_c;                                                                                      \
-            u32 n = m_4;                                                                                          \
-            void *nodes = AllocAtDefault(n * sizeof(Unk_main_Build_003904B8_Node), heap);                         \
-            if (nodes) {                                                                                          \
-                nodes = __aeabi_vec_ctor_nocookie_nodtor(nodes, CTOR, sizeof(Unk_main_Build_003904B8_Node), n);   \
-            }                                                                                                     \
-            m_24 = static_cast<Unk_main_Build_003904B8_Node *>(nodes);                                            \
-            for (u32 i = 0; i < m_4; i++) {                                                                       \
-                m_2c.m_0(&m_24[i], m_2c.m_14);                                                                             \
-            }                                                                                                     \
-            Unk_main_Build_003904B8_Bits *bits =                                                                  \
-                static_cast<Unk_main_Build_003904B8_Bits *>(Unk_main_Build_003904B8_Bits::operator new(sizeof(Unk_main_Build_003904B8_Bits), heap));                             \
-            if (bits) {                                                                                           \
-                bits = sub_main_003A8064(bits, heap, m_4);                                                        \
-            }                                                                                                     \
-            m_28 = bits;                                                                                          \
-        }                                                                                                         \
-        virtual ~NAME();                                                                                          \
-        u32 m_4;                                                                                                  \
-        u32 m_8;                                                                                                  \
-        Unk_main_Build_003904B8_Node m_c;                                                                         \
-        Unk_main_Build_003904B8_Node *m_24;                                                                       \
-        Unk_main_Build_003904B8_Bits *m_28;                                                                       \
-        Unk_main_Build_003904B8_Funcs m_2c;                                                                       \
+// a pool of nodes: a list head, the node array, one use bit per node and the callbacks. The three pools share this
+// text; each has its own vtable (named by address) and node type.
+#define UNK_POOL_003904B8(NAME, NODE, NODES, BITS, FUNCS)                                                             \
+    class NAME {                                                                                                      \
+    public:                                                                                                           \
+        typedef Unk_main_Build_003904B8_Funcs<NODE> Funcs;                                                            \
+        static void *operator new(size_t size, Unk_main_Heap *heap) throw() {                                         \
+            u32 n = size;                                                                                             \
+            int align = heap->vf7();                                                                                  \
+            return sub_0012BB30(heap, n, align, 1);                                                                   \
+        }                                                                                                             \
+        NAME(Unk_main_Heap *heap, u32 count, Funcs::Fn init, Funcs::Fn finalize, Funcs::Fn clear, Funcs::CompareFn compare,\
+             Funcs::CopyFn copy, Unk_main_Build_003904B8_Tag *arg);                                                   \
+        virtual ~NAME();                                                                                              \
+        u32 m_4;                                                                                                      \
+        u32 m_8;                                                                                                      \
+        NODE m_c;                                                                                                     \
+        NODE *NODES;                                                                                                  \
+        Unk_main_Build_003904B8_Bits *BITS;                                                                           \
+        Funcs FUNCS;                                                                                                  \
     }
 
-UNK_BUILD_003904B8_POOL(Unk_main_vtable_005DE46C, sub_main_003A7FB4, sub_main_003913BC);
-UNK_BUILD_003904B8_POOL(Unk_main_vtable_005DE45C, sub_main_003A7F98, sub_main_0039102C);
+UNK_POOL_003904B8(Unk_main_vtable_005DE46C, Unk_main_Build_003904B8_Node, m_24, m_28, m_2c);
+UNK_POOL_003904B8(Unk_main_vtable_005DE45C, Unk_main_Build_003904B8_Node, m_24, m_28, m_2c);
+UNK_POOL_003904B8(Unk_main_vtable_005DE47C, Unk_main_Build_003904B8_Node10, m_1c, m_20, m_24);   // its constructor is 0x0054E7F8
+
+// takes the first unused node of the pool, clears it and appends it to the used list; NULL when all are used (0x0054E70C)
+extern "C" Unk_main_Build_003904B8_Node10 *sub_main_0054E70C(Unk_main_vtable_005DE47C *pool);
+
+// the out-of-line constructor of the third pool
+extern "C" Unk_main_vtable_005DE47C *sub_main_0054E7F8(
+    Unk_main_vtable_005DE47C *pool, Unk_main_Heap *heap, u32 count, Unk_main_vtable_005DE47C::Funcs::Fn init,
+    Unk_main_vtable_005DE47C::Funcs::Fn finalize, Unk_main_vtable_005DE47C::Funcs::Fn clear,
+    Unk_main_vtable_005DE47C::Funcs::CompareFn compare, Unk_main_vtable_005DE47C::Funcs::CopyFn copy,
+    Unk_main_Build_003904B8_Tag *arg);
 
 // the object allocated for each entry, built by sub_main_00382794
 typedef Unk_main_vtable_005DDC90 Unk_main_Build_003904B8_Item;
-// the 0x3c-byte objects, built by sub_main_0054E7F8
-struct Unk_main_Build_003904B8_Obj {
-    static void *operator new(size_t size, Unk_main_Heap *heap) throw() {
-        return sub_0012BB30(heap, size, heap->vf7(), 1);
-    }
-    u8 m_0[0x3c];
-};
-
 extern "C" {
 Unk_main_Build_003904B8_Item *sub_main_00382794(Unk_main_Build_003904B8_Item *item, Unk_main_Build_003904B8_Src *src,
                                                 const Unk_main_Build_003904B8_Rec *rec);
-Unk_main_Build_003904B8_Obj *sub_main_0054E7F8(Unk_main_Build_003904B8_Obj *obj, Unk_main_Heap *heap, u32 count,
-                                               Unk_main_Build_003904B8_Funcs funcs);
-void sub_main_00391410(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
-void sub_main_003917CC(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
-void sub_main_00391F64(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
-void sub_main_00391788(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
-void sub_main_003902C0(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
 }
 
 struct Unk_main_Build_003904B8_Entry {
     Unk_main_Build_003904B8_Item *m_0;
     Unk_main_vtable_005DE46C *m_4;
-    Unk_main_Build_003904B8_Obj *m_8;
-    Unk_main_Build_003904B8_Obj *m_c;
-    Unk_main_Build_003904B8_Obj *m_10;
+    Unk_main_vtable_005DE47C *m_8;
+    Unk_main_vtable_005DE47C *m_c;
+    Unk_main_vtable_005DE47C *m_10;
     Unk_main_vtable_005DE46C *m_14;
     Unk_main_vtable_005DE45C *m_18;
     s32 m_1c;

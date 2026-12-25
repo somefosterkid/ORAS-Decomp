@@ -86,7 +86,8 @@ struct Unk_FSOwner48 {
 };
 
 struct Unk_FSSys2 {
-    u8 m_pad0[0x1C];
+    u8 m_pad0[0x18];
+    void* m_events18;          // +0x18, the event queue the script commands add to
     Unk_FSWorldRef* m_ref1C;   // +0x1C
     u8 m_pad20[0x48 - 0x20];
     Unk_FSDev* m_dev48;        // +0x48
@@ -100,7 +101,8 @@ struct Unk_FSBuf {
 };
 
 struct Unk_FSObj1C {
-    u8 m_pad0[0x4C];
+    void* m_0;           // +0x00, passed to sub_00450E64 (DllField:0x0005CD90)
+    u8 m_pad4[0x4C - 4];
     u8 m_b4c;            // +0x4C
     u8 m_pad4D[0x74 - 0x4D];
     u8 m_b74;            // +0x74

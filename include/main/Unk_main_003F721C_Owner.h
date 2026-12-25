@@ -10,6 +10,7 @@ struct Unk_main_Heap_Slot13 : public Unk_main_Heap {
 // the object sub_main_0012FC88 reads its entries from; only the first word is written here
 struct Unk_main_003F721C_Res {
     void *m_0;
+    void Set0(void *v);  // removed setter of m_0
     void *m_4;
 };
 // fields at the offsets sub_main_003F721C touches

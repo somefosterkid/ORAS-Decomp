@@ -63,10 +63,11 @@ struct Unk_DllBattle_Cmd_00070644 {
     u16 m_rest : 2;
     u32 m_args[8];
 
+    void Clear() { m_num = 0; }
     void Init(u16 id, u16 kind) {
-        m_id = id;
         m_kind = kind;
-        m_num = 0;
+        m_id = id;
+        Clear();
     }
     void Add(u32 v) {
         if (m_num < 8) {
@@ -123,7 +124,7 @@ private:
 
 struct Unk_DllBattle_Data_001092B0_00070644 {
     u8 m_00[0x54];
-    s32 m_54;
+    void *m_54;
     u8 pad_58[0x4];
     s32 m_5c;  // +0x5c, landlint_m2c owner fold
     Unk_DllBattle_Data_001092B0_00070644_60 *m_60;  // +0x60, landlint_m2c owner fold

@@ -51,7 +51,7 @@ extern "C" s32 sub_main_001E73D0(Unk_sub_main_001E73D0_Arg0 *arg0, u8 *arg1) {
         *arg1 = var_r0_t51;
         if (!(var_r0 != 0)) {
             sub_main_001176DC(arg0->m_0);
-      sub_main_0010EC40();
+            sub_main_0010EC40();
         } else {
             sub_main_00115C4C(arg0->m_0);
         }

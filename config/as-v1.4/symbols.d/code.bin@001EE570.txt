@@ -1,5 +1,16 @@
 # code.bin@001EE570: names for match.py (tools/g6/symbols.py add)
+_ZN21Unk_sub_main_001F4238D2Ev = code.bin:0x001F4238
 _Z12sub_001F79ECP13Unk_ScopedRefi = code.bin:0x001F79EC
+_ZN24Unk_sub_0031F9F0_ProgramC1Ev = code.bin:0x001F9430
+_ZN24Unk_sub_0031F9F0_ProgramC2Ev = code.bin:0x001F9430
+_ZN24Unk_sub_0031F9F0_UniformC1Ev = code.bin:0x001F9770
+_ZN26Unk_main_ListHead_0062C67CD1Ev = code.bin:0x001FBB2C
 _ZN22Unk_main_Sub4_005DE41010f_001FBC60Ev = code.bin:0x001FBC60
 _ZN22Unk_main_Sub4_005DE410D1Ev = code.bin:0x001FBC60
+_ZN21StaticCriticalSectionD1Ev = code.bin:0x001FBD1C
+_ZN21Unk_main_ThreadHandleD1Ev = code.bin:0x001FC424
+_ZN24Unk_main_vtable_005D4E30D1Ev = code.bin:0x00204290
+_ZN24Unk_main_vtable_005D4EACD1Ev = code.bin:0x00205618
 sub_00205C84 = code.bin:0x00205C84
+_ZN21Unk_main_Member205E28D1Ev = code.bin:0x00205E28
+_ZN24Unk_main_vtable_005D5394D1Ev = code.bin:0x0020BA7C

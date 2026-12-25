@@ -13,4 +13,8 @@ struct Unk_sub_main_004EA90C_Arg0 {
     u8 m_50;
 };
 
+// getters removed by the linker: inlined at every call (src/main/removed/)
+extern "C" s32 sub_removed_CueArg_Get8(const Unk_sub_main_004EA90C_Arg0 *self);
+extern "C" u8 sub_removed_CueArg_GetD(const Unk_sub_main_004EA90C_Arg0 *self);
+
 #endif

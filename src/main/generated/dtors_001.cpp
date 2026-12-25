@@ -72,7 +72,7 @@ Unk_main_vtable_005DD4B0::Unk_main_vtable_005DD4B0() {
     this->field_3C = 0;
 }
 
-//! 0x0037F4C8 24Unk_main_vtable_005DDBD0C1Ev
+//! 0x0037F4C8 _ZN24Unk_main_vtable_005DDBD0C1Ev
 Unk_main_vtable_005DDBD0::Unk_main_vtable_005DDBD0() {
     this->field_4 = 0;
     this->field_8 = 0;

@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_0041EC48_Arg0 {
-    u8 pad_0[4];
+    virtual ~Unk_sub_0041EC48_Arg0();  // slot 1 deletes it (0x00360904)
     u32 m_4;
     u8 pad_8[4];
     u32 m_c;

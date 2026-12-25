@@ -6,8 +6,11 @@
 #include "main/Unk_sub_003DC7F0_Arg0.h"
 #include "main/sub_main_0014EA9C.h"
 
+struct Unk_main_EventManager;
+
 struct Unk_sub_003D2D78_Target {
-    u8 pad_0[0x1c];
+    u8 pad_0[0x18];
+    Unk_main_EventManager *m_18;
     Unk_sub_003DC7F0_Arg0 *m_1c;
 };
 
@@ -18,16 +21,26 @@ struct Unk_sub_003D2D78_Owner {
 
 u8 *sub_0019C360(Unk_sub_003D2D78_Owner *a0);
 
-// The record found by sub_0019C3D0 (only +0x18 is read).
+// The record found by sub_0019C3D0 (+0x10 is compared with 0x2009, 0x200B, 0x200C and 0x2034 in sub_003D34CC).
 struct Unk_sub_0019C3D0_Entry {
-    u8 pad_0[0x18];
+    u8 pad_0[0x10];
+    u16 m_10;
+    u8 pad_12[0x18 - 0x12];
     u16 m_18;
 };
 
 struct Unk_sub_003D2D78_Arg0 {
-    u16 m_0;
-    u16 m_2;
+    union {
+        struct {
+            u16 m_0;
+            u16 m_2;
+        };
+        u32 m_code;  // the whole first word (sub_main_003D1ABC switches on it)
+    };
     Unk_sub_003D2D78_Owner *m_4;
+    Unk_main_EventManager *m_8;
+    u8 pad_c[8];
+    u32 m_14;  // flags
 };
 
 extern "C" u32 sub_main_0019C368(u8 *a0);

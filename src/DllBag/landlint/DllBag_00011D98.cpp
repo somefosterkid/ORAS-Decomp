@@ -11,7 +11,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 Unk_DllBag_vtable_00015C68::~Unk_DllBag_vtable_00015C68()
 {
   
-  sub_DllBag_000009B8(this->m_8->m_30);
+  sub_DllBag_000009B8(this->m_8.m_0->m_30);
   return;
 }
 

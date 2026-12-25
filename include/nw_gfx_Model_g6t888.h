@@ -9,9 +9,13 @@
 #include "nw_gfx_TextureSettings.h"
 #include "nw_gfx_FragmentLighting_g6t996.h"
 
+#include "nw_gfx_SceneObject.h"
+extern "C" const nw::ut::RuntimeTypeInfo data_006172DC;   // the type info of nw::gfx::Model
+
 namespace nw { namespace gfx {
 
 struct ResMaterialData;
+struct ResShaderReferenceData;
 struct ResModelData;
 struct ResShapeData;
 struct ResMesh70Data;
@@ -27,10 +31,15 @@ struct ResMeshData {
     s32 m_OwnerModelOffset;      // +0x20
     u8 m_IsVisible;              // +0x24
     u8 m_Pad25[0x2c - 0x25];
-    u32 m_Flags;                 // +0x2c: bit 3 = set up (skipped by ResModel setup)
-    u8 m_Pad30[0x70 - 0x30];
+    u32 m_Flags;                 // +0x2c: bit 3 = set up (skipped by ResModel setup), bit 0 / 1: colours / weights have 4 parts
+    u32 m_AttributeCommand[12];  // +0x30: default values and scales of the vertex attributes (code.bin 0x00311BD8)
+    u8 *m_CommandBuffer;         // +0x60: enable and disable commands, one allocation
+    u32 m_EnableCommandSize;     // +0x64
+    u8 *m_DisableCommand;        // +0x68
+    u32 m_DisableCommandSize;    // +0x6c
     s32 m_70Offset;              // +0x70
-    u8 m_Pad74[0x84 - 0x74];
+    u8 m_Pad74[0x80 - 0x74];
+    nw::os::IAllocator *m_Allocator;  // +0x80: owner of m_CommandBuffer
 };
 // a mesh node's initial visibility (8 bytes: self-relative name offset, flag)
 struct ResMeshNodeVisibilityData {
@@ -53,6 +62,7 @@ struct ResDicEntry {
     s32 m_NameOffset;
     s32 m_ValueOffset;
     template <typename T> T *ValuePtr() { return ResOffsetOr<T>(&m_ValueOffset, 0); }
+    template <typename T> ResRef<T> ValueRef() { return ResOffsetRef<T>(&m_ValueOffset); }
 };
 struct ResDicData {
     u32 m_Signature;
@@ -62,11 +72,16 @@ struct ResDicData {
     ResDicEntry m_Entries[1];
     template <typename T> T *Value(s32 i) { return ResOffset<T>(&m_Entries[i].m_ValueOffset); }
     template <typename T> T *ValuePtr(s32 i) { return m_Entries[i].ValuePtr<T>(); }
+    // the value as a handle (g6t3696): a lookup of both kinds shares the zero register, a missing dictionary returns a literal 0
+    template <typename T> ResRef<T> ValueRef(s32 i) { return ResOffsetRef<T>(&m_Entries[i].m_ValueOffset); }
 };
 
 struct ResModelData {
     u32 m_TypeInfo;              // +0x00, resource type bits
-    u8 m_Pad04[0xb4 - 4];
+    u8 m_Pad04[0x28 - 4];
+    s32 m_AnimGroupsCount;       // +0x28
+    s32 m_AnimGroupsDicOffset;   // +0x2c
+    u8 m_Pad30[0xb4 - 0x30];
     s32 m_MeshesCount;           // +0xb4
     s32 m_MeshesOffset;          // +0xb8: table of self-relative mesh pointers
     s32 m_MaterialsCount;        // +0xbc
@@ -78,6 +93,9 @@ struct ResModelData {
     ResDicData *Materials() { return ResOffset<ResDicData>(&m_MaterialsDicOffset); }
     ResMeshData *Mesh(s32 i) { return ResOffset<ResPtr<ResMeshData> >(&m_MeshesOffset)[i].Get(); }
     ResShapeData *Shape(s32 i) { return ResOffset<ResPtr<ResShapeData> >(&m_ShapesOffset)[i].Get(); }
+    ResRef<ResMeshData> MeshRef(s32 i) { return ResOffsetRef<ResPtr<ResMeshData> >(&m_MeshesOffset).m_Data[i].Ref(); }
+    ResRef<ResShapeData> ShapeRef(s32 i) { return ResOffsetRef<ResPtr<ResShapeData> >(&m_ShapesOffset).m_Data[i].Ref(); }
+    ResDicData *MaterialsDic() { return ResOffsetRef<ResDicData>(&m_MaterialsDicOffset).m_Data; }
     ResDicData *MeshNodeVisibilities() { return ResOffset<ResDicData>(&m_MeshNodeVisibilitiesDicOffset); }
     u8 m_D4;                     // +0xd4
 };
@@ -91,6 +109,9 @@ struct ResBoundingBoxData {
 struct ResPrimitiveSetData {
     s32 m_RelatedBonesCount;     // +0x00
     s32 m_RelatedBonesOffset;    // +0x04: table of bone indices
+    u32 m_SkinningMode;          // +0x08
+    s32 m_PrimitivesCount;       // +0x0c
+    s32 m_PrimitivesOffset;      // +0x10: table of self-relative primitive pointers
 };
 struct ResShapeData {
     u8 m_Pad00[0x18];
@@ -99,8 +120,12 @@ struct ResShapeData {
     u8 m_Pad20[0x2c - 0x20];
     s32 m_PrimitiveSetsCount;    // +0x2c
     s32 m_PrimitiveSetsOffset;   // +0x30: table of self-relative primitive set pointers
+    u32 m_34;
+    s32 m_VertexAttributesCount; // +0x38
+    s32 m_VertexAttributesOffset; // +0x3c: table of self-relative vertex attribute pointers
     ResBoundingBoxData *BoundingBox() { return ResOffset<ResBoundingBoxData>(&m_BoundingBoxOffset); }
     ResPrimitiveSetData *PrimitiveSet(s32 i) { return ResOffset<ResPtr<ResPrimitiveSetData> >(&m_PrimitiveSetsOffset)[i].Get(); }
+    ResRef<ResPrimitiveSetData> PrimitiveSetRef(s32 i) { return ResOffsetRef<ResPtr<ResPrimitiveSetData> >(&m_PrimitiveSetsOffset).m_Data[i].Ref(); }
 };
 // ResSceneObjectData (nw_gfx_ResPtr.h): any separately allocated resource object (freed one by one, code.bin 0x00317DB0; name guessed)
 // the scene object words every material resource starts with (names guessed)
@@ -119,8 +144,8 @@ struct ResRasterizationData {
     u32 m_Command[2];
 };
 struct ResDepthOperationData {
-    u32 m_Flags;
-    u32 m_Command[4];
+    u32 m_Flags;      // bit 0: depth test
+    u32 m_Command[4]; // [0]: register 0x107, [2]: register 0x126
 };
 struct ResBlendOperationData {
     u32 m_Mode;
@@ -158,9 +183,9 @@ struct ResMaterialData : public ResMaterialObjectData {
     ResTextureCoordinatorData m_Coordinators[3];     // +0x16c
     ResPtr<ResTextureMapperData> m_TextureMappers[3];  // +0x274 (names guessed)
     ResPtr<ResSceneObjectData> m_Shader;             // +0x280
-    u32 m_284;
+    ResPtr<ResShaderReferenceData> m_ShaderReference;  // +0x284
     ResPtr<ResFragmentShaderData> m_FragmentShader;  // +0x288
-    u32 m_28C;
+    s32 m_ProgramIndex;                              // +0x28c: description of the shader binary to use
     s32 m_ShaderParametersCount;                     // +0x290
     s32 m_ShaderParametersOffset;                    // +0x294: table of self-relative pointers
     u32 m_298;
@@ -187,6 +212,11 @@ struct ResMaterialData : public ResMaterialObjectData {
 struct ResModel { ResModelData *m_Data; };
 struct ResShape { ResShapeData *m_Data; };
 struct ResMaterial { ResMaterialData *m_Data; };
+// an element of the material's buffered resources: code.bin 0x003176A4 destroys them one by one (an empty body, the loop stays)
+struct ResMaterialElement : public ResMaterial {
+    explicit ResMaterialElement(const ResMaterial &material) : ResMaterial(material) {}
+    ~ResMaterialElement() {}
+};
 struct ResMesh { ResMeshData *m_Data; };
 struct ResSceneObject { ResSceneObjectData *m_Data; };
 // fragment lighting lookup tables (names guessed from their use in code.bin 0x00318464)
@@ -250,8 +280,20 @@ struct ArrayBufferPair {
     ArrayBuffer<u32> *m_Second;    // +0x14
 };
 
+} }
+namespace nw { namespace ut {
+template <> inline AllocMoveArray<nw::gfx::ResMaterialElement>::~AllocMoveArray() {
+    Clear();
+    if (m_Allocator != 0 && m_Elements != 0) {
+        m_Allocator->Free(m_Elements);
+    }
+}
+} }
+namespace nw { namespace gfx {
 class Material;
 class Model;
+class AnimBinding;
+class AnimGroup;
 
 // what the material resource copier (code.bin 0x00317850) hands back: the copy and the result (name guessed)
 struct ResMaterialCopy {
@@ -270,12 +312,21 @@ struct ModelShareInfo {
     Model *m_VisibilityOriginal; // +0x18: mesh node visibility source
 };
 
-class Model {
+class Model : public SceneObject {
 public:
     virtual ~Model();
+    static const ut::RuntimeTypeInfo *GetTypeInfo() { return &data_006172DC; }
     u8 m_Pad04[4];
     ResModelData *m_Res;                          // +0x08
-    u8 m_Pad0C[0x158 - 0x0C];
+    u8 m_Pad0C[0x28 - 0x0C];
+    AnimBinding *m_AnimBinding;                   // +0x28 (code.bin 0x00313C00; SceneNode owns it through a MovePtr)
+    u8 m_Pad2C[0x30 - 0x2C];
+    bool m_Visible;                               // +0x30
+    u8 m_Pad31[0x148 - 0x31];
+    AnimGroup *m_MaterialAnimGroup;               // +0x148: the group of target type 2 and its index (code.bin 0x00313C00)
+    s32 m_MaterialAnimGroupIndex;                 // +0x14c
+    AnimGroup *m_VisibilityAnimGroup;             // +0x150: the group of target type 3 and its index
+    s32 m_VisibilityAnimGroupIndex;               // +0x154
     ArrayBuffer<u32> *m_Buffer158;                // +0x158
     ArrayBuffer<u32> *m_Buffer15C;                // +0x15c
     nw::ut::AllocMoveArray<Material *> m_Materials;   // +0x160
@@ -284,8 +335,8 @@ public:
     nw::ut::AllocMoveArray<ResMeshNodeVisibilityData> m_MeshNodeVisibilities;   // +0x178
     s32 m_BufferOption;                           // +0x188
     u8 m_Pad18C[0x1f5 - 0x18C];
-    bool m_1F5;                                   // +0x1f5
-    u8 m_Pad1F6;
+    bool m_1F5;                                   // +0x1f5: the original value of an animated visibility (code.bin 0x00313DE8)
+    bool m_IsBranchVisible;                       // +0x1f6
     u8 m_ShareFlags;                              // +0x1f7, bit 0: materials shared, bit 1: mesh node visibilities shared
     nw::ut::AllocMoveArray<bool> m_MeshVisibility;    // +0x1f8
     nw::ut::AllocMoveArray<bool> m_MeshNodeVisibilityFlags;   // +0x208
@@ -294,22 +345,30 @@ public:
 };
 
 // nw::gfx::Material, the members its resource buffering uses (g6t897, from code.bin 0x003176A4; names guessed)
+struct Unk_MaterialBlock54 {
+    u8 m_Pad00[0x298];
+    u32 m_298;
+};
+
 class Material {
 public:
     u8 m_Pad00[8];
     ResMaterialData *m_Res;                                       // +0x08
-    nw::ut::AllocMoveArray<ResMaterialData *> m_BufferedResources;    // +0x0c: per-buffer copies of m_Res
+    nw::ut::AllocMoveArray<ResMaterialElement> m_BufferedResources;      // +0x0c: per-buffer copies of m_Res
     Model *m_Owner;                                               // +0x1c
     u8 m_Pad20[4];
     s32 m_BufferCount;                                            // +0x24
     u8 m_Pad28[0x30 - 0x28];
     // the resource each group of settings is written to (m_Res or a buffered copy; names guessed)
     ResMaterialData *m_ColorRes;                                  // +0x30
-    u8 m_Pad34[0x38 - 0x34];
+    ResMaterialData *m_RasterizationRes;                          // +0x34
     ResMaterialData *m_CoordinatorRes;                            // +0x38
     ResMaterialData *m_MapperRes;                                 // +0x3c
     u8 m_Pad40[0x48 - 0x40];
     ResMaterialData *m_FragmentShaderRes;                         // +0x48
+    ResMaterialData *m_AlphaTestRes;                              // +0x4c (code.bin 0x00384CC0)
+    ResMaterialData *m_FragmentOperationRes;                      // +0x50 (code.bin 0x00384CC0)
+    Unk_MaterialBlock54 *m_54;                                    // +0x54 (code.bin 0x003881EC; name unknown)
 };
 
 class ParticleSet;

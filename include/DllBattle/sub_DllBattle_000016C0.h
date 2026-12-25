@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" int sub_DllBattle_000016C0(u32 a0, s32 a1);
+#include "main/Unk_0014D580.h"
+extern "C" void sub_DllBattle_000016C0(void *mgr, Unk_0014D580 *handle);
 
 #endif

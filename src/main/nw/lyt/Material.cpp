@@ -4,7 +4,7 @@
 #include "nw/lyt/Material.h"
 
 extern "C" void sub_00166864(void* ptr);
-extern "C" void sub_0050C0FC(void* shader, f32 x0, f32 y0, f32 x1, f32 y1);
+extern "C" void sub_0050C0FC(s32 location, f32 x0, f32 y0, f32 x1, f32 y1);
 extern "C" void sub_0050B95C(u32 mode, u32 count, u32 type, u32 indices);
 extern "C" s32 sub_00177E80(const char* a, const char* b, u32 maxLen);
 extern "C" void sub_00141FAC(void* obj, u32 val);

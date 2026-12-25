@@ -87,7 +87,7 @@ extern "C" s32 sub_DllBattle_000648E8(...);
 
 
 //! DllBattle:0x0007F83C sub_DllBattle_0007F83C
-extern "C" void sub_DllBattle_0007F83C(s32 arg0, u8 *arg1) {
+extern "C" void sub_DllBattle_0007F83C(BtlTask *arg0, u8 *arg1) {
     u8* arg1_c66 = arg1;
     u8* arg1_c47 = arg1_c66;
     s32 temp_r0;

@@ -1,0 +1,5 @@
+#ifndef INCLUDE_DLLFIELD_SUB_DLLFIELD_00003908_H
+#define INCLUDE_DLLFIELD_SUB_DLLFIELD_00003908_H
+#include "types.h"
+extern "C" s32 sub_DllField_00003908(u32 a0);
+#endif

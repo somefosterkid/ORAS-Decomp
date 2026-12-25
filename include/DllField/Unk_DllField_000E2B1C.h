@@ -1,18 +1,12 @@
 #ifndef INCLUDE_DLLFIELD_UNK_DLLFIELD_000E2B1C_H
 #define INCLUDE_DLLFIELD_UNK_DLLFIELD_000E2B1C_H
 #include "types.h"
+#include "main/ModelSlotOwners.h"
 #include "Vec3.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_Goods.h"
 struct Unk_main_Heap;
 // Set-up of three field objects. Names are guesses; offsets are the game's.
-struct Unk_SBOwner0 {
-    u32 m_0;
-    Unk_main_Heap *m_4;
-};
-struct Unk_E2B1C_Owners {
-    Unk_SBOwner0 *m_0;
-    Unk_SBOwner1 *m_4;
-};
+typedef ModelSlotOwners Unk_E2B1C_Owners;
 // built by sub_00396570 on the stack
 struct Unk_E2B1C_LayerArg {
     u32 m_0;
@@ -84,7 +78,9 @@ public:
     virtual void vf51();
     virtual void vf52();
     virtual void vf53(s32 a1, f32 a2);
-    u8 unk_4[0x15c];
+    u8 unk_4[0x138];
+    class Unk_main_vtable_005DDC80 *m_13c;  // +0x13c the animation manager (0x003979EC)
+    u8 unk_140[0x20];
 };
 typedef Unk_sub_0039BAA4_Model Unk_E2B1C_Model;
 // the 0x90-byte object (ctor 0x0039D2B8)

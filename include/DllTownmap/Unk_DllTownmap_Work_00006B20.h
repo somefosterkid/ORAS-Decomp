@@ -6,18 +6,22 @@
 struct Unk_DllTownmap_PanelB4_00006B20 {
     u8 pad_0[0xAC];
     u8 m_ac;
+    void SetAC(u8 v);  // removed setter of m_ac
 };
 struct Unk_DllTownmap_PanelB8_00006B20 {
     u8 pad_0[0xAC];
     u8 m_ac;
+    void SetAC(u8 v);  // removed setter of m_ac
 };
 struct Unk_DllTownmap_PanelBC_00006B20 {
     u8 pad_0[0xB4];
     u8 m_b4;
+    void SetB4(u8 v);  // removed setter of m_b4
 };
 struct Unk_DllTownmap_PanelC0_00006B20 {
     u8 pad_0[0x7C];
     u8 m_7c;
+    void Set7C(u8 v);  // removed setter of m_7c
 };
 struct Unk_DllTownmap_Work_00006B20 {
     u8 pad_0[0x94];

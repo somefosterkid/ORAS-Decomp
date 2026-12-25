@@ -5,8 +5,11 @@
 #include "types.h"
 #include "main/Unk_sub_003DC7F0_Arg0_28.h"
 
+struct Unk_sub_003D34CC_World;
+
 struct Unk_sub_003DC7F0_Arg0 {
-    u8 pad_0[40];
+    Unk_sub_003D34CC_World *m_0;
+    u8 pad_4[0x28 - 4];
     Unk_sub_003DC7F0_Arg0_28 *m_28;
 };
 

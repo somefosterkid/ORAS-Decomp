@@ -2,7 +2,7 @@
 #define DLLFIELD_UNK_DLLFIELD_0005EE28_H
 #include "types.h"
 
-struct Unk_DllField_C62E0_Src;
+struct Unk_main_EventPlayer;
 
 struct Unk_DllField_5EE28_Source {
     virtual void v00();
@@ -18,7 +18,7 @@ struct Unk_DllField_5EE28_Source {
     virtual void v10();
     virtual void v11();
     virtual void v12();
-    virtual u32 v13();
+    virtual void *v13();
 };
 
 struct Unk_DllField_5EE28_Env {
@@ -34,7 +34,7 @@ struct Unk_DllField_5EE28_Field {
 
 struct Unk_DllField_5EE28_Ref {
     u8 m_pad0[0x14];
-    Unk_DllField_C62E0_Src *m_14;
+    Unk_main_EventPlayer *m_14;
 };
 
 struct Unk_DllField_5EE28_Mgr {
@@ -64,9 +64,9 @@ struct Unk_DllField_5EE28_Req {
     u32 m_4;
     u32 m_8;
     u8 m_flagC;
-    u32 m_10;
+    void *m_10;
     u32 m_14;
-    Unk_DllField_5EE28_Source *m_source18;
+    void *m_source18;
     u32 m_size1C;
     u32 *m_data20;
     u32 *m_data24;
@@ -75,7 +75,7 @@ struct Unk_DllField_5EE28_Req {
         : m_type0(0x10), m_4(0), m_8(0), m_flagC(0), m_10(0), m_14(0), m_source18(0), m_size1C(0), m_data20(0),
           m_data24(0) {}
 
-    void SetBuffer(Unk_DllField_5EE28_Source *source, u32 size, u32 *data, u32 *data2)
+    void SetBuffer(void *source, u32 size, u32 *data, u32 *data2)
     {
         m_source18 = source;
         m_size1C = size;

@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DDC24.h"
+#include "Unk_DllUSPokecen_vtable_00001094.h"
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSAreaWaterSurface_vtable_000010B4_Poly {
@@ -77,8 +79,18 @@ struct Unk_DllUSAreaWaterSurface_vtable_000010B4_Poly {
 // module DllUSAreaWaterSurface; vtable of 14 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::FieldUniqueSequence at +0x0
-class Unk_DllUSAreaWaterSurface_vtable_000010B4 {
+// one of the two water surfaces (0x20 bytes each, table DllUSAreaWaterSurface:0000100C)
+struct Unk_DllUSAreaWaterSurface_Setup {
+    u8 m_0;  // the kind of the area
+    const void *m_4;  // the resource table
+    u16 m_8;
+    u16 m_a;  // its number of entries
+    u8 unk_c[0x14];
+};
+
+class Unk_DllUSAreaWaterSurface_vtable_000010B4 : public Unk_iface_field_FieldUniqueSequence {
 public:
+    explicit Unk_DllUSAreaWaterSurface_vtable_000010B4(Unk_Pokecen_Owner *owner);  // ctor DllUSAreaWaterSurface:000009C0
     virtual ~Unk_DllUSAreaWaterSurface_vtable_000010B4();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -92,10 +104,9 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u8 unk_4[0x4];
-    void * m_8;  // +0x8, 4 fn
-    void * m_c;  // +0xc, 3 fn
-    void * m_10;  // +0x10, 4 fn
+    Unk_Pokecen_Owner *m_8;  // +0x8, 4 fn
+    Unk_Pokecen_Object *m_c;  // +0xc, 3 fn
+    const Unk_DllUSAreaWaterSurface_Setup *m_10;  // +0x10, 4 fn
     u8 m_14;  // +0x14, 1 fn
     u8 m_15;  // +0x15, 1 fn
     u8 unk_16[0x2];

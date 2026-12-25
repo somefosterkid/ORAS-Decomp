@@ -10,7 +10,7 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllUSSecretBase_0000EB7C(Unk_DllUSSecretBase_vtable_00012344 *arg0, f32 arg_s0) {
     f32 temp_s0;
 
-    temp_s0 = arg0->m_20 - arg_s0;
+    temp_s0 = arg0->m_1c.y - arg_s0;
     if ((temp_s0 < 27.0f) && (temp_s0 > -16.0f)) {
         return 1;
     }

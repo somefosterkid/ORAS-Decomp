@@ -67,14 +67,26 @@ struct Unk_SaveLog {
 extern "C" Unk_SaveLogEntry *sub_0045F5DC(Unk_SaveLogEntry *list, s32 count);
 
 struct Unk_SaveLogSection129A0 {
-    u8 m_00[0x38];
+    u8 m_00[0x8];
+    u32 m_08;
+    u8 m_0C[0x2C];
     Unk_SaveLogPlace m_38;
 
     const Unk_SaveLogPlace &GetPlace() const { return m_38; }
+    u32 Get08() const { return m_08; }
+};
+
+struct Unk_SaveLogSection1044 {
+    u32 m_00;
+    u32 m_04;
+
+    u32 Get04() const { return m_04; }
 };
 
 struct Unk_SaveLogSaveData {
-    u8 m_00000[0x129A0];
+    u8 m_00000[0x1044];
+    Unk_SaveLogSection1044 m_01044;
+    u8 m_0104C[0x129A0 - 0x104C];
     Unk_SaveLogSection129A0 m_129A0;
     u8 m_129E8[0x1C2B8 - 0x129E8];
     Unk_SaveLog m_1C2B8;
@@ -89,9 +101,22 @@ struct Unk_SaveLogRoot {
     Unk_SaveLogHolder *m_1C;
 };
 
-// constant entry heads
+// constant lists of ids, copied to the stack before use
+struct Unk_SaveLogIds10 {
+    s32 m_v[10];
+};
+
+struct Unk_SaveLogIds15 {
+    s32 m_v[15];
+};
+
+// constant lists and entry heads
 struct Unk_SaveLogDefaults {
-    u8 m_000[0x1A4];
+    u8 m_000[0xC8];
+    Unk_SaveLogIds15 m_0C8;   // ribbon ids, by bit of a gift's ribbon word (code.bin:0045FB7C)
+    u8 m_104[0x3C];
+    Unk_SaveLogIds10 m_140;   // the ids of list m_004 and, less 0x200, of list m_1E4 (code.bin:0045F204)
+    Unk_SaveLogIds15 m_168;
     Unk_SaveLogHead m_1A4;
 };
 

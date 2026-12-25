@@ -21,8 +21,11 @@ struct Unk_DllSkyTrip_data_00011468 {
 };
 
 struct Unk_DllSkyTrip_flow_00005430_A0 {
-    u8 m_pad0[0xC];
-    Vec3 m_c;
+    u8 m_pad0[0x1];
+    u8 m_1;     // DllSkyTrip:0x00005290 stores 1, 2 or 3 here (what ended the flight) and 0 in m_2
+    u8 m_2;
+    u8 m_pad03[0x9];
+    Vec3 m_c;   // position
     u8 m_pad1[0xC];
     f32 m_24;
     f32 m_28;

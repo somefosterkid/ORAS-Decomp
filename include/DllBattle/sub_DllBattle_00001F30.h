@@ -1,0 +1,6 @@
+#ifndef INCLUDE_DLLBATTLE_SUB_DLLBATTLE_00001F30_H
+#define INCLUDE_DLLBATTLE_SUB_DLLBATTLE_00001F30_H
+
+#include "types.h"
+extern "C" s32 sub_DllBattle_00001F30(u16 a);
+#endif

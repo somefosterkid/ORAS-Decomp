@@ -6,6 +6,11 @@
 #include "types.h"
 #include "Vec3.h"
 
+struct SparringEnemyTimer {
+    bool m_on;
+    s32 m_frames;
+};
+
 class SparringEnemyActor {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -24,17 +29,20 @@ public:
     virtual bool IsBusy();                                // +0x9C
 
     s32 m_state;        // +0x04
-    u8 unk_8[0x2C];
-    f32 m_scale;        // +0x34
-    u8 unk_38[0x8];
+    u8 unk_8[0x8];
+    Vec3 m_position;    // +0x10
+    u8 unk_1C[0x18];
+    Vec3 m_scale;       // +0x34
     Vec3 m_velocity;    // +0x40
     u8 unk_4C[0x58];
     s32 m_nextState;    // +0xA4
     s32 m_blinkTime;    // +0xA8
     s32 m_hp;           // +0xAC
-    u8 unk_B0[0x18];
+    u8 unk_B0[0x14];
+    bool m_c4;
     s32 m_downTime;     // +0xC8
-    u8 unk_CC[0x5C];
+    u8 unk_CC[0xC];
+    SparringEnemyTimer m_timers[10];  // +0xD8
     s32 m_prevState;    // +0x128
 };
 

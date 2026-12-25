@@ -5,17 +5,30 @@
 
 // g6t272 typeclus.py: the argument class of 5 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 5E14/0 858/0 7E8/0 5E84/0 6B14/0
+// the 0x9c-byte sheet object 5E14 creates (ctor DllHologramMail:000039CC); only the field 5E14 sets
+struct Unk_DllHologramMail_Sheet {
+    u8 unk_0[0x88];
+    void *m_88;
+};
+
+// the object whose word at +4 is the heap 5E14 allocates the sheet from
+struct Unk_DllHologramMail_HeapOwner {
+    u32 m_0;
+    s32 m_heap;
+};
+
 struct Unk_DllHologramMail_flow_00005E14_A0 {
     u8 m_pad0[0x18];
     u32 m_18;
     u8 m_pad1[0x3C];
     s32 m_58;
     s32 m_5c;
-    u8 m_pad2[0x1C];
+    u8 m_pad2[0x18];
+    u32 m_78;
     s32 m_7c;
     u8 m_pad3[0x8];
     u32 m_88;
-    u8 m_pad4[0x4];
+    Unk_DllHologramMail_Sheet *m_8c;
     s32 m_90;
     u8 m_pad5[0x4];
     s32 m_98;

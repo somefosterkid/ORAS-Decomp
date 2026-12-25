@@ -41,6 +41,7 @@ public:
     virtual ~Unk_DllSparring_vtable_00019638();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
     virtual void vf8();  // slot 8 (overrides the base)
+    u8 unk_A4[0x4];
     Unk_DllSparring_vtable_00019638_Poly *m_a8;  // +0xa8, 1 fn, slots called 0x30,0x44,0x54,0x5c
     Unk_DllSparring_vtable_00019638_Poly *m_ac;  // +0xac, 1 fn, slots called 0x30,0x44,0x54
     f32 m_b0;  // +0xb0, classgrow: game access sites
@@ -69,7 +70,6 @@ public:
     f32 m_118;  // +0x118, 1 fn
     u8 unk_11C[0x4];
     f32 m_120;  // +0x120, classgrow: game access sites
-    u8 unk_8C[0x90];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x11c bytes (highest member seen); allocation sites disagree or are absent

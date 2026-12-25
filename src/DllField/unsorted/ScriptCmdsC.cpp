@@ -1,4 +1,5 @@
 #include "types.h"
+#include "DllField/Unk_DllField_EffectWork.h"
 #include "proto/sub_0044EA54.h"
 #include "proto/sub_003F1C20.h"
 #include "DllField/FieldScriptArgs.h"
@@ -7,7 +8,7 @@
 #include "DllField/Unk_FieldEffectCmd.h"
 
 // Names of the callees and the exact signatures are guesses; the call shapes are the game's.
-extern FieldSysGlobal* sub_003FE92C();
+extern Unk_DllField_EffectWork* sub_003FE92C();
 extern void sub_004E8C44(u32* p, u32 v);
 extern void sub_004CF34C(u32* p, u32 v);
 extern u32 sub_004EA6B4(u32* p, u32 id, u16* out);

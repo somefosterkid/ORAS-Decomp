@@ -7,7 +7,7 @@
 #include "proto/sub_DllSangoZukan_000002B0.h"
 
 Unk_DllSangoZukan_vtable_00030B40::~Unk_DllSangoZukan_vtable_00030B40() {
-    if (m_started != 0) {
+    if (m_4 != 0) {
         sub_DllSangoZukan_000002B0(0, 0, 0);
     }
 }

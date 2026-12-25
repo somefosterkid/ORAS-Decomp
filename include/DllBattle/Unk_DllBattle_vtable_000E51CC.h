@@ -1,8 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (g6t3489: members from the constructor 0x000AD1A8)
 #ifndef INCLUDE_UNK_DLLBATTLE_VTABLE_000E51CC_H
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E51CC_H
 
 #include "types.h"
+#include "DllBattle/BtlvUiWork.h"
+#include "DllBattle/BtlFxLink.h"
+#include "DllBattle/BtlTimeDisplay.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E51CC_Poly {
@@ -61,46 +64,43 @@ struct Unk_DllBattle_vtable_000E51CC_Poly {
     virtual void vf52(u32 a1);
 };
 
+// the timer's listener (vtable of 1 slot in front of the timer's own)
+class Unk_DllBattle_vtable_000E51C0 {
+public:
+    virtual void vf0();  // slot 0
+};
+
 // module DllBattle; vtable of 6 slots
 // RTTI: btl::BtlvUiTimer
 //   base btl::BtlvUiWork at +0x0
-class Unk_DllBattle_vtable_000E51CC {
+class Unk_DllBattle_vtable_000E51CC : public Unk_iface_btl_BtlvUiWork {
 public:
+    inline Unk_DllBattle_vtable_000E51CC(Unk_DllBattle_vtable_000E57E0 *view, Unk_DllBattle_Sub190 *ui);  // DllBattle/BtlvUiInit.h
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    Unk_DllBattle_vtable_000E51CC_Poly *m_4;  // +0x4, 2 fn, slots called 0x3c,0xd0
-    void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0x8];
-    void *m_14;  // +0x14, 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    u8 unk_18[0xb0];
-    u32 m_c8;  // +0xc8, 1 fn
-    u8 unk_CC[0xc];
-    u32 m_d8;  // +0xd8, 1 fn
-    u32 m_dc;  // +0xdc, 1 fn
-    u32 m_e0;  // +0xe0, 1 fn
-    u8 unk_E4[0xc];
-    u32 m_f0;  // +0xf0, 1 fn
-    u32 m_f4;  // +0xf4, 1 fn
+    Unk_DllBattle_FxLink m_c;
+    u8 unk_BC[0xc];
+    BtlCountdown m_c8;
+    BtlCountdown m_e0;
     u8 m_f8;  // +0xf8, 1 fn
     u8 m_f9;  // +0xf9, 1 fn
     u8 unk_FA[0x2];
-    void * m_fc;  // +0xfc, 1 fn
+    void *m_fc;  // +0xfc, the input device (sub_00117550)
     Unk_DllBattle_vtable_000E51CC_Poly *m_100;  // +0x100, 2 fn, slots called 0x4
-    u32 m_104;  // +0x104, 1 fn
-    u32 m_108;  // +0x108, 1 fn
+    u32 m_104[2];  // +0x104, one step for each side
     u32 m_10c;  // +0x10c, 1 fn
-    u8 unk_110[0x4];
+    Unk_DllBattle_vtable_000E51C0 m_110;
     u8 m_114;  // +0x114, 1 fn
     u8 unk_115[0x3];
     u32 m_118;  // +0x118, 2 fn
     u8 m_11c;  // +0x11c, 1 fn
     u8 m_11d;  // +0x11d, 1 fn
     u8 unk_11E[0x1];
-    u8 m_11f;  // +0x11f, 1 fn
+    bool m_11f;  // set: no countdown runs out (0x00078FBC)
 };
 
 // 32-bit layout: at least 0x120 bytes (highest member seen); allocation sites disagree or are absent

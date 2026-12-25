@@ -1,0 +1,8 @@
+#ifndef DLLFIELDEVENTENTRANCEIN_SUB_DLLFIELDEVENTENTRANCEIN_00000210_H
+#define DLLFIELDEVENTENTRANCEIN_SUB_DLLFIELDEVENTENTRANCEIN_00000210_H
+#include "types.h"
+
+struct Unk_DllField_Grid_00032F8C;
+struct Unk_DllField_Hit_00032F8C;
+extern "C" Unk_DllField_Hit_00032F8C *sub_DllFieldEventEntranceIn_00000210(Unk_DllField_Grid_00032F8C *grid, s32 x, s32 z);
+#endif

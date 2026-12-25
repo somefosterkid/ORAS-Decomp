@@ -7,11 +7,38 @@
 #include "MathTypes.h"
 struct H3dMaterialState;
 
+// +0x30 of this block: the data whose +4 is the table sub_main_004B9FBC searches (names are guesses)
+struct Unk_H3dAnim_Block {
+    u32 m_0;
+    u32 m_4[1];  // the name dictionary
+};
+struct Unk_H3dAnim_Data {
+    u8 m_0[0x30];
+    Unk_H3dAnim_Block *m_30;
+};
+struct Unk_H3dAnim_Res {
+    u8 m_0[0x40];
+    Unk_H3dAnim_Data *m_40;
+};
+// the fifth argument of slot 4: two words the game passes by value on the stack (index, then the float)
+struct Unk_H3dAnim_Play {
+    s32 m_Index;
+    f32 m_Value;
+};
+
 namespace gfl {
 namespace grp {
 namespace g3d {
 struct H3dModel {
-    u8 m_pad0[0x6C];
+    // vtable 005E118C and siblings; slot 3 is code.bin 0x0039A284 (sub_main_0039A284), which calls slot 4
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    //softfp-evidence: 0x0039A284 loads the float it passes to slot 4 from the caller stack (vldr s16, [sp, #0x34])
+    virtual __softfp void vf4(s32 a, s32 b, Unk_H3dAnim_Res *res, Unk_H3dAnim_Play play);
+
+    u8 m_pad4[0x68];
     H3dMaterialState* m_mats;    // +0x6C
     u8 m_pad70[8];
     u8* m_meshVisible;           // +0x78

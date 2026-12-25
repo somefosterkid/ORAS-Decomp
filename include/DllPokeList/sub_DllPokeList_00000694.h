@@ -3,7 +3,9 @@
 #define INCLUDE_SUB_DLLPOKELIST_00000694_H
 
 #include "types.h"
+#include "gfl/grp/RenderTargetController.h"
+#include "DllPokeList/PokeListLayoutView.h"
 
-extern "C" s32 sub_DllPokeList_00000694(s32 a0, s32 a1, s32 a2);
+extern "C" s32 sub_DllPokeList_00000694(PokeListMessageBox *box, gfl::grp::RenderTargetController *layout, s32 a2);
 
 #endif

@@ -177,7 +177,7 @@ extern "C" void sub_main_004A03C8(void *obj, s32 id, u64 key, s32 id2, s32 flag,
 extern "C" void sub_main_0036B7BC(Unk_main_0049A658_File *file);
 extern "C" void sub_main_0036B674(Unk_main_0049A658_File *file, void *heap, void *buffer, s32 id, void **dest);
 extern "C" s32 sub_main_0014B904(Unk_main_0049A658_File *file);
-extern "C" void sub_main_0036B7D8(Unk_main_0049A658_File *file);
+extern "C" Unk_main_0049A658_File *sub_main_0036B7D8(Unk_main_0049A658_File *file);
 extern "C" void sub_main_0011F074(u32 a, u32 b, u32 c);
 extern "C" void sub_main_00139DA4(void *p);
 extern "C" Unk_main_0049A658_Model *sub_main_00374E7C(void *p);

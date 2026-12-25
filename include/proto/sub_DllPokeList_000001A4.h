@@ -3,7 +3,10 @@
 #define INCLUDE_PROTO_SUB_DLLPOKELIST_000001A4_H
 
 #include "types.h"
+#include "main/Unk_sub_004C6588_Arg0.h"
 
-extern "C" s32 sub_DllPokeList_000001A4(void* p, u32 a);
+#include "gfl/grp/RenderTargetController.h"
+
+extern "C" gfl::grp::RenderTargetController *sub_DllPokeList_000001A4(Unk_sub_004C6588_Arg0* p, u32 a);
 
 #endif

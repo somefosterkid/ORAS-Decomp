@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllBattle_000648E8_Arg1 {
     u8 pad_0[128];
-    u32 m_80;
+    void *m_80;
 };
 
 #endif

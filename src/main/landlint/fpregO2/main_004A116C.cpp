@@ -1,0 +1,24 @@
+//@flags: fpregO2
+//! 0x004A116C sub_main_004A116C
+// twin of 0x004A3090 sub_main_004A3090 (tools/g6/twinxfer.py, distance 0)
+#include "types.h"
+#include "main/Unk_main_vtable_005E1C5C.h"
+#include "main/Unk_main_DressUpPartTable.h"
+
+
+extern "C" void sub_main_004A116C(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2) {
+    s16 slot = self->m_1418.m_4[4];
+    Unk_main_DressUpPartTable *table = self->m_8;
+    if (slot != -1) {
+        s32 id = -1;
+        if (slot >= 0 && table->m_10 != 0 && table->m_14 != 0) {
+            id = table->m_14[slot].m_2;
+        }
+        s32 part = sub_main_00499080(table, id, -1, -1, -1, -2);
+        if (part != -1) {
+            Unk_main_vtable_005DE60C *arg = a1;
+            sub_main_004A178C(self, arg, a2, part, 4);
+            sub_main_004A210C(self, arg, a2, id, -1, part, 4, 4);
+        }
+    }
+}

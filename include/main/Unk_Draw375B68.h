@@ -4,7 +4,8 @@
 #include "MathTypes.h"
 struct CmdHost;
 struct Unk_MeshRenderer;
-struct Unk_QuadImageTable;
+struct Unk_RenderEnv;
+typedef Unk_RenderEnv Unk_QuadImageTable;
 struct Unk_Element375B68;
 struct Unk_Owner375B68 {
     u8 m_0[4];

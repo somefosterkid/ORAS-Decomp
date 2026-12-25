@@ -76,10 +76,11 @@ struct Unk_DllUSPassage_vtable_00003520_Poly {
 };
 
 // module DllUSPassage; vtable of 14 slots
+struct Unk_main_Heap;
 // what the sequence's constructor gets
 struct Unk_DllUSPassage_vtable_00003520_Param {
     u32 unk_0;
-    void *m_heap;  // +0x4
+    Unk_main_Heap *m_heap;  // +0x4
     u32 unk_8;
     u32 unk_C;
     u32 m_10;  // +0x10

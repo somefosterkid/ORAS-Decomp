@@ -1,7 +1,8 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D4E00_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D4E00_H
 
+#include "debug_out.h"
 #include "types.h"
 #include "Unk_main_RootObject.h"
 
@@ -12,7 +13,11 @@
 class Unk_main_vtable_005D4E00 : public Unk_main_RootObject {
 public:
     Unk_main_vtable_005D4E00();  // ctor code.bin:00203910
+#ifdef UNK_MAIN_VTABLE_005D4E00_DTOR_OUT_OF_LINE  // the file of the destructor itself
     virtual ~Unk_main_vtable_005D4E00();  // slots 0,1
+#else
+    virtual ~Unk_main_vtable_005D4E00() { DEBUG_OUT(); }
+#endif
     u8 unk_4[0x4];
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn

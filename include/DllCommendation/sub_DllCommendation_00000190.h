@@ -1,0 +1,5 @@
+#ifndef DLLCOMMENDATION_SUB_DLLCOMMENDATION_00000190_H
+#define DLLCOMMENDATION_SUB_DLLCOMMENDATION_00000190_H
+#include "types.h"
+extern "C" s32 sub_DllCommendation_00000190(void);
+#endif

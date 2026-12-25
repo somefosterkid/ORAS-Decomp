@@ -41,16 +41,6 @@ struct Unk_ScrollTextures {
     f32 m_40;                           // +0x40, brightness of all layers
 };
 
-// a channel of a float colour as the 8 bits the combiner takes
-static inline u32 Unk_ColorChannel(f32 value) {
-    if (value > 1.0f) {
-        value = 1.0f;
-    } else if (value < 0.0f) {
-        value = 0.0f;
-    }
-    return static_cast<u8>(0.5f + value * 255.0f);
-}
-
 static inline void Unk_SetConstantColor0(nw::gfx::ResMaterialData *res, f32 r, f32 g, f32 b, f32 a) {
     nw::gfx::MaterialColorData &colors = res->m_Color;
     nw::gfx::FloatColor4 &color = colors.m_Constants[0];

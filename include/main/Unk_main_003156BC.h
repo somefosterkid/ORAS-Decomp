@@ -19,37 +19,53 @@ public:
     Unk_main_Alloc003156BC *m_alloc;
 };
 
+// whether an owning pointer destroys its object; copied as a whole (the game loads it as a word)
+struct Unk_main_ResDeleter003156BC {
+    bool m_own;
+    Unk_main_ResDeleter003156BC() : m_own(true) {}
+    void operator()(Unk_main_Res003156BC *p) const {
+        if (m_own) {
+            p->~Unk_main_Res003156BC();
+            p->m_alloc->Free(p);
+        }
+    }
+};
+
 class Unk_main_ResPtr003156BC {
 public:
     Unk_main_Res003156BC *m_ptr;
-    bool m_own;
+    Unk_main_ResDeleter003156BC m_deleter;
 
-    explicit Unk_main_ResPtr003156BC(Unk_main_Res003156BC *p) : m_ptr(p), m_own(true) {}
-    Unk_main_ResPtr003156BC(Unk_main_ResPtr003156BC &o) : m_ptr(o.m_ptr), m_own(o.m_own) { o.m_ptr = 0; }
+    explicit Unk_main_ResPtr003156BC(Unk_main_Res003156BC *p) : m_ptr(p), m_deleter() {}
+    Unk_main_ResPtr003156BC(Unk_main_ResPtr003156BC &o) : m_ptr(o.m_ptr), m_deleter(o.m_deleter) { o.m_ptr = 0; }
     ~Unk_main_ResPtr003156BC() {
         if (m_ptr != 0) {
-            Dispose(m_ptr, m_own);
+            m_deleter(m_ptr);
         }
     }
     Unk_main_ResPtr003156BC &operator=(Unk_main_ResPtr003156BC &o) {
         if (this != &o) {
             Unk_main_Res003156BC *p = o.m_ptr;
-            bool own = o.m_own;
+            Unk_main_ResDeleter003156BC deleter = o.m_deleter;
             o.m_ptr = m_ptr;
-            o.m_own = m_own;
-            m_own = own;
+            o.m_deleter = m_deleter;
+            m_deleter = deleter;
             m_ptr = p;
         }
         return *this;
     }
+    // the new object goes into a temporary that swaps with this one and destroys the old object
     void Reset(Unk_main_Res003156BC *p) {
-        Unk_main_ResPtr003156BC tmp(p);
-        *this = tmp;
+        Unk_main_ResPtr003156BC(p).SwapWith(*this);
     }
-    static void Dispose(Unk_main_Res003156BC *p, bool own) {
-        if (own) {
-            p->~Unk_main_Res003156BC();
-            p->m_alloc->Free(p);
+    void SwapWith(Unk_main_ResPtr003156BC &o) {
+        if (this != &o) {
+            Unk_main_Res003156BC *p = m_ptr;
+            Unk_main_ResDeleter003156BC deleter = m_deleter;
+            m_ptr = o.m_ptr;
+            m_deleter = o.m_deleter;
+            o.m_deleter = deleter;
+            o.m_ptr = p;
         }
     }
 };
@@ -62,11 +78,19 @@ struct Unk_main_Owner003156BC {
 
 struct Unk_main_Offset003156BC {
     s32 m_ofs;
+    // the address the offset leads to, 0 for none (code.bin 0x00315E68 takes the field's address before it reads the offset)
+    void *Get() {
+        const u8 *base = reinterpret_cast<const u8 *>(this);
+        if (m_ofs == 0) {
+            return 0;
+        }
+        return const_cast<u8 *>(base + m_ofs);
+    }
     void Set(const void *p) {
-        if (p != 0) {
-            m_ofs = static_cast<s32>(static_cast<const u8 *>(p) - reinterpret_cast<const u8 *>(this));
-        } else {
+        if (p == 0) {
             m_ofs = 0;
+        } else {
+            m_ofs = static_cast<s32>(static_cast<const u8 *>(p) - reinterpret_cast<const u8 *>(this));
         }
     }
 };
@@ -75,7 +99,7 @@ struct Unk_main_Info003156BC {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_c;
+    Unk_main_Offset003156BC m_c;
     u32 m_10;
     u32 m_14;
     u32 m_18;

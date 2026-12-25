@@ -1,8 +1,12 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (g6t3489: members from the constructor 0x000AD1A8)
 #ifndef INCLUDE_UNK_DLLBATTLE_VTABLE_000E52C4_H
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E52C4_H
 
 #include "types.h"
+#include "DllBattle/BtlvUiWork.h"
+#include "DllBattle/BtlFxLink.h"
+#include "DllBattle/BtlMessageWait.h"
+#include "iface/Unk_iface_print_MsgCallback.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E52C4_Poly {
@@ -104,8 +108,10 @@ struct Unk_DllBattle_vtable_000E52C4_Poly {
 //   base btl::BtlvUiWork at +0x0
 //   base print::MsgCallback at +0xc
 // secondary vptr at +0xc (vtable DllBattle:000E52C4, 1 slots)
-class Unk_DllBattle_vtable_000E52C4 {
+class Unk_DllBattle_vtable_000E52C4 : public Unk_iface_btl_BtlvUiWork, public Unk_iface_print_MsgCallback {
 public:
+    Unk_DllBattle_vtable_000E52C4(Unk_DllBattle_vtable_000E57E0 *view, Unk_DllBattle_Sub190 *ui)
+        : Unk_iface_btl_BtlvUiWork(view, ui), m_14(0), m_c8(0), m_c9(0), m_cb(0), m_d8(1), m_dc(0) {}
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -113,15 +119,10 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    Unk_DllBattle_vtable_000E52C4_Poly *m_4;  // +0x4, 4 fn, slots called 0x6c,0xd8,0xe0,0x168
-    void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0x4];
     Unk_DllBattle_vtable_000E52C4_Poly *m_10;  // +0x10, 3 fn, slots called 0x4,0x8,0x14
     Unk_DllBattle_vtable_000E52C4_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
-    u8 unk_18[0x8];
-    u32 m_20;  // +0x20, 2 fn
-    u8 unk_24[0xa4];
-    u8 m_c8;  // +0xc8, 1 fn
+    Unk_DllBattle_FxLink m_18;
+    s8 m_c8;  // +0xc8: the text is still running
     u8 m_c9;  // +0xc9, 1 fn
     u8 m_ca;  // +0xca, 1 fn
     u8 m_cb;  // +0xcb, 1 fn
@@ -130,8 +131,14 @@ public:
     u32 m_d0;  // +0xd0, 1 fn
     u32 m_d4;  // +0xd4, 1 fn
     u8 m_d8;  // +0xd8, 1 fn
-    u8 unk_D9[0x7];
+    BtlMessageWait *m_dc;  // +0xdc
     u8 m_e0;  // +0xe0, 1 fn
+    s32 Update() {
+        if (m_dc == 0) return m_c8;
+        if (!m_dc->IsEnd(m_e0)) return 1;
+        m_dc = 0;
+        return m_c8;
+    }
 };
 
 // 32-bit layout: at least 0xe1 bytes (highest member seen); allocation sites disagree or are absent

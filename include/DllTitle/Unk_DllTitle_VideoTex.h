@@ -3,11 +3,8 @@
 // DllTitle 0x0001335C: video frame textures (one or two), their buffers and the owner that allocates them
 #include "types.h"
 #include "MathTypes.h"
-struct Unk_DllTitle_VideoHeap {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void *vf2(u32 size, u32 align);
-};
+#include "DllTitle/Unk_DllTitle_vtable_0001F100.h"
+typedef Unk_DllTitle_vtable_0001F100_Poly Unk_DllTitle_VideoHeap;
 struct Unk_DllTitle_VideoInfo {
     u8 unk_0[8];
     s32 m_8;   // +0x8, layout kind
@@ -25,6 +22,7 @@ struct Unk_DllTitle_VideoImage {
     const void *m_10;  // pixels
 };
 struct Unk_DllTitle_VideoTex {
+    Unk_DllTitle_VideoTex();  // DllTitle:0x00015AE8
     u8 unk_0[0x14];
     Unk_DllTitle_VideoImage m_14;  // +0x14
     u8 unk_28[0x90];
@@ -32,7 +30,7 @@ struct Unk_DllTitle_VideoTex {
     f32 m_f8;      // +0xf8
     u8 m_fc;       // +0xfc
     u8 m_fd;       // +0xfd
-    u32 m_100;     // +0x100
+    void *m_100;   // +0x100: owned object
 };
 struct Unk_DllTitle_VideoTexOwner {
     u8 unk_0[4];

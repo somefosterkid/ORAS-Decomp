@@ -4,6 +4,7 @@
 
 #include "types.h"
 struct Unk_main_vtable_005DCC80_Target;
+struct Unk_sub_004C6538_Arg0;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSSecretBase_vtable_00013314_Poly {
@@ -74,7 +75,7 @@ public:
     Unk_DllUSSecretBase_vtable_00013314_Poly *m_8c;  // +0x8c, 2 fn, slots called 0x4
     Unk_DllUSSecretBase_vtable_00013314_Poly *m_90;  // +0x90, 2 fn, slots called 0x4
     u8 unk_94[0x4];
-    void * m_98;  // +0x98, 2 fn
+    Unk_sub_004C6538_Arg0 *m_98;  // +0x98, 2 fn
     void * m_9c;  // +0x9c, 1 fn
     u8 unk_A0[0x15];
     u8 m_b5;  // +0xb5, 1 fn
@@ -82,7 +83,7 @@ public:
     u8 m_c9;  // +0xc9, 2 fn
     u8 m_ca;  // +0xca, 1 fn
     u8 unk_CB[0x1];
-    u32 m_cc;  // +0xcc, 2 fn
+    void *m_cc;  // +0xcc, 2 fn
     u32 m_d0;  // +0xd0, 1 fn
     u32 m_d4;  // +0xd4, 1 fn
     u32 m_d8;  // +0xd8, 1 fn

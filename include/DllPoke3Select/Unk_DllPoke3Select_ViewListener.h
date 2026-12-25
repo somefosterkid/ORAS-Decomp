@@ -8,7 +8,7 @@
 // own secondary vtable at its offset). Slot signatures unknown.
 class Unk_DllPoke3Select_ViewListener {
 public:
-    virtual void vf0() = 0;
+    virtual void vf0(u32 value) = 0;
 };
 
 #endif

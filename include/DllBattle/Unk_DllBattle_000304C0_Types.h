@@ -25,10 +25,11 @@ struct Unk_DllBattle_000304C0_Msg {
     u16 m_rest : 2;
     s32 m_args[8];
 
+    void Clear() { m_num = 0; }
     void Set(u16 type, u16 no) {
-        m_no = no;
         m_type = type;
-        m_num = 0;
+        m_no = no;
+        Clear();
     }
     void Add(s32 arg) {
         if (m_num < 8) {

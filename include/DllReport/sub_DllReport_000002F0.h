@@ -4,6 +4,9 @@
 
 #include "types.h"
 
-extern "C" int sub_DllReport_000002F0(void);
+struct Unk_main_FieldHolder;
+
+// returns the global object pointer; the field-world holder
+extern "C" Unk_main_FieldHolder *sub_DllReport_000002F0(void);
 
 #endif

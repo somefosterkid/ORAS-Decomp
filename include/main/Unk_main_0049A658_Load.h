@@ -41,6 +41,29 @@ extern const Unk_main_0049A658_Simple data_005813E4;
 
 extern "C" void sub_main_003C6430(Unk_main_0049A658_Simple *a, Unk_main_0049A658_Simple *b);
 
+// The resource cache (data_0062F81C) and the file request as the loaders inline them. The object and the
+// buffer are read before the outgoing stack words are stored, so they are parameters by value.
+static __forceinline s32 Unk_main_0049A658_CacheFind(void *cache, u64 key, s32 *id)
+{
+    return sub_main_004A053C(cache, key, id);
+}
+
+static __forceinline void Unk_main_0049A658_CacheTake(void *cache, const u64 &key, s32 *id, void **dest)
+{
+    sub_main_004A0304(cache, key, id, dest);
+}
+
+static __forceinline void Unk_main_0049A658_CacheAdd(void *cache, void *buffer, s32 id, u64 key)
+{
+    sub_main_004A03C8(cache, key, id, 0x80, buffer);
+}
+
+static __forceinline void Unk_main_0049A658_Request(Unk_main_0049A658_File *file, Unk_main_0049A658_Sys *sys, void *buffer,
+                                                    const s32 &id, void **dest)
+{
+    sub_main_0036B674(file, sys->m_4, buffer, id, dest);
+}
+
 // unpacks the file just read into its buffer
 static __forceinline void Unk_main_0049A658_Read(void *const &heap, void *buffer, const s32 &id, void **const &dest)
 {

@@ -4,12 +4,12 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
+#include "main/Unk_main_PlainOwners.h"
 #include "iface/Unk_iface_app_tool_PaneList_CallBack.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllContestPhoto_vtable_000032C8_Poly {
-    virtual void vf0(u32 a1);
-    virtual void vf1(u32 a1, u32 a2);
+    virtual ~Unk_DllContestPhoto_vtable_000032C8_Poly();  // slots 0,1
     virtual void vf2(u32 a1);
     virtual void vf3();
 };
@@ -26,7 +26,8 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual ~Unk_DllContestPhoto_vtable_000032C8();  // slots 5,6
+    virtual ~Unk_DllContestPhoto_vtable_000032C8();
+    void Terminate();  // inlined into the destructor  // slots 5,6
     virtual bool vf7();  // slot 7 (as the base declares it; read from this class's code: void vf7())
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
@@ -40,7 +41,7 @@ public:
     s8 m_7c;  // +0x7c, 1 fn
     u8 unk_7D[0x3];
     Unk_DllContestPhoto_vtable_000032C8_Poly *m_80;  // +0x80, 4 fn, slots called 0x4
-    void * m_84;  // +0x84, 3 fn
+    Unk_main_sub_0035C558 *m_84;  // +0x84, 3 fn
     Unk_DllContestPhoto_vtable_000032C8_Poly *m_88;  // +0x88, 4 fn, slots called 0x4
     u8 m_8c;  // +0x8c, 1 fn
     u8 unk_8D[0x3];

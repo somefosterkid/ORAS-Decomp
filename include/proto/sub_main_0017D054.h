@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0017D054(void *a0);
+struct Unk_BankBlockHeader;
+extern "C" const Unk_BankBlockHeader *sub_main_0017D054(const void *a0);
 
 #endif

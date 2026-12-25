@@ -17,7 +17,8 @@ struct Unk_DllUSSecretBase_vtable_00012FA4_44_0 {
     void (*m_cc)(void *, u32);
     u8 pad_D0[24];
     void (*m_e8)(void *, u32);
-    u8 pad_EC[0x18];
+    void (*m_ec)(void *, u32, f32, f32);
+    u8 pad_F0[0x14];
     void (*m_104)(void *, Unk_SBOwner0 *, Unk_SBOwner1 *, Unk_sub_00374E7C *, u32, Unk_SBCount *);
 };
 

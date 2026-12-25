@@ -46,7 +46,10 @@ public:
     u8 unk_78[0x4];
     Unk_DllField_vtable_0010704C_Owned *m_7c;  // +0x7c, 2 fn, slots called 0x4
     u8 unk_80[0x4];
-    Unk_DllField_vtable_0010704C_Poly *m_84;  // +0x84, 2 fn, slots called 0xc
+    union {
+        Unk_DllField_vtable_0010704C_Poly *m_84;  // +0x84, 2 fn, slots called 0xc
+        class Unk_DllField_vtable_0010702C *m_84owner;  // as DllField 0009228C stores it
+    };
     u8 unk_88[0x4];
     u32 m_8c;  // +0x8c, 1 fn
     u8 m_90;  // +0x90, 1 fn

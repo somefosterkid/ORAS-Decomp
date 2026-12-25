@@ -5,6 +5,8 @@
 #include "Vec3.h"
 #include "DllSparring/Unk_DllSparring_PlaceCmd_0000C574.h"
 #include "DllSparring/Unk_DllSparring_Rec1634C.h"
+#include "DllSparring/SparringMemberRecord.h"
+#include "DllSparring/Unk_SparringRoster.h"
 
 // The play state of the sparring mini game (DllSparring:0x1AA0 is its per-frame step): offsets are the game's, names are guesses.
 struct SparringRect {
@@ -172,7 +174,7 @@ public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
-    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+    virtual void v0C(); virtual Vec3Ret GetPosition(); virtual void v0E(); virtual void v0F();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
@@ -250,8 +252,27 @@ struct SparringShot {
     }
 };
 
+// one gauge over an opponent (DllSparring:0x0000CF5C changes its value)
+struct SparringHpGauge {
+    bool m_on;
+    u8 unk_1[0x7];
+    void *m_8;
+    u32 m_max;    // +0xC
+    f32 m_value;  // +0x10
+    f32 m_shown;  // +0x14
+    u8 unk_18[0xC];
+};
+
+struct SparringHpGaugeTable {
+    SparringHpGauge *m_gauges;
+};
+
 struct SparringPlayer {
-    u8 unk_0[0x1C];
+    void *m_0;
+    Unk_SparringTable *m_actors;  // +0x4
+    u8 unk_8[0x8];
+    SparringHpGaugeTable *m_gauges;  // +0x10
+    u8 unk_14[0x8];
     SparringShot m_shot;  // +0x1C
     bool m_hit;           // +0x84
     u8 unk_85[0x3];
@@ -289,29 +310,6 @@ struct SparringShotCounts {
     s32 *m_used;      // +0x10
 };
 
-struct SparringMemberRecord {
-    u8 unk_0[0x2];
-    u16 m_maxHp;
-    u8 unk_4[0xBA];
-    u16 m_motions[0x241];  // +0xBE
-    u16 m_downMotion;      // +0x540, index into m_motions
-    u8 unk_542[0x22];
-    u16 m_hitMotion;       // +0x564, index into m_motions
-    u8 unk_566[0x46E2];
-};
-
-struct SparringMemberTable {
-    void *m_0;
-    SparringMemberRecord *m_records;
-
-    __forceinline const SparringMemberRecord &Get(s32 index) {
-        if (m_records == 0) {
-            sub_DllSparring_000001D0(0, 0, 0);
-        }
-        return m_records[index];
-    }
-};
-
 struct SparringDamageCount {
     s32 m_count[5];
 
@@ -342,11 +340,20 @@ struct SparringShotCmd {
     s32 m_index;
 };
 
+struct Unk_SparringScene;
+struct SparringShotCounts;
 struct SparringEffectQueue {
-    u8 unk_0[0x28];
+    u8 unk_0[0xC];
+    SparringShotCounts *m_actors;  // +0xC
+    u8 unk_10[0x4];
+    s32 m_14;       // +0x14
+    u8 unk_18[0x8];
+    Unk_SparringScene *m_scene;  // +0x20
+    u8 unk_24[0x4];
     u32 m_serial;  // +0x28, bits 8..15
     u32 m_owner;   // +0x2C
-    u8 unk_30[0xB94];
+    s32 m_member;  // +0x30, index of the opponent on the field
+    u8 unk_34[0xB90];
     SparringDamageCount m_damage[4];  // +0xBC4
 
     __forceinline s32 TotalDamage(s32 index) const { return m_damage[index].Total(); }
@@ -402,7 +409,9 @@ struct SparringPlayState {
     SparringMemberTable *m_members;  // +0x160
     u8 unk_164[0xC];
     SparringEffectQueue *m_effects;  // +0x170
-    u8 unk_174[0x20];
+    u8 unk_174[0x14];
+    void *m_188;               // +0x188
+    u8 unk_18C[0x8];
     f32 m_pitch;               // +0x194
     f32 m_yaw;                 // +0x198
     f32 m_distance;            // +0x19C
@@ -418,7 +427,9 @@ struct SparringPlayState {
     s32 m_recoilBack;          // +0x1F0
     f32 m_recoilSpeed;         // +0x1F4
     s32 m_timeUpWait;          // +0x1F8
-    u8 unk_1FC[0x6C];
+    u8 unk_1FC[0xC];
+    bool m_208;                // +0x208
+    u8 unk_209[0x5F];
     s32 m_effectGroup;         // +0x268
     s32 m_chargeState;         // +0x26C
     bool m_charged;            // +0x270
@@ -444,6 +455,7 @@ struct SparringPlayState {
     s32 m_retireFrames;        // +0x2AC
     u8 unk_2B0[0x4];
     s32 m_limitFrames;         // +0x2B4
+    s32 m_2b8;                 // +0x2B8
 
     __forceinline bool IsGuard() const {
         return (m_guardFrames != 0) | m_guardOn; }

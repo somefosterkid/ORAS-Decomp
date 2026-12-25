@@ -16,7 +16,7 @@ bool Unk_DllDendouDemo_vtable_00004334::vf2(Unk_DllDendouDemo_Args* args) {
     w->m_source = args->m_source;
     w->m_8 = sub_0010E080();
     w->m_c = sub_0010E060(w->m_source);
-    w->m_10 = w->m_source->m_block->m_base + 0x129A0;
+    w->m_10 = w->m_source->m_block->m_base->m_129a0;
     w->m_14 = w->m_source->m_block->m_8;
     return true;
 }

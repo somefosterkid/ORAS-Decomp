@@ -2,47 +2,60 @@
 #define UNK_PATH003CF52C_H
 
 #include "types.h"
-#include "Vec2f.h"
 
-// A grid search with a fixed array of nodes. Names are guesses.
-struct Unk_PathNode003CF52C {
-    u8 m_00;
-    Vec2f m_04;
-    u32 m_0C;
-    u8 m_10;
-    u32 m_14;
+// Grid path search (A* without a heuristic): a fixed array of nodes over a small map window. Names are guesses.
+struct GridPoint {
+    s32 x;
+    s32 y;
+
+    GridPoint() {}
+    GridPoint(s32 ax, s32 ay) : x(ax), y(ay) {}
+    bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
 };
 
-struct Unk_Path003CF52C {
-    u8 *m_00;
-    u8 m_04[0x0C - 4];
-    s32 m_0C;
-    s32 m_10;
-    Vec2f m_14;
-    s32 m_1C;
-    s32 m_20;
-    u32 m_24;
-    u32 m_28;
-    Unk_PathNode003CF52C *m_2C;
-    Unk_PathNode003CF52C *m_30;
-    Unk_PathNode003CF52C *m_34;
-    u8 m_38;
+struct GridSize {
+    s32 w;
+    s32 h;
 
-    void Push(u8 type, Vec2f pos, u32 a, u8 b, u32 c) {
-        if (m_28 < m_24) {
-            Unk_PathNode003CF52C &node = m_2C[m_28];
-            node.m_00 = type;
-            node.m_04 = pos;
-            node.m_0C = a;
-            node.m_10 = b;
-            node.m_14 = c;
-            if (m_28 < m_24)
-                m_28++;
-        }
+    GridSize() {}
+    GridSize(s32 aw, s32 ah) : w(aw), h(ah) {}
+};
+
+// constructor: 0x003CF078
+struct Unk_PathNode003CF52C {
+    u8 m_00;    // 1 free, 2 open, 3 closed, 0 never set
+    GridPoint m_04;
+    u32 m_0C;   // steps from the start
+    u8 m_10;    // direction it was entered with (0-7), 9 none
+    Unk_PathNode003CF52C *m_14;
+
+    void Set(u8 state, const GridPoint &pos, u32 cost, u8 dir, Unk_PathNode003CF52C *parent) {
+        m_00 = state;
+        m_04 = pos;
+        m_0C = cost;
+        m_10 = dir;
+        m_14 = parent;
     }
+};
+
+// constructor: 0x003CFADC
+struct Unk_Path003CF52C {
+    const u8 *m_00;     // one byte per cell of the window, 0 = walkable
+    GridPoint m_04;     // map position of the window
+    GridSize m_0C;
+    GridPoint m_14;     // start, inside the window
+    GridPoint m_1C;     // goal, inside the window
+    u32 m_24;           // node capacity
+    u32 m_28;           // nodes used
+    Unk_PathNode003CF52C *m_2C;
+    Unk_PathNode003CF52C *m_30; // node being expanded
+    Unk_PathNode003CF52C *m_34; // goal node once reached
+    u8 m_38;            // next direction to try from m_30
+
+    // inside the window and walkable
     bool IsOpen(s32 x, s32 y) const {
-        s32 index = y * m_0C + x;
-        return index < m_0C * m_10 && index >= 0 && m_00[index] == 0;
+        s32 index = y * m_0C.w + x;
+        return index < m_0C.w * m_0C.h && index >= 0 && m_00[index] == 0;
     }
 };
 

@@ -12,39 +12,74 @@
 #include "game/Unk_GameData3F0E34.h"
 
 struct Unk_main_EventManager;
+struct CroSceneOwner;
+struct Unk_sub_main_003D40EC_Arg0_4;
+struct Unk_sub_main_00402CA0_Arg0;
+struct Unk_sub_main_0044F0EC_Arg0;
 
 // the first value of the block sub_main_003D05E4 gives an event
 union Unk_main_EventSlot {
     u8 m_byte;
     u32 m_word;
+    f32 m_float;
+    u8 *m_data;    // a block of the field work area (DllField 000581B0)
 };
 struct Unk_main_EventRequest {
     u8 unk_00[0x80];
     u8 m_80;
 };
 struct Unk_main_EventState {
-    u8 unk_00[8];
+    u8 unk_00[4];
+    u32 m_04;
     s32 m_08;
-    u8 unk_0C[6];
+    u8 unk_0C[4];
+    u8 m_10;
+    u8 unk_11;
     u8 m_12;
+    u8 unk_13[3];
+    s8 m_16;
+    u8 unk_17;
+    s32 m_18;
+    Unk_main_vtable_005DEF6C *m_1c;
 };
 struct Unk_main_EventPlayer {
-    u8 unk_00[0x19];
+    u8 unk_00[0x18];
+    u8 m_18;
     u8 m_19;
+    u8 Get18() const;  // removed getter of m_18 (src/main/removed/EventPlayerGet18.cpp)
+    u8 Get19() const;  // removed getter of m_19
 };
 struct Unk_main_EventScreen {
     u8 unk_00[0x3c];
     u8 m_3c[4];
+};
+// +0x120 of the world
+struct Unk_main_EventCursor {
+    u8 unk_00[8];
+    s16 m_8;
 };
 struct Unk_main_EventWorld {
     Unk_GameData3F0E34 *m_00;
     u8 *m_04;
     u8 unk_08[0xc];
     Unk_main_EventPlayer *m_14;
-    u8 unk_18[0x1cc];
+    u8 unk_18[0xc];
+    Unk_sub_main_0044F0EC_Arg0 *m_24;
+    u8 unk_28[0xc6];
+    u16 m_EE;
+    u8 unk_F0[0x30];
+    Unk_main_EventCursor m_120;
+    u8 unk_12A[0x5a];
+    Unk_sub_main_00402CA0_Arg0 *m_184;
+    u8 unk_188[0x5c];
     Unk_main_EventState *m_1e4;
     u8 unk_1E8[8];
     Unk_main_EventScreen *m_1f0;
+};
+// what the context's +0x54 points to: only one flag is known
+struct Unk_main_EventView {
+    u8 unk_00[0x69];
+    u8 m_69;
 };
 // what the context's +0x4c points to: only the value handed back on close is known
 struct Unk_main_EventTask {
@@ -53,12 +88,22 @@ struct Unk_main_EventTask {
 };
 struct Unk_main_EventContext {
     u8 unk_00[0x14];
-    void *m_14;
+    CroSceneOwner *m_14;
     Unk_main_EventManager *m_18;
     Unk_main_EventWorld *m_1c;
     u8 unk_20[0x28];
-    void *m_48;
+    Unk_sub_main_003D40EC_Arg0_4 *m_48;
     Unk_main_EventTask *m_4c;
+    u8 unk_50[4];
+    struct Unk_main_EventView *m_54;
+};
+
+// what the steps 0x003EF7F8 / 0x003EF844 wait on (their self argument)
+struct Unk_main_EventWait {
+    u8 unk_0[4];
+    u8 *m_4;
+    u8 unk_8[4];
+    u16 m_C;
 };
 
 // events built by constructors that are not inline (sizes from the allocations)

@@ -27,6 +27,13 @@ struct Unk_DllBattle_ItemEntry_000A1A24 {
 struct Unk_DllBattle_ItemPocket {
     u32 m_count;
     Unk_DllBattle_ItemEntry_000A1A24 m_entries[32];
+
+    // pages of six items, at least one
+    u8 GetPageNum() const {
+        u8 n = (m_count + 5) / 6;
+        return n ? n : 1;
+    }
+    const Unk_DllBattle_ItemEntry_000A1A24 &GetItem(u8 i) const { return m_entries[i]; }
 };
 
 // the parts of btl::app::ItemList read while the pockets are filled

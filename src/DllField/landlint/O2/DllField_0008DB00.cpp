@@ -43,7 +43,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 extern "C" void sub_DllField_0008DB00(Unk_DllField_vtable_00107254 *arg0) {
-    s32 temp_r7;
+    FieldEvTable *temp_r7;
 
     temp_r7 = arg0->m_8->m_36c0;
     sub_DllField_0008DC1C(temp_r7, arg0->m_73c);

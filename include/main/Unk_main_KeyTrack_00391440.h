@@ -79,9 +79,24 @@ struct Unk_main_KeyCameraSource_003897BC {
     virtual Unk_main_KeyCamera_003897BC *GetCamera();
 };
 // the flag byte at +0x38 of a model, passed on by address
+// the flag word of a node, passed by value
+struct Unk_main_KeyNodeFlags_0031DEB4 {
+    u32 m_bits;
+};
+// one node's calculated transform (0x40 bytes): flag word, then its local matrix
+struct Unk_main_KeyNodeTransform_0031DEB4 {
+    Unk_main_KeyNodeFlags_0031DEB4 m_flags;   // +0x0: bits 16..18 billboard mode, bit 1 set once the billboard matrix is made
+    u32 unk_4[3];
+    Mtx34 m_local; // +0x10
+};
 struct Unk_main_KeyModelFlags_003897BC {
     u8 m_0;
-    u8 unk_1[0x7b];
+    u8 unk_1[7];
+    s32 m_count;                                // +0x8
+    Unk_main_KeyNodeTransform_0031DEB4 *m_nodes; // +0xc
+    u32 unk_10;
+    Mtx34 *m_world;                             // +0x14: per node
+    u8 unk_18[0x64];
 };
 struct Unk_main_KeyModel_003897BC {
     virtual void vf0();
@@ -202,5 +217,7 @@ extern "C" void sub_main_00375D60(void *sink, Unk_main_KeyNode_00391440 *node);
 extern "C" void sub_main_00392C10(Unk_main_KeyTrack_00391440 *self, Unk_main_KeyCameraSource_003897BC *source);
 extern "C" void sub_main_0039B1E0(Unk_main_KeyModel_003897BC *model, Unk_main_KeyList_00391440 *keys,
                                   Unk_main_KeyCamera_003897BC *camera);
+// billboard matrix of one node (0x0031EE10)
+extern "C" void sub_main_0031EE10(Unk_main_KeyNodeFlags_0031DEB4 flags, Mtx34 *out, const Mtx34 *view, const Mtx34 *world, const Mtx34 *local);
 extern "C" void sub_main_0031DEB4(Unk_main_KeyModelFlags_003897BC *flags, const Mtx34 *view, const Mtx34 *inverse);
 #endif

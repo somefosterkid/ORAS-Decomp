@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllBox_000001E0(u32 a0);
+extern "C" u32 sub_DllBox_000001E0(void *p);  // code.bin 004C5930: the id under the cursor (Unk_Tiny65_E)
 
 #endif

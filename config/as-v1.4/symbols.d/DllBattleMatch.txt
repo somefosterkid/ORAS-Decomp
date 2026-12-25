@@ -2,4 +2,5 @@
 _ZN23Unk_DllBattleMatch_Base7CleanupEv = DllBattleMatch:0x00000344
 _ZN23Unk_DllBattleMatch_BaseD1Ev = DllBattleMatch:0x00000354
 _ZN26Unk_DllBattleMatch_Owned40D1Ev = DllBattleMatch:0x0000060C
+_ZTV34Unk_DllBattleMatch_vtable_0001EE18 = DllBattleMatch:0x0001EE10
 _ZTV34Unk_DllBattleMatch_vtable_00020068 = DllBattleMatch:0x00020060

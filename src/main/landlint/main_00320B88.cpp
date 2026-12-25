@@ -20,10 +20,10 @@ extern "C" s32 sub_main_00166864(void);
 
 
 
-extern "C" void sub_main_00320B88(Unk_sub_main_00320B88_Arg0 *arg0, s32 af_p1, s32 af_p2) {
+extern "C" void sub_main_00320B88(Unk_sub_main_00320B88_Arg0 *arg0) {
     if (arg0->m_2e0 != 0) {
         arg0->m_2e0 = 0U;
-        sub_main_00141FC8(0, af_p1, af_p2);
+        sub_main_00141FC8(0);
         sub_main_0050B2A8(arg0->m_15c);
         arg0->m_15c = 0;
         sub_main_0050B2A8(arg0->m_160);

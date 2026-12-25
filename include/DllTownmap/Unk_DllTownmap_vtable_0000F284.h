@@ -8,6 +8,7 @@
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F194.h"
 #include "DllTownmap/TownmapListeners.h"
 
+struct Unk_InputDeviceSet;
 class Unk_DllField_vtable_00107604;
 struct Unk_DllTownmap_vtable_0000F1A4;
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -40,11 +41,12 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     inline void SetListener(Unk_DllTownmap_vtable_0000F1A4* view);
+    __forceinline void SetSelected(bool on) { m_7c = on ? 1 : 0; }
     Unk_DllTownmap_Context *m_78;
     u8 m_7c;  // +0x7c, 2 fn
     u8 unk_7D[0x3];
     Unk_DllTownmap_Listener80 *m_80;
-    void *m_84;
+    Unk_InputDeviceSet *m_84;
     void * m_88;  // +0x88, 1 fn
     u16 m_8c;  // +0x8c, 1 fn
     u16 m_8e;  // +0x8e, classgrow: game access sites

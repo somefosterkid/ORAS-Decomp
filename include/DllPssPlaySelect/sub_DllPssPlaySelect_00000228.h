@@ -1,0 +1,9 @@
+// callee prototype (g6t4612)
+#ifndef INCLUDE_DLLPSSPLAYSELECT_SUB_DLLPSSPLAYSELECT_00000228_H
+#define INCLUDE_DLLPSSPLAYSELECT_SUB_DLLPSSPLAYSELECT_00000228_H
+
+#include "types.h"
+
+extern "C" void sub_DllPssPlaySelect_00000228(u32 a0);
+
+#endif

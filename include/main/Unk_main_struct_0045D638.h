@@ -4,11 +4,11 @@
 
 #include "types.h"
 
-struct Unk_main_struct_0045D638_4;
+struct Unk_main_Obj_0045D640;
 
 struct Unk_main_struct_0045D638 {
     u8 pad_0[0x4];
-    Unk_main_struct_0045D638_4 *m_4;
+    Unk_main_Obj_0045D640 *m_4;
 };
 
 #endif

@@ -4,27 +4,18 @@
 #include <stddef.h>
 #include "types.h"
 #include "Vec3.h"
+#include "DllBattle/Unk_DllBattle_ArgCtx.h"
 #include "DllBattle/BtlXform.h"
 #include "DllBattle/BtlLeafMisc.h"
 #include "DllBattle/BtlEffObj.h"
+#include "DllBattle/BtlFxLink.h"
+
+extern "C" void *sub_DllBattle_000001E8(u32 size, void *heap);
+inline void *Unk_DllBattle_FxLink::operator new(size_t size, Unk_DllBattle_Gfx *gfx) throw() { return sub_DllBattle_000001E8(size, gfx); }
 
 // Script argument stream: sub_003C4Exx/4Fxx read typed values out of it.
 struct Unk_DllBattle_ArgReader;
 struct Unk_DllBattle_FxEntity;
-
-struct Unk_DllBattle_Range {
-    s32 m_begin;
-    s32 m_end;
-
-    s32 length() const { return m_end - m_begin; }
-};
-
-struct Unk_DllBattle_ArgCtx {
-    u8 m_pad0[4];
-    Unk_DllBattle_Range m_4;
-    u32 m_c;
-    u32 m_10;
-};
 
 struct Unk_DllBattle_FxTarget {
     u8 m_pad0[0x1bc];
@@ -40,43 +31,6 @@ struct Unk_DllBattle_FxTarget {
 struct Unk_DllBattle_FxObj;
 struct Unk_DllBattle_Gfx;
 
-extern "C" void *sub_DllBattle_000001E8(u32 size, void *heap);
-
-// one 0x14-byte part of an FxLink (built by the array constructor sub_DllBattle_00002168, g6t999)
-struct Unk_DllBattle_FxLinkPart {
-    Unk_DllBattle_FxLinkPart();     // DllBattle:00002168
-    u32 m_0;
-    u32 m_4;
-    u32 m_8;
-    u32 m_c;
-    u32 m_10;
-};
-
-// the 0xb0-byte link object FxObj::m_418[] points to (built in 0x000817CC; released with sub_DllBattle_000648E8)
-struct Unk_DllBattle_FxLink {
-#ifdef UNK_DLLBATTLE_FXLINK_CTOR_OUT_OF_LINE
-    Unk_DllBattle_FxLink();   // DllBattle:00012E6C
-#else
-    Unk_DllBattle_FxLink() : m_4(0xFFFF), m_8(0) { m_ac = -1; }
-#endif
-    static void *operator new(size_t size, Unk_DllBattle_Gfx *gfx) throw() { return sub_DllBattle_000001E8(size, gfx); }
-
-    Unk_DllBattle_FxObj* m_0;
-    u32 m_4;
-    void* m_8;
-    void* m_c;
-    void* m_10;
-    u32 m_14;
-    u32 m_18;
-    u32 m_1c;
-    u32 m_20;
-    u32 m_24;
-    u32 m_28;
-    Unk_DllBattle_FxLinkPart m_2c[6];
-    float m_a4;
-    float m_a8;
-    s32 m_ac;
-};
 
 // the task queue FxObj::m_194 points to (same class as 0x0005AD04's arg0): a node pool at +4, a count at +0x3c
 struct Unk_sub_DllBattle_0005AD04_Arg0;
@@ -165,7 +119,9 @@ struct Unk_DllBattle_FxObj {
     Unk_DllBattle_FxEntity** m_44c[5];
     s32 m_460[5];
     Unk_DllBattle_FxSlot* m_474[1];
-    u8 m_pad478[0x6d4 - 0x478];
+    u8 m_pad478[0x490 - 0x478];
+    u8 m_490;                            // argument of 0x0008856C (g6t5065)
+    u8 m_pad491[0x6d4 - 0x491];
     s32 m_6d4;                           // m_118 index picked by target 100
     s32 m_6d8;                           // m_118 index picked by target 101
 };
@@ -212,15 +168,15 @@ struct Unk_DllBattle_FxEntity {
     virtual void vf22(const float* v);      // 0x58: sets the turn
     virtual void vf23(float scale);
     virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
+    virtual const float* vf25();            // 0x64: a turn added to vf19's (g6t3565: 0x00092270)
+    virtual void vf26(const float* v);      // 0x68: sets it (0x00092270 clears it)
     virtual void vf27();
     virtual void vf28();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
     virtual void vf32();
-    virtual void vf33();
+    virtual bool vf33();                    // 0x84: turned to the mirrored side (g6t3565: 0x00091E1C compares it with FxFlags::m_61)
     virtual void vf34(bool a);
     virtual void vf35();
     virtual void vf36();

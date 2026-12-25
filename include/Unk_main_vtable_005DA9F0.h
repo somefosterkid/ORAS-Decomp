@@ -10,8 +10,7 @@
 //   base nn::nex::ByteStream at +0x0
 class Unk_main_vtable_005DA9F0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DA9F0();  // slot 0
     u8 unk_4[0x30];
     void * m_34;  // +0x34, 2 fn
 };

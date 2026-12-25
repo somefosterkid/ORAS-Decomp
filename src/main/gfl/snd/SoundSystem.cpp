@@ -30,7 +30,7 @@ namespace gfl {namespace snd {
 //! 0x003A4F74 _ZN3gfl3snd11SoundSystem10StartSoundEjjPv
 bool SoundSystem::StartSound(u32 idx, u32 soundId, void* param) {
     if (idx < m_handleCount) {
-        if (sub_0032B48C(m_player, &m_handles[idx], soundId, param).m_code == 0) {
+        if (sub_0032B48C(&m_player, &m_handles[idx], soundId, param).m_code == 0) {
             return true;
         }
     }

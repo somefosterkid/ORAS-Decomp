@@ -3,7 +3,9 @@
 #define INCLUDE_SUB_MAIN_004DC8D4_H
 
 #include "types.h"
+#include "DllField/FieldMoveQuery.h"
+#include "field/mmodel/MoveModel.h"
 
-extern "C" void sub_main_004DC8D4(void *a0, u32 a1, void *a2, s32 a3);
+extern "C" s32 sub_main_004DC8D4(field::mmodel::MoveModelBase *model, u32 dir, FieldMoveQuery *query, s32 scale);
 
 #endif

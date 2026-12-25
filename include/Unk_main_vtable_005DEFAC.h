@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005D47C0.h"
 
 struct Unk_main_EventContext;
+extern "C" u32 sub_main_003EFAFC(void *arg, Unk_main_EventContext *ctx);
+extern "C" u32 sub_main_003EF9B4(void *arg, Unk_main_EventContext *ctx);
 
 
 // module code.bin; vtable of 9 slots
@@ -13,6 +15,11 @@ struct Unk_main_EventContext;
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DEFAC : public Unk_main_vtable_005D47C0 {
 public:
+    // g6t3067: inlined by the factory at code.bin 0x0052B1FC
+    __forceinline Unk_main_vtable_005DEFAC(void *heap) : Unk_main_vtable_005D47C0(heap), m_18(0), m_1c(2), m_28(0) {
+        m_20 = sub_main_003EFAFC;
+        m_24 = sub_main_003EF9B4;
+    }
     virtual ~Unk_main_vtable_005DEFAC();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)

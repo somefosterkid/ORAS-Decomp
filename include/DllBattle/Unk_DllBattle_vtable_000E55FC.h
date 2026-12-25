@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLBATTLE_VTABLE_000E55FC_H
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E55FC_H
 
 #include "types.h"
+#include "Vec3.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E55FC_Poly {
@@ -138,9 +139,7 @@ public:
     u32 m_34;  // +0x34, 7 fn
     u32 m_38;  // +0x38, 7 fn
     u32 m_3c;  // +0x3c, 7 fn
-    f32 m_40;  // +0x40, 3 fn  // fieldinfer: was u32, 2 fn (asm)
-    f32 m_44;  // +0x44, 3 fn  // fieldinfer: was u32, 2 fn (asm)
-    u32 m_48;  // +0x48, 3 fn
+    Vec3 m_40;  // +0x40
     s8 m_4c;  // +0x4c, 22 fn
     s8 m_4d;  // +0x4d, 2 fn
     s8 m_4e;  // +0x4e, 2 fn

@@ -1,9 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DC21C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DC21C_H
 #include "MathTypes.h"
 
 #include "types.h"
+#include "main/Unk_sub_main_0032AFA8.h"
 
 
 // module code.bin; vtable of 5 slots
@@ -15,7 +16,7 @@ public:
     virtual ~Unk_main_vtable_005DC21C();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
+    virtual void vf4(u32 a1, const Unk_32AFA8_Source *source, u32 a3, u32 flags, Unk_32AFA8_Param *out);  // slot 4 (0x0032AFA8)
     Vec4 m_4;  // fieldinfer: +0x4, 1 fn (asm, moved as one)
 };
 

@@ -4,7 +4,7 @@
 #include "DllFieldEventSecretBaseOthersBasePc/sub_DllFieldEventSecretBaseOthersBasePc_00000358.h"
 #include "DllFieldEventSecretBaseOthersBasePc/sub_DllFieldEventSecretBaseOthersBasePc_00000360.h"
 #include "DllFieldEventSecretBaseOthersBasePc/Unk_DllFieldEventSecretBaseOthersBasePc_vtable_0000213C.h"
-#include "DllFieldEventSecretBaseOthersBasePc/Unk_DllFieldEventSecretBaseOthersBasePc_vtable_0000213C_24.h"
+#include "DllFieldEventSecretBaseOthersBasePc/Unk_DllFieldEventSecretBaseOthersBasePc_vtable_00002110.h"
 #include "DllFieldEventSecretBaseOthersBasePc/Unk_DllFieldEventSecretBaseOthersBasePc_vtable_0000213C.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)

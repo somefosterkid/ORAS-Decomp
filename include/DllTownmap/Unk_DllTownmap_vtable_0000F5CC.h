@@ -5,8 +5,11 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
+#include "DllTownmap/TownmapListeners.h"
 
 class Unk_DllField_vtable_00107604;
+struct Unk_IdList_004C6D04;
+struct Unk_PointList35F0C4;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTownmap_vtable_0000F5CC_Poly {
     virtual ~Unk_DllTownmap_vtable_0000F5CC_Poly();  // slots 0,1 (D1,D0)
@@ -50,15 +53,14 @@ public:
     u32 m_84;  // +0x84, classgrow: game access sites
     Unk_DllTownmap_vtable_0000F5CC_Poly *m_88;  // +0x88, 3 fn, slots called 0x1c
     u8 unk_8C[0x18];
-    void * m_a4;  // +0xa4, 2 fn
-    void * m_a8;  // +0xa8, 1 fn
+    Unk_PointList35F0C4 *m_a4;  // +0xa4, 2 fn
+    Unk_IdList_004C6D04 *m_a8;  // +0xa8, the list of places
     void *m_ac;  // +0xac, 2 fn  // fieldinfer: was u32, 4 fn (asm)
     u8 unk_B0[0x2];
     u16 m_b2;  // +0xb2, classgrow: game access sites
-    u8 unk_B4[0x1];
-    u8 m_b5;  // +0xb5, 1 fn
+    u16 m_b4;  // +0xb4, id of the place shown
     s16 m_b6;  // +0xb6, 2 fn
-    Unk_DllTownmap_vtable_0000F5CC_Poly *m_b8;  // +0xb8, 1 fn, slots called 0x0
+    Unk_DllTownmap_Listener84 *m_b8;  // +0xb8
     u32 m_bc;  // +0xbc, classgrow: game access sites
     u8 m_c0;  // +0xc0, classgrow: game access sites
     u8 m_c1;  // +0xc1, classgrow: game access sites

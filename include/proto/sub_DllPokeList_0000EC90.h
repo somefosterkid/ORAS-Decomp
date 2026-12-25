@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPokeList_0000EC90(void);
+#include "DllPokeList/PokeListWork.h"
+
+extern "C" void sub_DllPokeList_0000EC90(PokeListWork *work);
 
 #endif

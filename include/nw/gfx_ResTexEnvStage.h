@@ -27,6 +27,15 @@ struct Unk_TexEnvStage {
     u32 m_8;
 };
 
+// A constant color as a register word: RGB in the low three bytes, alpha on top.
+union Unk_TexEnvColor {
+    u32 raw;
+    struct {
+    u32 rgb : 24;
+    u32 a : 8;
+    };
+};
+
 // Words 2..5 of a combiner stage command: operand, combine, constant color, scale.
 struct Unk_TexEnvParam {
     u32 operand;

@@ -1,9 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DD154_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DD154_H
 
 #include "types.h"
-struct Unk_main_vtable_005DD154_8;
+// the process list and its count have the layout Unk_main_vtable_005DD198 (MultipleProcessManager) uses
+#include "Unk_main_vtable_005DD198_4.h"
+#include "Unk_main_vtable_005DD198_8.h"
 
 
 // module code.bin; vtable of 15 slots
@@ -25,9 +27,9 @@ public:
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
-    void *m_4;  // +0x4, 8 fn  // fieldinfer: was u32, 7 fn (asm)
-    Unk_main_vtable_005DD154_8 *m_8;  // +0x8, 8 fn
-    u32 m_c;  // +0xc, 9 fn
+    Unk_main_vtable_005DD198_4 *m_4;  // +0x4, 8 fn  // fieldinfer: was u32, 7 fn (asm)
+    Unk_main_vtable_005DD198_8 *m_8;  // +0x8, 8 fn
+    u8 m_c;   // +0xc, 9 fn, byte
     u32 m_10;  // +0x10, 8 fn
 };
 

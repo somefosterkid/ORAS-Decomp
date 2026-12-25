@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllTownmap_000001F8(u32 a0, s32 a1);
+extern "C" int sub_DllTownmap_000001F8(void *a0, s32 a1);
 
 #endif

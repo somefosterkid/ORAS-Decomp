@@ -10,6 +10,7 @@ struct Unk_SeqVec3 : public Vec3 {
     Unk_SeqVec3(const Vec3 &o) { x = o.x; y = o.y; z = o.z; }
     Unk_SeqVec3 operator-(const Vec3 &o) const { return Unk_SeqVec3(x - o.x, y - o.y, z - o.z); }
     Unk_SeqVec3 operator*(f32 s) const { return Unk_SeqVec3(x * s, y * s, z * s); }
+    Unk_SeqVec3 operator/(f32 s) const { f32 k = 1.0f / s; return *this * k; }
 };
 
 // A copy of a vector made member by member through a local.

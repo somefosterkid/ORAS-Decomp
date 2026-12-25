@@ -21,7 +21,9 @@ struct Unk_DllBattle_Ctx_00022D58 {
     Unk_DllBattle_Rule_00022D58 *m_1C;
     u8 unk_0020[0xDB4 - 0x20];
     Unk_DllBattle_Work_00022D58 *m_DB4;
-    u8 unk_0DB8[0x437C - 0xDB8];
+    u8 unk_0DB8[0x1093 - 0xDB8];
+    u8 m_1093;                  // bit 4: the move said itself that it failed (0x000222F8)
+    u8 unk_1094[0x437C - 0x1094];
     Unk_DllBattle_Bits_00070FD0 m_437C;
 };
 

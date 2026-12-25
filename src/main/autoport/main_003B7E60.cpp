@@ -9,7 +9,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" void sub_main_003B8158(Unk_main_struct_003B8158 *self, s32 capacity, s32 *storage)
+extern "C" void sub_main_003B8158(Unk_main_struct_003B8158 *self, s32 capacity, void **storage)
 {
   if ((0 < capacity) && (storage != 0)) {
     self->m_0 = 0;

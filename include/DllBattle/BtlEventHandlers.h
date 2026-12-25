@@ -65,7 +65,15 @@ struct Btl_RequestItem : Btl_RequestValue {
 // how long a condition lasts, packed in a word. A struct: the functions that make one return it by value, and
 // a request's is stored before the fields after it.
 struct Btl_Condition {
-    u32 raw;
+    union {
+        u32 raw;
+        struct {
+            u32 type : 3;    // 2: ends after some turns (0x000A8754 reads types 2 and 4 so)
+            u32 turns : 6;
+            u32 value : 16;  // 0x00077808 reads it
+            u32 rest : 7;
+        };
+    };
 };
 
 struct Btl_RequestCondition : Btl_Request {
@@ -143,6 +151,13 @@ struct Btl_BitSet {
         if (byte < size)
             reinterpret_cast<u8*>(this)[byte] |= 1 << (bit & 7);
     }
+    bool IsSet(u32 bit) const {
+        u8 byte = (bit >> 3) + 1;
+        u8 pos = bit & 7;
+        if (byte < size)
+            return (reinterpret_cast<const u8*>(this)[byte] & (1 << pos)) != 0;
+        return false;
+    }
 };
 
 struct Btl_RequestBits : Btl_Request {  // types 0x1a, 0x1b
@@ -195,7 +210,17 @@ struct Btl_RequestRank : Btl_RequestBytes {
     u8 unk_C[10];  // the pokemon
     u8 unk_16;     // how many of them
     u8 unk_17;     // how far
-    u8 unk_18;
+    union {
+        u8 unk_18;
+        struct {    // the handlers set these one by one (DllBattle:000BDFD4, 000BDBC4)
+            u8 unk_18_0 : 1;
+            u8 unk_18_1 : 1;
+            u8 unk_18_2 : 1;
+            u8 unk_18_3 : 1;
+            u8 unk_18_4 : 1;
+            u8 unk_18_5 : 1;
+        };
+    };
     Btl_Text text;
 };
 
@@ -337,6 +362,7 @@ u32 f_DllBattle_000504E4(u8 first, u8 second);
 u32 f_DllBattle_00050EB0(u32 item, u8 param);  // a parameter of an item (guess)
 Btl_Condition f_DllBattle_000657BC(u32 condition);
 Btl_Condition Btl_ConditionTurns15();  // inlined by the linker (removed/BtlConditionTurns.cpp)
+Btl_Condition Btl_ConditionPermanent();  // type 1, no turn count; inlined by the linker (removed/BtlConditionPermanent.cpp)
 u32 f_DllBattle_0007A770(u32 pokemon);
 Btl_Condition f_DllBattle_0007CD74(u32 pokemon);
 u32 f_DllBattle_000AD970(u16 move);
@@ -351,7 +377,7 @@ u32 f_DllBattle_00050754(Unk_DllBattle_PokeParam* pokemon, u32 value);
 u16 f_DllBattle_0005ADD4(Unk_DllBattle_PokeParam* pokemon, u8 slot);  // the move there
 u32 f_DllBattle_00056714(Unk_DllBattle_PokeParam* pokemon, u8 slot);
 u8 f_DllBattle_0004EC34(Btl_MonCtx* flow, u8 pokemon, u8* list);
-u32 f_DllBattle_00077FC4(Btl_MonCtx* flow, u8 pokemon, u16 move);
+u32 f_DllBattle_00077FC4(Btl_MonCtx* flow, u32 pokemon, u16 move);
 u32 f_DllBattle_000AD850(u32 move);
 void f_DllBattle_000003A8(u32, u32, u32);
 u32 f_DllBattle_0004FE60(Btl_MonCtx* flow, u8 pokemon);
@@ -390,9 +416,15 @@ u32 f_DllBattle_00050060(Unk_DllBattle_PokeParam* pokemon, u32 value);
 u32 f_DllBattle_00080230(u32 value);
 
 // Callees of the handlers typed from matched drafts.
+struct Unk_00061A04_0007C71C;  // a party: six pokemon and their count
+Unk_00061A04_0007C71C* f_DllBattle_0004F878(Btl_MonCtx* flow, u32 pokemon);
+u8 f_DllBattle_0007FE24(const Unk_00061A04_0007C71C* party);  // its count
+u32 f_DllBattle_000AD930(u16 move);
+u8 f_DllBattle_0004F4C0(Btl_MonCtx* flow, u32 pokemon);
 u32 f_DllBattle_00000420(u32 value, u32 by);
 u32 f_DllBattle_00025F9C(Btl_MonCtx* flow, u8 pokemon, u8 slot, u32 value);
 bool f_DllBattle_000502B0(Btl_MonCtx* flow, u32 value);
+u32 f_DllBattle_00001560(Unk_main_vtable_005DE89C* core, u32 value);  // stub of main:003B3D9C
 void f_DllBattle_00050374(u8 condition, Unk_DllBattle_PokeParam* pokemon, Btl_Condition* out, u8 value);
 u32 f_DllBattle_00050780(Unk_DllBattle_PokeParam* pokemon);
 u32 f_DllBattle_000655BC(u32 type, u32 value);
@@ -402,6 +434,7 @@ void f_DllBattle_0007CBA0(u32* value, u8 by);
 u32 f_DllBattle_0001E624(Btl_MonCtx* flow);
 u32 f_DllBattle_00001ED8(u32 item);
 extern u8 data_DllBattle_000DCDE2[];
+extern u8 data_DllBattle_000DCDFE[];  // seven stat numbers (f_DllBattle_000BDBC4)
 extern u16 data_DllBattle_000DEB9C[];
 extern u8 data_DllBattle_000DCDF2[];
 extern u16 data_DllBattle_000DED18[];

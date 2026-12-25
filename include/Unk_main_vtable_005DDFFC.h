@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "MathTypes.h"
+#include "main/ModelSlotOwners.h"
 #include "main/Unk_Obj17C.h"
 #include "main/ModelInstanceData.h"
 #include "Unk_main_vtable_005DDFEC.h"
@@ -12,6 +13,7 @@ struct Unk_Env_00488A38;
 struct Unk_Gfx_00488A38;
 struct Unk_Rec8_00396570;
 class Unk_00399A70_Sheet;
+struct Unk_main_vtable_005E1318_13C;
 
 struct F32x8 {
     f32 v[8];
@@ -27,19 +29,28 @@ struct F32Blocks {
 // RTTI: gfl::grp::g3d::Object, the root; only its destructor is known.
 class Unk_iface_gfl_grp_g3d_Object {
 public:
+    Unk_iface_gfl_grp_g3d_Object() : m_4(-1), m_8(-1), m_c(-1), m_10(-1), m_14(true), m_18(-1), m_1c(false) {}
     virtual ~Unk_iface_gfl_grp_g3d_Object() {}
+    s32 m_4;   // +0x4 to +0x10: indices, -1 = none
+    s32 m_8;
+    s32 m_c;
+    s32 m_10;
+    bool m_14;
+    s32 m_18;
+    bool m_1c;
 };
 
 // RTTI: gfl::grp::g3d::H3dModel : Object (vtable 005DDFFC, 72 slots, 0x160 bytes, constructor 0x0039BAA4).
 // Slot signatures are those the callers show; the functions and member names are guesses.
 struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     struct EntryA {
-        u8 m_head[0x10];
-        u8 m_body[0x30];
-        void* Body() { return m_body; }
+        u32 m_flags;    // bit 1: m_mtx was set
+        u8 m_unk4[0xc];
+        Mtx34 m_mtx;    // +0x10
+        void* Body() { return &m_mtx; }
     };
     struct EntryB {
-        u8 m_data[0x30];
+        Mtx34 m_mtx;
     };
 
     Unk_main_vtable_005DDFFC();
@@ -90,7 +101,7 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     virtual void vf45(u32 a1, u32 a2);
     virtual void vf46(u32 a1, u32 a2, u32 a3);
     virtual s32 vf47(s32 a1);
-    virtual void vf48(u32 a1, u32 a2);
+    virtual void vf48(u32 a1, void *a2);
     virtual void vf49(u32 a1, u32 a2);
     virtual void vf50(u32 a1);
     virtual void vf51(u32 a1, f32 a2);
@@ -107,7 +118,7 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     virtual void vf62(u32 a1);
     virtual void vf63(u32 a1);
     virtual void vf64(u32 a1, u32 a2);
-    virtual void vf65(void* a1, void* a2, void* a3, s32 a4, const void* a5);
+    virtual void vf65(ModelSlotOwners owners, void* resource, s32 index, const void* desc);  // creates the model
     virtual void vf66(void* a1, void* a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual void vf67(u32 a1);
     virtual void vf68(u32 a1, u32 a2);
@@ -126,32 +137,29 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     }
     ModelCommand *GetCommands() const { return m_2c != 0 ? m_2c->m_c : 0; }
 
-    void* m_4;  // +0x4
-    void* m_8;  // +0x8
-    void* m_c;  // +0xC
-    u32 m_10;  // +0x10
-    void* m_14;  // +0x14
-    u8 m_pad18[0x4];  // +0x18
-    void* m_1c;  // +0x1C
     ModelResRef m_20;  // +0x20
     ModelRes* m_28;  // +0x28
     Unk_main_vtable_005DDFEC* m_2c;  // +0x2C
     ModelMaterialState* m_30;  // +0x30
     u32 m_34;  // +0x34
-    u8 m_38[0xC];  // +0x38
+    u8 m_38[0x4];  // +0x38
+    u32 m_3c;  // +0x3C
+    u32 m_40;  // +0x40
     EntryA* m_entriesA;  // +0x44
     u32 m_48;  // +0x48
     EntryB* m_entriesB;  // +0x4C
-    u8 m_pad50[0x8];  // +0x50
+    u32 m_50;  // +0x50
+    u32 m_54;  // +0x54
     u32 m_58;  // +0x58
-    void* m_5c;  // +0x5C
-    u8 m_pad60[0x8];  // +0x60
+    u8* m_5c;  // +0x5C, one bit per mesh id
+    u32 m_60;  // +0x60
+    u8 m_64;  // +0x64
     ModelColor** m_68;  // +0x68, six per material
     Unk_00399A70_Sheet* m_6c;  // +0x6C, one per material
     ModelDrawEntry* m_70;  // +0x70
     u32 m_74;  // +0x74
     u8* m_78;  // +0x78, the layer of each material
-    void** m_7c;  // +0x7C, one per material
+    ModelShaderProgram** m_7c;  // +0x7C, one per material
     ModelTextureSet* m_80;  // +0x80, one per material
     F32x8 m_block84;  // +0x84, with m_blockA4 the model matrix (Unk_Mtx34)
     F32x4 m_blockA4;  // +0xA4
@@ -165,7 +173,7 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     f32 m_fc;
     Unk_Mtx34 m_100;  // +0x100, m_84 without its translation
     Vec3 m_130;  // +0x130, the translation of the model matrix
-    void* m_13c;  // +0x13C
+    Unk_main_vtable_005E1318_13C* m_13c;  // +0x13C
     Unk_main_vtable_005DDF40* m_140;  // the manager it is bound to
     u32 m_144;
     u32 m_148;

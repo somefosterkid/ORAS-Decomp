@@ -1,15 +1,14 @@
 //! 0x004CB1C8 sub_main_004CB1C8
 #include "types.h"
-#include "main/Unk_sub_main_004CB1C8_Arg0.h"
+#include "Unk_main_vtable_005E0F20.h"
+#include "main/sub_main_004CB1C8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
 
 
 extern "C" f32 sub_main_004CA38C();
 
-extern "C" f32 sub_main_004CB1C8(Unk_sub_main_004CB1C8_Arg0 *arg0) {
-    if (arg0->m_90 == 0) {
+extern "C" f32 sub_main_004CB1C8(Unk_main_vtable_005E0F20 *arg0, u32) {
+    if (arg0->anims == 0) {
         return 0.0f;
     }
     return sub_main_004CA38C();

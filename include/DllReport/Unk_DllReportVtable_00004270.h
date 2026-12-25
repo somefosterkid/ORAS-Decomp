@@ -32,7 +32,20 @@ struct Unk_DllReportVtable_00004270_Poly {
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    u8 pad_4[0x34];
+    struct Unk_main_FieldHolder *m_4;  // +0x4
+    struct Unk_main_FieldWorld **m_8;  // +0x8, the save blocks
+    void *m_c;
+    struct Unk_main_UnitOwnData *m_10;
+    u8 *m_14;
+    struct Unk_main_FieldWorld *m_18;
+    u8 *m_1c;
+    u8 *m_20;
+    u8 *m_24;
+    struct Unk_main_FieldWorld *m_28;
+    struct Unk_sub_0012FF58_Arg0 *m_2c;
+    struct Unk_main_FieldWorld *m_30;
+    s8 m_34;
+    u8 pad_35[0x3];
     Unk_DllReportVtable_00004270_Poly_38 *m_38;  // +0x38, landlint_m2c owner fold
     u8 pad_3C[0x4];
     u8 *m_40;  // +0x40, landlint_m2c owner fold

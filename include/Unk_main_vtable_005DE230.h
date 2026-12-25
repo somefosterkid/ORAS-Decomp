@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include "HeapNew.h"
+#include "Unk_main_vtable_005DD6F8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE230_Poly {
@@ -20,11 +22,32 @@ struct Unk_main_vtable_005DE230_Poly {
     virtual void vf10();
 };
 
+// what m_34 points at (name ours): slot 4 is told what 0x003A113C was given
+struct Unk_main_vtable_005DE230_Listener {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(class Unk_main_vtable_005DE230 *system, void *a2, s32 a3, f32 f, s32 a4);
+};
+
+// what a map system is set up from (0x003A0494 reads m_c and m_16)
+struct Unk_main_vtable_005DE230_Desc {
+    void *m_0;
+    u32 m_4;
+    u32 m_8;
+    void *m_c;
+    u32 m_10;
+    u8 m_14;
+    u8 m_15;
+    u8 m_16;
+};
+
 // module code.bin; vtable of 23 slots
 // RTTI: gfl::grp::map::System
 class Unk_main_vtable_005DE230 {
 public:
-    Unk_main_vtable_005DE230();  // ctor code.bin:003A10E0
+    Unk_main_vtable_005DE230();  // ctor code.bin:0x003A136C
     virtual ~Unk_main_vtable_005DE230();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
@@ -40,7 +63,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14(u32 a1, u32 a2, u32 a3);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
-    virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound from code)
+    virtual void vf16(u32 a1, Unk_main_Heap *heap);  // slot 16 (parameters: lower bound from code)
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
@@ -53,7 +76,7 @@ public:
     u8 m_7;  // +0x7, 2 fn
     void * m_8;  // +0x8, 4 fn
     Vec3 m_c;  // +0xc, 4 fn (m_c, m_10, m_14 as floats)
-    Unk_main_vtable_005DE230_Poly* m_18;  // +0x18, 3 fn
+    Unk_main_vtable_005DD6F8 *m_18;  // +0x18, 3 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];
     u32 m_20;  // +0x20, 1 fn
@@ -61,7 +84,7 @@ public:
     u32 m_28;  // +0x28, 4 fn
     void * m_2c;  // +0x2c, 3 fn
     u32 m_30;  // +0x30, 1 fn
-    Unk_main_vtable_005DE230_Poly *m_34;  // +0x34, 3 fn, slots called 0xc,0x10
+    Unk_main_vtable_005DE230_Listener *m_34;  // +0x34, 3 fn, slots called 0xc,0x10
     void * m_38;  // +0x38, 3 fn
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 3 fn
@@ -93,21 +116,7 @@ public:
     u32 m_a0;  // +0xa0
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 2 fn
-    void * m_ac;  // +0xac, 2 fn
-    void * m_b0;  // +0xb0, 2 fn
-    u8 unk_B4[0x112];
-    u16 m_1c6;  // +0x1c6, 1 fn
-    u8 unk_1C8[0x2a0];
-    void * m_468;  // +0x468, 2 fn
-    u32 m_46c;  // +0x46c, 2 fn
-    u8 unk_470[0x8];
-    u32 m_478;  // +0x478, 1 fn
-    u32 m_47c;  // +0x47c, 1 fn
-    u8 unk_480[0x4];
 };
 
-// allocated with size 0x484 at 1 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_main_vtable_005DE230_size_check[(sizeof(Unk_main_vtable_005DE230) == 0x484) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// base of field::MapBlock (0x484 bytes); its constructor clears the members up to +0xa8.
 #endif

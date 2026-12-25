@@ -4,9 +4,9 @@
 #include "DllField/Unk_DllField_vtable_00106C94.h"
 static __forceinline void Finalize(Unk_DllField_vtable_00106C94 *self) {
     for (u32 i = 0; i < 10; i++) {
-        if (self->m_38f0[i] != 0) {
-            self->m_38f0[i]->Release();
-            self->m_38f0[i] = 0;
+        if (self->m_38F0[i] != 0) {
+            self->m_38F0[i]->Release();
+            self->m_38F0[i] = 0;
         }
     }
 }

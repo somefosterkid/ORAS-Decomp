@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllBattle:0x000AFC90 sub_DllBattle_000AFC90
 #include "types.h"
+struct Btl_Rec38;
 #include "DllBattle/sub_DllBattle_00050B20.h"
 #include "DllBattle/sub_DllBattle_00050DC0.h"
 #include "DllBattle/sub_DllBattle_00058C4C.h"
@@ -17,7 +18,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 
 
-extern "C" void sub_DllBattle_000AFC90(undefined4 param_1,Unk_DllBattle_ObjOwner *param_2,uint param_3)
+extern "C" void sub_DllBattle_000AFC90(Btl_Rec38 *param_1,Unk_DllBattle_ObjOwner *param_2,uint param_3)
 {
   byte cVar1;
   uint uVar2;

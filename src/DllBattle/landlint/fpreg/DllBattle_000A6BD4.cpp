@@ -1,8 +1,7 @@
 //@flags: fpreg
 //! DllBattle:0x000A6BD4 sub_DllBattle_000A6BD4
 #include "types.h"
-#include "proto/sub_DllBattle_00000188.h"
-#include "DllBattle/sub_DllBattle_000001A8.h"
+#include "glob/Unk_data_DllBattle_0000F474.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -85,17 +84,16 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" s32 sub_DllBattle_000528BC(s32 a0, s32 a1);
+#include "DllBattle/sub_DllBattle_000528BC.h"
 
 
 
-#include "glob/Unk_data_DllBattle_0000F474.h"
 extern Unk_data_DllBattle_0000F474 data_DllBattle_0000F474;
 
-extern "C" void sub_DllBattle_000A6BD4(s32 arg0, s32 arg1, s32 arg2) {
-    sub_DllBattle_00000188(data_DllBattle_0000F474.m_28, arg1, data_DllBattle_0000F474.m_c);
+extern "C" void sub_DllBattle_000A6BD4(void *arg0, s32 arg1, const Unk_DllBattle_MsgTarget *arg2) {
+    sub_00139A34(data_DllBattle_0000F474.m_14[5], arg1, data_DllBattle_0000F474.m_c);
     data_DllBattle_0000F474.m_7e = 1;
     sub_DllBattle_000528BC(data_DllBattle_0000F474.m_c, arg2);
     data_DllBattle_0000F474.m_7e = 0;
-    sub_DllBattle_000001A8(data_DllBattle_0000F474.m_8, arg0, data_DllBattle_0000F474.m_c);
+    sub_0013D2D8(data_DllBattle_0000F474.m_8, arg0, data_DllBattle_0000F474.m_c);
 }

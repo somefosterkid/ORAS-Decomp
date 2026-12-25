@@ -1,6 +1,7 @@
 //@flags: fpregO2
 //! DllBattle:0x0007A56C sub_DllBattle_0007A56C
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_this_00005DF4.h"
 #include "DllBattle/Unk_sub_DllBattle_0007A56C_Arg0_0.h"
 #include "DllBattle/Unk_sub_DllBattle_0007A56C_Arg0.h"
 #include "DllBattle/StateTrace.h"
@@ -9,10 +10,10 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBattle_000AB7B8(s32 a0, s32 a1, s32 a2);
+extern "C" s32 sub_DllBattle_000AB7B8(s32 a0, Unk_DllBattle_this_00005DF4 *a1, s32 a2);
 
 
-extern "C" void sub_DllBattle_0007A56C(Unk_sub_DllBattle_0007A56C_Arg0 *arg0, s32 arg1) {
+extern "C" void sub_DllBattle_0007A56C(Unk_sub_DllBattle_0007A56C_Arg0 *arg0, Unk_DllBattle_this_00005DF4 *arg1) {
     if (data_DllBattle_00109364.m_step != 0xB2A) {
         data_DllBattle_00109364.m_step = 0xB2A;
     }

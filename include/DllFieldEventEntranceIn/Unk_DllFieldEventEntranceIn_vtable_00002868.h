@@ -19,7 +19,7 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u32 m_64;  // +0x64, 1 fn
+    s32 m_64;  // +0x64, frames of the spin (0x20 = done), converted to float signed
 };
 
 // 32-bit layout: at least 0x68 bytes (highest member seen); allocation sites disagree or are absent

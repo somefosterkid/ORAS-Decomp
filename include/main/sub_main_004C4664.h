@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" int sub_main_004C4664(void *a0, s32 a1);
+struct Unk_main_004C4664_Obj;
+extern "C" void sub_main_004C4664(Unk_main_004C4664_Obj *a0, const void *matrix);
 
 #endif

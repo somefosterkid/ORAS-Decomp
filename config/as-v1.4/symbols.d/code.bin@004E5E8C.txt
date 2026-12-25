@@ -2,6 +2,7 @@
 _Z12sub_004E7168Pv = code.bin:0x004E7168
 _Z12sub_004E76B8v = code.bin:0x004E76B8
 _ZnajP13Unk_main_Heapj = code.bin:0x004F2D98
+__ARM_common_memclr4_6 = code.bin:0x004F2E34
 _ZTV16EventLaunchEvent = code.bin:0x0050DFA0
 _ZTV18EventLaunchEvent50 = code.bin:0x0050DFA0
 _ZTV24Unk_main_vtable_0050DFA8 = code.bin:0x0050DFA0

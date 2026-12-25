@@ -1,10 +1,16 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// edited by hand (g6t4612), do not regenerate; was typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLUSR113_VTABLE_00002060_H
 #define INCLUDE_UNK_DLLUSR113_VTABLE_00002060_H
 
 #include "types.h"
 #include "Unk_main_Member3AA8B8.h"
 #include "Vec3.h"
+#include "Unk_main_vtable_005E079C.h"
+
+struct Unk_DllUSR113_SaveRoot {
+    u8 unk_0[0x12ec];
+    Unk_main_vtable_005E079C m_12ec;
+};
 
 // g6t997 (0x00000660): one state byte per spot (1 = done, 2 = set), read and written as a whole block
 // (word aligned: the game copies the block with vldm/vstm and ldm/stm)
@@ -22,16 +28,22 @@ struct Unk_DllUSR113_SpotList {
     void* m_36c0;
 };
 struct Unk_DllUSR113_Level1C {
-    u8 unk_0[0x20];
+    Unk_DllUSR113_SaveRoot *m_0;
+    u8 unk_4[0x1c];
     Unk_DllUSR113_SpotList* m_20;
 };
 struct Unk_DllUSR113_Level60 {
     u8 unk_0[0x1c];
     Unk_DllUSR113_Level1C* m_1c;
 };
+struct Unk_main_Heap;
 struct Unk_DllUSR113_Owner {
-    u8 unk_0[0x60];
+    u8 unk_0[0x4];
+    Unk_main_Heap *m_4;
+    u8 unk_8[0x58];
     Unk_DllUSR113_Level60* m_60;
+    u8 unk_64[0x8c];
+    u16 m_f0;
 };
 
 // module DllUSR113; vtable of 14 slots
@@ -53,8 +65,8 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    void * m_4;  // +0x4, 2 fn
-    void * m_8;  // +0x8, 2 fn
+    Unk_DllUSR113_Owner *m_4;  // +0x4, 2 fn
+    Unk_DllUSR113_Owner *m_8;  // +0x8, 2 fn
     u32 m_c;  // +0xc, 1 fn
     u8 m_10;  // +0x10, 1 fn
     u8 m_11;  // +0x11, 3 fn
@@ -62,7 +74,7 @@ public:
     Unk_DllUSR113_SpotStates *m_14;  // +0x14, 3 fn (g6t997: the spot states)
     Unk_main_Member3AA8B8 m_18;  // +0x18: member object, the destructor destroys it
     u8 unk_19[0xF];
-    void * m_28;  // +0x28, 2 fn
+    void **m_28;  // +0x28, 2 fn
     s32 m_2c;  // +0x2c, 3 fn (g6t997: number of spots in m_30)
     Vec3 *m_30;  // +0x30, 2 fn (g6t997: spot positions)
     void *m_34;  // +0x34, 1 fn (g6t997: object list walked by 0x00000180)

@@ -8,6 +8,7 @@ class Unk_DllBattle_35D98_Select : public Unk_DllBattle_4DE0C_Step {
 public:
     u8 unk_4[0xdc - 4];
     u8 m_dc;
+    u8 GetDC() const;  // removed getter of m_dc
     u8 m_dd;
 };
 

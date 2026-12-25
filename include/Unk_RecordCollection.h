@@ -24,10 +24,5 @@ struct Unk_RecordCollection {
 };
 
 // Exact size 0x6C (allocated in 0x00106B24, published to 0x005F46FC by 0x0010AE5C).
-struct Unk_ScriptEngineContext {
-    u8 pad_00[0x0C];
-    void* owner_0c;              // +0x0C: back-pointer to owner object
-    u8 pad_10[0x5C];
-};
 
 #endif

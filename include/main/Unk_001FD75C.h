@@ -23,6 +23,15 @@ struct Unk_001FD75C_Handle {
     u32 m_4;
 };
 
+// the id of a message: 8 bytes (assigned by armcc's own 8 byte copy, so the member is a byte array)
+class Unk_001FD75C_MessageId {
+public:
+    Unk_001FD75C_MessageId();                            // 0x00200B4C
+    explicit Unk_001FD75C_MessageId(const u8 *data);     // 0x00200B24
+
+    u8 m_data[8];
+};
+
 struct Unk_001FD75C_Msg {
     u32 m_0;
     u32 m_size;
@@ -64,9 +73,9 @@ public:
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual s32 vf8(u32 id, u32 kind, Unk_001FD75C_Handle *handle, u32 a4, void *buf, u32 size, u8 *work);
+    virtual s32 vf8(u32 id, u32 kind, const void *messageId, u32 idSize, void *buf, u32 size, u8 *work);
     virtual void vf9();
-    virtual s32 vf10(u32 id, Unk_001FD75C_Handle *handle, u32 a3, u32 a4);
+    virtual s32 vf10(u32 id, const void *messageId, u32 idSize, u32 a4);
 
     u32 m_4;
     u8 m_8;

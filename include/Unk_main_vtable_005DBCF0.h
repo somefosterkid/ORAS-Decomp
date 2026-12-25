@@ -20,6 +20,7 @@ class Unk_main_vtable_005DBCF0 {
 public:
     virtual ~Unk_main_vtable_005DBCF0();  // slots 0,1
     virtual void vf2();  // slot 2
+    static void operator delete(void *) {}  // the deleting destructor (0x00318DA0) frees nothing itself
     void * m_4;  // +0x4, 2 fn: what the items are given back to
     u8 unk_8[0x4];
     nw::ut::AllocMoveArray<Unk_main_vtable_005DBCF0_Item> m_c;  // +0xc .. +0x1b

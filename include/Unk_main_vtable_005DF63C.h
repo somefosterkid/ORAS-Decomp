@@ -4,10 +4,11 @@
 
 #include "types.h"
 #include "iface/Unk_iface_xy_system_event_SystemEventListener.h"
+#include "main/Unk_main_CalendarTime.h"
 
 
-class Unk_main_vtable_005D888C;
-class Unk_main_vtable_005E097C;
+struct Unk_main_PlayData_Player;
+struct Unk_main_struct_0045EE40;
 
 // module code.bin; vtable of 10 slots
 // RTTI: ...::PlayData
@@ -24,11 +25,11 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual ~Unk_main_vtable_005DF63C();  // slots 8,9
-    u32 m_4;  // +0x4, 1 fn
-    Unk_main_vtable_005E097C *m_8;  // +0x8, 1 fn  // fieldinfer: was u32, 5 fn (asm)
+    Unk_main_PlayData_Player *m_4;  // +0x4, first constructor argument
+    Unk_main_struct_0045EE40 *m_8;  // +0x8, second constructor argument
     u32 m_c;  // +0xc, 1 fn
     u8 m_10;  // +0x10, 1 fn
-    u8 m_11;  // +0x11, 1 fn
+    bool m_11;  // +0x11
     u8 unk_12[0x1];
     u8 m_13;  // fieldinfer: +0x13, 1 fn (asm)
     u16 m_14;  // +0x14, 2 fn
@@ -42,9 +43,8 @@ public:
     u8 unk_2D[0x3];
     u32 m_30;  // +0x30, 1 fn
     u8 unk_34[0x4];
-    u32 m_38;  // +0x38, 2 fn
-    u32 m_3c;  // +0x3c, 2 fn
-    Unk_main_vtable_005D888C *m_40;  // +0x40, 1 fn  // fieldinfer: was u32, 6 fn (asm)
+    Unk_main_CalendarTime m_38;  // +0x38, time of the last update (slot 0 stores the current time)
+    s32 m_40;  // +0x40, step counter: reset at 5, set to 4 while a member is infected
     u32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
     u32 m_48;  // fieldinfer: +0x48, 1 fn (asm)
     u32 m_4c;  // +0x4c, 1 fn

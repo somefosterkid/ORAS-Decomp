@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" u32 sub_main_003F10EC(void *a0);
+struct Unk_sub_main_0046DB04_temp_r5;
+extern "C" u32 sub_main_003F10EC(Unk_sub_main_0046DB04_temp_r5 *a0);
 
 #endif

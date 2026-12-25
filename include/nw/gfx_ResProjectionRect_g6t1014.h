@@ -13,11 +13,45 @@ struct ProjectionRect {
     f32 m_Height;                // +0x04
     Vec2f m_Center;              // +0x08
 };
-struct ResProjectionRectData {
+// what every projection resource starts with (0x004C3FB0 writes both clip distances through the same members)
+struct ResProjectionUpdaterData {
+    enum { TYPE_PERSPECTIVE = 0x20000000, TYPE_FRUSTUM = 0x40000000 };
     u32 m_TypeInfo;
     f32 m_Near;                  // +0x04
     f32 m_Far;                   // +0x08
+};
+struct ResPerspectiveProjectionData : public ResProjectionUpdaterData {
+    f32 m_AspectRatio;           // +0x0c
+    f32 m_Fovy;                  // +0x10
+};
+struct ResProjectionRectData : public ResProjectionUpdaterData {
     ProjectionRect m_Rect;       // +0x0c
+};
+// the default center the projection builders copy (two words moved together)
+struct ProjectionDefaultCenter {
+    f32 x;
+    f32 y;
+};
+// the bits of a float: the builders copy these as whole words, not through the VFP
+struct ProjectionValue {
+    u32 m_Bits;
+};
+// ResProjectionRectData as the builders make it (0x00305EC8, 0x00309570): plain data, so new T() clears all seven words
+struct ProjectionRectDefaultData {
+    u32 m_TypeInfo;
+    ProjectionValue m_Near;
+    ProjectionValue m_Far;
+    ProjectionValue m_AspectRatio;
+    ProjectionValue m_Height;
+    ProjectionDefaultCenter m_Center;
+};
+// ResPerspectiveProjectionData as the builder makes it (0x0030A784): plain data, cleared by new T()
+struct ProjectionPerspectiveDefaultData {
+    u32 m_TypeInfo;
+    ProjectionValue m_Near;
+    ProjectionValue m_Far;
+    ProjectionValue m_AspectRatio;
+    ProjectionValue m_Fovy;
 };
 class ProjectionResSource {
 public:

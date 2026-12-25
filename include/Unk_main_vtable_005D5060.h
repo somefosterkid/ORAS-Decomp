@@ -1,14 +1,15 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D5060_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D5060_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D63E8.h"
 
 
 // module code.bin; vtable of 9 slots
 // RTTI: nn::nex::GameSession
 //   base ...::_DDL_GameSession at +0x0
-class Unk_main_vtable_005D5060 {
+class Unk_main_vtable_005D5060 : public Unk_main_vtable_005D63E8 {
 public:
     virtual ~Unk_main_vtable_005D5060();  // slots 0,1
     virtual void vf2();  // slot 2

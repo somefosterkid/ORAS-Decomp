@@ -5,12 +5,24 @@
 
 // The 0x4c-byte render target description (the Kg prefix is its first user).
 struct KgTargetDesc {
-    KgTargetDesc()
-        : m_0(2), m_c(0x8058), m_10(0), m_14(0x20000), m_18(0), m_1c(0), m_20(0), m_24(0), m_28(1), m_2c(0x2000000),
-          m_30(0), m_34(0), m_38(1)
-    {
+    // members in declaration order (code.bin 0x00488A38 stores them in runs of stm)
+    KgTargetDesc() { Init(); }
+    void Init() {
+        m_0 = 2;
         m_4 = 0x200;
         m_8 = 0x100;
+        m_c = 0x8058;
+        m_10 = 0;
+        m_14 = 0x20000;
+        m_18 = 0;
+        m_1c = 0;
+        m_20 = 0;
+        m_24 = 0;
+        m_28 = 1;
+        m_2c = 0x2000000;
+        m_30 = 0;
+        m_34 = 0;
+        m_38 = 1;
         m_3c = 0.0f;
         m_40 = 1.0f;
         m_44 = 4;

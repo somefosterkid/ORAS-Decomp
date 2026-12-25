@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-struct Ent { int a; int b; int pad[2]; int v; };
+struct Ent { int a; int b; int pad[2]; void *v; };
 
 #endif

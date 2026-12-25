@@ -35,8 +35,7 @@ struct ResAnimTargetMemberData : public ResAnimGroupMemberData {
         OBJECT_AMBIENT_LIGHT = 16,
         OBJECT_FOG = 17
     };
-    u32 m_ObjectKind;     // +0x10
-    u32 m_MemberIndex;    // +0x14
+    // the kind is the base's m_ObjectType; its m_ValueOffset is the index of the written member (0 = the first)
 };
 
 // the function object: only the member it writes
@@ -73,7 +72,7 @@ struct ResViewUpdaterData {
     enum { TYPE_ROTATE = 0x20000000, TYPE_LOOKAT = 0x40000000 };
     static const u32 TYPE_AIM = 0x80000000U;
     u32 m_TypeInfo;
-    u8 m_Pad04[4];
+    u32 m_Flags;
     Vec3 m_Target;                // +0x08: a rotation for the rotate kind
 };
 struct ResAimViewUpdaterData : public ResViewUpdaterData {

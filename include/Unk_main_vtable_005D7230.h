@@ -4,6 +4,7 @@
 
 #include "nn/nex/StepSequenceJob.h"
 #include "types.h"
+#include "Unk_main_vtable_005D5394.h"
 
 
 // module code.bin; vtable of 14 slots
@@ -11,10 +12,13 @@
 //   base ...::StepSequenceJob at +0x0
 class Unk_main_vtable_005D7230 : public nn::nex::StepSequenceJob {  // nn::nex::JobTerminateFacade
 public:
+    virtual ~Unk_main_vtable_005D7230();  // slots 0,1
     virtual void vf13();  // slot 13
     u8 unk_5C[0xc];
     void * m_68;  // +0x68, 1 fn
-    u8 unk_6C[0x24];
+    u8 unk_6C[0x4];
+    Unk_main_vtable_005D5394 m_70;  // +0x70
+    u8 unk_8C[0x4];
     u32 m_90;  // +0x90, 1 fn
     u8 m_94;  // +0x94, 1 fn
     u8 unk_95[0x3];

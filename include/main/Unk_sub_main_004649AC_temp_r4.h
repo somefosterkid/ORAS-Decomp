@@ -14,6 +14,9 @@ struct Unk_sub_main_004649AC_temp_r4 {
     s8 m_c;
     s8 m_d;
     s16 m_e;
+    s32 m_10;
+    u8 pad_14[0x14];
+    u32 m_28;          // +0x28: +0x30 of the owner
 };
 
 #endif

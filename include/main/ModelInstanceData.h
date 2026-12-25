@@ -8,6 +8,7 @@
 #include "main/PicaCommandReader.h"
 
 struct Unk_ShaderBoolMesh;
+struct Unk_ResNameSet;
 
 struct ModelColorBits {
     u32 r : 8;
@@ -60,7 +61,11 @@ struct ModelTextureRes {
 
 // uniform registers of a material's shader
 struct ModelUniformMap {
-    u8 m_unk00[0xF6];
+    u8 m_unk00[0xCE];
+    u8 m_textureMatrix;  // +0xCE, eight rows
+    u8 m_unkCF[0x17];
+    u8 m_textureOffset;  // +0xE6
+    u8 m_unkE7[0xF];
     u8 m_diffuse;  // +0xF6
     u8 m_unkF7[7];
     u8 m_ambient;  // +0xFE
@@ -78,6 +83,8 @@ struct ModelShaderRes {
     f32 m_88;
     u8 m_unk8C[0x3C];
     PicaCommandList m_commands;  // +0xC8, sets the material's uniforms
+    u8 m_unkD0[0x3C];
+    Unk_ResNameSet *m_userData;  // +0x10C
 };
 
 struct ModelMaterialRes {
@@ -90,12 +97,14 @@ struct ModelMaterialRes {
 
 struct ModelMeshRes {
     u16 m_materialIndex;
-    u8 m_unk2[4];
+    u8 m_unk2[2];
+    u16 m_id;  // +0x4, the bit 0x004CD040 tests
     u16 m_flags;  // +0x6, bits 8 and 9: the layer
     u8 m_unk8[8];
     Unk_ShaderBoolMesh *m_parts;  // +0x10
     u32 m_partNum;  // +0x14
-    u8 m_unk18[0x20];
+    u8 m_unk18[0x1C];
+    Unk_ResNameSet *m_userData;  // +0x34
 };
 
 struct ModelResHead {
@@ -143,22 +152,26 @@ struct ModelResRef {
 // how one texture unit gets its coordinates
 struct ModelTextureCoord {
     u8 m_flags;    // bit 0: changed
-    u8 m_unk1;
-    u8 m_mapping;  // 0: from the vertices, 1 and 2: generated
-    u8 m_unk3;
+    u8 m_convention;  // 0..2: which tool's order of scale, rotation and translation; other: no transformation
+    u8 m_mapping;  // 0: from the vertices, 1: view, 2: normals, 3 and 4: projected by a camera
+    s8 m_camera;   // the camera that projects, -1: the scene's own
     nw::lyt::Vec2 m_scale;
     f32 m_rotation;
     nw::lyt::Vec2 m_translation;
 };
 
 struct ModelMaterialParams {
-    u8 m_unk00[0x94];
+    Vec4 m_rows[8];  // the texture matrices' rows as code.bin 0x0031E108 computes them
+    Vec4 m_offset;  // +0x80
+    u8 m_hasOffset;  // +0x90, m_offset has to be written too
+    u8 m_unk91[3];
     ModelTextureCoord m_coords[3];  // +0x94
     __forceinline void SetCoord(s32 unit, const ModelTextureCoord &coord) { m_coords[unit] = coord; }
     __forceinline void SetScale(s32 unit, const nw::lyt::Vec2 &scale) { CopyVec2(m_coords[unit].m_scale, scale); }
     __forceinline void SetTranslation(s32 unit, const nw::lyt::Vec2 &translation) {
         CopyVec2(m_coords[unit].m_translation, translation);
     }
+    __forceinline void SetRotation(s32 unit, f32 rotation) { m_coords[unit].m_rotation = rotation; }
     // both members are read before either is written (the game copies them with vldmia / vstmia)
     static __forceinline void CopyVec2(nw::lyt::Vec2 &d, const nw::lyt::Vec2 &s) {
         f32 x = s.x;
@@ -170,12 +183,20 @@ struct ModelMaterialParams {
 
 struct ModelMaterialState {
     u16 m_flags;  // which of the values below the commands have to set
-    u8 m_unk02[0x22];
+    u8 m_unk02[6];
+    u32 m_stageColors;  // +0x8, four bits for each combiner stage: which of m_colors it takes
+    u8 m_unk0C[0x14];
+    u16 m_lightIndex;  // +0x20
+    u8 m_unk22[2];
     ModelColorBits m_colors[6];  // +0x24
     u8 m_unk3C[4];
-    ModelColorU8 m_diffuse;  // +0x40
+    union {
+        ModelColorU8 m_diffuse;  // +0x40
+        u32 m_diffuseWord;
+    };
     ModelColorU8 m_ambient;  // +0x44
-    u8 m_unk48[8];
+    ModelColorU8 m_color48;
+    ModelColorU8 m_color4C;
     ModelColorBits m_blendColor;  // +0x50
     ModelMaterialParams m_params;  // +0x54
     ModelColorBits m_borderColors[3];  // +0x130
@@ -184,6 +205,7 @@ struct ModelMaterialState {
     __forceinline void SetTranslation(s32 unit, const nw::lyt::Vec2 &translation) {
         m_params.SetTranslation(unit, translation);
     }
+    __forceinline void SetRotation(s32 unit, f32 rotation) { m_params.SetRotation(unit, rotation); }
 };
 
 // the textures of a material and which of them are set, one byte each

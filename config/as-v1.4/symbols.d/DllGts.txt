@@ -1,2 +1,8 @@
 # DllGts: names for match.py (tools/g6/symbols.py add)
 _ZN24Unk_main_vtable_005DCCE8D2Ev = DllGts:0x000008A4
+_ZTV26Unk_DllGts_vtable_000201F0 = DllGts:0x000201E8
+_ZTV26Unk_DllGts_vtable_00020230 = DllGts:0x00020228
+_ZTV26Unk_DllGts_vtable_00020240 = DllGts:0x00020238
+_ZTV26Unk_DllGts_vtable_00020290 = DllGts:0x00020288
+_ZTV26Unk_DllGts_vtable_000202B0 = DllGts:0x000202A8
+_ZTV26Unk_DllGts_vtable_000202E0 = DllGts:0x000202D8

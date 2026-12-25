@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllField_0008BEA4(void *a0, s32 a1, u32 a2);
+struct Unk_F36Table8C;
+extern "C" u32 sub_DllField_0008BEA4(Unk_F36Table8C *a0, s32 a1, u32 a2);
 
 #endif

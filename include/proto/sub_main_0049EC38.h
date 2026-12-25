@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0049EC38(void *a0, s32 a1, s32 a2);
+struct Unk_main_Heap;
+extern "C" void sub_main_0049EC38(void *a0, Unk_main_Heap *a1, Unk_main_Heap *a2);
 
 #endif

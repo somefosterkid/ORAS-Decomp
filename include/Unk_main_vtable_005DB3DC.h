@@ -37,7 +37,7 @@ struct Unk_main_vtable_005DB3DC_Poly {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3(u32 a1, u32 a2, u32 a3);
+    virtual void vf3(s64 position, s32 origin);  // seeks
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
@@ -45,7 +45,7 @@ struct Unk_main_vtable_005DB3DC_Poly {
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11(u32 a1, u32 a2, u32 a3);
+    virtual s32 vf11(void *dst, u32 size);  // reads
     Unk_main_vtable_005DB3DC_Handle m_4;
 };
 

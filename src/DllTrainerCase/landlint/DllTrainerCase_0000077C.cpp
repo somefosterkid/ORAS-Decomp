@@ -12,7 +12,7 @@ extern "C" u32 sub_DllTrainerCase_0000077C(Unk_sub_DllTrainerCase_0000077C_Arg0 
   
   iVar1 = 0;
   do {
-    if (*(int *)(data_DllTrainerCase_00004028 + iVar1 * 4) == param_2) {
+    if (data_DllTrainerCase_00004028[iVar1] == param_2) {
       sub_DllTrainerCase_000022B0(param_1->m_8,iVar1,0);
       return 0;
     }

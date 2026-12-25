@@ -17,7 +17,11 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x4];
-    void * m_8;  // +0x8, 14 fn
+    union {
+        void * m_8;
+        struct Unk_main_0045EEEC * m_8flags;  // the same object, as 0x0045EEEC reads it
+    };
+     // +0x8, 14 fn
 };
 
 // 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent

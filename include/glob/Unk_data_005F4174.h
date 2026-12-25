@@ -4,9 +4,12 @@
 
 #include "types.h"
 
+struct Unk_main_vtable_005DE154;
+
 struct Unk_data_005F4174 {
-    u8 unk_0[0x8];
-    s32 m_8;
+    f32 m_0;
+    u8 unk_4[4];
+    Unk_main_vtable_005DE154 *m_8;
 };
 
 #endif

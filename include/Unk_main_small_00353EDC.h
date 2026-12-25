@@ -2,6 +2,7 @@
 #define UNK_MAIN_SMALL_00353EDC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE3BC.h"
 #include "MathTypes.h"
 #include "HeapNew.h"
 
@@ -46,11 +47,24 @@ struct Unk_main_0035F938Obj {
 };
 void sub_0035F938(const Unk_main_0035F938Obj *o, u16 *a, u16 *b, u16 *c);
 
+class Unk_main_vtable_005DE3BC;
+struct Unk_main_vtable_005DE400;
+struct Unk_sub_00120D50;
+struct Unk_sub_main_004C8B20_Arg0;
+// one layout of the system object: the view and one more word
+struct Unk_main_0045xxxxSlot {
+    Unk_sub_main_004C8B20_Arg0 *m_0;
+    u32 m_4;
+};
 struct Unk_main_0045xxxxObj {
-    u8 m_unk0[0x28];
-    u32 m_28;
+    u8 m_unk0[4];
+    Unk_main_vtable_005DE3BC **m_4;  // text buffers
+    u8 m_unk8[0x14];
+    Unk_main_0045xxxxSlot *m_1c;
+    u8 m_unk20[8];
+    Unk_main_vtable_005DE400 *m_28;  // message data
     u32 m_2c;
-    void *m_30;
+    Unk_sub_00120D50 *m_30;  // fills a text from another
 };
 u32 sub_00361FFC(Unk_main_0045xxxxObj *o, u32 a, u32 b, u32 c, u32 d);
 u32 sub_00362014(Unk_main_0045xxxxObj *o, u32 a, u32 b, u32 c, u32 d);
@@ -86,16 +100,117 @@ struct Unk_main_LytPane {
     u8 m_unkb5[2];
     u8 m_b7;
 };
+struct Unk_main_vtable_005DE89C;
+struct Unk_main_vtable_005DE400;
+struct Unk_main_sub_00120D7C;
+struct Unk_main_LytFonts;
+
 struct Unk_main_LytRow {
-    void *m_pane;
+    Unk_main_vtable_005DE89C *m_pane;  // the layout of the row
     u32 m_4;
+};
+// the two work strings of a holder
+struct Unk_main_LytStrBufs {
+    Unk_main_vtable_005DE3BC *m_0[2];
+};
+struct Unk_main_LytBlock {
+    u32 m_0;
+    u32 m_4;
+    u8 *m_8;  // allocation
+    u32 m_c;
+};
+// the object a model row drives: only the slots called are typed
+struct Unk_main_LytModel {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48(s32 kind, s32 anim);
+    virtual void vf49();
+    virtual s32 vf50(s32 kind);
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual s32 vf61(s32 kind);
+};
+struct Unk_main_LytAnim {
+    s32 m_0;
+    u32 m_4;
+};
+struct Unk_main_LytModelRow {
+    Unk_main_LytModel *m_0;
+    u32 m_4;
+    Unk_main_LytAnim *m_8;
+    Unk_main_LytAnim *m_c;
+    u32 m_10[3];
 };
 struct Unk_main_LytHolder {
     u8 m_unk0[4];
     void *m_4;
-    u8 m_unk8[0x1c - 8];
+    Unk_main_LytFonts *m_8;
+    s32 *m_c;
+    Unk_main_LytBlock *m_10;
+    u8 m_unk14[0x1c - 0x14];
     Unk_main_LytRow *m_rows;  // +0x1c
-    u8 m_unk20[0x78 - 0x20];
+    u8 m_unk20[0x24 - 0x20];
+    u32 m_24;  // entries of m_c and m_10
+    Unk_main_vtable_005DE400 *m_28;  // message data
+    u8 m_unk2c[0x30 - 0x2c];
+    Unk_main_sub_00120D7C *m_30;  // word set
+    u8 m_unk34[0x48 - 0x34];
+    Unk_main_LytModelRow *m_48;
+    u8 m_unk4c[0x78 - 0x4c];
     u32 m_78;
 };
 void sub_003564E8(Unk_main_LytHolder *o, u8 v);
@@ -146,11 +261,20 @@ void sub_0035DA00(Unk_main_Ptr4 *o);
 void sub_00365234(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3 *v);
 void sub_00365C1C(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3 *v);
 
+#include "main/Unk_main_ClearBits.h"
+
 struct Unk_main_Ctl {
     u8 m_0;
     u8 m_1;
-    u8 m_unk2[0x1c - 2];
+    u8 m_unk2[8 - 2];
+    u32 m_8;       // the used range of m_20
+    s32 m_C;
+    u32 m_10;      // the used range of m_34
+    s32 m_14;
+    u8 m_unk18[4];
     u32 m_1c;
+    Unk_main_ClearBits m_20;
+    Unk_main_ClearBits m_34;
 };
 struct Unk_main_Entry8 {
     u32 m_00;
@@ -174,16 +298,29 @@ struct Unk_main_Rect {
     u16 m_h;
     u8 m_mode;
 };
+struct Unk_QuadImage;
+struct Unk_main_Vec3f_003A346C {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+struct Unk_main_Point2f {
+    f32 x;
+    f32 y;
+};
 struct Unk_main_PairQueue {
     s32 m_count;
     u32 *m_a;
     u32 *m_b;
-    Unk_main_Parent *m_0c;
+    Unk_QuadImage *m_0c;
     u8 m_unk10[0x540 - 0x10];
     Mtx44 m_540;  // three matrices the drawing functions set together (code.bin 0x00383608)
     Mtx44 m_580;
     Mtx44 m_5c0;
-    u8 m_unk600[0xd40 - 0x600];
+    u8 m_unk600[0xd28 - 0x600];
+    u32 m_d28;
+    Unk_main_Vec3f_003A346C m_d2c;
+    Unk_main_Point2f m_d38;
     s16 m_d40;
     s16 m_d42;
     s16 m_d44;
@@ -193,16 +330,22 @@ struct Unk_main_PairQueue {
 struct Unk_main_PairQueueHolder {
     Unk_main_PairQueue *m_queue;
 };
+struct Unk_main_Obj_00142C10;
+struct Unk_main_Obj_00142C10Source {
+    virtual Unk_main_Obj_00142C10 *vf0();
+};
 struct Unk_main_Globals006173F0 {
     u8 m_unk0[0x3];
     u8 m_3;  // +0x3, landlint_m2c owner fold
-    u8 m_unk4[0x44];
+    u8 m_unk4[0x14];
+    struct Unk_main_Obj_00142C10Source *m_18;  // +0x18
+    u8 m_unk1c[0x2c];
     Unk_main_PairQueueHolder *m_48;
     u8 m_unk4C[0x10];
-    s32 m_5c;  // +0x5c, landlint_m2c owner fold
+    void* m_5c;  // +0x5c, landlint_m2c owner fold
     s32 m_60;  // +0x60, landlint_m2c owner fold
     u8 m_unk64[0x8];
-    s32 (*m_6c)(s32 *);  // +0x6c, landlint_m2c owner fold
+    void (*m_6c)(const void *);  // +0x6c, landlint_m2c owner fold
     struct Unk_main_0039D3A8Src *m_70;  // +0x70
     u8 m_unk74[0x4];
     struct Unk_main_0039D3A8Src *m_78;  // +0x78
@@ -402,7 +545,8 @@ struct Unk_main_Owner38 {
 };
 u32 sub_00361E68(Unk_main_Owner38 *o);
 struct Unk_main_OwnerC {
-    u8 m_unk0[0xc];
+    virtual ~Unk_main_OwnerC();
+    u8 m_unk4[0x8];
     Unk_main_Deletable *m_c;
 };
 u32 sub_0036ECC4(Unk_main_OwnerC *o);

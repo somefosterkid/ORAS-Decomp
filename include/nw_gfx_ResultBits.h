@@ -9,6 +9,7 @@ struct EvaluatorResult {
     void SetFailure() { code |= 0x80000000; }
     // the masked word compared signed: armcc keeps the game's ands + bmi (a local for the word gives lsrs + bne)
     bool IsFailure() const { return static_cast<s32>(code & 0x80000000) < 0; }
+    EvaluatorResult &operator|=(EvaluatorResult other) { code |= other.code; return *this; }
     s32 code;
 };
 

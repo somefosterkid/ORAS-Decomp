@@ -11,6 +11,7 @@ struct Unk_DllBattle_Owned6178 {
 // Unknown class (vtable 000E6178); only the destructor is known.
 class Unk_DllBattle_vtable_000E6178 {
 public:
+    Unk_DllBattle_vtable_000E6178() : m_28(0), m_30(1), m_owned34(0), m_owned38(0), m_owned3C(0) {}  // inlined into DllBattle:00033140
     virtual ~Unk_DllBattle_vtable_000E6178();
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf3();  // slot 3 (typeinfer: vtable of 9 slots in the binary)

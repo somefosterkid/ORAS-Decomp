@@ -1,12 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since (g6t3866: the members are the base class's), no longer regenerated
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DD418_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DD418_H
 
 #include "types.h"
 #include "Unk_main_vtable_005DD3F4.h"
 
-
-class Unk_main_flow_00111AFC_A0;
 
 // module code.bin; vtable of 3 slots
 // RTTI: app::tool::TimeIcon
@@ -15,10 +13,7 @@ class Unk_main_vtable_005DD418 : public Unk_main_vtable_005DD3F4 {
 public:
     virtual ~Unk_main_vtable_005DD418();  // slots 0,1
     virtual void vf2();  // slot 2
-    Unk_main_flow_00111AFC_A0 *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    u8 unk_8[0x50];
-    u8 m_58;  // +0x58, 1 fn
 };
 
-// 32-bit layout: at least 0x59 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x80 bytes, all in the base class
 #endif

@@ -15,6 +15,8 @@ public:
     static void operator delete(void *) {}
     explicit Unk_iface_nw_gfx_CameraViewUpdater(nw::os::IAllocator *allocator)
         : m_4(allocator), m_8(false) {}
+    Unk_iface_nw_gfx_CameraViewUpdater(nw::os::IAllocator *allocator, bool isOwner)
+        : m_4(allocator), m_8(isOwner) {}
     virtual ~Unk_iface_nw_gfx_CameraViewUpdater() {}  // slots 0,1
     virtual void vf2() = 0;  // slot 2
     virtual void vf3(u32 a1, u32 a2, u32 a3) = 0;  // slot 3

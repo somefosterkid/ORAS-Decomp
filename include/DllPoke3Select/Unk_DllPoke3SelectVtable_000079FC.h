@@ -39,6 +39,7 @@ public:
 // secondary vptr at +0x74 (vtable DllPoke3Select:00007A3C, 2 slots)
 struct Unk_main_sub_00371E20;
 class Unk_DllPoke3SelectVtable_00007A4C;
+struct Unk_Poke3Select_SetupArgs;
 class Unk_DllPoke3SelectVtable_000079FC : public Unk_main_vtable_005DCCE8, public Unk_iface_app_poke3select_upper_PokeModel_Listener {
 public:
     virtual void vf0();  // slot 0
@@ -54,6 +55,7 @@ public:
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
+    void CreateStarters(Unk_Poke3Select_SetupArgs *args);  // DllPoke3Select:00002130
     Poke3SelectViewInfo *m_78;
     Unk_DllPoke3Select_struct_00002858 *m_7c;  // the choice: m_4 = which set of starters
     void * m_80;  // +0x80, 1 fn

@@ -15,7 +15,7 @@ struct Unk_E62CC_Mid {
 
 struct Unk_E62CC_Arg0 {
     u8 m_pad0[0xC];
-    u32 m_c;
+    void *m_c;
     u8 m_pad10[0x34 - 0x10];
     Unk_E62CC_Mid* m_34;
 };

@@ -1,8 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005E0314_H
 #define INCLUDE_UNK_MAIN_VTABLE_005E0314_H
 
 #include "types.h"
+#include "HeapNew.h"
+#include "Unk_main_vtable_005E02E8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005E0314_Poly {
@@ -31,9 +33,9 @@ public:
     u32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 2 fn
     u32 m_18;  // +0x18, 2 fn
-    u32 m_1c;  // +0x1c, 2 fn
+    Unk_main_Heap *m_1c;  // +0x1c, 2 fn
     u32 m_20;  // +0x20, 1 fn
-    Unk_main_vtable_005E0314_Poly *m_24;  // +0x24, 5 fn, slots called 0x4
+    Unk_main_vtable_005E02E8 *m_24;  // +0x24, 5 fn, slots called 0x4
     Unk_main_vtable_005E0314_Poly *m_28;  // +0x28, 4 fn, slots called 0x4
     Unk_main_vtable_005E0314_Poly *m_2c;  // +0x2c, 2 fn, slots called 0x0,0x8,0xc,0x10
 };

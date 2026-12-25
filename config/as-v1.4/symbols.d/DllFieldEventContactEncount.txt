@@ -1,0 +1,2 @@
+# DllFieldEventContactEncount: names for match.py (tools/g6/symbols.py add)
+_ZTV46Unk_DllFieldEventContactEncountVtable_00001034 = DllFieldEventContactEncount:0x0000102C

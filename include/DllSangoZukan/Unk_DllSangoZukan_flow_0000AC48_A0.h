@@ -5,7 +5,7 @@
 #include "HeapNew.h"
 
 struct Unk_ZukanLink;
-struct Unk_DllSangoZukan_Context;
+struct Unk_ZukanLink;
 // m_18 is a handle of the text object; still u32 as in the kept draft of 0x0000AC48 (TODO: pointer type)
 extern "C" void sub_00365E68(u32 p, u8 v);
 
@@ -19,7 +19,7 @@ struct Unk_DllSangoZukan_flow_0000AC48_A0 {
     }
     // the list screen hands over its shared context
     Unk_DllSangoZukan_flow_0000AC48_A0(Unk_main_Heap *heap, Unk_main_Heap *heap2, u32 a, void *b,
-                                       Unk_DllSangoZukan_Context *ctx)
+                                       Unk_ZukanLink *ctx)
         : m_4(heap), m_8(heap2), m_c(a), m_data10(b), m_ctx14(ctx), m_18(0), m_1c(0), m_20(0), m_24(0), m_26(0), m_28(0),
           m_2a(0), m_2c(0.0f), m_30(0) {
     }
@@ -40,7 +40,7 @@ struct Unk_DllSangoZukan_flow_0000AC48_A0 {
     };
     union {
         Unk_ZukanLink *m_14;
-        Unk_DllSangoZukan_Context *m_ctx14;
+        Unk_ZukanLink *m_ctx14;
     };
     union {
         u32 m_18;

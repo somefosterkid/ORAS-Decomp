@@ -17,12 +17,12 @@ extern "C" undefined4 sub_DllField_000CF0C8(Unk_DllField_vtable_0010B094 *param_
   int iVar1;
   undefined4 uVar2;
   
-  sub_DllField_0006CF10(*(undefined4 *)(param_1->unk_20 + 0x28),1);
-  iVar1 = sub_DllField_0006B910(*(int *)(param_1->unk_20 + 0x28) + 0xe0);
+  sub_DllField_0006CF10(param_1->m_48,1);
+  iVar1 = sub_DllField_0006B910(&param_1->m_48->m_e0);
   switch (iVar1) {
   case 0x53:
       {
-    sub_DllField_0006C7D0(*(int *)(param_1->unk_20 + 0x28) + 0xe0,0);
+    sub_DllField_0006C7D0(&param_1->m_48->m_e0,0);
     return 0xb;
       }
       break;
@@ -34,7 +34,7 @@ extern "C" undefined4 sub_DllField_000CF0C8(Unk_DllField_vtable_0010B094 *param_
       break;
   case 0x57:
       {
-    *(uint *)(param_1->unk_20 + 0x90) = *(uint *)(param_1->unk_20 + 0x90) | 0x4000000;
+    param_1->m_b0 = param_1->m_b0 | 0x4000000;
     uVar2 = 0x38;
       }
       break;

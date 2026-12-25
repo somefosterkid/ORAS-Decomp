@@ -2,6 +2,7 @@
 #ifndef DLLSEQUENCE_UNK_SEQACTOR_H
 #define DLLSEQUENCE_UNK_SEQACTOR_H
 
+#include "types.h"
 #include "Vec3.h"
 
 struct Unk_SeqActor {
@@ -16,10 +17,10 @@ struct Unk_SeqActor {
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(void *handle);
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14();
+    virtual void vf14(s32 a1);
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
@@ -27,9 +28,9 @@ struct Unk_SeqActor {
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
+    virtual void vf22(const Vec3 *a1);
     virtual void vf23(Vec3 *a1);
-    virtual void vf24();
+    virtual void vf24(const Vec3 *a1);
     virtual void vf25(Vec3 *a1);
 };
 

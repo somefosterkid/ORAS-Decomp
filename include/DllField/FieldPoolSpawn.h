@@ -4,6 +4,10 @@
 #include "types.h"
 #include "DllField/FieldPoolState.h"
 
+#if !defined(__ARMCC_VERSION) && !defined(__value_in_regs)
+#define __value_in_regs
+#endif
+
 // What the two spawn functions of the field pool read: the looked-up resource and the made object.
 struct FieldSpawnParam
 {
@@ -35,10 +39,23 @@ struct FieldSpawnRes
     u8 m_54[4];
 };
 
+struct Unk_DllHologramMail_Anim;
+struct Unk_DllHologramMail_AnimList;
+
+// the one model or the model list of a spawned object
+struct FieldSpawnModels
+{
+    u8 unk_00[8];
+    Unk_DllHologramMail_Anim* m_08;
+    Unk_DllHologramMail_AnimList* m_0c;
+};
+
 struct FieldSpawnObj
 {
     u8 unk_00[0x140];
     u32 m_140;
+    u8 unk_144[0xB0];
+    FieldSpawnModels m_1f4;
 };
 
 struct FieldSpawnArea

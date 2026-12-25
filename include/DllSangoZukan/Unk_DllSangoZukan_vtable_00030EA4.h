@@ -4,7 +4,7 @@
 
 #include "types.h"
 #include "HeapNew.h"
-struct Unk_DllSangoZukan_Context;
+struct Unk_ZukanLink;
 
 
 // module DllSangoZukan; vtable of 3 slots
@@ -12,7 +12,7 @@ struct Unk_DllSangoZukan_Context;
 //   base ...::UITouchBarListener at +0x0
 class Unk_DllSangoZukan_vtable_00030EA4 {
 public:
-    void Set(Unk_DllSangoZukan_Context *ctx, u32 *a) {
+    void Set(Unk_ZukanLink *ctx, u32 *a) {
         m_4 = ctx;
         m_8 = a;
     }
@@ -20,7 +20,7 @@ public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    Unk_DllSangoZukan_Context *m_4;  // +0x4, 2 fn
+    Unk_ZukanLink *m_4;  // +0x4, 2 fn
     u32 *m_8;  // +0x8, 1 fn
 };
 

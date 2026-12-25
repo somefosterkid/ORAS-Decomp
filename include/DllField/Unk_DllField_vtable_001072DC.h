@@ -10,7 +10,19 @@ struct Unk_DllField_vtable_001072DC_20 {
     void *m_50;  // the window
 };
 struct Unk_DllField_vtable_001072DC_24 {
-    u8 unk_0[0x1dc];
+    u8 unk_0[0x5c];
+    u8 m_5c;  // +0x5c
+    u8 unk_5D[0x6c - 0x5d];
+    typedef s32 (Unk_DllField_vtable_001072DC_24::*StepFn)(s32 phase);
+    StepFn m_steps[7][2];  // +0x6C: by step and phase (DllField:0x0008BD00)
+    u16 m_step;            // +0xDC
+    u16 m_count;           // +0xDE
+    u8 unk_E0[0x1dc - 0xe0];
+    void SetStep(u8 step)
+    {
+        m_step = step;
+        m_count = 0;
+    }
     u8 m_1dc;
 };
 // what m_value1C points to

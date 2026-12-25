@@ -14,6 +14,8 @@ struct FieldPoolOwner
 {
     u8 unk_00[0x34];
     u32 m_34;
+    u8 unk_38[0xAF0 - 0x38];
+    struct FieldPoolModelSys *m_af0;
 };
 
 struct FieldPoolSource

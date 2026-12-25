@@ -34,14 +34,16 @@ struct Unk_Cam_00484114 {
     u8 m_64;
     u8 pad_65;
     u16 m_66;
-    u8 pad_68[4];
+    s8 m_68;
+    u8 pad_69[3];
     Vec3 m_6c;
     Vec3 m_78;
     Vec3 m_84;
     f32 m_90;
     Unk_Mtx_00484114 m_94;
     f32 m_c4;
-    u8 pad_c8[4];
+    s8 m_c8;
+    u8 pad_c9[3];
     Unk_Mtx_00484114 m_cc;
     Unk_Pose_00484114 m_fc;
     f32 m_124;

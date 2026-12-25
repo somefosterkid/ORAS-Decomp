@@ -23,23 +23,6 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
-    u8 unk_9C[0x2];
-    u8 m_9e;  // +0x9e, 1 fn
-    u8 unk_9F[0xd];
-    u32 m_ac;  // +0xac, classgrow: game access sites
-    u8 unk_B0[0xc];
-    u32 m_bc;  // +0xbc, 1 fn
-    u32 m_c0;  // +0xc0, 1 fn
-    f32 m_c4;  // +0xc4, 1 fn
-    f32 m_c8;  // +0xc8, 1 fn
-    f32 m_cc;  // +0xcc, 1 fn
-    f32 m_d0;  // +0xd0, 1 fn
-    f32 m_d4;  // +0xd4, 1 fn
-    f32 m_d8;  // +0xd8, 1 fn
-    f32 m_dc;  // +0xdc, 1 fn
-    f32 m_e0;  // +0xe0, 1 fn
-    f32 m_e4;  // +0xe4, 1 fn
-    u8 unk_E8[0x2c];
     u32 m_114;  // +0x114, 2 fn
     void * m_118;  // +0x118, 2 fn
     u8 m_11c;  // +0x11c, 2 fn

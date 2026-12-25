@@ -21,7 +21,8 @@ struct KawaHit {
 struct KawaHitList {
     KawaHit hits[0x200];
     s32 count;
-    s32 pad[5];
+    s32 unk1004[3];
+    KawaHit best;  // copied out by DllKawaigari:0x0000417C
 };
 
 struct KawaFaceWork {
@@ -29,8 +30,17 @@ struct KawaFaceWork {
     u8 img[0x438];
     u8 pad870[0x438];
     u8 *blur;
-    s32 unkCAC;
-    s32 unkCB0;
+    s32 unkCAC;  // source pixels per patch pixel, 1/1024
+    s32 unkCB0;  // position of the patch in the source image
+    s32 unkCB4;
+};
+
+// Face area in the source image.
+struct KawaFaceArea {
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
 };
 
 struct KawaRect {

@@ -5,6 +5,7 @@
 struct Unk_Dev_001EB4E4 {
     u8 m_unk_000[0x442];
     u8 m_442;
+    u8 Get442() const;  // removed getter of m_442
     u8 m_unk_443[0x25];
     s32 m_468;
 };

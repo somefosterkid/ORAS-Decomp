@@ -4,7 +4,7 @@
 // records of the archive API used by sub_main_00323128; names are ours
 struct Unk_ArcHandle_00321D40;
 struct Unk_ArcDir_003206CC {
-    u32 m_0[5];
+    u32 m_0[4];
     bool Close();
 };
 struct Unk_ArcDirEntry_00320724 {

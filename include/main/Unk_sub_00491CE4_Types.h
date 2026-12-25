@@ -27,33 +27,22 @@ struct Unk_sub_00491CE4_Vec4 {
     void Set(f32 x_, f32 y_, f32 z_, f32 w_);
 };
 
+// Draw settings of a strip: blend equation and factors (GL names), three colours or directions and a colour.
 struct Unk_sub_00491CE4_Desc {
     s32 m_0;
     u8 m_4;
     u32 m_8;
     u32 m_c;
     u32 m_10;
-    Vec3 m_14;
-    Vec3 m_20;
-    Vec3 m_2c;
-    Unk_sub_00491CE4_Vec4 m_38;
+    Vec3Init m_14;
+    Vec3Init m_20;
+    Vec3Init m_2c;
+    Vec4Init m_38;
     s32 m_48;
-    f32 m_4c;
-    f32 m_50;
-    Unk_sub_00491CE4_Desc() {
-        m_0 = 0;
-        m_4 = 0;
-        m_8 = 0x8006;
-        m_c = 0x302;
-        m_10 = 0x303;
-        m_14.Set(1.0f, 0.0f, 0.0f);
-        m_20.Set(0.7f, 0.7f, 0.7f);
-        m_2c.Set(0.3f, 0.3f, 0.3f);
-        m_38.Set(1.0f, 1.0f, 1.0f, 1.0f);
-        m_48 = 0;
-        m_4c = 0.0f;
-        m_50 = 0.0f;
-    }
+    Vec2fInit m_4c;
+    Unk_sub_00491CE4_Desc()
+        : m_0(0), m_4(0), m_8(0x8006), m_c(0x302), m_10(0x303), m_14(1.0f, 0.0f, 0.0f), m_20(0.7f, 0.7f, 0.7f),
+          m_2c(0.3f, 0.3f, 0.3f), m_38(1.0f, 1.0f, 1.0f, 1.0f), m_48(0), m_4c(0.0f, 0.0f) {}
 };
 
 struct Unk_sub_00491CE4_Identity : public Mtx44 {

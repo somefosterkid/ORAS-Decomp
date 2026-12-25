@@ -2,11 +2,12 @@
 #define UNK_MAINSTATE_H
 #include "types.h"
 
+namespace gfl { namespace snd { struct SoundSystem; } }
 struct Unk_MainScene;
-struct Unk_MainObj28;
+struct Unk_main_0044B6E4;
 struct Unk_MainSlotMgr;
 struct Unk_MainEntryList;
-struct Unk_MainStateSub { u8 m_00[4]; void *m_04; u8 m_08[8]; Unk_MainEntryList *m_10; Unk_MainSlotMgr *m_14; Unk_MainScene *m_18; };
+struct Unk_MainStateSub { u8 m_00[4]; gfl::snd::SoundSystem *m_04; u8 m_08[8]; Unk_MainEntryList *m_10; Unk_MainSlotMgr *m_14; Unk_MainScene *m_18; };
 
 // the main-program state record at data_005F4F88 (shared by the slot helpers)
 struct Unk_MainState
@@ -14,7 +15,7 @@ struct Unk_MainState
     s8 m_00;
     s8 m_01;
     u8 m_02[0x2];
-    union { s32 m_04; Unk_MainObj28 *m_04p; };
+    union { s32 m_04; Unk_main_0044B6E4 *m_04p; };
     u8 m_08[0x4];
     u32 m_0C;
     Unk_MainStateSub *m_10;

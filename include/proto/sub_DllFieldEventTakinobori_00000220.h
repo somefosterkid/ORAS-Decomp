@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllFieldEventTakinobori_00000220(s32 a0);
+struct Unk_Record;
+extern "C" void *sub_DllFieldEventTakinobori_00000220(Unk_Record *record);
 
 #endif

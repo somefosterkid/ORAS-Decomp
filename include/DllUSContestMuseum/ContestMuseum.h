@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include <stddef.h>
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
 
 // Guessed layout: only the offsets are the game's.
 class Unk_DllUSContestMuseum_Owned {
@@ -58,7 +59,9 @@ struct Unk_DllUSContestMuseum_Slot {
     Unk_DllUSContestMuseum_Slot() : m_00(0), m_04(0), m_08(0), m_0c(0), m_10(0), m_14(0), m_18(0) {}
 };
 
-class Unk_DllUSContestMuseum_vtable_000010A4 {
+// g6t4380: derives field::FieldUniqueSequence (RTTI), whose constructor stores the parent at +0x4; the parent is
+// the base's owner object (the game reloads it from +0x4 after the constructor's stores).
+class Unk_DllUSContestMuseum_vtable_000010A4 : public Unk_iface_field_FieldUniqueSequence {
 public:
     virtual ~Unk_DllUSContestMuseum_vtable_000010A4();
     virtual void vf2();  // slot 2 (typeinfer: vtable of 14 slots in the binary)
@@ -81,7 +84,7 @@ public:
     void ClearSlot(u32 i);
     void NewSlot(Unk_DllUSContestMuseum_Heap* heap, u32 i);
 
-    Unk_DllUSContestMuseum_Parent* m_04;
+    Unk_DllUSContestMuseum_Parent* Parent() const { return reinterpret_cast<Unk_DllUSContestMuseum_Parent*>(m_4); }
     u32 m_08;
     Unk_DllUSContestMuseum_Slot* m_slots[15]; // +0x0C
     Unk_DllUSContestMuseum_Manager* m_owned;   // +0x48

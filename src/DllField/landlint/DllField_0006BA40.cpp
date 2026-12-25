@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 
 
 
-extern s32 data_DllField_000F9988;
+#include "gdata/DllField.h"
 extern s32 data_DllField_000FAB58;
 
 extern "C" void sub_DllField_0006BA40(Unk_DllField_vtable_0010B094 *arg0) {
@@ -18,7 +18,7 @@ extern "C" void sub_DllField_0006BA40(Unk_DllField_vtable_0010B094 *arg0) {
 
     var_r4 = 0;
     do {
-        sub_DllField_0006D1EC(arg0, arg0->m_70, *((s32 *)((u8 *)&data_DllField_000F9988 + (var_r4 * 0x18))), 0);
+        sub_DllField_0006D1EC(arg0, arg0->m_70, data_DllField_000F9988[var_r4].m_0, 0);
         var_r4 += 1;
     } while (var_r4 < 6);
     var_r4_2 = 0;

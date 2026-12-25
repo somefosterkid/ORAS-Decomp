@@ -11,6 +11,8 @@ struct Unk_Rec16_0012B740 {
     s32 m_4;
     s32 m_8;
     s32 m_C;
+
+    s32 Get4() const;   // one-instruction getter armlink inlined (src/main/removed)
 };
 
 #endif

@@ -47,7 +47,8 @@ public:
     Unk_DllField_Cell_00033430 m_58;  // +0x58
     Unk_DllField_Cell_00033430 m_5c;  // +0x5c
     u8 m_60;  // +0x60
-    u8 unk_61[0x3];
+    u8 m_61;  // +0x61, facing kept over the spin (DllFieldEventEntranceIn:0x00000F10)
+    u8 unk_62[0x2];
 };
 
 // 32-bit layout: 0x64 bytes (factory 00000470)

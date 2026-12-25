@@ -9,6 +9,7 @@
 struct Unk_Rec36_DllBattle_0007A180 {
     u16 m_0;
     u8 m_2;
+    void Set2(u8 v);  // removed setter of m_2
     u8 m_3;
     u32 m_4;
     u32 m_8;

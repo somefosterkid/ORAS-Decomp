@@ -9,6 +9,7 @@
 // Functions of other classes called with a pointer (probably this or a field): Unk_main_vtable_005DADEC
 
 struct Unk_main_vtable_005E05DC {
+    Unk_main_vtable_005E05DC(void *a1);  // ctor code.bin:004494F8
     virtual ~Unk_main_vtable_005E05DC();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3();

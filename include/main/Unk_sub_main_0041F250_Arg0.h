@@ -4,13 +4,16 @@
 
 #include "types.h"
 
+struct Unk_main_struct_00346D34;
+struct Unk_main_00354D34_Gfx;
+
 struct Unk_sub_main_0041F250_Arg0 {
     u8 pad_0[4];
     s32 m_4;
     u8 pad_8[4];
-    s32 m_C;
+    Unk_main_struct_00346D34 *m_C;
     u8 pad_10[4];
-    s32 m_14;
+    Unk_main_00354D34_Gfx *m_14;
     u8 pad_18[4];
     s32 m_1C;
 };

@@ -4,7 +4,8 @@
 
 #include "types.h"
 
-struct Unk_main_struct_0010AE5C_C_18;
+struct Unk_sub_00367F58_Arg0;
+struct Unk_main_EventManager;
 struct Unk_main_struct_0010AE5C_C_1C;
 struct Unk_main_struct_0010AE5C_C_24;
 struct Unk_main_struct_0010AE5C_C_48;
@@ -12,8 +13,8 @@ struct Unk_main_struct_0010AE5C_C_4C;
 
 struct Unk_main_struct_0010AE5C_C {
     u8 pad_0[0x14];
-    u32 m_14;
-    Unk_main_struct_0010AE5C_C_18 *m_18;
+    Unk_sub_00367F58_Arg0 *m_14;
+    Unk_main_EventManager *m_18;
     Unk_main_struct_0010AE5C_C_1C *m_1c;
     u8 pad_20[0x4];
     Unk_main_struct_0010AE5C_C_24 *m_24;

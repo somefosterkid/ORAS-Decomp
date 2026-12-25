@@ -1,8 +1,6 @@
 #include "types.h"
 #include "DllTitle/TitleRing.h"
 
-extern "C" void sub_DllTitle_0000E790(TitleRing *r, void *first);
-
 //! DllTitle:0x0000E884 sub_DllTitle_0000E884
 extern "C" void sub_DllTitle_0000E884(TitleRing *r)
 {

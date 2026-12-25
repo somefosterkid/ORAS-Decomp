@@ -1,6 +1,7 @@
 #ifndef INCLUDE_DLLFIELD_UNK_DLLFIELD_00034B24_H
 #define INCLUDE_DLLFIELD_UNK_DLLFIELD_00034B24_H
 #include "types.h"
+#include "DllField/Unk_DllField_ElemArray1768.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_Goods.h"
 #include "main/Unk_003A7FE0.h"
 
@@ -41,11 +42,15 @@ struct Unk_DllField_00034B24_Work {
     u32 m_4[2];
     u32 m_c;
     u32 m_10[2];
-    Unk_sub_00374E7C **m_18;
+    Unk_main_vtable_005DDA20 **m_18;  // arrays of 0x4c-byte elements (0x00085C50 tears them down)
     s32 *m_1c;
-    s32 m_20;
-    Unk_sub_00374E7C *m_24[2];
+    u32 m_20;
+    Unk_main_vtable_005DDA20 *m_24[2];
     Unk_003A7FE0 m_2c;
 };
+
+extern Unk_DllField_00034B24_Entry data_DllField_000F30D4[];
+extern "C" void sub_DllField_000002D8(void *p);
+extern "C" void sub_DllField_00000530(void *p);
 
 #endif

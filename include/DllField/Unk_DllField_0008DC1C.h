@@ -15,8 +15,22 @@ struct Unk_DllField_Rec15C {
     u8 m_1c[0x140];
 };
 
-struct Unk_DllField_Table15C {
-    u8 m_0[0xd8];
+struct Unk_main_Heap;
+
+// the objects FieldEvTable owns: DllField:0x00047860 calls the second virtual function on each
+struct Unk_DllField_TableObj {
+    virtual void vf00();
+    virtual void vf04();
+};
+
+struct FieldEvTable {
+    u8 m_0[8];
+    Unk_main_Heap *m_8;
+    Unk_DllField_TableObj *m_c;
+    u8 m_10[0xc];
+    u32 m_1c;
+    u8 m_20[0x14];
+    Unk_DllField_TableObj *m_34[0x29];
     Unk_DllField_Rec15C *m_d8;
     u32 m_dc;         // number of records
 };

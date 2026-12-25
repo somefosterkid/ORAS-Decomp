@@ -75,16 +75,6 @@ template <typename T> inline T ResDynamicCast(ResSceneNode node) {
     return T((node.m_Data->m_Type & type) == type ? node.m_Data : 0);
 }
 
-// what a node is built with; the size functions take it by value
-struct SceneNodeDescription {
-    bool m_IsFixedSize;
-    bool m_WithAnimations;      // +0x01
-    s32 m_MaxChildren;          // +0x04
-    s32 m_MaxCallbacks;         // +0x08
-    s32 m_MaxAnimObjects;       // +0x0c
-    SceneNodeDescription()
-        : m_IsFixedSize(true), m_WithAnimations(true), m_MaxChildren(4), m_MaxCallbacks(8), m_MaxAnimObjects(1) {}
-};
 struct ModelDescription : SceneNodeDescription {
     s32 m_10;
     s32 m_14;
@@ -117,6 +107,14 @@ struct SceneBuilder {
     s32 m_MaxAnimObjects;       // +0x1c
     s32 m_ExtraEmitters;        // +0x20
     bool m_WithAnimations;      // +0x24
+    // code.bin 0x0039C5F4: a new builder clears its sizes and is fixed-size; the resource, the callbacks, the children, the
+    // animation objects and the animations are not written here but set after it, each by a call that returns the builder
+    SceneBuilder() : m_IsFixedSize(true), m_10(0), m_14(0), m_18(0), m_ExtraEmitters(0) {}
+    SceneBuilder &Resource(ResSceneNode resource) { m_Resource = resource; return *this; }
+    SceneBuilder &MaxCallbacks(s32 count) { m_MaxCallbacks = count; return *this; }
+    SceneBuilder &MaxChildren(s32 count) { m_MaxChildren = count; return *this; }
+    SceneBuilder &MaxAnimObjects(s32 count) { m_MaxAnimObjects = count; return *this; }
+    SceneBuilder &WithAnimations(bool on) { m_WithAnimations = on; return *this; }
 };
 
 } }

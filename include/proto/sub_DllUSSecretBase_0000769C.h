@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllUSSecretBase_0000769C(void *a0, s32 a1, s32 a2);
+class Unk_DllUSSecretBase_vtable_00012DC4;
+struct Unk_sub_main_0046165C_Arg0;
+extern "C" void sub_DllUSSecretBase_0000769C(Unk_DllUSSecretBase_vtable_00012DC4 *a0, s32 a1, Unk_sub_main_0046165C_Arg0 *a2);
 
 #endif

@@ -1,0 +1,3 @@
+# the constructor calls the import stub 0x00000278 of gamesystem::GameProc::GameProc on its base
+_ZN37Unk_DllFatalErrorProc_vtable_0000105CC1Ev = code.bin:0x001E7D04
+_ZN37Unk_DllFatalErrorProc_vtable_0000105CC2Ev = code.bin:0x001E7D04

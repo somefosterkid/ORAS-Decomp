@@ -71,7 +71,8 @@ struct FieldCmdsBObj198 {
     virtual u32 vf6();
 };
 struct FieldCmdsBObj1C {
-    u8 m_pad0[0x198];
+    u8 m_pad0[0x194];
+    FieldCmdsBObj198 *m_194;  // the one 0x000CF8EC asks
     FieldCmdsBObj198 *m_198;
 };
 struct FieldCmdsBObj60 {

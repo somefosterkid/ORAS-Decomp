@@ -6,6 +6,36 @@
 
 class Unk_main_vtable_005DE89C;
 
+// 14-byte entries from +0x11b of the object (0x000786E4 clears the low nibble of +0 and +6 in four of them).
+struct Unk_DllBattle_LowNib {
+    u8 lo : 4;
+    u8 hi : 4;
+};
+struct Unk_DllBattle_Nib14 {
+    Unk_DllBattle_LowNib m_0;
+    u8 unk_1[5];
+    Unk_DllBattle_LowNib m_6;
+    u8 unk_7[7];
+};
+
+// what a slot shows: id, three byte values read for that id, a flag byte
+struct Unk_DllBattle_PartySlotData {
+    u16 m_0;
+    u8 m_2;
+    u8 m_3;
+    u8 m_4;
+    u8 m_5_lo : 4;
+    u8 m_5_hi : 4;
+};
+
+// 14 bytes: the current data, the copy made of it (sub_DllBattle_00063FA0), a use flag
+struct Unk_DllBattle_PartySlot {
+    Unk_DllBattle_PartySlotData m_0;
+    Unk_DllBattle_PartySlotData m_6;
+    s8 m_c;
+    u8 m_d;
+};
+
 struct Unk_DllBattle_struct_0001E45C_A1 {
     Unk_main_vtable_005DE89C *m_0;  // fieldinfer: +0x0, 1 fn (asm)
     u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
@@ -30,30 +60,7 @@ struct Unk_DllBattle_struct_0001E45C_A1 {
     u8 m_109;  // +0x109, classgrow: game access sites
     u8 m_10a;  // +0x10a, classgrow: game access sites
     u8 unk_10B[0xb];
-    u8 m_116;
-    u8 unk_117[0x5];
-    u16 m_11c;
-    u8 unk_11E[0x4];
-    s8 m_122;
-    u8 unk_123[0x1];
-    u8 m_124;
-    u8 unk_125[0x5];
-    u16 m_12a;
-    u8 unk_12C[0x4];
-    s8 m_130;
-    u8 unk_131[0x1];
-    u8 m_132;
-    u8 unk_133[0x5];
-    u16 m_138;
-    u8 unk_13A[0x4];
-    s8 m_13e;
-    u8 unk_13F[0x1];
-    u8 m_140;
-    u8 unk_141[0x5];
-    u16 m_146;
-    u8 unk_148[0x4];
-    s8 m_14c;
-    u8 unk_14D[0x1];
+    Unk_DllBattle_PartySlot m_116[4];  // +0x116
     u16 m_14e;  // +0x14e, classgrow: game access sites
     u8 unk_150[0x2];
     u8 m_152;

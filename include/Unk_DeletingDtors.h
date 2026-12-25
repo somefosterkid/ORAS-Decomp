@@ -1,6 +1,8 @@
 #ifndef UNK_DELETING_DTORS_H
 #define UNK_DELETING_DTORS_H
 
+#include "Unk_main_vtable_005DFD50.h"
+
 // Empty virtual-destructor classes (slot 0 is bx lr, slot 1 is b _ZdlPv).
 // Class names are address-only guesses; no fields or layouts are guessed.
 #define UNK_EMPTY_DTOR(Name) struct Name { virtual ~Name(); }
@@ -46,7 +48,6 @@ UNK_EMPTY_DTOR(Unk_main_vtable_005DF684);
 UNK_EMPTY_DTOR(Unk_main_vtable_005DF704);
 UNK_EMPTY_DTOR(Unk_main_vtable_005DF9DC);
 UNK_EMPTY_DTOR(Unk_main_vtable_005DFBD4);
-UNK_EMPTY_DTOR(Unk_main_vtable_005DFD50);
 UNK_EMPTY_DTOR(Unk_main_vtable_005DFE10);
 UNK_EMPTY_DTOR(Unk_main_vtable_005E0BB4);
 UNK_EMPTY_DTOR(Unk_main_vtable_005E0C94);

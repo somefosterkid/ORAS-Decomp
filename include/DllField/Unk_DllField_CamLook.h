@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Vec3.h"
 #include "MathTypes.h"
+#include "DllField/FieldSysChain.h"
 // g6t912: the camera look-at setters DllField:0x00032D74 / 0x00033A14 (clone pair). Names are guesses; only the
 // offsets and the call shapes are the game's.
 // a camera key (0x28 bytes, 0x26 copied): the constructor clears the two flags at +0x24/+0x25
@@ -32,29 +33,21 @@ struct Unk_CamBlend {
 struct Unk_CamController {
     Unk_CamKey m_cur0;
     Unk_CamKey m_next28;
+    u8 unk_50[0x1C];
+    Vec3 m_eye6C;   // read by 004EDE50
+    Vec3 m_at78;
+    Vec3 m_up84;
+    f32 m_fov90;    // radians
 };
-struct Unk_CamCamera {
-    u8 unk_0[0x1A4];
-    Unk_CamController m_ctl1A4;
-};
-struct Unk_CamField {
-    u8 unk_0[0xAA0];
-    Unk_CamCamera* m_cameraAA0;
-};
-struct Unk_CamModel;
-struct Unk_CamActor {
-    u8 unk_0[0xC];
-    Unk_CamModel* m_modelC;
-};
-struct Unk_CamWork {
-    u8 unk_0[0x100];
-    Unk_CamField* m_field100;
-    u8 unk_104[0x60];
-    Unk_CamActor* m_actor164;
-};
+// g6t3852: the chain is FieldSysChain.h's: the work object is the field manager (its +0x100 and +0x164 are read through
+// the one-instruction getters armlink inlined), the camera is FieldMgrAA0 (the two keys at +0x1A4), the actor is the
+// player's FieldMgr164 and its +0xC the move actor whose facing is read.
+typedef FieldMgr164 Unk_CamActor;
+typedef FieldMgr100 Unk_CamField;
+typedef FieldMoveActor Unk_CamModel;
 struct Unk_CamLookEvent {
     u8 unk_0[0x1C];
-    Unk_CamWork* m_work1C;
+    FieldMgr48* m_work1C;
     u8 unk_20[4];
     Vec3 m_eye24;
     Vec3 m_at30;

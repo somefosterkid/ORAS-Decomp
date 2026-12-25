@@ -20,7 +20,7 @@ struct Unk_DllHologramMail_vtable_0000EE4C_Poly {
     virtual void vf6(u32 a1);
     virtual u32 vf7();
     virtual void vf8();
-    virtual void vf9(u32 a1);
+    virtual void vf9();
 };
 
 // module DllHologramMail; vtable of 25 slots

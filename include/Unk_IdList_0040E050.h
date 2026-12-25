@@ -37,7 +37,7 @@ struct Unk_IdList_0040E050 {
     u32 *m_10;  // begin
     u32 *m_14;  // end
 
-    Unk_IdList_0040E050() : h(0x20), m_C(0), m_10(0), m_14(0) {}
+    Unk_IdList_0040E050(u32 capacity = 0x20) : h(capacity), m_C(0), m_10(0), m_14(0) {}
     ~Unk_IdList_0040E050() {
         if (m_10 != 0) {
             for (u32 i = 0; i < Size(); ++i) {

@@ -3,16 +3,17 @@
 #define INCLUDE_UNK_DLLSPARRING_STRUCT_0000A920_H
 
 #include "types.h"
+#include "DllSparring/SparringMemberRecord.h"
 
 struct Unk_DllSparring_struct_0000A920 {
-    void *m_0;  // +0x0, classgrow: game access sites
+    SparringMemberTable *m_0;
     u8 unk_4[0x4];
-    u32 m_8;  // +0x8, classgrow: game access sites
+    void *m_8;  // +0x8, random number generator
     s32 m_c;
     s32 m_10;
     u32 m_14;  // +0x14, classgrow: game access sites
     f32 m_18;
-    u32 m_1c;  // +0x1c, classgrow: game access sites
+    f32 m_1c;  // taken off m_18 each frame
     s32 m_20;
     s32 m_24;
     s32 m_28;
@@ -32,11 +33,11 @@ struct Unk_DllSparring_struct_0000A920 {
     s32 m_50;
     s32 m_54;
     s32 m_58;
-    u32 m_5c;  // +0x5c, classgrow: game access sites
-    u32 m_60;  // +0x60, classgrow: game access sites
-    u32 m_64;  // +0x64, classgrow: game access sites
-    u32 m_68;  // +0x68, classgrow: game access sites
-    u8 unk_6C[0xc];
+    f32 m_5c[3];  // speed per level (m_58)
+    f32 m_68;     // speed while angry
+    s32 m_6c;
+    s32 m_70;
+    s32 m_74;
     s32 m_78;
     s32 m_7c;
     s32 m_80;

@@ -1,4 +1,5 @@
 //! 0x004175F8 sub_main_004175F8
+#include "main/Unk_Name_004175F8.h"
 #include "types.h"
 #include "main/sub_main_00417608.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -86,6 +87,6 @@ typedef s64 M2C_UNK64;
 
 // the function after this one (a tail call the linker made a NOP)
 
-extern "C" s32 sub_main_004175F8(s32 arg0, s32 arg1) {
-    return sub_main_00417608(arg0 + 4, 8, arg1);
+extern "C" void sub_main_004175F8(Unk_Name_004175F8 *self, const u16 *src) {
+    sub_main_00417608(self->m_4, 8, src);
 }

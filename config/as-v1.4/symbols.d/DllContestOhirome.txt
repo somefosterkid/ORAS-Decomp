@@ -1,0 +1,12 @@
+# DllContestOhirome: names for match.py (tools/g6/symbols.py add)
+_ZnwjP13Unk_main_Heap = DllContestOhirome:0x00000190
+_ZN22Unk_ContestScreenPartBD1Ev = DllContestOhirome:0x00000278
+_ZN22Unk_ContestScreenPartAD1Ev = DllContestOhirome:0x00000280
+_ZN22Unk_ContestScreenPartCD1Ev = DllContestOhirome:0x00000288
+_ZN29Unk_DllBattle_vtable_000E57E0D2Ev = DllContestOhirome:0x00000298
+_ZN31Unk_DllBattle_vtable_000E57E0D2Ev = DllContestOhirome:0x00000298
+_ZN15SparringArchiveC1EP13Unk_main_Heapji = DllContestOhirome:0x00000370
+_ZN15SparringArchiveD1Ev = DllContestOhirome:0x00000380
+_ZN13Unk_ContestFxC1Ev = DllContestOhirome:0x00000388
+_ZN22Unk_main_Sheet0034CE9CC1EP13Unk_main_HeapPvjj = DllContestOhirome:0x000003C0
+_ZTV37Unk_DllContestOhirome_vtable_00003330 = DllContestOhirome:0x00003328

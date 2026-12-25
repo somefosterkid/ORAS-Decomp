@@ -2,8 +2,8 @@
 #ifndef INCLUDE_SUB_MAIN_00435C68_H
 #define INCLUDE_SUB_MAIN_00435C68_H
 
-#include "types.h"
+#include "main/Unk_main_00428828.h"
 
-extern "C" s32 sub_main_00435C68(s32 a0, s32 a1);
+extern "C" void sub_main_00435C68(Unk_main_00435C68 *self, void *dst);
 
 #endif

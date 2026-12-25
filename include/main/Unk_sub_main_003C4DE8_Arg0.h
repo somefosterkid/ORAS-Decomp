@@ -4,12 +4,18 @@
 
 #include "types.h"
 
+struct Unk_InterestPos003C31B0;
+
 struct Unk_sub_main_003C4DE8_Arg0 {
     u8 pad_0[12];
-    s32 m_c;
-    u8 pad_10[8];
-    f32 m_18;
-    u8 pad_1C[7];
+    s32 m_c;                                // mode
+    Unk_InterestPos003C31B0 **m_10;         // m_20 positions
+    f32 m_14;                               // duration
+    f32 m_18;                               // progress
+    f32 m_1c;                               // 1 / duration
+    u8 m_20;
+    u8 m_21;
+    u8 m_22;
     s8 m_23;
 };
 

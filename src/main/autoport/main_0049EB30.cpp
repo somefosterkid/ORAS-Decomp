@@ -102,7 +102,7 @@ extern "C" s32 sub_main_0049EB30(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
         if (M2C_FIELD(arg0, u8 *, 0x20) == 0) {
             if (M2C_FIELD(arg0, s32 *, 0x1C) == 0) {
                 if (arg3 != 0) {
-                    sub_main_0049EC38(arg0, M2C_FIELD(arg1, s32 *, 4), M2C_FIELD(arg2, s32 *, 4));
+                    sub_main_0049EC38(arg0, M2C_FIELD(arg1, Unk_main_Heap **, 4), M2C_FIELD(arg2, Unk_main_Heap **, 4));
                     M2C_FIELD(arg0, s32 *, 0x18) = 1;
                 } else {
                     M2C_FIELD(arg0_c20, s32 *, 0x18) = 0;

@@ -37,14 +37,17 @@ public:
     u32 m_38;
     u32 m_3c;
     u32 m_40;  // +0x40, 1 fn
-    u32 m_44;  // +0x44, 1 fn
-    Unk_main_vtable_005DCC40_Link m_48;
+    Unk_main_vtable_005DCC40_List m_44;  // the children
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, used by the derived views' code (g6t827: was in their headers)
+    union {
+        u32 m_58;  // +0x58, used by the derived views' code (g6t827: was in their headers)
+        void* m_input58;  // the same word: the input object (the game reads memory through it); older users still name the u32
+    };
     union {
         Unk_main_vtable_005DCC80_Target* m_5c;  // +0x5c
         Unk_DllTownmap_Window* m_window5c;  // the same object as the town map view's code names it
+        struct Unk_00362F5C* m_layout5c;    // the same object as code.bin:0x0033D7D8 creates and fills it
     };
     void* m_60;
     u8 m_64;
@@ -56,7 +59,7 @@ public:
     s8 m_6a;  // +0x6a, 1 fn
     u8 m_6b;  // +0x6b, 1 fn
     u8 m_6c;
-    f32 m_70;  // +0x70, 1 fn
+    s32 m_70;  // +0x70, set to 0x10000 by the constructor
     // g6t827: ends at +0x74: the RTTI of every derived class puts its UIInputListener base there
     // (DllDialogCommon 00001248, DllGts, DllStartMenu, code.bin 005DCD38); the fields typeinfer had
     // seen past it belong to those derived classes.

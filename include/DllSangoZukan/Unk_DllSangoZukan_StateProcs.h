@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_STATEPROCS_H
 
 #include "types.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_GameData.h"
 #include "HeapNew.h"
 #include "DllSangoZukan/Unk_DllSangoZukan_vtable_000310E0.h"
 #include "DllSangoZukan/Unk_DllSangoZukan_vtable_00030D20.h"
@@ -14,14 +15,6 @@ struct Unk_PostmanPokeObj;
 struct Unk_DllSangoZukan_Text;
 struct Unk_DllSangoZukan_Msg;
 struct Unk_DllSangoZukan_Model;
-
-// the game data block Data58 points at
-struct Unk_DllSangoZukan_GameData {
-    u8 unk_0[0x3418];
-    u8 m_3418[0x14f68 - 0x3418];
-    u8 m_14f68[0x1c8d4 - 0x14f68];
-    u8 m_1c8d4[4];
-};
 
 struct Unk_DllSangoZukan_Data58 {
     Unk_DllSangoZukan_GameData *m_0;
@@ -71,7 +64,7 @@ struct Unk_DllSangoZukan_Param00029E30 {
     u32 m_c;
     u32 m_10;
     u32 m_14;
-    u32 m_18;
+    void *m_18;
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_1c;
     u8 m_20;
 };

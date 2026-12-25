@@ -9,6 +9,8 @@
 // of requests); sub_main_0044BB10 / sub_main_0044BBB8 pop / push the state stack m_38 with depth m_28
 // (push refused at depth 3), m_20 = current state, m_24 = previous state.
 struct Unk_main_0044B6E4 {
+    ~Unk_main_0044B6E4() { delete[] m_0C; }
+
     u8 unk_00[0xC];
     Unk_main_0044B6E4_Arg* m_0C;    // +0x0C request ring
     u32 m_10;                       // +0x10 ring capacity
@@ -18,7 +20,8 @@ struct Unk_main_0044B6E4 {
     u32 m_20;                       // +0x20 current state
     u32 m_24;                       // +0x24 previous state
     u32 m_28;                       // +0x28 state stack depth
-    u8 unk_2C[0xC];
+    u32 m_2c;                       // +0x2C pending state
+    u8 unk_30[0x8];
     u32 m_38[4];                    // +0x38 state stack
 };
 

@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "Unk_main_LytUtil.h"
 struct Unk_DllPuzzle_vtable_0000F530_C0;
 
 void sub_003016E0(void* dst, u32 size);  // clears size bytes (code.bin:003016E0)
@@ -15,17 +16,22 @@ struct Unk_DllPuzzle_vtable_0000F530_Poly {
 };
 
 class Unk_main_vtable_005DECDC;
-struct Unk_DllField_vtable_00107604;
+struct Unk_DllSangoZukan_29CF4_Model;
+struct Unk_DllSangoZukan_29CF4_Source;
+struct Unk_sub_0034785C_Arg0;
+namespace gfl { namespace grp { class RenderTargetController; } }
 struct Unk_main_flow_002F4240_A2;
 struct Unk_DllBackGround_struct_00000660;
+struct PuzzleMenuData;
 
 // widget record shared by the parts below: handle of its heap/resource and the objects it draws with
 struct PuzzlePartLayout {
     u8 unk_00[0x14];
     void *m_14;                       // handle read by sub_00117514
-    u8 unk_18[0x18];
-    Unk_main_vtable_005DECDC *m_30;
-    Unk_DllField_vtable_00107604 *m_34;
+    u8 unk_18[0x14];
+    PuzzleMenuData *m_2c;
+    Unk_DllSangoZukan_29CF4_Model *m_30;
+    Unk_DllSangoZukan_29CF4_Source *m_34;
     u8 unk_38[0x4];
     Unk_main_flow_002F4240_A2 *m_3c;
 };
@@ -35,21 +41,39 @@ struct PuzzlePartShow {
     virtual void vf0();
     virtual void vf1();
     virtual u32 vf2();
+    virtual void vf3();   // vf3..vf6: the step picked by m_8
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    u8 unk_04[0x4];
+    u8 m_8;
+    u8 unk_09[0x1b];
+    void *m_24;
 };
 
 // part at +0xc8
 struct PuzzlePartC8 : Unk_DllPuzzle_vtable_0000F530_Poly {
     u8 unk_04[0x4];
     PuzzlePartLayout *m_8;
-    Unk_main_vtable_005DECDC *m_c;
+    Unk_DllSangoZukan_29CF4_Model *m_c;
     Unk_DllBackGround_struct_00000660 *m_10;
 };
 
 // part at +0xcc
 struct PuzzlePartCC : Unk_DllPuzzle_vtable_0000F530_Poly {
     PuzzlePartLayout *m_4;
-    u8 unk_08[0xc4];
+    struct PuzzlePartCCItem {
+        void *m_0;
+        u8 unk_4[0xc];
+    } m_8[3];
+    u8 unk_38[0x94];
     u8 m_cc;
+    u8 unk_cd;
+    u8 m_ce;
+    u8 m_cf;
+
+    typedef void (PuzzlePartCC::*Handler)();
+    typedef u8 (PuzzlePartCC::*Selector)();
 };
 
 // part at +0xd4
@@ -57,6 +81,10 @@ struct PuzzlePartD4 : Unk_DllPuzzle_vtable_0000F530_Poly {
     PuzzlePartLayout *m_4;
     u8 unk_08[0x4];
     PuzzlePartShow *m_c;
+    PuzzlePartShow *m_10[2];
+    u8 m_18;
+    u8 unk_19[0x3];
+    s32 m_1c;
 };
 
 // part at +0xd8
@@ -65,19 +93,23 @@ struct PuzzlePartD8 : Unk_DllPuzzle_vtable_0000F530_Poly {
     PuzzlePartLayout *m_c;
     u8 unk_10[0x4];
     void *m_14;
-    u8 unk_18[0x10];
+    u8 m_18;
+    u8 m_19;
+    u8 unk_1a[0xe];
     void *m_28;
     u8 unk_2c[0x4];
-    void *m_30[2];
+    Unk_sub_0034785C_Arg0 *m_30[2];
     void *m_38[2];
 };
 
 // part at +0xdc
 struct PuzzlePartDC : Unk_DllPuzzle_vtable_0000F530_Poly {
-    u8 unk_04[0x8];
+    Unk_main_LytUtil m_4;
     PuzzlePartLayout *m_c;
     u8 unk_10[0x2c];
-    void *m_3c;
+    gfl::grp::RenderTargetController *m_3c;
+    u8 unk_40[0x8];
+    u8 m_48;
 };
 
 // module DllPuzzle; vtable of 9 slots

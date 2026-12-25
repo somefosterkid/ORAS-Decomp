@@ -7,7 +7,7 @@
 #include "HeapNew.h"
 #include "main/Unk_main_vtable_005DCC80.h"
 
-void sub_003AA244(void* p);   // code.bin:003AA244
+#include "proto/sub_003AA244.h"
 void sub_003630E8(Unk_main_vtable_005DCC80_Target* target, u32 param, u32 flags);
 
 // Names are guesses: only the offsets are the game's.

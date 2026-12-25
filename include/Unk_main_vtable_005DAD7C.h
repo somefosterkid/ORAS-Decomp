@@ -27,6 +27,7 @@ public:
     u32 m_18;  // +0x18, 1 fn
     u8 unk_1C[0x4];
     u8 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24: the next Selection of DOSelections starts at +0x28
 };
 
 // 32-bit layout: at least 0x21 bytes (highest member seen); allocation sites disagree or are absent

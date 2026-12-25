@@ -21,9 +21,17 @@ struct FieldSlideCtx {
 struct FieldSlideOrder {
     u8 m_dir[4];
 };
+typedef int (FieldSlide::*FieldSlideResolve)(void *found, FieldSlideCtx *ctx, void *surface, FieldSlideHit *now,
+                                             u8 dir, s32 a, s32 kind, FieldSlideHit *out, const FieldSlideHit *in);
+typedef void (FieldSlide::*FieldSlideStep)(s32 kind, const FieldSlideHit *hit, Vec3 *pos, Vec3 *from, Vec3 *step);
+
 // the mover (13 functions from 0x00062BB0 pass it on unchanged; used members only)
 class FieldSlide {
 public:
+    // runs the slide step with a chosen pair of handlers (FieldSlideWith.h)
+    inline s32 With(const FieldSlideHit *in, FieldSlideHit *out, s32 kind, s32 retry, FieldSlideResolve resolve,
+                    FieldSlideStep step);
+
     u8 m_0[0x0C];
     void *m_c;               // +0x0C: the model that is moved
     u8 m_10[0x14 - 0x10];
@@ -40,19 +48,19 @@ public:
     u8 m_9d;                 // +0x9D
 };
 
-typedef int (FieldSlide::*FieldSlideResolve)(void *found, FieldSlideCtx *ctx, void *surface, FieldSlideHit *now,
-                                             u8 dir, s32 a, s32 kind, FieldSlideHit *out, const FieldSlideHit *in);
-typedef void (FieldSlide::*FieldSlideStep)(s32 kind, const FieldSlideHit *hit, Vec3 *pos, Vec3 *from, Vec3 *step);
-
 struct FieldSlideConst {
     u8 m_0[8];
     FieldSlideOrder m_8;     // +0x08
     u8 m_c[0x38 - 0x0C];
     FieldSlideResolve m_38;  // +0x38: handlers that 0x000E8870 installs
-    u8 m_40[0x88 - 0x40];
+    FieldSlideResolve m_40;  // +0x40: installed by 0x000E7E70
+    u8 m_48[0x88 - 0x48];
     FieldSlideStep m_88;     // +0x88
     FieldSlideStep m_90;     // +0x90: taken when m_24 of the mover is set
-    u8 m_98[0xB8 - 0x98];
+    FieldSlideStep m_98;     // +0x98: installed by 0x00064BFC and 0x000E7E70
+    FieldSlideStep m_a0;     // +0xA0: installed by 0x00064D88
+    FieldSlideStep m_a8;     // +0xA8: installed by 0x000E6744
+    FieldSlideStep m_b0;     // +0xB0: installed by 0x000E6E24
     FieldSlideStep m_b8;     // +0xB8
 };
 
@@ -76,10 +84,10 @@ extern "C" Vec3 data_DllField_00000060;      // saved position
 extern "C" const Vec3 *sub_DllField_00000B78(u8 dir);
 extern "C" void sub_DllField_00000B80(Vec3 *out, const Mtx33f *m, const Vec3 *v);
 extern "C" u8 sub_DllField_00000B88(const Vec3 *v);
-extern "C" void sub_DllField_00000C68(void *model, const Vec3 *v);
-extern "C" void sub_DllField_00000C70(void *model, const Vec3 *v);
-extern "C" void sub_DllField_00000E50(const Vec3 *v, u8 *dir);
-extern "C" bool sub_DllField_00000E80(void *model, u32 mask);
+#include "DllField/sub_DllField_00000C68.h"
+#include "DllField/sub_DllField_00000C70.h"
+#include "DllField/sub_DllField_00000E50.h"
+#include "DllField/sub_DllField_00000E80.h"
 extern "C" void sub_DllField_00001F98(void *model, const Vec3 *pos);
 extern "C" void sub_DllField_00002EC8(void *model, Vec3 *out);
 extern "C" void sub_DllField_000038B8(void *model, Mtx33f *out);

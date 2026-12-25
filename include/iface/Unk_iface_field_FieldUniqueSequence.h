@@ -7,10 +7,13 @@
 
 #include "types.h"
 
+struct Unk_Pokecen_Owner;
+
 class Unk_iface_field_FieldUniqueSequence {
 public:
-    virtual void vf0() = 0;  // slot 0
-    virtual void vf1() = 0;  // slot 1
+    Unk_iface_field_FieldUniqueSequence() {}
+    explicit Unk_iface_field_FieldUniqueSequence(Unk_Pokecen_Owner *owner) : m_4(owner) {}
+    virtual ~Unk_iface_field_FieldUniqueSequence() {}  // slots 0,1
     virtual void vf2() = 0;  // slot 2
     virtual void vf3() = 0;  // slot 3
     virtual void vf4() = 0;  // slot 4
@@ -23,6 +26,8 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
+
+    Unk_Pokecen_Owner *m_4;  // +0x4: set by the constructors before the derived vtable store (DllUSPassage:00001EF0)
 };
 
 #endif

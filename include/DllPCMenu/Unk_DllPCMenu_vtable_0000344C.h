@@ -5,7 +5,7 @@
 #include "Unk_main_vtable_005DD490.h"
 #include "HeapNew.h"
 
-void sub_003AA244(void* p);  // code.bin:003AA244
+#include "proto/sub_003AA244.h"
 void f_DllPCMenu_00000290(void* allocation);
 
 // The class, its fields and their names are guesses: only the offsets are the game's.

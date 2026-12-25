@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_main_struct_0041E5C0 {
-    u8 unk_0[0x4];
+    virtual ~Unk_main_struct_0041E5C0();  // slot 1: deleted by sub_main_00356EF8
     s32 m_4;
     s32 m_8;
     u8 unk_C[0x10];

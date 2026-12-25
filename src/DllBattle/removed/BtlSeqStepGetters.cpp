@@ -8,3 +8,7 @@ u8 Btl_Step0005FA68_68::GetResult() const { return m_e0; }
 
 //!removed _ZNK19Btl_Step0005FA68_687GetItemEv
 u32 Btl_Step0005FA68_68::GetItem() const { return m_e4; }
+
+// the command menu's choice, read by sub_DllBattle_0006073C
+//!removed _ZNK19Btl_Step0005FA68_545GetE4Ev
+u8 Btl_Step0005FA68_54::GetE4() const { return m_e4; }

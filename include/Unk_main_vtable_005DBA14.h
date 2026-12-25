@@ -30,13 +30,19 @@ struct CalculatedTransformElement : public CalculatedTransform {
 } }
 
 namespace nw { namespace ut {
+template <class T> __forceinline void DestroyElements(T *first, T *last) {
+    for (T *it = first; it < last; ++it) first[it - first].~T();
+}
 template <> inline AllocMoveArray<nw::gfx::CalculatedTransformElement>::~AllocMoveArray() {
-    Clear();
+    DestroyElements(m_Elements, m_End);
+    m_End = m_Elements;
     if (m_Allocator != 0 && m_Elements != 0) {
         m_Allocator->Free(m_Elements);
     }
 }
 } }
+
+extern "C" const nw::ut::RuntimeTypeInfo data_0062B140;   // RTTI object slot 2 returns
 
 // RTTI nw::gfx::TransformAnimEvaluator
 class Unk_main_vtable_005DBA14 : public Unk_main_vtable_005DB8C8 {
@@ -44,6 +50,7 @@ public:
     explicit Unk_main_vtable_005DBA14(nw::os::IAllocator *allocator)
         : Unk_main_vtable_005DB8C8(allocator), m_IsIgnoreScale(false), m_IsIgnoreRotate(false),
           m_IsIgnoreTranslate(false), m_Cache(nw::ut::AllocMoveArray<nw::gfx::CalculatedTransformElement>::Empty()) { }
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;   // slot 2, the key function (code.bin 0x004B8088)
     virtual ~Unk_main_vtable_005DBA14();
 
     bool m_IsIgnoreScale;       // +0x5b

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC484_H
 
 #include "types.h"
+#include "Unk_DListOwner.h"
 #include "iface/Unk_iface_nw_snd_internal_driver_SoundThread_SoundFrameCallback.h"
 
 
@@ -19,12 +20,8 @@ public:
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 1 fn
-    u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
-    u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
-    u32 m_28;  // +0x28, 1 fn
+    Unk_DListHead m_14;  // +0x14: the free items
+    Unk_DListHead m_20;  // +0x20: the items in use
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn

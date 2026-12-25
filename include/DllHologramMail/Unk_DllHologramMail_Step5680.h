@@ -13,6 +13,8 @@ struct Unk_DllHologramMail_State {
     void *m_4;
 };
 
+class Unk_DllHologramMail_vtable_0000F04C;
+typedef void (Unk_DllHologramMail_vtable_0000F04C::*Unk_DllHologramMail_StateFn)();
 class Unk_DllHologramMail_Obj88 {
 public:
     virtual void vf0();
@@ -30,6 +32,7 @@ class Unk_DllHologramMail_ObjA4 {
 public:
     virtual void vf0();
     virtual void vf1();
+    virtual void vf2();
 };
 
 struct Unk_DllHologramMail_Obj8C {
@@ -45,6 +48,7 @@ struct Unk_DllHologramMail_Cmd {
 
 struct Unk_DllHologramMail_E000 {
     u8 m_pad0[0xC];
-    Unk_DllHologramMail_State m_c;
+    Unk_DllHologramMail_StateFn m_c;
+    Unk_DllHologramMail_StateFn m_14;
 };
 #endif

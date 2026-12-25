@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLKAWAIGARI_SUB_DLLKAWAIGARI_000002D8_H
+#define INCLUDE_DLLKAWAIGARI_SUB_DLLKAWAIGARI_000002D8_H
+
+#include "types.h"
+
+extern "C" s32 sub_DllKawaigari_000002D8(void *a0, s32 a1);
+
+#endif

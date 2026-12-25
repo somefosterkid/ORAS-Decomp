@@ -50,10 +50,11 @@ struct Unk_sub_DllBattle_00031424_Msg {
     u16 m_rest : 2;
     u32 m_args[8];
 
+    __forceinline void Clear() { m_count = 0; }
     __forceinline void Setup(u16 type, u16 id) {
-        m_id = id;
         m_type = type;
-        m_count = 0;
+        m_id = id;
+        Clear();
     }
     __forceinline void AddArg(u32 value) {
         if (m_count < 8) {

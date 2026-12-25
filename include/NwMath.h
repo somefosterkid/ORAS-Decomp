@@ -290,6 +290,104 @@ NW_MATH_INLINE Mtx34 *MTX34RotXYZRadNoTrans(Mtx34 *pOut, f32 x, f32 y, f32 z)
     return MTX34RotXYZFIdx(pOut, true, NW_MATH_RAD_TO_FIDX(x), NW_MATH_RAD_TO_FIDX(y), NW_MATH_RAD_TO_FIDX(z));
 }
 
+// the same lookup with both pairs of a sample copied out and every stage done for the three angles in turn (DllField 0x00083BD4:
+// all vmla before the first vnegne, the delta pairs in s9-s14; also code.bin 0x004C30C0)
+NW_MATH_INLINE void SinCos3FIdxCopy(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY, f32 *pSinZ, f32 *pCosZ, f32 fx, f32 fy, f32 fz)
+{
+    bool negx;
+    if (fx < 0.0f) {
+        negx = true;
+    } else {
+        negx = false;
+    }
+    f32 ax = FAbs(fx);
+    bool negy;
+    if (fy < 0.0f) {
+        negy = true;
+    } else {
+        negy = false;
+    }
+    f32 ay = FAbs(fy);
+    bool negz;
+    if (fz < 0.0f) {
+        negz = true;
+    } else {
+        negz = false;
+    }
+    f32 az = FAbs(fz);
+    while (ax >= 65536.0f) {
+        ax -= 65536.0f;
+    }
+    while (ay >= 65536.0f) {
+        ay -= 65536.0f;
+    }
+    while (az >= 65536.0f) {
+        az -= 65536.0f;
+    }
+    u16 ix = F32ToU16(ax);
+    u16 iy = F32ToU16(ay);
+    u16 iz = F32ToU16(az);
+    f32 bx = U16ToF32(ix);
+    f32 by = U16ToF32(iy);
+    f32 bz = U16ToF32(iz);
+    const SinCosSample &sx = data_005A2B48[ix & 0xff];
+    const SinCosSample &sy = data_005A2B48[iy & 0xff];
+    const SinCosSample &sz = data_005A2B48[iz & 0xff];
+    f32 rx = ax - bx;
+    f32 ry = ay - by;
+    f32 rz = az - bz;
+    SinCosPair vx = sx.val;
+    SinCosPair vy = sy.val;
+    SinCosPair vz = sz.val;
+    SinCosPair dx = sx.delta;
+    SinCosPair dy = sy.delta;
+    SinCosPair dz = sz.delta;
+    f32 sinx = vx.sin + rx * dx.sin;
+    f32 cosx = vx.cos + rx * dx.cos;
+    f32 siny = vy.sin + ry * dy.sin;
+    f32 cosy = vy.cos + ry * dy.cos;
+    f32 sinz = vz.sin + rz * dz.sin;
+    f32 cosz = vz.cos + rz * dz.cos;
+    *pSinX = negx ? -sinx : sinx;
+    *pCosX = cosx;
+    *pSinY = negy ? -siny : siny;
+    *pCosY = cosy;
+    *pSinZ = negz ? -sinz : sinz;
+    *pCosZ = cosz;
+}
+
+// the rotation on that lookup; clearTrans as above
+NW_MATH_INLINE Mtx34 *MTX34RotXYZFIdxCopy(Mtx34 *pOut, bool clearTrans, f32 fx, f32 fy, f32 fz)
+{
+    f32 sinx, cosx, siny, cosy, sinz, cosz;
+    SinCos3FIdxCopy(&sinx, &cosx, &siny, &cosy, &sinz, &cosz, fx, fy, fz);
+    f32 f1 = cosx * sinz;
+    f32 f2 = sinx * cosz;
+    f32 f3 = sinx * sinz;
+    f32 f4 = cosx * cosz;
+    pOut->m[0][0] = cosz * cosy;
+    pOut->m[1][0] = sinz * cosy;
+    pOut->m[2][0] = -siny;
+    pOut->m[2][1] = sinx * cosy;
+    pOut->m[2][2] = cosx * cosy;
+    pOut->m[0][1] = f2 * siny - f1;
+    pOut->m[1][2] = f1 * siny - f2;
+    pOut->m[0][2] = f4 * siny + f3;
+    pOut->m[1][1] = f3 * siny + f4;
+    if (clearTrans) {
+        memset(&pOut->m[0][3], 0, sizeof(f32));
+        memset(&pOut->m[1][3], 0, sizeof(f32));
+        memset(&pOut->m[2][3], 0, sizeof(f32));
+    }
+    return pOut;
+}
+
+// the same with radian angles, translation column zeroed
+NW_MATH_INLINE Mtx34 *MTX34RotXYZRadNoTransCopy(Mtx34 *pOut, f32 x, f32 y, f32 z)
+{
+    return MTX34RotXYZFIdxCopy(pOut, true, NW_MATH_RAD_TO_FIDX(x), NW_MATH_RAD_TO_FIDX(y), NW_MATH_RAD_TO_FIDX(z));
+}
+
 // pOut = pM * (pV, 1), divided by the resulting w
 inline Vec3 *VEC3Transform(Vec3 *pOut, const Mtx44 *pM, const Vec3 *pV)
 {
@@ -440,10 +538,10 @@ inline Mtx34 *MTX34InverseRigid(Mtx34 *pOut, const Mtx34 *m)
     Mtx33f r;
     sub_00196048(&r, m);
     MTX33TransposeSelf(&r);
-    Vec3 t;
-    t = Vec3Init(-r.m[0][0] * m->m[0][3] - r.m[0][1] * m->m[1][3] - r.m[0][2] * m->m[2][3],
-                 -r.m[1][0] * m->m[0][3] - r.m[1][1] * m->m[1][3] - r.m[1][2] * m->m[2][3],
-                 -r.m[2][0] * m->m[0][3] - r.m[2][1] * m->m[1][3] - r.m[2][2] * m->m[2][3]);
+    // built in place by the out-of-line constructor (0x0048F660: one vstmia, then every matrix word is read again)
+    Vec3Init t(-r.m[0][0] * m->m[0][3] - r.m[0][1] * m->m[1][3] - r.m[0][2] * m->m[2][3],
+               -r.m[1][0] * m->m[0][3] - r.m[1][1] * m->m[1][3] - r.m[1][2] * m->m[2][3],
+               -r.m[2][0] * m->m[0][3] - r.m[2][1] * m->m[1][3] - r.m[2][2] * m->m[2][3]);
     pOut->m[0][0] = r.m[0][0];
     pOut->m[0][1] = r.m[0][1];
     pOut->m[0][2] = r.m[0][2];

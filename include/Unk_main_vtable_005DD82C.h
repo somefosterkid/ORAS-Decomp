@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since (g6t4979), do not re-run the tool
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DD82C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DD82C_H
 
@@ -9,6 +9,14 @@ struct Unk_main_vtable_005DD82C_Poly {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
+};
+
+// the element of m_30: what sub_main_0036FA40 takes
+struct Unk_main_vtable_005DD82C_Pad : public Unk_main_vtable_005DD82C_Poly {
+    u8 unk_4[0x10];
+    u8 m_14;  // +0x14
+    u8 unk_15[0x4b];
+    u8 m_60;  // +0x60
 };
 
 // module code.bin; vtable of 6 slots
@@ -33,16 +41,11 @@ public:
     u8 m_7;  // +0x7, 2 fn
     u8 m_8;  // +0x8, 2 fn
     u8 unk_9[0x3];
-    Unk_main_vtable_005DD82C_Poly *m_c;  // +0xc, 1 fn, slots called 0x8
-    u32 m_10;  // typeinfer: +0x10, 1 fn
-    u8 unk_14[0x4];
-    Unk_main_vtable_005DD82C_Poly *m_18;  // +0x18, 1 fn, slots called 0x8
-    u8 unk_1C[0x8];
-    Unk_main_vtable_005DD82C_Poly *m_24;  // +0x24, 1 fn, slots called 0x8
-    u8 unk_28[0x8];
-    Unk_main_vtable_005DD82C_Poly *m_30;  // +0x30, 1 fn, slots called 0x8
-    Unk_main_vtable_005DD82C_Poly *m_34;  // +0x34, 1 fn, slots called 0x8
-    u8 unk_38[0x68];
+    Unk_main_vtable_005DD82C_Poly *m_c[3];  // +0xc, slots called 0x0,0x8
+    Unk_main_vtable_005DD82C_Poly *m_18[3];  // +0x18
+    Unk_main_vtable_005DD82C_Poly *m_24[3];  // +0x24
+    Unk_main_vtable_005DD82C_Pad *m_30[1];  // +0x30
+    Unk_main_vtable_005DD82C_Poly *m_34[0x1b];  // +0x34, indexed by 0x003701BC (by hand)
     void * m_a0;  // +0xa0, 1 fn
     void * m_a4;  // +0xa4, 1 fn
 };

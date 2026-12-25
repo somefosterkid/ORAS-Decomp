@@ -1,27 +1,23 @@
 #ifndef DLLBATTLE_UNK_DLLBATTLE_00063710_PARAM_H
 #define DLLBATTLE_UNK_DLLBATTLE_00063710_PARAM_H
 #include "types.h"
-// The four floats sub_DllBattle_0004E56C reads. The names are guesses.
-struct Unk_DllBattle_00063710_Value {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-    void Set(const f32 &x_, const f32 &y_, const f32 &z_, const f32 &w_) {
-        x = x_;
-        y = y_;
-        z = z_;
-        w = w_;
-    }
-};
-// The table of floats sub_DllBattle_00063710 reads (at least 0x64 bytes).
+#include "MathTypes.h"
+// The shader values sub_DllBattle_00063710 hands to the materials (0x64 bytes, member +0x188 of the object
+// DllBattle:0x00063610 fills). Two layers: that function writes m_44/m_4C [0] or [1] by its index argument.
 struct Unk_DllBattle_00063710_Param {
-    f32 m_00[3];
-    f32 m_0C[3];
-    f32 m_18[3];
-    f32 m_24[4];
-    f32 m_34[4];
-    f32 m_44[4];
-    f32 m_54[4];
+    Vec3 m_00;
+    Vec3 m_0C[2];
+    f32 m_24[2];
+    f32 m_2C[2];
+    f32 m_34;
+    f32 m_38;
+    f32 m_3C;
+    f32 m_40;
+    f32 m_44[2];
+    f32 m_4C[2];
+    f32 m_54;
+    f32 m_58;
+    f32 m_5C;
+    f32 m_60;
 };
 #endif

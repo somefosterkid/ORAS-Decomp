@@ -1,0 +1,7 @@
+#ifndef DLLFIELDEVENTENTRANCEIN_SUB_DLLFIELDEVENTENTRANCEIN_00000248_H
+#define DLLFIELDEVENTENTRANCEIN_SUB_DLLFIELDEVENTENTRANCEIN_00000248_H
+#include "types.h"
+
+struct FieldMoveActor;
+extern "C" void sub_DllFieldEventEntranceIn_00000248(FieldMoveActor *record);
+#endif

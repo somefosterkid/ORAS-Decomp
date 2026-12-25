@@ -6,7 +6,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 void f_DllBattleMatch_00000194(void* allocation); // frees a heap allocation (code.bin:00139DA4)
-void sub_003AA244(void* p);                       // code.bin:003AA244
+#include "proto/sub_003AA244.h"
 
 class Unk_DllBattleMatch_vtable_0001EDF8 {
 public:

@@ -29,6 +29,7 @@ struct Unk_DllField_0002A444_Actor {
     u8 m_9e;
     u8 m_pad9F[0x724];
     u8 m_7c3;
+    u8 Get7C3() const;  // removed getter of m_7c3
 };
 
 struct Unk_DllField_0002A444_Target {

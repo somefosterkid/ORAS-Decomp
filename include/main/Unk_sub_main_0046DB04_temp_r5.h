@@ -3,9 +3,10 @@
 #define INCLUDE_UNK_SUB_MAIN_0046DB04_TEMP_R5_H
 
 #include "types.h"
+#include "game/Unk_GameData3F0E34.h"
 
 struct Unk_sub_main_0046DB04_temp_r5 {
-    s32 m_0;
+    Unk_GameData3F0E34 *m_0;
     u8 pad_4[288];
     u16 m_124;
 };

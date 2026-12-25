@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "iface/Unk_iface_field_FieldUniqueSequence.h"
+#include "iface/Unk_iface_field_CBridgeBase.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSAreaBridge_vtable_000031FC_Poly {
@@ -23,8 +24,8 @@ struct Unk_DllUSAreaBridge_vtable_000031FC_Poly {
 //   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSAreaBridge_vtable_000031FC : public Unk_iface_field_FieldUniqueSequence {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    explicit Unk_DllUSAreaBridge_vtable_000031FC(Unk_Pokecen_Owner *owner);  // ctor DllUSAreaBridge:000022F4
+    virtual ~Unk_DllUSAreaBridge_vtable_000031FC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -37,8 +38,8 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u8 unk_4[0x8];
-    Unk_DllUSAreaBridge_vtable_000031FC_Poly *m_c;  // +0xc, 4 fn, slots called 0x8,0x10,0x14,0x20
+    Unk_Pokecen_Owner *m_8;
+    Unk_iface_field_CBridgeBase *m_c;  // +0xc, 4 fn, slots called 0x8,0x10,0x14,0x20
     u8 m_10;  // +0x10, 1 fn
 };
 

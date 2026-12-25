@@ -7,6 +7,7 @@
 #include "Unk_BitFlag.h"
 #include "nw_gfx_SceneObject.h"
 #include "Unk_main_vtable_005DB46C.h"
+#include "iface/Unk_iface_nw_anim_AnimBlendOp.h"
 #include "Unk_main_vtable_005DC898.h"
 #include "proto/sub_001452B4.h"
 
@@ -16,7 +17,7 @@ extern Mtx34 data_006AD54C;
 extern "C" s32 sub_003031FE(...);
 
 // the type info object of the transform evaluators
-extern const nw::ut::RuntimeTypeInfo data_0062B140;
+extern "C" const nw::ut::RuntimeTypeInfo data_0062B140;
 
 namespace nw { namespace gfx {
 
@@ -34,23 +35,15 @@ struct ResTransform {
     Vec3 m_Translate;  // +0x18
 };
 
-// how one kind of member value is blended
-class AnimBlendOperation {
-public:
-    virtual ~AnimBlendOperation();                                                       // slots 0,1
-    virtual bool Blend(void *target, void *context, const void *source, const void *weight);  // slot 2 (weight: f32 or Vec3)
-    virtual bool PostBlend(void *target, void *context);                                 // slot 3
-    virtual void vf4();                                                                  // slot 4
-    virtual void SetValue(void *target, const void *source);                             // slot 5
-    virtual void SetOriginalValue(void *target, const void *value);                       // slot 6
-    u8 m_4;
-    bool m_HasPostBlend;  // +0x05
-};
-
 // room for the result of any member: the head and the largest value behind it
 struct AnimResultBuffer {
     Unk_main_vtable_005DC898 m_Result;
     u8 m_Value[sizeof(CalculatedTransform)];
+};
+
+// a result of float components (vector, colour): the bit of a component in m_Flags tells that it has a value
+struct AnimFloatResult : public Unk_main_vtable_005DC898 {
+    f32 m_Values[1];  // +0x08: as many as the operation has components
 };
 
 class TransformAnimEvaluator : public Unk_main_vtable_005DB46C {

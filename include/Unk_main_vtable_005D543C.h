@@ -1,15 +1,16 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D543C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D543C_H
 
 #include "types.h"
 #include "Unk_main_vtable_005D6854.h"
+#include "Unk_main_NexBases.h"
 
 
 // module code.bin; vtable of 19 slots
 // RTTI: nn::nex::_DO_Session
 //   base nn::nex::RootDO at +0x0
-class Unk_main_vtable_005D543C : public Unk_main_vtable_005D6854 {
+class Unk_main_vtable_005D543C : public Unk_main_RootDO_002A35D8 {
 public:
     virtual ~Unk_main_vtable_005D543C();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -29,6 +30,8 @@ public:
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
+    u8 unk_80[0x14];
+    Unk_main_vtable_005D6854 m_94;  // +0x94
 };
 
 // 32-bit layout: at least 0xbfc bytes (highest member seen); allocation sites disagree or are absent

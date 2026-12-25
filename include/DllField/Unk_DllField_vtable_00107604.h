@@ -2,16 +2,21 @@
 #define DLLFIELD_UNK_DLLFIELD_VTABLE_00107604_H
 
 #include "types.h"
+#include "HeapNew.h"
+#include "Vec3.h"
+#include "MathTypes.h"
+#include "DllField/FieldWave.h"
+#include "main/Unk_sub_main_00483114.h"
+#include "main/Unk_sub_main_00484954.h"
 
 // Names are guesses; only the offsets and vtable slots are the game's.
-struct Vec3;
-
 struct Unk_DllField_TypeInfo {
     const Unk_DllField_TypeInfo* m_parent;
 };
 extern const Unk_DllField_TypeInfo g_DllField_TypeInfo2B2D82;
 
 struct Unk_DllField_Base {
+    Unk_DllField_Base();  // StereoCamera constructor, code.bin 0x0037858C (stub DllField:0x00001950)
     virtual ~Unk_DllField_Base();
     virtual const Unk_DllField_TypeInfo* GetTypeInfo() = 0;  // slot 2
     virtual void vf3() = 0;
@@ -33,27 +38,35 @@ struct Unk_DllField_Base {
     virtual s32 vf19() = 0;
     virtual void vf20() = 0;
     virtual Unk_DllField_Base* vf21() = 0;
-    u8 m_unk04[0x90];
+    Unk_main_Heap *m_4;
+    u8 m_unk08[0x8c];
     Unk_DllField_Base* m_94;
     union {
         u8 m_unk98[0xc];
         Unk_DllField_Base* m_98s[2];  // +0x98, +0x9c: two more cameras that are set with m_94
     };
-    u32 m_a4;
-    u32 m_a8;
+    f32 m_a4;
+    f32 m_a8;
     u8 m_unkac[0x4];
     //    // the rest of the base: gfl::grp::g3d::StereoCamera ends at +0xb0 (Unk_main_vtable_005DDA9C.h: m_98..m_ac)
 };
 
 // g6t878: the game's RTTI names this class field::FieldStereoCamera : gfl::grp::g3d::StereoCamera (Unk_main_vtable_005DDA9C,
 // 27 slots) : Camera (Unk_main_vtable_005DDF5C, 22) : SceneNode (Unk_main_vtable_005DE1FC, 11) : Object; config/g6/classgraph.json.
-// Unk_DllField_Base above is a stand-in for that chain (to do: derive from Unk_main_vtable_005DDA9C once its base is the
-// RTTI one; today that header derives from the hand-made Unk_main_vtable_00394884).
+// Unk_DllField_Base above is a stand-in for that chain (to do: derive from Unk_main_vtable_005DDA9C).
 // Own members: the game's accesses to the one object of sub_DllField_000263D8 #1 (20 DllField functions, layoutunify
 // cluster), a member only where 2+ functions agree on width and int/float; single-user offsets stay in the pads
-// (+0xb0 u32, +0xb8 u32, +0xdc f32, +0xfc f32, +0x100 f32, +0x108 f32, +0x10c u32, +0x110 f32, +0x130..+0x13c u32).
-// Highest access +0x140; no allocation site names the size.
+// (+0xb0 u32, +0xb8 u32, +0x130..+0x13c u32).
+// The constructor (DllField:0x00029230) builds the members at +0x144, +0x1a4, +0x2d4 and +0x34c.
+// the six planes of the view volume; the constructor (code.bin 0x0037B6F8) copies a constant into each
+struct Unk_DllField_CamPlanes {
+    Unk_DllField_CamPlanes();
+    Vec4 m_plane[6];
+};
+
+struct Unk_DllField_CamParam;
 struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
+    Unk_DllField_vtable_00107604();  // DllField:0x00029230
     virtual ~Unk_DllField_vtable_00107604();
     virtual void vf22(u32 a1, u32 a2, u32 a3);  // slot 22 (typeinfer: vtable of 28 slots in the binary)
     virtual void vf23(u32 a1, u32 a2, u32 a3);  // slot 23 (typeinfer: vtable of 28 slots in the binary)
@@ -62,41 +75,35 @@ struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
     virtual void vf26(u32 a1, u32 a2, u32 a3);  // slot 26 (typeinfer: vtable of 28 slots in the binary)
     virtual void vf27();  // slot 27 (typeinfer: vtable of 28 slots in the binary)
 
-    u8 m_unkb0[0xc];
-    f32 m_bc;    // 3 functions
-    f32 m_c0;    // 2
-    f32 m_c4;    // 3
-    f32 m_c8;    // 2
-    f32 m_cc;    // 4
-    f32 m_d0;    // 2
-    f32 m_d4;    // 2
-    f32 m_d8;    // 2
-    f32 m_dc;
-    f32 m_e0;    // 9
+    Vec3Init m_b0;
+    // current view, computed by DllField:0x000893AC from the camera's position and target
+    Vec3Init m_bc;   // target - m_c8
+    Vec3Init m_c8;   // the point the view is relative to (893AC subtracts it from position and target)
+    Vec3Init m_d4;   // angles in degrees: asin(-dir.y), atan2(-dir.x, dir.z), 0
+    f32 m_e0;    // distance position..target, at least 0.01
     u32 m_e4;    // 2
     u8 m_e8;     // 2
     u8 m_unke9[0x7];
-    void* m_f0;  // 5: dereferenced by the game
+    Unk_DllField_CamParam* m_f0;  // 5: dereferenced by the game
     u32 m_f4;    // 2
     f32 m_f8;    // 2
-    f32 m_fc;
-    f32 m_100;
-    f32 m_104;   // 2
-    f32 m_108;
-    f32 m_10c;
-    f32 m_110;
-    f32 m_114;
-    f32 m_118;
-    f32 m_11c;   // 2
-    f32 m_120;   // 2
-    f32 m_124;   // 2
-    f32 m_128;   // 2
-    f32 m_12c;   // 2
-    u32 m_130;
-    u32 m_134;
+    // the view to move to, same fields as +0xbc..+0xe0 (29194 copies them; 891D0 fills them from a parameter record)
+    Vec3Init m_fc;
+    Vec3Init m_108;
+    Vec3Init m_114;
+    f32 m_120;   // distance
+    f32 m_124;   // field of view in radians (891D0: degrees * 0.0174533)
+    f32 m_128;   // near clip
+    f32 m_12c;   // far clip
+    f32 m_130;   // 1.0
+    f32 m_134;   // near clip + 5
     u32 m_138;
     f32 m_13c;
     u8 m_140;    // 3
+    Unk_DllField_CamPlanes m_144;
+    Unk_sub_main_00483114_Arg0 m_1a4;  // moves the camera between two keys
+    Unk_sub_main_00484954 m_2d4;       // animation slots (28FF8)
+    FieldWave m_34c;                   // shake (28FF8)
 };
 
 void f_DllField_00089030(Unk_DllField_vtable_00107604* self);

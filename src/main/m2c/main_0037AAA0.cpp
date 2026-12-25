@@ -89,7 +89,7 @@ extern "C" s32 sub_main_0010018C(...);
 
 extern s32 sub_main_0037A950;
 
-extern "C" void sub_main_0037AD2C(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void sub_main_0037AD2C(u8 *arg0, u8 *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 temp_r6;
     s32 temp_r7;
     s32 var_r0;

@@ -16,7 +16,7 @@ extern "C" int sub_DllField_00005BB0(void *state);
 extern "C" void sub_DllField_000017A0(FieldModel_E38A0 *model, const Vec3 *pos);
 extern "C" f32 sub_DllField_00001F58(f32 y, f32 x);
 extern "C" void sub_DllField_000017B0(FieldModel_E38A0 *model, const Vec3 &rot);
-extern "C" void sub_DllField_00087E7C(FieldMoveQuery *q, const Vec3 *pos);
+#include "DllField/sub_DllField_00087E7C.h"
 extern "C" int sub_DllField_00001A98(Unk_DllField_GroundActor_E38A0 *actor, FieldMoveQuery *from, FieldMoveQuery *out);
 extern "C" void sub_DllField_0008F0B4(FieldMoveQuery *q, Vec3 *out);
 
@@ -36,7 +36,7 @@ extern "C" void sub_DllField_000E38A0(void *self, Unk_DllField_GroundTarget_E38A
     Vec3 offset;
     sub_DllField_00005BA8(t->m_0, &offset);
     if (!sub_DllField_00005BB0(sub_DllField_00000C00(t->m_0))) {
-        FieldMoveMapData *map = t->m_0->m_8B4->m_10->m_10C;
+        FieldMoveMapData *map = t->m_0->m_8b4->m_10->m_10c;
         FieldMoveQuery from;
         sub_DllField_00090314(&from, map->m_7C, map);
         FieldMoveQuery hit;
@@ -60,7 +60,6 @@ extern "C" void sub_DllField_000E38A0(void *self, Unk_DllField_GroundTarget_E38A
     Vec3 dir;
     sub_DllField_00000D10(t->m_0, &dir);
     f32 dx = dir.x;
-    f32 dz = dir.z;
-        sub_DllField_000017B0(t->m_8, Vec3Init(0.0f, sub_DllField_00001F58(dx, dz) * 0.024543693f + 3.1415927f, 0.0f));
+        sub_DllField_000017B0(t->m_8, Vec3Init(0.0f, sub_DllField_00001F58(dx, dir.z) * 0.024543693f + 3.1415927f, 0.0f));
     }
 }

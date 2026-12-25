@@ -5,6 +5,9 @@
 #include "types.h"
 #include "Unk_main_vtable_005DED60.h"
 
+struct Unk_InputPad;
+struct Unk_InputStick;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllKawaigari_vtable_000E2014_Poly {
     virtual void vf0();
@@ -26,16 +29,18 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1, f32 f0);  // slot 6 (parameters: lower bound from code)
+    virtual bool vf6(u32 index);  // slot 6: play motion index (no f32: s0 is not set at its calls, DllField 0x0003B330, 0x0003BC08)
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
-    u8 unk_1A8[0x4];
-    u32 m_1ac;  // +0x1ac, 1 fn
-    u32 m_1b0;  // +0x1b0, 1 fn
-    u32 m_1b4;  // +0x1b4, 1 fn
+    Unk_InputPad *m_1a8;  // +0x1a8: the input devices vf9 reads
+    Unk_InputStick *m_1ac;  // +0x1ac, 1 fn
+    Unk_InputStick *m_1b0;  // +0x1b0, 1 fn
+    Unk_InputStick *m_1b4;  // +0x1b4, 1 fn
     Unk_DllKawaigari_vtable_000E2014_Poly *m_1b8;  // +0x1b8, 1 fn, slots called 0x4
-    u8 unk_1BC[0x2c];
+    u8 unk_1BC[0x28];
+    u16 m_1e4;  // +0x1e4
+    u16 m_1e6;  // +0x1e6
     u8 m_1e8;  // +0x1e8, 1 fn
     u8 m_1e9;  // +0x1e9, 1 fn
     u8 m_1ea;  // +0x1ea, 1 fn

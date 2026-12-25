@@ -21,9 +21,13 @@ struct Unk_Dic_004CAC54 {
     Unk_DicNode_004CAC54 m_nodes[1];
 };
 
+// the resource of one user data entry
 struct Unk_UserDataRes_004CAC54 {
-    u8 m_0[0x8];
-    u32 m_8;
+    u32 m_flags;     // bit 31: the entry holds values
+    s32 m_name;
+    u32 m_type;
+    u32 m_num;
+    f32 m_values[1];
 };
 
 struct Unk_ModelData_004CAC54 {
@@ -71,19 +75,19 @@ namespace g3d {
 
 class UserData {
 public:
-    UserData() : m_4(0xFE), m_8(0) {}
+    UserData() : m_4(-2), m_8(0) {}
     virtual ~UserData() {}
 
     void SetRes(const Unk_UserDataRes_004CAC54 *res) {
         m_8 = res;
         if (res != 0) {
-            m_4 = (u8)res->m_8;
+            m_4 = res->m_type;
         } else {
-            m_4 = 0xFE;
+            m_4 = -2;
         }
     }
 
-    u8 m_4;
+    s8 m_4;
     const Unk_UserDataRes_004CAC54 *m_8;
 };
 

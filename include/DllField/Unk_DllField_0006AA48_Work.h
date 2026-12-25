@@ -54,6 +54,7 @@ struct Unk_DllField_0006AA48_Str {
     u16 m_8;
     u16 m_a;
     u8 m_c;
+    Unk_DllField_0006AA48_Str() {}  // for callers that set it up by sub_DllField_000006B0 themselves
     Unk_DllField_0006AA48_Str(const void* text, Unk_main_Heap* heap) { sub_DllField_000006B0(this, text, heap); }
     ~Unk_DllField_0006AA48_Str() { sub_DllField_000006B8(this); }
 };

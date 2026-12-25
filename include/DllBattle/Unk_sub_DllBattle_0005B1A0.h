@@ -10,14 +10,16 @@ inline void *operator new(size_t size, void *heap, int) throw() {
 }
 
 class Unk_DllBattle_0005B1A0_Poke;
+class Unk_main_vtable_005E1930;
 
+// 0x40 bytes: the path of a texture file, 32 characters of 16 bits (0x00499B28 writes it with a string copy; copies call memcpy)
 struct Unk_DllBattle_0005B1A0_Msg {
-    u32 m_0[16];
+    u16 m_0[32];
 };
 
 struct Unk_DllBattle_0005B1A0_Pair {
-    u32 m_0;
-    u32 m_4;
+    Unk_main_vtable_005E1930 *m_0;
+    Unk_main_vtable_005E1930 *m_4;
 };
 
 struct Unk_DllBattle_0005B1A0_Param {
@@ -32,9 +34,9 @@ struct Unk_DllBattle_0005B1A0_Param {
 };
 
 struct Unk_DllBattle_0005B1A0_Entry {
-    s16 m_0;
-    u8 m_2;
-    u8 m_3;
+    s32 m_0 : 16;  // the kind; the game loads the whole word and extends the low half
+    u32 m_2 : 8;
+    u32 m_3 : 8;
     Unk_DllBattle_0005B1A0_Param *m_4;
     s32 m_8;
     Unk_DllBattle_0005B1A0_Entry() : m_0(0), m_2(0), m_3(0), m_4(0), m_8(0) {}
@@ -91,8 +93,7 @@ public:
     u8 unk_4[0x18];
     void *m_1c;
     u8 unk_20[0x48];
-    u32 m_68;
-    u32 m_6c;
+    Unk_DllBattle_0005B1A0_Pair m_68;  // both pointers go to 0x00453970 with the loader and the record
     u8 unk_70[0x20];
     void *m_90;
 };

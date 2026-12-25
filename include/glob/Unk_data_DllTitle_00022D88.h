@@ -5,8 +5,8 @@
 #include "types.h"
 
 struct Unk_data_DllTitle_00022D88 {
-    s32 m_0;
-    s32 m_4;
+    void *(*m_0)(u32 size);
+    void (*m_4)(void *block);
 };
 
 #endif

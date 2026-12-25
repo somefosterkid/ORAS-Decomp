@@ -5,7 +5,7 @@
 extern "C" void *sub_DllPssCharaMenu_00000180(void *);
 extern "C" Unk_DllPssCharaMenu_Global2448 *sub_DllPssCharaMenu_00000260(void);
 extern "C" void *sub_DllPssCharaMenu_00000288(u32);
-extern "C" void sub_DllPssCharaMenu_00000488(Unk_DllPssCharaMenu_Listener2448 *, void *, void *, u32, u32, u32, u32);
+extern "C" void sub_DllPssCharaMenu_00000488(Unk_Obj361208 *, void *, void *, u32, u32, u32, u32);
 extern "C" void sub_DllPssCharaMenu_00000490(void *, void *);
 extern "C" void *sub_DllPssCharaMenu_00000498(void *, void *);
 extern "C" void sub_DllPssCharaMenu_000004A0(u32, u32, u32);
@@ -23,7 +23,7 @@ extern "C" void sub_DllPssCharaMenu_00002448(Unk_DllPssCharaMenu_Proc2448 *self)
     }
     if (self->m_2c != 0) {
         
-        self->m_view = new (self->m_heap) Unk_DllPssCharaMenu_vtable_000042F4(
+        self->m_view = new (self->m_10.m_p04) Unk_DllPssCharaMenu_vtable_000042F4(
             &self->m_10, self->m_param->m_c, self->m_param->m_10, self->m_param->m_14, self->m_param->m_0, self->m_param->m_8, self->m_param->m_4, self->m_2c);
         self->m_view->m_84 = self;
     }

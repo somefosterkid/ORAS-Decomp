@@ -5,7 +5,8 @@
 
 // The class is a guess: a 0x78-byte heap object created once per global.
 struct Unk_Singleton78 {
-    u8 unk_00[0x78];
+    virtual ~Unk_Singleton78();
+    u8 unk_04[0x74];
 };
 
 extern "C" Unk_Singleton78* data_0062B394;

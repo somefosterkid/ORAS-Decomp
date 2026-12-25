@@ -1,22 +1,13 @@
 //! DllWazaOmoidashi:0x00003704 sub_DllWazaOmoidashi_00003704
 #include "types.h"
 #include "proto/sub_DllWazaOmoidashi_000005B8.h"
-#include "DllWazaOmoidashi/Unk_sub_DllWazaOmoidashi_00003704_temp_r4_2.h"
-#include "DllWazaOmoidashi/Unk_sub_DllWazaOmoidashi_00003704_temp_r4.h"
-#include "DllWazaOmoidashi/Unk_sub_DllWazaOmoidashi_00003704_Arg0.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include "DllWazaOmoidashi/sub_DllWazaOmoidashi_00000180.h"
+#include "DllWazaOmoidashi/sub_DllWazaOmoidashi_00000488.h"
+#include "DllWazaOmoidashi/sub_DllWazaOmoidashi_00003704.h"
 
-
-extern "C" s32 sub_DllWazaOmoidashi_00000180(...);
-extern "C" s32 sub_DllWazaOmoidashi_00000488(...);
-
-
-
-extern "C" void sub_DllWazaOmoidashi_00003704(Unk_sub_DllWazaOmoidashi_00003704_Arg0 *arg0) {
-    Unk_sub_DllWazaOmoidashi_00003704_temp_r4 *temp_r4;
-    Unk_sub_DllWazaOmoidashi_00003704_temp_r4_2 *temp_r4_2;
+extern "C" void sub_DllWazaOmoidashi_00003704(Unk_DllWazaOmoidashi_Views *arg0) {
+    Unk_DllWazaOmoidashi_Buttons_Down *temp_r4;
+    Unk_DllWazaOmoidashi_Buttons_Up *temp_r4_2;
 
     if (arg0->m_90 != 0) {
         temp_r4 = arg0->m_84;

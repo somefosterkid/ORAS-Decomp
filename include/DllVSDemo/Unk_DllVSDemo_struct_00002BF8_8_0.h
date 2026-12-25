@@ -5,7 +5,8 @@
 #include "types.h"
 
 struct Unk_DllVSDemo_struct_00002BF8_8_0 {
-    u8 pad_0[8];
+    s32 (*m_0)(void *, s32, s32);
+    u8 pad_4[4];
     s32 (*m_8)(...);
 };
 

@@ -41,14 +41,25 @@ struct Unk_sub_main_00188828_Pair {
     Unk_sub_main_00188828_Pair(const u32 &key, const s32 &value) : m_key(key), m_value(value) {}
 };
 
-struct Unk_sub_main_00188828_InsertResult {
+struct Unk_sub_main_00188828_Iterator {
     Unk_sub_main_00188828_Node *m_node;
+    Unk_sub_main_00188828_Iterator(Unk_sub_main_00188828_Node *node = 0) : m_node(node) {}
+    Unk_sub_main_00188828_Iterator(const Unk_sub_main_00188828_Iterator &other) : m_node(other.m_node) {}
+    Unk_sub_main_00188828_Node *operator->() const { return m_node; }
+};
+
+struct Unk_sub_main_00188828_InsertResult {
+    Unk_sub_main_00188828_Iterator m_node;
     bool m_inserted;
+    Unk_sub_main_00188828_InsertResult(const Unk_sub_main_00188828_Iterator &node, const bool &inserted)
+        : m_node(node), m_inserted(inserted) {}
 };
 
 struct Unk_sub_main_00188828_Map {
     u8 m_0[0x10];
     Unk_sub_main_00188828_Node *m_header;
+    u32 m_count;
+    u32 m_18;
 };
 
 struct Unk_sub_main_00188828 {

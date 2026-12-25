@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_0005CC30(s32 a0);
+struct Unk_DllBattle_Sub190;
+
+extern "C" void sub_DllBattle_0005CC30(Unk_DllBattle_Sub190 *ui);
 
 #endif

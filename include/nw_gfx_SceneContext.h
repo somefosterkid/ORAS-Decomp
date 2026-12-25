@@ -51,7 +51,10 @@ struct ResLookupTable {
     u8 m_Pad04[4];
     u8 m_IsAbs;                                 // +0x08: of an image table
     u8 m_Pad09[3];
-    ResField<ResLookupTable> m_Target;         // +0x0c: of a reference table
+    union {
+        ResField<ResLookupTable> m_Target;     // +0x0c: of a reference table
+        s32 m_Size;                             // +0x0c: of an image table, bytes at m_LookupTable
+    };
 
     // the image table itself, or the one a reference names
     const ResLookupTable *Dereference() const {
@@ -90,6 +93,7 @@ struct ResFogSampler : public ResLookupTable {
 struct ResAmbientLight {
     u8 m_Pad00[0xb8];
     Vec4 m_Ambient;                             // +0xb8
+    u32 m_AmbientWord;                          // +0xc8: m_Ambient packed to 8-bit RGBA
 };
 
 struct ResFragmentLight {
@@ -105,12 +109,18 @@ struct ResFragmentLight {
     Vec4 m_Diffuse;                             // +0xcc
     Vec4 m_Specular0;                           // +0xdc
     Vec4 m_Specular1;                           // +0xec
-    u8 m_Padfc[0x1c];
+    u32 m_AmbientWord;                          // +0xfc: the four colours packed to 8-bit RGBA
+    u32 m_DiffuseWord;                          // +0x100
+    u32 m_Specular0Word;                        // +0x104
+    u32 m_Specular1Word;                        // +0x108
+    Vec3 m_Direction;                           // +0x10c: normalized (0x004C3AC4)
     ResField<ResLookupTable> m_DistanceSampler;        // +0x118
     ResField<ResLightingLookupTable> m_AngleSampler;   // +0x11c
     f32 m_AttenuationStart;                     // +0x120
     f32 m_AttenuationEnd;                       // +0x124
-    u32 m_AttenuationBiasWord;                  // +0x128: as written to the command list
+    // 20-bit floats as written to the command list; 0x004C3AC4 stores 1 / (end - start) in the first word and
+    // -start / (end - start) in the second one, so the two names are the wrong way round
+    u32 m_AttenuationBiasWord;                  // +0x128
     u32 m_AttenuationScaleWord;                 // +0x12c
 };
 
@@ -143,6 +153,18 @@ struct ResFog {
 };
 
 // ---- camera updaters
+// the resource of an aim or look-at view updater
+struct ResTargetView {
+    u32 m_TypeInfo;                             // bit 31 aim, bit 30 look-at
+    u32 m_4;
+    Vec3 m_TargetPosition;                      // +0x08
+};
+
+struct ResProjectionClip {
+    u8 m_Pad00[8];
+    f32 m_FarClip;                              // +0x08
+};
+
 struct ResPerspectiveProjection {
     u8 m_Pad00[0xc];
     f32 m_AspectRatio;                          // +0x0c
@@ -162,19 +184,28 @@ struct ResFrustumProjection {
     nw::lyt::Vec2 m_Offset;                     // +0x14
 };
 
+// what GetResource of a projection updater points to
+struct CameraProjectionRes {
+    u32 m_Type;
+    f32 m_Near;
+};
+
 class CameraUpdater {
 public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void v4();
+    virtual const u32 *v4() const;  // a resource whose first word is its type bits
     virtual const void *GetResource() const;    // slot 5
     virtual s32 GetKind() const;                // slot 6
+    u8 m_4[4];
+    u8 m_8;                                     // screen orientation of a projection updater (code.bin 0x004CBE44)
 };
 
 // ---- scene nodes
-class TransformNode {
+// the matrices of nw::gfx::TransformNode (main/Unk_TransformNodeCtor.h) as the light and camera code reads them; not merged yet
+class TransformNodeMatrixView {
 public:
     void *m_Vtable;                             // +0x00
     void *m_Allocator;                          // +0x04
@@ -187,7 +218,7 @@ public:
     u8 m_Padec[0x5c];
 };
 
-class CameraNode : public TransformNode {
+class CameraNode : public TransformNodeMatrixView {
 public:
     enum { VIEW_AIM, VIEW_LOOKAT, VIEW_ROTATE };
     enum { PROJECTION_PERSPECTIVE, PROJECTION_ORTHO, PROJECTION_FRUSTUM };
@@ -200,7 +231,7 @@ public:
     CameraUpdater *m_ProjectionUpdater;         // +0x260
 };
 
-template <typename Res> class LightNodeOf : public TransformNode {
+template <typename Res> class LightNodeOf : public TransformNodeMatrixView {
 public:
     const Res *GetRes() const { return static_cast<const Res *>(m_Res); }
     u8 m_Pad148[0x34];
@@ -234,7 +265,11 @@ struct LightSet {
 };
 
 struct SceneContext {
-    u8 m_Pad00[0x60];
+    AmbientLightNode *m_AmbientLight;               // +0x00
+    HemiSphereLightNode *m_HemiSphereLight;         // +0x04
+    u8 m_Pad08[0x1c];
+    FragmentLightNode **m_FragmentLights;           // +0x24
+    u8 m_Pad28[0x38];
     const FogNode *m_ActiveFog;                     // +0x60
     CameraNode *m_ActiveCamera;                     // +0x64
     u32 m_Pad68;
@@ -242,6 +277,12 @@ struct SceneContext {
     u8 m_Pad7c[4];
     PtrArray<FogNode> m_Fogs;                       // +0x80
     PtrArray<LightSet> m_LightSets;             // +0x90
+    s32 m_VertexLightCount;                         // +0xa0
+    s32 m_FragmentLightCount;                       // +0xa4
+    bool m_IsAmbientLightChanged;                   // +0xa8 (0xa8..0xab: which lights the last material did not see; names guessed)
+    bool m_IsFragmentLightChanged;                  // +0xa9
+    bool m_IsVertexLightChanged;                    // +0xaa
+    bool m_IsHemiSphereLightChanged;                // +0xab
 };
 
 // the holder of the current fog node that code.bin 0x002F3F24 activates
@@ -272,11 +313,15 @@ struct ShaderUniformState;
 struct RenderContext {
     u8 m_Pad00[8];
     ShaderUniformState *m_ShaderProgram;            // +0x08
-    u8 m_Pad0C[0x24 - 0x0c];
+    u8 m_Pad0C[0x13 - 0x0c];
+    bool m_IsShaderProgramChanged;                  // +0x13: the parameters of the last material are not in the program
+    u32 m_RenderMode;                               // +0x14: bit 0: no shader program parameters, bit 1: no shader program (0x002F4150)
+    u8 m_Pad18[0x20 - 0x18];
+    Material *m_ActiveMaterial;                     // +0x20: the material 0x002F4150 activates
     Material *m_Material;                           // +0x24: the material activated last
     u8 m_Pad28[0x40 - 0x28];
     SceneContext m_SceneContext;                    // +0x40
-    u8 m_PadE0[0x100 - 0xe0];
+    u8 m_PadEC[0x100 - 0xec];
     MaterialHash m_MaterialHash;                    // +0x100
 };
 

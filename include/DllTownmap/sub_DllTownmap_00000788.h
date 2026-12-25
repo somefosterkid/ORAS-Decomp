@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_DLLTOWNMAP_00000788_H
 
 #include "types.h"
+struct Unk_main_vtable_005DCC80_Target;
 
-extern "C" int sub_DllTownmap_00000788(u32 a0, s32 a1);
+extern "C" void sub_DllTownmap_00000788(Unk_main_vtable_005DCC80_Target *a0, s32 a1);
 
 #endif

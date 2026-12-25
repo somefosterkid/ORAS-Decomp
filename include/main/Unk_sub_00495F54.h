@@ -2,13 +2,15 @@
 #define INCLUDE_MAIN_UNK_SUB_00495F54_H
 #include "types.h"
 
-struct Unk_sub_00495F54_Node {
+struct Unk_main_Node_00495F54 {
     u8 pad_0[0x5c];
     u8 m_5c[0x64];
-    Unk_sub_00495F54_Node *m_c0;
+    Unk_main_Node_00495F54 *m_c0;
     u8 m_c4;
     u8 m_c5;
+    void SetC5(u8 v);  // removed setter of m_c5
 };
+typedef Unk_main_Node_00495F54 Unk_sub_00495F54_Node;
 
 struct Unk_sub_00495F54_Entry {
     u8 pad_0[0xc0];
@@ -23,7 +25,7 @@ struct Unk_sub_00495F54_Model {
     u8 pad_49[3];
     u16 m_4c;
     u8 pad_4e[0x92];
-    Unk_sub_00495F54_Node *m_e0;
+    Unk_main_Node_00495F54 *m_e0;
 };
 
 struct Unk_sub_00495F54_Res {
@@ -107,7 +109,7 @@ public:
     void *m_480;
     u8 pad_484[0x564];
     Unk_sub_00495F54_Model *m_9e8;
-    Unk_sub_00495F54_Node *m_9ec;
-    Unk_sub_00495F54_Node *m_9f0;
+    Unk_main_Node_00495F54 *m_9ec;
+    Unk_main_Node_00495F54 *m_9f0;
 };
 #endif

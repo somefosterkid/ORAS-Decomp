@@ -27,6 +27,16 @@ public:
     }
 };
 
+// First word of a pane's key (Unk_Key16_0016BD7C::m_0). DllField:0000C4F4 collects up to 6 of them: the vector's
+// element has its own constructors (end moves on first, then the copy is made in place).
+struct Unk_DllField_PaneKeyWord {
+    u32 m_0;
+
+    Unk_DllField_PaneKeyWord(u32 word) : m_0(word) {}
+    Unk_DllField_PaneKeyWord(const Unk_DllField_PaneKeyWord &other) : m_0(other.m_0) {}
+};
+typedef std::vector<Unk_DllField_PaneKeyWord, Unk_DllField_Alloc<Unk_DllField_PaneKeyWord> > Unk_DllField_PaneKeyWords;
+
 // Names are guesses: only the offsets are the game's.
 struct Unk_DllField_C4F4_Item;
 

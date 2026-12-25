@@ -6,6 +6,12 @@
 #include "iface/Unk_iface_N7contest6ISceneINS_4MainEEE.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_ContestStepMove;
+struct Unk_ContestFx;
+struct Unk_ContestAppealMain;
+class Unk_DllContestVtable_00015130;
+struct Unk_ContestAppealRec;
+
 struct Unk_ContestWordPair {
     u32 a;
     u32 b;
@@ -127,18 +133,44 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    void * m_4;  // +0x4, 8 fn
-    u32 m_8;  // +0x8, 39 fn
+    union {
+        void * m_4;  // +0x4, 8 fn
+        Unk_ContestAppealMain *m_4main;  // DllContest:00012624
+    };
+    union {
+        u32 m_8;  // +0x8, 39 fn
+        Unk_DllContestVtable_00015130 *m_8viewer;
+    };
     void * m_c;  // +0xc, 5 fn
-    u32 m_10;  // +0x10, 3 fn
-    void * m_14;  // +0x14, 38 fn
-    void * m_18;  // +0x18, 49 fn
-    void * m_1c;  // +0x1c, 11 fn
+    union {
+        u32 m_10;  // +0x10, 3 fn
+        Unk_ContestAppealRec *m_10recs;  // one record per contestant
+    };
+    union {
+        void * m_14;  // +0x14, 38 fn
+        Unk_ContestStepMove *m_14moves;  // one record per contestant (0x124A8)
+    };
+    union {
+        void * m_18;  // +0x18, 49 fn
+        Unk_ContestFx *m_18fx;
+    };
+    union {
+        void * m_1c;  // +0x1c, 11 fn
+        Unk_ContestFx *m_1cfx;
+    };
     void * m_20;  // +0x20, 43 fn
     void * m_24;  // +0x24, 3 fn
-    u32 m_28;  // +0x28, 2 fn
-    u32 m_2c;  // +0x2c, 3 fn
-    void * m_30;  // +0x30, 12 fn
+    union {
+        struct {
+            u32 m_28;  // +0x28, 2 fn
+            u32 m_2c;  // +0x2c, 3 fn
+        };
+        u16 m_28ids[4];  // a move id per entry (0x124A8)
+    };
+    union {
+        void * m_30;  // +0x30, 12 fn
+        s32 m_30index;  // index into m_28ids
+    };
     u32 m_34;  // +0x34, 10 fn
     u32 m_38;  // +0x38, 8 fn
     u32 m_3c;  // +0x3c, 8 fn
@@ -172,8 +204,8 @@ public:
     u32 m_24c;  // +0x24c, 1 fn
     u32 m_250;  // +0x250, 1 fn
     u8 unk_254[0x1];
-    u8 m_255;  // +0x255, 1 fn
-    u8 m_256;  // +0x256, 1 fn
+    bool m_255;  // +0x255, 1 fn
+    bool m_256;  // +0x256, 1 fn
     u8 unk_257[0x3];
     u8 m_25a;  // +0x25a, 2 fn
     u8 unk_25B[0x1];

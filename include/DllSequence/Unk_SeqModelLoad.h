@@ -14,7 +14,7 @@ struct Unk_SeqModelLoad {
     Unk_main_0049A658_Model *m_0;
     void *m_4;
     void *m_8;
-    u32 m_c;
+    void *m_c;
     s32 m_10;
     void *m_14;  // the file device the request goes to
     void *m_18;

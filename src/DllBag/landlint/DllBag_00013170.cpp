@@ -20,9 +20,6 @@ typedef unsigned long long u64;
  * that the output is compilable without human intervention.
  */
 
-
-
-
 /* Unknown types */
 typedef s32 M2C_UNK;
 typedef s8  M2C_UNK8;
@@ -89,47 +86,32 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-
-
-
-
-
-
-
 extern "C" u64 sub_DllBag_0000A04C(Unk_DllBag_this_00008C58 *self, s32);
 
-
-
-
-
-
 static inline void show_DllBag_00013170(Unk_DllBag_this_00008C58 *self, const int &id) {
-    s32 msg = id;
-    s32 handle;
+    void *handle;
     handle = sub_DllBag_00000300(self->m_8, 1);
-    sub_DllBag_00000308(self->m_8, handle, msg);
-    s32 handle_s = handle;
+    sub_DllBag_00000308(self->m_8, handle, id);
+    void *handle_s = handle;
     sub_DllBag_00000310(self->m_8, handle_s);
     sub_DllBag_0000A04C(self, 1);
 }
 extern "C" void sub_DllBag_00013170(Unk_DllBag_this_00008C58 *self, s32 arg1, Unk_main_vtable_005DE89C *arg2, Unk_main_vtable_005DF560 *arg3) {
     u8 var_r0;
-  Unk_DllBag_this_00008C58 * self_l = self;
-  s32 arg1_l = arg1;
 
-    sub_DllBag_00000598(self_l->m_8, 0);
-    sub_DllBag_00000A40(self_l->m_8, 1, arg3);
-    if (arg1_l == 0) {
+    sub_DllBag_00000598(self->m_8, 0);
+    sub_DllBag_00000A40(self->m_8, 1, arg3);
+    if (arg1 == 0) {
         var_r0 = 0;
     } else {
         var_r0 = 1;
     }
-    self_l->m_14 = var_r0;
-    if (arg1_l != 0) {
-        sub_DllBag_000002F8(self_l->m_8, arg1_l != 0, 0);
-        show_DllBag_00013170(self_l, 0x96);
+    self->m_14 = var_r0;
+    if (arg1 != 0) {
+        sub_DllBag_000002F8(self->m_8, arg1 != 0, 0);
+        show_DllBag_00013170(self, 0x96);
         return;
     }
-    sub_DllBag_000002F8(self_l->m_8, arg1_l != 0, 0);
-    show_DllBag_00013170(self_l, 0x95);
+    sub_DllBag_000002F8(self->m_8, arg1 != 0, 0);
+    show_DllBag_00013170(self, 0x95);
 }

@@ -11,14 +11,28 @@ struct Unk_DllHologramMail_vtable_0000F0F4_Poly {
     virtual void vf2();
     virtual void vf3();
     virtual void vf4(u32 a1);
-    virtual void vf5(u32 a1);
+    virtual void vf5();
     virtual void vf6(u32 a1, u32 a2, u32 a3);
     virtual void vf7(u32 a1);
     virtual void vf8();
-    virtual void vf9(u32 a1);
+    virtual void vf9();
 };
 
 class Unk_DllTownmap_flow_000044F8_A0;
+struct Unk_main_vtable_005DCC80_Target;
+struct Unk_sub_main_0035123C_Arg0;
+// what m_c0 points to: the handle at +4 is valid while m_8 is set
+struct Unk_DllHologramMail_vtable_0000F0F4_Work {
+    u32 m_0;
+    Unk_sub_main_0035123C_Arg0 *m_4;
+    u8 m_8;
+};
+// one element of m_c4 (8 bytes in the 32-bit game)
+struct Unk_DllHologramMail_vtable_0000F0F4_Entry {
+    s8 m_0;
+    u8 unk_1[3];
+    class Unk_main_vtable_005DE3BC *m_4;
+};
 
 // module DllHologramMail; vtable of 25 slots
 // RTTI: ...::NetworkMailListView
@@ -64,8 +78,8 @@ public:
     u8 unk_4C[0x4];
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 2 fn
-    void * m_5c;  // +0x5c, 6 fn
+    void *m_58;  // +0x58, 2 fn
+    Unk_main_vtable_005DCC80_Target * m_5c;  // +0x5c, 6 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -93,8 +107,8 @@ public:
     void *m_b4;  // +0xb4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_b8;  // +0xb8, 3 fn, slots called 0x4
     void * m_bc;  // +0xbc, 4 fn
-    void * m_c0;  // +0xc0, 4 fn
-    u32 m_c4;  // +0xc4, 2 fn
+    Unk_DllHologramMail_vtable_0000F0F4_Work * m_c0;  // +0xc0, 4 fn
+    Unk_DllHologramMail_vtable_0000F0F4_Entry *m_c4;  // +0xc4, 2 fn, m_c8 entries
     u32 m_c8;  // +0xc8, 3 fn
     u8 m_cc;  // +0xcc, 1 fn
     u8 m_cd;  // +0xcd, 1 fn

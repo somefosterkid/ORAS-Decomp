@@ -34,33 +34,51 @@ template <typename T> inline void DestroyGfxObject(T *object) {
     object->m_Allocator->Free(object);
 }
 
+// destroys the object of an owning pointer and does nothing for a borrowing one
+struct GfxDeleter {
+    explicit GfxDeleter(bool owner) : m_IsOwner(owner) {}
+    template <typename T> void operator()(T *object) const {
+        if (m_IsOwner) {
+            DestroyGfxObject(object);
+        }
+    }
+    bool m_IsOwner;
+};
 // owning-or-borrowing pointer: copying moves it, destroying an owning one destroys the object
 template <typename T> class MovePtr {
 public:
-    MovePtr() : m_Ptr(0), m_IsOwner(true) {}
-    explicit MovePtr(T *ptr) : m_Ptr(ptr), m_IsOwner(true) {}
-    MovePtr(T *ptr, bool owner) : m_Ptr(ptr), m_IsOwner(owner) {}
-    MovePtr(const MovePtr &other) : m_Ptr(other.m_Ptr), m_IsOwner(other.m_IsOwner) {
+    MovePtr() : m_Ptr(0), m_Deleter(true) {}
+    explicit MovePtr(T *ptr) : m_Ptr(ptr), m_Deleter(true) {}
+    MovePtr(T *ptr, bool owner) : m_Ptr(ptr), m_Deleter(owner) {}
+    MovePtr(const MovePtr &other) : m_Ptr(other.m_Ptr), m_Deleter(other.m_Deleter) {
         const_cast<MovePtr &>(other).m_Ptr = 0;
     }
     ~MovePtr() {
-        if (m_Ptr != 0 && m_IsOwner) {
-            DestroyGfxObject(m_Ptr);
+        if (m_Ptr != 0) {
+            m_Deleter(m_Ptr);
         }
     }
     MovePtr &operator=(MovePtr other) {
-        if (this != &other) {
-            T *ptr = other.m_Ptr;
-            bool owner = other.m_IsOwner;
-            other.m_Ptr = m_Ptr;
-            other.m_IsOwner = m_IsOwner;
-            m_Ptr = ptr;
-            m_IsOwner = owner;
-        }
+        Swap(other);
         return *this;
     }
+    // hold ptr instead; the old object goes with the temporary
+    void Reset(T *ptr, bool owner) {
+        MovePtr other(ptr, owner);
+        Swap(other);
+    }
+    void Swap(MovePtr &other) {
+        if (this != &other) {
+            T *ptr = other.m_Ptr;
+            GfxDeleter deleter = other.m_Deleter;
+            other.m_Ptr = m_Ptr;
+            other.m_Deleter = m_Deleter;
+            m_Ptr = ptr;
+            m_Deleter = deleter;
+        }
+    }
     T *m_Ptr;
-    bool m_IsOwner;
+    GfxDeleter m_Deleter;
 };
 
 // binds animation groups of a scene node to their animation objects (0x2c bytes)
@@ -108,16 +126,42 @@ struct ResAnimGroupData {
     s32 m_TargetType;            // +0x0c: 1 = the group a skeletal model sizes
     s32 m_MemberCount;           // +0x10
     s32 m_MembersDicOffset;      // +0x14: dictionary of ResAnimGroupMemberData
-    u8 m_Pad18[8];
+    s32 m_BlendOperationCount;   // +0x18
+    s32 m_BlendOperationsOffset; // +0x1c: the kind of each operation (AnimBlendOperationType, s32 each)
     s32 m_EvaluationTiming;      // +0x20: the low byte says in which update the group is evaluated
     ResDicData *MembersDic() { return ResOffset<ResDicData>(&m_MembersDicOffset); }
     s32 EvaluationTiming() const { return m_EvaluationTiming; }
+    const s32 *BlendOperations() { return ResOffset<const s32>(&m_BlendOperationsOffset); }
 };
 struct ResAnimGroupMemberData {
-    u8 m_Pad00[0xc];
+    u32 m_00;                    // the type bits
+    s32 m_PathOffset;            // +0x04: name of the animated object (a bone, code.bin 0x002F6278)
+    s32 m_FieldOffset;           // +0x08: where the value lies in the object's resource (code.bin 0x0030C400)
     s32 m_BlendOperationIndex;   // +0x0c
     s32 m_ObjectType;            // +0x10: which setter takes the value (0x12 kinds, code.bin 0x004C363C)
     s32 m_ValueOffset;           // +0x14: 0 = the whole object
+};
+// a member of a skeletal group: the bone whose pose the value goes to has a name of its own
+struct ResAnimGroupBoneMemberData : public ResAnimGroupMemberData {
+    u8 m_Pad18[4];
+    s32 m_BoneNameOffset;        // +0x1c
+};
+// the members of a model's visibility group (code.bin 0x00313DE8): a mesh by its index, a mesh node by its name. The type bit
+// of the member's first word says which one it is
+struct ResAnimGroupMeshMemberData : public ResAnimGroupMemberData {
+    enum { TYPE = 0x01000000 };
+    u8 m_Pad18[4];
+    s32 m_MeshIndex;             // +0x1c
+};
+struct ResAnimGroupMeshNodeMemberData : public ResAnimGroupMemberData {
+    enum { TYPE = 0x00080000 };
+    u8 m_Pad18[4];
+    s32 m_NodeNameOffset;        // +0x1c
+};
+// the members of a model's material group (code.bin 0x0031397C), one class per object kind: which material it is in, by name
+template <s32 KIND> struct ResAnimGroupMaterialMemberData : public ResAnimGroupMemberData {
+    u8 m_Pad18[4];
+    s32 m_MaterialNameOffset;    // +0x1c
 };
 // the handle the member functions take
 struct ResAnimGroupMember {
@@ -126,11 +170,16 @@ struct ResAnimGroupMember {
 };
 struct ResSceneNodeData {
     u32 m_Type;                  // +0x00: one bit per class level (ResNodeType, nw_gfx_SceneBuilder.h)
-    u8 m_Pad04[0x20 - 0x04];
+    u8 m_Pad04[0x0c - 0x04];
+    s32 m_NameOffset;            // +0x0c: the name a setting's reference finds the node by (code.bin 0x00307338)
+    u8 m_Pad10[0x18 - 0x10];
+    u32 m_Flags;                 // +0x18: bit 0 the node starts visible (code.bin 0x002F7D04)
+    u8 m_Pad1C[0x20 - 0x1c];
     s32 m_ChildrenCount;         // +0x20
     s32 m_ChildrenOffset;        // +0x24: table of self-relative node pointers
     s32 m_AnimGroupsCount;       // +0x28
     s32 m_AnimGroupsDicOffset;   // +0x2c
+    const char *Name() const { return ResOffset<const char>(&m_NameOffset); }
     ResPtr<ResSceneNodeData> *Children() { return ResOffset<ResPtr<ResSceneNodeData> >(&m_ChildrenOffset); }
     ResDicData *AnimGroups() { return ResOffset<ResDicData>(&m_AnimGroupsDicOffset); }
     ResAnimGroupData *AnimGroup(s32 i) {
@@ -139,12 +188,31 @@ struct ResSceneNodeData {
     }
 };
 
+} }
+
+namespace nw { namespace ut {
+// nodes are not destroyed with the array, only its end goes back. Through a reference: the destructor reads its
+// members again after it, as the game does (code.bin 0x002FC130, g6t3859); as part of the template it does not
+template <typename A> __forceinline void SetEmpty(A &array) { array.m_End = array.m_Elements; }
+template <> __forceinline AllocMoveArray<nw::gfx::SceneNode *>::~AllocMoveArray() {
+    SetEmpty(*this);
+    if (m_Allocator != 0 && m_Elements != 0) {
+        m_Allocator->Free(m_Elements);
+    }
+}
+} }
+
+namespace nw { namespace gfx {
+
 // a node's children: the node they belong to (their parent once attached), then the allocator-first array of child
 // pointers. Destroying it detaches every
 // child (parent cleared) before the array frees its storage.
 class SceneNodeChildren {
 public:
     SceneNodeChildren() : m_Owner(0) {}
+    // the owner is set by whoever attaches the array to its node; capacity and kind are cleared one after the other
+    struct Empty {};
+    explicit SceneNodeChildren(Empty) : m_Array(nw::ut::AllocMoveArray<SceneNode *>::Empty()) {}
     explicit SceneNodeChildren(os::IAllocator *allocator) : m_Owner(0), m_Array(allocator) {}
     SceneNodeChildren(SceneNode **elements, s32 count, os::IAllocator *allocator)
         : m_Owner(0), m_Array(elements, count, allocator) {}
@@ -176,8 +244,29 @@ public:
     virtual void Visit17(SceneNode *node);
 };
 
+// what a node is built with; the size functions take it by value, every node keeps a copy (16 bytes copied as a whole,
+// code.bin 0x002F7D04)
+struct SceneNodeOptions {
+    bool m_IsFixedSize;
+    bool m_WithAnimations;      // +0x01
+    s32 m_MaxChildren;          // +0x04: in a node this sizes m_Buffer34 (code.bin 0x0031CBEC)
+    s32 m_MaxCallbacks;         // +0x08: in a node this sizes m_Children (code.bin 0x0031C7E4)
+    s32 m_MaxAnimObjects;       // +0x0c
+};
+struct SceneNodeDescription : SceneNodeOptions {
+    SceneNodeDescription() {
+        m_IsFixedSize = true;
+        m_WithAnimations = true;
+        m_MaxChildren = 4;
+        m_MaxCallbacks = 8;
+        m_MaxAnimObjects = 1;
+    }
+};
+
 class SceneNode {
 public:
+    SceneNode() {}
+    __forceinline SceneNode(os::IAllocator *allocator, ResSceneNodeData *res, const SceneNodeOptions &description);
     virtual ~SceneNode();
     virtual void vf2();
     virtual void vf3();
@@ -192,13 +281,16 @@ public:
     u8 m_Pad31[0x34 - 0x31];
     ArrayBuffer<SceneNodeResource *> *m_Buffer34;// +0x34: sized like the children (fixed: m_MaxBuffer34 slots)
     u32 m_BranchFlags;                   // +0x38: bit 0 visible through the parents, bit 1 cleared with each update
-    bool m_IsFixedSizeChildren;          // +0x3c
-    bool m_IsAnimationEnabled;           // +0x3d
-    u8 m_Pad3E[0x40 - 0x3E];
-    s32 m_MaxBuffer34;                   // +0x40
-    s32 m_MaxChildren;                   // +0x44
-    s32 m_MaxAnimObjectsPerGroup;        // +0x48
+    SceneNodeOptions m_Description;  // +0x3c
 };
+__forceinline SceneNode::SceneNode(os::IAllocator *allocator, ResSceneNodeData *res, const SceneNodeOptions &description)
+    : m_Allocator(allocator), m_Res(res), m_Children(SceneNodeChildren::Empty()), m_Visible(1), m_Buffer34(0), m_BranchFlags(3) {
+    m_Parent = 0;
+    m_Description = description;
+    if (res != 0) {
+        m_Visible = res->m_Flags & 1;
+    }
+}
 
 // the walk over a node's children (the shape of Accept, 14 node classes from 0x002E9C24 to 0x0031D174): a range over
 // the children and a functor, both by const reference; the loop reads the element as part of its condition
@@ -236,15 +328,27 @@ __forceinline void AcceptChildren(SceneNode *node, ISceneVisitor *visitor) {
     ForEachSceneNode(SceneNodeRange(node->m_Children), SceneNodeAccepter(visitor));
 }
 
-inline SceneNodeChildren::~SceneNodeChildren() {
-    SceneNode **it = m_Array.m_Elements;
-    s32 end = m_Array.Size() + 1;
-    for (s32 i = 1; i < end; i++) {
-        SceneNode *child = *it++;
-        if (child != 0) {
-            child->m_Parent = 0;
+// one walk over the children: the size is asked again in each turn, that gives the count from 1 of the game
+template <typename I, typename F> __forceinline F ForEachChild(I begin, I end, F f) {
+    s32 i = 1;
+    I it = begin;
+    for (; (end - begin) + 1 > i;) {
+        SceneNode *child = *it;
+        ++i;
+        f(child);
+        ++it;
+    }
+    return f;
+}
+struct ParentClearer {
+    __forceinline void operator()(SceneNode *node) const {
+        if (node != 0) {
+            node->m_Parent = 0;
         }
     }
+};
+inline SceneNodeChildren::~SceneNodeChildren() {
+    ForEachChild(m_Array.m_Elements, m_Array.m_End, ParentClearer());
 }
 
 } }

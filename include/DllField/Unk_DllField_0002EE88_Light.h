@@ -17,7 +17,13 @@ struct Unk_DllField_LightColor8 {
     u8 r, g, b, a;
     Unk_DllField_LightColor8() {}
     Unk_DllField_LightColor8(s32 r_, s32 g_, s32 b_, s32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-    static s32 Min(const s32 &x, const s32 &y) { return x > y ? y : x; }
+    static s32 Min(s32 x, s32 y) {
+        s32 low = y;
+        if (x <= y) {
+            low = x;
+        }
+        return low;
+    }
     const Unk_DllField_LightColor8 operator+(const Unk_DllField_LightColor8 &o) const {
         Unk_DllField_LightColor8 sum(Min(r + o.r, 255), Min(g + o.g, 255), Min(b + o.b, 255), Min(a + o.a, 255));
         return sum;
@@ -28,11 +34,8 @@ struct Unk_DllField_LightColor8 {
 struct Unk_DllField_LightDir {
     u32 m_xy;
     u32 m_z;
-    static f32 FromHalf(u16 h) {
-        union {
-            u32 bits;
-            f32 value;
-        } u;
+    // the bits of the f32 a half float stands for
+    static u32 Bits(u16 h) {
         u32 sign = (h & 0x8000) != 0 ? 0x80000000 : 0;
         u32 frac = h & 0x3ff;
         u32 exp = (h & 0x7c00) >> 10;
@@ -41,8 +44,18 @@ struct Unk_DllField_LightDir {
         } else {
             exp = 0;
         }
-        u.bits = sign | ((frac << 22) >> 9) | ((exp & 0xff) << 23);
-        return u.value;
+        return sign | ((frac << 22) >> 9) | ((exp & 0xff) << 23);
+    }
+};
+
+// three floats written as their bits
+union Unk_DllField_LightVecBits {
+    u32 bits[3];
+    f32 value[3];
+    void Read(const u32 &xy, const u32 &z) {
+        bits[0] = Unk_DllField_LightDir::Bits(xy);
+        bits[1] = Unk_DllField_LightDir::Bits(xy >> 16);
+        bits[2] = Unk_DllField_LightDir::Bits(z);
     }
 };
 
@@ -99,11 +112,12 @@ public:
 struct Unk_DllField_LightMesh {
     Unk_DllField_LightModel *m_model;
     u32 m_material;
-    void SetConstantColor(u32 index, const Unk_DllField_LightColorF *color) const {
-        m_model->SetConstantColor(m_material, index, color);
+    // the mesh goes by value: the game loads both words again for each call
+    static void SetConstantColor(Unk_DllField_LightMesh mesh, u32 index, const Unk_DllField_LightColorF *color) {
+        mesh.m_model->SetConstantColor(mesh.m_material, index, color);
     }
-    void GetConstantColor(u32 index, Unk_DllField_LightColorF *color) const {
-        m_model->GetConstantColor(m_material, index, color);
+    static void GetConstantColor(Unk_DllField_LightMesh mesh, u32 index, Unk_DllField_LightColorF *color) {
+        mesh.m_model->GetConstantColor(mesh.m_material, index, color);
     }
 };
 

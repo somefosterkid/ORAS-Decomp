@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F4B4_H
 
 #include "types.h"
+#include "Vec3.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
 
@@ -11,6 +12,23 @@
 // Polymorphic helper object reached through members of Unk_DllTownmap_vtable_0000F4B4: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
 struct Unk_DllField_vtable_00107604;  // classgrow: pointee of a member
+struct Unk_DllTownmap_Context;
+
+// how the town map view is set up; copied whole into the view (+0xf0)
+struct Unk_DllTownmap_MapOptions {
+    u8 m_0;
+    u8 m_1;  // places can be selected
+    u8 m_2;  // zoom speed, 0 or 1
+};
+
+// what UIView's layout setup (code.bin 0x0033E014) takes
+struct Unk_DllTownmap_MapLayout {
+    u32 m_0;
+    u8 m_4;
+    u8 m_5;
+};
+
+struct Unk_Table3C;
 struct Unk_DllTownmap_vtable_0000F4B4_Poly {
     virtual void vf0();
     virtual void vf1();
@@ -19,7 +37,11 @@ struct Unk_DllTownmap_vtable_0000F4B4_Poly {
 
 class Unk_DllTownmap_vtable_0000F4B4 : public Unk_main_vtable_005DCCE8, public Unk_DllTownmap_vtable_0000F12C {
 public:
-    Unk_DllTownmap_vtable_0000F4B4();  // constructor, DllTownmap:0000A770
+    // DllTownmap:0x0000A770 (layout built from the shared resource) and 0x0000A914 (layout data given)
+    Unk_DllTownmap_vtable_0000F4B4(Unk_DllTownmap_Context *ctx, u32 input, void *res, void *places,
+                                   const Unk_DllTownmap_MapOptions *options);
+    Unk_DllTownmap_vtable_0000F4B4(Unk_DllTownmap_Context *ctx, u32 input, u32 layout, void *places,
+                                   const Unk_DllTownmap_MapOptions *options);
     virtual void vf0();  // slot 0, DllTownmap:0033BBFC
     virtual void vf1();  // slot 1, DllTownmap:0033BC34
     virtual void vf2();  // slot 2, DllTownmap:00000A68
@@ -33,47 +55,28 @@ public:
     virtual void vf11(u32 a1, u32 a2);  // slot 11, DllTownmap:0033D5F0
     virtual void vf12(u32 a1);  // slot 12, DllTownmap:00009ACC; parameters: lower bound from its code
     virtual void vf13(u32 a1);  // slot 13, DllTownmap:00009BE4; parameters: lower bound from its code
-    u8 unk_78[0x4];
-    u32 m_7c;  // +0x7c, 1 fn
+    Unk_DllTownmap_Context *m_78;
+    Unk_Table3C *m_7c;  // the list of places
     Unk_DllField_vtable_00107604 *m_80;  // +0x80, classgrow: game access sites
-    u32 m_84;  // typeinfer: +0x84, 1 fn
-    u32 m_88;  // typeinfer: +0x88, 1 fn
-    f32 m_8c;  // typeinfer: +0x8c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    u8 unk_90[0xc];
-    f32 m_9c;  // typeinfer: +0x9c, 2 fn  // fieldinfer: was u32, 3 fn (asm)
-    u32 m_a0;  // typeinfer: +0xa0, 2 fn
-    f32 m_a4;  // typeinfer: +0xa4, 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_a8;  // typeinfer: +0xa8, 1 fn  // fieldinfer: was u32, 2 fn (asm)
-    f32 m_ac;  // typeinfer: +0xac, 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_b0;  // +0xb0, 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_b4;  // +0xb4, 2 fn
-    f32 m_b8;  // +0xb8, 1 fn
-    u8 m_bc;  // +0xbc, 1 fn
-    u8 m_bd;  // +0xbd, 2 fn
-    u8 m_be;  // +0xbe, 1 fn
-    u8 unk_BF[0x1];
-    u32 m_c0;  // +0xc0, 1 fn
-    f32 m_c4;  // typeinfer: +0xc4, 1 fn
-    f32 m_c8;  // typeinfer: +0xc8, 1 fn
-    f32 m_cc;  // typeinfer: +0xcc, 1 fn
-    f32 m_d0;  // typeinfer: +0xd0, 1 fn
-    f32 m_d4;  // typeinfer: +0xd4, 1 fn
-    f32 m_d8;  // typeinfer: +0xd8, 1 fn
-    f32 m_dc;  // typeinfer: +0xdc, 1 fn
-    f32 m_e0;  // typeinfer: +0xe0, 1 fn
-    f32 m_e4;  // typeinfer: +0xe4, 1 fn
+    Vec3Init m_84;  // the map picture's position
+    Vec3Init m_90;
+    Vec3Init m_9c;  // the cursor's position
+    Vec3Init m_a8;  // how far the map is scrolled
+    f32 m_b4;  // zoom
+    f32 m_b8;  // zoom to reach
+    u8 m_bc;  // the scroll position is kept
+    u8 m_bd;  // the cursor is on a place
+    u8 m_be;  // a touch began outside the map
+    s32 m_c0;
+    Vec3 m_c4;
+    Vec3 m_d0;
+    Vec3 m_dc;
     Unk_DllTownmap_vtable_0000F4B4_Poly *m_e8;  // +0xe8, 1 fn, slots called: 0x4,0x8
-    u32 m_ec;  // +0xec, 1 fn
-    u8 unk_F0[0x1];
-    u8 m_f1;  // typeinfer: +0xf1, 1 fn
-    u8 m_f2;  // +0xf2, 2 fn
-    u8 unk_F3[0x1];
-    u8 m_f4;  // +0xf4, classgrow: game access sites
-    u8 unk_F5[0x3];
-    u16 m_f8;  // +0xf8, classgrow: game access sites
-    s16 m_fa;  // +0xfa, classgrow: game access sites
-    u8 m_fc;  // +0xfc, 3 fn
+    s32 m_ec;  // +0xec spot under the cursor, -1 = none
+    Unk_DllTownmap_MapOptions m_f0;
+    Unk_DllTownmap_MapLayout m_f4;
+    u8 m_fc;  // a zoom is running
 };
 
-// 32-bit build: the object is at least 0xfd bytes (highest member seen).
+// 32-bit build: 0x100 bytes (allocated by DllTownmap:0x000024E0).
 #endif

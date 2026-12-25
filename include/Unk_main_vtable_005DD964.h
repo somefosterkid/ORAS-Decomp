@@ -11,7 +11,9 @@
 class Unk_main_vtable_005DD964 {
 public:
     Unk_main_vtable_005DD964();  // ctor code.bin:00137768
-    Unk_main_vtable_005DD964(u32 a1, u32 a2);  // ctor code.bin:0037102C
+    // the view of size a1 by a2; source (may be 0) gives m_18
+    Unk_main_vtable_005DD964(u32 a1, u32 a2, const Unk_main_vtable_005DD964 *source);  // 0x003712B8
+    void sub_0014C804(f32 a1, f32 a2, u32 a3, u32 a4);
     virtual ~Unk_main_vtable_005DD964();  // slots 0,1
     u8 m_4;  // +0x4, 2 fn
     u8 unk_5[0x3];

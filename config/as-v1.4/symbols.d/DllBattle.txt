@@ -1,6 +1,7 @@
 # DllBattle: names for match.py (tools/g6/symbols.py add)
 _ZnwjP13Unk_main_Heap = DllBattle:0x000001E8
 __aeabi_vec_ctor_nocookie_nodtor = DllBattle:0x00000568
+__aeabi_memclr4 = DllBattle:0x00000880
 _ZN20Unk_main_Obj0041A21CC1EPvPN3gfl3grp22RenderTargetControllerEjP13Unk_main_Heapj = DllBattle:0x00000948
 __cxa_guard_acquire = DllBattle:0x00000B60
 __cxa_guard_release = DllBattle:0x00000B68
@@ -15,9 +16,14 @@ _ZN20Unk_main_Obj0041E8A4C1EP13Unk_main_HeapS1_jj = DllBattle:0x000018B8
 _ZnajP13Unk_main_Heap = DllBattle:0x00001C70
 _ZN29Unk_DllBattle_vtable_000E5BC8C1EP13Unk_main_HeapS1_PvP34Unk_DllBattle_vtable_000E5E8C_PolyjPPKvtS2_ah = DllBattle:0x00059AD8
 _ZN29Unk_DllBattle_vtable_000E5DF0C1EP13Unk_main_HeapS1_PvP34Unk_DllBattle_vtable_000E5E8C_PolyjPPKvtS2_ah = DllBattle:0x00059CBC
+_ZTV29Unk_DllBattle_vtable_000E51C0 = DllBattle:0x000E51B8
 _ZTV13BtlFloatTrack = DllBattle:0x000E60BC
 _ZTV25Unk_Vec3FloatLinearTrack = DllBattle:0x000E6128
-_ZTV15Unk_Vec3Stepper = DllBattle:0x000E619C
+_ZTV15Unk_Vec3Stepper = DllBattle:0x000E6170
+_ZTV16Unk_Vec3StepperG = DllBattle:0x000E619C
 _ZTV16Unk_Vec3StepperF = DllBattle:0x000E61C8
 _ZTV23Unk_Vec3FloatTrackBase = DllBattle:0x000E61F4
+_ZTV22Unk_Vec3FloatTrackBase = DllBattle:0x000E61F4
 g_DllBattle_104AC8 = DllBattle:0x00104AC8
+_ZN21Unk_main_sub_00120D7CC1EP13Unk_main_Heap = code.bin:0x00120D18
+_ZN21Unk_main_sub_00120D7CD1Ev = code.bin:0x00120D7C

@@ -1,6 +1,7 @@
 #ifndef DLLKAWAIGARI_UNK_DLLKAWAIGARI_SHAPEFIT_0000C5CC_H
 #define DLLKAWAIGARI_UNK_DLLKAWAIGARI_SHAPEFIT_0000C5CC_H
 #include "types.h"
+#include "DllKawaigari/sub_DllKawaigari_000001B0.h"
 #include "DllKawaigari/Unk_DllKawaigari_LineProfile_0000E464.h"
 #include "DllKawaigari/Unk_DllKawaigari_Contour_0000D548.h"
 // g6t1000: DllKawaigari 0x0000C5CC (where-space) scores a window of a difference profile against template idx: the
@@ -40,13 +41,18 @@ struct Unk_DllKawaigari_PeakList {
     s32 m_y[10];
     f32 m_value[10];
 };
+// the coordinates of a double shape, x and y in turn: room for 100 points, like the 100 Q7 pairs behind each contour below
+// (0x0000B398 keeps the same 0x640 bytes on its stack and points its shape at them; it reads points 0..77)
+struct Unk_DllKawaigari_ShapePointsD {
+    double m_xy[200];
+};
 struct Unk_DllKawaigari_ShapeWork {
     Unk_DllKawaigari_GreyImage m_image;              // the crop buffer (0x0000EC28 takes its data pointer and stride)
     s32 unk_28[(0x9C68 - 0x28) / 4];  // (words: the game clears m_centered with word stores, so it is 4-aligned)
     Unk_DllKawaigari_GreyImage m_levelImage;        // +0x9C68: the crop shrunk to one pyramid level
     s32 unk_9C90[(0x27150 - 0x9C90) / 4];
     Unk_DllKawaigari_PointListD m_shape;            // +0x27150 (0x000061E8)
-    s32 unk_2715C[(0x277A0 - 0x2715C) / 4];
+    Unk_DllKawaigari_ShapePointsD m_shapePoints;    // +0x27160: up to the contour at +0x277A0
     Unk_DllKawaigari_Contour m_contour;             // +0x277A0: the shape in Q7 at one level
     s32 unk_277AC[(0x2793C - 0x277AC) / 4];
     Unk_DllKawaigari_Contour m_found;               // +0x2793C: where the search put each point (0x00007D94)
@@ -78,7 +84,6 @@ struct Unk_DllKawaigari_FaceRect {
     s32 m_eye1Y;
     const s32 *m_pose;      // +0x20
 };
-extern "C" s32 sub_DllKawaigari_000001B0(s32 num, s32 den);
 extern "C" s32 data_DllKawaigari_0000A5E0[];
 extern "C" s32 sub_DllKawaigari_0000E66C(const Unk_DllKawaigari_GreyImage *img, s16 x, s16 y, s32 halfW, s32 halfH,
                                          Unk_DllKawaigari_DiffProfile *diff, Unk_DllKawaigari_SumProfile *sum);

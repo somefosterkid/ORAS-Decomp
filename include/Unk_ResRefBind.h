@@ -24,7 +24,7 @@ struct Unk_ResDicRef {
         if (m_dic != 0 && name != 0) {
             Unk_ResDicEntry *entry = sub_004B2C04(this, name, sub_002FF220(name));
             if (entry != 0) {
-                return entry->m_data.Ptr();
+                return entry->m_data.Get();
             }
         }
         return 0;

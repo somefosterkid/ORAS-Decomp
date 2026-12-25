@@ -4,21 +4,11 @@
 #include "types.h"
 #include "Unk_ZukanScreenHost.h"
 #include "Unk_ZukanLink.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_ScreenArg.h"
 #include "Unk_DllSangoZukan_vtable_00030A5C.h"
 
 // DllSangoZukan 0x00023098: the object that creates and runs one of five sub-screens. Names are guesses.
 
-// what every sub-screen's constructor takes
-struct Unk_DllSangoZukan_ScreenArg {
-    Unk_main_Heap *m_0;
-    Unk_main_Heap *m_4;
-    u32 m_8;
-    u32 m_c;
-    Unk_ZukanLink *m_10;
-    void *m_14;
-    void *m_18;
-    Unk_DllSangoZukan_ScreenArg() : m_0(0), m_4(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0) {}
-};
 struct Unk_DllSangoZukan_ScreenArg4 : Unk_DllSangoZukan_ScreenArg {
     void *m_1c;
     void *m_20;
@@ -33,15 +23,16 @@ struct Unk_DllSangoZukan_ScreenArg4Flag : Unk_DllSangoZukan_ScreenArg4 {
 struct Unk_DllSangoZukan_Screen {
     virtual ~Unk_DllSangoZukan_Screen();
     u8 m_4;
+    void Set4(u8 v);  // removed setter of m_4
     void SetState(u8 state) { m_4 = state; }
 };
 
 struct Unk_DllSangoZukan_ScreenSelector {
     u8 unk_0[0x20];
-    Unk_main_Heap *m_20;
+    Unk_ZukanScreenHost *m_20;
     Unk_main_Heap *m_24;
     u32 m_28;
-    u32 m_2c;
+    void *m_2c;
     u8 unk_30[0x30];
     s32 m_60;  // frame counter, 0..28
     s32 m_64;  // state

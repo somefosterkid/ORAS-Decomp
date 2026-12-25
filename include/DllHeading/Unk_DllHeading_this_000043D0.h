@@ -56,7 +56,8 @@ struct Unk_DllHeading_43D0_Slot {
 struct Unk_DllHeading_13EE8 {
     u8 unk_0[0x1c];
     s32 m_1c[7];    // by m_28
-    u8 unk_38[0x2e0];
+    u8 unk_38[8];
+    s32 m_40[7][26];  // by m_28: how many of each reward
 };
 
 // module DllHeading; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:

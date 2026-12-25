@@ -20,8 +20,23 @@ public:
     virtual bool Poll(void* src);  // slot 6
 };
 
+class Unk_main_vtable_005DD490;
+
+// one button of a view: its command id (0x10, 0x16, 0x38, ..), then six panes
+struct Unk_DllField_Row_000FD7E4 {
+    s32 m_0[7];
+};
+
+// 0x8c bytes (DllField:0x00010F78 allocates it)
 class Unk_DllField_vtable_00106E1C : public Unk_main_vtable_005DCCE8, public Unk_DllField_Interface74 {
 public:
+    // the messages of the buttons, passed by value (DllField:0x00010F78 copies them out of its request)
+    struct Messages {
+        u32 m_0;
+        u32 m_4;
+        u32 m_8;
+    };
+    Unk_DllField_vtable_00106E1C(Unk_main_vtable_005DD490 *res, s32 a2, s32 a3, s32 a4, Messages messages, u8 kind);  // DllField:0x000117D0
     virtual ~Unk_DllField_vtable_00106E1C();
     virtual bool vf7();
     virtual void vf8();
@@ -31,11 +46,21 @@ public:
     virtual bool Command(s32 id);  // slot 12: the override of Unk_DllField_Interface74::Command (its slot 2)
     virtual bool Poll(void* src);  // slot 13: the override of Unk_DllField_Interface74::Poll (its slot 6)
     virtual void vf14(u32 a1, u32 a2);
-    u8 m_unk78[8];
-    Unk_DllField_Releasable* m_80;
-    u8 m_unk84[5];
+    // the parts of the constructor
+    void PlayAnim(u32 n);
+    void StartAnim(const u32 &n);
+    void LoadWindow(Unk_main_vtable_005DD490 *res, s32 a2, s32 a3, s32 a4, const s32 &last);
+    void LoadConfirmWindow(Unk_main_vtable_005DD490 *res, s32 a2, s32 a3, s32 a4, const s32 &last);
+    void CheckLayout();
+    void SetupButtons(Unk_main_vtable_005DD490 *res);
+    void SetupConfirmButtons(Unk_main_vtable_005DD490 *res);
+    void HideButton(s32 id);
+    Unk_main_vtable_005DD490 *m_res;  // +0x78, the constructor's resource argument
+    u32 m_7c;  // no method seen touching it
+    Unk_DllField_Releasable* m_80;  // the object that made the view (DllField:0x00010F78 stores itself)
+    u32 m_84;  // +0x84, the animation running
+    u8 m_kind;  // +0x88, which buttons and texts it shows (2..6)
     u8 m_89;
-    u8 unk_8C[0x2a];  // typeinfer: highest offset the code touches
 };
 
 #endif

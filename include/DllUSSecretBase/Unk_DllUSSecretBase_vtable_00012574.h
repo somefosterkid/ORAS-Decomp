@@ -15,8 +15,8 @@ public:
     virtual ~Unk_DllUSSecretBase_vtable_00012574();  // slots 0,1
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
     virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1, u32 a2, u32 a3);  // slot 12 (parameters: lower bound from code)
-    virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13
+    virtual s32 vf12(Vec3 *pos, s32 x, s32 z, SBGroundHit *hit);  // slot 12: ground at a point (0000FC88)
+    virtual s32 vf13(Vec3 *pos, s32 x, s32 z, f32 *pHeight, Vec3 *pNormal);  // slot 13: height and normal (0000F338, 0000FDE8)
 };
 
 // 32-bit layout: at least 0x54 bytes (highest member seen); allocation sites disagree or are absent

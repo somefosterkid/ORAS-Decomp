@@ -1,2 +1,4 @@
 # code.bin@002B4C84: names for match.py (tools/g6/symbols.py add)
+_ZN2nn3srv28EventNotificationHandlerBaseINS_2os10LightEventEED1Ev = code.bin:0x002C35EC
+_ZN24Unk_main_vtable_005DB140C2Ev = code.bin:0x002C69B0
 f_Code_002DBEFC = code.bin:0x002DBEFC

@@ -1,6 +1,7 @@
 //! 0x00416690 sub_main_00416690
 #include "types.h"
 #include "main/sub_main_004E62DC.h"
+#include "main/Unk_List_0062ACA8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern s32 data_0062ACA8;
 
 extern "C" void sub_main_00416690(void) {
     sub_main_004E62DC(data_0062ACA8);

@@ -37,25 +37,29 @@ struct Unk_Block0D0 {
     u32 m_c8;
     Unk_Bytes4 m_cc;
 
-    char* Name() { return m_c ? reinterpret_cast<char*>(&m_c) + m_c : 0; }
+    __forceinline char* Name() { s32* p = &m_c; s32 o = *p; return o ? reinterpret_cast<char*>(p) + o : 0; }
 };
 
 Unk_Block0D0* sub_002EBCD8(Unk_Heap* heap, const char* name);
+
+struct Unk_ResBlock {
+    Unk_Block0D0* m_p;
+    Unk_ResBlock(Unk_Block0D0* p) : m_p(p) {}
+};
 
 // Frees the block (and its string) unless released.
 struct Unk_BlockOwner {
     Unk_Block0D0* m_p;
     Unk_Heap* m_heap;
     Unk_BlockOwner(Unk_Block0D0* p, Unk_Heap* heap) : m_p(p), m_heap(heap) {}
-    Unk_Block0D0* Release() {
+    Unk_ResBlock Release() {
         Unk_Block0D0* p = m_p;
         m_p = 0;
         return p;
     }
     ~Unk_BlockOwner() {
         if (m_p) {
-            char* name = m_p->Name();
-            if (name) m_heap->Free(name);
+            if (m_p->Name()) m_heap->Free(m_p->Name());
             m_heap->Free(m_p);
         }
     }
@@ -96,24 +100,43 @@ struct Unk_Obj17CBase {
 
 };
 
-struct Unk_Obj17C : Unk_Obj17CBase {
-    Unk_Obj17C(Unk_Heap* heap, u32 arg, Unk_BlockOwner& owner)
-        : Unk_Obj17CBase(heap, owner.m_p, arg) {
-        Unk_Block0D0* blk = owner.Release();
-        m_copy = 0;
-        m_174 = blk;
-        m_178 = heap;
+template <typename T> struct Unk_Ref { T* m_p; Unk_Ref(T* p) : m_p(p) {} };
+
+// Holds the copy of the source block; its store comes before the derived vtable store.
+struct Unk_Obj17CCopy : Unk_Obj17CBase {
+    Unk_Obj17CCopy(Unk_Heap* heap, Unk_Block0D0* src, u32 arg) : Unk_Obj17CBase(heap, src, arg), m_copy(0) {}
+    Unk_Block0D0* m_copy;                      // +0x148
+};
+
+struct Unk_Obj17C : Unk_Obj17CCopy {
+    Unk_Obj17C(Unk_Heap* heap, Unk_ResBlock blk, u32 arg)
+        : Unk_Obj17CCopy(heap, blk.m_p, arg), m_174(blk.m_p), m_178(heap) {
         m_170 = 0;
     }
     virtual u32 CloneSource(Unk_Heap* heap);
-    Unk_Block0D0* m_copy;                      // +0x148
     Unk_Words<8> m_14c;
     u32 m_16c;
     u32 m_170;
-    Unk_Block0D0* m_174;
-    Unk_Heap* m_178;
+    Unk_Ref<Unk_Block0D0> m_174;
+    Unk_Ref<Unk_Heap> m_178;
 };
 
+
+struct Unk_Obj17CB : Unk_Obj17CCopy {
+    Unk_Obj17CB(Unk_Heap* heap, Unk_ResBlock blk, u32 arg)
+        : Unk_Obj17CCopy(heap, blk.m_p, arg), m_174(blk.m_p), m_178(heap) {
+        m_170 = 0;
+    }
+    virtual u32 CloneSource(Unk_Heap* heap);
+    Unk_Words<8> m_14c;
+    u32 m_16c;
+    u32 m_170;
+    Unk_Ref<Unk_Block0D0> m_174;
+    Unk_Ref<Unk_Heap> m_178;
+};
+
+
+Unk_Block0D0* sub_002F9940(Unk_Heap* heap, const char* name);
 
 Unk_Obj17C* Unk_Obj17C_Create(u32 arg, Unk_Heap* heap);
 

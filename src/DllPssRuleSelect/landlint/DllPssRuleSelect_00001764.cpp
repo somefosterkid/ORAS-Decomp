@@ -9,10 +9,10 @@
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
-extern "C" u32 sub_DllPssRuleSelect_00000230(Unk_DllPssRuleSelectVtable_000032E8 *);
+extern "C" void *sub_DllPssRuleSelect_00000230(Unk_DllPssRuleSelectVtable_000032E8 *);
 
 extern "C" void sub_DllPssRuleSelect_00001764(Unk_DllPssRuleSelectVtable_000032E8 *param_1) {
-  u32 uVar1;
+  void *uVar1;
   int auStack_18[3] = { 0x58, 0x59, 0x5a };
   
   sub_DllPssRuleSelect_000001C8(param_1,1,0xe,auStack_18[param_1->m_78->m_1]);

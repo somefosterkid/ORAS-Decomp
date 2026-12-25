@@ -8,7 +8,7 @@ struct Unk_Obj_0062F864 {
     virtual void Unk_v04();
     virtual void Unk_v08();
     virtual void Unk_v0C();
-    virtual s32 Unk_v10();
+    virtual u16 Unk_v10();
 };
 
 extern "C" Unk_Obj_0062F864 *data_0062F864;

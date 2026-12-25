@@ -2,6 +2,7 @@
 #define INCLUDE_DLLSPARRING_UNK_DLLSPARRING_FACTORY_0000DB50_H
 #include <stddef.h>
 #include "types.h"
+#include "Unk_main_vtable_005DE120.h"
 
 class Unk_DllSparring_this_0000A460;
 struct Unk_DllSparring_Heap_0000DB50;
@@ -51,22 +52,13 @@ public:
     s32 m_10;
 };
 
-class Unk_DllSparring_Part_0000DB50 {
+// 0x9C bytes: the effect object of the special entries (0x0039D2B8 constructs it at +0xC)
+class Unk_DllSparring_ObjB_0000DB50 : public Unk_DllSparring_ObjBase_0000DB50 {
 public:
-    u32 m_unk0[0x24];
-};
-
-class Unk_DllSparring_ObjBHead_0000DB50 : public Unk_DllSparring_ObjBase_0000DB50 {
-public:
-    Unk_DllSparring_ObjBHead_0000DB50(void *source) : m_8(source) {}
-    void *m_8;
-};
-
-class Unk_DllSparring_ObjB_0000DB50 : public Unk_DllSparring_ObjBHead_0000DB50,
-                                      public Unk_DllSparring_Part_0000DB50 {
-public:
-    Unk_DllSparring_ObjB_0000DB50(void *source) : Unk_DllSparring_ObjBHead_0000DB50(source) {}
+    Unk_DllSparring_ObjB_0000DB50(void *source) : m_8(source) {}
     virtual ~Unk_DllSparring_ObjB_0000DB50();
+    void *m_8;
+    Unk_main_vtable_005DE120 m_c;
 };
 
 class Unk_DllSparring_ObjC_0000DB50 : public Unk_DllSparring_ObjBase_0000DB50 {

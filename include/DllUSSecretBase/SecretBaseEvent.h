@@ -2,8 +2,10 @@
 #define DLLUSSECRETBASE_SECRETBASEEVENT_H
 
 #include "types.h"
+#include "DllUSSecretBase/SBGroundHit.h"
 #include "Vec3.h"
 #include "DllField/FieldA6b.h"
+#include "DllField/FieldAnimState.h"
 #include "DllField/Unk_DllField_Placement_00003028.h"
 #include "DllUSSecretBase/SecretBaseGrid.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_this_0000B9BC.h"
@@ -24,6 +26,20 @@ struct SBGoodsObj {
     u8 m_18;
 };
 
+// the two buffers and two accessors one goods kind loads into
+struct SBGoodsRes {
+    void *m_0;
+    void *m_4;
+    void *m_8;
+    void *m_C;
+};
+
+// the event's work and data heap accessors (+0x44), handed on by value (00000248)
+struct SBAccessorPair {
+    void *m_0;
+    void *m_4;
+};
+
 struct SBGoodsDef {
     u8 unk_0[0x14];
     u8 m_14;  // kind
@@ -38,7 +54,8 @@ struct SBGoodsTable {
 };
 
 struct SBItem {
-    u16 m_0;
+    u8 m_0;
+    u8 unk_1;
     u16 m_2;  // number
     SBGoodsObj *m_4;
 };
@@ -58,10 +75,15 @@ struct SBSpawn {
     u8 m_F;
 };
 
+// an array and its length; indexing asserts through 000001C0 (0000D120 allocates one of 14 like this)
+struct SBItemArray {
+    SBItem *m_0;
+    u32 m_4;  // count
+};
+
 struct SBGoodsSetView {
     u32 m_0;
-    SBItem *m_4;
-    u32 m_8;  // count
+    SBItemArray m_4;
     u32 m_C;
     u32 m_10;
     u32 m_14;
@@ -95,13 +117,6 @@ struct SBFloor {
     SBCursor *m_2C;
 };
 
-// the ground query result (element size and count from the array constructor call)
-struct SBGroundHit {
-    u8 unk_0[0x10];
-    f32 m_10;
-    u32 m_14;
-};
-
 struct SBSaveBlock {
     u8 m_0;
 };
@@ -109,6 +124,21 @@ struct SBSaveBlock {
 struct SBSaveRoot {
     u8 unk_0[0x20400];
     SBSaveBlock m_20400;
+};
+
+// a file read handed to 00000268 (0x0036DC68); the event builds one per archive member
+struct SBLoadRequest {
+    u8 m_0;
+    u32 m_4;    // archive
+    u32 m_8;    // member
+    u8 m_C;
+    s32 m_10;   // what the work heap's slot 13 answers
+    void *m_14; // work heap
+    void *m_18; // data heap
+    u32 m_1C;   // alignment
+    void *m_20; // where the data pointer goes
+    u32 m_24;
+    SBLoadRequest() : m_C(0), m_10(0), m_18(0), m_1C(0), m_14(0), m_20(0), m_24(0) {}
 };
 
 struct SBFieldSys {
@@ -124,9 +154,15 @@ struct SBGameSystem {
     u32 *m_54;
 };
 
+// the grid and its owner, handed by value to what builds a position (00000348, 00000370, 000002E8)
+struct SBPositionContext {
+    void *m_0;
+    FieldSrc7C *m_4;
+};
+
 struct SBField {
     u8 unk_0[0x10C];
-    FieldSrc10C *m_10C;
+    FieldSrc7C *m_10C;
     u8 unk_110[0xe8];
     SBCameraTarget *m_1F8;
 };
@@ -134,8 +170,11 @@ struct SBField {
 struct SBFieldCamera {
     u8 unk_0[0xBC8];
     u16 m_BC8;
-    u8 unk_BCA[0xa2];
-    void *m_C6C;
+    u8 unk_BCA[0x62];
+    struct SBCameraState {
+        u8 unk_0[0x40];
+        void *m_40;
+    } m_C2C;
 };
 
 class SBActorHead {
@@ -162,8 +201,10 @@ struct SBSizeInfo {
     u8 unk_A[2];
 };
 
+// 16 bytes: 0x003CC79C clears two doublewords
 struct SBOwnerInfo {
-    u8 m_0[0x48];
+    u64 m_0;
+    u64 m_8;
 };
 
 struct SBBaseData {

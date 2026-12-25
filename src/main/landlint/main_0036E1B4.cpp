@@ -1,21 +1,12 @@
 //! 0x0036E1B4 sub_main_0036E1B4
 #include "types.h"
 #include "proto/sub_main_0012F9EC.h"
-#include "main/Unk_sub_main_0036E1B4_temp_r0.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include "main/sub_main_0036EEFC.h"
 
-
-extern "C" s32 sub_0036EEFC(...);
-
-
-extern "C" s32 sub_main_0036E1B4(void) {
-    Unk_sub_main_0036E1B4_temp_r0 *temp_r0;
-
-    temp_r0 = (Unk_sub_main_0036E1B4_temp_r0 *)sub_main_0012F9EC();
-    if (temp_r0 == 0) {
+extern "C" s32 sub_main_0036E1B4(Unk_main_0012F9EC *table, u32 key) {
+    Unk_main_0012F9EC_Entry *entry = sub_main_0012F9EC(table, key);
+    if (entry == 0) {
         return 1;
     }
-    return sub_0036EEFC(temp_r0->m_4);
+    return sub_main_0036EEFC(entry->m_4);
 }

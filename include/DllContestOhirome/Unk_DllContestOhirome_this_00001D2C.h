@@ -43,7 +43,7 @@ public:
 
 struct Unk_DllContestOhirome_00001D2C_Result {
     u32 m_0;
-    u8 m_4;
+    bool m_4;
     u8 m_5;
     u8 m_6[0x2];
 };

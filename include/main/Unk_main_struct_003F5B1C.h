@@ -4,6 +4,10 @@
 
 #include "types.h"
 struct Unk_main_struct_003F5B1C_18;
+struct Unk_main_003F8154_Handle;
+// array elements whose members are unknown; only their sizes are the game's
+struct Unk_main_003F78A4_Elem18 { u8 unk_0[0x18]; };
+struct Unk_main_003F78A4_ElemC { u8 unk_0[0xc]; };
 
 struct Unk_main_struct_003F5B1C {
     u32 m_0;  // +0x0, classgrow: game access sites
@@ -24,15 +28,17 @@ struct Unk_main_struct_003F5B1C {
     u32 m_36b0;  // +0x36b0, classgrow: game access sites
     void *m_36b4;  // +0x36b4, classgrow: game access sites
     void *m_36b8;  // +0x36b8, classgrow: game access sites
-    u32 m_36bc;
+    Unk_main_003F8154_Handle *m_36bc;
     void *m_36c0;  // +0x36c0, classgrow: game access sites
-    u8 unk_36C4[0x4];
+    s32 m_36c4;  // +0x36c4, proved by a matching draft
     u32 m_36c8;  // +0x36c8, classgrow: game access sites
-    u8 unk_36CC[0x42c];
+    Unk_main_003F78A4_Elem18 m_36cc[44];  // +0x36cc, m_36c8 in use
+    u8 unk_3AEC[0xc];
     u32 m_3af8;  // +0x3af8, classgrow: game access sites
     u8 m_3afc;  // +0x3afc, classgrow: game access sites
     u8 unk_3AFD[0x2f];
     u32 m_3b2c;  // +0x3b2c, classgrow: game access sites
+    Unk_main_003F78A4_ElemC m_3b30[1];  // +0x3b30, m_3b2c in use
 };
 
 #endif

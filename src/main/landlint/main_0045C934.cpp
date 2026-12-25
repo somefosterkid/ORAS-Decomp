@@ -85,14 +85,14 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" void *sub_main_001129FC(void *, void *);
+extern "C" Unk_003B62C8 *sub_main_001129FC(void *, void *);
 #include "proto/sub_main_001235A8.h"
 extern "C" s32 sub_main_003B662C(void *);
 extern "C" s32 sub_main_004D3964(void *, s32);
 //! 0x0045C934 sub_main_0045C934
 extern "C" void sub_main_0045C934(s32 arg0, Unk_main_Heap *arg1) {
     u8 *temp_r0;
-    void *var_r4;
+    Unk_003B62C8 *var_r4;
 
     temp_r0 = (u8 *)(sub_main_001235A8(0x1C, arg1));
     if (temp_r0 == 0) {

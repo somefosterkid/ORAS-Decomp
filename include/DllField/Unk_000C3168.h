@@ -14,7 +14,9 @@ struct Unk_000C3168_Vec4 : Vec4 {
 };
 
 struct Unk_000C3168_Res {
-    u8 m_0[0x1a0];
+    u8 m_0[0x198];
+    f32 m_198;
+    u32 m_19c;
     f32 m_1a0;
 };
 
@@ -32,12 +34,16 @@ struct Unk_000C3168_Src {
 
 // The block the object fills (0x58 bytes, cleared first).
 struct Unk_000C3168_Mem {
-    s32 m_0[2];
+    s32 m_0;
+    union {
+        s32 m_4;
+        u16 m_4half;
+    };
     s32 m_8;
     nw::lyt::Vec2 m_c;
     f32 m_14;
     Vec4 m_18;
-    u32 m_28[8];
+    f32 m_28[8];
     s32 m_48;
     u32 m_4c;
     u8 m_50;
@@ -66,7 +72,7 @@ struct Unk_000C3168 : Unk_FieldBase_00070CA8 {
     s32 m_90;
 };
 
-extern "C" void sub_DllField_00000520(Unk_000C3168_Mem *mem, u32 size);
+extern "C" void sub_DllField_00000520(void *mem, u32 size);  // clears size bytes
 extern "C" s32 sub_DllField_000005E8(s32 handle, Unk_000C3168_Vec4 *v);
 extern "C" Unk_000C3168_Obj *sub_DllField_00003CC8(Unk_000C3168_Src *src, Unk_000C3168_Mem *mem);
 

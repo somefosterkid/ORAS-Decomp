@@ -16,11 +16,14 @@ struct Unk_DllField_Obj100_00032F8C {
     u8 pad_0[0xaa0];
     Unk_DllField_ObjAA0_00032F8C *m_aa0;
 };
-struct Unk_DllField_Sys_00032F8C {
+// the work object the DllFieldEventEntranceIn imports take is this field system
+struct Unk_EntranceInWork {};
+struct Unk_DllField_Sys_00032F8C : public Unk_EntranceInWork {
     u8 pad_0[0x100];
     Unk_DllField_Obj100_00032F8C *m_100;
     u8 pad_104[0x60];
     Unk_DllField_Obj164_00032F8C *m_164;
+    Unk_DllField_Obj164_00032F8C *Get164() const;  // removed getter of m_164
     u8 pad_168[8];
     Unk_DllField_Grid_00032F8C *m_170;
 };
@@ -36,7 +39,7 @@ public:
     virtual void vf7();
     virtual void vf8();
     u8 pad_4[0x18];
-    Unk_DllField_Sys_00032F8C *m_1c;
+    FieldMgr48 *m_1c;
     u8 pad_20[3];
     u8 m_23;
     u8 pad_24[0x1d];
