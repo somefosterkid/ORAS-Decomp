@@ -41,6 +41,12 @@ struct FieldEventSitStep {
     f32 m_4;
 };
 
+// a move to a point (DllField:0x00041258): frames waited, then the target
+struct FieldEventMoveStep {
+    u16 m_0;
+    f32 m_4[3];     // x, y, z
+};
+
 struct FieldEventState {
     void *m_0;
     u8 m_pad04[6];
@@ -53,6 +59,7 @@ struct FieldEventState {
         FieldEventMotionStep m_motion;  // +0x10
         f32 m_range[2];                 // +0x10: a from/to pair (DllField:0x0003B250)
         FieldEventDelayStep m_delay;    // +0x10
+        FieldEventMoveStep m_move;      // +0x10
     };
 };
 
