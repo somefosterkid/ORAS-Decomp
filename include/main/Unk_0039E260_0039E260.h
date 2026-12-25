@@ -5,6 +5,7 @@
 #include <new>
 #include <algorithm>
 #include "types.h"
+#include "main/Unk_BoneFollow_0039EC70.h"
 
 extern "C" void *sub_main_0012BB30(void *heap, s32 size, s32 align, s32 flag);
 
@@ -136,7 +137,9 @@ public:
     virtual void vf04();
     virtual const Unk_0039E260_TypeInfo *GetTypeInfo() const;
 
-    u8 unk_004[0x12C];
+    u8 unk_004[0xB8];
+    Unk_Transform_0039EC70 m_bc;  // the pose the bound nodes follow
+    u8 unk_0fc[0x34];
     Unk_0039E260_Vector<Unk_main_vtable_005DE18C_0039E260> *m_130;
 };
 
@@ -147,16 +150,24 @@ public:
 };
 
 // what a record points at: the destructor releases the handle it holds
-struct Unk_0039E260_Item {
-    u8 unk_00[0x2C];
+class Unk_0039E260_Item {
+public:
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
+    virtual void vf8(); virtual void vf9();
+    virtual Unk_BoneTarget_0039EC70 *GetTarget();  // slot 10
+    u8 unk_04[0x28];
     void *m_2c;
     s32 m_30;
+    Unk_Transform_0039EC70 m_34;
 };
 extern "C" s32 sub_main_003883A8(void *a, Unk_0039E260_Item *item, s32 id);
 
 struct Unk_0039E260_Record {
     Unk_0039E260_Item *m_0;
-    u32 unk_4[3];
+    s32 m_useScale;
+    s32 m_useRotate;
+    s32 m_useTranslate;
 };
 
 struct Unk_0039E260_Group {
@@ -169,7 +180,7 @@ struct Unk_0039E260_Group {
 class Unk_0039E260_Base {
 public:
     Unk_0039E260_Base(void *a) : m_4(a) {}
-    virtual void vf00() = 0;
+    virtual void OnUpdate(Unk_0039E260_Model *source, s32 a2) = 0;
     virtual ~Unk_0039E260_Base() {}
 
     void *m_4;
@@ -197,7 +208,7 @@ public:
             m_14[i].m_8 = 0;
         }
     }
-    virtual void vf00();
+    virtual void OnUpdate(Unk_0039E260_Model *source, s32 a2);  // slot 0
     virtual ~Unk_main_vtable_005DE178_0039E260();  // D1 0x0039EAE4
 
     Unk_0039E260_Skeleton *m_8;
@@ -219,7 +230,7 @@ public:
         m_10 = 0;
         m_c = count;
     }
-    virtual void vf00();
+    virtual void OnUpdate(Unk_0039E260_Model *source, s32 a2);  // slot 0: 0x0039EC70
     virtual ~Unk_main_vtable_005DE18C_0039E260();  // D1 0x0039EF94, D0 0x0039EE7C
 
     Unk_0039E260_Model *m_8;

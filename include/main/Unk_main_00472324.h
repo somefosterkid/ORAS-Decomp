@@ -38,7 +38,7 @@ struct Unk_main_00472324Obj {
     Unk_main_00472324Vec m_234;
     u8 unk_240[0x258 - 0x240];
     u8 m_258[0x14];
-    u8 m_26c;
+    bool m_26c;
     u8 unk_26d[0x2B0 - 0x26D];
     s32 m_2b0;
     Unk_main_0039D2B8Obj *m_2b4;
@@ -46,9 +46,9 @@ struct Unk_main_00472324Obj {
     void *m_2bc;
     u8 m_2c0;
     u8 unk_2c1[0x336 - 0x2C1];
-    u8 m_336;
+    bool m_336;
     u8 unk_337[0x341 - 0x337];
-    u8 m_341;
+    bool m_341;
     u8 unk_342[0x3EC - 0x342];
     u32 m_3ec;
     f32 m_3f0;

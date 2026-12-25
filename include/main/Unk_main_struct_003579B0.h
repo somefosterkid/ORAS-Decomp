@@ -3,8 +3,13 @@
 #define INCLUDE_UNK_MAIN_STRUCT_003579B0_H
 
 #include "types.h"
-struct Unk_main_struct_003579B0_7C;
+struct Unk_main_struct_003579B0_7C {
+    u32 m_0;  // +0x0
+    u32 m_4;  // +0x4, handed to sub_main_00419620
+};
 struct Unk_0014D580;
+struct Unk_main_vtable_005DE60C;
+class Unk_DllField_vtable_00107604;
 
 struct Unk_main_struct_003579B0 {
     void *m_0;  // +0x0, classgrow: game access sites
