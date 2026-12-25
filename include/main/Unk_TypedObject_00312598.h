@@ -5,17 +5,17 @@
 #define UNK_TYPEDOBJECT_00312598_H
 #include "types.h"
 
-struct Unk_FlagWord {
+struct Unk_FlagBits {
     u32 m_Bits;
-    Unk_FlagWord(u32 bits) : m_Bits(bits) {}
-    Unk_FlagWord operator&(u32 bits) const { return Unk_FlagWord(m_Bits & bits); }
-    Unk_FlagWord operator|(u32 bits) const { return Unk_FlagWord(m_Bits | bits); }
+    Unk_FlagBits(u32 bits) : m_Bits(bits) {}
+    Unk_FlagBits operator&(u32 bits) const { return Unk_FlagBits(m_Bits & bits); }
+    Unk_FlagBits operator|(u32 bits) const { return Unk_FlagBits(m_Bits | bits); }
 };
 
 struct Unk_TypedObject {
     u32 m_Kind;
     u32 m_4[5];
-    Unk_FlagWord m_Flags;
+    Unk_FlagBits m_Flags;
 };
 
 struct Unk_TypedObjectRef {
