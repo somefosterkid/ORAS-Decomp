@@ -17,7 +17,7 @@ struct Unk_DllSangoZukan_StepParam_00011B48 {
     Unk_DllSangoZukan_vtable_000311FC *m_c;
 };
 
-struct Unk_DllSangoZukan_StepNext_00011B48 : Unk_DllSangoZukan_Screen {
+struct Unk_DllSangoZukan_StepNext : Unk_DllSangoZukan_Screen {
     void Set10(u32 v);  // removed setter of m_8.m_8
     Unk_DllSangoZukan_StepParam_00011B48 m_8;
 };
@@ -42,7 +42,7 @@ struct Unk_DllSangoZukan_StepOwner_00011B48 {
     u32 m_58;
     u8 unk_5C[0x40];
     Unk_DllSangoZukan_StepSource_00011B48 *m_9c;
-    Unk_DllSangoZukan_StepNext_00011B48 *m_a0;
+    Unk_DllSangoZukan_StepNext *m_a0;
     u8 unk_A4[0x4];
     Unk_DllSangoZukan_vtable_000311FC *m_a8;
 };
