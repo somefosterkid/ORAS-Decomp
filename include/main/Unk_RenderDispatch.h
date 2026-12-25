@@ -1,6 +1,7 @@
 #ifndef MAIN_UNK_RENDERDISPATCH_H
 #define MAIN_UNK_RENDERDISPATCH_H
 
+#include "main/Unk_RenderStateCache.h"
 #include <stddef.h>
 #include "types.h"
 
@@ -191,12 +192,6 @@ struct Unk_RenderGlobals {
     s32 m_d0;  // +0xd0, landlint_m2c owner fold
 };
 
-struct Unk_RenderStateCache {
-    s32 m_0;
-    s32 m_4;
-    s32 m_8;
-};
-
 struct Unk_RenderFunctor {
     CmdHost* host;
     Unk_MeshRenderer* renderer;
@@ -205,7 +200,6 @@ struct Unk_RenderFunctor {
 
 extern "C" {
 extern Unk_RenderGlobals data_006173F0;
-extern Unk_RenderStateCache data_0066ED98;
 extern const u8 data_005A55FC[];
 void sub_main_00375FDC(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
 void sub_main_003760A8(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
