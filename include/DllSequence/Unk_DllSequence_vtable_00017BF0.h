@@ -22,7 +22,7 @@ public:
     virtual void vf9();  // slot 9 (parameters: lower bound of the slot family)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
-    u8 unk_2B[0x5];  // up to the allocation size
+    u32 m_2c;  // +0x2c, index of the resource entry (DllSequence:0x000059D8)
 };
 
 // 32-bit layout: 0x30 bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x7A)
