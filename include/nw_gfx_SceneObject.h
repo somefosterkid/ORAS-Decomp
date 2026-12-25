@@ -59,6 +59,14 @@ template <typename P> inline P *CheckedCast(P *object, const void *type) {
     }
     return none;
 }
+// the same with a literal null, shared with the function's other zeros (code.bin 0x0039C5F4)
+template <typename P> inline P *CheckedCastOrNull(P *object, const void *type) {
+    const RuntimeTypeInfo *wanted = static_cast<const RuntimeTypeInfo *>(type);
+    if (object && reinterpret_cast<const nw::gfx::SceneObject *>(object)->GetRuntimeTypeInfo()->IsDerivedFrom(wanted)) {
+        return object;
+    }
+    return 0;
+}
 }  // namespace ut
 }  // namespace nw
 #endif
