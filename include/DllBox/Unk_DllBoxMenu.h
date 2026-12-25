@@ -9,6 +9,8 @@ struct Unk_sub_004E9ED8_Arg0;
 struct Unk_DllBoxUiCtx {
     u32 m_00;       // what the yes/no window takes first (sub_DllBox_00010F50)
     void *m_04;
+    u8 pad_08[0x10];
+    struct Unk_sub_main_0041E51C_Arg0 *m_18;
 };
 struct Unk_DllBoxSlotTable {
     u8 pad_00[8];

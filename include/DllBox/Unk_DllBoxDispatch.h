@@ -24,5 +24,5 @@ public:
     void *m_08;
     u8 unk_0C[0x8];
     Unk_DllBoxHost *m_14;
-    u8 unk_18[0x4];
+    struct Unk_main_sub_0035E5D8 *m_18;  // the yes/no window (deleted when it has been answered)
 };
