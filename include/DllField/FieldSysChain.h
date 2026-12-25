@@ -139,6 +139,8 @@ struct FieldMgr60 {
     };
     u8 m_1c[0x2c - 0x1c];
     struct FieldMgr60Mode* m_2c;    // may be missing (DllField 000DE430)
+    u8 m_30[0x36c0 - 0x30];
+    void* m_36c0;               // handed to the calls of DllField 0005BE50
 };
 
 struct FieldMgr60Mode {
