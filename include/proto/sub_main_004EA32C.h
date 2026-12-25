@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_MAIN_004EA32C_H
 
 #include "types.h"
+#include "main/sub_main_004EA3C4.h"
 
-extern "C" u8 * sub_main_004EA32C(s32 a0, s32 a1, void *a2);
+extern "C" Unk_IdEntry *sub_main_004EA32C(Unk_IdLists *a0, s32 a1, u32 *count);
 
 #endif
