@@ -52,7 +52,11 @@ struct Unk_main_sub_00120D7C {
     Unk_Deletable *m_0;
     u32 m_4;  // entries of m_8
     Unk_main_sub_00120D7C_Entry *m_8;
+    u32 unk_c;
+    u8 m_10;
+    u8 unk_11[0x17];
 
+    Unk_main_sub_00120D7C(Unk_main_Heap *heap);  // code.bin 0x00120D18
     ~Unk_main_sub_00120D7C();
 };
 
