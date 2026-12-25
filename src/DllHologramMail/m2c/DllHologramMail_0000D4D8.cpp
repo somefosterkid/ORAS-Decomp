@@ -91,10 +91,10 @@ extern "C" void sub_DllHologramMail_0000D4D8(u8 *arg0) {
 
     temp_r4 = arg0 - 4;
     if ((M2C_FIELD(arg0, u8 *, 0x25) == 0) && (sub_DllHologramMail_00000CA8(M2C_FIELD(temp_r4, s32 *, 0x14), temp_r4 + 8, 0x10) != 0)) {
-        sub_DllHologramMail_0000658C(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0x20), s32 *, 0x88), 0x26);
+        sub_DllHologramMail_0000658C(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0x20), void **, 0x88), 0x26);
         var_r0 = 0xC;
     } else {
-        sub_DllHologramMail_0000658C(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0x20), s32 *, 0x88), 0x1A);
+        sub_DllHologramMail_0000658C(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0x20), void **, 0x88), 0x1A);
         var_r0 = 0xA;
     }
     M2C_FIELD(temp_r4, s8 *, 0x28) = var_r0;

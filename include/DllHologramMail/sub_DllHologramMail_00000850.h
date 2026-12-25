@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllHologramMail_00000850(s32 a0, s32 a1);
+extern "C" int sub_DllHologramMail_00000850(void *a0, s32 a1);
 
 #endif

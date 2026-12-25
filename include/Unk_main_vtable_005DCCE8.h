@@ -40,7 +40,10 @@ public:
     Unk_main_vtable_005DCC40_List m_44;  // the children
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, used by the derived views' code (g6t827: was in their headers)
+    union {
+        u32 m_58;  // +0x58, used by the derived views' code (g6t827: was in their headers)
+        void* m_input58;  // the same word: the input object (the game reads memory through it); older users still name the u32
+    };
     union {
         Unk_main_vtable_005DCC80_Target* m_5c;  // +0x5c
         Unk_DllTownmap_Window* m_window5c;  // the same object as the town map view's code names it

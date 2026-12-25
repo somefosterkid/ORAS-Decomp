@@ -1,0 +1,6 @@
+#ifndef INCLUDE_DLLHOLOGRAMMAIL_SUB_DLLHOLOGRAMMAIL_00000720_H
+#define INCLUDE_DLLHOLOGRAMMAIL_SUB_DLLHOLOGRAMMAIL_00000720_H
+#include "types.h"
+#include "main/Unk_0014D580.h"
+extern "C" void sub_DllHologramMail_00000720(Unk_0014D580 *obj);
+#endif

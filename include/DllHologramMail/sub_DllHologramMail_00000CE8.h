@@ -1,0 +1,5 @@
+#ifndef INCLUDE_DLLHOLOGRAMMAIL_SUB_DLLHOLOGRAMMAIL_00000CE8_H
+#define INCLUDE_DLLHOLOGRAMMAIL_SUB_DLLHOLOGRAMMAIL_00000CE8_H
+#include "types.h"
+extern "C" void sub_DllHologramMail_00000CE8(void *obj);
+#endif
