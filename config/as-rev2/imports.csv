@@ -1456,7 +1456,7 @@ DllBattleHouseConnect,000002C0,code.bin,004D3760,004D3964,sub_main_004D3964,anon
 DllBattleHouseConnect,000002C8,code.bin,004EA958,004EAB5C,sub_004EAB5C,anon,moved
 DllBattleHouseConnect,000002D0,code.bin,00301FBC,003016E0,sub_003016E0,anon,moved
 DllBattleHouseConnect,000002D8,code.bin,003689F8,00368C58,sub_00368C58,anon,aligned
-DllBattleHouseConnect,000002E0,code.bin,0033EF50,0033F138,sub_0033F138,anon,moved
+DllBattleHouseConnect,000002E0,code.bin,0033EF50,0033F138,sub_main_0033F138,anon,moved
 DllBattleHouseConnect,000002E8,code.bin,001E7C0C,001E7D04,sub_001E7D04,anon,moved
 DllBattleHouseConnect,000002F0,code.bin,00361064,0036129C,24Unk_main_vtable_005DD490C1Ev,anon,moved
 DllBattleHouseConnect,000002F8,code.bin,003610B0,003612E8,Unk_main_vtable_005DD490D1Ev,anon,moved
@@ -6863,7 +6863,7 @@ DllField,00005318,code.bin,0043DFB8,0043E1A0,sub_main_0043E1A0,anon,moved
 DllField,00005320,code.bin,004E70D0,004E72D4,sub_004E72D4,anon,moved
 DllField,00005328,code.bin,004E6FD8,004E71DC,sub_004E71DC,anon,moved
 DllField,00005330,code.bin,0043A7DC,0043A9C4,sub_main_0043A9C4,anon,moved
-DllField,00005338,code.bin,0033EF50,0033F138,sub_0033F138,anon,moved
+DllField,00005338,code.bin,0033EF50,0033F138,sub_main_0033F138,anon,moved
 DllField,00005340,code.bin,0033EE68,0033F050,sub_main_0033F050,anon,moved
 DllField,00005348,code.bin,0043A788,0043A970,_ZN6netapp2ir15IrConnectRunner9StartSendEPvjht,anon,moved
 DllField,00005350,code.bin,0033EEB8,0033F0A0,sub_0033F0A0,anon,moved
@@ -13217,7 +13217,7 @@ DllReport,00000670,code.bin,00465218,0046541C,sub_0046541C,anon,moved
 DllReport,00000678,code.bin,004650C0,004652C4,sub_004652C4,anon,moved
 DllReport,00000680,code.bin,004650E8,004652EC,sub_004652EC,anon,moved
 DllReport,00000688,code.bin,00465234,00465438,sub_00465438,anon,moved
-DllReport,00000690,code.bin,0033D958,0033DB40,sub_0033DB40,anon,moved
+DllReport,00000690,code.bin,0033D958,0033DB40,sub_main_0033DB40,anon,moved
 DllReport,00000698,code.bin,00362EB0,003630E8,sub_main_003630E8,anon,moved
 DllReport,000006A0,code.bin,003614A0,003616D8,sub_003616D8,anon,moved
 DllReport,000006A8,code.bin,0033DC40,0033DE28,sub_0033DE28,anon,moved
