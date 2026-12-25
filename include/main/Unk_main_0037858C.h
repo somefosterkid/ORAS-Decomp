@@ -32,7 +32,8 @@ public:
     virtual void vf20();
     virtual u8 *vf21();  // the camera state block
     virtual void vf22();
-    virtual void vf23();
+    // slot 23 (+0x5c): set up from a resource id, a view record, a kind and its two floats
+    virtual void SetupView(void *id, const struct Unk_CameraView_003648B0 *view, s32 kind, f32 f0, f32 f1);
     virtual void vf24();
     // slot 25 (+0x64): set up from a resource id, two 3-float vectors, six floats and a count
     virtual void Setup(void *id, const f32 *v0, const f32 *v1, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, s32 n);
