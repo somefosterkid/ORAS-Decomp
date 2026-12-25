@@ -17,6 +17,11 @@ struct Unk_DllBattle_0005B1A0_Msg {
     u16 m_0[32];
 };
 
+struct Unk_DllBattle_0005B1A0_Pair {
+    Unk_main_vtable_005E1930 *m_0;
+    Unk_main_vtable_005E1930 *m_4;
+};
+
 struct Unk_DllBattle_0005B1A0_Param {
     s8 m_0;
     s8 m_1;
@@ -88,8 +93,7 @@ public:
     u8 unk_4[0x18];
     void *m_1c;
     u8 unk_20[0x48];
-    Unk_main_vtable_005E1930 *m_68;  // both go to 0x00453970 with the loader and the record
-    Unk_main_vtable_005E1930 *m_6c;
+    Unk_DllBattle_0005B1A0_Pair m_68;  // both pointers go to 0x00453970 with the loader and the record
     u8 unk_70[0x20];
     void *m_90;
 };
