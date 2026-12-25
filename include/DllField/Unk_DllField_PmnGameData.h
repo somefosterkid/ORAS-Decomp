@@ -2,6 +2,7 @@
 #ifndef INCLUDE_UNK_DLLFIELD_PMNGAMEDATA_H
 #define INCLUDE_UNK_DLLFIELD_PMNGAMEDATA_H
 
+#include "main/Unk_sub_main_004EAE58_Arg0.h"
 #include "types.h"
 #include "main/Unk_sub_0012FF58_Arg0.h"
 
@@ -23,7 +24,9 @@ struct Unk_DllField_SaveData_000B06B4 {
     u8 m_eb0;
     u8 unk_eb1[0x2567];
     u8 m_3418;
-    u8 unk_3419[0xF587];
+    u8 unk_3419[0x57B];
+    u8 m_3994;  // address handed to a sub-process (DllField:0x00070040)
+    u8 unk_3995[0xF00B];
     u8 m_129a0;
     u8 unk_129a1[0xCA7];
     u8 m_13648;
@@ -32,8 +35,8 @@ struct Unk_DllField_SaveData_000B06B4 {
     u8 unk_14f70[0x424];
     Unk_DllField_Save15394 m_15394;
     u8 unk_15395[0x1723];
-    u8 m_16ab8;
-    u8 unk_16ab9[0x53FB];
+    Unk_sub_main_004EAE58_Arg0 m_16ab8;  // count and bit flags (DllField:0x0007ED84)
+    u8 unk_16ac0[0x53F4];
     u8 m_1beb4;
     u8 unk_1beb5[0xC023];
     u8 m_27ed8;

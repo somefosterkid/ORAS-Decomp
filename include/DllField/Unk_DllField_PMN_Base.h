@@ -10,7 +10,7 @@ class Unk_DllField_PMN_Base {
 public:
     virtual void vf0(u32 a1);  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1);  // slot 2
+    virtual s32 vf2(u32 *a1);  // slot 2: non-zero when done (DllField:0x0007159C)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

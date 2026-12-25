@@ -12,7 +12,10 @@ struct Unk_FactoryArg {
 };
 
 struct Unk_FactoryObj {
-    u8 m_pad0[0x1C];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2(void *handle);  // DllField:0x00070040
+    u8 m_pad4[0x18];
     void* m_owner;
 };
 

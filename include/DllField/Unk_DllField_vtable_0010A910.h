@@ -20,7 +20,7 @@ class Unk_DllField_vtable_0010A910 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual s32 vf2(u32 *a1);  // slot 2 (DllField:0x0007159C)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

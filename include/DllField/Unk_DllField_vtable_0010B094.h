@@ -2,6 +2,7 @@
 #define DLLFIELD_UNK_DLLFIELD_VTABLE_0010B094_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_FieldMenuButton.h"
 #include "DllField/Unk_DllField_SubWindowProc.h"
 #include "DllField/Unk_sub_DllField_0006CF10_Arg0.h"
 #include "iface/Unk_iface_field_subscreen_pss_interfare_guide_InterfareGuideListener.h"
@@ -18,13 +19,6 @@ struct Unk_DllField_FieldMenu_100 {
     s32 m_8;  // chosen command, -1 when taken (DllField:0x000CDC94)
     u8 unk_C[5];
     s8 m_11;
-};
-
-// A button of the menu bar, 0x18 bytes (table DllField:000F9988, six of them).
-struct Unk_DllField_FieldMenuButton {
-    s32 m_0;  // pane of the button (DllField:0x0006BA40, 0x0007EC60)
-    s32 m_4;  // pane whose place it takes (DllField:0x0007EC60)
-    u8 unk_8[0x10];
 };
 
 // field::subscreen::FieldMenu (RTTI). Bases: field::SubWindowProc at +0x0, InterfareGuideListener +0x24,
