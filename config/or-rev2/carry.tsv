@@ -74,7 +74,7 @@ DllPssPlaySelect	39	39	2532	0	0	0	0
 DllPssRuleSelect	48	48	4144	0	0	0	0
 DllPuzzle	77	77	9140	0	0	0	0
 DllRandomTrade	38	38	1292	0	0	0	0
-DllReport	43	43	2972	0	0	0	0
+DllReport	44	44	3164	0	0	0	0
 DllSangoIntro	69	69	8848	0	0	0	0
 DllSangoStaffroll	53	53	4416	0	0	0	0
 DllSangoZukan	376	376	40552	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	63	63	4348	0	0	0	0
 DllWazaOboe	63	63	7592	0	0	0	0
 DllWazaOmoidashi	89	89	9936	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	12937	12933	712912	0	4	0	0
+code.bin	12948	12944	713800	0	4	0	0
