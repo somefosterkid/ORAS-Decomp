@@ -7540,7 +7540,7 @@ DllFieldEventPlayer,00000378,code.bin,003F16A8,003F1A0C,sub_003F1A0C,anon,moved
 DllFieldEventPlayer,00000380,DllField,000A71C4,000A726C,sub_DllField_000A726C,anon,moved
 DllFieldEventPlayer,00000388,code.bin,00144D28,00145334,sub_00145334,anon,moved
 DllFieldEventPlayer,00000390,code.bin,003F2C90,003F2FF4,sub_003F2FF4,anon,moved
-DllFieldEventPlayer,00000398,DllField,000A6204,000A62AC,f_DllField_000A62AC,anon,moved
+DllFieldEventPlayer,00000398,DllField,000A6204,000A62AC,sub_DllField_000A62AC,anon,moved
 DllFieldEventPlayer,000003A0,code.bin,003F3800,003F3B64,sub_003F3B64,anon,moved
 DllFieldEventPlayer,000003A8,DllField,000DA6E8,000DA790,f_DllField_000DA790,anon,moved
 DllFieldEventPlayer,000003B0,code.bin,004DBE1C,004DC018,sub_004DC018,anon,moved
