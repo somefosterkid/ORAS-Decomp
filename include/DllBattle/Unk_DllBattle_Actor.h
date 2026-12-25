@@ -12,6 +12,19 @@ struct Unk_DllBattle_ActorRes {
 
 // g6t999: an object sub_DllBattle_0008E0D8 places (Unk_DllBattle_vtable_000E57E0::m_350), from its virtual calls.
 // Slot meanings are guesses from the arguments.
+// g6t4899: the object at the model's +0x12c (sub_DllBattle_0008E024)
+struct Unk_DllBattle_ActorPane {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6(s32 no);  // 0x18
+    u8 unk_4[0x124];
+    f32 m_128;
+};
+
 // The part every battle model has (0x160 bytes: the allocation in sub_DllBattle_00082354).
 class Unk_DllBattle_ActorBase {
 public:
@@ -57,7 +70,7 @@ public:
     virtual void vf39(const char *joint, Vec3 *pos, s32 n);  // 0x9C: a named joint's position ("Jaw") (g6t1005, sub_DllBattle_0005AA20)
     virtual void vf40();
     virtual void vf41();
-    virtual void vf42();
+    virtual void vf42(s32 on);  // 0xA8 (g6t4899, sub_DllBattle_0008C0B4)
     virtual void vf43(Unk_DllBattle_ActorBase *parent, const char *joint);  // 0xAC: hang on a joint of another model
     virtual void vf44();
     virtual void vf45();
@@ -77,7 +90,7 @@ public:
     virtual void vf59();
     virtual void vf60(s32 a1, s32 a2, s32 a3, s32 a4);  // 0xF0 (0x000822BC)
     virtual void vf61(s32 kind, Vec3 *pos);  // 0xF4: the position of attach point kind (g6t1005, sub_DllBattle_0005AA20)
-    virtual void vf62();
+    virtual void vf62(s32 motion, s32 a2);  // 0xF8 (g6t4899, sub_DllBattle_0008E904)
     virtual void vf63();
     virtual void vf64();
     virtual void vf65();
@@ -92,16 +105,19 @@ public:
     class Unk_DllBattle_vtable_000E57E0 *m_b8;  // +0xb8: the battle view
     s32 m_bc;    // +0xbc: the id of its pokemon
     u32 m_c0;    // +0xc0: a state in the low byte
-    u8 unk_C4[0x30];
+    s32 m_c4;  // +0xc4: set to 0x13 when a command starts a motion (g6t4899)
+    u8 unk_C8[0x2c];
     void *m_f4;  // +0xf4: the model resource (sub_DllBattle_00082354)
-    u8 unk_F8[0x10];
-    void *m_108;  // +0x108: the motion player
+    u8 unk_F8[0x8];
+    struct Unk_DllBattle_ActorData *m_100;  // +0x100 (g6t4899)
+    u8 unk_104[0x4];
+    struct Unk_DllBattle_MotionPlayer *m_108;  // +0x108: the motion player
     u8 unk_10C[0x8];
     void *m_114;
     f32 m_118;  // +0x118: the two turn angles (sub_DllBattle_0001410C)
     f32 m_11c;
     Vec3 m_120;
-    u8 unk_12C[0x4];
+    struct Unk_DllBattle_ActorPane *m_12c;  // +0x12c (g6t4899, sub_DllBattle_0008E024)
     u8 m_130;
     u8 m_131;
     u8 unk_132[0xb];

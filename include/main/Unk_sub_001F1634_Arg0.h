@@ -14,6 +14,8 @@ struct Unk_sub_001F1634_Arg0 {
     u32 m_18;
     u32 m_1c;
     u32 m_20;
+    u8 m_24[6];     // six bytes printed by sub_main_0044951C
+    u8 unk_2a[0xA];
 };
 
 #endif

@@ -4,7 +4,10 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
-struct Unk_DllStatus_vtable_000113BC_2C;
+struct Unk_DllStatus_vtable_000113BC_2C {
+    s32 m_0;
+    bool m_4;
+};
 struct Unk_sub_004521C8_Arg0;
 struct Unk_main_vtable_005DE89C;
 class Unk_DllStatus_vtable_000112AC;
@@ -55,10 +58,23 @@ struct Unk_DllStatus_vtable_000113BC_Child68 : Unk_DllStatus_vtable_000113BC_Pol
     bool m_11c;  // +0x11c
 };
 
+// the block at +0x20 of the top object, zeroed by its own inline constructor (name guessed)
+struct Unk_DllStatus_vtable_000113BC_Sub20 {
+    Unk_DllStatus_vtable_000113BC_Sub20() : m_0(false), m_4(0), m_8(0), m_9(1), m_c(0), m_10(), m_24(0) {}
+    bool m_0;
+    u32 m_4;
+    s8 m_8;
+    s8 m_9;
+    Unk_DllStatus_vtable_000113BC_2C *m_c;
+    u32 m_10[5];
+    void *m_24;
+};
+
 // module DllStatus; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllStatus_vtable_000113BC : public Unk_main_vtable_005D4794 {
 public:
+    Unk_DllStatus_vtable_000113BC();
     virtual ~Unk_DllStatus_vtable_000113BC();  // slots 0,1
     virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -67,14 +83,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u32 m_20;  // +0x20
-    u32 m_24;  // +0x24, 1 fn
-    s8 m_28;  // +0x28, 1 fn
-    s8 m_29;  // +0x29, 1 fn
-    u8 unk_2A[0x2];
-    Unk_DllStatus_vtable_000113BC_2C *m_2c;  // typeinfer: +0x2c, 1 fn
-    u8 unk_30[0x14];
-    void * m_44;  // typeinfer: +0x44, 3 fn
+    Unk_DllStatus_vtable_000113BC_Sub20 m_20;  // +0x20
     StatusTopPanel *m_48;  // +0x48, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_00011384 *m_4c;  // +0x4c, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_50;  // +0x50, 3 fn, slots called 0x4,0x8
@@ -82,7 +91,7 @@ public:
     StatusTopMain *m_58;  // +0x58, 3 fn, slots called 0x4,0x8
     StatusTopList *m_5c;  // +0x5c, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_ListPage *m_60;  // +0x60, 3 fn, slots called 0x4,0x8
-    Unk_DllStatus_vtable_000113BC_Poly *m_64;  // +0x64, 3 fn, slots called 0x4,0x8
+    StatusTopList *m_64;  // +0x64, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Child68 *m_68;  // +0x68, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113F8 *m_6c;  // +0x6c, 3 fn, slots called 0x18
     s8 m_70;  // typeinfer: +0x70, 3 fn

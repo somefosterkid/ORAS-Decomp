@@ -4,13 +4,7 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
-
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllStrInputVtable_00009628_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
+#include "DllStrInput/Unk_StrInputCtx.h"
 
 // module DllStrInput; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
@@ -26,8 +20,8 @@ public:
     virtual u32 vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     u32 m_20;  // +0x20, 2 fn
-    Unk_DllStrInputVtable_00009628_Poly *m_24;  // +0x24, 5 fn, slots called 0x8
-    void * m_28;  // +0x28, 2 fn
+    StrInputScreen *m_24;  // +0x24, 5 fn, slots called 0x8
+    StrInputWork *m_28;  // +0x28, 2 fn
     u8 unk_2C[0x4];
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn

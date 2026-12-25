@@ -5,10 +5,9 @@
 #include "main/Unk_main_struct_0044B774_4.h"
 #include "main/Unk_main_struct_0044B774_4_10.h"
 #include "main/Unk_main_struct_0044B774_4_10_C.h"
-struct Unk_main_struct_0044B774_4_4;
 
-extern "C" s32 sub_main_004CF174(Unk_main_struct_0044B774_4_4 *, int);
-extern "C" s32 sub_main_004CF264(Unk_main_struct_0044B774_4_4 *, int);
+#include "main/sub_main_004CF174.h"
+#include "main/sub_main_004CF264.h"
 
 extern "C" s32 sub_main_0044BE00(Unk_main_struct_0044B774 *arg0, u8 *arg1) {
     s32 temp_r5_2;

@@ -15,7 +15,7 @@ static __forceinline s32 *Slot(s32 *cur, s32 *end, s32 value) {
 }
 
 extern "C" void sub_DllField_000A9D34(Unk_DllField_AACA8_Self *self, Unk_DllField_AACA8_Args *args) {
-    FieldWorld *world = self->m_10->m_d0;
+    Unk_DllField_MsgFont_00054308 *world = self->m_10->m_d0;
     Unk_DllField_AACA8_Trainer *row = &args->m_30trainer;
     s32 *cur;
     s32 *end;

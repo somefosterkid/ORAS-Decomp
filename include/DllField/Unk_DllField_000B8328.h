@@ -12,14 +12,27 @@ struct Unk_DllField_000B8328_Owner {
     u8 m_0[0x38];
     Unk_FieldUnitSet_00441A7C* m_38;
 };
-struct Unk_DllField_000B8328 {
+struct Unk_sub_00440310_Arg0;
+
+struct Unk_DllField_000B8328_Head {
     u8 m_0[8];
     u8 m_8[0x10];
     Unk_DllField_000B8328_Owner* m_18;
     Unk_000C3168_Src* m_1C;
-    u8 m_20[0x2C - 0x20];
+    u8 m_20[4];
+    Unk_sub_00440310_Arg0* m_24;
+    u8 m_28[4];
     u32 m_2C;
-    u8 m_30[0x10];
+    u8 m_30[8];
+};
+
+// the second base, at 0x38: DllField:000E9BB0 receives a pointer to it
+struct Unk_DllField_000B8328_Sub38 {
+    u8 m_0[4];
+};
+
+struct Unk_DllField_000B8328 : Unk_DllField_000B8328_Head, Unk_DllField_000B8328_Sub38 {
+    u8 m_3C[4];
     u8 m_40;
     u8 m_41[7];
     u32 m_48;

@@ -14,8 +14,8 @@ typedef unsigned long long u64;
 
 
 extern "C" void sub_DllField_000742A8(Unk_DllField_vtable_0010A998 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    Unk_sub_DllField_000742A8_temp_r4 *temp_r0;
-    Unk_sub_DllField_000742A8_temp_r4 *temp_r4;
+    Unk_DllField_vtable_0010A998_Cell *temp_r0;
+    Unk_DllField_vtable_0010A998_Cell *temp_r4;
 
     temp_r4 = sub_DllField_00074310(arg0, arg1, arg2);
     temp_r0 = sub_DllField_00074310(arg0, arg3, arg4);

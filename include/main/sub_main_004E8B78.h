@@ -4,6 +4,11 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_004E8B78(void);
+struct Unk_sub_main_004E8B78_Arg0 {
+    u8 unk_0[0x68];
+    u8 m_68;
+};
+
+extern "C" u8 sub_main_004E8B78(Unk_sub_main_004E8B78_Arg0 *arg0);
 
 #endif

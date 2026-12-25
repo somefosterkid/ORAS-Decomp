@@ -27,6 +27,7 @@ extern "C" void sub_DllStatus_00000AB8(void *p);
 extern "C" void sub_DllStatus_00000AC8(Unk_DllStatus_vtable_000113F8 *p, int a, int b, int c);
 extern "C" int sub_DllStatus_00000AD0(void *p);
 extern "C" void sub_DllStatus_000070C4(StatusTopObj *self);
+extern "C" void sub_DllStatus_0000713C(StatusTopList *list, Unk_main_vtable_005DE89C *input);
 extern "C" void sub_DllStatus_000071F8(StatusTopList *list, Unk_main_vtable_005DE89C *input);
 extern "C" void sub_DllStatus_000072B4(StatusTopObj *self, int v, int b);
 extern "C" void sub_DllStatus_000075AC(StatusTopList *list, int a, int b, Unk_DllStatus_vtable_000113F8 *p, int c);

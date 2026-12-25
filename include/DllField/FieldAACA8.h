@@ -1,14 +1,14 @@
 #ifndef INCLUDE_DLLFIELD_FIELDAACA8_H
 #define INCLUDE_DLLFIELD_FIELDAACA8_H
 #include "types.h"
-#include "DllField/FieldA6b.h"
+struct Unk_DllField_MsgFont_00054308;
 #include "DllField/Unk_DllField_vtable_0010A998_4.h"
 
 struct Unk_DllField_AACA8_Owner {
     u8 unk_00[4];
     Unk_DllField_vtable_0010A998_4 *m_4;
     u8 unk_08[0xc8];
-    FieldWorld *m_d0;
+    Unk_DllField_MsgFont_00054308 *m_d0;  // the word set
 };
 
 struct Unk_DllField_AACA8_Self {

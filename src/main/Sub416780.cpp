@@ -1,15 +1,12 @@
 //@flags: fpreg
 #include "types.h"
-#include "main/Unk_ListEntry416780.h"
 #include "gdata/main.h"
+#include "main/sub_main_004E5624.h"
+#include "main/sub_main_004E62DC.h"
+#include "main/sub_main_004E62EC.h"
 
 extern "C" {
-extern u32 data_0062ACA8;
-int sub_004E62DC(u32);
-u32 sub_004E62EC(u32, u32);
-Unk_ListEntry416780 *sub_004E5624(u32, u32);
-u32 sub_004E60C0(u32);
-void sub_00412E54(void *, u32, u32, u32, u32);
+void sub_00412E54(void *, u32, u32, const Unk_Record_0056B920 *, u32);
 void sub_00413DD0(u16 *, s32, void *);
 }
 
@@ -18,15 +15,15 @@ void sub_00416780(u16 *a0, s32 a1, s32 a2)
 {
     s32 a2_c = a2;
     u32 zero = 0;
-    if (sub_004E62DC(data_0062ACA8) > 0) {
+    if (sub_main_004E62DC(data_0062ACA8) > 0) {
         if (a0 == 0)
             return;
-        if (a1 >= 0x2c && a2_c >= 0 && sub_004E62DC(data_0062ACA8) > a2_c) {
-            u32 owner = data_0062F84C;
-            u32 id = sub_004E62EC(data_0062ACA8, a2_c);
-            Unk_ListEntry416780 *e = sub_004E5624(owner, id);
+        if (a1 >= 0x2c && a2_c >= 0 && sub_main_004E62DC(data_0062ACA8) > a2_c) {
+            Unk_main_vtable_005DF6F4 *owner = data_0062F84C;
+            Unk_Pair_004E56B0 *id = sub_main_004E62EC(data_0062ACA8, a2_c);
+            Unk_Entry_0056B920 *e = sub_main_004E5624(owner, id);
             if (e) {
-                u32 v = e->GetValue();
+                const Unk_Record_0056B920 *v = e->GetRecord();
                 u32 w = sub_004E60C0(id);
                 u64 buf[11];
                 u32 k32 = 0x2c;

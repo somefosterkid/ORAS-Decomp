@@ -6,13 +6,17 @@ class StrInputOwned {
 public:
     virtual ~StrInputOwned();
 };
+struct Unk_EntryTable8;
+struct StrInputAnim;
+struct StrInputPad;
 struct StrInputBufA {
     u8 m_00[4];
-    void *m_4;               // +0x04
+    Unk_EntryTable8 *m_4;    // +0x04: the layouts
     u8 m_08[4];
     StrInputOwned *m_c;      // +0x0C
     StrInputOwned *m_obj10;  // +0x10
-    s32 m_14;                // +0x14
+    StrInputAnim *m_14;      // +0x14
+    StrInputPad *m_18;       // +0x18
 };
 // the software keyboard's caret (positions in characters)
 struct StrInputCaret {
@@ -90,15 +94,31 @@ struct StrInputPoint {
     s32 x;
     s32 y;
 };
+struct StrInputString;       // an opaque string object (sub_DllStrInput_00000350 gives its characters)
+// the launch parameter of the screen
 struct StrInputWork {
     void *m_0;
-    StrInputPoint m_4;       // +0x04
+    StrInputPoint m_4;       // +0x04: m_4.x is the input mode
+    u8 m_0c[0x10 - 0x0C];
+    u8 m_10;                 // +0x10
+    u8 m_11[0x14 - 0x11];
+    StrInputString *m_14;    // +0x14: the initial text as a string object
+    const u16 *m_18;         // +0x18: the initial text as characters
 };
+class Unk_main_vtable_005DD6F8;
+struct Unk_main_ArcImage;
+struct StrInputRes08;
+struct StrInputRes0C;
 struct StrInputInner {
     StrInputWork *m_0;                    // +0x00 (+0x04 in the screen)
-    u8 m_04[0x18 - 0x04];
+    Unk_main_vtable_005DD6F8 *m_reader;   // +0x04 (+0x08 in the screen)
+    StrInputRes08 *m_8;      // +0x08
+    StrInputRes0C *m_c;      // +0x0C
+    u8 *m_10;                // +0x10
+    s32 m_state;             // +0x14: index of the step function (0x00006210)
     u32 m_18;                // +0x18
-    u8 m_1c[0x24 - 0x1C];
+    u8 m_1c[0x20 - 0x1C];
+    u32 m_20;                // +0x20
     u16 m_chars[(0x48 - 0x24) / 2];  // +0x24: the typed text
     u32 m_48;                // +0x48: nonzero = the kana pages (page from m_5c + m_50)
     u32 m_4c;                // +0x4C: the page when m_48 == 0
@@ -109,7 +129,9 @@ struct StrInputInner {
     u32 m_5c;                // +0x5C
 };
 struct StrInputScreen {
-    u8 m_00[4];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();      // slot 0x8: called by the owning process's destructor
     StrInputInner m_in;      // +0x04
     StrInputHolder *m_64;    // +0x64
     u8 m_68[4];              // +0x68: passed by address to 0x00003E18

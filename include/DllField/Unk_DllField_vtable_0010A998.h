@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllField/Unk_DllField_PmnGameData.h"
+#include "DllField/Unk_DllField_SlotWork.h"
 #include "DllField/Unk_DllField_vtable_0010A9DC.h"
 struct Unk_DllField_vtable_0010A998_4;
 
@@ -21,7 +22,18 @@ struct FieldAnimTarget;
 struct Unk_main_004EBB0C_Arg0;
 class Unk_main_vtable_005DE89C;
 class Unk_main_vtable_005DE3BC;
+class Unk_main_vtable_005DE400;
+struct Unk_DllField_MsgFont_00054308;
 struct Unk_main_00407A74;
+
+// one of the seven entries at FM_Base +0xc, found by its two ids
+struct Unk_DllField_vtable_0010A998_Cell {
+    s32 m_0;
+    s32 m_4;
+    void *m_8;
+    u32 m_c;
+    s32 m_10;  // made by 0x00001268, -1 = none yet
+};
 
 // what FM_Base +0x8 points to
 struct Unk_DllField_vtable_0010A998_8 {
@@ -40,24 +52,15 @@ public:
     virtual void vf5();  // slot 5
     Unk_DllField_vtable_0010A998_4 *m_4;  // fieldinfer: +0x4, 20 fn (asm)
     Unk_DllField_vtable_0010A998_8 *m_8;  // +0x8, second argument of the constructor
-    u32 m_c;  // +0xc, classgrow: game access sites
-    u32 m_10;  // +0x10, classgrow: game access sites
-    u8 unk_14[0x6];
-    u16 m_1a;  // fieldinfer: +0x1a, 1 fn (asm)
-    u8 unk_1C[0x7c];
-    void *m_98;  // fieldinfer: +0x98, 40 fn (asm)
-    u8 unk_9C[0x4];
-    FieldAnimTarget *m_a0;  // +0xa0, layout 1 (0x00001300, 0x000016F0, 0x00001260)
-    u8 unk_A4[0x4];
-    FieldAnimTarget *m_a8;  // +0xa8, layout 2 (0x000A82B4)
-    u8 unk_AC[0x4];
+    Unk_DllField_vtable_0010A998_Cell m_c[7];  // +0xc .. +0x98 (DllField:0x00074310, 0x000743A0)
+    Unk_DllField_WorkSlot m_98[3];  // +0x98, the three layouts (0x00073E1C, 0x00074630)
     u32 m_b0;  // fieldinfer: +0xb0, 1 fn (asm)
     u8 unk_B4[0xc];
     Unk_DllField_vtable_0010A998_Poly *m_c0;  // +0xc0, 4 fn, slots called 0x4
-    void *m_c4;  // +0xc4, message data (0x000002B8 in 0x000A82B4)
+    Unk_main_vtable_005DE400 *m_c4;  // +0xc4, message data (0x000002B8 in 0x000A82B4)
     u32 m_c8;  // fieldinfer: +0xc8, 2 fn (asm)
     u8 unk_CC[0x4];
-    void *m_d0;  // +0xd0, the word set (0x00002BE0, 0x00003E18 in 0x000AA880)
+    Unk_DllField_MsgFont_00054308 *m_d0;  // +0xd0, the word set (0x00002BE0, 0x00003E18 in 0x000AA880)
     Unk_main_vtable_005DE3BC *m_d4;  // +0xd4, third argument of the constructor, text buffer to expand into (0x000AA880)
     u8 unk_D8[0x4];
 };

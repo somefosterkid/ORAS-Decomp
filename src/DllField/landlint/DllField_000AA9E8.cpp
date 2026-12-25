@@ -14,7 +14,7 @@ extern "C" void sub_DllField_000AA9E8(Unk_DllField_AACA8_Self *self, Unk_DllFiel
     Unk_DllField_AACA8_Owner *owner = self->m_10;
     {
         s32 ld0 = args->m_2d;
-        FieldWorld *world = owner->m_d0;
+        Unk_DllField_MsgFont_00054308 *world = owner->m_d0;
         sub_DllField_00073D18(self, world, 0, args->m_10, ld0);
     }
     temp_r0 = values->m_00;
