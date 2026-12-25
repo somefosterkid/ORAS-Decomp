@@ -6,7 +6,7 @@ extern "C" f32 sub_main_0019C730(FieldEvActor *actor);
 extern "C" f32 sub_main_0019C738(FieldEvActor *actor);
 #include "main/sub_main_004E3F90.h"
 
-extern "C" u32 sub_main_003F852C(field::mmodel::MoveModel *sys)
+extern "C" u32 sub_main_003F852C(field::mmodel::MoveModelBase *sys)
 {
     FieldEvActor *actor = sub_main_004E3F90(sys);
     if (actor != 0 && actor->m_1b0 != 0) {

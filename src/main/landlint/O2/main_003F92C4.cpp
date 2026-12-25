@@ -8,7 +8,7 @@
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 
-extern "C" bool sub_main_003F92C4(field::mmodel::MoveModel *af_p0)
+extern "C" bool sub_main_003F92C4(field::mmodel::MoveModelBase *af_p0)
 {
   FieldEvActor *iVar1;
   int iVar2;

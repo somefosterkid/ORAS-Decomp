@@ -3,6 +3,7 @@
 // fuzzy twin of 0x0014F608 sub_main_0014F608 (tools/g6/fuzzytwin.py, similarity 1.000)
 // fuzzy twin of 0x0014F7B0 sub_main_0014F7B0 (tools/g6/fuzzytwin.py, similarity 1.000)
 #include "types.h"
+#include "main/sub_main_0014FA94.h"
 #include "Unk_main_vtable_005DE8D4.h"
 #include "Unk_main_vtable_005DE8D4_Child_4.h"
 #include "Unk_main_vtable_005DE8D4_Child_8.h"
@@ -17,7 +18,7 @@ typedef unsigned long long u64;
 
 extern s32 data_00694514;
 
-extern "C" void sub_main_0014FA94(Unk_main_vtable_005DE8D4_Child *arg0, s16 arg1) {
+extern "C" void sub_main_0014FA94(Unk_main_vtable_005DE8D4_Child *arg0, s32 arg1) {
     Unk_main_vtable_005DE8D4_Child_4 *var_r0;
 
     if (arg0->m_4 != 0) {

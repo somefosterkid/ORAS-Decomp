@@ -53,7 +53,9 @@ struct Unk_DllTownmap_Listeners88 {
 struct Unk_DllTownmap_Table {
     u8 pad_0[0x98];
     void* m_98;              // +0x98 scroll cursor (main:004C64A4 gives the line in view)
-    u8 pad_9c[0xb4 - 0x9c];
+    u8 pad_9c[0xa4 - 0x9c];
+    s32 m_a4;
+    u8 pad_a8[0xb4 - 0xa8];
     s8 m_b4;                 // selected flag (read with ldrsb)
     u8 pad_b5[3];
     Unk_DllTownmap_Row m_rows[31];
@@ -78,7 +80,9 @@ struct Unk_DllTownmap_RowB {
 struct Unk_DllTownmap_TableB {
     u8 pad_0[0x98];
     void* m_98;              // +0x98 scroll cursor
-    u8 pad_9c[0xac - 0x9c];
+    u8 pad_9c[0xa4 - 0x9c];
+    s32 m_a4;
+    u8 pad_a8[0xac - 0xa8];
     s8 m_ac;                 // selected flag (read with ldrsb)
     u8 pad_ad[0xb0 - 0xad];
     Unk_DllTownmap_RowB m_rows[80];
@@ -104,7 +108,8 @@ struct Unk_DllTownmap_Part0000BFC0 {
     Unk_DllTownmap_Listener84* m_b8;
     u8 pad_bc[0xc4 - 0xbc];
     Unk_DllTownmap_Listener90* m_c4;
-    u8 pad_c8[0xd4 - 0xc8];
+    u8 pad_c8[0xd0 - 0xc8];
+    s32 m_d0;
     __forceinline void SetSelected(bool on) { m_7c = on ? 1 : 0; }
     inline void SetFirstListener(Unk_DllTownmap_vtable_0000F1A4* view);
     inline void SetSecondListener(Unk_DllTownmap_vtable_0000F1A4* view);
@@ -119,7 +124,9 @@ struct Unk_DllTownmap_RowC {
 struct Unk_DllTownmap_Part0000B484 {
     u8 pad_0[0x98];
     void* m_98;              // +0x98 scroll cursor
-    u8 pad_9c[0xac - 0x9c];
+    u8 pad_9c[0xa4 - 0x9c];
+    s32 m_a4;
+    u8 pad_a8[0xac - 0xa8];
     s8 m_ac;                 // selected flag (read with ldrsb)
     u8 pad_ad[3];
     Unk_DllTownmap_RowC m_rows[100];

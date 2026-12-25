@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct FieldEvActor;
-namespace field { namespace mmodel { class MoveModel; } }
-extern "C" FieldEvActor *sub_main_004E3F90(field::mmodel::MoveModel *model);
+namespace field { namespace mmodel { class MoveModelBase; } }
+extern "C" FieldEvActor *sub_main_004E3F90(field::mmodel::MoveModelBase *model);
 
 #endif

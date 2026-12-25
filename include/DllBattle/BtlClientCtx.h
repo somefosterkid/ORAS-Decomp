@@ -10,7 +10,8 @@ struct BtlClientRule {
     u32 m_40;
     u8 unk_44[0x4];
     u8 m_48;
-    u8 unk_49[0x2];
+    u8 m_49;
+    u8 unk_4a[0x1];
     u8 m_4b;
     u8 unk_4c[0x14];
     u32 m_60;  // 0 or not decides between two kinds of rule (DllBattle 0x11DD8)
