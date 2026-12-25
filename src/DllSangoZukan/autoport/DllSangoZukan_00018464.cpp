@@ -3,6 +3,7 @@
 #include "types.h"
 #include "proto/sub_DllSangoZukan_00000AC0.h"
 #include "DllSangoZukan/sub_DllSangoZukan_000002E0.h"
+#include "DllSangoZukan/Unk_sub_DllSangoZukan_00018464.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -99,6 +100,6 @@ extern "C" void sub_DllSangoZukan_00018464(u8 *arg0, s32 arg1, s32 arg2, s32 arg
         sub_DllSangoZukan_00000AC0(M2C_FIELD(arg0, void **, 0x218), arg2, 1);
     }
     sub_DllSangoZukan_00000400(M2C_FIELD(arg0, s32 *, 0x218), arg2, arg3);
-    temp_r0 = sub_DllSangoZukan_000002E0(M2C_FIELD(arg0, s32 *, 0x30), arg1);
+    temp_r0 = reinterpret_cast<u8 *>(sub_DllSangoZukan_000002E0(reinterpret_cast<Unk_sub_DllSangoZukan_00018464_Arg0 *>(arg0)->m_30, arg1));
     M2C_FIELD(temp_r0, u8 *, 0xB7) = (u8) ((M2C_FIELD(temp_r0, u8 *, 0xB7) & 0xFE) | arg3);
 }

@@ -41,7 +41,8 @@ struct Unk_DllSangoZukan_Setup {
 // a pending request, three words (the first halfword is its flag)
 struct Unk_DllSangoZukan_Req {
     u16 m_0;
-    u16 m_2;
+    u8 m_2;
+    u8 m_3;
     u32 m_4;
     u32 m_8;
 };
@@ -82,12 +83,12 @@ public:
     u8 m_37;  // +0x37, 3 fn
     void * m_38;  // +0x38, 5 fn
     Unk_DllSangoZukan_vtable_00030DAC_Poly *m_3c;  // +0x3c, 4 fn, slots called 0x4
-    u32 m_40;  // +0x40, 2 fn
+    union { f32 m_40; u32 m_40bits; };  // +0x40: a float; 0x00015ECC copies it as a word
     u8 m_44;  // +0x44, 2 fn
     u8 m_45;  // +0x45, 2 fn
     u8 unk_46[0x2];
     u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 3 fn
+    union { f32 m_4c; u32 m_4cbits; };  // +0x4c
     f32 m_50;  // +0x50, 2 fn
     f32 m_54;  // +0x54, 2 fn
 };
