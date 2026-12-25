@@ -22,13 +22,15 @@ public:
     u8 m_10;  // fieldinfer: +0x10, 1 fn (asm)
     u8 unk_11[0x3];
     u32 m_14;  // +0x14, 1 fn
-    u32 m_18;  // +0x18
-    u16 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
-    u16 m_1e;  // fieldinfer: +0x1e, 1 fn (asm)
-    u16 m_20;  // fieldinfer: +0x20, 1 fn (asm)
-    u16 m_22;  // fieldinfer: +0x22, 1 fn (asm)
-    u8 m_24;  // fieldinfer: +0x24, 1 fn (asm)
-    u8 unk_25[0x7];
+    u32 m_18;  // +0x18: the layout's index in m_8
+    s16 m_1c;  // +0x1c: how far the page is scrolled (0 or less)
+    s16 m_1e;  // +0x1e: the scroll speed
+    s16 m_20;  // +0x20: the end of the page, follows m_22 by 8 a frame
+    s16 m_22;  // +0x22: the end of the page for the lines there are (0 or less)
+    u8 m_24;  // +0x24: 1 while the page scrolls by itself
+    u8 unk_25;
+    u8 m_26[5];  // +0x26: 1 for each set of panes a line has
+    u8 unk_2b;
     u32 m_2c;  // +0x2c: the width of the page (0x140)
     u32 m_30;  // +0x30: the height of a line
     u32 m_34;  // +0x34: the height of the head

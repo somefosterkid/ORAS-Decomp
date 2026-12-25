@@ -15,9 +15,9 @@
 class Unk_main_vtable_005DCF0C : public Unk_main_vtable_005DCE84 {
 public:
     virtual ~Unk_main_vtable_005DCF0C();  // slots 0,1
-    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
-    virtual void vf5(u32 a1, u32 a2);  // slot 5
-    virtual void vf6(u32 a1, u32 a2, u32 a3);  // slot 6
+    virtual void vf4(Unk_main_vtable_005DCDF8 *view, u32 layout, const Unk_main_ProfileTab *tab);  // slot 4
+    virtual void vf5(Unk_main_vtable_005DCDF8 *view, u32 layout);  // slot 5
+    virtual void vf6(Unk_main_vtable_005DCDF8 *view, u32 layout, const Vec3 *pos);  // slot 6
     virtual void vf7();  // slot 7
     u32 m_20;     // +0x20, 3 fn
     u8 unk_24[0x18];

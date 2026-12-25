@@ -31,9 +31,9 @@ public:
     virtual ~Unk_main_vtable_005DCF34();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3(u32 a1, u32 a2);
-    virtual void vf4(u32 a1, u32 a2, u32 a3);
-    virtual void vf5(u32 a1, u32 a2);
-    virtual void vf6(u32 a1, u32 a2, u32 a3);
+    virtual void vf4(Unk_main_vtable_005DCDF8 *view, u32 layout, const Unk_main_ProfileTab *tab);
+    virtual void vf5(Unk_main_vtable_005DCDF8 *view, u32 layout);
+    virtual void vf6(Unk_main_vtable_005DCDF8 *view, u32 layout, const Vec3 *pos);
     virtual void vf7();
 
     Unk_main_vtable_005DE3BC *m_20;   // +0x20: the shown text; deleted by the destructor

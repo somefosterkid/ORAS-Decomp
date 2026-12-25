@@ -24,7 +24,7 @@ public:
         m_14 = selectable;
     }
     virtual ~Unk_main_vtable_005DCED4();  // slots 0,1
-    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
+    virtual void vf4(Unk_main_vtable_005DCDF8 *view, u32 layout, const Unk_main_ProfileTab *tab);  // slot 4
     virtual void vf7();  // slot 7
 
     u8 m_20;  // +0x20: which of the six lines
