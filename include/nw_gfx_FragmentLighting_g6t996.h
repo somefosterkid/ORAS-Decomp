@@ -71,4 +71,14 @@ inline u32 MulColorPica(u32 a, u32 b) {
 inline u32 ColorPica(u32 c) { return (c & 0xff) << 20 | ((c >> 8) & 0xff) << 10 | ((c >> 16) & 0xff); }
 
 } }
+// a channel of a float colour as the 8 bits the combiner takes
+static inline u32 Unk_ColorChannel(f32 value) {
+    if (value > 1.0f) {
+        value = 1.0f;
+    } else if (value < 0.0f) {
+        value = 0.0f;
+    }
+    return static_cast<u8>(0.5f + value * 255.0f);
+}
+
 #endif

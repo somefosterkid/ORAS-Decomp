@@ -33,6 +33,43 @@ public:
     TextBox(const res::TextBox* block, const ResBlockSet& blockSet, u16 allocStrBytes, bool shallowName);
     virtual void Slot00();
 
+    // Marks a change that the glyphs have to be built again for, and says whether there is one.
+    bool UpdateTextDirty(bool changed) {
+        m_flags |= changed;
+        return changed;
+    }
+    void SetVisible(bool visible) { m_flag = (m_flag & 0xFE) | (visible ? 1 : 0); }
+    void SetTranslate(const Vec3& pos) {
+        m_translate = pos;
+        m_flag &= 0xCF;
+    }
+    void SetTextColor(const ColorRgba& top, const ColorRgba& bottom) {
+        m_textColors[0] = top;
+        m_textColors[1] = bottom;
+    }
+    void SetFontSize(const Float2& size) {
+        if (UpdateTextDirty(!(m_fontSize == size))) {
+            static_cast<Float2&>(m_fontSize) = size;
+        }
+    }
+    void SetCharSpace(f32 space) {
+        if (UpdateTextDirty(m_charSpace != space)) {
+            m_charSpace = space;
+        }
+    }
+    u8 GetTextPositionH() const { return m_textPosition % 3; }
+    u8 GetTextPositionV() const { return m_textPosition / 3; }
+    void SetTextPositionH(u8 pos) {
+        if (UpdateTextDirty(GetTextPositionH() != pos)) {
+            m_textPosition = GetTextPositionV() * 3 + pos;
+        }
+    }
+    void SetTextPositionV(u8 pos) {
+        if (UpdateTextDirty(GetTextPositionV() != pos)) {
+            m_textPosition = pos * 3 + GetTextPositionH();
+        }
+    }
+
     u16* m_textBuf;              // +0xD4
     MaterialColor m_textColors[2];  // +0xD8 top, bottom
     const void* m_font;          // +0xE0

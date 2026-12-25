@@ -1,11 +1,8 @@
 #ifndef INCLUDE_DLLSANGOSTAFFROLL_UNK_DLLSANGOSTAFFROLL_ROLL_00004780_H
 #define INCLUDE_DLLSANGOSTAFFROLL_UNK_DLLSANGOSTAFFROLL_ROLL_00004780_H
 #include "types.h"
+#include "DllSangoStaffroll/StaffrollArc.h"
 
-class Unk_DllSangoStaffroll_Obj_00004780 {
-public:
-    virtual ~Unk_DllSangoStaffroll_Obj_00004780();
-};
 
 struct Unk_DllSangoStaffroll_Pane_00004780 {
     u8 unk_0[0xb7];
@@ -19,10 +16,6 @@ struct Unk_DllSangoStaffroll_Config_00004780 {
 
 struct Unk_DllSangoStaffroll_Arc_00004780 {
     u8 unk_0[0x74];
-};
-
-struct Unk_DllSangoStaffroll_ArcLarge_00004780 {
-    u8 unk_0[0x7c];
 };
 
 struct Unk_DllSangoStaffroll_Seq_00004780 {
