@@ -9,7 +9,8 @@ struct Unk_MoveModel_Spawn {
     u16 m_0;
     u8 unk_2[4];
     u16 m_6;
-    u8 unk_8[0x28];
+    u16 m_8;          // +0x08: event flag that keeps it out (0x003F8358)
+    u8 unk_a[0x26];
 };
 struct Unk_DllField_EffectSys48Holder_1C_1C {
     u8 unk_0[4];
