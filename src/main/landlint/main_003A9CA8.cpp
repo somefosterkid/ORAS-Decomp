@@ -10,8 +10,7 @@ extern "C" s32 sub_main_003A9CA8(Unk_main_vtable_005DE4AC *arg0) {
     temp_r5 = static_cast<Unk_main_LockedHeap_003A9BC8 *>(arg0->m_1c);
     void (*p_visit)() = &sub_main_003A9B94;
     temp_r4 = &temp_r5->m_lock;
-    nn::os::CriticalSection *temp_r4_t33 = temp_r4;
-    nn::os::CriticalSection *temp_r4_t33_t63 = temp_r4_t33;
+    nn::os::CriticalSection *temp_r4_t33_t63 = temp_r4;
     sub_00160294(temp_r4_t33_t63);
     sub_main_002018D4(temp_r5, p_visit, arg0);
     sub_0016035C(temp_r4);

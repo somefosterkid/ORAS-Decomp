@@ -11,12 +11,11 @@
 
 extern "C" void sub_DllField_0008EF9C(FieldMgr164 *unit, FieldMoveAttr *out)
 {
-    FieldMgr164 *unit_s = unit;
     Vec3 twinVec[2];
     if (unit->m_7d1 != 0) {
         sub_DllField_00000D98(unit->m_c, &twinVec[1].x);
         FieldEvActor *actor = sub_DllField_00000BD0(unit->m_c);
-        if (actor != 0 && sub_DllField_000906E0(actor, unit_s->m_7d0, &twinVec[0]) != 0) {
+        if (actor != 0 && sub_DllField_000906E0(actor, unit->m_7d0, &twinVec[0]) != 0) {
             twinVec[0].y = twinVec[1].y;
             out->m_0 = 0;
             out->m_pos.x = twinVec[0].x;
@@ -27,5 +26,5 @@ extern "C" void sub_DllField_0008EF9C(FieldMgr164 *unit, FieldMoveAttr *out)
             return;
         }
     }
-    *out = *sub_DllField_00000BE0(unit_s->m_c);
+    *out = *sub_DllField_00000BE0(unit->m_c);
 }

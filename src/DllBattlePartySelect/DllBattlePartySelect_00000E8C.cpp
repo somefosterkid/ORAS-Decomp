@@ -14,17 +14,13 @@
 extern "C" s32 data_DllBattlePartySelect_00003BDC;
 extern "C" Unk_PartySelectViewParam data_DllBattlePartySelect_00003BE0;
 extern "C" void sub_DllBattlePartySelect_00000E8C(Unk_PartySelectList *arg0) {
-    Unk_PartySelectView *var_r0;
-    Unk_PartySelectContext *temp_r1;
     void *mem = sub_DllBattlePartySelect_000001C8(0x18, arg0->m_78->m_4);
     Unk_PartySelectView *p = static_cast<Unk_PartySelectView *>(mem);
     if (mem != 0) {
         p = sub_DllBattlePartySelect_00000288(mem, sub_DllBattlePartySelect_00000280(arg0));
     }
-    var_r0 = p;
-    arg0->m_84 = var_r0;
-    temp_r1 = arg0->m_78;
-    { sub_DllBattlePartySelect_00000290(var_r0, temp_r1->m_4, temp_r1->m_10, 1);
+    arg0->m_84 = p;
+    { sub_DllBattlePartySelect_00000290(p, arg0->m_78->m_4, arg0->m_78->m_10, 1);
     if (!(data_DllBattlePartySelect_00003BDC & 1) && (sub_DllBattlePartySelect_00000298(&data_DllBattlePartySelect_00003BDC) != 0)) {
         data_DllBattlePartySelect_00003BE0.m_0 = 0.0f;
         { f32 *rt_2 = data_DllBattlePartySelect_00003BE0.m_4; rt_2[0] = -290.0f; rt_2[1] = 0.0f; }

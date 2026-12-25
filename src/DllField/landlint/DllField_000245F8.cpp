@@ -16,16 +16,6 @@
 #include "DllField/sub_DllField_00090578.h"
 #include "DllField/sub_DllField_00038FAC.h"
 #include "DllField/sub_DllField_000901B4.h"
-static __forceinline void SubFrom(const Unk_DllField_0009224C &a, Unk_DllField_0009224C &b)
-{
-    f32 x = a.x - b.x;
-    f32 y = a.y - b.y;
-    f32 z = a.z - b.z;
-    b.x = x;
-    b.y = y;
-    b.z = z;
-}
-
 static __forceinline Unk_DllField_000245F8_Actor * Step1(Unk_DllField_000245F8_Self *self, s32 kind, FieldMoveActor *sys) {
     Unk_DllField_000245F8_World *world = self->m_10;
     void *list = world->m_60->m_1C->m_20;
@@ -59,7 +49,14 @@ static __forceinline Unk_DllField_000245F8_Actor * Step1(Unk_DllField_000245F8_S
                 Unk_DllField_0009224C diff;
                 sub_DllField_00038FAC(sub_DllField_00000BD0(state->m_C), &target);
                 sub_DllField_00000D98(state->m_C, &diff.x);
-                SubFrom(target, diff);
+                {
+                    f32 x = target.x - diff.x;
+                    f32 y = target.y - diff.y;
+                    f32 z = target.z - diff.z;
+                    diff.x = x;
+                    diff.y = y;
+                    diff.z = z;
+                }
                 sub_DllField_0009224C(&diff, &diff);
                 sub_DllField_00000E50(reinterpret_cast<Vec3 *>(&diff), &dir);
             }

@@ -11,14 +11,12 @@ extern "C" void sub_DllField_000CF1C0(Unk_DllField_vtable_0010B094 *self, Unk_ma
 {
     u32 lo_c = lo;
     u32 w2_c = w2;
-    u32 hi_c;
-    hi_c = hi;
     Unk_DllField_vtable_0010A998 *screen;
     Unk_main_00407A74_Rec rec;
     screen = self->m_54;
     if (screen != 0) {
         u32 level_c = level;
-        sub_DllField_000057D8(screen->m_110, reader, &rec, d, lo_c, hi_c, w2_c);
+        sub_DllField_000057D8(screen->m_110, reader, &rec, d, lo_c, hi, w2_c);
         u32 kind_c = kind;
         sub_DllField_0006A1D8(screen, &rec, level_c, kind_c, first, a5);
     }

@@ -21,11 +21,10 @@ extern "C" s32 sub_main_003F5EF4(Unk_MoveModel_Owner8B4 *self, MoveModel *model,
         } else {
             sub_main_0019C638(actorOther, actor);
             sub_main_0019C640(actor, actorOther, index);
-            s32 x = model->unk_150;
             s32 y = other->unk_150;
             int x2 = model->unk_151;
             u32 y2 = other->unk_151;
-            if (x < y) {
+            if (model->unk_150 < y) {
                 if ((u32)(u8)y <= 5U) {
                     model->unk_150 = y;
                 } else {

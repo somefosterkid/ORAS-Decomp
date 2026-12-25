@@ -11,8 +11,8 @@ extern "C" s32 sub_DllTrialHouseResult_000023C0(Unk_DllTrialHouseResultVtable_00
     Unk_DllTrialHouseResult_Record *temp_r4_2;
     temp_r4 = arg0->m_window24;
     temp_r5 = temp_r4->m_holder2C;
-    { s32 rc = (temp_r4->*data_DllTrialHouseResult_000031A4[temp_r4->m_14])();
-    temp_r0_2 = rc; }
+    { 
+    temp_r0_2 = (temp_r4->*data_DllTrialHouseResult_000031A4[temp_r4->m_14])(); }
     temp_r4->m_14 = temp_r0_2;
     if (temp_r0_2 == 9) {
         return 1;

@@ -6,11 +6,8 @@
 #include "main/sub_main_00201FB8.h"
 #include "main/sub_main_001461F4.h"
 
-static inline PointerStamp GetLowest() { return sub_main_0040F174(); }
-static inline PointerStamp GetHighest() { return sub_main_0040F0DC(); }
-
 static __forceinline bool Ask1(s64 time) {
-    if (time > GetHighest().m_0) {
+    if (time > (sub_main_0040F0DC()).m_0) {
         return true;
     }
     return false;
@@ -23,10 +20,10 @@ extern "C" bool sub_main_0040F200(PointerStamp *out, s32 year, s32 month, s32 da
     s32 days = sub_main_001461F4(year, month, day);
     s32 clock = second + (minute + hour * 60) * 60;
     s64 time = clock + (s64)days * 86400;
-    if (time < GetLowest().m_0) {
-        *out = GetLowest();
+    if (time < (sub_main_0040F174()).m_0) {
+        *out = sub_main_0040F174();
     } else if (Ask1(time)) {
-        *out = GetHighest();
+        *out = sub_main_0040F0DC();
     } else {
         s64 inside = time;
         out->m_0 = inside;

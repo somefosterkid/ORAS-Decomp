@@ -113,6 +113,8 @@ public:
 
 class Unk_DllBattle_Actor : public Unk_DllBattle_ActorBase {
 public:
+    virtual void vf70(s32 on);  // 0x118 (sub_DllBattle_00088658)
+
     u8 unk_160[4];
     BtlFxTarget *m_164;  // +0x164: the effect object moved by the command handlers (sub_DllBattle_00085EF4)
     u8 unk_168[8];

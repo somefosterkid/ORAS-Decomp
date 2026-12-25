@@ -22,12 +22,10 @@ static inline bool mesh_ok(u16 id, u8 v) {
 extern "C" void sub_DllUSSecretBase_00006364(Unk_DllUSSecretBase_vtable_00013124 *self, Unk_SBEvent *ev) {
     Unk_DllUSSecretBase_vtable_00012FA4_44 *temp_r0_2;
     u8 temp_r0;
-    u16 temp_r1;
     u32 var_r4;
     temp_r0 = ev->m_sub->m_kind;
     self->m_54 = (u8) temp_r0;
-    temp_r1 = self->m_4;
-    if (mesh_ok(temp_r1, temp_r0)) {
+    if (mesh_ok(self->m_4, temp_r0)) {
         sub_DllUSSecretBase_00008290(self, 1, 0, 0, 1);
         return;
     }

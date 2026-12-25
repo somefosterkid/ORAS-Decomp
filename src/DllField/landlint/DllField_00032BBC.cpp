@@ -6,14 +6,11 @@
 #include "DllField/sub_DllField_00001D00.h"
 extern "C" s32 sub_DllField_00032BBC(Unk_DllField_Event_00032BBC *self) {
     s32 var_r5;
-    s32 temp_r0;
     s32 temp_r0_4;
     s32 var_r0;
-    u8 temp_r0_2;
     u8 temp_r0_3;
-    temp_r0 = self->m_18;
-    if (temp_r0 != 0) {
-        if (temp_r0 != 1) {
+    if (self->m_18 != 0) {
+        if (self->m_18 != 1) {
             var_r0 = 0;
         } else {
             var_r0 = self->vf7();
@@ -25,8 +22,7 @@ extern "C" s32 sub_DllField_00032BBC(Unk_DllField_Event_00032BBC *self) {
         }
         return var_r0;
     }
-    temp_r0_2 = self->m_20;
-    if ((temp_r0_2 != 8) && (temp_r0_2 != 9)) {
+    if ((self->m_20 != 8) && (self->m_20 != 9)) {
         var_r5 = 0;
         temp_r0_3 = data_DllField_000F39AC[self->m_21 - 1][self->m_22 - 1];
         switch (temp_r0_3) {

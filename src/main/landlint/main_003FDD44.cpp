@@ -14,9 +14,8 @@ extern "C" s32 sub_main_003FDD44(Unk_main_struct_003FDD44 *self, s16 key) {
     if (self->m_4[i].m_8 == 0xFFFF) {
         return 0;
     }
-    u8 *p = self->m_4[i].m_0;
-    if (p != 0) {
-        sub_main_00139DA4(p);
+    if (self->m_4[i].m_0 != 0) {
+        sub_main_00139DA4(self->m_4[i].m_0);
         self->m_4[i].m_0 = 0;
     }
     self->m_4[i].m_8 = 0xFFFF;

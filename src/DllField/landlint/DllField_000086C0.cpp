@@ -14,8 +14,6 @@
 #include "DllField/sub_DllField_000002E0.h"
 
 extern "C" s32 sub_DllField_000086C0(Unk_DllField_vtable_00106C0C *arg0) {
-    s32 temp_r0;
-    Unk_DllField_4614_Work *temp_r0_2;
     Unk_DllField_4614_Work *temp_r4;
     Unk_DllField_4614_Work *temp_r4_2;
     Unk_DllSangoZukan_214E4_Res *var_r0;
@@ -23,8 +21,7 @@ extern "C" s32 sub_DllField_000086C0(Unk_DllField_vtable_00106C0C *arg0) {
     Unk_DllField_4614_List *var_r0_3;
     Unk_DllField_4614_View *var_r0_4;
 
-    temp_r0 = arg0->m_24;
-    switch (temp_r0) {
+    switch (arg0->m_24) {
     default:
         sub_DllField_00000330(0, 0, 0);
         return 1;
@@ -63,11 +60,10 @@ extern "C" s32 sub_DllField_000086C0(Unk_DllField_vtable_00106C0C *arg0) {
             sub_DllField_00000540(temp_r4_2->m_18);
         }
         if (temp_r4_2->m_1c == 1) {
-            temp_r0_2 = arg0->m_48;
-            arg0->m_28 = temp_r0_2->m_1d;
-            arg0->m_30 = temp_r0_2->m_20;
-            arg0->m_38 = temp_r0_2->m_28;
-            sub_DllField_000002E0(arg0->m_3c, temp_r0_2->m_2c);
+            arg0->m_28 = arg0->m_48->m_1d;
+            arg0->m_30 = arg0->m_48->m_20;
+            arg0->m_38 = arg0->m_48->m_28;
+            sub_DllField_000002E0(arg0->m_3c, arg0->m_48->m_2c);
             arg0->m_24 = arg0->m_24 + 1;
         }
         return 0;

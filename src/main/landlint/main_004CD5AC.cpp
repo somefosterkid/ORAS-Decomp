@@ -17,11 +17,10 @@ extern "C" void sub_main_004CD5AC(Unk_main_vtable_005E118C *model, s32 material,
     if (found) {
         Unk_main_vtable_005DDBF8_Entry *entry = entries[i];
         if (entry != 0) {
-            f32 x = entry->m_c.x;
             f32 y = entry->m_c.y;
             f32 z = entry->m_c.z;
             f32 w = entry->m_c.w;
-            out->x = x;
+            out->x = entry->m_c.x;
             out->y = y;
             out->z = z;
             out->w = w;

@@ -17,10 +17,8 @@ static inline void Move(Unk_DllTownmap_vtable_0000F4B4 *o, s32 n) {
     SetPos(o, v, n);
 }
 extern "C" void sub_DllTownmap_00001CE4(Unk_DllTownmap_vtable_0000F1A4 *arg0, s32 arg1) {
-    u8 item;
     Move(arg0->m_resa4, arg1);
-    item = arg0->m_cc;
-    if ((item != 2) && (item != 3)) {
+    if ((arg0->m_cc != 2) && (arg0->m_cc != 3)) {
         return;
     }
     sub_DllTownmap_000076AC(arg0, arg1);

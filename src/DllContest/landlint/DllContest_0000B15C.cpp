@@ -1,5 +1,6 @@
 //! DllContest:0x0000B15C sub_DllContest_0000B15C
 #include "types.h"
+#include "DllContest/sub_DllContest_00000498.h"
 #include "DllContest/sub_DllContest_00000208.h"
 #include "DllContest/sub_DllContest_00000320.h"
 #include "DllContest/sub_DllContest_00000328.h"
@@ -15,7 +16,6 @@ extern "C" s32 sub_DllContest_00000190(u32 a, u32 b, u32 c);
 
 
 
-extern "C" s32 sub_DllContest_00000498(s32, s32, f32);
 
 
 

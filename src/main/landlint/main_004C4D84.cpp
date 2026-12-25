@@ -7,7 +7,7 @@
 
 // GetRes is a removed getter
 extern "C" void sub_main_004C4D84(f32 *arg0, Unk_sub_main_004C4D84 *self, s32 arg2, s32 arg3) {
-    Unk_EntryTable8Res *temp_r8;
+    Unk_0014D580 *temp_r8;
     temp_r8 = self->m_5c->GetRes();
     arg0[0] = 0.0f;
     arg0[1] = 0.0f;

@@ -41,6 +41,7 @@ public:
     u8 m_4;
     u8 pad_5[3];
     u8 m_8;
+    void Set4(u8 v);  // removed setter of m_4
 };
 
 struct Unk_DllConfig_0000327C_Save {
@@ -84,7 +85,9 @@ struct Unk_sub_DllConfig_0000327C_Arg0 {
 };
 
 struct Unk_DllConfig_0000327C_Table {
-    Unk_DllConfig_0000327C_ChildCb unk_00[6];
+    Unk_DllConfig_0000327C_ChildCb unk_00[3];
+    Unk_DllConfig_0000327C_SelfCb m_18;
+    Unk_DllConfig_0000327C_ChildCb unk_20[2];
     Unk_DllConfig_0000327C_SelfCb m_30;
     Unk_DllConfig_0000327C_ChildCb m_38;
     Unk_DllConfig_0000327C_ChildCb m_40;

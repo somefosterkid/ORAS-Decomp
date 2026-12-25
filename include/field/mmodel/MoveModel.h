@@ -95,18 +95,31 @@ public:
     Unk_MoveModel_Probe sub_64;  // +0x64..+0x8F (written by 0x003F8E7C)
     Unk_MoveModel_Probe sub_90;  // +0x90..+0xBB (used in 0x003F1C54)
     Unk_MoveModel_Probe sub_bc;  // +0xBC..+0xE7 (used in 0x003F1644)
-    u16 unk_e8;                  // +0xE8: checked == 1 in 0x003F1BD8 / 0x003F48BC
-    u16 unk_ea;                  // +0xEA
-    f32 f_ec;                    // +0xEC..+0x107: floats
-    f32 f_f0;                    // +0xF0
-    f32 f_f4;                    // +0xF4
-    f32 f_f8;                    // +0xF8
-    f32 f_fc;                    // +0xFC
-    f32 f_100;                   // +0x100
-    f32 f_104;                   // +0x104
-    f32 f_108;                   // +0x108: float read by the move updates (0x004E13D8 / 0x004DDDF4)
-    f32 f_10c;                   // +0x10C
-    f32 f_110;                   // +0x110: float read by the move updates (0x004E13D8 / 0x004DDDF4)
+    // +0xE8..+0x113, read three ways: as fields, as a probe (handed to sub_main_0019C2D0), and on a rail
+    union {
+        struct {
+            u16 unk_e8;                          // +0xE8: checked == 1 in 0x003F1BD8 / 0x003F48BC
+            u16 unk_ea;                          // +0xEA
+            f32 f_ec;                            // +0xEC..+0x107: floats
+            f32 f_f0;                            // +0xF0
+            f32 f_f4;                            // +0xF4
+            f32 f_f8;                            // +0xF8
+            f32 f_fc;                            // +0xFC
+            f32 f_100;                           // +0x100
+            f32 f_104;                           // +0x104
+            f32 f_108;                           // +0x108: float read by the move updates (0x004E13D8 / 0x004DDDF4)
+            f32 f_10c;                           // +0x10C
+            f32 f_110;                           // +0x110: float read by the move updates (0x004E13D8 / 0x004DDDF4)
+        };
+        Unk_MoveModel_Probe sub_e8;
+        struct {
+            u8 unk_rail_e8[8];
+            s32 m_face_f0;       // +0xF0: face of the rail piece, 9 = none (0x004DD1C0)
+            u8 unk_rail_f4[8];
+            Unk_Vec3f vec_fc;    // +0xFC
+            Unk_Vec3f vec_108;   // +0x108
+        };
+    };
     Unk_Vec3f vec_114;           // +0x114: 3-float vector (0x004DCF08 / 0x004DFBBC)
     Unk_Vec3f vec_120;           // +0x120: 3-float vector (0x003F1C08)
     Unk_Vec3f vec_12c;           // +0x12C: 3-float offset (0x004DE818 adds vec_138 + vec_12c + vec_120)

@@ -4,11 +4,11 @@
 #include "MathTypes.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0_AC.h"
+#include "DllSkyTrip/Mtx33fMul.h"
+#include "DllSkyTrip/sub_DllSkyTrip_000001A8.h"
+#include "DllSkyTrip/sub_DllSkyTrip_000001B0.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0_B0.h"
 #include "DllSkyTrip/Unk_f_DllSkyTrip_00008334.h"
-extern "C" s32 sub_DllSkyTrip_00000188(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllSkyTrip_000001A8(void *p, void *obj, u32 a);
-extern "C" s32 sub_DllSkyTrip_000001B0(void *p, void *obj, u32 a);
 extern "C" u32 sub_DllSkyTrip_000003A8(s32);
 extern "C" s32 sub_DllSkyTrip_000003B0();
 extern "C" s32 sub_DllSkyTrip_000003B8(void *, s32, s32);

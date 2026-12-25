@@ -11,9 +11,8 @@
 static __forceinline void Step1(Unk_DllShinkaDemo_struct_00001BEC * &arg0, int kHeld0) {
     {
         const int k0 = kHeld0;
-        const int k1 = 1;
         const int &flag = k0;
-        const int &next = k1;
+        const int &next = 1;
         sub_DllShinkaDemo_00002228(arg0, data_DllShinkaDemo_00004000.m_98, data_DllShinkaDemo_00004000.m_9c);
         arg0->m_28 = flag;
         arg0->m_24 = next;
@@ -21,10 +20,8 @@ static __forceinline void Step1(Unk_DllShinkaDemo_struct_00001BEC * &arg0, int k
     }
 }
 extern "C" void sub_DllShinkaDemo_000027B0(Unk_DllShinkaDemo_struct_00001BEC *arg0, Unk_DllShinkaDemo_Work *arg1, s32 arg2, s32 arg3) {
-    s32 temp_r0;
-    temp_r0 = arg0->m_8;
     int kHeld0 = 0;
-    switch (temp_r0) {
+    switch (arg0->m_8) {
     case 3:
         {
             u64 pair = data_DllShinkaDemo_00004000.m_38;

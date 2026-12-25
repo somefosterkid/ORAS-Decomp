@@ -5,6 +5,9 @@
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0_160.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0_160_A0.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0_160_A0_0.h"
+#include "DllSkyTrip/sub_DllSkyTrip_00000320.h"
+#include "DllSkyTrip/sub_DllSkyTrip_00000328.h"
+#include "DllSkyTrip/sub_DllSkyTrip_00000330.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0_B0.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0_AC.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -13,9 +16,6 @@ typedef unsigned long long u64;
 typedef double f64;
 
 
-extern "C" s32 sub_DllSkyTrip_00000320(void *, void *);
-extern "C" s32 sub_DllSkyTrip_00000328(void *, void *);
-extern "C" s32 sub_DllSkyTrip_00000330(void *, void *);
 
 
 
@@ -24,12 +24,12 @@ extern "C" void sub_DllSkyTrip_00005E4C(Unk_DllSkyTrip_vtable_0000DFA0 *arg0) {
     void *temp_r0_2;
     void *temp_r0_3;
     void *temp_r0_4;
-    void *temp_r1;
-    void *temp_r1_2;
+    Unk_DllSkyTrip_Model *temp_r1;
+    Unk_DllSkyTrip_Model *temp_r1_2;
     Unk_DllSkyTrip_Model *temp_r1_3;
-    void *temp_r1_4;
+    Unk_DllSkyTrip_Model *temp_r1_4;
     Unk_DllSkyTrip_Model *temp_r1_5;
-    void *temp_r4;
+    Unk_DllSkyTrip_Model *temp_r4;
     u32 var_r4_2;
     u32 var_r4_3;
     Unk_DllSkyTrip_vtable_0000DFA0_AC *temp_r4_2;

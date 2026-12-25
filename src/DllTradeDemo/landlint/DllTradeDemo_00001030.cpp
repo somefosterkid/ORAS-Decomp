@@ -22,14 +22,12 @@
 #include "DllTradeDemo/sub_DllTradeDemo_000003A0.h"
 extern "C" Unk_DllTradeDemo_Obj *sub_DllTradeDemo_00001030(Unk_DllTradeDemo_Obj *self)
 {
-  Unk_DllTradeDemo_Deletable *piVar1;
   int iVar2;
 
   iVar2 = 0;
   do {
-    piVar1 = self->m_50[iVar2];
-    if (piVar1 != 0) {
-      piVar1->vf1();
+    if (self->m_50[iVar2] != 0) {
+      self->m_50[iVar2]->vf1();
     }
     iVar2 = iVar2 + 1;
   } while (iVar2 < 3);

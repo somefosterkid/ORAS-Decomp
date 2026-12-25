@@ -9,10 +9,7 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
-
-
 extern "C" void sub_DllBattle_0007E918(BtlTask *arg0, Unk_sub_DllBattle_0007E918_Arg1 *arg1) {
-    Unk_sub_DllBattle_0007E918_temp_r0 *temp_r0;
     Unk_sub_DllBattle_0007E918_temp_r5 *temp_r5;
 
     arg1->m_c->m_0->m_c(arg1->m_c);
@@ -20,9 +17,8 @@ extern "C" void sub_DllBattle_0007E918(BtlTask *arg0, Unk_sub_DllBattle_0007E918
         temp_r5 = arg1->m_4;
         sub_DllBattle_00000E08(&temp_r5->m_4, arg0);
         temp_r5->m_3c = (s32) (temp_r5->m_3c - 1);
-        temp_r0 = arg1->m_c;
-        if (temp_r0 != 0) {
-            temp_r0->m_0->m_4(temp_r0);
+        if (arg1->m_c != 0) {
+            arg1->m_c->m_0->m_4(arg1->m_c);
         }
     }
 }
