@@ -62,6 +62,28 @@ template <typename T> inline ResRef<T> ResOffsetRef(const s32 *field) {
     return ResRef<T>();
 }
 
+// the handle where the game reads the offset again for every lookup (code.bin 0x00307CB0, 0x004B2D98: the end and the start
+// of one table each load it): offset and null are compared by const reference, and the null's own storage makes armcc read
+// the field anew
+template <typename T> inline ResRef<T> ResOffsetReadRef(const s32 *field) {
+    const s32 &offset = *field;
+    const s32 &none = 0;
+    if (offset != none) {
+        return ResRef<T>(reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + offset));
+    }
+    return ResRef<T>();
+}
+
+// walks a table of self-relative pointers (code.bin 0x004B2D98)
+template <typename T> struct ResPtrIterator {
+    s32 *m_Field;
+    explicit ResPtrIterator(s32 *field) : m_Field(field) {}
+    ResRef<T> operator*() const { return ResOffsetReadRef<T>(m_Field); }
+    ResPtrIterator &operator++() { ++m_Field; return *this; }
+    ResPtrIterator operator+(s32 count) const { return ResPtrIterator(m_Field + count); }
+    bool operator!=(const ResPtrIterator &other) const { return m_Field != other.m_Field; }
+};
+
 // set a self-relative offset field to point at target (0 for none)
 template <typename T> inline void SetResOffset(s32 *field, const T *target) {
     if (target != 0) {
@@ -92,6 +114,15 @@ template <typename T> struct ResPtr {
         m_Offset = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(this));
     }
 };
+
+// the target of a lookup through a handle whose set value is taken by const reference and whose empty one is the default constructor's
+// (code.bin 0x00307338): add rA, rM, #K; ldr rN, [rM, #K]; cmp; addne; moveq rX, rZero, with one zero register for the
+// whole function and the offset read again by the next lookup of the same field
+template <typename T> inline ResRef<T> MakeResRef(T *const &data) { return ResRef<T>(data); }
+template <typename T> inline T *ResOffsetLookup(const s32 *field) {
+    return (*field != 0 ? MakeResRef<T>(reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field))
+                        : ResRef<T>()).m_Data;
+}
 
 // every separately allocated resource object starts with its type bits
 struct ResSceneObjectData {

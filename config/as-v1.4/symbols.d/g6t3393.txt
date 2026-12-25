@@ -1,0 +1,7 @@
+# g6t3393: names for match.py (tools/g6/symbols.py add)
+_ZN17Unk_0047C7D0_FileD1Ev = code.bin:0x00126174
+_ZN17Unk_0047C7D0_FileC1EPKh = code.bin:0x003A5A90
+_ZN20Unk_0047C7D0_ArchiveC1EP13Unk_main_Heapii = code.bin:0x003B0494
+_ZN16Unk_0047C7D0_DirC1Ev = code.bin:0x003B07AC
+_ZN19Unk_0047C7D0_ImageAC1Ev = code.bin:0x0040A064
+_ZN19Unk_0047C7D0_ImageBC1Ev = code.bin:0x00417110

@@ -153,13 +153,16 @@ struct ResAnimGroupMember {
 };
 struct ResSceneNodeData {
     u32 m_Type;                  // +0x00: one bit per class level (ResNodeType, nw_gfx_SceneBuilder.h)
-    u8 m_Pad04[0x18 - 0x04];
+    u8 m_Pad04[0x0c - 0x04];
+    s32 m_NameOffset;            // +0x0c: the name a setting's reference finds the node by (code.bin 0x00307338)
+    u8 m_Pad10[0x18 - 0x10];
     u32 m_Flags;                 // +0x18: bit 0 the node starts visible (code.bin 0x002F7D04)
     u8 m_Pad1C[0x20 - 0x1c];
     s32 m_ChildrenCount;         // +0x20
     s32 m_ChildrenOffset;        // +0x24: table of self-relative node pointers
     s32 m_AnimGroupsCount;       // +0x28
     s32 m_AnimGroupsDicOffset;   // +0x2c
+    const char *Name() const { return ResOffset<const char>(&m_NameOffset); }
     ResPtr<ResSceneNodeData> *Children() { return ResOffset<ResPtr<ResSceneNodeData> >(&m_ChildrenOffset); }
     ResDicData *AnimGroups() { return ResOffset<ResDicData>(&m_AnimGroupsDicOffset); }
     ResAnimGroupData *AnimGroup(s32 i) {

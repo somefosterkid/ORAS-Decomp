@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "types.h"
 #include "Vec3.h"
+#include "Unk_main_vtable_005DBCA8.h"
 
 struct Unk_sub_main_002DC7F0_Arg0;
 
@@ -24,7 +25,7 @@ struct Unk_Context_00377F00 {
     Unk_Heap_00377F00 *m_4;
 };
 
-struct Unk_GfxCamera_00377F00;
+typedef Unk_main_vtable_005DBCA8 Unk_GfxCamera_00377F00;  // nw::gfx::Camera
 
 // 0x90 bytes, built by 0x00394A44
 class Unk_CameraHolder_00377F00 {
@@ -59,8 +60,32 @@ union Unk_FloatWord_00377F00 {
     u32 u;
 };
 
+// one camera pointer, copied as a struct (0x00377ADC, 0x003780A8 move it through a float register)
+struct Unk_GfxCameraRef_00377F00 {
+    Unk_GfxCamera_00377F00 *m_ptr;
+};
+
+// the number of the resource the camera came from (its +0x04), copied as a struct
+struct Unk_ResourceId_00377F00 {
+    u32 m_value;
+};
+
+// what a caller of 0x00378208 may give; kept at +0x80 with the first word as 0 or 1
+struct Unk_CameraParam_00377F00 {
+    s32 m_0;
+    u32 m_4;
+    u32 m_8;
+};
+
 struct Unk_Object_00377F00 {
-    u8 unk_0[0x90];
+    u8 unk_0[8];
+    Unk_ResourceId_00377F00 m_8;
+    s32 m_c;
+    u8 unk_10[0x10];
+    Unk_GfxCameraRef_00377F00 m_20;  // +0x20, the first camera 0x00393E58 builds
+    u8 unk_24[0x5c];
+    Unk_CameraParam_00377F00 m_80;
+    u8 unk_8c[4];
     s32 m_90;
     s32 m_94;
     Unk_CameraHolder_00377F00 *m_98;

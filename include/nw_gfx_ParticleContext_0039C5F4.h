@@ -34,13 +34,9 @@ struct Unk_ParticleContextSetup : public Unk_ParticleContextAllocators {
     struct Unk_ParticleContextResource *m_Resource;
 };
 
-// an allocator-first array living in the allocator's heap
-template <typename T> struct Unk_HeapArray : public nw::ut::AllocMoveArray<T> {
-    static void *operator new(size_t size, Unk_HeapAllocator *allocator) throw() {
-        return sub_main_0012BB30(allocator->m_Heap, size, allocator->m_Heap->DefaultAlign(), 1);
-    }
-    Unk_HeapArray(s32 count, Unk_HeapAllocator *const &allocator) : nw::ut::AllocMoveArray<T>(count, allocator) {}
-};
+inline void *operator new(size_t size, SegAllocHeap *heap) throw() {
+    return sub_main_0012BB30(heap, size, heap->DefaultAlign(), 1);
+}
 
 // the three counts the caller may pass (defaults 16)
 struct Unk_ParticleContextSizes {
@@ -66,9 +62,9 @@ struct Unk_ParticleContext : public Unk_main_vtable_005DE1FC {
     u8 m_Pad2C[0x74 - 0x2c];
     Vec3 m_74;                          // +0x74
     u8 m_Pad80[0x84 - 0x80];
-    Unk_HeapArray<nw::gfx::SceneNode *> *m_Nodes;                  // +0x84
-    Unk_HeapArray<Unk_ParticleModelNode *> *m_ParticleModels;     // +0x88
-    Unk_HeapArray<Unk_ParticleEmitterNode *> *m_Emitters;         // +0x8c
+    nw::ut::AllocMoveArray<nw::gfx::SceneNode *> *m_Nodes;   // +0x84
+    nw::ut::AllocMoveArray<Unk_ParticleModelNode *> *m_ParticleModels;   // +0x88
+    nw::ut::AllocMoveArray<Unk_ParticleEmitterNode *> *m_Emitters;   // +0x8c
 };
 
 #endif
