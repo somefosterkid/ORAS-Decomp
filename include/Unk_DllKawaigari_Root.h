@@ -3,6 +3,7 @@
 
 #include "types.h"
 struct Unk_KawaigariEnv_28;
+struct Unk_QuadCamera;
 
 // The classes, their fields and their names are guesses: only the offsets are the game's.
 
@@ -47,8 +48,9 @@ class Unk_KawaigariSub {
 public:
     u8 unk_0[0x14];
     void* m_14;
-    void* m_18;
-    u8 unk_1c[0x24];
+    Unk_QuadCamera* m_18;           // the lower screen's camera
+    Unk_QuadCamera* m_1c;           // the upper screen's camera
+    u8 unk_20[0x20];
     Unk_KawaigariNode* m_40[3];     // released by ~LoveFoodEat (vf_1c(0)), count at Root::m_34
     u8 unk_4c[0x1C];
     Unk_KawaigariNode* m_68;
@@ -147,7 +149,8 @@ class Unk_KawaigariRoot {
 public:
     void* m_0;
     Unk_KawaigariSub* m_4;
-    u8 unk_8[8];
+    f32 m_8;                        // the pet's height above the ground, smoothed (sub_DllKawaigari_0001F424)
+    u8 unk_c[4];
     Unk_KawaigariMain* m_10;
     u8 unk_14[0x1C];
     u32 m_30;                       // guard word of m_34 (sub_00000458 / sub_00000460)
