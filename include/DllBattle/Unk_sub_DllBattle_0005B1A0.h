@@ -10,15 +10,11 @@ inline void *operator new(size_t size, void *heap, int) throw() {
 }
 
 class Unk_DllBattle_0005B1A0_Poke;
+class Unk_main_vtable_005E1930;
 
 // 0x40 bytes: the path of a texture file, 32 characters of 16 bits (0x00499B28 writes it with a string copy; copies call memcpy)
 struct Unk_DllBattle_0005B1A0_Msg {
     u16 m_0[32];
-};
-
-struct Unk_DllBattle_0005B1A0_Pair {
-    u32 m_0;
-    u32 m_4;
 };
 
 struct Unk_DllBattle_0005B1A0_Param {
@@ -92,7 +88,8 @@ public:
     u8 unk_4[0x18];
     void *m_1c;
     u8 unk_20[0x48];
-    Unk_DllBattle_0005B1A0_Pair m_68;  // copied whole, then passed by value
+    Unk_main_vtable_005E1930 *m_68;  // both go to 0x00453970 with the loader and the record
+    Unk_main_vtable_005E1930 *m_6c;
     u8 unk_70[0x20];
     void *m_90;
 };
