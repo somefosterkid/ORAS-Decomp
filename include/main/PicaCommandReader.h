@@ -8,6 +8,8 @@
 
 // one decoded command
 struct PicaCommand {
+    void SetValid(const s8 &valid) { m_isValid = valid; }
+
     PicaWord *m_param;  // the first parameter word
     PicaWord *m_extraParams;  // the words behind the header, 0 when there are none
     u16 m_register;
@@ -53,6 +55,33 @@ public:
         }
     }
 
+    // the same step as code.bin 0x0039B798 inlines it in its loop: valid set through a reference, the sequence bit
+    // converted to bool
+    __forceinline void Read(PicaCommand &command) {
+        PicaWord *end = m_list.m_data + m_list.m_words;
+        if (m_current == end) {
+            command.m_isValid = 0;
+        } else {
+            command.m_param = m_current++;
+            u32 header = m_current++->m_U32;
+            command.m_register = header;
+            command.SetValid(1);
+            command.m_mask = (header >> 16) & 0xf;
+            command.m_extra = header >> 20;
+            u32 consecutive = header >> 31;
+            command.m_consecutive = consecutive != 0;
+            command.m_extraParams = command.m_extra != 0 ? m_current : 0;
+            m_current += command.m_extra;
+            m_current = m_current < end ? m_current : end;
+            if (m_current != end) {
+                u32 odd = (m_current - m_list.m_data) & 1;
+                if (odd != 0) {
+                    m_current++;
+                }
+            }
+        }
+    }
+
 private:
     PicaCommandList m_list;
     PicaWord *m_current;
@@ -64,6 +93,7 @@ public:
     __forceinline PicaCommandIterator(const PicaCommandList &list) : m_reader(list) { m_reader.Next(m_command); }
     __forceinline bool IsValid() const { return m_command.m_isValid; }
     __forceinline void operator++() { m_reader.Next(m_command); }
+    __forceinline void Advance() { m_reader.Read(m_command); }
 
     PicaCommandReader m_reader;
     PicaCommand m_command;
