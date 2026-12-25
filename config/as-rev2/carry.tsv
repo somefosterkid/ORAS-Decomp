@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	37	37	7716	0	0	0	0
 DllBag	95	95	11224	0	0	0	0
-DllBattle	2967	2967	233088	0	0	0	0
+DllBattle	2968	2968	233228	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	30	30	1788	0	0	0	0
@@ -27,7 +27,7 @@ DllDialogCommon	28	28	1144	0	0	0	0
 DllEggDemo	24	24	2432	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	12	12	928	0	0	0	0
-DllField	3681	3681	190380	0	0	0	0
+DllField	3682	3682	190580	0	0	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	34	34	3348	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -129,8 +129,8 @@ DllUSBigFourDragon	17	17	316	0	0	0	0
 DllUSContestMuseum	13	13	1036	0	0	0	0
 DllUSContestVenue	15	15	1240	0	0	0	0
 DllUSGymElec	47	47	10932	0	0	0	0
-DllUSGymEsper	21	21	716	0	0	0	0
-DllUSGymFighting	18	18	472	0	0	0	0
+DllUSGymEsper	22	22	860	0	0	0	0
+DllUSGymFighting	19	19	616	0	0	0	0
 DllUSGymFire	24	24	800	0	0	0	0
 DllUSGymFlight	16	16	1452	0	0	0	0
 DllUSGymWater	20	20	344	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	49	49	2136	0	0	0	0
 DllWazaOboe	58	58	5444	0	0	0	0
 DllWazaOmoidashi	68	68	5276	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	11804	11804	567900	0	0	0	0
+code.bin	11822	11822	570236	0	0	0	0
