@@ -179,7 +179,9 @@ struct Unk_SeqDemo_Screen {
     Unk_SeqDemo_Block m_50;
     Unk_SeqDemo_System *m_90;
     u8 m_94;
-    u8 m_95[0x1b];
+    u8 m_95[3];
+    s32 m_98;                    // step of the closing fade (DllSangoIntro 0x5798)
+    u8 m_9c[0x14];
 };
 
 #endif
