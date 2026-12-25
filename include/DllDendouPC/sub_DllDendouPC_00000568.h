@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" void sub_DllDendouPC_00000568(u32 a0);
+struct Unk_sub_004C8860_Arg0;
+extern "C" void sub_DllDendouPC_00000568(Unk_sub_004C8860_Arg0 *a0);
 
 #endif
