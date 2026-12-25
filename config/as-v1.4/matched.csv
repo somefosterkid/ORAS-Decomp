@@ -4083,7 +4083,7 @@ where,symbol,source,key
 0x00347608,sub_main_00347608,src/main/autoport/main_003473D0.cpp,920af79206bc0ad6
 0x003476C0,sub_main_003476C0,src/main/landlint/fpic/main_003476C0.cpp,eb164d757670175b
 0x003476E8,sub_003476E8,src/main/generated/tiny_002.cpp,2372b447db84fb71
-0x00347760,_ZN24Unk_main_vtable_005DD054C1Ej,src/main/landlint/main_00347760.cpp,9dd0d12a804bea91
+0x00347760,_ZN24Unk_main_vtable_005DD054C1EPv,src/main/landlint/main_00347760.cpp,a76c96a93eb53ef6
 0x00347788,Unk_main_vtable_005DD054D0Ev,src/main/unsorted/DeletingDtors.cpp,7483d846bee4816b
 0x0034778C,sub_0034778C,src/main/generated/tiny_002.cpp,807f0744d1a8f399
 0x00347790,sub_00347790,src/main/generated/tiny_002.cpp,1c65b1076472769f
@@ -21996,7 +21996,7 @@ DllPokeList:0x00008378,sub_DllPokeList_00008378,src/DllPokeList/landlint/DllPoke
 DllPokeList:0x000083DC,sub_DllPokeList_000083DC,src/DllPokeList/autoport/DllPokeList_000083DC.cpp,9f8473513ec53441
 DllPokeList:0x00008A40,sub_DllPokeList_00008A40,src/DllPokeList/landlint/DllPokeList_00008A40.cpp,c2e2a7940f59acd5
 DllPokeList:0x00008F98,f_DllPokeList_00008F98,src/DllPokeList/generated/tiny_000.cpp,fba4827f637cbfc6
-DllPokeList:0x00008FA0,Unk_DllPokeListVtable_00012994::~Unk_DllPokeListVtable_00012994@D1,src/DllPokeList/PokeListDtor.cpp,c17e0692924d9bbd
+DllPokeList:0x00008FA0,Unk_DllPokeListVtable_00012994::~Unk_DllPokeListVtable_00012994@D1,src/DllPokeList/PokeListDtor.cpp,612dd43ba1881134
 DllPokeList:0x0000BE34,sub_DllPokeList_0000BE34,src/DllPokeList/twins/DllPokeList_0000BE34.cpp,a1ea452afb529009
 DllPokeList:0x0000BF74,sub_DllPokeList_0000BF74,src/DllPokeList/landlint/fpreg/DllPokeList_0000BF74.cpp,6bb48ccaba2495b9
 DllPokeList:0x0000BFF4,f_DllPokeList_0000BFF4,src/DllPokeList/generated/family_000.cpp,f326232d01cce0f7
