@@ -5,6 +5,7 @@
 
 extern "C" void sub_0032F018(void* handle);
 extern "C" void sub_0032F1A0(void* handle);
+extern "C" void sub_0032F1A8(void* sound, s32 frames, f32 volume);
 
 namespace gfl {
 namespace snd {
@@ -26,6 +27,11 @@ struct SoundHandle {
     void Stop() {
         if (m_sound != 0) {
             sub_0032F018(m_sound);
+        }
+    }
+    void SetVolume(s32 frames, f32 volume) {
+        if (m_sound != 0) {
+            sub_0032F1A8(m_sound, frames, volume);
         }
     }
     void Pause() {
