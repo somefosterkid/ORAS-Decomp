@@ -35,6 +35,20 @@ struct Unk_InterestTable003C31B0 {
     u8 m_48;
     u8 m_pad49[3];
     u16 m_4c;
+    u8 m_pad4e[0x36];
+    struct Unk_JointSource003BED24 *m_84; // the model the joints follow, or 0
+};
+// what 0x003BED24 reads joint matrices from: slot 0x5c gives the number of a name, slot 0x68 the matrix of a number
+struct Unk_JointSource003BED24 {
+    virtual void vf_00(); virtual void vf_04(); virtual void vf_08(); virtual void vf_0C();
+    virtual void vf_10(); virtual void vf_14(); virtual void vf_18(); virtual void vf_1C();
+    virtual void vf_20(); virtual void vf_24(); virtual void vf_28(); virtual void vf_2C();
+    virtual void vf_30(); virtual void vf_34(); virtual void vf_38(); virtual void vf_3C();
+    virtual void vf_40(); virtual void vf_44(); virtual void vf_48(); virtual void vf_4C();
+    virtual void vf_50(); virtual void vf_54(); virtual void vf_58();
+    virtual s32 FindNumber(const char *name);  // +0x5c
+    virtual void vf_60(); virtual void vf_64();
+    virtual const Mtx34 *GetMtx(s32 number);   // +0x68
 };
 template <s32 N>
 struct Unk_InterestConst003C31B0 {
