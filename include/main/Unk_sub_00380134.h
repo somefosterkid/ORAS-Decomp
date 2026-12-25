@@ -3,7 +3,8 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005D66D0;
+struct Unk_ResModelTables;
+struct Unk_ResNameEntry;
 
 // the object at +0xc of the first argument of sub_00380134
 struct Unk_sub_00380134_Data {
@@ -11,7 +12,7 @@ struct Unk_sub_00380134_Data {
     u8 m_5;   // kind 0..5
     u8 unk_6[2];
     u32 m_8;
-    void **m_c;
+    Unk_ResNameEntry **m_c;  // names
     u32 m_10;  // count
 };
 
@@ -56,7 +57,7 @@ public:
     virtual s32 vf22();  // +0x58
 
     u8 unk_4[0x24];
-    Unk_main_vtable_005D66D0 *m_28;
+    Unk_ResModelTables *m_28;
     u8 unk_2C[4];
     Unk_sub_00380134_Table m_30;
 };
@@ -79,9 +80,9 @@ struct Unk_sub_00380134 {
 
 extern "C" {
 void sub_main_003802EC(Unk_sub_00380134 *self);
-u32 sub_main_0031DC54(Unk_sub_00380134_Buffer *out, Unk_sub_00380134_Data *data, Unk_main_vtable_005D66D0 *model);
-u32 sub_main_0031DB3C(Unk_sub_00380134_Buffer *out, Unk_sub_00380134_Data *data, Unk_main_vtable_005D66D0 *model);
-u32 sub_main_0031DD6C(Unk_sub_00380134_Buffer *out, Unk_sub_00380134_Data *data, Unk_main_vtable_005D66D0 *model);
+u32 sub_main_0031DC54(Unk_sub_00380134_Buffer *out, Unk_sub_00380134_Data *data, Unk_ResModelTables *model);
+u32 sub_main_0031DB3C(Unk_sub_00380134_Buffer *out, Unk_sub_00380134_Data *data, Unk_ResModelTables *model);
+u32 sub_main_0031DD6C(Unk_sub_00380134_Buffer *out, Unk_sub_00380134_Data *data, Unk_ResModelTables *model);
 void sub_main_004BC490(Unk_sub_00380134_Data *data, Unk_sub_00380134_Table *table, Unk_sub_00380134_Buffer *out);
 }
 

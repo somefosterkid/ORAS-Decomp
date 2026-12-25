@@ -4,8 +4,9 @@
 
 #include "Unk_main_vtable_005DBEB4.h"
 #include "proto/sub_00145334.h"
+#include "nw_gfx_FragmentLighting_g6t996.h"
 
-extern const Unk_Vec4f data_005B08D8;
+extern const nw::gfx::FloatColor4 data_005B08D8;
 
 struct Unk_DrawerColor {
     u8 r, g, b, a;
@@ -84,7 +85,7 @@ struct Unk_DrawerStringBuffer {
     }
     void PushQuad() {
         s32 pos = m_1c;
-        *reinterpret_cast<Unk_Vec4f *>(m_10 + pos) = data_005B08D8;
+        *reinterpret_cast<nw::gfx::FloatColor4 *>(m_10 + pos) = data_005B08D8;
         m_1c = pos + 4;
     }
 };

@@ -10,11 +10,15 @@ struct StreamVoiceInfo {
     u32 m_0C;
 };
 
+struct Unk_00332AE4_Stream;
+
 class StreamVoiceSource {
 public:
     virtual void vf0();
     virtual void vf1();
     virtual bool Lookup(u32 key, StreamVoiceInfo *out);
+    virtual void Skip(Unk_00332AE4_Stream *stream);
+    virtual bool Load(Unk_00332AE4_Stream *stream, u32 channelCount, void **buffers);
 };
 
 struct StreamVoiceGlobals {

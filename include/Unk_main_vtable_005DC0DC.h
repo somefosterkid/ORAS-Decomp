@@ -3,11 +3,32 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC0DC_H
 
 #include "types.h"
+#include "Unk_IntrusiveListUsers.h"
 
 
 // module code.bin; vtable of 31 slots
 // RTTI: nw::lyt::Bounding
 //   base nw::lyt::Pane at +0x0 (Unk_main_vtable_005DBE20)
+// what slot 10 returns: the child at an index
+class Unk_main_005DC0DC_Child {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8(u32 a1, u32 a2);
+    virtual void vf9(u32 a1, u32 a2);
+};
+// what slots 22 and 23 return for a key
+struct Unk_main_005DC0DC_Entry {
+    u8 unk_0[0xe];
+    u8 m_e;
+};
+
 class Unk_main_vtable_005DC0DC {
 public:
     virtual ~Unk_main_vtable_005DC0DC();  // slots 0,1
@@ -19,7 +40,7 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual u32 vf9();  // slot 9
-    virtual void vf10();  // slot 10
+    virtual Unk_main_005DC0DC_Child *vf10(u32 index);  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1, u32 a2);  // slot 13 (parameters: lower bound from code)
@@ -31,8 +52,8 @@ public:
     virtual void vf19(u32 a1, u32 a2);  // slot 19 (parameters: lower bound from code)
     virtual void vf20(u32 a1);  // slot 20 (parameters: lower bound from code)
     virtual void vf21(u32 a1);  // slot 21 (parameters: lower bound from code)
-    virtual void vf22();  // slot 22
-    virtual void vf23(u32 a1);  // slot 23 (parameters: lower bound from code)
+    virtual Unk_main_005DC0DC_Entry *vf22(u32 key);  // slot 22
+    virtual Unk_main_005DC0DC_Entry *vf23(u32 key);  // slot 23 (parameters: lower bound from code)
     virtual void vf24(u32 a1, u32 a2, u32 a3);  // slot 24 (parameters: lower bound from code)
     virtual void vf25(u32 a1, u32 a2, u32 a3);  // slot 25 (parameters: lower bound from code)
     virtual void vf26(u32 a1);  // slot 26 (parameters: lower bound from code)
@@ -43,8 +64,8 @@ public:
     u8 unk_4[0x8];
     u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0x4];
-    void * m_14;  // +0x14, 10 fn
-    u8 unk_18[0x8];
+    Unk_IntrusiveList m_14;  // +0x14, 10 fn
+    u8 unk_1C[0x4];
     void * m_20;  // +0x20, 2 fn
     u8 unk_24[0x4];
     u32 m_28;  // +0x28, 1 fn
