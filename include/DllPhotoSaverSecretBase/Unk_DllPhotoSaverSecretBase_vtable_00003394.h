@@ -5,6 +5,8 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 
+struct Unk_DllPhotoSaverSecretBase_Env;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPhotoSaverSecretBase_vtable_00003394_Poly {
     virtual void vf0();
@@ -19,6 +21,7 @@ struct Unk_DllPhotoSaverSecretBase_vtable_00003394_Poly {
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllPhotoSaverSecretBase_vtable_00003394 : public Unk_main_vtable_005DCCE8 {
 public:
+    explicit Unk_DllPhotoSaverSecretBase_vtable_00003394(Unk_DllPhotoSaverSecretBase_Env* env);
     Unk_DllPhotoSaverSecretBase_vtable_00003394();  // ctor DllPhotoSaverSecretBase:000004B0 DllPhotoSaverSecretBase:00001548 DllPhotoSaverSecretBase:00002108 DllPhotoSaverSecretBase:0000214C
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -35,15 +38,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
-    void * m_74;  // +0x74, 1 fn
-    u8 unk_78[0x4];
-    s8 m_7c;  // fieldinfer: +0x7c, 1 fn (asm)
-    u8 unk_7D[0x3];
-    u32 m_80;  // fieldinfer: +0x80, 6 fn (asm)
-    s32 m_84;  // +0x84, landlint_m2c owner fold
-    u8 m_88;  // fieldinfer: +0x88, 2 fn (asm)
-    u8 unk_89[0x2c];
-    u8 m_b5;  // +0xb5, 1 fn
+    Unk_DllPhotoSaverSecretBase_Env* m_74;  // +0x74; the object is 0x78 bytes (DllPhotoSaverSecretBase:000004B0 allocates it)
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent
