@@ -62,6 +62,7 @@ struct ResDicEntry {
     s32 m_NameOffset;
     s32 m_ValueOffset;
     template <typename T> T *ValuePtr() { return ResOffsetOr<T>(&m_ValueOffset, 0); }
+    template <typename T> ResRef<T> ValueRef() { return ResOffsetRef<T>(&m_ValueOffset); }
 };
 struct ResDicData {
     u32 m_Signature;
