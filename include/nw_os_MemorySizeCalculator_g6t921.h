@@ -13,6 +13,9 @@ inline u32 RoundUpSize(u32 value, u32 alignment) { u32 end = value + alignment; 
 inline u32 MaxSize(const u32 &a, const u32 &b) { return a >= b ? a : b; }
 
 struct MemorySizeCalculator {
+    MemorySizeCalculator() {}
+    // an empty calculator (code.bin 0x00318004: the size of one copy, multiplied by the number of copies)
+    explicit MemorySizeCalculator(u32 alignment) : m_Size(0), m_Alignment(alignment), m_MaxAlignment(alignment) {}
     u32 m_Size;
     u32 m_Alignment;        // +0x04
     u32 m_MaxAlignment;     // +0x08
