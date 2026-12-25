@@ -63,7 +63,7 @@ struct Unk_DllPorocCase_struct_000019A0_14_C {
     Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_25c;
     u32 m_260;
     u32 m_264;
-    u32 m_268;
+    char *m_268;
     u8 m_26c;
     u8 m_26d;
     u8 m_26e;

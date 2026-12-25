@@ -35,7 +35,17 @@ struct Unk_Fishing_Table {
     u32 m_34;
 };
 
-struct Unk_Fishing_Anim;
+// one of the 24 animations; only the slots called are typed
+struct Unk_Fishing_Anim {
+    virtual void vf0();
+    virtual void vf1();  // slot 1: deletes
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();  // slot 4
+};
+
+struct Unk_sub_main_003DB030_Arg0;
+struct Unk_Pokecen_Object;
 
 // the fishing model; only the slots called are typed
 struct Unk_Fishing_Model {
@@ -131,7 +141,7 @@ struct Unk_DllFieldEventFishing_vtable_00002198 : Unk_main_vtable_005D47C0 {
     u8 m_40;
     u32 m_44;
     u8 m_48[0x50 - 0x48];
-    void* m_50;
+    Unk_Pokecen_Object* m_50;
     u32 m_54;
     u32 m_58;
     Unk_main_vtable_005DE60C* m_5c;
@@ -139,7 +149,7 @@ struct Unk_DllFieldEventFishing_vtable_00002198 : Unk_main_vtable_005D47C0 {
     Unk_Fishing_Anim* m_64[24];
     Unk_Fishing_Model* m_c4;
     u32 m_c8;
-    void* m_cc;
+    Unk_sub_main_003DB030_Arg0* m_cc;
     u8 m_d0[0xDC - 0xD0];
     u32 m_dc;
 };
