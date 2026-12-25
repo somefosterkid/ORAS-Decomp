@@ -11,10 +11,12 @@ extern "C" void sub_DllPokeList_000061DC(PokeListSlotInfoView *view)
 {
     PokeListSlotInfo *pokeListSlotInfo;
     gfl::grp::RenderTargetController *renderTargetController;
+    gfl::grp::RenderTargetController *renderTargetController2;
 
     pokeListSlotInfo = view->m_4;
     renderTargetController = sub_DllPokeList_000001A4(&view->m_c, 0);
-    sub_DllPokeList_000002BC(sub_DllPokeList_000001C4(&view->m_c), renderTargetController, 2, 1, 1);
+    renderTargetController2 = renderTargetController;
+    sub_DllPokeList_000002BC(sub_DllPokeList_000001C4(&view->m_c), renderTargetController2, 2, 1, 1);
     sub_DllPokeList_000062F0(view, pokeListSlotInfo->m_8, 0);
     sub_DllPokeList_000062F0(view, pokeListSlotInfo->m_c, 6);
     sub_DllPokeList_000062F0(view, pokeListSlotInfo->m_10, 0xC);
