@@ -50,7 +50,17 @@ public:
 
     // the thread call at 0x0013F8DC
     s32 IsRunning() { return sub_main_0013F8DC(this); }
-    void Finish(bool done = true) {
+    void Finish() {
+        if (!m_26) {
+            vf5();
+            if (m_24) {
+                m_14.Signal();
+            }
+            m_26 = true;
+        }
+    }
+    // as Run() has it: the flag value comes from the caller
+    void Finish(bool done) {
         if (!m_26) {
             vf5();
             if (m_24) {
