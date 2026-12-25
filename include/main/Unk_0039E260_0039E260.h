@@ -169,6 +169,7 @@ struct Unk_0039E260_Group {
 class Unk_0039E260_Base {
 public:
     Unk_0039E260_Base(void *a) : m_4(a) {}
+    virtual void vf00() = 0;
     virtual ~Unk_0039E260_Base() {}
 
     void *m_4;
@@ -196,6 +197,7 @@ public:
             m_14[i].m_8 = 0;
         }
     }
+    virtual void vf00();
     virtual ~Unk_main_vtable_005DE178_0039E260();  // D1 0x0039EAE4
 
     Unk_0039E260_Skeleton *m_8;
@@ -218,6 +220,7 @@ public:
         m_c = count;
     }
     virtual void vf00();
+    virtual ~Unk_main_vtable_005DE18C_0039E260();  // D1 0x0039EF94, D0 0x0039EE7C
 
     Unk_0039E260_Model *m_8;
     u32 m_c;
