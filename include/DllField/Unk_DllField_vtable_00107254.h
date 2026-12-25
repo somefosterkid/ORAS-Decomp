@@ -99,7 +99,7 @@ public:
     u8 m_6bf;  // +0x6bf, 2 fn
     u8 unk_6C0[0x38];
     Unk_DllField_GridSrc_6F8 m_6f8;  // +0x6f8, read by DllField:0x0008A7D8
-    u32 m_730;  // +0x730, 1 fn
+    s32 m_730;  // +0x730: index of the character looked at, -1 = none (000197BC)
     u8 m_734;  // +0x734, 1 fn
     u8 unk_735[0x3];
     u32 m_738;  // +0x738, 1 fn

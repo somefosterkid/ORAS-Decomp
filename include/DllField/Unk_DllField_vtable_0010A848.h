@@ -149,7 +149,7 @@ public:
     u32 m_488;  // fieldinfer: +0x488, 3 fn (asm)
     u16 m_48c;  // fieldinfer: +0x48c, 3 fn (asm)
     u8 unk_48E[0x2];
-    u8 m_490;  // fieldinfer: +0x490, 2 fn (asm)
+    bool m_490;  // +0x490: set = the look is not changed (000197BC, 0001898C)
     u8 unk_491[0x3];
     f32 m_494;  // fieldinfer: +0x494, 1 fn (asm)
     f32 m_498;  // fieldinfer: +0x498, 1 fn (asm)
