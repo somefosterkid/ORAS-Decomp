@@ -8,6 +8,7 @@ struct Unk_ActorHandle {                // list of actors (only the count is kno
     u8 m_pad0[0x18];
     u8 m_18;
     u8 GetCount() { return m_18; }
+    u8 GetMemberCount() const;          // out of line: armlink put its one instruction in place of the bl
 };
 struct Unk_ActorSub { u8 unk_0[0x28]; void* m_28; };
 struct Unk_ActorInfo { u8 unk_0[0x1e]; u16 m_1e; };
