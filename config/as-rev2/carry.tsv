@@ -48,8 +48,8 @@ DllGameSync	52	52	1696	0	0	0	0
 DllGift	53	53	1408	0	0	0	0
 DllGts	319	319	12060	0	0	0	0
 DllHeading	62	62	9396	0	0	0	0
-DllHologramMail	203	203	12272	0	0	0	0
-DllKawaigari	262	262	131868	0	0	0	0
+DllHologramMail	206	206	12652	0	0	0	0
+DllKawaigari	263	263	132016	0	0	0	0
 DllKawaigariArrange	32	32	4076	0	0	0	0
 DllLangSelect	17	17	1304	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
@@ -62,7 +62,7 @@ DllPhotoViewer	55	55	2740	0	0	0	0
 DllPoke3Select	58	58	9768	0	0	0	0
 DllPokeList	144	144	11480	0	0	0	0
 DllPokeViewer	1	1	172	0	0	0	0
-DllPorocCase	127	127	9176	0	0	0	0
+DllPorocCase	128	128	9776	0	0	0	0
 DllPssAssistPower	53	53	3040	0	0	0	0
 DllPssCharaMenu	41	41	3492	0	0	0	0
 DllPssConfig	50	50	3720	0	0	0	0
@@ -79,7 +79,7 @@ DllSangoIntro	62	62	6536	0	0	0	0
 DllSangoStaffroll	46	46	3212	0	0	0	0
 DllSangoZukan	321	321	27696	0	0	0	0
 DllSecretBaseQR	60	60	2204	0	0	0	0
-DllSequence	749	749	25476	0	0	0	0
+DllSequence	751	751	25700	0	0	0	0
 DllShinkaDemo	25	25	2320	0	0	0	0
 DllSkyTrip	73	73	6028	0	0	0	0
 DllSparring	195	195	10896	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	49	49	2136	0	0	0	0
 DllWazaOboe	58	58	5444	0	0	0	0
 DllWazaOmoidashi	68	68	5276	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	11822	11822	570236	0	0	0	0
+code.bin	11824	11824	570840	0	0	0	0
