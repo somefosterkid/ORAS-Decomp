@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+struct Unk_sub_0048E584_Arg0;
 
 
 // module DllFieldEventFlash; vtable of 6 slots
@@ -19,7 +20,7 @@ public:
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x4];
+    Unk_sub_0048E584_Arg0 *m_20;  // +0x20
     f32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
 };

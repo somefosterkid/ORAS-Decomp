@@ -1,0 +1,9 @@
+// callee prototype (g6t4612)
+#ifndef INCLUDE_DLLFIELDEVENTFLASH_SUB_DLLFIELDEVENTFLASH_00000190_H
+#define INCLUDE_DLLFIELDEVENTFLASH_SUB_DLLFIELDEVENTFLASH_00000190_H
+
+#include "types.h"
+
+extern "C" void sub_DllFieldEventFlash_00000190(s32 a0, s32 a1, s32 a2, s32 a3);
+
+#endif

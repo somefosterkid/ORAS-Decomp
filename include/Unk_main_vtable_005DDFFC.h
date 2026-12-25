@@ -99,7 +99,7 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     virtual void vf45(u32 a1, u32 a2);
     virtual void vf46(u32 a1, u32 a2, u32 a3);
     virtual s32 vf47(s32 a1);
-    virtual void vf48(u32 a1, u32 a2);
+    virtual void vf48(u32 a1, void *a2);
     virtual void vf49(u32 a1, u32 a2);
     virtual void vf50(u32 a1);
     virtual void vf51(u32 a1, f32 a2);

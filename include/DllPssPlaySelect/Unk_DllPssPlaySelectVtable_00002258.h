@@ -10,7 +10,11 @@
 
 // Object at m_20: only the byte at +0xe (mode) is known.
 struct Unk_DllPssPlaySelect_Cursor {
-    u8 unk_0[0xe];
+    s32 m_0;
+    s32 m_4;
+    s32 m_8;
+    s8 m_c;
+    u8 m_d;
     u8 m_mode;  // +0xe
 };
 
@@ -49,7 +53,7 @@ public:
     Unk_DllPssPlaySelectVtable_00002258_Poly *m_4;  // +0x4, 8 fn, slots called: 0x18
     Unk_main_vtable_005DD490 m_heap;  // +0x8: the heap the view is made on (app::util::Heap)
     Unk_DllPssPlaySelect_Cursor *m_20;  // +0x20, 6 fn
-    u8 unk_24[0x1];
+    u8 m_24;  // +0x24
     u8 m_25;  // +0x25, 6 fn
 };
 

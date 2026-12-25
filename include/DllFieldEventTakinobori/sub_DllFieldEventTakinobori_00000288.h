@@ -1,0 +1,9 @@
+// callee prototype (g6t4612)
+#ifndef INCLUDE_DLLFIELDEVENTTAKINOBORI_SUB_DLLFIELDEVENTTAKINOBORI_00000288_H
+#define INCLUDE_DLLFIELDEVENTTAKINOBORI_SUB_DLLFIELDEVENTTAKINOBORI_00000288_H
+
+#include "types.h"
+
+extern "C" void sub_DllFieldEventTakinobori_00000288(void *actor, s32 a1);
+
+#endif

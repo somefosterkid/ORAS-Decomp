@@ -2,6 +2,7 @@
 //! DllFieldEventTakinobori:0x00001578 sub_DllFieldEventTakinobori_00001578
 #include "types.h"
 #include "proto/sub_DllFieldEventTakinobori_00000220.h"
+#include "DllFieldEventTakinobori/sub_DllFieldEventTakinobori_000001B8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -83,14 +84,13 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" u8 *sub_DllFieldEventTakinobori_000001B8(...);
 extern "C" s32 sub_DllFieldEventTakinobori_00000288(...);
 extern "C" s32 sub_DllFieldEventTakinobori_00000298(...);
 extern "C" s32 sub_DllFieldEventTakinobori_000002A0(...);
 extern "C" s32 sub_DllFieldEventTakinobori_000002A8(...);
 extern "C" s32 sub_DllFieldEventTakinobori_000002B0(...);
 extern "C" s32 sub_DllFieldEventTakinobori_000002C0(...);
-extern "C" s32 sub_DllFieldEventTakinobori_000002C8(s32, f32);
+extern "C" s32 sub_DllFieldEventTakinobori_000002C8(void *, f32);
 extern "C" s32 sub_DllFieldEventTakinobori_000002D0(f32);
 
 
@@ -105,7 +105,7 @@ extern "C" s32 sub_DllFieldEventTakinobori_000002D0(f32);
 
 //! DllFieldEventTakinobori:0x00001578 sub_DllFieldEventTakinobori_00001578
 extern "C" void sub_DllFieldEventTakinobori_00001578(u8 *arg0) {
-    s32 temp_r0_4;
+    void *temp_r0_4;
     s32 temp_r0_5;
     s32 temp_r0_6;
     s32 var_r4;
@@ -116,7 +116,7 @@ extern "C" void sub_DllFieldEventTakinobori_00001578(u8 *arg0) {
     u8 *temp_r6;
     u8 *temp_r6_2;
 
-    sub_DllFieldEventTakinobori_000001B8(M2C_FIELD(arg0, s32 *, 0x18));
+    sub_DllFieldEventTakinobori_000001B8(reinterpret_cast<Unk_DllFieldEventTakinobori_Obj *>(arg0)->m_18);
     sub_DllFieldEventTakinobori_00000298();
     var_r4 = 0;
     do {
@@ -142,7 +142,7 @@ extern "C" void sub_DllFieldEventTakinobori_00001578(u8 *arg0) {
         }
         var_r4_2 += 1;
     } while (var_r4_2 < 2);
-    temp_r0_4 = sub_DllFieldEventTakinobori_00000220(M2C_FIELD(sub_DllFieldEventTakinobori_000001B8(M2C_FIELD(arg0, s32 *, 0x18)), s32 *, 0xC));
+    temp_r0_4 = sub_DllFieldEventTakinobori_00000220(sub_DllFieldEventTakinobori_000001B8(reinterpret_cast<Unk_DllFieldEventTakinobori_Obj *>(arg0)->m_18)->m_c);
     sub_DllFieldEventTakinobori_000002A0(temp_r0_4, 1);
     if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
         sub_DllFieldEventTakinobori_000002A8();
