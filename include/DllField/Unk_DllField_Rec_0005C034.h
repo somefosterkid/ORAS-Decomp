@@ -2,6 +2,7 @@
 #define DLLFIELD_UNK_DLLFIELD_REC_0005C034_H
 #include "types.h"
 #include "DllField/Unk_FieldScript.h"
+#include "DllField/Unk_DllField_Msg_0005C034.h"
 
 // Guessed layouts; only the offsets are the game's.
 struct Unk_DllField_Rec_0005C034 {
@@ -13,15 +14,6 @@ struct Unk_DllField_Rec_0005C034 {
     u8 m_22;
     u8 m_23;
     u8 m_24;
-};
-
-struct Unk_DllField_Msg_0005C034 {
-    u16 m_0;
-    u8 m_2;
-    u8 m_3;
-    u8 m_4;
-    u8 m_5;
-    u32 m_8;
 };
 
 struct Unk_DllField_Sys2_0005C034 {

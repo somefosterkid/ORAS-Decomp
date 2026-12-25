@@ -1,10 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00107754_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107754_H
 
 #include "DllField/Unk_DllField_struct_000881A4.h"
 #include "types.h"
-#include "Vec3.h"
+#include "HeapNew.h"
+#include "DllField/Unk_DllField_Msg_0005C034.h"
 #include "Unk_main_vtable_005D47C0.h"
 
 
@@ -13,6 +14,12 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllField_vtable_00107754 : public Unk_main_vtable_005D47C0 {
 public:
+    __forceinline Unk_DllField_vtable_00107754(void *heap) : Unk_main_vtable_005D47C0(heap), m_18(0)
+    {
+        m_78 = 0x25;
+        m_91 = 1;
+        m_92 = 0;
+    }
     virtual ~Unk_DllField_vtable_00107754();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
@@ -24,7 +31,7 @@ public:
     u32 m_78;  // +0x78, 2 fn
     u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
-    Vec3 m_84;  // +0x84
+    Unk_DllField_Msg_0005C034 m_84;  // +0x84, valid when m_90 is set
     u8 m_90;  // +0x90, 1 fn
     s8 m_91;  // +0x91, 1 fn
     u8 m_92;  // +0x92, 1 fn
@@ -34,5 +41,5 @@ public:
     u8 *m_9c;  // +0x9c, 2 fn
 };
 
-// 32-bit layout: at least 0xa0 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0xa0 bytes (allocation sites 0x0001F41C, 0x0007E7C0)
 #endif
