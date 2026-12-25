@@ -6,6 +6,7 @@
 // The global registry (data_0062F82C points at it): a table of object lists.
 // Names are guesses; only the offsets are the game's.
 struct Unk_RegistryList;
+struct Unk_main_vtable_005DDFEC;
 struct Unk_main_0039DE78Obj;
 
 // an entry of the registry's list of shader files
@@ -19,6 +20,16 @@ struct Unk_RegistryFileNode {
     Unk_RegistryFileNode* m_next;  // +0x18
 };
 
+// objects kept until the registry goes (0x0039AED4 adds, the destructor 0x00395B48 deletes)
+struct Unk_RegistrySlot {
+    Unk_main_vtable_005DDFEC* m_value;
+    u8 m_4;
+    u8 m_used;
+};
+struct Unk_RegistrySlotTable {
+    Unk_RegistrySlot* m_slots;
+    u32 m_count;
+};
 struct Unk_Registry {
     Unk_RegistryList* m_list0;
     Unk_RegistryList* m_list4;
@@ -34,13 +45,14 @@ struct Unk_Registry {
     Unk_RegistryList* m_list2C;
     Unk_RegistryList* m_list30;
     Unk_RegistryList* m_list34;
-    u8 m_unk38[4];
+    u32 m_38;
     u32 m_fileFlags;                    // +0x3C bit n-1: m_files[n-1] overrides the list entry of type n
-    u8 m_unk40[4];
+    void* m_40;                          // +0x40, freed by the destructor
     Unk_main_0039DE78Obj* m_files[3];   // +0x44
     u8 m_unk50[0xc];
     Unk_main_0039DE78Obj* m_file5C;       // +0x5C overrides the type-5 entry (bit 4)
-    u8 m_unk60[8];
+    u8 m_unk60[4];
+    Unk_RegistrySlotTable* m_slotTable; // +0x64
     Unk_RegistryFileNode* m_fileNodes;  // +0x68
 };
 
@@ -67,7 +79,8 @@ struct Unk_RegistryBits {
 };
 
 struct Unk_RegistryList {
-    u8 m_unk0[8];
+    virtual ~Unk_RegistryList();
+    u8 m_unk4[4];
     u8 m_type;                   // +0x8
     Unk_RegistryArray* m_objects;  // +0xC
     Unk_RegistryBits* m_slots;     // +0x10
