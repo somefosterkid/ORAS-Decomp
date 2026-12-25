@@ -2,12 +2,12 @@
 #define G6_UNK_RAILSEARCH_003C95F4_H
 
 #include "types.h"
-#include "Vec3.h"
+#include "main/RailVec3.h"
 
 // The two objects sub_main_003C95F4 searches between; only the position is known here.
 struct Unk_RailEnd_003C95F4 {
     u8 m_pad0[0x10];
-    Vec3 m_pos;
+    RailVec3 m_pos;
 };
 
 // The place the search writes: two words of the rail record and the two coordinates on it.
