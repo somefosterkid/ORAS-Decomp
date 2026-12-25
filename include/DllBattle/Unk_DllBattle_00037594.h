@@ -9,7 +9,7 @@ struct Unk_DllBattle_00037594_Src {
 };
 struct Unk_DllBattle_00037594_Obj {
     u8 unk_0[0x18];
-    u32 m_18;
+    struct Unk_DllBattle_Sub190 *m_18;
     u8 unk_1c[0x8];
     Unk_DllBattle_00037594_Src *m_24;
     u8 unk_28[0x9];

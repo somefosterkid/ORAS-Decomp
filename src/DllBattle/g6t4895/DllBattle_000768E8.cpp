@@ -2,6 +2,7 @@
 //! DllBattle:0x000768E8 sub_DllBattle_000768E8
 #include "Unk_DllBattle_vtable_000E57E0.h"
 #include "BattleTeamLink.h"
+#include "DllBattle/sub_DllBattle_000768E8.h"
 
 //! DllBattle:0x000768E8 sub_DllBattle_000768E8
 extern "C" void sub_DllBattle_000768E8(Unk_DllBattle_Ctx *ctx, u32 arg1, u8 *arg2, u8 *arg3) {

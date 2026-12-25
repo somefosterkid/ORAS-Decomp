@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_DLLBATTLE_0004F4E8_H
 
 #include "types.h"
+#include "DllBattle/Unk_BattleActCtx.h"
 
-extern "C" s32 sub_DllBattle_0004F4E8(s32 a0, s32 a1);
+extern "C" s32 sub_DllBattle_0004F4E8(Unk_BattleActCtx *ctx, u32 slot);
 
 #endif
