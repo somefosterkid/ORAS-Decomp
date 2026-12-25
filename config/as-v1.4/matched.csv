@@ -4342,6 +4342,7 @@ where,symbol,source,key
 0x00345174,sub_00345174,src/main/generated/tiny_002.cpp,d42ef297dab5c4c3
 0x00345180,sub_main_00345180,src/main/autoport/main_00345180.cpp,bcad6be2a8bbf383
 0x003451A0,sub_main_003451A0,src/main/ScrollStateStep.cpp,2abdb2eb6e32f01b
+0x003453C4,sub_main_003453C4,src/main/g6t7133/main_003453C4.cpp,547e28d6494e6564
 0x003455A4,sub_003455A4,src/main/generated/tiny_002.cpp,915b3243255d3784
 0x0034562C,Unk_main_vtable_005DD024D0Ev,src/main/unsorted/DeletingDtors.cpp,2461533dec284bcf
 0x00345630,sub_00345630,src/main/generated/tiny_002.cpp,e3bc74681d0171af
