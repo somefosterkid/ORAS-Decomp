@@ -15,7 +15,8 @@ struct Unk_Widget {
     u8 m_unk18[0x24 - 0x18];
     u32 m_paneA;  // +0x24
     u32 m_paneB;  // +0x28
-    u8 m_unk2C[0x35 - 0x2C];
+    u32 m_2c;  // +0x2c
+    u8 m_unk30[0x35 - 0x30];
     s8 m_mode;  // +0x35
     u8 m_flag36;  // +0x36
     u8 m_unk37[0x45 - 0x37];
@@ -46,6 +47,13 @@ public:
     void Set45ById(u32 id, u8 v);
     void Set46ById(u32 id, u8 v);
     void SetModeById(u32 id, u32 animate);
+    void Set2cById(u32 id, u32 v) {
+        for (u32 i = 0; i < m_count; i++) {
+            Unk_Widget *w = m_items[i];
+            if (w->m_id == id)
+                w->m_2c = v;
+        }
+    }
     // the two switches below are inlined by their callers
     void ShowById(u32 id, u32 animate) {
         for (u32 i = 0; i < m_count; i++) {
