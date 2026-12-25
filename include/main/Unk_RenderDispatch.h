@@ -188,7 +188,10 @@ struct Unk_RenderGlobals {
     f32 m_ac;  // width over texture width
     f32 m_b0;  // height over texture height
     s32 m_b4;
-    u8 pad_b8[0x18];
+    u8 pad_b8[8];
+    u32 m_c0;  // +0xc0, guard word of the static block sub_main_004CEFD0 fills (data_006174B0)
+    s32 m_c4;
+    u8 pad_c8[8];
     struct Unk_main_Ctl* m_d0;  // +0xd0
 };
 
