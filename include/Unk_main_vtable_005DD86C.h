@@ -3,7 +3,22 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DD86C_H
 
 #include "types.h"
-struct Unk_main_vtable_005DD86C_8;
+// what m_8 points to (by hand)
+struct Unk_main_vtable_005DD86C_8 {
+    s16 m_0;
+    s16 m_2;
+    s16 m_4;
+};
+// what sub_main_004C8198 fills (by hand)
+struct Unk_main_vtable_005DD86C_State {
+    s8 m_0;
+    f32 m_4;
+    f32 m_8;
+    f32 m_c;
+    s32 m_10;
+    s32 m_14;
+    s32 m_18;
+};
 // what m_4 points to (by hand)
 struct Unk_main_vtable_005DD86C_4 {
     u32 m_0;
