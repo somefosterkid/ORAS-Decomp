@@ -5,6 +5,8 @@
 #include "Vec3.h"
 #include "DllSparring/Unk_DllSparring_PlaceCmd_0000C574.h"
 #include "DllSparring/Unk_DllSparring_Rec1634C.h"
+#include "DllSparring/SparringMemberRecord.h"
+#include "DllSparring/Unk_SparringRoster.h"
 
 // The play state of the sparring mini game (DllSparring:0x1AA0 is its per-frame step): offsets are the game's, names are guesses.
 struct SparringRect {
@@ -250,8 +252,27 @@ struct SparringShot {
     }
 };
 
+// one gauge over an opponent (DllSparring:0x0000CF5C changes its value)
+struct SparringGauge {
+    bool m_on;
+    u8 unk_1[0x7];
+    void *m_8;
+    u32 m_max;    // +0xC
+    f32 m_value;  // +0x10
+    f32 m_shown;  // +0x14
+    u8 unk_18[0xC];
+};
+
+struct SparringGaugeTable {
+    SparringGauge *m_gauges;
+};
+
 struct SparringPlayer {
-    u8 unk_0[0x1C];
+    void *m_0;
+    Unk_SparringTable *m_actors;  // +0x4
+    u8 unk_8[0x8];
+    SparringGaugeTable *m_gauges;  // +0x10
+    u8 unk_14[0x8];
     SparringShot m_shot;  // +0x1C
     bool m_hit;           // +0x84
     u8 unk_85[0x3];
@@ -289,29 +310,6 @@ struct SparringShotCounts {
     s32 *m_used;      // +0x10
 };
 
-struct SparringMemberRecord {
-    u8 unk_0[0x2];
-    u16 m_maxHp;
-    u8 unk_4[0xBA];
-    u16 m_motions[0x241];  // +0xBE
-    u16 m_downMotion;      // +0x540, index into m_motions
-    u8 unk_542[0x22];
-    u16 m_hitMotion;       // +0x564, index into m_motions
-    u8 unk_566[0x46E2];
-};
-
-struct SparringMemberTable {
-    void *m_0;
-    SparringMemberRecord *m_records;
-
-    __forceinline const SparringMemberRecord &Get(s32 index) {
-        if (m_records == 0) {
-            sub_DllSparring_000001D0(0, 0, 0);
-        }
-        return m_records[index];
-    }
-};
-
 struct SparringDamageCount {
     s32 m_count[5];
 
@@ -346,7 +344,8 @@ struct SparringEffectQueue {
     u8 unk_0[0x28];
     u32 m_serial;  // +0x28, bits 8..15
     u32 m_owner;   // +0x2C
-    u8 unk_30[0xB94];
+    s32 m_member;  // +0x30, index of the opponent on the field
+    u8 unk_34[0xB90];
     SparringDamageCount m_damage[4];  // +0xBC4
 
     __forceinline s32 TotalDamage(s32 index) const { return m_damage[index].Total(); }

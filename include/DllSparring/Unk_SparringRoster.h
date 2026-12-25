@@ -49,7 +49,7 @@ struct Unk_SparringTable {
     Unk_SparringEntry* m_entries;   // +0x00
     s32 m_count;                    // +0x04
     u8 m_pad08[8];
-    u32* m_counts;                  // +0x10
+    s32* m_counts;                  // +0x10
     u8 m_used[1];                   // +0x14, indexed by Unk_SparringObj::v35()
     Unk_SparringObj* find(u32 key, u32 sub);
     void release(u32 key, u32 a, u32 b);

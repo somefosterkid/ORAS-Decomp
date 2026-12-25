@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Vec3.h"
 #include "DllSparring/SparringPlayState.h"
+#include "DllSparring/SparringCommands.h"
 
 // The markers on the opponents of the sparring mini game (DllSparring:0xDF50 is the per-frame step).
 // Offsets are the game's, names are guesses.
@@ -67,55 +68,6 @@ struct SparringMarkerBoard {
     SparringScreen *m_screen;        // +0x6D0
     SparringMemberTable *m_members;  // +0x6D4
     void *m_actors;                  // +0x6D8
-};
-
-// commands of 0x0000C260
-struct SparringMarkerCmd {  // kind 0xB
-    s32 m_index;
-    s32 m_marker;
-};
-
-struct SparringMarkerEndCmd {  // kind 5
-    s32 m_index;
-    s32 m_marker;
-    u8 m_result;
-};
-
-struct SparringMarkerFullCmd {  // kind 6
-    s32 m_index;
-    s32 m_marker;
-    s8 m_side;
-    bool m_9;
-};
-
-struct SparringMotionCmd {  // kind 2
-    s32 m_index;
-    s32 m_motion;
-    bool m_8;
-    bool m_9;
-    s32 m_next;
-    bool m_10;
-};
-
-struct SparringHitCmd {  // kind 0xA
-    s32 m_index;
-    s32 m_marker;
-    u32 m_owner;
-    u32 m_shot;
-    s32 m_damage;
-    bool m_14;
-    s8 m_side;
-};
-
-struct SparringSpeedCmd {  // kind 0x14
-    s32 m_index;
-    bool m_4;
-    f32 m_8;
-    f32 m_c;
-    s32 m_10;
-    s32 m_14;
-    f32 m_18;
-    f32 m_1c;
 };
 
 extern "C" bool sub_DllSparring_00000470(void *layout, s32 group, s32 pane, const Vec3 *position);
