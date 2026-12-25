@@ -2,6 +2,7 @@
 #define DLLSPARRING_UNK_DLLSPARRING_VTABLE_000198A8_H
 
 #include "types.h"
+#include "Vec3.h"
 struct SparringQuat;
 
 // The class and its fields are guesses: only the offsets are the game's.
@@ -10,7 +11,7 @@ public:
     virtual ~Unk_DllSparring_Owned();  // slots 0,1
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a1, u32 a2);  // +0x10, DllSparring:000170AC
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -18,7 +19,7 @@ public:
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void vf12(const SparringQuat *q, u32 a2);  // +0x30, DllSparring:00016ECC
     virtual void vf13(const SparringQuat *q, f32 t);  // +0x34, DllSparring:00016DBC
 };
 
@@ -79,6 +80,15 @@ public:
     s32 m_4;  // state: index into the per-state member function tables
     u32 m_8;
     Unk_DllSparring_Owned* m_owned0C;
+    Vec3 m_10;  // +0x10, DllSparring:000172B4
+    Vec3 m_1c;  // +0x1c, offset added to m_10 and m_98
+    u8 unk_28[0x28];
+    f32 m_50;  // +0x50, DllSparring:000142E8
+    u8 unk_54[0x3c];
+    u32 m_90;  // +0x90, DllSparring:000170AC
+    u8 m_94;   // +0x94
+    u8 unk_95[0x3];
+    Vec3 m_98;  // +0x98, DllSparring:000172F8; the object is 0xA4 bytes
 };
 
 // Inline for the derived destructors (the game's copy folds it in); the sources that

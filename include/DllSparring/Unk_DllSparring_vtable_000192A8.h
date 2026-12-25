@@ -18,9 +18,9 @@ public:
     Unk_DllSparring_vtable_000192A8() {}  // inlined into its factory DllSparring:00010C48
     virtual ~Unk_DllSparring_vtable_000192A8();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
+    u8 unk_A4[0x4];
     f32 m_a8;  // +0xa8, 1 fn
     f32 m_ac;  // +0xac, 1 fn
-    u8 unk_18[0x98];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0xb0 bytes (highest member seen); allocation sites disagree or are absent

@@ -13,7 +13,7 @@ class Unk_DllSparring_vtable_000191D8 : public Unk_DllSparring_vtable_000198A8 {
 public:
     virtual ~Unk_DllSparring_vtable_000191D8();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
-    u8 unk_A8[0x20];
+    u8 unk_A4[0x24];
     f32 m_c8;  // +0xc8, 2 fn
     f32 m_cc;  // +0xcc, 2 fn
     f32 m_d0;  // +0xd0, 2 fn
@@ -68,7 +68,6 @@ public:
     f32 m_288;  // +0x288, 1 fn
     f32 m_28c;  // +0x28c, 1 fn
     u32 m_290;  // +0x290, 1 fn
-    u8 unk_1FC[0x98];  // typeinfer: highest offset the code touches
 };
 
 // per-state update functions of SparringBossActor::vf2, indexed by the state at +0x4

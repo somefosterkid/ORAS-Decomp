@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_00019138_H
 
 #include "types.h"
+#include "DllSparring/sub_DllSparring_000003C8.h"
 #include "iface/Unk_iface_actor_ActorModelBase.h"
 
 
@@ -30,8 +31,9 @@ public:
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
-    void * m_4;  // +0x4, 4 fn
-    void * m_8;  // +0x8, 14 fn
+    s8 m_4;  // +0x4, sign-extended by DllSparring:00011088
+    u8 unk_5[0x3];
+    SparringParticleManager *m_8;  // +0x8, 14 fn
     void * m_c;  // +0xc, 3 fn
     union {
         void *m_10;  // +0x10, 15 fn
