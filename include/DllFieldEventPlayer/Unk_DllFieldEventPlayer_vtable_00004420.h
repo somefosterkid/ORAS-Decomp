@@ -6,6 +6,7 @@
 #include "Unk_main_vtable_005D47C0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllFieldEventPlayer_vtable_000042C0_Poly;
 struct Unk_DllFieldEventPlayer_vtable_00004420_Poly {
     virtual void vf0();
     virtual void vf1();
@@ -28,7 +29,7 @@ public:
     u32 m_18;  // +0x18, 1 fn
     u8 m_1c;  // +0x1c, 1 fn (the constructor sets 9)
     u8 unk_1D[0x3];
-    Unk_DllFieldEventPlayer_vtable_00004420_Poly *m_20;  // +0x20, 1 fn, slots called 0xc
+    Unk_DllFieldEventPlayer_vtable_000042C0_Poly *m_20;  // +0x20, the player (its class is DllFieldEventPlayer:000042C0), slots called 0xc
 };
 
 // allocated with size 0x24 at 1 constructor call site(s) (32-bit layout)
