@@ -26,10 +26,13 @@ struct LinkList {
 
 struct Float2 {
     f32 x, y;
+    bool operator==(const Float2& o) const { return x == o.x && y == o.y; }
 };
 
 struct PaneSize : Float2 {
     PaneSize() { x = 0.0f; y = 0.0f; }
+    PaneSize(f32 width, f32 height) { x = width; y = height; }
+    PaneSize& operator=(const Float2& o) { x = o.x; y = o.y; return *this; }
 };
 
 namespace res {
@@ -62,7 +65,7 @@ public:
     PaneImpl(const res::PaneBlock* block, bool packedNames);
     void sub_00322C18();   // code.bin:00322C18, resets the matrices
 
-    void* m_parent;        // +0x0C
+    PaneImpl* m_parent;    // +0x0C
     LinkList m_children;   // +0x10
     LinkList m_animations; // +0x1C
     Vec3 m_translate;      // +0x28
