@@ -76,7 +76,9 @@ struct FieldMoveCtrl {
     FieldMoveActor *m_C;
     u8 pad_10[4];
     u8 m_14;
-    u8 pad_15[0xB];
+    u8 pad_15[3];
+    u16 m_18;
+    u8 pad_1A[6];
     u32 m_20;
     u8 m_24;
     u8 pad_25[0xF];
@@ -86,7 +88,8 @@ struct FieldMoveCtrl {
     u8 pad_40[0xC];
     u32 m_4C;
     u16 m_50;
-    u8 pad_52[2];
+    u8 m_52;
+    u8 pad_53;
     s32 m_54;
     FieldMoveSub58 m_58;
     u8 m_9E;
@@ -101,7 +104,9 @@ struct FieldMoveCtrl {
     u32 m_660;
     u8 pad_664[0x2C];
     u32 m_690;
-    u8 pad_694[8];
+    u8 pad_694;
+    u8 m_695;
+    u8 pad_696[6];
     void *m_69C;          // +0x69c: pad read by sub_DllField_00000B98 / BA0
     void *m_6A0;          // +0x6a0
     void *m_6A4;
