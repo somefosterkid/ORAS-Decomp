@@ -17,7 +17,7 @@ extern Mtx34 data_006AD54C;
 extern "C" s32 sub_003031FE(...);
 
 // the type info object of the transform evaluators
-extern const nw::ut::RuntimeTypeInfo data_0062B140;
+extern "C" const nw::ut::RuntimeTypeInfo data_0062B140;
 
 namespace nw { namespace gfx {
 
