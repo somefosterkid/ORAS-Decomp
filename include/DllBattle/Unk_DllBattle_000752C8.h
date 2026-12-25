@@ -18,7 +18,7 @@ struct Unk_DllBattle_000752C8_Msg {
     }
 };
 struct Unk_DllBattle_000752C8_Obj {
-    u32 m_0;
+    const u8 *m_0;  // received answer, first byte 0 = none (DllBattle 0x12838)
     u32 m_4;
     Unk_DllBattle_000752C8_Msg m_msg;
     u8 m_1780;
