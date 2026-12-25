@@ -29,6 +29,7 @@ class Unk_DllPhotoViewer_vtable_000022D8 : public Unk_DllPhotoViewer_vtable_0000
                                             public Unk_DllPhotoViewer_vtable_0000231C,
                                             public Unk_DllPhotoViewer_vtable_00002340 {
 public:
+    Unk_DllPhotoViewer_vtable_000022D8(u32 a1);  // DllPhotoViewer:00000EAC
     virtual ~Unk_DllPhotoViewer_vtable_000022D8();  // slots 0,1
     virtual bool vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
