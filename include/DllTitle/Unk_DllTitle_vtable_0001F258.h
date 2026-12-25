@@ -16,7 +16,7 @@ struct Unk_DllTitle_vtable_0001F258_Poly {
     Unk_DllTitle_vtable_0001F258_Poly() : m_4(0), m_8(0) {}
     void SetProcess(Unk_DllTitle_vtable_0001F2A8 *process) { m_4 = process; }
     void SetScene(Unk_DllTitle_vtable_0001F258 *scene) { m_8 = scene; }
-    virtual ~Unk_DllTitle_vtable_0001F258_Poly();  // slots 0,1
+    virtual ~Unk_DllTitle_vtable_0001F258_Poly() {}  // slots 0,1; the destructor of 0001F280 calls nothing for it (DllTitle:00016E0C)
     virtual void vf2();
 
     Unk_DllTitle_vtable_0001F2A8 *m_4;  // +0x4
