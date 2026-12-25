@@ -21,6 +21,8 @@ struct Unk_main_vtable_005DDD98_Rec {
 struct Unk_main_vtable_005DDD98_List {
     u32 *m_0;
     s32 m_4;
+    u8 unk_8[0x10];
+    u8 m_18;  // index into the bits-per-texel table (0x004C9AA4)
 };
 struct Unk_main_vtable_005DDD98_Owner {
     u8 unk_0[0xc];
