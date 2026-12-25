@@ -16,8 +16,8 @@ typedef double f64;
 
 extern "C" s32 sub_DllTrialHouseResult_00000198(Unk_DllTrialHouseResult_struct_000004C8_2C_0_4 *, int);
 
-extern "C" s32 sub_DllTrialHouseResult_000001A8(s32);
-extern "C" s32 sub_DllTrialHouseResult_000001B0(s32, u8);
+extern "C" s32 sub_DllTrialHouseResult_000001A8(u8 *);
+extern "C" s32 sub_DllTrialHouseResult_000001B0(u8 *, u8);
 #include "proto/sub_DllTrialHouseResult_00000268.h"
 extern "C" s32 sub_DllTrialHouseResult_00001978(u8 *, int, int);
 extern "C" s32 sub_DllTrialHouseResult_00001A38(Unk_DllTrialHouseResult_struct_000004C8_2C_4 *);
