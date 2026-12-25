@@ -22,7 +22,7 @@ static inline void PlayT(const Unk_main_vtable_005DCF34 *self, Unk_main_Obj5C *v
     }
 }
 extern "C" void sub_main_003430FC(Unk_main_vtable_005DCF34 *self, Unk_main_Obj5C *view, u32 layout, const Unk_main_ProfileTab *tab) {
-    Unk_main_0045xxxxObj *system = view->Get5C();
+    Unk_main_vtable_005DCC80_Target *system = view->Get5C();
     PlayT(self, view, tab);
     self->m_34 = 0;
     self->m_30 = 0;

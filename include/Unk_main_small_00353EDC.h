@@ -51,23 +51,14 @@ class Unk_main_vtable_005DE3BC;
 struct Unk_main_vtable_005DE400;
 struct Unk_sub_00120D50;
 struct Unk_sub_main_004C8B20_Arg0;
+#include "Unk_main_vtable_005DCCE8.h"
 // one layout of the system object: the view and one more word
 struct Unk_main_0045xxxxSlot {
     Unk_sub_main_004C8B20_Arg0 *m_0;
     u32 m_4;
 };
-struct Unk_main_0045xxxxObj {
-    u8 m_unk0[4];
-    Unk_main_vtable_005DE3BC **m_4;  // text buffers
-    u8 m_unk8[0x14];
-    Unk_main_0045xxxxSlot *m_1c;
-    u8 m_unk20[8];
-    Unk_main_vtable_005DE400 *m_28;  // message data
-    u32 m_2c;
-    Unk_sub_00120D50 *m_30;  // fills a text from another
-};
-u32 sub_00361FFC(Unk_main_0045xxxxObj *o, u32 a, u32 b, u32 c, u32 d);
-u32 sub_00362014(Unk_main_0045xxxxObj *o, u32 a, u32 b, u32 c, u32 d);
+u32 sub_00361FFC(Unk_main_vtable_005DCC80_Target *o, u32 a, u32 b, u32 c, u32 d);
+u32 sub_00362014(Unk_main_vtable_005DCC80_Target *o, u32 a, u32 b, u32 c, u32 d);
 
 struct Unk_main_0036F4ECObj {
     u8 m_unk0[4];
