@@ -62,6 +62,28 @@ template <typename T> inline ResRef<T> ResOffsetRef(const s32 *field) {
     return ResRef<T>();
 }
 
+// the handle where the game reads the offset again for every lookup (code.bin 0x00307CB0, 0x004B2D98: the end and the start
+// of one table each load it): offset and null are compared by const reference, and the null's own storage makes armcc read
+// the field anew
+template <typename T> inline ResRef<T> ResOffsetReadRef(const s32 *field) {
+    const s32 &offset = *field;
+    const s32 &none = 0;
+    if (offset != none) {
+        return ResRef<T>(reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + offset));
+    }
+    return ResRef<T>();
+}
+
+// walks a table of self-relative pointers (code.bin 0x004B2D98)
+template <typename T> struct ResPtrIterator {
+    s32 *m_Field;
+    explicit ResPtrIterator(s32 *field) : m_Field(field) {}
+    ResRef<T> operator*() const { return ResOffsetReadRef<T>(m_Field); }
+    ResPtrIterator &operator++() { ++m_Field; return *this; }
+    ResPtrIterator operator+(s32 count) const { return ResPtrIterator(m_Field + count); }
+    bool operator!=(const ResPtrIterator &other) const { return m_Field != other.m_Field; }
+};
+
 // set a self-relative offset field to point at target (0 for none)
 template <typename T> inline void SetResOffset(s32 *field, const T *target) {
     if (target != 0) {
