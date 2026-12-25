@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_00061A04(s32 a0, s32 a1);
+struct Unk_00061A04_0007C71C;
+struct Unk_DllBattle_PokeParam;
+extern "C" Unk_DllBattle_PokeParam *sub_DllBattle_00061A04(Unk_00061A04_0007C71C *party, s32 index);
 
 #endif

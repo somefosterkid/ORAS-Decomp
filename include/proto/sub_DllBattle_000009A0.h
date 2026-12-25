@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" int sub_DllBattle_000009A0(s32 a0, s32 a1, s32 a2);
+class Unk_main_vtable_005DE3BC;
+extern "C" void sub_DllBattle_000009A0(u8 *box, Unk_main_vtable_005DE3BC *text, u32 a2);
 
 #endif

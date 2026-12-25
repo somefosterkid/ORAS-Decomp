@@ -10,6 +10,7 @@
 // module DllBattle; vtable of 6 slots
 // RTTI: btl::BtlvUiLvupWin
 //   base btl::BtlvUiWork at +0x0
+struct Unk_main_CueReader;
 class Unk_DllBattle_vtable_000E55A0 : public Unk_iface_btl_BtlvUiWork {
 public:
     Unk_DllBattle_vtable_000E55A0(Unk_DllBattle_vtable_000E57E0 *view, Unk_DllBattle_Sub190 *ui) : Unk_iface_btl_BtlvUiWork(view, ui) {}
@@ -21,7 +22,8 @@ public:
     virtual void vf5();  // slot 5
     u32 m_c;
     Unk_DllBattle_FxLink m_10;
-    u8 unk_C0[0xc];
+    Unk_main_CueReader **m_c0;
+    u8 unk_C4[8];
 };
 
 // 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent

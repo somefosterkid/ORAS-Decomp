@@ -793,9 +793,9 @@ public:
     u32 m_1d4;  // +0x1d4: width from 1 function(s)
     Unk_DllBattle_Obj1D8 *field_1D8;  // slots called through it: 0x4 | +0x1d8, a guess: a pointer, from 2 functions
     Unk_DllBattle_Obj1DC *field_1DC;  // slots called through it: 0x4 | +0x1dc, a guess: a pointer, from 2 functions
-    u32 m_1e0;  // fieldinfer: +0x1e0, 1 fn (asm)
-    u8 unk_1E4[0x4];
-    u32 field_1E8;  // +0x1e8, a guess: from 1 function
+    class Unk_main_vtable_005DE3BC *m_1e0;  // +0x1e0: string buffer a message is loaded into (0003F450)
+    class Unk_main_vtable_005DE3BC *m_1e4;  // +0x1e4: the expanded message
+    struct Unk_main_sub_00120D7C *m_1e8;     // +0x1e8: the word set that expands it
     Unk_DllBattle_Gfx *field_1EC;  // slots called through it: 0x4,0x10 | +0x1ec, a guess: a pointer, from 4 functions
     Unk_main_0037858C *field_1F0;  // +0x1f0: the camera in use
     Unk_main_0037858C *m_1f4[2];   // +0x1f4: the two cameras (0x00038E18)
