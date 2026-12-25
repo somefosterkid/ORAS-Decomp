@@ -100,6 +100,14 @@ struct TownmapPageText {
     TownmapTextPair m_pairs[6];
 };
 
+// the object at +0x4b38: draws one slot's icon (names are guesses)
+struct TownmapIconLayer {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void Set(u32 slot, TownmapIconSlot *icon, u32 a3);  // slot 2
+    virtual int IsReady(u32 slot);                             // slot 3
+};
+
 struct TownmapMenuB {
     u8 m_pad00[0x5c];
     void *m_5c;
@@ -112,7 +120,7 @@ struct TownmapMenuB {
     u8 m_pad32c4[6];
     u16 m_32ca;
     u8 m_pad32cc[0x186c];
-    void *m_4b38;
+    TownmapIconLayer *m_4b38;
     TownmapIconSlot m_slots[48];
 };
 

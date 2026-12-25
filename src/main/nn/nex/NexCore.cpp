@@ -132,7 +132,7 @@ u8 LockedBlockReader::ReadByte17() {
 }
 
 //! 0x00152FC4 _ZN2nn3nex17LockedBlockReader10ReadByte18Ev
-u8 LockedBlockReader::ReadByte18() {
+u32 LockedBlockReader::ReadByte18() {
     sub_00168E3C(this);
     u8 val = sub_0016BC00(this, 0)[0x18];
     sub_main_00168DCC(this);
