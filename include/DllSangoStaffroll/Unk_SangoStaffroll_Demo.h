@@ -2,6 +2,7 @@
 #define INCLUDE_DLLSANGOSTAFFROLL_UNK_SANGOSTAFFROLL_DEMO_H
 
 #include "DllSequence/Unk_SeqDemo.h"
+class Unk_DllSangoStaffroll_vtable_00006650;
 
 struct Unk_SangoStaffroll_Config {
     u8 m_0[0x10];
@@ -23,7 +24,7 @@ struct Unk_SangoStaffroll_Demo : Unk_SeqDemo_Screen<Unk_SangoStaffroll_Config> {
 };
 
 struct Unk_SangoStaffroll_HandlerTable {
-    u32 m_0[6];
+    bool (Unk_DllSangoStaffroll_vtable_00006650::*m_steps[3])();
     void (Unk_SangoStaffroll_Demo::*m_handler[10])();
 };
 extern "C" const Unk_SangoStaffroll_HandlerTable data_DllSangoStaffroll_00006008;
