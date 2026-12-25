@@ -93,8 +93,7 @@ struct Unk_main_struct_00111AF4_4_BC {
         u32 ofs = 0;
         if (name != 0) {
             for (u32 i = 0; i < m_8->m_0; i++, ofs += sizeof(m_8->m_4[0])) {
-                u32 at = offsetof(Unk_lyt_NameTable, m_4) + ofs;
-                if (sub_main_00102DB2(reinterpret_cast<const char *>(m_8) + at, name) == 0) {
+                if (sub_main_00102DB2(m_8->m_4[0] + ofs, name) == 0) {
                     return i;
                 }
             }
