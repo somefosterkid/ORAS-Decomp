@@ -6,6 +6,8 @@
 
 // module DllKawaigariArrange; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   000017C8 00002F80
+struct Unk_DllKawaigariArrange_struct_00000648_34;
+
 class Unk_DllKawaigariArrange_this_000017C8 {
 public:
     u8 unk_0[0xc];
@@ -14,7 +16,7 @@ public:
     u8 unk_14[0x18];
     void *m_2C;  // 1 fn
     u8 unk_30[0x4];
-    void *m_34;  // 2 fn
+    Unk_DllKawaigariArrange_struct_00000648_34 *m_34;  // 2 fn
     u8 unk_38[0x4];
     u32 m_3C;  // 1 fn
 };

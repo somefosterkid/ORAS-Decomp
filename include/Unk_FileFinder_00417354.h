@@ -26,4 +26,10 @@ const u16 *sub_main_004E68F4(Unk_FileFinder_00417354 *finder);       // the entr
 void sub_main_00417424(Unk_FileFinder_00417354 *finder);
 }
 
+// The same walker as a C++ object: opened by its constructor, closed on every way out of its block.
+struct Unk_FileFinder_00417354_Object : Unk_FileFinder_00417354 {
+    Unk_FileFinder_00417354_Object(Unk_PoolAlloc **alloc, u8 archive, const u16 *path, s32 maxEntries);  // 0x00417354
+    ~Unk_FileFinder_00417354_Object();                                                                   // 0x00417424
+};
+
 #endif

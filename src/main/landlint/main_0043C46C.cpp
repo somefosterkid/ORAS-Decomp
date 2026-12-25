@@ -5,7 +5,7 @@
 static __forceinline void Clear(s32 &a, s32 &b, const s32 &v) { a = v; b = v; }
 
 extern "C" u32 sub_main_0043C46C(UrlParamRequest *self) {
-    if (self->m_b4c == 0 || self->m_b58->m_05 < 0 || self->m_b58->m_05 > 0) {
+    if (self->m_b4c == 0 || self->m_b58->sub_004E6F54() != 0) {
         return 0;
     }
     sub_0043CA74(self, 7);

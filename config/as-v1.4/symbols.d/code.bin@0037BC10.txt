@@ -16,6 +16,7 @@ _ZN24Unk_main_vtable_005DDFBCC1Ev = code.bin:0x00395F0C
 sub_003976F4 = code.bin:0x003976F4
 sub_00397980 = code.bin:0x00397980
 _ZN24Unk_main_vtable_005DDFFCC1Ev = code.bin:0x0039BAA4
+_ZN24Unk_main_vtable_005DE120C1Ev = code.bin:0x0039D2B8
 _Z12sub_003A00AC24Unk_main_vtable_005DDA9C = code.bin:0x003A00AC
 _Z12sub_003A00ACP24Unk_main_vtable_00394884 = code.bin:0x003A00AC
 _Z12sub_003A00ACP24Unk_main_vtable_005DDA9C = code.bin:0x003A00AC

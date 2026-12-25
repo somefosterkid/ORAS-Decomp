@@ -2,13 +2,18 @@
 #define FIELD_EV_ACTOR_H
 
 #include "DllField/FieldJ.h"
+#include "Vec3.h"
 
 // actor looked up by sub_004E3F90 from an event context's game system
 struct FieldEvActor
 {
-    u8 m_00[0x1b0];
+    u8 m_00[0x15c];
+    Vec3 m_15c;         // rotation, radians (DllField 0x0003BC08)
+    u8 m_168[0x1b0 - 0x168];
     bool m_1b0;         // set while the actor's two progress values (sub_0019C730 / sub_0019C738) are compared
-    u8 m_1b1[0x1e0 - 0x1b1];
+    u8 m_1b1[0x1d8 - 0x1b1];
+    bool m_1d8;         // m_15c is valid
+    u8 m_1d9[0x1e0 - 0x1d9];
     u8 m_1e0;           // a state request is pending
     u8 m_1e1[3];
     s32 m_1e4;          // the requested state
@@ -18,7 +23,9 @@ struct FieldEvActor
         u16 m_23cw;     // the kind with the byte above it: 1 = the frame below was set
     };
     u16 m_23e;          // motion frame
-    u8 m_240[0x8b4 - 0x240];
+    u8 m_240[0x24c - 0x240];
+    u32 m_24c;          // the models attached to the actor are drawn (DllField 0x0003B7B4)
+    u8 m_250[0x8b4 - 0x250];
     struct FieldEvMgr *m_8b4;
 
     void RequestState(s32 state)

@@ -7,8 +7,11 @@
 
 // An effect/animation holder handed to the DllBattle helpers (only the touched part).
 struct Unk_ContestFx {
-    u8 unk_0[8];
+    Unk_ContestFx();  // DllBattle 0x00012E6C
+    u8 unk_0[4];
+    void* m_4;  // the resource handle, given on to a second holder of the same resource
     void* m_8;
+    u8 unk_c[0xb0 - 0xc];
 };
 
 struct Unk_ContestV3 {
