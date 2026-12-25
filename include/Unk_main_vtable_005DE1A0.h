@@ -40,8 +40,7 @@ public:
 
 class Unk_main_vtable_005DE1A0 {
 public:
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_main_vtable_005DE1A0();  // slots 0,1: 0x0039FEFC, 0x0039FE28
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
