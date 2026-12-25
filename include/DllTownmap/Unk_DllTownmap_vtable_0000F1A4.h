@@ -10,6 +10,7 @@
 
 // Names are guesses; only the offsets are the game's.
 struct Unk_DllTownmap_vtable_0000F2E0_Poly;
+struct Unk_Table3C;
 struct Unk_DllTownmap_vtable_0000F1A4;
 class Unk_DllTownmap_vtable_0000F4B4;
 
@@ -117,7 +118,8 @@ struct Unk_DllTownmap_Part0000BFC0 {
 
 struct Unk_DllTownmap_RowC {
     u32 m_id;
-    u8 pad_4[0xc];
+    u8 pad_4[8];
+    u32 m_c;
 };
 
 // the view made by DllTownmap:0000B484
@@ -184,7 +186,7 @@ struct Unk_DllTownmap_vtable_0000F1A4 : public Unk_main_vtable_005DCCE8,
     void finish(Unk_DllTownmap_Context* a1, u8 a3);  // inlined: the end of both arms of the constructor
     Unk_DllTownmap_Window* window5c() const { return static_cast<Unk_DllTownmap_Window*>(m_5c); }
 
-    void* m_list94;          // +0x94 lookup table (queried with an id)
+    Unk_Table3C* m_list94;        // +0x94 lookup table (queried with an id)
     void* m_98;
     Unk_DllTownmap_Sink* m_sink9c;
     Unk_DllTownmap_vtable_0000F2E0_Poly* m_a0; // +0xA0 flag/effect holder (called with ids 0x24, 0xE, 0xF)
