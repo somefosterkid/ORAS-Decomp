@@ -18,7 +18,8 @@ struct Unk_main_0044B6E4 {
     u32 m_20;                       // +0x20 current state
     u32 m_24;                       // +0x24 previous state
     u32 m_28;                       // +0x28 state stack depth
-    u8 unk_2C[0xC];
+    u32 m_2c;                       // +0x2C pending state
+    u8 unk_30[0x8];
     u32 m_38[4];                    // +0x38 state stack
 };
 

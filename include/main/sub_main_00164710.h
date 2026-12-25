@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_00164710(s32 a0);
+struct Unk_Rec16_00126174;
+extern "C" u32 sub_main_00164710(Unk_Rec16_00126174 *rand);
 
 #endif
