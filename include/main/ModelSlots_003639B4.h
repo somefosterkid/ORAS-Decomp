@@ -8,13 +8,18 @@
 #include "DllUSSecretBase/Unk_DllUSSecretBase_Goods.h"
 #include "DllField/Unk_DllField_000E2B1C.h"
 
+// the two objects every set-up call passes on
+struct ModelSlotOwners {
+    Unk_SBOwner0 *m_0;
+    Unk_SBOwner1 *m_4;
+};
+
 // what a slot is built with: two heaps and the two objects every set-up call passes on
 struct ModelSlotContext {
     u32 m_0;
     Unk_main_Heap *m_4;
     Unk_main_Heap *m_8;
-    Unk_SBOwner0 *m_c;
-    Unk_SBOwner1 *m_10;
+    ModelSlotOwners m_c;
 };
 
 // one animation and the resource it plays

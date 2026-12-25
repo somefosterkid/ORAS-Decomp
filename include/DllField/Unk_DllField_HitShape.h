@@ -68,7 +68,10 @@ union Unk_DllField_HitRecParams {
 };
 struct Unk_DllField_HitShapeRec {
     u16 m_id;                           // +0x0
-    u8 m_02[0x22];
+    u16 m_02;                           // +0x2 (0xab / 0xac for the two players, 00017614)
+    u8 m_04[8];
+    u16 m_0c;                           // +0xc
+    u8 m_0e[0x24 - 0xe];
     u32 m_kind;                         // +0x24 (0 = box)
     Unk_DllField_HitRecParams m_p;      // +0x28
 };
