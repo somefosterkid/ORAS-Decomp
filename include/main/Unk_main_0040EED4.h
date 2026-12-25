@@ -5,7 +5,11 @@
 // Locals and objects of sub_main_0040EED4. Names are unknown; offsets and sizes are the game's.
 struct Unk_Table_0056B920 {
     u8 m_0[0x14];
-    u32 m_14[2];
+    u32 m_14[2];    // time
+    u32 m_1c[2];    // time, set together with m_14 when the record is new
+    u8 m_24[0x1c];
+    u32 m_40;       // size of the written file (low word)
+    u8 m_44[0x54];  // records are 0x98 bytes apart (sub_main_004E600C)
 };
 struct Unk_Obj_0040EED4 {
     u32 m_0[2];
