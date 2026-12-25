@@ -6,7 +6,6 @@
 #include "DllSkyTrip/sub_DllSkyTrip_00000290.h"
 #include "DllSkyTrip/sub_DllSkyTrip_0000704C.h"
 
-
 extern "C" void sub_DllSkyTrip_000045D4(Unk_DllSkyTrip_this_000041CC *self) {
     switch (self->m_1) {
     case 0:
@@ -26,8 +25,7 @@ extern "C" void sub_DllSkyTrip_000045D4(Unk_DllSkyTrip_this_000041CC *self) {
     case 2: {
         Vec3 dir;
         sub_DllSkyTrip_0000704C(self, Vec3SetT(&dir, 0.0f, 0.0f, 1.0f));
-        const f32 &speed = self->m_60;
-        f32 s = speed;
+        f32 s = self->m_60;
         f32 y = dir.y * s;
         f32 z = dir.z * s;
         {

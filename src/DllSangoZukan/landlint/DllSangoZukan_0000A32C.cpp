@@ -17,7 +17,6 @@ static __forceinline nw::lyt::Pane *LastPane(void *layout, u32 id)
 extern "C" void sub_DllSangoZukan_0000A32C(Unk_ZukanLinkVoice *arg0, s32 arg1, s32 arg2) {
     s8 sp8[3];
     Unk_main_00345B98_Screen *var_r0;
-    nw::lyt::Pane *temp_r0;
     if ((arg0->m_c == 0) && (arg0->m_4 != 0) && (arg0->m_8 != 0)) {
         sp8[0] = 1;
         sp8[1] = 0;
@@ -29,7 +28,6 @@ extern "C" void sub_DllSangoZukan_0000A32C(Unk_ZukanLinkVoice *arg0, s32 arg1, s
         arg0->m_c = var_r0;
         arg0->m_10 = LastPane(sub_DllSangoZukan_00000618(var_r0, 0), 0x6F);
         sub_DllSangoZukan_00000620(arg0->m_c, 0, 1, 1);
-        temp_r0 = arg0->m_10;
-        temp_r0->m_flag = (u8) (temp_r0->m_flag & 0xFE);
+        arg0->m_10->m_flag = (u8) (arg0->m_10->m_flag & 0xFE);
     }
 }

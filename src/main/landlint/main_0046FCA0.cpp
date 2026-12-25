@@ -8,16 +8,12 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
-
-
 extern "C" void sub_main_0046FCA0(Unk_sub_main_0046FCA0_Arg0 *arg0) {
-    Unk_sub_main_0046FCA0_temp_r0 *temp_r0;
 
     if (arg0->m_341 != 0) {
         arg0->m_34c = 0;
         arg0->m_350 = 0;
-        temp_r0 = arg0->m_20;
-        temp_r0->m_0->m_18((u8 *)temp_r0, temp_r0->m_4a);
+        arg0->m_20->m_0->m_18((u8 *)arg0->m_20, arg0->m_20->m_4a);
         if (arg0->m_428 != 0) {
             sub_main_003C5108(arg0->m_428);
         }

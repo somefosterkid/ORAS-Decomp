@@ -9,16 +9,6 @@
 extern const Vec3 data_00672DB8;
 extern "C" void sub_main_003AA630(Mtx33f *out, const Mtx33f *a, const Mtx33f *b);
 
-static inline void GetPlace(field::mmodel::MoveModelBase *m, Vec3 *out) {
-    *out = m->vec_114;
-    Vec3 pos;
-    m->GetPos(&pos);
-    Vec3 ofs;
-    sub_003F3A80(&ofs, m->unk_150, m->unk_151, &pos);
-    out->x += ofs.x;
-    out->y += ofs.y;
-    out->z += ofs.z;
-}
 extern "C" void sub_main_004DCF08(field::mmodel::MoveModelBase *m, Mtx34 *out) {
     Vec3 front = m->vec_1c;
     Vec3 side;
@@ -35,7 +25,16 @@ extern "C" void sub_main_004DCF08(field::mmodel::MoveModelBase *m, Mtx34 *out) {
         sub_main_003AA630(&rot, &turn, &local);
     }
     Vec3 place;
-    GetPlace(m, &place);
+    {
+        *(&place) = m->vec_114;
+        Vec3 pos;
+        m->GetPos(&pos);
+        Vec3 ofs;
+        sub_003F3A80(&ofs, m->unk_150, m->unk_151, &pos);
+        place.x += ofs.x;
+        place.y += ofs.y;
+        place.z += ofs.z;
+    }
     out->m[0][0] = rot.m[0][0];
     out->m[0][1] = rot.m[0][1];
     out->m[0][2] = rot.m[0][2];

@@ -10,8 +10,7 @@ extern "C" f32 sub_main_0047A050(s32 arg0, s32 arg1, s32 arg2, f32 arg_s0, f32 a
     temp_s1 = (f32) arg0 / (f32) arg1;
     f32 zero_f = 0.0f;
     if (temp_s1 > zero_f) {
-        f32 k = 1.0f;
-        var_s0 = sub_main_004F434C(k + (temp_s1 * 9.0f));
+        var_s0 = sub_main_004F434C(1.0f + (temp_s1 * 9.0f));
     } else {
         var_s0 = 0.0f;
     }

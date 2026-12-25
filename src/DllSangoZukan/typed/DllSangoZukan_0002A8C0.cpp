@@ -8,9 +8,8 @@ extern const u8 data_DllSangoZukan_0002C001[3];
 
 extern "C" s32 sub_DllSangoZukan_0002A8C0(Unk_DllSangoZukan_2A8C0_Base84 *base, s32 arg1) {
     Unk_DllSangoZukan_2A8C0 &self = static_cast<Unk_DllSangoZukan_2A8C0 &>(*base);
-    s32 state = self.m_e8;
-    if (state != 1) {
-        if (state != 2) {
+    if (self.m_e8 != 1) {
+        if (self.m_e8 != 2) {
             Unk_DllSangoZukan_2A8C0_Handler *handler = self.m_e0;
             if (handler != 0) {
                 return handler->vf0(arg1);

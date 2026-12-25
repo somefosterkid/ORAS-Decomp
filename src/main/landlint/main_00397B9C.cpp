@@ -9,12 +9,10 @@
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 extern "C" void sub_main_00380024(void);
 extern "C" void sub_main_00397B9C(float param_1, Unk_main_vtable_005E1318 *param_2, int param_3) {
-  Unk_main_vtable_005E1318_13C_8_0 *iVar1;
   
   if (param_2->m_13c != 0) {
-    iVar1 = param_2->m_13c->m_8[param_3].m_0;
-    if (iVar1 != 0 && iVar1->m_1c != 0) {
-      iVar1->m_34 = param_1;
+    if (param_2->m_13c->m_8[param_3].m_0 != 0 && param_2->m_13c->m_8[param_3].m_0->m_1c != 0) {
+      param_2->m_13c->m_8[param_3].m_0->m_34 = param_1;
       sub_main_00380024();
       return;
     }

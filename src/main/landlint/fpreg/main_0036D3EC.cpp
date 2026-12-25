@@ -5,11 +5,6 @@
 #include "main/sub_main_0036D684.h"
 extern "C" s32 sub_main_0054010C(u32);
 
-static __forceinline u32 GetGroup(u32 id)
-{
-    return (id & 0x3FC00) >> 10;
-}
-
 template <s32 LOW, s32 HIGH>
 static __forceinline bool IsIn(u32 group, s32 value)
 {
@@ -20,7 +15,7 @@ extern "C" s32 sub_main_0036D3EC(void *arg0, u32 id)
 {
     u32 id_c = id;
     s32 special = sub_main_0054010C(id_c);
-    u32 group = GetGroup(id_c);
+    u32 group = (id_c & 0x3FC00) >> 10;
     s32 no = id_c & 0x3FF;
 
     if (special != 0) {
