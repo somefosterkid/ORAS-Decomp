@@ -3,38 +3,22 @@
 #define MAIN_UNK_QUADLAYOUT_H
 #include "types.h"
 struct Unk_QuadSurface;
-struct Unk_QuadLayoutVec2 {
-    f32 x;
-    f32 y;
-    Unk_QuadLayoutVec2() {}
-    Unk_QuadLayoutVec2(const Unk_QuadLayoutVec2 &other) {
-        f32 a = other.x;
-        f32 b = other.y;
-        x = a;
-        y = b;
-    }
-    Unk_QuadLayoutVec2 &operator=(const Unk_QuadLayoutVec2 &other) {
-        f32 a = other.x;
-        f32 b = other.y;
-        x = a;
-        y = b;
-        return *this;
-    }
-};
-struct Unk_QuadLayoutTriple {
+// PICA command words: a value and the register header behind it; the runs that the game copies in one piece
+struct Unk_QuadLayoutPair {
     u32 m_0;
     u32 m_4;
-    u32 m_8;
+};
+struct Unk_QuadLayoutTail {
+    u32 m_0;    // header of the texture type
+    u32 m_4[4]; // two more value/header pairs
 };
 struct Unk_QuadLayoutShort {
-    Unk_QuadLayoutVec2 m_0;
-    u32 m_8;
-    Unk_QuadLayoutVec2 m_c;
-    u32 m_14;
-    u32 m_18;
-    f32 m_1c;
-    Unk_QuadLayoutTriple m_20;
-    u32 m_2c;
+    Unk_QuadLayoutPair m_0;  // border colour, header
+    u32 m_8;                 // height << 16 | width
+    Unk_QuadLayoutPair m_c;  // filter, lod
+    u32 m_14;                // address >> 3
+    u32 m_18;                // texture type
+    Unk_QuadLayoutTail m_1c;
 };
 struct Unk_QuadLayoutLong {
     u32 m_0[2];

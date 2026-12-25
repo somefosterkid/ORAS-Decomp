@@ -52,7 +52,9 @@ struct FieldSlideConst {
     u8 m_40[0x88 - 0x40];
     FieldSlideStep m_88;     // +0x88
     FieldSlideStep m_90;     // +0x90: taken when m_24 of the mover is set
-    u8 m_98[0xB8 - 0x98];
+    u8 m_98[0xA8 - 0x98];
+    FieldSlideStep m_a8;     // +0xA8: installed by 0x000E6744
+    FieldSlideStep m_b0;     // +0xB0: installed by 0x000E6E24
     FieldSlideStep m_b8;     // +0xB8
 };
 
