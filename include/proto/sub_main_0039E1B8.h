@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0039E1B8(s32 a0);
+struct Unk_main_vtable_005DE154;
+
+extern "C" s32 sub_main_0039E1B8(Unk_main_vtable_005DE154 *a0);
 
 #endif

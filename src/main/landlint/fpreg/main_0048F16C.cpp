@@ -7,13 +7,14 @@
 
 static __forceinline void Body(Unk_main_0048F16C_Obj *obj, s32 kind)
 {
-    u32 values[3];
-    values[0] = 0x02010000;
-    values[1] = 0x02010000;
-    values[2] = 0x02010000;
+    Unk_Rec12_0039D3A8 values;
+    values.m_0 = 0x02010000;
+    values.m_4 = 0x02010000;
+    values.m_8 = 0x02010000;
     for (s32 i = obj->m_3e; i < obj->m_40; i++) {
         if (obj->m_3c > i) {
-            sub_main_0039D974(&obj->m_80[i], obj->m_7c, obj->m_94[i], values, 0, kind);
+            sub_main_0039D974(&obj->m_80[i], static_cast<Unk_main_00395220Env *>(obj->m_7c),
+                              static_cast<Unk_main_0039D3A8Src *>(obj->m_94[i]), &values, 0, kind);
         } else {
             sub_00126174(0, 0, 0);
         }

@@ -93,12 +93,12 @@ extern Unk_data_005F4174 data_005F4174;
 extern s32 sub_main_00395FB4;
 
 extern "C" void sub_main_0048AA28(void) {
-    s32 temp_r4;
+    Unk_main_vtable_005DE154 *temp_r4;
 
     temp_r4 = data_005F4174.m_8;
     if (temp_r4 != 0) {
         sub_main_0039D828(temp_r4);
-        __aeabi_vec_dtor(temp_r4 + 0x40, &sub_main_00395FB4, 0x28, 6);
+        __aeabi_vec_dtor(temp_r4 + 1, &sub_main_00395FB4, 0x28, 6);
         sub_main_0039E1B8(temp_r4);
         _ZdlPv();
         data_005F4174.m_8 = 0;

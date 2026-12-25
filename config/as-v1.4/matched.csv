@@ -5525,6 +5525,7 @@ where,symbol,source,key
 0x00399A38,_ZN24Unk_main_vtable_005E118C9GetEntryBEi,src/main/unsorted/Unk_main_vtable_005E118C.cpp,d00f74fc02d6b480
 0x00399A70,sub_main_00399A70,src/main/landlint/main_00399A70.cpp,7fe8f985a1042c21
 0x00399A94,sub_main_00399A94,src/main/g6t4870/main_00399A94.cpp,ae9ced0448a297c7
+0x00399AC8,sub_main_00399AC8,src/main/g6t4871/main_00399AC8.cpp,31588237de5f394d
 0x00399B0C,sub_main_00399B0C,src/main/landlint/fpreg/main_00399B0C.cpp,fea1468b1cfaabf0
 0x00399B88,_ZNK3gfl3grp3g3d8H3dModel18GetTevCombineAlphaEjj,src/main/gfl/grp/g3d/H3dModel.cpp,32f9187c3d41f872
 0x00399BD0,sub_main_00399BD0,src/main/autoport/main_00399BD0.cpp,3114f37bc9d563cd
@@ -5553,6 +5554,8 @@ where,symbol,source,key
 0x0039D304,_ZN24Unk_main_vtable_005DE120D0Ev,src/main/unsorted/Unk_main_vtable_005DE120.cpp,aa2068041f7d7382
 0x0039D358,_ZN24Unk_main_vtable_005DE120D1Ev,src/main/unsorted/Unk_main_vtable_005DE120.cpp,77da3f89a2d19114
 0x0039D3A8,sub_main_0039D3A8,src/main/landlint/fpreg/main_0039D3A8.cpp,306d86b37ae833bc
+0x0039D828,sub_main_0039D828,src/main/g6t4871/main_0039D828.cpp,3f37e72126a217d3
+0x0039D974,sub_main_0039D974,src/main/g6t4871/main_0039D974.cpp,80018fb7de78df94
 0x0039E040,Unk_main_vtable_005DE154::Unk_main_vtable_005DE154,src/main/landlint/fpreg/main_0039E040.cpp,07491f0df1ad46ea
 0x0039E134,Unk_main_vtable_005DE154::~Unk_main_vtable_005DE154@D0,src/main/Unk_main_vtable_005DE154_D0.cpp,a4e1755995388c53
 0x0039E1B8,Unk_main_vtable_005DE154::~Unk_main_vtable_005DE154@D1,src/main/Unk_main_vtable_005DE154.cpp,e1dff086247e43f4
@@ -5565,6 +5568,7 @@ where,symbol,source,key
 0x0039FEFC,_ZN24Unk_main_vtable_005DE1A0D1Ev,src/main/landlint/O2/main_0039FEFC.cpp,feb83545dcf92662
 0x0039FFC8,sub_0039FFC8,src/main/generated/tiny_002.cpp,74bebbdd2d1a42ba
 0x0039FFCC,sub_main_0039FFCC,src/main/landlint/O2/main_0039FFCC.cpp,d22a0d3a038e4f51
+0x003A0024,sub_main_003A0024,src/main/g6t4871/main_003A0024.cpp,36a94e23b6f116a1
 0x003A030C,_ZN24Unk_main_vtable_005DE1FCD0Ev,src/main/unsorted/Unk_main_vtable_005DE1FC.cpp,27d4167fefc3a0f3
 0x003A0330,Unk_main_vtable_005DE1FCD1Ev,src/main/unsorted/Unk_main_vtable_005DE1FC.cpp,8332cf7bb6f6541a
 0x003A0354,sub_003A0354,src/main/generated/tiny_003.cpp,7fc0be5a068062cc
