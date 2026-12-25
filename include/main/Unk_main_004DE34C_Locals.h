@@ -6,6 +6,13 @@ struct Unk_004DE34C_Shape {
     u32 m_0[14];
 };
 
+// the terrain position record its eight query functions (0x0019C2C8 .. 0x0019C570) work on: 0x38 bytes, and every one on the
+// stack of 0x004DE34C starts on a multiple of 8 (holes at sp+0x5C and sp+0x214), so it holds a 64-bit member
+struct Unk_main_TerrainRec_004DE34C {
+    u64 m_0;
+    u32 m_8[12];
+};
+
 struct Unk_004DE34C_Hit {
     u32 m_0[11];
 };
