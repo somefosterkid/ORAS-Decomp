@@ -13,6 +13,8 @@ struct Unk_DllField_GameManager_000B06B4 {
     void *m_24;
     u8 unk_28[0x14];
     void *m_3c;  // +0x3c, the matching library the PssSubProc classes keep
+    u8 unk_40[0x18];
+    u8 *m_58;  // +0x58, tested by sub_004E514C (DllField:0x0006D650)
 };
 
 extern "C" Unk_DllField_GameManager_000B06B4 *sub_DllField_000002A8(void);

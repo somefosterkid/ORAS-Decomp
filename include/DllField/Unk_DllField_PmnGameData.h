@@ -3,8 +3,20 @@
 #define INCLUDE_UNK_DLLFIELD_PMNGAMEDATA_H
 
 #include "types.h"
+#include "main/Unk_sub_0012FF58_Arg0.h"
 
 struct Unk_NamedDataList;
+
+// an entry of the play menu (DllField:0x0006B030): only the byte it tests
+struct Unk_DllField_PssEntry {
+    u8 unk_0[4];
+    u8 m_4;
+};
+
+// the block DllField:0x0006C6AC points its request at
+struct Unk_DllField_Save15394 {
+    u8 m_0;
+};
 
 struct Unk_DllField_SaveData_000B06B4 {
     u8 unk_0[0xEB0];
@@ -15,7 +27,11 @@ struct Unk_DllField_SaveData_000B06B4 {
     u8 m_129a0;
     u8 unk_129a1[0xCA7];
     u8 m_13648;
-    u8 unk_13649[0x346F];
+    u8 unk_13649[0x191F];
+    Unk_sub_0012FF58_Arg0 m_14f68;
+    u8 unk_14f70[0x424];
+    Unk_DllField_Save15394 m_15394;
+    u8 unk_15395[0x1723];
     u8 m_16ab8;
     u8 unk_16ab9[0x53FB];
     u8 m_1beb4;
@@ -27,7 +43,12 @@ struct Unk_DllField_GameData_000B06B4 {
     Unk_DllField_SaveData_000B06B4 *m_0;
     u8 unk_4[0x188];
     void *m_18c;  // to 0x004E493C
-    u8 unk_190[0x18];
+    u8 unk_190[4];
+    Unk_DllField_PssEntry *m_194;
+    Unk_DllField_PssEntry *m_198;
+    u8 unk_19c[4];
+    Unk_DllField_PssEntry *m_1a0;
+    u8 unk_1a4[4];
     Unk_NamedDataList *m_1a8;  // 0x0033C128 looks a player's picture up in it (0x00441FF0)
     u8 unk_1ac[0x44];
     void *m_1f0;
