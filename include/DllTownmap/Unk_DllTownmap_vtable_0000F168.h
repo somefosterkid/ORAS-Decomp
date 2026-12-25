@@ -31,11 +31,21 @@ struct Unk_DllTownmap_Step {
     int m_state;
 };
 
+// the two words at +0x3C of the worker, stored together
+struct Unk_DllTownmap_Source {
+    u8* m_data;
+    const u8* m_table;
+    Unk_DllTownmap_Source() {}
+    void Set(u8* data, const u8* table) {
+        m_data = data;
+        m_table = table;
+    }
+};
+
 // Object of 0x70 bytes made by Unk_DllTownmap_vtable_0000F488::vf2; only the offsets are the game's.
 struct Unk_DllTownmap_vtable_0000F168 {
     Unk_DllTownmap_vtable_0000F168(void* param, const TownmapShared* shared) {
-        m_3c = shared->m_base + 0x13140;
-        m_40 = shared->m_table;
+        m_3c.Set(shared->m_base + 0x13140, shared->m_table);
         m_44 = shared->m_1f0;
         m_48 = 0;
         m_58 = 0;
@@ -64,8 +74,7 @@ struct Unk_DllTownmap_vtable_0000F168 {
     u32 m_1c;
     Unk_main_vtable_005DD490 m_heap;
     u8 m_38;
-    u8* m_3c;
-    const u8* m_40;
+    Unk_DllTownmap_Source m_3c;
     u32 m_44;
     u8 m_48;
     u8 unk_49[3];
