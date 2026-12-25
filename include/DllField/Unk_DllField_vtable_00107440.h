@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "main/Unk_0014D580.h"
+#include "Vec3.h"
 #include "iface/Unk_iface_app_tool_ButtonManager_IButtonCallback.h"
 struct Unk_DllField_vtable_00107440_8;
 
@@ -29,6 +30,8 @@ struct Unk_DllField_vtable_00107440_Poly {
 //   base ...::IButtonCallback at +0x0
 class Unk_DllField_vtable_00107440 : public Unk_iface_app_tool_ButtonManager_IButtonCallback {
 public:
+    // g6t4460: the constructor (0x20CC4) takes its floats on the stack, so it is __softfp
+    __softfp Unk_DllField_vtable_00107440(Unk_DllField_vtable_00107440_Poly *a, Unk_DllField_vtable_00107440_8 *b, void *c, f32 d, u32 e, const Vec3 &pos, f32 f);
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -38,12 +41,10 @@ public:
     Unk_DllField_vtable_00107440_Poly *m_4;  // +0x4, 2 fn, slots called 0x34
     Unk_DllField_vtable_00107440_8 *m_8;  // +0x8, 2 fn
     void *m_c;  // +0xc, 1 fn
-    void * m_10;  // +0x10, 2 fn
+    f32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 1 fn
-    u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
-    u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
+    Vec3 m_18;  // +0x18
+    f32 m_24;  // +0x24, 1 fn
     u8 m_28;  // +0x28, 1 fn
     u8 unk_29[0x3];
     Unk_DllField_vtable_00107440_Poly *m_2c;  // +0x2c, 1 fn, slots called 0x4
