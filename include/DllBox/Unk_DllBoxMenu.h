@@ -117,7 +117,8 @@ struct Unk_DllBoxMenuView {
     Unk_DllBoxTouchPick m_544;
     f32 m_54c;      // height between the two panes, while m_550 is 1
     u8 m_550;
-    u8 pad_551[3];
+    u8 m_551;
+    u8 pad_552[2];
     s32 m_554;
     s32 m_558;      // step of the running state (C308, C7B8 switch on it)
     s32 m_55c;
