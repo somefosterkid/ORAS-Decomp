@@ -10,6 +10,11 @@ struct Unk_DllSangoStaffroll_Node {
     Vec3 m_28;
     u8 unk_34[0x83];
     u8 m_b7;
+
+    const Vec3 &GetTranslate() const { return m_28; }
+    void SetTranslate(const Vec3 &pos) { m_28 = pos; m_b7 &= 0xCF; }
+    void SetTranslate(f32 x, f32 y, f32 z) { m_28.x = x; m_28.y = y; m_28.z = z; m_b7 &= 0xCF; }
+    void AddTranslateY(f32 y) { m_28.y += y; m_b7 &= 0xCF; }
 };
 
 // the object the staffroll functions take: node pointers at +0x34 and +0x40
@@ -18,6 +23,9 @@ struct Unk_DllSangoStaffroll_this {
     Unk_DllSangoStaffroll_Node *m_34;
     u8 unk_38[0x8];
     Unk_DllSangoStaffroll_Node *m_40;
+    u8 unk_44[0x16];
+    u8 m_5a;
+    s32 m_5c;
 };
 
 #endif
