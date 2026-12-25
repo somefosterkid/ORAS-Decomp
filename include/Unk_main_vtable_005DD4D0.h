@@ -17,6 +17,14 @@ class Unk_main_vtable_005E1930;
 struct Unk_main_Heap;
 extern "C" Unk_main_Resource_003D9F08 *sub_main_00112C08(void *mem, Unk_main_Heap *heap, int a2);
 
+// The stack form of the object above (main 003FF254: ctor 00112C08 with no heap, dtor 003D9F08); the size is that
+// function's frame (sub sp, #0xe000).
+struct Unk_main_ResourceLocal_003D9F08 {
+    Unk_main_ResourceLocal_003D9F08() { sub_main_00112C08(this, 0, 1); }
+    ~Unk_main_ResourceLocal_003D9F08() { reinterpret_cast<Unk_main_Resource_003D9F08 *>(this)->~Unk_main_Resource_003D9F08(); }
+    u8 m_0[0xdffc];
+};
+
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DD4D0 {
 public:
