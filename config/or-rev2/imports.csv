@@ -4869,7 +4869,7 @@ DllField,000014C8,code.bin,004629A4,00462BA0,sub_00462BA0,anon,moved
 DllField,000014D0,code.bin,00403860,00403BC4,sub_00403BC4,anon,moved
 DllField,000014D8,DllFieldEventSlopeSlip,0000045C,0000045C,sub_DllFieldEventSlopeSlip_0000045C,anon,same
 DllField,000014E0,code.bin,0040230C,00402670,Unk_ActorState::Tick,anon,moved
-DllField,000014E8,code.bin,003DBEF0,003DC1AC,sub_003DC1AC,anon,moved
+DllField,000014E8,code.bin,003DBEF0,003DC1AC,sub_main_003DC1AC,anon,moved
 DllField,000014F0,code.bin,004DEB4C,004DED48,sub_main_004DED48,anon,moved
 DllField,000014F8,code.bin,004E87F8,004E89F4,sub_004E89F4,anon,moved
 DllField,00001500,code.bin,004E4800,004E49FC,sub_004E49FC,anon,moved
@@ -5777,7 +5777,7 @@ DllField,00003128,code.bin,003C8124,003C83E4,sub_main_003C83E4,anon,moved
 DllField,00003130,code.bin,0045E1A4,0045E3A0,sub_0045E3A0,anon,moved
 DllField,00003138,code.bin,0045E1B4,0045E3B0,sub_0045E3B0,anon,moved
 DllField,00003140,code.bin,0044FEC4,004500C0,sub_004500C0,anon,moved
-DllField,00003148,code.bin,003D9484,003D9740,sub_003D9740,anon,moved
+DllField,00003148,code.bin,003D9484,003D9740,sub_main_003D9740,anon,moved
 DllField,00003150,DllUSGymFire,00001040,00001040,_ZN32Unk_DllUSGymFire_vtable_000021E8C1EPv,anon,same
 DllField,00003158,DllUSGymFire,00000334,00000334,sub_DllUSGymFire_00000334,anon,same
 DllField,00003160,DllUSPassage,00000334,00000334,f_DllUSPassage_00000334,anon,same
@@ -17675,7 +17675,7 @@ DllUSAreaFriendShip,000002B0,code.bin,004DC690,004DC88C,sub_main_004DC88C,anon,m
 DllUSAreaFriendShip,000002B8,DllField,0007C030,0007C0D8,sub_DllField_0007C0D8,anon,moved
 DllUSAreaTenji,00000180,code.bin,0012FD48,0012FE90,sub_main_0012FE90,anon,moved
 DllUSAreaTenji,00000188,DllField,00087194,0008723C,f_DllField_0008723C,anon,moved
-DllUSAreaTenji,00000190,code.bin,003DC640,003DC8FC,sub_003DC8FC,anon,moved
+DllUSAreaTenji,00000190,code.bin,003DC640,003DC8FC,sub_main_003DC8FC,anon,moved
 DllUSAreaTenji,00000198,DllField,000D8FC0,000D9068,f_DllField_000D9068,anon,moved
 DllUSAreaTenji,000001A0,DllField,00015EB4,00015F04,f_DllField_00015F04,anon,moved
 DllUSAreaTenji,000001A8,DllField,000D9030,000D90D8,f_DllField_000D90D8,anon,moved
