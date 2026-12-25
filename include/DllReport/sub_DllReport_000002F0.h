@@ -4,9 +4,9 @@
 
 #include "types.h"
 
-struct Unk_DllBattleMatch_Ctx;
+struct Unk_main_FieldHolder;
 
-// returns the global object pointer; read through the Unk_DllBattleMatch_Ctx view (+0x1C)
-extern "C" Unk_DllBattleMatch_Ctx *sub_DllReport_000002F0(void);
+// returns the global object pointer; the field-world holder
+extern "C" Unk_main_FieldHolder *sub_DllReport_000002F0(void);
 
 #endif
