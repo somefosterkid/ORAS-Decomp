@@ -13,7 +13,7 @@ public:
     Unk_main_vtable_005DCF5C(const Unk_main_ProfileLinePos &pos, u32 height, s32 label, u32 count, u32 message, Unk_main_Heap *heap)
         : Unk_main_vtable_005DCE84(pos, height, label), m_20(count), m_24(message), m_28(heap) {}
     virtual ~Unk_main_vtable_005DCF5C();  // slots 0,1
-    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
+    virtual void vf4(Unk_main_vtable_005DCDF8 *view, u32 layout, const Unk_main_ProfileTab *tab);  // slot 4
     virtual void vf7();  // slot 7
 
     u32 m_20;  // +0x20: the number shown
