@@ -19,12 +19,30 @@ struct Unk_main_003FC424_Slots {
     s16 m_b0[8];
     s8 m_c0[8];
 };
+// 6-byte records searched by id
+struct Unk_main_003FC424_Rec6 {
+    u16 m_0;
+    u8 unk_2[3];
+    u8 m_5;
+};
+// 0x20-byte records
+struct Unk_main_003FC424_Rec20 {
+    u16 m_0;
+    u8 unk_2[0x1D];
+    u8 m_1f;
+};
 struct Unk_main_003FC424_Holder {
-    u8 unk_0[0x18];
+    u8 unk_0[0x10];
+    Unk_main_003FC424_Rec20 *m_10;
+    Unk_main_003FC424_Rec6 *m_14;
     Unk_main_003FC424_Slots *m_18;
 };
+struct Unk_sub_main_003FE758_Arg0;
 struct Unk_main_003FC424_Entry {
-    u8 unk_0[0x94];
+    virtual void vf0();
+    virtual void vf1();
+    u8 unk_4[0x8c];
+    Unk_sub_main_003FE758_Arg0 *m_90;
     s32 m_94;
     u8 unk_98[8];
     u8 m_a0;

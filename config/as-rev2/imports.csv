@@ -5513,7 +5513,7 @@ DllField,000028E8,code.bin,00483238,0048343C,sub_0048343C,anon,moved
 DllField,000028F0,code.bin,0044D048,0044D24C,sub_main_0044D24C,anon,moved
 DllField,000028F8,code.bin,003F80E8,003F8454,sub_003F8454,anon,moved
 DllField,00002900,code.bin,0010E14C,0010E144,_ZN14Unk_Selector1C7GetSlotEj,anon,moved
-DllField,00002908,code.bin,003FEE38,003FF1A4,sub_003FF1A4,anon,moved
+DllField,00002908,code.bin,003FEE38,003FF1A4,sub_main_003FF1A4,anon,moved
 DllField,00002910,code.bin,003F8F58,003F92C4,sub_main_003F92C4,anon,moved
 DllField,00002918,code.bin,003FDFDC,003FE348,sub_main_003FE348,anon,moved
 DllField,00002920,code.bin,004484A4,004486A8,sub_004486A8,anon,aligned
