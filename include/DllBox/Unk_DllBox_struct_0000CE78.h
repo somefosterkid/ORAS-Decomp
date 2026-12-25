@@ -5,10 +5,11 @@
 #include "types.h"
 #include "MathTypes.h"
 struct Unk_DllBox_struct_0000CE78_14;
+struct Unk_DllBox_1BBAC_Obj;
 
 struct Unk_DllBox_struct_0000CE78 {
     u32 m_0;  // +0x0, classgrow: game access sites
-    void *m_4;
+    Unk_DllBox_1BBAC_Obj *m_4;
     void *m_8;  // +0x8, classgrow: game access sites
     u8 m_c;  // +0xc, classgrow: game access sites
     u8 unk_D[0x3];
