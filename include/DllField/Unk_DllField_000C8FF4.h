@@ -1,6 +1,9 @@
 #ifndef DLLFIELD_UNK_DLLFIELD_000C8FF4_H
 #define DLLFIELD_UNK_DLLFIELD_000C8FF4_H
 #include "types.h"
+#include "DllField/FmKawaigari.h"
+
+class Unk_main_vtable_005DE400;
 
 struct Unk_DllField_000C8FF4_Sys {
     u8 pad_0[0x14];
@@ -38,7 +41,8 @@ struct Unk_DllField_000C8FF4_Slot {
 };
 
 struct Unk_DllField_000C8FF4 {
-    u8 pad_0[8];
+    u8 pad_0[4];
+    Unk_DllField_FM_Env *m_4;  // the heaps (DllField:0x000C6704)
     Unk_DllField_000C8FF4_Sys *m_8;
     u8 pad_c[0x98 - 0xc];
     void *m_98;
@@ -46,7 +50,8 @@ struct Unk_DllField_000C8FF4 {
     void *m_a0;
     u8 pad_a4[0xc0 - 0xa4];
     void *m_c0;
-    u8 pad_c4[0xd0 - 0xc4];
+    Unk_main_vtable_005DE400 *m_c4;  // message data (DllField:0x000C6704)
+    u8 pad_c8[0xd0 - 0xc8];
     void *m_d0;
     u8 pad_d4[0xe4 - 0xd4];
     Unk_DllField_000C8FF4_Ref *m_e4;
@@ -65,7 +70,7 @@ struct Unk_DllField_000C8FF4 {
     u32 m_138;  // touched button: 0 .. 5 a slot, 0x12, 0x13, 0x15 the menu, 0x14 the centre
     u8 pad_13c[0x140 - 0x13c];
     s32 m_140;
-    u8 pad_144[0x148 - 0x144];
+    s32 m_144;  // touched button - 6, one of the twelve small pictures (DllField:0x000C6C2C)
     u8 m_148;  // touch phase, 3 released
     u8 pad_149[0x14c - 0x149];
     Unk_DllField_000C8FF4_Slot m_14c[6];
