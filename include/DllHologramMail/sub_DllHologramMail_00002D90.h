@@ -1,0 +1,6 @@
+#ifndef INCLUDE_DLLHOLOGRAMMAIL_SUB_DLLHOLOGRAMMAIL_00002D90_H
+#define INCLUDE_DLLHOLOGRAMMAIL_SUB_DLLHOLOGRAMMAIL_00002D90_H
+#include "types.h"
+class Unk_DllHologramMail_vtable_0000F04C;
+extern "C" void sub_DllHologramMail_00002D90(Unk_DllHologramMail_vtable_0000F04C *view);
+#endif

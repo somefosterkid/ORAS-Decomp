@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllHologramMail_0000A01C_Arg0_14 {
     u8 pad_0[136];
-    s32 m_88;
+    void *m_88;
 };
 
 #endif

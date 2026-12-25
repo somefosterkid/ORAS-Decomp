@@ -61,7 +61,7 @@ public:
     u8 m_padBE[0x6];  // +0xBE
     u32 m_c4;  // +0xC4
     void* m_c8;  // +0xC8
-    Unk_DllHologramMail_State m_cc;  // +0xCC
+    Unk_DllHologramMail_StateFn m_cc;  // +0xCC
     u32 m_d4;  // +0xD4
     u32 m_d8;  // +0xD8
     u8 m_dc;  // +0xDC
