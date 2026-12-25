@@ -14,6 +14,7 @@ public:
     Unk_main_vtable_005DE3BC(const wchar_t *text, Unk_main_Heap *heap);       // code.bin 0x003A5F30: a copy of text
     Unk_main_vtable_005DE3BC(const Unk_main_vtable_005DE3BC &other, Unk_main_Heap *heap);     // code.bin 0x003A5FBC
     virtual ~Unk_main_vtable_005DE3BC();  // slots 0,1
+    const u16 *GetPtr() const;  // src/main/removed/StrBufGetPtr.cpp
     void *m_4;  // +0x4: the characters
     u16 m_8;  // +0x8: capacity, the final 0 included
     u16 m_a;  // +0xa: length
