@@ -35,7 +35,7 @@ DllBackGround,00000280,code.bin,0038F884,0038FB10,sub_0038FB10,anon,moved
 DllBackGround,00000288,code.bin,0039BE40,0039C0CC,_ZN24Unk_main_vtable_005DE1209SetRotateERK4Vec3,anon,moved
 DllBackGround,00000290,code.bin,0039BF5C,0039C1E8,sub_main_0039C1E8,anon,moved
 DllBackGround,00000298,code.bin,0039CFD4,0039D260,sub_0039D260,anon,moved
-DllBackGround,000002A0,code.bin,00398ADC,00398D68,sub_00398D68,anon,moved
+DllBackGround,000002A0,code.bin,00398ADC,00398D68,sub_main_00398D68,anon,moved
 DllBackGround,000002A8,code.bin,0048E578,0048E77C,sub_0048E77C,anon,moved
 DllBackGround,000002B0,code.bin,0048D67C,0048D880,sub_0048D880,anon,moved
 DllBackGround,000002B8,code.bin,0010A1F0,0010A350,sub_0010A350,anon,moved
@@ -6417,7 +6417,7 @@ DllField,00004528,code.bin,003989F0,00398C7C,_ZN3gfl3grp3g3d8H3dModel14SetMeshVi
 DllField,00004530,code.bin,00381210,0038149C,sub_0038149C,anon,moved
 DllField,00004538,code.bin,003999B8,00399C44,sub_00399C44,anon,moved
 DllField,00004540,code.bin,003999E4,00399C70,sub_00399C70,anon,moved
-DllField,00004548,code.bin,00399808,00399A94,sub_00399A94,anon,moved
+DllField,00004548,code.bin,00399808,00399A94,sub_main_00399A94,anon,moved
 DllField,00004550,code.bin,00399470,003996FC,sub_003996FC,anon,moved
 DllField,00004558,code.bin,0039897C,00398C08,sub_main_00398C08,anon,moved
 DllField,00004560,code.bin,00398B94,00398E20,sub_main_00398E20,anon,moved
@@ -7107,8 +7107,8 @@ DllField,00005AB8,code.bin,0039BDBC,0039C048,sub_0039C048,anon,moved
 DllField,00005AC0,code.bin,00391D1C,00391FA8,sub_main_00391FA8,anon,moved
 DllField,00005AC8,code.bin,004E3944,004E3B48,sub_004E3B48,anon,moved
 DllField,00005AD0,code.bin,004E39B8,004E3BBC,sub_004E3BBC,anon,moved
-DllField,00005AD8,code.bin,0039873C,003989C8,sub_003989C8,anon,moved
-DllField,00005AE0,code.bin,003988E4,00398B70,sub_00398B70,anon,moved
+DllField,00005AD8,code.bin,0039873C,003989C8,sub_main_003989C8,anon,moved
+DllField,00005AE0,code.bin,003988E4,00398B70,sub_main_00398B70,anon,moved
 DllField,00005AE8,code.bin,004034AC,00403818,sub_00403818,anon,moved
 DllField,00005AF0,code.bin,00403620,0040398C,sub_0040398C,anon,moved
 DllField,00005AF8,code.bin,00403634,004039A0,sub_004039A0,anon,moved
@@ -9516,11 +9516,11 @@ DllHologramMail,000009F0,code.bin,00399A44,00399CD0,sub_main_00399CD0,anon,moved
 DllHologramMail,000009F8,code.bin,0039897C,00398C08,sub_main_00398C08,anon,moved
 DllHologramMail,00000A00,code.bin,00398B94,00398E20,sub_main_00398E20,anon,moved
 DllHologramMail,00000A08,code.bin,00399A18,00399CA4,sub_00399CA4,anon,moved
-DllHologramMail,00000A10,code.bin,00399694,00399920,sub_00399920,anon,moved
+DllHologramMail,00000A10,code.bin,00399694,00399920,sub_main_00399920,anon,moved
 DllHologramMail,00000A18,code.bin,003995F4,00399880,sub_main_00399880,anon,moved
-DllHologramMail,00000A20,code.bin,003996C0,0039994C,sub_0039994C,anon,moved
+DllHologramMail,00000A20,code.bin,003996C0,0039994C,sub_main_0039994C,anon,moved
 DllHologramMail,00000A28,code.bin,003999B8,00399C44,sub_00399C44,anon,moved
-DllHologramMail,00000A30,code.bin,00399808,00399A94,sub_00399A94,anon,moved
+DllHologramMail,00000A30,code.bin,00399808,00399A94,sub_main_00399A94,anon,moved
 DllHologramMail,00000A38,code.bin,003999E4,00399C70,sub_00399C70,anon,moved
 DllHologramMail,00000A40,code.bin,00399470,003996FC,sub_003996FC,anon,moved
 DllHologramMail,00000A48,code.bin,003660EC,00366324,sub_00366324,anon,moved
@@ -9628,7 +9628,7 @@ DllHologramMail,00000D70,code.bin,00369F50,0036A1CC,sub_0036A1CC,anon,aligned
 DllHologramMail,00000D78,code.bin,0039B288,0039B514,sub_main_0039B514,anon,moved
 DllHologramMail,00000D80,code.bin,00398D10,00398F9C,sub_main_00398F9C,anon,moved
 DllHologramMail,00000D88,code.bin,0038D080,0038D30C,sub_0038D30C,anon,moved
-DllHologramMail,00000D90,code.bin,00398ADC,00398D68,sub_00398D68,anon,moved
+DllHologramMail,00000D90,code.bin,00398ADC,00398D68,sub_main_00398D68,anon,moved
 DllHologramMail,00000D98,code.bin,004C4ADC,004C4CE0,sub_004C4CE0,anon,moved
 DllHologramMail,00000DA0,code.bin,004C6350,004C6554,sub_004C6554,anon,moved
 DllHologramMail,00000DA8,code.bin,004C506C,004C5270,sub_004C5270,anon,moved
@@ -14040,7 +14040,7 @@ DllSangoZukan,00000CE0,code.bin,00451064,00451268,sub_00451268,anon,moved
 DllSangoZukan,00000CE8,code.bin,004D373C,004D3940,sub_004D3940,anon,moved
 DllSangoZukan,00000CF0,code.bin,003B645C,003B6754,sub_003B6754,anon,moved
 DllSangoZukan,00000CF8,code.bin,0039B2F4,0039B580,_ZN3gfl3grp3g3d8H3dModel8SetPosE8EPK4Vec3,anon,moved
-DllSangoZukan,00000D00,code.bin,00398ADC,00398D68,sub_00398D68,anon,moved
+DllSangoZukan,00000D00,code.bin,00398ADC,00398D68,sub_main_00398D68,anon,moved
 DllSangoZukan,00000D08,code.bin,00351404,0035163C,sub_0035163C,anon,moved
 DllSangoZukan,00000D10,code.bin,00350434,0035066C,sub_0035066C,anon,moved
 DllSangoZukan,00000D18,code.bin,004C5CC8,004C5ECC,sub_004C5ECC,anon,moved

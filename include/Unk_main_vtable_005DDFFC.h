@@ -44,12 +44,13 @@ public:
 // Slot signatures are those the callers show; the functions and member names are guesses.
 struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     struct EntryA {
-        u8 m_head[0x10];
-        u8 m_body[0x30];
-        void* Body() { return m_body; }
+        u32 m_flags;    // bit 1: m_mtx was set
+        u8 m_unk4[0xc];
+        Mtx34 m_mtx;    // +0x10
+        void* Body() { return &m_mtx; }
     };
     struct EntryB {
-        u8 m_data[0x30];
+        Mtx34 m_mtx;
     };
 
     Unk_main_vtable_005DDFFC();

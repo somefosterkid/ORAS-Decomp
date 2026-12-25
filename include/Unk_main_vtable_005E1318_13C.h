@@ -7,7 +7,7 @@ struct Unk_main_vtable_005E1318_13C_8;
 
 struct Unk_main_vtable_005E1318_13C {
     u8 pad_0[0x4];
-    u8 pad_4[0x4];
+    s32 m_4;    // +0x4, number of entries at m_8
     Unk_main_vtable_005E1318_13C_8 *m_8;  // +0x8, sharedobj
 };
 

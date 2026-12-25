@@ -5,7 +5,7 @@ void* Unk_main_vtable_005E118C::GetEntryA(int index) {
     int n = GetCount();
     if (index >= 0 && n > index) {
         EntryA* e = &m_entriesA[index];
-        return e->m_body;
+        return e->Body();
     }
     return 0;
 }
@@ -15,7 +15,7 @@ void* Unk_main_vtable_005E118C::GetEntryB(int index) {
     int n = GetCount();
     if (index >= 0 && n > index) {
         EntryB* e = &m_entriesB[index];
-        return e->m_data;
+        return &e->m_mtx;
     }
     return 0;
 }
