@@ -26,6 +26,14 @@ struct SBGoodsObj {
     u8 m_18;
 };
 
+// the two buffers and two accessors one goods kind loads into
+struct SBGoodsRes {
+    void *m_0;
+    void *m_4;
+    void *m_8;
+    void *m_C;
+};
+
 struct SBGoodsDef {
     u8 unk_0[0x14];
     u8 m_14;  // kind
@@ -109,6 +117,21 @@ struct SBSaveBlock {
 struct SBSaveRoot {
     u8 unk_0[0x20400];
     SBSaveBlock m_20400;
+};
+
+// a file read handed to 00000268 (0x0036DC68); the event builds one per archive member
+struct SBLoadRequest {
+    u8 m_0;
+    u32 m_4;    // archive
+    u32 m_8;    // member
+    u8 m_C;
+    s32 m_10;   // what the work heap's slot 13 answers
+    void *m_14; // work heap
+    void *m_18; // data heap
+    u32 m_1C;   // alignment
+    void *m_20; // where the data pointer goes
+    u32 m_24;
+    SBLoadRequest() : m_C(0), m_10(0), m_18(0), m_1C(0), m_14(0), m_20(0), m_24(0) {}
 };
 
 struct SBFieldSys {
