@@ -5,6 +5,7 @@
 #include "Vec3.h"
 struct Unk_KawaigariEnv_28;
 struct Unk_QuadCamera;
+class Unk_DllKawaigari_vtable_000E1FF4;
 
 // The classes, their fields and their names are guesses: only the offsets are the game's.
 
@@ -104,7 +105,7 @@ class Unk_KawaigariEnv {
 public:
     u8 unk_0[0x20];
     KgParam *m_20;
-    u8 unk_24[4];
+    Unk_DllKawaigari_vtable_000E1FF4 *m_24;  // face recognition thread
     Unk_KawaigariEnv_28 *m_28;  // +0x28, landlint_m2c owner fold
     Unk_KawaigariBuf* m_2c;
     u8 unk_30[0x10];
@@ -163,10 +164,24 @@ struct Unk_KawaigariMainTail {
     u8 unk_fc[0x48];
 };
 
+// the times at main +4
+struct KgMainClock {
+    u8 unk_0[0x10];
+    f32 m_10;                       // main +0x14
+    u8 unk_14[4];
+    f32 m_18;                       // main +0x1c
+};
+
 class Unk_KawaigariMain {
 public:
-    u8 unk_0[0x1C];
-    f32 m_1c;                       // read by sub_DllKawaigari_00040520
+    u8 unk_0[4];
+    union {
+        KgMainClock m_clock;        // read by sub_DllKawaigari_00040748
+        struct {
+            u8 unk_4b[0x18];
+            f32 m_1c;               // read by sub_DllKawaigari_00040520
+        };
+    };
     f32 m_20;                       // the time one frame takes
     u8 unk_24[0x26];
     u16 m_4a;

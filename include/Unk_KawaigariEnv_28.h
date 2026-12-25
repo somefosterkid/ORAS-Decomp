@@ -4,8 +4,12 @@
 
 #include "types.h"
 
+struct Unk_ActorHandle;
+
 struct Unk_KawaigariEnv_28 {
-    u8 pad_0[36];
+    u8 pad_0[0x18];
+    Unk_ActorHandle *m_18;
+    u8 pad_1c[8];
     u32 m_24;
 };
 
