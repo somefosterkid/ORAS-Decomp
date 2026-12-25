@@ -89,9 +89,22 @@ struct Unk_SaveLogRoot {
     Unk_SaveLogHolder *m_1C;
 };
 
-// constant entry heads
+// constant lists of ids, copied to the stack before use
+struct Unk_SaveLogIds10 {
+    s32 m_v[10];
+};
+
+struct Unk_SaveLogIds15 {
+    s32 m_v[15];
+};
+
+// constant lists and entry heads
 struct Unk_SaveLogDefaults {
-    u8 m_000[0x1A4];
+    u8 m_000[0xC8];
+    Unk_SaveLogIds15 m_0C8;   // ribbon ids, by bit of a gift's ribbon word (code.bin:0045FB7C)
+    u8 m_104[0x3C];
+    Unk_SaveLogIds10 m_140;   // the ids of list m_004 and, less 0x200, of list m_1E4 (code.bin:0045F204)
+    Unk_SaveLogIds15 m_168;
     Unk_SaveLogHead m_1A4;
 };
 
