@@ -9,6 +9,9 @@
 #include "DllSangoZukan/Unk_DllBattle_0005BA4C_0002A9B0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllSangoZukan_vtable_00031044_Owned {
+    virtual ~Unk_DllSangoZukan_vtable_00031044_Owned();
+};
 struct Unk_DllSangoZukan_vtable_00031044_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
@@ -39,8 +42,8 @@ public:
     // g6t944: base GameProc (RTTI), not Unk_DllSangoZukan_vtable_00031130 (its +0x18/+0x1c are the base's)
     void * m_20;  // +0x20, 2 fn
     void * m_24;  // +0x24, 2 fn
-    Unk_DllSangoZukan_vtable_00031044_Poly *m_28;  // +0x28, 2 fn, slots called 0x4
-    Unk_DllSangoZukan_vtable_00031044_Poly *m_2c;  // +0x2c, 2 fn, slots called 0x4
+    Unk_DllSangoZukan_vtable_00031044_Owned *m_28;  // +0x28, owned
+    Unk_DllSangoZukan_vtable_00031044_Owned *m_2c;  // +0x2c, owned
     Unk_main_vtable_005DD490 m_30;  // +0x30..0x48: member object, the destructor destroys it
     u32 m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 1 fn

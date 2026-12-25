@@ -14,8 +14,8 @@ extern "C" void sub_DllSangoZukan_00012A08(Unk_DllSangoZukan_vtable_00030FF8 *pa
   int iVar2;
   u32 uVar3;
   sub_DllSangoZukan_00000460
-            (0, param_1->m_13a[param_1->m_5ec].m_6,
-             param_1->m_13a[param_1->m_5ec].m_8, 0, 0);
+            (0, param_1->m_rows.m_records.m_13a[param_1->m_5ec].m_6,
+             param_1->m_rows.m_records.m_13a[param_1->m_5ec].m_8, 0, 0);
   if (param_1->m_3c != 0) {
     iVar2 = 0;
     do {

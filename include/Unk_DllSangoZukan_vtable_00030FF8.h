@@ -5,6 +5,7 @@
 #include "MemberRecords.h"
 
 #include "Unk_ZukanLink.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_ItemList.h"
 
 // an entry of the array at +0x1c (DllSangoZukan 0x00011F4C counts those with either flag set)
 struct Unk_DllSangoZukan_Entry20 {
@@ -25,6 +26,25 @@ struct Unk_DllSangoZukan_Rec13A {
     u16 m_6;
     u8 m_8;
     u8 unk_9[0xb];
+};
+
+struct Unk_DllSangoZukan_Screen;  // DllSangoZukan/Unk_DllSangoZukan_ScreenSelector.h
+
+// the object at +0x610: only its third virtual slot is called
+struct Unk_DllSangoZukan_Part610 {
+    virtual ~Unk_DllSangoZukan_Part610();
+    virtual void vf2();
+};
+struct Unk_DllSangoZukan_MenuWork {
+    u8 unk_0[0xc];
+    s32 m_c;  // +0xc: returned by 0x00018E38
+};
+// the object at +0x630 (the menu the items of 0x000201B0 are made in)
+struct Unk_DllSangoZukan_Menu630 {
+    virtual ~Unk_DllSangoZukan_Menu630();
+    virtual void vf2();
+    u8 unk_4[0x1c];
+    Unk_DllSangoZukan_MenuWork *m_20;
 };
 
 // Guessed class: only the offsets are the game's. Slots 0 and 1 are the destructors.
@@ -65,17 +85,34 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     void *m_44;  // fieldinfer: +0x44, 2 fn (asm)
     void *m_48;  // fieldinfer: +0x48, 7 fn (asm)
     Unk_Rec_DllSangoZukan_vtable_00030FF8_4C m_4c;  // fieldinfer: +0x4c, 2 fn (membertypes: game copies 3 words as one object)
-    u8 unk_58[0xe2];
-    Unk_DllSangoZukan_Rec13A m_13a[60];  // +0x13a, indexed by m_5ec
-    u8 unk_5ea[0x2];
+    u8 unk_58[0xe0];
+    // two views of the rows from +0x138: the records 0x00012A08 reads and the items 0x000201B0 shows
+    union Rows {
+        struct {
+            u8 unk_138[0x2];
+            Unk_DllSangoZukan_Rec13A m_13a[60];  // +0x13a, indexed by m_5ec
+        } m_records;
+        struct {
+            s16 m_138;  // item count
+            u8 unk_13a[0x6];
+            Unk_DllSangoZukan_Item m_140[59];
+        } m_items;
+    } m_rows;
     s16 m_5ec;
-    u8 unk_5ee[0x26];
+    u8 unk_5ee[0x22];
+    Unk_DllSangoZukan_Part610 *m_610;
     Unk_Rec_DllSangoZukan_vtable_00030FF8_4C m_614;  // fieldinfer: +0x614, 2 fn (membertypes: game copies 3 words as one object)
     u8 unk_620[0xc];
     Unk_DllSangoZukan_Part62C *m_62c;  // +0x62c, owned: the destructor deletes it
-    u8 unk_630[0x2c];
+    Unk_DllSangoZukan_Menu630 *m_630;
+    Unk_DllSangoZukan_Screen *m_634;
+    u8 unk_638[0x24];
     u32 m_clear65C;  // +0x65C
-    u8 unk_660[0x50];  // typeinfer: highest offset the code touches
+    u8 unk_660[0xe];
+    bool m_66e;
+    u8 unk_66f[0x11];
+    bool m_680;
+    u8 unk_681[0x2f];  // typeinfer: highest offset the code touches
 };
 
 #endif

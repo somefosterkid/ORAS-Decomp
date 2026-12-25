@@ -9,6 +9,7 @@
 
 struct Unk_ZukanLink;
 struct Unk_DllBattle_Obj8;
+struct Unk_DllSangoZukan_vtable_00030FF8;
 
 // (message id, pane id) rows of the three list panes
 struct Unk_ZukanPaneIds {
@@ -75,7 +76,7 @@ public:
     u32 m_10;  // +0x10, 2 fn
     Unk_ZukanLink *m_14;  // +0x14
     Unk_DllBattle_Obj8 *m_18;  // +0x18
-    Unk_DllSangoZukan_vtable_00031070_Poly *m_1c;  // +0x1c, 6 fn, slots called 0x4
+    Unk_DllSangoZukan_vtable_00030FF8 *m_1c;  // +0x1c: the queue 0x00011F4C counts
     void *m_20;  // +0x20, 2 fn
     u32 m_24;
     u32 m_28;  // +0x28, 1 fn
