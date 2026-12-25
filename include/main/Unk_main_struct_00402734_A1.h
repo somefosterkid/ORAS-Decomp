@@ -11,6 +11,7 @@ struct Unk_main_struct_00402734_A1 {
     u8 m_c;  // +0xc, landlint_m2c owner fold
     u8 unk_D[0x677];
     u32 m_684;  // +0x684, classgrow: game access sites
+    u16 m_counts[0x2D2];  // +0x688, indexed by species 1..721 (0x00467B5C)
 };
 
 #endif

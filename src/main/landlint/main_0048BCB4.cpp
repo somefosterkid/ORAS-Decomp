@@ -1,10 +1,10 @@
 //! 0x0048BCB4 sub_main_0048BCB4
 #include "types.h"
+#include "main/sub_main_0048B400.h"
 #include "main/Unk_main_struct_0048B320.h"
 #include "main/Unk_main_struct_0048B4D8.h"
 #include "main/Unk_main_struct_0048BCB4_A3.h"
 
-extern "C" s32 sub_main_0048B400(Unk_main_struct_0048B4D8 *, Unk_main_struct_0048B320 *, Unk_main_struct_0048BCB4_A3 *);
 extern "C" s32 sub_main_0048B4D8(Unk_main_struct_0048B4D8 *, int, int);
 extern "C" s32 sub_main_0048B674(Unk_main_struct_0048B4D8 *, f32, f32);
 extern "C" s32 sub_main_0048B77C(Unk_main_struct_0048B4D8 *, Unk_main_struct_0048B320 *, Unk_main_struct_0048BCB4_A3 *);

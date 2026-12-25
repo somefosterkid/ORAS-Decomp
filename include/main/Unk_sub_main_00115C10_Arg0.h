@@ -1,14 +1,9 @@
-// per-function layout: fields at the offsets the code touches, pads between (g6t107 landlint)
+// the object of sub_main_001E73D0 (same members)
 #ifndef INCLUDE_UNK_SUB_MAIN_00115C10_ARG0_H
 #define INCLUDE_UNK_SUB_MAIN_00115C10_ARG0_H
 
-#include "types.h"
+#include "main/Unk_sub_main_001E73D0_Arg0.h"
 
-struct Unk_sub_main_00115C10_Arg0 {
-    s32 m_0;
-    s32 m_4;
-    u8 pad_8[508];
-    u8 m_204;
-};
+typedef Unk_sub_main_001E73D0_Arg0 Unk_sub_main_00115C10_Arg0;
 
 #endif

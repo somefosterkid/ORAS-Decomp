@@ -11,7 +11,7 @@
 
 class Unk_main_vtable_005DE3BC;
 struct FieldClamp;
-struct Unk_DllField_struct_000935C8;
+class FieldMgr100;
 
 // One of the twelve capture effects at .data 0x000F3FEC.
 struct Unk_DllField_CaptureEffect {
@@ -38,7 +38,7 @@ public:
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
-    Unk_DllField_struct_000935C8 *m_1c;  // +0x1c, 3 fn
+    FieldMgr100 *m_1c;  // +0x1c, 3 fn
     Unk_DllField_struct_000881A4 m_20;  // +0x20, destroyed by the destructor
     u32 m_78;  // +0x78, 2 fn
     u32 m_7c;  // +0x7c, 1 fn

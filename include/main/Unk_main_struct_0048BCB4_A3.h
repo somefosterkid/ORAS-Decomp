@@ -6,6 +6,8 @@
 
 struct Unk_main_struct_0048BCB4_A3 {
     u8 m_0;
+    u8 unk_1[0x3];
+    u32 m_4;
 };
 
 #endif

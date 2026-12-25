@@ -49,7 +49,7 @@ struct Unk_DllBattle_528BC_Work {
 struct Unk_DllBattle_528BC_Data {
     Unk_DllBattle_528BC_Work *m_0;
     Unk_DllBattle_528BC_Party *m_4;
-    void *m_8;
+    struct Unk_main_sub_00120D7C *m_8;  // the word set
     void *m_c;
     void *m_10;
     u8 unk_14[0x20];

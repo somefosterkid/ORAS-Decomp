@@ -1,5 +1,7 @@
 //! 0x001F4B34 sub_main_001F4B34
 #include "types.h"
+#include "main/Unk_main_ArcCheckTypes.h"
+#include "main/Unk_main_EventRequest.h"
 #include "main/sub_main_001176DC.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -87,6 +89,6 @@ typedef s64 M2C_UNK64;
 
 // the function after this one (a tail call the linker made a NOP)
 extern "C" s32 sub_main_001F4B48(s32 a0);
-extern "C" s32 sub_main_001F4B34(s32 *arg0) {
-    return sub_main_001F4B48(sub_main_001176DC(*arg0));
+extern "C" u32 sub_main_001F4B34(Unk_main_EventWorld *arg0) {
+    return sub_main_001F4B48(sub_main_001176DC(arg0->m_00));
 }

@@ -10,10 +10,21 @@
 // The object DllField:0x0009ED1C gives back; only what that function touches is known, names are guesses.
 
 // +0xAF8: given back through DllField:0x0002D624 and then freed
+#include "DllField/FieldOwnerTeardown.h"
+#include "DllField/Unk_DllField_MapBlockParts.h"
+struct Unk_DllField_0002D624_Buf;
 struct Unk_DllField_0009ED1C_Part;
 extern "C" void sub_DllField_0002D624(Unk_DllField_0009ED1C_Part *part);
 struct Unk_DllField_0009ED1C_Part {
     u32 m_0;
+    u8 unk_4[0xAC - 4];
+    s32 m_ac;
+    s32 m_b0;
+    u8 unk_B4[0xBC - 0xB4];
+    FieldOwnerObj *m_bc;
+    Unk_DllField_0002D624_Buf **m_c0;
+    Unk_sub_DllField_00005CC0 *m_c4;
+    u32 m_c8;
     __forceinline ~Unk_DllField_0009ED1C_Part() { sub_DllField_0002D624(this); }
 };
 // +0xAFC: the same, its destructor DllField:0x00004CD8

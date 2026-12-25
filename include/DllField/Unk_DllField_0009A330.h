@@ -58,6 +58,7 @@ struct Unk_DllField_Found_9A330 {
     Unk_DllField_GridEntry best;
 };
 // the 0x2c-byte record DllField:0x0008EF9C fills
+struct FieldMgr164;
 struct Unk_DllField_UnitState_8EF9C {
     u16 m_0;
     Vec3 m_4;
@@ -67,7 +68,7 @@ struct Unk_DllField_UnitState_8EF9C {
 };
 
 extern "C" {
-void sub_DllField_0008EF9C(Unk_DllField_vtable_00107254 *unit, Unk_DllField_UnitState_8EF9C *out);
+void sub_DllField_0008EF9C(FieldMgr164 *unit, Unk_DllField_UnitState_8EF9C *out);
 s32 sub_DllField_00004968(Unk_DllField_0009A330_List *list, Unk_DllField_GridEntry *out, s32 index, u8 *grid,
                           u8 *grid2, Unk_DllField_GridPos center, u8 *flag, u32 id);
 s32 sub_DllField_00000E18(s32 dir);
