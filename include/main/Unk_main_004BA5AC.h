@@ -12,6 +12,12 @@ struct Unk_main_004BA5AC_Color {
     union {
         u32 m_Word;
         struct {
+            u32 r : 8;
+            u32 g : 8;
+            u32 b : 8;
+            u32 a : 8;
+        } m_Rgba;
+        struct {
             u32 m_Rgb : 24;
             u32 m_A : 8;
         } m_Bits;
@@ -38,11 +44,20 @@ struct Unk_main_004BA5AC_LightSet {
     u8 m_Enabled[8];                        // +0x164
 };
 
+// the ready-made commands that load one lighting lookup table
+struct Unk_main_004BA5AC_LookupTable {
+    u32 m_00;
+    const u32 *m_Commands;
+    u32 m_CommandNum;
+};
+
 struct Unk_main_004BA5AC_LightEntry {
     u8 m_Flags;
     u8 m_01[3];
     Unk_main_004BA5AC_LightSet m_Set;       // +0x4
-    u8 m_170[0x108];
+    u8 m_170[0xc8];
+    const Unk_main_004BA5AC_LookupTable *m_DistanceTables[8];    // +0x238, one for each light, 0: none
+    const Unk_main_004BA5AC_LookupTable *m_AngleTables[8];       // +0x258
 };
 
 struct Unk_main_004BA5AC_LightTable {

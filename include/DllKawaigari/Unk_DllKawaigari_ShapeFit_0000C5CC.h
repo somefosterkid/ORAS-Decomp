@@ -1,6 +1,7 @@
 #ifndef DLLKAWAIGARI_UNK_DLLKAWAIGARI_SHAPEFIT_0000C5CC_H
 #define DLLKAWAIGARI_UNK_DLLKAWAIGARI_SHAPEFIT_0000C5CC_H
 #include "types.h"
+#include "DllKawaigari/sub_DllKawaigari_000001B0.h"
 #include "DllKawaigari/Unk_DllKawaigari_LineProfile_0000E464.h"
 #include "DllKawaigari/Unk_DllKawaigari_Contour_0000D548.h"
 // g6t1000: DllKawaigari 0x0000C5CC (where-space) scores a window of a difference profile against template idx: the
@@ -83,7 +84,6 @@ struct Unk_DllKawaigari_FaceRect {
     s32 m_eye1Y;
     const s32 *m_pose;      // +0x20
 };
-extern "C" s32 sub_DllKawaigari_000001B0(s32 num, s32 den);
 extern "C" s32 data_DllKawaigari_0000A5E0[];
 extern "C" s32 sub_DllKawaigari_0000E66C(const Unk_DllKawaigari_GreyImage *img, s16 x, s16 y, s32 halfW, s32 halfH,
                                          Unk_DllKawaigari_DiffProfile *diff, Unk_DllKawaigari_SumProfile *sum);

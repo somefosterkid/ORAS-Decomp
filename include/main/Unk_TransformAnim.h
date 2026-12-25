@@ -20,11 +20,23 @@ union Unk_AnimCurveSlot {
 
 struct Unk_ResTransformAnim {
     u32 flags;                        // +0x00
-    u8 unk_04[8];
+    u8 unk_04[4];
+    s32 type;                         // +0x08: 5 = curves, 8 = baked, 9 = full matrices (code.bin 0x004B7B50)
     Unk_AnimCurveSlot scale[3];       // +0x0c
     Unk_AnimCurveSlot rotate[3];      // +0x18
     u32 unk_24;
     Unk_AnimCurveSlot translate[3];   // +0x28
+};
+
+// The baked kind (type 8, code.bin 0x004B8298): one curve per part instead of one per axis. flags: 1, 2, 4 = the
+// translation, rotation, scale curve is constant; 8, 0x10, 0x20 = the part has no curve.
+struct Unk_ResBakedTransformAnim {
+    u32 flags;                        // +0x00
+    u8 unk_04[4];
+    s32 type;                         // +0x08
+    s32 rotateOffset;                 // +0x0c
+    s32 translateOffset;              // +0x10
+    s32 scaleOffset;                  // +0x14
 };
 
 struct Unk_TransformValue {

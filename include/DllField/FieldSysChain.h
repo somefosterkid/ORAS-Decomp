@@ -84,6 +84,10 @@ public:
     void* m_bc0;
     u8 m_unkBC4[0xE54 - 0xBC4];
     s8 m_e54;                   // -1 = none (DllField 0008747C, 00030FE8, 00032824)
+    u8 m_unkE55[0xE7C - 0xE55];
+    f32 m_e7c;                  // +0xE7C: angle the way of a mover is compared with (DllField 000E63DC)
+    u8 m_unkE80[0xFC8 - 0xE80];
+    u8 m_fc8;                   // +0xFC8: 1 = the angle counts (DllField 000E63DC)
 
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp)
     FieldMgrAA0* GetAA0() const;

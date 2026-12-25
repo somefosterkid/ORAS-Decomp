@@ -1,2 +1,6 @@
+_ZN15SparringArchiveC1EP13Unk_main_Heapji = DllSparring:0x000001A0
+_ZN15SparringArchivenwEjP13Unk_main_Heapi = DllSparring:0x000001C0
+_ZN15SparringArchive4ReadEjPv = DllSparring:0x000001C8
 _ZN20Unk_DllSparring_WorkC1EP25Unk_DllSparring_ProcParam = DllSparring:0x00006F6C
+_ZN19SparringMemberTable4LoadEP13Unk_main_Heapjjjjjjjjjjj = DllSparring:0x00008300
 _ZN31Unk_DllSparring_vtable_000198A8C2Ev = DllSparring:0x00009E68

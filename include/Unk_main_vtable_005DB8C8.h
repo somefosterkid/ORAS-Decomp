@@ -17,6 +17,7 @@ struct ResAnimData {
     u8 unk_11[0x3];
     f32 m_FrameSize;      // +0x14
     s32 m_MemberCount;    // +0x18
+    s32 m_MembersDicOffset;   // +0x1c: dictionary of the member animations (code.bin 0x004B7B50)
 };
 
 } }

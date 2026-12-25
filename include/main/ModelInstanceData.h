@@ -60,7 +60,11 @@ struct ModelTextureRes {
 
 // uniform registers of a material's shader
 struct ModelUniformMap {
-    u8 m_unk00[0xF6];
+    u8 m_unk00[0xCE];
+    u8 m_textureMatrix;  // +0xCE, eight rows
+    u8 m_unkCF[0x17];
+    u8 m_textureOffset;  // +0xE6
+    u8 m_unkE7[0xF];
     u8 m_diffuse;  // +0xF6
     u8 m_unkF7[7];
     u8 m_ambient;  // +0xFE
@@ -152,7 +156,10 @@ struct ModelTextureCoord {
 };
 
 struct ModelMaterialParams {
-    u8 m_unk00[0x94];
+    Vec4 m_rows[8];  // the texture matrices' rows as code.bin 0x0031E108 computes them
+    Vec4 m_offset;  // +0x80
+    u8 m_hasOffset;  // +0x90, m_offset has to be written too
+    u8 m_unk91[3];
     ModelTextureCoord m_coords[3];  // +0x94
     __forceinline void SetCoord(s32 unit, const ModelTextureCoord &coord) { m_coords[unit] = coord; }
     __forceinline void SetScale(s32 unit, const nw::lyt::Vec2 &scale) { CopyVec2(m_coords[unit].m_scale, scale); }
@@ -170,7 +177,11 @@ struct ModelMaterialParams {
 
 struct ModelMaterialState {
     u16 m_flags;  // which of the values below the commands have to set
-    u8 m_unk02[0x22];
+    u8 m_unk02[6];
+    u32 m_stageColors;  // +0x8, four bits for each combiner stage: which of m_colors it takes
+    u8 m_unk0C[0x14];
+    u16 m_lightIndex;  // +0x20
+    u8 m_unk22[2];
     ModelColorBits m_colors[6];  // +0x24
     u8 m_unk3C[4];
     ModelColorU8 m_diffuse;  // +0x40
