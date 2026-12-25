@@ -35,8 +35,7 @@ struct ResAnimTargetMemberData : public ResAnimGroupMemberData {
         OBJECT_AMBIENT_LIGHT = 16,
         OBJECT_FOG = 17
     };
-    u32 m_ObjectKind;     // +0x10
-    u32 m_MemberIndex;    // +0x14
+    // the kind is the base's m_ObjectType; its m_ValueOffset is the index of the written member (0 = the first)
 };
 
 // the function object: only the member it writes
