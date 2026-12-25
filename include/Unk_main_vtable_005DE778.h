@@ -4,7 +4,9 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DE48C.h"
-struct Unk_main_vtable_005DE778_30;
+struct Unk_main_vtable_005DE778_30 {
+    s32 m_0;
+};
 
 
 class Unk_main_vtable_005DEBD8;

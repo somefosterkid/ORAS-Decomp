@@ -6,7 +6,6 @@
 
 extern s32 data_005A55FC;
 #include "Unk_main_small_00353EDC.h"
-extern s32 data_00989680;
 
 extern "C" void sub_main_003A11A0(Unk_main_vtable_005DE230 *arg0) {
     u32 var_r5;
@@ -15,7 +14,7 @@ extern "C" void sub_main_003A11A0(Unk_main_vtable_005DE230 *arg0) {
         var_r5 = 0;
         arg0->m_4 = 0U;
         while ((arg0->vf8() == 0) && (var_r5 < 0x2710U)) {
-            sub_main_00133218(&data_00989680, 0);
+            sub_main_00133218(Unk_main_TimeSpan::Nanoseconds(10000000));
             var_r5 += 1;
         }
         if (var_r5 >= 0x2710U) {
