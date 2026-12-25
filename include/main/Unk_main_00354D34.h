@@ -4,6 +4,25 @@
 
 #include "types.h"
 
+struct Unk_main_Heap;
+
+// what the draw functions ask for the heap their reader is built on (slot 13; the name is a guess)
+struct Unk_main_00354D34_Gfx {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual Unk_main_Heap *GetHeap();
+};
 // data pointer and size of a loaded file, at +0x20 of an entry
 struct Unk_main_00354D34_Buf {
     u8 *m_data;
