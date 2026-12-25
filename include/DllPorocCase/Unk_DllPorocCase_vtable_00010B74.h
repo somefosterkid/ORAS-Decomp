@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
+#include "Unk_main_vtable_005DD490.h"
 #include "iface/Unk_iface_app_poroc_case_ScrollPaneManager_Listener.h"
 #include "iface/Unk_iface_app_tool_PaneList_CallBack.h"
 struct Unk_DllPorocCase_vtable_00010B74_7C;
@@ -11,6 +12,11 @@ struct Unk_DllPorocCase_vtable_00010B74_7C;
 // the object at +0xa4: told the selected item's id
 struct Unk_DllPorocCase_vtable_00010B74_Listener {
     virtual void vf0(u16 id);
+};
+
+// an object the view owns and deletes (m_98, m_9c, m_ac, m_118)
+struct Unk_DllPorocCase_vtable_00010B74_Owned {
+    virtual ~Unk_DllPorocCase_vtable_00010B74_Owned();
 };
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -21,7 +27,7 @@ struct Unk_DllPorocCase_vtable_00010B74_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6(u32 a1);
+    virtual void Destroy();  // slot 6
 };
 
 // the object at +0xb0: has a second object at +0xbc that follows its visibility
@@ -30,7 +36,6 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void Destroy();  // slot 6
     u8 unk_4[0xb8];
     void *m_bc;  // +0xbc
     u8 unk_c0[0x10];
@@ -77,10 +82,7 @@ public:
     virtual void PaneListDraw(u32 a1, u32 a2, s32 item, s32 pane);  // slot 19: overrides Unk_iface_app_tool_PaneList_CallBack (its slot 2)
     virtual void vf20();  // slot 20
     Unk_DllPorocCase_vtable_00010B74_7C *m_7c;  // +0x7c, classgrow: game access sites
-    void *m_80;  // fieldinfer: +0x80, 1 fn (asm)
-    u8 unk_84[0xc];
-    u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
-    u8 unk_94[0x4];
+    Unk_main_vtable_005DD490 m_80;  // +0x80..0x98: member object, the destructor destroys it
     Unk_DllPorocCase_vtable_00010B74_Poly *m_98;  // +0x98, 1 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010B74_Poly *m_9c;  // +0x9c, 1 fn, slots called 0x4
     void * m_a0;  // +0xa0, 1 fn
