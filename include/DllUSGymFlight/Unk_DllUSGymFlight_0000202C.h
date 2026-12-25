@@ -1,6 +1,7 @@
 #ifndef DLLUSGYMFLIGHT_UNK_DLLUSGYMFLIGHT_0000202C_H
 #define DLLUSGYMFLIGHT_UNK_DLLUSGYMFLIGHT_0000202C_H
 #include "types.h"
+// the tagged work buffer at +0x12ec: 0x0045BCFC(res, id) clears it and sets the id, 0x0045BD74(res, id) returns its data
 struct Unk_DllUSGymFlight_202C_Res {
     u32 unk_0;
     s32 m_4;
@@ -17,21 +18,23 @@ struct Unk_DllUSGymFlight_202C_Owner {
     u8 unk_0[0x60];
     Unk_DllUSGymFlight_202C_Mid *m_60;
 };
-struct Unk_DllUSGymFlight_202C_Quad {
-    u32 m_0 : 8;
-    u32 m_1 : 8;
-    u32 m_2 : 8;
-    u32 m_3 : 8;
-};
-struct Unk_DllUSGymFlight_202C_Pair {
-    u16 m_0 : 8;
-    u16 m_1 : 8;
-};
+// g6t3447: what the gym keeps in the save work with id 0x14: 14 single bytes (the game copies them as 12 + 2 bytes
+// from an unaligned struct and inserts each default value into a register one byte at a time)
 struct Unk_DllUSGymFlight_202C_Rec {
-    Unk_DllUSGymFlight_202C_Quad m_0;
-    Unk_DllUSGymFlight_202C_Quad m_4;
-    Unk_DllUSGymFlight_202C_Quad m_8;
-    Unk_DllUSGymFlight_202C_Pair m_c;
+    u8 m_0;
+    u8 m_1;
+    u8 m_2;
+    u8 m_3;
+    u8 m_4;
+    u8 m_5;
+    u8 m_6;
+    u8 m_7;
+    u8 m_8;
+    u8 m_9;
+    u8 m_a;
+    u8 m_b;
+    u8 m_c;
+    u8 m_d;
 };
 struct Unk_DllUSGymFlight_202C {
     u32 unk_0;
