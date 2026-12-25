@@ -10,6 +10,21 @@ struct Unk_main_vtable_005DB818_Entry {
     u32 m_0[4];
 };
 
+// the array of this class destroys its elements (code.bin 0x00541858)
+namespace nw { namespace ut {
+template <> inline AllocMoveArray<Unk_main_vtable_005DB818_Entry>::~AllocMoveArray() {
+    Unk_main_vtable_005DB818_Entry *begin = m_Elements;
+    Unk_main_vtable_005DB818_Entry *end = m_End;
+    for (Unk_main_vtable_005DB818_Entry *it = begin; it < end; ++it) {
+        m_Elements[it - begin].~Unk_main_vtable_005DB818_Entry();
+    }
+    m_End = m_Elements;
+    if (m_Allocator != 0 && m_Elements != 0) {
+        m_Allocator->Free(m_Elements);
+    }
+}
+} }
+
 // what the factory at code.bin 0x005416DC reads: whether the array has a fixed count, and the count
 struct Unk_main_vtable_005DB818_Setup {
     u8 m_0;

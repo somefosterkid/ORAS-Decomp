@@ -18,6 +18,9 @@ struct CharStrmReader {
     const void *mCharStrm;
     ReadNextCharFunc mReadFunc;
 
+    CharStrmReader() {}
+    explicit CharStrmReader(ReadNextCharFunc func) : mCharStrm(0), mReadFunc(func) {}
+
     void Set(const u16 *str) { mCharStrm = str; }
     const void *GetCurrentPos() const { return mCharStrm; }
     u16 Next() { return (this->*mReadFunc)(); }
@@ -41,7 +44,7 @@ struct Font {
     virtual Unk_FontCharWidths GetCharWidths(u16 code) const;  // +0x3c
     virtual void GetGlyph(Unk_FontGlyph *glyph, u16 code) const;  // +0x40
     virtual void vf17();
-    virtual void vf18();
+    virtual int GetEncoding() const;          // +0x48: 1 takes the reader of data_005B08A0
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
@@ -133,6 +136,12 @@ struct DispStringBuffer {
     GlyphRecord m_glyphs[1];   // +0x28, m_capacity of them
 };
 
+// where the next glyph goes; copied as one object (code.bin 0x0054CA04)
+struct CursorPos {
+    f32 x;
+    f32 y;
+};
+
 struct TextWriter {
     // mDrawFlag: how lines are placed against the widest one, and where the cursor is left
     enum DrawFlag {
@@ -151,8 +160,7 @@ struct TextWriter {
     u8 mGradationMode;           // +0x20
     f32 mScaleX;       // +0x24
     f32 mScaleY;       // +0x28
-    f32 mCursorX;      // +0x2c
-    f32 mCursorY;      // +0x30
+    CursorPos mCursor; // +0x2c
     f32 mCursorZ;      // +0x34
     f32 mFixedWidth;   // +0x38
     const Font *mFont; // +0x3c
@@ -169,12 +177,12 @@ struct TextWriter {
 
     ~TextWriter() { sub_removed(this); }
 
-    f32 GetCursorX() const { return mCursorX; }
-    f32 GetCursorY() const { return mCursorY; }
-    void SetCursorX(f32 x) { mCursorX = x; }
-    void SetCursorY(f32 y) { mCursorY = y; }
-    void MoveCursorX(f32 dx) { mCursorX += dx; }
-    void MoveCursorY(f32 dy) { mCursorY += dy; }
+    f32 GetCursorX() const { return mCursor.x; }
+    f32 GetCursorY() const { return mCursor.y; }
+    void SetCursorX(f32 x) { mCursor.x = x; }
+    void SetCursorY(f32 y) { mCursor.y = y; }
+    void MoveCursorX(f32 dx) { mCursor.x += dx; }
+    void MoveCursorY(f32 dy) { mCursor.y += dy; }
 
     int GetFontLineFeed() const { return mFont != NULL ? mFont->GetLineFeed() : 0; }
     f32 GetLineHeight() const { return mLineSpace + GetFontLineFeed() * mScaleY; }
@@ -182,6 +190,13 @@ struct TextWriter {
 
 }  // namespace font
 }  // namespace nw
+
+// only the member at +0x18 is known: the reader of one of the encodings
+struct Unk_data_005B08A0 {
+    u8 m_0[0x18];
+    nw::font::CharStrmReader::ReadNextCharFunc m_18;
+};
+extern const Unk_data_005B08A0 data_005B08A0;
 
 // nw::font::Font::GetCharStrmReader (main 0x004C4674): the reader for the font's encoding.
 // charType is never read: its type picks the overload for the string's characters (both text writers pass 0)
