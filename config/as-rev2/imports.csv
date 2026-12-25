@@ -5231,7 +5231,7 @@ DllField,00002018,code.bin,004A6328,004A652C,sub_004A652C,anon,moved
 DllField,00002020,code.bin,003F4A3C,003F4DA8,sub_003F4DA8,anon,moved
 DllField,00002028,code.bin,00374C54,00374EE0,Unk_main_vtable_005DDA20D1Ev,anon,moved
 DllField,00002030,code.bin,003F4BB4,003F4F20,sub_003F4F20,anon,moved
-DllField,00002038,code.bin,00372728,003729B4,_ZN24Unk_main_vtable_005DD9BC2v3EiiP30Unk_main_vtable_005DD9BC_Owneri,anon,moved
+DllField,00002038,code.bin,00372728,003729B4,_ZN24Unk_main_vtable_005DD9BC2v3EPvS0_P30Unk_main_vtable_005DD9BC_Owneri,anon,moved
 DllField,00002040,code.bin,004E32F4,004E34F8,sub_004E34F8,anon,moved
 DllField,00002048,code.bin,003F5038,003F53A4,sub_003F53A4,anon,moved
 DllField,00002050,code.bin,0036EB44,0036EDD0,sub_0036EDD0,anon,moved
@@ -14574,7 +14574,7 @@ DllSequence,000009A0,code.bin,00361478,003616B0,sub_003616B0,anon,moved
 DllSequence,000009A8,code.bin,003617D8,00361A10,sub_00361A10,anon,moved
 DllSequence,000009B0,code.bin,00398FC0,0039924C,sub_0039924C,anon,moved
 DllSequence,000009B8,code.bin,00372748,003729D4,_ZN3gfl3grp3g3d10H3dCommand10EndCommandEv,anon,moved
-DllSequence,000009C0,code.bin,00372728,003729B4,_ZN24Unk_main_vtable_005DD9BC2v3EiiP30Unk_main_vtable_005DD9BC_Owneri,anon,moved
+DllSequence,000009C0,code.bin,00372728,003729B4,_ZN24Unk_main_vtable_005DD9BC2v3EPvS0_P30Unk_main_vtable_005DD9BC_Owneri,anon,moved
 DllSequence,000009C8,code.bin,0037A14C,0037A3D8,_ZN24Unk_main_vtable_005DDB28D1Ev,anon,moved
 DllSequence,000009D0,code.bin,00370778,00370A04,sub_00370A04,anon,moved
 DllSequence,000009D8,code.bin,004720A4,004722A8,sub_004722A8,anon,moved
