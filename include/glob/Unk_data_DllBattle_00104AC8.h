@@ -3,13 +3,14 @@
 #define INCLUDE_UNK_DATA_DLLBATTLE_00104AC8_H
 
 #include "types.h"
+namespace gfl { namespace grp { class RenderTargetController; } }
 struct Unk_data_DllBattle_00104AC8_C;
 struct Unk_data_DllBattle_00104AC8_4;
 
 // +0xc of the object at m_c: the pane set the waza view looks panes up in
 struct Unk_data_DllBattle_00104AC8_C {
     u8 unk_0[0xc];
-    void *m_c;
+    gfl::grp::RenderTargetController *m_c;
 };
 
 struct Unk_data_DllBattle_00104AC8 {
