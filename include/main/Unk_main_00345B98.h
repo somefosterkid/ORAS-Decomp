@@ -9,7 +9,14 @@
 #include "Unk_main_vtable_005DFA2C.h"
 #include "Unk_main_vtable_005DFA1C.h"
 
-struct Unk_main_00345B98_Pane;      // picture pane of a layout
+// picture pane of a layout; slot 4 is called by sub_main_00363028 (slots 0-3 are not named yet)
+struct Unk_main_00345B98_Pane {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(s32 index, u32 **value);
+};
 struct Unk_main_00345B98_Layout;    // one layout of the screen
 struct Unk_main_00345B98_Drawer;    // what sub_00365720 replaces textures with
 // two bytes that select the data file

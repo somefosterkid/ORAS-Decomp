@@ -4818,6 +4818,7 @@ where,symbol,source,key
 0x00362C58,sub_00362C58,src/main/unsorted/Unk_main_small_00353EDC.cpp,c7d767cdae658c01
 0x00362D1C,sub_main_00362D1C,src/main/autoport/main_00362AE4.cpp,2474300b4bd50a9e
 0x00362F5C,sub_00362F5C,src/main/unsorted/sub_00362F5C.cpp,4803197dd30fd543
+0x00363028,sub_main_00363028,src/main/g6t7135/main_00363028.cpp,587893a484c06de5
 0x003630BC,sub_main_003630BC,src/main/landlint/main_003630BC.cpp,5cf5e5e3ebcadf0d
 0x003630E8,sub_main_003630E8,src/main/landlint/main_003630E8.cpp,a294fdb898001217
 0x00363198,sub_00363198,src/main/unsorted/Unk_main_small_00353EDC.cpp,b37c5986f9a8e01c

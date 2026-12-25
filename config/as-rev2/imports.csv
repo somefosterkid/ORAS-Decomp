@@ -4422,7 +4422,7 @@ DllField,000006D0,code.bin,0034B10C,0034B344,sub_main_0034B344,anon,moved
 DllField,000006D8,code.bin,0017614C,001760D4,sub_001760D4,anon,moved
 DllField,000006E0,code.bin,0033BD44,0033BF2C,sub_0033BF2C,anon,moved
 DllField,000006E8,code.bin,00436A80,00436C68,sub_00436C68,anon,aligned
-DllField,000006F0,code.bin,00362DF0,00363028,sub_00363028,anon,moved
+DllField,000006F0,code.bin,00362DF0,00363028,sub_main_00363028,anon,moved
 DllField,000006F8,code.bin,00441E08,00441FF0,sub_main_00441FF0,anon,moved
 DllField,00000700,code.bin,0033BF40,0033C128,sub_0033C128,anon,moved
 DllField,00000708,code.bin,0033C1A4,0033C38C,sub_0033C38C,anon,moved
@@ -8186,7 +8186,7 @@ DllGameClearSave,00000288,code.bin,003A6500,003A678C,sub_003A678C,anon,moved
 DllGameClearSave,00000290,code.bin,00355D00,00355F38,sub_00355F38,anon,moved
 DllGameClearSave,00000298,code.bin,0033DDAC,0033DF94,sub_0033DF94,anon,moved
 DllGameClearSave,000002A0,code.bin,003617D8,00361A10,sub_00361A10,anon,moved
-DllGameClearSave,000002A8,code.bin,00362DF0,00363028,sub_00363028,anon,moved
+DllGameClearSave,000002A8,code.bin,00362DF0,00363028,sub_main_00363028,anon,moved
 DllGameClearSave,000002B0,code.bin,003621CC,00362404,sub_main_00362404,anon,moved
 DllGameClearSave,000002B8,code.bin,00361C7C,00361EB4,sub_00361EB4,anon,moved
 DllGameClearSave,000002C0,code.bin,003623D8,00362610,sub_00362610,anon,moved
@@ -11925,7 +11925,7 @@ DllPssCharaMenu,00000458,code.bin,004E6F54,004E7158,sub_004E7158,anon,moved
 DllPssCharaMenu,00000460,code.bin,004E6F64,004E7168,sub_main_004E7168,anon,moved
 DllPssCharaMenu,00000468,code.bin,0034AD44,0034AF7C,sub_0034AF7C,anon,moved
 DllPssCharaMenu,00000470,code.bin,0033B6C8,0033B8B0,sub_0033B8B0,anon,moved
-DllPssCharaMenu,00000478,code.bin,00362DF0,00363028,sub_00363028,anon,moved
+DllPssCharaMenu,00000478,code.bin,00362DF0,00363028,sub_main_00363028,anon,moved
 DllPssCharaMenu,00000480,code.bin,00360FD0,00361208,_ZN13Unk_Obj36120812sub_00361208Ev,anon,moved
 DllPssCharaMenu,00000488,code.bin,00360E78,003610B0,sub_main_003610B0,anon,moved
 DllPssCharaMenu,00000490,code.bin,0043D704,0043D8EC,sub_0043D8EC,anon,moved
