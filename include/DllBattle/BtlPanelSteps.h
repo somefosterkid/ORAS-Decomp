@@ -126,7 +126,8 @@ struct Btl_PanelMessage {
     u32 unk_0;
     u32 unk_4;
     u32 unk_8;
-    u8 unk_C[0xC];
+    u8 unk_C[8];
+    u32 unk_14;
 };
 
 // message entry whose first word is read as a byte (the move kind): tables DllBattle:DAD28 and DB0B0

@@ -1,6 +1,7 @@
 #ifndef DLLBATTLE_BTLAPP9D56C_H
 #define DLLBATTLE_BTLAPP9D56C_H
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
 struct Unk_main_Heap;
 // stack object built by sub_DllBattle_00000958 and released by sub_DllBattle_00000BA0 (0x78 bytes)
 struct Unk_DllBattle_ArcLocal9D56C {
@@ -29,4 +30,18 @@ struct Unk_DllBattle_App9D56C {
     u8 unk_fc[0xc];
     const void *m_108;
 };
+// the battle screens built on AppBase; what follows its 0xcc bytes is each screen's own
+struct Unk_DllBattle_vtable_000E5BC8_Poly;
+struct Unk_Tiny65_E;
+
+// DllBattle:00099244
+class Unk_DllBattle_App99244 : public Unk_DllBattle_vtable_000E5E8C {
+public:
+    u8 unk_CC[0x28];
+    gfl::grp::RenderTargetController *m_f4;
+    u8 unk_F8[4];
+    Unk_DllBattle_vtable_000E5BC8_Poly *m_fc;
+    Unk_Tiny65_E *m_100;
+};
+
 #endif
