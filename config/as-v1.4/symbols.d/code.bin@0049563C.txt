@@ -7,3 +7,5 @@ _ZN24Unk_main_vtable_005E194012sub_00497144EjPv = code.bin:0x00497144
 sub_00498E08 = code.bin:0x00498E08
 _ZN24Unk_main_vtable_005E1BF4D1Ev = code.bin:0x0049ED80
 _Z12sub_0049EF14v = code.bin:0x0049EF14
+_ZNK6netapp4http12NexHttpReply9GetStatusEv = code.bin:0x004AB14C
+_ZNK6netapp4http12NexHttpReply7GetBodyEv = code.bin:0x004AB154

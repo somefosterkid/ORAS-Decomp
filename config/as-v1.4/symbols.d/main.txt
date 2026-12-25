@@ -47,6 +47,7 @@ _ZTV24Unk_main_vtable_005DF96C = code.bin:0x005DF964
 Unk_main_vtable_005E022C = code.bin:0x005E022C
 Unk_main_vtable_005E023C = code.bin:0x005E023C
 Unk_main_vtable_005E0288 = code.bin:0x005E0288
+_ZTVN6netapp3pgl12PGLConnectorE = code.bin:0x005E0340
 _ZTVN6netapp3pss16PssActionManagerE = code.bin:0x005E035C
 _ZTV24Unk_main_vtable_005E0F04 = code.bin:0x005E0EFC
 _ZTV24Unk_main_vtable_005E1BF4 = code.bin:0x005E1BEC
