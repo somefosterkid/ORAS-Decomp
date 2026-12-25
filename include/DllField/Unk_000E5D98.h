@@ -3,11 +3,13 @@
 
 #include "types.h"
 
+struct Unk_DllField_struct_000935C8;
+
 class Unk_000E5D98 {
     u8 unk_0[0x100];
-    u32 m_100;
+    Unk_DllField_struct_000935C8 *m_100;
 public:
-    u32 f_DllField_000E5D98();
+    Unk_DllField_struct_000935C8 *f_DllField_000E5D98();
 };
 
 #endif

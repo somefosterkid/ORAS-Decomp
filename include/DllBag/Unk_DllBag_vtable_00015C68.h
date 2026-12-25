@@ -18,7 +18,7 @@ struct Unk_DllBag_MainSystemEnv {
     u32 m_10;
     u32 m_14;
     u32 m_18;
-    u32 m_1c;
+    void *m_1c;  // the item list
     u32 m_20;
     u32 m_24;
     u8 unk_28[0x4];

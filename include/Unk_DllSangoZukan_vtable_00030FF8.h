@@ -19,6 +19,14 @@ struct Unk_DllSangoZukan_Part62C {
     virtual ~Unk_DllSangoZukan_Part62C();
 };
 
+// 0x14-byte rows at +0x13a of the class below
+struct Unk_DllSangoZukan_Rec13A {
+    u8 unk_0[0x6];
+    u16 m_6;
+    u8 m_8;
+    u8 unk_9[0xb];
+};
+
 // Guessed class: only the offsets are the game's. Slots 0 and 1 are the destructors.
 struct Unk_DllSangoZukan_vtable_00030FF8 {
     virtual ~Unk_DllSangoZukan_vtable_00030FF8();
@@ -52,12 +60,16 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     u32 m_30;  // +0x30, classgrow: game access sites
     u32 m_34;  // +0x34, classgrow: game access sites
     u32 m_38;  // +0x38, classgrow: game access sites
-    u32 m_3c;  // +0x3c, classgrow: game access sites
+    void *m_3c;  // +0x3c, classgrow: game access sites
     void *m_40;  // fieldinfer: +0x40, 3 fn (asm)
     void *m_44;  // fieldinfer: +0x44, 2 fn (asm)
     void *m_48;  // fieldinfer: +0x48, 7 fn (asm)
     Unk_Rec_DllSangoZukan_vtable_00030FF8_4C m_4c;  // fieldinfer: +0x4c, 2 fn (membertypes: game copies 3 words as one object)
-    u8 unk_58[0x5bc];
+    u8 unk_58[0xe2];
+    Unk_DllSangoZukan_Rec13A m_13a[60];  // +0x13a, indexed by m_5ec
+    u8 unk_5ea[0x2];
+    s16 m_5ec;
+    u8 unk_5ee[0x26];
     Unk_Rec_DllSangoZukan_vtable_00030FF8_4C m_614;  // fieldinfer: +0x614, 2 fn (membertypes: game copies 3 words as one object)
     u8 unk_620[0xc];
     Unk_DllSangoZukan_Part62C *m_62c;  // +0x62c, owned: the destructor deletes it

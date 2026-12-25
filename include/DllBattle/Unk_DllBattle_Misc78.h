@@ -10,7 +10,6 @@ struct Unk_DllBattle_Item;
 // Fixed stack of six item pointers.
 struct Unk_DllBattle_Stack6 {
     Unk_DllBattle_Item* m_items[6];
-    u8 m_pad_to_18[0x18 - 6 * sizeof(Unk_DllBattle_Item*)];
     u8 m_count;
     void push(Unk_DllBattle_Item* item);
 };

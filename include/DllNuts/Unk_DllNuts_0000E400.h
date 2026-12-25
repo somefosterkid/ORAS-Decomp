@@ -9,8 +9,12 @@ struct Unk_DllNuts_Floats8 { f32 v[8]; };
 struct Unk_DllNuts_Rec2C { Unk_DllNuts_Floats8 f; Unk_DllNuts_Words3 w; };
 struct Unk_DllNuts_Frames3 { f32 v[3]; };  // start frame of each of the three models' bounce
 struct Unk_DllNuts_Frames4 { f32 v[4]; };  // frame of the cry by screen mode
+// what DllNuts:00000708 copies out of +0x24
+struct Unk_DllNuts_Rec24 { f32 v[8]; u32 m_20; };
 struct Unk_DllNuts_0000E400 {
-    u8 m_00[0x48];
+    u8 m_00[0x24];
+    Unk_DllNuts_Floats8 m_24;
+    u32 m_44;
     Unk_DllNuts_Rec2C m_48;
     Unk_DllNuts_Frames3 m_74;
     Unk_DllNuts_Frames4 m_80;

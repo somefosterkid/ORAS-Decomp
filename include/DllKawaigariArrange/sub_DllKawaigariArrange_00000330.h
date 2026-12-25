@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_DLLKAWAIGARIARRANGE_00000330_H
 
 #include "types.h"
+struct Unk_main_LytHolder;
 
-extern "C" u32 sub_DllKawaigariArrange_00000330(u32 a0);
+extern "C" u32 sub_DllKawaigariArrange_00000330(Unk_main_LytHolder *a0);
 
 #endif

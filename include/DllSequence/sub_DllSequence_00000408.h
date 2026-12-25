@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLSEQUENCE_SUB_DLLSEQUENCE_00000408_H
+#define INCLUDE_DLLSEQUENCE_SUB_DLLSEQUENCE_00000408_H
+
+#include "types.h"
+
+extern "C" u32 sub_DllSequence_00000408(u8 *data);
+
+#endif

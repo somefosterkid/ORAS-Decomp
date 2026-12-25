@@ -278,6 +278,7 @@ struct BtlPokeSet {
     u8 m_count;           // +0x6e
     u8 m_6f;               // +0x6f
     u8 m_cursor;          // +0x70
+    u8 m_71;              // +0x71: tested with m_6f (000697D0)
 
     void rewind() { m_cursor = 0; }
     // the i-th pokemon, 0 past the end

@@ -1,0 +1,10 @@
+#ifndef INCLUDE_DLLFIELDEVENTSECRETBASEMYBASEPC_SUB_DLLFIELDEVENTSECRETBASEMYBASEPC_00000460_H
+#define INCLUDE_DLLFIELDEVENTSECRETBASEMYBASEPC_SUB_DLLFIELDEVENTSECRETBASEMYBASEPC_00000460_H
+
+#include "types.h"
+struct Unk_InputPad;
+struct Unk_InputDeviceSet;
+
+extern "C" Unk_InputPad *sub_DllFieldEventSecretBaseMyBasePc_00000460(Unk_InputDeviceSet *devices, u32 index);
+
+#endif

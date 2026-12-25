@@ -148,6 +148,7 @@ public:
 class GridVector : public GridBase {
 public:
     GridVector(PositionContext ctx, const PositionRecord &rec);         // DllField 0x00086AF4
+    GridVector(PositionContext ctx) : GridBase(ctx) { sub_DllField_000869B0(&m_c); }
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();

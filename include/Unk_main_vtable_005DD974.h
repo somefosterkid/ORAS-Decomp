@@ -26,19 +26,36 @@ public:
 };
 
 // released with sub_0037432C(this, 0)
+// what +0x28 of the model object leads to (0x004CD104): 0x38-byte entries
+struct Unk_DDA20_Entry {
+    u8 m_0[0x34];
+    s32 *m_34;
+};
+struct Unk_DDA20_Res {
+    u8 m_0[0x40];
+    Unk_DDA20_Entry *m_40;
+};
+
 class Unk_main_vtable_005DDA20 {
 public:
+    Unk_main_vtable_005DDA20();  // 0x00374E7C
     virtual ~Unk_main_vtable_005DDA20();
-    u8 unk_4[0x8];
+    u32 m_4;
+    u32 m_8;
     void *m_c;  // +0xc, classgrow: game access sites
     void *m_10;  // +0x10, classgrow: game access sites
     u8 unk_14[0x8];
     void *m_1c;  // +0x1c, classgrow: game access sites
     u8 unk_20[0x8];
-    s32 m_28;  // +0x28, classgrow: game access sites
-    u8 unk_2C[0xc];
+    Unk_DDA20_Res *m_28;
+    u32 m_2c;
+    u32 m_30;
+    u32 m_34;
     u32 m_38;  // +0x38, classgrow: game access sites
-    u8 unk_3C[0x10];
+    u32 m_3c;
+    u32 m_40;
+    u32 m_44;
+    u32 m_48;
 };
 
 // holds a handle at +0x48 (nonzero when live) released with sub_0050B314

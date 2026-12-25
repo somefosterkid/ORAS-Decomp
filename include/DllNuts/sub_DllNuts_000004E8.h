@@ -1,0 +1,8 @@
+#ifndef INCLUDE_SUB_DLLNUTS_000004E8_H
+#define INCLUDE_SUB_DLLNUTS_000004E8_H
+#include "types.h"
+#include "Unk_main_LytUtil.h"
+struct Unk_main_LytHolder;
+#include "Vec3.h"
+extern "C" s32 sub_DllNuts_000004E8(Unk_main_LytUtil *lyt, Unk_main_LytHolder *layout, u32 pane, Vec3 *out);
+#endif

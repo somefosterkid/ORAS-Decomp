@@ -12,7 +12,18 @@
 //   base ...::WifiConnectListener at +0x8
 // secondary vptr at +0x4 (vtable DllHologramMail:0000F2B4, 9 slots)
 // secondary vptr at +0x8 (vtable DllHologramMail:0000F2E0, 4 slots)
-class Unk_DllHologramMail_vtable_0000F258 {
+struct Unk_DllHologramMail_F258_Base0 {
+    virtual void vf0();
+};
+struct Unk_DllHologramMail_F258_Base4 {
+    virtual void vfB4();
+};
+struct Unk_DllHologramMail_F258_Base8 {
+    virtual void vfB8();
+};
+class Unk_DllHologramMail_vtable_0000F258 : public Unk_DllHologramMail_F258_Base0,
+                                            public Unk_DllHologramMail_F258_Base4,
+                                            public Unk_DllHologramMail_F258_Base8 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -35,7 +46,7 @@ public:
     virtual void vf18(u32 a1, u32 a2);  // slot 18 (parameters: lower bound from code)
     virtual void vf19();  // slot 19
     virtual void vf20();  // slot 20
-    u8 unk_4[0x10];
+    u8 unk_C[0x8];
     void * m_14;  // +0x14, 3 fn
     u8 unk_18[0x8];
     void * m_20;  // +0x20, 6 fn

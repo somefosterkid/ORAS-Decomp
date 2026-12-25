@@ -5,13 +5,13 @@
 #include "types.h"
 #include "Unk_main_LytUtil.h"
 
-namespace gfl { namespace grp { class RenderTargetController; } }
+struct Unk_main_LytHolder;
 
 struct Unk_DllNuts_Anim54A0 {
     u8 unk_0[0x4];
     Unk_main_LytUtil m_4;
     u8 unk_c[0x4];
-    gfl::grp::RenderTargetController *m_10;
+    Unk_main_LytHolder *m_10;
     u8 unk_14[0x8];
     u8 m_1c;
 };

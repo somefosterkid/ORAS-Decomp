@@ -1,6 +1,7 @@
 #ifndef MAIN_UNK_SUB_MAIN_00362878_H
 #define MAIN_UNK_SUB_MAIN_00362878_H
 #include "types.h"
+#include "HeapNew.h"
 // Names are guesses; only the offsets are the game's.
 struct Unk_sub_main_00362878_Slot {
     s32 m_0;
@@ -17,8 +18,10 @@ struct Unk_sub_main_00362878_Self {
 };
 struct Unk_sub_main_00362878_Ctx {
     u32 m_0;
-    void *m_4;
+    Unk_main_Heap *m_4;
 };
+// array form of the heap new (code.bin 0x00123574)
+void *operator new[](size_t size, Unk_main_Heap *heap);
 // an 8 byte element list at +0x1c (0x003621C4)
 struct Unk_sub_main_003621C4_Item {
     u32 m_0;

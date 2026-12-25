@@ -3,10 +3,11 @@
 #define INCLUDE_UNK_DLLKAWAIGARIARRANGE_STRUCT_00003A74_H
 
 #include "types.h"
+struct Unk_main_LytHolder;
 
 struct Unk_DllKawaigariArrange_struct_00003A74 {
     u32 m_0;  // +0x0, classgrow: game access sites
-    u32 m_4;
+    Unk_main_LytHolder *m_4;
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites

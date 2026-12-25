@@ -11,6 +11,7 @@ struct Unk_main_flow_0019C348_A2;
 struct Unk_main_Nearby_003F323C;
 
 // module code.bin; vtable of 2 slots
+struct Unk_DllBox_PaneEntry_00012938;
 class Unk_main_vtable_005DF560 {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
@@ -96,12 +97,18 @@ public:
     u8 unk_20D[0x3];
     void * m_210;  // typeinfer: +0x210, 1 fn
     u8 unk_214[0x1dc];
-    u32 m_3f0;  // typeinfer: +0x3f0, 1 fn
-    u32 m_3f4;  // +0x3f4 (g6t204: from the per-function layouts)
-    u32 m_3f8;  // +0x3f8 (g6t204: from the per-function layouts)
-    u32 m_3fc;  // +0x3fc (g6t204: from the per-function layouts)
-    u32 m_400;  // +0x400 (g6t204: from the per-function layouts)
-    u8 unk_404[0x420];
+    Unk_DllBox_PaneEntry_00012938 *m_3f0;  // typeinfer: +0x3f0, 1 fn
+    Unk_DllBox_PaneEntry_00012938 *m_3f4;  // +0x3f4 (g6t204: from the per-function layouts)
+    Unk_DllBox_PaneEntry_00012938 *m_3f8;  // +0x3f8 (g6t204: from the per-function layouts)
+    Unk_DllBox_PaneEntry_00012938 *m_3fc;  // +0x3fc (g6t204: from the per-function layouts)
+    Unk_DllBox_PaneEntry_00012938 *m_400;  // +0x400 (g6t204: from the per-function layouts)
+    u8 unk_404[0xf0];
+    u8 m_4f4;  // +0x4f4 (DllBox ECCC)
+    u8 m_4f5;  // +0x4f5 (DllBox ECCC, FF80)
+    u8 m_4f6;  // +0x4f6 width
+    u8 m_4f7;  // +0x4f7 height
+    u8 m_4f8;  // +0x4f8
+    u8 unk_4F9[0x32b];
     u32 m_824;  // typeinfer: +0x824, 1 fn
     u32 m_828;  // typeinfer: +0x828, 1 fn
     u8 unk_82C[0x38];

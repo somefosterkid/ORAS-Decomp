@@ -4,6 +4,9 @@
 
 #include "types.h"
 
+class Unk_main_Heap;
+struct Unk_DllSangoZukan_ListOwner;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSangoZukan_vtable_00030AF4_Poly {
     virtual void vf0();
@@ -34,9 +37,9 @@ public:
     virtual void vf16();  // slot 16
     u8 m_4;  // +0x4, 12 fn
     u8 unk_5[0x3];
-    u32 m_8;  // +0x8, 1 fn
+    Unk_main_Heap *m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
-    void * m_10;  // +0x10, 2 fn
+    Unk_DllSangoZukan_ListOwner *m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 1 fn
     void * m_1c;  // +0x1c, 1 fn
@@ -45,7 +48,7 @@ public:
     u8 unk_25[0x3];
     u32 m_28;  // +0x28, 1 fn
     u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 1 fn
+    Unk_main_Heap *m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 3 fn

@@ -17,8 +17,10 @@ struct Unk_ContestStepFlags {
 struct Unk_ContestStepTarget {
     u8 unk_0[0xC];
     void* m_C;      // message data
-    u8 unk_10[8];
+    u8 unk_10[4];
+    void* m_14;     // window the string is printed in
     void* m_18;     // string buffer
+    void* m_1C;     // second string buffer
 };
 
 // One 16-byte entry of the table at +0x74; +8 is a flag word.
@@ -103,7 +105,8 @@ struct Unk_ContestStepTask {
     s32 m_first;      // +0x34, first index into the owner's play order
     u32 m_count;      // +0x38
     u32 m_base;       // +0x3C
-    u8 unk_40[0xC];
+    u8 unk_40[8];
+    u32 m_48;         // 0..9, drawn once per wait
     s32 m_4C;
     u8 unk_50[4];
     u8 m_54;

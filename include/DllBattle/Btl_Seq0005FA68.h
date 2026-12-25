@@ -107,7 +107,7 @@ struct Btl_Work0005FA68 {
     virtual void vf15();
     virtual void vf16();
     virtual Unk_00061A04_0007C71C *vf17();
-    virtual void vf18();
+    virtual Unk_00061A04_0007C71C *vf18();
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();

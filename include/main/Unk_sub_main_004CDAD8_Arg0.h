@@ -5,9 +5,10 @@
 #include "types.h"
 #include "Unk_main_vtable_005DDD98.h"
 
-// a slot item with two values at +8 (meaning unknown)
+// a slot item with a word at +4 and two values at +8 (meaning unknown)
 struct Unk_sub_main_004CDAD8_Value {
-    u8 unk_0[8];
+    u8 unk_0[4];
+    u32 m_4;
     u16 m_8;
     u16 m_a;
 };

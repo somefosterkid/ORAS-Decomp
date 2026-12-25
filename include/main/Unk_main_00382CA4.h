@@ -5,20 +5,11 @@
 #include "HeapNew.h"
 #include "main/Unk_sub_main_00167A7C_Arg0.h"
 
-struct Unk_Node_00382CA4 {
-    u8 pad_0[4];
-    u8 m_4;
-    u8 pad_5[0x3B];
-};
-
-struct Unk_NodeTable_00382CA4 {
-    Unk_Node_00382CA4 *m_0;
-    u16 m_4;
-};
+struct Unk_QuadImageList;
 
 struct Unk_Model_00382CA4 {
     u8 pad_0[8];
-    Unk_NodeTable_00382CA4 *m_8;
+    Unk_QuadImageList *m_8;
     u8 pad_C[0x28 - 0xC];
     u32 m_28;
     u32 m_2C;
@@ -62,20 +53,5 @@ struct Unk_Env_00382CA4 {
     u8 pad_0[4];
     Unk_main_Heap *m_4;
 };
-
-struct Unk_System_006173F0 {
-    u8 pad_0[0xD0];
-    void *m_D0;
-};
-
-static inline Unk_Node_00382CA4 *Unk_FindNode_00382CA4(const Unk_NodeTable_00382CA4 *t, u32 i) {
-    if (i < t->m_4) {
-        Unk_Node_00382CA4 *n = &t->m_0[i];
-        if (n->m_4) {
-            return n;
-        }
-    }
-    return 0;
-}
 
 #endif

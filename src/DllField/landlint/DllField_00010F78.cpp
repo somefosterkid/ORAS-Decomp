@@ -2,6 +2,7 @@
 //! DllField:0x00010F78 sub_DllField_00010F78
 #include "types.h"
 #include "DllField/Unk_DllField_117C8.h"
+#include "DllField/sub_DllField_00010F78.h"
 #include "DllField/Unk_DllField_MsgStart_00054308.h"
 #include "proto/sub_DllField_000003F8.h"
 #include "DllField/sub_DllField_00000590.h"

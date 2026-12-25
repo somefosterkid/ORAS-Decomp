@@ -1,6 +1,7 @@
 #ifndef INCLUDE_DLLSTATUS_UNK_DLLSTATUS_PAGE_H
 #define INCLUDE_DLLSTATUS_UNK_DLLSTATUS_PAGE_H
 #include "types.h"
+#include "Unk_main_vtable_005DD480.h"
 #include "DllStatus/Unk_DllStatus_vtable_000113F8.h"
 
 // A status-screen page state machine (DllStatus 0x3BE4/0xCC2C family). Only the offsets are the game's;
@@ -14,7 +15,8 @@ struct Unk_DllStatus_PageItem {
 
 // The page's work data (this->m_1C).
 struct Unk_DllStatus_PageWork {
-    u8 m_00[0x18];
+    Unk_main_vtable_005DD480 m_layout;  // +0x0, the layout holder
+    u8 unk_14[4];
     void* m_18;      // passed to sub_004C5278 / sub_0034B2E8
     void* m_1C;
     u8 m_20[0x30];

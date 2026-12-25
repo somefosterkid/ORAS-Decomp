@@ -14,9 +14,18 @@ struct Unk_ContestEntryTable {
     Unk_ContestEntry* m_8;
 };
 
+struct Unk_ContestRandom;
+
+struct Unk_ContestRandomHolder {
+    u8 unk_0[8];
+    Unk_ContestRandom* m_8;  // what sub_00175CEC draws from (a guess)
+};
+
 struct Unk_ContestJudgeOwner {
     u8 unk_0[0x38];
     Unk_ContestEntryTable* m_38;
+    u8 unk_3C[4];
+    Unk_ContestRandomHolder* m_40;
 };
 
 class Unk_ContestJudge {

@@ -2,13 +2,16 @@
 #define DLLCONFIG_CONFIGMENUVIEW_H
 #include "types.h"
 
+struct Unk_StrBuf_00139A34;
+struct Unk_main_vtable_005DE400;
+
 // object at ConfigMenuView + 0x2C; only the slot numbers are known
 struct ConfigHelpWindow {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(s32 text);
+    virtual void vf4(Unk_StrBuf_00139A34 *text);
     virtual void vf5();
 };
 
@@ -28,8 +31,8 @@ struct ConfigMenuView {
     s8 m_29;
     u8 unk_2a[2];
     ConfigHelpWindow *m_2c;
-    s32 m_30;                  // message handle of the current row
-    s32 m_34;
-    s32 m_38;
+    Unk_main_vtable_005DE400 *m_30; // message data of the current row
+    Unk_main_vtable_005DE400 *m_34;
+    Unk_main_vtable_005DE400 *m_38;
 };
 #endif

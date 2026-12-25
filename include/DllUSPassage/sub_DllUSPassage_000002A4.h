@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLUSPASSAGE_SUB_DLLUSPASSAGE_000002A4_H
+#define INCLUDE_DLLUSPASSAGE_SUB_DLLUSPASSAGE_000002A4_H
+
+#include "types.h"
+
+extern "C" u32 sub_DllUSPassage_000002A4(void *list);
+
+#endif

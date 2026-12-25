@@ -3,10 +3,12 @@
 
 #include "types.h"
 
+struct Unk_main_Heap;
+
 // Owner data of an effect node: m_4 is a heap id, m_8 a handle (names are guesses).
 struct HmEffectOwner {
     u8 unk_0[4];
-    s32 m_4;
+    Unk_main_Heap *m_4;
     s32 m_8;
 };
 

@@ -7,6 +7,10 @@
 struct Unk_sub_main_0034D964_Arg0 {
     u8 pad_0[8];
     void *m_8;
+    u8 pad_C[0x10];
+    u16 m_1C;  // row of data_005F3DC0
+    u8 pad_1E[0x16];
+    u8 m_34;
 };
 
 #endif

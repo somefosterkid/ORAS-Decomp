@@ -5,7 +5,7 @@
 #include "types.h"
 
 class Unk_main_LytUtil;
-namespace gfl { namespace grp { class RenderTargetController; } }
-extern "C" s32 sub_DllNuts_00000248(gfl::grp::RenderTargetController *target, u32 id);
+struct Unk_main_LytHolder;
+extern "C" s32 sub_DllNuts_00000248(Unk_main_LytHolder *target, u32 id);
 
 #endif

@@ -3,13 +3,14 @@
 #define INCLUDE_UNK_DLLKAWAIGARIARRANGE_THIS_00006268_H
 
 #include "types.h"
+struct Unk_main_LytHolder;
 
 // module DllKawaigariArrange; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   00006268 00006F80
 class Unk_DllKawaigariArrange_this_00006268 {
 public:
     u8 unk_0[0x4];
-    u32 m_4;  // 2 fn
+    Unk_main_LytHolder *m_4;  // 2 fn
     u8 unk_8[0x28];
     u32 m_30;  // 1 fn
     u8 unk_34[0x8];

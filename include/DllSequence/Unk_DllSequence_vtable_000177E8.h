@@ -24,8 +24,7 @@ public:
     virtual void vf11();  // slot 11 (parameters: lower bound from code)
     u32 m_2c;  // +0x2c, 1 fn
     s32 m_30;  // +0x30: 0..127, slot 9 converts it (g6t3056)
-    f32 m_34;  // +0x34, 2 fn
-    f32 m_38;  // +0x38, 2 fn
+    f32 m_34[2];  // +0x34: the value at the first frame and its change per frame
 };
 
 // 32-bit layout: 0x3c bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x77)

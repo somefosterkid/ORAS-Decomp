@@ -1,2 +1,3 @@
 # DllField@0007EF00: names for match.py (tools/g6/symbols.py add)
 _ZN23Unk_DllField_AreaPosJobC1EjjP23Unk_DllField_AreaPosKey = DllField:0x00086A0C
+_ZN5field8GridRailC1ENS_15PositionContextERKNS_14PositionRecordE = DllField:0x00091614

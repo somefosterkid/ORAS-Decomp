@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0013E984(void *t);
+extern "C" s32 sub_main_0013E984(const void *t);
 
 #endif

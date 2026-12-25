@@ -3,19 +3,24 @@
 #define INCLUDE_UNK_MAIN_STRUCT_00346554_H
 
 #include "types.h"
+#include "main/Unk_sub_main_003DE1FC.h"
+#include "main/Unk_sub_00453314_Arg0.h"
+struct Unk_main_Entry_00346554 {
+    u32 m_0;
+    u32 m_4;
+};
 
 struct Unk_main_struct_00346554 {
-    void *m_0;  // +0x0, classgrow: game access sites
-    u32 m_4;
-    u8 unk_8[0x1DC];
+    Unk_main_Entry_00346554 m_0[60];  // +0x0, 8-byte entries
+    u8 unk_1e0[4];
     s32 m_1e4;
     u32 m_1e8;  // +0x1e8, classgrow: game access sites
-    void *m_1ec;  // +0x1ec, classgrow: game access sites
-    void *m_1f0;  // +0x1f0, classgrow: game access sites
+    Unk_sub_00453314_Arg0 *m_1ec;  // +0x1ec, classgrow: game access sites
+    Unk_StrBuf_00139A34 *m_1f0;  // +0x1f0, classgrow: game access sites
     void *m_1f4;  // +0x1f4, classgrow: game access sites
-    void *m_1f8;  // +0x1f8, classgrow: game access sites
+    Unk_main_vtable_005DE400 *m_1f8;  // +0x1f8, classgrow: game access sites
     void *m_1fc;  // +0x1fc, classgrow: game access sites
-    void *m_200;  // +0x200, classgrow: game access sites
+    Unk_main_vtable_005DE400 *m_200;  // +0x200, classgrow: game access sites
     void *m_204;  // +0x204, classgrow: game access sites
 };
 

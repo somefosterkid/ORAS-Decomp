@@ -209,7 +209,7 @@ static inline Unk_DllBattle_4DE0C_Step6C *Ctor6C(void *mem, Unk_main_Heap *heap,
     return sub_DllBattle_00094558(mem, heap, res, c->m_80, o->m_9c4);
 }
 class Unk_DllBattle_4DE0C;
-extern "C" void *sub_DllBattle_0005F938(Unk_DllBattle_4DE0C *self, u32 index);
+extern "C" void *sub_DllBattle_0005F938(void *self, u32 index);
 
 class Unk_DllBattle_4DE0C {
 public:

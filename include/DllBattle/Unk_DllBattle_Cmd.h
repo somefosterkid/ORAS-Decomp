@@ -184,6 +184,7 @@ public:
     bool Step6DF0(int *seq, const u32 *args);
     bool Step6E84(int *seq, const u32 *args);
     bool Step86E4(int *seq, const u32 *args);
+    bool Step8B34(int *seq, const u32 *args);
     bool Step9B54(int *seq, const u32 *args);
     bool StepB050(int *seq, const u32 *args);
     bool Step7360(int *seq, const u32 *args);

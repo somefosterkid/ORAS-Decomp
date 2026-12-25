@@ -1,0 +1,5 @@
+#ifndef INCLUDE_DLLPOROCCASE_SUB_DLLPOROCCASE_00000534_H
+#define INCLUDE_DLLPOROCCASE_SUB_DLLPOROCCASE_00000534_H
+#include "types.h"
+extern "C" u32 sub_DllPorocCase_00000534(void *list);
+#endif
