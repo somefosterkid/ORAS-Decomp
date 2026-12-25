@@ -23,8 +23,12 @@ struct Unk_MoveModel_Target89C {
     u8 unk_0[0xE54];
     s8 m_state_e54;              // +0xE54: -1 = idle (0x004DDDF4 picks the 0.8 step then)
 };
+struct Unk_004E43CC;
+
 struct Unk_MoveModel_Link89C {
-    u8 unk_0[0x14];
+    u8 unk_0[8];
+    Unk_004E43CC* m_8;                       // +0x08: the table searched by 0x004E436C / 0x004E43CC
+    u8 unk_c[8];
     Unk_MoveModel_Target89C* m_target14;   // +0x14
 };
 
@@ -163,7 +167,9 @@ public:
 
 } }
 
+#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only */
 typedef char MoveModel_size_is_0xAB0[sizeof(field::mmodel::MoveModel) == 0xAB0 ? 1 : -1];
+#endif
 
 // the first table of the file at Unk_MoveModel_Owner8B4::m_3b04: the model ids that have an entry of their own
 struct Unk_MoveModel_IdList {
