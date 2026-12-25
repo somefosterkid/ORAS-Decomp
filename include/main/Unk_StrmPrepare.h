@@ -52,15 +52,13 @@ struct Unk_StrmTrack {
     u8 m_1;
     u8 m_2;
     u8 m_3;
-    u8 m_4;
-    u8 m_5;
-    u8 m_6;
-    u8 m_7;
+    u8 m_4;  // main send, 0..127
+    u8 m_5[2];  // effect sends
+    u8 m_7;  // low pass, 64: off
     u8 m_8;
     u8 m_9;
-    u8 m_a;
-    u8 m_b;
-    u8 m_c;
+    u8 m_a;  // number of channels
+    u8 m_b[2];  // channel indices, 0xff: none
 };
 
 // the same track as the archive stores it; its constructor is 0x001351E0
@@ -70,15 +68,13 @@ struct Unk_StrmInfoTrack {
     u8 m_1;
     u8 m_2;
     u8 m_3;
-    u8 m_4;
-    u8 m_5;
-    u8 m_6;
-    u8 m_7;
+    u8 m_4;  // main send, 0..127
+    u8 m_5[2];  // effect sends
+    u8 m_7;  // low pass, 64: off
     u8 m_8;
     u8 m_9;
-    u8 m_a;
-    u8 m_b;
-    u8 m_c;
+    u8 m_a;  // number of channels
+    u8 m_b[2];  // channel indices, 0xff: none
 };
 
 struct Unk_StrmData {
