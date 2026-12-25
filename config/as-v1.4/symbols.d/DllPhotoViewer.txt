@@ -1,0 +1,2 @@
+# DllPhotoViewer: names for match.py (tools/g6/symbols.py add)
+_ZN34Unk_DllPhotoViewer_vtable_0000238CC2Ev = code.bin:0x001E7D04
