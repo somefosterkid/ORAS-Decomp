@@ -5,6 +5,29 @@
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
 struct Unk_DllBoxSearch_vtable_000068BC_28;
+// the block the main system's source pointer leads to
+struct Unk_DllBoxSearch_SaveData {
+    u8 unk_0[0x13648];
+    u8 m_13648[0x1];
+};
+struct Unk_DllBoxSearch_SourceBlock {
+    Unk_DllBoxSearch_SaveData *m_base;
+};
+struct Unk_DllBoxSearch_Source {
+    u8 unk_0[0x1c];
+    Unk_DllBoxSearch_SourceBlock *m_block;
+};
+struct Unk_DllBoxSearch_ProcArgs {
+    u8 unk_0[0x14];
+    Unk_DllBoxSearch_Source *m_source;
+};
+struct Unk_DllBoxSearch_MainData {
+    void *m_0;  // the Proc's param
+    Unk_DllBoxSearch_Source *m_source;
+    void *m_8;
+    void *m_c;
+    u8 *m_10;
+};
 
 
 // module DllBoxSearch; vtable of 6 slots
@@ -19,11 +42,10 @@ public:
     virtual ~Unk_DllBoxSearch_vtable_000068BC();  // slots 4,5 (vtables.csv: D1 0x46E4, D0 0x46C4)
     // g6t964: built inline by the Proc ctor (DllBoxSearch:0000509C) on the Proc's heap
     Unk_DllBoxSearch_vtable_000068BC(void *param) : m_28(0) {
-        m_4 = param;
+        m_data.m_0 = param;
         m_18 = 0;
     }
-    void * m_4;  // +0x4, 1 fn: the Proc's param
-    u8 unk_8[0x10];
+    Unk_DllBoxSearch_MainData m_data;  // +0x4
     u32 m_18;  // +0x18
     u8 unk_1c[0xc];
     Unk_DllBoxSearch_vtable_000068BC_28 *m_28;  // +0x28, 2 fn

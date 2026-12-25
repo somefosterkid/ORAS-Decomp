@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLBOXSEARCH_SUB_DLLBOXSEARCH_000002F8_H
+#define INCLUDE_DLLBOXSEARCH_SUB_DLLBOXSEARCH_000002F8_H
+
+#include "types.h"
+
+extern "C" u32 sub_DllBoxSearch_000002F8(void);
+
+#endif
