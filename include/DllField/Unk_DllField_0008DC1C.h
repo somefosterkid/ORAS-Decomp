@@ -15,7 +15,7 @@ struct Unk_DllField_Rec15C {
     u8 m_1c[0x140];
 };
 
-struct Unk_DllField_Table15C {
+struct FieldEvTable {
     u8 m_0[0xd8];
     Unk_DllField_Rec15C *m_d8;
     u32 m_dc;         // number of records

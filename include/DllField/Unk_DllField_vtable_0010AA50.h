@@ -10,6 +10,7 @@ class Unk_DllField_vtable_0010AA50;
 
 // Member at +0x8 with a real destructor (code.bin:003A5E9C, empty); layout unknown past 8 bytes.
 struct Unk_DllField_AA50Member08 {
+    Unk_DllField_AA50Member08();  // DllField:00000860, called by 0x00070CF8
     ~Unk_DllField_AA50Member08();
     u32 m_00;
     u32 m_04;

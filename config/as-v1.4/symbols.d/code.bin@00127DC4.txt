@@ -9,6 +9,7 @@ _Z12sub_0012EF50PvPKv = code.bin:0x0012F098
 _ZN24Unk_main_vtable_005DC5ACC2Ev = code.bin:0x001364F0
 _ZN24Unk_main_vtable_005DDDB86SetFarEf = code.bin:0x00139564
 _ZN24Unk_main_vtable_005DDDB87SetNearEf = code.bin:0x001395E4
+_ZN25Unk_DllField_AA50Member08C1Ev = code.bin:0x001399F0
 _ZN28Unk_DllPssMessageWindow_PairC1Ev = code.bin:0x001399F0
 _ZN31Unk_DllPssMessageWindow_PairC2Ev = code.bin:0x001399F0
 _Z14Btl_Call139A34Pvjj = code.bin:0x00139A34
