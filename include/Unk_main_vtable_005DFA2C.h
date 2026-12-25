@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Unk_main_small_00353EDC.h"
+#include "HeapNew.h"
 
 // Unk_main_vtable_005DFA2C: owns a table object (+0xC) with a heap id (+4) and a bit mask (+0x20).
 // Names and types are guesses; only the offsets are the game's.
@@ -13,10 +14,12 @@ struct Unk_main_005DFA2C_Params {
     u8 m_3;
     u8 unk_4;
     s8 m_5;
+    u32 m_8;
 };
 
 class Unk_main_vtable_005DFA2C {
 public:
+    Unk_main_vtable_005DFA2C(Unk_main_Heap *heap, u32 deviceHeap, u32 count, void *archive, u32 extra);  // code.bin 0x0041F3B8
     virtual ~Unk_main_vtable_005DFA2C();  // slots 0,1
     virtual u32 vf2(u32 index, const Unk_main_005DFA2C_Params *p, u32 extra);
     virtual u32 vf3(u32 index);

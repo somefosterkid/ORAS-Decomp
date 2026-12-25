@@ -4,6 +4,7 @@
 
 #include "types.h"
 struct Unk_main_vtable_005DCC68_8;
+struct Unk_main_Heap;
 
 
 class Unk_main_flow_0047CCFC_A0;
@@ -14,7 +15,8 @@ class Unk_main_vtable_005D66D0;
 //   base ...::PlayerIconEventListener at +0x0
 class Unk_main_vtable_005DCC68 {
 public:
-    Unk_main_vtable_005DCC68(u32 a1, u32 a2);  // ctor code.bin:0033C1C4
+    // ctor code.bin 0x0033C3AC: what goes to +0x8, +0xc, +0x4, +0x14, +0x30 (30 bits), nothing, +0x28
+    Unk_main_vtable_005DCC68(Unk_main_Heap *heap, u32 deviceHeap, void *owner, Unk_main_flow_0047CCFC_A0 *source, u32 flags, u32 a6, u32 a7);
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
     virtual ~Unk_main_vtable_005DCC68();  // slots 2,3

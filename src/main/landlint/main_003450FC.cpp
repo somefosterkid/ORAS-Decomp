@@ -5,7 +5,7 @@
 Unk_main_vtable_005DCFC0::~Unk_main_vtable_005DCFC0()
 {
     if (m_7c) {
-        m_7c->vf3();
+        delete m_7c;
         m_7c = 0;
     }
     SafeDelete(m_80);

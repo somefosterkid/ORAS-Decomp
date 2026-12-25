@@ -1,0 +1,4 @@
+_ZN24Unk_main_vtable_005DCCE8C1EPvjj = code.bin:0x0033E184
+_ZN24Unk_main_vtable_005DCCE8C2EPvjj = code.bin:0x0033E184
+_ZN24Unk_main_vtable_005DCC68C1EP13Unk_main_HeapjPvP25Unk_main_flow_0047CCFC_A0jjj = code.bin:0x0033C3AC
+_ZN24Unk_main_vtable_005DFA2CC1EP13Unk_main_HeapjjPvj = code.bin:0x0041F3B8

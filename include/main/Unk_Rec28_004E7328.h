@@ -21,11 +21,18 @@ struct Unk_HeapOwner_00340E18 {
 };
 // The 0x28-byte record that code.bin 0x004E7328 copies out of its object; 0x00340E18 reads the fields
 struct Unk_Rec28_004E7328 {
-    u32 m_0[2];
+    u32 m_0;
+    // the partner Pokemon shown with an icon (0x00344B7C)
+    u32 m_species : 11;
+    u32 m_form : 5;
+    u32 m_sex : 2;
+    u32 m_4_18 : 14;
     u64 m_8_0 : 20;
     u64 m_8_20 : 20;
-    u64 m_8_40 : 24;
-    u64 m_10_0 : 41;
+    u64 m_8_40 : 17;  // two numbers of up to five digits, hidden when 0 (0x00344B7C)
+    u64 m_8_57 : 7;
+    u64 m_10_0 : 17;
+    u64 m_10_17 : 24;
     u64 m_10_41 : 17;
     u64 m_10_58 : 6;
     // six questions and the answer given to each (0x0034152C)
