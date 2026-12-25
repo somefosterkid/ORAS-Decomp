@@ -4947,7 +4947,7 @@ where,symbol,source,key
 0x0039E134,Unk_main_vtable_005DE154::~Unk_main_vtable_005DE154@D0,src/main/Unk_main_vtable_005DE154_D0.cpp,a4e1755995388c53
 0x0039E1B8,Unk_main_vtable_005DE154::~Unk_main_vtable_005DE154@D1,src/main/Unk_main_vtable_005DE154.cpp,e1dff086247e43f4
 0x0039E258,Unk_main_vtable_005DE168D0Ev,src/main/unsorted/DeletingDtors.cpp,e8f1883dd772b6ad
-0x0039E25C,sub_0039E25C,src/main/generated/tiny_002.cpp,b14f11c2e6560574
+0x0039E25C,Unk_main_vtable_005DE168D1Ev,src/main/unsorted/DeletingDtors.cpp,834553cd3616bd77
 0x0039EAD4,sub_0039EAD4,src/main/generated/family_004.cpp,ebc7b36aaa34b160
 0x0039FC20,_ZN24Unk_main_vtable_005DE1A04vf20Ev,src/main/landlint/O2/main_0039FC20.cpp,1dfa78c1f9536c9f
 0x0039FFC8,sub_0039FFC8,src/main/generated/tiny_002.cpp,74bebbdd2d1a42ba
