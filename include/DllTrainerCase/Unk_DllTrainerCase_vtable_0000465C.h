@@ -23,6 +23,7 @@ struct Unk_DllTrainerCase_vtable_0000465C_Poly {
 // secondary vptr at +0x20 (vtable DllTrainerCase:00004688, 2 slots)
 class Unk_DllTrainerCase_vtable_0000465C : public Unk_main_vtable_005D4794, public Unk_main_vtable_005DD490 {
 public:
+    Unk_DllTrainerCase_vtable_0000465C(u32 a1);  // DllTrainerCase:00000BC0
     virtual ~Unk_DllTrainerCase_vtable_0000465C();  // slots 0,1
     virtual u32 vf2();  // slot 2 (GameProc returns u32)
     virtual void vf3();  // slot 3
