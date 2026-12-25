@@ -55,6 +55,7 @@ struct RegexParser {
     RegexList<RegexState> m_states;
     RegexIter<RegexState> m_10;  // the end state
     RegexPool* m_pool;
+    u32 m_depth;  // open brackets
 };
 
 // The other forms of a character (up to three, 0 ends them).
