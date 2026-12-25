@@ -8,6 +8,7 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 struct Unk_main_vtable_005E04B0 {
+    Unk_main_vtable_005E04B0();  // ctor code.bin:00114F50
     virtual ~Unk_main_vtable_005E04B0();   // slots 0 and 1
     virtual void vf2();
     virtual bool vf3();
