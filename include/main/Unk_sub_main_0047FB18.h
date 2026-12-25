@@ -41,7 +41,7 @@ struct Unk_AtlasNode_0047FCE4 {
     Unk_AtlasNode_0047FCE4 *m_prev;
 };
 
-struct Unk_AtlasKey_0047FCE4;
+struct Unk_sub_004CF388_Arg0;
 
 // where one cell lies in the texture; the texture is stored turned by 90 degrees (0x0047FCE4)
 struct Unk_AtlasRect_0047FCE4 {
@@ -50,7 +50,7 @@ struct Unk_AtlasRect_0047FCE4 {
     s32 m_y;      // +0x08
     s32 m_width;  // +0x0c
     u32 m_10;
-    const Unk_AtlasKey_0047FCE4 *m_key;  // +0x14, what 0x004CF388 compares
+    Unk_sub_004CF388_Arg0 *m_key;  // +0x14, what 0x004CF388 compares
     u8 unk_18[0x14];
 };
 
@@ -84,5 +84,6 @@ struct Unk_sub_main_0047FB18_Arg0 {
     Unk_AtlasList_0047FCE4 m_c;
     Unk_Triple_0047FB18 m_18;
     Unk_QuadImage *m_24;
+    u32 m_28;  // cleared by 00480054
 };
 #endif

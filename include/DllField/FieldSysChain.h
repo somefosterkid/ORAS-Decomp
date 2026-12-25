@@ -93,8 +93,11 @@ public:
     u8 m_e8;
     u8 m_unkE9[0xF4 - 0xE9];
     u32 m_f4;
-    f32 m_f8;
-    u8 m_unkFC[0x1A4 - 0xFC];
+    u32 m_f8;
+    u8 m_unkFC[0x138 - 0xFC];
+    u32 m_138;                // copied to m_f4 (main 00483034)
+    u32 m_13c;                // copied to m_f8
+    u8 m_unk140[0x1A4 - 0x140];
     FieldRec m_1a4[2];        // the current and the next camera key
     u8 m_unk1F4[0x34C - 0x1F4];
     u32 m_34c;
