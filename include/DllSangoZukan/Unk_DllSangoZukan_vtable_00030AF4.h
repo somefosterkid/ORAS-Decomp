@@ -62,7 +62,8 @@ public:
     u32 m_284;  // +0x284, 1 fn
     u8 unk_288[0x28];
     f32 m_2b0;  // +0x2b0, 1 fn
-    u8 unk_2B4[0x18];
+    u8 unk_2B4[0x14];
+    void *m_2c8;  // +0x2c8
     void * m_2cc;  // +0x2cc, 1 fn
     u32 m_2d0;  // +0x2d0, 1 fn
     u32 m_2d4;  // +0x2d4, 1 fn
