@@ -7658,7 +7658,7 @@ DllFieldEventSecretBaseMyBasePc,00000218,DllUSSecretBase,0000CEF8,0000CEF8,f_Dll
 DllFieldEventSecretBaseMyBasePc,00000220,code.bin,004E358C,004E3790,sub_004E3790,anon,moved
 DllFieldEventSecretBaseMyBasePc,00000228,code.bin,003F1618,003F1984,sub_003F1984,anon,moved
 DllFieldEventSecretBaseMyBasePc,00000230,DllField,00093420,000934C8,f_DllField_000934C8,anon,moved
-DllFieldEventSecretBaseMyBasePc,00000238,DllUSSecretBase,00005330,00005330,f_DllUSSecretBase_00005330,anon,same
+DllFieldEventSecretBaseMyBasePc,00000238,DllUSSecretBase,00005330,00005330,sub_DllUSSecretBase_00005330,anon,same
 DllFieldEventSecretBaseMyBasePc,00000240,code.bin,0037128C,00371518,sub_00371518,anon,moved
 DllFieldEventSecretBaseMyBasePc,00000248,code.bin,00123480,001235A8,_Z12sub_001235A8jP13Unk_main_Heap,anon,moved
 DllFieldEventSecretBaseMyBasePc,00000250,code.bin,0012B5B0,0012B740,sub_0012B740,anon,moved
