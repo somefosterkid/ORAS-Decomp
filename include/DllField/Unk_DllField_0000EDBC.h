@@ -4,8 +4,8 @@
 #include "types.h"
 #include "Unk_FieldUnit_0016BD7C.h"
 
-class Unk_DllFieldSlots;
-typedef Unk_DllFieldSlots Unk_DllField_0000EDBC_View;
+class Unk_DllField_vtable_00106C94;
+typedef Unk_DllField_vtable_00106C94 Unk_DllField_0000EDBC_View;
 
 class Unk_DllField_0000EDBC {
 public:
