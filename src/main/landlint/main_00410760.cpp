@@ -28,12 +28,12 @@ extern "C" s32 sub_main_00410760(Unk_sub_main_00410760_Arg0 *arg0) {
     arg0->m_10.m_0 = 0;
     arg0->m_10.m_4 = 0;
     temp_r0_2 = (Unk_sub_main_00410760_temp_r0_2 *)((u8 *) (sub_main_00411080(&arg0->m_18) - 0x18));
-    temp_r0_2->m_20.m_0 = 0;
-    temp_r0_2->m_20.m_4 = 0;
+    temp_r0_2->m_20 = 0;
+    temp_r0_2->m_24 = 0;
     temp_r0_2->m_28 = 0;
     temp_r0 = (Unk_sub_main_00410760_temp_r0 *)((u8 *) (sub_main_0040B2D8(&temp_r0_2->m_2c) - 0x2C));
-    temp_r0->m_34.m_0 = 0;
-    temp_r0->m_34.m_4 = 0;
+    temp_r0->m_34 = 0;
+    temp_r0->m_38 = 0;
     temp_r0->m_3c = 0;
     return sub_main_0040AF2C(&temp_r0->m_40) - 0x40;
 }
