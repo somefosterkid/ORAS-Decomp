@@ -8,6 +8,8 @@
 struct Unk_main_vtable_005E1318_13C_8_0_1C_C {
     u8 m_0[0x4];
     u8 m_4;  // +0x4, bit 0 read by 0x004CD130
+    u8 m_5[0x3];
+    f32 m_8;  // +0x8, the upper limit 0x0039781C applies
 };
 struct Unk_main_vtable_005E1318_13C_8_0_1C {
     u8 m_0[0xC];
@@ -15,7 +17,7 @@ struct Unk_main_vtable_005E1318_13C_8_0_1C {
 };
 
 struct Unk_main_vtable_005E1318_13C_8_0 {
-    u8 pad_0[0x4];
+    virtual ~Unk_main_vtable_005E1318_13C_8_0();
     u8 pad_4[0x18];
     Unk_main_vtable_005E1318_13C_8_0_1C *m_1c;  // +0x1c, sharedobj
     u8 pad_20[0x8];

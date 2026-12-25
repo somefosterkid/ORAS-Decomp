@@ -1,21 +1,13 @@
 //! 0x00316D18 sub_main_00316D18
 #include "types.h"
-#include "main/Unk_sub_main_00316D18_Arg0_258_0.h"
-#include "main/Unk_sub_main_00316D18_Arg0_258.h"
-#include "main/Unk_sub_main_00316D18_Arg0.h"
-#include "main/Unk_sub_main_00316D18_var_r0.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include "main/Unk_CameraBlock_00316D18.h"
+#include "main/sub_main_00316D18.h"
 
-
-
-extern "C" void sub_main_00316D18(Unk_sub_main_00316D18_Arg0 *arg0, f32 arg_s0) {
-    Unk_sub_main_00316D18_var_r0 *var_r0;
-
-    var_r0 = (Unk_sub_main_00316D18_var_r0 *)(arg0->m_258->m_0->m_10(arg0->m_258));
-    if ((var_r0 != 0) && !(var_r0->m_0 & 0x80000000)) {
-        var_r0 = 0;
+extern "C" void sub_main_00316D18(nw::gfx::CameraNode *camera, f32 value)
+{
+    u32 *flags = const_cast<u32 *>(camera->m_ViewUpdater->v4());
+    if (flags != 0 && !(*flags & 0x80000000)) {
+        flags = 0;
     }
-    var_r0->m_14 = arg_s0;
+    reinterpret_cast<Unk_CameraBlock_00316D18 *>(flags)->m_14 = value;
 }

@@ -158,7 +158,7 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     ModelDrawEntry* m_70;  // +0x70
     u32 m_74;  // +0x74
     u8* m_78;  // +0x78, the layer of each material
-    void** m_7c;  // +0x7C, one per material
+    ModelShaderProgram** m_7c;  // +0x7C, one per material
     ModelTextureSet* m_80;  // +0x80, one per material
     F32x8 m_block84;  // +0x84, with m_blockA4 the model matrix (Unk_Mtx34)
     F32x4 m_blockA4;  // +0xA4
