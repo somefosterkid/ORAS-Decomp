@@ -104,8 +104,8 @@ struct Unk_sub_main_00410760_Arg0 {
     s32 m_8;
     Unk_main_vtable_005DF740 *m_c;  // imgdb::PictureDbRecord[m_8]
     Unk_Buf_00410694 m_10;
-    u8 m_18;
-    u8 pad_19[0x7];
+    s32 m_18;
+    u8 pad_1c[0x4];
     Unk_Buf_00410694 m_20;  // picture table as read from the file
     s32 m_28;  // capacity
     Unk_Pictures_0040B188 m_2c;

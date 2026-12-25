@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" void sub_main_00463474(s32 a0, s32 a1);
+struct Unk_IdLists;
+
+extern "C" void sub_main_00463474(Unk_IdLists *a0, s32 a1);
 
 #endif
