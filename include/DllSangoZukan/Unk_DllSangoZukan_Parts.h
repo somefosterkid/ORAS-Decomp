@@ -16,9 +16,10 @@ struct Unk_DllSangoZukan_Obj648 {
 };
 
 // the object at +0x6ac
+struct Unk_WazaOmoidashiList;
 struct Unk_DllSangoZukan_Obj6AC {
     u8 unk_0[0x18];
-    void *m_18;
+    Unk_WazaOmoidashiList *m_18;
     u8 unk_1c[0x10];
     f32 m_2c;
 };
