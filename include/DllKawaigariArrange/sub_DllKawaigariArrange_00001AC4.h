@@ -1,0 +1,9 @@
+#ifndef INCLUDE_DLLKAWAIGARIARRANGE_SUB_DLLKAWAIGARIARRANGE_00001AC4_H
+#define INCLUDE_DLLKAWAIGARIARRANGE_SUB_DLLKAWAIGARIARRANGE_00001AC4_H
+
+#include "types.h"
+
+struct Unk_DllKawaigariArrange_struct_00000648;
+extern "C" void sub_DllKawaigariArrange_00001AC4(Unk_DllKawaigariArrange_struct_00000648 *a0);
+
+#endif
