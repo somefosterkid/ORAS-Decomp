@@ -12,7 +12,7 @@ extern "C" Unk_main_Cue *sub_main_003DC218(Unk_main_struct_003DC218 *arg0, s32 a
     Unk_main_Cue *temp_r0;
 
     temp_r6 = arg0->m_54;
-    temp_r0 = (Unk_main_Cue *)sub_main_0052B284(arg0->m_18);
+    temp_r0 = sub_main_0052B284(arg0->m_18);
     sub_main_003FE85C((Unk_sub_main_003FEE80_Arg0 *)(temp_r6), arg1_c, temp_r0, 0);
     sub_main_004002D8(temp_r6, arg2);
     while (arg1_c == 0x7D0 || arg1_c == 0) { sub_00126174(0, 0, 0); break; }
