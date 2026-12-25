@@ -13,7 +13,7 @@ DllColosseum	41	41	6296	0	0	0	0
 DllCommWait	16	16	864	0	0	0	0
 DllCommendation	26	26	1364	0	0	0	0
 DllConfig	31	31	3004	0	0	0	0
-DllContest	226	226	21872	0	0	0	0
+DllContest	231	231	22996	0	0	0	0
 DllContestCommon	2	2	248	0	0	0	0
 DllContestOhirome	87	87	2624	0	0	0	0
 DllContestPhoto	36	36	1956	0	0	0	0
@@ -27,7 +27,7 @@ DllDialogCommon	29	29	1288	0	0	0	0
 DllEggDemo	25	25	2868	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	12	12	928	0	0	0	0
-DllField	4069	4069	262000	0	0	0	0
+DllField	4084	4084	264472	0	0	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	34	34	3348	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -82,7 +82,7 @@ DllSecretBaseQR	65	65	3312	0	0	0	0
 DllSequence	822	822	33828	0	0	0	0
 DllShinkaDemo	27	27	2764	0	0	0	0
 DllSkyTrip	82	82	7432	0	0	0	0
-DllSparring	216	216	14160	0	0	0	0
+DllSparring	217	217	14472	0	0	0	0
 DllSparringMenu	41	41	2960	0	0	0	0
 DllStartMenu	45	45	2576	0	0	0	0
 DllStatus	114	114	9836	0	0	0	0
@@ -142,6 +142,6 @@ DllUSSecretBase	368	368	22508	0	0	0	0
 DllUSShrine	16	16	708	0	0	0	0
 DllVSDemo	61	61	3568	0	0	0	0
 DllWazaOboe	60	60	5780	0	0	0	0
-DllWazaOmoidashi	86	86	8280	0	0	0	0
+DllWazaOmoidashi	89	89	9936	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	12804	12804	696440	0	0	0	0
+code.bin	12842	12842	700396	0	0	0	0
