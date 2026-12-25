@@ -2,21 +2,16 @@
 #define MAIN_UNK_MAIN_FILETASK_0036CCE4_H
 #include <stddef.h>
 #include "types.h"
+#include "HeapNew.h"
 // The request object that code.bin 0x0036CCE4 runs (one file system operation per call). Names are guesses.
-class Unk_main_Heap_0036CCE4 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual s32 vf7();
-};
+class Unk_main_Heap_0036CCE4 : public Unk_main_Heap {};  // its new takes the default alignment (slot 7)
+class Unk_main_vtable_005DD5B4;
 extern "C" void *sub_main_0012BB30(void *heap, s32 size, s32 align, s32 flag);
-inline void *operator new(size_t size, Unk_main_Heap_0036CCE4 *heap) throw() {
+inline void *AllocDefault(Unk_main_Heap *heap, const size_t &size) {
     return sub_main_0012BB30(heap, size, heap->vf7(), 1);
+}
+inline void *operator new(size_t size, Unk_main_Heap_0036CCE4 *heap) throw() {
+    return AllocDefault(heap, size);
 }
 struct Unk_main_FileTask_0036CCE4_Span {
     u32 m_0;
@@ -32,7 +27,8 @@ struct Unk_main_FileTask_0036CCE4_List {
 };
 struct Unk_main_FileTask_0036CCE4 {
     u64 m_0;
-    u8 unk_8[0xC];
+    u8 unk_8[8];
+    Unk_main_vtable_005DD5B4 *m_10;  // the thread that runs the task
     u8 m_14;            // operation
     u8 unk_15[3];
     Unk_main_Heap_0036CCE4 *m_18;
@@ -52,6 +48,9 @@ struct Unk_main_FileTask_0036CCE4 {
     void *m_45c;
     Unk_main_FileTask_0036CCE4_Buffer m_460;
     s32 m_468;          // last result
+
+    // starts the thread for the operation a3; nothing when it runs already
+    void f_0036C908(Unk_main_Heap_0036CCE4 *heap, u32 a2, u8 a3);
 };
 struct Unk_main_006173F0 {
     u8 unk_0[0x60];

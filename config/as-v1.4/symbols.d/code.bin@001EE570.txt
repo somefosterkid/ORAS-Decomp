@@ -1,4 +1,5 @@
 # code.bin@001EE570: names for match.py (tools/g6/symbols.py add)
+_ZN21Unk_sub_main_001F4238D2Ev = code.bin:0x001F4238
 _Z12sub_001F79ECP13Unk_ScopedRefi = code.bin:0x001F79EC
 _ZN24Unk_sub_0031F9F0_ProgramC1Ev = code.bin:0x001F9430
 _ZN24Unk_sub_0031F9F0_ProgramC2Ev = code.bin:0x001F9430

@@ -17,19 +17,19 @@ extern "C" void sub_main_0036C0B8(Unk_main_vtable_005DD534 *param_1)
   byte bVar1;
   undefined4 uVar2;
   
-  if (param_1->unk_28_t[9] != 0) {
-    uVar2 = sub_main_001F7BEC(&param_1->m_10);
-    *(undefined4 *)(param_1->unk_28_t + 4) = uVar2;
-    bVar1 = sub_main_0036BD98(param_1->unk_28_t + 4);
-    param_1->unk_28_t[8] = bVar1;
-    param_1->unk_28_t[9] = 0;
+  if (param_1->m_31 != 0) {
+    uVar2 = sub_main_001F7BEC(&param_1->m_stream.m_8);
+    param_1->m_2c = uVar2;
+    bVar1 = sub_main_0036BD98(&param_1->m_2c);
+    param_1->m_30 = bVar1;
+    param_1->m_31 = 0;
   }
-  if ((param_1->m_10 & 0xfffffffe) != 0) {
-    if ((param_1->m_10 & 1) != 0) {
+  if ((param_1->m_stream.m_8 & 0xfffffffe) != 0) {
+    if ((param_1->m_stream.m_8 & 1) != 0) {
       sub_main_00146078();
     }
-    sub_main_0012403C((byte *)(param_1->m_10 & 0xfffffffe));
-    param_1->m_10 = 0;
+    sub_main_0012403C((byte *)(param_1->m_stream.m_8 & 0xfffffffe));
+    param_1->m_stream.m_8 = 0;
   }
   param_1->m_24 = 0;
   return;
