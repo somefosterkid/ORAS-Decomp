@@ -16,7 +16,7 @@ class Unk_main_vtable_005E1930;
 // RTTI: app::tool::ZukanNavi
 class Unk_main_vtable_005DD460 {
 public:
-    Unk_main_vtable_005DD460(u32 a1);  // ctor code.bin:003607AC
+    Unk_main_vtable_005DD460(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor code.bin:003607AC
     virtual ~Unk_main_vtable_005DD460();  // slots 0,1
     Unk_main_vtable_005E1930 *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8;  // +0x8, 1 fn
