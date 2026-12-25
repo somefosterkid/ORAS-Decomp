@@ -1,20 +1,12 @@
 #ifndef UNK_DLLBATTLE_4DE0C_H
 #define UNK_DLLBATTLE_4DE0C_H
 #include "types.h"
+#include "DllBattle/BtlPokeSelectParam.h"
 
 // The object built into Unk_DllBattle_Sub190 at +0x144 (DllBattle:0x0004DE0C and its callees).
 class Unk_main_Heap;
 struct Unk_f_DllBattle_000D1FC4_Arg0;
 
-struct Unk_DllBattle_4DE0C_Param {  // 16 bytes, Sub190 +0x1c8
-    Unk_f_DllBattle_000D1FC4_Arg0 *m_0;
-    u8 m_4;
-    u8 m_5;  // selects the single step
-    u8 m_6;  // id looked up in the entries
-    u8 m_7;
-    u32 m_8;
-    u32 m_c;
-};
 
 struct Unk_DllBattle_4DE0C_Entry {
     u8 m_0;

@@ -17,8 +17,6 @@ struct Unk_DllField_vtable_0010AEB8_Poly {
 
 // +0x40..+0x4f: what lies between the matching-lib base and the two listeners (a base without vtable)
 struct Unk_DllField_AEB8_Base40 {
-    Unk_DllField_vtable_0010AEB8_Poly *m_40;  // +0x40, 1 fn, slots called 0x8
-    u8 unk_44[0xc];
 };
 // helper object owned at +0x6c: only its virtual destructor is known
 struct Unk_DllField_AEB8_Owned {

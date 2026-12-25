@@ -3,6 +3,7 @@ g_unk_halt_arg = code.bin:0x005A55FC
 g_HmEffectParamTemplate = code.bin:0x005A56DC
 _ZTV24Unk_main_vtable_005D46A4 = code.bin:0x005D469C
 _ZTV27Unk_DllField_Event_00095CE8 = code.bin:0x005D471C
+_ZTT28Unk_main_FileStream_0041457C = code.bin:0x005D4970
 _ZTV24Unk_main_vtable_005D4C80 = code.bin:0x005D4C78
 _ZTV24Unk_main_vtable_005D7F08 = code.bin:0x005D7F00
 _ZTV24Unk_main_vtable_005D7F2C = code.bin:0x005D7F24

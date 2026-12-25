@@ -135,8 +135,8 @@ struct BackGround {
     u8 m_pad10A[2];
     f32 m_10c; // +0x10C
     Unk_Time64 m_110; // +0x110
-    u8 m_118; // +0x118
-    u8 m_119; // +0x119
+    bool m_118; // +0x118
+    bool m_119; // +0x119
     u8 m_11a; // +0x11A
     u8 m_pad11B[1];
     BGVec8 m_11c; // +0x11C
@@ -160,8 +160,8 @@ struct BackGround {
     s32 m_21c; // +0x21C
     u32 m_220[6]; // +0x220
     void *m_238[6]; // +0x238 heap blocks
-    u8 m_250; // +0x250
-    u8 m_251; // +0x251
+    bool m_250; // +0x250
+    bool m_251; // +0x251
     u8 m_pad252[2];
     u32 m_254; // +0x254 load state
     u8 m_258; // +0x258

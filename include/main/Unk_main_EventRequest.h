@@ -31,6 +31,7 @@ struct Unk_main_EventState {
 struct Unk_main_EventPlayer {
     u8 unk_00[0x19];
     u8 m_19;
+    u8 Get19() const;  // removed getter of m_19
 };
 struct Unk_main_EventScreen {
     u8 unk_00[0x3c];
