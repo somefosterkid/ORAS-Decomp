@@ -9484,7 +9484,7 @@ DllHologramMail,000008F0,code.bin,0033D87C,0033DA64,sub_0033DA64,anon,moved
 DllHologramMail,000008F8,code.bin,00361180,003613B8,sub_003613B8,anon,moved
 DllHologramMail,00000900,code.bin,004A74E0,004A76E4,sub_main_004A76E4,anon,moved
 DllHologramMail,00000908,code.bin,001EAEF4,001EB0E0,sub_main_001EB0E0,anon,moved
-DllHologramMail,00000910,code.bin,001EB638,001EB824,sub_001EB824,anon,moved
+DllHologramMail,00000910,code.bin,001EB638,001EB824,sub_main_001EB824,anon,moved
 DllHologramMail,00000918,code.bin,001EAF58,001EB144,sub_main_001EB144,anon,moved
 DllHologramMail,00000920,code.bin,003AB55C,003AB7E8,sub_003AB7E8,anon,moved
 DllHologramMail,00000928,code.bin,003ACBC8,003ACE54,sub_main_003ACE54,anon,moved
