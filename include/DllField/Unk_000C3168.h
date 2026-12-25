@@ -14,7 +14,9 @@ struct Unk_000C3168_Vec4 : Vec4 {
 };
 
 struct Unk_000C3168_Res {
-    u8 m_0[0x1a0];
+    u8 m_0[0x198];
+    f32 m_198;
+    u32 m_19c;
     f32 m_1a0;
 };
 
