@@ -17,6 +17,10 @@ void sub_removed(const void *)
 void sub_removed(const void *, int)
 {
 }
+//!removed _Z11sub_removedPKvS0_
+void sub_removed(const void *, const void *)
+{
+}
 //!removed _Z11sub_removediii
 void sub_removed(int, int, int)
 {
