@@ -119,7 +119,9 @@ struct Unk_DllBattle_FxObj {
     Unk_DllBattle_FxEntity** m_44c[5];
     s32 m_460[5];
     Unk_DllBattle_FxSlot* m_474[1];
-    u8 m_pad478[0x6d4 - 0x478];
+    u8 m_pad478[0x490 - 0x478];
+    u8 m_490;                            // argument of 0x0008856C (g6t5065)
+    u8 m_pad491[0x6d4 - 0x491];
     s32 m_6d4;                           // m_118 index picked by target 100
     s32 m_6d8;                           // m_118 index picked by target 101
 };
