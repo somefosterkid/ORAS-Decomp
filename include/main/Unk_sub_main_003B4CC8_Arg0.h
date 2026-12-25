@@ -21,7 +21,7 @@ struct Unk_sub_main_003B4CC8_Arg0 {
     }
     void SetPP(u32 i, u8 v) {
         u32 m = MaxPP(i);
-        m = v <= m ? v : m;
+        m = m < v ? m : v;
         sub_main_0014F530(m_accessor, i, m);
     }
     void AddPP(int i, u8 add) {
