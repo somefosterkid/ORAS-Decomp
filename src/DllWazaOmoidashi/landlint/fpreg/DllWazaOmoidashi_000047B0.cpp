@@ -18,22 +18,22 @@
 #include "proto/sub_DllWazaOmoidashi_00000188.h"
 
 extern "C" void sub_DllWazaOmoidashi_000047B0(Unk_DllWazaOmoidashi_struct_00002A70 *self) {
-    s32 iVar1;
-    Unk_InputDeviceSet *uVar3;
-    Unk_InputPad *uVar4;
+    s32 value;
+    Unk_InputDeviceSet *inputDeviceSet;
+    Unk_InputPad *inputPad;
     Unk_InputStick *stick;
-    iVar1 = sub_DllWazaOmoidashi_00000180(self);
-    if (iVar1 != 0) {
+    value = sub_DllWazaOmoidashi_00000180(self);
+    if (value != 0) {
         sub_DllWazaOmoidashi_000029F8(self);
         if (self->m_a1 != 0) {
             sub_DllWazaOmoidashi_000043A4(self);
-            iVar1 = sub_DllWazaOmoidashi_000029F8(self);
+            value = sub_DllWazaOmoidashi_000029F8(self);
             if (sub_DllWazaOmoidashi_000003E0(self->m_94) == 0) {
                 sub_DllWazaOmoidashi_000003E8();
-                uVar3 = sub_DllWazaOmoidashi_000003F0();
-                uVar4 = sub_DllWazaOmoidashi_000003F8(uVar3, 1);
-                stick = sub_DllWazaOmoidashi_00000400(uVar3, 0);
-                if (sub_DllWazaOmoidashi_00000408(uVar4, 2, 0) && sub_DllWazaOmoidashi_00000410(stick) == 0 && iVar1 == 0) {
+                inputDeviceSet = sub_DllWazaOmoidashi_000003F0();
+                inputPad = sub_DllWazaOmoidashi_000003F8(inputDeviceSet, 1);
+                stick = sub_DllWazaOmoidashi_00000400(inputDeviceSet, 0);
+                if (sub_DllWazaOmoidashi_00000408(inputPad, 2, 0) && sub_DllWazaOmoidashi_00000410(stick) == 0 && value == 0) {
                     sub_DllWazaOmoidashi_00000360(0x60001, 0, -1, 0);
                     self->m_b4 = 1;
                     sub_DllWazaOmoidashi_000029F8(self);

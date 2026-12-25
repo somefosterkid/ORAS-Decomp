@@ -9,7 +9,7 @@ extern "C" s32 sub_DllUSSecretBase_0000EFA4(SBRecordTable *self, u32 index) {
         sub_DllUSSecretBase_000001B0(0, 0, 0);
         return 0;
     }
-    SBRecord *record = &self->m_8[index];
+    SBRecord *record = &self->m_8[index];  // needed for the match
     if (record->m_14 == 2) {
         return 1;
     } else {

@@ -16,7 +16,7 @@ extern "C" void sub_DllUSSecretBase_00006A20(Unk_DllUSSecretBase_vtable_00013244
     Unk_SBScriptWork *work = ref->m_0;
     Unk_Record *record = sub_DllUSSecretBase_000002A8(work)->m_c;
     FieldMoveMapData *map = work->m_10C;
-    {
+    {  // needed for the match
         FieldMoveQuery query;
         Vec3 v;
         if (mode == 0) {

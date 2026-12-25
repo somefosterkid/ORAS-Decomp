@@ -10,12 +10,12 @@ extern "C" void sub_DllUSSecretBase_000088A0(Unk_DllUSSecretBase_vtable_00012494
     fX0 = self->m_0c.x;
     fX1 = self->m_18.x;
     fY0 = self->m_0c.y;
-    float fY0_l = fY0;
+    float fY02 = fY0;  // needed for the match
     fY1 = self->m_18.y;
     fZ0 = self->m_0c.z;
     fZ1 = self->m_18.z;
     pos.x = fX0 + fX1;
-    pos.y = fY0_l + fY1;
+    pos.y = fY02 + fY1;
     pos.z = fZ0 + fZ1;
     sub_DllUSSecretBase_000001A0(reinterpret_cast<Unk_main_vtable_005DDFFC *>(self->m_34), &pos);
 }

@@ -24,6 +24,6 @@ extern "C" void sub_DllSkyTrip_0000C5A4(Unk_DllSkyTrip_vtable_0000DFCC *self)
         ang = -sub_DllSkyTrip_000002D0(dir.z);
     }
     rot.y = ang;
-    Unk_DllSkyTrip_vtable_0000DFCC *self_c = self;
-    self_c->m_rot = rot;
+    Unk_DllSkyTrip_vtable_0000DFCC *self2 = self;  // needed for the match
+    self2->m_rot = rot;
 }

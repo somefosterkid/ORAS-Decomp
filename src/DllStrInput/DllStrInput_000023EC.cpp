@@ -11,13 +11,12 @@ extern "C" void sub_DllStrInput_000023EC(StrInputScreen *self, s32 mode) {
             return;
         }
     }
-    StrInputWork *work = in->m_0;
-    const u16 *text = work->m_18;
+    const u16 *text = in->m_0->m_18;
     if (text != 0) {
         sub_DllStrInput_00000348(in->m_chars, text);
         return;
     }
-    if (work->m_14 != 0) {
-        sub_DllStrInput_00000348(in->m_chars, sub_DllStrInput_00000350(work->m_14));
+    if (in->m_0->m_14 != 0) {
+        sub_DllStrInput_00000348(in->m_chars, sub_DllStrInput_00000350(in->m_0->m_14));
     }
 }

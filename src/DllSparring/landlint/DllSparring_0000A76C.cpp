@@ -11,10 +11,10 @@ extern "C" void sub_DllSparring_0000A76C(SparringIconPlacer *self, s32 idx, cons
     s32 y;
     Vec3 p;
     Vec3 out;
-    Vec3 *pp = &p;
-    Vec3 *po = &out;
-    s32 *px = &x;
-    s32 *py = &y;
+    Vec3 *pp = &p;  // needed for the match
+    Vec3 *po = &out;  // needed for the match
+    s32 *px = &x;  // needed for the match
+    s32 *py = &y;  // needed for the match
     Copy(pp, pos);
     void *a = sub_DllSparring_000002F8(self->m_handle);
     s32 b = sub_DllSparring_00000300(self->m_handle, 0);

@@ -9,33 +9,31 @@
 #include "DllTownmap/sub_DllTownmap_00000568.h"
 #include "DllTownmap/sub_DllTownmap_000003E8.h"
 
-extern "C" s32 sub_DllTownmap_00003D34(Unk_DllTownmap_vtable_0000F284 *arg0) {
+extern "C" s32 sub_DllTownmap_00003D34(Unk_DllTownmap_vtable_0000F284 *object) {
     Unk_InputStick *stick;
     Unk_InputPad *pad;
-    switch (arg0->m_8e) {
+    switch (object->m_8e) {
     case 0:
         sub_DllTownmap_000001C8(0x6000C, 0, -1, 0);
-        sub_DllTownmap_00000558(arg0->m_5c, 0, 0xD0, arg0->m_90);
-        sub_DllTownmap_00000278(arg0->m_5c, 0, 0xCD, 1);
-        arg0->m_8e = (u16)(arg0->m_8e + 1);
+        sub_DllTownmap_00000558(object->m_5c, 0, 0xD0, object->m_90);
+        sub_DllTownmap_00000278(object->m_5c, 0, 0xCD, 1);
+        object->m_8e = (u16)(object->m_8e + 1);
         break;
     case 1:
-        pad = sub_DllTownmap_00000560(arg0->m_84, 0);
-        {
-            Unk_InputStick *rc = sub_DllTownmap_000003E0(arg0->m_84, 0);
-            stick = rc;
-        }
+        pad = sub_DllTownmap_00000560(object->m_84, 0);
+        Unk_InputStick *rc = sub_DllTownmap_000003E0(object->m_84, 0);
+        stick = rc;
         if (sub_DllTownmap_00000568(pad, 0x10, 0) != 0 || sub_DllTownmap_00000568(pad, 0x20, 0) != 0 || sub_DllTownmap_000003E8(stick) != 0) {
             sub_DllTownmap_000001C8(0x60000, 0, -1, 0);
-            sub_DllTownmap_00000278(arg0->m_5c, 0, 0xCD, 0);
-            arg0->m_8e = (u16)(arg0->m_8e + 1);
+            sub_DllTownmap_00000278(object->m_5c, 0, 0xCD, 0);
+            object->m_8e = (u16)(object->m_8e + 1);
         }
         break;
     default:
         break;
     case 2:
-        arg0->m_8e = 0U;
-        arg0->m_80->l80_0(1);
+        object->m_8e = 0U;
+        object->m_80->l80_0(1);
         return 0;
     }
     return 2;

@@ -35,7 +35,7 @@ extern "C" s32 sub_DllUSGymElec_00003DCC(Unk_DllUSGymElec_vtable_00005198 *self)
     case 2: {
         Unk_GameDataRef3F0E34 *ref = self->m_4->m_60->m_1c;
         s32 same = Request(&ref->m_gameData->m_12EC, 0x13);
-        Unk_main_vtable_005E079C *work = &ref->m_gameData->m_12EC;
+        Unk_main_vtable_005E079C *work = &ref->m_gameData->m_12EC;  // needed for the match
         Unk_DllUSGymElec_State *state = sub_DllUSGymElec_0000025C(work, work->m_4);
         u8 on = 0;
         if (!(same == 0)) {
@@ -43,7 +43,7 @@ extern "C" s32 sub_DllUSGymElec_00003DCC(Unk_DllUSGymElec_vtable_00005198 *self)
         }
         self->m_14 = state;
         state->m_0 = on;
-        { u32 *step = &self->m_10; *step = 3; }
+        { u32 *step = &self->m_10; *step = 3; }  // needed for the match
     }
     case 3:
         return 1;

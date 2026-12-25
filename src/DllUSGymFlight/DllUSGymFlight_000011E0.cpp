@@ -6,18 +6,18 @@
 #include "DllUSGymFlight/sub_DllUSGymFlight_00000240.h"
 #include "DllUSGymFlight/sub_DllUSGymFlight_00000248.h"
 
-extern "C" void sub_DllUSGymFlight_000011E0(Unk_DllUSGymFlightVtable_00009848 *arg0, s32 arg1, Vec3 *arg2) {
-    void *temp_r5;
-    GymFlightModel *temp_r4;
+extern "C" void sub_DllUSGymFlight_000011E0(Unk_DllUSGymFlightVtable_00009848 *object, s32 index, Vec3 *pos) {
+    void *ptr;
+    GymFlightModel *obj;
 
-    if (arg0->m_1c == 0) {
+    if (object->m_1c == 0) {
         return;
     }
-    temp_r5 = sub_DllUSGymFlight_00000230(arg0->m_8)->m_34;
-    temp_r4 = arg0->m_1c[arg1];
-    if (temp_r4 != 0) {
-        sub_DllUSGymFlight_00000238(temp_r5, temp_r4, 0);
-        sub_DllUSGymFlight_00000240(temp_r5, temp_r4, 0);
-        sub_DllUSGymFlight_00000248(temp_r4, arg2);
+    ptr = sub_DllUSGymFlight_00000230(object->m_8)->m_34;
+    obj = object->m_1c[index];
+    if (obj != 0) {
+        sub_DllUSGymFlight_00000238(ptr, obj, 0);
+        sub_DllUSGymFlight_00000240(ptr, obj, 0);
+        sub_DllUSGymFlight_00000248(obj, pos);
     }
 }

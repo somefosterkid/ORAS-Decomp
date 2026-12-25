@@ -16,11 +16,11 @@ static inline void Move(Unk_DllTownmap_vtable_0000F4B4 *o, s32 n) {
     sub_DllTownmap_00000270(o, 0, 0x10, &v);
     SetPos(o, v, n);
 }
-extern "C" void sub_DllTownmap_00001CE4(Unk_DllTownmap_vtable_0000F1A4 *arg0, s32 arg1) {
-    Move(arg0->m_resa4, arg1);
-    if ((arg0->m_cc != 2) && (arg0->m_cc != 3)) {
+extern "C" void sub_DllTownmap_00001CE4(Unk_DllTownmap_vtable_0000F1A4 *object, s32 key) {
+    Move(object->m_resa4, key);
+    if ((object->m_cc != 2) && (object->m_cc != 3)) {
         return;
     }
-    sub_DllTownmap_000076AC(arg0, arg1);
-    sub_DllTownmap_000075D4(arg0, arg1);
+    sub_DllTownmap_000076AC(object, key);
+    sub_DllTownmap_000075D4(object, key);
 }

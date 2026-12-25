@@ -10,7 +10,7 @@ static __forceinline void StartMotion(SparringEnemy *actor, const int &motion)
   actor->v26(1);
   actor->v09(motion, 1, -1, 1);
 }
-extern "C" void sub_DllSparring_00010490(Unk_DllSparring_00010490_Obj *self, u32 param_2, const Unk_DllSparring_00010490_Place *place, u32 param_4)
+extern "C" void sub_DllSparring_00010490(Unk_DllSparring_00010490_Obj *self, u32 value, const Unk_DllSparring_00010490_Place *place, u32 value2)
 {
   if (!sub_DllSparring_0000AEC4(self->m_c, 0x25, 0)) {
     sub_DllSparring_0000D9CC(self->m_c, 0x25, 0);

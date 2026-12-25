@@ -28,7 +28,7 @@ extern "C" void sub_DllSkyTrip_000045D4(Unk_DllSkyTrip_this_000041CC *self) {
         f32 s = self->m_60;
         f32 y = dir.y * s;
         f32 z = dir.z * s;
-        {
+        {  // needed for the match
             f32 x = dir.x * s;
             f32 *px = &self->m_C.x;
             *px = *px + x;

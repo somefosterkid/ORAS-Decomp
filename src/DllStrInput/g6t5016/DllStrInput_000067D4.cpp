@@ -39,7 +39,7 @@ extern "C" s32 sub_DllStrInput_000067D4(StrInputCaret *self, Unk_InputTouch *inp
     u8 got = sub_DllStrInput_00000648(input);
     u8 held = got;
     if (!(held == 0)) {
-        Unk_InputTouch *touch = input;
+        Unk_InputTouch *touch = input;  // needed for the match
         sub_DllStrInput_00000638(touch, &x, &y);
         u32 pane = sub_DllStrInput_00000640(self->m_c, 0x6C, x, y, 1);
         u32 j = 0;

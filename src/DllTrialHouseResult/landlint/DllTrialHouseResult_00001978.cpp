@@ -3,40 +3,40 @@
 #include "DllTrialHouseResult/Unk_DllTrialHouseResult_Tables.h"
 #include "DllTrialHouseResult/sub_DllTrialHouseResult_00000328.h"
 #include "DllTrialHouseResult/sub_DllTrialHouseResult_00000330.h"
-extern "C" void sub_DllTrialHouseResult_00001978(Unk_DllTrialHouseResult_AnimOwner *arg0, s32 arg1, u32 arg2) {
-    u32 arg2_c = arg2;
-    s32 temp_r1;
-    u32 var_r4;
-    u32 var_r4_2;
-    u32 var_r4_3;
-    s32 *temp_r8;
-    var_r4 = 0;
-    s32 *p_data_DllTrialHouseResult_0000330C39 = data_DllTrialHouseResult_0000330C;
-    temp_r8 = p_data_DllTrialHouseResult_0000330C39 + 3;
-    if (arg1 != 0) {
+extern "C" void sub_DllTrialHouseResult_00001978(Unk_DllTrialHouseResult_AnimOwner *animOwner, s32 value, u32 value2) {
+    u32 count = value2;  // needed for the match
+    s32 value3;
+    u32 index;
+    u32 index2;
+    u32 index3;
+    s32 *ptr;
+    index = 0;
+    s32 *p_data_DllTrialHouseResult_0000330C39 = data_DllTrialHouseResult_0000330C;  // needed for the match
+    ptr = p_data_DllTrialHouseResult_0000330C39 + 3;
+    if (value != 0) {
         do {
-            sub_DllTrialHouseResult_00000328(arg0->m_14, p_data_DllTrialHouseResult_0000330C39[var_r4], 0);
-            var_r4 += 1;
-        } while (var_r4 < 3U);
-        var_r4_2 = 0;
+            sub_DllTrialHouseResult_00000328(animOwner->m_14, p_data_DllTrialHouseResult_0000330C39[index], 0);
+            index += 1;
+        } while (index < 3U);
+        index2 = 0;
         do {
-            sub_DllTrialHouseResult_00000330(arg0->m_14, temp_r8[var_r4_2], 0);
-            var_r4_2 += 1;
-        } while (var_r4_2 < 5U);
+            sub_DllTrialHouseResult_00000330(animOwner->m_14, ptr[index2], 0);
+            index2 += 1;
+        } while (index2 < 5U);
         return;
     }
     do {
-        sub_DllTrialHouseResult_00000330(arg0->m_14, p_data_DllTrialHouseResult_0000330C39[var_r4], 0);
-        var_r4 += 1;
-    } while (var_r4 < 3U);
-    var_r4_3 = 0;
+        sub_DllTrialHouseResult_00000330(animOwner->m_14, p_data_DllTrialHouseResult_0000330C39[index], 0);
+        index += 1;
+    } while (index < 3U);
+    index3 = 0;
     do {
-        temp_r1 = temp_r8[var_r4_3];
-        if (var_r4_3 < arg2_c) {
-            sub_DllTrialHouseResult_00000328(arg0->m_14, temp_r1, 1);
+        value3 = ptr[index3];
+        if (index3 < count) {
+            sub_DllTrialHouseResult_00000328(animOwner->m_14, value3, 1);
         } else {
-            sub_DllTrialHouseResult_00000330(arg0->m_14, temp_r1, 0);
+            sub_DllTrialHouseResult_00000330(animOwner->m_14, value3, 0);
         }
-        var_r4_3 += 1;
-    } while (var_r4_3 < 5U);
+        index3 += 1;
+    } while (index3 < 5U);
 }

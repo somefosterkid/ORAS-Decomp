@@ -21,16 +21,16 @@ extern "C" void sub_DllWazaOboe_00002AE4(Unk_DllWazaOboe_vtable_000079AC *self, 
   model->m_228.x = zero;
   model->m_228.y = zero;
   model->m_228.z = zero;
-  f32 uVar2 = kScale;
+  f32 value = kScale;  // needed for the match
   model->m_337 = 1;
   sub_DllWazaOboe_000005E8(model, 0, 0);
   sub_DllWazaOboe_000005F0(model);
-  model->m_24c.x = uVar2;
-  model->m_24c.y = uVar2;
-  model->m_24c.z = uVar2;
+  model->m_24c.x = value;
+  model->m_24c.y = value;
+  model->m_24c.z = value;
   model->m_337 = 1;
   sub_DllWazaOboe_000005F8(model);
-  { u8 *at_9 = &model->m_3f5; *at_9 = 0; }
+  u8 *at_9 = &model->m_3f5; *at_9 = 0;
   sub_DllWazaOboe_00000600(0.5f, model);
   sub_DllWazaOboe_00000608(&self->m_30, model);
 }

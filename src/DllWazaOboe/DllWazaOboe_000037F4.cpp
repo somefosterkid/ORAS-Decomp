@@ -13,8 +13,8 @@
 #include "DllWazaOboe/sub_DllWazaOboe_00000708.h"
 #include "DllWazaOboe/sub_DllWazaOboe_00000710.h"
 
-extern "C" void sub_DllWazaOboe_000037F4(Unk_DllWazaOboe_vtable_00007A08 *self, s8 arg1, s8 arg2) {
-    switch (arg1) {
+extern "C" void sub_DllWazaOboe_000037F4(Unk_DllWazaOboe_vtable_00007A08 *self, s8 value, s8 value2) {
+    switch (value) {
     case 0:
         sub_DllWazaOboe_00000290(self->m_7c, self->m_24, data_DllWazaOboe_000071B4[(u8)sub_DllWazaOboe_00000280(self->m_54)].m_20);
         self->m_91 = 0;
@@ -59,6 +59,6 @@ extern "C" void sub_DllWazaOboe_000037F4(Unk_DllWazaOboe_vtable_00007A08 *self, 
         sub_DllWazaOboe_000004C8(*self->Lyt(), self->m_28, 0x16A);
         break;
     }
-    self->m_5b = arg1;
-    self->m_5c = arg2;
+    self->m_5b = value;
+    self->m_5c = value2;
 }

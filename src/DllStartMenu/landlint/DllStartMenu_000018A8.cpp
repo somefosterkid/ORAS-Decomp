@@ -5,23 +5,23 @@
 typedef s32 (Unk_DllStartMenu_vtable_00002284_Poly::*Unk_DllStartMenu_State)();
 extern Unk_DllStartMenu_State data_DllStartMenu_00002010[];
 
-extern "C" s32 sub_DllStartMenu_000018A8(Unk_DllStartMenu_vtable_00002284 *arg0) {
-    s32 temp_r0_2;
-    Unk_DllStartMenu_vtable_00002284_Poly *temp_r4;
-    Unk_DllStartMenu_vtable_00002284_Poly *temp_r4_c;
-    Unk_DllStartMenu_vtable_00002284_Poly::Unk_DllStartMenu_vtable_00002284_State *temp_r5;
+extern "C" s32 sub_DllStartMenu_000018A8(Unk_DllStartMenu_vtable_00002284 *object) {
+    s32 value;
+    Unk_DllStartMenu_vtable_00002284_Poly *poly;
+    Unk_DllStartMenu_vtable_00002284_Poly *poly2;
+    Unk_DllStartMenu_vtable_00002284_Poly::Unk_DllStartMenu_vtable_00002284_State *state;
 
-    temp_r4 = arg0->m_24;
-    temp_r4_c = temp_r4;
-    temp_r5 = &temp_r4_c->m_4;
+    poly = object->m_24;
+    poly2 = poly;
+    state = &poly2->m_4;
     Unk_DllStartMenu_State *tbl = data_DllStartMenu_00002010;
-    temp_r0_2 = (temp_r4_c->*tbl[temp_r4_c->m_4.m_4])();
-    temp_r5->m_4 = temp_r0_2;
-    if (temp_r0_2 == 7) {
+    value = (poly2->*tbl[poly2->m_4.m_4])();
+    state->m_4 = value;
+    if (value == 7) {
         return 1;
     }
-    if (temp_r4_c->m_18 != 0) {
-        temp_r4_c->m_18->vf8();
+    if (poly2->m_18 != 0) {
+        poly2->m_18->vf8();
     }
     return 0;
 }

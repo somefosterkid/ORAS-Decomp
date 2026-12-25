@@ -20,25 +20,25 @@ static __forceinline void Step1(Unk_WazaOmoidashiListParam &list, Unk_WazaOmoida
 extern "C" void sub_DllWazaOmoidashi_00004278(Unk_WazaOmoidashiScreen4278 *self, Unk_WazaOmoidashiWork *work, u32 count) {
     Unk_WazaOmoidashiListParam list;
     Unk_WazaOmoidashiWindowParam param;
-    Unk_WazaOmoidashiWork * work_l = work;
-    u32 count_l = count;
+    Unk_WazaOmoidashiWork * work2 = work;  // needed for the match
+    u32 count2 = count;  // needed for the match
     sub_DllWazaOmoidashi_000002F8(&param, &data_DllWazaOmoidashi_000062AC, sizeof(param));
-    param.m_0 = work_l->m_4;
+    param.m_0 = work2->m_4;
     param.m_4 = sub_DllWazaOmoidashi_00000300(self, 0);
     param.m_44 = &self->m_74;
-    param.m_10 = count_l;
+    param.m_10 = count2;
     param.m_4c = self->m_18;
     param.m_50 = self->m_a4;
-    void *mem = sub_DllWazaOmoidashi_000001B0(0xe0, work_l->m_4);
+    void *mem = sub_DllWazaOmoidashi_000001B0(0xe0, work2->m_4);
     if (mem != 0) {
         s32 kept = 0;
         mem = sub_DllWazaOmoidashi_00000308(mem, &param, kept);
     }
     self->m_94 = static_cast<Unk_WazaOmoidashiWindow *>(mem);
     Step1(list, param);
-    void *mem2 = sub_DllWazaOmoidashi_000001B0(0x30, work_l->m_4);
+    void *mem2 = sub_DllWazaOmoidashi_000001B0(0x30, work2->m_4);
     if (mem2 != 0) {
-        mem2 = sub_DllWazaOmoidashi_00000310(mem2, work_l->m_4, self->m_58, &list, 0, 0, 0);
+        mem2 = sub_DllWazaOmoidashi_00000310(mem2, work2->m_4, self->m_58, &list, 0, 0, 0);
     }
     self->m_98 = static_cast<Unk_WazaOmoidashiList *>(mem2);
     sub_DllWazaOmoidashi_00000318(self->m_98, 0);

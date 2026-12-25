@@ -36,8 +36,8 @@ extern "C" void sub_DllTitle_00010B34(MoLive::StreamTree *tree, MoLive::StreamTr
     MoLive::StreamTree::Node *end;
     end = tree->End();
     node->m_left = end;
-    {
-        MoLive::StreamTree::Node * end_in = end;
+    {  // needed for the match
+        MoLive::StreamTree::Node * end_in = end;  // needed for the match
         node->m_right = end_in;
     }
     node->m_level = 1;

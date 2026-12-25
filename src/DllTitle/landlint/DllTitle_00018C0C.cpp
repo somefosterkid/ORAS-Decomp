@@ -9,8 +9,8 @@ extern "C" int sub_DllTitle_00018C0C(Unk_DllTitle_vtable_0001F34C *self, const u
         return -1;
     }
     self->m_14 = *from;
-    {
-        const u8 * from_in = from;
+    {  // needed for the match
+        const u8 * from_in = from;  // needed for the match
         const u8 *kind = from_in + 1;
         u32 val = ((u32) (size - 1));
         if (val == 0) {

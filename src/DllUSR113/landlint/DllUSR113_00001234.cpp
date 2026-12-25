@@ -15,35 +15,35 @@ static __forceinline bool Request(Unk_main_vtable_005E079C *work, s32 id) {
     return same;
 }
 extern "C" s32 sub_DllUSR113_00001234(Unk_DllUSR113_vtable_00002060 *self) {
-    Unk_DllUSR113_vtable_00002060 *self_c = self;
-    s32 sp0[8];
+    Unk_DllUSR113_vtable_00002060 *self2 = self;  // needed for the match
+    s32 src[8];
     Unk_DllUSR113_Level1C *level;
-    Unk_DllUSR113_Level1C *level_c;
+    Unk_DllUSR113_Level1C *level2;
     Unk_DllUSR113_SpotStates *states;
     s32 same;
     Unk_main_vtable_005E079C *work;
-    switch (self_c->m_11) {
+    switch (self2->m_11) {
     case 0: {
-        level = self_c->m_4->m_60->m_1c;
-        level_c = level;
-        same = Request(&level_c->m_0->m_12ec, self_c->m_c);
-        work = &level_c->m_0->m_12ec;
+        level = self2->m_4->m_60->m_1c;
+        level2 = level;
+        same = Request(&level2->m_0->m_12ec, self2->m_c);
+        work = &level2->m_0->m_12ec;
         states = sub_DllUSR113_00000258(work, work->m_4);
-        self_c->m_14 = states;
+        self2->m_14 = states;
         if (!(same != 0)) {
-            const s32 &one = 1;
-            sp0[0] = 0;
-            sp0[1] = 0;
-            sp0[2] = 0;
-            sp0[3] = 0;
-            sp0[4] = 0;
-            sp0[5] = 0;
-            sp0[6] = 0;
-            sp0[7] = 0;
-            sub_DllUSR113_000001F0(states, sp0, sizeof(sp0));
-            self_c->m_10 = one;
+            const s32 &one = 1;  // needed for the match
+            src[0] = 0;
+            src[1] = 0;
+            src[2] = 0;
+            src[3] = 0;
+            src[4] = 0;
+            src[5] = 0;
+            src[6] = 0;
+            src[7] = 0;
+            sub_DllUSR113_000001F0(states, src, sizeof(src));
+            self2->m_10 = one;
         }
-        self_c->m_11 = self_c->m_11 + 1;
+        self2->m_11 = self2->m_11 + 1;
     }
     case 1:
         return 1;

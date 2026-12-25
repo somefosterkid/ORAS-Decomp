@@ -9,7 +9,7 @@ extern const Unk_Words<4> data_DllStatus_00010CA4;
 
 extern "C" void sub_DllStatus_000071F8(StatusTopList *list, Unk_main_vtable_005DE89C *input)
 {
-    Unk_Words<4> order = data_DllStatus_00010CA4;
+    Unk_Words<4> order = data_DllStatus_00010CA4;  // needed for the match
     s32 now[4];
     for (u32 i = 0; i < 4; i++) {
         now[i] = sub_DllStatus_00000490(list->m_1c->m_1c, i);

@@ -20,78 +20,78 @@
 
 extern Unk_DllWazaOmoidashi_Table_00006000 data_DllWazaOmoidashi_00006000;
 
-extern "C" s32 sub_DllWazaOmoidashi_000015C8(Unk_DllWazaOmoidashi_struct_00000E60 *arg0, s32 *arg1) {
-    switch (*arg1) {
+extern "C" s32 sub_DllWazaOmoidashi_000015C8(Unk_DllWazaOmoidashi_struct_00000E60 *object, s32 *ptr) {
+    switch (*ptr) {
     case 0: {
-        sub_DllWazaOmoidashi_000034D0(arg0->m_40, 1);
+        sub_DllWazaOmoidashi_000034D0(object->m_40, 1);
         FieldWorld *w;
-        if (arg0->m_40->m_90 == 0) {
-            w = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(arg0->m_40->m_7c));
+        if (object->m_40->m_90 == 0) {
+            w = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(object->m_40->m_7c));
         } else {
-            w = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(arg0->m_40->m_84));
+            w = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(object->m_40->m_84));
         }
-        sub_DllWazaOmoidashi_00000280(w, 0, arg0->m_3c->m_12);
-        sub_DllWazaOmoidashi_00003894(arg0->m_40, 0x1C, 0, 0);
-        sub_DllWazaOmoidashi_000037F0(arg0->m_40, 1);
-        *arg1 = 1;
+        sub_DllWazaOmoidashi_00000280(w, 0, object->m_3c->m_12);
+        sub_DllWazaOmoidashi_00003894(object->m_40, 0x1C, 0, 0);
+        sub_DllWazaOmoidashi_000037F0(object->m_40, 1);
+        *ptr = 1;
         break;
     }
     case 1:
-        if (sub_DllWazaOmoidashi_00003774(arg0->m_40) != 0) {
-            *arg1 = 2;
+        if (sub_DllWazaOmoidashi_00003774(object->m_40) != 0) {
+            *ptr = 2;
         }
         break;
     case 2:
-        sub_DllWazaOmoidashi_00003704(arg0->m_40);
-        *arg1 = 3;
+        sub_DllWazaOmoidashi_00003704(object->m_40);
+        *ptr = 3;
     case 3: {
-        s32 r = sub_DllWazaOmoidashi_00003604(arg0->m_40);
+        s32 r = sub_DllWazaOmoidashi_00003604(object->m_40);
         if (r == 0) {
-            *arg1 = 4;
+            *ptr = 4;
             break;
         }
         if (r != 1) {
             break;
         }
-        sub_DllWazaOmoidashi_000034D0(arg0->m_40, 0);
-        sub_DllWazaOmoidashi_000037F0(arg0->m_40, 0);
-        arg0->m_44->m_34 = data_DllWazaOmoidashi_00006000.m_30;
+        sub_DllWazaOmoidashi_000034D0(object->m_40, 0);
+        sub_DllWazaOmoidashi_000037F0(object->m_40, 0);
+        object->m_44->m_34 = data_DllWazaOmoidashi_00006000.m_30;
         return 1;
     }
     case 4:
-        if (sub_DllWazaOmoidashi_00000288(arg0->m_3c->m_4) == 4) {
-        arg0->m_44->m_34 = data_DllWazaOmoidashi_00006000.m_60;
+        if (sub_DllWazaOmoidashi_00000288(object->m_3c->m_4) == 4) {
+        object->m_44->m_34 = data_DllWazaOmoidashi_00006000.m_60;
             return 1;
         }
-        *arg1 = 5;
+        *ptr = 5;
         break;
     case 5: {
         FieldWorld *w;
         FieldWorld *w2;
-        if (arg0->m_40->m_90 == 0) {
-            w = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(arg0->m_40->m_7c));
+        if (object->m_40->m_90 == 0) {
+            w = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(object->m_40->m_7c));
         } else {
-            w = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(arg0->m_40->m_84));
+            w = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(object->m_40->m_84));
         }
-        sub_DllWazaOmoidashi_00000278(w, 0, arg0->m_3c->m_4);
-        if (arg0->m_40->m_90 == 0) {
-            w2 = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(arg0->m_40->m_7c));
+        sub_DllWazaOmoidashi_00000278(w, 0, object->m_3c->m_4);
+        if (object->m_40->m_90 == 0) {
+            w2 = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(object->m_40->m_7c));
         } else {
-            w2 = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(arg0->m_40->m_84));
+            w2 = sub_DllWazaOmoidashi_00000270(sub_DllWazaOmoidashi_00000268(object->m_40->m_84));
         }
-        sub_DllWazaOmoidashi_00000280(w2, 1, arg0->m_3c->m_12);
-        sub_DllWazaOmoidashi_00003894(arg0->m_40, 0x20, 1, 0);
-        sub_DllWazaOmoidashi_00000290(arg0->m_3c->m_4, arg0->m_3c->m_12);
-        Unk_main_vtable_005DE8D4 *mon = arg0->m_3c->m_4;
-        u16 waza = arg0->m_3c->m_12;
+        sub_DllWazaOmoidashi_00000280(w2, 1, object->m_3c->m_12);
+        sub_DllWazaOmoidashi_00003894(object->m_40, 0x20, 1, 0);
+        sub_DllWazaOmoidashi_00000290(object->m_3c->m_4, object->m_3c->m_12);
+        Unk_main_vtable_005DE8D4 *mon = object->m_3c->m_4;
+        u16 waza = object->m_3c->m_12;
         sub_DllWazaOmoidashi_000002A0(0x20A, sub_DllWazaOmoidashi_00000298(mon), waza, 0);
         sub_DllWazaOmoidashi_000002A8(0x31, waza, mon, 0, 0, 0);
-        *arg1 = 6;
+        *ptr = 6;
         break;
     }
     case 6:
-        if (sub_DllWazaOmoidashi_00003774(arg0->m_40) != 0) {
-            arg0->m_3c->m_10 = 2;
+        if (sub_DllWazaOmoidashi_00003774(object->m_40) != 0) {
+            object->m_3c->m_10 = 2;
             return 1;
         }
         break;

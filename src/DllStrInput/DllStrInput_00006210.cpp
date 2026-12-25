@@ -7,7 +7,7 @@ extern "C" s32 sub_DllStrInput_00006210(Unk_DllStrInputVtable_00009628 *self) {
     StrInputScreen *screen = self->m_24;
     StrInputInner *in = &screen->m_in;
     s32 next;
-    {
+    {  // needed for the match
         const StrInputStep *steps = data_DllStrInput_00007018;
         next = (screen->*steps[in->m_state])();
     }

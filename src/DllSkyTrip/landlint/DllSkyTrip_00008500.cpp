@@ -9,7 +9,7 @@ extern "C" void sub_DllSkyTrip_00008500(Unk_DllSkyTrip_this_000041CC *self)
     switch (self->m_2) {
     case 0:
         next = self->m_1 == 1 ? 8 : 9;
-        { u8 *at = &self->m_85; *at = next; }
+        { u8 *at = &self->m_85; *at = next; }  // needed for the match
         self->m_2 = 1;
     case 1:
         self->m_24 = self->m_24 * 0.5;

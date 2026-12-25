@@ -27,7 +27,7 @@ static __forceinline bool SetEntries(Unk_DllUSPassage_vtable_000034E0 *self) {
     return sub_DllUSPassage_00000314(work, &self->m_b4) != 0;
 }
 
-extern "C" s32 sub_DllUSPassage_00001D5C(Unk_DllUSPassage_vtable_000034E0 *self, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" s32 sub_DllUSPassage_00001D5C(Unk_DllUSPassage_vtable_000034E0 *self, s32 value, s32 value2, s32 value3) {
     switch (self->m_14) {
     case 0: {
         void *list = self->m_8->m_60->m_1c->m_14;
@@ -44,7 +44,7 @@ extern "C" s32 sub_DllUSPassage_00001D5C(Unk_DllUSPassage_vtable_000034E0 *self,
         break;
     }
     case 1:
-        if (sub_DllUSPassage_0000026C(self->m_20, arg1, arg2, arg3)) {
+        if (sub_DllUSPassage_0000026C(self->m_20, value, value2, value3)) {
             if (SetEntries(self)) {
                 self->m_14++;
             }

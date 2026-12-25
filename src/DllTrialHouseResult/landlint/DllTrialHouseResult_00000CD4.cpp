@@ -7,11 +7,11 @@
 #include "DllTrialHouseResult/sub_DllTrialHouseResult_00000280.h"
 extern "C" u32 sub_DllTrialHouseResult_00000CD4(Unk_DllTrialHouseResult_Window *window)
 {
-  int iVar1;
-  u32 uVar2;
-  iVar1 = sub_DllTrialHouseResult_000021C0(window->m_holder2C->m_state);
-  if (iVar1 == 0) {
-    uVar2 = 1;
+  int value;
+  u32 result;
+  value = sub_DllTrialHouseResult_000021C0(window->m_holder2C->m_state);
+  if (value == 0) {
+    result = 1;
   }
   else {
     if (window->m_holder2C->m_record != 0) {
@@ -28,9 +28,9 @@ extern "C" u32 sub_DllTrialHouseResult_00000CD4(Unk_DllTrialHouseResult_Window *
       operator delete(held);
     }
     operator delete(window->m_holder2C);
-    { Unk_DllTrialHouseResult_Holder *&at_0 = window->m_holder2C; at_0 = 0; }
+    Unk_DllTrialHouseResult_Holder *&at_0 = window->m_holder2C; at_0 = 0;
     sub_DllTrialHouseResult_00000280(&window->m_heap30);
-    uVar2 = window->m_18;
+    result = window->m_18;
   }
-  return uVar2;
+  return result;
 }
