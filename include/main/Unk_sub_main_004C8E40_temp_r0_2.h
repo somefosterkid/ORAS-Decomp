@@ -7,7 +7,7 @@
 struct Unk_sub_main_004C8E40_temp_r0_2 {
     u8 m_0;
     u8 pad_1[7];
-    s32 m_8;
+    void *m_8;
     u8 pad_C[0x20];
 };
 

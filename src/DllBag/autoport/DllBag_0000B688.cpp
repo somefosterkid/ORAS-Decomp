@@ -1,5 +1,7 @@
 //! DllBag:0x0000B688 sub_DllBag_0000B688
 #include "types.h"
+#include "DllBag/sub_DllBag_0000B688.h"
+#include "DllBag/Unk_DllBag_vtable_00015C88.h"
 #include "proto/sub_DllBag_00000750.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -83,7 +85,7 @@ typedef s64 M2C_UNK64;
 
 
 //! DllBag:0x0000B688 sub_DllBag_0000B688
-extern "C" void sub_DllBag_0000B688(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void sub_DllBag_0000B688(Unk_DllBag_vtable_00015C88 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 arg2_c80 = arg2;
     s32 arg4_c37 = arg4;
     sub_DllBag_00000750(M2C_FIELD(arg0, s32 *, 0x5C), 1, arg1);

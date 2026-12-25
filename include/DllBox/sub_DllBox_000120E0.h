@@ -3,6 +3,6 @@
 
 #include "types.h"
 struct Unk_DllBoxMenu;
-extern "C" s32 sub_DllBox_000120E0(Unk_DllBoxMenu *menu, u16 a1);
+extern "C" void sub_DllBox_000120E0(Unk_DllBoxMenu *menu, u16 a1);
 
 #endif

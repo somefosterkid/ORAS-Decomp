@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllUSGymElec_00000234(s32 a0, s32 a1, s32 a2);
+extern "C" int sub_DllUSGymElec_00000234(void *a0, void *a1, u32 a2);
 
 #endif

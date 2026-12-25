@@ -13,6 +13,7 @@ struct Unk_main_vtable_005DE3CC_Poly {
     virtual void vf5();
     virtual void vf6();
     virtual int vf7();
+    const u16 *m_4;  // +0x4, the message string (0x003A6330)
 };
 
 struct Unk_main_vtable_005DE3CC_Vec3 {

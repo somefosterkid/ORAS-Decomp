@@ -1,0 +1,9 @@
+#ifndef INCLUDE_DLLBATTLEPARTYSELECT_SUB_DLLBATTLEPARTYSELECT_00000280_H
+#define INCLUDE_DLLBATTLEPARTYSELECT_SUB_DLLBATTLEPARTYSELECT_00000280_H
+#include "types.h"
+
+struct Unk_PartySelectList;
+
+extern "C" u32 sub_DllBattlePartySelect_00000280(Unk_PartySelectList *self);
+
+#endif

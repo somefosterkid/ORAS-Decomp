@@ -11,7 +11,7 @@ struct Unk_DllTrialHouseResult_struct_000004C8_2C_4 {
     u32 m_c;
     u32 m_10;
     Unk_DllTrialHouseResult_struct_000004C8_2C_4_14 *m_14;
-    u32 m_18;
+    u8 *m_18;
 };
 
 #endif

@@ -1,0 +1,7 @@
+#ifndef INCLUDE_DLLCONTESTRESULT_SUB_DLLCONTESTRESULT_00000338_H
+#define INCLUDE_DLLCONTESTRESULT_SUB_DLLCONTESTRESULT_00000338_H
+#include "types.h"
+
+extern "C" void sub_DllContestResult_00000338(s32 sound, s32 a);
+
+#endif

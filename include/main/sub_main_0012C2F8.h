@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_main_0012C2F8(void *a0, s32 a1);
+extern "C" void sub_main_0012C2F8(struct Unk_main_CueReader *r, s32 a1);
 
 #endif

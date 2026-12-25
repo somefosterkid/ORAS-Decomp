@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLTRIALHOUSERESULT_SUB_DLLTRIALHOUSERESULT_000021C0_H
+#define INCLUDE_DLLTRIALHOUSERESULT_SUB_DLLTRIALHOUSERESULT_000021C0_H
+
+#include "types.h"
+struct Unk_DllTrialHouseResult_struct_0000101C;
+extern "C" s32 sub_DllTrialHouseResult_000021C0(Unk_DllTrialHouseResult_struct_0000101C *arg0);
+
+#endif

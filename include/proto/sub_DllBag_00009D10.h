@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-class Unk_sub_DllBag_00010718_Arg0;
-extern "C" void sub_DllBag_00009D10(Unk_sub_DllBag_00010718_Arg0 *a0, s32 a1);
+class Unk_DllBag_vtable_00015C68;
+extern "C" void sub_DllBag_00009D10(Unk_DllBag_vtable_00015C68 *a0, s32 a1);
 
 #endif

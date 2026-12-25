@@ -12,12 +12,12 @@ extern "C" void f_DllBattle_00058344(Btl_Panel* panel, void* layout, u32 pane, u
             id = 0xA;
             break;
         case 2:
-            f_DllBattle_000015E8(panel->unk_4, layout, pane);
+            f_DllBattle_000015E8(&panel->unk_4, layout, pane);
             return;
         }
-        f_DllBattle_000015F8(panel->unk_4, layout, pane);
-        f_DllBattle_000016B8(panel->unk_4, layout, pane, data_DllBattle_00104AC8.m_4, id);
+        f_DllBattle_000015F8(&panel->unk_4, layout, pane);
+        f_DllBattle_000016B8(&panel->unk_4, layout, pane, data_DllBattle_00104AC8.m_4, id);
         return;
     }
-    f_DllBattle_000015E8(panel->unk_4, layout, pane);
+    f_DllBattle_000015E8(&panel->unk_4, layout, pane);
 }

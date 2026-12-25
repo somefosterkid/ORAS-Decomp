@@ -65,7 +65,7 @@ struct Unk_DllField_9E060_Part16c {
 // 0x14 bytes, made by DllField 0x0009D7B4
 struct Unk_DllField_9E060_Part108 {
     Unk_DllField_9E060 *m_0;
-    s32 m_4;
+    Unk_main_Heap *m_4;
     Unk_DllField_9E060_Owner *m_8;
     Unk_DllField_9E060_Info *m_c;
     u32 *m_10;

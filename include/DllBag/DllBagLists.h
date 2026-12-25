@@ -6,7 +6,7 @@
 
 struct DllBagListHost {
     u8 pad[8];
-    s32 m_8;
+    void *m_8;
     u8 pad2[0x4c];
     void *m_58;
     u8 pad3[0xd];

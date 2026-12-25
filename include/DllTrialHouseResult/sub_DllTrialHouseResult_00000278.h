@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLTRIALHOUSERESULT_SUB_DLLTRIALHOUSERESULT_00000278_H
+#define INCLUDE_DLLTRIALHOUSERESULT_SUB_DLLTRIALHOUSERESULT_00000278_H
+
+#include "types.h"
+struct Unk_DllBox_Loader1464;
+extern "C" void *sub_DllTrialHouseResult_00000278(Unk_DllBox_Loader1464 *a0);
+
+#endif

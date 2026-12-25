@@ -1,0 +1,7 @@
+#ifndef INCLUDE_DLLTRIALHOUSERESULT_SUB_DLLTRIALHOUSERESULT_00000208_H
+#define INCLUDE_DLLTRIALHOUSERESULT_SUB_DLLTRIALHOUSERESULT_00000208_H
+
+#include "types.h"
+extern "C" void sub_DllTrialHouseResult_00000208(void *a0, u32 a1, u32 a2, bool a3, bool a4);
+
+#endif

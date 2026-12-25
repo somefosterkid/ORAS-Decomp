@@ -26,6 +26,7 @@ struct Unk_DllField_Ctx_000E10A8 {
 struct Unk_DllField_Effect_000E10A8 {
     Unk_DllField_Args_000E10A8 *m_args;
     Unk_main_vtable_005DE120 *m_obj;
+    u8 m_8;  // cleared by 0x000DCD70
 };
 
 #endif

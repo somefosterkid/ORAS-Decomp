@@ -16,6 +16,13 @@ struct Unk_DllField_Obj80 {
     u8 m_1f;
 };
 // RTTI bases: app::ui::UIView at +0x0, UIInputListener at +0x74 (as the DllStartMenu view)
+struct Unk_Rec20_DllField_00092888;
+struct Unk_DllField_vtable_00106CE0_Listener {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2(Unk_Rec20_DllField_00092888 *found);
+};
+
 struct Unk_DllField_vtable_00106CE0 : public Unk_main_vtable_005DCCE8, public Unk_DllField_UIInputListener {
     virtual ~Unk_DllField_vtable_00106CE0();   // slots 5 and 6
     virtual void vf12(u32 a1);
@@ -31,7 +38,7 @@ struct Unk_DllField_vtable_00106CE0 : public Unk_main_vtable_005DCCE8, public Un
     struct Unk_DllField_Obj80* m_80;   // +0x80 [ldr]
     struct Unk_DllField_Zone7* m_zones[3];  // +0x84
     void* m_90;   // +0x90 [ldr,str]
-    void* m_94;   // +0x94 [ldr]
+    Unk_DllField_vtable_00106CE0_Listener* m_94;   // +0x94 [ldr]
     f32 m_98;  // +0x98, classgrow: game access sites
     u32 m_9c;  // +0x9c, classgrow: game access sites
     void *m_a0;  // +0xa0, classgrow: game access sites
