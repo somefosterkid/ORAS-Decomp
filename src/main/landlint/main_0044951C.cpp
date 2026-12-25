@@ -36,5 +36,5 @@ extern "C" void sub_main_0044951C(void)
     sub_main_002DC044(text, 0x12, data_00589AAC, info.m_24[0], info.m_24[1], info.m_24[2], info.m_24[3], info.m_24[4], info.m_24[5]);
     sub_main_004A79AC(&info, record);
     Unk_main_FieldWorld *world = *static_cast<Unk_main_FieldHolder *>(sub_0014E380())->m_1c.m_00;
-    sub_main_004603DC(&world->m_17788, record, text, id);
+    sub_main_004603DC(world->m_17788.m_0, record, text, id);
 }

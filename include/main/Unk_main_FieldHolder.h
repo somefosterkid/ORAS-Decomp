@@ -5,6 +5,7 @@
 #include "main/Unk_sub_0012FF58_Arg0.h"
 #include "DllField/Unk_FieldScript.h"
 #include "types.h"
+#include "game/Unk_GameLockedByte17788.h"
 #include "main/Unk_batch_00460F28.h"
 #include "main/Unk_004CEF2C.h"
 #include "main/Unk_main_UnitRecordList.h"
@@ -36,8 +37,8 @@ struct Unk_main_FieldWorld {
     u8 m_13648[0x14f68 - 0x13648];
     Unk_sub_0012FF58_Arg0 m_14f68;
     u8 m_pad14f70[0x17788 - 0x14f70];
-    u8 m_17788;   // first byte of the object handed to f_main_004606C0
-    u8 m_pad17789[0x1c8d4 - 0x17789];
+    Unk_GameLockedByte17788 m_17788;   // its first byte is what f_main_004606C0 is handed
+    u8 m_pad17789[0x1c8d4 - 0x17788 - sizeof(Unk_GameLockedByte17788)];
     u8 m_1c8d4;   // first byte of the object handed to sub_main_00176540
     u8 m_pad1c8d5[0x1eaac - 0x1c8d5];
     Unk_main_Recent0045BE70 m_1eaac;
@@ -48,9 +49,17 @@ struct Unk_main_FieldWorld {
     Unk_sub_main_00460F28_Obj m_27ed8;   // the object handed to sub_main_00460F28
 };
 
+struct Unk_Flag57;
+struct Unk_main_FieldRef08 {
+    u8 m_pad00[0x24];
+    Unk_Flag57 *m_24;
+};
+
 struct Unk_main_FieldRefs {
     Unk_main_FieldWorld **m_00;
-    u8 m_pad04[0x18];
+    u8 m_pad04[0x4];
+    Unk_main_FieldRef08 *m_08;
+    u8 m_pad0c[0x10];
     Unk_FieldUnitSet_00441A7C *m_1c;   // the live units of the field
 };
 

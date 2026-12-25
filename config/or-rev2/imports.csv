@@ -1318,7 +1318,7 @@ DllBattle,00001BE8,code.bin,00346FB4,003471EC,sub_main_003471EC,anon,moved
 DllBattle,00001BF0,code.bin,0034721C,00347454,sub_00347454,anon,moved
 DllBattle,00001BF8,code.bin,003473D0,00347608,sub_main_00347608,anon,moved
 DllBattle,00001C00,code.bin,003622E4,0036251C,sub_main_0036251C,anon,moved
-DllBattle,00001C08,code.bin,0044C770,0044C96C,sub_0044C96C,anon,moved
+DllBattle,00001C08,code.bin,0044C770,0044C96C,sub_main_0044C96C,anon,moved
 DllBattle,00001C10,code.bin,0044E6F0,0044E8EC,sub_0044E8EC,anon,moved
 DllBattle,00001C18,code.bin,0044E478,0044E674,sub_0044E674,anon,moved
 DllBattle,00001C20,code.bin,0044DCF0,0044DEEC,sub_0044DEEC,anon,moved
@@ -14324,7 +14324,7 @@ DllSequence,000001D0,code.bin,0038A8BC,0038AB48,sub_main_0038AB48,anon,moved
 DllSequence,000001D8,code.bin,003C4BC8,003C4E88,sub_main_003C4E88,anon,moved
 DllSequence,000001E0,code.bin,0044C644,0044C840,sub_main_0044C840,anon,moved
 DllSequence,000001E8,code.bin,0010018D,0010018C,sub_0010018C,anon,same
-DllSequence,000001F0,code.bin,0044C770,0044C96C,sub_0044C96C,anon,moved
+DllSequence,000001F0,code.bin,0044C770,0044C96C,sub_main_0044C96C,anon,moved
 DllSequence,000001F8,code.bin,0044E6F0,0044E8EC,sub_0044E8EC,anon,moved
 DllSequence,00000200,code.bin,0044E478,0044E674,sub_0044E674,anon,moved
 DllSequence,00000208,code.bin,0044DCF0,0044DEEC,sub_0044DEEC,anon,moved
@@ -15363,7 +15363,7 @@ DllSparring,000008F0,code.bin,0039BE40,0039C0CC,_ZN24Unk_main_vtable_005DE1209Se
 DllSparring,000008F8,code.bin,0039C260,0039C4EC,sub_0039C4EC,anon,moved
 DllSparring,00000900,code.bin,0039D0CC,0039D358,_ZN24Unk_main_vtable_005DE120D1Ev,anon,moved
 DllSparring,00000908,code.bin,0048AD84,0048AF80,sub_main_0048AF80,anon,moved
-DllSparring,00000910,code.bin,0044C770,0044C96C,sub_0044C96C,anon,moved
+DllSparring,00000910,code.bin,0044C770,0044C96C,sub_main_0044C96C,anon,moved
 DllSparring,00000918,code.bin,0044C9B0,0044CBAC,sub_main_0044CBAC,anon,moved
 DllSparringMenu,00000180,code.bin,00128CBC,00128E4C,sub_main_00128E4C,anon,moved
 DllSparringMenu,00000188,code.bin,003625DC,00362814,sub_00362814,anon,moved
