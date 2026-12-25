@@ -6,24 +6,24 @@ extern "C" void sub_DllBattle_0007611C(u8*, u8);
 
 #include "DllBattle/StateTrace.h"
 
-static void sub_DllBattle_00042680_body(Unk_DllBattle_vtable_000E57E0 *self, s32 arg1, s32 arg2, u8 k0) {
-    u32 var_r0;
+static void sub_DllBattle_00042680_body(Unk_DllBattle_vtable_000E57E0 *self, s32 index, s32 value, u8 k0) {
+    u32 value2;
 
     TraceStep(0x1209);
     u8 *p = self->field_6CE;
     sub_DllBattle_0007611C(p, k0);
     self->field_6CD = k0;
     self->m_261 = 0;
-    self->field_6CC = (u8) arg1;
-    if ((self->field_100[arg1]->vf31() == 0) && (self->field_100[self->field_6CC]->m_194 == 0)) {
-        var_r0 = 0x64;
+    self->field_6CC = (u8) index;
+    if ((self->field_100[index]->vf31() == 0) && (self->field_100[self->field_6CC]->m_194 == 0)) {
+        value2 = 0x64;
     } else {
-        var_r0 = 1;
+        value2 = 1;
         self->m_6b8 = 0;
     }
-    self->m_6bc = var_r0;
+    self->m_6bc = value2;
 }
 
-extern "C" void sub_DllBattle_00042680(Unk_DllBattle_vtable_000E57E0 *self, s32 arg1, s32 arg2) {
-    sub_DllBattle_00042680_body(self, arg1, arg2, 255);
+extern "C" void sub_DllBattle_00042680(Unk_DllBattle_vtable_000E57E0 *self, s32 index, s32 value) {
+    sub_DllBattle_00042680_body(self, index, value, 255);
 }

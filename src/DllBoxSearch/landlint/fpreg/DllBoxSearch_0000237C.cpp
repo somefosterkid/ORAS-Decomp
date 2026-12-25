@@ -9,7 +9,7 @@
 
 extern "C" void sub_DllBoxSearch_0000237C(Unk_BoxSearchMenu *menu, u32 unused, Unk_DllBoxSearch_RowText *table, int row, int index) {
     Unk_BoxSearchWork *work = menu->m_28;
-    Unk_BoxSearchConditionHandle *cond = &menu->m_4;
+    Unk_BoxSearchConditionHandle *cond = &menu->m_4;  // needed for the match
     u8 kind = work->m_d1;
     if (kind == 0) {
         u32 value = sub_DllBoxSearch_000001B0(work->m_48, index);

@@ -8,45 +8,45 @@
 #include "DllBag/sub_DllBag_000008E8.h"
 #include "DllBag/sub_DllBag_000008F0.h"
 
-extern "C" s32 sub_DllBag_0000EBD8(Unk_DllBag_vtable_00015C68 *self, s32 arg1) {
-    s32 temp_r0;
-    s32 temp_r4;
-    s32 var_r0;
+extern "C" s32 sub_DllBag_0000EBD8(Unk_DllBag_vtable_00015C68 *self, s32 value) {
+    s32 value2;
+    s32 value3;
+    s32 result;
     Unk_DllBag_MainSystemView *view;
-    Unk_DllBag_MainSystemEnv *env = &self->m_8;
+    Unk_DllBag_MainSystemEnv *env = &self->m_8;  // needed for the match
     view = self->m_58;
     if (sub_DllBag_00000388(view->m_58, 2) == 0) {
-        temp_r4 = sub_DllBag_00000400(view->m_58);
-        temp_r0 = sub_DllBag_000003F8(view->m_58);
-        if (((arg1 - 0x100) - 0xD2) == 0) {
-            if (temp_r4 == 0x1EC && temp_r0 == 0) {
-                var_r0 = sub_DllBag_000008E8(view->m_58);
-                if (var_r0 != 0) {
+        value3 = sub_DllBag_00000400(view->m_58);
+        value2 = sub_DllBag_000003F8(view->m_58);
+        if (((value - 0x100) - 0xD2) == 0) {
+            if (value3 == 0x1EC && value2 == 0) {
+                result = sub_DllBag_000008E8(view->m_58);
+                if (result != 0) {
                     if ((sub_DllBag_00000478(view->m_58) != 3) && (sub_DllBag_000008F0(env->m_4->m_1c) < 3U)) {
                         return 1;
                     }
                 } else {
-                    return var_r0;
+                    return result;
                 }
             }
-        } else if (((arg1 - 0x200) - 0x7E) == 0) {
-            if (((temp_r4 - 0x200) - 0x81) == 0 || ((temp_r4 - 0x200) - 0x82) == 0 || ((temp_r4 - 0x200) - 0x85) == 0) {
+        } else if (((value - 0x200) - 0x7E) == 0) {
+            if (((value3 - 0x200) - 0x81) == 0 || ((value3 - 0x200) - 0x82) == 0 || ((value3 - 0x200) - 0x85) == 0) {
                 return 1;
             }
-        } else if (arg1 == 0x274) {
-            if (temp_r4 == 0x286 && temp_r0 == 0) {
+        } else if (value == 0x274) {
+            if (value3 == 0x286 && value2 == 0) {
                 return 1;
             }
         } else {
-            if (((arg1 - 0x200) - 0x75) == 0) {
-                if (temp_r4 == 0x286 && (temp_r0 == 1 || temp_r0 == 2)) {
+            if (((value - 0x200) - 0x75) == 0) {
+                if (value3 == 0x286 && (value2 == 1 || value2 == 2)) {
                     return 1;
                 }
-            } else if ((((arg1 - 0x200) - 0xFD) == 0) && (temp_r4 == 0x2D0) && (temp_r0 == 0)) {
+            } else if ((((value - 0x200) - 0xFD) == 0) && (value3 == 0x2D0) && (value2 == 0)) {
                 return 1;
             }
         }
     }
-    var_r0 = 0;
-    return var_r0;
+    result = 0;
+    return result;
 }

@@ -16,7 +16,7 @@
 extern "C" const Unk_DllBox_Data_00021000 data_DllBox_00021000;
 
 extern "C" void sub_DllBox_0001C0C4(Unk_DllBox_this_0001C0C4 *self, Unk_GfxEnv_003643A0 *args,
-                                    Unk_DllBox_PartArgs_0001C0C4 *partArgs, s32 arg3)
+                                    Unk_DllBox_PartArgs_0001C0C4 *partArgs, s32 value)
 {
     Unk_DllBox_Scene_0001C0C4 *scene = reinterpret_cast<Unk_DllBox_Scene_0001C0C4 *>(
         sub_DllBox_00000218(sizeof(Unk_DllBox_Scene_0001C0C4), args->m_4));
@@ -41,7 +41,7 @@ extern "C" void sub_DllBox_0001C0C4(Unk_DllBox_this_0001C0C4 *self, Unk_GfxEnv_0
     Unk_DllBox_Part_0001C0C4 *part = reinterpret_cast<Unk_DllBox_Part_0001C0C4 *>(
         sub_DllBox_00000218(sizeof(Unk_DllBox_Part_0001C0C4), args->m_4));
     if (part) {
-        part = sub_DllBox_00000840(part, partArgs->m_4, partArgs->m_C, partArgs->m_10, arg3, 0);
+        part = sub_DllBox_00000840(part, partArgs->m_4, partArgs->m_C, partArgs->m_10, value, 0);
     }
     self->m_1C = part;
     self->m_20 = 0;

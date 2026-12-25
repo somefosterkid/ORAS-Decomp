@@ -15,11 +15,11 @@ static inline Unk_DllBattle_PokeParam *Unk_get(Unk_BattleActCtx *ctx, u32 slot) 
 }
 
 extern "C" s32 sub_DllBattle_0004FF6C(Unk_BattleActCtx *ctx, u32 slot) {
-    u8 temp_r0 = Unk_get(ctx, slot)->m_16d[4];
-    u8 var_r0;
-    if ((temp_r0 != 0) && ((u32) (u8) (temp_r0 - 1) < 0x18U)) {
+    u8 value = Unk_get(ctx, slot)->m_16d[4];
+    u8 value2;
+    if ((value != 0) && ((u32) (u8) (value - 1) < 0x18U)) {
         return 1;
     }
-    var_r0 = Unk_get(ctx, slot)->m_1c[33] & 7;
-    return var_r0 != 0;
+    value2 = Unk_get(ctx, slot)->m_1c[33] & 7;
+    return value2 != 0;
 }

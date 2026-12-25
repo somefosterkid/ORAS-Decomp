@@ -23,7 +23,7 @@ extern "C" int sub_DllContest_00006CEC(Task* t)
     else if (t->m_48 < 8) v = 0x28;
     else if (t->m_48 < 9) v = 0x3C;
     else if (t->m_48 < 10) v = 0x50;
-    {  sub_DllContest_0000A244(t, v + t->m_18, *t->m_70, t->m_20); }
+    sub_DllContest_0000A244(t, v + t->m_18, *t->m_70, t->m_20);
     t->m_state++; break;
   }
   case 1:
@@ -36,7 +36,7 @@ extern "C" int sub_DllContest_00006CEC(Task* t)
     else if (t->m_48 < 8) id = 0x4B;
     else if (t->m_48 < 9) id = 0x4C;
     else if (t->m_48 < 10) id = 0x4D;
-    { Unk_ContestStepOwner* o = t->m_68; sub_DllContest_00000248(t->m_7C, sub_DllContest_0000A0F4(t->m_80, id, o->m_CF4->m_2C[t->m_20]), 0); }
+    Unk_ContestStepOwner* o = t->m_68; sub_DllContest_00000248(t->m_7C, sub_DllContest_0000A0F4(t->m_80, id, o->m_CF4->m_2C[t->m_20]), 0);
     t->m_state++; break;
   }
   case 3:

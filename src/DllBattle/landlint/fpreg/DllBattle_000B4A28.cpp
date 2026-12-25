@@ -10,21 +10,21 @@
 #include "DllBattle/sub_DllBattle_000508A8.h"
 #include "DllBattle/sub_DllBattle_00050884.h"
 
-extern "C" void sub_DllBattle_000B4A28(Unk_000508A8 *arg0, Unk_DllBattle_BtlSetup *arg1, s32 arg2) {
-    u32 temp_r0;
-    u32 var_r4;
-    temp_r0 = sub_DllBattle_00071668(5U);
-    var_r4 = 0;
-    while (var_r4 < temp_r0) {
-        if (!(!(sub_DllBattle_00071668((u8) (var_r4 + 6)) == arg2))) {
-            if ((sub_DllBattle_00071668(0x4EU) == 0) && (sub_DllBattle_0004FF6C(arg1, arg2) == 0) && (sub_DllBattle_0006B98C(arg1) == 0) && (sub_DllBattle_0004FF5C(arg1) == 0) && (sub_DllBattle_000509B4(arg1, arg2) != 0) && (sub_DllBattle_0004FF3C(arg1) != 0)) {
-                sub_DllBattle_000508A8(arg0);
-                sub_DllBattle_00050884(arg1, 0, arg2);
+extern "C" void sub_DllBattle_000B4A28(Unk_000508A8 *object, Unk_DllBattle_BtlSetup *flow, s32 value) {
+    u32 count;
+    u32 count2;
+    count = sub_DllBattle_00071668(5U);
+    count2 = 0;
+    while (count2 < count) {
+        if (!(!(sub_DllBattle_00071668((u8) (count2 + 6)) == value))) {
+            if ((sub_DllBattle_00071668(0x4EU) == 0) && (sub_DllBattle_0004FF6C(flow, value) == 0) && (sub_DllBattle_0006B98C(flow) == 0) && (sub_DllBattle_0004FF5C(flow) == 0) && (sub_DllBattle_000509B4(flow, value) != 0) && (sub_DllBattle_0004FF3C(flow) != 0)) {
+                sub_DllBattle_000508A8(object);
+                sub_DllBattle_00050884(flow, 0, value);
             }
             break;
         } else {
-            var_r4 += 1;
-            if (temp_r0 > var_r4) {
+            count2 += 1;
+            if (count > count2) {
             } else {
                 break;
             }

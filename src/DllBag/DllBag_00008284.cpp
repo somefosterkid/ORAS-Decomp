@@ -16,7 +16,7 @@
 extern "C" void sub_DllBag_00008284(Unk_DllBag_vtable_00015C68 *self)
 {
     Unk_DllBag_MainSystemView *view = self->m_58;
-    Unk_DllBag_MainSystemEnv *state = &self->m_8;
+    Unk_DllBag_MainSystemEnv *state = &self->m_8;  // needed for the match
     Unk_DllBag_MainSystemCursor *anim = &view->m_8c;
     sub_DllBag_0000C104(self, self->m_8.m_34);
     sub_DllBag_00000588(state->m_0->m_38, state->m_34, anim->m_28, anim->m_2c);

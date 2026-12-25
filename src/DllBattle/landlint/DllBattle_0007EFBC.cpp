@@ -6,10 +6,10 @@
 #include "DllBattle/Btl_SeGate.h"
 
 extern "C" void sub_DllBattle_0007EFBC(Unk_DllBattle_Stream *stream, Unk_DllBattle_vtable_000E57E0 *view) {
-    s32 sp0;
-    sub_DllBattle_00000578(stream, &sp0, 1);
-    sub_DllBattle_0007C5F0(view, sp0 != 0, 0);
-    if (sp0 == 0) {
+    s32 value;
+    sub_DllBattle_00000578(stream, &value, 1);
+    sub_DllBattle_0007C5F0(view, value != 0, 0);
+    if (value == 0) {
         return;
     }
     Unk_DllBattle_VoiceStep *state = view->field_19C;

@@ -7,7 +7,7 @@
 #include "proto/sub_DllBattle_0004F4E8.h"
 
 extern "C" s32 sub_DllBattle_0004F4E8(Unk_BattleActCtx *ctx, u32 slot) {
-    u32 index = slot;
+    u32 index = slot;  // needed for the match
     Unk_BattleActMonTable *table = ctx->m_08;
     if (!(index < 0x18U)) {
         sub_DllBattle_000003A8(0, 0, 0);

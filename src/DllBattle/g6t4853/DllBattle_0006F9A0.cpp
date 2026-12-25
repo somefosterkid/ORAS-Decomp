@@ -22,13 +22,13 @@ static __forceinline s32 FindSlot(Unk_DllBattle_EventVarStack *s, u16 label) {
     return -1;
 }
 
-extern "C" void sub_DllBattle_0006F9A0(Unk_DllBattle_00071000 *flow, s16 arg1, Unk_DllBattle_PokeParam *poke, Unk_Rec68_DllBattle_0006F9A0 *out) {
+extern "C" void sub_DllBattle_0006F9A0(Unk_DllBattle_00071000 *flow, s16 value, Unk_DllBattle_PokeParam *poke, Unk_Rec68_DllBattle_0006F9A0 *out) {
     sub_DllBattle_000718D0();
     sub_DllBattle_0007180C(2, poke->m_19);
-    sub_DllBattle_00071748(0x16, sub_DllBattle_00000440(arg1));
+    sub_DllBattle_00071748(0x16, sub_DllBattle_00000440(value));
     sub_DllBattle_0007126C(0x1D, sub_DllBattle_00076DB0(poke));
-    sub_DllBattle_0007126C(0x1B, sub_DllBattle_00000838(arg1));
-    sub_DllBattle_0007126C(0x1C, sub_DllBattle_000004A0(arg1, 0x1B));
+    sub_DllBattle_0007126C(0x1B, sub_DllBattle_00000838(value));
+    sub_DllBattle_0007126C(0x1C, sub_DllBattle_000004A0(value, 0x1B));
     sub_DllBattle_00071748(0x4C, 0);
     if (poke->m_1c[36] & 7) {
         sub_DllBattle_0006B618(0x16, sub_DllBattle_00077808(poke->m_1c[36]));
@@ -40,8 +40,8 @@ extern "C" void sub_DllBattle_0006F9A0(Unk_DllBattle_00071000 *flow, s16 arg1, U
         stack->m_type[slot] = 1;
     }
     sub_DllBattle_000716F0(flow, 0x29);
-    out->m_0 = arg1;
-    out->m_2 = arg1;
+    out->m_0 = value;
+    out->m_2 = value;
     out->m_6 = sub_DllBattle_00071668(0x16);
     out->m_4 = (s16) sub_DllBattle_00071668(0x1D);
     out->m_7 = sub_DllBattle_00071668(0x1B);

@@ -7,55 +7,55 @@
 static __forceinline Unk_DllBattle_MovePos &Pos(s32 a, s32 b) {
     return data_DllBattle_00000000[a][b];
 }
-static __inline Unk_DllBattle_MoveEntry *SlotPtr(Unk_DllBattle_MoveUser *arg0, u8 idx) {
+static __inline Unk_DllBattle_MoveEntry *SlotPtr(Unk_DllBattle_MoveUser *moveUser, u8 idx) {
     if (idx == 0xA) {
         return &data_DllBattle_000DA124;
     }
-    return &Pos(arg0->m_d6, arg0->m_d7).m_8[idx];
+    return &Pos(moveUser->m_d6, moveUser->m_d7).m_8[idx];
 }
 static __forceinline u8 PosFlag(s32 a, s32 b) {
     return data_DllBattle_00000000[a][b].m_0;
 }
-extern "C" void sub_DllBattle_000557F8(Unk_DllBattle_MoveUser *arg0) {
-    u8 var_r4 = 8;
+extern "C" void sub_DllBattle_000557F8(Unk_DllBattle_MoveUser *moveUser) {
+    u8 idx2 = 8;
 
-    switch (arg0->m_d8) {
+    switch (moveUser->m_d8) {
     case 0:
-        var_r4 = PosFlag(arg0->m_d6, arg0->m_d7);
+        idx2 = PosFlag(moveUser->m_d6, moveUser->m_d7);
         break;
     case 1:
-        var_r4 = 0;
+        idx2 = 0;
         break;
     case 3:
-        var_r4 = 1;
+        idx2 = 1;
         break;
     case 4:
-        var_r4 = 2;
+        idx2 = 2;
         break;
     case 6:
-        var_r4 = 3;
+        idx2 = 3;
         break;
     case 7:
-        var_r4 = 7;
+        idx2 = 7;
         break;
     case 8:
-        var_r4 = 5;
+        idx2 = 5;
         break;
     case 9:
-        var_r4 = 4;
+        idx2 = 4;
         break;
     case 10:
-        var_r4 = 6;
+        idx2 = 6;
         break;
     default:
         break;
     }
-    if (SlotPtr(arg0, var_r4)->m_0 == 0) {
-        var_r4 = PosFlag(arg0->m_d6, arg0->m_d7);
+    if (SlotPtr(moveUser, idx2)->m_0 == 0) {
+        idx2 = PosFlag(moveUser->m_d6, moveUser->m_d7);
     }
-    sub_DllBattle_00001708(arg0->m_f0, var_r4);
-    sub_DllBattle_00001710(arg0->m_f0);
+    sub_DllBattle_00001708(moveUser->m_f0, idx2);
+    sub_DllBattle_00001710(moveUser->m_f0);
     sub_DllBattle_0005BB9C(1);
-    Unk_DllBattle_MoveEntry *var_r0_2 = SlotPtr(arg0, var_r4);
-    sub_DllBattle_000584D4(arg0->m_e4, var_r0_2->m_4);
+    Unk_DllBattle_MoveEntry *moveEntry = SlotPtr(moveUser, idx2);
+    sub_DllBattle_000584D4(moveUser->m_e4, moveEntry->m_4);
 }

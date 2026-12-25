@@ -9,7 +9,7 @@ extern "C" s32 sub_DllDendouDemo_00003608(Unk_DllDendouDemo_vtable_00004334 *sel
     work->m_source = args->m_source;
     work->m_8 = sub_DllDendouDemo_00000720();
     work->m_c = sub_DllDendouDemo_00000728(work->m_source);
-    { u8 **at = &work->m_10; *at = work->m_source->m_block->m_base->m_129a0; }
+    u8 **at = &work->m_10; *at = work->m_source->m_block->m_base->m_129a0;
     work->m_14 = work->m_source->m_block->m_8;
     return 1;
 }

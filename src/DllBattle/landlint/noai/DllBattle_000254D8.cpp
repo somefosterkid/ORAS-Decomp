@@ -45,11 +45,11 @@ extern "C" bool sub_DllBattle_000254D8(Unk_BattleActCtx *flow, Unk_DllBattle_Act
 {
     Unk_DllBattle_PokeParam *mon = GetSlot(flow->m_08, act->m_06);
     u32 held = (u8)sub_DllBattle_0007A934(mon, 0x10);
-    u32 held_in = held;
+    u32 held_in = held;  // needed for the match
     if (f_DllBattle_00076270(held_in, data_DllBattle_000DB270, 2)) {
         return false;
     }
-    Unk_DllBattle_PokeParam * mon_in = mon;
+    Unk_DllBattle_PokeParam * mon_in = mon;  // needed for the match
     if (!sub_DllBattle_0007A934(mon_in, 0xD)) {
         return false;
     }
@@ -62,7 +62,7 @@ extern "C" bool sub_DllBattle_000254D8(Unk_BattleActCtx *flow, Unk_DllBattle_Act
     Send4(flow->m_0C, 0x53, act->m_06, act->m_04);
     sub_DllBattle_00071934(flow, &act->m_0C);
     Unk_DllBattle_Bits_00070FD0 *bits = &flow->m_437C;
-    {
+    {  // needed for the match
         u32 saved = sub_DllBattle_00070FD0(bits);
         SetWords(act->m_06, held, act->m_04);
         sub_DllBattle_000716F0(flow, 0x93);
@@ -70,24 +70,20 @@ extern "C" bool sub_DllBattle_000254D8(Unk_BattleActCtx *flow, Unk_DllBattle_Act
         bits->m_raw = saved;
     }
     sub_DllBattle_0006D6F0(mon);
-    {
-        Unk_DllBattle_Bits_00070FD0 * bits_in = bits;
-        { u16 *g_4 = &act->m_04; mon->m_14e = (u8)(*g_4);
-        Send4(flow->m_0C, 0x20, act->m_06, act->m_04);
-        sub_DllBattle_0006D63C(mon);
-        sub_DllBattle_00071F78(flow->m_0C, 0x67, act->m_06);
-        if (act->m_04 != held) {
-            u32 saved = sub_DllBattle_00070FD0(bits_in);
-            {
-                u32 pos = act->m_06;
-                sub_DllBattle_000718D0();
-                sub_DllBattle_0007180C(2, pos);
-            }
-            sub_DllBattle_000716F0(flow, 0x94);
-            sub_DllBattle_000715CC();
-            bits_in->m_raw = saved;
-        } }
-}
+    Unk_DllBattle_Bits_00070FD0 * bits_in = bits;  // needed for the match
+    { u16 *ptr = &act->m_04; mon->m_14e = (u8)(*ptr);  // needed for the match
+    Send4(flow->m_0C, 0x20, act->m_06, act->m_04);
+    sub_DllBattle_0006D63C(mon);
+    sub_DllBattle_00071F78(flow->m_0C, 0x67, act->m_06);
+    if (act->m_04 != held) {
+        u32 saved = sub_DllBattle_00070FD0(bits_in);
+        u32 pos = act->m_06;
+        sub_DllBattle_000718D0();
+        sub_DllBattle_0007180C(2, pos);
+        sub_DllBattle_000716F0(flow, 0x94);
+        sub_DllBattle_000715CC();
+        bits_in->m_raw = saved;
+    } }
     if (act->m_show) {
         sub_DllBattle_00071F78(flow->m_0C, 0x67, act->m_pos);
     }

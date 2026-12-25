@@ -3,7 +3,6 @@
 #include "types.h"
 #include "BattleTeamLink.h"
 
-
 extern s32 data_DllBattle_000DC3D8;
 
 static u32 FindBit(u32 v) {
@@ -13,28 +12,28 @@ static u32 FindBit(u32 v) {
     return 0;
 }
 
-extern "C" u8 sub_DllBattle_000654BC(u32 arg0, u32 arg1) {
-    u32 var_r0;
-    u32 var_r1;
+extern "C" u8 sub_DllBattle_000654BC(u32 value, u32 value2) {
+    u32 value3;
+    u32 value4;
 
-    if (arg0 >= 0xEU) {
+    if (value >= 0xEU) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
-    if (arg1 >= 0xEU) {
+    if (value2 >= 0xEU) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
-    var_r1 = (u32) (*((s32 *)((u8 *)(&data_DllBattle_000DC3D8) + (arg0 * 4))) * *((s32 *)((u8 *)(&data_DllBattle_000DC3D8) + (arg1 * 4)))) >> 6;
-    if (var_r1 > 0x1000U) {
+    value4 = (u32) (*((s32 *)((u8 *)(&data_DllBattle_000DC3D8) + (value * 4))) * *((s32 *)((u8 *)(&data_DllBattle_000DC3D8) + (value2 * 4)))) >> 6;
+    if (value4 > 0x1000U) {
         sub_DllBattle_000003A8(0, 0, 0);
-        var_r1 = 0x1000;
-    } else if ((var_r1 == 0) && (arg0 != 0) && (arg1 != 0)) {
+        value4 = 0x1000;
+    } else if ((value4 == 0) && (value != 0) && (value2 != 0)) {
         sub_DllBattle_000003A8(0, 0, 0);
-        var_r1 = 1;
+        value4 = 1;
     }
-    var_r0 = FindBit(var_r1);
-    if (var_r0 >= 0xEU) {
+    value3 = FindBit(value4);
+    if (value3 >= 0xEU) {
         sub_DllBattle_000003A8(0, 0, 0);
-        var_r0 = 0xD;
+        value3 = 0xD;
     }
-    return (u8) var_r0;
+    return (u8) value3;
 }

@@ -21,7 +21,7 @@ extern "C" u32 sub_DllBattle_0004F918(Unk_BattleActCtx *ctx, u32 slot) {
     sub_DllBattle_000716F0(ctx, 0x84);
     int rate = sub_DllBattle_00071668(0x36);
     sub_DllBattle_000715CC();
-    Unk_DllBattle_PokeParam *m2 = mon;
+    Unk_DllBattle_PokeParam *m2 = mon;  // needed for the match
     int rate2 = rate;
     u32 product = (u32)m2->m_150 * rate2;
     u32 result = product >> 0xc;

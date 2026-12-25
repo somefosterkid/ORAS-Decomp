@@ -4,14 +4,14 @@
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E55FC.h"
 // halves the distance of each component from 1 (when soften), else copies the vector; marks it set
-extern "C" void sub_DllBattle_0003360C(Unk_DllBattle_vtable_000E55FC *param_1, const Vec3 *param_2, int param_3) {
-    if (param_3 != 0) {
+extern "C" void sub_DllBattle_0003360C(Unk_DllBattle_vtable_000E55FC *object, const Vec3 *vec3, int value) {
+    if (value != 0) {
         Vec3 v;
-        v.Set(1.0f - (1.0f - param_2->x) * 0.5f, 1.0f - (1.0f - param_2->y) * 0.5f, 1.0f - (1.0f - param_2->z) * 0.5f);
-        param_1->m_40 = v;
-        param_1->m_4c = 1;
+        v.Set(1.0f - (1.0f - vec3->x) * 0.5f, 1.0f - (1.0f - vec3->y) * 0.5f, 1.0f - (1.0f - vec3->z) * 0.5f);
+        object->m_40 = v;
+        object->m_4c = 1;
     } else {
-        param_1->m_40 = *param_2;
-        param_1->m_4c = 1;
+        object->m_40 = *vec3;
+        object->m_4c = 1;
     }
 }

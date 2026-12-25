@@ -13,7 +13,7 @@ extern "C" void sub_DllBoxSearch_00004700(Unk_BoxSearchView *view, s32 key, s32 
     } else {
         i = 1;
         for (;;) {
-            Unk_DllBoxSearch_MessagePair *pair = &data_DllBoxSearch_000065C4[i];
+            Unk_DllBoxSearch_MessagePair *pair = &data_DllBoxSearch_000065C4[i];  // needed for the match
             if (pair->m_key == key) {
                 message = data_DllBoxSearch_000065C4[i].m_message;
             } else if (pair[1].m_key == key) {

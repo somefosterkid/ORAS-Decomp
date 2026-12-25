@@ -9,11 +9,11 @@
 extern "C" void sub_DllBattle_00064328(Vec3 *out, Unk_DllBattle_Obj_00064328 *obj, u32 id) {
     Unk_DllField_00001300_Obj *pane = sub_DllBattle_00000540(obj->m_20, id);
     Unk_DllField_00001300_Obj *root = sub_DllBattle_00001790(obj->m_20)->m_10;
-    float fVar3 = pane->m_28.y;
-    float fVar4 = pane->m_28.z;
+    float value = pane->m_28.y;
+    float value2 = pane->m_28.z;
     out->x = pane->m_28.x;
-    out->y = fVar3;
-    out->z = fVar4;
+    out->y = value;
+    out->z = value2;
     for (;;) {
         if (!(pane = pane->m_c, pane != 0 && pane != root))
             break;

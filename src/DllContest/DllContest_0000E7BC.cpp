@@ -6,11 +6,11 @@
 #include "DllContest/sub_DllContest_00000468.h"
 #include "DllContest/sub_DllContest_00000470.h"
 
-extern "C" void sub_DllContest_0000E7BC(Unk_DllContestVtable_00015130* arg0, u32 arg1, Vec3 *arg2, s32 *arg3) {
-    Unk_ContestPosEntry* ptr0 = arg0->m_100[arg1];
+extern "C" void sub_DllContest_0000E7BC(Unk_DllContestVtable_00015130* object, u32 index, Vec3 *vec3, s32 *ptr) {
+    Unk_ContestPosEntry* ptr0 = object->m_100[index];
     u8 idx = ptr0->m_17c;
 
-    switch (arg1) {
+    switch (index) {
     case 0:
         if (!(data_DllContest_00019BF8.m_guard[0] & 1)) {
             if (sub_DllContest_00000468(&data_DllContest_00019C00) != 0) {
@@ -20,13 +20,13 @@ extern "C" void sub_DllContest_0000E7BC(Unk_DllContestVtable_00015130* arg0, u32
                 sub_DllContest_00000470(&data_DllContest_00019C00);
             }
         }
-        {
-            const Vec3 &p = data_DllContest_000000D8[idx];
-            arg2->x = p.x;
-            arg2->y = p.y;
-            arg2->z = p.z;
+        {  // needed for the match
+            const Vec3 &p = data_DllContest_000000D8[idx];  // needed for the match
+            vec3->x = p.x;
+            vec3->y = p.y;
+            vec3->z = p.z;
         }
-        *arg3 = 0xB4;
+        *ptr = 0xB4;
         break;
     case 1:
         if (!(data_DllContest_00019BF8.m_guard[1] & 1)) {
@@ -37,13 +37,10 @@ extern "C" void sub_DllContest_0000E7BC(Unk_DllContestVtable_00015130* arg0, u32
                 sub_DllContest_00000470(&data_DllContest_00019C04);
             }
         }
-        {
-            const Vec3 &p = data_DllContest_000000FC[idx];
-            arg2->x = p.x;
-            arg2->y = p.y;
-            arg2->z = p.z;
-        }
-        *arg3 = 0;
+        vec3->x = data_DllContest_000000FC[idx].x;
+        vec3->y = data_DllContest_000000FC[idx].y;
+        vec3->z = data_DllContest_000000FC[idx].z;
+        *ptr = 0;
         break;
     case 2:
     case 3:
@@ -56,13 +53,10 @@ extern "C" void sub_DllContest_0000E7BC(Unk_DllContestVtable_00015130* arg0, u32
                 sub_DllContest_00000470(&data_DllContest_00019C08);
             }
         }
-        {
-            const Vec3 &p = data_DllContest_00000120[idx];
-            arg2->x = p.x;
-            arg2->y = p.y;
-            arg2->z = p.z;
-        }
-        *arg3 = 0;
+        vec3->x = data_DllContest_00000120[idx].x;
+        vec3->y = data_DllContest_00000120[idx].y;
+        vec3->z = data_DllContest_00000120[idx].z;
+        *ptr = 0;
         break;
     default:
         break;

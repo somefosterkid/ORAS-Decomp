@@ -5,13 +5,11 @@
 #include "BattleTeamLink.h"
 static __forceinline u32 FindSlot(Unk_DllBattle_EventVarStack *s, u16 label) {
     u32 i;
-    u16 x;
     for (i = s->m_top; i < 0x60; i++) {
-        x = s->m_label[i];
-        if (x == 0) {
+        if (s->m_label[i] == 0) {
             break;
         }
-        if (x == label) {
+        if (s->m_label[i] == label) {
             sub_DllBattle_000003A8(0, 0, 0);
             break;
         }

@@ -7,7 +7,7 @@
 #include "DllBattle/sub_DllBattle_00059258.h"
 
 extern "C" void sub_DllBattle_000879AC(Unk_DllBattle_Stream *stream, Unk_DllBattle_vtable_000E57E0 *view) {
-    Unk_DllBattle_Stream *s = stream;
+    Unk_DllBattle_Stream *s = stream;  // needed for the match
     u32 id;
     s32 flag;
     sub_DllBattle_00000578(s, &id, 1);

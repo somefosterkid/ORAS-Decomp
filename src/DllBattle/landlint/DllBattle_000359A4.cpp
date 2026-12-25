@@ -97,7 +97,7 @@ extern "C" void sub_DllBattle_000359A4(Btl_Seq0005FA68 *self)
         self->m_58->vf4(0);
         self->m_state = 3;
         self->m_4c = self->m_58;
-        {
+        {  // needed for the match
             Btl_PokeArg0005FA68 arg;
             arg.m_0 = static_cast<Unk_DllBattle_PokeParam *>(sub_DllBattle_0005F938(reinterpret_cast<Unk_DllBattle_4DE0C *>(self), self->m_78));
             arg.m_4 = self->m_77;

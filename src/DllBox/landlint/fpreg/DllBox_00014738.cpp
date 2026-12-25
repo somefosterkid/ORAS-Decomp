@@ -11,7 +11,7 @@
 
 static s32 sub_DllBox_00014738_body(Unk_DllBoxMenu *self, s32 k0)
 {
-    Unk_DllBoxMenu *menu = self;
+    Unk_DllBoxMenu *menu = self;  // needed for the match
     Unk_DllBoxMenuView *view;
     Unk_DllBoxSlot *slot;
     Unk_DllBoxMenuCursor *cur;

@@ -29,12 +29,12 @@ static __forceinline void SetItems(Unk_DllBoxSlot *list, u32 id, int on) {
 extern "C" s32 sub_DllBox_00013384(Unk_DllBoxMenu *self) {
     s32 result;
     s32 text;
-    Unk_DllBoxMenuCursor *cur = &self->m_04;
+    Unk_DllBoxMenuCursor *cur = &self->m_04;  // needed for the match
     Unk_DllBoxMenuView *view = self->m_50;
     sub_DllBox_000132B4(&view->m_504, view->m_520, cur->m_20, self->m_04.m_1e);
     s32 species = sub_DllBox_00000198(view->m_520);
     Unk_DllBoxUiCtx *ctx = view->m_00;
-    u32 *window = &self->m_54;
+    u32 *window = &self->m_54;  // needed for the match
     int kHeld93 = 0x93;
     if (species == 0) {
         sub_DllBox_00010C3C(ctx, &data_DllBox_00020008, 2, window);

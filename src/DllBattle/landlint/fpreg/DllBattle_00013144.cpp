@@ -9,11 +9,11 @@ static inline void Add3(Vec3 *o, const Vec3 &a, const Vec3 &b) { Set3(o, a.x + b
 
 extern "C" int sub_DllBattle_00013144(Unk_DllBattle_00013144_Obj *self, Vec3 *out)
 {
-  int iVar1;
+  int result;
   Add3(out, self->m_1c, self->m_28);
-  iVar1 = self->vf33();
-  if (iVar1 != 0) {
+  result = self->vf33();
+  if (result != 0) {
     out->x = -out->x;
   }
-  return iVar1;
+  return result;
 }

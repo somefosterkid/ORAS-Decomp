@@ -10,12 +10,12 @@
 static __forceinline void Unk_Send(Unk_DllBattle_Sub190 *s, Unk_main_vtable_005DE3BC *a, s32 b) {
     sub_DllBattle_0005D648(&s->m_3dc, a, 0, b, 0, 0);
 }
-extern "C" void sub_DllBattle_0003BFE0(Unk_DllBattle_vtable_000E57E0 *self, u32 arg1, u32 arg2) {
+extern "C" void sub_DllBattle_0003BFE0(Unk_DllBattle_vtable_000E57E0 *self, u32 value, u32 value2) {
     if (data_DllBattle_00109364.m_step != 0xB39) {
         data_DllBattle_00109364.m_step = 0xB39;
     }
     if (self->vf55() == 0) {
-        sub_DllBattle_000A60CC(self->m_1e0, arg1, arg2);
+        sub_DllBattle_000A60CC(self->m_1e0, value, value2);
         Unk_Send(self->m_190, self->m_1e0, 0);
     }
 }

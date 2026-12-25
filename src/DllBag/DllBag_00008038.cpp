@@ -11,39 +11,39 @@
 #include "DllBag/sub_DllBag_00000438.h"
 #include "DllBag/sub_DllBag_00000468.h"
 #include "DllBag/sub_DllBag_00000640.h"
-extern "C" s32 sub_DllBag_00008038(Unk_DllBag_vtable_00015C68 *self, Unk_main_vtable_005DF560 *param_2)
+extern "C" s32 sub_DllBag_00008038(Unk_DllBag_vtable_00015C68 *self, Unk_main_vtable_005DF560 *object)
 {
-    int iVar2;
-    u32 uVar3;
-    void *uVar4;
-    u8 auStack_40[44];
+    int value;
+    u32 i;
+    void *ptr;
+    u8 value2[44];
     Unk_DllBag_MainSystemView *view = self->m_58;
-    sub_DllBag_00000430(auStack_40,0);
-    sub_DllBag_00000438(view->m_10, param_2, auStack_40);
-    iVar2 = sub_DllBag_00000640(auStack_40);
+    sub_DllBag_00000430(value2,0);
+    sub_DllBag_00000438(view->m_10, object, value2);
+    value = sub_DllBag_00000640(value2);
     s32 ret;
-    if (!(iVar2 == 0)) {
-        Unk_main_vtable_005DF560 * param_2_in = param_2;
-        for (uVar3 = 0; uVar3 < self->m_58->m_48; uVar3 = uVar3 + 1) {
-            u32 uVar3_in = uVar3;
+    if (!(value == 0)) {
+        Unk_main_vtable_005DF560 * param_2_in = object;  // needed for the match
+        for (i = 0; i < self->m_58->m_48; i = i + 1) {
+            u32 uVar3_in = i;  // needed for the match
             if (self->m_8.m_0->m_0 != 2) {
-                uVar4 = sub_DllBag_000001F0(self->m_8.m_0->m_2c,uVar3_in);
+                ptr = sub_DllBag_000001F0(self->m_8.m_0->m_2c,uVar3_in);
             } else {
-                uVar4 = self->m_8.m_0->m_2c;
+                ptr = self->m_8.m_0->m_2c;
             }
-            iVar2 = sub_DllBag_00000388(uVar4,2);
-            if ((iVar2 == 0) && (iVar2 = sub_DllBag_00000428(uVar4,param_2_in,0,self->m_5c.field_4), iVar2 != 0)) {
-                if (uVar3 != 0xffffffff) {
-                    sub_DllBag_00000468(auStack_40);
+            value = sub_DllBag_00000388(ptr,2);
+            if ((value == 0) && (value = sub_DllBag_00000428(ptr,param_2_in,0,self->m_5c.field_4), value != 0)) {
+                if (i != 0xffffffff) {
+                    sub_DllBag_00000468(value2);
                     return 1;
                 }
                 break;
             }
         }
-        sub_DllBag_00000468(auStack_40);
+        sub_DllBag_00000468(value2);
         ret = 2;
     } else {
-        sub_DllBag_00000468(auStack_40);
+        sub_DllBag_00000468(value2);
         ret = 0;
     }
     return ret;

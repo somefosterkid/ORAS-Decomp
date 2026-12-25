@@ -10,29 +10,29 @@
 #include "DllBag/sub_DllBag_00000C78.h"
 #include "DllBag/sub_DllBag_00000218.h"
 
-extern "C" s32 sub_DllBag_00013FC8(Unk_DllBag_vtable_00015C9C *arg0, CroSceneOwner *arg1) {
-    switch (sub_DllBag_00011898(arg0->m_24)) {
+extern "C" s32 sub_DllBag_00013FC8(Unk_DllBag_vtable_00015C9C *object, CroSceneOwner *owner) {
+    switch (sub_DllBag_00011898(object->m_24)) {
     case 1: {
-        Unk_DllBag_NextProcArgs *p = static_cast<Unk_DllBag_NextProcArgs *>(arg0->m_24->m_8.m_48);
-        sub_DllBag_00000C60(p->m_0, arg1, p->m_4);
+        Unk_DllBag_NextProcArgs *p = static_cast<Unk_DllBag_NextProcArgs *>(object->m_24->m_8.m_48);
+        sub_DllBag_00000C60(p->m_0, owner, p->m_4);
         return 0;
     }
     case 2: {
-        Unk_DllBag_NextProcArgs *p = static_cast<Unk_DllBag_NextProcArgs *>(arg0->m_24->m_8.m_48);
-        CroSceneOwner *a = arg1;
+        Unk_DllBag_NextProcArgs *p = static_cast<Unk_DllBag_NextProcArgs *>(object->m_24->m_8.m_48);
+        CroSceneOwner *a = owner;  // needed for the match
         sub_DllBag_00000C68(a, p->m_c, p->m_6c, p->m_5c, 0);
         return 0;
     }
     case 0:
         return 0;
     case 3: {
-        CroSceneOwner *a = arg1;
-        sub_DllBag_00000C70(a, static_cast<Unk_DllBag_NextProcArgs *>(arg0->m_24->m_8.m_48));
+        CroSceneOwner *a = owner;  // needed for the match
+        sub_DllBag_00000C70(a, static_cast<Unk_DllBag_NextProcArgs *>(object->m_24->m_8.m_48));
         return 0;
     }
     case 4: {
-        CroSceneOwner *a = arg1;
-        sub_DllBag_00000C78(a, static_cast<Unk_DllBag_NextProcArgs *>(arg0->m_24->m_8.m_48));
+        CroSceneOwner *a = owner;  // needed for the match
+        sub_DllBag_00000C78(a, static_cast<Unk_DllBag_NextProcArgs *>(object->m_24->m_8.m_48));
         return 0;
     }
     default:

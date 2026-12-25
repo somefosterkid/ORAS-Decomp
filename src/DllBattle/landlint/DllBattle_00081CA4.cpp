@@ -6,23 +6,23 @@
 #include "DllBattle/Unk_DllBattle_Actor.h"
 
 extern "C" void sub_DllBattle_00081CA4(Unk_DllBattle_Stream *stream, Unk_DllBattle_vtable_000E57E0 *view, const Unk_DllBattle_ArgCtx *cmd) {
-    s32 sp0;
-    s32 temp_r5;
-    s32 temp_r5_2;
-    s32 var_r1;
-    s32 var_r4;
-    temp_r5 = cmd->m_c;
-    sub_DllBattle_00000578(stream, &sp0, 1);
-    var_r4 = 0;
-    temp_r5_2 = view->m_328[temp_r5];
-    if (temp_r5_2 > 0) {
+    s32 value;
+    s32 index;
+    s32 count;
+    s32 value2;
+    s32 index2;
+    index = cmd->m_c;
+    sub_DllBattle_00000578(stream, &value, 1);
+    index2 = 0;
+    count = view->m_328[index];
+    if (count > 0) {
         do {
-            var_r1 = sp0;
-            if (var_r1 != 0) {
-                var_r1 = 1;
+            value2 = value;
+            if (value2 != 0) {
+                value2 = 1;
             }
-            view->m_350[temp_r5][var_r4]->vf32(var_r1);
-            var_r4 += 1;
-        } while (var_r4 < temp_r5_2);
+            view->m_350[index][index2]->vf32(value2);
+            index2 += 1;
+        } while (index2 < count);
     }
 }

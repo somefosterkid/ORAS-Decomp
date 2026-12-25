@@ -10,6 +10,6 @@ static __forceinline bool IsDone(Unk_DllBattle_this_00037334 *t) {
     }
     return false;
 }
-extern "C" s32 sub_DllBattle_0003FF10(Unk_DllBattle_vtable_000E57E0 *arg0) {
-    return IsDone(arg0->m_2b0[0]);
+extern "C" s32 sub_DllBattle_0003FF10(Unk_DllBattle_vtable_000E57E0 *object) {
+    return IsDone(object->m_2b0[0]);
 }

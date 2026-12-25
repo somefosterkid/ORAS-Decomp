@@ -41,7 +41,7 @@ extern "C" void sub_DllBattle_000977B4(Btl_PanelE0 *p)
     s32 level = Call1(Core(pp));
     s32 hidden = sub_DllBattle_00000828(Core(pp), 2);
     sub_DllBattle_00058344(p, p->unk_E0, 0x12, level, hidden);
-    {
+    {  // needed for the match
         nw::lyt::Material *box = sub_DllBattle_00001020(p->unk_E0, 0xA);
         Btl_String string;
         sub_DllBattle_00001668(&string, sub_DllBattle_00000508(p->unk_1C, p->unk_2C), 2);
@@ -52,7 +52,7 @@ extern "C" void sub_DllBattle_000977B4(Btl_PanelE0 *p)
     sub_DllBattle_0005811C(p, p->unk_E0, 0x10, 0xE, sub_DllBattle_00000828(Core(pp), 2));
     u32 max = sub_DllBattle_0007A934(pp, 0xE);
     u32 value = sub_DllBattle_000009F8(sub_DllBattle_0007A934(pp, 0xD), max, 0x64);
-    {
+    {  // needed for the match
         int k2 = 1;
         sub_DllBattle_000016E8(p->unk_4, p->unk_E0, 5, 1, k2);
     }

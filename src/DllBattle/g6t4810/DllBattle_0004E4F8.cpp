@@ -2,40 +2,38 @@
 #include "types.h"
 #include "Unk_DllBattle_vtable_000E57E0.h"
 
-extern "C" u8 sub_DllBattle_0004E4F8(Unk_DllBattle_Ctx *arg0, s32 arg1) {
-    s32 temp_r2_2;
-    s32 var_r0_3;
-    u8 temp_r2;
-    u8 var_r0;
-    u8 var_r0_2;
-    var_r0 = arg0->m_816;
-    temp_r2 = arg0->m_10->m_1;
-    if (temp_r2 != 4) {
-        temp_r2_2 = arg1 & 1;
-        if (temp_r2 == 0) {
-            if (temp_r2_2 != 0) {
-                if (var_r0 == 0) {
-                    var_r0 = 1;
+extern "C" u8 sub_DllBattle_0004E4F8(Unk_DllBattle_Ctx *ctx, s32 value) {
+    s32 value2;
+    s32 value3;
+    u8 result;
+    u8 result2;
+    result = ctx->m_816;
+    if (ctx->m_10->m_1 != 4) {
+        value2 = value & 1;
+        if (ctx->m_10->m_1 == 0) {
+            if (value2 != 0) {
+                if (result == 0) {
+                    result = 1;
                 } else {
-                    var_r0 = 0;
+                    result = 0;
                 }
             }
-            return var_r0;
+            return result;
         }
-        var_r0_3 = var_r0 & 1;
-        if (temp_r2_2 != 0) {
-            var_r0_3 ^= 1;
+        value3 = result & 1;
+        if (value2 != 0) {
+            value3 ^= 1;
         }
-        if (temp_r2_2 == 0) {
-            var_r0 = ((u8) (var_r0_3 + arg1));
-            return var_r0;
+        if (value2 == 0) {
+            result = ((u8) (value3 + value));
+            return result;
         }
-        var_r0_2 = ((u8) (var_r0_3 + arg1)) - 1;
-        return var_r0_2;
+        result2 = ((u8) (value3 + value)) - 1;
+        return result2;
     }
-    if (arg1 != 0) {
-        var_r0_2 = ((var_r0 ^ 1) + (arg1 * 2)) - 2;
-        return var_r0_2;
+    if (value != 0) {
+        result2 = ((result ^ 1) + (value * 2)) - 2;
+        return result2;
     }
-    return var_r0;
+    return result;
 }

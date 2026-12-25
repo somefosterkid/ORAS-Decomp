@@ -2,13 +2,13 @@
 #include "types.h"
 #include "DllBox/Unk_DllBoxMenu.h"
 
-extern "C" s32 sub_DllBox_000011B0(Unk_DllBoxMenu *arg0) {
-    Unk_DllBoxMenuView *temp_r1;
-    Unk_DllBoxMenuCursor *arg0_s4 = &arg0->m_04;
-    temp_r1 = arg0->m_50;
-    if (temp_r1->m_554 == 0) {
-        return arg0_s4->m_3c;
+extern "C" s32 sub_DllBox_000011B0(Unk_DllBoxMenu *object) {
+    Unk_DllBoxMenuView *object2;
+    Unk_DllBoxMenuCursor *object3 = &object->m_04;  // needed for the match
+    object2 = object->m_50;
+    if (object2->m_554 == 0) {
+        return object3->m_3c;
     }
-    temp_r1->m_554 = temp_r1->m_554 - 1;
+    object2->m_554 = object2->m_554 - 1;
     return 5;
 }

@@ -8,13 +8,13 @@
 
 //! DllBattle:0x0000DC14 sub_DllBattle_0000DC14
 extern "C" s32 sub_DllBattle_0000DC14(Unk_DllBattle_Cmd *self, s32 *seq, const u32 *args) {
-    u8 sp0;
-    s32 temp_r0;
-    temp_r0 = *seq;
-    switch (temp_r0) {
+    u8 value;
+    s32 value2;
+    value2 = *seq;
+    switch (value2) {
     case 0:
-        sub_DllBattle_0007A520(&self->m_msg, 1, sub_DllBattle_00009468(self, (u8)args[0], (u8)args[1], &sp0));
-        if (sp0 != 0) {
+        sub_DllBattle_0007A520(&self->m_msg, 1, sub_DllBattle_00009468(self, (u8)args[0], (u8)args[1], &value));
+        if (value != 0) {
             sub_DllBattle_0007A4E8(&self->m_msg, args[0]);
         }
         sub_DllBattle_0007A4E8(&self->m_msg, args[1]);

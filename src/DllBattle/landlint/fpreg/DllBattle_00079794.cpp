@@ -16,7 +16,7 @@ static __forceinline bool IsDead(Unk_DllBattle_PokeParam *p) {
 extern "C" u8 sub_DllBattle_00079794(void *list)
 {
     Unk_00061A04_0007C71C *party = static_cast<Unk_00061A04_0007C71C *>(list);
-    int iVar1;
+    int value;
     int i;
     Unk_DllBattle_PokeParam *poke;
     u32 count;
@@ -24,7 +24,7 @@ extern "C" u8 sub_DllBattle_00079794(void *list)
     count = 0;
     while (i < party->m_count) {
         poke = party->m_values[i];
-        if (((iVar1 = sub_DllBattle_00000828(poke->m_0, 2), iVar1 == 0)) && (!IsDead(poke))) {
+        if (((value = sub_DllBattle_00000828(poke->m_0, 2), value == 0)) && (!IsDead(poke))) {
             count = count + 1;
         }
         i = i + 1;

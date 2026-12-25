@@ -6,16 +6,16 @@
 
 extern "C" void sub_DllBattle_000BFBA4(Btl_Rec38 *factor, Btl_MonCtx *flow, u32 pokemon, u32 *work)
 {
-    u32 *work_c = work;
-    Btl_MonCtx *flow_c = flow;
-    u32 pokemon_c2 = pokemon;
-    u32 pokemon_c = pokemon_c2;
+    u32 *work2 = work;
+    Btl_MonCtx *flow2 = flow;  // needed for the match
+    u32 pokemon2 = pokemon;  // needed for the match
+    u32 pokemon3 = pokemon2;  // needed for the match
     Unk_DllBattle_PokeParam *mon;
     u32 who;
 
     who = sub_DllBattle_00071668(3);
-    if (who == pokemon_c) {
-        mon = sub_DllBattle_00058C4C(flow_c, pokemon_c);
-        *work_c = (u32)((s16)mon->m_12 != 0);
+    if (who == pokemon3) {
+        mon = sub_DllBattle_00058C4C(flow2, pokemon3);
+        *work2 = (u32)((s16)mon->m_12 != 0);
     }
 }

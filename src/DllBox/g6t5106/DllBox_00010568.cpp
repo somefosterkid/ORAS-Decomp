@@ -18,7 +18,7 @@ static inline void Row(Unk_DllBox_struct_0000CE78 *self, s32 pane, int kind, int
 extern "C" void sub_DllBox_00010568(Unk_DllBox_struct_0000CE78 *self, Unk_sub_DllBox_00012938_Arg0 *box, s32 anim)
 {
     sub_DllBox_00000348(self->m_4, 2, anim, 0);
-    Unk_sub_DllBox_00012938_Arg0 *kept = box;
+    Unk_sub_DllBox_00012938_Arg0 *kept = box;  // needed for the match
     Unk_DllBox_PaneEntry_00012938 *entries = sub_DllBox_00012938(kept, 3);
     s32 i = 0;
     do {

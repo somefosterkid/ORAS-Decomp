@@ -19,7 +19,7 @@ extern "C" void sub_DllBattle_0006B408(Unk_BattleActCtx *ctx, Unk_DllBattle_Out_
     for (;;) {
         Unk_BattleActOwner *owner = ctx->m_00;
         if (owner->m_1c[i].m_b != 0xFF) {
-            Unk_BattleActSlot *slot = &owner->m_1c[i];
+            Unk_BattleActSlot *slot = &owner->m_1c[i];  // needed for the match
             if (slot != 0) {
                 j = 0;
                 for (; j < (u32) slot->m_9; j = (u32) (u8) (j + 1)) {
@@ -34,8 +34,8 @@ extern "C" void sub_DllBattle_0006B408(Unk_BattleActCtx *ctx, Unk_DllBattle_Out_
                             }
                             if ((teq = (alive) ^ 1, teq != 0)) {
                                 out->m_0 = i;
-                                Unk_DllBattle_Out_0006B408 *a_97 = out;
-                                a_97->m_2 = 0;
+                                Unk_DllBattle_Out_0006B408 *out2 = out;  // needed for the match
+                                out2->m_2 = 0;
                                 out->m_1 = (s8) j;
                                 return;
                             }

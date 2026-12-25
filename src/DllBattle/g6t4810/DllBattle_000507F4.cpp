@@ -11,9 +11,9 @@ extern "C" void sub_DllBattle_000507F4(Unk_000508A8 *factor, Unk_BattleActCtx *c
     if (sub_DllBattle_00071668(2) != monId) {
         return;
     }
-    s32 a_77 = monId;
-    Unk_BattleActCtx *a_36 = ctx;
-    Unk_DllBattle_PokeParam *p = sub_DllBattle_00058C4C(a_36, a_77);
+    s32 value = monId;  // needed for the match
+    Unk_BattleActCtx *battleActCtx = ctx;  // needed for the match
+    Unk_DllBattle_PokeParam *p = sub_DllBattle_00058C4C(battleActCtx, value);
     u32 n = p->GetMoveCount();
     u32 i;
     for (i = 0; i < n; i++) {

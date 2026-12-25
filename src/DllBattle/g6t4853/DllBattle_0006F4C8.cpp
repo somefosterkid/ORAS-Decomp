@@ -4,37 +4,37 @@
 #include "DllBattle/sub_DllBattle_0006F4C8.h"
 
 extern "C" void sub_DllBattle_0006F4C8(BtlPokeSet *set, Unk_DllBattle_PokeParam *poke) {
-    s32 temp_r1;
-    s32 temp_r3_2;
-    s32 var_r3;
-    u32 var_r1;
-    u32 var_r2;
-    var_r2 = 0;
-    for (; (u32) set->m_count > var_r2; var_r2++) {
-        if (set->m_poke[var_r2] == poke) {
-            if ((u32) set->m_count > (u32) (var_r2 + 1)) {
-                temp_r1 = set->m_count - var_r2;
-                var_r3 = 0;
-                if ((s32) (temp_r1 - 1) > 0) {
-                    var_r1 = 1 & ~(temp_r1 - 2);
-                    if (var_r1 == 1) {
-                        var_r3 = 1;
-                        set->m_poke[var_r2] = set->m_poke[var_r2 + 1];
+    s32 value;
+    s32 value2;
+    s32 value3;
+    u32 value4;
+    u32 index;
+    index = 0;
+    for (; (u32) set->m_count > index; index++) {
+        if (set->m_poke[index] == poke) {
+            if ((u32) set->m_count > (u32) (index + 1)) {
+                value = set->m_count - index;
+                value3 = 0;
+                if ((s32) (value - 1) > 0) {
+                    value4 = 1 & ~(value - 2);
+                    if (value4 == 1) {
+                        value3 = 1;
+                        set->m_poke[index] = set->m_poke[index + 1];
                     }
-                    if ((u32) ((set->m_count - var_r2) - 1) > var_r1) {
+                    if ((u32) ((set->m_count - index) - 1) > value4) {
                         do {
-                            s32 temp_ip = var_r2 + var_r3;
-                            temp_r3_2 = var_r3 + 1;
-                            var_r1 += 2;
-                            s32 temp_r4 = var_r2 + temp_r3_2;
-                            var_r3 = temp_r3_2 + 1;
-                            set->m_poke[temp_ip] = set->m_poke[temp_ip + 1];
-                            set->m_poke[temp_r4] = set->m_poke[temp_r4 + 1];
-                        } while ((u32) ((set->m_count - var_r2) - 1) > var_r1);
+                            s32 index2 = index + value3;
+                            value2 = value3 + 1;
+                            value4 += 2;
+                            s32 index3 = index + value2;
+                            value3 = value2 + 1;
+                            set->m_poke[index2] = set->m_poke[index2 + 1];
+                            set->m_poke[index3] = set->m_poke[index3 + 1];
+                        } while ((u32) ((set->m_count - index) - 1) > value4);
                     }
                 }
             }
-            BtlPokeSet *s = set;
+            BtlPokeSet *s = set;  // needed for the match
             s->m_count--;
             s->m_cursor--;
             return;

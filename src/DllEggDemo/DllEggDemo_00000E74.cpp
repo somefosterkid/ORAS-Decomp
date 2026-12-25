@@ -18,7 +18,7 @@ extern "C" void sub_DllEggDemo_00000E74(Unk_DllEggDemo_Demo *self) {
         Unk_Rec64 *rec0 = sub_DllEggDemo_00000288(table, sub_DllEggDemo_00000280(self->m_8, 0));
         Unk_Rec64 *rec2 = sub_DllEggDemo_00000288(table, sub_DllEggDemo_00000280(self->m_8, 2));
         Unk_DllSangoIntro_Node *node = self->m_10->m_38;
-        const s32 &k0 = 3;
+        const s32 &k0 = 3;  // needed for the match
         sub_DllEggDemo_000002E8(self->m_14, self->m_10);
         sub_DllEggDemo_000002F8(node, self->m_8, sub_DllEggDemo_000002F0(self->m_18), -1, 1, 0);
         Unk_DllEggDemo_Models *models0 = self->m_10;

@@ -6,28 +6,28 @@
 #include "DllBox/sub_DllBox_00000350.h"
 #include "DllBox/Unk_000193B0.h"
 
-extern "C" void sub_DllBox_0000FFF0(Unk_DllBoxUiCtx *param_1, s32 param_2, s32 param_3, u32 param_4)
+extern "C" void sub_DllBox_0000FFF0(Unk_DllBoxUiCtx *object, s32 value, s32 value2, u32 pane)
 {
-  s32 param_2_c65;
-  s32 param_3_c = param_3;
-  s32 iVar1;
-  param_2_c65 = param_2;
-  sub_DllBox_000001B8(param_1->m_04,2,0x161,param_2_c65);
-  if (param_2_c65 != 0) {
-    iVar1 = 0;
+  s32 value3;
+  s32 value4 = value2;  // needed for the match
+  s32 value5;
+  value3 = value;
+  sub_DllBox_000001B8(object->m_04,2,0x161,value3);
+  if (value3 != 0) {
+    value5 = 0;
     do {
-      if (iVar1 == param_3_c) {
-        sub_DllBox_00000350(param_1->m_04,2,iVar1 + 9,1,1);
+      if (value5 == value4) {
+        sub_DllBox_00000350(object->m_04,2,value5 + 9,1,1);
       }
       else {
-        sub_DllBox_00000348(param_1->m_04,2,iVar1 + 9,0);
+        sub_DllBox_00000348(object->m_04,2,value5 + 9,0);
       }
-      iVar1 = iVar1 + 1;
-    } while (iVar1 < 3);
-    if (param_4 != 0xffffffff) {
-      Vec3 auStack_28;
-      sub_DllBox_00000390(&auStack_28,param_1->m_04,2,param_4);
-      sub_DllBox_00000398(param_1->m_04,2,0x161,&auStack_28);
+      value5 = value5 + 1;
+    } while (value5 < 3);
+    if (pane != 0xffffffff) {
+      Vec3 vec3;
+      sub_DllBox_00000390(&vec3,object->m_04,2,pane);
+      sub_DllBox_00000398(object->m_04,2,0x161,&vec3);
     }
   }
   return;

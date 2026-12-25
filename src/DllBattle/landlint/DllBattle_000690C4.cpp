@@ -10,7 +10,7 @@ extern "C" void sub_DllBattle_000690C4(BtlServerFlow *owner, u16 *waza, Unk_DllB
 {
     Unk_DllBattle_PokeParam *poke;
     char show[8];
-    void *owner_l = owner;
+    void *owner2 = owner;  // needed for the match
 
     if (set->m_6f == 1 && set->at(0) == attacker) {
         return;
@@ -22,15 +22,15 @@ extern "C" void sub_DllBattle_000690C4(BtlServerFlow *owner, u16 *waza, Unk_DllB
         sub_DllBattle_0007180C(4, poke->m_19);
         sub_DllBattle_0007180C(0x12, *waza);
         sub_DllBattle_00071748(0x53, 0);
-        sub_DllBattle_000716F0(owner_l, 0x1c);
+        sub_DllBattle_000716F0(owner2, 0x1c);
         int flag = sub_DllBattle_00071668(0x53);
         if (flag == 0) {
             sub_DllBattle_000715CC();
-            flag = sub_DllBattle_00067880(owner_l, attacker, poke, waza, show);
+            flag = sub_DllBattle_00067880(owner2, attacker, poke, waza, show);
             if (flag == 0) {
                 sub_DllBattle_0006F4C8(set, poke);
                 if (show[0] == '\0') {
-                    { u8 ld0 = poke->m_19; sub_DllBattle_0007132C(owner->m_cmd, 0x6a, 0xd5, ld0, 0xffff0000); }
+                    u8 value = poke->m_19; sub_DllBattle_0007132C(owner->m_cmd, 0x6a, 0xd5, value, 0xffff0000);
                 } else {
                     u32 id = poke->m_19;
                     s32 msg = sub_DllBattle_0007A770(id);

@@ -41,8 +41,8 @@ extern "C" void f_DllBattle_000C278C(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pok
         req->unk_C = side;
         req->unk_8 = f_DllBattle_0004FD78(4);
         f_DllBattle_00051210(&req->text, 1, id);
-        u32 a_75 = side;
-        f_DllBattle_000511D8(&req->text, a_75);
+        u32 value = side;  // needed for the match
+        f_DllBattle_000511D8(&req->text, value);
         f_DllBattle_0006D88C(flow, req);
         if (who != 0x1f) {
             u8 form = f_DllBattle_0004F4C0(flow, who);

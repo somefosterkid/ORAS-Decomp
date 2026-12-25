@@ -11,7 +11,7 @@
 
 extern "C" void sub_DllBattle_0007DC60(Unk_DllBattle_this_0007DC60 *self) {
     bool kHeld1 = true;
-    const int &k1 = kHeld1;
+    const int &k1 = kHeld1;  // needed for the match
     self->m_34 = k1;
     sub_DllBattle_00001A98(self->m_c, 0, 5, kHeld1, kHeld1);
     sub_DllBattle_00001B70(self->m_10, 0);

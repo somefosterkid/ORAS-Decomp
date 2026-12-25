@@ -6,16 +6,16 @@
 #include "DllBag/sub_DllBag_0000A04C.h"
 #include "proto/sub_DllBag_00000268.h"
 extern "C" s32 sub_DllBag_00003E50(Unk_DllBag_vtable_00015C68 *self) {
-    s32 temp_r0;
-    Unk_DllBag_vtable_00015C88 *temp_r5;
-    temp_r5 = self->m_58->m_0;
-    temp_r0 = sub_DllBag_000004F0(temp_r5->m_8);
-    if (temp_r5->m_14 == 1) {
-        if (temp_r0 != 4) {
+    s32 value;
+    Unk_DllBag_vtable_00015C88 *object;
+    object = self->m_58->m_0;
+    value = sub_DllBag_000004F0(object->m_8);
+    if (object->m_14 == 1) {
+        if (value != 4) {
             return 4;
         }
         sub_DllBag_00000268(0x60000, 0, -1, 0);
-    } else if (temp_r0 != 0) {
+    } else if (value != 0) {
         return 4;
     }
     if (self->m_58->m_2c == 1) {

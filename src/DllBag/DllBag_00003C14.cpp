@@ -18,7 +18,7 @@
 
 static inline void play_(Unk_DllBag_vtable_00015C88 *gw, int a1, int id, bool f = true) { sub_DllBag_000001C8(gw->m_8, a1, id, f, f); }
 extern "C" s32 sub_DllBag_00003C14(Unk_DllBag_vtable_00015C68 *self) {
-    Unk_DllBag_MainSystemEnv *env = &self->m_8;
+    Unk_DllBag_MainSystemEnv *env = &self->m_8;  // needed for the match
     Unk_DllBag_MainSystemView *view = self->m_58;
     u32 result = sub_DllBag_00013DB4(view->m_4, view->m_5e);
     Unk_main_vtable_005DD490 *msg = &self->m_5c;
@@ -29,7 +29,7 @@ extern "C" s32 sub_DllBag_00003C14(Unk_DllBag_vtable_00015C68 *self) {
         return 0xE;
     case 2: {
         sub_DllBag_0000AC10(view->m_0, 0);
-        {
+        {  // needed for the match
             Unk_DllBag_vtable_00015C88 *gw = view->m_0;
             Vec3Init vpos(-320.0f, 0.0f, 0.0f);
             sub_DllBag_00000248(gw->m_8, 1, 0xB0, &vpos);
@@ -50,7 +50,7 @@ extern "C" s32 sub_DllBag_00003C14(Unk_DllBag_vtable_00015C68 *self) {
         if (view->m_48 > 1U) {
             sub_DllBag_00000268(0x60004, 0, -1, 0);
             sub_DllBag_0000B43C(self, view->m_5e, 1);
-            {  sub_DllBag_0000B150(view->m_0, view->m_58, view->m_5e, view->m_5e, view->m_10, view->m_4c.m_0, msg); }
+            sub_DllBag_0000B150(view->m_0, view->m_58, view->m_5e, view->m_5e, view->m_10, view->m_4c.m_0, msg);
         }
         return 0xD;
     case 5:
@@ -58,7 +58,7 @@ extern "C" s32 sub_DllBag_00003C14(Unk_DllBag_vtable_00015C68 *self) {
     default:
         sub_DllBag_00000268(0x60004, 0, -1, 0);
         sub_DllBag_0000B43C(self, (s16) (result - 6), 0);
-        { u32 item = view->m_4c.m_0;  sub_DllBag_0000B150(view->m_0, view->m_58, view->m_5e, view->m_5e, view->m_10, item, msg); }
+        u32 item = view->m_4c.m_0;  sub_DllBag_0000B150(view->m_0, view->m_58, view->m_5e, view->m_5e, view->m_10, item, msg);
     case 0:
         return 0xD;
     }

@@ -15,7 +15,7 @@ extern "C" s32 sub_DllBox_000024E0(Unk_DllBoxMenu *self) {
     switch (sub_DllBox_000002F8(view->m_504.m_18)) {
     case 0: {
         Unk_DllBoxUiCtx *ctx = view->m_00;
-        Unk_DllBoxUiCtx *win = ctx;
+        Unk_DllBoxUiCtx *win = ctx;  // needed for the match
         s32 i = 0;
         do {
             sub_DllBox_000001B8(win->m_04, 2, (&data_DllBox_000208D0)[i * 2], 0);
@@ -29,7 +29,7 @@ extern "C" s32 sub_DllBox_000024E0(Unk_DllBoxMenu *self) {
     }
     case 1: {
         Unk_DllBoxUiCtx *ctx = view->m_00;
-        Unk_DllBoxUiCtx *win = ctx;
+        Unk_DllBoxUiCtx *win = ctx;  // needed for the match
         s32 i = 0;
         do {
             sub_DllBox_000001B8(win->m_04, 2, (&data_DllBox_000208D0)[i * 2], 0);

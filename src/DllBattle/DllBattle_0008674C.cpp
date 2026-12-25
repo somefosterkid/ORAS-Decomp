@@ -7,7 +7,7 @@
 #include "DllBattle/Unk_DllBattle_CmdE9F0.h"
 
 extern "C" s32 sub_DllBattle_0008674C(Unk_DllBattle_struct_000367EC *self, s32 *args) {
-    Unk_DllBattle_struct_000367EC *p = self;
+    Unk_DllBattle_struct_000367EC *p = self;  // needed for the match
     u16 item = sub_DllBattle_00076BF0(p->m_8, sub_DllBattle_00062210(p, *args))->m_12;
     if (item == 0) {
         return 0;

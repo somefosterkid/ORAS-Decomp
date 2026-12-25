@@ -27,15 +27,15 @@ static inline Unk_DllBattle_PokeParam *FindMember(void *self, u32 id, u8 skip) {
     return 0;
 }
 
-extern "C" void sub_DllBattle_000C1800(s32 arg0, void *arg1, u32 arg2, u32 *arg3) {
-    if (sub_DllBattle_00071668(3) == arg2) {
-        Unk_DllBattle_PokeParam *p = FindMember(arg1, arg2, (*arg3));
+extern "C" void sub_DllBattle_000C1800(s32 value, void *ptr, u32 id2, u32 *ptr2) {
+    if (sub_DllBattle_00071668(3) == id2) {
+        Unk_DllBattle_PokeParam *p = FindMember(ptr, id2, (*ptr2));
         if (p == 0) {
-            p = sub_DllBattle_00058C4C(arg1, arg2);
+            p = sub_DllBattle_00058C4C(ptr, id2);
         }
-        *arg3 += 1;
-        if (*arg3 >= 6) {
-            *arg3 = 0;
+        *ptr2 += 1;
+        if (*ptr2 >= 6) {
+            *ptr2 = 0;
         }
         sub_DllBattle_0006B618(0x31, sub_DllBattle_0007A934(p, 0x14) / 10 + 5);
     }

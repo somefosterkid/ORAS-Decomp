@@ -25,7 +25,7 @@ extern "C" void sub_DllBattle_00064544(Unk_DllBattle_vtable_000E51CC *self, s32 
     }
     sub_DllBattle_00000540(layout, 0x30)->SetDirty(true);
     if (start) {
-        BtlCountdown *timer = &self->m_c8;
+        BtlCountdown *timer = &self->m_c8;  // needed for the match
         s64 now = sub_DllBattle_00000898();
         timer->m_0 = timer->m_4;
         timer->m_8.m_0 = now;

@@ -11,6 +11,6 @@ extern "C" void sub_DllBattle_00041A74(Unk_DllBattle_vtable_000E57E0 *self, s32 
     }
     Unk_DllBattle_Sub190 *ui = self->m_190;
     Unk_main_vtable_005DE3BC *text = ui->m_8fc;
-    s32 value = a1;
+    s32 value = a1;  // needed for the match
     sub_DllBattle_0005D648(&ui->m_3dc, text, 0, value, 0, 0);
 }

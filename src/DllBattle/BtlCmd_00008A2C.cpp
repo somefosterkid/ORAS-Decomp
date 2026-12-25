@@ -11,24 +11,24 @@
 #include "DllBattle/sub_DllBattle_00077990.h"
 
 bool Unk_DllBattle_Cmd::Step8A2C(int *seq) {
-    s32 temp_r0;
-    u8 temp_r0_3;
-    u8 temp_r0_3_c;
-    u8 temp_r7;
-    Unk_DllBattle_Ctx *temp_r0_2;
-    Unk_DllBattle_this_00005DF4 *temp_r8;
-    temp_r0 = *seq;
-    switch (temp_r0) {
+    s32 value;
+    u8 value2;
+    u8 value3;
+    u8 value4;
+    Unk_DllBattle_Ctx *ctx;
+    Unk_DllBattle_this_00005DF4 *object;
+    value = *seq;
+    switch (value) {
     case 0:
-        temp_r0_2 = m_ctx;
-        if (!(temp_r0_2->m_10->m_a8 & 0x200)) {
-            if ((temp_r0_3 = sub_DllBattle_00077BDC(temp_r0_2)) != 0) {
-                temp_r8 = &m_msg;
-                temp_r0_3_c = temp_r0_3;
-                { Unk_DllBattle_Ctx *c14_0 = m_ctx; temp_r7 = c14_0->m_815; }
-                sub_DllBattle_0007A520(temp_r8, 1, 0x3D);
-                sub_DllBattle_0007A4E8(temp_r8, temp_r7);
-                sub_DllBattle_0007A4E8(temp_r8, temp_r0_3_c);
+        ctx = m_ctx;
+        if (!(ctx->m_10->m_a8 & 0x200)) {
+            if ((value2 = sub_DllBattle_00077BDC(ctx)) != 0) {
+                object = &m_msg;
+                value3 = value2;
+                Unk_DllBattle_Ctx *ctx2 = m_ctx; value4 = ctx2->m_815;  // needed for the match
+                sub_DllBattle_0007A520(object, 1, 0x3D);
+                sub_DllBattle_0007A4E8(object, value4);
+                sub_DllBattle_0007A4E8(object, value3);
                 sub_DllBattle_0007A56C(m_target, &m_msg);
             }
         }

@@ -15,7 +15,7 @@ extern "C" u32 sub_DllContest_0000B4D8(Unk_DllContestUi*);
 
 extern "C" int sub_DllContest_0000D310(Task* t)
 {
-  const s32& one = 1;
+  const s32& one = 1;  // needed for the match
   switch (t->m_state) {
   case 0:
     { const u8* p = t->m_70; sub_DllContest_0000A244(t, t->m_14 + t->m_18, *p, t->m_20); }
@@ -39,7 +39,7 @@ extern "C" int sub_DllContest_0000D310(Task* t)
     break;
   case 4:
     if (t->m_4C != 0) {
-      const u8* p = t->m_70; sub_DllContest_0000664C(t, 1, *p, t->m_20);
+       sub_DllContest_0000664C(t, 1, *t->m_70, t->m_20);
       t->m_state++; break;
     }
     t->m_state = 0;

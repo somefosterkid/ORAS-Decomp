@@ -7,15 +7,15 @@
 #include "DllBattle/sub_DllBattle_00073F0C.h"
 #include "DllBattle/sub_DllBattle_000768E8.h"
 
-extern "C" Unk_DllBattle_PokeParam *sub_DllBattle_000624E0(u32 param_1, Unk_BattleActCtx *ctx, u32 param_3, u32 param_4) {
+extern "C" Unk_DllBattle_PokeParam *sub_DllBattle_000624E0(u32 value, Unk_BattleActCtx *ctx, u32 value2, u32 value3) {
     u8 pos;
     u8 index;
-    u32 param_3_l = param_3;
-    u32 param_4_l = param_4;
-    u32 uVar1;
-    uVar1 = sub_DllBattle_00073F0C(ctx->m_04->m_10->m_1, param_3_l, param_4_l);
-    u32 a_32 = uVar1;
-    sub_DllBattle_000768E8(ctx->m_04, a_32, &pos, &index);
+    u32 value4 = value2;  // needed for the match
+    u32 value5 = value3;  // needed for the match
+    u32 value6;
+    value6 = sub_DllBattle_00073F0C(ctx->m_04->m_10->m_1, value4, value5);
+    u32 index2 = value6;  // needed for the match
+    sub_DllBattle_000768E8(ctx->m_04, index2, &pos, &index);
     Unk_BattleActSlot *slot = ctx->m_00->GetSlot(pos);
     if (slot == 0) {
         sub_DllBattle_000003B8(0, 0, 0);

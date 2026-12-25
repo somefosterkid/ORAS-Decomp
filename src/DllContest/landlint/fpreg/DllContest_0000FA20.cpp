@@ -5,10 +5,10 @@
 // Hands out the next effect of every moving gauge; true when all of them are finished.
 bool Unk_DllContestUi::f_DllContest_0000FA20() {
     s32 started = 0;
-    {
-        s32 rhs = m_288;
+    {  // needed for the match
+        s32 rhs = m_288;  // needed for the match
         u32 frame = m_28c;
-        u32 frame_in = frame;
+        u32 frame_in = frame;  // needed for the match
         if (frame_in >= rhs) {
             m_28c = 0;
             for (u32 i = 0; i < 4; i++) {
