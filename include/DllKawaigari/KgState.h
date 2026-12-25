@@ -50,7 +50,8 @@ struct KgWork {
     u8 m_unk00[0x8bf8c];
     s16 m_used[20];              // 0x8bf8c: one flag per face
     u8 m_eyeTemplate[95 * 38];   // 0x8bfb4: 95 x 38 image of the template
-    u8 m_unk8cdce[0xa22f2 - 0x8bfb4 - 95 * 38];
+    u8 m_eyeImages[6][95 * 38];  // 0x8cdce: pictures of the eye search, bound by 000054E0
+    u8 m_unk9226a[0xa22f2 - 0x9226a];
     KgMark m_marks[20][45];      // 0xa22f2: 45 marks per face, -1 when empty
     u8 m_unka3102[0xa37bc - 0xa3102];
     s16 m_selected;       // 0xa37bc: -1 when no face is chosen
