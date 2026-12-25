@@ -87,7 +87,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 
-extern "C" s32 sub_main_00128E4C(Unk_main_0039DAACArc * arg0, u32 arg1, void * arg2) {
+extern "C" s32 sub_main_00128E4C(Unk_main_0039DAACArc * arg0, Unk_main_0039DAACFile * arg1, void * arg2) {
     s32 twinVec[3];
     s32 status;
 

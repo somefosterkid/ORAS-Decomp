@@ -209,7 +209,7 @@ struct Unk_main_Globals006173F0 {
     Unk_main_PairQueueHolder *m_48;
     u8 m_unk4C[0x10];
     s32 m_5c;  // +0x5c, landlint_m2c owner fold
-    char *m_60;  // +0x60, the mount name
+    s32 m_60;  // +0x60, landlint_m2c owner fold
     u8 m_unk64[0x8];
     void (*m_6c)(const void *);  // +0x6c, landlint_m2c owner fold
     struct Unk_main_0039D3A8Src *m_70;  // +0x70

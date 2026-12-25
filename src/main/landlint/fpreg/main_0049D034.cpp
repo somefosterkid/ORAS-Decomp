@@ -19,11 +19,11 @@ static __forceinline void Read(Unk_main_0049A658_Player *player, Unk_main_0049D0
     sub_main_00139DA4(buffer_in);
     sub_main_0036B7D8(&file);
 }
-static __forceinline void LoadItem(Unk_main_0039DAACArc *arc, Unk_main_0049A658_Owner *owner, s32 item, void *buffer) { sub_main_0036ED10(arc, owner->m_4, item, buffer, 0x11, 0, 0); }
+static __forceinline void LoadItem(void *arc, Unk_main_0049A658_Owner *owner, s32 item, void *buffer) { sub_main_0036ED10(arc, owner->m_4, item, buffer, 0x11, 0, 0); }
 extern "C" s32 sub_main_0049D034(Unk_main_0049A658_Player *player, Unk_main_0049D034_Work *work)
 {
     s32 result = 0;
-    Unk_main_0039DAACArc *arc = sub_main_0049521C(data_0062F818, player->m_4);
+    void *arc = sub_main_0049521C(data_0062F818, player->m_4);
     bool again;
     do {
         again = false;

@@ -52,4 +52,9 @@ struct Unk_main_FileTask_0036CCE4 {
     // starts the thread for the operation a3; nothing when it runs already
     void f_0036C908(Unk_main_Heap_0036CCE4 *heap, u32 a2, u8 a3);
 };
+struct Unk_main_006173F0 {
+    u8 unk_0[0x60];
+    void *m_60;
+};
+extern Unk_main_006173F0 data_006173F0;
 #endif

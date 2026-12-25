@@ -66,7 +66,7 @@ struct Unk_main_0039DAACInfo {
     u32 m_4;
     s32 m_8;
 };
-extern "C" void sub_main_0012894C(Unk_main_0039DAACArc *arc, u32 index, Unk_main_0039DAACInfo *info);
+extern "C" void sub_main_0012894C(Unk_main_0039DAACArc *arc, Unk_main_0039DAACFile *file, Unk_main_0039DAACInfo *info);
 extern "C" void sub_main_001288DC(Unk_main_0039DAACArc *arc, s32 a1, u32 size, void *buf, s32 *status);
 extern "C" void *sub_main_00137A30(Unk_main_0039DAACArc *arc, Unk_main_0039DAACFile *file, Unk_main_Heap *h0,
                                    Unk_main_Heap *h1, int align, u32 *size);
