@@ -46,8 +46,8 @@ public:
     u8 unk_1A[0x2];
     Unk_main_vtable_005DD490 m_1c;  // +0x1c, its field_4 (+0x20) is the heap
     void *m_34;  // +0x34, what sub_0010E080 returns
-    u32 m_38;  // +0x38
-    u32 m_3c;  // +0x3c
+    void *m_38;  // +0x38
+    void *m_3c;  // +0x3c
     void *m_40;  // +0x40, 3 fn
 };
 

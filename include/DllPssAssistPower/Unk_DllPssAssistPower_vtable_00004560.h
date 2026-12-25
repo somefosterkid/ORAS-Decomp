@@ -16,6 +16,17 @@ extern "C" void sub_0048AE58(void *manager, Unk_iface_xy_system_event_SystemEven
 //   base (long name, see classgraph.json) at +0x0
 //   base ...::SystemEventListener at +0x4
 // secondary vptr at +0x4 (vtable DllPssAssistPower:00004584, 8 slots)
+struct AssistPowerPanel;
+
+// what the process passes in: the mode byte the menu sets to 2 when it opens
+struct Unk_DllPssAssistPower_vtable_00004560_Info {
+    u8 m_0;
+    u8 unk_1[0x3];
+    void *m_4;
+    u8 unk_8[0x8];
+    u8 m_10;  // +0x10
+};
+
 // the unnamed primary base: its vptr only; slots 0-3 and the destructor (slots 4,5)
 class Unk_DllPssAssistPower_vtable_00004560_Base {
 public:
@@ -29,16 +40,18 @@ public:
 class Unk_DllPssAssistPower_vtable_00004560 : public Unk_DllPssAssistPower_vtable_00004560_Base,
                                               public Unk_iface_xy_system_event_SystemEventListener {
 public:
+    Unk_DllPssAssistPower_vtable_00004560(Unk_DllPssAssistPower_vtable_00004560_Info *info, void *data);  // inline in DllPssAssistPower:00000C40
     virtual ~Unk_DllPssAssistPower_vtable_00004560();
     virtual void vf6();  // slot 6
-    u8 unk_8[0x4];
-    void * m_c;  // +0xc, 4 fn
+    void *m_8;  // +0x8, what sub_0010E080 returns
+    AssistPowerPanel *m_c;  // +0xc, 4 fn
     Unk_main_vtable_005DD490 m_10;  // +0x10, app::util::Heap, 0x18 bytes
-    void * m_28;  // +0x28, 4 fn
+    Unk_DllPssAssistPower_vtable_00004560_Info *m_28;  // +0x28, 4 fn
     u8 unk_2C[0x1];
     u8 m_2d;  // +0x2d, 3 fn
-    u8 unk_2E[0x6];
+    void *m_30;  // +0x30
     u8 m_34;  // +0x34, 2 fn
+    u32 m_38;  // +0x38, the time the menu was opened
 };
 
 // 32-bit layout: at least 0x35 bytes (highest member seen); allocation sites disagree or are absent

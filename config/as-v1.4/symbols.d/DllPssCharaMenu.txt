@@ -3,3 +3,4 @@ _ZnwjP13Unk_main_Heap = DllPssCharaMenu:0x000003B0
 _ZN24Unk_main_vtable_005DCCE8C1EPvjj = DllPssCharaMenu:0x00000598
 _ZN24Unk_main_vtable_005DD024C1Ehs = DllPssCharaMenu:0x000005E8
 _ZN35Unk_DllPssCharaMenu_vtable_000042F4C1EP13Unk_Obj361208PvS2_S2_S2_S2_S2_S2_ = DllPssCharaMenu:0x00002EF4
+_ZN35Unk_DllPssCharaMenu_vtable_0000438CC2Ev = 0x001E7D04

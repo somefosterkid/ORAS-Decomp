@@ -3,9 +3,10 @@
 #define INCLUDE_UNK_DLLCONFIG_VTABLE_000045E4_18_H
 
 #include "types.h"
+#include "Unk_main_LytUtil.h"
 
 struct Unk_DllConfig_vtable_000045E4_18 {
-    u8 pad_0[4];
+    Unk_main_LytUtil_Res *m_0;
     s32 m_4;
 };
 

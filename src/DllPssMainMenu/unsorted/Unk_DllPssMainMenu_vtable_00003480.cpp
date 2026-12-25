@@ -8,11 +8,11 @@ Unk_DllPssMainMenu_vtable_00003480::~Unk_DllPssMainMenu_vtable_00003480() {}
 //! DllPssMainMenu:0x00001FDC _ZN34Unk_DllPssMainMenu_vtable_000034803vf3Ev
 u32 Unk_DllPssMainMenu_vtable_00003480::vf3()
 {
-    PssMainMenuWork* t = m_work;
-    PssMainMenuWork* w = t;
+    Unk_DllPssMainMenu_vtable_000033D0* t = m_work;
+    Unk_DllPssMainMenu_vtable_000033D0* w = t;
     u32 r = f_DllPssMainMenu_000007A0(w);
-    if (w->m_sub)
-        w->m_sub->vf8();
+    if (w->m_4)
+        w->m_4->vf8();
     if (r)
         return 0;
     return 1;
@@ -21,16 +21,16 @@ u32 Unk_DllPssMainMenu_vtable_00003480::vf3()
 //! DllPssMainMenu:0x00002050 _ZN34Unk_DllPssMainMenu_vtable_000034803vf4Ev
 void Unk_DllPssMainMenu_vtable_00003480::vf4()
 {
-    PssMainMenuWork* w = m_work;
-    if (w->m_state != 6 && w->m_state != 7) {
-        if (w->m_sub)
-            w->m_sub->vf9();
-        PssMainMenuHandler* h = w->m_handlerA;
+    Unk_DllPssMainMenu_vtable_000033D0* w = m_work;
+    if (w->m_24 != 6 && w->m_24 != 7) {
+        if (w->m_4)
+            w->m_4->vf9();
+        PssMainMenuHandler* h = w->m_48;
         if (!h)
-            h = w->m_handlerC;
+            h = w->m_8c;
         if (!h)
-            h = w->m_handlerB;
+            h = w->m_4c;
         if (h)
-            h->vf4(w->m_arg);
+            h->vf4(w->m_28);
     }
 }

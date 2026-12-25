@@ -32,9 +32,22 @@ struct Unk_DllColosseum_vtable_00006998_Sub28 {
 // module DllColosseum; vtable of 9 slots
 // RTTI: ...::MainSystem
 //   base ...::UIInputListener at +0x0
+// what sub_001E7CDC returns for a process, down to the record the menu reads its icon from
+struct Unk_DllColosseum_SaveData {
+    u8 unk_0[0x2f794];
+    u32 m_2f794;
+};
+struct Unk_DllColosseum_GameData {
+    Unk_DllColosseum_SaveData *m_0;
+};
+struct Unk_DllColosseum_GameSystem {
+    u8 unk_0[0x1c];
+    Unk_DllColosseum_GameData *m_1c;
+};
+
 class Unk_DllColosseum_vtable_00006998 {
 public:
-    Unk_DllColosseum_vtable_00006998();  // ctor DllColosseum:00005198
+    Unk_DllColosseum_vtable_00006998(Unk_main_Heap *heap, Unk_DllColosseum_vtable_00006998_Sub28 *param, Unk_DllColosseum_GameSystem *system);  // inline in DllColosseum:00005198
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
@@ -47,7 +60,7 @@ public:
     void f_DllColosseum_00002870();
     bool f_DllColosseum_00002744();
     bool f_DllColosseum_00002938(int limit);
-    u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
+    Unk_main_Heap *m_4;  // +0x4
     Unk_DllColosseum_vtable_000069C4 *m_8;  // +0x8, 3 fn
     Unk_DllColosseum_vtable_00006998_Poly *m_c;  // +0xc, 3 fn, slots called 0x4
     Unk_main_vtable_005DD490 m_10;  // +0x10: an app::util::Heap member (dtor code.bin:003612E8)
@@ -82,13 +95,14 @@ public:
     u32 m_80;  // +0x80, classgrow: game access sites
     u8 unk_84[0x2];
     u16 m_86;  // fieldinfer: +0x86, 1 fn (asm)
-    void *m_88;  // +0x88, classgrow: game access sites
+    Unk_DllColosseum_GameSystem *m_88;  // +0x88
     u32 m_8c;  // +0x8c, classgrow: game access sites
     u64 m_90;  // +0x90, 2 fn
     u8 m_98;  // +0x98, 1 fn
     u8 m_99;  // +0x99, 2 fn
     u8 m_9a;  // +0x9a, 2 fn
-    u8 unk_A0[0x42];  // typeinfer: highest offset the code touches
+    u8 m_9b;  // +0x9b
+    u32 m_9c;  // +0x9c, not set by the constructor (the object is 0xa0 bytes)
 };
 
 // 32-bit layout: at least 0x9b bytes (highest member seen); allocation sites disagree or are absent
