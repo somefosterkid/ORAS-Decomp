@@ -5,9 +5,20 @@
 
 #include "types.h"
 
-struct Unk_sub_DllField_000C1928_Arg0 {
+struct Unk_sub_00440310_Arg0;
+
+struct Unk_sub_DllField_000C1928_Head {
     u8 pad_0[36];
-    u32 m_24;
+    Unk_sub_00440310_Arg0* m_24;
+    u8 pad_28[0x50 - 0x28];
+};
+
+// the second base, at 0x50: DllField:000EA464 receives a pointer to it
+struct Unk_sub_DllField_000C1928_Sub50 {
+    u8 pad_0[4];
+};
+
+struct Unk_sub_DllField_000C1928_Arg0 : Unk_sub_DllField_000C1928_Head, Unk_sub_DllField_000C1928_Sub50 {
 };
 
 #endif

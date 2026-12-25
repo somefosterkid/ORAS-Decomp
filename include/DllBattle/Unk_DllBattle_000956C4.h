@@ -53,5 +53,6 @@ struct Unk_DllBattle_000D8E6C_Entry {
     u8 m_0A;
     u8 unk_0B[9];
 };
+extern const Unk_DllBattle_000D8E6C_Entry data_DllBattle_000D8E6C[];
 
 #endif

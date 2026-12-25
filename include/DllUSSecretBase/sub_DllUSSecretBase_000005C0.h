@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLUSSECRETBASE_SUB_DLLUSSECRETBASE_000005C0_H
+#define INCLUDE_DLLUSSECRETBASE_SUB_DLLUSSECRETBASE_000005C0_H
+
+#include "types.h"
+
+extern "C" void sub_DllUSSecretBase_000005C0(void *self, f32 value);
+
+#endif

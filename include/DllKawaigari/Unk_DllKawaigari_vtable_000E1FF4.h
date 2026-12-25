@@ -5,6 +5,14 @@
 #include "types.h"
 #include "Unk_main_vtable_005DE48C.h"
 #include "main/Vec2.h"
+#include "proto/sub_00139DA4.h"
+
+u32 sub_0019BDF8(u32 handle);
+extern "C" void sub_DllKawaigari_00000410(int);
+void sub_002C5F30(void *p);
+void sub_002DDDD0(void *p);
+extern s32 data_006172D4;
+extern s32 data_00616EA4;
 
 
 class Unk_main_vtable_005E1930;
@@ -94,26 +102,63 @@ struct KgFaceCtrl {
     s32 m_10;
 };
 
+struct KgFaceDetector;
+void sub_DllKawaigari_000389C0(KgFaceDetector *d);  // 000385D4 family: releases the analysis
+
 struct KgFaceDetector {
     u32 m_0;
     KgFaceCtrl *m_4;  // this +0x33c
     KgFaceResult *m_8;  // this +0x340
     KgFaceShapes *m_c;  // this +0x344
     u8 unk_10[0x18];
+
+    ~KgFaceDetector() { sub_DllKawaigari_000389C0(this); }
+};
+
+// a kernel handle owned by the camera block
+struct KgHandle {
+    u32 m_handle;
+
+    bool IsValid() const { return m_handle != 0; }
+    void Close() {
+        if (IsValid()) {
+            sub_0019BDF8(m_handle);
+            m_handle = 0;
+        }
+    }
+    ~KgHandle() { Close(); }
 };
 
 struct KgFaceCamera {
-    u8 unk_0[0x20];
+    void *m_0;  // released with sub_00139DA4
+    void *m_4;
+    KgHandle m_8;
+    KgHandle m_c;
+    KgHandle m_10;
+    u8 unk_14[0xC];
     s32 m_20;  // width
     s32 m_24;  // height
-    u8 unk_28[0x34];
+    void *m_28;
+    u8 unk_2c[0x30];
     void *m_5c;
+
+    ~KgFaceCamera() {
+        sub_00139DA4(m_0);
+        sub_00139DA4(m_4);
+        sub_00139DA4(m_5c);
+        if (m_28 != 0) {
+            sub_DllKawaigari_00000410(1);
+        }
+        sub_002C5F30(&data_006172D4);
+        sub_002DDDD0(&data_00616EA4);
+    }
 };
 
 struct KgFaceHeap {
     virtual void vf0();
     virtual void vf1();
     virtual void *Alloc(u32 size, s32 align);
+    virtual void Free(void *p);
 };
 
 // module DllKawaigari; vtable of 6 slots

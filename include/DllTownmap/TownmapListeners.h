@@ -17,11 +17,11 @@ struct Unk_DllTownmap_Listener78 {
     virtual void l78_3(s32 spot);  // slot 3: a spot of the map was chosen (-1 = none)
 };
 struct Unk_DllTownmap_Listener7C {
-    virtual void l7c_0();
-    virtual void l7c_1();
+    virtual void l7c_0(s32 a1);
+    virtual void l7c_1(u32 a1);
 };
 struct Unk_DllTownmap_Listener80 {
-    virtual void l80_0();
+    virtual void l80_0(s32 a1);
 };
 struct Unk_DllTownmap_Listener84 {
     virtual void l84_0();

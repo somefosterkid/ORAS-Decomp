@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSSECRETBASE_STRUCT_0000702C_H
 
 #include "types.h"
+struct SecretBaseRayWorld;
 
 struct Unk_DllUSSecretBase_struct_0000702C {
     u8 unk_0[0x4];
@@ -12,7 +13,7 @@ struct Unk_DllUSSecretBase_struct_0000702C {
     u32 m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, classgrow: game access sites
     u8 unk_18[0xc];
-    u32 m_24;
+    SecretBaseRayWorld *m_24;
     u8 unk_28[0x4];
     void *m_2c;  // +0x2c, classgrow: game access sites
 };

@@ -1,9 +1,10 @@
-#ifndef INCLUDE_SUB_DLLBATTLE_00000540_H
-#define INCLUDE_SUB_DLLBATTLE_00000540_H
+#ifndef INCLUDE_DLLBATTLE_SUB_DLLBATTLE_00000540_H
+#define INCLUDE_DLLBATTLE_SUB_DLLBATTLE_00000540_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
+#include "DllField/Unk_DllField_00001300_Obj.h"
 
-struct BtlTimePane;
-extern "C" BtlTimePane *sub_DllBattle_00000540(void *layout, u32 pane);
+extern "C" Unk_DllField_00001300_Obj *sub_DllBattle_00000540(Unk_0014D580 *ctrl, u32 pane);
 
 #endif

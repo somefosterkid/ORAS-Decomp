@@ -1,0 +1,29 @@
+//@flags: fpreg
+//! DllUSSecretBase:0x0000F828 sub_DllUSSecretBase_0000F828
+#include "types.h"
+#include "DllUSSecretBase/Unk_DllUSSecretBase_vtable_00012344.h"
+#include "DllUSSecretBase/SecretBaseSlope.h"
+#include "DllUSSecretBase/SBGroundHit.h"
+#include "DllUSSecretBase/SecretBaseMapAttr.h"
+
+extern const SBTileCell data_DllUSSecretBase_000110E4[2][4];
+extern "C" s32 sub_DllUSSecretBase_0000F828(Unk_DllUSSecretBase_vtable_00012344 *self, Vec3 *pos, s32 x, s32 z, SBGroundHit *hit) {
+    u32 tx = 0;
+    s32 ty = 0;
+    sub_DllUSSecretBase_00006E00(self, x, z, &tx, &ty);
+    u8 dir = SBGoodsDir(self);
+    if (tx >= 4 || ty < 0 || ty >= 2) {
+        sub_DllUSSecretBase_000001B0(0, 0, 0);
+        return 0;
+    }
+    const SBTileCell &tile = data_DllUSSecretBase_000110E4[ty][tx];
+    u32 attr = hit->m_attr;
+    u32 cell = sub_DllUSSecretBase_000008F0(tile.m_2, dir);
+    sub_DllUSSecretBase_000008D0(cell, &attr);
+    u32 low = sub_DllUSSecretBase_000008D8(attr);
+    u32 flags = sub_DllUSSecretBase_000008E0(cell) | low;
+    sub_DllUSSecretBase_000008C8(flags, &attr);
+    hit->m_attr = attr;
+    self->vf13(pos, x, z, &hit->m_10, &hit->m_normal);
+    return 1;
+}
