@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" void *sub_main_003B68C0(void *self);
+class Unk_003B62C8;
+extern "C" Unk_003B62C8 *sub_main_003B68C0(Unk_003B62C8 *self);
 
 #endif

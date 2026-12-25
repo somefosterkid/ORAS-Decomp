@@ -30,7 +30,7 @@ struct Unk_NexPool {
     u32 m_1c;
     u8 unk_20[8];
     u32 m_28;
-    u8 unk_2c[4];
+    u32 m_2c;           // frees
     u32 m_30;           // misses (empty free list)
 };
 
