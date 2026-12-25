@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 
 
 extern "C" void sub_main_003B5738(Unk_sub_main_003B5738_Arg0 *arg0, u32 arg1) {
-    s32 temp_r0;
+    Unk_main_vtable_005DE8C4 *temp_r0;
 
     temp_r0 = arg0->m_c;
     if (arg1 < 0xFFU) {
