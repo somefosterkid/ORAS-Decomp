@@ -12,8 +12,15 @@
 // the object at +0x80: flagged, then deleted (DllField 00092F88)
 struct Unk_DllField_Obj80 {
     virtual ~Unk_DllField_Obj80();
-    u8 m_04[0x1F - 0x4];
+    u8 m_04[0x8 - 0x4];
+    void *m_08;  // +0x8
+    u8 m_0c[0x10 - 0xC];
+    s32 m_10;  // +0x10
+    u8 m_14[0x18 - 0x14];
+    u16 m_18;  // +0x18
+    u8 m_1a[0x1F - 0x1A];
     u8 m_1f;
+    u8 m_20;  // +0x20
 };
 // RTTI bases: app::ui::UIView at +0x0, UIInputListener at +0x74 (as the DllStartMenu view)
 struct Unk_Rec20_DllField_00092888;

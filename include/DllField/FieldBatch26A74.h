@@ -2,6 +2,7 @@
 #define DLLFIELD_FIELDBATCH26A74_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_MoveKind_000934F4.h"
 #include "Vec3.h"
 #include "Unk_U32Pair.h"
 #include "CroSceneTypes.h"
@@ -39,10 +40,6 @@ struct FieldBasePcProc : CroScene {
     u8 m_unk[0x128 - sizeof(CroScene)];
 };
 
-struct FieldBasePcState {
-    u8 m_00[0x20];
-    s8 m_20;
-};
 
 // the object of DllField 0002791C
 struct FieldObj2791C {
@@ -78,7 +75,7 @@ struct FieldTexts2FBBC {
 };
 
 extern "C" {
-FieldBasePcState *sub_DllField_00000570(CroSceneOwner *owner);
+Unk_DllField_Source_000934F4 *sub_DllField_00000570(CroSceneOwner *owner);
 CroScene *sub_DllField_00000578(CroSceneOwner *owner, CroScene *proc);
 void sub_DllField_0008A3D8(FieldBasePcProc *proc, s8 value);
 void sub_DllField_000012D0(Unk_main_vtable_005DCC10_Poly *obj, Unk_main_Heap *handle, Unk_DllField_Heap *heap);

@@ -25,7 +25,9 @@ public:
     virtual void vf4();
     virtual void vf5();
     virtual s32 vf6();
-    u8 m_4[0x80 - 0x4];
+    u8 m_4[0x20 - 0x4];
+    s8 m_20;
+    u8 m_21[0x80 - 0x21];
     u8 m_80;
     u8 m_81[0x9D - 0x81];
     u8 m_9d;
