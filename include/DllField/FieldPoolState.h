@@ -26,9 +26,11 @@ struct FieldPoolSource
 
 // Reset state of a field helper: a 33 entry table, a 34 entry table, 20 slots (id bytes plus a
 // 12 byte record) and some scalars. Names unknown, the offsets are the game's.
+struct FieldSpawnEntry;
+
 struct FieldPoolA
 {
-    s32 m_00;
+    FieldSpawnEntry* m_00;
     u8 m_04;
     u8 m_05;
     u8 unk_06[0x9A];
