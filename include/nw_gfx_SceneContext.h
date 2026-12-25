@@ -178,7 +178,7 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void v4();
+    virtual const u32 *v4() const;  // a resource whose first word is its type bits
     virtual const void *GetResource() const;    // slot 5
     virtual s32 GetKind() const;                // slot 6
 };
