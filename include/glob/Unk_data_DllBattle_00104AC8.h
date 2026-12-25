@@ -5,12 +5,18 @@
 #include "types.h"
 namespace gfl { namespace grp { class RenderTargetController; } }
 struct Unk_data_DllBattle_00104AC8_C;
-struct Unk_data_DllBattle_00104AC8_4;
+// +0x4: an owned object, only deleted here
+struct Unk_data_DllBattle_00104AC8_4 {
+    virtual ~Unk_data_DllBattle_00104AC8_4();
+};
 
 // +0xc of the object at m_c: the pane set the waza view looks panes up in
 struct Unk_data_DllBattle_00104AC8_C {
-    u8 unk_0[0xc];
+    virtual ~Unk_data_DllBattle_00104AC8_C();
+    u8 unk_4[0x4];
+    void *m_8;
     gfl::grp::RenderTargetController *m_c;
+    s32 m_10;
 };
 
 struct Unk_data_DllBattle_00104AC8 {

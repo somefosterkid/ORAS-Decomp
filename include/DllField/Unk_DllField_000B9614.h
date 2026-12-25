@@ -22,7 +22,9 @@ struct Unk_DllField_000B9614_Camera {
 
 struct Unk_DllField_000B9614_Field1C {
     struct Unk_DllField_SaveData_000B06B4 *m_0;
-    u8 unk_4[0x194];
+    u8 unk_4[0x10];
+    u32 m_14;
+    u8 unk_18[0x180];
     Unk_DllField_000B9614_Camera *m_198;
 };
 
