@@ -23,7 +23,8 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00000828(Unk_DllFieldEventSe
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073D0_4_74 *temp_r0_2;
 
     sub_DllFieldEventSecretBaseMyBasePc_00000190(2, 0, 8, 0);
-    temp_r0 = arg0->m_4;
+    // the owner, through the fields this state uses
+    temp_r0 = reinterpret_cast<Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073D0_4 *>(arg0->m_4);
     temp_r2 = temp_r0->m_64;
     arg0->m_c = temp_r2;
     temp_r0_2 = temp_r0->m_74;
