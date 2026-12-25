@@ -3,6 +3,7 @@
 #define UNK_MAIN_VTABLE_005D4C40_H
 
 #include "types.h"
+#include "Unk_SaveLog1C2B8.h"
 
 class Unk_main_vtable_005D4C40 {
 public:
@@ -39,7 +40,8 @@ public:
     u8 unk_12[6];
     u32 m_count;  // +0x18
     u8 m_entries[24][16];  // +0x1c
-    u8 m_block[0x40];  // +0x19c
+    u8 m_block[0x34];  // +0x19c
+    Unk_DateTimeParameters m_1d0;  // +0x1d0
     u8 m_flag[4];  // +0x1dc
     u8 unk_1E0[0x1c];
     u16 m_h1fc;  // +0x1fc

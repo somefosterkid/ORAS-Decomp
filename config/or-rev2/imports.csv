@@ -4328,7 +4328,7 @@ DllField,000003E0,code.bin,00353E8C,003540C4,sub_003540C4,anon,moved
 DllField,000003E8,code.bin,004C4AE4,004C4CE0,sub_004C4CE0,anon,moved
 DllField,000003F0,code.bin,0033D3A8,0033D590,sub_0033D590,anon,moved
 DllField,000003F8,code.bin,0033B730,0033B918,sub_0033B918,anon,moved
-DllField,00000400,code.bin,00353224,0035345C,sub_0035345C,anon,moved
+DllField,00000400,code.bin,00353224,0035345C,sub_main_0035345C,anon,moved
 DllField,00000408,code.bin,004C5EF8,004C60F4,sub_004C60F4,anon,moved
 DllField,00000410,code.bin,003614F4,0036172C,sub_main_0036172C,anon,moved
 DllField,00000418,code.bin,004EA924,004EAB20,sub_004EAB20,anon,moved
@@ -5601,7 +5601,7 @@ DllField,00002BA8,code.bin,003ED624,003ED988,sub_003ED988,anon,moved
 DllField,00002BB0,code.bin,003FE080,003FE3E4,sub_main_003FE3E4,anon,moved
 DllField,00002BB8,code.bin,003FE0EC,003FE450,sub_003FE450,anon,moved
 DllField,00002BC0,code.bin,001E7210,001E7308,sub_001E7308,anon,moved
-DllField,00002BC8,code.bin,001E7588,001E7680,sub_001E7680,anon,moved
+DllField,00002BC8,code.bin,001E7588,001E7680,sub_main_001E7680,anon,moved
 DllField,00002BD0,code.bin,004533B0,004535AC,sub_004535AC,anon,moved
 DllField,00002BD8,code.bin,00450714,00450910,sub_00450910,anon,moved
 DllField,00002BE0,code.bin,004507F8,004509F4,sub_004509F4,anon,moved
@@ -10205,7 +10205,7 @@ DllLangSelect,00000240,code.bin,003610EC,00361324,sub_main_00361324,anon,moved
 DllLangSelect,00000248,code.bin,003716C4,00371950,sub_main_00371950,anon,moved
 DllLangSelect,00000250,code.bin,0010E098,0010E090,sub_0010E090,anon,moved
 DllLangSelect,00000258,code.bin,001EA344,001EA530,sub_001EA530,anon,moved
-DllLangSelect,00000260,code.bin,001EA2D8,001EA4C4,sub_001EA4C4,anon,moved
+DllLangSelect,00000260,code.bin,001EA2D8,001EA4C4,sub_main_001EA4C4,anon,moved
 DllLangSelect,00000268,code.bin,004A7138,004A7334,sub_004A7334,anon,moved
 DllLangSelect,00000270,code.bin,003711EC,00371478,sub_00371478,anon,moved
 DllLangSelect,00000278,code.bin,0037128C,00371518,sub_00371518,anon,moved
@@ -15831,7 +15831,7 @@ DllStatus,000007D8,code.bin,0034C9E4,0034CC1C,Unk_PadState::Poll,anon,moved
 DllStatus,000007E0,code.bin,004C6894,004C6A90,sub_004C6A90,anon,moved
 DllStatus,000007E8,code.bin,004C4ADC,004C4CD8,sub_004C4CD8,anon,moved
 DllStatus,000007F0,code.bin,0034FF70,003501A8,sub_003501A8,anon,moved
-DllStatus,000007F8,code.bin,003500BC,003502F4,sub_003502F4,anon,moved
+DllStatus,000007F8,code.bin,003500BC,003502F4,sub_main_003502F4,anon,moved
 DllStatus,00000800,code.bin,0012B5B0,0012B740,sub_0012B740,anon,moved
 DllStatus,00000808,code.bin,004D2050,004D224C,sub_004D224C,anon,moved
 DllStatus,00000810,code.bin,0013F33C,0013F928,sub_0013F928,anon,moved
