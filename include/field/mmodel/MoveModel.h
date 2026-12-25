@@ -65,7 +65,16 @@ class MoveModelBase : public proj::motion::TerrainInterface {
 public:
     virtual void vf0();          // 0x003F48BC
     Unk_BitFlag flags_04;        // +0x04: bit 0 active gate, bit 3 update guard
-    Unk_BitFlag flags_08;        // +0x08: bit 1 interface active gate
+    union {
+        Unk_BitFlag flags_08;    // +0x08: bit 1 interface active gate
+        struct {
+            u32 : 3;
+            u32 bit3_08 : 1;
+            u32 : 20;
+            u32 bit24_08 : 1;
+            u32 : 7;
+        };
+    };
     u16 key_0c;                  // +0x0C: primary lookup key (0x004E3870)
     u16 unk_0e;                  // +0x0E
     u16 key_10;                  // +0x10: secondary lookup key (0x003F62D4)
@@ -201,7 +210,8 @@ struct Unk_MoveModel_Owner8B4 {
     Unk_BitFlag m_flags_36b0;                 // +0x36B0
     u8 unk_36b4[0xC];
     Unk_main_003F8154_Part* m_36c0;           // +0x36C0: asked for a running effect by id and model (0x003FA74C)
-    u8 unk_36c4[0x438];
+    u8 unk_36c4[0x434];
+    u32 m_3af8;                               // +0x3AF8: counter, bumped by 0x003F5B1C
     u8 m_loading_3afc;                        // +0x3AFC: set by 0x003F6F48 while the archive data loads
     u8 unk_3afd[7];
     void* m_3b04;                             // +0x3B04: loaded file (0x003F721C), freed by 0x003F6A88
