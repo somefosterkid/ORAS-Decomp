@@ -127,7 +127,9 @@ public:
     u8 pad_884[3];               // +0x884..+0x886
     u8 drawCode_887;             // +0x887: DrawCodeBase table index (< 7, name is a guess)
     s32 unk_888;                 // +0x888
-    s32 unk_88c;                 // +0x88C
+    u8 unk_88c[2];               // +0x88C
+    u8 unk_88e;                  // +0x88E: value put back into unk_150 (0x003F6194)
+    u8 unk_88f;                  // +0x88F: value put back into unk_151 (0x003F6194)
     s8 unk_890;                  // +0x890..+0x892: signed x, y, z offset added to the floor offset (0x004DE818)
     s8 unk_891;                  // +0x891
     s8 unk_892;                  // +0x892
@@ -168,7 +170,9 @@ public:
     MoveCodeBase* moveCode_a10;  // +0xA10: looked up by unk_12 (0x003F86C0)
     EvTypeBase* evType_a14;      // +0xA14: looked up by unk_14 (0x003F86C0)
     DrawCodeBase* iface_a18;     // +0xA18: borrowed field::mmodel::DrawCodeBase* (DllField .bss+0x87C)
-    u8 pad_a1c[0x94];            // +0xA1C..+0xAAF (includes 4x0x20 subarray at +0xA30)
+    u8 pad_a1c[8];               // +0xA1C..+0xA23
+    MoveModel* link_a24[3];      // +0xA24: models linked by 0x003F5EF4, unlinked by 0x003F6194
+    u8 pad_a30[0x80];            // +0xA30..+0xAAF (4x0x20 subarray at +0xA30)
 };
 
 } }
@@ -201,17 +205,29 @@ static inline bool IsMoveModelFree(const field::mmodel::MoveModelBase* model) {
 
 // the owner of all move models (MoveModel::ptr_8b4). It keeps them in one table and walks it for lookups by key
 // (0x003F62D4, 0x003F6800, 0x003F6A88, 0x003F663C). Offsets from the code named at each member.
+struct Unk_MoveModel_Owner10;    // opaque: read by sub_main_0019C668 (0x003F6374)
+struct Unk_MoveModel_Owner36BC;  // opaque: handed to sub_main_0019C6A0 / 0019C6B0 / 0019C670
+struct Unk_MoveModel_Owner14 {
+    u8 unk_0[0xAA4];
+    s32 m_aa4;                   // +0xAA4 (0x003F6374)
+};
+
 struct Unk_MoveModel_Owner8B4 {
     u8 unk_0[4];
     Unk_GameDataRef3F0E34* m_4;               // +0x04
-    u8 unk_8[0x3694];
+    u8 unk_8[8];
+    Unk_MoveModel_Owner10* m_10;              // +0x10 (0x003F6374)
+    Unk_MoveModel_Owner14* m_14;              // +0x14 (0x003F6374)
+    Unk_MoveModel_Target8A0* m_18;            // +0x18 (0x003F6194)
+    u8 unk_1c[0x3680];
     field::mmodel::MoveModel* m_models_369c;  // +0x369C: the model table
     u16 m_modelMax_36a0;                      // +0x36A0: its length
     u8 unk_36a2[0xA];
     u16 m_36ac;                               // +0x36AC: count of models with flag bit 19 (0x003F6FD4)
     u8 unk_36ae[2];
     Unk_BitFlag m_flags_36b0;                 // +0x36B0
-    u8 unk_36b4[0xC];
+    u8 unk_36b4[8];
+    Unk_MoveModel_Owner36BC* m_36bc;          // +0x36BC
     Unk_main_003F8154_Part* m_36c0;           // +0x36C0: asked for a running effect by id and model (0x003FA74C)
     u8 unk_36c4[0x434];
     u32 m_3af8;                               // +0x3AF8: counter, bumped by 0x003F5B1C
@@ -223,8 +239,12 @@ struct Unk_MoveModel_Owner8B4 {
     Unk_MoveModel_IdList* m_3b10;             // +0x3B10: the id list in use, 0 = none (0x003F6800)
     s32 m_3b14;                               // +0x3B14: file index in the archive (0x003F6F48)
     s32 m_3b18;                               // +0x3B18: entry count (0x003F6F48)
-    u8 m_loaded_3b1c;                         // +0x3B1C: set by 0x003F6F48
+    bool m_loaded_3b1c;                       // +0x3B1C: set by 0x003F6F48
     u8 m_started_3b1d;                        // +0x3B1D: set by 0x003F6800, cleared by 0x003F6A88
+
+    u8 unk_3b1e[6];
+    class Unk_main_vtable_005DAE24* m_3b24;   // +0x3B24 (0x003F6A50)
+    class Unk_main_vtable_005E1930* m_3b28;   // +0x3B28 (0x003F6A50)
 
     // table i of the loaded file
     void* GetTable(s32 i) { return m_3b08[i]; }

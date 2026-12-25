@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" int sub_main_004C4178(void *a0);
+struct Unk_CamEntry_004C4178;
+namespace nw { namespace gfx { struct ResDicOwner; } }
+extern "C" Unk_CamEntry_004C4178 *sub_main_004C4178(nw::gfx::ResDicOwner **self, s32 index);
 
 #endif

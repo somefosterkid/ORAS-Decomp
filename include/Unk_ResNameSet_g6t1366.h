@@ -12,7 +12,10 @@ struct Unk_ResSetItem;
 
 struct Unk_ResNameSet {
     const Unk_ResSetItem *m_0;   // the entries
-    u32 m_4[1];   // the dictionary
+    union {
+        u32 m_4[1];   // the dictionary
+        u16 m_num;    // its first halfword, read by 0x004CD6E0
+    };
     // returns 0xffff when the name is not in the set
     s32 Find(const char *name) const {
         return sub_main_004B9FBC(m_4, name, sub_main_002FF220(name));
@@ -28,7 +31,7 @@ struct Unk_main_004C9300_Sub { u8 m_0[0x14]; Unk_ResNameSet *m_14; };
 struct Unk_main_004C9300 { u8 m_0[0xc]; Unk_main_004C9300_Sub *m_c; };
 struct Unk_main_004C9870_Sub { u8 m_0[0x30]; Unk_ResNameSetBlock *m_30; };
 struct Unk_main_004C9870 { u8 m_0[0x40]; Unk_main_004C9870_Sub *m_40; };
-struct Unk_main_004CCFFC_Sub { u8 m_0[0x70]; Unk_ResNameSet m_70; };
+struct Unk_main_004CCFFC_Sub { u8 m_0[0x70]; Unk_ResNameSet m_70; u8 m_78[0xc]; Unk_ResNameSet m_84; };
 struct Unk_main_004CCFFC { u8 m_0[0x28]; Unk_main_004CCFFC_Sub *m_28; };
 struct Unk_main_004CD484_Sub { u8 m_0[0x94]; Unk_ResNameSet *m_94; };
 struct Unk_main_004CD484 { u8 m_0[0x28]; Unk_main_004CD484_Sub *m_28; };

@@ -25,9 +25,17 @@ struct TownmapShared {
     u32 m_1f0;
 };
 
+// what the worker was made with (the name is a guess)
+struct Unk_DllTownmap_Param {
+    u8 pad_0[0x20];
+    s8 m_20;  // state
+    u8 pad_21;
+    s16 m_22;
+};
+
 // the worker's step: what it was made with and which step runs next (the name is a guess)
 struct Unk_DllTownmap_Step {
-    void* m_param;
+    Unk_DllTownmap_Param* m_param;
     int m_state;
 };
 
@@ -68,7 +76,7 @@ struct Unk_DllTownmap_vtable_0000F168 {
         m_4c.m_8 = 0;
         m_buf18 = 0;
         m_1c = 0;
-        m_step.m_param = param;
+        m_step.m_param = static_cast<Unk_DllTownmap_Param*>(param);
         m_38 = 0;
         m_6c = 0;
         m_step.m_state = 0;

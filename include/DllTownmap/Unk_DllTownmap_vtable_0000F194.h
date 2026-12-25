@@ -14,8 +14,7 @@ struct Unk_DllTownmap_Context {
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTownmap_vtable_0000F194_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllTownmap_vtable_0000F194_Poly();  // slots 0,1
 };
 
 // module DllTownmap; vtable of 2 slots

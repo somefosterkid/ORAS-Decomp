@@ -73,7 +73,10 @@ public:
     u8 m_ec;
     u8 m_unkED[3];
     u32 m_f0Dirty : 3;
-    u32 m_f0 : 29;
+    u32 m_f0_3 : 3;
+    u32 m_f0_6 : 3;
+    u32 m_f0_9 : 3;
+    u32 m_f0_12 : 20;
     u8 m_unkF4[4];
     ModelSampler m_samplers[3];  // +0xF8
     u32 m_110;

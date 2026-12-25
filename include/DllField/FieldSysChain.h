@@ -5,6 +5,7 @@
 #include "DllField/FieldSmall.h"
 #include "DllField/FieldMoveQuery.h"
 #include "main/upstream/SwitchValues.h"
+#include "main/Unk_Quad32.h"
 
 struct Unk_main_EventManager;
 
@@ -22,12 +23,16 @@ public:
     u8 m_unk129A4[0x13140 - 0x129A4];
     u8 m_eventFlags[0x195E0 - 0x13140];  // +0x13140: event flags start here (sub_0012FE90 tests one by id); their number is not known
     Unk_main_Pairs m_195e0;      // +0x195E0: searched by sub_0045D0E4 (DllField 00095058)
-    u8 m_unk197CC[0x1BEB4 - 0x197CC];
+    u8 m_unk197CC[0x19DDC - 0x197CC];
+    Unk_QuadTable100 m_19ddc;   // looked up by DllField 0005FBC8
+    u8 m_unk19DDCEnd[0x1BEB4 - 0x19DDC - sizeof(Unk_QuadTable100)];
     u32 m_1beb4;
     u8 m_unk1BEB8[0x1C8D4 - 0x1BEB8];
     u32 m_1c8d4;
     u8 m_unk1C8D8[0x1FFF8 - 0x1C8D8];
     u32 m_1fff8;
+    u8 m_unk1FFFC[0x20400 - 0x1FFFC];
+    u8 m_20400;                 // first byte of the block the DllField script commands hand on
 };
 
 // five words the script request DllField 000577E4 hands on (guessed layout)

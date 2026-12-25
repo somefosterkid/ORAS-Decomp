@@ -9,6 +9,7 @@
 #include "Unk_main_vtable_005DDFBC.h"
 #include "Unk_main_vtable_005DE168.h"
 #include "proto/sub_002FF2F8.h"
+#include "main/upstream/AnimationSlots.h"
 
 // Typed by g6w167 from the methods of vtable slots and the ctors: field offsets and access
 // widths are the game's, names are guesses (m_unkXX). void* = loaded then dereferenced.
@@ -35,7 +36,7 @@ struct Unk_MaterialAnimSlot_0047B27C {
     void *m_Records;
     Unk_main_vtable_005DDFBC *m_Anim;
     Unk_main_vtable_005DDFBC m_AnimBody;
-    u8 m_2C;
+    s8 m_2C;
     f32 m_30;
     f32 m_34;
     f32 m_38;
@@ -119,7 +120,7 @@ public:
     s32 m_84;  // +0x84
     s32 m_88;  // +0x88
     s32 m_8C;  // +0x8C
-    void *m_90;  // +0x90
+    Unk_main_AnimSlots *anims;  // +0x90, the animation slots
     u8 m_94;  // +0x94
     u8 m_95;  // +0x95
     u8 m_96;  // +0x96

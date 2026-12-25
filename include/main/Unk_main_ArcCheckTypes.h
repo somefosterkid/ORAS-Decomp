@@ -11,7 +11,8 @@
 
 extern "C" Unk_main_ExtArc *sub_main_0010E090(Unk_main_EventContext *ctx);
 extern "C" void *sub_main_0010E080(Unk_main_EventContext *ctx);
-extern "C" void *sub_main_00117550(void *device, u32 index);
+struct Unk_InputPad;
+extern "C" Unk_InputPad *sub_main_00117550(void *device, u32 index);
 extern "C" u32 sub_main_00128768(void);
 extern "C" u32 sub_main_0045DA04(u8 *save, Unk_main_Heap *heap);
 extern "C" u32 sub_main_001E7378(Unk_main_EventWorld *world, Unk_main_Heap *heap);

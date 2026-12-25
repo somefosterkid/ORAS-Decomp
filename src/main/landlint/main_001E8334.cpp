@@ -2,21 +2,21 @@
 #include "types.h"
 #include "gdata/main.h"
 
-extern "C" u32 sub_main_001E8334(u32 param_1,u32 param_2,u32 param_3)
+extern "C" u32 sub_main_001E8334(u32 value)
 {
-  u32 uVar1;
+  u32 i;
 
-  if (param_1 < 5) {
-    uVar1 = 0;
+  if (value < 5) {
+    i = 0;
     do {
-      if (data_0058870C[uVar1] == param_1) {
-        return uVar1;
+      if (data_0058870C[i] == value) {
+        return i;
       }
-      if (data_0058870C[uVar1 + 1] == param_1) {
-        return uVar1 + 1;
+      if (data_0058870C[i + 1] == value) {
+        return i + 1;
       }
-      uVar1 = uVar1 + 2;
-    } while ((int)uVar1 < 0x18);
+      i = i + 2;
+    } while ((int)i < 0x18);
   }
   return 0;
 }

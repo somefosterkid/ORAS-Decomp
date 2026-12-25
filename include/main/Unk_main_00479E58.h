@@ -11,7 +11,7 @@ struct Unk_main_00479E58 {
     Unk_main_00479E58_Obj *m_0; Unk_main_00479E58_Obj *m_4; u8 m_8[4]; void *m_c; s32 m_10; Unk_main_00479E58_Obj *m_14; u8 m_18; u8 m_19[0x10]; u8 m_29; u8 m_2a[2];
     Unk_main_00479E58_Item m_2c[3]; u8 m_f8[0xc]; Unk_main_00479E58_Buf m_104; Unk_main_00479E58_Obj *m_10c; Unk_main_00479E58_Obj *m_110; Unk_main_00479E58_Obj *m_114; Unk_main_00479E58_Obj *m_118[2]; Unk_main_00479E58_Obj *m_120[2]; Unk_main_00479E58_Obj *m_128[3]; Unk_main_00479E58_Obj *m_134[3];
 };
-extern "C" void sub_main_0010A350(s32 p, s32 id);
+extern "C" void sub_main_0010A350(void* p, s32 id);
 extern "C" void sub_main_0011F074(u32 a, u32 b, u32 c);
 extern "C" s32 sub_main_001234B0(s32, int);
 extern "C" void sub_main_00139DA4(void *allocation);

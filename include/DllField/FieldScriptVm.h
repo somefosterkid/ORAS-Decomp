@@ -12,7 +12,10 @@ public:
     void *m_10;    // the actor object the handlers act on (DllField 000535A8)
     u8 m_unk14[0x134 - 0x14];
     u32 m_134;
-    u8 m_unk138[0x14C - 0x138];
+    f32 m_138;     // copied into an event slot (DllField 00061618)
+    u8 m_unk13c[4];
+    u32 m_140;     // first word of the values copied after it
+    u8 m_unk144[0x14C - 0x144];
     struct FieldScriptActorSlot {
         u16 m_actor;
         u16 m_02;

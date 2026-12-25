@@ -14,6 +14,7 @@ extern "C" s32 sub_main_00171F48(...);
 
 extern s32 data_0066AB78;
 
-extern "C" void sub_main_002AC23C(s32 arg0) {
-    sub_main_0017F424(((Unk_sub_main_002AC23C_Ret1 *)sub_main_001712AC(&data_0066AB78, 4, sub_main_00171F48(arg0)))->m_30 + 0x18, arg0);
+extern "C" void sub_main_002AC23C(Unk_main_Part_0017F424 *arg0) {
+    Unk_main_Obj_002AC23C *obj = ((Unk_sub_main_002AC23C_Ret1 *)sub_main_001712AC(&data_0066AB78, 4, sub_main_00171F48(arg0)))->m_30;
+    sub_main_0017F424(&obj->m_18, arg0);
 }

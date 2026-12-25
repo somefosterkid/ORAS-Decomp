@@ -113,6 +113,12 @@ struct Unk_SlotChannels_003994EC {
         m_values[channel] = value;
     }
 };
+// 0x24-byte record of the array at +0x190: the base colour at +0x10
+struct Unk_SlotBase_00488928 {
+    u8 m_unk0[0x10];
+    Unk_Vec4f m_color;
+    u8 m_unk20[4];
+};
 struct Unk_SlotColors_003988C8 {
     u8 m_unk0[0x28];
     Unk_SlotRes_003994EC *m_res;
@@ -123,6 +129,10 @@ struct Unk_SlotColors_003988C8 {
     Unk_SlotState_003988C8 *m_states;
     u8 m_unk70[0x10];
     Unk_SlotChannels_003994EC *m_channels;  // +0x80
+    u8 m_unk84[0x164 - 0x84];
+    s32 m_count;                            // +0x164
+    u8 m_unk168[0x190 - 0x168];
+    Unk_SlotBase_00488928 *m_bases;         // +0x190
 
     s32 GetSlot(s32 index, s32 i) const {
         s32 slot = m_states[index].m_slots[i];

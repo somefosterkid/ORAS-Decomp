@@ -17,6 +17,7 @@ struct Unk_main_EventManager;
 union Unk_main_EventSlot {
     u8 m_byte;
     u32 m_word;
+    f32 m_float;
 };
 struct Unk_main_EventRequest {
     u8 unk_00[0x80];

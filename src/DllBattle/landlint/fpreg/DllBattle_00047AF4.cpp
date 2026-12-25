@@ -52,5 +52,5 @@ extern "C" s32 sub_DllBattle_00047AF4(Unk_sub_DllBattle_00047AF4_Arg0 *arg0) {
         return *(s32 *)((u8 *)&data_DllBattle_00109444 + (temp_r0 * 0x10) + (var_r6 * 4));
     }
     sub_DllBattle_000003A8(0, 0, 0);
-    return data_DllBattle_00109444;
+    return data_DllBattle_00109444[0][0];
 }

@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-struct Unk_CameraRes_0039487C;
+namespace nw { namespace gfx { class CameraNode; } }
 struct Vec3;
 
 // The object 0x0039487C and 0x004CBA84 take: slot 21 (+0x54) returns the camera. Names are guesses.
@@ -16,7 +16,7 @@ public:
     virtual void vf15(const Vec3 *a, const Vec3 *b);  // DllSkyTrip 000079F8: the two points of the view
     virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
     virtual void vf20();
-    virtual Unk_CameraRes_0039487C *vf21();
+    virtual nw::gfx::CameraNode *vf21();
 
     u8 unk_4[0x9c];
     void *m_a0;  // the object 0x002DC0B0 advances

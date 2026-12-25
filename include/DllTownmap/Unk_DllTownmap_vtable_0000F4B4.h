@@ -28,6 +28,7 @@ struct Unk_DllTownmap_MapLayout {
     u8 m_5;
 };
 
+struct Unk_Table3C;
 struct Unk_DllTownmap_vtable_0000F4B4_Poly {
     virtual void vf0();
     virtual void vf1();
@@ -55,7 +56,7 @@ public:
     virtual void vf12(u32 a1);  // slot 12, DllTownmap:00009ACC; parameters: lower bound from its code
     virtual void vf13(u32 a1);  // slot 13, DllTownmap:00009BE4; parameters: lower bound from its code
     Unk_DllTownmap_Context *m_78;
-    void *m_7c;  // the list of places
+    Unk_Table3C *m_7c;  // the list of places
     Unk_DllField_vtable_00107604 *m_80;  // +0x80, classgrow: game access sites
     Vec3Init m_84;  // the map picture's position
     Vec3Init m_90;

@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_MAIN_0048AE58_H
 
 #include "types.h"
+#include "main/Unk_sub_main_0048AE20_Arg0.h"
 
-extern "C" s32 sub_main_0048AE58(s32 a0, void *a1);
+extern "C" void sub_main_0048AE58(Unk_sub_main_0048AE20_Arg0 *self, Unk_main_vtable_005DF63C *listener);
 
 #endif

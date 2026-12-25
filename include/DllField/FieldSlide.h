@@ -84,8 +84,8 @@ extern "C" Vec3 data_DllField_00000060;      // saved position
 extern "C" const Vec3 *sub_DllField_00000B78(u8 dir);
 extern "C" void sub_DllField_00000B80(Vec3 *out, const Mtx33f *m, const Vec3 *v);
 extern "C" u8 sub_DllField_00000B88(const Vec3 *v);
-extern "C" void sub_DllField_00000C68(void *model, const Vec3 *v);
-extern "C" void sub_DllField_00000C70(void *model, const Vec3 *v);
+#include "DllField/sub_DllField_00000C68.h"
+#include "DllField/sub_DllField_00000C70.h"
 #include "DllField/sub_DllField_00000E50.h"
 #include "DllField/sub_DllField_00000E80.h"
 extern "C" void sub_DllField_00001F98(void *model, const Vec3 *pos);

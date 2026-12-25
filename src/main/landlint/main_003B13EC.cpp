@@ -89,7 +89,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" void sub_main_003B13EC(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r4;
+    u16 *temp_r4;
 
     temp_r4 = data_00617A04.m_2C;
     if (sub_main_0016BB04(data_00617A04.m_30, arg0, arg1, temp_r4) == 0) {

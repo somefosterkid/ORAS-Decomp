@@ -54,7 +54,8 @@ struct SBGoodsTable {
 };
 
 struct SBItem {
-    u16 m_0;
+    u8 m_0;
+    u8 unk_1;
     u16 m_2;  // number
     SBGoodsObj *m_4;
 };
@@ -169,8 +170,11 @@ struct SBField {
 struct SBFieldCamera {
     u8 unk_0[0xBC8];
     u16 m_BC8;
-    u8 unk_BCA[0xa2];
-    void *m_C6C;
+    u8 unk_BCA[0x62];
+    struct SBCameraState {
+        u8 unk_0[0x40];
+        void *m_40;
+    } m_C2C;
 };
 
 class SBActorHead {
