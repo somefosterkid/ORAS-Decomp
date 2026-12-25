@@ -7,6 +7,7 @@
 // RTTI: nn::nex::Operation, 0x10 bytes: the derived classes place their own first member at +0x10
 class Unk_main_vtable_005DAD0C : public Unk_main_RootObject {
 public:
+    Unk_main_vtable_005DAD0C();  // a constructor, code.bin:0022D2E8: it stores nothing but the vtable
     Unk_main_vtable_005DAD0C(void *owner);  // code.bin:00179C84
     // inlined into every derived destructor, where its vtable store stays: armcc drops that store when the body
     // is empty, so the body calls something that leaves no code behind
