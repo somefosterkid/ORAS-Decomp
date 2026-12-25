@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0034B038(s32 a0, s32 a1, s32 a2, s32 a3);
+class Unk_WidgetList;
+
+extern "C" void sub_main_0034B038(Unk_WidgetList *list, u32 id, s32 a2, s8 a3);
 
 #endif
