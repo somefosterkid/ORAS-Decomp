@@ -37,7 +37,7 @@ public:
     virtual void vf7();
     virtual void vf8();
     u8 pad_4[0x18];
-    Unk_DllField_Sys_00032F8C *m_1c;
+    FieldMgr48 *m_1c;
     u8 pad_20[3];
     u8 m_23;
     u8 pad_24[0x1d];
