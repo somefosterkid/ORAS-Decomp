@@ -32,12 +32,12 @@ struct Unk_main_005DD24C_Button {
     Unk_main_005DD24C_Button *m_14;       // the entry it opens beside
 };
 
-// the frame around the chosen entry (vtable 0x0057B464, made by 0x00350DC8, 0x18 bytes in the 32-bit build)
-class Unk_main_vtable_0057B464 {
+// the frame around the chosen entry (vtable 0x005DD054, made by 0x00350DC8, 0x18 bytes in the 32-bit build)
+class Unk_main_CursorFrame {
 public:
-    __forceinline Unk_main_vtable_0057B464(Unk_DllField_vtable_00107604 *layout)
+    __forceinline Unk_main_CursorFrame(Unk_DllField_vtable_00107604 *layout)
         : m_4(0), m_8(0), m_c(layout), m_10(0), m_14(-1) {}
-    virtual ~Unk_main_vtable_0057B464();
+    virtual ~Unk_main_CursorFrame();
     static void *operator new(size_t size, void *heap) throw() { return sub_main_001235A8(size, heap); }
 
     s32 m_4;
@@ -86,7 +86,7 @@ public:
     void *m_194;
     s32 m_198;
     u8 m_19c;
-    Unk_main_vtable_0057B464 *m_1a0;
+    Unk_main_CursorFrame *m_1a0;
     u8 m_1a4;
 };
 
