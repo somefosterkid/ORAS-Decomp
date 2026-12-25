@@ -10,32 +10,32 @@
 #include "DllField/sub_DllField_00001F00.h"
 #include "proto/sub_DllField_0008212C.h"
 
-extern "C" u32 sub_DllField_00048DCC(Unk_DllField_48DCC_Arg0 *param_1)
+extern "C" u32 sub_DllField_00048DCC(Unk_DllField_48DCC_Arg0 *value)
 {
-    u32 uVar1;
-    u32 uVar2;
-    u32 uVar3;
-    f32 fVar4;
-    Vec3 fStack_18;
-    uVar1 = sub_DllField_000822C8(param_1->m_a);
-    uVar2 = sub_DllField_000821D8(param_1);
-    if ((uVar1 & uVar2) == 0) {
-        if (!(uVar2 == 0 && uVar1 == 0)) {
-            uVar3 = 0x17;
+    u32 value2;
+    u32 value3;
+    u32 value4;
+    f32 value5;
+    Vec3 vec3;
+    value2 = sub_DllField_000822C8(value->m_a);
+    value3 = sub_DllField_000821D8(value);
+    if ((value2 & value3) == 0) {
+        if (!(value3 == 0 && value2 == 0)) {
+            value4 = 0x17;
         } else {
-            uVar3 = 0x10;
+            value4 = 0x10;
         }
     } else {
-        uVar3 = 0x1b;
+        value4 = 0x1b;
     }
-    sub_DllField_00001D20(param_1->m_a, &fStack_18);
+    sub_DllField_00001D20(value->m_a, &vec3);
     f32 fk = 16.0f;
-    fVar4 = fk / (f32)(u32)(uVar3);
-    fStack_18.x = fStack_18.x * fVar4;
-    fStack_18.y = fStack_18.y * fVar4;
-    fStack_18.z = fStack_18.z * fVar4;
-    sub_DllField_00000C68(param_1->m_0, &fStack_18);
-    sub_DllField_00001F00(param_1->m_0, 0x9b);
-    sub_DllField_0008212C(param_1, param_1->m_a, uVar3, 0, 0, 1);
+    value5 = fk / (f32)(u32)(value4);
+    vec3.x = vec3.x * value5;
+    vec3.y = vec3.y * value5;
+    vec3.z = vec3.z * value5;
+    sub_DllField_00000C68(value->m_0, &vec3);
+    sub_DllField_00001F00(value->m_0, 0x9b);
+    sub_DllField_0008212C(value, value->m_a, value4, 0, 0, 1);
     return 1;
 }
