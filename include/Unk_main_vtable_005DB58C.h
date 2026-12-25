@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB58C_H
 
 #include "types.h"
+#include <new>
 #include "Unk_main_vtable_005DB8C8.h"
 
 class Unk_main_vtable_005DB58C;

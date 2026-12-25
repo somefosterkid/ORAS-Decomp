@@ -11,7 +11,6 @@
 #ifndef NW_UT_ALLOCMOVEARRAY_G6T881_H
 #define NW_UT_ALLOCMOVEARRAY_G6T881_H
 #include "types.h"
-#include <new>
 #include "nw_ut_MoveArray_g6t697.h"
 
 namespace nw { namespace ut {
