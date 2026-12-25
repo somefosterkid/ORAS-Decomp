@@ -1,0 +1,30 @@
+//@flags: fpreg
+//! 0x004172A0 sub_main_004172A0
+#include "types.h"
+#include "Unk_FileFinder_00417354.h"
+
+extern "C" bool sub_main_004172A0(Unk_FileFinder_00417354 *s) {
+    if (s->m_4 && s->m_count < s->m_maxEntries) {
+        s->m_chunk.m_pos = s->m_chunk.m_pos + 1;
+        s->m_count++;
+        if (s->m_chunk.m_size <= s->m_chunk.m_pos) {
+            s->m_chunk.m_pos = 0;
+            s32 size;
+            s32 result = sub_main_001F5EBC(&size, s->m_dir.m_handle, s->m_buffer, 0x40);
+            if ((s32)(result & 0x80000000) < 0) {
+                sub_main_001F5DF8(s->m_dir.m_handle);
+                s->m_dir.m_handle = 0;
+                Unk_FileFinder_00417354 *s_in = s; // needed for the match
+                u8 quiet = s_in->m_quiet;
+                s_in->m_4 = 0;
+                if (!quiet) {
+                    sub_main_0041554C(result);
+                }
+                return 0;
+            }
+            s->m_chunk.m_size = size;
+        }
+        return s->m_chunk.m_pos < s->m_chunk.m_size;
+    }
+    return 0;
+}

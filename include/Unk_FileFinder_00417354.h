@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Unk_PoolAlloc.h"
 #include "main/Unk_main_Directory_00411E1C.h"
+#include "main/Unk_main_004172A0.h"
 
 // the attributes word of a directory entry (nn::fs DirectoryEntry +0x21C): four flag bytes
 union Unk_FileAttributes_00417354 {
@@ -30,6 +31,7 @@ struct Unk_FileFinder_00417354 {
     union {  // 8-byte aligned: the caller places the object at an 8-byte offset of its frame
         u64 m_18;
         s32 m_18s[2];
+        Unk_004172A0_Pos m_chunk;  // the chunk of entries sub_main_004172A0 reads
     };
     s32 m_maxEntries;  // +0x20
     s32 m_count;       // +0x24

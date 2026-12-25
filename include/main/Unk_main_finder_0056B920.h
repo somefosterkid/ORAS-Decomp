@@ -50,9 +50,9 @@ struct Unk_Finder_0056B920 {
 };
 
 extern "C" {
-u64 *sub_main_00410C78(u64 *self);
 void sub_main_0056B2CC(Unk_PairArray_004E56B0 *self, u32 count, u64 value);
 void sub_main_0056B3D8(Unk_PairArray_004E56B0 *self);
+u64 *sub_main_00410C78(u64 *self);
 Unk_Entry_0056B920 *sub_004E5624(Unk_Source_0056B920 *source, const Unk_Pair_004E56B0 *id);
 u32 sub_004E60C0(const Unk_Pair_004E56B0 *id);
 u32 sub_004E60B0(const Unk_Pair_004E56B0 *id);
