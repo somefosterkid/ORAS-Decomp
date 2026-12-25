@@ -12520,7 +12520,7 @@ DllBattle:0x00076C38,f_DllBattle_00076C38,src/DllBattle/BtlMonSync.cpp,4519066ae
 DllBattle:0x000774A4,sub_DllBattle_000774A4,src/DllBattle/landlint/fpreg/DllBattle_000774A4.cpp,3b58f8b683f2c12f
 DllBattle:0x00077604,f_DllBattle_00077604,src/DllBattle/unit_517D0.cpp,a70c9a374323703a
 DllBattle:0x000777A0,sub_DllBattle_000777A0,src/DllBattle/landlint/DllBattle_000777A0.cpp,73accd9766050d88
-DllBattle:0x00077808,sub_DllBattle_00077808,src/DllBattle/landlint/DllBattle_00077808.cpp,c26901c68b155b48
+DllBattle:0x00077808,sub_DllBattle_00077808,src/DllBattle/landlint/DllBattle_00077808.cpp,d7ca42e8901cf577
 DllBattle:0x000778FC,f_DllBattle_000778FC,src/DllBattle/upstream/SwitchValues.cpp,e6d871386376a543
 DllBattle:0x00077A8C,sub_DllBattle_00077A8C,src/DllBattle/autoport/DllBattle_00077A8C.cpp,cb09e678e78e6f9b
 DllBattle:0x00077BDC,_ZNK23Unk_DllBattle_PrizeCalc13GetPrizeMoneyEv,src/DllBattle/Unk_DllBattle_PrizeCalc.cpp,219c3ee8cff8feb6
