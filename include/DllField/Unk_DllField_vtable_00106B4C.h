@@ -9,11 +9,12 @@
 #include "iface/Unk_iface_app_tool_ScrollPaneManager_Listener.h"
 #include "main/Unk_main_PlainOwners.h"
 #include "Unk_Deletable.h"
+#include "DllField/Unk_DllField_DFEntry.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00106B4C_Poly {
     virtual void vf0(u32 a1);
-    virtual void vf1(u32 a1);
+    virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -73,10 +74,12 @@ public:
     Unk_main_vtable_005DCCE8 *m_a4;  // a view  // +0xa4, 3 fn, slots called 0x18
     Unk_main_sub_00366324 *m_a8;  // +0xa8, 2 fn
     u8 m_ac;  // +0xac, 1 fn
-    u8 unk_AD[0x7];
+    u8 unk_AD[0x3];
+    u8 *m_b0;  // +0xb0
     void *m_b4;  // +0xb4, 1 fn
     Unk_Deletable *m_b8;  // +0xb8, 1 fn, slots called 0x4
-    u8 unk_BC[8];
+    u8 m_bc;  // +0xbc, count of records filled
+    u8 unk_BD[7];
     s32 m_c4[16][3];  // +0xc4, [0] = item index
     u8 unk_184[0x3c];
     u8 m_1c0;  // +0x1c0, 3 fn
@@ -84,9 +87,8 @@ public:
     u8 m_1c2;  // +0x1c2, 2 fn
     u8 unk_1C3[0x1];
     Unk_Deletable *m_1c4;  // +0x1c4, 3 fn, slots called 0x4
-    u8 unk_1C8[0xc];
-    DFItem m_1d4[103];  // +0x1d4
-    u8 unk_11EC[0x1c];
+    DFEntry m_1c8[103];  // +0x1c8
+    u8 unk_11E0[0x28];
     Unk_Deletable *m_1208;  // +0x1208, 2 fn, slots called 0x4
     u16 m_120c;  // +0x120c, 2 fn
     u8 unk_120E[2];
