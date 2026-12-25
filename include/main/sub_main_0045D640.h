@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0045D640(void *a0);
+struct Unk_main_Obj_0045D640;
+struct Unk_main_Arg_0045D640;
+extern "C" void sub_main_0045D640(Unk_main_Obj_0045D640 *self, Unk_main_Arg_0045D640 *a1);
 
 #endif
