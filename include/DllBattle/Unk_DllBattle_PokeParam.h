@@ -93,7 +93,7 @@ struct Unk_DllBattle_PokeParam {
     u8 m_16d[5];
     u8 unk_172[0x200 - 0x172];
     Unk_DllBattle_PokeSubst m_200;
-    u8 unk_20a[2];
+    u16 m_20a;      // move of a combined attack this pokemon joins (0x00026F4C)
     u8 m_20c;
     u8 unk_20d[3];
     u32 m_210;
