@@ -67,3 +67,6 @@ _ZTV17Unk_FieldDerivedA = DllField:0x0010AC6C
 _ZTV25Unk_DllField_sub_00071524 = DllField:0x0010B064
 _ZN21Unk_DllField_PssEventC1Ev = DllField:0x0000D5BC
 _ZN24Unk_main_vtable_005DED60C1Ev = DllField:0x000842B8
+_ZN24Unk_DllField_Move3DModelC1Ev = DllField:0x00000930  # import veneer: constructor code.bin:0x00482458
+_ZTV28Unk_DllField_vtable_0010806C = DllField:0x00108064
+_ZN24Unk_main_vtable_005DDC24C1Ev = DllField:0x00000950  # import veneer: constructor code.bin:0x00381D8C

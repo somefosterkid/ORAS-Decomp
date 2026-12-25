@@ -7,10 +7,16 @@
 #include "Unk_main_vtable_005DED60.h"
 #include "main/Unk_main_Joint_005DED90.h"
 #include "DllField/FieldEvActor.h"
+#include "Unk_main_vtable_005DDC24.h"
+#include "Vec3.h"
+
+extern s32 data_DllField_000F6FB8;
+
 
 // a model instance embedded twice in the object (H3d model; names unknown, only the called slots are)
 class Unk_DllField_Move3DModel {
 public:
+    Unk_DllField_Move3DModel();  // code.bin:0x00482458 (H3dShaderModel)
     virtual void vf00();
     virtual void vf04();
     virtual void vf08();
@@ -55,11 +61,40 @@ struct Unk_DllField_vtable_0010806C_Poly {
     virtual void vf6();
 };
 
+// a rotation that starts at zero (the constructor at DllField 0x000431DC zeroes it through Vec3::Set)
+struct Unk_DllField_Move3DRot : public Vec3 {
+    Unk_DllField_Move3DRot() { Set(0.0f, 0.0f, 0.0f); }
+};
+
+// the joint it follows and an extra rotation (radians); both start at zero
+struct Unk_DllField_Move3DFollow {
+    Unk_main_Joint_005DED90 *m_joint;  // joint of the actor it follows, or 0
+    Unk_DllField_Move3DRot m_rot;
+    bool m_free;  // free: at m_pos, turned to m_turn
+    u8 unk_4E1[0x3];
+    Vec3 m_pos;
+    Vec3 m_turn;
+    Unk_main_vtable_005DDC24 m_slots;
+    Unk_DllField_Move3DFollow() : m_joint(0) {}
+};
+
 // module DllField; vtable of 10 slots
 // RTTI: ...::Move3DSubObject
 //   base ...::BaseMotionCharacter at +0x0 (Unk_main_vtable_005DED60)
 class Unk_DllField_vtable_0010806C : public Unk_main_vtable_005DED60 {
 public:
+    // inlined into DllField 0x000431DC
+    Unk_DllField_vtable_0010806C()
+        : m_1ac(0x22), m_1b0(0), m_1b4(false), m_1b5(true), m_1b8(0), m_1bc(0), m_1c0(0), m_1c4(0), m_1c8(0), m_1cc(false),
+          m_1cd(true), m_4c8(0), m_4cc(0xc), m_4ce(false)
+    {
+        m_525 = -1;
+        m_526 = -1;
+        m_1b8 = &data_DllField_000F6FB8;
+        m_51c = 0;
+        m_520 = 0;
+        m_524 = false;
+    }
     virtual ~Unk_DllField_vtable_0010806C();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
@@ -75,7 +110,8 @@ public:
     Unk_main_vtable_005DED60 *m_1b0;  // motion of its own instead of m_1d0's (0x0003B6A8 allocates 0x1A8 bytes)
     bool m_1b4;  // m_1b0 is in use
     bool m_1b5;  // m_1b0 loops
-    u8 unk_1B6[0x6];
+    u8 unk_1B6[0x2];
+    const void *m_1b8;
     void * m_1bc;  // +0x1bc, 1 fn
     void * m_1c0;  // +0x1c0, 1 fn
     u32 m_1c4;  // +0x1c4, 1 fn
@@ -89,16 +125,14 @@ public:
     s16 m_4cc;  // row of the scale table data_DllField_000002A8
     bool m_4ce;
     u8 unk_4CF[0x1];
-    Unk_main_Joint_005DED90 *m_4d0;  // joint of the actor it follows, or 0
-    Vec3 m_4d4;  // extra rotation, radians
-    bool m_4e0;  // free: at m_4e4, turned to m_4f0
-    u8 unk_4E1[0x3];
-    Vec3 m_4e4;
-    Vec3 m_4f0;
-    u8 unk_4FC[0x1c];
+    Unk_DllField_Move3DFollow m_4d0;
     bool m_518;  // +0x518, 1 fn
     bool m_519;
-    u8 unk_51A[0xc];
+    u8 unk_51A[0x2];
+    u32 m_51c;
+    u32 m_520;
+    bool m_524;
+    s8 m_525;
     s8 m_526;  // +0x526, 1 fn
 
     // joint index (the first one when there are not so many)
