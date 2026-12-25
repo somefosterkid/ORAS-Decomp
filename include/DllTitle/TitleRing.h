@@ -13,6 +13,14 @@ struct TitleRing {
     void *m_14;
     void *m_18;
     u32 m_1c;
+    void (*m_20)(TitleRing *ring, void *node);  // frees a node
 };
+
+struct TitleRingNode {
+    TitleRingNode *m_0;
+    TitleRingNode *m_4;
+};
+
+extern "C" void sub_DllTitle_0000E790(TitleRing *r, void *first);
 
 #endif

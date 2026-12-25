@@ -87,7 +87,7 @@ extern "C" s32 sub_DllTitle_0000D5B4(...);
 #include "glob/Unk_data_DllTitle_00022D88.h"
 #include "gdata/DllTitle/glob_Unk_data_DllTitle_00022D88.h"
 
-extern "C" void sub_DllTitle_0001CA00(s32 arg0, s32 arg1) {
+extern "C" void sub_DllTitle_0001CA00(void *arg0, void (*arg1)(void *)) {
     s32 sp0;
     s32 sp4;
     s32 sp8;
