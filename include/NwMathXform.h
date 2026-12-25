@@ -7,6 +7,8 @@
 #include "MathTypes.h"
 #include "proto/sub_001484D4.h"
 
+extern "C" const Mtx34 *sub_main_0017A428();                      // identity 3x4
+extern "C" void sub_main_001452B4(Mtx34 *dst, const Mtx34 *src);  // out-of-line 3x4 copy
 extern "C" f32 sub_main_004F46A8(f32 rad);  // sinf
 extern "C" f32 sub_main_004F3FE0(f32 rad);  // cosf
 
@@ -125,6 +127,12 @@ inline Mtx34 *MTX34Scale(Mtx34Words *pOut, const Vec3 *pS, const FloatWord &f0 =
     pOut->w[2][3] = zero;
     return &pOut->mtx;
 }
+
+// such a matrix, first a copy of the identity (0x0031E108)
+struct IdentityMtx34Words {
+    Mtx34Words words;
+    __forceinline IdentityMtx34Words() { sub_main_001452B4(&words.mtx, sub_main_0017A428()); }
+};
 
 }  // namespace math
 }  // namespace nw
