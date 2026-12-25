@@ -12,6 +12,11 @@ struct Rect {
     f32 right;
     f32 bottom;
 
+    Rect() : left(0.0f), top(0.0f), right(0.0f), bottom(0.0f) {}
+    Rect(f32 aLeft, f32 aTop, f32 aRight, f32 aBottom) : left(aLeft), top(aTop), right(aRight), bottom(aBottom) {}
+
+    f32 GetWidth() const { return right - left; }
+
     // g6t978: left <= right and top <= bottom (0x0054D024 / 0x0054D2D4 inline it)
     void Normalize() {
         const f32 l = left;

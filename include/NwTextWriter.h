@@ -58,6 +58,9 @@ struct PrintContext {
     f32 xOrigin;
     f32 yOrigin;
     u32 flags;
+
+    PrintContext(TextWriter *aWriter, const u16 *aStr, f32 aXOrigin, f32 aYOrigin, u32 aFlags)
+        : writer(aWriter), str(aStr), xOrigin(aXOrigin), yOrigin(aYOrigin), flags(aFlags) {}
 };
 
 struct TagProcessor {
@@ -131,6 +134,16 @@ struct DispStringBuffer {
 };
 
 struct TextWriter {
+    // mDrawFlag: how lines are placed against the widest one, and where the cursor is left
+    enum DrawFlag {
+        HORIZONTAL_ALIGN_CENTER = 0x1,
+        HORIZONTAL_ALIGN_RIGHT = 0x2,
+        HORIZONTAL_ALIGN_MASK = 0x3,
+        VERTICAL_ORIGIN_MIDDLE = 0x100,
+        VERTICAL_ORIGIN_BOTTOM = 0x200,
+        VERTICAL_ORIGIN_MASK = 0x300
+    };
+
     ut::Color8 mColorMin;        // +0x0
     ut::Color8 mColorMax;        // +0x4
     ut::Color8 mVertexColors[4]; // +0x8
@@ -150,10 +163,18 @@ struct TextWriter {
     f32 mWidthLimit;     // +0x4c
     f32 mCharSpace;      // +0x50
     f32 mLineSpace;      // +0x54
-    u8 m_58[0x8];
+    s32 m_58;
+    u32 mDrawFlag;       // +0x5c: DrawFlag bits
     TagProcessor *mTagProcessor;  // +0x60
 
     ~TextWriter() { sub_removed(this); }
+
+    f32 GetCursorX() const { return mCursorX; }
+    f32 GetCursorY() const { return mCursorY; }
+    void SetCursorX(f32 x) { mCursorX = x; }
+    void SetCursorY(f32 y) { mCursorY = y; }
+    void MoveCursorX(f32 dx) { mCursorX += dx; }
+    void MoveCursorY(f32 dy) { mCursorY += dy; }
 
     int GetFontLineFeed() const { return mFont != NULL ? mFont->GetLineFeed() : 0; }
     f32 GetLineHeight() const { return mLineSpace + GetFontLineFeed() * mScaleY; }
@@ -162,7 +183,8 @@ struct TextWriter {
 }  // namespace font
 }  // namespace nw
 
-// nw::font::Font::GetCharStrmReader (main 0x004C4674): the reader for the font's encoding
-extern "C" void sub_main_004C4674(nw::font::CharStrmReader *reader, const nw::font::Font *font);
+// nw::font::Font::GetCharStrmReader (main 0x004C4674): the reader for the font's encoding.
+// charType is never read: its type picks the overload for the string's characters (both text writers pass 0)
+extern "C" void sub_main_004C4674(nw::font::CharStrmReader *reader, const nw::font::Font *font, u16 charType);
 
 #endif
