@@ -14,7 +14,7 @@ extern "C" void sub_main_001818EC(Unk_sub_main_001818EC_Arg0 *param_1, u32 *para
   u32 uVar1;
   u32 uVar1_s2;
   u32 uVar1_s3;
-  u32 uVar1_s4;
+  Unk_main_0066E9A0 *uVar1_s4;
   u32 uVar2;
   u32 uVar2_s2;
   u32 uVar2_s3;

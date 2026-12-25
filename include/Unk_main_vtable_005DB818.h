@@ -10,6 +10,16 @@ struct Unk_main_vtable_005DB818_Entry {
     u32 m_0[4];
 };
 
+// the array's destructor destroys the elements one by one (the counting loop of code.bin 0x005417D4)
+namespace nw { namespace ut {
+template <> inline AllocMoveArray<Unk_main_vtable_005DB818_Entry>::~AllocMoveArray() {
+    Clear();
+    if (m_Allocator != 0 && m_Elements != 0) {
+        m_Allocator->Free(m_Elements);
+    }
+}
+} }
+
 // what the factory at code.bin 0x005416DC reads: whether the array has a fixed count, and the count
 struct Unk_main_vtable_005DB818_Setup {
     u8 m_0;
@@ -28,6 +38,7 @@ struct Unk_main_vtable_005DB818 {
         : m_4(allocator), m_8(count, allocator), m_18(0), m_1c(0), m_20(0), m_24(0), m_28(0) {}
     virtual ~Unk_main_vtable_005DB818();   // slots 0 and 1
     virtual void vf2();
+    static void operator delete(void *) {}  // the factory allocator frees it: the D0 ends in the array destructor
 
     nw::os::IAllocator *m_4;   // +0x4, the allocator it was built with
     nw::ut::AllocMoveArray<Unk_main_vtable_005DB818_Entry> m_8;   // +0x8 .. +0x17

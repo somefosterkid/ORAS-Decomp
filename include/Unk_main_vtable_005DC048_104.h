@@ -5,10 +5,16 @@
 #include "types.h"
 
 struct Unk_main_vtable_005DC048_104 {
-    u8 pad_0[8];
+    u8 pad_0[4];
+    u16 m_4;
+    u8 pad_6[2];
     u8 m_8;
     u8 m_9;
-    u8 pad_A[0x3];
+    u8 pad_A[0x6];
+    void *m_10;
+    void *m_14;
+    void *m_18;
+    u32 m_1c;
 };
 
 #endif

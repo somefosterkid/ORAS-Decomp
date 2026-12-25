@@ -7,6 +7,7 @@
 struct Unk_DllFieldDemo_struct_00000D2C_14;
 struct Unk_DllTitle_struct_00011778_44;
 struct Unk_DllTitle_struct_00011778_48;
+struct Unk_main_0046C5E8_Owner;
 
 struct Unk_DllTitle_struct_00011778 {
     u8 pad_0[0x44];
@@ -15,7 +16,7 @@ struct Unk_DllTitle_struct_00011778 {
     u8 pad_4C[0x8];
     u32 m_54;
     u32 m_58;
-    u32 m_5c;
+    Unk_main_0046C5E8_Owner *m_5c;
     Unk_DllFieldDemo_struct_00000D2C_14 *m_60;
     Unk_DllFieldDemo_struct_00000D2C_14 *m_64;
     u8 pad_68[0x30];

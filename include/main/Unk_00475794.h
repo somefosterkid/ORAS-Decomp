@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "main/Mtx34Identity.h"
+#include "../Vec3.h"
 
 // the object code.bin 0x00475794 resets (class unknown; only the members that code writes are named)
 struct Unk_00475794_Pair {
@@ -26,12 +27,12 @@ struct Unk_00475794 {
     s32                          m_1C8;     // +0x1c8
     s32                          m_1CC;     // +0x1cc
     s32                          m_1D0;     // +0x1d0
-    s32                          m_1D4;     // +0x1d4
+    void                        *m_1D4;     // +0x1d4
     s32                          m_1D8;     // +0x1d8
     s32                          m_1DC;     // +0x1dc
     s32                          m_1E0;     // +0x1e0
     s32                          m_1E4;     // +0x1e4
-    s32                          m_1E8;     // +0x1e8
+    void                        *m_1E8;     // +0x1e8
     s32                          m_1EC;     // +0x1ec
     s32                          m_1F0[6];  // +0x1f0
     s32                          m_208;     // +0x208
@@ -50,9 +51,7 @@ struct Unk_00475794 {
     f32                          m_2DC;     // +0x2dc
     u8                           m_2E0;     // +0x2e0
     u8 m_Pad2E1[0x3];
-    f32                          m_2E4;     // +0x2e4
-    f32                          m_2E8;     // +0x2e8
-    f32                          m_2EC;     // +0x2ec
+    Vec3                         m_2E4;     // +0x2e4
     f32                          m_2F0;     // +0x2f0
     Mtx34                        m_2F4;     // +0x2f4
     u8 m_Pad324[0x8];

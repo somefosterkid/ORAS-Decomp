@@ -9,7 +9,8 @@ struct Unk_data_006173D4 {
     u8 unk_0[0x1];
     s8 m_1;
     s8 m_2;
-    u8 pad_3[0x3];
+    u8 pad_3[0x5];
+    u8 m_8[1];  // 0x0032AB94 hands its address to sub_main_0032FAC4
 };
 
 #endif

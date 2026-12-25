@@ -1,6 +1,7 @@
 #ifndef UNK_SMALL_HELPERS_H
 #define UNK_SMALL_HELPERS_H
 #include "types.h"
+#include "main/Unk_Obj_0054CF08.h"
 
 // Small free-standing helpers of the 0x0032BE08 chunk; the layouts are guesses (only offsets are the game's).
 
@@ -53,16 +54,6 @@ struct Unk_Slot294 {
     void* m_294;
 };
 
-struct Unk_Slots44 {
-    u8 unk_0[0x44];
-    struct Unk_Slots44Body* m_44;
-};
-struct Unk_Slots44Body {
-    u8 unk_0[4];
-    u16 m_4;
-    u8 unk_6[2];
-    u8 m_8;
-    u8 unk_9[0x13];
-    u32 m_1c;
-};
+void sub_003380BC(Unk_Obj_0054CF08* p);  // code.bin:003380BC
+
 #endif

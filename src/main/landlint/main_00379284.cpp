@@ -8,7 +8,7 @@ extern "C" void sub_main_00379284(Unk_main_vtable_005DDB10 *self) {
     default:
         return;
     case 1: {
-        Unk_main_vtable_005DDB10_Source *source = self->m_10;
+        Unk_main_AnimSource *source = self->m_10;
         if (source->m_1c == 4) {
             source->vf2();
             return;
@@ -20,15 +20,15 @@ extern "C" void sub_main_00379284(Unk_main_vtable_005DDB10 *self) {
     case 4:
     case 5: {
         s32 i = 0;
-        if (self->m_14 > 0) {
+        if ((s32)self->m_14 > 0) {
             do {
-                Unk_main_vtable_005DDB10_Source *source = self->m_18[i];
+                Unk_main_AnimSource *source = self->m_18[i];
                 if (source != 0 && source->m_1c == 4) {
                     source->vf2();
                     SetAt(self->m_1c, i, source->vf19());
                 }
                 i += 1;
-            } while (self->m_14 > i);
+            } while ((s32)self->m_14 > i);
             return;
         }
         break;

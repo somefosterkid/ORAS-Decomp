@@ -55,7 +55,9 @@ struct Unk_QuadImage {
     u8 m_4;
     u8 m_5[3];
     s32 m_8;
-    u8 m_c[0x10];
+    u8 m_c[0x8];
+    s32 m_14;  // +0x14: the GL texture format (code.bin 0x00371088)
+    u8 m_18[0x4];
     Unk_QuadTextureOwner *m_1c;
     nw::gfx::ResTexture *m_20;  // +0x20: the texture drawn into it (code.bin 0x00372C84)
     u8 m_24[0x1c];

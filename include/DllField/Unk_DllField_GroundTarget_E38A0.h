@@ -20,6 +20,8 @@ struct Unk_DllField_GroundEnv_E38A0 {
     Unk_DllField_GroundField_E38A0 *m_10;
     u8 pad_14[4];
     FieldMoveMapData *m_18;  // +0x18: the map the sit commands query (g6t3056)
+    u8 pad_1c[0x36C0 - 0x1C];
+    struct FieldEvTable *m_36C0;
 };
 
 // the move model the effect is attached to
