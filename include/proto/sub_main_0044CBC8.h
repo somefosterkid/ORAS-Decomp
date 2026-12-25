@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0044CBC8(void);
+class Unk_main_vtable_005E066C;
+extern "C" u8 sub_main_0044CBC8(Unk_main_vtable_005E066C *self);
 
 #endif

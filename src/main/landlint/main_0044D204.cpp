@@ -6,5 +6,5 @@
 // ctorgen (g6t135): the vptr store is the compiler's, from the class declaration
 
 Unk_main_vtable_005E066C::~Unk_main_vtable_005E066C() {
-    sub_main_0044CBC8();
+    sub_main_0044CBC8(this);
 }
