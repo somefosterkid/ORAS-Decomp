@@ -9,9 +9,10 @@ struct Unk_DllSequence_Quat {
 };
 
 // the fields DllSequence:00001188 reads of its object
+struct Unk_DllSequence_1188_Obj;
 struct Unk_DllSequence_1188_Model {
     u8 unk_0[0xc];
-    s32 m_c;
+    Unk_DllSequence_1188_Obj *m_c;
 };
 struct Unk_DllSequence_1188 {
     u8 unk_0[0xc];
