@@ -15,10 +15,18 @@ struct FieldMoveSides {
     s8 m_side[4];
 };
 
+// a word that is copied whole, then its low half replaced (DllField:0x000E5DD0)
+union Unk_DllField_000E5DD0_Pair {
+    u32 m_word;
+    u16 m_0;
+};
+
 // the head of the constant block of the mover (FieldSlideConst in FieldSlide.h covers the whole block)
 struct FieldMoveProbeData {
     u8 m_0[4];
     FieldMoveSides m_4;  // both sides enabled
+    u8 unk_8[0x10];
+    Unk_DllField_000E5DD0_Pair m_18;
 };
 
 extern "C" const FieldMoveProbeData data_DllField_000F1000;

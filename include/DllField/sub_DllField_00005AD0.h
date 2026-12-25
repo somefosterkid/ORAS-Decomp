@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllField_00005AD0(s32 a0, void *a1);
+struct FieldEvMgr;
+extern "C" s32 sub_DllField_00005AD0(FieldEvMgr *a0, void *a1);
 
 #endif

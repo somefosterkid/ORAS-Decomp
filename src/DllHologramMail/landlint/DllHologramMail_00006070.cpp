@@ -11,11 +11,11 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 
-extern "C" void sub_DllHologramMail_00006070(Unk_DllHologramMail_vtable_0000F0F4 *param_1, uint param_2, undefined4 param_3) {
+extern "C" void sub_DllHologramMail_00006070(Unk_DllHologramMail_vtable_0000F0F4 *param_1, uint param_2, Unk_main_vtable_005DE3BC *param_3) {
   if (param_1->m_c8 <= param_2) {
     sub_DllHologramMail_000001F0(0, 0, 0);
   }
-  sub_DllHologramMail_00000870(param_3,*(undefined4 *)(param_1->m_c4 + param_2 * 8 + 4));
+  sub_DllHologramMail_00000870(param_3,param_1->m_c4[param_2].m_4);
   return;
 }
 

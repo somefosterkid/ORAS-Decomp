@@ -6,7 +6,7 @@
 
 struct Unk_DllField_struct_000E4ACC_A1_0 {
     u8 pad_0[0x8b4];
-    u32 m_8b4;
+    struct FieldEvMgr *m_8b4;
 };
 
 #endif

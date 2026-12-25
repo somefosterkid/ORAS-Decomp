@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLGAMECLEARSAVE_SUB_DLLGAMECLEARSAVE_00000198_H
+#define INCLUDE_DLLGAMECLEARSAVE_SUB_DLLGAMECLEARSAVE_00000198_H
+
+#include "types.h"
+
+extern "C" void sub_DllGameClearSave_00000198(u32 a0, u32 a1, u32 a2, u32 a3);
+
+#endif
