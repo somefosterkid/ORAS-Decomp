@@ -8,11 +8,10 @@ extern "C" void sub_DllBattle_0008C0B4(Unk_DllBattle_Stream *stream, Unk_DllBatt
     sub_DllBattle_00000578(stream, &on, 1);
     s32 num = view->m_328[group];
     for (s32 i = 0; i < num; i++) {
-        Unk_DllBattle_Actor *actor = view->m_350[group][i];
         s32 flag = on;
         if (flag != 0) {
             flag = 1;
         }
-        actor->vf42(flag);
+        view->m_350[group][i]->vf42(flag);
     }
 }

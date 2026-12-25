@@ -6,11 +6,10 @@
 #include "DllBattle/sub_DllBattle_00001D08.h"
 extern "C" void sub_DllBattle_0008E024(Unk_DllBattle_Stream *stream, Unk_DllBattle_vtable_000E57E0 *view, const Unk_DllBattle_ArgCtx *arg) {
     Unk_DllBattle_vtable_000E57E0 *view_c = view;
-    Unk_DllBattle_Stream *stream_c = stream;
     struct { s32 sp0; s32 sp4; } spf_0;
     s32 group = arg->m_c;
-    sub_DllBattle_00000578(stream_c, &spf_0.sp0, 1);
-    sub_DllBattle_00000578(stream_c, &spf_0.sp4, 1);
+    sub_DllBattle_00000578(stream, &spf_0.sp0, 1);
+    sub_DllBattle_00000578(stream, &spf_0.sp4, 1);
     s32 num = view_c->m_328[group];
     for (s32 i = 0; i < num; i++) {
         Unk_DllBattle_Actor *actor = view_c->m_350[group][i];
