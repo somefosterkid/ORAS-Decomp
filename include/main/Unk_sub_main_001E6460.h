@@ -26,6 +26,7 @@ struct Unk_001E6460_Parent {
     u8 m_b7c;
     u8 m_pad2[0x3];
     Unk_001E6460_Client *m_b80;
+    Unk_001E6460_Client *GetB80() const;  // removed getter of m_b80
 };
 
 struct Unk_001E6460_Work {
