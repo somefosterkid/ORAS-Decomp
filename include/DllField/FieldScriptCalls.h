@@ -7,6 +7,7 @@
 #include "DllField/FieldSysChain.h"
 #include "DllField/FieldScriptArgs.h"
 #include "DllField/FieldScriptVm.h"
+#include "DllField/Unk_DllField_EffectWork.h"
 
 struct FieldMoveActor;
 
@@ -17,7 +18,6 @@ struct FieldMsgHost {
 };
 
 extern "C" {
-FieldSysGlobal *sub_DllField_00001048(void);
 void sub_DllField_00000330(u32 a, u32 b, u32 c);
 FieldMgr60 *sub_DllField_0008C078(FieldMgr48 *world);
 FieldMoveActor *sub_DllField_000022B8(FieldMgr60 *table, s32 id);

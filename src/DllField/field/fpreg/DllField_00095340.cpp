@@ -11,7 +11,7 @@
 extern "C" s32 sub_DllField_00095340(s32 value, FieldScriptArgs *fieldScriptArgs) {
     u16 value2 = (u16) fieldScriptArgs->m_word[1];
     u8 value3 = (fieldScriptArgs->m_word[2] != 0) ? 1 : 0;
-    FieldSysGlobal *fieldSysGlobal;
+    Unk_DllField_EffectWork *fieldSysGlobal;
     f32 value4;
     f32 value5;
     Unk_main_EventManager *events;

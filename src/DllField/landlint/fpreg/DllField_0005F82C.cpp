@@ -18,7 +18,7 @@ extern "C" cell sub_DllField_0005F82C(AMX *amx, const cell *params)
     u16 c = params[3];
     u16 d = params[4];
     bool keep = params[5] != 0;
-    FieldSysGlobal *global = sub_DllField_00001048();
+    Unk_DllField_EffectWork *global = sub_DllField_00001048();
     FieldSysMgr *sys = global->m_0c;
     u32 size = 4;
     void *work = sub_DllField_00002AA8(8, size);

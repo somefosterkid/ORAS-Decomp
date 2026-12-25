@@ -8,7 +8,7 @@
 
 extern "C" s32 sub_DllField_00095A00(s32 value2, FieldScriptArgs *fieldScriptArgs) {
     u16 id = fieldScriptArgs->m_word[1];
-    FieldSysGlobal *work = sub_DllField_00001048();
+    Unk_DllField_EffectWork *work = sub_DllField_00001048();
     FieldTrainerEyeOwner *other = sub_DllField_000013E0(work);
     FieldSysMgr *ctx = work->m_0c;
     u32 value = other->m_90u;

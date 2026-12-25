@@ -14,7 +14,7 @@
 extern "C" u32 sub_DllField_000610B8(u32, const FieldScriptArgs *args) {
     s32 flag = args->m_word[2];
     u16 id = (u16) args->m_word[1];
-    FieldSysGlobal *sys = sub_DllField_00001048();
+    Unk_DllField_EffectWork *sys = sub_DllField_00001048();
     FieldSysMgr *mgr = sys->m_0c;
     FieldSysSub1C *sub = mgr->m_1c;
     u8 *block = &sub->m_work->m_20400;  // needed for the match

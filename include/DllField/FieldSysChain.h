@@ -101,7 +101,7 @@ struct FieldRecSrc {
     FieldVec8 m_vec;
 };
 
-// read through FieldSysGlobal::m_1c: two saved records
+// read through Unk_DllField_EffectWork::m_1c: two saved records
 struct FieldRecWork {
     struct Unk_DllField_MsgFont_00054308 *m_0;  // the font of the script message windows (DllField 00059510)
     u8 m_unk04[0x28 - 0x04];
@@ -271,16 +271,6 @@ public:
         FieldScriptUnit64* m_64;
         f32 m_64f;              // read as a float by DllField 00095164, 00095340, 00095A00, 00095CE8
     };
-};
-
-class FieldSysGlobal {
-public:
-    u8 m_unk00[0xC];
-    FieldSysMgr* m_0c;
-    u8 m_unk10[0x1C - 0x10];
-    FieldRecWork* m_1c;
-    u8 m_unk20[0x2C - 0x20];
-    struct FieldScriptUnit2C* m_2c;  // DllField 00096214
 };
 
 #endif
