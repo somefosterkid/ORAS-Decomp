@@ -2555,7 +2555,7 @@ DllBox,00000970,code.bin,00465A1C,00465C18,sub_00465C18,anon,moved
 DllBox,00000978,code.bin,003B5F70,003B61FC,Unk_003B62C8::sub_003B61FC,anon,moved
 DllBox,00000980,code.bin,00458E54,00459050,sub_main_00459050,anon,moved
 DllBox,00000988,code.bin,00465F48,00466144,sub_main_00466144,anon,moved
-DllBox,00000990,code.bin,00465908,00465B04,sub_00465B04,anon,moved
+DllBox,00000990,code.bin,00465908,00465B04,sub_main_00465B04,anon,moved
 DllBox,00000998,code.bin,00465E34,00466030,sub_00466030,anon,moved
 DllBox,000009A0,code.bin,00465B30,00465D2C,sub_main_00465D2C,anon,moved
 DllBox,000009A8,code.bin,004596B0,004598AC,sub_main_004598AC,anon,moved

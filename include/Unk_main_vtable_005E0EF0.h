@@ -265,7 +265,7 @@ public:
     u8 unk_421[0x3];
     u8 *m_424;  // +0x424, classgrow: game access sites
     Unk_main_struct_003C4E64 *m_428;  // +0x428: the script that runs along the motion (0x004728E8)
-    u32 m_42c;  // +0x42c, 1 fn
+    s32 (*m_42c)(u8, s32, f32);  // +0x42c, 1 fn
     u32 m_430;  // +0x430, 1 fn
     u8 m_434;  // typeinfer: +0x434, 1 fn
     u8 unk_435[0x3];
