@@ -26655,6 +26655,8 @@ DllTitle:0x0000F1E0,f_DllTitle_0000F1E0,src/DllTitle/generated/tiny_000.cpp,575f
 DllTitle:0x00010738,sub_DllTitle_00010738,src/DllTitle/DllTitle_00010738.cpp,435680cf7987ae4d
 DllTitle:0x00010D3C,f_DllTitle_00010D3C,src/DllTitle/generated/fwd_00010D3C.cpp,113897c8f2b5fede
 DllTitle:0x000111C4,sub_DllTitle_000111C4,src/DllTitle/landlint/fpreg/DllTitle_000111C4.cpp,0c7daa3507e46a14
+DllTitle:0x000116FC,sub_DllTitle_000116FC,src/DllTitle/DllTitle_000116FC.cpp,bbcbd20f462b52c0
+DllTitle:0x00011778,sub_DllTitle_00011778,src/DllTitle/DllTitle_00011778.cpp,911c97a89759a3b1
 DllTitle:0x00011B44,sub_DllTitle_00011B44,src/DllTitle/DllTitle_00011B44.cpp,23e54083b61d3821
 DllTitle:0x00011F6C,sub_DllTitle_00011F6C,src/DllTitle/landlint/DllTitle_00011F6C.cpp,9d307331094188a1
 DllTitle:0x00012178,sub_DllTitle_00012178,src/DllTitle/DllTitle_00012178.cpp,dbbcb53ac71094b9
