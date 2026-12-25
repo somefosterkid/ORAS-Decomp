@@ -152,7 +152,8 @@ struct Unk_DllBattle_flow_0003C604_A0 {
     u16 m_746;
     u8 m_748;
     u8 m_749;
-    u8 m_pad19[0x3];
+    u8 m_pad19[0x2];
+    u8 m_74c;
     s8 m_74d;
     u8 m_pad20[0x2];
     s32 m_750;
