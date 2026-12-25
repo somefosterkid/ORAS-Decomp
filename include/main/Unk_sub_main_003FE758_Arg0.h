@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_SUB_MAIN_003FE758_ARG0_H
 
 #include "types.h"
+#include "proto/sub_001235A8.h"
 #include "main/Unk_sub_main_003FE758_temp_r0.h"
 
 // request block at +0x24
@@ -17,6 +18,9 @@ struct Unk_sub_main_003FE758_Info {
 };
 
 struct Unk_sub_main_003FE758_Arg0 {
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_001235A8(size, heap); }
+    Unk_sub_main_003FE758_Arg0(void *a1, Unk_main_Heap *heap, u32 size);  // code.bin 0x003FE6AC
+    ~Unk_sub_main_003FE758_Arg0();  // code.bin 0x003FE758 (returns this)
     u8 pad_0[20];
     s32 m_14;
     u8 pad_18[0xc];
@@ -38,6 +42,7 @@ struct Unk_sub_main_003FE758_Arg0 {
     Unk_sub_main_003FE758_temp_r0 *m_134;
     u8 pad_138[8];
     u8 m_140;
+    u8 pad_141[0x27];  // the allocation asks for 0x168 bytes
 };
 
 #endif

@@ -3,12 +3,14 @@
 
 #include "types.h"
 #include "Pawn/amx.h"
+#include "HeapNew.h"
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 struct Unk_main_vtable_005DE6D8 {
+    Unk_main_vtable_005DE6D8(Unk_main_Heap *heap);  // code.bin 0x0011234C
     virtual ~Unk_main_vtable_005DE6D8();   // slots 0 and 1
     virtual void vf2(u32 a1, u32 a2, s32 a3);
     virtual void vf3(u32 a1);

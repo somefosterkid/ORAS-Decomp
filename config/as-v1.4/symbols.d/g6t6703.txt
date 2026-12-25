@@ -1,0 +1,2 @@
+_ZN24Unk_main_vtable_005DE6D8C1EP13Unk_main_Heap = code.bin:0x0011234C  # ScriptObject ctor (ctors.csv)
+_ZN26Unk_sub_main_003FE758_Arg0C1EPvP13Unk_main_Heapj = code.bin:0x003FE6AC  # ctor of the object whose dtor is 0x003FE758
