@@ -11,8 +11,8 @@ public:
     u8 unk_0[0x8];
     u32 m_8;  // 1 fn
     u8 unk_C[0x4];
-    u32 m_10;  // 1 fn
-    u32 m_14;  // 1 fn
+    s32 m_10;  // countdown to the next touch point
+    s32 m_14;  // frames run
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation size unknown

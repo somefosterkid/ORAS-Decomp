@@ -8,7 +8,9 @@
 #include "proto/sub_0014E380.h"
 
 struct Unk_main_FieldWorld {
-    u8 m_pad00[0x2d4];
+    u8 m_pad00[0x70];
+    s32 m_70;
+    u8 m_pad74[0x2d4 - 0x74];
     Unk_FSPart m_2d4;   // the bag sub_00463750 puts an item into
     u8 m_pad2d8[0x3f10 - 0x2d8];
     Unk_main_UnitRecordList m_3f10;
