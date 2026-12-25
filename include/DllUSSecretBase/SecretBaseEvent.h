@@ -34,6 +34,12 @@ struct SBGoodsRes {
     void *m_C;
 };
 
+// the event's work and data heap accessors (+0x44), handed on by value (00000248)
+struct SBAccessorPair {
+    void *m_0;
+    void *m_4;
+};
+
 struct SBGoodsDef {
     u8 unk_0[0x14];
     u8 m_14;  // kind
