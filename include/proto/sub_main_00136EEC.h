@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_00136EEC(void);
+#include "Unk_main_vtable_005DC884.h"
+
+extern "C" s32 sub_main_00136EEC(Unk_sub_main_00336C8C *holder);
 
 #endif

@@ -14,6 +14,13 @@ struct Unk_main_vtable_005DDB60_Poly {
     nw::os::IAllocator *m_Allocator;  // +0x4
 };
 
+// one 12-byte record of the array at +0x28
+struct Unk_main_vtable_005DDB60_Entry {
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+};
+
 // module code.bin; vtable of 22 slots
 // RTTI: ...::UnitAnimation
 //   base ...::IAnimation at +0x0
@@ -48,7 +55,7 @@ public:
     u8 unk_1F[0x1];
     u32 m_20;  // +0x20, 4 fn
     u32 m_24;  // +0x24, 19 fn
-    void * m_28;  // +0x28, 16 fn
+    Unk_main_vtable_005DDB60_Entry *m_28;  // +0x28, 16 fn
     Unk_main_vtable_005DDB60_Poly *m_2c;  // +0x2c, 5 fn, slots called 0x0,0x10
     u32 m_30;  // +0x30, 3 fn
 };

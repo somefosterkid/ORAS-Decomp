@@ -61,6 +61,15 @@ struct Unk_MoveModel_Target8A0 {
     s32 m_7c;                    // +0x7C
 };
 
+struct Unk_MoveModel_Draw884 {
+    u16 m_0;
+    u8 m_2;
+    u8 m_3;
+    u8 m_4;
+    u8 m_5;
+    u8 m_6;
+    u8 m_7;
+};
 namespace field { namespace mmodel { class MoveModelBase; } }
 
 // what GetPos below calls (the same declarations as in proto/sub_003EF460.h and proto/sub_00195BC0.h)
@@ -137,9 +146,15 @@ public:
     Unk_Vec3f vec_870;           // +0x870: 3-float vector (0x003F19C4)
     f32 f_87c;                   // +0x87C: float (0x003F16E8)
     f32 f_880;                   // +0x880: float (0x003F16E8)
-    u8 pad_884[3];               // +0x884..+0x886
-    u8 drawCode_887;             // +0x887: DrawCodeBase table index (< 7, name is a guess)
-    s32 unk_888;                 // +0x888
+    // +0x884: also handed around as one 0x18-byte record (003F5B94, 003F9F90)
+    union {
+        struct {
+            u8 pad_884[3];               // +0x884..+0x886
+            u8 drawCode_887;             // +0x887: DrawCodeBase table index (< 7, name is a guess)
+            s32 unk_888;                 // +0x888
+        };
+        Unk_MoveModel_Draw884 m_884;
+    };
     u8 unk_88c[2];               // +0x88C
     u8 unk_88e;                  // +0x88E: value put back into unk_150 (0x003F6194)
     u8 unk_88f;                  // +0x88F: value put back into unk_151 (0x003F6194)
@@ -262,6 +277,8 @@ struct Unk_MoveModel_Owner8B4 {
     u8 unk_3b1e[6];
     class Unk_main_vtable_005DAE24* m_3b24;   // +0x3B24 (0x003F6A50)
     class Unk_main_vtable_005E1930* m_3b28;   // +0x3B28 (0x003F6A50)
+    u8 unk_3b2c[0xF4];
+    u8 m_busy_3c20;                           // +0x3C20: set while a model is spawned (003F5B94)
 
     // table i of the loaded file
     void* GetTable(s32 i) { return m_3b08[i]; }

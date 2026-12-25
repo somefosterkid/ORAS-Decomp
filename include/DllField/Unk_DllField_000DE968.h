@@ -17,8 +17,9 @@ public:
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual s32 vf7(Unk_DllField_Rec15C *record, Unk_DllField_000DE968_Ctx *ctx, s32 arg);
     virtual void vf8(u8 *record, Unk_DllField_000DE968_Ctx *ctx, const Vec3 *pos, s32 flag);
+    virtual s32 vf9(Unk_DllField_Rec15C *record, u32 arg);
 };
 
 struct Unk_DllField_000DE968_Scene {

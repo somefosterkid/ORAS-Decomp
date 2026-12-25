@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" u32 sub_main_0017A854(u32 a0, void *a1);
+struct Unk_main_0066E9A0;
+
+extern "C" u32 sub_main_0017A854(Unk_main_0066E9A0 *a0, void *a1);
 
 #endif

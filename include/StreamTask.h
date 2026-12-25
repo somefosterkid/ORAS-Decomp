@@ -13,6 +13,16 @@ struct StreamMsg : StreamCommand {
     u32 m_10;
     s8 m_14;
 };
+struct Unk_main_StreamUser {
+    virtual void Slot0();
+    virtual void Slot4();
+    virtual s32 Slot8();
+};
+// command 0x31 (0x0032AB34)
+struct StreamCallMsg : StreamCommand {
+    s8 m_10;
+    Unk_main_StreamUser *m_14;
+};
 struct StreamHost {
     u8 m_00[0x16c];
     StreamCommand *m_16c;

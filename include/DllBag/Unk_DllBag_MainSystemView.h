@@ -7,6 +7,7 @@
 
 class Unk_DllBag_vtable_00015CC8;
 class Unk_main_Sheet0034CE9C;
+class Unk_main_vtable_005DE8D4;
 struct Unk_main_struct_0034AE08;
 
 // The view side of app::bag::MainSystem (its +0x58, 119 reads in the module). Every member is at an
@@ -31,7 +32,7 @@ struct Unk_DllBag_MainSystemPanels {
 struct Unk_DllBag_MainSystemItem {
     u16 m_0;  // item number, 35 reads
     u16 m_2;  // how many of it, 12 reads
-    u32 m_4;
+    s32 m_4;
     u32 m_8;
 };
 
@@ -97,6 +98,13 @@ struct Unk_DllBag_MainSystemSlot {
     }
 };
 
+// the party member the item goes to, as Unk_DllBag_MainSystemView keeps it at +0x58..+0x5f
+struct Unk_DllBag_MainSystemTarget {
+    Unk_main_vtable_005DE8D4 *m_0;
+    u16 m_4;
+    s8 m_6;
+    u8 m_7;
+};
 struct Unk_DllBag_MainSystemView {
     Unk_DllBag_vtable_00015C88 *m_0;  // app::bag::GraphicWork (+0x8, +0x58, +0x6c read through it)
     Unk_DllBag_MainSystemPanels *m_4;
@@ -124,10 +132,15 @@ struct Unk_DllBag_MainSystemView {
     u8 unk_45[0x3];
     u32 m_48;
     Unk_DllBag_MainSystemItem m_4c;
-    void *m_58;  // the party member the item goes to
-    u16 m_5c;
-    s8 m_5e;  // which party member, 20 signed reads
-    u8 m_5f;
+    union {
+        Unk_DllBag_MainSystemTarget m_target;
+        struct {
+            Unk_main_vtable_005DE8D4 *m_58;  // the party member the item goes to
+            u16 m_5c;
+            s8 m_5e;  // which party member, 20 signed reads
+            u8 m_5f;
+        };
+    };
     Unk_DllBag_MainSystemPick m_60;
     Unk_DllBag_MainSystemCursor m_8c;
     u8 unk_BC[0x4c];

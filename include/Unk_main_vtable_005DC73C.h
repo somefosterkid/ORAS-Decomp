@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC73C_H
 
 #include "types.h"
+#include "main/Unk_WaveInfo74.h"
 #include "main/sub_main_001753A4.h"
 #include "main/sub_main_0018CC74.h"
 #include "main/sub_main_0017A854.h"
@@ -37,11 +38,8 @@ struct Unk_StreamChannelSlot {
     f32 m_20;
 };
 // stream format handed to the voice (sub_main_003316F0 reads +0x0 and +0x8); 0x78 bytes
-struct Unk_StreamWaveInfo {
-    u8 m_0;                  // sample format
-    s32 m_4;                 // channel count
-    s32 m_8;                 // sample rate
-    u8 unk_C[0x6c];
+struct Unk_StreamWaveInfo : Unk_WaveInfo74 {
+    u8 unk_74[4];
 };
 
 // module code.bin; vtable of 10 slots
