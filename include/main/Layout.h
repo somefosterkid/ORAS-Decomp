@@ -11,11 +11,11 @@ namespace lyt {
 struct GroupContainer;
 
 // An animation of a layout's list: the list node follows the vtable pointer (name is a guess)
-struct AnimTransform {
-    virtual ~AnimTransform();
+struct LayoutAnimTransform {
+    virtual ~LayoutAnimTransform();
     PaneNode m_link;  // +0x04
-    static __forceinline AnimTransform* FromNode(PaneNode* node) {
-        return reinterpret_cast<AnimTransform*>(reinterpret_cast<u8*>(node) - offsetof(AnimTransform, m_link));
+    static __forceinline LayoutAnimTransform* FromNode(PaneNode* node) {
+        return reinterpret_cast<LayoutAnimTransform*>(reinterpret_cast<u8*>(node) - offsetof(LayoutAnimTransform, m_link));
     }
 };
 
