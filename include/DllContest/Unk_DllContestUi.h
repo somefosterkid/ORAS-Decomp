@@ -58,7 +58,10 @@ typedef bool (Unk_DllContestVtable_000152D0::*Unk_ContestUiStep)();  // true whe
 
 // Constant block at data_DllContest_00014000: the screen slot of each entry, then the step functions.
 struct Unk_ContestSlotData {
-    u8 m_slot[0x24];
+    u8 m_slot[4];
+    Unk_ContestUiPair m_rise;  // +0x4, points display of a gain
+    Unk_ContestUiPair m_fall;  // +0xc, of a loss
+    u8 unk_14[0x10];
     Unk_ContestUiPair m_all;  // +0x24, used when all four gauges are filled at once
     Unk_ContestUiPair m_up;
     Unk_ContestUiPair m_down;
@@ -116,6 +119,7 @@ public:
         m_2d8 = 2;
         m_2e0 = points > 0 ? data_DllContest_00014000.m_up : data_DllContest_00014000.m_down;
     }
+    void f_DllContest_0000B334(u32 mask, s32 points, u32 value);
     void f_DllContest_0000B830(u32 idx, s32 mode);
     void f_DllContest_0000BA58(s32 mode);
     void f_DllContest_0000BB54(s32 kind, bool flag);

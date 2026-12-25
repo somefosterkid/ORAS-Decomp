@@ -5,6 +5,8 @@
 #include "types.h"
 #include "DllColosseum/Unk_DllColosseum_vtable_000069C4.h"
 #include "Unk_main_vtable_005DD490.h"
+#include "proto/sub_001235A8.h"
+#include <stddef.h>
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllColosseum_vtable_00006998_Poly {
@@ -48,6 +50,7 @@ struct Unk_DllColosseum_GameSystem {
 class Unk_DllColosseum_vtable_00006998 {
 public:
     Unk_DllColosseum_vtable_00006998(Unk_main_Heap *heap, Unk_DllColosseum_vtable_00006998_Sub28 *param, Unk_DllColosseum_GameSystem *system);  // inline in DllColosseum:00005198
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_001235A8(size, heap); }
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
@@ -97,7 +100,7 @@ public:
     u16 m_86;  // fieldinfer: +0x86, 1 fn (asm)
     Unk_DllColosseum_GameSystem *m_88;  // +0x88
     u32 m_8c;  // +0x8c, classgrow: game access sites
-    u64 m_90;  // +0x90, 2 fn
+    s64 m_90;  // +0x90, 2 fn
     u8 m_98;  // +0x98, 1 fn
     u8 m_99;  // +0x99, 2 fn
     u8 m_9a;  // +0x9a, 2 fn
