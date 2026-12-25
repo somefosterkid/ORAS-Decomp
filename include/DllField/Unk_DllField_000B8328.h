@@ -3,28 +3,20 @@
 // The DllField object DllField:0x000B8328 hands an incoming request to (only the members read there).
 #include "types.h"
 #include "Unk_Key16_0016BD7C.h"
+#include "DllField/Unk_000BF8D4.h"
+class Unk_FieldUnitSet_00441A7C;
+struct Unk_sub_main_0033F280_Arg0;
+struct Unk_DllField_000B8328_Sub54;
 
-class Unk_DllField_000B8328_Obj {
-public:
-    virtual void v0();
-    virtual void v4();
-    virtual void v8(u32 ctx);
-};
-struct Unk_DllField_000B8328_Req;
-struct Unk_DllField_000B8328_Data {
-    u8 m_0[0x18];
-    u32 m_18;
-};
 struct Unk_DllField_000B8328_Owner {
     u8 m_0[0x38];
-    u32 m_38;
+    Unk_FieldUnitSet_00441A7C* m_38;
 };
-struct Unk_DllField_000B8328_Queue;
 struct Unk_DllField_000B8328 {
     u8 m_0[8];
     u8 m_8[0x10];
     Unk_DllField_000B8328_Owner* m_18;
-    u32 m_1C;
+    Unk_000C3168_Src* m_1C;
     u8 m_20[0x2C - 0x20];
     u32 m_2C;
     u8 m_30[0x10];
@@ -33,20 +25,11 @@ struct Unk_DllField_000B8328 {
     u32 m_48;
     u32 m_4C;
     u8 m_50[4];
-    u32 m_54;
-    u32 m_58;
-    Unk_DllField_000B8328_Obj* m_5C;
-    u32 m_60;
-    u32 m_64;
-    u32 m_68;
-    u32 m_6C;
-    u8 m_70;
-    u8 m_71[0x88 - 0x71];
-    u32 m_88;
-    u8 m_8C;
-    u8 m_8D;
-    u8 m_8E;
-    u8 m_8F[0xA0 - 0x8F];
+    Unk_DllField_000B8328_Sub54* m_54;
+    Unk_sub_main_0033F280_Arg0* m_58;
+    Unk_000C3168_Obj* m_5C;
+    Unk_000BF8D4_Mem m_60;
+    u8 m_98[0xA0 - 0x98];
     u8 m_A0;
     u8 m_A1;
     u8 m_A2;
