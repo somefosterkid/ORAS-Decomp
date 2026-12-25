@@ -16,7 +16,7 @@ extern "C" int sub_DllField_00005BB0(void *state);
 extern "C" void sub_DllField_000017A0(FieldModel_E38A0 *model, const Vec3 *pos);
 extern "C" f32 sub_DllField_00001F58(f32 y, f32 x);
 extern "C" void sub_DllField_000017B0(FieldModel_E38A0 *model, const Vec3 &rot);
-extern "C" void sub_DllField_00087E7C(FieldMoveQuery *q, const Vec3 *pos);
+#include "DllField/sub_DllField_00087E7C.h"
 extern "C" int sub_DllField_00001A98(Unk_DllField_GroundActor_E38A0 *actor, FieldMoveQuery *from, FieldMoveQuery *out);
 extern "C" void sub_DllField_0008F0B4(FieldMoveQuery *q, Vec3 *out);
 
