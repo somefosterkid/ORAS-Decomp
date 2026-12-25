@@ -1,6 +1,7 @@
 //! DllBattle:0x000977B4 sub_DllBattle_000977B4
 #include "types.h"
 #include "DllBattle/BtlPanels.h"
+#include "DllBattle/sub_DllBattle_000977B4.h"
 #include "DllBattle/BtlRewardCalc.h"
 #include "proto/sub_DllBattle_00000828.h"
 #include "proto/sub_DllBattle_00063DCC.h"

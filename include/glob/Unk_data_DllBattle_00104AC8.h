@@ -14,7 +14,8 @@ struct Unk_data_DllBattle_00104AC8_C {
 
 struct Unk_data_DllBattle_00104AC8 {
     bool m_0;
-    u8 unk_1[0x3];
+    u8 m_1;
+    u8 unk_2[0x2];
     Unk_data_DllBattle_00104AC8_4 *m_4;
     void *m_8;  // +0x8, landlint_m2c owner fold
     Unk_data_DllBattle_00104AC8_C *m_c;  // +0xc, landlint_m2c owner fold
