@@ -4,6 +4,7 @@
 #include "Vec3.h"
 #include "types.h"
 struct Unk_SeqContext_140;
+struct Unk_SeqContext_268;
 struct Unk_SeqContext_4C;
 struct Unk_SeqLight;
 struct Unk_main_00362814Obj;
@@ -62,7 +63,7 @@ struct Unk_SeqContext {
     s32 m_168;  // +0x168, the number of part models (DllSequence:0x0000656C)
     s32 m_16c;  // +0x16c
     u8 m_pad170[0x268 - 0x170];
-    s32 m_268;
+    Unk_SeqContext_268 *m_268;
     u8 m_pad26C[0x2];
     u8 m_26e;  // +0x26e, landlint_m2c owner fold
     u8 m_pad26F[0x2];
