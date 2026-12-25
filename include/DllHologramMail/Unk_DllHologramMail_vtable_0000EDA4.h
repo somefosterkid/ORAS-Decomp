@@ -9,6 +9,9 @@
 // The class and its names are guesses: only the offsets are the game's.
 // A mail screen (RTTI: app::hologrammail::HologramView). Slots 12..19 override ScriptCommand slots 0..7.
 
+struct Unk_DllSangoZukan_29CF4_Model;
+struct Unk_DllSangoZukan_29CF4_Source;
+
 // the page set at +0x8C: up to four page pointers and their count; a page's id is at its +8
 struct Unk_DllHologramMail_PageSet {
     u8 unk_00[8];
@@ -32,9 +35,9 @@ static __forceinline Unk_DllHologramMail_this_000060F0* sFindPage(Unk_DllHologra
 // graphics context: +8 and +0x38 are the two handles handed to the page builder
 struct Unk_DllHologramMail_Gfx {
     u8 unk_00[8];
-    void* m_08;
+    Unk_DllSangoZukan_29CF4_Source* m_08;
     u8 unk_0C[0x38 - 0x0C];
-    void* m_38;
+    Unk_DllSangoZukan_29CF4_Model* m_38;
 };
 
 // the manager at +0x88 (slots 2,3,4,6 are called by the screen) and the layout at +0x90 (slots 2,5)
