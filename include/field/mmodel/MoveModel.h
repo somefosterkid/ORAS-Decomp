@@ -78,7 +78,7 @@ struct Unk_MoveModel_Draw884 {
 namespace field { namespace mmodel { class MoveModelBase; } }
 
 // what GetPos below calls (the same declarations as in proto/sub_003EF460.h and proto/sub_00195BC0.h)
-void sub_003EF460(field::mmodel::MoveModelBase *model, Mtx33f *out);
+extern "C" void sub_003EF460(field::mmodel::MoveModelBase *model, Mtx33f *out);
 void sub_00195BC0(Vec3 *out, const Mtx33f *m, const Vec3 *v);
 
 namespace field { namespace mmodel {
