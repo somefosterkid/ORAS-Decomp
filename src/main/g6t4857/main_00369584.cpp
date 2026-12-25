@@ -11,7 +11,7 @@ static inline CroScene *Make(CroSceneOwner *owner, const void *path, u8 *slot) {
     scene->m_cro = cro;
     return scene;
 }
-extern "C" void sub_main_00369584(CroSceneOwner *owner) {
+extern "C" void sub_main_00369584(CroSceneOwner *owner, s32) {
     u8 sp0 = 0;
     sub_main_003AB610(owner, Make(owner, "rom:/DllFatalErrorProc.cro", &sp0));
 }

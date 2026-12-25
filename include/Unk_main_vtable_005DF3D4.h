@@ -19,7 +19,8 @@ public:
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
     s32 m_1C;
-    u8 unk_20[0x38];
+    u16 m_20[2];  // +0x20, written by sub_main_003EC1E0
+    u8 unk_24[0x34];
 };
 
 // 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent

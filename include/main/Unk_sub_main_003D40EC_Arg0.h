@@ -7,7 +7,8 @@
 #include "main/Unk_sub_main_003D40EC_Arg0_4.h"
 
 struct Unk_sub_main_003D40EC_Arg0 {
-    u8 pad_0[4];
+    u16 m_0;
+    u16 m_2;
     Unk_sub_main_003D40EC_Arg0_4 *m_4;
 };
 

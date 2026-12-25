@@ -16,7 +16,7 @@ extern "C" u8 sub_main_004E71A4(Unk_sub_004E71A4_Arg0 *);
 extern "C" void sub_main_00344948(Unk_main_vtable_005DCFC0 *self, Unk_sub_004E71A4_Arg0 *arg1)
 {
     if (sub_main_004E71A4(arg1) != 0) {
-        u8 *obj = &(*((Unk_main_FieldHolder *)sub_main_0014E380())->m_1c.m_00)->m_1c8d4;
+        u8 *obj = &(*((Unk_main_FieldHolder *)sub_main_0014E380())->m_1c.m_00)->m_1c8d4.m_0;
         sub_main_00361A10(self->m_5c, 0, 0x13, (void *)1);
         sub_main_00361A10(self->m_5c, 0, 0x15, (void *)1);
         sub_main_00361A10(self->m_5c, 0, 0x10, 0);

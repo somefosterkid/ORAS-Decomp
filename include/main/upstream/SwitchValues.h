@@ -58,10 +58,9 @@ struct Unk_main_Game {
     Unk_main_Game24* unk_24;
 };
 
-struct Unk_main_Kinded2A4 {
-    u8 unk_0[0x2A4];
-    u8 kind;
-};
+class Unk_main_vtable_005DF24C;
+// what the shop event pays with, by its kind (m_2a4)
+extern "C" s32 sub_003E5D44(const Unk_main_vtable_005DF24C *event);
 
 struct Unk_main_KindedE {
     u8 unk_0[0xD];
