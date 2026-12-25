@@ -44,9 +44,11 @@ struct Unk_DllBattle_528BC_Slot {
 struct Unk_DllBattle_528BC_Work {
     u8 unk_0[0x10];
     u8 *m_10;
-    u8 unk_18[0x7e8 - 0x18];
+    u8 unk_14[0x7e8 - 0x14];
     Unk_DllBattle_528BC_Entry *m_7e8;
-    u8 unk_7ec[0x4c];
+    u8 unk_7ec[0x29];
+    u8 m_815;
+    u8 unk_816[0x22];
     Unk_DllBattle_528BC_Slot m_838[4];
 };
 
