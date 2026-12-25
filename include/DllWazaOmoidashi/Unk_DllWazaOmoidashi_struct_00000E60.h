@@ -10,14 +10,17 @@ extern "C" s32 sub_DllWazaOmoidashi_00000260(Unk_DllWazaOmoidashi_Buttons_Anim *
 
 struct Unk_main_LytHolder;
 struct Unk_sub_main_0035E398_Arg0;
-struct Unk_DllWazaOmoidashi_Buttons_Up {
+struct Unk_DllWazaOmoidashi_ButtonsBase {
     u8 unk_0[0x5c];
     Unk_main_LytHolder *m_5c;
+};
+
+struct Unk_DllWazaOmoidashi_Buttons_Up : public Unk_DllWazaOmoidashi_ButtonsBase {
     u8 unk_60[0x30];
     Unk_DllWazaOmoidashi_Buttons_Anim *m_90;
     u8 unk_94[0x8];
     Unk_sub_main_0035E398_Arg0 *m_9c;
-    u8 m_a0;
+    s8 m_a0;
     u8 m_a1;  // +0xa1
     u8 unk_a2[0xe];
     u32 m_b0;
@@ -29,14 +32,12 @@ struct Unk_DllWazaOmoidashi_Buttons_Up {
     }
 };
 
-struct Unk_DllWazaOmoidashi_Buttons_Down {
-    u8 unk_0[0x5c];
-    Unk_main_LytHolder *m_5c;
+struct Unk_DllWazaOmoidashi_Buttons_Down : public Unk_DllWazaOmoidashi_ButtonsBase {
     u8 unk_60[0x34];
     Unk_DllWazaOmoidashi_Buttons_Anim *m_94;
     u8 unk_98[0x8];
     Unk_sub_main_0035E398_Arg0 *m_a0;
-    u8 m_a4;
+    s8 m_a4;
     u8 m_a5;  // +0xa5
     u8 unk_a6[0xe];
     u32 m_b4;
@@ -98,13 +99,28 @@ struct Unk_DllWazaOmoidashi_Panel {
 };
 
 struct Unk_DllWazaOmoidashi_Table_00006000 {
-    u8 unk_0[0x50];
+    u8 unk_0[0x30];
+    Unk_DllWazaOmoidashi_Label m_30;  // +0x30
+    u8 unk_38[0x18];
     Unk_DllWazaOmoidashi_Label m_50;  // +0x50
     Unk_DllWazaOmoidashi_Label m_58;  // +0x58
+    Unk_DllWazaOmoidashi_Label m_60;  // +0x60
+};
+
+// the application's parameter
+struct Unk_main_vtable_005DE8D4;
+struct Unk_DllWazaOmoidashi_Param {
+    u8 unk_0[4];
+    Unk_main_vtable_005DE8D4 *m_4;
+    u8 unk_8[8];
+    s8 m_10;   // result
+    u8 unk_11;
+    u16 m_12;  // move
 };
 
 struct Unk_DllWazaOmoidashi_struct_00000E60 {
-    u8 unk_0[0x40];
+    u8 unk_0[0x3c];
+    Unk_DllWazaOmoidashi_Param *m_3c;
     Unk_DllWazaOmoidashi_Views *m_40;  // +0x40
     Unk_DllWazaOmoidashi_Panel *m_44;  // +0x44
     u8 m_48;

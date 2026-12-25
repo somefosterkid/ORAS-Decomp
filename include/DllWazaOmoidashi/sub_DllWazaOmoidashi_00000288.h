@@ -1,0 +1,6 @@
+#ifndef INCLUDE_DLLWAZAOMOIDASHI_SUB_DLLWAZAOMOIDASHI_00000288_H
+#define INCLUDE_DLLWAZAOMOIDASHI_SUB_DLLWAZAOMOIDASHI_00000288_H
+#include "types.h"
+struct Unk_main_vtable_005DE8D4;
+extern "C" u8 sub_DllWazaOmoidashi_00000288(Unk_main_vtable_005DE8D4 *mon);
+#endif
