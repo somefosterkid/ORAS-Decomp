@@ -6,7 +6,8 @@
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllDialogCommon/Unk_DllDialogCommon_UIInputListener.h"
 
-class Unk_DllField_vtable_00107604;
+struct Unk_DllDialogCommon_vtable_00001208;
+class Unk_main_vtable_005DD490;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllDialogCommon_vtable_00001248_Poly {
     virtual void vf0();
@@ -24,7 +25,7 @@ struct Unk_DllDialogCommon_vtable_00001248_Poly {
 // secondary vptr at +0x74 (vtable DllDialogCommon:00001288, 7 slots)
 class Unk_DllDialogCommon_vtable_00001248 : public Unk_main_vtable_005DCCE8, public Unk_DllDialogCommon_UIInputListener {
 public:
-    Unk_DllDialogCommon_vtable_00001248(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllDialogCommon:00000900
+    Unk_DllDialogCommon_vtable_00001248(Unk_main_vtable_005DD490 *heap, u8 mode, const u8 *text, s32 a4);  // ctor DllDialogCommon:00000900
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -39,9 +40,7 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     u8 unk_78[0x4];
-    u32 m_7c;  // +0x7c, 1 fn
-    u8 unk_80[0x35];
-    u8 m_b5;  // +0xb5, 1 fn
+    Unk_DllDialogCommon_vtable_00001208 *m_7c;  // +0x7c, the system that owns the view
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation size 0x80 is smaller than the members seen

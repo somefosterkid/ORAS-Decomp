@@ -1,0 +1,9 @@
+#ifndef INCLUDE_DLLFIELDEVENTPLAYER_SUB_DLLFIELDEVENTPLAYER_00000190_H
+#define INCLUDE_DLLFIELDEVENTPLAYER_SUB_DLLFIELDEVENTPLAYER_00000190_H
+
+#include "types.h"
+
+struct FieldGameSys;
+extern "C" u32 sub_DllFieldEventPlayer_00000190(FieldGameSys *gameSys);
+
+#endif

@@ -1,0 +1,9 @@
+#ifndef INCLUDE_DLLPSSMESSAGEWINDOW_SUB_DLLPSSMESSAGEWINDOW_00000380_H
+#define INCLUDE_DLLPSSMESSAGEWINDOW_SUB_DLLPSSMESSAGEWINDOW_00000380_H
+
+#include "types.h"
+
+struct Unk_main_vtable_005E1014;
+extern "C" void sub_DllPssMessageWindow_00000380(Unk_main_vtable_005E1014 *obj);
+
+#endif

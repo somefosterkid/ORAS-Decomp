@@ -50,7 +50,8 @@ struct Unk_DllPssMessageWindow_Inner {
 };
 
 struct Unk_DllPssMessageWindow_Source {
-    u8 unk_0[0x2E];
+    struct Unk_main_vtable_005E1014 *m_0;
+    u8 unk_4[0x2A];
     u8 m_flag2E;
 };
 
