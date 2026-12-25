@@ -20,7 +20,7 @@ static __forceinline void Copy(Unk_InterestPos003C31B0 *d, const Unk_InterestPos
 static __forceinline const Unk_InterestPos003C31B0 *ZeroVec()
 {
     if (!(data_0062F86C & 1) && (sub_main_003031FE(&data_0062F86C) != 0)) {
-        Unk_InterestPos003C31B0 *z = &data_006AD50C[0];
+        Unk_InterestPos003C31B0 *z = &data_006AD50C[0]; // needed for the match
         z->m_0 = 0.0f;
         z->m_4 = 0.0f;
         z->m_8 = 0.0f;
