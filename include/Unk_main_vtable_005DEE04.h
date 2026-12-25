@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DEE04_H
 
 #include "types.h"
+#include "HeapNew.h"
 #include "Unk_main_vtable_005D47C0.h"
 
 
