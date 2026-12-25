@@ -9,6 +9,11 @@
 #include "proto/sub_002FFAAC.h"
 
 
+// object deleted through its virtual destructor (DllTitle:00016AD4)
+struct Unk_DllTitle_Owned_00016AD4 {
+    virtual ~Unk_DllTitle_Owned_00016AD4();
+};
+
 // module DllTitle; vtable of 8 slots
 // RTTI: movie::MobiclipScene
 //   base (long name, see classgraph.json) at +0x0
@@ -17,14 +22,14 @@ public:
     Unk_DllTitle_vtable_0001F280() : m_a60(0), m_a81(0) {}  // inlined into DllTitle:00017278
     virtual ~Unk_DllTitle_vtable_0001F280();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
+    virtual s32 vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     Unk_DllTitle_vtable_0001F238 m_10;  // +0x10, movie::Mobiclipper (dtor DllTitle:00011904)
     u8 m_a60;  // +0xa60
-    u32 m_a64;  // +0xa64: not set by the constructor
+    Unk_DllTitle_Owned_00016AD4 *m_a64;  // +0xa64: owned object, not set by the constructor
     Unk_main_vtable_005DD490 m_a68;     // +0xa68, app::util::Heap (dtor code.bin:003612E8)
     u8 unk_a80;
     u8 m_a81;  // +0xa81

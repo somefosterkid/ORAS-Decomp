@@ -19,7 +19,7 @@ extern "C" bool sub_DllTitle_0000E27C(Unk_DllTitle_vtable_0001F0C8 *self, u32 ct
         if (self->m_c->m_8 != 6) {
             return false;
         }
-        if (!sub_DllTitle_0001335C(self, ctx, self->m_c, self->m_18, &self->m_34[2], self->m_24)) {
+        if (!sub_DllTitle_0001335C(self, ctx, self->m_c, &self->m_10[2], &self->m_34[2], self->m_24)) {
             return false;
         }
         self->m_30 = 0x401;

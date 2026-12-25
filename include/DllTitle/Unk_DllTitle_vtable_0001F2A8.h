@@ -5,6 +5,7 @@
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
 #include "DllTitle/Unk_DllTitle_vtable_0001F258.h"
+#include "DllTitle/Unk_DllTitle_vtable_0001F238.h"
 
 
 // module DllTitle; vtable of 11 slots
@@ -22,7 +23,11 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    u8 unk_20[0x18];
+    Unk_DllTitle_ReadAllocator *m_20;  // +0x20
+    Unk_DllTitle_VideoHeap *m_24;      // +0x24
+    u8 unk_28[0x8];
+    u32 m_30;                          // +0x30: texture context
+    u8 unk_34[0x4];
     Unk_DllTitle_vtable_0001F258 m_38;  // +0x38: the movie view (its destructor is inlined)
     u8 unk_88[0x4];
 };
