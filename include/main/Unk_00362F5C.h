@@ -50,10 +50,15 @@ struct Unk_00362F5C {
     void* m_18;
     Unk_00362F5C_Lyt* m_1c;   // +0x1c
     u32 m_20;                 // +0x20 entries of m_1c
-    u8 m_24[0x14];
+    u8 m_24[4];
+    u32 m_28;                        // +0x28 and +0x30: taken last by the views made from this one (code.bin:0x00341E78)
+    u8 m_2c[4];
+    u32 m_30;
+    u8 m_34[4];
     Unk_main_vtable_005DD42C* m_38;  // +0x38 app::tool::MsgCursor
     u32 m_3c;                        // the object is 0x40 bytes (its allocation in code.bin:0x0033D7D8)
 
+    u32 Get30() const;  // removed getter of m_30 (src/main/removed/Unk_00362F5C.cpp)
     void SetLayoutSystem(void* sys);  // removed setter of m_08
 
     void sub_0036183C(Unk_main_Heap* heap, Unk_main_Heap* heap2, const Unk_00362F5C_LytData* tbl, u32 start, u32 n,
