@@ -1,6 +1,7 @@
 // typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef UNK_MAIN_VTABLE_005D6864_H
 #define UNK_MAIN_VTABLE_005D6864_H
+#include "debug_out.h"
 #include "types.h"
 #include "Unk_main_RootObject.h"
 
@@ -10,9 +11,8 @@ public:
 #ifdef UNK_MAIN_VTABLE_005D6864_DTOR_OUT_OF_LINE  // the file of the destructor itself
     virtual ~Unk_main_vtable_005D6864();
 #else
-    virtual ~Unk_main_vtable_005D6864() { Finalize(); }
+    virtual ~Unk_main_vtable_005D6864() { DEBUG_OUT(); }
 #endif
-    __forceinline void Finalize() {}  // no code: only an empty destructor body would drop the vtable store
     u8 unk_8[0x220];  // typeinfer: highest offset the code touches
 };
 

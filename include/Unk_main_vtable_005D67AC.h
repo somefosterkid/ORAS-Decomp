@@ -9,7 +9,6 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 struct Unk_main_vtable_005D67AC : public Unk_main_RootDO_002A35D8 {
-    __forceinline void Finalize() {}  // no code: only an empty destructor body would drop the vtable store
     virtual ~Unk_main_vtable_005D67AC();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3();
