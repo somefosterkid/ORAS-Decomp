@@ -2,7 +2,6 @@
 #define INCLUDE_MAIN_G6T4887_OBJS_H
 
 #include "types.h"
-#include "Unk_SeqRunner.h"
 #include "main/g6t4591_objs.h"
 #include "main/Unk_main_Obj50.h"
 #include "main/Unk_main_003FC424.h"
@@ -11,12 +10,6 @@
 struct Unk_main_Script_003FE3E4 {
     u8 unk_0[0x134];
     Unk_main_001F0558_Buf *m_134;
-};
-struct Unk_main_Script_003FECFC {
-    u8 unk_0[0x24];
-    SeqStepList *m_24;
-    u8 unk_28[8];
-    s8 m_30;
 };
 struct FieldRes;
 // five items, each with an id; slot 5 (+0x14) of an item

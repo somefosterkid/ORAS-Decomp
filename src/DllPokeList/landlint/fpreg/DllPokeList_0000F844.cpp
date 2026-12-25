@@ -20,7 +20,7 @@ static __forceinline void Finalize(Unk_DllPokeListVtable_00012B54 *self) {
         self->m_28 = 0;
         Del(self->m_20);
         sub_DllPokeList_0000051C();
-        s32 x = sub_DllPokeList_00000624();
+        Unk_QuadScene *x = sub_DllPokeList_00000624();
         sub_DllPokeList_0000062C(x);
         sub_DllPokeList_00000634(x);
         sub_DllPokeList_0000063C(&self->m_8);

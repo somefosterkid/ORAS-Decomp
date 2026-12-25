@@ -3,10 +3,11 @@
 #define INCLUDE_UNK_SUB_DLLPOKELIST_0000E1AC_TEMP_R0_H
 
 #include "types.h"
+#include "DllPokeList/PokeListWork.h"
 
 struct Unk_sub_DllPokeList_0000E1AC_temp_r0 {
     u8 pad_0[40];
-    s32 m_28;
+    PokeListWork *m_28;  // +0x28: the work 0xEC90 is run on
 };
 
 #endif

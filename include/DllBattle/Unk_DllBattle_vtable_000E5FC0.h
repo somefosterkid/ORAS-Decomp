@@ -83,8 +83,8 @@ public:
     f32 m_28;  // typeinfer: +0x28, 1 fn
     f32 m_2c;  // typeinfer: +0x2c, 3 fn
     Vec3 m_30;  // fieldinfer: +0x30, 1 fn (asm, moved as one)
-    Vec3 m_3c;  // fieldinfer: +0x3c, 1 fn (asm, moved as one)
-    u32 m_48;  // typeinfer: +0x48, 3 fn
+    f32 m_3c;
+    Vec3 m_40;  // colour, DllBattle:0x000CF71C
     s8 m_4c;  // typeinfer: +0x4c, 22 fn
     s8 m_4d;  // typeinfer: +0x4d, 2 fn
     u8 m_4e;  // +0x4e, 1 fn

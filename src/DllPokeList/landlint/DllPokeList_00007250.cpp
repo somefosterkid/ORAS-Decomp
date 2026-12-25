@@ -4,7 +4,7 @@
 #include "DllPokeList/Unk_PokeListSel.h"
 #include "DllPokeList/sub_DllPokeList_00000264.h"
 
-extern "C" s32 sub_DllPokeList_00000454(void* p, s32 a, u32 b);
+extern "C" s32 sub_DllPokeList_00000454(Unk_main_LytUtil* p, gfl::grp::RenderTargetController* a, u32 b);
 extern Unk_PokeListRec data_DllPokeList_000116E8[];
 
 extern "C" u32 sub_DllPokeList_00007250(Unk_PokeListOwner* self) {
@@ -26,13 +26,13 @@ extern "C" u32 sub_DllPokeList_00007250(Unk_PokeListOwner* self) {
         sub_DllPokeList_00000264(0, 0, 0);
         ra = 0;
     }
-    if (sub_DllPokeList_00000454(in->m_14, sub_DllPokeList_000001A4(in->m_3c + 0xc, 0), data_DllPokeList_000116E8[ra].m_67) != 0) {
+    if (sub_DllPokeList_00000454(&in->m_14.m_lyt, sub_DllPokeList_000001A4(&in->m_3c->m_c, 0), data_DllPokeList_000116E8[ra].m_67) != 0) {
         Unk_PokeListInner* in2 = self->m_24;
         if (rb >= 6) {
             sub_DllPokeList_00000264(0, 0, 0);
             rb = 0;
         }
-        if (sub_DllPokeList_00000454(in2->m_14, sub_DllPokeList_000001A4(in2->m_3c + 0xc, 0), data_DllPokeList_000116E8[rb].m_67) != 0) {
+        if (sub_DllPokeList_00000454(&in2->m_14.m_lyt, sub_DllPokeList_000001A4(&in2->m_3c->m_c, 0), data_DllPokeList_000116E8[rb].m_67) != 0) {
             return 1;
         }
     }

@@ -32,6 +32,9 @@ private:
     u32 m_value;
 };
 
+extern u32 data_0066E1A8;
+extern Unk_001F11D4State data_00616DD0;
+
 class Unk_001F11D4ScopedLock {
 public:
     __forceinline Unk_001F11D4ScopedLock(void *mutex) : m_mutex(mutex) { sub_00160294(m_mutex); }

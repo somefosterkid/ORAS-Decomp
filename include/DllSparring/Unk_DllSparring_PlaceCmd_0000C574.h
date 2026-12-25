@@ -10,20 +10,17 @@ struct Unk_DllSparring_Quat {
     f32 z;
     f32 w;
 };
-struct Unk_DllSparring_PlaceTiming {    // filled from five __softfp float arguments of 0x0000C574
-    f32 m_0;
-    f32 m_4;
-    f32 m_8;
-    f32 m_c;
-    f32 m_10;
-};
 struct Unk_DllSparring_PlaceCmd {
     s32 m_id0;
     Vec3 m_pos4;
     Vec3 m_rot10;
     Vec3 m_scale1C;
     Unk_DllSparring_Quat m_quat28;
-    Unk_DllSparring_PlaceTiming m_timing38;
+    s32 m_effect38;
+    s32 m_3c;       // nonzero: actor kind 4, else 3
+    s32 m_group40;
+    s32 m_index44;
+    s32 m_joint48;
     u8 m_flag4C;
     u8 m_hasScale4D;
     u8 m_hasQuat4E;

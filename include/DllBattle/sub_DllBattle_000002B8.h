@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_000002B8(s32 a0);
+struct Unk_CaptureViewer_Eec;
+
+extern "C" s32 sub_DllBattle_000002B8(Unk_CaptureViewer_Eec *layout);
 
 #endif

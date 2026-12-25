@@ -9,5 +9,6 @@ struct Unk_main_ObjD {
     u8 m_c;
     s8 m_d;
     s8 GetD() const;  // removed getter of m_d
+    u8 GetDu() const; // removed getter of m_d read unsigned (ldrb at 0046973C)
 };
 #endif
