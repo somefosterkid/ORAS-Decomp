@@ -57,7 +57,10 @@ struct Unk_DllBattle_BtlMainRef {
 
 // g6t1002: the object at BtlSetup +0xDB4; bit 0 of byte +5 is set when a move hits (0x0001F384).
 struct Unk_DllBattle_BtlHitFlags {
-    u8 unk_0[5];
+    u8 unk_0[2];
+    u8 m_2;             // +2, +3: the two ids of the move effect command 0x37 (0x00026760)
+    u8 m_3;
+    u8 unk_4;
     u8 m_5;
 };
 

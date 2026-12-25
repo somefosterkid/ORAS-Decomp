@@ -41,12 +41,14 @@ union BtlHandRecord {
     }
 };
 
-// the rule record at flow +0xdb8
+// the hit record of one move at flow +0xdb8 (0x00026760)
 struct BtlFlowRule {
-    u8 m_0;
+    u8 m_0;                                // number of hits the move may do
     u8 m_1;
-    u8 m_2;
-    u8 m_3;
+    u8 m_2;                                // each hit checks its own accuracy (00067880)
+    u8 m_3;                                // 0: with more than one hit from the second on at half strength
+    u8 m_4;
+    u8 m_5;                                // effectiveness: below 7 weak, above 7 strong
 };
 
 // the used move handed through the damage code: its number and its type
@@ -164,9 +166,15 @@ struct BtlFlowIdList {
     u8 m_id[4];
 };
 
+// the owner of the flow (flow +4)
+struct BtlServer {
+    u8 m_0[0x81c];
+    u8 m_81c;                              // bit 2: 0x00026760 looks for a partner slot (00072018)
+};
+
 struct BtlServerFlow {
     u8 m_0[4];
-    void *m_4;                             // +4
+    BtlServer *m_4;                        // +4
     BtlPartyList *m_8;                     // +8
     CmdPacketBuf *m_cmd;                  // +0xc
     u8 m_10[0x18 - 0x10];
@@ -181,7 +189,8 @@ struct BtlServerFlow {
     u8 m_ddf[0x108b - 0xddf];
     u8 m_108b;
     u8 m_108c;                             // +0x108c: number of actions
-    u8 m_108d[0x1093 - 0x108d];
+    u8 m_108d[0x1092 - 0x108d];
+    u8 m_1092;                            // id of the pokemon being hit, 0x1f = none (0x00026760)
     u8 m_1093;                            // bit 4 set by 00067FC0
     u8 m_1094[0x10bc - 0x1094];
     BtlActEntry m_actions[20];             // +0x10bc
@@ -199,7 +208,9 @@ struct BtlServerFlow {
     BtlHandRecord m_record;               // +0x433c
     u8 m_4360[0x437c - 0x4360];
     Unk_DllBattle_Bits_00070FD0 m_state;  // +0x437c
-    u8 m_4380[0x4677 - 0x4380];
+    u8 m_4380[0x4668 - 0x4380];
+    u32 m_4668;                           // written by 00064BE0 for the first hit
+    u8 m_466c[0x4677 - 0x466c];
     u8 m_4677;
 };
 
@@ -212,6 +223,28 @@ public:
 private:
     Unk_DllBattle_Bits_00070FD0 *m_state;
     u32 m_saved;
+};
+
+// one event of the flow: saves the state word, opens a level of the variable stack, calls the handlers and puts the state
+// back at the end of the block (0x00026760, 0x00026CB0)
+class BtlEventScope {
+public:
+    __forceinline explicit BtlEventScope(BtlServerFlow *flow) : m_state(&flow->m_state), m_flow(flow)
+    {
+        m_saved = sub_DllBattle_00070FD0(m_state);
+        sub_DllBattle_000718D0();
+    }
+    __forceinline ~BtlEventScope() { m_state->m_raw = m_saved; }
+    __forceinline void Call(u32 event)
+    {
+        sub_DllBattle_000716F0(m_flow, event);
+        sub_DllBattle_000715CC();
+    }
+
+private:
+    u32 m_saved;
+    Unk_DllBattle_Bits_00070FD0 *m_state;
+    BtlServerFlow *m_flow;
 };
 
 static inline void BtlEventVar_SetPoke(int key, const Unk_DllBattle_PokeParam *poke)
