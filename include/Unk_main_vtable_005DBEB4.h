@@ -8,6 +8,17 @@
 
 class Unk_DllField_vtable_00107604;
 
+// PICA command words that load a 3x4 matrix: the first data word precedes the header
+struct Unk_UniformLoad_005DBEB4 {
+    u32 m_0[2];
+    u32 m_first;      // +0x8
+    union {
+        u32 m_header;  // +0xC, shares the matrix's first word
+        Mtx34 m_mtx;
+    };
+    u32 m_end;        // +0x3C
+};
+
 // module code.bin; vtable of 7 slots
 // RTTI: nw::lyt::Drawer
 //   base nw::font::RectDrawer at +0x0
@@ -24,8 +35,8 @@ public:
     u32 m_8;  // +0x8, their size in bytes
     u8 m_c;  // +0xc, 1 fn
     u8 unk_D[0x7];
-    u32 m_14;  // +0x14, 1 fn
-    u32 m_18;  // +0x18, 1 fn
+    void *m_14;  // +0x14, block copied to the command buffer (0x003396C4)
+    u32 m_18;  // +0x18, its size in bytes
     u8 unk_1C[0x8];
     u8 m_24;  // +0x24, 1 fn
     u8 m_25;  // +0x25, 4 fn
@@ -36,11 +47,8 @@ public:
     u32 m_34;  // +0x34, classgrow: game access sites
     u8 unk_38[0x4c];
     u32 m_84;  // +0x84, classgrow: game access sites
-    u32 m_88[0x6e];  // +0x88, PICA command words of a uniform load: [2] first data word, [3] the header
-    u32 m_240;  // +0x240, 1 fn
-    u32 m_244;  // +0x244, 1 fn
-    u8 unk_248[0x2c];
-    u32 m_274;  // +0x274, classgrow: game access sites
+    u32 m_88[0x6c];  // +0x88, PICA command words of a uniform load: [2] first data word, [3] the header
+    Unk_UniformLoad_005DBEB4 m_238;  // +0x238, matrix load (0x00339300)
     u32 m_278;  // +0x278, 1 fn
     u32 m_27c;  // +0x27c, 1 fn
     u32 m_280;  // +0x280, 1 fn
