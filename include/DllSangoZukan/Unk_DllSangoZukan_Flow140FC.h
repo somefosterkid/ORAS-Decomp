@@ -4,6 +4,7 @@
 #include "types.h"
 #include "HeapNew.h"
 #include "nw/lyt/Pane.h"
+#include "Unk_ZukanLink.h"
 
 extern "C" void *sub_DllSangoZukan_00000210(u32 size, Unk_main_Heap *heap);
 
@@ -111,14 +112,19 @@ struct Unk_DllSangoZukan_Work140FC {
     void *m_24;
     u8 m_28[0xC];
     Unk_DllSangoZukan_Input140FC *m_34;
-    u8 m_38[0xC];
+    u8 m_38[4];
+    Unk_ZukanLinkData *m_3C;
+    u8 m_40[4];
     Unk_DllSangoZukan_Panel140FC *m_44;
     u8 m_48[4];
     s32 m_4C;
     u8 m_50[4];
     u8 m_54;
     u8 m_55;
-    u8 m_56[0xBA2];
+    u8 m_56[0x12];
+    Unk_ZukanLinkEntry m_68[0x2da];
+    s16 m_BD0;
+    u8 m_BD2[0x26];
     void *m_BF8;
     u8 m_BFC[8];
     u32 m_C04;
@@ -199,8 +205,12 @@ struct Unk_DllSangoZukan_Flow140FC {
     nw::lyt::Pane *m_40;
     nw::lyt::Pane *m_44;
     nw::lyt::Pane *m_48;
-    Unk_DllSangoZukan_Species140FC m_4C;
-    u8 m_58[0xE0];
+    Unk_DllSangoZukan_Species140FC m_4C;  // the entry shown: 0x0002A0FC fills the 0xe8 bytes from here
+    u8 m_58[0x22];
+    u16 m_7A;  // seen
+    u16 m_7C;  // caught
+    u8 m_7E;
+    u8 m_7F[0xB9];
     s16 m_138;  // entries used in m_13C
     Unk_DllSangoZukan_FormEntry140FC m_13C[60];
     s16 m_5EC;

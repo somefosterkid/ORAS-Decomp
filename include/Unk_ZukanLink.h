@@ -120,6 +120,8 @@ struct Unk_ZukanLinkEntry {
     u16 m_sex : 2;
     u16 m_flag8 : 1;
     u16 m_flag9 : 1;
+    u16 m_flag10 : 1;
+    u16 m_flag11 : 1;
 };
 
 struct Unk_ZukanLinkEntries {
