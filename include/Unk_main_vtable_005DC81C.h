@@ -8,11 +8,17 @@
 // module code.bin; vtable of 3 slots
 // RTTI: ...::Disposer
 //   base ...::DisposeCallback at +0x0 (Unk_main_vtable_005DC67C)
-class Unk_main_vtable_005DC81C {
+// The two words the constructor clears before the vptr store: a non-polymorphic base behind the vptr.
+struct Unk_main_vtable_005DC81C_Base {
+    Unk_main_vtable_005DC81C_Base() : m_4(0), m_8(0) {}
+    u32 m_4;
+    u32 m_8;
+};
+class Unk_main_vtable_005DC81C : public Unk_main_vtable_005DC81C_Base {
 public:
+    explicit Unk_main_vtable_005DC81C(void *owner) : m_c(owner) {}
     virtual ~Unk_main_vtable_005DC81C();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    u8 unk_4[0x8];
     void * m_c;  // +0xc, 1 fn
 };
 
