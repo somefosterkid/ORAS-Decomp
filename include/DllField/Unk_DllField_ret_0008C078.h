@@ -4,7 +4,12 @@
 
 #include "types.h"
 
-struct Unk_DllField_ret_0008C078_36BC;
+class Unk_sub_00374E7C;
+// the field object behind +0x36bc (only the model the script command 0x0005A8D4 takes from it)
+struct Unk_DllField_ret_0008C078_36BC {
+    u8 unk_0[0x2ea8];
+    Unk_sub_00374E7C *m_2ea8;
+};
 struct Unk_main_struct_003FF5C0_2C_0_36C0;
 
 struct Unk_DllField_ret_0008C078 {
