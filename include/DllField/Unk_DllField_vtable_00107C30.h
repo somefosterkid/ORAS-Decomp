@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DED60.h"
+#include "Unk_main_vtable_005DDC24.h"
+#include "Unk_DllField_vtable_0010916C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00107C30_Poly {
@@ -24,6 +26,12 @@ struct Unk_DllField_vtable_00107C30_Poly {
 // module DllField; vtable of 10 slots
 // RTTI: ...::Move3DModel
 //   base ...::BaseMotionCharacter at +0x0 (Unk_main_vtable_005DED60)
+// a pointer the destructor clears
+struct Unk_DllField_107C30_Ref {
+    const void *m_0;
+    ~Unk_DllField_107C30_Ref() { m_0 = 0; }
+};
+
 class Unk_DllField_vtable_00107C30 : public Unk_main_vtable_005DED60 {
 public:
     virtual ~Unk_DllField_vtable_00107C30();  // slots 0,1
@@ -38,7 +46,8 @@ public:
     u8 unk_1A8[0x4];  // g6t1001: the base is 0x1A8 bytes
     Unk_DllField_vtable_00107C30_Poly *m_1ac;  // +0x1ac, 1 fn, slots called 0x4
     u8 m_1b0;  // +0x1b0, 1 fn
-    u8 unk_1B1[0x7];
+    u8 unk_1B1[0x3];
+    Unk_DllField_107C30_Ref m_1b4;  // set to data_DllField_000F6FB8 by the constructor
     void * m_1b8;  // +0x1b8, 1 fn
     void * m_1bc;  // +0x1bc, 1 fn
     u8 m_1c0;  // +0x1c0, 1 fn
@@ -57,18 +66,8 @@ public:
     f32 m_1e8;  // +0x1e8, 1 fn
     f32 m_1ec;  // +0x1ec, 1 fn
     f32 m_1f0;  // +0x1f0, 1 fn
-    u8 unk_1F4[0x4];
-    u8 m_1f8;  // +0x1f8, 1 fn
-    u8 unk_1F9[0x3];
-    u32 m_1fc;  // +0x1fc, 1 fn
-    Unk_DllField_vtable_00107C30_Poly *m_200;  // +0x200, 1 fn, slots called 0x2c
-    u32 m_204;  // +0x204, 1 fn
-    u32 m_208;  // +0x208, 1 fn
-    u8 unk_20C[0x9];
-    u8 m_215;  // +0x215, 1 fn
-    u8 unk_216[0x36];
-    u32 m_24c;  // +0x24c, 1 fn
-    u8 unk_250[0x20];
+    Unk_DllField_vtable_0010916C m_1f4;  // 0x60 bytes, destroyed after m_254
+    Unk_main_vtable_005DDC24 m_254;
     u8 m_270;  // +0x270, 1 fn
     u8 m_271;  // +0x271, 1 fn
     u8 unk_272[0xa];

@@ -52,9 +52,15 @@ struct Unk_DllField_FM_Owner {
 extern "C" {
 void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);
 void *sub_DllField_000004B0(u32 size, Unk_main_Heap *heap);
+void sub_DllField_00000530(void *p);  // import stub of the array delete
 }
 inline void *operator new(size_t size, Unk_main_Heap *heap, int) throw() { return sub_DllField_000001F8(size, heap); }
 inline void *operator new[](size_t size, Unk_main_Heap *heap, int) throw() { return sub_DllField_000004B0(size, heap); }
+
+// an object only deleted through its virtual destructor here
+struct Unk_DllField_FM_Object {
+    virtual ~Unk_DllField_FM_Object();
+};
 
 // element with the out-of-line constructor DllField:000D8E38
 struct Unk_DllField_sub_000D8E38 {
@@ -69,6 +75,12 @@ struct Unk_DllField_FM_Pool {
     u8 m_a;
     u8 m_b;
     Unk_DllField_FM_Pool(Unk_DllField_FM_Context *context, Unk_main_Heap *heap);
+    ~Unk_DllField_FM_Pool() {
+        if (m_4 != 0) {
+            sub_DllField_00000530(m_4);
+            m_4 = 0;
+        }
+    }
 };
 
 struct Unk_DllField_FM_ListItem {
@@ -78,11 +90,12 @@ struct Unk_DllField_FM_ListItem {
 };
 
 struct Unk_DllField_FM_List {
-    void *m_0;
+    Unk_DllField_FM_Object *m_0;
     Unk_DllField_FM_ListItem m_4[21];
     void *m_1a8;
     Unk_DllField_FM_Heaps m_1ac;
     Unk_DllField_FM_List(void *a1, Unk_DllField_FM_Heaps heaps);
+    ~Unk_DllField_FM_List() { delete m_0; }
     void ClearItem(s32 i);
 };
 
@@ -107,17 +120,26 @@ struct Unk_DllField_FM_Word {
     u8 m_5;  // 1 once created
 };
 
+// what the scene keeps at +0x1bc: two loads that may still run, and five buffers
+struct Unk_DllField_FM_Loads {
+    u32 m_0;
+    void *m_4;
+    void *m_8;
+    u8 unk_c[0x1c];
+    void *m_28[5];
+};
+
 class Unk_DllField_sub_00071524 {
 public:
     Unk_DllField_sub_00071524(Unk_DllField_FM_Env *env, Unk_DllField_FM_Owner *owner, u32 a3);  // DllField:00071524
-    virtual ~Unk_DllField_sub_00071524();
+    virtual ~Unk_DllField_sub_00071524() {}
     virtual void vf2();
     Unk_DllField_FM_Env *m_4;
     Unk_DllField_FM_Owner *m_8;
     Unk_DllField_FM_Entry m_c[7];
     Unk_DllField_FM_Word m_98[4];
     u32 unk_b8[2];
-    u32 m_c0;
+    Unk_DllField_FM_Object *m_c0;
     u32 m_c4;
     u32 m_c8;
     u32 unk_cc;
@@ -131,6 +153,7 @@ public:
     //softfp-evidence: DllField 0x0006B244 (Rev 2) stores the Vec3 words at [sp], [sp,#4], [sp,#8] before bl D5AA4
     __softfp Unk_DllField_vtable_0010B12C(Unk_DllField_FM_Env *env, Unk_DllField_FM_Owner *owner, u32 a3, Vec3 pos, u32 a5);
     virtual ~Unk_DllField_vtable_0010B12C();
+    void Terminate();  // inline in the destructor
     void ClearSlot(s32 i);
     void ClearSub(s32 i);
 
@@ -167,14 +190,14 @@ public:
     u8 m_148;
     u8 unk_149[0x4b];
     Unk_DllField_FM_List *m_194;
-    void *m_198;
+    Unk_DllField_FM_Object *m_198;
     Unk_DllField_FM_Slot m_19c[2];
     u8 m_1ac;
     u32 m_1b0;
     u32 m_1b4;
     u8 unk_1b8[4];
-    u32 m_1bc;
-    u32 m_1c0;
+    Unk_DllField_FM_Loads *m_1bc;
+    Unk_DllField_FM_Object *m_1c0;
     Unk_DllField_FM_Pool *m_1c4;
     void *m_1c8;
     Unk_DllField_FM_Slot m_1cc[32];
