@@ -2,6 +2,7 @@
 #ifndef INCLUDE_DLLBATTLE_BTLPANELS_H
 #define INCLUDE_DLLBATTLE_BTLPANELS_H
 
+#include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
 #include "DllBattle/BtlEventHandlers.h"
 #include "Unk_main_LytUtil.h"
 #include "gfl/grp/RenderTargetController.h"
@@ -13,6 +14,17 @@ struct Btl_String {
     u32 unk_0[5];
 };
 
+// the pokemon a panel shows in one of its places
+struct Btl_PanelPoke {
+    u16 m_species;
+    u8 m_form;
+    u8 m_sex;
+    u8 m_4;
+    s8 m_5;  // what value 2 of the pokemon reads
+    u8 unk_6[2];
+    u32 m_8;
+};
+
 struct Btl_Panel {
     void* unk_0;
     Unk_main_LytUtil unk_4;
@@ -20,7 +32,10 @@ struct Btl_Panel {
     void* unk_1C;
     u8 unk_20[0xc];
     u32 unk_2C;
-    u8 unk_30[0xa4];
+    u8 unk_30[8];
+    Unk_DllBattle_vtable_000E5E8C_Part* m_38;
+    Btl_PanelPoke m_3c[12];
+    u8 unk_CC[8];
 };
 
 // The panels that show one pokemon differ in where the pokemon and the layout are.

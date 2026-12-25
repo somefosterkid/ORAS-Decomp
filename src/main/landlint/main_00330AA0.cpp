@@ -4,5 +4,5 @@
 Unk_main_vtable_005DC58C::~Unk_main_vtable_005DC58C()
 {
     Close();
-    m_18c = -1;
+    m_184.Finalize();
 }

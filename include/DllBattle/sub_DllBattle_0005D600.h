@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-struct Unk_DllBattle_MonSet;
-extern "C" s32 sub_DllBattle_0005D600(Unk_DllBattle_MonSet *a0);
+struct Unk_DllBattle_Sub190;
+extern "C" s32 sub_DllBattle_0005D600(Unk_DllBattle_Sub190 *a0);
 
 #endif

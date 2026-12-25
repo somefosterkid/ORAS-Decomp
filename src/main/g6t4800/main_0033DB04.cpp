@@ -10,3 +10,8 @@ static void sub_main_0033DB40_body(void *self, void *heap, u32 idx, f32 alpha, s
 extern "C" void sub_main_0033DB04(void *self, void *heap, u32 idx, f32 alpha) {
     sub_main_0033DB40_body(self, heap, idx, alpha, 0, 320);
 }
+
+//! 0x0033DB40 sub_main_0033DB40
+extern "C" void sub_main_0033DB40(void *self, void *heap, u32 idx, f32 alpha) {
+    sub_main_0033DB40_body(self, heap, idx, alpha, 0, 400);
+}

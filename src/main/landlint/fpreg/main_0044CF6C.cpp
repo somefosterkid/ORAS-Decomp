@@ -9,7 +9,7 @@
 
 extern "C" s32 sub_main_0010E0A0(Unk_main_struct_0033CB50_5C_2C_0 *a0, u32 a1);
 extern "C" void sub_main_003A4E04(Unk_main_struct_0044CD1C_4_4 *a0, u32 a1, s32 a2, s32 a3);
-extern "C" void sub_main_003A5538(Unk_main_struct_0044CD1C_4_4 *a0, u32 a1, s32 a2, s32 a3, s32 a4);
+#include "main/sub_main_003A5538.h"
 extern "C" void sub_main_003A560C(Unk_main_struct_0044CD1C_4_4 *a0, u32 a1, s32 a2, f32 a3);
 
 static __forceinline void Unk_Start(Unk_main_struct_0044CD1C_4 *p, u32 slot, s32 res, f32 speed)

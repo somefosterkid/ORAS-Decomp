@@ -7,6 +7,7 @@
 #include "DllField/FieldMoveQuery.h"
 #include "main/upstream/SwitchValues.h"
 #include "main/Unk_Quad32.h"
+#include "main/Unk_sub_main_0045AA78_Arg0_Arr.h"
 
 struct Unk_main_EventManager;
 
@@ -33,7 +34,10 @@ public:
     u8 m_unk1C8D8[0x1FFF8 - 0x1C8D8];
     u32 m_1fff8;
     u8 m_unk1FFFC[0x20400 - 0x1FFFC];
-    u8 m_20400;                 // first byte of the block the DllField script commands hand on
+    union {
+        u8 m_20400;             // first byte of the block the DllField script commands hand on
+        Unk_sub_main_0045AA78_Arg0_Arr m_20400block;
+    };
 };
 
 // five words the script request DllField 000577E4 hands on (guessed layout)
@@ -55,7 +59,8 @@ public:
     void* GetEventFlags() { return m_work->m_eventFlags; }
     u8 m_unk04[0x14 - 0x04];
     void* m_14;                 // the party (sub_004D3630 counts its members)
-    u8 m_unk18[0x20 - 0x18];
+    u8 m_unk18[0x1C - 0x18];
+    struct Unk_DllField_EffectSys48Holder_1C_1C* m_1c;
     void* m_20;                 // handed on by DllField 0005B1E8
     void* m_24;
     u8 m_unk28[0x1D0 - 0x28];
@@ -93,8 +98,11 @@ public:
     u8 m_e8;
     u8 m_unkE9[0xF4 - 0xE9];
     u32 m_f4;
-    f32 m_f8;
-    u8 m_unkFC[0x1A4 - 0xFC];
+    u32 m_f8;
+    u8 m_unkFC[0x138 - 0xFC];
+    u32 m_138;                // copied to m_f4 (main 00483034)
+    u32 m_13c;                // copied to m_f8
+    u8 m_unk140[0x1A4 - 0x140];
     FieldRec m_1a4[2];        // the current and the next camera key
     u8 m_unk1F4[0x34C - 0x1F4];
     u32 m_34c;

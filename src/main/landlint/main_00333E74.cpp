@@ -4,11 +4,13 @@
 
 extern "C" s32 sub_main_00333E74(Unk_VoiceOwner* p) {
     s32 prio = p->m_5e + 0x40;
-    Unk_WaveHandle handle;
     Unk_WaveInfo74 info;
-    sub_main_003306A4(&handle, p->m_68, p->m_5f);
-    if (sub_main_004BF464(&handle, &info, 0) == 0) {
-        return 0;
+    {
+        Unk_WaveHandle handle;
+        sub_main_003306A4(&handle, p->m_68, p->m_5f);
+        if (sub_main_004BF464(&handle, &info, 0) == 0) {
+            return 0;
+        }
     }
     u32 pos = 0;
     if (p->m_70 == 0) {

@@ -37,6 +37,14 @@ struct Unk_DllBattle_4DE0C_Arg58 {
     u8 m_b;
     u8 m_c;
 };
+// what the steps at +0x60 and +0x5c get to show the pokemon on screen
+struct Unk_DllBattle_4DE0C_ShowArg {
+    void *m_0;  // the pokemon
+    bool m_4;
+    bool m_5;
+    u8 m_6;
+};
+
 struct Unk_DllBattle_4DE0C_Arg68 {
     bool m_0;  // position 0 can be chosen
     bool m_1;

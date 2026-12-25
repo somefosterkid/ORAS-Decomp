@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_MAIN_0012F9EC_H
 
 #include "types.h"
+#include "main/Unk_main_0012F9EC.h"
 
-extern "C" u8 * sub_main_0012F9EC(void);
+extern "C" Unk_main_0012F9EC_Entry *sub_main_0012F9EC(Unk_main_0012F9EC *t, u32 key);
 
 #endif

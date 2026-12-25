@@ -20,6 +20,7 @@ struct Unk_DllTownmap_Sink {
     virtual void vf2();
     virtual void vf3(u32 a, u32 b);
     virtual void vf4(s32 spot);
+    virtual void vf5(s32 spot);
 };
 
 struct Unk_DllTownmap_Entry00005EE4 {

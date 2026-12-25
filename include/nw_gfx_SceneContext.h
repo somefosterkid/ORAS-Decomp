@@ -153,6 +153,18 @@ struct ResFog {
 };
 
 // ---- camera updaters
+// the resource of an aim or look-at view updater
+struct ResTargetView {
+    u32 m_TypeInfo;                             // bit 31 aim, bit 30 look-at
+    u32 m_4;
+    Vec3 m_TargetPosition;                      // +0x08
+};
+
+struct ResProjectionClip {
+    u8 m_Pad00[8];
+    f32 m_FarClip;                              // +0x08
+};
+
 struct ResPerspectiveProjection {
     u8 m_Pad00[0xc];
     f32 m_AspectRatio;                          // +0x0c

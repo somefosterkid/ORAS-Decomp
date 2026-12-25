@@ -32,6 +32,11 @@ public:
 };
 class SoundB : public BasicSound {
 public:
+    struct Unk_SoundB_Player {
+        u32 unk_0;
+    };
+    u8 unk_118[0xc];
+    Unk_SoundB_Player m_player;                                                 // +0x124
     static const ut::RuntimeTypeInfo *GetTypeInfo() { return &data_0062B350; }
 };
 }  // namespace internal

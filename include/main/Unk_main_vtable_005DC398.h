@@ -5,6 +5,7 @@
 #include "Unk_DList.h"
 
 class Unk_main_vtable_005DC1A4;
+struct Unk_SoundInstanceManager;
 
 // Guessed layout: only the offsets are the game's.
 struct Unk_main_vtable_005DC398 {
@@ -82,7 +83,11 @@ struct Unk_main_vtable_005DC4B4 : Unk_main_vtable_005DC398 {
     virtual ~Unk_main_vtable_005DC4B4();
     virtual void vf3();  // slot 3 (slotsig g6t956: game call sites)
     virtual void vf4();  // slot 4 (slotsig g6t956: game call sites)
-    u8 unk_114[0x10];
+    u32 unk_114;
+    Unk_SoundInstanceManager *m_manager;  // +0x118
+    u8 m_11c;
+    s8 m_11d;
+    u8 unk_11e[0x6];
     Unk_main_vtable_005DC4B4_Member m_member124;
     u8 unk_128[0x161];  // typeinfer: highest offset the code touches
 };
