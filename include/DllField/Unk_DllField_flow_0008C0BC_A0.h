@@ -13,9 +13,7 @@ struct Unk_DllField_flow_0008C0BC_A0 {
     Unk_ApproachPointPair m_18;
     u8 m_50;
     f32 m_54;
-    f32 m_58;
-    f32 m_5c;
-    f32 m_60;
+    Vec3 m_58;
 };
 
 #endif
