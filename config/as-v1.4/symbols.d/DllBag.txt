@@ -1,3 +1,4 @@
 _ZnwjP13Unk_main_Heapj = DllBag:0x00000180
 _ZN21Unk_main_sub_0035E5D8C1EP13Unk_main_HeapjPvjjjiiiiiii = DllBag:0x00000720
 _ZN26Unk_DllBag_vtable_00015C68C1EP25Unk_DllBag_MainSystemWorkP13Unk_main_Heap = DllBag:0x00011B94
+_ZN22Unk_main_Sheet0034CE9CC1EP13Unk_main_HeapPvjj = DllBag:0x00000768
