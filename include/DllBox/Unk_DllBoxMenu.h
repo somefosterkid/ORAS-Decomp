@@ -36,7 +36,8 @@ struct Unk_DllBoxMenuOwner {
     Unk_sub_004E9ED8_Arg0 *m_00;
     u32 m_04;
     Unk_main_vtable_005E0D68 *m_08;
-    u8 pad_0c[0x18];
+    class Unk_ActorHandle *m_0c;
+    u8 pad_10[0x14];
     u32 m_24;
     u8 m_28[8];
     u16 m_30;
