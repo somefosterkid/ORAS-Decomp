@@ -18,7 +18,8 @@ public:
 
 class Unk_DllSequence_TweenSlot {
 public:
-    u8 unk_0[0xC];
+    void *m_0;          // the object 000123D8 colours
+    u8 unk_4[0x8];
     void *m_C;          // target of 00011C38
     u8 unk_10[0x8];
 };
@@ -53,6 +54,12 @@ public:
     s32 m_30;           // second argument for the setter
     s32 m_from34;
     s32 m_to38;
+};
+
+class Unk_DllSequence_TweenColor : public Unk_DllSequence_TweenBase {
+public:
+    u8 m_from[4];       // +0x30, RGBA
+    u8 m_to[4];         // +0x34
 };
 
 #endif

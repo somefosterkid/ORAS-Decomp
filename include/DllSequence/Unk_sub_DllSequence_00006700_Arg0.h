@@ -8,7 +8,7 @@
 
 struct Unk_sub_DllSequence_00006700_Arg0 {
     u8 pad_0[56];
-    s32 m_38;
+    void *m_38;
     u8 pad_3C[4];
     Unk_sub_DllSequence_00006700_temp_r0_2 *m_40;
     u8 pad_44[4];

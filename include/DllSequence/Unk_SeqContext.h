@@ -32,7 +32,9 @@ struct Unk_SeqContext {
     u8 m_pad14[0x18 - 0x14];
     u32 m_18;
     u32 m_1c;
-    u8 m_pad20[0x18];
+    u32 m_20;  // used when a command gives no value of its own (DllSequence:0x0000F7F0)
+    u32 m_24;
+    u8 m_pad28[0x10];
     Unk_main_00362814Obj *m_38;  // +0x38, the message window (DllSequence:0x00008A60)
     u8 m_pad3C[0x4];
     Unk_SeqContext_40 *m_40;

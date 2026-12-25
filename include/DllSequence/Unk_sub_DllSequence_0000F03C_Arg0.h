@@ -12,7 +12,7 @@ struct Unk_sub_DllSequence_0000F03C_Arg0 {
     u8 m_3c;
     u8 pad_3D[7];
     s32 m_44;
-    s32 m_48;
+    void *m_48;
 };
 
 #endif
