@@ -6,6 +6,9 @@
 #include "main/Unk_main_vtable_005D4794.h"
 #include "Unk_main_vtable_005DD490.h"
 
+class Unk_DllTrainerCase_vtable_00004698;
+class Unk_DllTrainerCase_Child20F4;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTrainerCase_vtable_0000465C_Poly {
     virtual void vf0();
@@ -13,7 +16,11 @@ struct Unk_DllTrainerCase_vtable_0000465C_Poly {
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5(u32 a1);
+    virtual void vf5();
+    u8 unk_4[0x10];
+    Unk_DllTrainerCase_vtable_00004698 *m_14;
+    Unk_DllTrainerCase_Child20F4 *m_18;
+    Unk_DllTrainerCase_Child20F4 *m_1c;
 };
 
 // module DllTrainerCase; vtable of 9 slots

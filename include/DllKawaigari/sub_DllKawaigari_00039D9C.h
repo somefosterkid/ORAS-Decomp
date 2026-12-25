@@ -3,6 +3,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllKawaigari_00039D9C(void);
+struct Vec3;
+extern "C" Vec3 *sub_DllKawaigari_00039D9C(void);
 
 #endif

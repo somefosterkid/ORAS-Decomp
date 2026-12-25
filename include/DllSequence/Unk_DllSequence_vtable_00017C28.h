@@ -25,8 +25,7 @@ public:
     virtual void vf11();  // slot 11 (parameters: lower bound from code)
     u32 m_2c;  // +0x2c, 3 fn
     u32 m_30;  // +0x30, 3 fn
-    u32 m_34;  // +0x34, 2 fn
-    u32 m_38;  // +0x38, 2 fn
+    nw::lyt::Vec2 m_34;  // +0x34, at the last frame
     nw::lyt::Vec2 m_3c;  // +0x3c, change per frame
     nw::lyt::Vec2 m_44;  // +0x44, at the first frame
 };

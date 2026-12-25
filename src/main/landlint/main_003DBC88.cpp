@@ -6,7 +6,7 @@ extern "C" void sub_main_0019C4A0(void *obj, u32 v);
 extern "C" u32 sub_main_004A6E48(Unk_main_EventContext *ctx);
 extern "C" s32 sub_main_0012BAEC(void);
 extern "C" s32 sub_main_00129108(s32 a0, s32 a1);
-extern "C" void sub_main_0046ED3C(Unk_main_EventWorld *world);
+#include "main/sub_main_0046ED3C.h"
 
 // field::EventFieldClose, its update (slot 4)
 //! 0x003DBC88 sub_003DBC88

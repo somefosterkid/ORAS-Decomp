@@ -55,6 +55,7 @@ struct Unk_KawaigariF8 {
 };
 
 struct Unk_InputDeviceSet;
+class Unk_main_vtable_005E0F20;
 class Unk_KawaigariSub {
 public:
     u8 unk_0[8];
@@ -63,17 +64,20 @@ public:
     void* m_14;
     Unk_QuadCamera* m_18;           // the lower screen's camera
     Unk_QuadCamera* m_1c;           // the upper screen's camera
-    u8 unk_20[0x20];
+    u8 unk_20[0xC];
+    Unk_main_vtable_005E0F20* m_2c[5];    // indexed by m_124
     Unk_KawaigariNode* m_40[3];     // released by ~LoveFoodEat (vf_1c(0)), count at Root::m_34
     u8 unk_4c[0x1C];
     Unk_KawaigariNode* m_68;
     Unk_KawaigariNode* GetNode40(s32 i) const { return m_40[i]; }
+    Unk_main_vtable_005E0F20* GetModel2c(s32 i) const { return m_2c[i]; }
     u8 unk_6c[0x8C];
     union {
         Unk_DllBattle_Child* m_f8;
         Unk_KawaigariF8* m_f8Obj;
     };
-    u8 unk_fc[0x2C];
+    u8 unk_fc[0x28];
+    s32 m_124;
     u8* m_128[2];                   // picture records (sub_DllKawaigari_00040C04)
     s32 m_130;                      // the one of m_128 in use
     u8 unk_134[0xA];

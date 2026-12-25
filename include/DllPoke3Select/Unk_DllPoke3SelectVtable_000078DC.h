@@ -7,15 +7,30 @@
 #include "Unk_main_vtable_005DD490.h"
 #include "DllPoke3Select/Unk_DllPoke3Select_ViewListener.h"
 
+struct Unk_sub_004C893C_Arg0;
+class Unk_DllPoke3SelectVtable_000079FC;
+class Unk_DllPoke3SelectVtable_00007988;
+
+// loaded in two steps (DllPoke3Select:00000960)
+struct Unk_Poke3Select_Loader {
+    u8 unk_0[4];
+    Unk_sub_004C893C_Arg0 *m_4;  // +0x4
+    u8 unk_8[0x14];
+    s32 m_1c;  // +0x1c: the loading step
+};
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_000078DC_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllPoke3SelectVtable_000078DC_Poly();  // slots 0,1
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6(u32 a1);
+    virtual void vf6();
+    u8 unk_4[0x78];
+    Unk_DllPoke3SelectVtable_000079FC *m_7c;    // +0x7c: the upper view
+    Unk_DllPoke3SelectVtable_00007988 *m_80;    // +0x80: the lower view
+    Unk_Poke3Select_Loader *m_84;               // +0x84
 };
 
 // module DllPoke3Select; vtable of 10 slots

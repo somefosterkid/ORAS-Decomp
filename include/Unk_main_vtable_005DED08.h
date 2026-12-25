@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DE798.h"
 #include "gfl_motion_MotionModelBuffers.h"
+#include "MathTypes.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DED08_Poly {
@@ -31,10 +32,12 @@ struct Unk_main_vtable_005DED08_Poly {
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual u8 vf23(const char *name);
     virtual void vf24();
     virtual void vf25();
-    virtual s32 vf26(u8 a1);
+    virtual Mtx34 *vf26(u8 index);
+    virtual void vf27();
+    virtual void vf28(u8 index, Mtx34 *mtx);
 };
 
 // module code.bin; vtable of 9 slots

@@ -32,6 +32,7 @@ struct Unk_main_vtable_005DE714 {
 // RTTI: gamesystem::GameProcManager, base gfl::proc::Manager at +0x0 (vtable 005D4764)
 struct CroSceneOwner : Unk_main_vtable_005DE714 {
     virtual ~CroSceneOwner();  // slots 1,2
+    struct Unk_main_ProcData_00367FE8 *m_14;
 };
 
 struct CroScene {
