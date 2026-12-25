@@ -59,7 +59,7 @@ DllPCMenu	32	32	3456	0	0	0	0
 DllPhotoSaver	3	3	360	0	0	0	0
 DllPhotoSaverSecretBase	52	52	3324	0	0	0	0
 DllPhotoViewer	56	56	2816	0	0	0	0
-DllPoke3Select	64	64	10456	0	0	0	0
+DllPoke3Select	66	66	11156	0	0	0	0
 DllPokeList	164	164	15688	0	0	0	0
 DllPokeViewer	1	1	172	0	0	0	0
 DllPorocCase	137	137	11920	0	0	0	0
@@ -85,7 +85,7 @@ DllSkyTrip	83	83	7796	0	0	0	0
 DllSparring	217	217	14472	0	0	0	0
 DllSparringMenu	41	41	2960	0	0	0	0
 DllStartMenu	45	45	2576	0	0	0	0
-DllStatus	114	114	9836	0	0	0	0
+DllStatus	115	115	9868	0	0	0	0
 DllStrInput	34	34	5244	0	0	0	0
 DllSubScreenTutorial	28	28	1880	0	0	0	0
 DllTestAriizumi	1	1	172	0	0	0	0
