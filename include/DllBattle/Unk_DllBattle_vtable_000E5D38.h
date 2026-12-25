@@ -7,6 +7,7 @@
 #include "DllBattle/Unk_DllBattle_vtable_000E5EAC.h"
 #include "iface/Unk_iface_app_tool_ButtonManager_IButtonCallback.h"
 #include "Unk_Tiny65.h"
+#include "DllBattle/Sheet0034CE9C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5D38_Poly {
@@ -26,6 +27,22 @@ struct Unk_DllBattle_vtable_000E5D38_Poly {
     virtual void vf13(u32 a1);
 };
 
+// what slot 6 is handed: copied into +0xd4
+struct Unk_DllBattle_0009D21C_Data {
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+    u16 m_c;
+    u8 m_e;
+};
+
+// the button tables at data_DllBattle_000D9730, 0x44 bytes each
+struct Unk_DllBattle_000D9730_Row {
+    u8 unk_0[4];
+    u8 items[0x40];
+};
+extern const Unk_DllBattle_000D9730_Row data_DllBattle_000D9730[];
+
 // module DllBattle; vtable of 10 slots
 // RTTI: ...::TripleWazaSelect
 //   base btl::app::IWazaSelect at +0x0 (Unk_DllBattle_vtable_000E5AE4)
@@ -40,7 +57,7 @@ public:
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     Unk_0014D580 *m_f4;  // +0xf4
     u32 m_f8;  // +0xf8, a handle of the manager at +0x1c
-    Unk_DllBattle_vtable_000E5E8C_Part *m_fc;  // +0xfc
+    Unk_main_Sheet0034CE9C *m_fc;  // +0xfc
     Unk_Tiny65_E *m_100;  // +0x100
     u8 m_104;
     u8 m_105;

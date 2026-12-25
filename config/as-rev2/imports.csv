@@ -14821,7 +14821,7 @@ DllShinkaDemo,000005D8,code.bin,0014EA64,0014EA9C,sub_0014EA9C,anon,moved
 DllShinkaDemo,000005E0,code.bin,003716C4,00371950,sub_main_00371950,anon,moved
 DllShinkaDemo,000005E8,DllBattle,0007C680,0007CA20,f_DllBattle_0007CA20,anon,guess
 DllShinkaDemo,000005F0,DllBattle,0007C7F0,0007CA64,f_DllBattle_0007CA64,anon,moved
-DllShinkaDemo,000005F8,DllBattle,000A0A74,000A0CEC,f_DllBattle_000A0CEC,anon,moved
+DllShinkaDemo,000005F8,DllBattle,000A0A74,000A0CEC,sub_DllBattle_000A0CEC,anon,moved
 DllShinkaDemo,00000600,DllBattle,0002BCAC,0002B170,f_DllBattle_0002B170,anon,moved
 DllShinkaDemo,00000608,DllBattle,000A6DAC,000A744C,sub_DllBattle_000A744C,anon,moved
 DllShinkaDemo,00000610,code.bin,0011EF4C,0011F074,sub_0011F074,anon,moved
