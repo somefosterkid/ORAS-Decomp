@@ -5,6 +5,7 @@
 #include "main/Unk_sub_0012FF58_Arg0.h"
 #include "DllField/Unk_FieldScript.h"
 #include "types.h"
+#include "main/Unk_sub_main_00448218_temp_r0.h"
 #include "main/Unk_004CEF2C.h"
 #include "main/Unk_main_UnitRecordList.h"
 #include "proto/sub_0014E380.h"
@@ -14,6 +15,13 @@ struct Unk_main_Recent0045BE70 {
     u8 m_0[4];
     u8 m_4;     // number held
     u8 m_5[6];
+};
+
+// the block at +0x27ED8 of the world block
+struct Unk_main_World27ED8 {
+    u8 m_0;   // first byte of the object handed to sub_main_00460F28
+    u8 m_pad1[0x6000 - 1];
+    Unk_sub_main_00448218_temp_r0 m_6000;
 };
 
 struct Unk_main_FieldWorld {
@@ -39,7 +47,7 @@ struct Unk_main_FieldWorld {
     u8 m_pad1eab7[0x1f7b0 - 0x1eab7];
     Unk_004CEF2C m_1f7b0;   // a sized data block
     u8 m_pad1f7b0[0x27ed8 - 0x1f7b0 - sizeof(Unk_004CEF2C)];
-    u8 m_27ed8;   // first byte of the object handed to sub_main_00460F28
+    Unk_main_World27ED8 m_27ed8;
 };
 
 struct Unk_main_FieldRefs {

@@ -36,7 +36,7 @@ public:
         u32 m_10;
     };
     struct Config {
-        u8 unk_00;
+        u8 m_00;
         u8 m_01;
         u8 unk_02[2];
         u32 m_04;
@@ -61,11 +61,11 @@ public:
     u32 m_20;
     u32 m_24;
     Config* m_28;
-    void* m_2c;
-    void* m_30;
-    void* m_34;
-    void* m_38;
-    void* m_3c[4];
+    struct Unk_DllVSDemo_Camera* m_2c;
+    struct Unk_DllVSDemo_Camera* m_30;
+    struct Unk_DllVSDemo_Camera* m_34;
+    struct Unk_SM_ViewSys* m_38;
+    struct Unk_sub_0041DCCC_Arg1* m_3c[4];
 };
 
 #endif
