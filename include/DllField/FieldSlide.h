@@ -4,6 +4,8 @@
 #include "types.h"
 #include "Vec3.h"
 #include "MathTypes.h"
+
+class FieldMoveActor;
 #include "DllField/FieldSlideHit.h"
 
 class FieldSlide;
@@ -33,7 +35,7 @@ public:
                     FieldSlideStep step);
 
     u8 m_0[0x0C];
-    void *m_c;               // +0x0C: the model that is moved
+    FieldMoveActor *m_c;     // +0x0C: the model that is moved
     u8 m_10[0x14 - 0x10];
     u8 m_14;                 // +0x14: state of the step (switched on by 0x000E8870)
     u8 m_15[0x24 - 0x15];
