@@ -12,9 +12,12 @@ struct Unk_ContestAnimQueue {
 struct Unk_ContestFxIdList {
     u32 m_ids[4];
 };
-// constant block at data_DllContest_00014800 (only the two id lists used here)
+// constant block at data_DllContest_00014800 (only the id lists in use)
 struct Unk_ContestFxIdData {
-    u8 unk_0[0x334];
+    u8 unk_0[0x2e4];
+    Unk_ContestFxIdList m_2e4;
+    Unk_ContestFxIdList m_2f4;
+    u8 unk_304[0x334 - 0x304];
     Unk_ContestFxIdList m_334;
     Unk_ContestFxIdList m_344;
 };
