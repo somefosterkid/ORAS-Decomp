@@ -2,14 +2,7 @@
 // The path strings of the picture folders: each is built at the first call and kept.
 #include "types.h"
 #include "gdata/main/glob_Unk_data_0062AC90.h"
-
-struct Unk_PathSource_0062F864 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual s32 v4();
-};
+#include "main/Unk_Obj_0062F864.h"
 
 extern "C" {
 wchar_t *sub_main_001003CC(wchar_t *dst, const wchar_t *src);   // copies a string
@@ -17,7 +10,6 @@ wchar_t *sub_main_00102DEC(wchar_t *dst, const wchar_t *src);   // appends a str
 s32 sub_main_00413710(void);
 s32 sub_main_004147F0(void);
 s32 sub_main_00414990(void);
-extern Unk_PathSource_0062F864 *data_0062F864;
 extern const wchar_t *data_0062AC60;
 extern const wchar_t *data_0062AC78;
 extern const wchar_t *data_0062AC7C;
@@ -112,8 +104,9 @@ extern "C" const wchar_t *sub_main_00413660(s32 type)
 extern "C" const wchar_t *sub_main_0041485C(s32 type)
 {
     if (!data_0062AC90.unk_6[2]) {
-        if (data_0062F864->v4() == 0) {
-            data_0068E00E[0] = 0;
+        u16 state = data_0062F864->Unk_v10();
+        if (state == 0) {
+            data_0068E00E[0] = state;
         } else {
             sub_main_001003CC(data_0068E00E, Root0());
             sub_main_001003CC(data_0068E00E + sub_main_00414990(), data_0062C1E0);
