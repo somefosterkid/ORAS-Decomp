@@ -4,6 +4,9 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0012FBDC(void *a0);
+struct Unk_Time64;
+
+// the whole r0:r1 pair is used by 0x003F0FB4 and 0x003F12D8
+extern "C" s64 sub_main_0012FBDC(Unk_Time64 *t);
 
 #endif

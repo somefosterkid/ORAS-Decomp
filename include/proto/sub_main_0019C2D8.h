@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0019C2D8(s32 a0, void *a1);
+extern "C" s32 sub_main_0019C2D8(void *a0, void *a1);
 
 #endif
