@@ -18,6 +18,7 @@ _ZN24Unk_main_vtable_005DD2F812sub_0033DE28Ev = code.bin:0x0033DE28
 _ZN23Unk_DllBattleMatch_Base7CleanupEv = code.bin:0x0033E088
 _ZN23Unk_DllBattleMatch_BaseD1Ev = code.bin:0x0033E2D8
 sub_0033E970 = code.bin:0x0033E970
+_ZN24Unk_main_vtable_005DD024C1Ehs = code.bin:0x003455B0
 _ZN19Unk_Ribbon_0034903C9SetPointsERK4Vec3S2_S2_S2_S2_S2_ = code.bin:0x00349564
 _ZN19Unk_Ribbon_0034903CC1Ev = code.bin:0x00349AD4
 _ZN19Unk_Ribbon_0034903CD1Ev = code.bin:0x00349BE8
