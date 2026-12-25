@@ -54,7 +54,7 @@ DllKawaigariArrange	32	32	4076	0	0	0	0
 DllLangSelect	17	17	1304	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
 DllNumberInput	21	21	2752	0	0	0	0
-DllNuts	43	43	4676	0	0	0	0
+DllNuts	49	49	5160	0	0	0	0
 DllPCMenu	30	30	3116	0	0	0	0
 DllPhotoSaver	3	3	360	0	0	0	0
 DllPhotoSaverSecretBase	47	47	2544	0	0	0	0
@@ -77,7 +77,7 @@ DllRandomTrade	38	38	1292	0	0	0	0
 DllReport	40	40	2472	0	0	0	0
 DllSangoIntro	62	62	6536	0	0	0	0
 DllSangoStaffroll	49	49	3404	0	0	0	0
-DllSangoZukan	328	328	28636	0	0	0	0
+DllSangoZukan	337	337	33320	0	0	0	0
 DllSecretBaseQR	60	60	2204	0	0	0	0
 DllSequence	764	764	27408	0	0	0	0
 DllShinkaDemo	25	25	2320	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	52	52	2508	0	0	0	0
 DllWazaOboe	59	59	5600	0	0	0	0
 DllWazaOmoidashi	72	72	5712	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	11893	11893	578744	0	0	0	0
+code.bin	11914	11914	581880	0	0	0	0
