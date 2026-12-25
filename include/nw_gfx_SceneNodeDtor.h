@@ -58,15 +58,16 @@ template <typename T> __forceinline void DestroyNodeBuffer(ArrayBuffer<T *> *&sl
 
 // drop every copy of child from the parent's list, keeping the order; true when the list became shorter
 __forceinline bool DetachChild(SceneNode *parent, SceneNode *child) {
-    SceneNode **kept = std::remove(parent->m_Children.m_Array.m_Elements, parent->m_Children.m_Array.m_End, child);
+    SceneNode **const &kept = std::remove(parent->m_Children.m_Array.m_Elements, parent->m_Children.m_Array.m_End, child);
     SceneNode **end = parent->m_Children.m_Array.m_End;
     parent->m_Children.m_Array.m_End = kept;
-    return end != kept ? true : false;
+    return end != kept;
 }
 __forceinline SceneNode::~SceneNode() {
     if (m_Parent != 0) {
         SceneNode *self = this;
-        if (DetachChild(m_Parent, self)) {
+        const int &shorter = DetachChild(m_Parent, self);   // the reference keeps the 0 / 1 of the game
+        if (shorter) {
             self->m_Parent = 0;
         }
     }

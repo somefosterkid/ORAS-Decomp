@@ -295,14 +295,34 @@ __forceinline void AcceptChildren(SceneNode *node, ISceneVisitor *visitor) {
     ForEachSceneNode(SceneNodeRange(node->m_Children), SceneNodeAccepter(visitor));
 }
 
+} }
+
+namespace nw { namespace ut {
+// nodes are not destroyed with the array, only its end goes back. Through a reference: the destructor reads its
+// members again after it, as the game does (code.bin 0x002FC130, g6t3859); as part of the template it does not
+template <typename A> __forceinline void SetEmpty(A &array) { array.m_End = array.m_Elements; }
+template <> __forceinline AllocMoveArray<nw::gfx::SceneNode *>::~AllocMoveArray() {
+    SetEmpty(*this);
+    if (m_Allocator != 0 && m_Elements != 0) {
+        m_Allocator->Free(m_Elements);
+    }
+}
+} }
+
+namespace nw { namespace gfx {
+
 inline SceneNodeChildren::~SceneNodeChildren() {
-    SceneNode **it = m_Array.m_Elements;
-    s32 end = m_Array.Size() + 1;
-    for (s32 i = 1; i < end; i++) {
-        SceneNode *child = *it++;
+    SceneNode **begin = m_Array.m_Elements;
+    SceneNode **end = m_Array.m_End;
+    SceneNode **it = begin;
+    // the size is asked again in each turn: that is the count from 1 of the game (g6t3859)
+    for (s32 i = 1; (end - begin) + 1 > i;) {
+        SceneNode *child = *it;
+        ++i;
         if (child != 0) {
             child->m_Parent = 0;
         }
+        ++it;
     }
 }
 
