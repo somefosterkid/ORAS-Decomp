@@ -95,17 +95,21 @@ struct Unk_ContestStepTask {
     u8 unk_0[4];
     Unk_ContestJudgeOwner* m_4;
     s32 m_state;
-    u8 unk_C[8];
+    s32 m_C;          // +0xC, id that picks m_24 / m_28 (DllContest:00009F38)
+    s32 m_10;         // +0x10, 2..4: which of the two is picked
     s32 m_14;
     s32 m_18;
     s32 m_points;     // +0x1C
     u32 m_20;
-    u8 unk_24[0xC];
+    s32 m_24;         // +0x24
+    s32 m_28;         // +0x28
+    s32 m_2C;         // +0x2C, 1..4: how many entries the task shows and from where
     s32 m_step;       // +0x30
     s32 m_first;      // +0x34, first index into the owner's play order
     u32 m_count;      // +0x38
     u32 m_base;       // +0x3C
-    u8 unk_40[8];
+    u32 m_40;         // +0x40
+    u8 unk_44[4];
     u32 m_48;         // 0..9, drawn once per wait
     s32 m_4C;
     u8 unk_50[4];
