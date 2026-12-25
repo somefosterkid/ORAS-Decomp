@@ -6,6 +6,6 @@
 
 struct Unk_sub_00320AF0_Arg0;
 
-extern "C" s32 sub_main_00320AFC(Unk_sub_00320AF0_Arg0 *a0, void *a1);
+extern "C" void sub_main_00320AFC(Unk_sub_00320AF0_Arg0 *a0, const void *matrix);
 
 #endif

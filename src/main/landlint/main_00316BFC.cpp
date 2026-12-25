@@ -7,9 +7,8 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_00316C24(f32);
+#include "main/Unk_main_g6t5032.h"
 
 extern "C" void sub_main_00316BFC(Unk_sub_main_00316BFC_Arg0 *arg0, f32 arg_s0) {
-    arg0->m_0->m_54(arg0);
-    sub_main_00316C24(arg_s0);
+    sub_main_00316C24(arg0->m_0->m_54(arg0), arg_s0);
 }

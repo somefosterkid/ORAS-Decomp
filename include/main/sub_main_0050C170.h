@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" void sub_main_0050C170(s32 a0, s32 a1, s32 a2, s32 a3);
+extern "C" void sub_main_0050C170(s32 a0, s32 a1, s32 a2, const void *matrix);
 
 #endif
