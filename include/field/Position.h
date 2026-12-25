@@ -47,12 +47,14 @@ struct PositionRecord {
 
 }
 extern "C" void sub_DllField_00091AD0(field::PositionRecord *rec);  // an empty rail record
+extern "C" void sub_DllField_000869B0(field::PositionRecord *rec);  // an empty vector record
 namespace field {
 
 // slots of vtable 0x00107308
 class PositionBase {
 public:
     PositionBase(PositionContext ctx, const PositionRecord &rec) : m_4(ctx), m_c(rec) {}
+    PositionBase(PositionContext ctx) : m_4(ctx) {}
     virtual void vf0();
     virtual void vf1();
     virtual void vf2() = 0;
@@ -79,6 +81,7 @@ public:
 class PositionVector : public PositionBase {
 public:
     PositionVector(PositionContext ctx, const PositionRecord &rec);     // DllField 0x00086A0C
+    PositionVector(PositionContext ctx) : PositionBase(ctx) { sub_DllField_000869B0(&m_c); }
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -99,6 +102,7 @@ public:
 class PositionRail : public PositionBase {
 public:
     PositionRail(PositionContext ctx, const PositionRecord &rec);       // DllField 0x0008B278
+    PositionRail(PositionContext ctx) : PositionBase(ctx) { sub_DllField_00091AD0(&m_c); }
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();

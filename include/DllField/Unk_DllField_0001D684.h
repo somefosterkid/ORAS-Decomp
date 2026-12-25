@@ -26,6 +26,7 @@ extern "C" const Unk_DllField_0001D684_Words3 data_00672DC4;
 extern "C" const Unk_DllField_0001D684_Record data_00672DEC;
 extern "C" const s32 data_00672E10;
 extern "C" f32 data_00581C1C;
+extern "C" const Vec3 data_00672DD0;
 
 struct Unk_sub_DllField_00000E38 {  // base, 4 bytes
     void *m_0;
@@ -67,8 +68,18 @@ struct Unk_sub_DllField_00000FC0 {
     u32 m_0[0x11];
     Unk_sub_DllField_00000FC0();
 };
-struct Unk_sub_DllField_00094384 {
-    u32 m_0[0x19];
+struct Unk_DllField_00094384_Pair {  // the two blends of 00094384; the first starts at 2
+    Unk_sub_DllField_00000FB0 m_0;
+    Unk_sub_DllField_00000FB0 m_1c;
+    Unk_DllField_00094384_Pair();
+};
+struct Unk_sub_DllField_00094384 {  // 0x64 bytes
+    Vec3 m_0;
+    Unk_DllField_0001D684_Words3 m_c;
+    Unk_DllField_00094384_Pair m_18;
+    bool m_50;
+    f32 m_54;
+    Vec3 m_58;
     Unk_sub_DllField_00094384(s32 a1);
 };
 struct Unk_sub_DllField_00028420 {
