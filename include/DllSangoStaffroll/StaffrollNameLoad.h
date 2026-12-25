@@ -4,11 +4,6 @@
 #include "DllSangoStaffroll/Unk_DllSangoStaffroll_vtable_00006650.h"
 
 // What StaffrollName's loader (DllSangoStaffroll:0x0000436C) hands to the file and layout systems.
-// The archive the lines are read from: 0x7C bytes on the stack, opened by code.bin 0x0011CA2C, closed by 0x0036F060.
-struct Unk_DllSangoStaffroll_ArcLarge_00004780 {
-    u8 unk_0[0x7c];
-};
-
 struct Unk_DllSangoStaffroll_LoadParam {
     Unk_DllSangoStaffroll_LoadParam(s32 id)
         : m_0(0x10), m_4(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_24(0)

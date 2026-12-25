@@ -4,26 +4,8 @@
 #include <stddef.h>
 #include "types.h"
 #include "Vec3.h"
+#include "DllSangoStaffroll/StaffrollNameLoad.h"
 
-class Unk_DllSangoStaffroll_Heap {
-public:
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0c();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1c();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2c();
-    virtual void v30();
-    virtual u32 v34();
-};
-
-struct Unk_DllSangoStaffroll_Layout;
 
 struct Unk_DllSangoStaffroll_Anim {
     u8 m_pad0[0xc];
@@ -35,7 +17,6 @@ struct Unk_DllSangoStaffroll_Pane {
     u8 m_b7;
 };
 
-extern "C" u8 *sub_DllSangoStaffroll_00000190(u32 size, Unk_DllSangoStaffroll_Heap *heap);
 
 class Unk_DllSangoStaffroll_vtable_00006640_0000436C {
 public:
@@ -58,53 +39,6 @@ public:
     Unk_DllSangoStaffroll_Pane *m_4;
     Unk_DllSangoStaffroll_Pane *m_8;
     u8 m_c;
-};
-
-struct Unk_DllSangoStaffroll_LoadParam {
-    Unk_DllSangoStaffroll_LoadParam(s32 id)
-        : m_0(0x10), m_4(id), m_8(0), m_c(1), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_24(0)
-    {
-    }
-
-    u8 m_0;
-    s32 m_4;
-    s32 m_8;
-    u8 m_c;
-    u32 m_10;
-    u32 m_14;
-    Unk_DllSangoStaffroll_Heap *m_18;
-    u32 m_1c;
-    void **m_20;
-    s32 m_24;
-};
-
-struct Unk_DllSangoStaffroll_View {
-    Unk_DllSangoStaffroll_View(f32 x, f32 y, f32 z)
-    {
-        Init(x, y, z);
-    }
-
-    void Init(f32 x, f32 y, f32 z)
-    {
-        m_0.Set(x, y, z);
-        m_c = 1.0f;
-        m_10 = 1.0f;
-        m_14.Set(0.0f, 0.0f, 0.0f);
-    }
-
-    Vec3 m_0;
-    f32 m_c;
-    f32 m_10;
-    Vec3 m_14;
-    u32 m_20;
-};
-
-struct Unk_DllSangoStaffroll_Statics_0000436C {
-    u32 m_0;
-    u32 m_4;
-    u32 m_8;
-    Unk_DllSangoStaffroll_View m_c;
-    Unk_DllSangoStaffroll_View m_30;
 };
 
 struct Unk_DllSangoStaffroll_0000436C_Self {

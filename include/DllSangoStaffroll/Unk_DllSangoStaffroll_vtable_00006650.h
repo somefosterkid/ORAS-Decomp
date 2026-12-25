@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLSANGOSTAFFROLL_VTABLE_00006650_H
 
 #include "types.h"
+#include "DllSangoStaffroll/StaffrollArc.h"
 #include "DllSangoStaffroll/StaffrollTextBox.h"
 #include "DllSangoStaffroll/Unk_DllSangoStaffroll_vtable_0000668C.h"
 
@@ -31,12 +32,6 @@ struct StaffrollNameLayouts {
     Unk_DllSangoStaffroll_Layout* m_lower;
     nw::lyt::PaneImpl* m_lowerRoot;
     nw::lyt::PaneImpl* m_lowerPane;
-};
-
-// The object at +0x60, deleted through slot 1 (built by code.bin 0x0011EAF4, 0x28 bytes).
-class Unk_DllSangoStaffroll_Obj_00004780 {
-public:
-    virtual ~Unk_DllSangoStaffroll_Obj_00004780();
 };
 
 // One line of the credits file (0x28 bytes).
