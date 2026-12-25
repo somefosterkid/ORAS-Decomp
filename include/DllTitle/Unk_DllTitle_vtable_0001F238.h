@@ -54,7 +54,7 @@ public:
     double m_time;                             // +0xa30: time of the last update
     bool m_hasSound;                           // +0xa38
     u8 m_state;                                // +0xa39: 0 fade in, 1 play, 2 fade out, 3 finished
-    u8 unk_A3A[0x1e];
+    u8 unk_A3A[0x16];
 };
 
 #endif

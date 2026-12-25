@@ -50,7 +50,7 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    Unk_Pokecen_Owner *m_4;  // +0x4, 1 fn
+    // +0x4, the owner, is in the base
     Unk_Pokecen_Owner *m_8;  // +0x8, 4 fn
     Unk_main_Heap *m_c;  // +0xc: the owner's heap
     void *m_10;  // +0x10: the owner's system object

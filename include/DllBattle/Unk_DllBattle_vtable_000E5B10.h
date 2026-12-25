@@ -24,8 +24,7 @@ struct Unk_DllBattle_CategoryRow20 {
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5B10_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllBattle_vtable_000E5B10_Poly();  // slots 0,1
 };
 
 // the position the constructor hands to its base, built from the two coordinates
@@ -43,7 +42,8 @@ public:
     //softfp-evidence: the callers move the position in r3 and stack words; DllBattle:00057FA8 loads it with vldmia
     __softfp Unk_DllBattle_vtable_000E5B10(Unk_main_Heap *heap0, Unk_main_Heap *heap1, f32 x, f32 y, f32 value,
                                            u32 arg);
-    virtual ~Unk_DllBattle_vtable_000E5B10();  // slots 0,1
+    virtual ~Unk_DllBattle_vtable_000E5B10();
+    void Terminate();  // inlined into the destructor  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u8 a1);  // slot 4
@@ -51,7 +51,7 @@ public:
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8();  // slot 8
-    u32 m_108;
+    void *m_108;
     u32 m_10c;
     Unk_0014D580 *m_110;  // +0x110
     u32 m_114;

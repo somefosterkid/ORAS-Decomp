@@ -85,7 +85,7 @@ int Unk_DllTitle_vtable_0001F3B8::Write(u8 *buf)
 //! DllTitle:0x0001C098 Unk_DllTitle_vtable_0001F3B8::IsEqual
 bool Unk_DllTitle_vtable_0001F3B8::IsEqual(const Unk_DllTitle_vtable_0001F3B8 *o)
 {
-    return o->m_04 == m_04 && o->m_08 == m_08 && o->m_18 == m_18 && o->m_1a == m_1a
+    return o->m_4 == m_4 && o->m_8 == m_8 && o->m_18 == m_18 && o->m_1a == m_1a
         && o->m_1c == m_1c && o->m_1e == m_1e && o->m_20 == m_20 && o->m_22 == m_22
         && o->m_23 == m_23 && o->m_24 == m_24 && o->m_26 == m_26 && o->m_28 == m_28
         && o->m_2a == m_2a && o->m_2c == m_2c;

@@ -6,7 +6,7 @@
 extern const u8 data_DllUSGymFire_00002008[];
 
 Unk_DllUSGymFire_vtable_00002208::Unk_DllUSGymFire_vtable_00002208(Unk_Pokecen_Owner *owner)
-    : m_4(owner), m_10(0)
+    : Unk_iface_field_FieldUniqueSequence(owner), m_10(0)
 {
     m_8 = owner;
     Unk_main_Heap *heap = owner->m_04;
