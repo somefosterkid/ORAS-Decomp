@@ -5115,7 +5115,7 @@ DllField,00001C78,DllUSBigFourDragon,000001D0,000001D0,Unk_DllUSBigFourDragon_vt
 DllField,00001C80,DllUSMirror,00000388,00000388,f_DllUSMirror_00000388,anon,same
 DllField,00001C88,DllUSGymEsper,00001288,00001288,f_DllUSGymEsper_00001288,anon,same
 DllField,00001C90,DllUSPassage,000013E4,000013E4,f_DllUSPassage_000013E4,anon,same
-DllField,00001C98,DllUSPassage,00001EF0,00001EF0,f_DllUSPassage_00001EF0,anon,same
+DllField,00001C98,DllUSPassage,00001EF0,00001EF0,_ZN32Unk_DllUSPassage_vtable_000034E0C1EP17Unk_Pokecen_Owner,anon,same
 DllField,00001CA0,DllUSGymElec,00003EC4,00003EC4,f_DllUSGymElec_00003EC4,anon,same
 DllField,00001CA8,DllUSPokecen,0000092C,0000092C,_ZN32Unk_DllUSPokecen_vtable_00001094C1EP17Unk_Pokecen_Owner,anon,same
 DllField,00001CB0,DllUSSecretBase,0000E27C,0000E27C,f_DllUSSecretBase_0000E27C,anon,same
