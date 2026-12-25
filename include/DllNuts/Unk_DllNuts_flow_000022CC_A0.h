@@ -3,6 +3,9 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include "Unk_main_LytUtil.h"
+
+struct Unk_main_LytHolder;
 
 // g6t272 typeclus.py: the argument class of 8 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 2600/0 328/0 22CC/0 318/0 320/0 48BC/0 244C/0 4F04/0
@@ -16,8 +19,9 @@ struct Unk_DllNuts_flow_000022CC_A0_Entry {
 };
 
 struct Unk_DllNuts_flow_000022CC_A0 {
-    u8 m_pad0[0xC];
-    u32 m_c;
+    u32 m_0;
+    Unk_main_LytUtil m_lyt;      // +0x4
+    Unk_main_LytHolder *m_c;     // +0xc
     u8 m_pad1[0x4];
     s32 m_14;
     u8 m_18;
