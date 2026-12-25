@@ -8,6 +8,7 @@ _ZN26Unk_DllBattle_4DE0C_Step60C1EP13Unk_main_HeapPvS1_S1_ = DllBattle:0x0005F45
 _ZN26Unk_DllBattle_4DE0C_Step5CC1EP13Unk_main_HeapPvS1_S1_ = DllBattle:0x0005F684
 _ZN26Unk_DllBattle_4DE0C_Step58C1EP13Unk_main_HeapPvS1_S1_ = DllBattle:0x000600D8
 _ZN26Unk_DllBattle_4DE0C_Step54C1EP13Unk_main_HeapPvS1_S1_ = DllBattle:0x00060404
+_ZN15Unk_Vec3StepperC1EPK9Unk_Vec3iS2_iP13Unk_main_Heap = DllBattle:0x00061554
 f_DllBattle_0006302C = DllBattle:0x0006302C
 f_DllBattle_00063610 = DllBattle:0x00063610
 _ZN27Unk_DllBattle_00064484_BaseC1Ev = DllBattle:0x00064484

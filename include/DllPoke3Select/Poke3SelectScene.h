@@ -105,7 +105,11 @@ struct Poke3SelectSceneOwner {
     void *m_38;  // the 3D scene the models are added to
 };
 struct Poke3SelectViewInfo {
-    u8 unk_0[0x10];
+    u8 unk_0[4];
+    u32 m_4;   // +4: goes to UIView::m_58 and to the message window
+    void *m_8;  // +8: the archive of the model files
+    u32 m_c;   // +0xc: the archive of the layouts
+
     Poke3SelectTextures *m_10;
     Poke3SelectSceneOwner *m_14;
 };

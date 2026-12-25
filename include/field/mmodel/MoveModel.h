@@ -38,12 +38,7 @@ struct Unk_MoveModel_Probe {
 // the object behind MoveModelBase::ptr_8a0: +0x7C is the id its queries take (0x003EF460 / 0x003F23D4)
 struct Unk_GameDataRef3F0E34;
 struct Unk_main_003F8154_Part;   // the effect owner DllField fills in at +0x36C0 (freed by sub_main_0019C708)
-struct Unk_MoveModel_Owner8B4 {
-    u8 unk_0[4];
-    Unk_GameDataRef3F0E34* m_4;  // +0x04
-    u8 unk_8[0x36B8];
-    Unk_main_003F8154_Part* m_36c0;  // +0x36C0: asked for a running effect by id and model (0x003FA74C)
-};
+struct Unk_MoveModel_Owner8B4;   // the owner of the models, below MoveModel
 
 // the object behind MoveModel::ptr_8b8: its +0x2C goes to the action command setup (0x003F86C0)
 struct Unk_MoveModel_Link8B8 {
@@ -169,5 +164,69 @@ public:
 } }
 
 typedef char MoveModel_size_is_0xAB0[sizeof(field::mmodel::MoveModel) == 0xAB0 ? 1 : -1];
+
+// the first table of the file at Unk_MoveModel_Owner8B4::m_3b04: the model ids that have an entry of their own
+struct Unk_MoveModel_IdList {
+    u16 m_count;
+    s32 m_ids[1];                             // m_count ids
+
+    s32 GetId(s32 i) const { return m_ids[i]; }
+};
+
+// MoveModelBase::flags_04 by bit number. A static function and a mask made in its own statement give the game's order
+// (ldr; mov #1; bics; moveq #1; movne #0; teq #1 in 0x003F62D4); as a member function the mask leaves the loop.
+static inline bool IsMoveModelFlagOn(const field::mmodel::MoveModelBase* model, u32 bit) {
+    u32 mask = 1;
+    mask <<= bit;
+    return (model->flags_04.bits & mask) == mask;
+}
+
+// flag bit 0 clear: this slot of the owner's table holds no live model
+static inline bool IsMoveModelFree(const field::mmodel::MoveModelBase* model) {
+    bool isFree = !IsMoveModelFlagOn(model, 0);
+    return isFree;
+}
+
+// the owner of all move models (MoveModel::ptr_8b4). It keeps them in one table and walks it for lookups by key
+// (0x003F62D4, 0x003F6800, 0x003F6A88, 0x003F663C). Offsets from the code named at each member.
+struct Unk_MoveModel_Owner8B4 {
+    u8 unk_0[4];
+    Unk_GameDataRef3F0E34* m_4;               // +0x04
+    u8 unk_8[0x3694];
+    field::mmodel::MoveModel* m_models_369c;  // +0x369C: the model table
+    u16 m_modelMax_36a0;                      // +0x36A0: its length
+    u8 unk_36a2[0xA];
+    u16 m_36ac;                               // +0x36AC: count of models with flag bit 19 (0x003F6FD4)
+    u8 unk_36ae[2];
+    Unk_BitFlag m_flags_36b0;                 // +0x36B0
+    u8 unk_36b4[0xC];
+    Unk_main_003F8154_Part* m_36c0;           // +0x36C0: asked for a running effect by id and model (0x003FA74C)
+    u8 unk_36c4[0x438];
+    u8 m_loading_3afc;                        // +0x3AFC: set by 0x003F6F48 while the archive data loads
+    u8 unk_3afd[7];
+    void* m_3b04;                             // +0x3B04: loaded file (0x003F721C), freed by 0x003F6A88
+    void** m_3b08;                            // +0x3B08: [0] = the id list, [1 + i] = the data of its id i (0x003F6800); freed by 0x003F6A88
+    u8 unk_3b0c[4];
+    Unk_MoveModel_IdList* m_3b10;             // +0x3B10: the id list in use, 0 = none (0x003F6800)
+    s32 m_3b14;                               // +0x3B14: file index in the archive (0x003F6F48)
+    s32 m_3b18;                               // +0x3B18: entry count (0x003F6F48)
+    u8 m_loaded_3b1c;                         // +0x3B1C: set by 0x003F6F48
+    u8 m_started_3b1d;                        // +0x3B1D: set by 0x003F6800, cleared by 0x003F6A88
+
+    // table i of the loaded file
+    void* GetTable(s32 i) { return m_3b08[i]; }
+};
+
+static inline u32 GetMoveModelMax(const Unk_MoveModel_Owner8B4* owner) { return owner->m_modelMax_36a0; }
+
+// the live model with this primary key, 0 = none
+static inline field::mmodel::MoveModel* FindMoveModel(Unk_MoveModel_Owner8B4* owner, s32 key) {
+    for (u32 i = 0; i < GetMoveModelMax(owner); i++) {
+        if (!IsMoveModelFree(&owner->m_models_369c[i]) && owner->m_models_369c[i].key_0c == key) {
+            return &owner->m_models_369c[i];
+        }
+    }
+    return 0;
+}
 
 #endif

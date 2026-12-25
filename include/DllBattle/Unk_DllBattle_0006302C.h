@@ -2,30 +2,7 @@
 #define DLLBATTLE_UNK_DLLBATTLE_0006302C_H
 
 #include "types.h"
-
-struct Unk_DllBattle_0006302C_Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-    Unk_DllBattle_0006302C_Vec3() {}
-    Unk_DllBattle_0006302C_Vec3(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    Unk_DllBattle_0006302C_Vec3 &operator=(const Unk_DllBattle_0006302C_Vec3 &o)
-    {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
-struct Unk_DllBattle_0006302C_Vec4 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-    Unk_DllBattle_0006302C_Vec4() {}
-    Unk_DllBattle_0006302C_Vec4(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
-};
+#include "Vec3.h"
 
 struct Unk_DllBattle_0006302C_F4;
 struct Unk_DllBattle_0006302C_F8;
@@ -47,36 +24,22 @@ struct Unk_DllBattle_0006302C_12C {
     u8 unk_20[0x2A];
     u16 m_4a;
     u8 unk_4c[0x104];
-    Unk_DllBattle_0006302C_Vec3 m_150;
-    Unk_DllBattle_0006302C_Vec3 m_15c;
-    Unk_DllBattle_0006302C_Vec3 m_168;
-};
+    Vec3 m_150;
+    Vec3 m_15c;
+    Vec3 m_168;
 
-struct Unk_DllBattle_0006302C_Tail {
-    Unk_DllBattle_0006302C_100 *m_00;
-    u8 m_04;
-    u8 unk_05[3];
-    s32 m_08;
-    u8 unk_0c[0xC];
-    f32 m_18;
-    f32 m_1c;
-    f32 m_20;
-    f32 m_24;
-    u8 unk_28[4];
-    Unk_DllBattle_0006302C_12C *m_2c;
-    u8 m_30;
-    u8 unk_31[0x14];
-    u8 m_45;
-    u8 m_46;
+    void SetPosition(const Vec3 &v) { m_150.x = v.x; m_150.y = v.y; m_150.z = v.z; }
+    void SetScale(const Vec3 &v) { m_15c.x = v.x; m_15c.y = v.y; m_15c.z = v.z; }
+    void SetRotation(const Vec3 &v) { m_168.x = v.x; m_168.y = v.y; m_168.z = v.z; }
 };
 
 struct Unk_DllBattle_0006302C {
     virtual void v00();
     virtual void v01();
-    virtual const Unk_DllBattle_0006302C_Vec3 *v02();
+    virtual const Vec3 *v02();
     virtual void v03();
     virtual void v04();
-    virtual const Unk_DllBattle_0006302C_Vec3 *v05();
+    virtual const Vec3 *v05();
     virtual void v06();
     virtual void v07();
     virtual void v08();
@@ -89,7 +52,7 @@ struct Unk_DllBattle_0006302C {
     virtual void v15();
     virtual void v16();
     virtual void v17();
-    virtual void v18(Unk_DllBattle_0006302C_Vec3 *out);
+    virtual void v18(Vec3 *out);
     virtual void v19();
     virtual void v20();
     virtual void v21();
@@ -100,7 +63,7 @@ struct Unk_DllBattle_0006302C {
     virtual void v26();
     virtual void v27();
     virtual void v28();
-    virtual void v29(Unk_DllBattle_0006302C_Vec3 *out);
+    virtual void v29(Vec3 *out);
     virtual void v30();
     virtual void v31();
     virtual void v32();
@@ -136,7 +99,21 @@ struct Unk_DllBattle_0006302C {
     Unk_DllBattle_0006302C_F4 *m_f4;
     Unk_DllBattle_0006302C_F8 *m_f8;
     u8 unk_0fc[4];
-    Unk_DllBattle_0006302C_Tail m_100;
+    Unk_DllBattle_0006302C_100 *m_100;
+    bool m_104;
+    u8 unk_105[3];
+    s32 m_108;
+    u8 unk_10c[0xC];
+    f32 m_118;
+    f32 m_11c;
+    f32 m_120;
+    f32 m_124;
+    u8 unk_128[4];
+    Unk_DllBattle_0006302C_12C *m_12c;
+    bool m_130;
+    u8 unk_131[0x14];
+    bool m_145;
+    bool m_146;
 };
 
 #endif

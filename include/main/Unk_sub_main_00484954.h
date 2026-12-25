@@ -7,6 +7,7 @@
 #include "main/Unk_sub_main_004CC584_Arg0.h"
 
 struct Unk_sub_main_00484954_Slot {
+    Unk_sub_main_00484954_Slot();  // DllField:0x000D8E5C
     Unk_sub_main_004CC584_Arg0 *m_anim00;
     f32 m_weight04;
     f32 m_end08;     // the slot is released once m_frame14 reaches it (when positive)

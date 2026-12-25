@@ -31,9 +31,15 @@ struct Unk_DllTrialHouseResult_Record_00001168 {
     u16 m_14[1];
 };
 
-struct Unk_DllTrialHouseResult_Slot_00001168 {
+// one Pokemon as its icon needs it, copied whole into a slot (0x00001C00); the callers fill the entry
+struct Unk_DllTrialHouseResult_Mon_00001168 {
     Unk_DllTrialHouseResult_Entry_00001168 m_0;
     Unk_DllTrialHouseResult_Stamp_00001168 m_4;
+    Unk_DllTrialHouseResult_Mon_00001168() { m_4.m_0 = 0; m_4.m_1 = 0; m_4.m_4 = 0; }
+};
+
+// a shown Pokemon: the record itself, then its pane and two flags
+struct Unk_DllTrialHouseResult_Slot_00001168 : public Unk_DllTrialHouseResult_Mon_00001168 {
     void *m_c;
     u8 m_10;
     u8 m_11;

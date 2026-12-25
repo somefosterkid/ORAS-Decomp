@@ -8,7 +8,8 @@
 struct Unk_FloatPair {
     f32 m_x;
     f32 m_y;
-    Unk_FloatPair(f32 x, f32 y) : m_x(x), m_y(y) {}
+    // forced: files built for size (//@flags: Os) store the floats directly as well (DllField 0x000EB228, 0x000EB104)
+    __forceinline Unk_FloatPair(f32 x, f32 y) : m_x(x), m_y(y) {}
 };
 
 // Position, scale (1, 1) and rotation of a layout, as file-scope tables of DllNuts and DllBattle build it, and one

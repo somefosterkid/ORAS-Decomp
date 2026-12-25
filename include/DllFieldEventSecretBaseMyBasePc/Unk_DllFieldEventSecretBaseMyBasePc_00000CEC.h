@@ -2,7 +2,9 @@
 #define INCLUDE_UNK_DLLFIELDEVENTSECRETBASEMYBASEPC_00000CEC_H
 #include "types.h"
 #include "DllFieldEventSecretBaseMyBasePc/Unk_DllFieldEventSecretBaseMyBasePc_0000226C.h"
+#include "DllFieldEventSecretBaseMyBasePc/Unk_DllFieldEventSecretBaseMyBasePc_PcEvent.h"
 
+// the message formatter (code.bin 0x00120D18, 0x28 bytes): holds the arguments of a text and expands it into a StrBuf
 struct Unk_SecretBaseMyBasePc_StrBuf {
     void *m_0;
     void *m_4;
@@ -35,16 +37,13 @@ struct Unk_SecretBaseMyBasePc_UiWork {
     Unk_SecretBaseMyBasePc_Messages *m_60;
     Unk_SecretBaseMyBasePc_Layout *m_64;
 };
-struct Unk_SecretBaseMyBasePc_Child {
-    void *m_0;
-    void *m_4;
-};
 struct Unk_SecretBaseMyBasePc_PcWork {
     u8 pad_0[0x20];
     u32 m_20;
     u8 pad_24[0x20];
-    Unk_SecretBaseMyBasePc_Child *m_44;
-    u8 pad_48[0x18];
+    Unk_PcEvent_Slot *m_44;
+    Unk_PcEvent_List *m_48;
+    u8 pad_4C[0x14];
     u16 m_60;
     u8 pad_62[0x2];
     Unk_SecretBaseMyBasePc_StrBuf *m_64;
@@ -54,12 +53,16 @@ struct Unk_SecretBaseMyBasePc_PcWork {
     Unk_SecretBaseMyBasePc_UiWork *m_74;
     void *m_78;
 };
+// the state behind the goods menu (RTTI: StateGoodsMenu)
 struct Unk_SecretBaseMyBasePc_Pc {
     u8 pad_0[0x4];
     Unk_SecretBaseMyBasePc_PcWork *m_4;
-    u8 pad_8[0x8];
-    f32 m_10;
-    u8 pad_14[0x8];
+    u8 m_8;     // step of the update
+    u8 m_9;     // place of the piece that is being loaded, 0xff: none
+    s32 m_C;    // item shown last
+    f32 m_10;   // turn of the piece shown
+    bool m_14;  // the help window is wanted
+    u32 m_18;   // frames since then
     Unk_SecretBaseMyBasePc_StrBuf *m_1C;
     Unk_SecretBaseMyBasePc_StrBuf *m_20;
     Unk_SecretBaseMyBasePc_StrBuf *m_24[0x33];

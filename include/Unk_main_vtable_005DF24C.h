@@ -83,10 +83,11 @@ public:
     void *m_278;  // +0x278, the pad input 004C86EC / 004C863C test
     u8 unk_27C[0x10];
     u32 m_28c;  // +0x28c, classgrow: game access sites
-    u8 unk_290[0x8];
+    u32 m_290;  // +0x290, DllField:0x0005A3E0 stores six words from +0x28c on
+    u32 m_294;  // +0x294
     s32 m_298;  // +0x298, ThankYouState hands it to 003E5BFC
     u32 m_29c;  // +0x29c, classgrow: game access sites
-    u8 unk_2A0[0x4];
+    u32 m_2a0;  // +0x2a0
     u8 m_2a4;  // +0x2a4, 1 fn
     u8 m_2a5;  // +0x2a5, 1 fn
     u8 unk_2A6[0x6];
@@ -95,7 +96,8 @@ public:
     Unk_main_vtable_005DE89C *m_2b4;  // classgrow: game access sites: was void *
     void *m_2b8;  // +0x2b8, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void *m_2bc;  // +0x2bc, cleared by the constructor
-    u8 unk_2C0[4];  // the event's allocation is 0x2c4 bytes (DllField:0x00052DE8)
+    u16 m_2c0;  // +0x2c0, set with m_2c2 and m_2bc by code.bin 0x003E5410
+    u16 m_2c2;  // +0x2c2; the event's allocation is 0x2c4 bytes (DllField:0x00052DE8)
 };
 
 // 32-bit layout: 0x2c4 bytes (DllField allocation sites)

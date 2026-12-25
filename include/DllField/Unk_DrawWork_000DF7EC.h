@@ -4,6 +4,8 @@
 #include "types.h"
 #include "Vec3.h"
 
+struct Unk_DllField_RideObj;
+
 struct Unk_DrawWork_000DF7EC {
     void *field_00;
     struct Unk_DrawOwner *field_04;
@@ -15,7 +17,7 @@ struct Unk_DrawWork_000DF7EC {
     Vec3 m_10;                  // the last up vector
     struct Unk_DrawStep {
         u32 m_step;
-        void *m_obj;
+        Unk_DllField_RideObj *m_obj;
     } field_1C;
 };
 

@@ -32,7 +32,8 @@ struct Unk_main_flow_003A84CC_A0 {
     Unk_main_flow_003A84CC_A0 *m_b4;         // parent
     u8 m_pad1[0x4];
     const Vec4 *m_bc;                        // rest rotation (quaternion), 0x003BD9C0
-    u8 m_pad3[0x6];
+    const char *m_c0;                        // name of the model joint it follows (0x003BED24), or 0
+    u8 m_pad3[0x2];
     u8 m_c6;                                 // child count of the run that starts here
     u8 m_c7;                                 // the scale is animated
     union {
@@ -44,7 +45,15 @@ struct Unk_main_flow_003A84CC_A0 {
     Vec3 m_108;                              // blended translation
     Unk_main_flow_Motion *m_114;
     Unk_Interest003C31B0 *m_118;             // the look-at link that turns this joint (0x003C31B0 makes it), or 0
-    u8 m_pad2[0x4];
+    u8 m_11c;                                // number of the model joint
+    u8 m_pad2[0x3];
+};
+
+// the two joints 0x003BE1A8 and 0x003BE00C work on: the one rebuilt and the one it reads
+struct Unk_JointPair003BE1A8 {
+    u8 m_0[0x8];
+    Unk_main_flow_003A84CC_A0 *m_8;
+    Unk_main_flow_003A84CC_A0 *m_c;
 };
 
 #endif

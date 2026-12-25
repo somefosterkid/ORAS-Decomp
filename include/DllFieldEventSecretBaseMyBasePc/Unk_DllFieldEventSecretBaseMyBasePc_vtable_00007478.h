@@ -16,6 +16,8 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007478_Poly {
 //   base ...::IState at +0x0
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007478 : public Unk_iface_field_secretBase_layout_IState {
 public:
+    __forceinline Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007478(void *owner, u8 a2 = 0, u8 a3 = 1)  // inlined at 0x000046B0
+        : m_4(owner), m_8(a2), m_a(0), m_c(0), m_e(a3) {}
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

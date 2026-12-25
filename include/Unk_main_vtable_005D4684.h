@@ -19,10 +19,10 @@ public:
     virtual void vf5();  // slot 5 (overrides the base)
     u8 m_18;  // +0x18, 1 fn
     u8 unk_19[0x3];
-    void * m_1c;  // +0x1c, 1 fn
+    f32 m_1c;  // +0x1c, 1 fn
     u16 m_20;  // +0x20, 1 fn
     u8 unk_22[0x2];
-    u32 m_24;  // +0x24, 1 fn
+    f32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
     void * m_2c;  // +0x2c, 1 fn
     void * m_30;  // +0x30, 1 fn

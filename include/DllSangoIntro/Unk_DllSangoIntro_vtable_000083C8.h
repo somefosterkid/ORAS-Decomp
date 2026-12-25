@@ -6,6 +6,7 @@
 #include "Unk_main_vtable_005DD490.h"
 #include "Unk_main_Member3A7FF0.h"
 #include "DllSangoIntro/Unk_DllSangoIntro_vtable_000083F4.h"
+#include "DllSangoIntro/Unk_DllSangoIntro_vtable_00008320.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSangoIntro_vtable_000083C8_Poly {
@@ -28,6 +29,8 @@ struct Unk_DllSangoIntro_vtable_000083C8_Poly {
     virtual void vf16(u32 a1);
 };
 
+struct Unk_SangoIntro_Demo;
+
 // module DllSangoIntro; vtable of 9 slots
 // RTTI: ...::IntroProc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
@@ -43,7 +46,8 @@ public:
     virtual void vf8();  // slot 8
     u8 unk_18[0x4];
     void * m_1c;  // +0x1c, 2 fn
-    u8 unk_20[0xc];
+    Unk_main_Heap *m_20;  // +0x20
+    u8 unk_24[0x8];
     Unk_DllSangoIntro_vtable_000083C8_Poly *m_2c;  // +0x2c, 4 fn, slots called 0x4
     Unk_main_vtable_005DD490 m_30;  // +0x30..0x48, app::util::Heap, destroyed by the destructor
     u32 m_48;  // +0x48, 4 fn
@@ -54,18 +58,18 @@ public:
     u8 unk_5C[0x4];
     u32 m_60;  // +0x60, 2 fn
     u32 m_64;  // +0x64, 1 fn
-    u32 m_68;  // +0x68, 1 fn
+    s32 m_68;  // +0x68, 1 fn
     u32 m_6c;  // +0x6c, 9 fn
     void * m_70;  // +0x70, 2 fn
     Unk_main_Member3A7FF0 m_74;  // +0x74, destroyed by the destructor
     u8 unk_75[0x3];
-    void * m_78;  // +0x78, 2 fn
-    void * m_7c;  // +0x7c, 5 fn
+    void * m_78;  // +0x78 (owned), 2 fn
+    Unk_SangoIntro_Demo *m_7c;  // +0x7c, 5 fn (owned)
     Unk_DllSangoIntro_vtable_000083C8_Poly *m_80;  // +0x80, 3 fn, slots called 0x4,0x8,0x10
     void * m_84;  // +0x84, 3 fn
     void * m_88;  // +0x88, 4 fn
     Unk_DllSangoIntro_vtable_000083C8_Poly *m_8c;  // +0x8c, 2 fn, slots called 0x4,0x10,0x14,0x18,0x1c,0x20,0x24,0x28,0x2c,0x30,0x34,0x38,0x3c,0x40
-    Unk_DllSangoIntro_vtable_000083C8_Poly *m_90;  // +0x90, 3 fn, slots called 0x4
+    Unk_DllSangoIntro_vtable_00008320 *m_90;  // +0x90, 3 fn (IntroMsg)
     Unk_DllSangoIntro_vtable_000083C8_Poly *m_94;  // +0x94, 2 fn, slots called 0x4,0x10,0x14,0x18,0x1c,0x20,0x24,0x28,0x2c,0x30,0x34,0x38,0x3c,0x40
     u32 m_98;  // +0x98, 1 fn
     u32 m_9c;  // +0x9c, 1 fn

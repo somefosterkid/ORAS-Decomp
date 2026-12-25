@@ -34,7 +34,7 @@ extern "C" void sub_main_0040F348(Stamp *date);
 extern "C" Unk_PoolAlloc **sub_main_0040B000(void);
 
 
-extern "C" bool sub_main_0041392C(void **out, u32 *outSize, u32 data, u32 size, const Stamp *now)
+extern "C" bool sub_main_0041392C(void **out, u32 *outSize, const void *data, u32 size, const Stamp *now)
 {
     *out = 0;
     *outSize = 0;

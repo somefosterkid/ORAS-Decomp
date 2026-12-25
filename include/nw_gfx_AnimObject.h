@@ -27,9 +27,9 @@ public:
     AnimObject(os::IAllocator *allocator, AnimType type) : m_Allocator(allocator), m_AnimGroup(0), m_AnimType(type) {}
     virtual ~AnimObject() = 0;                                          // slots 0,1
     virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const = 0;  // slot 2
-    virtual void vf3(s32 a1) = 0;                                       // slot 3
-    virtual void vf4() = 0;                                             // slot 4
-    virtual void vf5() = 0;                                             // slot 5
+    virtual bool Bind(AnimGroup *group) = 0;                            // slot 3 (code.bin 0x002FDBD0)
+    virtual void vf4() = 0;                                             // slot 4: no group
+    virtual void vf5() = 0;                                             // slot 5: the next frame
     virtual const void *GetResult(void *target, s32 member) = 0;        // slot 6
     virtual bool HasMemberAnim(s32 member) = 0;                         // slot 7
     virtual void UpdateCache() = 0;                                     // slot 8

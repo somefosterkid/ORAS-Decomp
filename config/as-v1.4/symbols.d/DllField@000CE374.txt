@@ -1,0 +1,2 @@
+# DllField@000CE374: names for match.py (tools/g6/symbols.py add)
+_ZN26Unk_sub_main_00484954_SlotC1Ev = DllField:0x000D8E5C

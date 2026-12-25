@@ -84,6 +84,14 @@ struct BtlActorReturnWork {
     Unk_DllBattle_Actor *m_actor;  // +0x08
 };
 
+// Task sub_DllBattle_0007E71C: one of the view's cameras moving to a new eye, target and angle.
+struct BtlViewCameraWork : public BtlTaskWork {
+    s32 m_index;                    // +0x08: the camera
+    Unk_Vec3StepperBase *m_eye;     // +0x0c
+    Unk_Vec3StepperBase *m_target;  // +0x10
+    BtlFloatTrack *m_angle;         // +0x14
+};
+
 // The argument of 0x00089AE0.
 struct BtlActorReturnArg {
     u32 m_0;

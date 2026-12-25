@@ -50,7 +50,7 @@ template <int N> __forceinline bool GrowNodes(SceneNodeLists *lists, s32 capacit
         return true;
     }
     if (lists->m_Arrays[N].m_Allocator == 0 ||
-        (lists->m_Arrays[N].m_SizeWord & 0xC0000000) != (static_cast<u32>(nw::ut::ARRAY_VARIABILITY) << 30)) {
+        (lists->m_Arrays[N].m_Size.m_Word & 0xC0000000) != (static_cast<u32>(nw::ut::ARRAY_VARIABILITY) << 30)) {
         return false;
     }
     SceneNode **elements = static_cast<SceneNode **>(lists->m_Arrays[N].m_Allocator->Alloc(sizeof(SceneNode *) * capacity, 0x20));
@@ -67,7 +67,7 @@ template <int N> __forceinline bool GrowNodes(SceneNodeLists *lists, s32 capacit
     }
     lists->m_Arrays[N].m_End = elements + size;
     lists->m_Arrays[N].m_Elements = elements;
-    SceneNodeArray::SetCapacityBits(lists->m_Arrays[N].m_SizeWord, capacity);
+    SceneNodeArray::SetCapacityBits(lists->m_Arrays[N].m_Size.m_Word, capacity);
     return true;
 }
 template <int N> __forceinline void StoreNode(SceneNodeLists *lists, SceneNode *node) {

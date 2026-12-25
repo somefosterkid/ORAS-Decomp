@@ -1117,6 +1117,7 @@ code.bin 004C09D4  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,pr
 code.bin 004C1990  # scope g6t893 as:prev,push or:prev,push
 code.bin 004C23E0
 code.bin 004C255C  # scope g6t893 as:btail,prev or:btail,prev
+code.bin 004C25B0
 code.bin 004C26FC  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 004C44C8  # scope g6t893 as:prev,push or:prev,push
 code.bin 004C4664  # scope g6t893 as:btail,mparent,prev or:btail,mparent,prev

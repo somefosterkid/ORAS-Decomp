@@ -17,6 +17,7 @@ extern "C" UNK_VALUE_IN_REGS Unk_UDiv64_0016FACC sub_main_0016FACC(u64 n, u64 d)
 struct Unk_HeapOwner_00340E18 {
     u32 m_0;
     Unk_main_Heap *m_4;
+    Unk_main_Heap *Get4() const;  // removed getter of m_4
 };
 // The 0x28-byte record that code.bin 0x004E7328 copies out of its object; 0x00340E18 reads the fields
 struct Unk_Rec28_004E7328 {

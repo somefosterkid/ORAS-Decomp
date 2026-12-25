@@ -65,7 +65,15 @@ struct Btl_RequestItem : Btl_RequestValue {
 // how long a condition lasts, packed in a word. A struct: the functions that make one return it by value, and
 // a request's is stored before the fields after it.
 struct Btl_Condition {
-    u32 raw;
+    union {
+        u32 raw;
+        struct {
+            u32 type : 3;    // 2: ends after some turns (0x000A8754 reads types 2 and 4 so)
+            u32 turns : 6;
+            u32 value : 16;  // 0x00077808 reads it
+            u32 rest : 7;
+        };
+    };
 };
 
 struct Btl_RequestCondition : Btl_Request {

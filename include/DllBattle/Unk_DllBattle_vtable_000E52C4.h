@@ -5,6 +5,7 @@
 #include "types.h"
 #include "DllBattle/BtlvUiWork.h"
 #include "DllBattle/BtlFxLink.h"
+#include "DllBattle/BtlMessageWait.h"
 #include "iface/Unk_iface_print_MsgCallback.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -121,7 +122,7 @@ public:
     Unk_DllBattle_vtable_000E52C4_Poly *m_10;  // +0x10, 3 fn, slots called 0x4,0x8,0x14
     Unk_DllBattle_vtable_000E52C4_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
     Unk_DllBattle_FxLink m_18;
-    u8 m_c8;  // +0xc8, 1 fn
+    s8 m_c8;  // +0xc8: the text is still running
     u8 m_c9;  // +0xc9, 1 fn
     u8 m_ca;  // +0xca, 1 fn
     u8 m_cb;  // +0xcb, 1 fn
@@ -130,8 +131,14 @@ public:
     u32 m_d0;  // +0xd0, 1 fn
     u32 m_d4;  // +0xd4, 1 fn
     u8 m_d8;  // +0xd8, 1 fn
-    u32 m_dc;
+    BtlMessageWait *m_dc;  // +0xdc
     u8 m_e0;  // +0xe0, 1 fn
+    s32 Update() {
+        if (m_dc == 0) return m_c8;
+        if (!m_dc->IsEnd(m_e0)) return 1;
+        m_dc = 0;
+        return m_c8;
+    }
 };
 
 // 32-bit layout: at least 0xe1 bytes (highest member seen); allocation sites disagree or are absent

@@ -40,6 +40,47 @@ struct Unk_ResTransformAnimRef {
     Unk_ResTransformAnim *m_Ptr;
 };
 
+// the kinds of member animation (m_Type; code.bin 0x004C2D88 switches over them)
+enum ResMemberAnimType {
+    MEMBER_ANIM_FLOAT = 0,
+    MEMBER_ANIM_INT = 1,
+    MEMBER_ANIM_BOOL = 2,
+    MEMBER_ANIM_VECTOR2 = 3,
+    MEMBER_ANIM_VECTOR3 = 4,
+    MEMBER_ANIM_TRANSFORM = 5,
+    MEMBER_ANIM_RGBA_COLOR = 6,
+    MEMBER_ANIM_TEXTURE = 7
+};
+
+// a curve slot of an integer animation: the constant value or a self-relative offset to the curve
+union ResIntCurveSlot {
+    s32 m_Value;
+    s32 m_Offset;
+};
+
+// the animation of one member: the kind and up to four curves behind the common head. m_Flags: one bit per curve = it is a
+// constant, then one bit per curve = there is none
+struct ResMemberCurves {
+    u32 m_Flags;     // +0x00
+    s32 m_04;
+    s32 m_Type;      // +0x08: ResMemberAnimType
+    union {
+        Unk_AnimCurveSlot m_Curves[4];   // +0x0c: float, vector, colour
+        ResIntCurveSlot m_IntCurve;      // +0x0c: integer
+        s32 m_BoolCurveOffset;           // +0x0c: bool (the constant is bit 1 of m_Flags)
+        struct {
+            Unk_AnimCurveSlot m_IndexCurve;   // +0x0c: which texture
+            s32 m_TextureCount;               // +0x10
+            s32 m_TexturesOffset;             // +0x14: to a table of self-relative offsets
+        } m_Texture;
+    };
+};
+
+// the handle to it: one pointer, passed by address
+struct ResMemberCurvesRef {
+    const ResMemberCurves *m_Ptr;
+};
+
 // the transform the evaluator builds in the caller's buffer: identity, unit scale
 struct Unk_NewTransform : public CalculatedTransform {
     Unk_NewTransform() {
@@ -47,7 +88,9 @@ struct Unk_NewTransform : public CalculatedTransform {
         m_Scale.x = 1.0f;
         m_Scale.y = 1.0f;
         m_Scale.z = 1.0f;
-        m_Flags.bits = 0x801;
+        Unk_BitFlag flags;
+        flags.bits = 0x801;
+        m_Flags = flags;
     }
 };
 

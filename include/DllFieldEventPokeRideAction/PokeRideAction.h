@@ -17,11 +17,14 @@ struct RideOwned { virtual ~RideOwned(); u8 m_unk04[8]; };
 typedef Unk_main_vtable_005DDFBC RideSlot;
 typedef Unk_main_vtable_005DE154 RideModel;
 // destructor is code.bin 0x0047C044
-struct RideAnimCtrl { ~RideAnimCtrl(); u8 m_unk00[0xD4]; };
+struct RideAnimCtrl { RideAnimCtrl(); ~RideAnimCtrl(); u8 m_unk00[0xD4]; };
+
+// one pointer, cleared by its constructor (0x0011EC58), released by 0x003A7FF0
+struct RideHandle { void* m_data; RideHandle(); ~RideHandle(); };
 
 // RTTI EventPokeRideAction (vtable 0x104C); base gamesystem::GameEvent
 struct PokeRideAction : public Unk_main_vtable_005D47C0 {
-    u8 m_unk18[4];
+    u32 m_18;
     RideSystem* m_system;     // 1c
     RideResource* m_resource; // 20
     u8 m_unk24[8];
@@ -34,8 +37,7 @@ struct PokeRideAction : public Unk_main_vtable_005D47C0 {
     RideOwned* m_ownedA;      // 38
     RideOwned* m_ownedB;      // 3c
     u32 m_40;
-    Unk_main_Member3A7FF0 m_44;
-    u8 m_unk45[3];
+    RideHandle m_44;
     RideModel m_models[6];    // 48
     RideSlot m_slots[5];      // 1c8
     u8 m_flags[5];            // 27c
@@ -44,6 +46,8 @@ struct PokeRideAction : public Unk_main_vtable_005D47C0 {
     f32 m_timeA;              // 358
     f32 m_timeB;              // 35c
 
+    // built by the field module (DllField:0x0001A5C8)
+    __forceinline PokeRideAction(void* heap) : Unk_main_vtable_005D47C0(heap), m_18(0) {}
     virtual ~PokeRideAction();
     void Init(RideContext* ctx);
     void Cleanup();
