@@ -1,6 +1,6 @@
 //! 0x001ED7EC sub_main_001ED7EC
 #include "types.h"
-#include "proto/sub_main_0010E090.h"
+#include "main/Unk_main_ArcCheckTypes.h"
 #include "proto/sub_main_0010EADC.h"
 #include "proto/sub_main_001EC9A0.h"
 #include "main/Unk_main_struct_001EC7D4.h"

@@ -4,10 +4,13 @@
 
 #include "types.h"
 
+struct Unk_main_Heap;
+struct Unk_main_EventContext;
+
 struct Unk_main_struct_001EC7D4 {
-    u8 unk_0[0x4];
-    s32 m_4;
-    s32 m_8;
+    Unk_main_Heap *m_0;
+    Unk_main_EventContext *m_4;
+    void *m_8;
     s8 m_c;
     u8 unk_D[0x3];
     s32 m_10;

@@ -1,7 +1,7 @@
 //@flags: O2
 //! 0x001EC844 sub_main_001EC844
 #include "types.h"
-#include "proto/sub_main_0010E090.h"
+#include "main/Unk_main_ArcCheckTypes.h"
 #include "proto/sub_main_001EABA4.h"
 #include "proto/sub_main_001EC9A0.h"
 #include "proto/sub_main_001EA198.h"
@@ -92,18 +92,18 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_main_001EC844(u8 *arg0) {
-    s32 temp_r0;
+    Unk_main_ExtArc *temp_r0;
     s32 temp_r0_2;
 
     if (M2C_FIELD(arg0, u8 *, 0xC) == 0) {
         return 0xA;
     }
-    temp_r0 = sub_main_0010E090(M2C_FIELD(arg0, s32 *, 4));
+    temp_r0 = sub_main_0010E090(M2C_FIELD(arg0, Unk_main_EventContext **, 4));
     if (sub_main_001EA3C8(temp_r0, 0, 0x64) == 0) {
         temp_r0_2 = sub_main_001EC9A0(arg0, sub_main_001EA198(temp_r0, 0, 0x64, 0x2E60), 0);
         if ((temp_r0_2 != 0) && (temp_r0_2 != 1)) {
             return temp_r0_2;
         }
     }
-    return sub_main_001EC9A0(arg0, sub_main_001EABA4(temp_r0, 0, 0x64, M2C_FIELD(arg0, s32 *, 8), 0x2E60), 1);
+    return sub_main_001EC9A0(arg0, sub_main_001EABA4(temp_r0, 0, 0x64, M2C_FIELD(arg0, void **, 8), 0x2E60), 1);
 }

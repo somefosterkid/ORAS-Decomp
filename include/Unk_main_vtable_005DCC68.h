@@ -22,7 +22,7 @@ public:
     virtual ~Unk_main_vtable_005DCC68();  // slots 2,3
     void *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     Unk_main_vtable_005DCC68_8 *m_8;  // +0x8, 1 fn  // fieldinfer: was u32, 3 fn (asm)
-    u32 m_c;  // +0xc, 1 fn
+    void *m_c;  // +0xc, 1 fn
     Unk_main_vtable_005D66D0 *m_10;  // +0x10, 4 fn  // fieldinfer: was u32, 7 fn (asm)
     Unk_main_flow_0047CCFC_A0 *m_14;  // +0x14, 3 fn  // fieldinfer: was u32, 7 fn (asm)
     u32 m_18;  // +0x18, 1 fn
