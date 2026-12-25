@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPokeList_00000634(s32 a0);
+struct Unk_QuadScene;
+
+extern "C" s32 sub_DllPokeList_00000634(Unk_QuadScene *a0);
 
 #endif

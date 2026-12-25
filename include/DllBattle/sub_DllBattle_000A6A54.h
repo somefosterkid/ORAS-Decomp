@@ -3,7 +3,7 @@
 #include "types.h"
 
 class Unk_main_vtable_005DE3BC;
-struct Unk_DllBattle_flow_000098E4_A2;
-extern "C" void sub_DllBattle_000A6A54(Unk_main_vtable_005DE3BC *text, u32 a1, Unk_DllBattle_flow_000098E4_A2 *a2);
+struct Unk_DllBattle_MsgTarget;
+extern "C" void sub_DllBattle_000A6A54(Unk_main_vtable_005DE3BC *text, u32 a1, const Unk_DllBattle_MsgTarget *a2);
 
 #endif

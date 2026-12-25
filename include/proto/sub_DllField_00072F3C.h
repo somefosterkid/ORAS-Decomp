@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" u8 ** sub_DllField_00072F3C(void *a0, s32 a1);
+struct Unk_DllField_PmnNavi;
+
+extern "C" Unk_DllField_PmnNavi *sub_DllField_00072F3C(void *a0, s32 a1);
 
 #endif

@@ -20,6 +20,8 @@ struct Unk_0050A5F8_State {
     u8 *m_buffer1C;
 };
 
+extern "C" Unk_0050A5F8_State data_005F63FC;
+
 struct Unk_0050A5F8_Block {
     u32 m_size;
     u8 *m_data;

@@ -20,7 +20,10 @@ struct FieldOwnerWorker {
 };
 
 struct FieldOwnerEntry {
-    u8 m_00[0xE4];
+    u8 m_00;             // in use (DllField:0x000D9F54)
+    u8 m_01[0x17];
+    u16 m_18;            // key looked up by DllField:0x000D9F54
+    u8 m_1a[0xE4 - 0x1a];
 };
 
 struct FieldOwner {

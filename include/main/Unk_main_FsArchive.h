@@ -21,7 +21,7 @@ struct Unk_main_FsPath {
 class Unk_main_FsArchive {
 public:
     virtual void vf0();
-    virtual void vf1();
+    virtual s32 vf1(void **handle, const Unk_main_FsPath &path);
     virtual s32 vf2(const Unk_main_FsPath &path);
     virtual s32 vf3(const Unk_main_FsPath &from, const Unk_main_FsPath &to);
     virtual s32 vf4(const Unk_main_FsPath &path);

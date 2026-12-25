@@ -2,7 +2,7 @@
 #include "types.h"
 #include "DllPokeList/sub_DllPokeList_00000694.h"
 #include "DllPokeList/Unk_DllPokeList_struct_00007C3C.h"
-#include "DllPokeList/Unk_DllPokeList_struct_00007C3C_3C.h"
+#include "DllPokeList/PokeListLayoutView.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -19,7 +19,7 @@ extern s32 data_DllPokeList_00011BA8;
 extern "C" void sub_DllPokeList_00008304(Unk_DllPokeList_struct_00007C3C *arg0, u32 arg1) {
     s32 var_r4;
     u32 var_r1;
-    Unk_DllPokeList_struct_00007C3C_3C *temp_r5;
+    PokeListLayoutView *temp_r5;
 
     var_r1 = arg1;
     temp_r5 = arg0->m_3c;

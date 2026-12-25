@@ -6,7 +6,7 @@
 
 // the three listener interfaces (RTTI names; one slot each)
 struct Unk_DllField_PMN_UiListener {
-    virtual void onUi();
+    virtual s32 onUi();  // DllField:0x0006C158 tests the result
 };
 struct Unk_DllField_PMN_UiRequest {
     virtual void onRequest(u32 request);

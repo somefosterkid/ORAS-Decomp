@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Unk_Deletable.h"
+#include "Unk_main_vtable_005E02E8.h"
 
 // Names are guesses; offsets are the game's.
 struct Unk_main_Heap;
@@ -27,7 +28,7 @@ public:
     u32 m_18;  // +0x18, classgrow: game access sites
     Unk_main_Heap *m_1c;  // +0x1c, classgrow: game access sites
     u32 m_20;
-    Unk_Deletable* m_24;
+    Unk_main_vtable_005E02E8* m_24;
     void *m_28;  // fieldinfer: +0x28, 3 fn (asm)
 };
 

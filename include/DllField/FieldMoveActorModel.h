@@ -5,19 +5,14 @@
 #include "types.h"
 #include "DllField/FieldMoveCtrl.h"
 #include "DllField/Unk_sub_DllField_00066028.h"
+#include "DllField/FieldEvMgr.h"
 
 struct FieldMoveNotify;   // what DllField:0x00090648 posts to
 
 class FieldMgr48;
 
-struct FieldMoveActorSys {
-    u8 pad_0[0x10];
-    FieldMgr48 *m_10;
-    u8 pad_14[4];
-    FieldMoveMapData *m_18;
-    u8 pad_1c[0x36C0 - 0x1C];
-    FieldMoveNotify *m_36c0;
-};
+// the manager object at +0x8b4 is the one FieldEvActor.h declares
+typedef struct FieldEvMgr FieldMoveActorSys;
 
 struct FieldMoveActor {
     u8 pad_0[0x87C];
