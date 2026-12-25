@@ -2,6 +2,7 @@
 #define UNK_MAIN_REGISTRY006124E0_H
 
 #include "types.h"
+#include "main/Unk_sub_main_00188828.h"
 
 // One 8-byte entry of the table the registry points to.
 struct Unk_main_Slot8 {
@@ -24,6 +25,9 @@ struct Unk_main_SlotTable {
     Unk_main_Slot8 m_54;
     u8 m_5c[0x40];
     Unk_main_Slot8 m_9c;
+    u8 m_a4[8];
+    Unk_sub_main_00188828 m_ac;   // per-thread value: code of the last error
+    Unk_sub_main_00188828 m_108;  // per-thread value: second word of the last error
 };
 
 struct Unk_NexHeap;

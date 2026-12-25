@@ -24,7 +24,7 @@ public:
     Unk_main_vtable_005D787C(Unk_main_vtable_005D787C_Poly *target);
     virtual ~Unk_main_vtable_005D787C();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
+    virtual void vf3(State state, Unk_main_0017874C_Result result, u32 store);  // slot 3
     virtual void vf4();  // slot 4
     u32 m_60;  // +0x60, 2 fn
     u32 m_64;  // +0x64, 2 fn
