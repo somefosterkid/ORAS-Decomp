@@ -7,11 +7,8 @@
 // g6t1186: types seen from DllField:0x000C62E0. Names unknown.
 typedef Unk_main_Heap Unk_DllField_C62E0_Heap;   // the heap of 000001F8 (import of 0x001235A8)
 struct Unk_DllField_C62E0_Res;
-// handle returned and passed by value (one pointer)
-struct Unk_DllField_C62E0_Node {
-    void *m_p;
-};
-struct Unk_DllField_C62E0_Src;
+struct Unk_main_CueReader;
+struct Unk_main_EventPlayer;
 
 struct Unk_DllField_C62E0_Pair {
     u32 m_0;
@@ -51,7 +48,7 @@ struct Unk_DllField_C62E0_Self {
     Unk_DllField_C62E0_Env *m_4;
     u32 m_8[55];
     Unk_DllField_C62E0_Res *m_E4;
-    Unk_DllField_C62E0_Src *m_E8;
+    Unk_main_EventPlayer *m_E8;
     u32 m_EC;
     Unk_DllField_C62E0_Table *m_F0;
     u32 m_F4[70];
@@ -61,11 +58,11 @@ struct Unk_DllField_C62E0_Self {
 extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);
 extern "C" void *sub_DllField_000004F0(Unk_DllField_C62E0_Res *res);
 extern "C" Unk_DllField_C62E0_Table *sub_DllField_000056B0(void *mem, Unk_DllField_C62E0_Heap *heap, u32 a, s32 n, void *b, s32 c);
-extern "C" Unk_DllField_C62E0_Node sub_DllField_00000B30(Unk_DllField_C62E0_Src *src, s32 idx);
-extern "C" u16 sub_DllField_00000B40(Unk_DllField_C62E0_Node node);
-extern "C" u8 sub_DllField_00002480(Unk_DllField_C62E0_Node node);
-extern "C" u8 sub_DllField_00001038(Unk_DllField_C62E0_Node node);
-extern "C" u8 sub_DllField_00000B38(Unk_DllField_C62E0_Node node, s32 n);
+extern "C" Unk_main_CueReader *sub_DllField_00000B30(Unk_main_EventPlayer *src, u32 idx);
+extern "C" u16 sub_DllField_00000B40(Unk_main_CueReader *node);
+extern "C" u8 sub_DllField_00002480(Unk_main_CueReader *node);
+extern "C" u8 sub_DllField_00001038(Unk_main_CueReader *node);
+extern "C" u8 sub_DllField_00000B38(Unk_main_CueReader *node, s32 n);
 extern const u32 data_DllField_000FA530[];
 
 #endif

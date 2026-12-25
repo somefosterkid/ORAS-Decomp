@@ -30,7 +30,7 @@ typedef unsigned long long u64;
 extern "C" Unk_data_DllField_00142288 data_DllField_00142288;
 extern "C" s32 sub_DllField_0005ECF4(s32 arg0) {
     s32 temp_r0_2;
-    Unk_DllField_C62E0_Src *temp_r8;
+    Unk_main_EventPlayer *temp_r8;
     s32 var_r5;
     u32 temp_r0;
     u32 var_r4;

@@ -6,7 +6,7 @@
 struct FieldMgr100;
 class FieldWork;
 class Unk_DllField_vtable_00107254;
-struct Unk_DllField_C62E0_Src;
+struct Unk_main_EventPlayer;
 struct Unk_DllField_HitRes;
 
 // +0x60 -> +0x1c of the owner: the running game's data
@@ -23,7 +23,7 @@ struct FieldNpc {
 struct FieldUnitGameData {
     FieldWork *m_0;                // +0x00 (00019564)
     u8 m_4[0x14 - 4];
-    Unk_DllField_C62E0_Src *m_14;  // +0x14: the party (000C62E0)
+    Unk_main_EventPlayer *m_14;  // +0x14: the party (000C62E0)
     u8 m_18[4];
     FieldNpcTable *m_1c;           // +0x1C (000197BC)
     Unk_DllField_HitRes *m_20;     // +0x20: shape resources (000A1798)

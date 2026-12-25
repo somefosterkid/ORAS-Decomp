@@ -1,7 +1,7 @@
 //@flags: O2
 //! DllField:0x0006C088 sub_DllField_0006C088
 #include "types.h"
-#include "DllField/Unk_DllField_vtable_0010B094.h"
+#include "DllField/sub_DllField_0006C088.h"
 #include "DllField/FieldAnimStep.h"
 #include "DllField/Unk_DllField_00001300_Obj.h"
 

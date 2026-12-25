@@ -2,7 +2,7 @@
 #define DLLFIELD_UNK_DLLFIELD_0005EE28_H
 #include "types.h"
 
-struct Unk_DllField_C62E0_Src;
+struct Unk_main_EventPlayer;
 
 struct Unk_DllField_5EE28_Source {
     virtual void v00();
@@ -34,7 +34,7 @@ struct Unk_DllField_5EE28_Field {
 
 struct Unk_DllField_5EE28_Ref {
     u8 m_pad0[0x14];
-    Unk_DllField_C62E0_Src *m_14;
+    Unk_main_EventPlayer *m_14;
 };
 
 struct Unk_DllField_5EE28_Mgr {
