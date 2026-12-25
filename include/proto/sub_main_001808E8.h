@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_001808E8(s32 a0, void *a1);
+struct Unk_Manager_001677B8;
+
+extern "C" s32 sub_main_001808E8(Unk_Manager_001677B8 *manager, void *a1);
 
 #endif

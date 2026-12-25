@@ -1,5 +1,6 @@
 #ifndef UNK_MAIN_VTABLE_005DC398_H
 #define UNK_MAIN_VTABLE_005DC398_H
+#include <stddef.h>
 #include "types.h"
 #include "main/Unk_sub_main_001451D8_Arg0.h"
 #include "Unk_DList.h"
@@ -71,6 +72,12 @@ struct Unk_main_vtable_005DC398 {
     Unk_DNode m_linkFC;  // +0xfc, sound list of the player (0x0032A9AC)
     Unk_DNode m_link104;  // +0x104, priority list of the player (0x0032AA6C)
     Unk_DNode m_link10C;  // +0x10c, sound list of the actor (0x0032AE28)
+
+    // the sound a node of its manager's priority or free list belongs to
+    static Unk_main_vtable_005DC398 *FromManagerNode(Unk_DNode *node)
+    {
+        return reinterpret_cast<Unk_main_vtable_005DC398 *>(reinterpret_cast<u8 *>(node) - offsetof(Unk_main_vtable_005DC398, m_linkF4));
+    }
 };
 
 // owned member at +0x124 of the derived class (destructor sub_00336240)

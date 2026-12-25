@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_STREAMBUFFERING_00336794_H
 
 #include "types.h"
+#include "main/Unk_StreamVoice.h"
 
 // one buffered region of a stream channel
 struct Unk_StreamRegion {
@@ -14,10 +15,6 @@ struct Unk_StreamRegion {
 struct Unk_StreamRegionPair {
     Unk_StreamRegion m_regions[2];
 };
-struct Unk_StreamData {
-    u8 unk_0[8];
-    s32 m_8;    // channel count
-};
 struct Unk_StreamBuffering {
     Unk_StreamRegionPair m_pairs[6];
     u8 unk_120[0x10];
@@ -27,7 +24,7 @@ struct Unk_StreamBuffering {
     u8 unk_133[0x69];
     void (*m_19c)(Unk_StreamBuffering *self, s32 event, void *arg);
     void *m_1a0;
-    Unk_StreamData *m_1a4;
+    Unk_StreamVoice *m_1a4;
 };
 struct Unk_StreamBufferingOwner {
     u8 unk_0[0xc];
