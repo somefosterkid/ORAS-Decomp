@@ -15,8 +15,7 @@ union Unk_sub_003D34CC_Attr {
 struct Unk_sub_003D34CC_World {
     u8 pad_0[0xEF0];
     u8 m_ef0[0x3418 - 0xEF0];
-    u8 m_3418[0x13140 - 0x3418];
-    u8 m_13140[0x15400 - 0x13140];  // event flags (0x003DC828)
+    u8 m_3418[0x15400 - 0x3418];
     u8 m_15400[0x20400 - 0x15400];
     u8 m_20400[4];
 };
