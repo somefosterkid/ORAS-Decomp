@@ -1,4 +1,6 @@
 # DllField: names for match.py (tools/g6/symbols.py add)
+__cxa_guard_acquire = DllField:0x000001E0
+__cxa_guard_release = DllField:0x000001E8
 _ZN15FieldPlainOwnedD1Ev = DllField:0x00000238
 _ZN24Unk_main_vtable_005DCCE8D2Ev = DllField:0x00000258
 _ZN24Unk_main_vtable_005DCCE8C1EPvjj = DllField:0x00000298
