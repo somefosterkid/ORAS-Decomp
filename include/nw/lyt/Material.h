@@ -58,7 +58,7 @@ struct BlendMode;
 struct AnimTransform {
     virtual void Slot00();
     virtual void Slot04();
-    virtual void Slot08();
+    virtual void Animate(u32 idx, struct Pane* pane); // +0x08, called from Pane::Animate (0x00322128)
     virtual void Animate(u32 idx, Material* mat); // +0x0C, called from Material::NotifyAnimations
     virtual void Slot10();
     virtual void SetResource(const void *block, ResourceAccessor *accessor, u16 linkNum); // +0x14
