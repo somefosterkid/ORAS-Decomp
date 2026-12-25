@@ -87,7 +87,9 @@ public:
 
     u8 unk_4[0xac];
     Unk_DllBattle_ActorRes *m_b0;  // +0xb0
-    u8 unk_B4[0xc];
+    u8 unk_B4[4];
+    class Unk_DllBattle_vtable_000E57E0 *m_b8;  // +0xb8: the battle view
+    s32 m_bc;    // +0xbc: the id of its pokemon
     u32 m_c0;    // +0xc0: a state in the low byte
     u8 unk_C4[0x30];
     void *m_f4;  // +0xf4: the model resource (sub_DllBattle_00082354)
@@ -112,7 +114,10 @@ class Unk_DllBattle_Actor : public Unk_DllBattle_ActorBase {
 public:
     u8 unk_160[4];
     BtlFxTarget *m_164;  // +0x164: the effect object moved by the command handlers (sub_DllBattle_00085EF4)
-    u8 unk_168[0x10];
+    u8 unk_168[8];
+    u16 m_170;   // +0x170: species
+    u16 m_172;   // +0x172: form shown
+    u8 unk_174[4];
     f32 m_178;  // +0x178: the size scale when m_194 is 0 (g6t1005, sub_DllBattle_0005AA20)
     u8 m_17c;   // +0x17c: a size class: 0 small (0.65), 2 large (1.2), else 1.05
     u8 unk_17d;
