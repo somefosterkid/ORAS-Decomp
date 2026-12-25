@@ -18,6 +18,5 @@ extern "C" void sub_main_00396570(Unk_Rec8_00396570 *rec);
 extern "C" __softfp void sub_main_0039A310(Unk_main_vtable_005E1318 *self, u8 *heap, u32 a, u32 b, f32 scale,
                                            Unk_Rec8_00396570 *rec);
 extern "C" void sub_main_00480A7C(Unk_main_vtable_005E1318 *self, u8 *heap, u32 a, Unk_main_SetupOpt_00488578 *opt);
-extern "C" void sub_main_003979EC(Unk_main_vtable_005E1318 *self, u8 *heap, u32 res);
 extern "C" void sub_main_00488648(Unk_main_vtable_005E1318 *self, u8 *heap);
 #endif

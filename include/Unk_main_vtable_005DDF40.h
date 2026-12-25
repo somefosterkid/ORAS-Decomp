@@ -7,6 +7,13 @@
 
 struct Unk_main_vtable_005DDF40_Item;
 struct Unk_main_vtable_005DDFFC;
+class Unk_main_vtable_005DECDC;
+
+// the 0x115c-byte object at +0x48 (built by 0x0037FF18, set up by 0x0037F550)
+struct Unk_main_vtable_005DDF40_Work {
+    Unk_main_vtable_005DECDC *m_0;
+    u8 m_4[0x1158];
+};
 
 // a set of flags, one bit each
 struct Unk_main_vtable_005DDF40_Flags {
@@ -164,7 +171,7 @@ struct Unk_main_vtable_005DDF40 : Unk_main_vtable_005DDF40_Base {
     u32 m_3c;  // +0x3c, classgrow: game access sites
     void *m_40;  // fieldinfer: +0x40, 5 fn (asm)
     void *m_44;  // +0x44, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
-    u32 m_48;  // +0x48, classgrow: game access sites
+    Unk_main_vtable_005DDF40_Work *m_48;  // +0x48
     u32 m_4c;  // +0x4c, classgrow: game access sites
     u32 m_50;  // +0x50, classgrow: game access sites
 };
