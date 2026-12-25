@@ -103,6 +103,7 @@ struct Unk_003E9CE4_Entry {
 struct Unk_003E9CE4_Dic {
     Unk_003E9CE4_Entry *m_entries;
     u32 m_ofs;
+    __forceinline operator Unk_003E9CE4_Entry *() const { return m_entries; }
 };
 struct Unk_003E9CE4_Table {
     u8 m_0[0x70];
