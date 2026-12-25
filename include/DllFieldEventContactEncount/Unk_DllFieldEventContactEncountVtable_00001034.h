@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELDEVENTCONTACTENCOUNTVTABLE_00001034_H
 #define INCLUDE_UNK_DLLFIELDEVENTCONTACTENCOUNTVTABLE_00001034_H
 
@@ -11,6 +11,8 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllFieldEventContactEncountVtable_00001034 : public Unk_main_vtable_005D47C0 {
 public:
+    __forceinline Unk_DllFieldEventContactEncountVtable_00001034(void *heap)  // inlined at DllField:00098E28
+        : Unk_main_vtable_005D47C0(heap), m_1c(0), m_20(0) {}
     virtual ~Unk_DllFieldEventContactEncountVtable_00001034();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
