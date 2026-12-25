@@ -30,6 +30,7 @@ struct Unk_001EBD94_Game {
 struct Unk_001EBD94_Owner {
     u8 m_0[8];
     bool m_8;
+    u8 m_9[0xA4 - 9];   // the frame of DllField 00053FAC holds 0xA4 bytes for one
 };
 
 #endif

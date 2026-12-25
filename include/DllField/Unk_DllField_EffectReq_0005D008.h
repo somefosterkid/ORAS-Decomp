@@ -50,12 +50,21 @@ struct Unk_DllField_EffectSys48Holder {
     u8 unk_4c[0x18];
     Unk_DllField_EffectSys48Holder_64 *m_64;
 };
+// +0x88 of the park: the parked slot and the position DllField 0005415C keeps
+struct Unk_DllField_EffectPos88 {
+    Unk_DllField_EffectSlot *m_slot;
+    u8 unk_4[0x14];
+    struct Vec3 *m_pos;
+};
 struct Unk_DllField_EffectPark {
     void *m_00;         // g6t1004: the handle DllField 0x00052798 / 0x000536EC pass to import 0x1030
     u8 unk_4[0x4];
     s32 m_8;  // +0x8, landlint_m2c owner fold
     u8 unk_C[0x7c];
-    Unk_DllField_EffectSlot *m_slot88;
+    union {
+        Unk_DllField_EffectSlot *m_slot88;
+        Unk_DllField_EffectPos88 m_88;
+    };
 };
 struct Unk_DllField_EffectWork {
     u8 unk_0[0xc];
@@ -74,7 +83,7 @@ struct Unk_DllField_NumArg_00052798 {
     u32 m_attr;
 };
 extern "C" s32 sub_DllField_00000200(s32 kind);
-extern "C" s32 sub_DllField_000029D8(s32 kind);
+#include "DllField/sub_DllField_000029D8.h"
 extern "C" Unk_DllField_EffectWork *sub_DllField_00001048(void);
 #include "DllField/sub_DllField_0008886C.h"
 extern "C" Unk_DllField_Heap *sub_DllField_00000278(s32 id);
