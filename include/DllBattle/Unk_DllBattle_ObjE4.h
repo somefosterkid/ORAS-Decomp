@@ -5,6 +5,9 @@
 struct Unk_DllBattle_ObjE4 {
     u8 m_0[0xE4];
     u8 m_e4;
+    u8 m_e5;
+    s8 m_e6;
     u8 GetE4() const;  // removed getter of m_e4
+    s8 GetE6() const;  // removed getter of m_e6
 };
 #endif
