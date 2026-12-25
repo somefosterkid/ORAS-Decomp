@@ -4148,6 +4148,7 @@ where,symbol,source,key
 0x0034A6D4,sub_0034A6D4,src/main/unsorted/sub_0034A6D4.cpp,039a3f6c52cb6457
 0x0034A78C,sub_0034A78C,src/main/generated/tiny_002.cpp,85e5f2ac498ffd11
 0x0034A99C,sub_main_0034A99C,src/main/autoport/main_0034A764.cpp,f4112f8726520f2e
+0x0034AA0C,_ZN24Unk_main_vtable_005DD0C0C1EP13Unk_main_HeapP24Unk_main_vtable_005DE60CS3_Pvb,src/main/unsorted/Unk_main_vtable_005DD0C0_Ctor.cpp,387d68f021907354
 0x0034AA98,_ZN24Unk_main_vtable_005DD0C0D0Ev,src/main/landlint/fpreg/main_0034AA98.cpp,2ba5d48e79033c12
 0x0034AAE0,_ZN24Unk_main_vtable_005DD0C0D1Ev,src/main/ctorgen/main_0034AAE0.cpp,930df1b8c42195bb
 0x0034AB24,sub_0034AB24,src/main/unsorted/Unk_main_vtable_005DD0E4.cpp,3633a6be10a30d3f
@@ -4840,6 +4841,7 @@ where,symbol,source,key
 0x00380DC4,sub_00380DC4,src/main/generated/tiny_002.cpp,4f242ebe75c48194
 0x00380DC8,sub_00380DC8,src/main/generated/tiny_002.cpp,35a761038f6c7bf4
 0x00380DCC,sub_00380DCC,src/main/generated/tiny_002.cpp,e24a4834bdd6db99
+0x00381ADC,_ZN18Unk_00399A70_SheetC1Ev,src/main/unsorted/Unk_00399A70_Sheet_Ctor.cpp,79eeb4234ac94570
 0x00381BD0,sub_main_00381BD0,src/main/m2c/main_00381944.cpp,0baefb2e411255da
 0x00381CF4,_ZN3gfl3grp3g3d10H3dResBase19ReleaseMaterialAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,eec3acaa17381a8c
 0x00381DBC,Unk_main_vtable_005DDC24D0Ev,src/main/unsorted/Unk_main_vtable_005DDC24.cpp,7015ce02c57b4e97
@@ -6080,6 +6082,7 @@ where,symbol,source,key
 0x003E1CE0,sub_003E1CE0,src/main/unsorted/sub_003E1CE0.cpp,539b0ab58848ae2b
 0x003E1CE8,_ZN24Unk_main_vtable_005DF1443vf5Ev,src/main/landlint/main_003E1CE8.cpp,0d9192b330a1ec68
 0x003E4D0C,sub_003E4D0C,src/main/unsorted/sub_003E4D0C.cpp,f5a29d3ef7870b44
+0x003E4D1C,_ZN24Unk_main_vtable_005DF144D2Ev,src/main/unsorted/Unk_main_vtable_005DF144_Dtor.cpp,22303f84deee28fa
 0x003E5410,_ZN17Unk_main_003E54108SetSlotsEttPv,src/main/SlotTables_003C.cpp,6414ebebfce43d59
 0x003E5450,sub_main_003E5450,src/main/landlint/main_003E5450.cpp,afb71aa4e019210c
 0x003E5988,sub_main_003E5988,src/main/landlint/main_003E5988.cpp,1c51afe3da8122d8
@@ -6903,6 +6906,7 @@ where,symbol,source,key
 0x0041CD80,sub_main_0041CD80,src/main/landlint/main_0041CD80.cpp,e8ad35176a9c08ba
 0x0041CFEC,sub_main_0041CFEC,src/main/landlint/main_0041CFEC.cpp,a37aff70960105ee
 0x0041D04C,sub_main_0041D04C,src/main/landlint/main_0041D04C.cpp,1734716b386eb939
+0x0041D180,_ZN24Unk_main_vtable_005DF9DCC1Ev,src/main/unsorted/Unk_main_vtable_005DF9DC_Ctor.cpp,b69077122af479ef
 0x0041D1A8,Unk_main_vtable_005DF9DCD0Ev,src/main/unsorted/DeletingDtors.cpp,69c2ad55b6196ef3
 0x0041D1AC,sub_0041D1AC,src/main/generated/tiny_003.cpp,275033975b662e35
 0x0041D1B0,sub_main_0041D1B0,src/main/landlint/main_0041D1B0.cpp,7f2ed31a7233f3f8
@@ -16625,12 +16629,13 @@ DllField:0x0000D638,sub_DllField_0000D638,src/DllField/landlint/DllField_0000D63
 DllField:0x0000D6E8,f_DllField_0000D6E8,src/DllField/unsorted/f_DllField_0000D6E8.cpp,f89d4be6f1759e2b
 DllField:0x0000D704,Unk_DllField_Host7::f_DllField_0000D704,src/DllField/field/Misc7f.cpp,0558100153d2ce9c
 DllField:0x0000D7DC,f_DllField_0000D7DC,src/DllField/unsorted/Twins.cpp,67d69d787e2bbabb
-DllField:0x0000D7F8,sub_DllField_0000D7F8,src/DllField/landlint/fpreg/DllField_0000D7F8.cpp,e30510bb324d23aa
+DllField:0x0000D7F8,sub_DllField_0000D7F8,src/DllField/landlint/fpreg/DllField_0000D7F8.cpp,f4cfb29ed548d88a
 DllField:0x0000D8EC,f_DllField_0000D8EC,src/DllField/field/Misc4.cpp,05afa25485e35cb2
 DllField:0x0000D99C,f_DllField_0000D99C,src/DllField/unsorted/f_DllField_0000D99C.cpp,835415ce4fd175cc
 DllField:0x0000D9D4,f_DllField_0000D9D4,src/DllField/unsorted/f_DllField_0000D9D4.cpp,312525ed019d8dfa
 DllField:0x0000D9F4,sub_DllField_0000D9F4,src/DllField/landlint/DllField_0000D9F4.cpp,32a119284946649d
 DllField:0x0000D9FC,sub_DllField_0000D9FC,src/DllField/landlint/O2/DllField_0000D9FC.cpp,21099ff6332f3ae5
+DllField:0x0000DA88,_ZN28Unk_DllField_vtable_00106CB4C1EPP33Unk_DllField_vtable_00106C58_Held,src/DllField/unsorted/Unk_DllField_vtable_00106CB4_Ctor.cpp,a379993fc0c7ab52
 DllField:0x0000DB34,Unk_DllField_derived_0000DB34D0Ev,src/DllField/unsorted/Unk_DllField_derived.cpp,6abec969d749e4cc
 DllField:0x0000DB6C,Unk_DllField_derived_0000DB34D2Ev,src/DllField/unsorted/Unk_DllField_derived.cpp,3b12cb9f4e7e0db2
 DllField:0x0000DBA0,f_DllField_0000DBA0,src/DllField/generated/tiny_000.cpp,6b96ee55d8ec3f16
