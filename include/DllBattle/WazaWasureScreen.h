@@ -34,7 +34,7 @@ struct Unk_DllBattle_WazaWasureScreen {
     void *m_8;  // the manager the pages release their handles with
     Unk_DllBattle_vtable_000E5E8C_Poly *m_c;
     Unk_DllBattle_WazaWasureEntry m_10;
-    u8 m_18;  // 1: a choice was made
+    bool m_18;  // a choice was made
     u8 m_19;  // the choice: a move slot, 5 none
     u8 m_1a;  // the move slot shown
     u8 m_1b;  // Page
@@ -46,7 +46,7 @@ struct Unk_DllBattle_WazaWasureScreen {
 
     __forceinline void Finish(u8 choice)
     {
-        m_18 = 1;
+        m_18 = true;
         m_19 = choice;
     }
 
@@ -58,6 +58,19 @@ struct Unk_DllBattle_WazaWasureScreen {
             page = 0;
         }
         page = new (m_0) T(m_0, m_4, m_8, m_c, slot, m_10.m_member, m_10.m_waza, m_2c, m_10.m_6, kept);
+    }
+
+    // runs the page shown (DllBattle:000AC1BC)
+    __forceinline void Update();
+
+    template <class T>
+    __forceinline void Delete(T *&page)
+    {
+        if (page != 0) {
+            page->vf4(0);
+            delete page;
+            page = 0;
+        }
     }
 
     __forceinline void OpenList()
@@ -104,5 +117,29 @@ struct Unk_DllBattle_WazaWasureScreen {
         m_1c->vf2();
     }
 };
+
+extern "C" void sub_DllBattle_00059570(Unk_DllBattle_WazaWasureScreen *self);
+extern "C" void sub_DllBattle_0005971C(Unk_DllBattle_WazaWasureScreen *self);
+extern "C" void sub_DllBattle_00059930(Unk_DllBattle_WazaWasureScreen *self);
+
+__forceinline void Unk_DllBattle_WazaWasureScreen::Update()
+{
+    if (m_1c != 0) {
+        m_1c->vf3();
+        if (m_1c->Get24() != 0) {
+            switch (m_1b) {
+            case PAGE_LIST:
+                sub_DllBattle_0005971C(this);
+                break;
+            case PAGE_INFO:
+                sub_DllBattle_00059570(this);
+                break;
+            case PAGE_CONTEST:
+                sub_DllBattle_00059930(this);
+                break;
+            }
+        }
+    }
+}
 
 #endif
