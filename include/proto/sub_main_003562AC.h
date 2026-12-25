@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_MAIN_003562AC_H
 
 #include "types.h"
+#include "main/Unk_main_g6t5097.h"
 
-extern "C" s32 sub_main_003562AC(s32 a0, s32 a1);
+extern "C" void sub_main_003562AC(Unk_main_ScenePair_003562AC *a0, s32 a1);
 
 #endif

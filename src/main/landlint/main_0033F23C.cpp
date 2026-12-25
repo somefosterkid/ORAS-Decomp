@@ -12,7 +12,7 @@ typedef unsigned long long u64;
 
 
 extern "C" void sub_main_0033F23C(Unk_sub_main_0033F23C_Arg0 *arg0) {
-    s32 temp_r0_2;
+    Unk_main_ScenePair_003562AC *temp_r0_2;
     Unk_sub_main_0033F23C_temp_r0 *temp_r0;
     Unk_sub_main_0033F23C_temp_r4 *temp_r4;
 

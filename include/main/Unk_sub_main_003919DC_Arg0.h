@@ -3,11 +3,11 @@
 #define INCLUDE_UNK_SUB_MAIN_003919DC_ARG0_H
 
 #include "types.h"
-#include "main/Unk_sub_main_003919DC_Arg0_38.h"
+#include "main/Unk_main_AnimApply_00391A0C.h"
 
 struct Unk_sub_main_003919DC_Arg0 {
     u8 pad_0[56];
-    Unk_sub_main_003919DC_Arg0_38 *m_38;
+    Unk_main_AnimOwner_00391A0C *m_38;
 };
 
 #endif

@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-extern "C" void sub_main_001001E0(u16* dst, void* src, u32 count);
+extern "C" void sub_main_001001E0(u16* dst, const void* src, u32 count);
 
 #endif
