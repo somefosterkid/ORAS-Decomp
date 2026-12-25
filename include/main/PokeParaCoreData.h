@@ -62,7 +62,7 @@ struct PokeParaBlockC {
     u16 handlerName[13];    // +0x00
     u8 handlerGender;       // +0x1a
     u8 isHandled;           // +0x1b  the handler, not the original trainer, has it now
-    u8 unk_1c[0xa];
+    u16 m_1c[5];            // +0x1c  newest first (sub_main_003B398C shifts a new value in)
     u16 m_26;               // +0x26
     u16 unk_28;             // +0x28
     u8 handlerFriendship;   // +0x2a
