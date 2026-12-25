@@ -5,4 +5,6 @@ struct Unk_DllUSSecretBase_Layout;
 struct Unk_DllUSSecretBase_LayoutOwner {
     u8 pad_0[0x5C];
     Unk_DllUSSecretBase_Layout *m_5C;
+    u8 pad_60[0x3C];
+    struct Unk_sub_004C6538_Arg0 *m_9C;
 };
