@@ -512,7 +512,8 @@ struct Unk_DllBattle_ViewPlayer {
 
 // the object at +0x10: only the byte vf17 reads is known
 struct Unk_DllBattle_Field10_0005B8B0 {
-    u8 unk_00[0x90];
+    u8 m_0;  // tested by DllBattle:0x000A6404
+    u8 unk_01[0x8f];
     u8 m_90;  // +0x90
     u8 unk_91[0x17];
     u32 m_a8;  // +0xa8: flags; bit 9 is read by DllBattle:0x000A5E30
