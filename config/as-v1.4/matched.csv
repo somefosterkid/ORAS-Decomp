@@ -9095,6 +9095,7 @@ where,symbol,source,key
 0x0046FCEC,sub_0046FCEC,src/main/generated/tiny_004.cpp,b6fb2c5b3fc86303
 0x0046FD04,sub_0046FD04,src/main/g6w378/Toggle.cpp,354f3b2a98e1cbbd
 0x0046FDF8,sub_main_0046FDF8,src/main/landlint/main_0046FDF8.cpp,9ad331d2fc822d95
+0x004708F8,sub_main_004708F8,src/main/MotionFrame_005E0EF0.cpp,8bf43ac48aab2284
 0x00470AC4,sub_main_00470AC4,src/main/landlint/main_00470AC4.cpp,5a36ac8f8953c7b0
 0x00470D4C,sub_main_00470D4C,src/main/Unk_main_00470D4C.cpp,d14439a09569d408
 0x00470EC0,sub_00470EC0,src/main/generated/tiny_004.cpp,0bfe3d084de2a770
@@ -9131,6 +9132,7 @@ where,symbol,source,key
 0x00476C08,sub_main_00476C08,src/main/landlint/main_00476C08.cpp,4842fe13b6478e1f
 0x00476EB8,sub_00476EB8,src/main/generated/tiny_004.cpp,190ff480ab0f8d07
 0x00477D20,sub_00477D20,src/main/generated/tiny_004.cpp,f42c2279ade97bf7
+0x00477E6C,sub_main_00477E6C,src/main/MotionFrame_005E0EF0.cpp,341923a5b898c796
 0x00477E8C,sub_main_00477E8C,src/main/landlint/main_00477E8C.cpp,01b439ebddbc5ab5
 0x004781C0,sub_main_004781C0,src/main/autoport/main_004781C0.cpp,7e96e420e2eb59a0
 0x0047825C,_ZN24Unk_main_vtable_005E0EF0D0Ev,src/main/landlint/fpreg/main_0047825C.cpp,f13dd10b881d35b9
