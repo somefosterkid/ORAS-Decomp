@@ -14,7 +14,7 @@ public:
     virtual ~Unk_DllField_vtable_0010AAF0();  // slots 0,1
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    void * m_38;  // +0x38, 1 fn
+    f32 m_38;  // +0x38, 1 fn (stored from a float stack argument)
     u8 unk_3C[0x4];
 };
 
