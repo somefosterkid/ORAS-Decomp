@@ -2,6 +2,7 @@
 #define MAIN_UNK_0032E658_H
 
 #include "../types.h"
+#include "StreamTask.h"
 
 // Three extents compared one by one against the object's limits
 struct Unk_0032E658Size {
@@ -24,8 +25,8 @@ struct Unk_0032E658Desc {
     s8 m_21;
 };
 
-struct Unk_0032E658 {
-    u8 m_00[0xC];
+struct Unk_0032E658 : public Unk_main_StreamUser {
+    u8 m_4[8];
     Unk_0032E658Desc m_0C;
     u8 m_30[8];
     Unk_0032E658Size m_38;

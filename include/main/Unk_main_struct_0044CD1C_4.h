@@ -4,7 +4,8 @@
 
 #include "types.h"
 
-struct Unk_main_struct_0044CD1C_4_4;
+namespace gfl { namespace snd { struct SoundSystem; } }
+typedef gfl::snd::SoundSystem Unk_main_struct_0044CD1C_4_4;
 
 struct Unk_main_struct_0044CD1C_4 {
     u8 pad_0[0x4];

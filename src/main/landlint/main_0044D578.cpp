@@ -1,4 +1,4 @@
-//@flags: fpreg
+//@flags: O2
 //! 0x0044D578 sub_main_0044D578
 #include "Unk_MainState.h"
 #include "proto/sub_main_0011BF44.h"

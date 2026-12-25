@@ -866,7 +866,7 @@ DllBattle,00000DC8,code.bin,0044D470,0044D66C,sub_main_0044D66C,anon,moved
 DllBattle,00000DD0,code.bin,0044DD9C,0044DF98,sub_main_0044DF98,anon,moved
 DllBattle,00000DD8,code.bin,0044C644,0044C840,sub_main_0044C840,anon,moved
 DllBattle,00000DE0,code.bin,0044D3C0,0044D5BC,sub_main_0044D5BC,anon,moved
-DllBattle,00000DE8,code.bin,003A7660,003A78EC,sub_003A78EC,anon,moved
+DllBattle,00000DE8,code.bin,003A7660,003A78EC,sub_main_003A78EC,anon,moved
 DllBattle,00000DF0,code.bin,00112C10,00112C08,sub_00112C08,anon,moved
 DllBattle,00000DF8,code.bin,003D9740,003D99FC,sub_003D99FC,anon,moved
 DllBattle,00000E00,code.bin,004D84B4,004D86B0,sub_004D86B0,anon,moved
@@ -4513,7 +4513,7 @@ DllField,000009A8,code.bin,001960C8,00196048,sub_00196048,anon,moved
 DllField,000009B0,code.bin,004CCDDC,004CCFD8,sub_main_004CCFD8,anon,moved
 DllField,000009B8,code.bin,004ED628,004ED824,sub_main_004ED824,anon,moved
 DllField,000009C0,code.bin,003EF44C,003EF7B0,sub_003EF7B0,anon,moved
-DllField,000009C8,code.bin,003A5C14,003A5EA0,sub_003A5EA0,anon,moved
+DllField,000009C8,code.bin,003A5C14,003A5EA0,sub_main_003A5EA0,anon,moved
 DllField,000009D0,code.bin,0034DF90,0034E1C8,sub_0034E1C8,anon,moved
 DllField,000009D8,code.bin,0034D514,0034D74C,sub_0034D74C,anon,moved
 DllField,000009E0,code.bin,00348788,003489C0,sub_003489C0,anon,moved
@@ -13966,7 +13966,7 @@ DllSangoZukan,00000A90,code.bin,0045055C,00450758,sub_00450758,anon,moved
 DllSangoZukan,00000A98,code.bin,0013CCEC,0013D2D8,sub_0013D2D8,anon,moved
 DllSangoZukan,00000AA0,code.bin,004C881C,004C8A18,sub_main_004C8A18,anon,moved
 DllSangoZukan,00000AA8,code.bin,004CF148,004CF344,sub_004CF344,anon,moved
-DllSangoZukan,00000AB0,code.bin,003A5C14,003A5EA0,sub_003A5EA0,anon,moved
+DllSangoZukan,00000AB0,code.bin,003A5C14,003A5EA0,sub_main_003A5EA0,anon,moved
 DllSangoZukan,00000AB8,code.bin,0034ACF0,0034AF28,SetModeById,anon,moved
 DllSangoZukan,00000AC0,code.bin,0034AE44,0034B07C,sub_main_0034B07C,anon,moved
 DllSangoZukan,00000AC8,code.bin,004E9CD4,004E9ED0,sub_004E9ED0,anon,moved
