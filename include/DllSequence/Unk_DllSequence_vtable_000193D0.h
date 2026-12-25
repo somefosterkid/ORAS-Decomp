@@ -23,8 +23,8 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u32 m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0x14];
-    u32 m_44;  // +0x44, 2 fn
+    char m_30[0x14];  // +0x30, a node name
+    f32 m_44;  // +0x44, 2 fn
 };
 
 // 32-bit layout: 0x48 bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x29)

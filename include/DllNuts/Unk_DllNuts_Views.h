@@ -49,7 +49,11 @@ struct Unk_DllNuts_View4E78 {
 };
 struct Unk_DllNuts_Pane10 {
     u32 m_0;
-    u8 unk_4[0xc];
+    u32 m_4;
+    u8 unk_8[4];
+    u8 m_c;
+    u8 m_d;
+    u8 unk_e[2];
 };
 struct Unk_DllNuts_Pane8 {
     u32 m_0;

@@ -108,6 +108,7 @@ struct Btl_Client {
     virtual u32 v34();
 };
 
+struct Unk_main_Sheet0034CE9C;
 struct Btl_MovePanel {
     Btl_Client* Client() const {
         if (unk_20 == 0) {
@@ -124,7 +125,7 @@ struct Btl_MovePanel {
     u8 unk_DB[0xb];
     u8 unk_E6;
     u8 unk_E7[0x15];
-    void* unk_FC;
+    Unk_main_Sheet0034CE9C* unk_FC;
 };
 
 extern "C" {

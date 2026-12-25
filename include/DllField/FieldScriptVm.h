@@ -9,7 +9,10 @@ public:
     u8 m_unk00[4];
     u16 m_4;       // step of the running command (DllField 0005A8D4)
     u8 m_unk06[0xa];
-    void *m_10;    // the actor object the handlers act on (DllField 000535A8)
+    union {
+        void *m_10;    // the actor object the handlers act on (DllField 000535A8)
+        struct FieldMoveActor *m_actor;  // the same word, typed
+    };
     u8 m_unk14[0x1c - 0x14];
     u16 m_1c;      // actor id (DllField 00057500)
     u8 m_unk1e[0x134 - 0x1e];
@@ -18,7 +21,10 @@ public:
         void *m_134text;  // the same word as DllField 00051CE8 hands to 00000438
         class Unk_main_vtable_005DE3BC *m_134str;  // compared with a string by DllField 0005251C
     };
-    f32 m_138;     // copied into an event slot (DllField 00061618)
+    union {
+        f32 m_138;     // copied into an event slot (DllField 00061618)
+        void *m_138buffer;  // 0x80000-byte block DllField 0005F484 allocates
+    };
     u8 m_unk13c[4];
     u32 m_140;     // first word of the values copied after it
     u8 m_unk144[0x14C - 0x144];

@@ -5,8 +5,23 @@
 
 // g6t272 typeclus.py: the argument class of 3 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 11CE58/0 1298BC/0 13E9CC/0
+struct Unk_main_flow_0011CE58_Object {
+    u8 m_0[4];
+    s8 m_4;
+    u8 m_5[0x3b];
+};
+struct Unk_main_flow_0011CE58_Table {
+    Unk_main_flow_0011CE58_Object *m_0;
+    u16 m_4;
+};
 struct Unk_main_flow_0011CE58_A0 {
-    u8 m_pad0[0x6C];
+    u8 m_pad0[0x8];
+    Unk_main_flow_0011CE58_Table *m_8;
+    u8 m_padC[0x1c];
+    u32 m_28;
+    u8 m_pad2C[0x4];
+    u32 m_30;
+    u8 m_pad34[0x38];
     u32 m_6c;
     u8 m_pad1[0x1];
     s8 m_71;

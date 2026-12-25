@@ -1,0 +1,3 @@
+# DllDendouDemo: names for match.py (tools/g6/symbols.py add)
+_ZN26Unk_DllDendouDemo_Model160C1Ev = DllDendouDemo:0x00000410
+_ZN16Unk_sub_00374E7CC1Ev = DllDendouDemo:0x00000418

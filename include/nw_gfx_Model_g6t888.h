@@ -335,6 +335,11 @@ public:
 };
 
 // nw::gfx::Material, the members its resource buffering uses (g6t897, from code.bin 0x003176A4; names guessed)
+struct Unk_MaterialBlock54 {
+    u8 m_Pad00[0x298];
+    u32 m_298;
+};
+
 class Material {
 public:
     u8 m_Pad00[8];
@@ -353,6 +358,7 @@ public:
     ResMaterialData *m_FragmentShaderRes;                         // +0x48
     ResMaterialData *m_AlphaTestRes;                              // +0x4c (code.bin 0x00384CC0)
     ResMaterialData *m_FragmentOperationRes;                      // +0x50 (code.bin 0x00384CC0)
+    Unk_MaterialBlock54 *m_54;                                    // +0x54 (code.bin 0x003881EC; name unknown)
 };
 
 class ParticleSet;

@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLPOKE3SELECT_SUB_DLLPOKE3SELECT_000001BC_H
+#define INCLUDE_DLLPOKE3SELECT_SUB_DLLPOKE3SELECT_000001BC_H
+
+#include "types.h"
+
+extern "C" void sub_DllPoke3Select_000001BC(u32 a0, u32 a1, u32 a2, u32 a3);
+
+#endif

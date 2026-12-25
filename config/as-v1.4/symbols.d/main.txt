@@ -144,6 +144,7 @@ _ZTV24Unk_main_vtable_005DCBE0 = code.bin:0x005DCBD8
 _ZTV20Unk_main_OwnerProc4C = code.bin:0x005DCF7C
 _ZTV24Unk_main_vtable_005DD044 = code.bin:0x005DD03C
 _ZTV24Unk_main_vtable_005DD21C = code.bin:0x005DD214
+_ZTV24Unk_main_vtable_005DDC74 = code.bin:0x005DDC6C
 _ZTV23Unk_main_0038E194_NodeE = code.bin:0x005DDCC0
 _ZTV24Unk_main_vtable_005DDD98 = code.bin:0x005DDD90
 _ZTV23Unk_main_0038E194_NodeD = code.bin:0x005DDDB0
