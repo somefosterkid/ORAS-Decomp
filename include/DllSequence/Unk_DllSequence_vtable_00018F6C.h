@@ -29,9 +29,7 @@ public:
     u32 m_38[3];  // file numbers of the models
     Unk_SeqModelLoad m_44[3];
     Unk_main_0049A658_Model *m_98[3];
-    u32 m_a4;  // +0xa4, 1 fn
-    u32 m_a8;  // +0xa8, 1 fn
-    u32 m_ac;  // +0xac, 1 fn
+    Unk_main_0049A658_View *m_a4[3];  // deleted with the models
 };
 
 // 32-bit layout: 0xb0 bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x22)

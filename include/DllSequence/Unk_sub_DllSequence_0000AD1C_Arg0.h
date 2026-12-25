@@ -10,7 +10,7 @@ struct Unk_sub_DllSequence_0000AD1C_Arg0 {
     u8 pad_0[64];
     Unk_sub_DllSequence_0000AD1C_temp_r0_2 *m_40;
     Unk_sub_DllSequence_0000AD1C_temp_r0 *m_44;
-    s32 m_48;
+    void *m_48;
 };
 
 #endif
