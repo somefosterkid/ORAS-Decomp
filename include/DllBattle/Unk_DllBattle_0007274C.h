@@ -5,7 +5,8 @@
 
 // Layouts limited to what sub_DllBattle_0007274C and sub_DllBattle_000770D4 touch (self is their first argument).
 struct Unk_DllBattle_0007274C_Mon {
-    u8 unk_000[0x19];
+    void *m_000;
+    u8 unk_004[0x19 - 4];
     u8 m_19;
     u8 unk_01a;
     u8 m_1b;
@@ -62,7 +63,9 @@ struct Unk_DllBattle_0007274C_Slots {
 };
 
 struct Unk_DllBattle_0007274C_Owner {
-    u8 unk_0000[0x18a6];
+    u8 unk_0000[0x7ec];
+    u8 m_7ec[10];  // sub_DllBattle_000A95B0: a party per client
+    u8 unk_07f6[0x18a6 - 0x7f6];
     u8 m_18a6;
     u8 unk_18a7[4];
     u8 m_18ab;
