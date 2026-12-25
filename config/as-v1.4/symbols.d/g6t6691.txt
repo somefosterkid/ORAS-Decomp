@@ -1,0 +1,1 @@
+_ZN29Unk_main_vtable_005DDC08_SlotC1Ev = code.bin:0x00380B48  # g6t6691: slot constructor (vector ctor in 0x394D5C)
