@@ -93,6 +93,9 @@ struct ResModelData {
     ResDicData *Materials() { return ResOffset<ResDicData>(&m_MaterialsDicOffset); }
     ResMeshData *Mesh(s32 i) { return ResOffset<ResPtr<ResMeshData> >(&m_MeshesOffset)[i].Get(); }
     ResShapeData *Shape(s32 i) { return ResOffset<ResPtr<ResShapeData> >(&m_ShapesOffset)[i].Get(); }
+    ResRef<ResMeshData> MeshRef(s32 i) { return ResOffsetRef<ResPtr<ResMeshData> >(&m_MeshesOffset).m_Data[i].Ref(); }
+    ResRef<ResShapeData> ShapeRef(s32 i) { return ResOffsetRef<ResPtr<ResShapeData> >(&m_ShapesOffset).m_Data[i].Ref(); }
+    ResDicData *MaterialsDic() { return ResOffsetRef<ResDicData>(&m_MaterialsDicOffset).m_Data; }
     ResDicData *MeshNodeVisibilities() { return ResOffset<ResDicData>(&m_MeshNodeVisibilitiesDicOffset); }
     u8 m_D4;                     // +0xd4
 };
