@@ -125,7 +125,7 @@ struct Unk_DllBoxMenuView {
     s32 m_554;
     s32 m_558;      // step of the running state (C308, C7B8 switch on it)
     s32 m_55c;
-    u8 pad_560[4];
+    s32 m_560;      // g6t7176: handed on by DA64 / D780
     s32 m_564;      // g6t900: cleared as one word by AD50
 };
 // sub-object at Unk_DllBoxMenu+4
