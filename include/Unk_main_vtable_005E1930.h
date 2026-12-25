@@ -8,6 +8,7 @@
 // RTTI: ...::DressUpManager
 //   base (long name, see classgraph.json) at +0x0
 #include "main/Unk_main_vtable_005E1100.h"
+#include "proto/sub_001235A8.h"
 
 class Unk_main_vtable_005E1930;
 extern "C" Unk_main_vtable_005E1930 *data_0062F818;  // the singleton instance
@@ -15,6 +16,7 @@ extern "C" Unk_main_vtable_005E1930 *data_0062F818;  // the singleton instance
 // gfl::base::Singleton<DressUpManager>: clears the instance pointer in its destructor
 class Unk_main_Singleton_DressUpManager {
 public:
+    Unk_main_Singleton_DressUpManager();
     ~Unk_main_Singleton_DressUpManager() {
         if (data_0062F818 == 0) sub_0011F074(0, 0, 0);
         data_0062F818 = 0;
@@ -33,8 +35,11 @@ public:
 class Unk_main_vtable_005E1930 : public Unk_main_Singleton_DressUpManager {
 public:
     void Finalize();  // code.bin:00495788
-    // the constructor is inlined into the factory code.bin:0049E884 (Rev 2 0049E680), a static function taking
-    // (heap, heap, heap) and returning bool, not a constructor
+    // the constructor is inlined into the factory code.bin:0049E884 (Rev 2 0049E680)
+    Unk_main_vtable_005E1930(Unk_main_Heap *heap1, Unk_main_Heap *heap2);
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_001235A8(size, heap); }
+    static bool f_0049E884(Unk_main_Heap *heap, Unk_main_Heap *heap1, Unk_main_Heap *heap2);
+    void f_0049563C(Unk_main_Heap *heap1, Unk_main_Heap *heap2);  // makes the two child heaps
     virtual ~Unk_main_vtable_005E1930();  // slots 0,1
     Unk_main_vtable_005DE60C *m_4;  // +0x4: 0xC000-byte child heap (id 0xE1) of the first set-up heap
     Unk_main_vtable_005DE60C *m_8;  // +0x8: 0x4000-byte child heap (id 0xE2) of the second set-up heap
@@ -49,5 +54,28 @@ public:
     u32 m_40;  // +0x40: set by sub_004A5D40, read for slot 1 by sub_0049D4AC
     u32 m_44;  // +0x44: read for slot 0 by sub_0049D4AC
 };
+
+inline Unk_main_Singleton_DressUpManager::Unk_main_Singleton_DressUpManager() {
+    if (data_0062F818 != 0) sub_0011F074(0, 0, 0);
+    data_0062F818 = static_cast<Unk_main_vtable_005E1930 *>(this);
+}
+
+inline Unk_main_vtable_005E1930::Unk_main_vtable_005E1930(Unk_main_Heap *heap1, Unk_main_Heap *heap2)
+    : m_4(0), m_8(0), m_34(0), m_3c(0), m_40(0), m_44(0) {
+    m_14[0] = 0;
+    m_14[1] = 0;
+    m_1c[0][0] = 0;
+    m_1c[0][1] = 0;
+    m_1c[1][0] = 0;
+    m_1c[1][1] = 0;
+    m_2c[0] = 0;
+    m_2c[1] = 0;
+    m_c[0] = 0x57;
+    m_c[1] = 0x58;
+    m_38 = 0;
+    m_39[0] = 0;
+    m_39[1] = 0;
+    f_0049563C(heap1, heap2);
+}
 
 #endif

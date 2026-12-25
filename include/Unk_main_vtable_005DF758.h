@@ -5,9 +5,10 @@
 
 // The class and its fields are guesses.
 struct Unk_main_vtable_005DF758 {
+    Unk_main_vtable_005DF758();  // inlined into the derived constructor code.bin:0040A064
     virtual ~Unk_main_vtable_005DF758();
 
-    u8 unk_4[0x4];
+    u32 m_4;  // +0x4, cleared by the constructor
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites
@@ -15,7 +16,8 @@ struct Unk_main_vtable_005DF758 {
     u8 unk_15[0x3];
     u32 m_18;  // +0x18, classgrow: game access sites
     void* m_1c;
-    u8 unk_20[0x8];
+    const char *m_20;  // +0x20, starts as ""
+    u32 m_24;  // +0x24
     u8 m_28;  // +0x28, classgrow: game access sites
     u8 m_29;  // +0x29, classgrow: game access sites
     u8 unk_2A[0x2];

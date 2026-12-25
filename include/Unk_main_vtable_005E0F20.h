@@ -60,6 +60,7 @@ public:
         }
     };
 
+    Unk_main_vtable_005E0F20();  // ctor code.bin:0047BFE0
     virtual ~Unk_main_vtable_005E0F20();  // slots 0,1: code.bin:0047C044 (D1), 0047C018 (D0)
     static void operator delete(void* p) { sub_002FFAAC(p); }
     virtual void vf2() = 0;  // code.bin:0047BF00

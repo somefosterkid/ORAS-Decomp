@@ -51,8 +51,7 @@ struct Unk_DllField_Base {
 
 // g6t878: the game's RTTI names this class field::FieldStereoCamera : gfl::grp::g3d::StereoCamera (Unk_main_vtable_005DDA9C,
 // 27 slots) : Camera (Unk_main_vtable_005DDF5C, 22) : SceneNode (Unk_main_vtable_005DE1FC, 11) : Object; config/g6/classgraph.json.
-// Unk_DllField_Base above is a stand-in for that chain (to do: derive from Unk_main_vtable_005DDA9C once its base is the
-// RTTI one; today that header derives from the hand-made Unk_main_vtable_00394884).
+// Unk_DllField_Base above is a stand-in for that chain (to do: derive from Unk_main_vtable_005DDA9C).
 // Own members: the game's accesses to the one object of sub_DllField_000263D8 #1 (20 DllField functions, layoutunify
 // cluster), a member only where 2+ functions agree on width and int/float; single-user offsets stay in the pads
 // (+0xb0 u32, +0xb8 u32, +0x130..+0x13c u32).

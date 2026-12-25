@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLUSPASSAGE_VTABLE_000034E0_H
 
 #include "types.h"
+#include "HeapNew.h"
+#include "Unk_DllUSPokecen_vtable_00001094.h"
 #include "iface/Unk_iface_field_FieldUniqueSequence.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -33,7 +35,7 @@ struct Unk_DllUSPassage_vtable_000034E0_Poly {
 //   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSPassage_vtable_000034E0 : public Unk_iface_field_FieldUniqueSequence {
 public:
-    Unk_DllUSPassage_vtable_000034E0();  // ctor DllUSPassage:00001EF0
+    explicit Unk_DllUSPassage_vtable_000034E0(Unk_Pokecen_Owner *owner);  // ctor DllUSPassage:00001EF0
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -48,15 +50,15 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u32 m_4;  // +0x4, 1 fn
-    void * m_8;  // +0x8, 4 fn
-    u32 m_c;  // +0xc, 1 fn
-    u32 m_10;  // +0x10, 2 fn
+    Unk_Pokecen_Owner *m_4;  // +0x4, 1 fn
+    Unk_Pokecen_Owner *m_8;  // +0x8, 4 fn
+    Unk_main_Heap *m_c;  // +0xc: the owner's heap
+    void *m_10;  // +0x10: the owner's system object
     s8 m_14;  // +0x14, 2 fn
     u8 unk_15[0x3];
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
-    void * m_20;  // +0x20, 4 fn
+    Unk_Pokecen_Object *m_20;  // +0x20, 4 fn
     Unk_DllUSPassage_vtable_000034E0_Poly *m_24;  // +0x24, 2 fn, slots called 0x4,0x40,0x48
     u8 m_28;  // +0x28, 1 fn
     u8 unk_29[0x33];
