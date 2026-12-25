@@ -102,13 +102,18 @@ struct Unk_Obj17CBase {
 
 template <typename T> struct Unk_Ref { T* m_p; Unk_Ref(T* p) : m_p(p) {} };
 
-struct Unk_Obj17C : Unk_Obj17CBase {
+// Holds the copy of the source block; its store comes before the derived vtable store.
+struct Unk_Obj17CCopy : Unk_Obj17CBase {
+    Unk_Obj17CCopy(Unk_Heap* heap, Unk_Block0D0* src, u32 arg) : Unk_Obj17CBase(heap, src, arg), m_copy(0) {}
+    Unk_Block0D0* m_copy;                      // +0x148
+};
+
+struct Unk_Obj17C : Unk_Obj17CCopy {
     Unk_Obj17C(Unk_Heap* heap, Unk_ResBlock blk, u32 arg)
-        : Unk_Obj17CBase(heap, blk.m_p, arg), m_copy(0), m_174(blk.m_p), m_178(heap) {
+        : Unk_Obj17CCopy(heap, blk.m_p, arg), m_174(blk.m_p), m_178(heap) {
         m_170 = 0;
     }
     virtual u32 CloneSource(Unk_Heap* heap);
-    Unk_Block0D0* m_copy;                      // +0x148
     Unk_Words<8> m_14c;
     u32 m_16c;
     u32 m_170;
@@ -117,13 +122,12 @@ struct Unk_Obj17C : Unk_Obj17CBase {
 };
 
 
-struct Unk_Obj17CB : Unk_Obj17CBase {
+struct Unk_Obj17CB : Unk_Obj17CCopy {
     Unk_Obj17CB(Unk_Heap* heap, Unk_ResBlock blk, u32 arg)
-        : Unk_Obj17CBase(heap, blk.m_p, arg), m_copy(0), m_174(blk.m_p), m_178(heap) {
+        : Unk_Obj17CCopy(heap, blk.m_p, arg), m_174(blk.m_p), m_178(heap) {
         m_170 = 0;
     }
     virtual u32 CloneSource(Unk_Heap* heap);
-    Unk_Block0D0* m_copy;                      // +0x148
     Unk_Words<8> m_14c;
     u32 m_16c;
     u32 m_170;

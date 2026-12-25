@@ -1,0 +1,1 @@
+_ZN2nw3gfx13TransformNodeC1EPNS_2os10IAllocatorEPNS0_20ResTransformNodeDataERKNS0_16SceneNodeOptionsE = 0x002F7D04  # nw::gfx::TransformNode ctor
