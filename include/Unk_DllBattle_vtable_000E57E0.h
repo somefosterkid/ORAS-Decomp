@@ -825,7 +825,7 @@ public:
     u8 m_262;  // +0x262
     s8 m_263;  // +0x263: width from 1 function(s)
     u8 m_264;  // +0x264: width from 1 function(s)
-    bool m_265;  // +0x265: width from 1 function(s)
+    s8 m_265;  // +0x265: the value of m_263 at its last change
     u8 unk_266[0x6];
     Unk_DllBattle_OwnedLayoutSlot m_26c;
     Unk_DllBattle_SharedLayoutSlot m_284;

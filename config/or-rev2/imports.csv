@@ -3149,7 +3149,7 @@ DllContest,00000368,DllBattle,00079E60,0007A200,sub_DllBattle_0007A200,anon,move
 DllContest,00000370,DllBattle,0003CA50,0003BF18,f_DllBattle_0003BF18,anon,moved
 DllContest,00000378,DllBattle,0003BF90,0003B458,f_DllBattle_0003B458,anon,moved
 DllContest,00000380,code.bin,0011C94C,0011CA2C,sub_0011CA2C,anon,moved
-DllContest,00000388,DllBattle,0007BD7C,0007C11C,f_DllBattle_0007C11C,anon,moved
+DllContest,00000388,DllBattle,0007BD7C,0007C11C,sub_DllBattle_0007C11C,anon,moved
 DllContest,00000390,DllBattle,0003F4CC,0003E994,sub_DllBattle_0003E994,anon,moved
 DllContest,00000398,code.bin,0036EDD4,0036F060,sub_0036F060,anon,moved
 DllContest,000003A0,code.bin,003B3B48,003B3DD4,sub_main_003B3DD4,anon,moved
