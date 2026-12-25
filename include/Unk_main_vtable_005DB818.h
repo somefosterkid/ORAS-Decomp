@@ -10,8 +10,7 @@ struct Unk_main_vtable_005DB818_Entry {
     u32 m_0[4];
 };
 
-<<<<<<< HEAD
-// the array of this class destroys its elements (code.bin 0x00541858)
+// the array's destructor destroys the elements one by one (the counting loop of code.bin 0x005417D4)
 namespace nw { namespace ut {
 template <> inline AllocMoveArray<Unk_main_vtable_005DB818_Entry>::~AllocMoveArray() {
     Unk_main_vtable_005DB818_Entry *begin = m_Elements;
@@ -20,12 +19,6 @@ template <> inline AllocMoveArray<Unk_main_vtable_005DB818_Entry>::~AllocMoveArr
         m_Elements[it - begin].~Unk_main_vtable_005DB818_Entry();
     }
     m_End = m_Elements;
-=======
-// the array's destructor destroys the elements one by one (the counting loop of code.bin 0x005417D4)
-namespace nw { namespace ut {
-template <> inline AllocMoveArray<Unk_main_vtable_005DB818_Entry>::~AllocMoveArray() {
-    Clear();
->>>>>>> oras
     if (m_Allocator != 0 && m_Elements != 0) {
         m_Allocator->Free(m_Elements);
     }
