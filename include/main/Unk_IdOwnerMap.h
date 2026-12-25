@@ -32,7 +32,8 @@ static __forceinline Unk_NexLockSet *Unk_GetNexLockSet()
 
 class Unk_NexScopedLock {
 public:
-    __forceinline Unk_NexScopedLock(void *mutex) : m_mutex(mutex), m_locked(1) { sub_main_0017E9BC(m_mutex); }
+    __forceinline Unk_NexScopedLock(void *mutex) : m_mutex(mutex), m_locked(1) { sub_main_0017E9BC(Get()); }
+    __forceinline void *Get() const { return m_mutex; }
     __forceinline ~Unk_NexScopedLock() { if (m_locked) sub_main_0017EA10(m_mutex); }
 
 private:
