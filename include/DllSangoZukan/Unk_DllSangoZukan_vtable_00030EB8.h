@@ -25,6 +25,7 @@ struct Unk_DllSangoZukan_vtable_00030EB8_Poly {
     virtual s32 vf13();
 };
 
+struct Unk_main_Heap;
 class Unk_DllSangoZukan_vtable_00030EB8 {
 public:
     Unk_DllSangoZukan_vtable_00030EB8();  // constructor, DllSangoZukan:000263BC
@@ -47,15 +48,15 @@ public:
     u8 m_4;  // +0x4, 8 fn
     u8 unk_5[0x3];
     Unk_DllSangoZukan_vtable_00030EB8_Poly *m_8;  // +0x8, 1 fn, slots called: 0x34
-    u32 m_c;  // +0xc, 1 fn
+    Unk_main_Heap *m_c;  // +0xc, 1 fn
     u8 unk_10[0x4];
-    u32 m_14;  // +0x14, 1 fn
+    void *m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 2 fn
     void *m_1c;  // +0x1c, 2 fn
-    u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 2 fn
+    void *m_20;  // +0x20, 2 fn
+    void *m_24;  // +0x24, 2 fn
     f32 m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 3 fn
+    void *m_2c;  // +0x2c, 3 fn
     u32 m_30;  // +0x30, 2 fn
     void* m_34;  // +0x34, 5 fn
     void* m_38;  // +0x38, 5 fn
