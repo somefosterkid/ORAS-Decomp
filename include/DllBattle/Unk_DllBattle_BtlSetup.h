@@ -69,7 +69,7 @@ struct Unk_DllBattle_BtlHitFlags {
     u8 unk_0[2];
     u8 m_2;             // +2, +3: the two ids of the move effect command 0x37 (0x00026760)
     u8 m_3;
-    u8 unk_4;
+    u8 m_4;             // set by the effect request 0x3b (0x0001A5C0)
     u8 m_5;
 };
 

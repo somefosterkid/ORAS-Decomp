@@ -6,6 +6,11 @@
 #include "DllBattle/Unk_BtlMonCtx.h"
 #include "DllBattle/Unk_DllBattle_00072018.h"
 #include "DllBattle/Unk_DllBattle_00076090.h"
+#include "DllBattle/Unk_DllBattle_Bits_00070FD0.h"
+#include "DllBattle/BtlActOrder.h"
+
+struct Unk_DllBattle_BtlHitFlags;
+struct Unk_DllBattle_Roster11;
 
 // Table of 24 battle member records at +0x84 (names guessed).
 struct Unk_BattleActMonTable {
@@ -21,8 +26,21 @@ struct Unk_BattleActCtx {
     struct Unk_BattleActPosMap* m_04;   // answers the monster ids of a position (sub_DllBattle_0006D004)
     Unk_BattleActMonTable* m_08;
     struct CmdPacketBuf* m_0C;      // the command buffer sub_DllBattle_0007132C appends to
-    u8 m_10[0x11FC];
+    u8 m_10[8];
+    u8 m_18;                        // set to 5 by the effect request 0x29 (0x0001A5C0)
+    u8 m_19[3];
+    Unk_DllBattle_Roster11* m_1C;   // the eleven field effects
+    u8 m_20[0xDB4 - 0x20];
+    Unk_DllBattle_BtlHitFlags* m_DB4;
+    u8 m_DB8[0x108C - 0xDB8];
+    u8 m_108C;                      // number of records in m_10BC
+    u8 m_108D[0x1093 - 0x108D];
+    u8 m_1093;                      // bit 4: a message with an extra argument was shown (0x0001A5C0)
+    u8 m_1094[0x10BC - 0x1094];
+    BtlActOrderRecord m_10BC[21];   // the turn order; the last one is the work record of 0x00070548
     Unk_DllBattle_00072018 m_120C;
+    u8 m_122A[0x437C - 0x122A];
+    Unk_DllBattle_Bits_00070FD0 m_437C;
 
     bool checkAction(const struct Unk_BattleActCmd* cmd);
 };
