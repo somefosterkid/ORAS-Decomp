@@ -63,6 +63,8 @@ public:
     Unk_main_vtable_005DCC40_Owned* m_10;
     Unk_main_vtable_005DCC40_Owned* GetOwned() const;  // removed getter of m_10 (src/main/removed/Unk_main_vtable_005DCC40.cpp)
     Unk_main_vtable_005DCC40_Poly* m_14;
+    // the input listener of the view: a derived view hands itself in
+    void SetListener(class Unk_iface_app_ui_UIInputListener *l);  // removed setter of m_14 (src/main/removed/Unk_main_vtable_005DCC40.cpp)
     s32 m_18;  // the device handle the four below come from
     s32 m_1c;
     s32 m_20;

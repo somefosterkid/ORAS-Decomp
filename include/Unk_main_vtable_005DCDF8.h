@@ -11,6 +11,10 @@
 #include "iface/Unk_iface_app_ui_UIInputListener.h"
 #include "iface/Unk_iface_app_pss_pss_profile_PssProfileMenuBarListener.h"
 
+class Unk_main_vtable_005E1930;
+struct Unk_main_flow_0047CCFC_A0;
+struct Unk_main_ProfileData;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DCDF8_Poly {
     virtual void vf0(u32 a1);
@@ -45,6 +49,8 @@ public:
 // secondary vptr at +0x78 (vtable code.bin:005DCC80, 3 slots)
 class Unk_main_vtable_005DCDF8 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener, public Unk_iface_app_pss_pss_profile_PssProfileMenuBarListener {
 public:
+    Unk_main_vtable_005DCDF8(Unk_main_ProfileViewArg *arg, Unk_main_vtable_005E1930 *source, Unk_main_flow_0047CCFC_A0 *icons,
+                             Unk_main_ProfileData *data, u32 a5, u32 a6);  // code.bin:0x00341E78
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

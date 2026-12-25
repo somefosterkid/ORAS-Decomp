@@ -9,6 +9,8 @@
 #include "Unk_main_vtable_005DFA2C.h"
 #include "Unk_U32Pair.h"
 #include "main/Unk_main_ProfileData.h"
+#include "Unk_main_003FBA14.h"
+#include <stddef.h>
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
@@ -25,9 +27,10 @@ struct Unk_main_vtable_005DCFC0_Handler {
     virtual void vf2(u8 on);
 };
 struct Unk_main_vtable_005DCFC0 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener {
-    // code.bin 0x00344B7C: pair is what the view's layout data takes last (0x0033DF28)
-    Unk_main_vtable_005DCFC0(Unk_main_ProfileViewArg *env, Unk_main_vtable_005E1930 *source, Unk_main_flow_0047CCFC_A0 *icons, Unk_main_ProfileData *data, Unk_U32Pair pair);
+    // code.bin 0x00344B7C: a5 and a6 are what the view's layout data takes last (0x0033DF28)
+    Unk_main_vtable_005DCFC0(Unk_main_ProfileViewArg *env, Unk_main_vtable_005E1930 *source, Unk_main_flow_0047CCFC_A0 *icons, Unk_main_ProfileData *data, u32 a5, u32 a6);
     virtual ~Unk_main_vtable_005DCFC0();   // slots 0 and 1
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_main_001235A8(size, heap); }
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
