@@ -20,16 +20,23 @@ struct SortingMaterialKey {
 };
 typedef nw::ut::AllocMoveArray<SortingMaterialKey> SortingMaterialKeyArray;
 
-// the game destroys these arrays out of line (code.bin 0x00540CB8, Rev2 0x00540AB0): a real destructor, so its caller
-// reuses the returned this (ARM EABI) - the SortingMaterialIdGenerator D1 chains r0 through both calls
-template <> nw::ut::AllocMoveArray<SortingMaterialKey>::~AllocMoveArray();
+// the destructor of these arrays, a header function (g6t3986): armcc keeps it out of line where a file destroys the
+// arrays several times (code.bin 0x00540CB8, Rev2 0x00540AB0). Its copy is a weak COMDAT, so no destructor ends in a
+// tail call to it: both destructors of SortingMaterialIdGenerator end in "bl; pop {r4, pc}"
+template <> inline nw::ut::AllocMoveArray<SortingMaterialKey>::~AllocMoveArray() {
+    Clear();
+    if (m_Allocator != 0 && m_Elements != 0) {
+        m_Allocator->Free(m_Elements);
+    }
+}
 
 class Unk_main_vtable_005DDCE4 : public nw::gfx::GfxObject {
 public:
     Unk_main_vtable_005DDCE4(nw::os::IAllocator *allocator, SortingMaterialKeyArray keys, SortingMaterialKeyArray sorted)
         : nw::gfx::GfxObject(allocator), m_Keys(keys), m_Sorted(sorted) {}
-    virtual ~Unk_main_vtable_005DDCE4();  // slots 0-1
-    virtual void vf2();  // slot 2
+    virtual ~Unk_main_vtable_005DDCE4() {}  // slots 0-1
+    static void operator delete(void *) {}  // the allocator frees it: the D0 ends with the last member's destructor
+    virtual void *vf2();  // slot 2: the class's runtime type record
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
     SortingMaterialKeyArray m_Keys;    // +0x8
