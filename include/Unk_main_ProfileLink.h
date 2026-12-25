@@ -9,11 +9,11 @@ class Unk_main_vtable_005DCCE8;
 class Unk_main_vtable_005DCDF8;
 struct Unk_main_vtable_005DCC80_Target;
 
-// the view's second argument: its heap at +4
+// the view's second argument: its heaps at +4 and +8
 struct Unk_main_ProfileViewArg {
     u32 m_0;
     Unk_main_Heap *m_4;
-    u32 m_8;
+    Unk_main_Heap *m_8;  // the device heap
     u32 m_c;
     u32 m_10;  // +0x10: what the view base constructor takes twice
 };

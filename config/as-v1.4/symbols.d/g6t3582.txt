@@ -1,0 +1,5 @@
+# g6t3582: names for match.py (tools/g6/symbols.py add)
+_ZN24Unk_main_vtable_005DD054C1EPv = code.bin:0x00347760
+_ZN24Unk_main_vtable_005DD480C2EP13Unk_main_HeapS1_Pv23Unk_main_G2dLayoutSetup = code.bin:0x00360F68
+_ZN24Unk_main_vtable_005DFA1CC1EP13Unk_main_HeapS1_jP24Unk_main_vtable_005DD5D4 = code.bin:0x0041E8A4
+_ZN24Unk_main_vtable_005DFA2CC1EP13Unk_main_HeapS1_jPvj = code.bin:0x0041F3B8
