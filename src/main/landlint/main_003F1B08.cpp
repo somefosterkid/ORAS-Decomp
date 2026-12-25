@@ -14,7 +14,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" void sub_main_003F1B08(Unk_sub_main_003F1B08_Arg0 *arg0, s32 arg1) {
+extern "C" void sub_main_003F1B08(Unk_sub_main_003F1B08_Arg0 *arg0, void *arg1) {
     sub_main_0019C330(arg1, &arg0->m_e8);
     if (sub_003EFA7C(&arg0->m_e8) != 0) {
         arg0->m_8 = (s32) (arg0->m_8 | 0x04000000);

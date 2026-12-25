@@ -5139,7 +5139,7 @@ DllField,00001D38,code.bin,00483118,00483314,sub_00483314,anon,moved
 DllField,00001D40,code.bin,003F1314,003F1678,sub_003F1678,anon,moved
 DllField,00001D48,code.bin,003F11FC,003F1560,sub_003F1560,anon,moved
 DllField,00001D50,code.bin,003D93F8,003D96B4,sub_003D96B4,anon,moved
-DllField,00001D58,code.bin,003D95CC,003D9888,sub_003D9888,anon,moved
+DllField,00001D58,code.bin,003D95CC,003D9888,sub_main_003D9888,anon,moved
 DllField,00001D60,code.bin,003F4918,003F4C7C,sub_003F4C7C,anon,moved
 DllField,00001D68,code.bin,003B6DF8,003B70F0,sub_main_003B70F0,anon,moved
 DllField,00001D70,code.bin,004E4E5C,004E5058,sub_main_004E5058,anon,moved
@@ -5565,7 +5565,7 @@ DllField,00002A88,code.bin,003FDE68,003FE1CC,sub_003FE1CC,anon,moved
 DllField,00002A90,code.bin,00479EE0,0047A0DC,sub_main_0047A0DC,anon,moved
 DllField,00002A98,code.bin,004486E4,004488E0,sub_004488E0,anon,aligned
 DllField,00002AA0,code.bin,003A9F74,003AA200,sub_main_003AA200,anon,moved
-DllField,00002AA8,code.bin,003CFD88,003D0048,sub_003D0048,anon,moved
+DllField,00002AA8,code.bin,003CFD88,003D0048,sub_main_003D0048,anon,moved
 DllField,00002AB0,code.bin,003CF8D0,003CFB90,sub_003CFB90,anon,moved
 DllField,00002AB8,code.bin,003CFD78,003D0038,sub_003D0038,anon,moved
 DllField,00002AC0,code.bin,00436334,00436510,sub_00436510,anon,differs
@@ -5894,7 +5894,7 @@ DllField,000034D0,code.bin,004E8F70,004E916C,sub_main_004E916C,anon,moved
 DllField,000034D8,code.bin,004E8E30,004E902C,sub_main_004E902C,anon,moved
 DllField,000034E0,code.bin,004E92F0,004E94EC,sub_main_004E94EC,anon,moved
 DllField,000034E8,code.bin,001E7A84,001E7B7C,sub_main_001E7B7C,anon,moved
-DllField,000034F0,code.bin,003CBD50,003CC010,sub_003CC010,anon,moved
+DllField,000034F0,code.bin,003CBD50,003CC010,sub_main_003CC010,anon,moved
 DllField,000034F8,code.bin,0045AFF4,0045B1F0,sub_0045B1F0,anon,moved
 DllField,00003500,code.bin,004E85F0,004E87EC,sub_main_004E87EC,anon,moved
 DllField,00003508,code.bin,004D8258,004D8454,sub_004D8454,anon,moved
@@ -6233,7 +6233,7 @@ DllField,00003F68,code.bin,00443ED4,004440B4,sub_main_004440B4,anon,aligned
 DllField,00003F70,code.bin,00138848,00138E34,sub_00138E34,anon,moved
 DllField,00003F78,code.bin,00371F78,00372204,sub_00372204,anon,moved
 DllField,00003F80,code.bin,004DC4AC,004DC6A8,sub_main_004DC6A8,anon,moved
-DllField,00003F88,code.bin,003F43AC,003F4710,sub_003F4710,anon,moved
+DllField,00003F88,code.bin,003F43AC,003F4710,sub_main_003F4710,anon,moved
 DllField,00003F90,code.bin,003F2E88,003F31EC,sub_003F31EC,anon,moved
 DllField,00003F98,code.bin,003F98A4,003F9C08,sub_003F9C08,anon,moved
 DllField,00003FA0,code.bin,0044E894,0044EA90,sub_0044EA90,anon,moved
@@ -7802,7 +7802,7 @@ DllFieldEventSecretBaseMyBasePc,00000698,code.bin,004E9BAC,004E9DA8,sub_main_004
 DllFieldEventSecretBaseMyBasePc,000006A0,code.bin,004619A0,00461B9C,Unk_main_FlagOwner::SetFlag,anon,moved
 DllFieldEventSecretBaseMyBasePc,000006A8,code.bin,004E943C,004E9638,sub_main_004E9638,anon,moved
 DllFieldEventSecretBaseMyBasePc,000006B0,code.bin,003FDF0C,003FE270,_Z12sub_003FE270P16Unk_003FE270_Objj,anon,moved
-DllFieldEventSecretBaseMyBasePc,000006B8,code.bin,003CBD50,003CC010,sub_003CC010,anon,moved
+DllFieldEventSecretBaseMyBasePc,000006B8,code.bin,003CBD50,003CC010,sub_main_003CC010,anon,moved
 DllFieldEventSecretBaseMyBasePc,000006C0,code.bin,0013F48C,0013FA78,sub_main_0013FA78,anon,moved
 DllFieldEventSecretBaseMyBasePc,000006C8,code.bin,00112C10,00112C08,sub_00112C08,anon,moved
 DllFieldEventSecretBaseMyBasePc,000006D0,code.bin,003D9740,003D99FC,sub_003D99FC,anon,moved
@@ -16558,7 +16558,7 @@ DllTownmap,00000640,code.bin,004F2B9C,004F2D98,sub_main_004F2D98,anon,moved
 DllTownmap,00000648,code.bin,00366C24,00366E5C,sub_00366E5C,anon,moved
 DllTownmap,00000650,code.bin,00366A1C,00366C54,sub_main_00366C54,anon,moved
 DllTownmap,00000658,code.bin,004E8548,004E8744,sub_main_004E8744,anon,moved
-DllTownmap,00000660,code.bin,003CBD50,003CC010,sub_003CC010,anon,moved
+DllTownmap,00000660,code.bin,003CBD50,003CC010,sub_main_003CC010,anon,moved
 DllTownmap,00000668,code.bin,00300B28,00300CDC,sub_00300CDC,anon,moved
 DllTownmap,00000670,code.bin,004E8154,004E8350,sub_004E8350,anon,moved
 DllTownmap,00000678,code.bin,002FF10C,002FF2F8,sub_002FF2F8,anon,moved

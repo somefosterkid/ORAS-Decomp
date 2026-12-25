@@ -12,10 +12,13 @@ union Unk_sub_003D34CC_Attr {
     } f;
 };
 
+#include "main/Unk_sub_004EA15C_Arg0.h"
+
 struct Unk_sub_003D34CC_World {
     u8 pad_0[0xEF0];
     u8 m_ef0[0x3418 - 0xEF0];
-    u8 m_3418[0x15400 - 0x3418];
+    Unk_sub_004EA15C_Arg0 m_3418;   // flag word at +0x34
+    u8 unk_3450[0x15400 - 0x3450];
     u8 m_15400[0x20400 - 0x15400];
     u8 m_20400[4];
 };
