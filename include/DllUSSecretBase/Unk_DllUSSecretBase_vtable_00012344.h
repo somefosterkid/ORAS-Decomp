@@ -10,7 +10,7 @@ struct SBSpawn;
 struct SBGroundHit;
 struct SBSoundHandle;
 class Unk_SBPartAnim;
-struct Unk_SBModelSystem;
+struct Unk_SBOwner1;
 
 
 // module DllUSSecretBase; vtable of 22 slots
@@ -76,7 +76,7 @@ public:
     Unk_DllUSSecretBase_vtable_00012FA4_44 *m_44;  // +0x44, 81 fn
     Unk_SBPartAnim *(*m_48)[3];  // +0x48, 80 fn: the entry's animations [4][3]
     SBSoundHandle *m_4c;  // +0x4c, 80 fn
-    Unk_SBModelSystem *m_50;  // +0x50, 80 fn
+    Unk_SBOwner1 *m_50;  // +0x50, 80 fn
 };
 
 // 32-bit layout: at least 0x54 bytes (highest member seen); allocation size 0x54,58,60,e0,ec,5c,6c,84 is smaller than the members seen

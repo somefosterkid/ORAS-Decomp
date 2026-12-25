@@ -66,11 +66,14 @@ struct Unk_SBContext {
     Unk_SBOwner1 *m_c;     // +0xc
 };
 
-// {count, 0}: two of them are stored before the model is attached
+// how the model object is set up (its slot 65, Rev 2 code.bin 0x004820DC, copies all four words; without one it
+// uses {0, 1, 4, 0})
 struct Unk_SBCount {
-    s32 m_0;
+    s32 m_0;  // number of animation slots
     s32 m_4;
-    Unk_SBCount(s32 count) : m_0(count), m_4(0) {}
+    s32 m_8;
+    s32 m_c;
+    Unk_SBCount() : m_0(0), m_4(1), m_8(4), m_c(0) {}
 };
 
 // code.bin 0x003CC86C fills it from the id's table record

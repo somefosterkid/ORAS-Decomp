@@ -12,7 +12,10 @@ struct Unk_DllUSSecretBase_vtable_00012FA4_54;
 //   base ...::SecretBaseGoodsModel at +0x0 (Unk_DllUSSecretBase_vtable_00012344)
 class Unk_DllUSSecretBase_vtable_00012FA4 : public Unk_DllUSSecretBase_vtable_00012344 {
 public:
-    Unk_DllUSSecretBase_vtable_00012FA4() : Unk_DllUSSecretBase_vtable_00012344(), m_54(0), m_dc(0) {}  // vtctor g6t1008: inline ctor of the game's new sites
+    Unk_DllUSSecretBase_vtable_00012FA4() : Unk_DllUSSecretBase_vtable_00012344() {
+        m_dc = 0;
+        m_54 = 0;
+    }
     virtual ~Unk_DllUSSecretBase_vtable_00012FA4();  // slots 0,1
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
