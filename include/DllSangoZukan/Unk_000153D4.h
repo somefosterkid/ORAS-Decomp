@@ -2,14 +2,8 @@
 #define INCLUDE_DLLSANGOZUKAN_UNK_000153D4_H
 
 #include "types.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_GameData.h"
 
-struct Unk_DllSangoZukan_Save {
-    u8 unk_0;
-};
-struct Unk_DllSangoZukan_GameData {
-    u8 unk_0[0x13648];
-    Unk_DllSangoZukan_Save m_13648;
-};
 struct Unk_DllSangoZukan_Self {
     u8 unk_0[0x18];
     Unk_DllSangoZukan_GameData **m_18;

@@ -13,7 +13,7 @@ struct Unk_DllWazaOmoidashi_Listener {
     virtual void Notify(u32 value);  // slot 1
 };
 // the sub-object at +0x74: DllWazaOmoidashi:0x00005518 is called with its address
-struct Unk_DllWazaOmoidashi_Part74 {
+struct Unk_DllWazaOmoidashi_struct_00002A70_Part74 {
     u8 m_0[0x14];
 };
 
@@ -21,7 +21,7 @@ struct Unk_DllWazaOmoidashi_struct_00002A70 {
     u8 unk_0[0x5c];
     u32 m_5c;  // +0x5c, landlint_m2c owner fold
     u8 unk_60[0x14];
-    Unk_DllWazaOmoidashi_Part74 m_74;
+    Unk_DllWazaOmoidashi_struct_00002A70_Part74 m_74;
     Unk_main_struct_004EC68C *m_88;
     Unk_DllWazaOmoidashi_Listener *m_8c;
     Unk_DllWazaOmoidashi_Icons *m_90;

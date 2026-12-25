@@ -3,6 +3,7 @@
 #include "types.h"
 #include "DllField/Unk_000C3168.h"
 
+//softfp-evidence: DllField 0x000B360C (Rev 2) loads the four floats with ldr into core registers and stores them at [sp] before the bl
 extern "C" __softfp Unk_000C3168 *sub_DllField_000C3168(Unk_000C3168 *self, Unk_000C3168_Src *src, s32 a2, s32 a3, f32 a,
                                                         f32 b, const Unk_000C3168_Vec4 *v, f32 c, f32 d, Unk_000C3168_Mem *mem)
 {
