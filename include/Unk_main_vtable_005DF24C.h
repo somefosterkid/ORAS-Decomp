@@ -33,6 +33,7 @@ struct Unk_main_vtable_005DF24C_Poly {
 };
 
 struct Unk_main_Heap;
+struct Unk_main_00345B98_System;
 
 // module code.bin; vtable of 6 slots
 // RTTI: field::EventShopBuyCall
@@ -79,7 +80,7 @@ public:
     void * m_254;  // +0x254, 1 fn
     void * m_258;  // +0x258, 1 fn
     Unk_main_vtable_005DD490 m_25c;  // +0x25c, the heaps; field_4 (+0x260) is the heap of the states
-    Unk_main_vtable_005DF24C_Poly *m_274;  // +0x274, 2 fn, slots called 0x4
+    Unk_main_00345B98_System *m_274;  // +0x274, the layouts of the screen
     void *m_278;  // +0x278, the pad input 004C86EC / 004C863C test
     u8 unk_27C[0x10];
     u32 m_28c;  // +0x28c, classgrow: game access sites
@@ -90,7 +91,8 @@ public:
     u32 m_2a0;  // +0x2a0
     u8 m_2a4;  // +0x2a4, 1 fn
     u8 m_2a5;  // +0x2a5, 1 fn
-    u8 unk_2A6[0x6];
+    u8 unk_2A6[0x2];
+    s32 m_2a8;  // +0x2a8, a message number shown with the total
     u32 m_2ac;  // +0x2ac, classgrow: game access sites
     Unk_main_vtable_005DF24C_Poly *m_2b0;  // +0x2b0, 2 fn, slots called 0x4
     Unk_main_vtable_005DE89C *m_2b4;  // classgrow: game access sites: was void *

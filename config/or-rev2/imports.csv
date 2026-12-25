@@ -4677,7 +4677,7 @@ DllField,00000EC8,code.bin,00393250,003934DC,sub_main_003934DC,anon,moved
 DllField,00000ED0,code.bin,003932A4,00393530,sub_main_00393530,anon,moved
 DllField,00000ED8,code.bin,00392C74,00392F00,sub_main_00392F00,anon,moved
 DllField,00000EE0,code.bin,003944E4,00394770,sub_main_00394770,anon,moved
-DllField,00000EE8,code.bin,003E9F24,003EA288,sub_003EA288,anon,moved
+DllField,00000EE8,code.bin,003E9F24,003EA288,sub_main_003EA288,anon,moved
 DllField,00000EF0,code.bin,003EDD6C,003EE0D0,sub_003EE0D0,anon,moved
 DllField,00000EF8,code.bin,003EDD38,003EE09C,sub_003EE09C,anon,moved
 DllField,00000F00,code.bin,003F0740,003F0AA4,sub_003F0AA4,anon,moved
@@ -5023,7 +5023,7 @@ DllField,00001998,code.bin,00371730,003719BC,sub_003719BC,anon,moved
 DllField,000019A0,code.bin,00371750,003719DC,sub_main_003719DC,anon,moved
 DllField,000019A8,code.bin,0044EBF4,0044EDF0,sub_main_0044EDF0,anon,moved
 DllField,000019B0,code.bin,004F33E0,004F35DC,sub_004F35DC,anon,differs
-DllField,000019B8,code.bin,003EE430,003EE794,sub_003EE794,anon,moved
+DllField,000019B8,code.bin,003EE430,003EE794,sub_main_003EE794,anon,moved
 DllField,000019C0,code.bin,003EE450,003EE7B4,sub_main_003EE7B4,anon,moved
 DllField,000019C8,code.bin,003EE49C,003EE800,sub_003EE800,anon,moved
 DllField,000019D0,DllUSAreaFriendShip,00001128,00001128,sub_DllUSAreaFriendShip_00001128,anon,edge
