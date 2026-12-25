@@ -1,0 +1,9 @@
+#ifndef INCLUDE_DLLHOLOGRAMMAIL_SUB_DLLHOLOGRAMMAIL_00000BD0_H
+#define INCLUDE_DLLHOLOGRAMMAIL_SUB_DLLHOLOGRAMMAIL_00000BD0_H
+
+#include "types.h"
+struct Unk_Owner_0043AFF4;
+
+extern "C" s32 sub_DllHologramMail_00000BD0(Unk_Owner_0043AFF4 *);
+
+#endif
