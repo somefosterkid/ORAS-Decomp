@@ -14,6 +14,7 @@ struct BtlTicks {
 struct BtlCountdown {
     BtlCountdown() {}
     s32 m_0;
+    s32 m_4;    // the seconds put back into m_0 when a countdown is started
     BtlTicks m_8;
     BtlTicks m_10;
 };
@@ -21,8 +22,8 @@ struct BtlCountdown {
 // a layout pane as handed out by sub_004C9138 (only the touched flag)
 struct BtlTimePane {
     u8 m_unk0[0xb7];
-    u8 m_b7_0 : 1;
-    u8 m_b7_1 : 7;
+    void SetDirty(bool on) { m_b7 = (m_b7 & 0xFE) | on; }
+    u8 m_b7;     // bit 0: touched
 };
 
 #endif
