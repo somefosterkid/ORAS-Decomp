@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" int sub_main_004C0070(void *a0, s32 a1);
+class Unk_Second_004F00B4;
+extern "C" int sub_main_004C0070(Unk_Second_004F00B4 *self, s32 value);
 
 #endif
