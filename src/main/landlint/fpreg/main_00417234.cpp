@@ -4,7 +4,7 @@
 #include "Unk_FileFinder_00417354.h"
 #include "main/Unk_main_004172A0.h"
 static __forceinline void *Alloc8(Unk_PoolAlloc *h, const u32 &n, const u32 &al) { return h->Alloc(n, al); }
-extern "C" void sub_main_00417234(Unk_FileFinder_00417354 *self, Unk_PoolAlloc **alloc, bool quiet, const wchar_t *path, s32 maxEntries)
+extern "C" void sub_main_00417234(Unk_FileFinder_00417354 *self, Unk_PoolAlloc **alloc, bool quiet, const u16 *path, s32 maxEntries)
 {
     const u32 &k = 0x8A00;
     const u32 &a = 4;

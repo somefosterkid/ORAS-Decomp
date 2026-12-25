@@ -2,6 +2,7 @@
 #define DLLSPARRING_SPARRINGCOMMANDS_H
 
 #include "types.h"
+#include "Unk_main_small_00353EDC.h"
 #include "DllSparring/Unk_DllSparring_PlaceCmd_0000C574.h"
 
 // Records of the sparring mini game's command queue; the game passes them to 0x0000C260 with their kind.
@@ -30,11 +31,23 @@ struct SparringMotionCmd {  // kinds 1 and 2
     s32 m_index;
     s32 m_motion;
     bool m_8;
-    bool m_9;
+    s8 m_9;
     s32 m_next;
-    bool m_10;
+    s8 m_10;
 };
 
+struct SparringWaitCmd {  // kind 0x12
+    s32 m_index;
+    f32 m_time;
+};
+struct SparringSlotCmd {  // read by 0x0000F808
+    u32 m_side;
+    u32 m_slot;
+    s8 m_alt;
+    u8 m_flag;
+    Unk_main_V3 m_pos;  // +0xC
+    s32 m_frames;
+};
 struct SparringHitCmd {  // kind 0xA
     s32 m_index;
     s32 m_marker;

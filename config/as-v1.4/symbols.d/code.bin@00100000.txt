@@ -33,6 +33,7 @@ _ZN12Unk_NopDtor4D1Ev = code.bin:0x00126174
 _ZN12Unk_NopDtor8D1Ev = code.bin:0x00126174
 _ZN21Unk_main_ShopItemListC1Ev = code.bin:0x00126174
 _ZN30Unk_main_vtable_005E0E38_GuardD1Ev = code.bin:0x00126174
+_ZN26Unk_main_ItemData_0046CE6CD1Ev = code.bin:0x00126174
 _ZN36Unk_DllPssMessageWindow_PairBaseC1Ev = code.bin:0x00126174
 _ZN36Unk_DllPssMessageWindow_PairBaseC2Ev = code.bin:0x00126174
 _ZN9Unk_Obj50D1Ev = code.bin:0x00126174

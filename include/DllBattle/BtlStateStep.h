@@ -10,7 +10,7 @@ public:
     typedef void (BtlStateHost::*ActFn)();
 
     struct Step {
-        u32 unk_0[2];
+        ActFn m_enter;  // run when the state is taken
         CheckFn m_check;
         ActFn m_act;
     };

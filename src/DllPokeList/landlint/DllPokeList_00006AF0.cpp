@@ -22,7 +22,7 @@ extern "C" s32 sub_DllPokeList_0000063C(...);
 
 
 extern "C" void sub_DllPokeList_00006AF0(Unk_sub_DllPokeList_00006AF0_Arg0 *arg0) {
-    s32 temp_r5;
+    Unk_QuadScene *temp_r5;
     Unk_sub_DllPokeList_00006AF0_temp_r0 *temp_r0;
     Unk_sub_DllPokeList_00006AF0_temp_r0_2 *temp_r0_2;
     Unk_sub_DllPokeList_00006AF0_temp_r4 *temp_r4;

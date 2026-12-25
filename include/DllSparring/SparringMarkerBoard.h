@@ -15,10 +15,13 @@ public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(s32 motion, s32 a1, s32 a2, s32 a3);  // +0x24
-    virtual void v0A(); virtual void v0B();
-    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+    virtual void v0A(); virtual f32 v0B();  // +0x2C
+    virtual void v0C(); virtual Vec3Ret v0D();  // +0x34
+    virtual void v0E(); virtual void v0F();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(const Vec3 *rotation);  // +0x54
+    //softfp-evidence: DllSparring:0x000102A0 (the quaternion comes back through r0, a hidden result, not in s0-s3)
+    virtual __softfp Unk_DllSparring_Quat v14();  // +0x50
+    virtual void v15(const Vec3 *rotation);  // +0x54
     virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19();
     virtual void v1A(s32 value);  // +0x68
@@ -29,12 +32,16 @@ public:
     virtual void v27();
     virtual void v28(); virtual void v29();
     virtual void GetJointPosition(s32 joint, Vec3 *out);  // +0xA8
-
-    u8 unk_4[0xc];
+    virtual void v2B(); virtual void v2C();
+    virtual void v2D(u32 sound, s32 a);  // +0xB4
+    s32 m_4;          // +0x4
+    u8 unk_8[0x8];
     Vec3 m_10;        // +0x10
     u8 unk_1C[0x18];
     Vec3 m_34;        // +0x34
-    u8 unk_40[0xdc];
+    u8 unk_40[0x78];
+    s32 m_b8;         // +0xB8, 0..2
+    u8 unk_BC[0x60];
     f32 m_scaleFrom;  // +0x11C
     u8 unk_120[0x8];
     f32 m_scaleTo;    // +0x128
@@ -57,9 +64,13 @@ struct SparringMarker {
     u8 m_result;    // +0x25
 };
 
+struct SparringCircleMarker {
+    s32 m_0;
+    u8 unk_4[0x18];
+};
 struct SparringMarkerSet {
     SparringMarker m_markers[8];
-    u8 unk_140[0x54];
+    SparringCircleMarker m_circles[3];  // +0x140
     f32 m_angle;       // +0x194, degrees
     f32 m_radius;      // +0x198
     f32 m_angleSpeed;  // +0x19C
@@ -75,6 +86,8 @@ struct SparringMarkerBoard {
     SparringScreen *m_screen;        // +0x6D0
     SparringMemberTable *m_members;  // +0x6D4
     void *m_actors;                  // +0x6D8
+    u8 m_6dc[4];
+    bool m_6e0[4];                   // +0x6E0, per set
 };
 
 extern "C" bool sub_DllSparring_00000470(void *layout, s32 group, s32 pane, const Vec3 *position);

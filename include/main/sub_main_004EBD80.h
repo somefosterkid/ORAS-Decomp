@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_MAIN_004EBD80_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005E0E38.h"
 
-extern "C" s32 sub_main_004EBD80(s32 a0, s32 a1);
+extern "C" s32 sub_main_004EBD80(Unk_main_struct_00402734_A1 *save, Unk_main_IdTable_005E0E38 *table);
 
 #endif
