@@ -19,6 +19,10 @@ struct Unk_sub_main_0034CA84_Arg0 {
     Unk_sub_main_0034CA84_temp_r0 *m_30;
     u8 pad_34[2];
     u8 m_36;
+    u8 pad_37[0xf];
+    u8 m_46;
+    u8 m_47;
+    s8 m_48;
 };
 
 #endif

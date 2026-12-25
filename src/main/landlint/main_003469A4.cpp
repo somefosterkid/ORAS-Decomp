@@ -11,7 +11,7 @@ extern "C" bool sub_main_003469A4(Unk_main_struct_00346554 *param_1) {
   if (!(param_1->m_1e4 != 4 && param_1->m_1e4 != 2)) {
       return false;
   }
-    iVar1 = sub_main_003B7488(param_1->m_4 & 0xffff);
+    iVar1 = sub_main_003B7488(param_1->m_0[0].m_4 & 0xffff);
     return iVar1 != 0;
   return false;
 }
