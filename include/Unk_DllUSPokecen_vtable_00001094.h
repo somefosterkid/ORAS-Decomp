@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "gfl/grp/g3d/H3dCommand.h"
+#include "HeapNew.h"
 
 // Members of the Pokemon Center unit whose types live in code.bin (constructor and
 // destructor are imports there). Names guessed; only their sizes are known.
@@ -23,6 +24,7 @@ struct Unk_Pokecen_Elem1C : Unk_Pokecen_ElemBase {
 
 // 0x40 bytes, plain destructor in code.bin
 struct Unk_Pokecen_Object {
+    Unk_Pokecen_Object(Unk_main_Heap *heap, void *a2, u32 count, const void *table, u32 a5);
     ~Unk_Pokecen_Object();
     u8 m_00[0x40];
 };
@@ -101,8 +103,18 @@ struct Unk_Pokecen_Manager {
 };
 
 
+// what the owner passes to the constructor: two values are read here
+struct Unk_Pokecen_Owner {
+    u32 m_00;
+    Unk_main_Heap *m_04;
+    u32 m_08;
+    u32 m_0c;
+    void *m_10;
+};
+
 class Unk_DllUSPokecen_vtable_00001094 {
 public:
+    Unk_DllUSPokecen_vtable_00001094(Unk_Pokecen_Owner *owner);  // ctor DllUSPokecen:0000092C
     virtual ~Unk_DllUSPokecen_vtable_00001094();
     virtual bool vf2();
     virtual void vf3();
@@ -120,8 +132,8 @@ public:
     void SetFlag(int idx);
     bool IsFlagClear(int idx);
 
-    void *m_04;
-    void *m_08;
+    Unk_Pokecen_Owner *m_04;
+    Unk_Pokecen_Owner *m_08;
     Unk_Pokecen_Object *m_0c;
     int m_10;
     u32 m_14;
