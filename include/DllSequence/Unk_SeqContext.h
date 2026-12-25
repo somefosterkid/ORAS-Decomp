@@ -9,6 +9,7 @@ struct Unk_SeqLight;
 struct Unk_main_00362814Obj;
 
 struct Unk_main_Heap;
+struct Unk_DllSequence_vtable_00018A64_Poly;
 
 // what +0x8 of the context points at, as the load steps read it (DllSequence:0x000067B4)
 struct Unk_SeqContext_8 {
@@ -40,8 +41,8 @@ struct Unk_SeqContext {
     u8 m_pad50[0x4];
     Vec3* m_positions;
     u8 m_pad58[0x64 - 0x58];
-    s32 m_64;
-    s32 m_68;
+    const u32 *m_64;  // table of values (DllSequence:0x0000CB30)
+    s32 m_68;         // its length
     void* m_6c;
     u8 m_pad70[0x80 - 0x70];
     s32 m_80;  // not 0: the particle command starts at rate 0
@@ -78,6 +79,10 @@ struct Unk_SeqContext {
     void* m_2e8;
     u8 m_pad2EC[0x2f8 - 0x2ec];
     u32 m_2f8;  // archive of the MM models
+    u8 m_pad2FC[0x4];
+    Unk_DllSequence_vtable_00018A64_Poly *m_300;  // DllSequence:0x0000DBB4
+    u8 m_pad304;
+    u8 m_305;
 };
 
 #endif

@@ -22,7 +22,9 @@ public:
     virtual void vf9();  // slot 9 (parameters: lower bound of the slot family)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
-    u8 unk_2B[0x9];
+    u8 unk_2B[0x1];
+    s32 m_2c;
+    s32 m_30;
     u32 m_34;  // +0x34, 1 fn
 };
 
