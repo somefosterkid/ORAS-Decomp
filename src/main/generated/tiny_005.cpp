@@ -402,8 +402,9 @@ u32 sub_004C0960(u8 *, u32, u8);
 u32 sub_004C09D4(u8 *, u8);
 u32 sub_004C0318(u8 *, u32);
 u32 sub_004C040C(u8 *, u32, u32, u32);
-u32 sub_00176688(u32, u32);
-u32 sub_004BFD2C(u32);
+struct Unk_sub_main_001768D4_Arg0;
+Unk_sub_main_001768D4_Arg0 *sub_00176688(Unk_SndArchiveHeader *, u32);
+u32 sub_004BFD2C(Unk_sub_main_001768D4_Arg0 *);
 u32 sub_004B2488(u32);
 u32 sub_004C26FC(u32, u32, u32, u32);
 u32 sub_004C255C(u32, u32, u32, u32);
@@ -1281,9 +1282,9 @@ u32 sub_004C02C4(u8 *a0, u32 a1, u32 a2, u32 a3)
 //! 0x004C0540 sub_004C0540
 u32 sub_004C0540(Unk_sub_004C0540_Arg0 *a0, u32 a1, Unk_sub_004C0540_Arg2 *a2)
 {
-    u32 v0 = sub_00176688(a0->m_3c, a1);
+    Unk_sub_main_001768D4_Arg0 *v0 = sub_00176688(a0->m_3c, a1);
     if (v0 == 0) {
-        return v0;
+        return 0;
     }
     u32 v1 = sub_004BFD2C(v0);
     if (v1 == 0) {
