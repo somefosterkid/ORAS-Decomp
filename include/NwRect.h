@@ -30,6 +30,11 @@ struct Rect {
     }
 };
 
+// a Rect that a getter returns through a hidden pointer (as Vec3Ret in Vec3.h: a user-declared copy constructor)
+struct RectRet : public Rect {
+    RectRet(const RectRet &o) : Rect(o) {}
+};
+
 }  // namespace ut
 }  // namespace nw
 
