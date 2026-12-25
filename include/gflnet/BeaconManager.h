@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+struct Unk_main_obj_0043F078;
+
 namespace gflnet {
 namespace beacon {
 
@@ -39,9 +41,9 @@ struct BeaconManager {
     u8 m_pad850[0x48F0];
     BeaconPacket m_packet; // +0x5140
     u8 m_pad51F8[0xBC];
-    u32 m_52b4;    // +0x52B4
+    Unk_main_obj_0043F078 *m_52b4;    // +0x52B4
 
-    void sub_0042DB54(u32 val);
+    void sub_0042DB54(Unk_main_obj_0043F078 *val);
     void sub_0042DE54(void* heap);
     bool sub_0042E304(u32 val);
     u32 sub_0042E3D8();
