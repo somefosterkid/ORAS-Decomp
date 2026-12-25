@@ -2,13 +2,13 @@
 #include "types.h"
 #include "main/Unk_main_struct_0048EC18.h"
 #include "proto/sub_00126174.h"
-extern "C" u8 data_00631140[];
+#include "gdata/main.h"
 static inline void callEntry(u32 i) {
     if (i >= 9U) {
         sub_00126174(0, 0, 0);
         return;
     }
-    reinterpret_cast<Unk_main_struct_0048EC18_Entry **>(data_00631140)[i]->vf11();
+    data_00631140[i]->vf11();
 }
 extern "C" void sub_main_0048EB80(Unk_main_struct_0048EC18 *self) {
     if (self->m_8 != 0) {
