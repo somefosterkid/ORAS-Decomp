@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0012BADC(void);
+struct Unk_sub_main_0048AE20_Arg0;
+
+extern "C" Unk_sub_main_0048AE20_Arg0 *sub_main_0012BADC(void);
 
 #endif

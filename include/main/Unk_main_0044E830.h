@@ -8,13 +8,16 @@ extern "C" void sub_main_00139DA4(void *allocation);
 
 // the entries of the table 0x0044E830 indexes; only the members it touches are known
 struct Unk_main_0044E830 {
-    u8 m_0[0x18];
+    virtual ~Unk_main_0044E830();   // slot 1 deletes it (0x0044FE68)
+    u8 m_4[0x14];
     u8 m_18;
     u8 m_19;
     u8 m_1A[2];
     u32 m_1C;
     f32 m_20;
-    u8 m_24[0x10];
+    u8 m_24[8];
+    f32 m_2C;
+    u8 m_30[4];
     f32 m_34;
     Vec3 m_38;
     u8 m_44[0x10];
@@ -26,5 +29,4 @@ struct Unk_main_0044E830 {
     u8 m_6C;
     u8 m_6D;
 };
-
 #endif

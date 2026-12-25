@@ -8,6 +8,7 @@
 #include "proto/sub_DllField_00000330.h"
 
 extern "C" const Vec3 data_00672DA0;  // zero vector
+extern "C" const Vec3 data_00672DC4;  // second constant vector
 
 class Unk_main_Heap;
 extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);  // import stub of the allocating new

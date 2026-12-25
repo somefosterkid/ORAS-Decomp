@@ -5,6 +5,7 @@
 #include "types.h"
 
 #include "Vec3.h"
-extern "C" s32 sub_main_003F189C(const Vec3 *a0, u8 *a1);
+
+extern "C" void sub_main_003F189C(const Vec3 *dir, u8 *out);
 
 #endif

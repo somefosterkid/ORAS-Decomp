@@ -12,7 +12,10 @@ struct Unk_ResSetItem;
 
 struct Unk_ResNameSet {
     const Unk_ResSetItem *m_0;   // the entries
-    u32 m_4[1];   // the dictionary
+    union {
+        u32 m_4[1];   // the dictionary
+        u16 m_num;    // its first halfword, read by 0x004CD6E0
+    };
     // returns 0xffff when the name is not in the set
     s32 Find(const char *name) const {
         return sub_main_004B9FBC(m_4, name, sub_main_002FF220(name));

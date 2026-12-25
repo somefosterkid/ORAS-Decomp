@@ -6,18 +6,12 @@
 #include "main/sub_main_003F92AC.h"
 #include "main/Unk_main_struct_003665DC.h"
 #include "main/Unk_main_struct_003665DC_0.h"
-#include "main/Unk_main_struct_0036634C_0_C.h"
-
-// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
-typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-
-
-
+#include "field/mmodel/MoveModel.h"
 
 extern "C" u32 sub_main_003665DC(Unk_main_struct_003665DC *param_1) {
   bool bVar1;
   u32 uVar2;
-  Unk_main_struct_0036634C_0_C *iVar3;
+  field::mmodel::MoveModel *iVar3;
   
   switch (param_1->m_4) {
   case 0:
@@ -28,8 +22,8 @@ extern "C" u32 sub_main_003665DC(Unk_main_struct_003665DC *param_1) {
         uVar2 = 0;
         iVar3 = param_1->m_0->m_c;
         do {
-          sub_main_003F65CC(iVar3->m_8b4,iVar3,uVar2 & 0xff);
-          sub_main_003F6194(iVar3->m_8b4,iVar3,1,uVar2 & 0xff);
+          sub_main_003F65CC(iVar3->ptr_8b4,iVar3,uVar2 & 0xff);
+          sub_main_003F6194(iVar3->ptr_8b4,iVar3,1,uVar2 & 0xff);
           uVar2 = uVar2 + 1;
         } while (uVar2 < 2);
         uVar2 = param_1->m_8;

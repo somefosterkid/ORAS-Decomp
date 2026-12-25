@@ -21,8 +21,13 @@ public:
     virtual void vf5();  // slot 5
     Unk_DllBattle_FxLink m_c;
     u8 m_bc;  // +0xbc, 1 fn
-    u8 m_bd;  // +0xbd, 1 fn
-    u8 m_be;  // +0xbe, 1 fn
+    union {
+        u8 m_bdSide[2];  // +0xbd: by side (0x00077CD0)
+        struct {
+            u8 m_bd;  // +0xbd, 1 fn
+            u8 m_be;  // +0xbe, 1 fn
+        };
+    };
     u8 m_bf;  // +0xbf, 1 fn
     u8 m_c0;  // +0xc0, 1 fn
 };

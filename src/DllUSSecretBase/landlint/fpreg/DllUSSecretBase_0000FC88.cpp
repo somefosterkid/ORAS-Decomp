@@ -4,12 +4,8 @@
 #include "DllUSSecretBase/Unk_DllUSSecretBase_vtable_00012344.h"
 #include "DllUSSecretBase/SecretBaseSlope.h"
 #include "DllUSSecretBase/SBGroundHit.h"
+#include "DllUSSecretBase/SecretBaseMapAttr.h"
 extern const SBTileCell data_DllUSSecretBase_00011104[4][2];
-extern "C" void sub_DllUSSecretBase_000008C8(u32, u32 *);
-extern "C" void sub_DllUSSecretBase_000008D0(u32, u32 *);
-extern "C" u32 sub_DllUSSecretBase_000008D8(u32);
-extern "C" u32 sub_DllUSSecretBase_000008E0(u32);
-extern "C" u32 sub_DllUSSecretBase_000008F0(u32, u32);
 extern "C" s32 sub_DllUSSecretBase_0000FC88(Unk_DllUSSecretBase_vtable_00012344 *self, Vec3 *pos, s32 x, s32 z, SBGroundHit *hit) {
     u32 tx = 0;
     s32 ty = 0;

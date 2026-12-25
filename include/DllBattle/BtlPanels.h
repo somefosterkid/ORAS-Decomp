@@ -37,9 +37,12 @@ struct Btl_PanelDC : Btl_Panel {
     void* unk_DC;  // the layout
 };
 
-struct Btl_PanelE0 : Btl_Panel {
+struct Btl_PanelE0Head {
     Unk_DllBattle_PokeParam* unk_D4;
-    u8 unk_D8[8];
+    u32 unk_D8;
+};
+struct Btl_PanelE0 : Btl_Panel, Btl_PanelE0Head {
+    u8 unk_DC[4];
     gfl::grp::RenderTargetController* unk_E0;  // the layout
 };
 

@@ -3,7 +3,14 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DDBF8_H
 
 #include "types.h"
+#include "MathTypes.h"
 
+
+// an entry: 0x004CD5AC copies the four floats at +0xC
+struct Unk_main_vtable_005DDBF8_Entry {
+    u8 m_0[0xC];
+    Vec4 m_c;
+};
 
 // module code.bin; vtable of 2 slots
 // RTTI: ...::H3dShaderExState
@@ -21,7 +28,7 @@ public:
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
-    void ** m_24;  // +0x24, entries
+    Unk_main_vtable_005DDBF8_Entry ** m_24;  // +0x24, entries
     u32 m_28;  // +0x28, 1 fn
 };
 
