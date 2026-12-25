@@ -8,6 +8,7 @@
 #include "main/PicaCommandReader.h"
 
 struct Unk_ShaderBoolMesh;
+struct Unk_ResNameSet;
 
 struct ModelColorBits {
     u32 r : 8;
@@ -82,6 +83,8 @@ struct ModelShaderRes {
     f32 m_88;
     u8 m_unk8C[0x3C];
     PicaCommandList m_commands;  // +0xC8, sets the material's uniforms
+    u8 m_unkD0[0x3C];
+    Unk_ResNameSet *m_userData;  // +0x10C
 };
 
 struct ModelMaterialRes {
@@ -94,12 +97,14 @@ struct ModelMaterialRes {
 
 struct ModelMeshRes {
     u16 m_materialIndex;
-    u8 m_unk2[4];
+    u8 m_unk2[2];
+    u16 m_id;  // +0x4, the bit 0x004CD040 tests
     u16 m_flags;  // +0x6, bits 8 and 9: the layer
     u8 m_unk8[8];
     Unk_ShaderBoolMesh *m_parts;  // +0x10
     u32 m_partNum;  // +0x14
-    u8 m_unk18[0x20];
+    u8 m_unk18[0x1C];
+    Unk_ResNameSet *m_userData;  // +0x34
 };
 
 struct ModelResHead {
@@ -184,7 +189,10 @@ struct ModelMaterialState {
     u8 m_unk22[2];
     ModelColorBits m_colors[6];  // +0x24
     u8 m_unk3C[4];
-    ModelColorU8 m_diffuse;  // +0x40
+    union {
+        ModelColorU8 m_diffuse;  // +0x40
+        u32 m_diffuseWord;
+    };
     ModelColorU8 m_ambient;  // +0x44
     ModelColorU8 m_color48;
     ModelColorU8 m_color4C;
