@@ -105,7 +105,8 @@ struct Unk_ContestStepTask {
     s32 m_first;      // +0x34, first index into the owner's play order
     u32 m_count;      // +0x38
     u32 m_base;       // +0x3C
-    u8 unk_40[0xC];
+    u8 unk_40[8];
+    u32 m_48;         // 0..9, drawn once per wait
     s32 m_4C;
     u8 unk_50[4];
     u8 m_54;
