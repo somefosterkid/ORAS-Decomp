@@ -22,7 +22,7 @@ DllContestResult	90	90	2984	0	0	0	0
 DllDebugPokeMake	1	1	172	0	0	0	0
 DllDebugProcLoop	1	1	172	0	0	0	0
 DllDendouDemo	26	26	2804	0	0	0	0
-DllDendouPC	38	38	3528	0	0	0	0
+DllDendouPC	40	40	3668	0	0	0	0
 DllDialogCommon	28	28	1144	0	0	0	0
 DllEggDemo	24	24	2432	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
@@ -51,7 +51,7 @@ DllHeading	62	62	9396	0	0	0	0
 DllHologramMail	230	230	17840	0	0	0	0
 DllKawaigari	273	273	133128	0	0	0	0
 DllKawaigariArrange	35	35	5288	0	0	0	0
-DllLangSelect	17	17	1304	0	0	0	0
+DllLangSelect	21	21	1960	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
 DllNumberInput	21	21	2752	0	0	0	0
 DllNuts	56	56	6340	0	0	0	0
@@ -68,7 +68,7 @@ DllPssCharaMenu	43	43	3928	0	0	0	0
 DllPssConfig	51	51	3988	0	0	0	0
 DllPssFavorite	37	37	2384	0	0	0	0
 DllPssIconSelect	47	47	3792	0	0	0	0
-DllPssMainMenu	36	36	2848	0	0	0	0
+DllPssMainMenu	41	41	3572	0	0	0	0
 DllPssMessageWindow	36	36	3068	0	0	0	0
 DllPssPlaySelect	38	38	2360	0	0	0	0
 DllPssRuleSelect	45	45	2492	0	0	0	0
