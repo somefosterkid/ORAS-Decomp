@@ -27,7 +27,7 @@ public:
     nw::ut::AllocMoveArray<s32> m_20;  // +0x20: per member, the index of the object it animates (compared with -1 in 0x002E70A4)
     nw::ut::AllocMoveArray<void *> m_30;  // +0x30: per member, the object that is told about the new value
     nw::ut::AllocMoveArray<void *> m_40;  // +0x40: per member, where the value goes
-    nw::ut::AllocMoveArray<const nw::gfx::ResTransform *> m_50;  // +0x50
+    nw::ut::AllocMoveArray<const void *> m_50;  // +0x50: per member, the original value (a bone's ResTransform, a field of a fog's resource)
     bool (*m_60)(Unk_main_vtable_005DBD6C *group, s32 objectIndex);  // +0x60: optional filter, false = do not animate
     u8 m_64;  // +0x64: the object is 0x68 bytes (code.bin 0x002F6278)
 };

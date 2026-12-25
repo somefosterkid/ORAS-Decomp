@@ -136,7 +136,7 @@ struct ResAnimGroupData {
 struct ResAnimGroupMemberData {
     u32 m_00;
     s32 m_PathOffset;            // +0x04: name of the animated object (a bone, code.bin 0x002F6278)
-    u8 m_Pad08[4];
+    s32 m_FieldOffset;           // +0x08: where the value lies in the object's resource (code.bin 0x0030C400)
     s32 m_BlendOperationIndex;   // +0x0c
     s32 m_ObjectType;            // +0x10: which setter takes the value (0x12 kinds, code.bin 0x004C363C)
     s32 m_ValueOffset;           // +0x14: 0 = the whole object
