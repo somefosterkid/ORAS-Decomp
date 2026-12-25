@@ -4817,6 +4817,7 @@ where,symbol,source,key
 0x00362C58,sub_00362C58,src/main/unsorted/Unk_main_small_00353EDC.cpp,c7d767cdae658c01
 0x00362D1C,sub_main_00362D1C,src/main/autoport/main_00362AE4.cpp,2474300b4bd50a9e
 0x00362F5C,sub_00362F5C,src/main/unsorted/sub_00362F5C.cpp,4803197dd30fd543
+0x00363028,sub_main_00363028,src/main/g6t7135/main_00363028.cpp,587893a484c06de5
 0x003630BC,sub_main_003630BC,src/main/landlint/main_003630BC.cpp,5cf5e5e3ebcadf0d
 0x003630E8,sub_main_003630E8,src/main/landlint/main_003630E8.cpp,a294fdb898001217
 0x00363198,sub_00363198,src/main/unsorted/Unk_main_small_00353EDC.cpp,b37c5986f9a8e01c
@@ -29032,4 +29033,5 @@ main:0x0036D914,sub_main_0036D914,src/main/sub_main_0036D914.cpp,890e5be10d08959
 main:0x00399C44,sub_main_00399C44,src/main/main_00399C44.cpp,9003286c5bf9bdfe
 main:0x00399CA4,sub_main_00399CA4,src/main/main_00399CA4.cpp,1de96d6c17f74fc0
 main:0x00399D60,sub_main_00399D60,src/main/main_00399D60.cpp,cb782e7f328a1cd7
+main:0x003F8454,sub_main_003F8454,src/main/main_003F8454.cpp,4a8df6fce79254fa
 main:0x004EC988,sub_main_004EC988,src/main/main_004EC988.cpp,f47a35686bebbdd4
