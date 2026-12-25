@@ -35,6 +35,8 @@ public:
         s32 *m_objs;
         u32 m_count;
     };
+    // a6 is most likely an s32: the caller loads it as an integer and code.bin:0x0033C3AC stores it as one (+0x14);
+    // the constructor only keeps it in s16. Changing it renames the constructor's symbol, so the kept draft has to go with it.
     //softfp-evidence: DllField:0x0000FD48 loads the f32 into r3 and stores it as the third stack word
     __softfp Unk_DllField_vtable_00106D68(Unk_main_vtable_005DD490 *res, s32 a2, s32 a3, s32 a4, s32 kind, f32 a6, Unk_DllField_Code10160 code, Objs objs, u32 a11);
     virtual ~Unk_DllField_vtable_00106D68();

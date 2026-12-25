@@ -13,11 +13,13 @@ struct Unk_FloatPair {
 
 // Position, scale (1, 1) and rotation of a layout, as file-scope tables of DllNuts and DllBattle build it, and one
 // word that no static initializer writes. Names guessed from the values.
-struct Unk_LayoutPose {
-    Vec3Init m_position;
+// V is the vector class with the constructor: Vec3Init, or Vec3T<f32> (VecTemplate.h).
+template <class V> struct Unk_LayoutPoseOf {
+    V m_position;
     Unk_FloatPair m_scale;
-    Vec3Init m_rotation;
+    V m_rotation;
     s32 m_20;
 };
+typedef Unk_LayoutPoseOf<Vec3Init> Unk_LayoutPose;
 
 #endif

@@ -57,8 +57,8 @@ public:
         m_4 = heap;
         m_8 = first;
         m_c = second;
-        if (first) {
-            if (!sub_DllTitle_0001335C(this, ctx, first, m_10, m_34, m_1c)) {
+        if (m_8) {
+            if (!sub_DllTitle_0001335C(this, ctx, m_8, m_10, m_34, m_1c)) {
                 return false;
             }
         } else if (!second) {
