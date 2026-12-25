@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+struct Unk_DllField_struct_000935C8;
+
 struct Unk_sub_DllField_0008A40C_Arg0 {
     u8 pad_0[28];
-    s32 m_1c;
+    Unk_DllField_struct_000935C8 *m_1c;
     u8 m_20;
 };
 

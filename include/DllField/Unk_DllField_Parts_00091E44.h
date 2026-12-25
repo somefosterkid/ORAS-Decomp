@@ -72,8 +72,20 @@ public:
     virtual s32 vf63(u32 id);
 };
 
+// +0x1C: the four state bytes
+struct Unk_DllField_PartsState_00091E44 {
+    u8 m_0;
+    u8 m_1;    // the current kind
+    u8 m_2;    // the wanted kind
+    u8 m_3;    // the step
+};
+
 struct Unk_DllField_Parts_00091E44 {
-    u8 m_00[0x2C];
+    u8 m_00[0x1C];
+    Unk_DllField_PartsState_00091E44 m_1c;
+    s32 m_20;
+    u32 m_24;
+    u8 m_28[4];
     Unk_DllField_Anim_00091E44 *m_2c;
     u8 m_30[0x70 - 0x30];
     u8 m_70[0x10];

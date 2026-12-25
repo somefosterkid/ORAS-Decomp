@@ -38,9 +38,13 @@ public:
 
     static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_DllField_000001F8(size, heap); }
 
-    u8 unk_4[0x7c];
+    u8 unk_4[0x58];
+    void *m_5c;
+    u8 unk_60[0x20];
     Unk_DllField_10F78 *m_80;
-    u8 unk_84[8];
+    u32 m_84;  // the animation running
+    u8 m_kind;
+    u8 unk_89[3];
 };
 
 // Owner of the object above. Its own class is unknown.
@@ -54,6 +58,7 @@ public:
     u8 m_20;
     u8 unk_21[3];
     Unk_DllField_117C8_Params *m_24;
+    u8 m_28;
 };
 
 #endif

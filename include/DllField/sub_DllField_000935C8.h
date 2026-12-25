@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_DLLFIELD_000935C8_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_struct_000935C8.h"
 
-extern "C" s32 sub_DllField_000935C8(s32 a0, s32 a1);
+extern "C" void sub_DllField_000935C8(Unk_DllField_struct_000935C8 *a0, s32 a1);
 
 #endif

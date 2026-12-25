@@ -52,7 +52,9 @@ struct Unk_DllBattle_528BC_Data {
     void *m_8;
     void *m_c;
     void *m_10;
-    u8 unk_14[0x6a];
+    u8 unk_14[0x20];
+    u32 m_34[8];  // g6t4614
+    u8 unk_54[0x2a];
     u16 m_7e;
 };
 
