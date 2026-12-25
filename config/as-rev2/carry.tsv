@@ -7,7 +7,7 @@ DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	32	32	2316	0	0	0	0
 DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	39	39	2320	0	0	0	0
-DllBox	155	155	28404	0	0	0	0
+DllBox	157	157	29100	0	0	0	0
 DllBoxSearch	45	45	5696	0	0	0	0
 DllColosseum	41	41	6296	0	0	0	0
 DllCommWait	16	16	864	0	0	0	0
@@ -23,7 +23,7 @@ DllDebugPokeMake	1	1	172	0	0	0	0
 DllDebugProcLoop	1	1	172	0	0	0	0
 DllDendouDemo	26	26	2804	0	0	0	0
 DllDendouPC	40	40	3668	0	0	0	0
-DllDialogCommon	28	28	1144	0	0	0	0
+DllDialogCommon	29	29	1288	0	0	0	0
 DllEggDemo	25	25	2868	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	12	12	928	0	0	0	0
@@ -32,9 +32,9 @@ DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	34	34	3348	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
 DllFieldEventEntranceIn	46	46	3184	0	0	0	0
-DllFieldEventFishing	8	8	664	0	0	0	0
+DllFieldEventFishing	9	9	860	0	0	0	0
 DllFieldEventFlash	9	9	688	0	0	0	0
-DllFieldEventPlayer	92	92	2244	0	0	0	0
+DllFieldEventPlayer	94	94	2512	0	0	0	0
 DllFieldEventPokeRideAction	7	7	564	0	0	0	0
 DllFieldEventScreenEffect	8	8	396	0	0	0	0
 DllFieldEventSecretBaseMyBasePc	55	55	3756	0	0	0	0
@@ -69,7 +69,7 @@ DllPssConfig	52	52	4048	0	0	0	0
 DllPssFavorite	37	37	2384	0	0	0	0
 DllPssIconSelect	47	47	3792	0	0	0	0
 DllPssMainMenu	41	41	3572	0	0	0	0
-DllPssMessageWindow	36	36	3068	0	0	0	0
+DllPssMessageWindow	37	37	3228	0	0	0	0
 DllPssPlaySelect	39	39	2532	0	0	0	0
 DllPssRuleSelect	48	48	4144	0	0	0	0
 DllPuzzle	68	68	6248	0	0	0	0
@@ -122,14 +122,14 @@ DllTrainingAppManager	15	15	912	0	0	0	0
 DllTrialDownload	34	34	1444	0	0	0	0
 DllTrialHouseResult	23	23	2540	0	0	0	0
 DllUSAreaBridge	30	30	1040	0	0	0	0
-DllUSAreaFriendShip	35	35	3412	0	0	0	0
+DllUSAreaFriendShip	36	36	3480	0	0	0	0
 DllUSAreaTenji	17	17	340	0	0	0	0
 DllUSAreaWaterSurface	15	15	848	0	0	0	0
 DllUSBigFourDragon	17	17	316	0	0	0	0
 DllUSContestMuseum	13	13	1036	0	0	0	0
 DllUSContestVenue	15	15	1240	0	0	0	0
 DllUSGymElec	52	52	11596	0	0	0	0
-DllUSGymEsper	22	22	860	0	0	0	0
+DllUSGymEsper	23	23	1008	0	0	0	0
 DllUSGymFighting	20	20	764	0	0	0	0
 DllUSGymFire	24	24	800	0	0	0	0
 DllUSGymFlight	20	20	2000	0	0	0	0
