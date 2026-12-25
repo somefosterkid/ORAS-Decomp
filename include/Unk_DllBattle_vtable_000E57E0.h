@@ -213,9 +213,13 @@ struct Unk_DllBattle_Rec444Sub {
     u8 unk_0[0x14];
     u32 m_14;
 };
+struct Unk_DllBattle_Rec444C {
+    u8 unk_0[0x8];
+    s32 m_8;  // +0x8: the steps wait until it is 0 (0x00045104, 0x0005D954)
+};
 struct Unk_DllBattle_Rec444 {
     u8 unk_0[0xc];
-    void *m_c;
+    Unk_DllBattle_Rec444C *m_c;
     Unk_DllBattle_Rec444Sub *m_10;
     u8 m_14;
 };
@@ -629,7 +633,7 @@ public:
     bool f_000485F0();
     void f_00046854();
     bool f_000418B4();
-    void f_00041A34(u32 a, u32 b);
+    void f_00041A34(u32 a, BtlMessageWait *b);
     void f_0003DA0C();
     void f_0004263C();
     void f_0003F7B4();
@@ -723,7 +727,7 @@ public:
     };
     Unk_DllBattle_ActorBase *m_118[4];  // [1]: a model with a joint "pSphere1"
     Unk_DllBattle_Obj *field_128;  // slots called through it: 0x4 | +0x128, a guess: a pointer, from 3 functions
-    u8 m_12c;  // +0x12c: width from 1 function(s)
+    bool m_12c;  // +0x12c: the gauges follow the size of their model (0x00045104)
     u8 unk_12D[0x3];
     u32 field_130;  // +0x130, a guess: from 1 function
     u8 unk_134[0x4];
