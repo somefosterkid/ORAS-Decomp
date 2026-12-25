@@ -4,3 +4,4 @@ _ZN12Unk_main_Buf6WriteEEPKv = code.bin:0x00290108
 _Z12sub_0029F5F8P15Unk_ReplyWaiter = code.bin:0x0029F5F8
 sub_0029F668 = code.bin:0x0029F668
 _ZN29Unk_main_vtable_005D6524_ContD1Ev = code.bin:0x002A146C
+_ZN24Unk_main_vtable_005DAD7CD1Ev = code.bin:0x002B2AA8

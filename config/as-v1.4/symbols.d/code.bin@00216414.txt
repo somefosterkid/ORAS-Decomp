@@ -5,3 +5,4 @@ _ZN24Unk_main_vtable_005D6470C1Eh = code.bin:0x00237B28
 _ZN24Unk_main_vtable_005D6470C2Eh = code.bin:0x00237B28
 _ZN17Unk_PoolEntryBaseD1Ev = code.bin:0x00237B54
 sub_00238DD0 = code.bin:0x00238DD0
+_ZN24Unk_main_vtable_005D6618D1Ev = code.bin:0x0023D584
