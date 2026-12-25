@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "HeapNew.h"
+#include "Vec3.h"
+#include "DllField/Unk_DllField_MapBlockA1270.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010A7E0_Poly {
@@ -26,6 +28,54 @@ struct Unk_DllField_vtable_0010A7E0_Poly {
     virtual void vf16(u32 a1, void *heap);
     virtual void vf17();
     virtual void vf18(u32 a1, u32 a2);
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66(void *heap, void *data, u32 a3, u32 index, s32 a5, s32 a6);  // 0x0001E91C: one animation
 };
 
 // the map system the block feeds (offsets only)
@@ -47,6 +97,40 @@ struct Unk_DllField_vtable_0010A7E0_Part {
 // module DllField; vtable of 24 slots
 // RTTI: field::MapBlock
 //   base gfl::grp::map::System at +0x0 (Unk_main_vtable_005DE230)
+// What the block is built from (+0xac), all seen in DllField:0x0001E91C: the field objects it hangs in, the
+// animation list, the environment set and the heap.
+struct Unk_DllField_vtable_0010A7E0_Season {
+    u8 unk_0[0x20];
+    u8 m_20;  // +0x20
+    u8 unk_21[0x3b];
+    s32 m_5c;  // +0x5c
+};
+struct Unk_DllField_vtable_0010A7E0_Field {
+    u8 unk_0[0x100];
+    Unk_DllField_vtable_0010A7E0_Season *m_100;  // +0x100
+    u8 unk_104[0xc8];
+    void *m_1cc;  // +0x1cc
+};
+struct Unk_DllField_vtable_0010A7E0_Data {
+    Unk_DllField_vtable_0010A7E0_Field *m_0;  // +0x0
+    u8 unk_4[0x54];
+    s32 m_58;  // +0x58
+    u8 unk_5c[0x8];
+    void **m_64;  // +0x64, m_68 entries
+    u32 m_68;  // +0x68
+    u8 unk_6c[0x10];
+    void *m_7c;  // +0x7c
+    u8 unk_80[0x40];
+    void *m_c0;  // +0xc0, heap
+};
+
+// One collision mesh of the block (0x44 bytes; sub_004809CC sets the data) with its position.
+struct Unk_DllField_vtable_0010A7E0_Mesh {
+    u8 unk_0[0x2c];
+    Vec3 m_2c;  // +0x2c
+    u8 unk_38[0xc];
+};
+
 class Unk_DllField_vtable_0010A7E0 {
 public:
     virtual ~Unk_DllField_vtable_0010A7E0();  // slots 0,1
@@ -108,17 +192,18 @@ public:
     u8 unk_75[0x2f];
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 1 fn
-    void * m_ac;  // +0xac, 2 fn
+    Unk_DllField_vtable_0010A7E0_Data *m_ac;  // +0xac
     Unk_DllField_vtable_0010A7E0_Sys *m_b0;  // +0xb0, 2 fn
-    u8 unk_B4[0x110];
+    Unk_DllField_vtable_0010A7E0_Mesh m_b4[4];  // +0xb4, m_1c4 in use
     u16 m_1c4;  // typeinfer: +0x1c4, 1 fn
     u16 m_1c6;  // +0x1c6, 1 fn
     u8 unk_1C8[0x44];
     u32 m_20c;  // typeinfer: +0x20c, 1 fn
-    u8 unk_210[0x258];
+    u8 unk_210[0x4];
+    Unk_DllField_MapBlockA1270_LoaderBase m_214;  // +0x214, in use when m_46c is set
     void * m_468;  // +0x468, 2 fn
     u32 m_46c;  // +0x46c, 2 fn
-    u8 unk_470[0x4];
+    Unk_DllField_MapBlockA1270_Part m_470;  // +0x470
     u32 m_474;  // typeinfer: +0x474, 2 fn
     u32 m_478;  // +0x478, 1 fn
     u32 m_47c;  // +0x47c, 1 fn
