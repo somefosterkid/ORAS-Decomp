@@ -1,0 +1,2 @@
+_ZdaPv = DllBattle:0x000012D8
+_ZN24Unk_main_vtable_005E118CD2Ev = DllBattle:0x00001F28
