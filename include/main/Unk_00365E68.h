@@ -41,7 +41,6 @@ class Unk_00365E68 {
 public:
     // paneCount panes and the two counts of the pair go to the pane system
     Unk_00365E68(Unk_main_Heap *heap, void *archive, const Unk_00365E68_Param *param, u32 paneCount, Unk_00365E68_Counts counts);
-    static void *operator new(size_t size, Unk_main_Heap *heap) throw();
     void sub_00365E68(u8 v);
 };
 
