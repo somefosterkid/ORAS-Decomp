@@ -65,3 +65,4 @@ _ZTV15Unk_FieldHold20ILi8EE = DllField:0x0010AA48
 _ZTV15Unk_FieldHold20ILi9EE = DllField:0x0010AA48
 _ZTV17Unk_FieldDerivedA = DllField:0x0010AC6C
 _ZTV25Unk_DllField_sub_00071524 = DllField:0x0010B064
+_ZN21Unk_DllField_PssEventC1Ev = DllField:0x0000D5BC
