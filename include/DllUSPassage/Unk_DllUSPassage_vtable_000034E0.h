@@ -64,8 +64,10 @@ public:
     Unk_Pokecen_Object *m_20;  // +0x20, 4 fn
     Unk_DllUSPassage_vtable_000034E0_Poly *m_24;  // +0x24, 2 fn, slots called 0x4,0x40,0x48
     u8 m_28;  // +0x28, 1 fn
-    u8 unk_29[0x33];
-    u32 m_5c[6];  // +0x5c: filled one per matching list entry (00001D5C)
+    u8 unk_29[0x3];
+    Unk_DllUSPassage_vtable_000034E0_Poly *m_2c[6];  // +0x2c, deleted by 00001878
+    Unk_DllUSPassage_vtable_000034E0_Poly *m_44[6];  // +0x44, deleted by 00001878
+    void *m_5c[6];  // +0x5c: filled one per matching list entry (00001D5C)
     u8 unk_74[0x30];
     Unk_DllUSPassage_000034E0_ItemA4 *m_a4[2];  // +0xa4, deleted by 00001994
     Unk_DllUSPassage_vtable_000034E0_Poly *m_ac;  // +0xac, 1 fn, slots called 0x4

@@ -126,7 +126,7 @@ public:
     Unk_DllUSGymElec_Ctx *m_8;  // +0x8, the field context the module was started with
     Unk_Pokecen_Object *m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 2 fn
-    u32 m_14;  // +0x14, 1 fn
+    struct Unk_DllUSGymElec_State *m_14;  // +0x14, 1 fn
     Unk_DllUSGymElec_Parts m_18;  // +0x18..0xb8: the 40 switchable parts of the gym (indexed by the game in a loop)
     // +0xb8..0x208: four H3dContent arrays, the destructor destroys them last-first (g6t958)
     Unk_main_vtable_005DDC24 m_b8[3];
