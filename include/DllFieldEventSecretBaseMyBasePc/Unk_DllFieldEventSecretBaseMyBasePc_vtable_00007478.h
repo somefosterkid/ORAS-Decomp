@@ -17,13 +17,13 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007478_Poly {
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007478 : public Unk_iface_field_secretBase_layout_IState {
 public:
     __forceinline Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007478(void *owner, u8 a2 = 0, u8 a3 = 1)  // inlined at 0x000046B0
-        : m_4(owner), m_8(a2), m_a(0), m_c(0), m_e(a3) {}
+        : Unk_iface_field_secretBase_layout_IState(static_cast<Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC *>(owner)), m_8(a2), m_a(0), m_c(0), m_e(a3) {}
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    void * m_4;  // +0x4, 3 fn
+    // m_4, the owner, is the base class's member
     u8 m_8;  // +0x8, 1 fn
     u8 unk_9[0x1];
     u16 m_a;  // +0xa, 1 fn

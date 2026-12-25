@@ -3,18 +3,20 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DE7C4_H
 
 #include "types.h"
-#include "iface/Unk_iface_nn_fnd_IAllocator.h"
+#include "main/Unk_main_vtable_005D4C80.h"
 
 
 // module code.bin; vtable of 4 slots
 // RTTI: ...::MyAllocator
 //   base nn::fnd::IAllocator at +0x0
-class Unk_main_vtable_005DE7C4 : public Unk_iface_nn_fnd_IAllocator {
+// Slots 2 and 3 are the destructors: 0x003AFEF4 returns the object, 0x003AFEBC frees it. The interface header declares
+// them as plain slots, so the class spells its four slots itself.
+class Unk_main_vtable_005DE7C4 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound of the slot family)
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
+    virtual ~Unk_main_vtable_005DE7C4();  // slots 2,3
+    Unk_main_vtable_005D4C80 m_4;  // the heap
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

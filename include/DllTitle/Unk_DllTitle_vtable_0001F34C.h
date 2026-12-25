@@ -8,9 +8,11 @@
 // module DllTitle; vtable of 7 slots
 // RTTI: MoLive::StreamAudio
 //   base (long name, see classgraph.json) at +0x0
+class Unk_DllTitle_CodecAllocator;
 class Unk_DllTitle_vtable_0001F34C {
 public:
-    Unk_DllTitle_vtable_0001F34C();  // ctor DllTitle:00018BBC
+    // the stream kind 2, codec 6; built by its factory DllTitle:00018BBC
+    Unk_DllTitle_vtable_0001F34C(Unk_DllTitle_CodecAllocator *allocator, void *owner) : m_4(2), m_8(6), m_c(allocator), m_10(owner), m_14(-1) {}
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
@@ -20,9 +22,9 @@ public:
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 2 fn
-    u32 m_c;  // +0xc, 1 fn
+    Unk_DllTitle_CodecAllocator *m_c;  // +0xc, 1 fn
     void * m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 2 fn
+    s32 m_14;  // +0x14, 2 fn
     u8 m_18;  // +0x18, 4 fn
     u8 unk_19[0x3];
     u32 m_1c;  // +0x1c, 3 fn

@@ -21,7 +21,7 @@ public:
     virtual void vf2();  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    void * m_4;  // +0x4, 3 fn
+    // m_4, the owner, is the base class's member
     u8 m_8;  // +0x8, 1 fn
     u8 m_9;  // +0x9, 1 fn
     u8 unk_A[0x2];
