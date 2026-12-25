@@ -2763,7 +2763,7 @@ DllColosseum,00000330,code.bin,0042C48C,0042C810,sub_0042C810,anon,moved
 DllColosseum,00000338,code.bin,0042C43C,0042C7C0,sub_0042C7C0,anon,moved
 DllColosseum,00000340,code.bin,004E7180,004E737C,sub_004E737C,anon,moved
 DllColosseum,00000348,code.bin,003454A8,00345690,sub_00345690,anon,aligned
-DllColosseum,00000350,code.bin,0034577C,00345964,sub_00345964,anon,differs
+DllColosseum,00000350,code.bin,0034577C,00345964,sub_main_00345964,anon,differs
 DllColosseum,00000358,code.bin,003459B0,00345BE8,sub_00345BE8,anon,guess
 DllColosseum,00000360,code.bin,003611D8,00361410,sub_00361410,anon,moved
 DllColosseum,00000368,code.bin,0041D8E8,0041DC50,sub_main_0041DC50,anon,moved
@@ -4483,7 +4483,7 @@ DllField,000008B8,code.bin,0046603C,00466238,sub_00466238,anon,moved
 DllField,000008C0,code.bin,00465C5C,00465E58,sub_00465E58,anon,moved
 DllField,000008C8,code.bin,001E92A4,001E939C,sub_001E939C,anon,aligned
 DllField,000008D0,code.bin,003B65C8,003B68C0,sub_003B68C0,anon,moved
-DllField,000008D8,code.bin,0034577C,00345964,sub_00345964,anon,differs
+DllField,000008D8,code.bin,0034577C,00345964,sub_main_00345964,anon,differs
 DllField,000008E0,code.bin,003459B0,00345BE8,sub_00345BE8,anon,guess
 DllField,000008E8,code.bin,001E9F6C,001EA158,Unk_main_vtable_005D47E0D1Ev,anon,moved
 DllField,000008F0,code.bin,00346140,00346378,sub_00346378,anon,aligned
@@ -12472,7 +12472,7 @@ DllPssRuleSelect,000001A0,code.bin,001E92A4,001E939C,sub_001E939C,anon,aligned
 DllPssRuleSelect,000001A8,code.bin,003B65C8,003B68C0,sub_003B68C0,anon,moved
 DllPssRuleSelect,000001B0,code.bin,002FF8C0,002FFAAC,_ZdlPv,anon,moved
 DllPssRuleSelect,000001B8,code.bin,00345738,00345920,sub_00345920,anon,aligned
-DllPssRuleSelect,000001C0,code.bin,0034577C,00345964,sub_00345964,anon,differs
+DllPssRuleSelect,000001C0,code.bin,0034577C,00345964,sub_main_00345964,anon,differs
 DllPssRuleSelect,000001C8,code.bin,0033DB64,0033DD4C,sub_0033DD4C,anon,moved
 DllPssRuleSelect,000001D0,code.bin,003459B0,00345BE8,sub_00345BE8,anon,guess
 DllPssRuleSelect,000001D8,code.bin,001E9F6C,001EA158,Unk_main_vtable_005D47E0D1Ev,anon,moved
