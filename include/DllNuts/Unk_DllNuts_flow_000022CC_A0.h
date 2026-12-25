@@ -2,6 +2,7 @@
 #define G6_UNK_DLLNUTS_FLOW_000022CC_A0_H
 
 #include "types.h"
+#include "DllNuts/Unk_DllNuts_Entry_000022CC.h"
 
 // g6t272 typeclus.py: the argument class of 8 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 2600/0 328/0 22CC/0 318/0 320/0 48BC/0 244C/0 4F04/0
@@ -11,7 +12,9 @@ struct Unk_DllNuts_flow_000022CC_A0 {
     u8 m_pad1[0x4];
     s32 m_14;
     u8 m_18;
-    u8 m_pad2[0x16B];
+    u8 m_pad2[0x7];
+    Unk_DllNuts_Entry_000022CC m_20[9];  // indexed by m_184
+    u8 m_pad3[0x20];
     s32 m_184;
     f32 m_188;
     f32 m_18c;
