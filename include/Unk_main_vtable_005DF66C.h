@@ -18,6 +18,10 @@ struct Unk_main_vtable_005DF66C {
     void* m_14;
     u32 m_18;
 
+    // out of line: armlink put their one instruction in place of each bl (bodies in src/main/removed)
+    const void *GetData() const;  // m_14
+    u32 GetSize() const;          // m_18
+
     void Free() {
         if (m_14 != 0 && m_08 == 0) {
             (*m_04)->Release(m_14);
