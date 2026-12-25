@@ -46,6 +46,18 @@ struct Unk_ResArrayBlock004DB1D8 {
         }
         return item;
     }
+    // as Item, with the two returns the searches need (Find08, Find0C)
+    Unk_ResItem004DB1D8 *Probe(s32 tableOffset, s32 count, u32 i) {
+        s32 *table = static_cast<s32 *>(At(tableOffset));
+        Unk_ResItem004DB1D8 *none = 0;
+        if (static_cast<u32>(count) <= i) {
+            sub_00126174(0, 0, 0);
+            return none;
+        }
+        return static_cast<Unk_ResItem004DB1D8 *>(At(table[i]));
+    }
+    Unk_ResItem004DB1D8 *Probe08(u32 i) { return Probe(m_table14, m_count08, i); }
+    Unk_ResItem004DB1D8 *Probe0C(u32 i) { return Probe(m_table1C, m_count0C, i); }
     Unk_ResItem004DB1D8 *Item08(u32 i) { return Item(m_table14, m_count08, i); }
     Unk_ResItem004DB1D8 *Item0A(u32 i) { return Item(m_table18, m_count0A, i); }
     Unk_ResItem004DB1D8 *Item0C(u32 i) { return Item(m_table1C, m_count0C, i); }
@@ -53,7 +65,7 @@ struct Unk_ResArrayBlock004DB1D8 {
     Unk_ResItem004DB1D8 *Item10(u32 i) { return Item(m_table24, m_count10, i); }
     Unk_ResItem004DB1D8 *Find08(u32 id) {
         for (s32 i = 0; i < m_count08; i++) {
-            Unk_ResItem004DB1D8 *item = Item08(i);
+            Unk_ResItem004DB1D8 *item = Probe08(i);
             if (item->m_id == id) {
                 return item;
             }
@@ -62,7 +74,7 @@ struct Unk_ResArrayBlock004DB1D8 {
     }
     Unk_ResItem004DB1D8 *Find0C(u32 id) {
         for (s32 i = 0; i < m_count0C; i++) {
-            Unk_ResItem004DB1D8 *item = Item0C(i);
+            Unk_ResItem004DB1D8 *item = Probe0C(i);
             if (item->m_id == id) {
                 return item;
             }
