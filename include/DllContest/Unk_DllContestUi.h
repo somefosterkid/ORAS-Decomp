@@ -54,6 +54,7 @@ struct Unk_ContestUiPair {
 
 // Step function of the points display: a member function of the appeal screen (contest::AppealUi).
 class Unk_DllContestVtable_000152D0;
+struct Unk_ContestAppealMain;
 typedef bool (Unk_DllContestVtable_000152D0::*Unk_ContestUiStep)();  // true when the step is finished
 
 // Constant block at data_DllContest_00014000: the screen slot of each entry, then the step functions.
@@ -78,14 +79,19 @@ inline const u8& Unk_ContestScreenSlot(s32 n) {
 
 // The contest screen object; the field names are guesses, only the offsets are the game's.
 class Unk_DllContestUi {
-    u8 unk_0[0x18];
+public:
+    u8 unk_0[0xc];
+    Unk_ContestAppealMain* m_c;  // the appeal scene's data (DllContest:00009D5C)
+    u8 unk_10[8];
     Unk_ContestFx* m_18;
     Unk_ContestFx* m_1c;
     u8 unk_20[0x10];
     void* m_30;
     u8 unk_34[0x90 - 0x34];
     Unk_ContestSlot m_90[4];
-    u8 unk_220[0x260 - 0x220];
+    u8 unk_220[0x24c - 0x220];
+    s32 m_24c;       // place on the stage the screen shows (DllContest:00009D5C)
+    u8 unk_250[0x260 - 0x250];
     s32 m_260;
     u8 m_264;
     u8 unk_265[3];
