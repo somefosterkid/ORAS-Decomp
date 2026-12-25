@@ -13,8 +13,7 @@ extern "C" s32 sub_DllReport_00000774(Unk_DllReportVtable_000041EC *arg0) {
     u32 text = sub_DllReport_00000188(arg0->m_2c);
     sub_DllReport_00001858(arg0->m_38, arg0->m_48->m_12 != 0, text, 0, 0);
     arg0->m_50 = 3;
-    Unk_DllReportProcParam *param = arg0->m_48;
-    if (param->m_11 == 0 || param->m_13 != 0) {
+    if (arg0->m_48->m_11 == 0 || arg0->m_48->m_13 != 0) {
         sub_DllReport_00000190(1);
         arg0->m_54 = 5;
     } else {
