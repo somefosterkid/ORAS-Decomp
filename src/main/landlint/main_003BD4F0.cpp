@@ -20,6 +20,6 @@ static inline u32 Open(const char* name)
 void Unk_main_003BD4F0::sub_003BD4F0(Unk_main_Heap* heap)
 {
     Unk_main_Heap* heap_l = heap;
-    m_service = Create(heap_l, data_00617280, Open(data_005B9778[0]));
+    m_service = Create(heap_l, &data_00617280, Open(data_005B9778[0]));
     m_list.sub_001FBDEC(m_service);
 }
