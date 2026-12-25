@@ -27,9 +27,9 @@ struct Unk_SeqActor {
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
+    virtual void vf22(const Vec3 *a1);
     virtual void vf23(Vec3 *a1);
-    virtual void vf24();
+    virtual void vf24(const Vec3 *a1);
     virtual void vf25(Vec3 *a1);
 };
 
