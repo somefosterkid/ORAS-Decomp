@@ -35,7 +35,7 @@ bool f_DllField_000E11F0(int, FieldEvCtx* c)
 //! DllField:0x000DCEF4 f_DllField_000DCEF4
 void f_DllField_000DCEF4(int, FieldEvCtx* c)
 {
-    FieldGameSys* g = c->m_00;
+    FieldEvGameSys* g = c->m_00;
     c->m_08 = 0x3c;
     sub_003FB1B4(g, 0x98, 9);
 }
@@ -43,7 +43,7 @@ void f_DllField_000DCEF4(int, FieldEvCtx* c)
 //! DllField:0x000DCF18 f_DllField_000DCF18
 void f_DllField_000DCF18(int, FieldEvCtx* c)
 {
-    FieldGameSys* g = c->m_00;
+    FieldEvGameSys* g = c->m_00;
     c->m_08 = 0x3c;
     sub_003FB1B4(g, 0x98, 9);
 }

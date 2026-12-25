@@ -34,10 +34,21 @@ struct Unk_BattleActMonTable {
     Unk_BattleActMonRecE8 m_e8;
 };
 
+// What m_00 of the context leads to (only the two bytes set by 0x00050308 are known).
+struct Unk_BattleActOwnerData {
+    u8 m_0[0xA50];
+    s8 m_a50[2];
+};
+
+struct Unk_BattleActOwner {
+    u8 m_0[0x10];
+    Unk_BattleActOwnerData* m_10;
+};
+
 // Battle context for action checks: member table at +8, id table at +0x120C (guessed).
 struct Unk_BattleActCtx {
-    u8 m_00[4];
-    struct Unk_BattleActPosMap* m_04;   // answers the monster ids of a position (sub_DllBattle_0006D004)
+    struct Unk_BattleActOwner* m_00;
+    struct Unk_DllBattle_Ctx* m_04;     // answers the monster ids of a position (sub_DllBattle_0006D004)
     Unk_BattleActMonTable* m_08;
     struct CmdPacketBuf* m_0C;      // the command buffer sub_DllBattle_0007132C appends to
     u8 m_10[8];

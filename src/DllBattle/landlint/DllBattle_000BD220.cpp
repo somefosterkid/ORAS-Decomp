@@ -92,11 +92,11 @@ extern "C" s32 sub_DllBattle_00079690(...);
 
 
 
-extern "C" void sub_DllBattle_000BD220(s32 arg0, void *arg1, u8 arg2, s32 af_p3) {
-    s32 sp0;
+extern "C" void sub_DllBattle_000BD220(s32 arg0, Unk_BattleActCtx *arg1, u8 arg2) {
+    BtlActOrderAction sp0;
     u8 temp_r0;
 
-    if (sub_DllBattle_0004F6B4(arg1, arg2, &sp0, af_p3) != 0) {
+    if (sub_DllBattle_0004F6B4(arg1, arg2, &sp0) != 0) {
         temp_r0 = sub_DllBattle_00071668(6);
         if (sub_DllBattle_000504E4(temp_r0, arg2) == 0) {
             sub_DllBattle_00079690(arg1, temp_r0);
