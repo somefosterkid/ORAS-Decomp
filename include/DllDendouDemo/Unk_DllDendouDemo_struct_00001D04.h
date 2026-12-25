@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+struct Unk_sub_main_0036154C;
+
 struct Unk_DllDendouDemo_struct_00001D04 {
     u32 m_0;  // +0x0, classgrow: game access sites
-    u32 m_4;
+    Unk_sub_main_0036154C *m_4;
     void *m_8;  // +0x8, classgrow: game access sites
     u8 m_c;  // +0xc, classgrow: game access sites
     u8 unk_D[0x3];

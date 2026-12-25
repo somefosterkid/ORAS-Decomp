@@ -9,9 +9,22 @@
 #include "proto/sub_0010E080.h"
 #include "proto/sub_0010E060.h"
 #include "HeapNew.h"
+#include "main/Unk_main_flow_0045E27C_A0.h"
+
+// the table the block's first word points at; only the two places used are known
+struct Unk_DllDendouDemo_Table {
+    u8 unk_0[0x129A0];
+    u8 m_129a0[0x1BEB4 - 0x129A0];
+    Unk_main_flow_0045E27C_A0 m_1beb4;
+};
+
+// what the work's +0x28 points at
+struct Unk_DllDendouDemo_Handle {
+    void* m_0;
+};
 
 struct Unk_DllDendouDemo_Block {
-    u8* m_base;
+    Unk_DllDendouDemo_Table* m_base;
     u32 m_4;
     u32 m_8;
 };
@@ -43,7 +56,7 @@ struct Unk_DllDendouDemo_Work {
     u32 m_14;
     u32 m_18;
     u8 unk_1c[0xc];
-    u32 m_28;
+    Unk_DllDendouDemo_Handle* m_28;
     Unk_main_vtable_005DD490 m_2c;
 };
 

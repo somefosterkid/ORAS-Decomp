@@ -2,6 +2,7 @@
 #ifndef INCLUDE_UNK_DLLWAZAOBOE_VTABLE_000079AC_H
 #define INCLUDE_UNK_DLLWAZAOBOE_VTABLE_000079AC_H
 
+#include "main/Unk_sub_main_00485A5C.h"
 #include "types.h"
 #include "DllWazaOboe/Unk_DllWazaOboe_vtable_000079F0.h"
 #include "main/Unk_BoxPokeModelListener.h"
@@ -30,6 +31,7 @@ public:
     Unk_main_vtable_005DE154 *m_24;  // +0x24, the shader file
     Unk_main_0037858C *m_28;         // +0x28, the camera
     Unk_main_vtable_005DD0C0 *m_2c;  // +0x2c, the box Pokemon model
+    Unk_sub_main_00485A5C_Arg0 m_30;  // +0x30, passed by address to code.bin 00485A5C
 };
 
 // 32-bit layout: at least 0x30 bytes (highest member seen); allocation sites disagree or are absent

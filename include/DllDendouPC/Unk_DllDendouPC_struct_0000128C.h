@@ -3,20 +3,21 @@
 #define INCLUDE_UNK_DLLDENDOUPC_STRUCT_0000128C_H
 
 #include "types.h"
+#include "DllDendouPC/Unk_DllDendouPC_Owned.h"
 struct Unk_DllDendouPC_struct_0000128C_B8;
 struct Unk_DllDendouPC_struct_0000128C_8C;
 struct Unk_DllDendouPC_struct_0000128C_8;
 
 struct Unk_DllDendouPC_struct_0000128C {
     u32 m_0;  // +0x0, classgrow: game access sites
-    void *m_4;
+    Unk_DllDendouPC_Owned *m_4;
     Unk_DllDendouPC_struct_0000128C_8 *m_8;  // +0x8, classgrow: game access sites
     u8 m_c;  // +0xc, classgrow: game access sites
     u8 unk_D[0x3];
-    void *m_10;  // +0x10, classgrow: game access sites
+    Unk_DllDendouPC_Owned *m_10;  // +0x10, classgrow: game access sites
     u8 unk_14[0x78];
     Unk_DllDendouPC_struct_0000128C_8C *m_8c;  // +0x8c, classgrow: game access sites
-    void *m_90;  // +0x90, classgrow: game access sites
+    Unk_DllDendouPC_Owned90 *m_90;  // +0x90, classgrow: game access sites
     f32 m_94;  // +0x94, classgrow: game access sites
     f32 m_98;  // +0x98, classgrow: game access sites
     f32 m_9c;  // +0x9c, classgrow: game access sites
