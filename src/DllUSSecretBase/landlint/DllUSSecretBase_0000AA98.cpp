@@ -6,7 +6,7 @@
 #include "DllUSSecretBase/sub_DllUSSecretBase_00000478.h"
 #include "DllUSSecretBase/sub_DllUSSecretBase_00000480.h"
 
-extern "C" void sub_DllUSSecretBase_0000AA98(Unk_DllUSSecretBase_LayoutOwner *self) {
+extern "C" void sub_DllUSSecretBase_0000AA98(Unk_SBLayoutOwner9C *self) {
     Vec3 sp0;
     s32 spC;
     s32 sp10;
