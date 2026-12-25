@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005DC1FC;
+
 struct Unk_ItemInfoA_004BFF8C {
     s32 m_id;
     u32 m_04[5];
@@ -38,12 +40,12 @@ public:
     virtual void v_0c();
     virtual s32 v_10(s32 itemId);
 
-    void* m_archive;  // +0x04
+    Unk_main_vtable_005DC1FC* m_archive;  // +0x04
 };
 
 extern "C" void sub_main_001529E0(void* archive, u32 id, void* info);
 extern "C" void sub_main_00152980(void* archive, u32 id, void* info);
 extern "C" void sub_main_0016AEAC(void* archive, u32 id, void* info);
-extern "C" void sub_main_004BEB58(void* archive, u32 id, void* info);
+extern "C" u32 sub_main_004BEB58(Unk_main_vtable_005DC1FC* archive, u32 id, Unk_ItemInfoD_004BFF8C* info);
 
 #endif

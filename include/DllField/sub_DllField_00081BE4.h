@@ -4,6 +4,6 @@
 #include "types.h"
 struct FieldEventState;
 
-extern "C" void sub_DllField_00081BE4(FieldEventState *s, u32 id, u32 a, u32 b, s8 c);
+extern "C" void sub_DllField_00081BE4(FieldEventState *self, u32 a1, s32 a2, s32 a3, s8 a4);
 
 #endif

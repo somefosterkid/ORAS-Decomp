@@ -12,7 +12,11 @@
 struct Unk_main_00345B98_Pane;      // picture pane of a layout
 struct Unk_main_00345B98_Layout;    // one layout of the screen
 struct Unk_main_00345B98_Drawer;    // what sub_00365720 replaces textures with
-struct Unk_main_00345B98_Lang;      // two bytes that select the data file
+// two bytes that select the data file
+struct Unk_main_00345B98_Lang {
+    u8 m_0;
+    u8 m_1;
+};
 
 // the layout system behind Unk_main_00345B98_Screen::m_5c
 struct Unk_main_00345B98_System {

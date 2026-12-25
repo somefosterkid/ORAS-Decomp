@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_MAIN_00339B20_H
 
 #include "types.h"
+#include "main/Unk_g6t5039_004B3C50.h"
 
-extern "C" s32 sub_main_00339B20(void *a0);
+extern "C" void sub_main_00339B20(Unk_main_00339B20 *self);
 
 #endif

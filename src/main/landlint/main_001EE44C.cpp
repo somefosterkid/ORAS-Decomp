@@ -8,11 +8,11 @@
 #include "main/Unk_main_ArcCheckTypes.h"
 #include "proto/sub_0014E380.h"
 #include "proto/sub_main_0033A2A8.h"
-static __forceinline int Load(const void *name, int index, int kind, Unk_main_struct_001EA198 *file)
+static __forceinline int Load(Unk_main_Heap_0036CCE4 *name, int index, int kind, Unk_main_struct_001EA198 *file)
 {
-    sub_main_001EA688(file, &file->m_10, kind, index);
-    const void *n = name;
-    return sub_main_0036D7AC(file->m_0, n, 0xF, &file->m_10);
+    sub_main_001EA688(file, file->m_10, kind, index);
+    Unk_main_Heap_0036CCE4 *n = name;
+    return sub_main_0036D7AC(file->m_0, n, 0xF, file->m_10);
 }
 
 extern "C" bool sub_main_001EE44C(Unk_main_Request_001EE44C *self, u32 a, s32 b)

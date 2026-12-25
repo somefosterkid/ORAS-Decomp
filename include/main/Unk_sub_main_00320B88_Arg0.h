@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_SUB_MAIN_00320B88_ARG0_H
 
 #include "types.h"
+#include "main/Unk_g6t5039_004B3C50.h"
 
 struct Unk_sub_main_00320B88_Arg0 {
     s32 m_0;
     s32 m_4;
-    u8 m_8;
-    u8 pad_9[303];
+    Unk_main_00339B20 m_8;
+    u8 pad_F8[0x40];
     s32 m_138;
     u8 pad_13C[32];
     s32 m_15c;

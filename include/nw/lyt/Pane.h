@@ -13,6 +13,9 @@ namespace nw {
 namespace lyt {
 
 struct Material;
+namespace res {
+struct ExtUserDataList;
+}
 
 // The links that chain a pane into its parent's list of children; the list's end is a bare node.
 struct Pane;
@@ -73,7 +76,7 @@ struct Pane : PaneNode { // links at +0x04
     f32 m_height;        // +0x4C
     Mtx34 m_localMtx;    // +0x50 (built by 0x0032224C)
     Mtx34 m_globalMtx;   // +0x80 parent's matrix * m_localMtx
-    u8 unk_B0[4];
+    const res::ExtUserDataList* m_extUserDataList;  // +0xB0
     u8 m_alpha;          // +0xB4
     u8 m_globalAlpha;    // +0xB5
     u8 m_flagB6;         // +0xB6

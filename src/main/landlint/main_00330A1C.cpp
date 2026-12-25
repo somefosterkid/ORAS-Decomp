@@ -1,23 +1,14 @@
 //! 0x00330A1C sub_main_00330A1C
 #include "types.h"
-#include "main/Unk_sub_main_00330A1C_Arg1.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include "main/sub_main_00330A1C.h"
+#include "Unk_main_vtable_005DC884.h"
 
-
-extern "C" s32 sub_main_00160294(...);
-extern "C" s32 sub_0016035C(...);
-
-
-extern "C" void sub_main_00330A1C(s32 arg0, Unk_sub_main_00330A1C_Arg1 *arg1) {
-    u8 *temp_r5;
-
-    if (arg1 == 0) {
+extern "C" void sub_main_00330A1C(s32 result, Unk_main_vtable_005DC58C *archive) {
+    if (archive == 0) {
         return;
     }
-    temp_r5 = &arg1->m_184;
-    sub_main_00160294(temp_r5);
-    arg1->m_180 = arg0;
-    sub_0016035C(temp_r5);
+    nn::os::CriticalSection *lock = &archive->m_184;
+    sub_00160294(lock);
+    archive->m_180 = result;
+    sub_0016035C(lock);
 }

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC58C_H
 
 #include "Unk_main_vtable_005DC1FC.h"
+#include "nn/os/CriticalSection.h"
 #include "main/sub_main_00146078.h"
 #include "main/sub_main_0032AF70.h"
 #include "main/sub_main_0033147C.h"
@@ -35,8 +36,9 @@ public:
     Unk_main_TaggedRef_0012403C m_120;   // +0x120
     u8 pad_124[0x18];
     u8 m_13c;                            // +0x13c: finalized by sub_main_0033147C
-    u8 pad_13d[0x4f];
-    s32 m_18c;                           // +0x18c
+    u8 pad_13d[0x43];
+    s32 m_180;                           // +0x180
+    nn::os::CriticalSection m_184;       // +0x184
     bool m_190;                          // +0x190: open
 
     void Close() {

@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPuzzle_000001F8(s32 a0);
+extern "C" void sub_DllPuzzle_000001F8(void *a0);
 
 #endif

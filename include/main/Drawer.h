@@ -4,6 +4,8 @@
 #include "types.h"
 
 
+#include "MathTypes.h"
+
 namespace nw {
 namespace lyt {
 struct Vec2f;
@@ -15,7 +17,9 @@ struct Drawer {
     Drawer* m_state;      // +0x80
     u8 m_pad84[0xD8];
     u32 m_program;        // +0x15C
-    u8 m_pad160[0x44];
+    u8 m_pad160[4];
+    Mtx34 m_paneMtx;      // +0x164, the matrix of the pane being drawn (0x00322D90)
+    u8 m_pad194[0x10];
     s32 m_texMtx[3];      // +0x1A4, first of the two rows of each texture matrix
     s32 m_colorScale;     // +0x1B0
     s32 m_shader;         // +0x1B4, the quad's corners
@@ -42,6 +46,7 @@ struct Drawer {
     u8 m_tevStageNum;     // +0x2DB, stages the last material used
     u8 m_defaultTexNum;   // +0x2DC, texture count the default stages were set for
     u8 m_isDefaultTev;    // +0x2DD
+    u8 m_2DE;             // cleared when a pane's matrix is loaded
 
     void DrawQuad(const Vec2f* p1, const Vec2f* p2);
     void SetSlot1D0(u32 idx, u32 val);

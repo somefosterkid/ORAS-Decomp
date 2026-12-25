@@ -105,7 +105,7 @@ struct Unk_DllBattle_vtable_000E5474 {
     virtual void vf63();
     virtual void vf64(f32 f0);
     virtual void vf65();
-    virtual void vf66();
+    virtual f32 vf66();
     virtual void vf67(f32 f0);
     virtual void vf68(u32 a1, u32 a2);
     virtual void vf69(u32 a1);
@@ -140,10 +140,13 @@ struct Unk_DllBattle_vtable_000E5474 {
     u8 unk_174[4];
     f32 m_178;
     u8 m_17c;
-    u8 unk_17d[0xb];
+    u8 unk_17d;
+    u8 m_17e;
+    u8 unk_17f[0x9];
     f32 m_188;  // +0x188 (sub_DllBattle_0002D8CC)
     f32 m_18c;  // +0x18c
-    u8 unk_190[2];
+    u8 m_190;
+    u8 unk_191;
     u8 m_192;
     u8 unk_193;
     u8 m_194;

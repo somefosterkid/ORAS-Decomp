@@ -14,8 +14,12 @@ struct Unk_WaveInfo74 {
     u8 m_14[0x60];
 };
 
+struct Unk_WaveFile8;
+
 struct Unk_WaveHandle {
-    u32 m_0;
+    const u8 *m_0;  // body of the info block
+    const u8 *m_4;  // body of the data block
+    s8 m_8;         // file type
 };
 
 // A 'CWSD' file and the reader over it (0x0014AD80).
@@ -66,7 +70,7 @@ struct Unk_VoiceOwner {
     s8 m_5f;
     u8 m_60[4];
     Unk_WaveFile8* m_64;
-    u32 m_68;
+    Unk_WaveFile8* m_68;
     u32 m_6c;
     u8 m_70;
     u8 m_71[3];
@@ -76,7 +80,7 @@ struct Unk_VoiceOwner {
     Unk_VoiceStart* m_9c;
 };
 
-extern "C" void sub_main_003306A4(Unk_WaveHandle* out, u32 a, s32 b);
+extern "C" Unk_WaveHandle* sub_main_003306A4(Unk_WaveHandle* out, const Unk_WaveFile8* file, s8 type);
 extern "C" s32 sub_main_004BF464(Unk_WaveHandle* h, Unk_WaveInfo74* info, s32 a);
 extern "C" Unk_WaveReader8* sub_main_0014AD80(Unk_WaveReader8* out, Unk_WaveFile8* file);
 extern "C" s32 sub_main_004C0154(Unk_WaveReader8* r, Unk_VoiceDesc88* desc, u32 a);

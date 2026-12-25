@@ -8,12 +8,17 @@
 
 class Unk_main_vtable_005E118C;
 // an entry of the array at +0x160 (read by 004ED9F4 / 004EDA28 / 004EDA5C)
+struct Unk_ItemData_005E118C {
+    u8 m_0[0xA8];
+};
 struct Unk_Item_005E118C {
-    u8 unk_0[0xC];
+    Unk_ItemData_005E118C *m_0;  // m_174 elements
+    u8 unk_4[4];
+    s32 m_8;
     f32 m_c;
-    u8 unk_10[4];
+    f32 m_10;
     f32 m_14;
-    u8 unk_18[4];
+    f32 m_18;
     s32 m_1c;
 };
 void sub_00481C44(Unk_main_vtable_005E118C* self);

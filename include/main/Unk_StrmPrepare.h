@@ -32,6 +32,10 @@ struct Unk_SoundFileHook {
     u8 m_4;  // enabled
 };
 
+struct Unk_ItemInfoD_004BFF8C;
+struct Unk_sub_0016B390_Arg2;
+struct Unk_sub_004C0540_Arg2;
+
 // hook of the sound archive (+0x8 of Unk_main_vtable_005DC1FC): replaces the parameters of an item
 struct Unk_SoundParamHook {
     virtual ~Unk_SoundParamHook();  // slots 0, 1
@@ -39,6 +43,24 @@ struct Unk_SoundParamHook {
     virtual void vf3();
     virtual void vf4();
     virtual s32 vf5(const char *label);  // type of the sound
+
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual u32 vf10(u32 id, Unk_ItemInfoD_004BFF8C *info);
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual u32 vf14(u32 id, Unk_sub_004C0540_Arg2 *info);
+    virtual void vf15();
+    virtual u32 vf16(u32 id, u16 *info);
+    virtual u32 vf17(u32 id, Unk_sub_0016B390_Arg2 *info);
+
+    u32 Replace10(u32 id, Unk_ItemInfoD_004BFF8C *info) { return m_4 ? vf10(id, info) : 0; }
+    u32 Replace14(u32 id, Unk_sub_004C0540_Arg2 *info) { return m_4 ? vf14(id, info) : 0; }
+    u32 Replace16(u32 id, u16 *info) { return m_4 ? vf16(id, info) : 0; }
+    u32 Replace17(u32 id, Unk_sub_0016B390_Arg2 *info) { return m_4 ? vf17(id, info) : 0; }
 
     s32 GetSoundType(const char *label) { return m_4 ? vf5(label) : 0; }
     void SetEnabled(bool enabled) { m_4 = enabled; }

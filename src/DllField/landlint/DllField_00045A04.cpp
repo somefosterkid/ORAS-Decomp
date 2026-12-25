@@ -21,7 +21,7 @@ extern "C" s32 sub_DllField_00045A04(FieldEventState *s) {
     B(s->m_0, Vec3Init(0.0f, 0.0f, 0.0f));
     sub_DllField_00001F78(s->m_0, &from);
     sub_DllField_00081B60(s, &to, &from);
-    sub_DllField_00001FE8(static_cast<field::mmodel::MoveModelBase *>(s->m_0), &to);
+    sub_DllField_00001FE8(static_cast<field::mmodel::MoveModelBase *>(s->m_0), &to.x);
     sub_DllField_00001F00(s->m_0, 0xA);
     if (s->m_c + 1 >= 0) {
         s->m_c++;

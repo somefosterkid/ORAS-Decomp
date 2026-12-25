@@ -28,7 +28,7 @@ static __forceinline void SetCursorRow(Unk_DllBattle_vtable_000E57E0 *self, int 
 }
 
 extern "C" void sub_DllBattle_00076568(Unk_DllBattle_vtable_000E57E0 *self, int kind) {
-        sub_DllBattle_0005D600((Unk_DllBattle_MonSet *)self->m_190);
+        sub_DllBattle_0005D600(self->m_190);
         Unk_DllBattle_0007611C *list = (Unk_DllBattle_0007611C *)self->field_6CE;
         ClearTargets(self, list, 0xff, 0);
         SetCursorRow(self, kind);
