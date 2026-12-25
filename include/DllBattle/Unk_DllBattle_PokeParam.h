@@ -77,7 +77,10 @@ struct Unk_DllBattle_PokeParam {
     u8 m_bd;
     u8 unk_BE[0xa];
     u8 m_c8;
-    u8 unk_C9[0x2b];
+    u8 unk_C9[0x11];
+    u8 m_da;        // number of ids in m_db
+    u8 m_db[24];    // ids (m_19) of the pokemon this one has met; 24 slots like the owner's table
+    u8 unk_f3;
     s16 m_f4;
     s16 m_f6;
     s16 m_f8;
@@ -114,6 +117,17 @@ struct Unk_DllBattle_PokeParam {
     u8 m_20c;
     u8 unk_20d[3];
     u32 m_210;
+
+    // whether this pokemon has met the one with that id (0x00031998)
+    __forceinline bool HasMet(u8 id) const {
+        u8 count = m_da;
+        for (u8 i = 0; i < count; i++) {
+            if (m_db[i] == id) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     // getters armlink inlined at every call and then dropped (src/DllBattle/removed/PokeParamCore.cpp)
     Unk_main_vtable_005DE89C *GetCore() const;
