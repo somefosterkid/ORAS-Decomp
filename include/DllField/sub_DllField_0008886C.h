@@ -1,0 +1,4 @@
+#ifndef INCLUDE_DLLFIELD_SUB_DLLFIELD_0008886C_H
+#define INCLUDE_DLLFIELD_SUB_DLLFIELD_0008886C_H
+extern "C" void *sub_DllField_0008886C(void *sys);
+#endif
