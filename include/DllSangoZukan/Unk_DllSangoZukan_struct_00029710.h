@@ -6,7 +6,7 @@
 
 struct Unk_DllSangoZukan_struct_00029710 {
     u8 pad_0[0x1c];
-    u32 m_1c;
+    void *m_1c;  // message archive
     u8 pad_20[0x20];
     u32 m_40;
     u8 pad_44[0xc];
