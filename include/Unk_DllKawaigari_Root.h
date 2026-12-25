@@ -153,9 +153,19 @@ struct KgMainFace {
     f32 m_108;  // main +0x164: z
 };
 
+// the Main fields read past the slot table and face (sub_DllKawaigari_00040458 / 000404F8), at Main+0x128 and +0x168
+struct Unk_KawaigariMainTail {
+    u8 unk_0[0xCC];
+    f32 m_128;                      // main +0x128
+    u8 unk_d0[0x3C];
+    f32 m_168;                      // main +0x168, read by sub_DllKawaigari_000404F8
+    u8 unk_fc[0x48];
+};
+
 class Unk_KawaigariMain {
 public:
-    u8 unk_0[0x20];
+    u8 unk_0[0x1C];
+    f32 m_1c;                       // read by sub_DllKawaigari_00040520
     f32 m_20;                       // the time one frame takes
     u8 unk_24[0x26];
     u16 m_4a;
@@ -163,6 +173,7 @@ public:
     union {
         Unk_KawaigariSlotTable m_5c;
         KgMainFace m_face;
+        Unk_KawaigariMainTail m_tail;
     };
     void* m_1b4;
     Unk_KawaigariPart* m_1b8;
