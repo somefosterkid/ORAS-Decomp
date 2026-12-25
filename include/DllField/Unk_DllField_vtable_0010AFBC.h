@@ -17,12 +17,15 @@ struct Unk_DllField_vtable_0010AFBC_Poly {
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
 //   base ...::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
+struct Unk_main_Heap;
+extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);  // import stub of the allocating new
+
 class Unk_DllField_vtable_0010AFBC : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC {
 public:
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_DllField_000001F8(size, heap); }
+    Unk_DllField_vtable_0010AFBC() {}
     virtual ~Unk_DllField_vtable_0010AFBC();  // slots 0,1
     virtual void vf3();  // slot 3 (overrides the base)
-    Unk_DllField_vtable_0010AFBC_Poly *m_40;  // +0x40, 1 fn, slots called 0x8
-    u8 unk_44[0xc];
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0x7];
     void * m_58;  // +0x58, 1 fn
@@ -38,6 +41,7 @@ public:
     u32 m_90;  // +0x90, 1 fn
     u8 unk_94[0x4];
     u8 m_98;  // +0x98, 1 fn
+    u8 unk_99[0x7];  // the allocation site asks for 0xa0 bytes
 };
 
 // 32-bit layout: at least 0x99 bytes (highest member seen); allocation sites disagree or are absent
