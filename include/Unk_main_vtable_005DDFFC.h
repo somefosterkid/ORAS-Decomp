@@ -13,6 +13,7 @@ struct Unk_Env_00488A38;
 struct Unk_Gfx_00488A38;
 struct Unk_Rec8_00396570;
 class Unk_00399A70_Sheet;
+struct Unk_main_vtable_005E1318_13C;
 
 struct F32x8 {
     f32 v[8];
@@ -149,7 +150,7 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     u32 m_50;  // +0x50
     u32 m_54;  // +0x54
     u32 m_58;  // +0x58
-    void* m_5c;  // +0x5C
+    u8* m_5c;  // +0x5C, one bit per mesh id
     u32 m_60;  // +0x60
     u8 m_64;  // +0x64
     ModelColor** m_68;  // +0x68, six per material
@@ -171,7 +172,7 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     f32 m_fc;
     Unk_Mtx34 m_100;  // +0x100, m_84 without its translation
     Vec3 m_130;  // +0x130, the translation of the model matrix
-    void* m_13c;  // +0x13C
+    Unk_main_vtable_005E1318_13C* m_13c;  // +0x13C
     Unk_main_vtable_005DDF40* m_140;  // the manager it is bound to
     u32 m_144;
     u32 m_148;
