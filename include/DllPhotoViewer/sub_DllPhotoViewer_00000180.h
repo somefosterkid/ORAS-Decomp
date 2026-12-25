@@ -1,0 +1,8 @@
+#ifndef INCLUDE_DLLPHOTOVIEWER_SUB_DLLPHOTOVIEWER_00000180_H
+#define INCLUDE_DLLPHOTOVIEWER_SUB_DLLPHOTOVIEWER_00000180_H
+
+#include "types.h"
+
+extern "C" u64 sub_DllPhotoViewer_00000180(void);
+
+#endif

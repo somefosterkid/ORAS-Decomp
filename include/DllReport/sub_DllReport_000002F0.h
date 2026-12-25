@@ -4,6 +4,9 @@
 
 #include "types.h"
 
-extern "C" int sub_DllReport_000002F0(void);
+struct Unk_DllBattleMatch_Ctx;
+
+// returns the global object pointer; read through the Unk_DllBattleMatch_Ctx view (+0x1C)
+extern "C" Unk_DllBattleMatch_Ctx *sub_DllReport_000002F0(void);
 
 #endif

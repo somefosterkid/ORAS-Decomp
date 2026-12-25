@@ -5026,7 +5026,7 @@ DllField,000019B0,code.bin,004F33E0,004F35DC,sub_004F35DC,anon,differs
 DllField,000019B8,code.bin,003EE430,003EE794,sub_003EE794,anon,moved
 DllField,000019C0,code.bin,003EE450,003EE7B4,sub_main_003EE7B4,anon,moved
 DllField,000019C8,code.bin,003EE49C,003EE800,sub_003EE800,anon,moved
-DllField,000019D0,DllUSAreaFriendShip,00001128,00001128,f_DllUSAreaFriendShip_00001128,anon,edge
+DllField,000019D0,DllUSAreaFriendShip,00001128,00001128,sub_DllUSAreaFriendShip_00001128,anon,edge
 DllField,000019D8,code.bin,003F82D0,003F8634,sub_003F8634,anon,moved
 DllField,000019E0,code.bin,003F8F48,003F92AC,sub_003F92AC,anon,moved
 DllField,000019E8,code.bin,004E7F98,004E8194,sub_main_004E8194,anon,moved
@@ -5126,7 +5126,7 @@ DllField,00001CD0,DllUSContestVenue,000006E0,000006E0,f_DllUSContestVenue_000006
 DllField,00001CD8,DllUSAreaBridge,000022F4,000022F4,_ZN35Unk_DllUSAreaBridge_vtable_000031FCC1EP17Unk_Pokecen_Owner,anon,edge
 DllField,00001CE0,DllUSPassage,00002640,00002640,_ZN32Unk_DllUSPassage_vtable_00003520C1EP38Unk_DllUSPassage_vtable_00003520_Param,anon,same
 DllField,00001CE8,DllUSContestMuseum,000006F8,000006F8,f_DllUSContestMuseum_000006F8,anon,same
-DllField,00001CF0,DllUSShrine,00000520,00000520,f_DllUSShrine_00000520,anon,same
+DllField,00001CF0,DllUSShrine,00000520,00000520,_ZN31Unk_DllUSShrine_vtable_00001074C1EP11ShrineParam,anon,same
 DllField,00001CF8,code.bin,00371764,003719F0,sub_003719F0,anon,moved
 DllField,00001D00,code.bin,00144CC8,001452D4,sub_001452D4,anon,aligned
 DllField,00001D08,code.bin,003F8FB8,003F931C,sub_003F931C,anon,moved
