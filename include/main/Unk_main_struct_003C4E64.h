@@ -37,8 +37,8 @@ struct Unk_main_struct_003C4E64 {
     const u32 *m_c;                 // the script argument cursor (sub_003C4Exx read words from it)
     u8 m_10;
     u8 pad_11[0x3];
-    u32 m_14;
-    u32 m_18;
+    s32 m_14;    // current script tick
+    s32 m_18;    // last tick
     u8 m_1c;
     u8 m_1d;
     u8 pad_1E[0x2];
