@@ -9,7 +9,9 @@ struct Unk_sub_main_00409D7C_Sample;
 // The 0x40-byte block of a file; its tag reads "3DS1".
 struct Unk_sub_main_00409D7C_Block {
     u32 m_tag;
-    u32 m_4[15];
+    u32 m_4[9];
+    f32 m_28;
+    u32 m_2c[5];
 };
 
 extern "C" {
