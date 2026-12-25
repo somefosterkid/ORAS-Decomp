@@ -17,6 +17,12 @@ struct Unk_main_Block {
         m_size = 0;
         m_dataOffset = 0;
     }
+    // the usable memory starts m_dataOffset bytes past the header
+    u8 *GetData() {
+        u32 offset = m_dataOffset;
+        offset += sizeof(Unk_main_Block);
+        return reinterpret_cast<u8 *>(this) + offset;
+    }
 };
 
 // Intrusive list whose link lies m_offset bytes into each element.
