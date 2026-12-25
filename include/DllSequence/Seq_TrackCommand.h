@@ -32,10 +32,10 @@ struct Seq_TrackCommand : public Unk_iface_xy_system_sequence_ICommand {
         return start <= now ? now - start : -1;
     }
 
-    // the clock read before the first frame
+    // the clock read before the first frame, both read through references
     s32 ElapsedNow() const {
-        s32 now = m_c->m_2d8;
-        s32 start = m_1c;
+        const s32 &now = m_c->m_2d8;
+        const s32 &start = m_1c;
         return start <= now ? now - start : -1;
     }
 };

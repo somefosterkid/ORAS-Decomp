@@ -35,7 +35,7 @@ struct Unk_sub_main_003B2028_Info : public Unk_DllField_PokeSpec {
     // appends id to the history of the last four (003B22F8, 003B23B0)
     void AddHistory(u16 id) {
         if (id == 0) return;
-        u32 n = m_38;
+        const u32 &n = m_38;
         for (u32 i = 0; i < n; i++) {
             if (m_3c[i] == id) return;
         }
