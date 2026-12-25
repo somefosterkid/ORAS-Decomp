@@ -2,6 +2,7 @@
 #define INCLUDE_MAIN_UNK_SEQPLAYER_0033600C_H
 
 #include "types.h"
+#include "Unk_SoundThread_PlayerCallback.h"
 #include "Unk_main_vtable_005DC668.h"
 #include "main/Unk_00333044.h"
 
@@ -18,9 +19,13 @@ extern "C" void sub_main_0018CC80(Unk_main_vtable_005DC668 *track);
 
 // view of the sequence sound player (vtable 005DC79C) with its track table (names are guesses)
 struct Unk_SeqPlayer_0033600C {
-    u8 m_unk0[0xf];
+    u8 m_unk0[0xd];
+    u8 m_d;
+    u8 m_unkE;
     u8 m_f;
-    u8 m_unk10[0x54];
+    u8 m_unk10[0x40];
+    Unk_SoundThread_PlayerCallback m_50;
+    u8 m_unk54[0x8];
     f32 m_64;
     u8 m_unk68[4];
     s32 m_6c;
@@ -35,6 +40,8 @@ struct Unk_SeqPlayer_0033600C {
     Unk_main_vtable_005DC668 *m_tracks[16];
     u8 m_unkD0[0x20];
     s32 m_f0;
+    u8 m_unkF4[0x72];
+    u8 m_166;
 
     Unk_main_vtable_005DC668 *GetTrack(s32 i) {
         if (i > 15) {

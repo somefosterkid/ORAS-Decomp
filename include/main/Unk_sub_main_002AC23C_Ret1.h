@@ -3,10 +3,16 @@
 #define INCLUDE_UNK_SUB_MAIN_002AC23C_RET1_H
 
 #include "types.h"
+#include "proto/sub_main_0017F424.h"
+
+struct Unk_main_Obj_002AC23C {
+    u8 unk_0[0x18];
+    Unk_main_Part_0017F424 m_18;
+};
 
 struct Unk_sub_main_002AC23C_Ret1 {
     u8 pad_0[48];
-    s32 m_30;
+    Unk_main_Obj_002AC23C *m_30;
 };
 
 #endif
