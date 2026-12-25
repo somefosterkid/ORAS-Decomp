@@ -12,8 +12,28 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 class Unk_DllPorocCase_vtable_00010ADC;  // classgrow: pointee of a member
 struct Unk_DllPorocCase_vtable_000109FC_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual ~Unk_DllPorocCase_vtable_000109FC_Poly();
+};
+
+extern "C" void _ZdlPv(void *p);
+extern "C" void sub_DllPorocCase_0000071C(void *handle, s32 id);
+
+// the object at +0x8c: a buffer and a handle it releases before it is deleted
+struct Unk_DllPorocCase_vtable_000109FC_Res {
+    virtual ~Unk_DllPorocCase_vtable_000109FC_Res();
+    void Finalize() {
+        if (m_14 != -1) {
+            sub_DllPorocCase_0000071C(m_c, m_14);
+        }
+        if (m_8) {
+            _ZdlPv(m_8);
+        }
+    }
+    u32 m_4;
+    void *m_8;
+    void *m_c;
+    u32 m_10;
+    s32 m_14;
 };
 
 // module DllPorocCase; vtable of 21 slots
@@ -49,7 +69,7 @@ public:
     Unk_DllPorocCase_vtable_00010ADC *m_80;  // classgrow: game access sites: was void *
     u32 m_84;  // +0x84, classgrow: game access sites
     void * m_88;  // +0x88, 1 fn
-    Unk_DllPorocCase_vtable_000109FC_Poly *m_8c;  // +0x8c, 2 fn, slots called 0x4
+    Unk_DllPorocCase_vtable_000109FC_Res *m_8c;  // +0x8c, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_000109FC_Poly *m_90;  // +0x90, 2 fn, slots called 0x4
     void * m_94;  // +0x94, 2 fn
     void * m_98;  // +0x98, 1 fn
