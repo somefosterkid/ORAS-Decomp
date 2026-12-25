@@ -7,7 +7,7 @@
 
 struct Unk_main_SceneApplyModel {
     u8 m_unk0[0x40];
-    Unk_main_SceneApplyTarget m_40;  // +0x40: the target of the animations
+    u8 m_unk40[0x6c];  // +0x40: the target of the animations
     u32* m_ac;         // +0xac
 };
 struct Unk_main_SceneApplyState {
