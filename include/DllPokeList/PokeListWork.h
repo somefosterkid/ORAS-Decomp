@@ -12,7 +12,10 @@ struct PokeListWorkOwner {
 
 // the pane set at +0x14 of the work (sub_DllPokeList_0000029C / 000001CC / 000003E4 / 000006CC take its address)
 struct PokeListPaneSet {
-    u8 unk_0[0x28];
+    u8 unk_0[0x10];
+    u32 m_10;
+    u32 m_14;
+    u8 unk_18[0x10];
 };
 
 // the mode record at +0x58 of the work (0x7BDC maps m_88 to a step result)
@@ -24,7 +27,7 @@ struct PokeListWorkMode {
 // the work area the PokeList cursor keeps at +0x24 (only the used offsets are known)
 struct PokeListWork {
     u8 unk_0[0x4];
-    u32 m_4;  // +0x4: handed to sub_DllPokeList_00009A10 with a page (0x54D0)
+    struct PokeListPageState *m_4;  // +0x4: the page list state; handed to sub_DllPokeList_00009A10 with a page (0x54D0)
     PokeListWorkOwner *m_8;
     u8 unk_c[0x8];
     PokeListPaneSet m_14;

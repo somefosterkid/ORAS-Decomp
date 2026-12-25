@@ -68,9 +68,9 @@ struct ResGfxObjectTable {
 
 // the arrays of these element types destroy their elements first
 template <> inline nw::ut::AllocMoveArray<nw::gfx::GfxObjectEntry>::~AllocMoveArray() {
-    nw::gfx::GfxObjectEntry *begin = m_Elements;
-    nw::gfx::GfxObjectEntry *end = m_End;
-    for (nw::gfx::GfxObjectEntry *it = begin; it != end; ++it) {
+    nw::gfx::GfxObjectEntry *it = m_Elements;
+    nw::gfx::GfxObjectEntry *begin = it;
+    for (nw::gfx::GfxObjectEntry *end = m_End; it != end; ++it) {
         it->~GfxObjectEntry();
     }
     m_End = begin;

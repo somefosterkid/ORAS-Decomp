@@ -13,6 +13,7 @@ struct Unk_DllTitle_CriticalSection {
     u32 m_threadTag;  // +0x4
     s32 m_lockCount;  // +0x8
     Unk_DllTitle_CriticalSection() : m_counter(0), m_threadTag(0), m_lockCount(-1) {}
+    void Finalize() { m_lockCount = -1; }
 };
 
 // Event without a kernel object: the calls behind stubs 430, 438 and 2D8 take the state word with
@@ -26,6 +27,7 @@ struct Unk_DllTitle_Handle {
     u32 m_value;
     Unk_DllTitle_Handle() : m_value(0) {}
     bool IsValid() const { return m_value != 0; }
+    inline void Close();
 };
 
 struct Unk_DllTitle_WaitObject {
@@ -44,6 +46,8 @@ struct Unk_DllTitle_Thread : public Unk_DllTitle_WaitObject {
     bool m_4;
     bool m_5;  // the stack was allocated by the thread itself
     Unk_DllTitle_Thread() : m_4(true) {}
+    inline void Join();
+    inline void Finalize();
 };
 
 // Memory block used as a thread stack.
@@ -69,6 +73,9 @@ Unk_Result sub_DllTitle_000001D0(Unk_DllTitle_Thread *self, const Unk_DllTitle_T
 Unk_Result sub_DllTitle_00000450(Unk_DllTitle_Thread *self, const Unk_DllTitle_ThreadArgType *type, void (*entry)(),
                                  const void *arg, u32 stackBottom, s32 priority, s32 core, s32 autoStack);
 void sub_DllTitle_00000448(Unk_DllTitle_StackMemory *self, u32 size);
+Unk_Result sub_DllTitle_00000210(Unk_DllTitle_Handle handle, s64 timeout);  // wait
+void sub_DllTitle_00000218(Unk_DllTitle_Thread *self);                      // Finalize
+void sub_DllTitle_00000220(Unk_DllTitle_Handle handle);                     // close
 }
 
 inline void Unk_DllTitle_PanicIfFailed(Unk_Result result) {
@@ -82,6 +89,23 @@ inline Unk_Result Unk_DllTitle_MakeResult(u32 value) {
     Unk_Result result;
     result.m_value = value;
     return result;
+}
+
+inline void Unk_DllTitle_Handle::Close() {
+    if (IsValid()) {
+        sub_DllTitle_00000220(*this);
+        m_value = 0;
+    }
+}
+
+inline void Unk_DllTitle_Thread::Join() {
+    Unk_DllTitle_PanicIfFailed(sub_DllTitle_00000210(m_handle, -1));
+    m_4 = true;
+}
+
+inline void Unk_DllTitle_Thread::Finalize() {
+    sub_DllTitle_00000218(this);
+    m_handle.Close();
 }
 
 struct Unk_DllTitle_Event : public Unk_DllTitle_WaitObject {

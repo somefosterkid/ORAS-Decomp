@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "game/Unk_GameData3F0E34.h"
+#include "main/Unk_0036131C.h"
 
 class Unk_main_FadeStep_00365F90;
 class Unk_sub_main_004E7404_Arg0;
@@ -30,6 +31,9 @@ struct Unk_DllPssIconSelect_Screen {
     Unk_DllPssIconSelect_Panel *m_7C;
     void *m_80;
     Unk_sub_main_004E7404_Arg0 *m_84;
+
+    Unk_0036131C *sub_004C4D44();  // the source at +0x5c
+    u32 sub_004C4DF4();
 };
 
 // Entry of data_DllPssIconSelect_00004210.

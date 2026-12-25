@@ -31,6 +31,7 @@ struct Unk_DllVSDemo_vtable_000033E0_Obj4 {
     virtual void vf6();
     u8 unk_4[0x78];
     u32 m_7c;  // +0x7c
+    void SetEnable(bool enable) { m_7c = enable ? 1 : 0; }
 };
 
 // the object at +0x8: slots 0x20 and 0x28 are called
@@ -51,9 +52,12 @@ struct Unk_DllVSDemo_vtable_000033E0_Obj8 {
 // module DllVSDemo; vtable of 3 slots
 // RTTI: ...::MainSystem
 //   base ...::VSDemoUIListener at +0x0
+extern "C" void *sub_DllVSDemo_000001A0(u32 size, Unk_main_Heap *heap);  // the heap alloc
+
 class Unk_DllVSDemo_vtable_000033E0 {
 public:
     explicit Unk_DllVSDemo_vtable_000033E0(u32 a1);  // inlined into DllVSDemo:000028B4
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_DllVSDemo_000001A0(size, heap); }
     virtual ~Unk_DllVSDemo_vtable_000033E0();  // slot 0
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
