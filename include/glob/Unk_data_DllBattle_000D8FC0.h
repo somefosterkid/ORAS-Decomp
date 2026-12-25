@@ -5,7 +5,9 @@
 #include "types.h"
 
 struct Unk_data_DllBattle_000D8FC0 {
-    u8 unk_0[0x10];
+    u8 unk_0[4];
+    s32 m_4;
+    u8 unk_8[8];
     s32 m_10;
     u8 unk_14[0xC];
 };

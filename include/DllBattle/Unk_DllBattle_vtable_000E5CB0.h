@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5CF4.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5BC8.h"
 
 // module DllBattle; vtable of 11 slots
 // RTTI: ...::TargetSelect2vs2
@@ -23,9 +24,9 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     // +0xdc: the BallIcon base
-    void *m_e4;  // +0xe4, released with the manager at +0x1c
+    gfl::grp::RenderTargetController *m_e4;  // +0xe4, released with the manager at +0x1c
     u32 m_e8;    // +0xe8, released with the manager at +0x1c
-    Unk_DllBattle_vtable_000E5E8C_Part *m_ec;  // +0xec
+    Unk_DllBattle_vtable_000E5BC8_Poly *m_ec;  // +0xec
     Unk_DllBattle_WazaBuf *m_f0;  // +0xf0
     u8 m_f4;  // +0xf4
     u8 m_f5;  // +0xf5
