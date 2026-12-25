@@ -4,11 +4,14 @@
 
 #include "types.h"
 
+struct Unk_Query18;
+struct Unk_GameData3F0E34;
+
 struct Unk_sub_main_001E73D0_Arg0 {
-    u32 m_0;
-    s32 m_4;
+    Unk_GameData3F0E34 *m_0;
+    Unk_Query18 *m_4;
     u8 pad_8[508];
-    s8 m_204;
+    u8 m_204;
 };
 
 #endif

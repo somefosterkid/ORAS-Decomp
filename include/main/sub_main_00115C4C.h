@@ -1,9 +1,9 @@
-// callee prototype (g6t195): parameter count from paramcount.json, types from the call sites
-#ifndef INCLUDE_SUB_MAIN_00115C4C_H
-#define INCLUDE_SUB_MAIN_00115C4C_H
+#ifndef INCLUDE_MAIN_SUB_MAIN_00115C4C_H
+#define INCLUDE_MAIN_SUB_MAIN_00115C4C_H
 
 #include "types.h"
 
-extern "C" s32 sub_main_00115C4C(s32 a0);
+struct Unk_GameData3F0E34;
+extern "C" s32 sub_main_00115C4C(Unk_GameData3F0E34* source);
 
 #endif
