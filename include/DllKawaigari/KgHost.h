@@ -24,6 +24,7 @@ class Unk_main_vtable_005E0DA8;
 namespace gfl { namespace grp { struct RenderTargetController; } }
 
 class Unk_KawaigariTable;
+struct Unk_main_00409098_Counts;
 
 struct KgSlot {
     gfl::grp::RenderTargetController *m_handle;
@@ -34,7 +35,7 @@ struct KgSlot {
 
 struct KgHost {
     Unk_main_vtable_005E0DA8 *m_0;
-    u8 m_unk04[4];
+    Unk_main_00409098_Counts *m_4;
     void *m_8;    // 0x08, the sheet's device
     u8 m_unk0c[4];
     Unk_main_Heap *m_10;   // 0x10
@@ -49,7 +50,9 @@ struct KgHost {
     void *m_3c;   // 0x3c
     u8 m_unk40[8];
     Unk_main_Sheet0034CE9C *m_48;
-    u8 m_unk4c[0x28];
+    u8 m_unk4c[0x18];
+    s32 m_64[2];
+    u8 m_unk6c[0x8];
     s32 m_74;
     Unk_KawaigariTable *m_78;
     u8 m_unk7c[4];
