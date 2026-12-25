@@ -220,6 +220,10 @@ struct Unk_DllField_9E060_Fade {
     u32 m_14;
 };
 struct Unk_DllField_9E060 {
+    typedef u16 (Unk_DllField_9E060::*StepFunc)(u16 state);
+    u16 StepSeq0(u16 state);  // DllField 0x0009D468
+    u16 StepSeq1(u16 state);  // DllField 0x0009DBB8
+    u16 StepSeq2(u16 state);  // DllField 0x0009D7B4
     Unk_DllField_9E060_Args *m_0;
     Unk_main_Heap *m_4;
     Unk_main_Heap *m_8;
@@ -250,10 +254,8 @@ struct Unk_DllField_9E060 {
     s32 m_68;
     Unk_DllField_9E060_Range m_6c[7];
     u8 m_dc[0xDE - 0xDC];
-    u16 m_de;  // step of DllField 0x0009D078
-    u16 m_e0;
-    u16 m_e2;
-    u16 m_e4;
+    u16 m_phase;   // 0xDE: steps finished by all three sequences
+    u16 m_seq[3];  // 0xE0: state of each sequence, 3 = finished
     s32 m_e8;
     Unk_DllField_9E060_MapIds *m_ec;
     u16 m_f0;
