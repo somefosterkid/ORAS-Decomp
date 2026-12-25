@@ -17,8 +17,10 @@ struct Unk_ContestStepFlags {
 struct Unk_ContestStepTarget {
     u8 unk_0[0xC];
     void* m_C;      // message data
-    u8 unk_10[8];
+    u8 unk_10[4];
+    void* m_14;     // window the string is printed in
     void* m_18;     // string buffer
+    void* m_1C;     // second string buffer
 };
 
 // One 16-byte entry of the table at +0x74; +8 is a flag word.
