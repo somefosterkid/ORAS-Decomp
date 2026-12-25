@@ -252,6 +252,11 @@ void f_DllField_00008D50()
 {
 }
 
+//! DllField:0x000099D4 f_DllField_000099D4
+void f_DllField_000099D4()
+{
+}
+
 //! DllField:0x0000D628 f_DllField_0000D628
 void f_DllField_0000D628()
 {
