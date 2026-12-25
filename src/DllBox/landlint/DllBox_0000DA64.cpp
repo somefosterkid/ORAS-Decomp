@@ -1,15 +1,9 @@
 //! DllBox:0x0000DA64 sub_DllBox_0000DA64
 #include "types.h"
-#include "DllBox/Unk_DllBox_struct_00000A2C.h"
-#include "DllBox/Unk_DllBox_struct_00000A2C_50.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-typedef double f64;
-
+#include "DllBox/Unk_DllBoxMenu.h"
 
 extern "C" s32 sub_DllBox_0000DA70(u8 *, s32);
 
-extern "C" void sub_DllBox_0000DA64(Unk_DllBox_struct_00000A2C *arg0) {
-    sub_DllBox_0000DA70((u8 *)arg0, arg0->m_50->m_560);
+extern "C" void sub_DllBox_0000DA64(Unk_DllBoxMenu *object) {
+    sub_DllBox_0000DA70((u8 *)object, object->m_50->m_560);
 }
