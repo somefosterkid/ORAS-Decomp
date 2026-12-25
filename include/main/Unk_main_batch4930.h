@@ -11,7 +11,9 @@
 
 // a 0x26-byte record, held twice by the object of 0x00484038
 struct Unk_main_Rec00484038 {
-    u8 m_0[0x10];
+    u8 m_0[0x8];
+    f32 m_8;                // advanced by 0x00484084
+    u8 m_c[0x4];
     Vec3 m_pos;
     u8 m_1c[0xa];
 };
