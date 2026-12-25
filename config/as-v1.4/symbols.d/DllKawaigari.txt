@@ -1,0 +1,3 @@
+# DllKawaigari: names for match.py (tools/g6/symbols.py add)
+__aeabi_vec_ctor_nocookie_nodtor = DllKawaigari:0x00000360
+_ZN8Vec4CtorC1Ev = DllKawaigari:0x00043FD8
