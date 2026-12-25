@@ -5,8 +5,19 @@
 struct Unk_main_Heap;
 
 // The 0x68-byte helper object this class creates and owns (only its entry points are known).
+struct Unk_main_vtable_005DE33C;
+struct Unk_Image_004922CC;
+class Unk_Object_004922CC;
 struct Unk_ZukanHelper68 {
-    u8 unk_00[0x68];
+    u8 unk_00[0x48];
+    s8 m_48;  // set once by sub_main_0046CCA8
+    u8 unk_49[0x3];
+    u32 m_4c[2];
+    Unk_Image_004922CC *m_54[2];
+    Unk_Object_004922CC *m_5c[2];
+    u8 m_64;
+    u8 m_65;
+    u8 unk_66[0x2];
 };
 
 Unk_ZukanHelper68* sub_0046CE1C(void* mem);                       // constructor
