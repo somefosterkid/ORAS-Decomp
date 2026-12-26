@@ -8,9 +8,11 @@ struct Unk_main_Joint_005DED90;
 
 // the member at +0x4 of proj::motion::Motion: cleared by its own constructor (DllSequence 0x00000D64..0x00000D88)
 struct Unk_main_vtable_005DED90_4 {
-    Unk_main_vtable_005DED90_4()
+    // g6t8237: constructed through an inline Reset() taking the constants (DllKawaigari 0x0001E864: 1.0f in s16, pool 0.0f first)
+    Unk_main_vtable_005DED90_4() { Reset(0.0f, 1.0f); }
+    void Reset(f32 zero, f32 scale)
     {
-        m_0 = 0; m_c = 0; m_10 = 0.0f; m_14 = 0.0f; m_18 = 0.0f; m_1c = 1.0f; m_20 = 0;
+        m_0 = 0; m_c = 0; m_10 = zero; m_14 = zero; m_18 = zero; m_1c = scale; m_20 = 0;
     }
     u16 m_0;
     u8 unk_2[0xA];
