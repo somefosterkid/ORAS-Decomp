@@ -50,7 +50,11 @@ struct Unk_DllBattle_Child;
 struct Unk_KawaigariF8 {
     u8 unk_0[0x244];
     f32 m_244;
-    u8 unk_248[0xEF];
+    u8 unk_248[4];
+    s32 m_24c;
+    s32 m_250;
+    s32 m_254;
+    u8 unk_258[0xDF];
     u8 m_337;
 };
 
