@@ -13,7 +13,7 @@ public:
     Unk_DllHeading_Context *m_4;  // 2 fn
     u8 unk_8[0x8c];
     Unk_main_vtable_005DDCC8 *m_94;  // the 3D scene
-    void *m_98;  // 2 fn
+    Unk_main_003947B8 *m_98;  // the camera
 };
 
 // 32-bit layout: at least 0x9c bytes (highest member seen); allocation size unknown

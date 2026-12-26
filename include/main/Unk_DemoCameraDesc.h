@@ -18,12 +18,10 @@ struct Unk_DemoCameraDesc {
           m_offset(), m_54(1.0f), m_58(10000.0f)
     {
         m_5c = 0;
-        m_60 = 0;
-        m_64 = 0;
-        m_68 = 0;
-        m_6c = 0;
-        m_70 = 0;
-        m_74 = 0;
+        // a loop over an array: single words give the zero another register (DllHeading:0x26E8)
+        for (int i = 0; i < 6; i++) {
+            m_60[i] = 0;
+        }
     }
 
     u8 m_00;
@@ -47,12 +45,7 @@ struct Unk_DemoCameraDesc {
     f32 m_54;
     f32 m_58;
     u8 m_5c;
-    u32 m_60;
-    u32 m_64;
-    u32 m_68;
-    u32 m_6c;
-    u32 m_70;
-    u32 m_74;
+    u32 m_60[6];
 };
 
 // The second argument of the four camera setups: m_08 is the heap the camera is newed from, m_10 goes to its slot 12.
