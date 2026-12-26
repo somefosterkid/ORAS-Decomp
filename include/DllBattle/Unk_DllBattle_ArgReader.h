@@ -143,6 +143,8 @@ void f_DllBattle_0007C0D8(Unk_DllBattle_FxObj* o, const float* v);
 struct Unk_DllBattle_FxEntity {
     u8 m_pad4[0xf4 - 4];
     s32 m_f4;
+    u8 m_padf8[0x164 - 0xf8];
+    void* m_164;                            // the model its turn is set on (0x0008F76C, 0x00089FF0)
     virtual void vf0();
     virtual void vf1();
     virtual const float* vf2();
