@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DE48C.h"
+#include "HeapNew.h"
+void *sub_0012BB30(Unk_main_Heap *heap, u32 size, s32 align, u32 flag);
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DD5FC_Poly {
@@ -20,11 +22,36 @@ struct Unk_main_vtable_005DD5FC_Poly {
     virtual void vf10(u32 a1);
 };
 
+// what the thread is asked to load (+0x28 of the thread); a small record copied member by member (names guessed)
+struct Unk_main_vtable_005DD5FC_Request {
+    Unk_main_vtable_005DD5FC_Poly *m_0;  // the owner, slots called 0x8,0xc,0x10,0x14,0x18,0x28
+    u8 m_4;                              // 0, or 1/2 from a flag
+    u32 m_8;
+    f32 m_c;
+    f32 m_10;
+    f32 m_14;
+    f32 m_18;
+    f32 m_1c;
+    f32 m_20;
+};
+
 // module code.bin; vtable of 6 slots
 // RTTI: ...::FileAccessThread
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
 class Unk_main_vtable_005DD5FC : public Unk_main_vtable_005DE48C {
 public:
+    // called with a stack of 0x1000 bytes (0x0036E920, 0x0036EA14)
+    Unk_main_vtable_005DD5FC(Unk_main_Heap *heap, const Unk_main_vtable_005DD5FC_Request &request, u32 stackSize)
+        : Unk_main_vtable_005DE48C(heap, stackSize, 0) {
+        Reset();
+        SetRequest(request);
+    }
+    void Reset() {
+        m_4c = 0;
+        m_50 = 0;
+    }
+    void SetRequest(const Unk_main_vtable_005DD5FC_Request &request) { m_28 = request; }
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_0012BB30(heap, size, -heap->vf7(), 1); }
     virtual ~Unk_main_vtable_005DD5FC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: the widest lower bound of the family, g6t794)
@@ -36,16 +63,7 @@ public:
     u8 unk_25[0x1];
     u8 m_26;  // +0x26, 2 fn
     u8 unk_27[0x1];
-    Unk_main_vtable_005DD5FC_Poly *m_28;  // +0x28, 3 fn, slots called 0x8,0xc,0x10,0x14,0x18,0x28
-    u8 m_2c;  // +0x2c, 2 fn
-    u8 unk_2D[0x3];
-    u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 1 fn
-    u32 m_38;  // +0x38, 1 fn
-    u32 m_3c;  // +0x3c, 1 fn
-    u32 m_40;  // +0x40, 2 fn
-    u32 m_44;  // +0x44, 1 fn
-    u8 unk_48[0x4];
+    Unk_main_vtable_005DD5FC_Request m_28;  // +0x28
     u32 m_4c;  // +0x4c, 2 fn
     u8 m_50;  // +0x50, 2 fn
 };
