@@ -10063,7 +10063,6 @@ where,symbol,source,key
 0x004A3BDC,sub_main_004A3BDC,src/main/landlint/fpreg/main_004A3BDC.cpp,132754a4f7bdb58a
 0x004A3F14,sub_main_004A3F14,src/main/landlint/fpreg/main_004A3F14.cpp,36bc59ecb060ae2c
 0x004A4370,sub_main_004A4370,src/main/Unk_main_vtable_005E1C5C_SlotInit.cpp,af96190adb99ae93
-0x004A4AE0,sub_main_004A4AE0,src/main/unsorted/sub_main_004A4AE0.cpp,2be7358bac85afdc
 0x004A5948,Unk_main_vtable_005E1C5C::~Unk_main_vtable_005E1C5C@D0,src/main/Unk_main_vtable_005E1C5C.cpp,75e807c633b2ca00
 0x004A5984,Unk_main_vtable_005E1C5C::~Unk_main_vtable_005E1C5C@D1,src/main/Unk_main_vtable_005E1C5C.cpp,709438eb76f6c5a6
 0x004A59BC,sub_004A59BC,src/main/generated/tiny_004.cpp,85da91cab6772128
