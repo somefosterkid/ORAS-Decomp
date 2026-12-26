@@ -64,6 +64,22 @@ enum PaneMtxKind {
 // Offsets are the game's; names follow NintendoWare Layout conventions where the code agrees.
 // Fields of subclasses seen through this vtable (not base fields): +0x138..0x144 floats, +0x159 byte,
 // +0x15C/0x160 pointers (0x160: array of 8-byte entries, count u8 at +0x168), +0x164 pointer, +0x169 byte.
+// A pane's size with its own copy operations: a copy that is changed and written back keeps the load and the store of the
+// unchanged member (DllBattle 0x0002BAE4, 0x0002BD54); a plain struct or two floats lose them.
+struct Size {
+    f32 width;
+    f32 height;
+
+    Size() {}
+    Size(f32 w, f32 h) : width(w), height(h) {}
+    Size(const Size &other) : width(other.width), height(other.height) {}
+    Size &operator=(const Size &other) {
+        width = other.width;
+        height = other.height;
+        return *this;
+    }
+};
+
 struct Pane : PaneNode { // links at +0x04
     Pane* m_parent;      // +0x0C
     PaneList m_children; // +0x10
@@ -85,6 +101,9 @@ struct Pane : PaneNode { // links at +0x04
         char m_name[24];  // +0xB8
         u32 m_nameTag;    // the first word, as the ByTag lookups compare it
     };
+
+    // m_width and m_height as one value
+    Size &SizeRef() { return reinterpret_cast<Size &>(m_width); }
 
     virtual ~Pane();                                                  // slots 0, 1 (D1 0x00323038)
     virtual const ut::RuntimeTypeInfo* GetRuntimeTypeInfo() const;    // +0x08
