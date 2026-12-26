@@ -6,7 +6,7 @@ u32 f_DllBattle_0007A85C(Unk_DllBattle_Obj84 *o);
 
 //! DllBattle:0x000502B0 f_DllBattle_000502B0
 bool Unk_DllBattle_RosterHolder::f_DllBattle_000502B0(u32 i) const {
-    Unk_DllBattle_Roster11 *r = m_1c;
+    Unk_DllBattle_Roster11 *r = m_1c;  // needed for the match
     if (i < 11) {
         return r->m_274[i] != 0;
     }
@@ -17,7 +17,7 @@ bool Unk_DllBattle_RosterHolder::f_DllBattle_000502B0(u32 i) const {
 //! DllBattle:0x0004F878 f_DllBattle_0004F878
 Unk_DllBattle_Slot28 *Unk_DllBattle_SlotHolder::f_DllBattle_0004F878(u32 a) const {
     u32 idx = f_DllBattle_0007A770(a);
-    Unk_DllBattle_SlotTable *t = m_08;
+    Unk_DllBattle_Unit517D0_SlotTable *t = m_08;  // needed for the match
     if (idx >= 4) {
         sub_0014EA9C(0, 0, 0);
     }
@@ -26,7 +26,7 @@ Unk_DllBattle_Slot28 *Unk_DllBattle_SlotHolder::f_DllBattle_0004F878(u32 a) cons
 
 //! DllBattle:0x0004EF40 f_DllBattle_0004EF40
 bool Unk_DllBattle_ObjHolder::f_DllBattle_0004EF40(u32 i) const {
-    Unk_DllBattle_ObjTable24 *t = m_08;
+    Unk_DllBattle_ObjTable24 *t = m_08;  // needed for the match
     if (i >= 24) {
         sub_0014EA9C(0, 0, 0);
     }

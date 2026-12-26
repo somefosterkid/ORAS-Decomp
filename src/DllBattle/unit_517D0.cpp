@@ -13,7 +13,7 @@ void f_DllBattle_000768C8(u32 *p, u32 a, u32 b) {
 
 
 //! DllBattle:0x0005B8D4 f_DllBattle_0005B8D4
-Unk_DllBattle_Slot28 *f_DllBattle_0005B8D4(Unk_DllBattle_SlotTable *t, u32 i) {
+Unk_DllBattle_Slot28 *f_DllBattle_0005B8D4(Unk_DllBattle_Unit517D0_SlotTable *t, u32 i) {
     if (i >= 4) {
         sub_0014EA9C(0, 0, 0);
     }
