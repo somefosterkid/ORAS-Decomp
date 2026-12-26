@@ -3,9 +3,7 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-#include "Unk_main_vtable_005D79E8.h"
 #include "Unk_main_vtable_005DD4E0.h"
-#include "Unk_main_vtable_005DDC08.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -83,7 +81,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" s32 sub_main_00125140(u32, u32, u32);
 #include "proto/sub_main_00132C40.h"
 
-extern "C" s32 sub_main_0036F1C8(Unk_main_vtable_005DD708 *self, Unk_main_vtable_005D79E8 *object, Unk_main_vtable_005DDC08 *object2, s32 value) {
+extern "C" s32 sub_main_0036F1C8(Unk_main_vtable_005DD708 *self, void *buffer, s32 size, s32 value) {
     s32 result;
     s32 result2;
     u32 value2;
@@ -95,7 +93,7 @@ extern "C" s32 sub_main_0036F1C8(Unk_main_vtable_005DD708 *self, Unk_main_vtable
     result2 = M2C_FIELD(M2C_FIELD(self2, u8 **, 0), s32 (**)(Unk_main_vtable_005DD708 *), 0x28)(self2);
     if (result2 != 0) {
         result = 0;
-        value2 = sub_main_00132C40(static_cast<Unk_FsFileBase *>(&self2->m_stream), &result, object, object2);
+        value2 = sub_main_00132C40(static_cast<Unk_FsFileBase *>(&self2->m_stream), &result, buffer, size);
         if ((s32) (value2 & 0x80000000) >= 0) {
             return result;
         }
