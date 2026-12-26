@@ -3667,10 +3667,12 @@ where,symbol,source,key
 0x00322DD4,sub_main_00322DD4,src/main/landlint/main_00322DD4.cpp,179745ea5569ac6c
 0x00323024,_ZN2nw3lyt14DeleteBoundingEPv,src/main/nw/lyt/Layout.cpp,ee66a8c536744a0f
 0x00323034,sub_00323034,src/main/generated/tiny_002.cpp,1eae2550a926fca0
+0x00323038,_ZN2nw3lyt4PaneD1Ev,src/main/main_00323038.cpp,caec598a944c7828
 0x00323114,_ZN2nw3lyt4Vec27SetZeroEv,src/main/nw/lyt/Layout.cpp,ef9d160eba21dfaa
 0x00323310,sub_main_00323310,src/main/landlint/main_00323310.cpp,7b52f2f43ad73102
 0x003235A4,_ZN24Unk_main_vtable_005DBEA4D1Ev,src/main/landlint/fpreg/main_003235A4.cpp,46eb79634668aa3d
 0x00324CE8,sub_main_00324CE8,src/main/landlint/fpreg/main_00324CE8.cpp,7ae1774487f71ddd
+0x00324E08,_ZN24Unk_main_vtable_005DBEB4C1Ev,src/main/main_00324E08.cpp,dd4b751f43b63b31
 0x00324E20,_ZN2nw3lyt12DeleteDrawerEPv,src/main/nw/lyt/Layout.cpp,d03552315efac74e
 0x00324FF4,_ZN2nw3lyt6Layout4DrawEPv,src/main/nw/lyt/Layout.cpp,22210571df42b182
 0x00325010,_ZN2nw3lyt6Layout13BindAnimationEPv,src/main/nw/lyt/Layout.cpp,071bca537d1135e4
@@ -4692,6 +4694,7 @@ where,symbol,source,key
 0x0035C3F8,sub_main_0035C3F8,src/main/landlint/main_0035C3F8.cpp,1ebc894a03e47f1f
 0x0035C558,_ZN21Unk_main_sub_0035C558D1Ev,src/main/main_0035C558.cpp,41d7bad08eb4fdc2
 0x0035C5C0,sub_main_0035C5C0,src/main/main_0035C5C0.cpp,3e77db4ca64254ae
+0x0035C680,_ZN24Unk_main_vtable_005DD418C1EP13Unk_main_Heap,src/main/main_0035C680.cpp,a9ca04cc4be9d800
 0x0035C6B8,sub_0035C6B8,src/main/generated/tiny_002.cpp,5090897ef2acbe4f
 0x0035C6BC,sub_0035C6BC,src/main/generated/tiny_002.cpp,b8ebda0bea534fe3
 0x0035C72C,sub_main_0035C72C,src/main/landlint/main_0035C72C.cpp,f313dda189fdf4a3
@@ -6640,6 +6643,7 @@ where,symbol,source,key
 0x003D495C,sub_main_003D495C,src/main/landlint/main_003D495C.cpp,bfa95513a370c846
 0x003D4AAC,sub_003D4AAC,src/main/unsorted/sub_003D4AAC.cpp,cc22422670569724
 0x003D4ABC,sub_003D4ABC,src/main/generated/tiny_003.cpp,e0cfdbd0d4c99c76
+0x003D4D30,sub_main_003D4D30,src/main/main_003D4D30.cpp,26fb457309ac3bcf
 0x003D4DAC,sub_003D4DAC,src/main/unsorted/sub_003D4DAC.cpp,135f9088e3723ac1
 0x003D4DB4,sub_003D4DB4,src/main/generated/tiny_003.cpp,fb27d5116b523840
 0x003D4DB8,sub_main_003D4DB8,src/main/landlint/main_003D4DB8.cpp,0244f13fa8068dba
@@ -9815,6 +9819,7 @@ where,symbol,source,key
 0x004910F4,sub_004910F4,src/main/generated/fwd_004910F4.cpp,8daf18f24697623c
 0x004912D8,sub_004912D8,src/main/generated/family_007.cpp,cc646501479f7a32
 0x004912E8,sub_004912E8,src/main/generated/fwd_004912E8.cpp,4f4c9964a18ec705
+0x004912EC,_ZN24Unk_main_vtable_005E16E0D1Ev,src/main/main_004912EC.cpp,a09166daa08311fa
 0x00491370,sub_main_00491370,src/main/landlint/main_00491370.cpp,5e0983b74eb8eb1f
 0x00491420,sub_main_00491420,src/main/landlint/main_00491420.cpp,026d571a937e0f3d
 0x004917EC,sub_main_004917EC,src/main/landlint/fpreg/main_004917EC.cpp,2ad80ff3eab00fde
@@ -22874,6 +22879,7 @@ DllFieldEventSecretBaseMyBasePc:0x00001D14,f_DllFieldEventSecretBaseMyBasePc_000
 DllFieldEventSecretBaseMyBasePc:0x00002104,sub_DllFieldEventSecretBaseMyBasePc_00002104,src/DllFieldEventSecretBaseMyBasePc/autoport/DllFieldEventSecretBaseMyBasePc_00002104.cpp,b3f910af12543880
 DllFieldEventSecretBaseMyBasePc:0x00002150,f_DllFieldEventSecretBaseMyBasePc_00002150,src/DllFieldEventSecretBaseMyBasePc/generated/tiny_000.cpp,6904cb73926f02fd
 DllFieldEventSecretBaseMyBasePc:0x00002154,f_DllFieldEventSecretBaseMyBasePc_00002154,src/DllFieldEventSecretBaseMyBasePc/generated/tiny_000.cpp,af55a41984b5f461
+DllFieldEventSecretBaseMyBasePc:0x00002158,sub_DllFieldEventSecretBaseMyBasePc_00002158,src/DllFieldEventSecretBaseMyBasePc/DllFieldEventSecretBaseMyBasePc_00002158.cpp,fa9d199f9aaa1a70
 DllFieldEventSecretBaseMyBasePc:0x0000220C,sub_DllFieldEventSecretBaseMyBasePc_0000220C,src/DllFieldEventSecretBaseMyBasePc/landlint/DllFieldEventSecretBaseMyBasePc_0000220C.cpp,41736f1b63768079
 DllFieldEventSecretBaseMyBasePc:0x00002748,sub_DllFieldEventSecretBaseMyBasePc_00002748,src/DllFieldEventSecretBaseMyBasePc/landlint/DllFieldEventSecretBaseMyBasePc_00002748.cpp,6c88a2442dafb001
 DllFieldEventSecretBaseMyBasePc:0x000027C0,f_DllFieldEventSecretBaseMyBasePc_000027C0,src/DllFieldEventSecretBaseMyBasePc/generated/tiny_000.cpp,f6bd55914c3f0ab0
@@ -23624,6 +23630,8 @@ DllHologramMail:0x00009344,sub_DllHologramMail_00009344,src/DllHologramMail/DllH
 DllHologramMail:0x00009410,f_DllHologramMail_00009410,src/DllHologramMail/generated/tiny_000.cpp,adab531a8c43eed2
 DllHologramMail:0x00009600,f_DllHologramMail_00009600,src/DllHologramMail/generated/tiny_000.cpp,49dffcb1595edf0e
 DllHologramMail:0x000096D4,sub_DllHologramMail_000096D4,src/DllHologramMail/landlint/DllHologramMail_000096D4.cpp,aa96c7fc61515b7b
+DllHologramMail:0x000097B4,_ZN35Unk_DllHologramMail_vtable_0000F184D0Ev,src/DllHologramMail/DllHologramMail_000097B4.cpp,30280e83463b5edc
+DllHologramMail:0x000097E4,_ZN35Unk_DllHologramMail_vtable_0000F184D1Ev,src/DllHologramMail/DllHologramMail_000097B4.cpp,952e4598bb5a75b5
 DllHologramMail:0x0000999C,sub_DllHologramMail_0000999C,src/DllHologramMail/landlint/DllHologramMail_0000999C.cpp,e4f0b8d8a66b96ca
 DllHologramMail:0x000099D4,f_DllHologramMail_000099D4,src/DllHologramMail/generated/tiny_000.cpp,e79b76ad5f98d608
 DllHologramMail:0x0000A008,f_DllHologramMail_0000A008,src/DllHologramMail/generated/tiny_000.cpp,b784ccaaeb3c7977
@@ -24625,6 +24633,7 @@ DllPokeList:0x000057FC,sub_DllPokeList_000057FC,src/DllPokeList/landlint/fpreg/D
 DllPokeList:0x00005CD0,sub_DllPokeList_00005CD0,src/DllPokeList/landlint/fpreg/DllPokeList_00005CD0.cpp,ea92c846284eb802
 DllPokeList:0x000061DC,sub_DllPokeList_000061DC,src/DllPokeList/DllPokeList_000061DC.cpp,0cb81721b702258c
 DllPokeList:0x0000627C,sub_DllPokeList_0000627C,src/DllPokeList/autoport/DllPokeList_0000627C.cpp,2c7721304356f785
+DllPokeList:0x0000662C,_ZN30Unk_DllPokeListVtable_00012A00C1Ei,src/DllPokeList/DllPokeList_0000662C.cpp,ee543c33f84cc707
 DllPokeList:0x000066A4,f_DllPokeList_000066A4,src/DllPokeList/generated/tiny_000.cpp,f910f35bac0e9295
 DllPokeList:0x00006AF0,sub_DllPokeList_00006AF0,src/DllPokeList/landlint/DllPokeList_00006AF0.cpp,c51159e4a7422570
 DllPokeList:0x00006EB4,sub_DllPokeList_00006EB4,src/DllPokeList/DllPokeList_00006EB4.cpp,8c57cddc94e26515
