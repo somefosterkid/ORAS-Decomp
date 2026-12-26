@@ -1,7 +1,7 @@
 #include "Unk_main_vtable_005DC5F0.h"
 
-//! 0x0033103C 24Unk_main_vtable_005DC5F03vf2Ev
-void Unk_main_vtable_005DC5F0::vf2() {
+//! 0x0033103C 24Unk_main_vtable_005DC5F03vf2Ejj
+void Unk_main_vtable_005DC5F0::vf2(u32, u32) {
     for (int i = 0; i < 9; i++) {
         m_slots[i].key = -1;
         m_slots[i].value = 0;
