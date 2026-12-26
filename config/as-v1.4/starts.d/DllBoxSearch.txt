@@ -6,3 +6,4 @@ DllBoxSearch 00002268  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBoxSearch 00002594  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBoxSearch 00004700  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBoxSearch 00004790  # scope g6t893 as:btail,call,prev or:btail,call,prev
+DllBoxSearch 00004818
