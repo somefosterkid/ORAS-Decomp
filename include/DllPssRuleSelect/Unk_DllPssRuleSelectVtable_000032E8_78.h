@@ -7,7 +7,7 @@
 struct Unk_DllPssRuleSelectVtable_000032E8_78 {
     u8 m_0;  // +0x0, sharedmint: other game functions
     u8 m_1;
-    u8 m_2;  // +0x2, sharedmint: other game functions
+    bool m_2;  // +0x2, sharedmint: other game functions
     u8 pad_3[0x1];
     u8 pad_4[0x1];
     u8 pad_5[0x1];

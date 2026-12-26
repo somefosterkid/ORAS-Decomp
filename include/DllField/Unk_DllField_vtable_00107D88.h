@@ -13,7 +13,7 @@
 //   base ...::ActionCmdBase at +0x0
 class Unk_DllField_vtable_00107D88 : public ActionCmdBase {
 public:
-    Unk_DllField_vtable_00107D88() : ActionCmdBase(0u) {}
+    Unk_DllField_vtable_00107D88() {}
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
