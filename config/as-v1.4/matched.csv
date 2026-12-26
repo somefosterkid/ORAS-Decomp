@@ -7635,6 +7635,7 @@ where,symbol,source,key
 0x004123E4,sub_004123E4,src/main/unsorted/Unk_LazyBlock.cpp,49e046db9f9763a7
 0x004128C4,sub_main_004128C4,src/main/m2c/main_00412558.cpp,3d7f052d60b752bb
 0x00412B28,sub_00412B28,src/main/generated/tiny_003.cpp,0d40e190617dcba6
+0x00413414,sub_main_00413414,src/main/g6t8124/main_00413414.cpp,0e15c37324725a88
 0x0041351C,sub_main_0041351C,src/main/landlint/main_0041351C.cpp,b832b835b576ec38
 0x00413548,sub_main_00413548,src/main/picture/PicturePaths.cpp,cf4cfd99d48b6225
 0x00413660,sub_main_00413660,src/main/picture/PicturePaths.cpp,492f9e36c5e2b07b
@@ -25060,6 +25061,7 @@ DllPssCharaMenu:0x00001424,_ZN35Unk_DllPssCharaMenu_vtable_000042BCD1Ev,src/DllP
 DllPssCharaMenu:0x000017F0,f_DllPssCharaMenu_000017F0,src/DllPssCharaMenu/generated/tiny_000.cpp,25ae2d2f0124cfd0
 DllPssCharaMenu:0x000017F8,sub_DllPssCharaMenu_000017F8,src/DllPssCharaMenu/landlint/fpreg/DllPssCharaMenu_000017F8.cpp,592c57c1a0005ef9
 DllPssCharaMenu:0x000019D8,sub_DllPssCharaMenu_000019D8,src/DllPssCharaMenu/landlint/DllPssCharaMenu_000019D8.cpp,4e4f6b9492c03033
+DllPssCharaMenu:0x00002350,sub_DllPssCharaMenu_00002350,src/DllPssCharaMenu/g6t8124/DllPssCharaMenu_00002350.cpp,1d66f1700c2b3dbc
 DllPssCharaMenu:0x000023B8,sub_DllPssCharaMenu_000023B8,src/DllPssCharaMenu/landlint/DllPssCharaMenu_000023B8.cpp,56239ab09ae774f2
 DllPssCharaMenu:0x00002448,sub_DllPssCharaMenu_00002448,src/DllPssCharaMenu/landlint/fpreg/DllPssCharaMenu_00002448.cpp,655a708900023360
 DllPssCharaMenu:0x00002544,sub_DllPssCharaMenu_00002544,src/DllPssCharaMenu/landlint/DllPssCharaMenu_00002544.cpp,96f9542bd49a0c2a
@@ -27416,7 +27418,9 @@ DllStatus:0x000051F0,f_DllStatus_000051F0,src/DllStatus/generated/tiny_000.cpp,e
 DllStatus:0x00005204,f_DllStatus_00005204,src/DllStatus/generated/tiny_000.cpp,0e9f20f0b208e0ec
 DllStatus:0x00005218,sub_DllStatus_00005218,src/DllStatus/m2c/DllStatus_00005218.cpp,a470c6bb9172af47
 DllStatus:0x00005238,sub_DllStatus_00005238,src/DllStatus/m2c/DllStatus_00005238.cpp,f42ce3f71e719c10
+DllStatus:0x00005254,sub_DllStatus_00005254,src/DllStatus/g6t8124/DllStatus_00005254.cpp,7aa10da3ab088439
 DllStatus:0x000052C4,sub_DllStatus_000052C4,src/DllStatus/landlint/DllStatus_000052C4.cpp,65451e0ccd0aa135
+DllStatus:0x000052D8,sub_DllStatus_000052D8,src/DllStatus/g6t8124/DllStatus_000052D8.cpp,030688440ff229fc
 DllStatus:0x00005344,sub_DllStatus_00005344,src/DllStatus/landlint/DllStatus_00005344.cpp,ae5828e2f2b60daf
 DllStatus:0x00005358,f_DllStatus_00005358,src/DllStatus/generated/tiny_000.cpp,89a51b68af1013a7
 DllStatus:0x0000537C,f_DllStatus_0000537C,src/DllStatus/generated/tiny_000.cpp,0976daf010287c60
