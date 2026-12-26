@@ -51,6 +51,8 @@ struct FieldMoveWorld {
     FieldMoveWorkFlags *m_100;
     u8 pad_104[8];
     FieldMoveMapData *m_10C;
+    u8 pad_110[0x164 - 0x110];
+    struct FieldMoveWorldSub *m_164;
 };
 
 
