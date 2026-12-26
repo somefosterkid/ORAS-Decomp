@@ -3,6 +3,7 @@ _ZN24Unk_main_vtable_005DE3BCC1EjP13Unk_main_Heap = 0x0012B740
 _ZN24Unk_main_vtable_005DE3BCC1EPKwP13Unk_main_Heap = 0x003A5F30
 _ZN24Unk_main_vtable_005DE3BCC1ERKS_P13Unk_main_Heap = 0x003A5FBC
 _ZN24Unk_main_vtable_005DD6F8C1EP13Unk_main_Heapjj = 0x0011CA2C
+_ZN24Unk_main_vtable_005DD6F8D1Ev = 0x0036F060
 # the same functions as a module calls them: its import stub (v1.4 offset, from importmap.by_main)
 _ZN24Unk_main_vtable_005DE3BCC1EjP13Unk_main_Heap = DllBattle:0x00000300
 _ZN24Unk_main_vtable_005DD6F8C1EP13Unk_main_Heapjj = DllBattle:0x00000958
