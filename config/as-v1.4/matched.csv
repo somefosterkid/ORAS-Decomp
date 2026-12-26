@@ -12105,6 +12105,7 @@ where,symbol,source,key
 0x004E9E04,sub_004E9E04,src/main/generated/tiny_005.cpp,8835c8f53895098f
 0x004E9E18,sub_004E9E18,src/main/generated/tiny_005.cpp,baeaf66dd1ffed1f
 0x004E9E24,sub_main_004E9E24,src/main/landlint/main_004E9E24.cpp,0813874eaf26ad4a
+0x004E9E7C,sub_main_004E9E7C,src/main/ShortCount_004E9E7C.cpp,841364d03c39a46a
 0x004E9EAC,sub_004E9EAC,src/main/unsorted/sub_004E9EAC.cpp,366e3fe5d8876ffe
 0x004E9EB4,sub_004E9EB4,src/main/generated/tiny_005.cpp,7a005ab7fc08d9a9
 0x004E9EC4,sub_004E9EC4,src/main/generated/tiny_005.cpp,e97f6d1d31710f41
@@ -13280,6 +13281,7 @@ where,symbol,source,key
 0x0056B1C4,sub_0056B1C4,src/main/generated/tiny_006.cpp,50fbbb681ca70607
 0x0056B1C8,sub_0056B1C8,src/main/generated/tiny_006.cpp,77ae4f9095422318
 0x0056B1CC,sub_0056B1CC,src/main/generated/tiny_006.cpp,63f1a242b2c25cbe
+0x0056B238,sub_main_0056B238,src/main/Vec3Blend_0056B238.cpp,80b1c4930fcd21b8
 0x0056B474,sub_main_0056B474,src/main/g6t5110/main_0056B474.cpp,e192f580849396ae
 0x0056B7F4,sub_main_0056B7F4,src/main/landlint/fpreg/main_0056B7F4.cpp,8616152e5d3d0885
 0x0056BBB8,sub_main_0056BBB8,src/main/landlint/fpreg/main_0056BBB8.cpp,6a2589dccc7df23d
