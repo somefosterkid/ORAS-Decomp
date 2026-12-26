@@ -12,9 +12,6 @@ typedef double f64;
  * that the output is compilable without human intervention.
  */
 
-
-
-
 /* Unknown types */
 typedef s32 M2C_UNK;
 typedef s8  M2C_UNK8;
@@ -83,9 +80,8 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-
 extern "C" s32 sub_main_004D0954(s32 a0);
 
-extern "C" s32 sub_DllBattle_0001E644(s32 arg0) {
-    return sub_main_004D0954(arg0 + 0x4000 + 0x338);
+extern "C" s32 sub_DllBattle_0001E644(s32 value) {
+    return sub_main_004D0954(value + 0x4000 + 0x338);
 }
