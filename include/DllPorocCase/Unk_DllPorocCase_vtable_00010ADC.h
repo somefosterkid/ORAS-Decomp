@@ -11,7 +11,7 @@ struct Unk_DllPorocCase_vtable_00010ADC_Poly {
     virtual void vf0(u32 a1, u32 a2, u32 a3);
     virtual void vf1(u32 a1, u32 a2, u32 a3);
     virtual void vf2(u32 a1, u32 a2);
-    virtual void vf3(u32 a1);
+    virtual void vf3(f32 a1);
     virtual void vf4();  // slot 4 (slotsig g6t956: game call sites)
     virtual void vf5();  // slot 5 (slotsig g6t956: game call sites)
     virtual void vf6(s32 a1, s32 a2, s32 a3);  // slot 6 (slotsig g6t956: game call sites)
