@@ -27,7 +27,7 @@ DllDialogCommon	29	29	1288	0	0	0	0
 DllEggDemo	26	26	3148	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	12	12	928	0	0	0	0
-DllField	4215	4214	288040	0	1	0	0
+DllField	4220	4219	288652	0	1	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	34	34	3348	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -77,7 +77,7 @@ DllRandomTrade	38	38	1292	0	0	0	0
 DllReport	45	45	3260	0	0	0	0
 DllSangoIntro	69	69	8848	0	0	0	0
 DllSangoStaffroll	56	56	5044	0	0	0	0
-DllSangoZukan	380	380	41188	0	0	0	0
+DllSangoZukan	381	381	41356	0	0	0	0
 DllSecretBaseQR	66	66	3476	0	0	0	0
 DllSequence	836	836	36224	0	0	0	0
 DllShinkaDemo	28	28	2912	0	0	0	0
