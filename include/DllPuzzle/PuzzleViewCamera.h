@@ -66,7 +66,7 @@ public:
 
 extern "C" {
 void sub_DllPuzzle_00000878(PuzzleCamera *camera, f32 fovy);
-u16 sub_DllPuzzle_000002B8(u32 n);
+u32 sub_DllPuzzle_000002B8(u32 n);
 void *sub_DllPuzzle_00000528(void *array, void (*ctor)(), u32 size, u32 count);
 void sub_DllPuzzle_00000880(Vec3 *out, f32 pitch, f32 yaw);
 void sub_DllPuzzle_00000888(Mtx33f *out, const Vec3 *dir, const Vec3 *up);
