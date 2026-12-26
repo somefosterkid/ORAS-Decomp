@@ -27,6 +27,7 @@ struct PokeListSlotInfo {
     s32 m_20;
     u8 unk_24[0x4];
     u8 m_28[4];  // [2] and [3] are drawn; [3] zero = nothing to draw
+    s32 m_2c;
 };
 // the view DllPokeList 0x9850 draws one slot's numbers into
 struct PokeListSlotInfoView {
