@@ -5076,6 +5076,7 @@ where,symbol,source,key
 0x0036EEFC,sub_main_0036EEFC,src/main/landlint/main_0036EEFC.cpp,96c645e74aed6982
 0x0036F030,_Z15f_main_0036F030iiii6KgPair,src/main/twins/main_0036F030.cpp,0d3ae01aab69a181
 0x0036F050,sub_0036F050,src/main/generated/family_003.cpp,dd8e1c93701514b9
+0x0036F1C8,sub_main_0036F1C8,src/main/g6t7976/main_0036F1C8.cpp,1cd552f3907a8b73
 0x0036F230,sub_main_0036F230,src/main/landlint/main_0036F230.cpp,17f96cd96e61e1c6
 0x0036F27C,_ZN24Unk_main_vtable_005DD7087ReleaseEv,src/main/unsorted/Unk_main_vtable_005DD4E0.cpp,53a898f03ddd7588
 0x0036F370,sub_main_0036F370,src/main/landlint/main_0036F370.cpp,d3c90a0cdd8f0850
@@ -5229,6 +5230,7 @@ where,symbol,source,key
 0x00374F5C,sub_00374F5C,src/main/generated/tiny_002.cpp,23d443e0d01e04ad
 0x00374F60,sub_00374F60,src/main/generated/tiny_002.cpp,9fafa6c8069daf72
 0x003751E4,sub_main_003751E4,src/main/landlint/fpreg/main_003751E4.cpp,8e648d09da98a446
+0x003758E8,_ZN24Unk_main_vtable_005DDA40C2Ev,src/main/g6t7976/main_003758E8.cpp,acf8a5fcfd953904
 0x003759D8,sub_main_003759D8,src/main/m2c/main_0037574C.cpp,c523e0318b48ec86
 0x00375A50,sub_main_00375A50,src/main/autoport/main_00375A50.cpp,6faf537093371863
 0x00375A8C,_ZN3gfl3grp3g3d16H3dResShaderBase5ResetEv,src/main/gfl/grp/g3d/H3dCommand.cpp,cb6839460a3798d6
