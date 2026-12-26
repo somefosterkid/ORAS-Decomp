@@ -36,6 +36,14 @@ struct Unk_DllField_30670_Model {
     virtual void vf14();
     virtual void vf15();
     virtual void SetScale(u32 i, f32 v);
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual s32 vf24(u32 a1);  // slot 24 (0x60): per-item ready check, DllField 0002FFF8
 };
 
 // Vec3 with a fourth component; its copy constructor copies the vector, then the whole again
