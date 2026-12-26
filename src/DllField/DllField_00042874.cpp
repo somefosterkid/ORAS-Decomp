@@ -42,7 +42,7 @@ extern "C" s32 sub_DllField_00042874(Unk_DllField_Work42874 *work) {
             result = 0;
             sub_DllField_00002058(work->m_14E0[i].m_B0);
         }
-        work->m_14E0[i].m_B0 = (void *)(work->m_14E0[i].m_AC = work->m_14E0[i].m_A8 = 0);
+        work->m_14E0[i].m_A8 = 0; work->m_14E0[i].m_AC = 0; work->m_14E0[i].m_B0 = 0;
     }
     bool all = true;
     for (u32 i = 0; i < 2; i++) {
