@@ -123,9 +123,18 @@ public:
     static const nw::ut::RuntimeTypeInfo* GetTypeInfo() { return &data_0062B0E4; }
     Unk_main_vtable_005DB740(Unk_Heap* heap, Unk_HeapPtr<Unk_Block0D0> block, u32 arg)
         : Unk_Obj17CLight(heap, block.Get(), arg), m_174(block) {}
+    Unk_main_vtable_005DB740(Unk_Heap* heap, Unk_Block0D0* res, u32 arg)
+        : Unk_Obj17CLight(heap, res, arg), m_174(0, 0) {}
     virtual u32 CloneSource(Unk_Heap* heap);
     Unk_HeapPtr<Unk_Block0D0> m_174;           // the block the light was made from
 };
+// the block as the resource of a hemisphere light, 0 when it is another kind
+inline Unk_Ref<Unk_Block0D0> Unk_AsResHemiSphereLight(Unk_Block0D0* block) {
+    if (block != 0 && (block->m_0 & 0x40000122) == 0x40000122) {
+        return Unk_Ref<Unk_Block0D0>(block);
+    }
+    return Unk_Ref<Unk_Block0D0>(0);
+}
 Unk_Block0D0* sub_002F9940(Unk_Heap* heap, const char* name);
 
 Unk_Obj17C* Unk_Obj17C_Create(u32 arg, Unk_Heap* heap);

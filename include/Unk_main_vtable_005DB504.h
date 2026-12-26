@@ -1,44 +1,26 @@
-// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
+// RTTI: nw::gfx::AmbientLight, the 0x17c byte scene node made by 0x002EBFE4 (with a parent) and its resource.
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DB504_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DB504_H
 
 #include "types.h"
-#include "nw_gfx_SceneObject.h"
-#include "Unk_main_vtable_005DBC38.h"
+#include "main/Unk_Obj17C.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005DB504_Poly {
-    virtual void vf0(u32 a1);
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(u32 a1, u32 a2);
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-};
+// the block as the resource of an ambient light, 0 when it is another kind
+inline Unk_Ref<Unk_Block0D0> Unk_AsResAmbientLight(Unk_Block0D0 *block) {
+    if (block != 0 && (block->m_0 & 0x40000422) == 0x40000422) {
+        return Unk_Ref<Unk_Block0D0>(block);
+    }
+    return Unk_Ref<Unk_Block0D0>(0);
+}
 
-// module code.bin; vtable of 13 slots
-// RTTI: nw::gfx::AmbientLight
-//   base nw::gfx::Light at +0x0 (Unk_main_vtable_005DBC38)
-// the type info object slot 2 returns
 extern "C" const nw::ut::RuntimeTypeInfo data_0062AFC8;
-class Unk_main_vtable_005DB504 : public Unk_main_vtable_005DBC38 {
+class Unk_main_vtable_005DB504 : public Unk_Obj17CLight {
 public:
-    virtual ~Unk_main_vtable_005DB504();  // slots 0,1
-    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
     static const nw::ut::RuntimeTypeInfo *GetTypeInfo() { return &data_0062AFC8; }
-    virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
-    virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
-    virtual void vf12();  // slot 12
+    Unk_main_vtable_005DB504(Unk_Heap *heap, Unk_Block0D0 *res, u32 arg)
+        : Unk_Obj17CLight(heap, res, arg), m_174(0, 0) {}
+    virtual u32 CloneSource(Unk_Heap *heap);
+    Unk_HeapPtr<Unk_Block0D0> m_174;  // the resource, when the light owns it
 };
 
-// 32-bit layout: at least 0x134 bytes (highest member seen); allocation sites disagree or are absent
 #endif
