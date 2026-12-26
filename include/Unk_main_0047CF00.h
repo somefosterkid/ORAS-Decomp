@@ -7,11 +7,12 @@
 // g6t1186: sound/animation slot container seen from 0x0047CF00 and 0x0047D1BC. Names unknown.
 struct Unk_47CF00_Set;
 
-// The heap as this file uses it: slot 13 gives the default value of the float parameter.
+// The heap as this file uses it: slot 13 gives the default for the last parameter (a word compared with 0 as an integer,
+// 0x0047CF00 / 0x0047D044; that 0x0047D1BC moves it through s16 is //@flags: fpreg).
 class Unk_47CF00_Heap : public Unk_main_Heap {
 public:
     //softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
-    virtual __softfp f32 v34();
+    virtual void *v34();
 };
 
 struct Unk_47CF00_Pair {
@@ -59,7 +60,7 @@ public:
     virtual void v24();
     virtual void v28();
     //softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
-    virtual __softfp void v2C(Unk_47CF00_Set *set, s32 idx, Unk_47CF00_Heap *heap, void *a, f32 f, void *b, u32 id);
+    virtual __softfp void v2C(Unk_47CF00_Set *set, s32 idx, Unk_47CF00_Heap *heap, void *a, void *work, void *b, u32 id);
 };
 
 class Unk_47CF00_Item : public Unk_47CF00_ItemBase {
@@ -71,16 +72,28 @@ struct Unk_47CF00_Set {
     u32 m_0[2];
     s16 m_8;
     u32 m_C;
-    Unk_47CF00_Item **m_10;
+    Unk_47CF00_ItemBase **m_10;
 };
 
+// the item 0x0047D044 makes (its own vtable, 0x005E1070)
+class Unk_47D044_Item : public Unk_47CF00_ItemBase {
+public:
+    Unk_47D044_Item() {}
+};
+// one row of the table at 0x00589BE3 (rev2: 0x00589B6B)
+struct Unk_47D044_Row {
+    u8 m_id;
+    u8 m_value;
+};
+extern "C" const Unk_47D044_Row data_00589BE3[0x4A];
+extern "C" u8 data_005F4548[];
 extern "C" void *sub_main_001235A8(u32 size, Unk_main_Heap *heap);
 //softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
-extern "C" __softfp s32 sub_main_0047D044(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, u32 id, f32 f);
+extern "C" __softfp s32 sub_main_0047D044(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, u32 id, void *work);
 //softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
-extern "C" __softfp s32 sub_main_0047D36C(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, const void *data, f32 f);
+extern "C" __softfp s32 sub_main_0047D36C(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, const void *data, void *work);
 //softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
-extern "C" __softfp s32 sub_main_0047CF00(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, u32 id, f32 f);
+extern "C" __softfp s32 sub_main_0047CF00(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, u32 id, void *work);
 
 inline void *operator new(size_t, void *p) throw() { return p; }
 

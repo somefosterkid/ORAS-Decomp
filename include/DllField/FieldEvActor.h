@@ -95,8 +95,8 @@ struct FieldCmdValueOut
 };
 
 u32 f_DllField_00090648(FieldEvTable* t, u32 id, FieldEvGameSys* g);
-void f_DllField_00000BD0(FieldEvGameSys* g);
-u32 f_DllField_00081394(FieldCmdCtx* c, u32 a, u32 b, u32 d);
+FieldEvActor* f_DllField_00000BD0(FieldEvGameSys* g);
+// f_DllField_00081394: an inline function, include/DllField/FieldCmdMove_00081394.h
 
 u8 sub_004DC00C(FieldEvGameSys* g);
 
