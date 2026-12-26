@@ -10,7 +10,13 @@ struct Unk_NamedDataList;
 
 // an entry of the play menu (DllField:0x0006B030): only the byte it tests
 struct Unk_DllField_PssEntry {
-    u8 unk_0[4];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual s32 vf6();  // slot 6 (+0x18): the value DllField:0x000CE5CC and 0x000CEEC4 hand to the menu
     u8 m_4;
 };
 

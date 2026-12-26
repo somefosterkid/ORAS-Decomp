@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00106CA4_H
 
 #include "types.h"
+#include "Unk_Key16_0016BD7C.h"
 
 
 // module DllField; vtable of 2 slots
@@ -37,6 +38,9 @@ struct Unk_DllField_PssList {
         sub_DllField_00000598(this, first, end);
     }
 };
+
+// an item found by its key (DllField:0x00092D44): the 16-byte key, the mark word, the links the list runs through
+struct Unk_DllField_PssKeyItem : Unk_Key16_0016BD7C, Unk_DllField_PssMark, Unk_DllField_PssNode {};
 
 // an object that holds a list at +0x392C
 struct Unk_DllField_PssOwner {
