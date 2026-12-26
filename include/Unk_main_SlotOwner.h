@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_MAIN_SLOTOWNER_H
 
 #include "types.h"
+#include "main/Unk_main_struct_003C4E64.h"
 
 // the object whose +0x20 record carries a slot id and whose +0x424 table maps slot ids to handles
 struct Unk_main_SlotRecord {
@@ -23,12 +24,9 @@ struct Unk_main_SlotOwner {
     Unk_main_SlotPool* m_448;  // +0x448
 };
 
-struct Unk_main_SlotCursor {
-    u8 unk_0[0xc];
-    u32 m_c;  // +0xc
-};
+typedef Unk_main_struct_003C4E64 Unk_main_SlotCursor;  // the script player
 extern "C" Unk_main_SlotCursor* sub_main_003C54D8(void* a0, u32 a1, Unk_main_SlotOwner* a2);
-extern "C" int sub_main_003C4FF8(Unk_main_SlotCursor* a0, u32 a1, u32* a2);
+extern "C" int sub_main_003C4FF8(Unk_main_SlotCursor* a0, u32 a1, const u32** a2);
 extern "C" void sub_main_003C4E88(Unk_main_SlotCursor* a0, u32* a1, u32 a2);
 extern "C" void sub_main_003C53C0(void* a0, Unk_main_SlotCursor* a1);
 extern "C" int sub_main_0047630C(Unk_main_SlotOwner* a0, int a1, u32 a2);

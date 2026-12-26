@@ -20,7 +20,7 @@ int sub_main_0047630C(Unk_main_SlotOwner* o, int target, u32 slot)
     }
     u8 once = k94;
     Unk_main_SlotCursor* cur = sub_main_003C54D8(o->m_448->m_38, table[slot], o);
-    u32 state = cur->m_c;
+    const u32* state = cur->m_c;
     
     int r;
     u32 found;

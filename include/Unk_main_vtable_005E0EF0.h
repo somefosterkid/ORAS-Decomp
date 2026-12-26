@@ -23,6 +23,11 @@ class Unk_main_vtable_005E0348;
 class Unk_main_vtable_005DDA20;  // classgrow: pointee of a member
 class Unk_main_vtable_005DED90;  // proj::motion::Motion
 struct Unk_main_struct_003C4E64;  // the script player
+// objects only known by the virtual destructor called through them (0x00475000)
+struct Unk_main_SlotPart {
+    virtual ~Unk_main_SlotPart();
+};
+
 class Unk_main_vtable_005E0EF0 {
 public:
     virtual ~Unk_main_vtable_005E0EF0();  // slots 0,1
@@ -33,41 +38,38 @@ public:
     u8 m_14;  // +0x14, classgrow: game access sites
     u8 unk_15[0x3];
     void *m_18;  // +0x18, classgrow: game access sites
-    void *m_1c;  // +0x1c, classgrow: game access sites
+    Unk_main_SlotPart *m_1c;  // +0x1c, 0x00475000 releases it
     Unk_main_vtable_005DED90 *m_20;  // +0x20: the motion being played (0x004728E8 reads its frame and end frame)
     Unk_main_vtable_005DED90 *Get20() const;  // removed getter of m_20
-    void *m_24;  // +0x24, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
-    u8 *m_28;  // +0x28, classgrow: game access sites
-    void *m_2c;  // +0x2c, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
-    u8 *m_30;  // +0x30, classgrow: game access sites
-    void *m_34;  // +0x34, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
-    u8 *m_38;  // +0x38, classgrow: game access sites
+    Unk_main_vtable_005DDA20 **m_24;  // +0x24, 0x00475000 releases it
+    Unk_main_SlotPart **m_28;  // +0x28, 0x00475000 releases it
+    Unk_main_vtable_005DDA20 **m_2c;  // +0x2c, 0x00475000 releases it
+    Unk_main_SlotPart **m_30;  // +0x30, 0x00475000 releases it
+    Unk_main_vtable_005DDA20 **m_34;  // +0x34, 0x00475000 releases it
+    Unk_main_SlotPart **m_38;  // +0x38, 0x00475000 releases it
     void *m_3c;  // +0x3c, classgrow: game access sites
     u32 m_40;  // +0x40, classgrow: game access sites
     u8 m_44;  // typeinfer: +0x44, 1 fn
     u8 unk_45[0x3];
-    void *m_48;  // fieldinfer: +0x48, 2 fn (asm)
-    void *m_4c;  // typeinfer: +0x4c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
-    void *m_50;  // fieldinfer: +0x50, 2 fn (asm)
-    void *m_54;  // typeinfer: +0x54, 2 fn  // fieldinfer: was u32, 4 fn (asm)
-    void *m_58;  // fieldinfer: +0x58, 2 fn (asm)
-    void *m_5c;  // typeinfer: +0x5c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
+    Unk_main_vtable_005DDA20 **m_48;  // +0x48, 0x00475000 releases it
+    Unk_main_SlotPart **m_4c;  // +0x4c, 0x00475000 releases it
+    Unk_main_vtable_005DDA20 **m_50;  // +0x50, 0x00475000 releases it
+    Unk_main_SlotPart **m_54;  // +0x54, 0x00475000 releases it
+    Unk_main_vtable_005DDA20 **m_58;  // +0x58, 0x00475000 releases it
+    Unk_main_SlotPart **m_5c;  // +0x5c, 0x00475000 releases it
     u32 m_60;  // typeinfer: +0x60, 1 fn
     u8 unk_64[0x18];
-    u32 m_7c;  // typeinfer: +0x7c, 1 fn
-    void *m_80;  // typeinfer: +0x80, 1 fn  // fieldinfer: was u32, 3 fn (asm)
+    u32 *m_7c;  // +0x7c, 0x00475000 releases it
+    u32 *m_80;  // +0x80, 0x00475000 releases it
     f32 m_84[4];  // +0x84, timers of the parts 0x15..0x18 (0x00476804)
     f32 m_94[4];  // +0x94, timers of the parts 0x19..0x1c (0x004765E4)
     f32 m_a4[4];  // +0xa4
-    u32 m_b4[4];  // +0xb4
-    u32 m_c4[4];  // +0xc4, what the parts 0x15..0x18 show
-    u32 m_d4[4];  // +0xd4
-    u32 m_e4[4];  // +0xe4, what the parts 0x19..0x1c show
-    u8 unk_F4[0x10];
-    u32 m_104;  // fieldinfer: +0x104, 1 fn (asm)
-    u32 m_108;  // fieldinfer: +0x108, 1 fn (asm)
-    u32 m_10c;  // fieldinfer: +0x10c, 1 fn (asm)
-    u32 m_110;  // fieldinfer: +0x110, 1 fn (asm)
+    Unk_main_vtable_005DDA20 *m_b4[4];  // +0xb4, 0x00475000 releases it
+    Unk_main_SlotPart *m_c4[4];  // +0xc4, 0x00475000 releases it
+    Unk_main_vtable_005DDA20 *m_d4[4];  // +0xd4, 0x00475000 releases it
+    Unk_main_SlotPart *m_e4[4];  // +0xe4, 0x00475000 releases it
+    Unk_main_vtable_005DDA20 *m_f4[4];  // +0xf4, 0x00475000 releases it
+    Unk_main_SlotPart *m_104[4];  // +0x104, 0x00475000 releases it
     u32 m_114;  // fieldinfer: +0x114, 1 fn (asm)
     u32 m_118;  // fieldinfer: +0x118, 1 fn (asm)
     u32 m_11c;  // fieldinfer: +0x11c, 1 fn (asm)
@@ -263,7 +265,7 @@ public:
     u8 unk_41C[0x4];
     u8 m_420;  // typeinfer: +0x420, 2 fn
     u8 unk_421[0x3];
-    u8 *m_424;  // +0x424, classgrow: game access sites
+    void **m_424;  // +0x424: a block per slot (0x00475000 frees them)
     Unk_main_struct_003C4E64 *m_428;  // +0x428: the script that runs along the motion (0x004728E8)
     s32 (*m_42c)(u8, s32, f32);  // +0x42c, 1 fn
     u32 m_430;  // +0x430, 1 fn
