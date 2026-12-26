@@ -6,24 +6,26 @@ struct Unk_Heap;
 struct Unk_Block0D0;
 #include "main/Unk_VertexLight_002EB558.h"
 struct Unk_ResVertexLight_002EB558;
-class Unk_Light_002EB558 : public Unk_Obj17CBase {
+// the block as the resource of a vertex light, 0 when it is another kind
+inline Unk_Ref<Unk_ResVertexLight_002EB558> Unk_AsResVertexLight(Unk_Block0D0 *block) {
+    if (block != 0 && (block->m_0 & 0x40000222) == 0x40000222) {
+        return Unk_Ref<Unk_ResVertexLight_002EB558>(static_cast<Unk_ResVertexLight_002EB558 *>(block));
+    }
+    return Unk_Ref<Unk_ResVertexLight_002EB558>(0);
+}
+class Unk_main_vtable_005DB4C8_002EB558 : public Unk_Obj17CLight {
 public:
-    u32 m_148;
-    u8 m_14c[0x24];
-    Unk_Light_002EB558(Unk_Heap *heap, Unk_Block0D0 *src, u32 arg)
-        : Unk_Obj17CBase(heap, src, arg), m_148(0) {}
-    virtual u32 CloneSource(Unk_Heap *heap);
-};
-class Unk_VertexLight_002EB558 : public Unk_Light_002EB558 {
-public:
-    u32 m_170;
-    u32 m_174;
-    u32 m_178;
+    Unk_HeapPtr<Unk_ResVertexLight_002EB558> m_174;  // the resource, when the light owns it
     Unk_Float3_002EB558 m_17c;
-    Unk_VertexLight_002EB558(Unk_Heap *heap, Unk_ResVertexLight_002EB558 *res, u32 arg)
-        : Unk_Light_002EB558(heap, res, arg), m_170(0), m_174(0), m_178(0) {
+    Unk_main_vtable_005DB4C8_002EB558(Unk_Heap *heap, Unk_ResVertexLight_002EB558 *res, u32 arg)
+        : Unk_Obj17CLight(heap, res, arg), m_174(0, 0) {
         m_17c = res->m_dc;
     }
+    Unk_main_vtable_005DB4C8_002EB558(Unk_Heap *heap, Unk_HeapPtr<Unk_ResVertexLight_002EB558> res, u32 arg)
+        : Unk_Obj17CLight(heap, res.Get(), arg), m_174(res) {
+        m_17c = Resource()->m_dc;
+    }
+    Unk_ResVertexLight_002EB558 *Resource() const { return static_cast<Unk_ResVertexLight_002EB558 *>(m_src); }
     virtual u32 CloneSource(Unk_Heap *heap);
 };
 #endif

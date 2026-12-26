@@ -17,8 +17,9 @@ u32 Unk_Obj17C::CloneSource(Unk_Heap* heap) {
 
 //! 0x002EBB18 Unk_Obj17C_Create
 Unk_Obj17C* Unk_Obj17C_Create(u32 arg, Unk_Heap* heap) {
-    Unk_BlockOwner owner(sub_002EBCD8(heap, 0), heap);
-    Unk_Obj17C* o = new (heap->Alloc(sizeof(Unk_Obj17C), 4)) Unk_Obj17C(heap, owner.Release(), arg);
-    o->CloneSource(heap);
-    return o;
+    Unk_HeapPtr<Unk_Block0D0> block(sub_002EBCD8(heap, 0), heap);
+    void* mem = heap->Alloc(sizeof(Unk_Obj17C), 4);
+    Unk_Obj17C* light = new (mem) Unk_Obj17C(heap, block, arg);
+    light->CloneSource(heap);
+    return light;
 }
