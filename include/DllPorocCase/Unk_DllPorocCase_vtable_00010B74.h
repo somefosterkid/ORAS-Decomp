@@ -21,6 +21,16 @@ struct Unk_DllPorocCase_vtable_00010B74_Owned {
 };
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+// the object at +0xa8: an id of the heap object m_c and an array of its own (the destructor DllPorocCase:0x0000CFB4)
+struct Unk_DllPorocCase_vtable_00010B74_Table {
+    virtual ~Unk_DllPorocCase_vtable_00010B74_Table();
+    u32 m_4;
+    void *m_8;
+    void *m_c;
+    u32 m_10;
+    s32 m_14;  // -1: none
+};
+
 struct Unk_DllPorocCase_vtable_00010B74_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1, u32 a2);
@@ -84,12 +94,12 @@ public:
     virtual void vf20();  // slot 20
     Unk_DllPorocCase_vtable_00010B74_7C *m_7c;  // +0x7c, classgrow: game access sites
     Unk_main_vtable_005DD490 m_80;  // +0x80..0x98: member object, the destructor destroys it
-    Unk_DllPorocCase_vtable_00010B74_Poly *m_98;  // +0x98, 1 fn, slots called 0x4
-    Unk_DllPorocCase_vtable_00010B74_Poly *m_9c;  // +0x9c, 1 fn, slots called 0x4
+    Unk_DllPorocCase_vtable_00010B74_Owned *m_98;  // +0x98, 1 fn, slots called 0x4
+    Unk_DllPorocCase_vtable_00010B74_Owned *m_9c;  // +0x9c, 1 fn, slots called 0x4
     void * m_a0;  // +0xa0, 1 fn
     Unk_DllPorocCase_vtable_00010B74_Listener *m_a4;  // +0xa4
-    Unk_DllPorocCase_vtable_00010B74_Poly *m_a8;  // +0xa8, 2 fn, slots called 0x4
-    Unk_DllPorocCase_vtable_00010B74_Poly *m_ac;  // +0xac, 2 fn, slots called 0x4
+    Unk_DllPorocCase_vtable_00010B74_Table *m_a8;  // +0xa8, 2 fn, slots called 0x4
+    Unk_DllPorocCase_vtable_00010B74_Owned *m_ac;  // +0xac, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010B74_List *m_b0;  // +0xb0, 4 fn, slots called 0x18
     void * m_b4;  // +0xb4, 2 fn
     u8 unk_B8[0x8];
@@ -102,7 +112,7 @@ public:
     struct Unk_BoxSearchList *m_e8;  // +0xe8, 2 fn
     u32 m_ec;  // +0xec, 2 fn
     u8 unk_F0[0x28];
-    Unk_DllPorocCase_vtable_00010B74_Poly *m_118;  // +0x118, 2 fn, slots called 0x4
+    Unk_DllPorocCase_vtable_00010B74_Owned *m_118;  // +0x118, 2 fn, slots called 0x4
     u8 unk_11C[0x1];
     u8 m_11d;  // +0x11d, 3 fn
     s16 m_11e;  // +0x11e
