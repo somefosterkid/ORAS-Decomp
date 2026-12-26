@@ -9978,7 +9978,7 @@ DllKawaigari,00000C30,code.bin,004768F4,00476AF0,sub_main_00476AF0,anon,moved
 DllKawaigari,00000C38,code.bin,003BD498,003BD790,sub_003BD790,anon,moved
 DllKawaigari,00000C40,code.bin,00506190,00506390,sub_00506390,anon,moved
 DllKawaigari,00000C48,code.bin,003C0DB0,003C10A8,sub_main_003C10A8,anon,moved
-DllKawaigari,00000C50,code.bin,003C499C,003C4C5C,sub_003C4C5C,anon,moved
+DllKawaigari,00000C50,code.bin,003C499C,003C4C5C,sub_main_003C4C5C,anon,moved
 DllKawaigari,00000C58,code.bin,0047623C,00476438,sub_main_00476438,anon,moved
 DllKawaigari,00000C60,code.bin,004C80D8,004C82D4,sub_main_004C82D4,anon,moved
 DllKawaigari,00000C68,code.bin,004C80A8,004C82A4,sub_main_004C82A4,anon,moved
