@@ -6,8 +6,10 @@
 #include "DllBattle/BtlvUiWork.h"
 #include "DllBattle/BtlFxLink.h"
 #include "DllBattle/BtlPair.h"
+#include "DllBattle/Unk_DllBattle_struct_000648E8.h"
 
 class Unk_DllBattle_vtable_000E57E0;
+struct Unk_DllField_00001300_Obj;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00107604;  // classgrow: pointee of a member
@@ -52,23 +54,23 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    Unk_DllBattle_FxLink m_c;
+    Unk_DllBattle_struct_000648E8 m_c;  // set up by 0x00064990
     void * m_bc;  // +0xbc, 2 fn
     void * m_c0;  // +0xc0, 2 fn
     void * m_c4;  // +0xc4, 2 fn
     void * m_c8;  // +0xc8, 2 fn
-    u32 m_cc;  // +0xcc, 1 fn
-    u32 m_d0;  // +0xd0, 1 fn
-    u32 m_d4;  // +0xd4, 1 fn
-    u32 m_d8;  // +0xd8, 1 fn
-    u32 m_dc;  // +0xdc, 1 fn
-    u32 m_e0;  // +0xe0, 1 fn
-    u32 m_e4;  // +0xe4, 1 fn
-    u32 m_e8;  // +0xe8, 1 fn
-    u32 m_ec;  // +0xec, 1 fn
-    u32 m_f0;  // +0xf0, 1 fn
-    u32 m_f4;  // +0xf4, 1 fn
-    u32 m_f8;  // +0xf8, 1 fn
+    Unk_DllField_00001300_Obj *m_cc;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_d0;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_d4;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_d8;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_dc;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_e0;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_e4;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_e8;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_ec;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_f0;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_f4;  // a pane, looked up by 0x00028334
+    Unk_DllField_00001300_Obj *m_f8;  // a pane, looked up by 0x00028334
     u8 m_fc;  // +0xfc: m_100 is set (the flags m_fc..m_ff go with the places m_100..m_118)
     u8 m_fd;  // +0xfd, 1 fn
     u8 m_fe;  // +0xfe, 1 fn
