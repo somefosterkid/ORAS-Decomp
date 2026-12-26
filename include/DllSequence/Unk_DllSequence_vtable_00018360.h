@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00018360_H
 
 #include "types.h"
-#include "DllSequence/Unk_SeqVec3.h"
+#include "DllSequence/Unk_SeqStepVec3.h"
 #include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 
@@ -23,9 +23,9 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound from code)
-    Unk_SeqVec3 m_2c;  // +0x2c
-    Unk_SeqVec3 m_38;  // +0x38
-    Unk_SeqVec3 m_44;  // +0x44
+    Unk_SeqStepVec3 m_2c;  // +0x2c
+    Unk_SeqStepVec3 m_38;  // +0x38
+    Unk_SeqStepVec3 m_44;  // +0x44
     u8 unk_50[0xc];  // up to the allocation size
 };
 
