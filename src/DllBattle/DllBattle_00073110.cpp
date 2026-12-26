@@ -11,7 +11,7 @@ void Unk_DllBattle_00017D68View::f_DllBattle_00073110(Unk_DllBattle_Obj_000754B8
         sub_DllBattle_000003A8(0, 0, 0);
     }
     const Unk_DllBattle_00017D68Move &move = m_18->Get(index);
-    Unk_DllBattle_00017D68Button &btn = m_button[index];
+    Unk_DllBattle_00017D68Button &btn = m_button[index];  // needed for the match
     btn.m_b = index;
     btn.m_0 = item;
     btn.m_a = 1;
