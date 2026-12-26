@@ -4,6 +4,6 @@
 #include "types.h"
 
 struct Unk_DllField_vtable_0010B094;
-extern "C" s32 sub_DllField_0006C9AC(Unk_DllField_vtable_0010B094 *self);
+extern "C" u8 sub_DllField_0006C9AC(Unk_DllField_vtable_0010B094 *self);
 
 #endif
