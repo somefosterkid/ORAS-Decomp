@@ -95,7 +95,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 2 fn
+    void *m_5c;  // +0x5c, 2 fn, the layout holder
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -104,7 +104,8 @@ public:
     Unk_DllTrainerCase_Heaps* m_74;  // +0x74, 1 fn
     Unk_DllTrainerCase_Rec78 *m_78;  // +0x78, 2 fn
     Unk_DllTrainerCase_Rec7C *m_7c;  // +0x7c, 2 fn
-    u8 unk_80[0x8];
+    u8 unk_80[0x4];
+    void *m_84;  // +0x84, handed to sub_0033C7E0
     Unk_DllTrainerCase_vtable_00004698_Poly *m_88;  // +0x88, 2 fn, slots called 0x2c,0x30
     Unk_DllTrainerCase_Scene* m_8c;  // +0x8c, 1 fn
     u8 unk_90[0x8];

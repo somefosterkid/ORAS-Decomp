@@ -7441,6 +7441,7 @@ where,symbol,source,key
 0x00407FA8,sub_main_00407FA8,src/main/landlint/O2/main_00407FA8.cpp,48db6c73bd833851
 0x0040804C,sub_0040804C,src/main/generated/tiny_003.cpp,add3c51ddd30a731
 0x0040805C,sub_0040805C,src/main/generated/tiny_003.cpp,f4b783be01dbacd1
+0x0040806C,sub_main_0040806C,src/main/unsorted/sub_main_0040806C.cpp,70c22e372abfd9b9
 0x00408864,Unk_main_vtable_005DF62CD0Ev,src/main/unsorted/DeletingDtors.cpp,c0e525f532429620
 0x00408868,sub_00408868,src/main/generated/tiny_003.cpp,bfcb349b319fd38a
 0x0040886C,sub_main_0040886C,src/main/landlint/main_0040886C.cpp,f39a56fde5f126ec
@@ -28084,6 +28085,7 @@ DllTrainerCase:0x00000BC0,_ZN34Unk_DllTrainerCase_vtable_0000465CC1Ej,src/DllTra
 DllTrainerCase:0x00000BF8,_ZN34Unk_DllTrainerCase_vtable_0000465CD0Ev,src/DllTrainerCase/landlint/DllTrainerCase_00000BF8.cpp,9b23b4917099c7d6
 DllTrainerCase:0x00000C38,_ZN34Unk_DllTrainerCase_vtable_0000465CD1Ev,src/DllTrainerCase/landlint/DllTrainerCase_00000C38.cpp,bf4977f68721c4dc
 DllTrainerCase:0x0000134C,sub_DllTrainerCase_0000134C,src/DllTrainerCase/landlint/fpreg/DllTrainerCase_0000134C.cpp,42dd2ebd98c39e96
+DllTrainerCase:0x00001460,sub_DllTrainerCase_00001460,src/DllTrainerCase/unsorted/sub_DllTrainerCase_00001460.cpp,5493b26f14d02606
 DllTrainerCase:0x00001B80,f_DllTrainerCase_00001B80,src/DllTrainerCase/unsorted/f_DllTrainerCase_00001B80.cpp,af0124faaa120586
 DllTrainerCase:0x00001F88,sub_DllTrainerCase_00001F88,src/DllTrainerCase/landlint/fpreg/DllTrainerCase_00001F88.cpp,b9119a97e43837d1
 DllTrainerCase:0x00002054,sub_DllTrainerCase_00002054,src/DllTrainerCase/landlint/DllTrainerCase_00002054.cpp,e36fe090e7ac57ea

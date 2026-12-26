@@ -1,0 +1,3 @@
+# DllTrainerCase@00001460: the time object's constructor and empty destructor in code.bin
+_ZN27Unk_DllTrainerCase_PlayTimeC1Ey = code.bin:0x003A5E24
+_ZN27Unk_DllTrainerCase_PlayTimeD1Ev = code.bin:0x003A5E9C
