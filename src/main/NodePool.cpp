@@ -4,7 +4,7 @@
 
 
 //? 0x003A7A00 NodePool::NodePool@C1 -- giveup: sched diff, 34w
-NodePool::NodePool(Unk_VfObj7* heap, Unk_VfObj7* heapObj, u32 count, u32 payloadSize)
+NodePool::NodePool(Unk_main_Heap* heap, Unk_main_Heap* heapObj, u32 count, u32 payloadSize)
 {
     m_heapObj = heapObj;
     m_count = count;
@@ -54,7 +54,7 @@ NodePoolNode* NodePool::alloc(u32 arg, u32 size, u32 key)
     n->m_size = arg;
     n->m_key = key;
     if (size > m_payloadSize) {
-        Unk_VfObj7* h = m_heapObj;
+        Unk_main_Heap* h = m_heapObj;
         n->m_data = sub_0012BB30(h, size, h->vf7(), 1);
         n->m_heap = 1;
     } else {
