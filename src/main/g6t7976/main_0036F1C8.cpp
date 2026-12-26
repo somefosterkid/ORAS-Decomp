@@ -1,5 +1,6 @@
 //! 0x0036F1C8 sub_main_0036F1C8
 #include "types.h"
+#include "Unk_Result.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -97,7 +98,7 @@ extern "C" s32 sub_main_0036F1C8(Unk_main_vtable_005DD708 *self, void *buffer, s
         if ((s32) (value2 & 0x80000000) >= 0) {
             return result;
         }
-        value3 = __current_pc();
+        value3 = UNK_CURRENT_PC();
         value4 = value3;
         value5 = value2 >> 0x1F;
         if (value5 != 0) {
