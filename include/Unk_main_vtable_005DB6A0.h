@@ -19,6 +19,8 @@ struct Unk_main_vtable_005DB6A0_Poly {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
+    u8 unk_4[0x34];
+    u32 m_38;  // +0x38 of the parent object: its flags (sub_main_002F78B8)
 };
 
 // module code.bin; vtable of 11 slots
