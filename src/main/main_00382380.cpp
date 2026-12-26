@@ -1,4 +1,4 @@
-//! main:0x00382380 sub_main_00382380
+//! 0x00382380 sub_main_00382380
 #include "types.h"
 #include "main/Unk_sub_main_00382380_Arg0.h"
 #include "Unk_main_vtable_005E1318_13C_8_0.h"

@@ -1,6 +1,6 @@
 //@flags: fpreg
 #include <math.h>
-//! main:0x003F0510 sub_main_003F0510
+//! 0x003F0510 sub_main_003F0510
 #include "types.h"
 #include "MathTypes.h"
 #include "main/sub_main_00195FF4.h"

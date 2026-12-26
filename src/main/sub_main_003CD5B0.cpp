@@ -1,5 +1,5 @@
 //@flags: fpreg
-//! main:0x003CD5B0 sub_main_003CD5B0
+//! 0x003CD5B0 sub_main_003CD5B0
 #include "types.h"
 #include "main/Unk_batch_004D3964.h"
 #include "DllField/PositionRequest.h"
