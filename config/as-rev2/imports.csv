@@ -916,7 +916,7 @@ DllBattle,00000F58,code.bin,003947B8,00394A44,_ZN24Unk_main_vtable_005DDF5CC1Ev,
 DllBattle,00000F60,code.bin,0039384C,00393AD8,sub_main_00393AD8,anon,moved
 DllBattle,00000F68,code.bin,0038CD2C,0038CFB8,sub_main_0038CFB8,anon,moved
 DllBattle,00000F70,code.bin,00390FA0,0039122C,_ZN21Unk_main_cls_0039122C14SetEntryField8Eij,anon,moved
-DllBattle,00000F78,DllBackGround,00001ED8,00001ED8,f_DllBackGround_00001ED8,anon,same
+DllBattle,00000F78,DllBackGround,00001ED8,00001ED8,sub_DllBackGround_00001ED8,anon,same
 DllBattle,00000F80,DllBackGround,0000183C,0000183C,_ZN10BackGround6SetVecEPK6BGVec8,anon,same
 DllBattle,00000F88,code.bin,0046CAA4,0046CCA8,sub_main_0046CCA8,anon,moved
 DllBattle,00000F90,code.bin,00387330,003875BC,sub_003875BC,anon,moved
@@ -12558,7 +12558,7 @@ DllPuzzle,000002B0,code.bin,0038F884,0038FB10,sub_0038FB10,anon,moved
 DllPuzzle,000002B8,code.bin,0048AD7C,0048AF80,sub_main_0048AF80,anon,moved
 DllPuzzle,000002C0,DllBackGround,000045B8,000045B8,Unk_DllBackGround_vtable_0000762C::Unk_DllBackGround_vtable_0000762C@C1,anon,same
 DllPuzzle,000002C8,code.bin,00117594,00117514,sub_00117514,anon,moved
-DllPuzzle,000002D0,DllBackGround,00001ED8,00001ED8,f_DllBackGround_00001ED8,anon,same
+DllPuzzle,000002D0,DllBackGround,00001ED8,00001ED8,sub_DllBackGround_00001ED8,anon,same
 DllPuzzle,000002D8,code.bin,0014EA64,0014EA9C,sub_0014EA9C,anon,moved
 DllPuzzle,000002E0,code.bin,0013E2E4,0013E8D0,sub_0013E8D0,anon,moved
 DllPuzzle,000002E8,code.bin,003A5A64,003A5CF0,sub_003A5CF0,anon,moved
