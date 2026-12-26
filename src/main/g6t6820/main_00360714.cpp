@@ -9,7 +9,7 @@ s32 data_0057C078[4] = {216, 110, 188, 190};
 s32 data_0057C088[4] = {22, 23, 24, 25};
 
 static __forceinline bool Ask1(Unk_main_00360848_Pane *res) {
-    if (res->m_visible) {
+    if (res->m_flag & 1) {
         return true;
     }
     return false;
