@@ -50,9 +50,13 @@ struct KgHost {
     void *m_3c;   // 0x3c
     u8 m_unk40[8];
     Unk_main_Sheet0034CE9C *m_48;
-    u8 m_unk4c[0x18];
-    s32 m_64[2];
-    u8 m_unk6c[0x8];
+    s32 m_4c;        // 0x4c, next step
+    u8 m_unk50[8];
+    s32 m_58;        // 0x58, chosen item of the touch screen
+    s32 m_5c;
+    s32 m_60;        // 0x60, current row (0..2)
+    s32 m_64[3];     // 0x64, chosen column (0..3) of each row
+    u8 m_unk70[4];
     s32 m_74;
     Unk_KawaigariTable *m_78;
     u8 m_unk7c[4];

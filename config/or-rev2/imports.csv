@@ -6210,7 +6210,7 @@ DllField,00003EB0,code.bin,0035FB74,0035FDAC,sub_main_0035FDAC,anon,moved
 DllField,00003EB8,code.bin,00360498,003606D0,sub_003606D0,anon,moved
 DllField,00003EC0,code.bin,00360060,00360298,sub_00360298,anon,moved
 DllField,00003EC8,code.bin,00407B24,00407E88,sub_00407E88,anon,moved
-DllField,00003ED0,code.bin,0035E744,0035E97C,sub_0035E97C,anon,moved
+DllField,00003ED0,code.bin,0035E744,0035E97C,sub_main_0035E97C,anon,moved
 DllField,00003ED8,code.bin,0035E714,0035E94C,sub_main_0035E94C,anon,moved
 DllField,00003EE0,code.bin,00401040,004013A4,sub_004013A4,anon,moved
 DllField,00003EE8,code.bin,0035F7FC,0035FA34,sub_main_0035FA34,anon,moved

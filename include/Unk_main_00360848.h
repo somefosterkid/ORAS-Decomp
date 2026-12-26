@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_00360848_H
 #include "types.h"
 #include "Unk_WidgetList.h"
+#include "main/Unk_main_flow_0035E578_A0.h"
 
 // one row of the widget table, handed to the widget setup by value
 struct Unk_main_00360848_Row {
@@ -32,19 +33,18 @@ struct Unk_main_00360848_Pane {
     u8 m_unk0[0xb4];
     u8 m_alpha;  // +0xb4
     u8 m_unkB5[2];
-    u8 m_visible : 1;  // +0xb7
-    u8 m_others : 7;
+    u8 m_flag;  // +0xb7, bit 0: shown
 };
 
 struct Unk_main_00360848 {
     u32 m_0;
     void *m_heap;  // +0x4
     u8 m_unk8[4];
-    void *m_c;  // +0xc the pane set
+    Unk_DllBattle_Obj8 *m_c;  // +0xc the pane set
     u8 m_unk10[0x2c - 0x10];
     void *m_2c;  // +0x2c
     u8 m_unk30[0x40 - 0x30];
-    Unk_WidgetList *m_40;  // +0x40
+    Unk_main_flow_0035E578_Widgets *m_40;  // +0x40
     Unk_main_00360848_Player *m_44;  // +0x44
     Unk_main_00360848_Entry m_entry[20];  // +0x48
 };
