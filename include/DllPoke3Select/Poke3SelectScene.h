@@ -100,9 +100,11 @@ struct Poke3SelectTextures {
     u8 unk_0[0x18];
     s32 m_18;
 };
+// the 3D scene the models are added to (its class is not known; only its use here)
+class Poke3SelectSceneObj;
 struct Poke3SelectSceneOwner {
     u8 unk_0[0x38];
-    void *m_38;  // the 3D scene the models are added to
+    Poke3SelectSceneObj *m_38;  // the 3D scene the models are added to
 };
 struct Poke3SelectViewInfo {
     u8 unk_0[4];

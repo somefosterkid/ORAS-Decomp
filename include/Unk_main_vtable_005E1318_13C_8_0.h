@@ -30,7 +30,8 @@ struct Unk_main_vtable_005E1318_13C_8_0 {
     u8 m_14;        // +0x14
     u8 pad_15[0x7];
     Unk_main_vtable_005E1318_13C_8_0_1C *m_1c;  // +0x1c, sharedobj
-    u8 pad_20[0x8];
+    s32 m_20;  // +0x20
+    s32 *m_24;  // +0x24, s32 array
     f32 m_28;  // +0x28
     f32 m_2c;  // +0x2c
     f32 m_30;  // +0x30

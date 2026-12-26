@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBox_00012DBC(void *a0, s32 a1, void *a2, void *a3, s32 a4);
+class Unk_DllBoxSink;
+extern "C" s32 sub_DllBox_00012DBC(void *a0, s32 a1, void *a2, void *a3, Unk_DllBoxSink *sink);
 
 #endif

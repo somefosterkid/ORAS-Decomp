@@ -9,11 +9,12 @@ struct Unk_DllBattle_struct_00037434_20;
 struct Unk_DllBattle_struct_00037434_24;
 struct Unk_DllBattle_struct_00037434_28;
 struct Unk_DllBattle_struct_0003F7B4_190_74;
+struct Unk_DllBattle_Sub190;
 
 struct Unk_DllBattle_struct_00037434 {
     u8 pad_0[0x14];
     Unk_DllBattle_struct_00037434_14 *m_14;
-    Unk_DllBattle_struct_0003F7B4_190_74 *m_18;
+    Unk_DllBattle_Sub190 *m_18;
     u8 m_1c;
     u8 m_1d;
     u8 m_1e;

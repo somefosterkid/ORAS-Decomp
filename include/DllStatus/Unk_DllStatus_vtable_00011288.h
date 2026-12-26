@@ -15,7 +15,7 @@
 struct Unk_main_Heap;
 
 
-class Unk_DllStatus_vtable_00011288 : public Unk_DllStatus_vtable_000113A8, public Unk_main_LytUtil, public Unk_main_vtable_005DD470 {  // g6t1200: hand-edited, the dtor runs ~Controller(+0x10), ~LytUtil(+8)
+class Unk_DllStatus_vtable_00011288 : public Unk_DllStatus_vtable_000113A8, public app::util::LytUtil, public Unk_main_vtable_005DD470 {  // g6t1200: hand-edited, the dtor runs ~Controller(+0x10), ~LytUtil(+8)
 public:
     typedef bool (Unk_DllStatus_vtable_00011288::*Callback)();
 

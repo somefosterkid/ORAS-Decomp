@@ -12,6 +12,9 @@ void sub_00139DA4(void *allocation);
 class Unk_main_vtable_005E10B8 : public Unk_main_vtable_005E0FD0 {
 public:
     virtual ~Unk_main_vtable_005E10B8();
+    virtual void vf7();
+    virtual u32 vf8();
+    virtual void vf9();
     virtual void vf11();
     virtual void vf12();
     virtual bool vf13();

@@ -42,6 +42,8 @@ struct Unk_sub_DllField_0006B910_Arg0 {
     u8 m_435;
     u8 pad_436[2];
     u8 m_438;  // passed by address to DllField:0x000C3D54
+    u8 unk_439[0x3f];
+    u8 m_478;  // passed by address to DllField:0x000B587C
 };
 
 #endif

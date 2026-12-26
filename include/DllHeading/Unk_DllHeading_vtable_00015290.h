@@ -33,7 +33,7 @@ struct Unk_DllHeading_EffectVec : Vec3 {
     Unk_DllHeading_EffectVec();  // DllHeading:0000A550
 };
 
-class Unk_DllHeading_vtable_00015290 : public Unk_main_LytUtil {
+class Unk_DllHeading_vtable_00015290 : public app::util::LytUtil {
 public:
     Unk_DllHeading_vtable_00015290(Unk_main_LytUtil_Res* res);  // ctor DllHeading:00003BCC
     virtual ~Unk_DllHeading_vtable_00015290();  // slots 0,1

@@ -7,6 +7,7 @@
 #include "Vec3.h"
 #include "iface/Unk_iface_app_tool_ButtonManager_IButtonCallback.h"
 struct Unk_DllField_vtable_00107440_8;
+struct Unk_InputDeviceSet;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00107440_Poly {
@@ -43,7 +44,7 @@ public:
     Unk_DllField_vtable_00107440_8 *m_8;  // +0x8, 2 fn
     void *m_c;  // +0xc, 1 fn
     f32 m_10;  // +0x10, 2 fn
-    u32 m_14;  // +0x14, 1 fn
+    Unk_InputDeviceSet *m_14;  // +0x14, 1 fn
     Vec3 m_18;  // +0x18
     f32 m_24;  // +0x24, 1 fn
     u8 m_28;  // +0x28, 1 fn

@@ -16,7 +16,7 @@ struct Unk_DllNuts_Slot24 {
 // DllNuts:00003DF0
 struct Unk_DllNuts_View3DF0 {
     u32 m_0;
-    Unk_main_LytUtil m_lyt;          // +0x4
+    app::util::LytUtil m_lyt;          // +0x4
     Unk_main_LytHolder *m_c;         // +0xc
     u32 m_10;
     Unk_DllNuts_ViewOwner *m_14;         // +0x14
@@ -43,7 +43,7 @@ struct Unk_DllNuts_View3EA0 {
 // DllNuts:00004E78
 struct Unk_DllNuts_View4E78 {
     u32 m_0;
-    Unk_main_LytUtil m_lyt;          // +0x4
+    app::util::LytUtil m_lyt;          // +0x4
     u32 m_c;
     Unk_main_LytHolder *m_10;        // +0x10
 };

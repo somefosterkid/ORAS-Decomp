@@ -21,7 +21,7 @@ struct Unk_DllNuts_Elem0728 {
 // module DllNuts; vtable of 2 slots
 // RTTI: app::nuts2::Balloon
 //   base app::util::LytUtil at +0x4
-class Unk_DllNuts_vtable_0000E6F4 : public Unk_main_LytUtil {  // g6t1196: hand-edited, the dtor runs the base dtor on this+4
+class Unk_DllNuts_vtable_0000E6F4 : public app::util::LytUtil {  // g6t1196: hand-edited, the dtor runs the base dtor on this+4
 public:
     Unk_DllNuts_vtable_0000E6F4(Unk_main_LytUtil_Res* res);  // ctor DllNuts:00005BC0
     virtual ~Unk_DllNuts_vtable_0000E6F4();  // slots 0,1

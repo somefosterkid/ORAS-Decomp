@@ -5,7 +5,7 @@
 #include "gdata/main.h"
 #include "DllBattle/data_DllBattle_000DB428.h"
 
-extern "C" s32 sub_DllBattle_000655BC(s32 index, s32 index2) {
+extern "C" u8 sub_DllBattle_000655BC(s32 index, s32 index2) {
     u8 effect;
     s8 reverse;
     if (index == 0x12 || index2 == 0x12) {

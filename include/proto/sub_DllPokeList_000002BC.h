@@ -6,6 +6,6 @@
 #include "Unk_main_LytUtil.h"
 #include "gfl/grp/RenderTargetController.h"
 
-extern "C" void sub_DllPokeList_000002BC(Unk_main_LytUtil* p, gfl::grp::RenderTargetController* a, u32 b, u32 c, u32 d);
+extern "C" void sub_DllPokeList_000002BC(app::util::LytUtil* p, gfl::grp::RenderTargetController* a, u32 b, u32 c, u32 d);
 
 #endif

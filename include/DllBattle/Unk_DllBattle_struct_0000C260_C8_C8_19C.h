@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLE_STRUCT_0000C260_C8_C8_19C_H
 
 #include "types.h"
+#include "main/Unk_sub_00491A50_Arg0.h"
 struct Unk_DllBattle_struct_0000C260_C8_C8_19C_0;
 
 struct Unk_DllBattle_struct_0000C260_C8_C8_19C {
@@ -10,7 +11,7 @@ struct Unk_DllBattle_struct_0000C260_C8_C8_19C {
     void *m_4;
     u32 m_8;
     u32 m_c;
-    void *m_10;
+    Unk_sub_00491A50_Arg0 *m_10;
     u8 pad_14[0x4];
     u32 m_18;
     u8 m_1c;

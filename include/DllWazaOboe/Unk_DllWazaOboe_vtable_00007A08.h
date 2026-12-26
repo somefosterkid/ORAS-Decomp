@@ -28,7 +28,7 @@ struct Unk_DllWazaOboe_vtable_00007A08_Poly {
 // RTTI: app::wazaoboe::Lower
 //   base app::wazaoboe::Base at +0x0 (Unk_DllWazaOboe_vtable_000079F0)
 //   base app::util::LytUtil at +0x1c
-class Unk_DllWazaOboe_vtable_00007A08 : public Unk_DllWazaOboe_vtable_000079F0, public Unk_main_LytUtil {
+class Unk_DllWazaOboe_vtable_00007A08 : public Unk_DllWazaOboe_vtable_000079F0, public app::util::LytUtil {
 public:
     virtual ~Unk_DllWazaOboe_vtable_00007A08();  // slots 0,1
     virtual void vf2();  // slot 2

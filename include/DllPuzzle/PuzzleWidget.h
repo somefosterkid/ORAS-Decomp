@@ -7,7 +7,7 @@ namespace gfl { namespace grp { class RenderTargetController; } }
 
 struct PuzzleWidget {
     u8 m_0[4];
-    Unk_main_LytUtil m_4;
+    app::util::LytUtil m_4;
     PuzzleMenuSrc *m_c;
     u8 m_10[4];
     gfl::grp::RenderTargetController *m_14;

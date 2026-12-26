@@ -36,7 +36,11 @@ public:
     s8 m_3e;  // +0x3e, 1 fn
     u8 unk_3F[0x1];
     u8 m_40;  // +0x40, 1 fn
-    u8 unk_41[0x1f];
+    u8 unk_41[0xf];
+    s32 m_50;  // +0x50, sub_DllField_000326A8 (state, s32)
+    u8 unk_54[0x8];
+    u8 m_5c;  // +0x5c, sub_DllField_000326A8 (counter)
+    u8 unk_5d[0x3];
 };
 
 // 32-bit layout: at least 0x41 bytes (highest member seen); allocation sites disagree or are absent

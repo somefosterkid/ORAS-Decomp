@@ -1,7 +1,7 @@
 //! DllStatus:0x0000518C _ZN29Unk_DllStatus_vtable_00011288D1Ev
 #include "types.h"
 #include "DllStatus/Unk_DllStatus_vtable_00011288.h"
-extern "C" void sub_DllStatus_00000310(Unk_main_LytUtil *o);
+extern "C" void sub_DllStatus_00000310(app::util::LytUtil *o);
 Unk_DllStatus_vtable_00011288::~Unk_DllStatus_vtable_00011288()
 {
     if (m_1c != 0) {

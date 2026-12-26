@@ -4,6 +4,10 @@
 
 #include "types.h"
 
+struct Unk_main_Heap;
+struct Unk_main_Sheet0034CE9C;
+#include "main/Unk_0014D580.h"
+
 struct Unk_DllBattle_Obj20 {
     virtual void vf0();
     virtual void vf1();
@@ -57,7 +61,7 @@ struct Unk_DllBattle_Seq54394 {
     u8 pad_0[4];
     u8 m_04;            // start of the embedded sub-object, passed by address
     u8 pad_05[7];
-    s32 m_0c;
+    union { s32 m_0c; Unk_main_Heap *m_0c_heap; };
     u8 pad_10[12];
     s32 m_1c;
     struct Unk_DllBattle_Obj20 *m_20;
@@ -76,10 +80,11 @@ struct Unk_DllBattle_Seq54394 {
     u8 pad_df[5];
     union {
         s32 m_e4;
+        Unk_0014D580 *m_e4_ctrl;
         u8 m_e4_bytes[4];   // byte 1 (0xe5) is written on its own
     };
     u8 pad_e8[4];
-    s32 m_ec;
+    union { s32 m_ec; Unk_main_Sheet0034CE9C *m_ec_sheet; };
     u8 pad_f0[4];
     s32 m_f4;
     u8 pad_f8[4];

@@ -1,6 +1,8 @@
 #ifndef INCLUDE_MAIN_UNK_MAIN_TOGGLEIFACE_H
 #define INCLUDE_MAIN_UNK_MAIN_TOGGLEIFACE_H
 #include "types.h"
+
+struct Unk_main_SlotPart;
 // child object with two virtual slots used by Unk_main_vtable_005E0EF0 (slot 16 and slot 18)
 class Unk_main_ToggleIface {
 public:
@@ -52,7 +54,7 @@ public:
     virtual void vf45();  // slot 45 (slotsig g6t956: game call sites)
     virtual void vf46();  // slot 46 (slotsig g6t956: game call sites)
     virtual void vf47();  // slot 47 (slotsig g6t956: game call sites)
-    virtual void vf48(s32 a1, u32 a2);  // slot 48 (slotsig g6t956: game call sites)
+    virtual void vf48(s32 a1, Unk_main_SlotPart *a2);  // slot 48 (slotsig g6t956: game call sites)
     virtual void vf49();  // slot 49 (slotsig g6t956: game call sites)
     virtual s32 vf50(s32 a1);  // slot 50 (slotsig g6t956: game call sites)
     virtual void vf51(s32 a1, f32 a2);  // slot 51 (slotsig g6t956: game call sites)

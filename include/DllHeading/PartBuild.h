@@ -9,7 +9,7 @@
 #include "main/Unk_00371E18_Part.h"
 
 // The import stubs DllHeading's part constructors call (LytUtil users).
-extern "C" void sub_DllHeading_00000188(Unk_main_LytUtil* lyt, Unk_main_Heap* heap);
+extern "C" void sub_DllHeading_00000188(app::util::LytUtil* lyt, Unk_main_Heap* heap);
 extern "C" s32 sub_DllHeading_00000198(void* sys, u32 model, Unk_main_vtable_005DD6F8* arc, int n, int a4, int a5);
 extern "C" void sub_DllHeading_000001A0(void* sys, s32 res, u32 size);
 extern "C" Unk_0014D580* sub_DllHeading_000001A8(void* sys, s32 res, int num, const void* names, int a4, int a5,

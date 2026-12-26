@@ -11,7 +11,7 @@
 // RTTI: app::wazaoboe::Upper
 //   base app::wazaoboe::Base at +0x0 (Unk_DllWazaOboe_vtable_000079F0)
 //   base app::util::LytUtil at +0x1c
-class Unk_DllWazaOboe_vtable_00007A20 : public Unk_DllWazaOboe_vtable_000079F0, public Unk_main_LytUtil {
+class Unk_DllWazaOboe_vtable_00007A20 : public Unk_DllWazaOboe_vtable_000079F0, public app::util::LytUtil {
 public:
     virtual ~Unk_DllWazaOboe_vtable_00007A20();  // slots 0,1
     virtual void vf2();  // slot 2

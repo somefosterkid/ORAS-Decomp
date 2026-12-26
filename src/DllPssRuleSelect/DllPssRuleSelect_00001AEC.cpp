@@ -75,7 +75,7 @@ extern "C" void sub_DllPssRuleSelect_00001AEC(Unk_DllPssRuleSelectVtable_000032E
         SetState(self, 0x65, !IsFour(self));
         SetState(self, 0x67, IsFour(self));
         Unk_DllPssRuleSelectVtable_000032E8 * self_in = self;  // needed for the match
-        sub_DllPssRuleSelect_000001C8(self_in, 1, 0x61, self_in->m_78->m_2 != 0 ? 0x5C : 0x5D);
+        sub_DllPssRuleSelect_000001C8(self_in, 1, 0x61, self_in->m_78->m_2 ? 0x5C : 0x5D);
         break;
     }
     case 2: {
@@ -121,8 +121,8 @@ extern "C" void sub_DllPssRuleSelect_00001AEC(Unk_DllPssRuleSelectVtable_000032E
             handler->vf13();
             break;
         }
-        sub_DllPssRuleSelect_00000238(sub_DllPssRuleSelect_00000230(self), 1, 0x65, (s8)self->m_78->m_2);
-        sub_DllPssRuleSelect_00000238(sub_DllPssRuleSelect_00000230(self), 1, 0x67, (s8)self->m_78->m_2 == 0);
+        sub_DllPssRuleSelect_00000238(sub_DllPssRuleSelect_00000230(self), 1, 0x65, self->m_78->m_2);
+        sub_DllPssRuleSelect_00000238(sub_DllPssRuleSelect_00000230(self), 1, 0x67, !self->m_78->m_2);
         break;
     }
     default:
@@ -130,7 +130,7 @@ extern "C" void sub_DllPssRuleSelect_00001AEC(Unk_DllPssRuleSelectVtable_000032E
     }
     sub_DllPssRuleSelect_00000240(self->m_80);
     sub_DllPssRuleSelect_000001B8(self->m_80, sizeof(*self->m_80));
-    self->m_28f = 0;
+    self->m_28f = false;
     sub_DllPssRuleSelect_000001C8(self, 1, 0x10, 0x5E);
     sub_DllPssRuleSelect_000001C8(self, 1, 0x38, 0x5E);
 }

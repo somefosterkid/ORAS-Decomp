@@ -57,8 +57,8 @@ public:
     u8 m_28c;  // +0x28c, 2 fn
     bool m_28d;  // +0x28d, 1 fn
     u8 m_28e;  // +0x28e, classgrow: game access sites
-    u8 m_28f;  // +0x28f, 2 fn
-    u8 m_290;  // typeinfer: +0x290, 1 fn
+    bool m_28f;  // +0x28f, 2 fn
+    bool m_290;  // +0x290, 1 fn
     u8 m_291;  // +0x291, classgrow: game access sites
     u8 unk_292[0x2];
 };

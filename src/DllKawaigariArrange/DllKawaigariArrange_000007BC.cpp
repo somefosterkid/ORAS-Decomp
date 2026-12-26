@@ -37,7 +37,7 @@ extern "C" s32 sub_DllKawaigariArrange_000007BC(Unk_DllKawaigariArrange_struct_0
     sub_DllKawaigariArrange_00000198(0x60009, 0, -1, 0);
     object->m_28 = 0;
     Unk_DllKawaigariArrange_struct_00000648_34_C *c = p->m_c;
-    KgArrangeSize *size = sub_DllKawaigariArrange_000001A0(c->m_4, 0, *sub_DllKawaigariArrange_00004E28(&c->m_2c->m_0, c->m_30));
+    KgArrangeSize *size = sub_DllKawaigariArrange_000001A0(c->m_4, 0, *sub_DllKawaigariArrange_00004E28(c->m_2c, c->m_30));
     p->m_34 = 0;
     p->m_36 = (s16)(0 - (s32)(size->m_4 * 0.5f));
     return 0xF;

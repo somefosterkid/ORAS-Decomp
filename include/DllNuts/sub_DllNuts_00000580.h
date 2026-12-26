@@ -4,8 +4,8 @@
 
 #include "types.h"
 
-class Unk_main_LytUtil;
+namespace app { namespace util { class LytUtil; } }
 struct Unk_main_LytHolder;
-extern "C" u32 sub_DllNuts_00000580(Unk_main_LytUtil *util, Unk_main_LytHolder *target, s32 a2, s32 a3);
+extern "C" u32 sub_DllNuts_00000580(app::util::LytUtil *util, Unk_main_LytHolder *target, s32 a2, s32 a3);
 
 #endif

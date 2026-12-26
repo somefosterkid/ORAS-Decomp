@@ -1,0 +1,12 @@
+// callee prototype (g6t4998): types from the callee it jumps to and the call sites
+#ifndef INCLUDE_SUB_DLLPUZZLE_000003D8_H
+#define INCLUDE_SUB_DLLPUZZLE_000003D8_H
+
+#include "types.h"
+
+namespace app { namespace util { class LytUtil; } }
+namespace gfl { namespace grp { class RenderTargetController; } }
+
+extern "C" f32 sub_DllPuzzle_000003D8(app::util::LytUtil *lyt, gfl::grp::RenderTargetController *pane, u32 a2);
+
+#endif

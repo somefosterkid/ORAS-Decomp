@@ -9,15 +9,15 @@ struct Unk_DllBattle_StateTrace {
     u8 unk_0[0x64];
     u32 m_step;
     u8 unk_68[0x80 - 0x68];
-    u64 m_80;               // g6t999: 8-byte values 0x00028334 copies with ldrd into its object (+0x120..+0x13c)
+    BtlPair m_80;           // 0x00028334 copies m_80, m_90 / m_98, m_a8 and m_c0 into its object (+0x120..+0x13c)
     BtlPair m_88;
-    u64 m_90;
-    u64 m_98;
+    BtlPair m_90;
+    BtlPair m_98;
     BtlPair m_a0;
-    u64 m_a8;
+    BtlPair m_a8;
     u8 unk_b0[0xb8 - 0xb0];
     BtlPair m_b8;
-    u64 m_c0;
+    BtlPair m_c0;
     BtlPair m_c8;
     BtlPair m_d0;
     BtlPair m_d8;

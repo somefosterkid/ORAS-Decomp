@@ -4,13 +4,16 @@
 #include "types.h"
 
 // The record table at +0xd8 of the object of 0x0008DC1C (names are ours).
+struct Unk_DllField_TableObj;
+struct FieldMoveActor;
+
 struct Unk_DllField_Rec15C {
     s32 m_0;          // used when not 0
     s32 m_state;      // +0x4
     u32 m_8;
-    u32 m_c;
+    Unk_DllField_TableObj *m_c;
     u32 m_10;
-    u32 m_14;
+    FieldMoveActor *m_14;
     u32 m_18;
     u8 m_1c[0x140];
 };

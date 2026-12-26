@@ -1413,7 +1413,7 @@ u32 f_DllField_00089948(Unk_f_DllField_00089948_Arg0 *a0)
 }
 
 //! DllField:0x0008B64C f_DllField_0008B64C
-void f_DllField_0008B64C(Unk_f_DllField_0008B64C_Arg0 *a0)
+Unk_f_DllField_0008B64C_Arg0 * f_DllField_0008B64C(Unk_f_DllField_0008B64C_Arg0 *a0)
 {
     a0->m_0 = 0;
     a0->m_8 = 0;
@@ -1425,6 +1425,7 @@ void f_DllField_0008B64C(Unk_f_DllField_0008B64C_Arg0 *a0)
     a0->m_48 = 0;
     a0->m_50 = 0;
     a0->m_54 = (u8)0;
+    return a0;
 }
 
 //! DllField:0x0008BF7C f_DllField_0008BF7C

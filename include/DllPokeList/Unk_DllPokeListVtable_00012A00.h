@@ -15,7 +15,7 @@ struct PokeListPageState;
 //   base app::util::Controller at +0x0 (Unk_main_vtable_005DD470)
 class Unk_DllPokeListVtable_00012A00 : public Unk_main_vtable_005DD470 {
 public:
-    Unk_DllPokeListVtable_00012A00();  // ctor DllPokeList:0000662C
+    Unk_DllPokeListVtable_00012A00(s32 a1);  // ctor DllPokeList:0000662C
     virtual ~Unk_DllPokeListVtable_00012A00();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2
     virtual void vf3();  // slot 3

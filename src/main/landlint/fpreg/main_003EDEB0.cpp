@@ -88,7 +88,8 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern const Mtx33f data_00672DEC;
 
 #include "Unk_ScaledMtx33_003EDEB0.h"
-extern "C" void sub_main_003EDEB0(Unk_ScaledMtx33_003EDEB0 *self) {
+extern "C" Unk_ScaledMtx33_003EDEB0 * sub_main_003EDEB0(Unk_ScaledMtx33_003EDEB0 *self) {
     self->m_4 = data_00672DEC;
     self->m_0 = 1.0f;
+    return self;
 }

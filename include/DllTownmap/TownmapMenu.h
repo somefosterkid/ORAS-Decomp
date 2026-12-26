@@ -5,6 +5,8 @@
 #include <stddef.h>
 #include "DllTownmap/sub_DllTownmap_00000278.h"
 
+struct Unk_DllTownmap_vtable_0000F2E0_Poly;
+
 struct ITownmapSlot {
     virtual int Select(u32 a0);
 };
@@ -30,7 +32,7 @@ struct TownmapMenu {
     TownmapMenuPart m_78;
     u8 m_pad79[7];
     void *m_80;
-    void *m_84;
+    Unk_DllTownmap_vtable_0000F2E0_Poly *m_84;
     u8 m_pad88[0x1c];
     s32 m_a4;
     u8 m_pada8[8];

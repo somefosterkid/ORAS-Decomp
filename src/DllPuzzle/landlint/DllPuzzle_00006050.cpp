@@ -6,8 +6,8 @@
 #include "DllPuzzle/sub_DllPuzzle_000005A8.h"
 #include "gdata/DllPuzzle/DllPuzzle_PuzzleBoard.h"
 
-extern "C" int sub_DllPuzzle_000003E8(Unk_main_LytUtil *a0, gfl::grp::RenderTargetController *a1, s32 a2, void *a3);
-extern "C" int sub_DllPuzzle_000003F0(Unk_main_LytUtil *a0, gfl::grp::RenderTargetController *a1, u32 a2, void *a3);
+extern "C" int sub_DllPuzzle_000003E8(app::util::LytUtil *a0, gfl::grp::RenderTargetController *a1, s32 a2, void *a3);
+extern "C" int sub_DllPuzzle_000003F0(app::util::LytUtil *a0, gfl::grp::RenderTargetController *a1, u32 a2, void *a3);
 
 extern "C" void sub_DllPuzzle_00006050(PuzzleBoard *arg0) {
     u8 buf[12];

@@ -51,23 +51,14 @@ class Unk_main_vtable_005DE3BC;
 struct Unk_main_vtable_005DE400;
 struct Unk_sub_00120D50;
 struct Unk_sub_main_004C8B20_Arg0;
+#include "Unk_main_vtable_005DCCE8.h"
 // one layout of the system object: the view and one more word
 struct Unk_main_0045xxxxSlot {
     Unk_sub_main_004C8B20_Arg0 *m_0;
     u32 m_4;
 };
-struct Unk_main_0045xxxxObj {
-    u8 m_unk0[4];
-    Unk_main_vtable_005DE3BC **m_4;  // text buffers
-    u8 m_unk8[0x14];
-    Unk_main_0045xxxxSlot *m_1c;
-    u8 m_unk20[8];
-    Unk_main_vtable_005DE400 *m_28;  // message data
-    u32 m_2c;
-    Unk_sub_00120D50 *m_30;  // fills a text from another
-};
-u32 sub_00361FFC(Unk_main_0045xxxxObj *o, u32 a, u32 b, u32 c, u32 d);
-u32 sub_00362014(Unk_main_0045xxxxObj *o, u32 a, u32 b, u32 c, u32 d);
+u32 sub_00361FFC(Unk_main_vtable_005DCC80_Target *o, u32 a, u32 b, u32 c, u32 d);
+u32 sub_00362014(Unk_main_vtable_005DCC80_Target *o, u32 a, u32 b, u32 c, u32 d);
 
 struct Unk_main_0036F4ECObj {
     u8 m_unk0[4];
@@ -343,7 +334,7 @@ struct Unk_main_Globals006173F0 {
     Unk_main_PairQueueHolder *m_48;
     u8 m_unk4C[0x10];
     void* m_5c;  // +0x5c, landlint_m2c owner fold
-    s32 m_60;  // +0x60, landlint_m2c owner fold
+    void* m_60;  // +0x60, landlint_m2c owner fold: the word the game passes on as a handle
     u8 m_unk64[0x8];
     void (*m_6c)(const void *);  // +0x6c, landlint_m2c owner fold
     struct Unk_main_0039D3A8Src *m_70;  // +0x70

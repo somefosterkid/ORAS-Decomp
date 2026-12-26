@@ -11,7 +11,7 @@
 // module DllNuts; vtable of 2 slots
 // RTTI: app::nuts2::Demo
 //   base app::util::LytUtil at +0x4
-class Unk_DllNuts_vtable_0000E6A4 : public Unk_main_LytUtil {  // g6t1196: hand-edited, the dtor runs the base dtor on this+4
+class Unk_DllNuts_vtable_0000E6A4 : public app::util::LytUtil {  // g6t1196: hand-edited, the dtor runs the base dtor on this+4
 public:
     Unk_DllNuts_vtable_0000E6A4(Unk_main_LytUtil_Res* res);  // ctor DllNuts:00002054
     virtual ~Unk_DllNuts_vtable_0000E6A4();  // slots 0,1

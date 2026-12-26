@@ -2,6 +2,7 @@
 #define DLLBOX_BOXTASK_H
 
 #include "types.h"
+#include "main/Unk_003B62C8.h"
 
 // The box task of DllBox (no RTTI or vtable seed: names are ours). DllBox:0x000044B8, 0x00004510 and 0x000129A0
 // share it; the block at +4 is what the request handlers work on.
@@ -13,7 +14,7 @@ struct BoxModeHolder {
 
 struct BoxRequest {
     u8 unk_00[0x10];
-    void *m_buffer;  // +0x10
+    Unk_003B62C8 *m_buffer;  // +0x10
     u8 unk_14[0x14];
     s32 m_box;       // +0x28
 };

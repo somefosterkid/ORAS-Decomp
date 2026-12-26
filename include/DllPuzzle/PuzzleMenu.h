@@ -47,7 +47,7 @@ struct PuzzleMenuColor {
 
 struct PuzzleMenu {
     u8 m_pad00[4];
-    Unk_main_LytUtil m_04;   // +0x04 passed to the draw calls
+    app::util::LytUtil m_04;   // +0x04 passed to the draw calls
     PuzzleMenuSrc *m_0c;
     u16 m_10[5];         // row times in seconds
     u16 m_1a[5];

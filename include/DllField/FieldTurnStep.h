@@ -9,7 +9,7 @@
 
 struct FieldMoveActor;
 
-extern "C" u32 sub_DllField_00000C30(FieldMoveActor *actor);                // its direction
+extern "C" u8 sub_DllField_00000C30(FieldMoveActor *actor);                 // its direction
 extern "C" s32 sub_DllField_00002918(FieldMoveActor *actor);
 
 extern const u16 data_DllField_000F49F8[];                                  // entries of each time table

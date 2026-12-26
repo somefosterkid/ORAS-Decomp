@@ -143,11 +143,9 @@ __forceinline void WriteBe32(u8 *to, u32 v)
 typedef LinkedPtr<Stream> StreamPtr;
 }  // namespace MoLive
 
-extern "C" void *sub_DllTitle_0000F03C(void *ptr);  // the StreamPtr destructor where the game did not inline it
-
 namespace MoLive {
 
-// a StreamPtr as the stream map holds it: the same layout, its destructor is called
+// a StreamPtr as the stream map holds it: the same layout, its destructor (DllTitle:0x0000F03C) is called
 class MapStreamPtr {
 public:
     __forceinline MapStreamPtr(Allocator *alloc, Stream *p) : m_alloc(alloc), m_ptr(p), m_prev(this), m_next(this) {}
@@ -158,7 +156,7 @@ public:
         m_prev = &o;
         o.m_next = this;
     }
-    __forceinline ~MapStreamPtr() { sub_DllTitle_0000F03C(this); }
+    ~MapStreamPtr();
 
     Allocator *m_alloc;
     Stream *m_ptr;

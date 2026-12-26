@@ -24,7 +24,8 @@ struct Unk_DllSkyTrip_ViewTarget {
 
 class Unk_DllSkyTrip_this_00002C14 {
 public:
-    u8 unk_0[0x5];
+    u8 unk_0[0x4];
+    u8 m_4;  // state (00003414)
     u8 m_5;  // 1 fn
     u8 m_6;  // 3 fn
     u8 unk_7[0x1];

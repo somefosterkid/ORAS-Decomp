@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+struct Unk_CaptureViewer_Eec;
+
 struct Unk_DllBattle_struct_0007B6E0 {
     u8 pad_0[0xeec];
-    void *m_eec;
+    Unk_CaptureViewer_Eec *m_eec;
 };
 
 #endif

@@ -159,6 +159,12 @@ struct FieldMgr164 {
     s8 m_7d1;                   // DllField 0008EF9C
 };
 
+// the object at FieldMgr100 +0x13A0 as DllField 0005F054 sees it: one flag byte at +0x10 (the rest is not known)
+struct Unk_FieldMgr100_13A0 {
+    u8 m_unk00[0x10];
+    u8 m_10;
+};
+
 class FieldMgr100 {
 public:
     u8 m_unk00[0x18];
@@ -179,7 +185,10 @@ public:
     u8 m_unkE80[0xFC8 - 0xE80];
     u8 m_fc8;                   // +0xFC8: 1 = the angle counts (DllField 000E63DC)
     u8 m_unkFC9[0x13A0 - 0xFC9];
-    FieldClamp m_13a0;          // +0x13A0 (DllField 0002C884)
+    union {
+        FieldClamp m_13a0;          // +0x13A0 (DllField 0002C884)
+        Unk_FieldMgr100_13A0 m_13a0_blk;  // the same bytes; DllField 0005F054 clears the byte at +0x10
+    };
 
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp)
     FieldMgrAA0* GetAA0() const;
@@ -242,7 +251,9 @@ class FieldMgr48 {
 public:
     u8 m_unk00[0x60];
     FieldMgr60* m_60;
-    u8 m_unk64[0xf4 - 0x64];
+    u8 m_unk64[0xf0 - 0x64];
+    u16 m_f0;                   // read by DllField 00062684 as the work id
+    u8 m_unkF2[0xf4 - 0xf2];
     struct Unk_Work_003D5CC8* m_f4;  // asked by sub_004D8778 (DllField 000DE430), read by sub_004D88E8 (000577E4)
     u8 m_unkF8[0x100 - 0xf8];
     FieldMgr100* m_100;

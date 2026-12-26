@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Vec3.h"
 #include "DllField/FieldSysChain.h"
+#include "DllField/Unk_DllField_CamLook.h"
 
 // g6t1010: one 4-byte cell of the 41-cell route the 0x31758/0x32334/0x33494 builders fill (m_2: the direction code
 // derived from the previous cell's code)
@@ -14,38 +15,11 @@ struct Unk_DllField_Cell_00033430 {
     u8 m_3;
 };
 
-// g6t1010: the 0x28-byte camera record the route steps (0x31958/0x32534/0x33694) fill (sub_DllField_00001C18 /
-// sub_DllField_00001858) and hand on by a 0x26-byte copy (sub_DllField_00000E68)
-// g6t1013: 0x32824 copies it member by member (byte, two 3-word blocks, two words, two bytes): two Vec3s
-struct Unk_DllField_CamRec_00033430 {
-    u8 m_0;     // (+0x1-0x3 alignment padding, not members: the game's copy skips them)
-    Vec3Copy m_4;
-    Vec3Copy m_10;
-    f32 m_1c;
-    f32 m_20;
-    u8 m_24;
-    u8 m_25;
-};
-
-// the move request the route step hands to sub_DllField_00001C20
-struct Unk_DllField_CamStep_00033430 {
-    s16 m_0;
-    s16 m_2;
-    u8 m_4;
-    u8 pad_5[0x3];
-    f32 m_8;
-    u8 m_c;
-};
-
-// the two record slots at +0x1a4 of the object at +0x20
-struct Unk_DllField_CamCtl_00033430 {
-    Unk_DllField_CamRec_00033430 m_0;
-    Unk_DllField_CamRec_00033430 m_28;
-};
-
+// g6t7176: the camera keys, the 30-frame move and the controller at +0x1a4 are CamLook.h's Unk_CamKey (0x32824 copies
+// it member by member), Unk_CamBlend and Unk_CamController
 struct Unk_DllField_CamOwner_00033430 {
     u8 unk_0[0x1a4];
-    Unk_DllField_CamCtl_00033430 m_1a4;
+    Unk_CamController m_1a4;
 };
 
 // the event argument of the route steps: +0x1c -> +0x28 is the start code of the route

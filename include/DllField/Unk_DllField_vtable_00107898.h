@@ -42,7 +42,7 @@ struct Unk_DllField_vtable_00107898_Poly {
 // RTTI: base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0, g6t958: the D1 tail-calls its destructor)
 class Unk_DllField_vtable_00107898 : public Unk_main_vtable_005D47C0 {
 public:
-    Unk_DllField_vtable_00107898();  // constructor, DllField:00030378
+    Unk_DllField_vtable_00107898(void *heap);  // constructor, DllField:00030378
     virtual ~Unk_DllField_vtable_00107898();  // slots 0,1 (D1,D0), DllField:00030408
     virtual void vf2();  // slot 2, DllField:0002FEB4
     virtual void vf3(u32 a1);  // slot 3, DllField:0002FF60
@@ -51,7 +51,7 @@ public:
     u32 m_18;  // +0x18, 2 fn
     u32 m_1c;  // typeinfer: +0x1c, 1 fn
     u32 m_20;  // typeinfer: +0x20, 1 fn
-    u32 m_24;  // typeinfer: +0x24, 1 fn
+    const char *m_24;  // +0x24, a name set by the constructor
     u32 m_28;  // +0x28, 1 fn
     u8 unk_2C[0x4];
     u32 m_30;  // +0x30, 1 fn

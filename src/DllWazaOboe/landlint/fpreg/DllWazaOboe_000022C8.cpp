@@ -3,15 +3,15 @@
 #include "types.h"
 #include "DllWazaOboe/Unk_DllWazaOboe_vtable_00007994.h"
 #include "gdata/DllWazaOboe/glob_Unk_data_DllWazaOboe_00009FC4.h"
-extern "C" void sub_DllWazaOboe_000001A8(Unk_main_LytUtil *util, void *layout, u32 pane, s32 archive, u32 id);
-extern "C" void sub_DllWazaOboe_000003D8(Unk_main_LytUtil *util, Unk_main_Heap *heap);
+extern "C" void sub_DllWazaOboe_000001A8(app::util::LytUtil *util, void *layout, u32 pane, Unk_main_vtable_005DE400 *archive, u32 id);
+extern "C" void sub_DllWazaOboe_000003D8(app::util::LytUtil *util, Unk_main_Heap *heap);
 extern "C" void sub_DllWazaOboe_00001C58(Unk_DllWazaOboe_vtable_00007994 *self);
 Unk_DllWazaOboe_vtable_00007994::Unk_DllWazaOboe_vtable_00007994(Unk_main_Heap *heap, u32 a2, u32 a3, u32 a4, void *res, u32 a6)
     : Unk_DllWazaOboe_vtable_000079F0(heap, a2, a3, a4, res), m_24(0), m_28(0), m_44(a6)
 {
     sub_DllWazaOboe_000003D8(Lyt(), m_4);
     sub_DllWazaOboe_00001C58(this);
-    s32 archive = data_DllWazaOboe_00009FC4.m_c;
+    Unk_main_vtable_005DE400 *archive = data_DllWazaOboe_00009FC4.m_c;
     sub_DllWazaOboe_000001A8(Lyt(), m_24, 0xa, archive, 0);
     sub_DllWazaOboe_000001A8(Lyt(), m_24, 8, archive, 2);
     sub_DllWazaOboe_000001A8(Lyt(), m_24, 6, archive, 3);

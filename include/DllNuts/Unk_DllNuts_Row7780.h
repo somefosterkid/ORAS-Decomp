@@ -60,7 +60,7 @@ struct Unk_DllNuts_Row7780_Ctx {
     void *m_14;
 };
 
-class Unk_DllNuts_Row7780_Member : public Unk_main_LytUtil {
+class Unk_DllNuts_Row7780_Member : public app::util::LytUtil {
 public:
     Unk_DllNuts_Row7780_Member();
 };

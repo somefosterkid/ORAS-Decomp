@@ -3,8 +3,8 @@
 #include "Vec3.h"
 #include "DllHeading/Unk_DllHeading_vtable_000152B0.h"
 
-extern "C" void sub_DllHeading_00000228(Unk_main_LytUtil* lyt, Unk_0014D580* handle, s32 pane, Vec3* pos);
-extern "C" void sub_DllHeading_00000520(Unk_main_LytUtil* lyt, Unk_0014D580* handle, s32 pane, Vec3* pos);
+extern "C" void sub_DllHeading_00000228(app::util::LytUtil* lyt, Unk_0014D580* handle, s32 pane, Vec3* pos);
+extern "C" void sub_DllHeading_00000520(app::util::LytUtil* lyt, Unk_0014D580* handle, s32 pane, Vec3* pos);
 extern "C" s32 sub_DllHeading_00000688(Unk_DllHeading_vtable_00015280_Poly* p);
 extern "C" void sub_DllHeading_00000690(Unk_DllHeading_vtable_00015280_Poly* p);
 extern "C" void sub_DllHeading_00003FA8(Unk_DllHeading_vtable_00015290* effect);

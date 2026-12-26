@@ -22,7 +22,15 @@ struct Unk_UniformLoad_005DBEB4 {
 // module code.bin; vtable of 7 slots
 // RTTI: nw::lyt::Drawer
 //   base nw::font::RectDrawer at +0x0
-class Unk_main_vtable_005DBEB4 {
+// nw::font::RectDrawer, the base at +0.  Its members are not split from the derived class's here; only its
+// constructor (code.bin:0x00128650) is known.
+class Unk_sub_main_00128650 {
+public:
+    Unk_sub_main_00128650();
+    virtual ~Unk_sub_main_00128650();
+};
+
+class Unk_main_vtable_005DBEB4 : public Unk_sub_main_00128650 {
 public:
     Unk_main_vtable_005DBEB4();  // ctor code.bin:00324C20
     virtual ~Unk_main_vtable_005DBEB4();  // slots 0,1
@@ -31,7 +39,7 @@ public:
     virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
-    const void *m_4;  // +0x4, command words copied into the list (code.bin 0x00339784)
+    void *m_4;  // +0x4, command words copied into the list (code.bin 0x00339784)
     u32 m_8;  // +0x8, their size in bytes
     u8 m_c;  // +0xc, 1 fn
     u8 unk_D[0x7];
@@ -59,7 +67,7 @@ public:
     u32 m_448[0x84];  // +0x448, the second uniform load, same layout as m_88
     Vec4 m_658;  // +0x658, the record the glyph loop copies whole (x..w = +0x658..+0x664)
     Vec4 *m_668;  // +0x668, one m_658 per glyph
-    void *m_66c;  // +0x66c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
+    Vec4 *m_66c;  // +0x66c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
     Unk_Vec4f *m_670;  // +0x670, two rectangles per glyph
     Unk_Vec4f *m_674;  // +0x674, four colours per colour change
     void *m_678;  // +0x678, 2 fn  // fieldinfer: was u32, 3 fn (asm)

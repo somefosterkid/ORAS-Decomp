@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllField_000004A8(u32 a0);
+struct Unk_InputDeviceSet;
+extern "C" Unk_InputDeviceSet *sub_DllField_000004A8(void *context);
 
 #endif

@@ -2,6 +2,8 @@
 #define UNK_DLLFIELD_VTABLE_0010ACCC_H
 
 #include "types.h"
+
+class Unk_main_vtable_005E0374;
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
 #include "DllField/Unk_DllField_PssSubProcIfaces.h"
 
@@ -13,7 +15,7 @@ struct Unk_DllField_0010ACCC_Sub {
     u8 unk_0[0x1c];
     u8** m_1c;   // +0x1c: pointer to a base address
     u8 unk_20[4];
-    void* m_24;   // +0x24
+    Unk_main_vtable_005E0374* m_24;   // +0x24
 };
 
 struct Unk_DllField_0010ACCC_Link {

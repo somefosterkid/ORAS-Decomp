@@ -10,7 +10,7 @@ struct Unk_DllField_Obj164_00032F8C {
 };
 struct Unk_DllField_ObjAA0_00032F8C {
     u8 pad_0[0x1a4];
-    Unk_DllField_CamCtl_00033430 m_1a4;
+    Unk_CamController m_1a4;
 };
 struct Unk_DllField_Obj100_00032F8C {
     u8 pad_0[0xaa0];

@@ -21,10 +21,14 @@ struct FieldSpawnParam
 
 struct FieldSpawnEntry
 {
-    u8 unk_00[0xC];
+    u32 m_00;       // the id searched for (DllField 0008114C)
+    u8 unk_04[8];
     u32 m_0c;
-    u8 unk_10[8];
+    u8 unk_10[4];
+    u8 m_14;
+    u8 unk_15[3];
     FieldSpawnParam* m_18;
+    u8 m_1c;
 };
 
 struct FieldSpawnModel;

@@ -27,7 +27,7 @@ extern "C" void sub_DllField_0007011C(Unk_DllField_vtable_0010ACCC *self)
     self->m_20 = job;
     job->vf2(self->m_1c);
     if (self->unk_54[0] != 0) {
-        sub_DllField_00003AF0(self->m_24, 1);
+        sub_DllField_00003AF0(self->m_24win, 1);
         return;
     }
     sub_DllField_000701F8(self, 1, 1);

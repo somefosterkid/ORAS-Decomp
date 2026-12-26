@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since (g6t7751: the destructor, from 0x000097E4), no longer regenerated
 #ifndef INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F184_H
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F184_H
 
@@ -23,8 +23,7 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
+    virtual ~Unk_DllHologramMail_vtable_0000F184();  // slots 8,9
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     u32 m_8;  // +0x8, 1 fn
     Unk_DllHologramMail_vtable_0000F184_C *m_c;  // +0xc, 2 fn

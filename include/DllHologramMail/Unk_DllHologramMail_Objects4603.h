@@ -112,7 +112,7 @@ struct Unk_DllHologramMail_Anim {
     virtual void vf61();
     virtual void vf62();
     virtual void vf63();
-    virtual void vf64();
+    virtual void vf64(s32 a1, s32 a2);
     virtual void vf65();
     virtual void vf66(u32 a1, u32 a2, u32 a3, u32 a4, s32 a5, u32 a6);
 };

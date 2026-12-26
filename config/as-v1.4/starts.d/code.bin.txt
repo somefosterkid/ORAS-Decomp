@@ -722,6 +722,7 @@ code.bin 0032F1A0  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 0032F1A8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 0032FA34  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 code.bin 00330B44  # scope g6t893 as:call,mparent,prev,push or:call,mparent,prev,push
+code.bin 00330C2C
 code.bin 00331448
 code.bin 003318BC  # scope g6t893 as:btail,call,prev or:btail,call,prev
 code.bin 0033430C  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
@@ -861,6 +862,7 @@ code.bin 003B2C78  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,pr
 code.bin 003B2CA4  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 code.bin 003B2D54  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 code.bin 003B2D80  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
+code.bin 003B2DE8
 code.bin 003B2E14  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 code.bin 003B2EA4  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 code.bin 003B2ED8  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
@@ -889,7 +891,10 @@ code.bin 003B36F0  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 code.bin 003B38E4  # scope g6t893 as:call,prev,push or:call,prev,push
 code.bin 003B3944  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 code.bin 003B398C  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
+code.bin 003B3AA4
 code.bin 003B3AD0  # scope g6t893 as:prev,push or:prev,push
+code.bin 003B3B38
+code.bin 003B3B90
 code.bin 003B3BD0  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 003B3C04  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 code.bin 003B3C44  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
@@ -953,6 +958,7 @@ code.bin 0041965C  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 00419928  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 00419E4C  # scope g6t893 as:prev,push or:prev,push
 code.bin 0041B630
+code.bin 0041B804
 code.bin 0041C51C  # scope g6t893 as:prev,push or:prev,push
 code.bin 00420018  # g6t992 unscoped: as:btail,frag,prev or:btail,frag,prev
 code.bin 00420090  # g6t992 unscoped: as:btail,frag,prev or:btail,frag,prev
@@ -1287,10 +1293,10 @@ code.bin 0056A638  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 code.bin 0056A8F0  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 code.bin 0056ABA0  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 code.bin 0056ADD4  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
-code.bin 00579554  # scope g6t893 as:prev,push or:prev,push
 code.bin 00579554  # scope g6t893 as:btail,prev,push or:btail,prev,push
+code.bin 00579554  # scope g6t893 as:prev,push or:prev,push
 code.bin 00579618
 code.bin 00579634  # g6t992 unscoped: as:btail,frag,prev or:btail,frag,prev
 code.bin 00579774  # scope g6t893 as:prev,push or:prev,push
-code.bin 005797E0  # scope g6t893 as:prev,push or:prev,push
 code.bin 005797E0  # scope g6t893 as:btail,prev,push or:btail,prev,push
+code.bin 005797E0  # scope g6t893 as:prev,push or:prev,push

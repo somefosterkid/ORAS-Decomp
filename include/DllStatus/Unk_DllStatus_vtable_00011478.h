@@ -18,7 +18,7 @@ struct Unk_DllStatus_vtable_00011478_Poly {
 //   base app::util::LytUtil at +0x8
 //   base app::util::Controller at +0x10 (Unk_main_vtable_005DD470)
 // secondary vptr at +0x10 (vtable DllStatus:0001148C, 2 slots)
-class Unk_DllStatus_vtable_00011478 : public Unk_DllStatus_vtable_000113A8, public Unk_main_LytUtil, public Unk_main_vtable_005DD470 {  // g6t1200: hand-edited, the dtor runs ~Controller(+0x10), ~LytUtil(+8)
+class Unk_DllStatus_vtable_00011478 : public Unk_DllStatus_vtable_000113A8, public app::util::LytUtil, public Unk_main_vtable_005DD470 {  // g6t1200: hand-edited, the dtor runs ~Controller(+0x10), ~LytUtil(+8)
 public:
     Unk_DllStatus_vtable_00011478();  // ctor DllStatus:0000E9C0 DllStatus:0000EA28
     Unk_DllStatus_vtable_00011478(u32 a1);  // ctor DllStatus:0000E010

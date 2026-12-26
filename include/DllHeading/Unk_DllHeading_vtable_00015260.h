@@ -11,7 +11,7 @@
 // module DllHeading; vtable of 2 slots
 // RTTI: app::heading::Demo
 //   base app::util::LytUtil at +0x4
-class Unk_DllHeading_vtable_00015260 : public Unk_main_LytUtil {
+class Unk_DllHeading_vtable_00015260 : public app::util::LytUtil {
 public:
     Unk_DllHeading_vtable_00015260(Unk_main_LytUtil_Res* res);  // ctor DllHeading:00001AF4
     virtual ~Unk_DllHeading_vtable_00015260();  // slots 0,1

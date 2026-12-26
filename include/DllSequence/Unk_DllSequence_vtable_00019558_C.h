@@ -10,6 +10,15 @@ struct Unk_CaptureViewer_Win;
 class Unk_main_vtable_005DE3BC;
 struct Unk_sub_main_004A5D18_Arg0;
 
+// members whose (empty) destructors the owner's destructor calls; sizes unknown
+struct Unk_DllSequence_Member188 {
+    ~Unk_DllSequence_Member188();
+};
+struct Unk_DllSequence_Member2e0 {
+    ~Unk_DllSequence_Member2e0();
+};
+struct Unk_DllSequence_vtable_00019558_Poly;
+
 struct Unk_DllSequence_vtable_00019558_C {
     u8 pad_0[0x4];
     u32 m_4;  // +0x4, sharedmint: other game functions
@@ -28,7 +37,7 @@ struct Unk_DllSequence_vtable_00019558_C {
     u8 pad_84[0xa5];
     u8 m_129;  // +0x129, sharedmint: other game functions
     u8 pad_12A[0x12];
-    void *m_13c;  // +0x13c, sharedmint: other game functions
+    Unk_DllSequence_vtable_00019558_Poly *m_13c;  // +0x13c, sharedmint: other game functions
     u8 pad_140[0x4];
     u32 m_144;  // +0x144, sharedmint: other game functions
     u8 m_148;  // +0x148, sharedmint: other game functions
@@ -39,7 +48,9 @@ struct Unk_DllSequence_vtable_00019558_C {
     u32 m_16c;  // +0x16c, sharedmint: other game functions
     u32 m_170;  // +0x170, sharedmint: other game functions
     u32 m_174;  // +0x174, sharedmint: other game functions
-    u8 pad_178[0x78];
+    u8 pad_178[0x10];
+    Unk_DllSequence_Member188 m_188;  // destroyed with the object
+    u8 pad_189[0x67];
     void *m_1f0;  // +0x1f0, sharedmint: other game functions
     u8 pad_1F4[0x8];
     void *m_1fc;  // +0x1fc, sharedmint: other game functions
@@ -85,7 +96,9 @@ struct Unk_DllSequence_vtable_00019558_C {
     u8 pad_2C4[0x10];
     u32 m_2d4;  // +0x2d4, sharedmint: other game functions
     u32 m_2d8;  // +0x2d8, sharedmint: other game functions
-    u8 pad_2DC[0xc];
+    u8 pad_2DC[0x4];
+    Unk_DllSequence_Member2e0 m_2e0;  // destroyed with the object
+    u8 pad_2E1[0x7];
     u32 m_2e8;  // +0x2e8, sharedmint: other game functions
     u8 pad_2EC[0x4];
     u32 m_2f0;  // +0x2f0, sharedmint: other game functions

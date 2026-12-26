@@ -15,7 +15,7 @@ public:
     u8 m_14[0x1000 + 0x2c - 0x14];
     u16 m_102c[32];
 
-    void f_DllField_00092DB8(u32 *arg1, Unk_main_0045xxxxObj *arg2, u32 arg3);
+    void f_DllField_00092DB8(u32 *arg1, Unk_main_vtable_005DCC80_Target *arg2, u32 arg3);
 };
 
 // what sub_0014E380()->m_1c points at (only the touched field)

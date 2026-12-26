@@ -15,7 +15,7 @@ struct Unk_DllConfig_vtable_000045E4_18;
 //   base app::config::IDrawer at +0x0 (Unk_DllConfig_vtable_0000463C)
 //   base app::util::LytUtil at +0x8
 //   base app::util::Controller at +0x10 (Unk_main_vtable_005DD470)
-class Unk_DllConfig_vtable_000045E4 : public Unk_DllConfig_vtable_0000463C, public Unk_main_LytUtil, public Unk_main_vtable_005DD470 {  // g6t1200: hand-edited bases
+class Unk_DllConfig_vtable_000045E4 : public Unk_DllConfig_vtable_0000463C, public app::util::LytUtil, public Unk_main_vtable_005DD470 {  // g6t1200: hand-edited bases
 public:
     typedef bool (Unk_DllConfig_vtable_000045E4::*Callback)();
 

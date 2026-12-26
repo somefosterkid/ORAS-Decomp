@@ -11,8 +11,8 @@ static __forceinline void Set(Unk_DllBattle_Obj16144 *out, BtlClientProcFn fn) {
 }
 extern "C" void sub_DllBattle_00016144(Unk_DllBattle_Obj16144 *out, Unk_DllBattle_Arg16144 *in)
 {
-    sub_DllBattle_000D3B18(out->m_7ec, 4);
-    sub_DllBattle_000D3AC4(out->m_7f6);
+    sub_DllBattle_000D3B18(&out->m_7ec, 4);
+    sub_DllBattle_000D3AC4(out->m_7ec.m_0a);
     if (in->m_48 == 0) {
         switch (in->m_01) {
         case 0:

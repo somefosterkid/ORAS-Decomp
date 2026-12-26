@@ -24,7 +24,7 @@ public:
 };
 
 class Unk_KgSlotSet;
-class Unk_main_LytUtil;
+namespace app { namespace util { class LytUtil; } }
 
 // 12 bytes per slot
 class Unk_KgSlot {
@@ -45,7 +45,7 @@ public:
     u8 unk_0[0x10];
     u32 m_10;
     u8 unk_14[0xC];
-    Unk_main_LytUtil* m_20;
+    app::util::LytUtil* m_20;
     u8 unk_24[0x14];
     Unk_KgSlot* m_slots;
     void* m_3c;

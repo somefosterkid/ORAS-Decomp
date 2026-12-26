@@ -3,9 +3,9 @@
 #define INCLUDE_SUB_DLLTOWNMAP_00000998_H
 
 #include "types.h"
-class Unk_main_LytUtil;
+namespace app { namespace util { class LytUtil; } }
 namespace gfl { namespace grp { class RenderTargetController; } }
 
-extern "C" int sub_DllTownmap_00000998(Unk_main_LytUtil *a0, gfl::grp::RenderTargetController *a1, s32 a2);
+extern "C" int sub_DllTownmap_00000998(app::util::LytUtil *a0, gfl::grp::RenderTargetController *a1, s32 a2);
 
 #endif

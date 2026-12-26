@@ -2,7 +2,7 @@
 #define INCLUDE_NODEPOOL_H
 
 #include "types.h"
-#include "Unk_VfObj7.h"
+#include "HeapNew.h"
 
 struct NodePool;
 
@@ -21,7 +21,7 @@ struct NodePoolNode {
 struct NodePool {
     u32 m_count;
     u32 m_payloadSize;
-    Unk_VfObj7* m_heapObj;
+    Unk_main_Heap* m_heapObj;
     u8 m_flag0;
     u8 m_flag1;
     u8 pad_e[2];
@@ -30,7 +30,7 @@ struct NodePool {
     u32 m_used;
     NodePoolNode* m_free;
 
-    NodePool(Unk_VfObj7* heap, Unk_VfObj7* heapObj, u32 count, u32 payloadSize);
+    NodePool(Unk_main_Heap* heap, Unk_main_Heap* heapObj, u32 count, u32 payloadSize);
     NodePoolNode* alloc(u32 arg, u32 size, u32 key);
 };
 

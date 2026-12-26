@@ -1,6 +1,7 @@
 #ifndef INCLUDE_MAIN_UNK_00332AE4_H
 #define INCLUDE_MAIN_UNK_00332AE4_H
 #include "types.h"
+#include "main/StreamVoice.h"
 
 struct Unk_00332AE4_Stream {
     virtual void v00();
@@ -25,19 +26,6 @@ struct Unk_00332AE4_Stream {
     virtual void v4c();
     virtual void v50();
     virtual u32 Tell();
-};
-
-struct Unk_00332AE4_Loader {
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void Skip(Unk_00332AE4_Stream *stream);
-    virtual bool Load(Unk_00332AE4_Stream *stream, u32 channelCount, void **buffers);
-};
-
-struct Unk_00332AE4_Globals {
-    u32 m_00;
-    Unk_00332AE4_Loader *m_04;
 };
 
 struct Unk_00332AE4_Info {

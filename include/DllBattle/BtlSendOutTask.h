@@ -168,6 +168,12 @@ __forceinline T *AddBtlTask(BtlTaskMgr *mgr, BtlTaskFunc func, s32 priority) {
     return work;
 }
 
+// A one-byte flag with its own type: the store of 0 gets its own register (not the shared zero).
+struct BtlFlag {
+    u8 m_value;
+    BtlFlag(u8 value) : m_value(value) {}
+};
+
 // The message text's state inside the window record (+0x3dc).
 struct BtlMessageState {
     u8 unk_0[0x10];
@@ -175,7 +181,7 @@ struct BtlMessageState {
     u8 unk_14[0xb4];
     s8 m_busy;       // +0xc8
     u8 unk_C9[2];
-    u8 m_cb;
+    BtlFlag m_cb;
     u8 unk_CC[0xc];
     u8 m_d8;
     u8 unk_D9[3];

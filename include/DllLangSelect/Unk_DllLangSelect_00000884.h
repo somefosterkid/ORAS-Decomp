@@ -1,6 +1,7 @@
 #ifndef INCLUDE_DLLLANGSELECT_UNK_DLLLANGSELECT_00000884_H
 #define INCLUDE_DLLLANGSELECT_UNK_DLLLANGSELECT_00000884_H
 #include "types.h"
+#include "HeapNew.h"
 struct Unk_DllLangSelect_00000884_Heap;
 extern "C" void *sub_DllLangSelect_000001D8(u32 size, Unk_DllLangSelect_00000884_Heap *heap);
 extern "C" void *sub_DllLangSelect_00000200(void *src, s32 id);
@@ -14,7 +15,7 @@ struct Unk_DllLangSelect_00000884_Msg {
     void *m_8;
     void *m_c;
     void *m_10;
-    static void *operator new(u32 size, Unk_DllLangSelect_00000884_Heap *heap) throw()
+    static void *operator new(size_t size, Unk_DllLangSelect_00000884_Heap *heap) throw()
     {
         return sub_DllLangSelect_000001D8(size, heap);
     }

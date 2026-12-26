@@ -6,6 +6,6 @@
 #include "DllPokeList/PokeListWork.h"
 #include "gfl/grp/RenderTargetController.h"
 
-extern "C" void sub_DllPokeList_0000035C(Unk_main_LytUtil *panes, gfl::grp::RenderTargetController *layout, u32 pane, PokeListMsgData *msg, u32 id);
+extern "C" void sub_DllPokeList_0000035C(app::util::LytUtil *panes, gfl::grp::RenderTargetController *layout, u32 pane, PokeListMsgData *msg, u32 id);
 
 #endif

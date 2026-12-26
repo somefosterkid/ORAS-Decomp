@@ -25,7 +25,7 @@ struct Unk_DllUSAreaBridge_Row {
 struct Unk_DllUSAreaBridge_End {
     virtual ~Unk_DllUSAreaBridge_End();
     virtual void vf2();
-    virtual void vf3();
+    virtual s32 vf3();
     virtual void Release();   // +0x10
     u8 m_4[0xc];
 };
@@ -38,7 +38,7 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
+    virtual s32 vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
