@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DE89C.h"
+#include "Unk_main_vtable_005DE400.h"
+#include "Unk_main_vtable_005DE3BC.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E4EC0_Poly {
@@ -225,7 +227,7 @@ public:
     Unk_DllBattle_vtable_000E4EC0_Poly *m_184;  // +0x184, 1 fn, slots called 0x4
     Unk_DllBattle_vtable_000E4EC0_Poly *m_188;  // +0x188, 2 fn, slots called 0x4,0xc4
     Unk_DllBattle_vtable_000E4EC0_Poly *m_18c;  // +0x18c, 2 fn, slots called 0x4,0xc4
-    void * m_190;  // +0x190, 4 fn
+    struct Unk_DllBattle_Sub190 *m_190;  // +0x190, 4 fn
     void * m_194;  // +0x194, 2 fn
     void * m_198;  // +0x198, 2 fn
     void * m_19c;  // +0x19c, 2 fn
@@ -351,14 +353,14 @@ public:
     u8 unk_CF0[0x1f8];
     Unk_DllBattle_vtable_000E4EC0_Poly *m_ee8;  // +0xee8, 3 fn, slots called 0x4
     Unk_DllBattle_vtable_000E4EC0_Poly *m_eec;  // +0xeec, 2 fn, slots called 0x4
-    Unk_DllBattle_vtable_000E4EC0_Poly *m_ef0;  // +0xef0, 4 fn, slots called 0x4
+    Unk_main_vtable_005DE400 *m_ef0;  // +0xef0, 4 fn
     Unk_DllBattle_vtable_000E4EC0_Poly *m_ef4;  // +0xef4, 2 fn, slots called 0x4
     Unk_DllBattle_vtable_000E4EC0_Poly *m_ef8;  // +0xef8, 3 fn, slots called 0x4
     Unk_DllBattle_vtable_000E4EC0_Poly *m_efc;  // +0xefc, 2 fn, slots called 0x4
     Unk_DllBattle_vtable_000E4EC0_Poly *m_f00;  // +0xf00, 3 fn, slots called 0x4
-    Unk_DllBattle_vtable_000E4EC0_Poly *m_f04;  // +0xf04, 4 fn, slots called 0x4
+    Unk_main_vtable_005DE3BC *m_f04;  // +0xf04, 4 fn
     Unk_DllBattle_vtable_000E4EC0_Poly *m_f08;  // +0xf08, 2 fn, slots called 0x4
-    void * m_f0c;  // +0xf0c, 4 fn
+    struct Unk_main_sub_00120D7C *m_f0c;  // +0xf0c, 4 fn
 };
 
 // 32-bit layout: at least 0xf10 bytes (highest member seen); allocation sites disagree or are absent
