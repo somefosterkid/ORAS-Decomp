@@ -2840,7 +2840,7 @@ DllColosseum,00000598,code.bin,0011FB9C,0011FCC4,sub_main_0011FCC4,anon,moved
 DllColosseum,000005A0,code.bin,0011EA14,0011EAF4,sub_0011EAF4,anon,moved
 DllColosseum,000005A8,code.bin,0033B840,0033BA28,sub_0033BA28,anon,moved
 DllColosseum,000005B0,code.bin,00346140,00346378,sub_00346378,anon,aligned
-DllColosseum,000005B8,code.bin,0034544C,00345634,sub_00345634,anon,aligned
+DllColosseum,000005B8,code.bin,0034544C,00345634,sub_main_00345634,anon,aligned
 DllColosseum,000005C0,code.bin,001E0DE4,001E0DE4,sub_main_001E0DE4,anon,same
 DllColosseum,000005C8,code.bin,001DDDD8,001DDDD8,sub_001DDDD8,anon,same
 DllColosseum,000005D0,code.bin,0033DEA0,0033E088,_ZN24Unk_main_vtable_005DCCE88ReleaseAEv,anon,moved
@@ -15961,7 +15961,7 @@ DllStatus,00000BE8,code.bin,0041E534,0041E8A4,_ZN24Unk_main_vtable_005DFA1CC1EP1
 DllStatus,00000BF0,code.bin,0041E0E4,0041E454,sub_main_0041E454,anon,moved
 DllStatus,00000BF8,code.bin,00468F78,0046917C,sub_0046917C,anon,moved
 DllStatus,00000C00,code.bin,00468ECC,004690D0,sub_004690D0,anon,moved
-DllStatus,00000C08,code.bin,004780C0,004782C4,sub_004782C4,anon,moved
+DllStatus,00000C08,code.bin,004780C0,004782C4,sub_main_004782C4,anon,moved
 DllStatus,00000C10,code.bin,004785F0,004787F4,sub_main_004787F4,anon,moved
 DllStatus,00000C18,code.bin,001EF080,001EF26C,Unk_sub_001EEEE0_Arg0::~Unk_sub_001EEEE0_Arg0@D1,anon,moved
 DllStatus,00000C20,code.bin,00372214,003724A0,sub_main_003724A0,anon,moved

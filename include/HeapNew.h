@@ -4,7 +4,7 @@
 #include "types.h"
 #include <stddef.h>
 
-// g6t958: the game's heap and its API, one header (was 5 conflicting local declarations + Unk_VfObj7 + the
+// g6t958: the game's heap and its API, one header (was 5 conflicting local declarations + a second heap class + the
 // Unk_main_small_00353EDC blob). A polymorphic heap object: slot 7 (+0x1c) gives the default alignment that
 // operator new and the child-heap constructor pass to the allocator. Names guessed; offsets/slots are the game's.
 struct Unk_main_Heap {

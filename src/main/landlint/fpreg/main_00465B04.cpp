@@ -3,7 +3,7 @@
 #include "types.h"
 #include "HeapNewDefault.h"
 #include "Unk_main_vtable_005DE8D4.h"
-#include "Unk_VfObj7.h"
+#include "HeapNew.h"
 #include "proto/sub_main_004D2B98.h"
 #include "proto/sub_main_0046EA30.h"
 
@@ -32,7 +32,7 @@ static __forceinline bool Add(Unk_main_vtable_005DE8D4_Table *table, Unk_main_vt
     return false;
 }
 
-extern "C" bool sub_main_00465B04(Unk_main_vtable_005DE8D4_Table *table, Unk_main_vtable_005DE8D4 *src, Unk_VfObj7 *heap) {
+extern "C" bool sub_main_00465B04(Unk_main_vtable_005DE8D4_Table *table, Unk_main_vtable_005DE8D4 *src, Unk_main_Heap *heap) {
     Unk_main_vtable_005DE8D4 *src2 = src;  // needed for the match
     bool added;
     Unk_main_vtable_005DE8D4 *src3 = src2;  // needed for the match
