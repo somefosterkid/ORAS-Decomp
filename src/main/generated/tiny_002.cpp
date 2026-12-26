@@ -3487,15 +3487,15 @@ void sub_003668FC()
 }
 
 //! 0x00366D34 sub_00366D34
-void sub_00366D34(u8 *a0, u32 a1)
+u32 sub_00366D34(u8 *a0, u32 a1)
 {
-    sub_004C7224(a1, (a0 + 36), a1);
+    return sub_004C7224(a1, (a0 + 36), a1);
 }
 
 //! 0x00366D44 sub_00366D44
-void sub_00366D44(u8 *a0, u32 a1)
+u32 sub_00366D44(u8 *a0, u32 a1)
 {
-    sub_0036DE94(a1, (a0 + 36), a1);
+    return sub_0036DE94(a1, (a0 + 36), a1);
 }
 
 //! 0x00366E5C sub_00366E5C

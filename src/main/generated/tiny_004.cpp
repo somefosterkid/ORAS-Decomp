@@ -958,9 +958,9 @@ void sub_0044F2A4()
 }
 
 //! 0x0044F724 sub_0044F724
-void sub_0044F724()
+u32 sub_0044F724()
 {
-    sub_0010D1D4(*(u32 *)(data_005F4F88 + 16));
+    return sub_0010D1D4(*(u32 *)(data_005F4F88 + 16));
 }
 
 //! 0x0044FE50 sub_0044FE50

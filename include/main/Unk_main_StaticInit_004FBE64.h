@@ -61,7 +61,7 @@ Unk_sub_003BB214_Arg0 *sub_003BB214(Unk_sub_003BB214_Arg0 *self);
 Unk_main_struct_002BC9E4 *sub_main_003B82E8(Unk_main_struct_002BC9E4 *self);
 void sub_003BD054(void *self);
 void sub_003BB228(void *self);
-void sub_003B8330(void *self);
+u32 sub_003B8330(void *self);
 void __aeabi_atexit(void *object, void (*destructor)(void *), void *dsoHandle);
 extern void *__dso_handle;
 }
