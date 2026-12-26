@@ -3687,6 +3687,7 @@ where,symbol,source,key
 0x0032557C,sub_main_0032557C,src/main/landlint/main_0032557C.cpp,8145e2c8a818be70
 0x00325920,_ZN2nw3lyt6Layout12CalculateMtxEPv,src/main/nw/lyt/Layout.cpp,7689a783860d4491
 0x0032593C,_ZN2nw3lyt12DeleteLayoutEPv,src/main/nw/lyt/Layout.cpp,c029d2ac409f775f
+0x0032594C,_ZN2nw3lyt6LayoutD1Ev,src/main/main_0032594C.cpp,9ecfa7c31e262bab
 0x00325C64,sub_main_00325C64,src/main/landlint/main_00325C64.cpp,2c975d25d60bb920
 0x00326064,sub_main_00326064,src/main/landlint/fpreg/main_00326064.cpp,72a6dcc9c2d5e863
 0x00326140,_ZN2nw3lyt10WindowPane14SetVertexColorEjPKj,src/main/nw/lyt/Layout.cpp,73554ea475d8a139
