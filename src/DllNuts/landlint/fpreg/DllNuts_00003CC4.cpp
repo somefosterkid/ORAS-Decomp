@@ -10,8 +10,8 @@ static const u32 s_col[4][4] = { {128, 129, 129, 129}, {126, 125, 129, 129}, {12
 #include "DllNuts/sub_DllNuts_000004E8.h"
 #include "DllNuts/sub_DllNuts_000004F0.h"
 #include "DllNuts/sub_DllNuts_000001E8.h"
-extern "C" void sub_DllNuts_000004F8(Unk_main_LytUtil *t, Unk_main_LytHolder *a, u32 b, u32 c);
-extern "C" void sub_DllNuts_00000500(Unk_main_LytUtil *t, Unk_main_LytHolder *a, u32 b, u32 c);
+extern "C" void sub_DllNuts_000004F8(app::util::LytUtil *t, Unk_main_LytHolder *a, u32 b, u32 c);
+extern "C" void sub_DllNuts_00000500(app::util::LytUtil *t, Unk_main_LytHolder *a, u32 b, u32 c);
 extern "C" void sub_DllNuts_00003CC4(Unk_DllNuts_Row7780_Obj3C *p) {
     Unk_DllNuts_Row7780_Obj3C *p_c = p;
     s32 digit[4];

@@ -20,7 +20,7 @@ extern PokeListPaneRow data_DllPokeList_000116E8[];
 
 extern "C" void sub_DllPokeList_00009850(PokeListSlotInfoView *view, u32 index, Pokemon *poke) {
     gfl::grp::RenderTargetController *handle = sub_DllPokeList_000001A4(&view->m_c, 0);
-    Unk_main_LytUtil *layout = sub_DllPokeList_000001C4(&view->m_c);
+    app::util::LytUtil *layout = sub_DllPokeList_000001C4(&view->m_c);
     u16 now = sub_DllPokeList_000002AC(poke);
     u16 max = sub_DllPokeList_00000664(poke);
     if (index >= 6) {

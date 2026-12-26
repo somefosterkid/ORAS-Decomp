@@ -1,0 +1,3 @@
+# names given by retype.py, bound where the old name was
+_ZN3app4util7LytUtilC1Ev = code.bin:0x00365CD0
+_ZN3app4util7LytUtilD1Ev = code.bin:0x00365CF8

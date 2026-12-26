@@ -26,7 +26,7 @@ public:
 
 struct Unk_DllBattle_000956C4_Obj {
     u8 unk_00[4];
-    Unk_main_LytUtil m_04;
+    app::util::LytUtil m_04;
     u8 unk_0C[0x20 - 0xC];
     Unk_DllBattle_000956C4_Handle *m_20;
     u8 unk_24[0xD6 - 0x24];

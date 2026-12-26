@@ -27,7 +27,7 @@ public:
 
 struct Unk_DllBattle_Panel995C0 {
     u32 unk_00;
-    Unk_main_LytUtil unk_04;
+    app::util::LytUtil unk_04;
     u8 unk_0C[0x14];
     Unk_DllBattle_Voice995C0 *m_20;
     u8 unk_24[0xBF];

@@ -15,7 +15,7 @@ struct Unk_DllHeading_vtable_00015280_Poly {
 // module DllHeading; vtable of 2 slots
 // RTTI: app::heading::BgDown
 //   base app::util::LytUtil at +0x4
-class Unk_DllHeading_vtable_00015280 : public Unk_main_LytUtil {  // g6t1200: hand-edited, the dtor runs the base dtor on this+4
+class Unk_DllHeading_vtable_00015280 : public app::util::LytUtil {  // g6t1200: hand-edited, the dtor runs the base dtor on this+4
 public:
     Unk_DllHeading_vtable_00015280(Unk_main_LytUtil_Res* res);  // ctor DllHeading:00003298
     virtual ~Unk_DllHeading_vtable_00015280();  // slots 0,1

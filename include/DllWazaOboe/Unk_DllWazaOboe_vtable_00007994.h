@@ -10,7 +10,7 @@
 // Unk_DllWazaOboe_vtable_00007994 (module DllWazaOboe, as-rev2 vtable): generated from the code of its 4 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
-class Unk_DllWazaOboe_vtable_00007994 : public Unk_DllWazaOboe_vtable_000079F0, public Unk_main_LytUtil {
+class Unk_DllWazaOboe_vtable_00007994 : public Unk_DllWazaOboe_vtable_000079F0, public app::util::LytUtil {
 public:
     // DllWazaOboe:000022C8; the first five go to the Base
     Unk_DllWazaOboe_vtable_00007994(Unk_main_Heap *heap, u32 a2, u32 a3, u32 a4, void *res, u32 a6);

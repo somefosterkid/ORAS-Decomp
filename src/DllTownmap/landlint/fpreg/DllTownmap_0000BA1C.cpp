@@ -20,7 +20,7 @@ extern "C" s32 sub_DllTownmap_0000BA1C(Unk_DllTownmap_vtable_0000F5CC *self, s32
     u32 i = 0x16;
     do {
         if (records[i].m_id == id) {
-            Unk_main_LytUtil *lyt = sub_DllTownmap_000007F0(self->m_5c);
+            app::util::LytUtil *lyt = sub_DllTownmap_000007F0(self->m_5c);
             u32 value = sub_DllTownmap_00000980(self->m_a4, self->m_cc);
             sub_DllTownmap_000007F8(lyt, sub_DllTownmap_00000378(self->m_5c, 0), 0xC8, self->m_c8, value);
             sub_DllTownmap_00000278(self->m_5c, 0, 0xC3, 1);

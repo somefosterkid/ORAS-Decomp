@@ -20,7 +20,7 @@ struct Unk_DllNuts_flow_000022CC_A0_Entry {
 
 struct Unk_DllNuts_flow_000022CC_A0 {
     u32 m_0;
-    Unk_main_LytUtil m_lyt;      // +0x4
+    app::util::LytUtil m_lyt;      // +0x4
     Unk_main_LytHolder *m_c;     // +0xc
     u8 m_pad1[0x4];
     s32 m_14;

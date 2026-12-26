@@ -13,7 +13,7 @@ struct Unk_DllPuzzle_vtable_0000F510_Poly {
 // module DllPuzzle; vtable of 2 slots
 // RTTI: app::puzzle::BgDown
 //   base app::util::LytUtil at +0x4
-class Unk_DllPuzzle_vtable_0000F510 : public Unk_main_LytUtil {  // g6t1200: hand-edited, the dtor runs the base dtor on this+4
+class Unk_DllPuzzle_vtable_0000F510 : public app::util::LytUtil {  // g6t1200: hand-edited, the dtor runs the base dtor on this+4
 public:
     virtual ~Unk_DllPuzzle_vtable_0000F510();  // slots 0,1
     u8 unk_c[0x4];

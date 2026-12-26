@@ -36,7 +36,7 @@ extern "C" void sub_DllPuzzle_0000615C(PuzzleBoard *self) {
         sub_DllPuzzle_00000718(self->m_30[0]);
         void *data = self->m_c->m_20;
         {  // needed for the match
-            Unk_main_LytUtil *lyt = &self->m_4;  // needed for the match
+            app::util::LytUtil *lyt = &self->m_4;  // needed for the match
             sub_DllPuzzle_00000390(lyt, self->m_14, 0x32, data, 0x3A);
         }
         sub_DllPuzzle_00000388(&self->m_4, self->m_14, 0x27);

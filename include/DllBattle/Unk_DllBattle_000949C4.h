@@ -44,7 +44,7 @@ struct Unk_DllBattle_000949C4_Obj {
 };
 struct Unk_DllBattle_000949C4 {
     u8 unk_0[4];
-    Unk_main_LytUtil m_4;
+    app::util::LytUtil m_4;
     u8 unk_C[0x1c - 0xc];
     void *m_1c;
     Unk_DllBattle_000949C4_Obj *m_20;

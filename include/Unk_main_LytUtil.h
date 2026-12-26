@@ -21,13 +21,15 @@ struct Unk_main_LytUtil_Res {
 // RTTI: app::util::LytUtil, a non-polymorphic base (at +0x4 of DllHeading's parts, after
 // their vptr) with a destructor of its own in code.bin (00365CF8). Its 8 bytes are not read
 // by its users; the fields after it are the derived classes' own (their order differs).
-class Unk_main_LytUtil {
+namespace app { namespace util {
+class LytUtil {
 public:
-    Unk_main_LytUtil();
-    ~Unk_main_LytUtil();
+    LytUtil();
+    ~LytUtil();
     void sub_00365388();
-    Unk_main_LytUtil *Lyt() { return this; }  // this part of a derived object
+    LytUtil *Lyt() { return this; }  // this part of a derived object
     u8 unk_0[0x8];
 };
+} }
 
 #endif

@@ -18,7 +18,7 @@ struct Unk_sub_0034785C_Arg0;
 struct Unk_main_vtable_005DCC80_Target;
 struct PuzzleBoard {
     u8 m_0[4];
-    Unk_main_LytUtil m_4;
+    app::util::LytUtil m_4;
     PuzzleMenuSrc *m_c;
     u8 m_10[4];
     gfl::grp::RenderTargetController *m_14;

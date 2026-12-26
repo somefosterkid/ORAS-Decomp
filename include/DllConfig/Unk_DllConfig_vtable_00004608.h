@@ -39,7 +39,7 @@ struct Unk_DllConfig_vtable_00004608_Layout {
     virtual void vf6();
 };
 
-class Unk_DllConfig_vtable_00004608 : public Unk_main_vtable_005DD480, public Unk_main_LytUtil {  // g6t1200: hand-edited bases
+class Unk_DllConfig_vtable_00004608 : public Unk_main_vtable_005DD480, public app::util::LytUtil {  // g6t1200: hand-edited bases
 public:
     Unk_DllConfig_vtable_00004608();  // inline in DllConfig:0000140C
     virtual ~Unk_DllConfig_vtable_00004608();  // slots 0,1
