@@ -57,7 +57,7 @@ struct Unk_CamLookEvent {
 extern "C" Vec3 data_00672DB8;     // the up axis
 extern "C" void sub_DllField_00000E68(Unk_CamKey* dst, const Unk_CamKey* src, u32 size);
 extern "C" void sub_DllField_00001378(Unk_CamModel* model, Vec3* dir);
-extern "C" void sub_DllField_00001858(Unk_CamKey* key);
+extern "C" void sub_DllField_00001858(FieldRec * key);
 extern "C" void sub_DllField_00001C18(Unk_CamController* ctl, Unk_CamKey* key);
 extern "C" void sub_DllField_00001C20(Unk_CamController* ctl, const Unk_CamBlend* blend);
 extern "C" void sub_DllField_00001D08(Vec3* out, const Mtx34* m, const Vec3* in);
