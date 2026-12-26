@@ -18393,7 +18393,7 @@ DllUSSecretBase,00000840,code.bin,003CC70C,003CC9CC,sub_main_003CC9CC,anon,moved
 DllUSSecretBase,00000848,code.bin,004DC788,004DC984,sub_004DC984,anon,moved
 DllUSSecretBase,00000850,code.bin,004DEB4C,004DED48,sub_main_004DED48,anon,moved
 DllUSSecretBase,00000858,DllField,0008AD44,0008ADEC,sub_DllField_0008ADEC,anon,moved
-DllUSSecretBase,00000860,DllField,0008A668,0008A710,f_DllField_0008A710,anon,moved
+DllUSSecretBase,00000860,DllField,0008A668,0008A710,sub_DllField_0008A710,anon,moved
 DllUSSecretBase,00000868,code.bin,0044814C,00448348,sub_main_00448348,anon,aligned
 DllUSSecretBase,00000870,code.bin,004E9428,004E9624,sub_004E9624,anon,moved
 DllUSSecretBase,00000878,DllField,000E5DF0,000E5E98,f_DllField_000E5E98,anon,moved
