@@ -31,13 +31,7 @@ public:
 class Unk_DllPhotoSaverSecretBase_vtable_000032D0 : public Unk_DllPhotoSaverSecretBase_vtable_000034E8,
                                                     public Unk_DllPhotoSaverSecretBase_SaveInterface {
 public:
-    // inline so that the subclass 000033DC takes it in; the files that emit the out-of-line D0/D1 define
-    // UNK_DLLPHOTOSAVER_32D0_DTOR_OUT_OF_LINE and write it themselves.
-#ifndef UNK_DLLPHOTOSAVER_32D0_DTOR_OUT_OF_LINE
-    virtual ~Unk_DllPhotoSaverSecretBase_vtable_000032D0() {}
-#else
     virtual ~Unk_DllPhotoSaverSecretBase_vtable_000032D0();  // slots 0,1
-#endif
     virtual bool vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
