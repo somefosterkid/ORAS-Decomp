@@ -1,32 +1,32 @@
-#include "Unk_Obj361208.h"
-
-extern void sub_003AA244(void*);
+#include "HeapNew.h"
+#include "Unk_StructorLayouts.h"
+#include "Unk_main_vtable_005DD490.h"
 
 // tears down two allocators and two heaps if initialized, otherwise clears fields
-//! 0x00361208 _ZN13Unk_Obj36120812sub_00361208Ev
-void Unk_Obj361208::sub_00361208() {
-    if (m_flag14) {
-        if (m_p10) {
-            delete m_p10;
-            m_p10 = 0;
+//! 0x00361208 _ZN24Unk_main_vtable_005DD49012sub_00361208Ev
+void Unk_main_vtable_005DD490::sub_00361208() {
+    if (field_14) {
+        if (field_10) {
+            delete field_10;
+            field_10 = 0;
         }
-        if (m_p0C) {
-            delete m_p0C;
-            m_p0C = 0;
+        if (field_C) {
+            delete field_C;
+            field_C = 0;
         }
-        if (m_p08) {
-            sub_003AA244(m_p08);
-            m_p08 = 0;
+        if (field_8) {
+            sub_003AA244(field_8);
+            field_8 = 0;
         }
-        if (m_p04) {
-            sub_003AA244(m_p04);
-            m_p04 = 0;
+        if (field_4) {
+            sub_003AA244(field_4);
+            field_4 = 0;
         }
-        m_flag14 = 0;
+        field_14 = 0;
     } else {
-        m_p10 = 0;
-        m_p0C = 0;
-        m_p08 = 0;
-        m_p04 = 0;
+        field_10 = 0;
+        field_C = 0;
+        field_8 = 0;
+        field_4 = 0;
     }
 }

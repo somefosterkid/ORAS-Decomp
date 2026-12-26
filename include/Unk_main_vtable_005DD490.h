@@ -4,6 +4,7 @@
 #include "types.h"
 
 struct Unk_main_Heap;
+struct Unk_main_vtable_005DE60C;
 
 class Unk_main_vtable_005DD490 {
 public:
@@ -13,11 +14,11 @@ public:
     void sub_00361208();  // gives back what the object holds (code.bin:00361208)
 
     // data members, from how the class's functions use this (tools/fields.py)
-    Unk_main_Heap *field_4;  // +0x4, a heap (EventShopBuyCall allocates its states from it)
-    u32 field_8;  // +0x8, a guess: from 1 function
-    u32 field_C;  // +0xc, a guess: from 1 function
-    u32 field_10;  // +0x10, a guess: from 1 function
-    u8 field_14;  // +0x14, a guess: from 1 function
+    Unk_main_Heap *field_4;  // +0x4, the first heap (EventShopBuyCall allocates its states from it)
+    Unk_main_Heap *field_8;  // +0x8, the second heap
+    Unk_main_vtable_005DE60C *field_C;  // +0xc, made in the first heap (code.bin:003610B0)
+    Unk_main_vtable_005DE60C *field_10;  // +0x10, made in the second heap
+    u8 field_14;  // +0x14, the two heaps are made
 };
 
 #endif
