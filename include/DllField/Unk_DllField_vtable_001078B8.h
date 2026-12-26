@@ -12,6 +12,7 @@
 
 // RTTI: base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0, g6t958: the D1 tail-calls its destructor)
 struct Unk_DllField_vtable_001078B8 : public Unk_main_vtable_005D47C0 {
+    Unk_DllField_vtable_001078B8(void *heap);  // DllField:0x000309DC
     virtual ~Unk_DllField_vtable_001078B8();   // slots 0 and 1
     virtual void vf2();  // overrides the base's (an earlier guess said bool)
     virtual void vf3(u32 a1);
@@ -21,7 +22,7 @@ struct Unk_DllField_vtable_001078B8 : public Unk_main_vtable_005D47C0 {
     void* m_18;   // +0x18 [ldr,str]
     u32 m_1c;  // +0x1c, classgrow: game access sites
     u32 m_20;  // +0x20, classgrow: game access sites
-    u32 m_24;  // +0x24, classgrow: game access sites
+    const char *m_24;  // +0x24, a name set by the constructor
     u32 m_28;   // +0x28 [ldr,str]
     u8 unk_2c[0x4];
     u32 m_30;   // +0x30 [ldr,str]

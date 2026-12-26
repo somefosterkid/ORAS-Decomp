@@ -2,7 +2,7 @@
 
 void f_DllBattle_0005A934(void *);
 void f_DllBattle_0005D830(void *);
-void sub_00370A04();
+s32 sub_00370A04();
 
 //! DllBattle:0x0003C060 f_DllBattle_0003C060
 bool f_DllBattle_0003C060() {
@@ -85,11 +85,11 @@ void f_DllBattle_0004173C(void *self) {
 }
 
 //! DllBattle:0x000459E4 f_DllBattle_000459E4
-void f_DllBattle_000459E4() {
+s32 f_DllBattle_000459E4() {
     u32 v = 5608;
     Unk_DllBattle_StateTrace *t = &data_DllBattle_00109364;
     if (t->m_step != v) t->m_step = v;
-    sub_00370A04();
+    return sub_00370A04();
 }
 
 //! DllBattle:0x00047D28 f_DllBattle_00047D28

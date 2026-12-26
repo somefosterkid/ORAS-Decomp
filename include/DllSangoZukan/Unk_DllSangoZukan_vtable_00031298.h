@@ -7,9 +7,14 @@
 
 // module DllSangoZukan; vtable of 2 slots
 // RTTI: zk_util::GrpSet
+// the eight words the constructor copies into +0x4..+0x20
+struct Unk_DllSangoZukan_vtable_00031298_Desc {
+    u32 m_0, m_4, m_8, m_c, m_10, m_14, m_18, m_1c;
+};
+
 class Unk_DllSangoZukan_vtable_00031298 {
 public:
-    Unk_DllSangoZukan_vtable_00031298();  // ctor DllSangoZukan:00029E30
+    Unk_DllSangoZukan_vtable_00031298(const Unk_DllSangoZukan_vtable_00031298_Desc &desc);  // ctor DllSangoZukan:00029E30
     virtual ~Unk_DllSangoZukan_vtable_00031298();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn

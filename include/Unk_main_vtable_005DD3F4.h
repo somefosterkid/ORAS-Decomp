@@ -40,7 +40,7 @@ struct Unk_main_CursorSetUp {
 // RTTI: app::tool::Cursor
 class Unk_main_vtable_005DD3F4 {
 public:
-    Unk_main_vtable_005DD3F4(Unk_main_Heap *heap, s32 a2, s32 a3, const char *a4, s32 a5, s32 a6);  // code.bin:0x00356514
+    Unk_main_vtable_005DD3F4(const Unk_main_CursorSetUp *setUp, s32 a2, s32 a3, const char *a4, s32 a5, s32 a6);  // code.bin:0x00356514
     virtual ~Unk_main_vtable_005DD3F4();  // slots 0,1
     virtual void vf2();  // slot 2
 

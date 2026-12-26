@@ -13,12 +13,12 @@
 //   base btl::BtlvModelPoke at +0x0 (Unk_DllBattle_vtable_000E5474)
 class Unk_DllContestVtable_00014F34 : public Unk_DllBattle_vtable_000E5474 {
 public:
-    Unk_DllContestVtable_00014F34();  // DllContest:0x00000AA0
+    Unk_DllContestVtable_00014F34(u32 a1, u32 index);  // DllContest:0x00000AA0
     virtual ~Unk_DllContestVtable_00014F34();  // slots 0,1
     virtual const Vec3* vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
     virtual void vf4(f32 f0, f32 f1, f32 f2);  // slot 4 (overrides the base)
-    virtual void vf5();  // slot 5 (overrides the base)
+    virtual const Vec3* vf5();  // slot 5 (overrides the base)
     virtual void vf6(u32 a1);  // slot 6 (overrides the base)
     virtual void vf7(f32 f0, f32 f1, f32 f2);  // slot 7 (overrides the base)
     virtual void vf8();  // slot 8 (overrides the base)
@@ -31,7 +31,7 @@ public:
     virtual void vf22(u32 a1);  // slot 22 (overrides the base)
     virtual void vf23(f32 f0);  // slot 23 (overrides the base)
     virtual void vf24(f32 f0);  // slot 24 (overrides the base)
-    virtual void vf25();  // slot 25 (overrides the base)
+    virtual s32 vf25();  // slot 25 (overrides the base)
     virtual void vf26(u32 a1);  // slot 26 (overrides the base)
     virtual void vf27(f32 f0);  // slot 27 (overrides the base)
     virtual void vf28(f32 f0);  // slot 28 (overrides the base)
