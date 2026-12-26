@@ -160,6 +160,7 @@ _ZTV24Unk_main_vtable_005DEFD8 = code.bin:0x005DEFD0
 _ZTV24Unk_main_vtable_005DF2AC = code.bin:0x005DF2A4
 _ZTV24Unk_main_vtable_005DF2CC = code.bin:0x005DF2C4
 _ZTV12Unk_003EBE00 = code.bin:0x005DF3AC
+_ZTV33Unk_main_vtable_005DF3F4_003D6390 = code.bin:0x005DF3EC
 _ZTVN5field7HermiteE = code.bin:0x005DF5E4
 _ZTV24Unk_main_vtable_005DF684 = code.bin:0x005DF67C
 _ZTV24Unk_main_vtable_005DF96C = code.bin:0x005DF964
