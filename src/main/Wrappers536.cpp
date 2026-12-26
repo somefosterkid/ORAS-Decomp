@@ -8,7 +8,7 @@
 void sub_0053A3C8(int, int, int, int, int, int, int, int);
 void sub_005398B8(int, int, int, int, int, int, int, int);
 void sub_00539BB8(int, int, int, int, int);
-void sub_0053FD18(void *, u32 *, u32 *, int);
+s32 sub_0053FD18(void *, u32 *, u32 *, int);
 
 //! 0x00539898 sub_00539898
 void sub_00539898(int a, int b, int c, int d)
@@ -47,10 +47,10 @@ void sub_0053AC78(int a, int b, int c, int d, int e)
 }
 
 //! 0x0053FE48 sub_0053FE48
-void sub_0053FE48(void *a, u32 *b, int c)
+s32 sub_0053FE48(void *a, u32 *b, int c)
 {
     u32 v = *b;
-    sub_0053FD18(a, b, &v, c);
+    return sub_0053FD18(a, b, &v, c);
 }
 
 //! 0x0053F1D0 sub_0053F1D0

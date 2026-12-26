@@ -3613,9 +3613,9 @@ void sub_002B2B84()
 }
 
 //! 0x002B2ED4 sub_002B2ED4
-void sub_002B2ED4(u32 a0, Unk_sub_002B2ED4_Arg1 *a1)
+u32 sub_002B2ED4(u32 a0, Unk_sub_002B2ED4_Arg1 *a1)
 {
-    sub_00217A20(a0, a1->m_4);
+    return sub_00217A20(a0, a1->m_4);
 }
 
 //! 0x002B3C6C sub_002B3C6C
