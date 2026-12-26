@@ -2250,21 +2250,21 @@ void sub_0014EB30()
 }
 
 //! 0x0014EB40 sub_0014EB40
-void sub_0014EB40(u32 a0)
+u32 sub_0014EB40(u32 a0)
 {
-    sub_0016B6D4(*(u32 *)(data_00617A04 + 20), a0);
+    return sub_0016B6D4(*(u32 *)(data_00617A04 + 20), a0);
 }
 
 //! 0x0014EB54 sub_0014EB54
-void sub_0014EB54(u32 a0)
+u32 sub_0014EB54(u32 a0)
 {
-    sub_0016BA90(*(u32 *)(data_00617A04 + 36), a0);
+    return sub_0016BA90(*(u32 *)(data_00617A04 + 36), a0);
 }
 
 //! 0x0014EBEC sub_0014EBEC
-void sub_0014EBEC(u32 a0)
+u32 sub_0014EBEC(u32 a0)
 {
-    sub_0016BACC(*(u32 *)(data_00617A04 + 36), a0);
+    return sub_0016BACC(*(u32 *)(data_00617A04 + 36), a0);
 }
 
 //! 0x0014F840 sub_0014F840

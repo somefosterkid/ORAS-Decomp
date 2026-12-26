@@ -86,12 +86,11 @@ extern "C" s32 sub_DllField_00084848(...);
 
 
 
-extern "C" void sub_DllField_00084634(s32 arg0, u32 arg1) {
+extern "C" s32 sub_DllField_00084634(s32 arg0, u32 arg1) {
     s32 arg0_c = arg0;
     if (arg1 < 0xEU) {
-        sub_DllField_00084848(arg0_c, (&data_DllField_00142250)[arg1]);
-        return;
+        return sub_DllField_00084848(arg0_c, (&data_DllField_00142250)[arg1]);
     }
     sub_DllField_00000330(0, 0, 0);
-    sub_DllField_00084848(arg0_c, data_DllField_00142250);
+    return sub_DllField_00084848(arg0_c, data_DllField_00142250);
 }
