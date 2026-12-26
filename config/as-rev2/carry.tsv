@@ -27,7 +27,7 @@ DllDialogCommon	29	29	1288	0	0	0	0
 DllEggDemo	26	26	3148	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	12	12	928	0	0	0	0
-DllField	4228	4228	292320	0	0	0	0
+DllField	4229	4229	292704	0	0	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	34	34	3348	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -72,7 +72,7 @@ DllPssMainMenu	42	42	3768	0	0	0	0
 DllPssMessageWindow	37	37	3228	0	0	0	0
 DllPssPlaySelect	39	39	2532	0	0	0	0
 DllPssRuleSelect	48	48	4144	0	0	0	0
-DllPuzzle	78	78	9492	0	0	0	0
+DllPuzzle	79	79	9708	0	0	0	0
 DllRandomTrade	38	38	1292	0	0	0	0
 DllReport	45	45	3260	0	0	0	0
 DllSangoIntro	69	69	8848	0	0	0	0
@@ -145,4 +145,4 @@ DllWazaOboe	64	64	7908	0	0	0	0
 DllWazaOmoidashi	90	90	10132	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
 code.bin	13277	13277	771696	0	0	0	0
-main	18	18	2380	0	0	0	0
+main	19	19	2592	0	0	0	0
