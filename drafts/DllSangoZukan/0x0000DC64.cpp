@@ -20,12 +20,13 @@ extern "C" void sub_DllSangoZukan_000008C0(Unk_DllSangoZukan_map_0000DC64 *map);
 extern "C" void sub_DllSangoZukan_0000A32C(Unk_DllSangoZukan_shared_0000DC64 *shared, u32 a, u32 b);
 
 static __forceinline void CreateRes18(Unk_DllSangoZukan_shared_0000DC64 *shared, u32 b, Unk_main_Heap *heap, u32 a, f32 c) {
+    Unk_main_Heap *heap_s = heap;
     Unk_DllSangoZukan_res18_0000DC64 *p = static_cast<Unk_DllSangoZukan_res18_0000DC64 *>(sub_DllSangoZukan_00000210(sizeof(Unk_DllSangoZukan_res18_0000DC64), heap));
     if (p) {
         p = sub_DllSangoZukan_00000870(p);
     }
     shared->m_04 = p;
-    sub_DllSangoZukan_00000878(p, heap, a, b, c);
+    sub_DllSangoZukan_00000878(p, heap_s, a, b, c);
 }
 
 static __forceinline void SetOutputs(Unk_DllSangoZukan_vtable_00030E0C *listener, u8 *a, u8 *b, u32 *c) {
@@ -52,8 +53,9 @@ extern "C" void sub_DllSangoZukan_0000DC64(Unk_DllSangoZukan_view_0000DC64 *self
     self->m_128 = new (sub_DllSangoZukan_00000210(sizeof(Unk_DllSangoZukan_vtable_00030E0C), self->m_08)) Unk_DllSangoZukan_vtable_00030E0C;
     SetOutputs(self->m_128, &self->m_148, &self->m_149, &self->m_14C);
     Unk_DllSangoZukan_shared_0000DC64 *shared = self->m_18->m_48;
+    Unk_DllSangoZukan_shared_0000DC64 *shared_s = shared;
     if (!shared->m_04) {
-        CreateRes18(shared, self->m_10, self->m_08, self->m_0C, self->m_14);
+        CreateRes18(shared_s, self->m_10, self->m_08, self->m_0C, self->m_14);
     }
     Unk_DllSangoZukan_shared_0000DC64 *s = self->m_18->m_48;
     if (!s->m_08) {

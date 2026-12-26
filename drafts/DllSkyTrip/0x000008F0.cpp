@@ -95,6 +95,8 @@ extern "C" void sub_DllSkyTrip_000008F0(u8 *arg0, u8 *arg1) {
     f32 temp_s13;
     f32 temp_s1;
     f32 temp_s2;
+    temp_s13 = (M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg1, f32 *, 0x14));
+    temp_s1 = M2C_FIELD(arg1, f32 *, 0x28);
     temp_s2 = M2C_FIELD(arg1, f32 *, 0x24);
     f32 temp_s4;
     f32 temp_s5;
@@ -103,8 +105,6 @@ extern "C" void sub_DllSkyTrip_000008F0(u8 *arg0, u8 *arg1) {
     f32 temp_s3;
     f32 temp_s8_4;
     f32 var_s1_3;
-    temp_s1 = M2C_FIELD(arg1, f32 *, 0x28);
-    temp_s13 = (M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg1, f32 *, 0x14));
     temp_s3 = M2C_FIELD(arg1, f32 *, 0x18);
     temp_s4 = M2C_FIELD(arg1, f32 *, 8);
     temp_s5 = M2C_FIELD(arg1, f32 *, 0x20);
@@ -136,8 +136,8 @@ extern "C" void sub_DllSkyTrip_000008F0(u8 *arg0, u8 *arg1) {
             if (var_s1 != 0.0f) {
                 var_s1 = 0.5f / var_s1;
             }
-            M2C_FIELD(arg0, f32 *, 4) = temp_s8_2_in;
             M2C_FIELD(arg0, f32 *, 0xC) = (f32) ((temp_s4 - temp_s5) * var_s1);
+            M2C_FIELD(arg0, f32 *, 4) = temp_s8_2_in;
             M2C_FIELD(arg0, f32 *, 8) = (f32) ((temp_s3 + temp_s2) * var_s1);
             M2C_FIELD(arg0, f32 *, 0) = (f32) ((temp_s6 + temp_s7) * var_s1);
             return;
@@ -156,11 +156,11 @@ extern "C" void sub_DllSkyTrip_000008F0(u8 *arg0, u8 *arg1) {
         }
         M2C_FIELD(arg0, f32 *, 0) = temp_s8_3;
         temp_r1 = arg0 + 4;
+        M2C_FIELD(temp_r1, f32 *, 8) = (f32) ((temp_s2 - temp_s3) * var_s1_2);
         f32 first1 = (f32) ((temp_s7 + temp_s6) * var_s1_2);
         f32 first2 = (f32) ((temp_s4 + temp_s5) * var_s1_2);
-        M2C_FIELD(temp_r1, f32 *, 0) = first1;
         M2C_FIELD(temp_r1, f32 *, 4) = first2;
-        M2C_FIELD(temp_r1, f32 *, 8) = (f32) ((temp_s2 - temp_s3) * var_s1_2);
+        M2C_FIELD(temp_r1, f32 *, 0) = first1;
         return;
     }
 block_11:
@@ -169,8 +169,8 @@ block_11:
     if (var_s1_3 != 0.0f) {
         var_s1_3 = 0.5f / var_s1_3;
     }
-    M2C_FIELD(arg0, f32 *, 8) = temp_s8_4;
     M2C_FIELD(arg0, f32 *, 0xC) = (f32) ((temp_s6 - temp_s7) * var_s1_3);
     M2C_FIELD(arg0, f32 *, 0) = (f32) ((temp_s5 + temp_s4) * var_s1_3);
     M2C_FIELD(arg0, f32 *, 4) = (f32) ((temp_s2 + temp_s3) * var_s1_3);
+    M2C_FIELD(arg0, f32 *, 8) = temp_s8_4;
 }

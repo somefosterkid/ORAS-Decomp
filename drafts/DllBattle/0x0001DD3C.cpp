@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBattle:0x0001DD3C sub_DllBattle_0001DD3C
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -106,7 +107,7 @@ extern "C" s32 sub_DllBattle_0007A934(u8 *, int);
 
 
 
-static __forceinline void Call1(s32 a0, s32 a1, u8 a2, const s32 &a3) { sub_DllBattle_00071F78(a0, a1, a2, a3); }
+static __forceinline void Call1(s32 a0, s32 a1, const u8 &a2, const s32 &a3) { sub_DllBattle_00071F78(a0, a1, a2, a3); }
 extern "C" s32 sub_DllBattle_0001DD3C(u8 *arg0, u8 *arg1) {
     u16 ahead;
     int r_;
@@ -124,13 +125,12 @@ extern "C" s32 sub_DllBattle_0001DD3C(u8 *arg0, u8 *arg1) {
     u8 *temp_r6_2;
     u8 *temp_r6_4;
     u8 *temp_r7_2;
-    u8 * arg0_l = arg0;
-    if (sub_DllBattle_00072018(arg0_l + 0x1000 + 0x20C, M2C_FIELD(arg1, u8 *, 4)) != 0xA) {
+    if (sub_DllBattle_00072018(arg0 + 0x1000 + 0x20C, M2C_FIELD(arg1, u8 *, 4)) != 0xA) {
         {
             u8 rc = M2C_FIELD(arg1, u8 *, 4);
             temp_r6 = rc;
         }
-        temp_r7 = M2C_FIELD(arg0_l, s32 *, 8);
+        temp_r7 = M2C_FIELD(arg0, s32 *, 8);
         if (!((u32) temp_r6 < 0x18U)) {
             sub_DllBattle_000003A8(0, 0, 0);
         }
@@ -143,7 +143,7 @@ extern "C" s32 sub_DllBattle_0001DD3C(u8 *arg0, u8 *arg1) {
             var_r6 = 0;
             temp_r0 = M2C_FIELD(arg1, s32 *, 0) << 0x13;
             if ((temp_r0 >> 0x1B) != 0x1F && M2C_FIELD(arg1, u16 *, 6) != 0) {
-                temp_r8 = M2C_FIELD(arg0_l, s32 *, 8);
+                temp_r8 = M2C_FIELD(arg0, s32 *, 8);
                 temp_r6_3 = temp_r0 >> 0x1B;
                 if (!(temp_r6_3 < 0x18U)) {
                     sub_DllBattle_000003A8(0, 0, 0);
@@ -157,9 +157,10 @@ extern "C" s32 sub_DllBattle_0001DD3C(u8 *arg0, u8 *arg1) {
             ahead = M2C_FIELD(arg1, u16 *, 6);
             sp0[0] = var_r6;
             M2C_FIELD(sp0, u16 *, 0x4) = ahead;
-            sub_DllBattle_00071934(arg0_l, arg1 + 8);
+            sub_DllBattle_00071934(arg0, arg1 + 8);
             temp_r0_2 = M2C_FIELD(arg1, s32 *, 0) << 0x13;
-            temp_r7_3 = M2C_FIELD(temp_r7_2, u8 *, 0x19);
+            u8 * temp_r7_2_in = temp_r7_2;
+            temp_r7_3 = M2C_FIELD(temp_r7_2_in, u8 *, 0x19);
             if (!(var_r6 == 0)) {
                 var_r8 = &sp0[0];
             } else {
@@ -168,17 +169,17 @@ extern "C" s32 sub_DllBattle_0001DD3C(u8 *arg0, u8 *arg1) {
             sub_DllBattle_000718D0(temp_r0_2);
             r_ = sub_DllBattle_0007180C(4, temp_r7_3);
             sub_DllBattle_0007180C(3, r_);
-            sub_DllBattle_000715CC(sub_DllBattle_000716F0(arg0_l, 0xB7));
-            sub_DllBattle_0007A934(temp_r7_2, 0xD);
+            sub_DllBattle_000715CC(sub_DllBattle_000716F0(arg0, 0xB7));
+            sub_DllBattle_0007A934(temp_r7_2_in, 0xD);
             {
-                u8 rc = M2C_FIELD(temp_r7_2, u8 *, 0x19);
+                u8 rc = M2C_FIELD(temp_r7_2_in, u8 *, 0x19);
                 temp_r6_5 = rc;
             }
-            M2C_FIELD(temp_r7_2, s16 *, 0x10) = 0;
-            sub_DllBattle_00000400(M2C_FIELD(temp_r7_2, void **, 0));
-            sub_DllBattle_00071F78(M2C_FIELD(arg0_l, s32 *, 0xC), 4, temp_r6_5);
-            Call1(M2C_FIELD(arg0_l, s32 *, 0xC), 0x4B, temp_r6_5, 0);
-            sub_DllBattle_0006A408(arg0_l, temp_r7_2, 0, var_r8);
+            M2C_FIELD(temp_r7_2_in, s16 *, 0x10) = 0;
+            sub_DllBattle_00000400(M2C_FIELD(temp_r7_2_in, void **, 0));
+            sub_DllBattle_00071F78(M2C_FIELD(arg0, s32 *, 0xC), 4, temp_r6_5);
+            Call1(M2C_FIELD(arg0, s32 *, 0xC), 0x4B, temp_r6_5, 0);
+            sub_DllBattle_0006A408(arg0, temp_r7_2_in, 0, var_r8);
             return 1;
         }
     }

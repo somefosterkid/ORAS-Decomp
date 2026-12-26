@@ -1,15 +1,16 @@
 //! DllField:0x0008BA78 sub_DllField_0008BA78
 #include "DllField/Unk_DllField_0001D684.h"
+static __forceinline void Part1(Unk_DllField_0001D684_Pair &val_1) { f32 k = 0.9599311f ; f32 k_2 = 0.13962634f ; val_1 . Set ( k , k_2 ) ; }
 extern "C" void sub_DllField_0008BA78(Unk_DllField_0001D684_Part94 *self, Unk_DllField_0001D684_Param *out, u8 a) {
     out->a.m_0.x = 0.5235988f;
     out->a.m_c = 0.26f;
     out->a.m_18 = 8.0f;
     out->b.m_20 = 50.0f;
-    out->a.m_8 = 0.15707964f;
+    float const &c0 = 0.15707964f;
+    out->a.m_8 = c0;
     out->a.m_1c = 6.0f;
-    const f32 kept1 = 100.0f;
-    out->b.m_24.Set(10.0f, kept1);
-    out->b.m_2c.Set(kept1, 10.0f);
+    out->b.m_24.Set(10.0f, 100.0f);
+    out->b.m_2c.Set(100.0f, 10.0f);
     out->a.m_0.y = 0.0f;
     out->a.m_14 = 0.0f;
     out->a.m_10 = 0.0f;
@@ -23,9 +24,7 @@ extern "C" void sub_DllField_0008BA78(Unk_DllField_0001D684_Part94 *self, Unk_Dl
         out->b.m_34.x = 6.0f;
         out->b.m_34.y = 4.1887903f;
         out->a.m_c = 0.0f;
-        f32 k = 0.9599311f;
-        f32 k_2 = 0.13962634f;
-        out->a.m_0.Set(k, k_2);
+        Part1(out->a.m_0);
         out->b.m_2c.Set(48.0f, 12.0f);
         break;
     case 2:

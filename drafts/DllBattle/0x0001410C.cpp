@@ -134,8 +134,8 @@ extern "C" void sub_DllBattle_0001410C(Unk_DllBattle_VoiceStep *self) {
             {
                 if (model->m_164->m_1dc != 0) {
                     Vec4 v;
-                    v.Set(0.0f, -1.0f, model->m_18c, 0.0f);
-                    BtlFxTarget * r_ = sub_DllBattle_0007413C(&v.x, &v.z, model->m_188);
+                    { float k0 = 0.0f; v.Set(k0, -1.0f, model->m_18c, 0.0f);
+                     }BtlFxTarget * r_ = sub_DllBattle_0007413C(&v.x, &v.z, model->m_188);
                     Vec3 dir;
                     dir.x = v.x;
                     dir.y = v.y;

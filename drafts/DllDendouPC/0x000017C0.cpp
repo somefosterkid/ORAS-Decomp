@@ -167,7 +167,7 @@ extern "C" void sub_DllDendouPC_000017C0(u8 *arg0, s32 arg1) {
     temp_r8 = M2C_FIELD(&sp8, s32 *, 4);
     temp_r8_c2 = temp_r8;
     temp_r8_c = temp_r8_c2;
-    temp_fp = M2C_FIELD(&sp8, s32 *, 8);
+    { s32 rc = M2C_FIELD(&sp8, s32 *, 8); temp_fp = rc; }
     sub_DllDendouPC_00000198(M2C_FIELD(temp_r6, s32 *, 4), 1, 0x19, 1);
     temp_r0_2 = Step1(arg0_c, temp_fp, temp_r7, temp_r8_c, temp_r5, temp_r6);
     var_r6 = 0;

@@ -19,10 +19,17 @@ extern "C" void sub_main_001D8D40(Unk_sub_main_003ECBA8_Player *p);
 
 extern "C" void sub_main_003ECBA8(Unk_sub_main_003ECBA8_Self *self, u32 arg1, u32 arg2)
 {
+  u32 arg2_l = arg2;
+  u32 arg1_l = arg1;
+    s32 kept = 1;
     Unk_sub_main_003ECBA8_Code code(9);
+    int kHeldB = 0xB;
     {
         Unk_sub_main_003ECBA8_Param param;
-        sub_main_0048AC40(0xb, 0xb, &param);
+        {
+            s32 arg3_0 = kHeldB;
+            sub_main_0048AC40(arg3_0, kHeldB, &param);
+        }
     }
     s32 kind;
     switch (sub_main_001E87F8(self->m_23c->m_0, 1)) {
@@ -46,19 +53,18 @@ extern "C" void sub_main_003ECBA8(Unk_sub_main_003ECBA8_Self *self, u32 arg1, u3
         break;
     }
     if (self->m_23c->m_2c == 1) {
-        sub_main_001D6AF4(&self->m_24, arg2, &code, 1, self->m_240, kind, self->m_23c->m_24, arg1);
+        sub_main_001D6AF4(&self->m_24, arg2_l, &code, kept, self->m_240, kind, self->m_23c->m_24, arg1_l);
         sub_main_001DCCF0(&self->m_24);
     } else {
         s32 val = 0;
-        
-        sub_main_001D6AF4(&self->m_24, arg2, &code, val, self->m_240, kind, self->m_23c->m_24, arg1);
+        sub_main_001D6AF4(&self->m_24, arg2_l, &code, val, self->m_240, kind, self->m_23c->m_24, arg1_l);
     }
     Unk_sub_main_003ECBA8_List *list = self->m_23c->m_4[self->m_23c->m_24];
     for (u32 i = 0; i < sub_main_004C5018(list); i++) {
         sub_main_003B360C(sub_main_003B63DC(list, i));
     }
     sub_main_003B66C8(&self->m_24, self->m_23c->m_4[self->m_23c->m_24], 0);
-    sub_main_001DF258(&self->m_24, self->m_23c->m_0, arg1);
+    sub_main_001DF258(&self->m_24, self->m_23c->m_0, arg1_l);
     self->m_cc |= 0x10000;
     if (self->m_23c->m_2e == 1) {
         sub_main_001D8D40(&self->m_24);

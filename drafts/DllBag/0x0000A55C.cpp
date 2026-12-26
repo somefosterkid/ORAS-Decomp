@@ -14,7 +14,8 @@ static __forceinline u32 Res(Unk_DllBag_MainSystemView *view) { return sub_DllBa
 
 // opens the yes/no window
 extern "C" void sub_DllBag_0000A55C(Unk_DllBag_vtable_00015C68 *self) {
+    Unk_DllBag_vtable_00015C68 *self_s = self;
     Unk_DllBag_MainSystemView *view = self->m_58;
-    view->m_28 = new (self->m_5c.field_4, 1) Unk_main_sub_0035E5D8(self->m_5c.field_4, self->m_5c.field_8, Arc(view),
+    view->m_28 = new (self_s->m_5c.field_4, 1) Unk_main_sub_0035E5D8(self_s->m_5c.field_4, self_s->m_5c.field_8, Arc(view),
         Lower(view), Camera(view), Res(view), 0, 1, 0xA0, -10, 0, 0, 0);
 }

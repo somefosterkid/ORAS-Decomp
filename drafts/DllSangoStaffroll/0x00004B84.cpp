@@ -16,7 +16,7 @@ extern "C" void sub_DllSangoStaffroll_000006D0(nw::lyt::TextBox* box, void* font
 extern "C" void sub_DllSangoStaffroll_000006D8(u32 a, u32 b, u32 c);
 extern "C" s32 sub_DllSangoStaffroll_000006E0(const u16* text, void* font, s32 c);
 
-static __forceinline bool Ask1(u32 colorKind) {
+static __forceinline bool Ask1(const u32 &colorKind) {
     if (colorKind >= 4) {
         return true;
     }
@@ -50,28 +50,29 @@ void StaffrollTextBox::Setup(const u16* text, s32 x, s32 offsetX, s32 y, s32 ali
     material->SetColor(0, lowerBlack);
     material->SetColor(1, lowerWhite);
     void* font;
-    switch (data_DllSangoStaffroll_00006078[fontKind].type) {
+    const StaffrollFont *table1 = data_DllSangoStaffroll_00006078;
+    switch (table1[fontKind].type) {
     default:
         sub_DllSangoStaffroll_000001F0(0, 0, 0);
     case 0:
         font = sub_DllSangoStaffroll_000006C0();
         break;
     case 1:
-        font = sub_DllSangoStaffroll_000006C8();
+        { void* rc = sub_DllSangoStaffroll_000006C8(); font = rc; }
         break;
     }
     sub_DllSangoStaffroll_000006D0(m_upper, font);
     sub_DllSangoStaffroll_000006D0(m_lower, font);
     if (fontKind >= 4) {
-        sub_DllSangoStaffroll_000006D8(0, 0, 0);
+        { s32 arg1_0 = 0; s32 arg1_1 = 0; s32 arg1_2 = 0; sub_DllSangoStaffroll_000006D8(arg1_0, arg1_1, arg1_2); }
     }
-    const StaffrollFont& info = data_DllSangoStaffroll_00006078[fontKind];
+    const StaffrollFont& info = table1[fontKind];
     nw::lyt::PaneSize size;
     size.x = info.width;
     size.y = info.height;
     m_upper->SetFontSize(size);
     m_lower->SetFontSize(size);
-    if (data_DllSangoStaffroll_00006078[fontKind].type == 1) {
+    if (table1[fontKind].type == 1) {
         m_upper->SetCharSpace(1.0f);
         m_lower->SetCharSpace(1.0f);
     }
@@ -91,7 +92,7 @@ void StaffrollTextBox::Setup(const u16* text, s32 x, s32 offsetX, s32 y, s32 ali
         left -= width / 2;
         break;
     default:
-        sub_DllSangoStaffroll_000001F0(0, 0, 0);
+        { s32 arg1_0 = 0; s32 arg1_1 = 0; s32 arg1_2 = 0; sub_DllSangoStaffroll_000001F0(arg1_0, arg1_1, arg1_2); }
         break;
     }
     Vec3Init pos(left, y, 0.0f);

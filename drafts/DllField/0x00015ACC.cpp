@@ -19,24 +19,24 @@ extern "C" void sub_DllField_00091F5C(f32 *box, const f32 (*m)[4]);
 // The game expands the fixed-index rotation inline (sine table at 005A2B48, 65536-wrap loops)
 // and does not call a library rotation. The draft uses the library call as a placeholder.
 extern "C" void sub_DllField_00015ACC(Unk_sub_DllField_00015ACC_Arg0 *self) {
-    f32 sz;
+    BBox3 box;
     Vec3 scale;
     Vec3 rotate;
     Mtx34 rot;
-    Mtx33f r;
     Mtx34 world;
+    Mtx33f r;
     Vec3 pos;
     Mtx33f sr;
-    BBox3 box;
+    f32 sz;
     s32 r_ = sub_DllField_00000998(self->m_2C, &scale);
-    sub_DllField_000009A0(r_, self->m_2C, &rotate);
+    { Unk_main_vtable_005E118C * *g_2c = &self->m_2C; sub_DllField_000009A0(r_, (*g_2c), &rotate);
     nw::math::MTX34RotXYZFIdxCopy(&rot, true, NW_MATH_RAD_TO_FIDX(rotate.x), NW_MATH_RAD_TO_FIDX(rotate.y), NW_MATH_RAD_TO_FIDX(rotate.z));
     const Mtx34 * arg1_1 = &rot;
     sub_DllField_000009A8(&r, arg1_1);
     f32 sx = scale.x;
-    f32 sy = scale.y;
     sz = scale.z;
     sr.m[0][0] = r.m[0][0] * (scale.x);
+    f32 sy = scale.y;
     sr.m[0][1] = r.m[0][1] * sy;
     sr.m[0][2] = r.m[0][2] * sz;
     sr.m[1][0] = r.m[1][0] * sx;
@@ -61,5 +61,5 @@ extern "C" void sub_DllField_00015ACC(Unk_sub_DllField_00015ACC_Arg0 *self) {
     Unk_main_vtable_005E118C * arg2_1 = self->m_2C;
     sub_DllField_000009C0(&box, arg2_1);
     self->m_CC = box;
-    sub_DllField_00091F5C(&self->m_CC.min.x, world.m);
+    sub_DllField_00091F5C(&self->m_CC.min.x, world.m); }
 }

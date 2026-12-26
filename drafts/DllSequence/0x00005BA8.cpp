@@ -86,7 +86,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 
-extern "C" void sub_DllSequence_00005BA8(u8 *arg0) {
+extern "C" u8 * sub_DllSequence_00005BA8(u8 *arg0) {
     s32 var_ip;
     s32 var_ip_2;
     s32 var_r1;
@@ -140,4 +140,5 @@ M2C_FIELD(temp_r1, s32 *, 0x5C) =  kept;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;
     M2C_FIELD(arg0, s32 *, 0xF0) = 0;
     M2C_FIELD(arg0, s32 *, 0xF4) = 0;
+    return arg0;
 }

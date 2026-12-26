@@ -15,20 +15,21 @@ extern "C" s32 sub_main_003C4FF8(Unk_main_RecordCursor_003C4FF8 *self, s32 kind,
     const s32 *sizes = self->m_kinds->m_sizes;
     if (sizes == 0) {
         sub_removed(0, 0, 0);
-        return -1;
+    } else {
+        self->m_pos = *pos;
+        bool more = true;
+        do {
+            if (*(const s32 *)self->m_pos == -1) {
+                more = false;
+            } else {
+                sub_main_003C50B0(self, &head);
+                head.m_14 = 1;
+                *pos = self->m_pos + sizes[head.m_kind];
+                if (head.m_kind == kind)
+                    return head.m_4;
+                self->m_pos += sizes[head.m_kind];
+            }
+        } while (more);
     }
-    self->m_pos = *pos;
-    bool more = true;
-    do {
-        if (*(const s32 *)self->m_pos == -1) {
-            more = false;
-        } else {
-            sub_main_003C50B0(self, &head);
-            head.m_14 = 1;
-            *pos = self->m_pos + sizes[head.m_kind];
-            if (head.m_kind == kind)
-                return head.m_4;
-            self->m_pos += sizes[head.m_kind];
-        }
-    } while (more);
+    return -1;
 }

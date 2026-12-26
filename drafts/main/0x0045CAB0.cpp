@@ -48,8 +48,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -100,43 +98,49 @@ static inline void TwinHeld(s32 arg0, s32 var_r1, int kHeld)
 }
 
 extern "C" void sub_main_0045CAB0(s32 arg0, s32 arg1, s32 arg2) {
+    s32 arg1_c32;
+    s32 h3 = arg0;
     s32 temp_r0;
-    s32 i;
-    s32 j;
-    s32 idx;
+    
+    
     s32 w0;
     s32 w1;
     s32 w2;
     u8 *var_r6;
-    u8 *src;
-    u8 *dst;
-    temp_r0 = sub_main_004F2D98(0x168, arg2, 1);
+    
+    {
+        temp_r0 = sub_main_004F2D98(0x168, arg2, 1);
+    }
     if (temp_r0 == 0) {
         var_r6 = 0;
     } else {
         var_r6 = (u8 *)(sub_main_0010018C(temp_r0, &sub_main_00120E20, 0xC, 0x1E));
     }
     sub_00145334(var_r6, (const void *)(arg0 + 0x2BC), 0x168);
-    i = 0;
-    j = 0;
+    s32 i = 0;
+    s32 j = 0;
     for (i = 0; i < 0x1E; i += 2) {
-        M2C_FIELD((arg0 + (j * 0xC)), s32 *, 0x2BC) = 0xFF;
+        M2C_FIELD((h3 + (j * 0xC)), s32 *, 0x2BC) = 0xFF;
         j += 1;
         M2C_FIELD((arg0 + (j * 0xC)), s32 *, 0x2BC) = 0xFF;
         j += 1;
     }
+    arg1_c32 = arg1;
     for (i = 0; i < 0x1E; i++) {
-        idx = M2C_FIELD((arg1 + i), u8 *, 0);
-        if (idx == 0x1E) {
+        s32 h1 = arg1_c32;
+        s32 h4 = h1;
+        if (M2C_FIELD((h4 + i), u8 *, 0) == 0x1E) {
             break;
         }
-        src = var_r6 + (idx * 0xC);
-        dst = (u8 *)(arg0 + (i * 0xC));
+        u8 * dst = (u8 *)(arg0 + (i * 0xC));
+        u8 * h0 = dst;
+        u8 * src = var_r6 + (M2C_FIELD((arg1_c32 + i), u8 *, 0) * 0xC);
         {
             s32 *at = &M2C_FIELD(dst, s32 *, 0x2C4);
             *at = (s32) M2C_FIELD(src, s32 *, 8);
         }
-        *(s64 *)((u8 *)(dst) + 0x2BC) = *(s64 *)((u8 *)(src) + 0x0);
+        u8 * h2 = h0;
+        *(s64 *)((u8 *)(h2) + 0x2BC) = *(s64 *)((u8 *)(src) + 0x0);
     }
     _ZdaPv(var_r6);
     return;

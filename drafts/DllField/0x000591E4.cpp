@@ -24,9 +24,10 @@ extern "C" s32 sub_DllField_000591E4(void *ctx, const s32 *params)
     u32 z = params_in[7];
     Unk_DllField_Work591E4 * work_in = work;
     u8 f = params_in[5];
+    const s32 h0 = params_in[3];
     {
         u16 d = params_in[8];
-        Request(work_in, params_in[1], params_in[2], params_in[3], d, params_in[4], f, x, z);
+        Request(work_in, params_in[1], params_in[2], h0, d, params_in[4], f, x, z);
     }
     return 0;
 }

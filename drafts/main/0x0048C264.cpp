@@ -96,7 +96,7 @@ extern "C" void sub_main_0048C264(u8 *arg0, f32 arg_s0) {
             M2C_FIELD(M2C_FIELD(obj, u8 **, 0), s32 (**)(u8 *, u32, s32, f32 *), 0x54)(obj, var_r4, var_r7, &sp0[0]);
             sp0[3] = 1.0f - arg_s0;
             obj = M2C_FIELD(temp_r5, u8 **, 4);
-            M2C_FIELD(M2C_FIELD(obj, u8 **, 0), s32 (**)(u8 *, u32, s32, f32 *), 0x50)(obj, var_r4, var_r7, &sp0[0]);
+            M2C_FIELD(M2C_FIELD(obj, u8 **, 0), void (**)(u8 *, u32, s32, f32 *), 0x50)(obj, var_r4, var_r7, &sp0[0]);
             sp0[0] = 0.0f;
             sp0[1] = 0.0f;
             sp0[2] = 0.0f;

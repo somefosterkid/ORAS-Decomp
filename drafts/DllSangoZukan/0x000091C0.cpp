@@ -31,7 +31,7 @@ extern "C" void sub_DllSangoZukan_000091C0(Unk_sub_DllSangoZukan_00018464_Arg0 *
         int i = 0;
         const u8 *b = a - 0x3A0;
         do {
-            sub_DllSangoZukan_00018464(self, *(const u32 *)(b + i * 0x14), *(const u32 *)(a + i * 0x38), 1);
-        } while (++i < 10);
+            { const u32 ld0 = *(const u32 *)(b + i * 0x14); const u32 ld1 = *(const u32 *)(a + i * 0x38); sub_DllSangoZukan_00018464(self, ld0, ld1, 1);
+         }} while (++i < 10);
     }
 }

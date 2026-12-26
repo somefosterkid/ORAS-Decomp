@@ -107,6 +107,7 @@ static inline void TwinHeld(s32 kHeld)
 
 static __forceinline void Piece1(Vec3 *twinVec) { twinVec[4].Set(90.0f, 0.0f, 0.0f); }
 static __forceinline void Piece2(Vec3 *twinVec) { twinVec[3].Set(44.0f, -68.0f, 0.0f); }
+static __forceinline void Part1(Vec3 *twinvec_1, Vec3 &sp54_1) { twinvec_1 [ 2 ] . Set ( 44.0f , - 68.0f , 0.0f ) ; twinvec_1 [ 3 ] . Set ( 136.0f , - 68.0f , 0.0f ) ; sp54_1 . Set ( 160.0f , 22.0f , 0.0f ) ; }
 extern "C" u8 *sub_DllPorocCase_00004E90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     Vec3 twinVec[5];
@@ -150,9 +151,7 @@ extern "C" u8 *sub_DllPorocCase_00004E90(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     sub_DllPorocCase_0000079C(val, (s32 *)&twinVec[1], &sp30, (s32 *)&twinVec[2], val_4, sp54_at, val_2);
     twinVec[0].Set(90.0f, 0.0f, 0.0f);
     sp30.Set(20.0f, 22.0f, 0.0f);
-    twinVec[2].Set(44.0f, -68.0f, 0.0f);
-    twinVec[3].Set(136.0f, -68.0f, 0.0f);
-    sp54.Set(160.0f, 22.0f, 0.0f);
+    Part1(twinVec, sp54);
     twinVec[4].Set(90.0f, 74.0f, 0.0f);
     // the 13-word call is not yet mapped; the stack words are the ones the listing stores at [sp] .. [sp+0x18]
     s32 * val_3 = (s32 *)&twinVec[3];

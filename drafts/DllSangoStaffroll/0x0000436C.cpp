@@ -23,16 +23,22 @@ extern "C" nw::lyt::TextBox *sub_DllSangoStaffroll_00000650(Unk_DllSangoStaffrol
 extern "C" const u32 data_DllSangoStaffroll_0000643C[2][20];
 extern "C" Unk_DllSangoStaffroll_Statics_0000436C data_DllSangoStaffroll_00008798;
 
-static __forceinline nw::lyt::PaneImpl *Root(Unk_DllSangoStaffroll_Layout *layout, s32 index)
-{
+static __forceinline nw::lyt::PaneImpl *Root_1(Unk_DllSangoStaffroll_Layout *layout) {
     nw::lyt::PaneImpl *root = 0;
-    for (nw::lyt::PaneImpl *pane = sub_DllSangoStaffroll_00000648(layout, index); pane != 0; pane = pane->m_parent) {
+    for (nw::lyt::PaneImpl *pane = sub_DllSangoStaffroll_00000648(layout, 2); pane != 0; pane = pane->m_parent) {
+        root = pane;
+    }
+    return root;
+}
+static __forceinline nw::lyt::PaneImpl *Root_2(Unk_DllSangoStaffroll_Layout *layout) {
+    nw::lyt::PaneImpl *root = 0;
+    for (nw::lyt::PaneImpl *pane = sub_DllSangoStaffroll_00000648(layout, 0x2F); pane != 0; pane = pane->m_parent) {
         root = pane;
     }
     return root;
 }
 
-static __forceinline void Step1(Unk_DllSangoStaffroll_View *lowerView) {
+static __forceinline void Step1(Unk_DllSangoStaffroll_View *const &lowerView) {
     if (!(data_DllSangoStaffroll_00008798.m_0 & 1) && sub_DllSangoStaffroll_00000628(&data_DllSangoStaffroll_00008798.m_0)) {
         lowerView->Init(1.0f, -1.0f, 0.0f);
         sub_DllSangoStaffroll_00000630(&data_DllSangoStaffroll_00008798.m_0);
@@ -41,11 +47,11 @@ static __forceinline void Step1(Unk_DllSangoStaffroll_View *lowerView) {
 static __forceinline nw::lyt::TextBox * Call1(Unk_DllSangoStaffroll_Layout * a0, const u32 &a1) { return sub_DllSangoStaffroll_00000650(a0, a1); }
 void Unk_DllSangoStaffroll_vtable_00006650::Load()
 {
-    s32 kept = 1;
-    s32 kept_2 = 1;
     m_44.m_c = 0;
     void *file = sub_DllSangoStaffroll_00000410(m_10.m_4);
     void *system = sub_DllSangoStaffroll_000003E0(m_10.m_c);
+    s32 kept_2 = 1;
+    s32 kept = 1;
     switch (m_44.m_8) {
     case 0:
         sub_DllSangoStaffroll_000005F0(file, m_4, 0xE5, 0);
@@ -82,13 +88,13 @@ void Unk_DllSangoStaffroll_vtable_00006650::Load()
             }
             m_24.m_upper = sub_DllSangoStaffroll_00000638(system, m_24.m_resource, 1, 0, 0, 0, upperView, kept, 0, 0);
             sub_DllSangoStaffroll_00000640(m_24.m_upper, 0);
-            m_24.m_upperRoot = Root(m_24.m_upper, 2);
+            m_24.m_upperRoot = Root_1(m_24.m_upper);
             m_24.m_upperPane = sub_DllSangoStaffroll_00000648(m_24.m_upper, 2);
             Unk_DllSangoStaffroll_View *lowerView = &data_DllSangoStaffroll_00008798.m_30;
             Step1(lowerView);
             m_24.m_lower = sub_DllSangoStaffroll_00000638(system, m_24.m_resource, 3, 0, 0, 0, lowerView, kept_2, 0, 0);
             sub_DllSangoStaffroll_00000640(m_24.m_lower, 0);
-            m_24.m_lowerRoot = Root(m_24.m_lower, 0x2F);
+            m_24.m_lowerRoot = Root_2(m_24.m_lower);
             m_24.m_lowerPane = sub_DllSangoStaffroll_00000648(m_24.m_lower, 0x2F);
             for (s32 i = 0; i < 20; i++) {
                 m_texts[i] = new (m_4) app::sango_staffroll::StaffrollTextBox( sub_DllSangoStaffroll_00000650(m_24.m_upper, data_DllSangoStaffroll_0000643C[0][i]), Call1(m_24.m_lower, data_DllSangoStaffroll_0000643C[1][i]));

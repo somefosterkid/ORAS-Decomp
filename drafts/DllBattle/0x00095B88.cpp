@@ -175,8 +175,7 @@ __softfp Unk_DllBattle_vtable_000E5B10::Unk_DllBattle_vtable_000E5B10(Unk_main_H
     m_118 = new (heap2) Unk_main_Sheet0034CE9C(heap2, device, 4, 0x2D);
     for (u8 i = 0; i < 4; i++) {
         const Unk_DllBattle_CategoryRow20 &r = data_DllBattle_000D8E6C[i];
-        const s32 &k = 0;
-        sub_DllBattle_00001720(m_118, m_c, i, m_110, r.m_0, r.m_8, r.m_9, r.m_a, r.m_b, r.m_c, k);
+        sub_DllBattle_00001720(m_118, m_c, i, m_110, r.m_0, r.m_8, r.m_9, r.m_a, r.m_b, r.m_c, 0);
         if (!m_20 || !m_20->vf13()) {
             sub_DllBattle_000016D8(m_118, i, r.m_10);
         }

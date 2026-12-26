@@ -24,6 +24,7 @@ extern "C" void sub_DllPorocCase_00000BEC(void *p, s32 n);
 extern "C" s32 sub_DllPorocCase_00009184(Unk_PorocCase_Bb14Child *child);
 extern "C" Unk_PorocCase_Bb14Child *sub_DllPorocCase_0000ABB8(void *mem, Unk_PorocCase_Bb14ListParam *param);
 
+static __forceinline void Part1(Unk_PorocCase_Bb14List *obj1, s32 count_1) { obj1-> m_count = count_1 ; }
 extern "C" void sub_DllPorocCase_0000BB14(Unk_PorocCase_Bb14 *self, Unk_PorocCase_Bb14Arg *arg) {
     void *p;
     u32 n;
@@ -42,15 +43,17 @@ extern "C" void sub_DllPorocCase_0000BB14(Unk_PorocCase_Bb14 *self, Unk_PorocCas
     {
         Unk_Rec20_003660DC rec = data_DllPorocCase_00010000.m_348;
         if (!self->m_EC) {
-            p = sub_DllPorocCase_000001AC(0x30, arg->m_4);
+            { s32 arg1_0 = 0x30; p = sub_DllPorocCase_000001AC(arg1_0, arg->m_4); }
+            Unk_PorocCase_Bb14Arg * arg_in = arg;
             if (p) {
-                p = sub_DllPorocCase_00000514(p, arg->m_4, sub_DllPorocCase_0000021C(self), &rec, 0, 0, 0);
+                p = sub_DllPorocCase_00000514(p, arg_in->m_4, sub_DllPorocCase_0000021C(self), &rec, 0, 0, 0);
             }
-            sub_DllPorocCase_0000051C(self->m_EC = p, 0);
+            void * arg1_0 = self->m_EC = p;
+            sub_DllPorocCase_0000051C(arg1_0, 0);
         }
     }
     if (self->m_11E < 0) {
-        self->m_128.m_count = self->m_124->m_count;
+        Part1(&self->m_128, self->m_124->m_count);
         n = self->m_124->m_count;
         for (i = 0; i < n; i++) {
             self->m_128.m_entries[i].m_0 = self->m_124->m_entries[i].m_0;
@@ -89,7 +92,7 @@ extern "C" void sub_DllPorocCase_0000BB14(Unk_PorocCase_Bb14 *self, Unk_PorocCas
         param.m_4 = sub_DllPorocCase_00000504(self, 0);
         param.m_8 = sub_DllPorocCase_0000050C(sub_DllPorocCase_0000043C());
         param.m_C = data_DllPorocCase_0000F2C4;
-        param.m_10 = 0x27;
+        param.m_10 = 0xA0;
         const u8 (*table)[0x18] = data_DllPorocCase_0000F858;
         param.m_14 = table[0];
         param.m_18 = data_DllPorocCase_0000F858[1];

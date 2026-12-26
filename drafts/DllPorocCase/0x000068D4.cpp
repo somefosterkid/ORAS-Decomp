@@ -68,37 +68,40 @@ static __forceinline s32 FindIndex(u32 value)
 
 extern "C" void sub_DllPorocCase_000068D4(Unk_DllPorocCase_Case68D4 *self, const Unk_DllPorocCase_List68D4 *list, const Unk_DllPorocCase_Entry68D4 *entry)
 {
+            f32 next;
+            f32 prev;
     sub_DllPorocCase_0000073C(self);
     switch (self->m_38c) {
     case 1:
         {
-            f32 prev = self->m_39c;
-            f32 next = prev + 1.0f;
-            if (prev <= 0.0f && next > 0.0f) {
+            prev = self->m_39c;
+            f32 prev_l = prev;
+            next = prev_l + 1.0f;
+            if (prev_l <= 0.0f && next > 0.0f) {
                 sub_DllPorocCase_000006F4(0x60068, 0, -1, 0);
             }
-            if (prev <= 35.0f && next > 35.0f) {
+            if (prev_l <= 35.0f && next > 35.0f) {
                 sub_DllPorocCase_000006F4(0x60069, 0, -1, 0);
             }
-            if (prev <= 160.0f && next > 160.0f) {
+            if (prev_l <= 160.0f && next > 160.0f) {
                 sub_DllPorocCase_000008A4(0x60069, 0, -1);
             }
-            if (prev <= 70.0f && next > 70.0f) {
+            if (prev_l <= 70.0f && next > 70.0f) {
                 sub_DllPorocCase_000006F4(0x6006A, 0, -1, 0);
             }
-            if (prev <= 100.0f && next > 100.0f) {
+            if (prev_l <= 100.0f && next > 100.0f) {
                 sub_DllPorocCase_000006F4(0x6006A, 0, -1, 0);
             }
-            if (prev <= 130.0f && next > 130.0f) {
+            if (prev_l <= 130.0f && next > 130.0f) {
                 sub_DllPorocCase_000006F4(0x6006A, 0, -1, 0);
             }
-            if (prev <= 160.0f && next > 160.0f) {
+            if (prev_l <= 160.0f && next > 160.0f) {
                 sub_DllPorocCase_000006F4(0x6006B, 0, -1, 0);
             }
-            if (prev <= 197.0f && next > 197.0f) {
+            if (prev_l <= 197.0f && next > 197.0f) {
                 sub_DllPorocCase_000006F4(0x60074, 0, -1, 0);
             }
-            if (prev <= 220.0f && next > 220.0f) {
+            if (prev_l <= 220.0f && next > 220.0f) {
                 sub_DllPorocCase_00000784(self->m_5c, 0, 2, 1, 1);
             }
             self->m_39c = next;

@@ -55,33 +55,46 @@ static __forceinline void Reject(Vec3 &v, const Vec3 &n, f32 d) {
     v.z = z;
 }
 
-extern "C" s8 sub_main_004D9684(Unk_main_vtable_005DF43C *self, field_RailLocation *loc, const field_RailMover *mover, const Vec3 *start,
-                                 f32 moveZ, f32 moveX, Vec3 *pos, void *a1, void *a2, void *a3, s32 crossLines) {
-    const Vec3 * start_in = start;
-    field_RailLocation oldLoc;
-    oldLoc = mover->loc;
-    Vec3 from;
-    from = *start_in;
-    Vec3 move;
+static __forceinline void Step1(const field_RailMover *mover, f32 moveZ, f32 moveX, Vec3 &move) {
     move.x = moveX;
     move.y = 0.0f;
     move.z = moveZ;
     if (mover->up.y < 0.999f) {
         f32 d = Dot(move, mover->up);
-        Reject(move, mover->up, d);
+        {
+            const Vec3 &n = mover->up;
+            f32 x = move.x - n.x * d;
+            f32 y = move.y - n.y * d;
+            f32 z = move.z - n.z * d;
+            move.x = x;
+            move.y = y;
+            move.z = z;
+        }
     }
+}
+extern "C" u8 sub_main_004D9684(Unk_main_vtable_005DF43C *self, field_RailLocation *loc, const field_RailMover *mover, const Vec3 *start,
+                                 f32 moveZ, f32 moveX, Vec3 *pos, void *a1, void *a2, void *a3, s32 crossLines) {
+    field_RailPoint *next;
+    Vec3 move;
+    const Vec3 * start_in = start;
+    field_RailLocation oldLoc;
+    oldLoc = mover->loc;
+    Vec3 from;
+    from = *start_in;
+    Vec3 to;
+    Step1(mover, moveZ, moveX, move);
     Add(*pos, from, move);
     Vec3 * pos_in = pos;
     Unk_main_vtable_005DF43C * self_in = self;
     s32 result = sub_main_004DAAF8(self_in, loc, pos_in, &oldLoc);
     if (result) {
-        field_RailLine *line = 0;
         field_RailShift *shift = 0;
         field_RailLine *side = 0;
+        field_RailLine *line = 0;
         if (!sub_main_004D7A00(self, loc, &line, &side, &shift)) {
             side = 0;
-            line = 0;
             shift = 0;
+            line = 0;
         }
         if (crossLines && loc->m_0 != oldLoc.m_0 && line) {
             field_RailLine *oldLine = sub_main_004D551C(self, oldLoc.m_0);
@@ -98,8 +111,8 @@ extern "C" s8 sub_main_004D9684(Unk_main_vtable_005DF43C *self, field_RailLocati
                     field_RailPoint *point = sub_main_004D5D90(self, id, line->m_4);
                     Vec4 plane;
                     Vec3 up;
+                    Vec3 edge;
                     if (point) {
-                        Vec3 edge;
                         Copy(edge, point->edgeA);
                         Copy(up, point->up);
                         Vec3 normal;
@@ -112,18 +125,18 @@ extern "C" s8 sub_main_004D9684(Unk_main_vtable_005DF43C *self, field_RailLocati
                         base.x = part0;
                         base.y = part1;
                         base.z = part2;
-                        plane = Vec4Init(normal.x, normal.y, normal.z, -(normal.x * base.x + normal.y * base.y + normal.z * base.z));
-                        Vec3 to = *pos;
+                        plane = Vec4Init(normal.x, normal.y, normal.z, -((normal.x * base.x) + (normal.z * base.z) + (normal.y * base.y)));
+                        to = *pos;
                         Vec3 hit;
                         if (sub_main_004D02C4(&plane, &hit, &from, &to) || sub_main_004D02C4(&plane, &hit, &to, &from)) {
-                            field_RailPoint *next = sub_main_004D5D90(self, forward ? line->to : line->from, line->m_4);
+                            next = sub_main_004D5D90(self, forward ? line->to : line->from, line->m_4);
+                            field_RailLocation newLoc;
+                            Vec3 dir;
                             if (next) {
                                 f32 dx = to.x - hit.x;
                                 f32 dz = to.z - hit.z;
                                 f32 rest = sqrtf(dx * dx + ((f32) (to.y - hit.y)) * ((f32) (to.y - hit.y)) + dz * dz);
-                                Vec3 dir;
-                                field_RailPoint * next_in = next;
-                                dir.Set(next_in->pos.x - point->pos.x, next_in->pos.y - point->pos.y, next_in->pos.z - point->pos.z);
+                                dir.Set(next->pos.x - point->pos.x, next->pos.y - point->pos.y, next->pos.z - point->pos.z);
                                 f32 k = rest / sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
                                 dir.x *= k;
                                 dir.y *= k;
@@ -131,8 +144,9 @@ extern "C" s8 sub_main_004D9684(Unk_main_vtable_005DF43C *self, field_RailLocati
                                 dir.x += hit.x;
                                 dir.y += hit.y;
                                 dir.z += hit.z;
-                                field_RailLocation newLoc;
-                                if (sub_main_004DAAF8(self, &newLoc, &dir, loc)) {
+                                field_RailLocation * arg3_1 = &newLoc;
+                                field_RailLocation * arg3_3 = loc;
+                                if (sub_main_004DAAF8(self, arg3_1, &dir, arg3_3)) {
                                     *pos = dir;
                                     *loc = newLoc;
                                 }
@@ -143,7 +157,10 @@ extern "C" s8 sub_main_004D9684(Unk_main_vtable_005DF43C *self, field_RailLocati
             }
         }
         if (side) {
-            sub_main_004DAD6C(self, loc, side, shift, pos, &move);
+            field_RailLine * arg1_2 = side;
+            field_RailLocation * arg2_1 = loc;
+            field_RailLine * arg2_2 = arg1_2;
+            sub_main_004DAD6C(self, arg2_1, arg2_2, shift, pos, &move);
         }
         if (Ask1(a3, a2, a1)) {
             if (!sub_main_004DAF18(self, a3, a2, a1, 0, loc)) {
@@ -153,5 +170,6 @@ extern "C" s8 sub_main_004D9684(Unk_main_vtable_005DF43C *self, field_RailLocati
     } else {
         sub_main_004DAF18(self, a3, a2, a1, pos, loc);
     }
-    return result;
+    s32 result_in1 = result;
+    return result_in1;
 }

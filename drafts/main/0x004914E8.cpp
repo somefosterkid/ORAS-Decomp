@@ -38,7 +38,8 @@ extern "C" void sub_main_004914E8(Unk_main_struct_00491370 *self, f32 angle)
     nw::math::Mtx34Words transNeg;
     Vec3 offset;
     Vec4 q;
-    sub_002DB22C(&rot, &up, self->m_24 * (256.0f / 360.0f));
+    Vec3Init* a_11 = &up;
+    sub_002DB22C(&rot, a_11, self->m_24 * (256.0f / 360.0f));
     nw::math::QUATRotAxisRad(&q, &self->m_28, angle * -0.017453292f);
     nw::math::QUATToMTX34(&hinge, &q);
     Mtx34 *hinge_at = &hinge;

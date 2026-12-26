@@ -85,18 +85,20 @@ extern "C" s32 sub_main_0048F3F0(u8 *a0);
 extern "C" s32 sub_main_004902C4(u8 *a0);
 
 extern "C" s32 sub_main_00490F74(Unk_sub_main_00490F74_Arg0 *arg0, f32 arg_s0, f32 arg_s1) {
+  f32 arg_s1_c = arg_s1;
+  f32 arg_s0_c = arg_s0;
   Unk_sub_main_00490F74_Arg0 * arg0_l = arg0;
-  f32 arg_s0_l = arg_s0;
+  f32 arg_s0_l = arg_s0_c;
     {
         f32 var_s16 = 1.0f;
-        f32 var_s0;
-        f32 var_s17;
-        u32 var_r4;
+        
+        
+        
         if (arg0_l->m_2c == 0.0f) {
-            f32 quot = arg_s1 / arg_s0_l;
+            f32 quot = arg_s1_c / arg_s0_l;
             M2C_FIELD(arg0_l->m_0, void (**)(u8 *, f32), 0x3C)((u8 *)arg0_l, var_s16);
             if (arg0_l->m_64 != 0) {
-                f32 arg_s1_in = arg_s1;
+                f32 arg_s1_in = arg_s1_c;
                 f32 var_s1 = (arg_s1_in != 0.0f) ? quot : 0.0f;
                 u32 temp_s0 = (u32) var_s1;
                 if (arg0_l->m_f9 != 0) {
@@ -109,16 +111,16 @@ extern "C" s32 sub_main_00490F74(Unk_sub_main_00490F74_Arg0 *arg0, f32 arg_s0, f
             }
         }
         if (arg0_l->m_99 != 0) {
-            var_s0 = arg0_l->m_2c + arg_s0_l;
+            f32 var_s0 = arg0_l->m_2c + arg_s0_l;
             arg0_l->m_2c = var_s0;
-            if (var_s0 > arg_s1) {
-                var_s0 = arg_s1;
+            if (var_s0 > arg_s1_c) {
+                var_s0 = arg_s1_c;
             }
             arg0_l->m_2c = var_s0;
             if (var_s0 > 0.0f) {
-                var_s16 = (var_s0 / arg_s1) * var_s16;
+                var_s16 = (var_s0 / arg_s1_c) * var_s16;
             }
-            var_r4 = 0;
+            u32 var_r4 = 0;
             do {
                 f32 scaled = arg0_l->m_10c[var_r4] * var_s16;
                 s32 handle = arg0_l->m_54[var_r4];
@@ -127,12 +129,12 @@ extern "C" s32 sub_main_00490F74(Unk_sub_main_00490F74_Arg0 *arg0, f32 arg_s0, f
                 }
                 var_r4 += 1;
             } while (var_r4 < 4U);
-            var_s17 = (var_s16 - 0.5f) * 2.0f;
+            f32 var_s17 = (var_s16 - 0.5f) * 2.0f;
             if (var_s17 < 0.0f) {
                 var_s17 = 0.0f;
             }
             arg0_l->m_d0 = arg0_l->m_d4 * var_s17;
-            if (arg0_l->m_2c >= arg_s1) {
+            if (arg0_l->m_2c >= arg_s1_c) {
                 arg0_l->m_2c = 0.0f;
                 return 1;
             }

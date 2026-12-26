@@ -107,8 +107,7 @@ extern "C" void sub_DllField_000A8034(u8 *arg0) {
     u32 var_r4;
     u8 *temp_r0;
     u8 *temp_r4;
-    u8 *temp_r6;
-    sub_DllField_000743A0(M2C_FIELD(arg0, u8 **, 0x10), data_DllField_000FB86C, 1);
+    { s32 arg1_2 = 1; sub_DllField_000743A0(M2C_FIELD(arg0, u8 **, 0x10), data_DllField_000FB86C, arg1_2); }
     temp_r4 = M2C_FIELD(arg0, u8 **, 0x10);
     {
         int k0 = 0xF6;
@@ -138,7 +137,7 @@ extern "C" void sub_DllField_000A8034(u8 *arg0) {
     Unk_DllField_WorkSlot *slots = M2C_FIELD(arg0_c96, Unk_DllField_SlotWork **, 0x10)->m_98;
     for (var_r4 = 0; var_r4 < 2; var_r4++) {
         sub_DllField_000741C4(M2C_FIELD(arg0, u8 **, 0x10), (var_r4 * 0x1C) + data_DllField_000FA908, &slots[var_r4 + 1], sub_DllField_00074310(M2C_FIELD(arg0, u8 **, 0x10), 0xF6, 0), 1);
-        sub_DllField_00001280(M2C_FIELD(arg0, Unk_DllField_SlotWork **, 0x10)->Get(var_r4 + 1), 0);
+        { s32 arg1_1 = 0; sub_DllField_00001280(M2C_FIELD(arg0, Unk_DllField_SlotWork **, 0x10)->Get(var_r4 + 1), arg1_1); }
     }
     {
         int k7 = 0x29;

@@ -81,11 +81,11 @@ static __forceinline Unk_main_vtable_005DE89C *GetMember(Unk_DllBag_DragScene *s
 
 static __forceinline void ReadTouch(Unk_DllBag_DragScene *self)
 {
-    Unk_DllBag_DragWork *work = self->m_58;
     u16 x;
     u16 y;
+    Unk_DllBag_DragWork *work = self->m_58;
     Unk_main_flow_00340404_A1 *panel = work->m_4->m_10;
-        sub_DllBag_00000258(panel, &y, &x);
+    sub_DllBag_00000258(panel, &y, &x);
     Unk_DllBag_D9E8_Obj *view = work->m_0;
     sub_DllBag_00000570(view->m_8, 2, 0, x, y);
     work->m_36 = x;
@@ -103,6 +103,13 @@ static __forceinline bool IsTabTouched(Unk_DllBag_D9E8_Obj *view, s32 x, s32 y)
 }
 
 static __forceinline bool Same1(Unk_DllBag_DragWork *work, s32 form) { u32 lhs = sub_DllBag_000003F8(work->m_58); u32 rhs = form; return lhs != rhs; }
+static __forceinline bool IsZero_00000388_2(Unk_main_vtable_005DE89C *p) {
+    if (sub_DllBag_00000388(p, 2) == 0) {
+        return true;
+    }
+    return false;
+}
+
 extern "C" s32 sub_DllBag_0000DB64(Unk_DllBag_DragScene *self)
 {
     Unk_DllBag_DragEnv *env = &self->m_8;
@@ -122,7 +129,7 @@ extern "C" s32 sub_DllBag_0000DB64(Unk_DllBag_DragScene *self)
         u32 slot = FindTouchedSlot(self, work->m_36, work->m_38);
         if (slot != 0xFFFFFFFF && slot != work->m_5e) {
             Unk_main_vtable_005DE89C *mon = GetMember(self, slot);
-            if (sub_DllBag_00000388(mon, 2)) {
+            if (!IsZero_00000388_2(mon)) {
                 Vec3Ret back = GetIconPos(work->m_0, work->m_5e);
                 return sub_DllBag_00008CF4(self, back, work->m_5e, 0, 0.0f, 0, -1, 0x35);
             }
@@ -173,7 +180,7 @@ extern "C" s32 sub_DllBag_0000DB64(Unk_DllBag_DragScene *self)
                     sub_DllBag_000005B0(env->m_10, work->m_58, 1);
                     work->m_124 = 1;
                 }
-                if (env->m_34 == pocket) {
+                { u32 *g_34 = &env->m_34; if ((*g_34) == pocket) {
                     f32 top;
                     sub_DllBag_000002D0(work->m_14, 0, &top);
                     u32 index = (u32)top + row;
@@ -188,8 +195,8 @@ extern "C" s32 sub_DllBag_0000DB64(Unk_DllBag_DragScene *self)
                 } else {
                     Vec3Ret tab = GetTabPos(work, pocket);
                     return sub_DllBag_00008CF4(self, tab, 0xFF, 0, 0.0f, 0, -1, 0x35);
-                }
-            }
+                } }
+}
             Vec3Ret back = GetIconPos(work->m_0, work->m_5e);
             return sub_DllBag_00008CF4(self, back, work->m_5e, 0, 0.0f, 0, -1, 0x34);
         }

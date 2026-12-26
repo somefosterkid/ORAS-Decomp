@@ -18,8 +18,8 @@ static inline s32 Round(double v)
 static inline s32 AddPeak(s32 *xs, s32 *ys, f32 *values, s32 n, s32 x, s32 y, f32 value, s32 max, s32 order)
 {
     if (n == 0) {
-        xs[0] = x;
         ys[0] = y;
+        xs[0] = x;
         values[0] = value;
         n = 1;
     } else {
@@ -81,6 +81,7 @@ static inline void PutPoint(double *d, s32 x, s32 y, const Unk_DllKawaigari_Grey
 extern "C" s32 sub_DllKawaigari_0000EC28(const Unk_DllKawaigari_GreyImage *src, Unk_DllKawaigari_PointListD *points,
                                          Unk_DllKawaigari_ShapeWork *work)
 {
+    double scale;
     const Unk_DllKawaigari_ContourLink *links = points->m_links;
     if (links[27].m_id4 != 0x40100 || links[29].m_id4 != 0x40104 || links[28].m_id4 != 0x41102 || links[30].m_id4 != 0x42106 || links[31].m_id4 != 0x50100 || links[34].m_id4 != 0x4020C || links[32].m_id4 != 0x40208 || links[33].m_id4 != 0x4120A || links[35].m_id4 != 0x4220E || links[36].m_id4 != 0x50201) {
         sub_DllKawaigari_000001C8();
@@ -117,7 +118,7 @@ extern "C" s32 sub_DllKawaigari_0000EC28(const Unk_DllKawaigari_GreyImage *src, 
                 return -1;
             }
             s32 state = -1;
-            double scale = 5.0 / (double)h;
+            scale = 5.0 / (double)h;
             minX -= 10;
             minY -= 5;
             w += 20;
@@ -175,7 +176,7 @@ extern "C" s32 sub_DllKawaigari_0000EC28(const Unk_DllKawaigari_GreyImage *src, 
                         work->m_eye[i].m_found = 0;
                     }
                     s32 tx = Round((double)(work->m_eye[4].m_x - cx) * scale + (double)halfW);
-                    s32 ty = Round((double)(work->m_eye[4].m_y - cy) * scale + (double)halfH);
+                    s8 ty = Round((double)(work->m_eye[4].m_y - cy) * scale + (double)halfH);
                     s32 k_2 = 4;
                     f32 k_3 = 0.4f;
                     s32 n = FindNearest(work->m_maxima.m_x, work->m_maxima.m_y, work->m_maxima.m_value, work->m_maxima.m_count, tx, ty, k_2, k_3);

@@ -1,8 +1,9 @@
 //! 0x003A4A38 sub_main_003A4A38
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include "Unk_main_vtable_005DE34C.h"
+#include "Unk_main_vtable_005DE35C.h"
+#include "main/Unk_main_FileWork_0036C294.h"
+#include "Unk_main_TimeSpan.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -78,74 +79,44 @@ typedef s64 M2C_UNK64;
 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
+extern "C" Unk_main_vtable_005DE35C * sub_main_004CB1E4(const void *);
 
+extern "C" void sub_main_00139DA4(void *p);
+extern "C" void sub_main_00133218(Unk_main_TimeSpan span);
+extern "C" s32 sub_main_002B9578(Unk_main_vtable_005DADA0 *obj);
 
-extern "C" s32 sub_main_00133218(...);
-extern "C" s32 sub_main_00139DA4(void);
-extern "C" s32 sub_main_0013F8DC(void);
-extern "C" s32 sub_main_00170414(u8 *);
-extern "C" s32 sub_main_002B9578(u8 *);
+static __forceinline void Unk_Stop(Unk_main_vtable_005DE35C *t)
+{
+    if (!t->m_26) {
+        t->vf5();
+        if (t->m_24) sub_main_00170414(&t->m_14);
+        t->m_26 = 1;
+    }
+}
 
-
-
-
-
-typedef u8 undefined;
-typedef u8 undefined1;
-typedef u16 undefined2;
-typedef u32 undefined3;
-typedef u32 undefined4;
-typedef u8 byte;
-typedef u16 ushort;
-typedef u32 uint;
-typedef u32 ulong;
-typedef signed char sbyte;
-typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-typedef unsigned long long ulonglong;
-typedef long long longlong;
-typedef unsigned long long undefined8;
-extern int data_003A4B24;
-extern "C" s32 sub_main_003A4A38(u8 *arg0) {
-    u16 var_r6;
-    u8 *temp_r0;
-    u8 *temp_r5;
-    s32 var_r6_s;
-    var_r6 = 0;
-    if ((M2C_FIELD(arg0, u8 **, 0x84) != 0) && (sub_main_0013F8DC() != 0)) {
-        temp_r5 = M2C_FIELD(arg0, u8 **, 0x84);
-        if (M2C_FIELD(temp_r5, u8 *, 0x26) == 0) {
-            M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0), s32 (**)(u8 *), 0x14)(temp_r5);
-            if (M2C_FIELD(temp_r5, u8 *, 0x24) != 0) {
-                sub_main_00170414(temp_r5 + 0x14);
-            }
-            M2C_FIELD(temp_r5, u8 *, 0x26) = 1U;
+extern "C" s32 sub_main_003A4A38(Unk_main_vtable_005DE34C *self)
+{
+    s32 r6 = 0;
+    Unk_main_vtable_005DE35C * held1 = M2C_FIELD(self, Unk_main_vtable_005DE35C **, 0x84);
+    if (sub_main_004CB1E4(self) != 0 && sub_main_0013F8DC(held1) != 0) {
+        Unk_Stop(M2C_FIELD(self, Unk_main_vtable_005DE35C **, 0x84));
+    }
+    while (M2C_FIELD(self, Unk_main_vtable_005DE35C **, 0x84) != 0 && sub_main_0013F8DC(M2C_FIELD(self, Unk_main_vtable_005DE35C **, 0x84)) != 0) {
+        sub_main_00133218(Unk_main_TimeSpan::Nanoseconds(0xF4240));
+    }
+    if (M2C_FIELD(self, Unk_main_vtable_005DE35C **, 0x84) != 0) {
+        delete M2C_FIELD(self, Unk_main_vtable_005DE35C **, 0x84);
+        M2C_FIELD(self, Unk_main_vtable_005DE35C **, 0x84) = 0;
+    }
+    if (self->m_38 != 0) {
+        r6 = sub_main_002B9578(&self->m_filter4);
+        if (r6 == 0) {
+            self->m_38 = 0;
+        }
+        if (self->m_3c != 0) {
+            sub_main_00139DA4(self->m_3c);
+            self->m_3c = 0;
         }
     }
-    for (;;) {
-        if (M2C_FIELD(arg0, u8 **, 0x84) != 0) {
-            if (sub_main_0013F8DC() != 0) {
-                sub_main_00133218(data_003A4B24,0);
-            } else {
-                temp_r0 = M2C_FIELD(arg0, u8 **, 0x84);
-                if (temp_r0 != 0) {
-                    M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0), s32 (**)(...), 4)(temp_r0);
-                    M2C_FIELD(arg0, u8 **, 0x84) = 0;
-                }
-                break;
-            }
-        } else {
-            break;
-        }
-    }
-    if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
-        var_r6_s = sub_main_002B9578(arg0 + 4);
-        if (var_r6_s == 0) {
-            M2C_FIELD(arg0, u8 *, 0x38) = 0U;
-        }
-        if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
-            sub_main_00139DA4();
-            M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-        }
-    }
-    return (var_r6 >> 0x1F) + 1;
+    return (r6 >> 31) + 1;
 }

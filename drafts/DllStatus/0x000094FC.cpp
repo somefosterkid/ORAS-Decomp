@@ -41,6 +41,10 @@ static __forceinline void *Handle(Unk_DllStatus_000094FC *self) {
     return sub_DllStatus_00000348(&self->m_8);
 }
 
+static inline void Part_sub_DllStatus_000094FC(Unk_DllStatus_000094FC *self, Unk_main_vtable_005DE8D4 *r, u32 stat) {
+    stat = sub_DllStatus_00000A28(r, 5);
+    sub_DllStatus_00000368(Handle(self), 0, 0x1a, 0x1b, stat, 3, 0, 0, 1);
+}
 extern "C" void sub_DllStatus_000094FC(Unk_DllStatus_000094FC *self, Unk_main_vtable_005DE8D4 *r) {
     void *page = sub_DllStatus_00000200(&self->m_8, 0);
     if (sub_DllStatus_00000330(r, 2) != 0) {
@@ -127,8 +131,7 @@ extern "C" void sub_DllStatus_000094FC(Unk_DllStatus_000094FC *self, Unk_main_vt
     sub_DllStatus_00000368(Handle(self), 0, 0x12, 0x17, stat, 3, 0, 0, 1);
     stat = sub_DllStatus_00000A28(r, 4);
     sub_DllStatus_00000368(Handle(self), 0, 0x16, 0x19, stat, 3, 0, 0, 1);
-    stat = sub_DllStatus_00000A28(r, 5);
-    sub_DllStatus_00000368(Handle(self), 0, 0x1a, 0x1b, stat, 3, 0, 0, 1);
+    Part_sub_DllStatus_000094FC(self, r, stat);
     u32 item = sub_DllStatus_00000A38(r);
     sub_DllStatus_00000A40(data_DllStatus_00015530[8], 0, item);
     sub_DllStatus_00000378(Handle(self), 0, 0x26, 0x31);

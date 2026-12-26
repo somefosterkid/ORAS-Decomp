@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -150,11 +148,10 @@ extern "C" void sub_main_00329938(u8 *arg0, u8 *arg1, u32 arg2) {
             M2C_FIELD(temp_r6_2_c, f32 *, 4) = word1;
             temp_r7_3 = M2C_FIELD(var_r1, s32 *, 0x18);
             temp_r7_3_c = temp_r7_3;
-            temp_r8_2 = M2C_FIELD((var_r1 + 0x18), s32 *, 4);
+            { s32 rc = M2C_FIELD((var_r1 + 0x18), s32 *, 4); temp_r8_2 = rc; }
             var_r1 += 0x20;
-            temp_r6_3 = M2C_FIELD(arg0, u8 * *, 4) + temp_sb;
-            M2C_FIELD(temp_r6_3, s32 *, 0) = temp_r7_3_c;
-            M2C_FIELD(temp_r6_3, s32 *, 4) = temp_r8_2;
+            { u8 * rc = M2C_FIELD(arg0, u8 * *, 4) + temp_sb; temp_r6_3 = rc; }
+            { s32 *rt_2 = &M2C_FIELD(temp_r6_3, s32 *, 0); rt_2[0] = temp_r7_3_c; rt_2[1] = temp_r8_2; }
         } while (arg2 != 0);
     }
 }

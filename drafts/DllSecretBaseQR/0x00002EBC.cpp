@@ -144,8 +144,9 @@ block_14:
     sub_DllSecretBaseQR_00000508(2, 0, 8, 0);
     temp_r0_3 = *M2C_FIELD(sub_DllSecretBaseQR_000001D0(), u8 ***, 0x1C);
     temp_r5 = temp_r0_3 + 0x27C00 + 0x2D8;
+    u8 *temp_r5_s = temp_r5;
     u8 *temp_r7 = temp_r5 + 0x6000 + 0x3C4;
-    if (M2C_FIELD(temp_r5 + 0x6000 + 0x3C4, u16 *, 0) == 0) {
+    if (M2C_FIELD(temp_r5_s + 0x6000 + 0x3C4, u16 *, 0) == 0) {
         temp_r6 = M2C_FIELD(arg0, u8 **, 0x40);
         sub_DllSecretBaseQR_000003A0(sp0, 0x40, M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0x7C), s32 *, 4));
         sub_DllSecretBaseQR_00000470(M2C_FIELD(temp_r6, s32 *, 0x5C), sp0, 0x1A);
@@ -156,7 +157,7 @@ block_14:
     M2C_FIELD(arg0, s32 *, 0x1B8) = 0;
     M2C_FIELD(arg0, s32 *, 0x1BC) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C4) = 0;
-    M2C_FIELD((arg0 + 0x1C4), s32 *, 4) = (s32) (temp_r5 + 0x6000 + 0x3C4);
+    M2C_FIELD((arg0 + 0x1C4), s32 *, 4) = (s32) (temp_r5_s + 0x6000 + 0x3C4);
     M2C_FIELD(arg0, s32 *, 0x1B0) = (s32) (temp_r1_2 + 0x3400 + 0x18);
     M2C_FIELD((arg0 + 0x1B0), s32 *, 4) = 0xF;
     M2C_FIELD(arg0, s8 *, 0x1C0) = 0;

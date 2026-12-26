@@ -196,7 +196,8 @@ extern "C" u32 sub_DllTitle_0001ADE8(Unk_DllTitle_this_000108B8 *self, const u8 
         buffer->m_44.m_ptr->m_total += size;
         *pos += size;
         u32 hasTime_in = hasTime;
-        if (hasTime_in) {
+        if (!hasTime_in) {
+        } else {
             if (((u32) (buffer->m_44.m_ptr->m_total & 3))) {
                 u8 pad[4];
                 u32 count = 4 - ((u32) (buffer->m_44.m_ptr->m_total & 3));

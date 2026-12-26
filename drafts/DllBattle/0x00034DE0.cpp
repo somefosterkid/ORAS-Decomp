@@ -8,9 +8,16 @@ extern "C" void sub_DllBattle_0008C8E0(void *task, void *work);
 
 extern "C" void sub_DllBattle_00034DE0(BtlTaskMgr *mgr, Unk_DllBattle_Actor *actor, s32 a2, s32 a3, f32 frames,
                                        f32 end, const Vec3 *to) {
-    Unk_main_Heap *heap;
-    f32 frames_in = frames;
-    BtlNodeMoveWork *work = AddBtlViewTask<BtlNodeMoveWork>(mgr, sub_DllBattle_0008C8E0, heap);
+    BtlTaskMgr *mgr_s = mgr;
+    BtlTask *task = sub_DllBattle_00000CB0(mgr->m_4, sub_DllBattle_0008C8E0, sizeof(BtlNodeMoveWork), 10);
+    if (task == 0) {
+        sub_DllBattle_000003B8(0, 0, 0);
+    }
+    mgr->m_count++;
+    Unk_main_Heap *heap = mgr->m_view->m_heap;
+    BtlNodeMoveWork *work = static_cast<BtlNodeMoveWork *>(task->m_work);
+    work->m_mgr = mgr;
+    work->m_view = mgr_s->m_view;
     work->m_actor = actor;
     work->m_c = a2;
     work->m_10 = a3;
@@ -22,6 +29,12 @@ extern "C" void sub_DllBattle_00034DE0(BtlTaskMgr *mgr, Unk_DllBattle_Actor *act
     actor->vf21(a2, a3, &place);
     Vec3 from;
     from.Set(place.m_pos.x, place.m_pos.y, place.m_pos.z);
-    work->m_motion = NewBtlFlight(&from, to, frames_in, heap);
-    work->m_track = new (heap) BtlFloatTrack(place.m_scale, end, ((u32)frames_in));
+    BtlBallMotion *motion = static_cast<BtlBallMotion *>(operator new(sizeof(BtlBallMotion), heap));
+    u32 duration = static_cast<u32>(frames);
+    if (motion != 0) {
+        u32 arg1_3 = duration;
+        motion = sub_DllBattle_00061554(motion, &from, to, arg1_3, heap);
+    }
+    work->m_motion = motion;
+    work->m_track = new (heap) BtlFloatTrack(place.m_scale, end, duration);
 }

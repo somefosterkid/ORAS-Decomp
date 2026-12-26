@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -88,7 +86,8 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern "C" s32 sub_DllBattle_0007611C(u8 *, int);
 extern s32 data_DllBattle_00109364;
 
-static void sub_DllBattle_00047DD4_body(u8 *arg0, u32 arg1, s8 arg2, u8 *arg3, u8 k0) {
+extern "C" void sub_DllBattle_00047DD4(u8 *arg0, u32 arg1, s8 arg2, u8 *arg3) {
+    u8 k0 = 0xff;
     s32 var_r4;
     u32 var_r6;
     u8 temp_r0_2;
@@ -120,8 +119,4 @@ static void sub_DllBattle_00047DD4_body(u8 *arg0, u32 arg1, s8 arg2, u8 *arg3, u
     if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0xDC)(arg0) != 0) {
         M2C_FIELD(arg0, s32 *, 0x6BC) = 0x64;
     }
-}
-
-extern "C" void sub_DllBattle_00047DD4(u8 *arg0, u32 arg1, s8 arg2, u8 *arg3) {
-    sub_DllBattle_00047DD4_body(arg0, arg1, arg2, arg3, 255);
 }

@@ -25,12 +25,13 @@ extern "C" int sub_DllBattle_00072C7C(int *param_1)
     uint uVar4;
     uint uVar5;
     uint uVar6;
+  int * param_1_l = param_1;
     uVar3 = 0;
     iVar2 = 0;
-    if ((param_1[1] & 0x7fffffffU) != 0) {
-        uVar5 = param_1[1] & 0x7fffffff;
+    if ((param_1_l[1] & 0x7fffffffU) != 0) {
+        uVar5 = param_1_l[1] & 0x7fffffff;
         while (uVar5 > uVar3) {
-            bVar1 = *(byte *)(*param_1 + uVar3);
+            bVar1 = *(byte *)(*param_1_l + uVar3);
             uVar3 = uVar3 + 1;
             if ((bVar1 >> 7) != 0) {
                 iVar2 = iVar2 + 1;
@@ -44,7 +45,7 @@ extern "C" int sub_DllBattle_00072C7C(int *param_1)
                 if (IsIndexValid(0, uVar6)) {
                     do {
                         s32 val = 1;
-                        uVar3 = uVar3 + val + (*(byte *)(*param_1 + uVar3) & 0x1f) * 4;
+                        uVar3 = uVar3 + val + (*(byte *)(*param_1_l + uVar3) & 0x1f) * 4;
                         if (uVar3 < uVar5) {
                             uVar4 = uVar4 + 1;
                         }

@@ -20,7 +20,7 @@ void sub_DllBattle_0005B908(Unk_DllBattle_flow_0003C604_A0 *self, s32 move, s32 
 void sub_DllBattle_000CF264(Unk_sub_DllBattle_000CF264_Arg0 *view);
 }
 
-extern "C" void sub_DllBattle_00040110(Unk_DllBattle_flow_0003C604_A0 *self) {
+extern "C" void sub_DllBattle_00040110(s32 arg0, Unk_DllBattle_flow_0003C604_A0 *self) {
     sub_DllBattle_0007611C(self->m_6ce, 0xff);
     u8 flag = self->m_6cc;
     if (self->m_190->m_0->v64() == 4 ? flag != 0 : (flag & 1) != 0) {
@@ -77,8 +77,9 @@ extern "C" void sub_DllBattle_00040110(Unk_DllBattle_flow_0003C604_A0 *self) {
                         out.m[2] = work.table3.m[pos][2];
                     } else {
                         work.list8 = data_DllBattle_000E0BA4.m_4c;
+                        u8 pos_in = pos;
                         for (int i = 0; i < 6; i++) {
-                            if (work.list8.m[i] != pos) {
+                            if (pos_in != work.list8.m[i]) {
                                 out.m[i] = work.list8.m[i];
                             }
                         }

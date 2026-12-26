@@ -18,12 +18,9 @@ extern "C" undefined8 sub_main_00300CDC(...);
 //! 0x003A5B58 sub_main_003A5B58
 extern "C" int sub_main_003A5B58(undefined4 *param_1, s32 af_p1, s32 af_p2, s32 af_p3)
 {
-    s32 af_p3_c24;
     s32 iVar1;
-    byte bVar2;
     uint *puVar3;
     char acStack_1c [4];
-    undefined8 uVar4;
     {
         iVar1 = sub_main_002DCE4C(param_1 + 5,0, 0, af_p3);
     }
@@ -43,7 +40,8 @@ extern "C" int sub_main_003A5B58(undefined4 *param_1, s32 af_p1, s32 af_p2, s32 
     if (puVar3 != (uint *)0x0) {
         *(ushort *)(param_1 + 1) = *(ushort *)(param_1 + 0x57);
         uint * arg2_1 = puVar3;
-        sub_main_00300CDC((Unk_main_vtable_005DAE24 *)param_1[2],arg2_1, (uint)*(ushort *)(param_1 + 0x57) << 1);
+        ushort held1 = *(ushort *)(param_1 + 0x57);
+        sub_main_00300CDC((Unk_main_vtable_005DAE24 *)param_1[2],arg2_1, (uint)held1 << 1);
         *(undefined2 *)(param_1[2] + (uint)*(ushort *)(param_1 + 1) * 2) = 0;
         sub_main_00300CDC((Unk_main_vtable_005DAE24 *)(param_1 + 0x105), (uint *)(param_1[0x54] + (int)puVar3),0x44);
         sub_main_00139DA4(puVar3);

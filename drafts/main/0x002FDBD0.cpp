@@ -176,14 +176,13 @@ extern "C" s32 sub_main_002FDBD0(u8 *arg0, u8 *arg1) {
     var_r7 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 8), s32 *, 0x10);
     temp_r0 = M2C_FIELD(arg0, s32 **, 0x14);
     var_r5 = var_r7;
-    u8 * val_2 = M2C_FIELD(arg0, u8 **, 0x18);
-    if (Ask3(var_r7, val_2, temp_r0)) {
+    if (Ask3(var_r7, M2C_FIELD(arg0, u8 **, 0x18), temp_r0)) {
         if (Ask4(var_r5)) {
             var_r5 = 0;
         }
         M2C_FIELD(arg0, u8 **, 0x18) = (u8 *) ((s32 *)((u8 *)(temp_r0) + (var_r5 * 4)));
     } else {
-        temp_r1 = M2C_FIELD(arg0, s32 *, 0x1C);
+        { s32 rc = M2C_FIELD(arg0, s32 *, 0x1C); temp_r1 = rc; }
         if (!((s32) (temp_r1 & ~0xC0000000) >= var_r5)) {
             temp_r0_2 = M2C_FIELD(arg0, u8 ***, 0x10);
             if (!(temp_r0_2 == 0)) {
@@ -227,11 +226,10 @@ block_16:
 block_17:
         M2C_FIELD(arg0, u8 **, 0x18) = (u8 *) ((s32 *)((u8 *)(M2C_FIELD(arg0, s32 **, 0x14)) + (var_r5 * 4)));
     }
-    temp_fp = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), s32 *, 0x18);
+    { s32 arg2_2 = 0x18; temp_fp = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), s32 *, arg2_2); }
     temp_r0_3 = M2C_FIELD(arg0, s32 **, 0x24);
     var_sl = temp_fp;
-    u8 * val = M2C_FIELD(arg0, u8 **, 0x28);
-    if (!(temp_fp >= (s32) ((s32) (val - (u8 *)temp_r0_3) >> 2))) {
+    if (!(temp_fp >= (s32) ((s32) (M2C_FIELD(arg0, u8 **, 0x28) - (u8 *)temp_r0_3) >> 2))) {
         if (!(var_sl >= 0)) {
             var_sl = 0;
         }
@@ -306,9 +304,7 @@ loop_43:
                 var_r0_4 = 0;
                 goto block_50;
             }
-            u8 * temp_r1_4_in = temp_r1_4;
-            s32 temp_r0_6_in = temp_r0_6;
-            var_r0_4 = temp_r0_6_in + (temp_r1_4_in + 0x28);
+            var_r0_4 = temp_r0_6 + (temp_r1_4 + 0x28);
         }
 block_50:
         temp_r1_5 = M2C_FIELD(var_r0_4, s32 *, 4);
@@ -348,7 +344,7 @@ block_62:
                 var_r1_2 = temp_r1_8 + (temp_r0_9 + 0x28);
             }
 block_71:
-            temp_r0_10 = M2C_FIELD(var_r1_2, u8 **, 0x18);
+            { s32 arg2_2 = 0x18; temp_r0_10 = M2C_FIELD(var_r1_2, u8 **, arg2_2); }
             temp_r1_9 = M2C_FIELD(var_r1_2, u32 *, 0x10);
             switch (temp_r1_9) {
             case 1:
@@ -364,7 +360,7 @@ block_71:
             default:
                 goto block_73;
             }
-block_73:
+block_73: ;
         } else {
             *((s32 *)((u8 *)(M2C_FIELD(arg0, s32 **, 0x24)) + (var_r5_2 * 4))) = -1;
             goto block_86;

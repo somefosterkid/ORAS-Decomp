@@ -114,7 +114,7 @@ extern "C" s32 sub_DllField_000377FC(Unk_DllField_this_000365F0 *self) {
     var_r0 = sub_DllField_00001D90(M2C_FIELD(self_l->m_0, s32 *, 0xF4));
     if (var_r0 != 0) {
         temp_r4 = M2C_FIELD(M2C_FIELD(self_l->m_0, u8 **, 0x100), u8 ***, 0xAA0);
-        temp_r7 = M2C_FIELD(*temp_r4, s32 (**)(u8 **), 0x4C)(temp_r4);
+        { s32 rc = M2C_FIELD(*temp_r4, s32 (**)(u8 **), 0x4C)(temp_r4); temp_r7 = rc; }
         f32 *sp14_at = &sp14;
         sub_DllField_00001918(temp_r4, sp14_at, (s32 *) &sp20);
         {
@@ -134,9 +134,9 @@ loop_2:
         if (sub_DllField_00001DE0(M2C_FIELD(((u8 *)self_l->m_44 + (var_r8 * 4)), s32 *, 0)) == 4) {
             var_r4 = 0;
             Unk_DllField_this_000365F0 * self_in = self_l;
-            s32 * sp14_fp = (s32 *) &sp14;
             temp_r6 = M2C_FIELD(((u8 *)self_in->m_44 + (var_r8 * 4)), u8 **, 0);
             spC = &sp30;
+            s32 * sp14_fp = (s32 *) &sp14;
             if (M2C_FIELD(temp_r6, u8 *, 6) == 1) {
                 var_sl = M2C_FIELD(temp_r6, s32 **, 0x48);
             } else {

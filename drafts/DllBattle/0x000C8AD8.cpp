@@ -145,7 +145,7 @@ extern "C" void sub_DllBattle_000C8AD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                 s32 arg1_in_3 = arg1;
                 s32 sp8_in = sp8;
                 do {
-                    temp_r0_2 = sub_DllBattle_0005ADD4(temp_sl, var_r4);
+                    { s32 rc = sub_DllBattle_0005ADD4(temp_sl, var_r4); temp_r0_2 = rc; }
                     if (sub_DllBattle_00000830(temp_r0_2) == 9) {
                         goto block_13;
                     }
@@ -154,8 +154,8 @@ extern "C" void sub_DllBattle_000C8AD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                             s32 temp_r0_2_in = temp_r0_2;
                             var_r0 = sub_DllBattle_00000440(temp_r0_2_in);
                         } else {
-                            s32 arg1_in_2 = arg1_in_3;
                             s32 * temp_sl_in = temp_sl;
+                            s32 arg1_in_2 = arg1_in_3;
                             temp_r0_3 = sub_DllBattle_00058C4C(arg1_in_2, (s32) sub_DllBattle_0007CA20(temp_sl_in));
                             if (!(temp_r0_3 == 0)) {
                                 var_r0 = sub_DllBattle_00001C98(*temp_r0_3);
@@ -173,14 +173,13 @@ extern "C" void sub_DllBattle_000C8AD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
         }
 block_13:
-        s32 arg1_in = arg1;
         if (!(var_r6 == temp_fp)) {
-            sub_DllBattle_00050884(arg1_in, 1, arg2);
-            temp_r0_4 = sub_DllBattle_0006FCC0(arg1_in, 3, arg2);
+            sub_DllBattle_00050884(arg1, 1, arg2);
+            temp_r0_4 = sub_DllBattle_0006FCC0(arg1, 3, arg2);
             sub_DllBattle_00051210(temp_r0_4 + 4, 2, 0x1B4);
             sub_DllBattle_000511D8(temp_r0_4 + 4, arg2);
-            sub_DllBattle_0006D88C(arg1_in, temp_r0_4);
-            sub_DllBattle_00050884(arg1_in, 2, arg2);
+            sub_DllBattle_0006D88C(arg1, temp_r0_4);
+            sub_DllBattle_00050884(arg1, 2, arg2);
         }
     }
     return;

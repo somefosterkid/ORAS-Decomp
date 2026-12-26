@@ -5,14 +5,14 @@
 #include "DllNuts/Unk_DllNuts_vtable_0000E684.h"
 #include "proto/sub_DllNuts_000001D8.h"
 
-extern "C" void sub_DllNuts_00000198(Unk_main_LytUtil*, Unk_main_Heap*);
+extern "C" void sub_DllNuts_00000198(app::util::LytUtil*, Unk_main_Heap*);
 extern "C" u32 sub_DllNuts_000001A8(void*, u32, Unk_main_vtable_005DD6F8*, int, int, int);
 extern "C" void sub_DllNuts_000001B0(void*, u32, int);
 extern "C" Unk_0014D580* sub_DllNuts_000001B8(void*, u32, int, const void*, int, int, const void*, int, int, int);
 extern "C" void sub_DllNuts_000001C0(Unk_0014D580*, int);
 extern "C" void sub_DllNuts_000001C8(Unk_0014D580*, f32);
 extern "C" void sub_DllNuts_000001E0(Unk_0014D580*, u32, u32);
-extern "C" void sub_DllNuts_000001E8(Unk_main_LytUtil*, Unk_0014D580*, int, int, int);
+extern "C" void sub_DllNuts_000001E8(app::util::LytUtil*, Unk_0014D580*, int, int, int);
 extern "C" const u8 data_DllNuts_0000CFBC[];
 extern "C" u8 data_DllNuts_00010CF0[];
 

@@ -31,8 +31,8 @@ extern "C" s32 sub_DllField_000BA2E8(Unk_DllField_000BA2E8_State *self, u8 *out)
                 Unk_Key16_0016BD7C key = sub_DllField_000005A0(self->m_68);
                 u64 id = key.m_8;
                 for (u32 i = 0; i < block->Count(); i++) {
-                    key.m_0 = 0;
                     key.m_8 = block->m_ids[i];
+                    key.m_0 = 0;
                     other = sub_DllField_00000878(set, key);
                     if (!other) {
                         return 0;

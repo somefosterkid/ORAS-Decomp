@@ -107,7 +107,7 @@ extern "C" s32 sub_DllBattle_0003E708(u8 *arg0, u32 arg1, s32 arg2) {
     u8 *temp_r0_7;
     u8 *temp_r4;
     temp_r4 = arg0 + (arg1 * 4);
-    temp_r0 = M2C_FIELD(temp_r4, u32 *, 0x70C);
+    { u32 rc = M2C_FIELD(temp_r4, u32 *, 0x70C); temp_r0 = rc; }
     switch (temp_r0) {
     case 0:
         goto sw0_0;

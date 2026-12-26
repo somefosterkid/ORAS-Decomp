@@ -95,19 +95,11 @@ static __forceinline s32 ClampS32(s32 v, const s32 &lo, const s32 &hi) {
     return v;
 }
 
-extern "C" void sub_main_0032F73C(u8 *arg0) {
+static inline void Part_sub_main_0032F73C(u8 *arg0_s, s32 var_r6, u8 *temp_r5) {
     u8 *temp_r5_c;
-    u8 *arg0_s = arg0;
     s32 var_r0;
-    s32 var_r6;
-    u8 *temp_r5;
     u8 *var_r1;
-    temp_r5 = M2C_FIELD(arg0, u8 **, 0x29E4);
-    var_r6 = M2C_FIELD(arg0, u8 *, 0x99) + M2C_FIELD(arg0, s32 *, 0x50);
-    var_r6 = ClampS32(var_r6, 0, 0x7F);
-    sub_main_0017A828(temp_r5 + 8, arg0_s + 0xF4);
-    u8* a_75 = temp_r5;
-    if ((var_r1 = M2C_FIELD(a_75, u8 **, 0xC)) != (temp_r5 + 0xC)) {
+    if ((var_r1 = M2C_FIELD(temp_r5, u8 **, 0xC)) != (temp_r5 + 0xC)) {
         do {
             var_r0 = ClampS32(((s32) (M2C_FIELD(var_r1, u8 *, -0x5B) + M2C_FIELD(var_r1, s32 *, -0xA4))), 0, 0x7F);
             if (!(var_r0 <= var_r6)) {
@@ -118,4 +110,13 @@ extern "C" void sub_main_0032F73C(u8 *arg0) {
         } while (var_r1 != (temp_r5_c));
     }
     sub_main_0017A868(temp_r5 + 8, var_r1, arg0_s + 0xF4);
+}
+extern "C" void sub_main_0032F73C(u8 *arg0) {
+    u8 *arg0_s = arg0;
+    s32 var_r6;
+    u8 *temp_r5;
+    temp_r5 = M2C_FIELD(arg0, u8 **, 0x29E4);
+    var_r6 = ClampS32(((s32) (M2C_FIELD(arg0, u8 *, 0x99) + M2C_FIELD(arg0, s32 *, 0x50))), 0, 0x7F);
+    sub_main_0017A828(temp_r5 + 8, arg0_s + 0xF4);
+    Part_sub_main_0032F73C(arg0_s, var_r6, temp_r5);
 }

@@ -86,7 +86,6 @@ extern "C" s32 sub_main_004B9D54(void);
 extern s32 data_005DBD7C;
 
 extern "C" u8 *sub_main_0031D1C8(u8 *arg0, u8 *arg1, u8 *arg2, u8 **arg3) {
-    u8 **arg3_c = arg3;
     s32 *temp_r0_3;
     s32 *var_r0_2;
     s32 *var_r1;
@@ -99,7 +98,10 @@ extern "C" u8 *sub_main_0031D1C8(u8 *arg0, u8 *arg1, u8 *arg2, u8 **arg3) {
     u8 **temp_r0_2;
     u8 **temp_r1_2;
     u8 *var_r8;
-    var_r8 = M2C_FIELD(*arg3_c, u8 *(**)(u8 **, s32, s32), 8)(arg3_c, 0x4C, 4);
+    {
+        u8 * rc = M2C_FIELD(*arg3, u8 *(**)(u8 **, s32, s32), 8)(arg3, 0x4C, 4);
+        var_r8 = rc;
+    }
     if (var_r8 == 0) {
         var_r8 = 0;
     } else {
@@ -111,8 +113,8 @@ extern "C" u8 *sub_main_0031D1C8(u8 *arg0, u8 *arg1, u8 *arg2, u8 **arg3) {
         s32 first5 = (s32) M2C_FIELD(arg2, s32 *, 0xC);
         M2C_FIELD(var_r8, s32 **, 0) = &data_005DBD7C;
         u8 *part = var_r8 + 0x4;
-        M2C_FIELD(part, u8 ***, 0x0) = arg3_c;
         M2C_FIELD(part, s32 *, 0x10) = 3;
+        M2C_FIELD(part, u8 ***, 0x0) = arg3;
         M2C_FIELD(part, s32 *, 0x14) = 0;
         M2C_FIELD(part, s32 *, 0x18) = 0;
         M2C_FIELD(part, s32 *, 0x1C) = first1;
@@ -132,7 +134,7 @@ extern "C" u8 *sub_main_0031D1C8(u8 *arg0, u8 *arg1, u8 *arg2, u8 **arg3) {
             M2C_FIELD(var_r8, s8 *, 0x30) = (s8) (M2C_FIELD(arg1, s32 *, 0x18) & 1);
         }
     }
-    M2C_FIELD(M2C_FIELD(var_r8, u8 **, 0), s32 (**)(u8 *, u8 **), 0x24)(var_r8, arg3_c);
+    M2C_FIELD(M2C_FIELD(var_r8, u8 **, 0), s32 (**)(u8 *, u8 **), 0x24)(var_r8, arg3);
     if ((arg0 != 0) && ((temp_r0 = M2C_FIELD(arg0, u8 **, 0xC), (temp_r0 == 0)) || ((temp_r0 != var_r8) && (sub_main_004B9D54() == 0))) && (M2C_FIELD(var_r8, s32 *, 0xC) == 0)) {
         s32 temp_r1;
         temp_r2 = M2C_FIELD((arg0 + 0x1C), s32 *, 4);

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllContestOhirome:0x00001D2C sub_DllContestOhirome_00001D2C
 #include "types.h"
 
@@ -15,6 +16,7 @@ extern u8 data_DllContestOhirome_00003054[];
 extern u8 data_DllContestOhirome_00003064[];
 extern ulonglong data_00002080;
 //! DllContestOhirome:0x00001D2C sub_DllContestOhirome_00001D2C
+static __forceinline void Piece1(int param_1, s32 val1, s32 val1_1, s32 val1_2) { if ( * ( char * ) ( param_1 + 0x14 ) == '\0' ) { int held1 = * ( int * ) ( * ( int * ) ( param_1 + 4 ) + 0x2c ) ; * ( undefined1 * ) ( held1 + 0xa0 ) = val1 ; * ( undefined4 * ) ( param_1 + 8 ) = val1_1 ; * ( undefined1 * ) ( param_1 + 0xc ) = val1_2 ; } }
 extern "C" void sub_DllContestOhirome_00001D2C(int param_1)
 {
     int iVar1;
@@ -44,11 +46,7 @@ extern "C" void sub_DllContestOhirome_00001D2C(int param_1)
             if (*(char *)(*(int *)(iVar1 + 0x2c) + 4) == '\x01') {
                 iVar1 = sub_DllContestOhirome_00001750(param_1,6);
                 if (iVar1 != 0) {
-                    if (*(char *)(param_1 + 0x14) == '\0') {
-                        *(undefined1 *)(*(int *)(*(int *)(param_1 + 4) + 0x2c) + 0xa0) = 0;
-                        *(undefined4 *)(param_1 + 8) = 0;
-                        *(undefined1 *)(param_1 + 0xc) = 4;
-                        return;
+                    {
                     }
                     *(undefined1 *)(*(int *)(*(int *)(param_1 + 4) + 0x2c) + 0xa0) = 1;
                     *(undefined4 *)(param_1 + 8) = 0;
@@ -70,9 +68,9 @@ extern "C" void sub_DllContestOhirome_00001D2C(int param_1)
     auStack_58[4] = 0;
     auStack_58[5] = 0;
     auStack_58[6] = 0;
-    auStack_58[7] = 0;
     uVar8 = 0;
     piVar12 = piVar9 + 0x33d;
+    auStack_58[7] = 0;
     do {
         uVar10 = (uint)*(byte *)((int)piVar9 + uVar8 + 0xcf0);
         iVar2 = (**(code **)(*piVar9 + 0x180))(piVar9);
@@ -86,7 +84,10 @@ extern "C" void sub_DllContestOhirome_00001D2C(int param_1)
         fVar17 = (float)(u32)(uVar3);
         iVar2 = (**(code **)(*piVar9 + 0x180))(piVar9);
         int arg1_1 = *(undefined1 *)(iVar2 * 3 + iVar1 + 2);
-        uVar3 = sub_DllContestOhirome_00000340 (*(undefined4 *)(*piVar12 + iVar11),arg1_1);
+        {
+            undefined4 rc = sub_DllContestOhirome_00000340 (*(undefined4 *)(*piVar12 + iVar11),arg1_1);
+            uVar3 = rc;
+        }
         fVar14 = (float)(u32)(uVar3);
         float val = 0.5f;
         uVar15 = (u32)(fVar16 + fVar17 * val + fVar14 * (float)uVar18);

@@ -115,9 +115,12 @@ extern "C" void sub_DllSubScreenTutorial_00000974(Unk_DllSubScreenTutorial_vtabl
     Vec3 sp0;
     sub_DllSubScreenTutorial_00000240(self->m_78);
     temp_r0 = sub_DllSubScreenTutorial_00000248(self->m_78);
-    sp0.x = (f32) temp_r0;
-    sp0.z = 0;
-    sp0.z = 0.0f;
+    f32 part0 = (f32) temp_r0;
+    f32 part1 = 0.0f;
+    f32 part2 = 0.0f;
+    sp0.x = part0;
+    sp0.y = part1;
+    sp0.z = part2;
     sub_DllSubScreenTutorial_00000250(self->m_5c, 1, 0xE, &sp0);
     if (temp_r0 >= 0) {
         var_r0 = temp_r0;

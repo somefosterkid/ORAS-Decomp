@@ -88,7 +88,7 @@ extern "C" void sub_main_0011BC74(Unk_main_0037FBE8_File *file, const char *name
 extern "C" void sub_main_0011BD64(Unk_main_0037FBE8_File *file, void *buffer, s32 size);
 extern "C" void sub_main_0011BDC8(Unk_main_0037FBE8_File *file);
 extern "C" void sub_main_0011BE84(Unk_main_0037FBE8_File *file);
-extern "C" void *sub_main_0012BB30(void *heap, s32 size, s32 align, s32 flag);
+extern "C" void *sub_main_0012BB30(void *heap, s32 size, s32 align);
 extern "C" void sub_main_00374768(Unk_main_0049A658_Model *model, Unk_main_0049A658_Owner *owner,
                                   Unk_main_0049A658_Sys *sys, const Unk_Rec8_00374768 *rec, s32 a4);
 extern "C" void sub_main_0039A310(Unk_main_0037FBE8_Node *node, Unk_main_0049A658_Owner *owner,
@@ -99,9 +99,11 @@ static __forceinline void *LoadFile(const char *name, Unk_main_0049A658_Sys *sys
 {
     Unk_main_0037FBE8_File file;
     sub_main_0011BE18(&file);
-    sub_main_0011BC74(&file, name);
+    const char * arg1_1 = name;
+    const char * arg2_1 = arg1_1;
+    sub_main_0011BC74(&file, arg2_1);
     s32 size = file.m_14;
-    void *buffer = sub_main_0012BB30(sys->m_4, size, 0x80, 1);
+    void *buffer = sub_main_0012BB30(sys->m_4, size, 0x80);
     sub_main_0011BD64(&file, buffer, size);
     sub_main_0011BDC8(&file);
     sub_main_0011BE84(&file);

@@ -44,11 +44,14 @@ static __forceinline void Step1(Unk_main_00113720 *self, Unk_main_00409098_Count
 }
 extern "C" void sub_main_00409098(Unk_main_00113720 *self, Unk_003B62C8 *party, s32 a2, Unk_main_00409098_Counts *counts)
 {
-    self->m_162 = sub_main_004D2D84(sub_main_004D38E0(party, sub_main_004D3628(party)), a2);
-    if (!self->m_163) {
-        Step1(self, counts);
-        self->m_163 = true;
+  s32 a2_l = a2;
+  Unk_main_00113720 * self_l = self;
+  Unk_main_00113720 *self_l_s = self_l;
+    self_l->m_162 = sub_main_004D2D84(sub_main_004D38E0(party, sub_main_004D3628(party)), a2_l);
+    if (!self_l_s->m_163) {
+        Step1(self_l_s, counts);
+        self_l_s->m_163 = true;
         return;
     }
-    Later(self, counts);
+    Later(self_l_s, counts);
 }

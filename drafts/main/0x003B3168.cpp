@@ -120,7 +120,7 @@ extern "C" void sub_main_003B3168(void *arg0, s32 arg1, s32 arg2) {
             var_r1_2 = M2C_FIELD(var_r0_2, u16 *, 0x32) | ((s32) (1 << (arg1 - 0x20)));
             M2C_FIELD(var_r0_2, s16 *, 0x32) = var_r1_2;
         } else {
-            var_r0_2 = sub_main_0016BC00(arg0, 0);
+            { s32 arg3_1 = 0; var_r0_2 = sub_main_0016BC00(arg0, arg3_1); }
             var_r1_2 = (((s32) (1 << (arg1 - 0x20))) ^ 0xFF00 ^ 0xFF) & M2C_FIELD(var_r0_2, u16 *, 0x32);
             M2C_FIELD(var_r0_2, s16 *, 0x32) = var_r1_2;
         }

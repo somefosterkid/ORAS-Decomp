@@ -50,5 +50,6 @@ extern "C" Unk_main_vtable_005DDC08 *sub_main_00394D5C(Unk_Owner_004922CC *owner
     Unk_main_vtable_005DDC08 *obj = new (Alloc(sizeof(Unk_main_vtable_005DDC08), owner->m_4)) Unk_main_vtable_005DDC08;
     obj->vf2(owner, a2);
     obj->vf4(&desc);
-    return obj;
+    Unk_main_vtable_005DDC08 *obj_s = obj;
+    return obj_s;
 }

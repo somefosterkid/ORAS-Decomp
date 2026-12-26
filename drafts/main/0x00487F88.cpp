@@ -97,21 +97,19 @@ extern "C" __softfp s32 sub_main_00482804(u8 *, s32, s32, s32, s32, s32, f32, f3
 
 
 extern "C" __softfp u8 *sub_main_00487F88(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
-        u32 temp_r3;
     u32 var_r0;
     u8 *temp_r1;
     u8 *var_r5;
 
     f32 f5 = arg5;
     f32 f4 = arg4;
-    temp_r3 = M2C_FIELD(arg0, u32 *, 0x1C);
     var_r0 = 0;
-    if (IsIndexValid(0, temp_r3)) {
+    if (IsIndexValid(0, (M2C_FIELD(arg0, u32 *, 0x1C)))) {
         temp_r1 = M2C_FIELD(arg0, u8 **, 0x18);
 loop_3:
         if (*(temp_r1 + (var_r0 * 0x11C)) != 0) {
             var_r0 += 1;
-            if (temp_r3 <= var_r0) {
+            if ((M2C_FIELD(arg0, u32 *, 0x1C)) <= var_r0) {
                 goto block_5;
             }
             goto loop_3;

@@ -56,7 +56,7 @@ extern "C" void sub_DllSangoZukan_0001A3A4(Unk_DllSangoZukan_vtable_00030FAC *se
     arg.m_heap2 = self->m_278;
     arg.m_link = self->m_link284;
     arg.m_c = self->m_2b0;
-    arg.m_kind = 0;
+    int const &c0 = 0; arg.m_kind = c0;
     {
         const Unk_ZukanLink *link = self->m_link284;
     if (link->m_4c.m_b87 == 0 && link->m_4c.m_b86 == 0) {

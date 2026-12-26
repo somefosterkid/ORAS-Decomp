@@ -9,11 +9,12 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 //! 0x00170CD8 sub_main_00170CD8
-extern "C" void sub_main_00170CD8(u8 *param_1,undefined4 param_2) {
+extern "C" u8 * sub_main_00170CD8(u8 *param_1,undefined4 param_2) {
     char cVar1;
     cVar1 = 0;
     ((Unk_00170CD8_Reader *)param_1)->Read(&cVar1, 1);
     *(bool *)param_2 = cVar1 != '\0';
-    return;
+    return param_1;
+    return param_1;
 }
 

@@ -14,7 +14,7 @@ static void sub_main_004B4014_body(u8 *param_1, u8 *param_2, int param_3, s32 k0
     undefined4 uVar2;
     int iVar3;
     int iVar4;
-    int iVar5;
+    s8 iVar5;
     int iVar6;
     int iVar7;
     int iVar8;

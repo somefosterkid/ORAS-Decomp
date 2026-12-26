@@ -61,8 +61,8 @@ extern "C" void sub_main_003CCE6C(Unk_main_SwingNet *self, Unk_main_SwingOwner *
         for (s32 j = 0; j < range; j++) {
             s32 distance = self->m_chainLength * (j + 1);
             s32 before = i - distance;
-            s32 after = distance + i;
             s32 slot = j * 2;
+            s32 after = distance + i;
             if (before >= 0) {
                 around[slot] = &self->m_nodes.At(before);
             } else {

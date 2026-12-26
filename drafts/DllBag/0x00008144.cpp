@@ -118,15 +118,16 @@ extern "C" void sub_DllBag_00008144(u8 *arg0) {
     u16 spE;
     u8 *var_r6;
     u16 twinVec[2];
+    u8 *arg0_s8 = arg0 + 0x8;
     s32 kept_2 = 0x93;
-temp_r5 = arg0;
+    temp_r5 = arg0;
     var_r6 = arg0 + 8;
     temp_r4 = M2C_FIELD(arg0, u8 **, 0x58);
     sub_DllBag_0000C7B4(arg0);
-    sub_DllBag_0000B43C(arg0, M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), u8 *, 1) & 0xF, 0);
+    sub_DllBag_0000B43C(arg0, M2C_FIELD(M2C_FIELD(arg0_s8, u8 **, 0x0), u8 *, 1) & 0xF, 0);
     twinVec[0] = M2C_FIELD(temp_r4, u16 *, 0x4C);
     spE = M2C_FIELD(temp_r4, u16 *, 0x4E);
-    var_r1 = M2C_FIELD((arg0 + 8), u16 *, 0x30);
+    var_r1 = M2C_FIELD(arg0_s8, u16 *, 0x4E);
     if (var_r1 != 0) {
         var_r1 = 1;
     }
@@ -139,7 +140,7 @@ temp_r5 = arg0;
     sub_DllBag_00000598(M2C_FIELD(temp_r5, s32 *, 8), 1, M2C_FIELD(temp_r4, s32 *, 0x58));
     sub_DllBag_0000BF74(temp_r5, 1);
     s32 kept = 1;
-sub_DllBag_000001D0(M2C_FIELD(temp_r5, s32 *, 8), 0, temp_r7, kept);
+    sub_DllBag_000001D0(M2C_FIELD(temp_r5, s32 *, 8), 0, temp_r7, kept);
     sub_DllBag_000001D8(M2C_FIELD(temp_r5, s32 *, 8), 2, 0x27, kept_2, var_r6);
     sub_DllBag_0000BEFC(M2C_FIELD(temp_r4, u8 **, 0), 0);
     sub_DllBag_000001E0(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), s32 *, 0x58), 0);

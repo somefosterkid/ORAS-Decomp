@@ -13,8 +13,9 @@ extern "C" s32 sub_DllBag_0000B004(Unk_DllBag_Flow *self) {
         child->vf8();
         switch (self->m_24->m_state) {
         case 0:
-        case 1:
             break;
+        case 1:
+            return 0;
         case 2:
             return 3;
         case 3:

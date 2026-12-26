@@ -227,33 +227,33 @@ static __forceinline bool IsActive(const Unk_DllBattle_000D2104 *self, u32 id) {
 }
 
 extern "C" u32 sub_DllBattle_000D2104(Unk_DllBattle_000D2104 *self, u32 id) {
-    Unk_DllBattle_000D2104 *self_c = self;
-    Unk_DllBattle_000D2104 * arg1_0 = self_c;
-    u32 arg2_1 = id;
-    if (id >= 0x26) {
+    u32 id_c = id;
+    Unk_DllBattle_000D2104 * arg1_0 = self;
+    u32 arg2_1 = id_c;
+    if (id_c >= 0x26) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
     if (IsActive(arg1_0, arg2_1)) {
         u32 cond;
-        switch (id) {
+        switch (id_c) {
         case 5:
             {
-                cond = self_c->m_1c[5];
+                cond = self->m_1c[5];
                 if ((cond & 7) == 1 && (cond & 0x1f8) == 0x78) {
-                    u32 frac = Fraction(self_c, 4);
-                    return Fraction(self_c, 4) * self_c->m_b9;
+                    u32 frac = Fraction(self, 4);
+                    return Fraction(self, 4) * self->m_b9;
                 }
-                return Fraction(self_c, 3);
+                return Fraction(self, 3);
             }
         case 4:
-            return Fraction(self_c, 3);
+            return Fraction(self, 3);
         case 9:
-            if (IsActive(self_c, 2)) {
-                return Fraction(self_c, 2);
+            if (IsActive(self, 2)) {
+                return Fraction(self, 2);
             }
             break;
         case 10:
-            return Fraction(self_c, 2);
+            return Fraction(self, 2);
         }
     }
     return 0;

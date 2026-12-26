@@ -1,3 +1,4 @@
+//@flags: fpregNoai
 //! DllField:0x0008097C sub_DllField_0008097C
 #include "types.h"
 
@@ -5,7 +6,8 @@ extern "C" s64 sub_DllField_00004398(s64 value, s32 shift);
 
 static __forceinline s64 MultiplyHigh(s64 u, s64 v)
 {
-    u64 u0 = (u32)u;
+    s64 u_s = u;
+    u64 u0 = (u32)u_s;
     s64 u1 = u >> 32;
     u64 v0 = (u32)v;
     s64 v1 = v >> 32;

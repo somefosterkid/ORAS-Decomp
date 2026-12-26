@@ -20,12 +20,15 @@ template <typename T> static __forceinline void Point(nw::gfx::ResPtr<T> &target
 }
 
 extern "C" nw::gfx::ResMember sub_main_002ED0A0(const nw::gfx::ResMember *resource, nw::os::IAllocator *allocator) {
+    u32 h0;
+    nw::os::IAllocator * h3 = allocator;
+    nw::os::IAllocator * h1 = h3;
     nw::gfx::ResMemberData *data = resource->m_Data;
     s32 objectSize = 0;
     s32 nameSize = 0;
     s32 size14 = 0;
     s32 size18 = 0;
-    switch (data->m_TypeInfo) {
+    switch ((s16)data->m_TypeInfo) {
     case 0:
     case 0x40000000:
         objectSize = 0x10;
@@ -47,7 +50,8 @@ extern "C" nw::gfx::ResMember sub_main_002ED0A0(const nw::gfx::ResMember *resour
             nw::gfx::ResMemberKindData *kind14 = data->m_14.Handle().m_Data;
             nw::gfx::ResMemberKindData *kind18 = data->m_18.Handle().m_Data;
             if (kind14 != 0) {
-                switch (kind14->m_Kind) {
+                h0 = kind14->m_Kind;
+                switch (h0) {
                 case 0:
                 case 0x10000000:
                     size14 = 8;
@@ -76,7 +80,6 @@ extern "C" nw::gfx::ResMember sub_main_002ED0A0(const nw::gfx::ResMember *resour
                 case 0x10000000:
                 case 0x20000000:
                     size18 = 0x10;
-                    break;
                 }
             }
             break;
@@ -108,14 +111,15 @@ extern "C" nw::gfx::ResMember sub_main_002ED0A0(const nw::gfx::ResMember *resour
     }
     s32 kindSize = 0;
     s32 dataSize = 0;
-    s32 tableSize = 0;
     s32 elementSize = 0;
+    s32 tableSize = 0;
     nw::gfx::ResHandle<nw::gfx::ResMemberTableData> sizeTable = resource->m_Data->m_Table.Handle();
     if (sizeTable.m_Data != 0) {
         s32 count = sizeTable.m_Data->m_ElementCount;
-        dataSize = sizeTable.m_Data->m_DataSize;
+        s32 h2 = count * 4;
         s32 size = sizeof(nw::gfx::ResMemberTableData);
-        elementSize = count * 4;
+        elementSize = h2;
+        dataSize = sizeTable.m_Data->m_DataSize;
         nw::gfx::ResMemberKindData *kind = sizeTable.m_Data->m_Kind.Handle().m_Data;
         if (kind != 0) {
             switch (kind->m_Kind) {
@@ -132,13 +136,14 @@ extern "C" nw::gfx::ResMember sub_main_002ED0A0(const nw::gfx::ResMember *resour
         tableSize = size + dataSize * 4 + count * 4;
     }
     nw::gfx::ResMember result;
-    result.m_Data = static_cast<nw::gfx::ResMemberData *>(allocator->Alloc(Align(objectSize) + Align(tableSize) + Align(dataSize) + Align(elementSize) + Align(kindSize) + Align(nameSize) + Align(size14) + Align(size18), 4));
+    result.m_Data = static_cast<nw::gfx::ResMemberData *>(h1->Alloc(Align(objectSize) + Align(tableSize) + Align(dataSize) + Align(elementSize) + Align(kindSize) + Align(nameSize) + Align(size14) + Align(size18), 4));
     if (result.m_Data != 0) {
         nw::gfx::ResMember copy = result;
         u8 *cursor = reinterpret_cast<u8 *>(result.m_Data);
         sub_main_00183FA0(cursor, resource->m_Data, objectSize);
         cursor += Align(objectSize);
-        if (tableSize != 0) {
+        if (tableSize == 0) {
+        } else {
             nw::gfx::ResHandle<nw::gfx::ResMemberTableData> newTable;
             newTable.m_Data = reinterpret_cast<nw::gfx::ResMemberTableData *>(cursor);
             nw::gfx::ResHandle<nw::gfx::ResMemberTableData> table = resource->m_Data->m_Table.Handle();
@@ -162,23 +167,27 @@ extern "C" nw::gfx::ResMember sub_main_002ED0A0(const nw::gfx::ResMember *resour
             }
         }
         nw::gfx::ResMember source = *resource;
-        if (source.m_Data->m_TypeInfo == 0x4000000) {
-            nw::gfx::ResMember target = result;
-            if (nameSize > 0) {
-                sub_main_00183FA0(cursor, source.m_Data->m_Name.Handle().m_Data, nameSize);
-                Point(target.m_Data->m_Name, cursor);
-                cursor += Align(nameSize);
-            }
-            if (size14 > 0) {
-                sub_main_00183FA0(cursor, source.m_Data->m_14.Handle().m_Data, size14);
-                Point(target.m_Data->m_14, cursor);
-                cursor += Align(size14);
-            }
-            if (size18 > 0) {
-                sub_main_00183FA0(cursor, source.m_Data->m_18.Handle().m_Data, size18);
-                Point(target.m_Data->m_18, cursor);
-            }
+        nw::gfx::ResMember h4 = source;
+        if (h4.m_Data->m_TypeInfo != 0x4000000) {
+            return result;
         }
+        nw::gfx::ResMember target = result;
+        if (nameSize > 0) {
+            sub_main_00183FA0(cursor, h4.m_Data->m_Name.Handle().m_Data, nameSize);
+            Point(target.m_Data->m_Name, cursor);
+            cursor += Align(nameSize);
+        }
+        if (size14 > 0) {
+            sub_main_00183FA0(cursor, h4.m_Data->m_14.Handle().m_Data, size14);
+            Point(target.m_Data->m_14, cursor);
+            cursor += Align(size14);
+        }
+        if (size18 > 0) {
+            sub_main_00183FA0(cursor, h4.m_Data->m_18.Handle().m_Data, size18);
+            Point(target.m_Data->m_18, cursor);
+        }
+        return result;
+    } else {
+        return result;
     }
-    return result;
 }

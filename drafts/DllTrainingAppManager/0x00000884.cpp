@@ -107,8 +107,8 @@ extern "C" u8 sub_DllTrainingAppManager_00000884(Unk_DllTrainingAppManager_vtabl
     u8 temp_r0_5;
     u8 var_r7;
     u8 *temp_r6;
-    temp_r6 = sub_DllTrainingAppManager_00000260();
     var_r7 = 0;
+    temp_r6 = sub_DllTrainingAppManager_00000260();
     temp_r0 = self_c->m_3c;
     switch (temp_r0) {
     case 0:
@@ -131,7 +131,9 @@ block_8:
             temp_r2 = &self_c->unk_BC[0x214];
             temp_r3 = &self_c->unk_BC[0x318];
             self_c->m_7c = *M2C_FIELD(temp_r6, s32 **, 0x1C) + 0x2D4;
-            Put0(M2C_FIELD(self_c, u8 **, 0x68), M2C_FIELD(self_c, u8 **, 0x6C), M2C_FIELD(self_c, u8 **, 0x70), M2C_FIELD(self_c, u8 **, 0x74), M2C_FIELD(self_c, u8 **, 0x78), (u8 *) (&self_c->unk_BC[0xC]), (u8 *) (&self_c->unk_BC[0x110]), (u8 *) (temp_r2), (u8 *) (temp_r3), (u8 *) (&self_c->unk_BC[0x41C]));
+            u8 * held1 = M2C_FIELD(self_c, u8 **, 0x70);
+            u8 * held2 = M2C_FIELD(self_c, u8 **, 0x74);
+            Put0(M2C_FIELD(self_c, u8 **, 0x68), M2C_FIELD(self_c, u8 **, 0x6C), held1, held2, M2C_FIELD(self_c, u8 **, 0x78), (u8 *) (&self_c->unk_BC[0xC]), (u8 *) (&self_c->unk_BC[0x110]), (u8 *) (temp_r2), (u8 *) (temp_r3), (u8 *) (&self_c->unk_BC[0x41C]));
             sub_DllTrainingAppManager_00000270(M2C_FIELD(temp_r6, s32 *, 0x14), &self_c->m_44, &self_c->unk_BC[0x214], &self_c->unk_BC[0x318]);
             break;
         case 1:

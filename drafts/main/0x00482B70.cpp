@@ -42,7 +42,7 @@ static __forceinline f32 TanDeg(f32 deg)
     return s / c;
 }
 
-extern "C" void sub_main_00482B70(Unk_CamFocus_00482B70 *self)
+extern "C" void sub_main_00482B70(s32 arg0, Unk_CamFocus_00482B70 *self)
 {
     if (self->m_78 == 0) {
         self->m_d0 = 0;

@@ -122,7 +122,7 @@ extern "C" u8 sub_DllField_0005CB88(int unused_g6, u8 * arg1) {
     }
     if (temp_r5 == 0) {
         u8 rec[0x24];
-        sub_DllField_000030E0(temp_r0_2, (u8) temp_r4, rec);
+        sub_DllField_000030E0(temp_r0_2, temp_r4, rec);
         if (rec[0x23] == 0) {
             return 0;
         }

@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllBattle:0x000970AC sub_DllBattle_000970AC
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -101,6 +100,8 @@ extern "C" s32 sub_DllBattle_00001628(u8 **, int, int);
 
 extern s32 data_DllBattle_00104AC8[3];
 
+static __forceinline s32 Value1(s32 *val_1) { s32 r = ( ( s32 ) ( * val_1 ) ); return r; }
+static __forceinline s32 Call1(const s32 &a0, const s32 &a1, const s32 &a2) { return sub_DllBattle_00000188(a0, a1, a2); }
 extern "C" void sub_DllBattle_000970AC(u8 *arg0) {
     s32 temp_r5;
     s32 temp_r6;
@@ -114,8 +115,7 @@ extern "C" void sub_DllBattle_000970AC(u8 *arg0) {
     temp_r6 = data_DllBattle_00104AC8[1];
     temp_r5 = data_DllBattle_00104AC8[2];
     {
-        u8 * arg0_in = arg0;
-        temp_r7 = ((s32) (*M2C_FIELD(arg0_in, s32 **, 0xD4)));
+        temp_r7 = Value1(M2C_FIELD(arg0, s32 **, 0xD4));
     }
     temp_r0 = M2C_FIELD(arg0, u8 *, 0xDC);
     switch (temp_r0) {
@@ -123,9 +123,11 @@ extern "C" void sub_DllBattle_000970AC(u8 *arg0) {
         break;
     case 5:
         temp_r7 = *M2C_FIELD(arg0, s32 **, 0xD8);
-        s32 r_ = sub_DllBattle_00000188(temp_r6, 0x24, temp_r8);
+        s32 arg1_0 = temp_r5;
         sub_DllBattle_000001A0(temp_r5, 1, temp_r7);
-        sub_DllBattle_000001A8(temp_r5, r_, temp_r8);
+        s32 arg2_0 = temp_r6;
+        s32 r_ = Call1(arg2_0, 0x24, temp_r8);
+        sub_DllBattle_000001A8(arg1_0, r_, temp_r8);
         break;
     case 1:
         sub_DllBattle_00000188(temp_r6, 0x20, temp_r8);

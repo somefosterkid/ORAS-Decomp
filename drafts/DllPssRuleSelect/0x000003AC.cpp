@@ -13,31 +13,31 @@ extern "C" void sub_DllPssRuleSelect_000001C0(void *o, void *str, s32 a, s32 fla
 extern "C" int sub_DllPssRuleSelect_000001C8(void *a0, s32 a1, s32 a2, s32 a3);
 extern "C" void sub_DllPssRuleSelect_000001D0(void *o, void *str, s32 a, s32 b, s32 kind, s32 flag);
 
-static __forceinline void Open(Unk_DllPssRuleSelect_000003AC_View *view, void *str)
-{
-    sub_DllPssRuleSelect_000001B8(view->m_80, 0x68);
-    void * str_in = str;
-    sub_DllPssRuleSelect_000001C0(view->m_80, str_in, view->m_7c->m_4, view->m_291);
-    sub_DllPssRuleSelect_000001C8(view, 1, 0x10, 0x15d);
-    sub_DllPssRuleSelect_000001C8(view, 1, 0x38, 0x15d);
-    view->m_28f = 1;
-}
 
 static __forceinline void Put(Unk_DllPssRuleSelect_000003AC_View *view, void *str, s32 kind)
 {
     sub_DllPssRuleSelect_000001D0(view->m_80, str, view->m_7c->m_4, view->m_7c->m_8, kind, view->m_291);
 }
-
-extern "C" s32 sub_DllPssRuleSelect_000003AC(Unk_DllPssRuleSelect_000003AC_Self *self)
+static __forceinline s32 Open(Unk_DllPssRuleSelect_000003AC_View *view, void *str)
 {
-    Unk_DllPssRuleSelect_000003AC_Self * self_in = self;
+    s32 kept = 0x15d;
+    sub_DllPssRuleSelect_000001B8(view->m_80, 0x68);
+    void * str_in = str;
+    sub_DllPssRuleSelect_000001C0(view->m_80, str_in, view->m_7c->m_4, view->m_291);
+    sub_DllPssRuleSelect_000001C8(view, 1, 0x10, kept);
+    sub_DllPssRuleSelect_000001C8(view, 1, 0x38, 0x15d);
+    view->m_28f = 1;
+}
+extern "C" s32 sub_DllPssRuleSelect_000003AC(Unk_DllPssRuleSelect_000003AC_Self *self) {
+    void *str;
+    Unk_DllPssRuleSelect_000003AC_Self *self_in = self;
     s32 kept = 0;
-Unk_DllPssRuleSelect_000003AC_Text text(self_in->m_c);
+    Unk_DllPssRuleSelect_000003AC_Text text(self_in->m_c);
     sub_DllPssRuleSelect_00000188(&text, self_in->m_28, self_in->m_20->m_24);
     void *table = self_in->m_20->m_14;
     u32 found = sub_DllPssRuleSelect_00000190(table, self_in->m_c);
     if (found != 0) {
-        void *str = sub_DllPssRuleSelect_00000198(table, self_in->m_c);
+        str = sub_DllPssRuleSelect_00000198(table, self_in->m_c);
         u32 result = sub_DllPssRuleSelect_000001A0(&text, str, 0, 0);
         if (str) {
             sub_DllPssRuleSelect_000001B0(sub_DllPssRuleSelect_000001A8(str));
@@ -50,10 +50,10 @@ Unk_DllPssRuleSelect_000003AC_Text text(self_in->m_c);
         return 1;
     }
     if (found != 0) {
-        void *str = sub_DllPssRuleSelect_00000198(table, self_in->m_c);
+        str = sub_DllPssRuleSelect_00000198(table, self_in->m_c);
         Open(self_in->m_4, str);
         Put(self_in->m_4, self_in->m_20->m_18, kept);
-        void * str_in = str;
+        void *str_in = str;
         Put(self_in->m_4, str_in, 1);
         if (str) {
             sub_DllPssRuleSelect_000001B0(sub_DllPssRuleSelect_000001A8(str));

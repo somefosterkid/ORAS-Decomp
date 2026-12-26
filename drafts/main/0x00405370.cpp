@@ -21,6 +21,7 @@ extern "C" void sub_main_0038A15C(void *gfx, f32 a, f32 b, f32 c, f32 d);
 extern "C" void sub_main_0014DA28(void *gfx, const Vec4 *v);
 extern "C" void sub_main_0014DA0C(void *gfx, f32 v);
 
+static __forceinline void Part1(Vec4 *taps_1) { taps_1 [ 0 ] . y = 0 ; taps_1 [ 1 ] . y = 0.002f ; }
 extern "C" void sub_main_00405370(Unk_sub_main_00405370_Arg0 *self, Unk_Rec8_003821DC pos) {
     void *table;
     void *tex = sub_main_00117514(self->m_8);
@@ -35,8 +36,7 @@ extern "C" void sub_main_00405370(Unk_sub_main_00405370_Arg0 *self, Unk_Rec8_003
     Vec4 taps[9];
     sub_00145334(taps, data_00586CEC, sizeof(taps));
     taps[0].z = 0.0f;
-    taps[0].y = 0;
-    taps[1].y = 0.002f;
+    Part1(taps);
     taps[1].z = 0.0f;
     taps[2].y = -0.002f;
     taps[2].z = 0.0f;
@@ -58,8 +58,7 @@ extern "C" void sub_main_00405370(Unk_sub_main_00405370_Arg0 *self, Unk_Rec8_003
     v.y = 0.3333f;
     v.z = 0.3333f;
     v.w = 1.0f;
-    const s32 &k = 9;
-    void *tex_in = tex;
+    const s32 &k = 5;
     Vec4 *taps_at = taps;
     const s32 &k_2 = 4;
     s32 k_3 = 0x200;

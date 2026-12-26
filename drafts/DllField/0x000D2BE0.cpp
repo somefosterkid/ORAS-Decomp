@@ -8,15 +8,16 @@ extern "C" s32 sub_DllField_000D2BE0(Unk_DllField_000D2BE0* state) {
     s32 one = 1;
     s32 result = zero;
     Unk_DllField_000D2BE0_Group* group = state->m_1BC;
+    Unk_DllField_000D2BE0_Group *group_s = group;
     
-    if (group->m_100 == 0) {
-        sub_DllField_000D60E0(group);
-        if (group->IsReady()) {
+    if (group_s->m_100 == 0) {
+        sub_DllField_000D60E0(group_s);
+        if (group_s->IsReady()) {
             sub_DllField_000D653C(group);
             group->m_100 = one;
             group->m_104 = zero;
-            result = 1;
             group->m_10B = one;
+            result = 1;
         }
     } else if (group->m_100 == 1) {
         if (group->m_10B == 0) {

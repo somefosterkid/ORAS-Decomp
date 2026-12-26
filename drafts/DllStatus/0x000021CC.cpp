@@ -130,9 +130,7 @@ extern "C" u8 *sub_DllStatus_000021CC(Unk_DllStatus_vtable_00011230 *arg0, s32 a
     TwinHeld(temp_r4, 1);
     w0 = M2C_FIELD((u8 *)data_DllStatus_00010150, s32 *, 0);
     w1 = M2C_FIELD((u8 *)data_DllStatus_00010150, s32 *, 4);
-    M2C_FIELD((temp_r4 + 0x2C), s32 *, 0) = w0;
-    M2C_FIELD((temp_r4 + 0x2C), s32 *, 4) = w1;
-    M2C_FIELD((temp_r4 + 0x2C), s32 *, 8) = 0;
+    { s32 *rt_0 = &M2C_FIELD((temp_r4 + 0x2C), s32 *, 0); rt_0[0] = w0; rt_0[1] = w1; rt_0[2] = 0; }
     temp_r6 = M2C_FIELD((u8 *)data_DllStatus_00015530, s32 *, 0);
     temp_s16 = M2C_FIELD((u8 *)data_DllStatus_00015530, f32 *, 8);
     temp_r5 = sub_DllStatus_000002E8(temp_r4 + 0x10);

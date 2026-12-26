@@ -25,9 +25,9 @@ extern "C" void sub_DllPuzzle_000033E4(Unk_DllPuzzle_000033E4_This *self)
     const Vec3 *up = &data_DllPuzzle_000001E8[2][kind];
     const Vec3 *target = up - 4;
     const Vec3 *pos = target - 4;
-    sub_DllPuzzle_00000488(&desc, pos, target,
-                           up, 0.0f, 0.4886922f, 1.3333334f, 32.0f, 6000.0f, 1);
-    self->m_40->vf12(arg, &desc);
+    { f32 k0 = 0.4886922f; sub_DllPuzzle_00000488(&desc, pos, target,
+                           up, 0.0f, k0, 1.3333334f, 32.0f, 6000.0f, 1);
+     }self->m_40->vf12(arg, &desc);
     sub_DllPuzzle_00000490(self->m_3c, 1, self->m_40);
     sub_DllPuzzle_00000498(self->m_3c, self->m_40, 0);
 }

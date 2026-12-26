@@ -105,7 +105,7 @@ static __forceinline f32 Step1(u8 *arg3, Vec3 &sp0, s32 temp_r6, int kHeld2) {
     return M2C_FIELD(arg3, f32 *, 0);
     return temp_s8;
 }
-extern "C" void sub_main_00304CCC(u8 *arg0, u8 *arg1, const Mtx34 *arg2, u8 *arg3) {
+extern "C" void sub_main_00304CCC(u8 * arg3, u8 * arg0, const Mtx34 * arg2, u8 * arg1) {
     Vec3 sp0;
     Vec3 spC;
     Mtx33f sp18;

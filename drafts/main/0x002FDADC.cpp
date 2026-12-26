@@ -87,11 +87,24 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern s32 sub_main_00337214;
 extern s32 sub_main_003372A0;
 
-extern "C" void sub_main_002FDADC(u8 *arg0, u8 *arg1) {
+static inline void Part_sub_main_002FDADC(u8 *arg0, u8 temp_r0) {
     s32 *var_r1;
-    s32 temp_r5;
+    if (temp_r0 != 0 && temp_r0 != 1) {
+    } else {
+        if (temp_r0 != 0) {
+            var_r1 = &sub_main_00337214;
+        } else {
+            var_r1 = &sub_main_003372A0;
+        }
+        {
+            s32 **at_6 = &M2C_FIELD(arg0, s32 **, 0x4C);
+            *at_6 = var_r1;
+        }
+    }
+    M2C_FIELD(arg0, s8 *, 0x58) = 1;
+}
+extern "C" void sub_main_002FDADC(u8 *arg0, u8 *arg1) {
     u8 temp_r0;
-
     M2C_FIELD(arg0, u8 **, 0x54) = arg1;
     M2C_FIELD(arg0, f32 *, 0x40) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0x44) = 0.0f;
@@ -99,18 +112,8 @@ extern "C" void sub_main_002FDADC(u8 *arg0, u8 *arg1) {
     M2C_FIELD(arg0, f32 *, 0x3C) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
     temp_r0 = M2C_FIELD(arg1, u8 *, 0x10);
-    switch (temp_r0) {                              /* irregular */
-    case 0:
-        var_r1 = &sub_main_003372A0;
-block_5:
-        { s32 **at_6 = &M2C_FIELD(arg0, s32 **, 0x4C); *at_6 = var_r1; }
-        break;
-    case 1:
-        var_r1 = &sub_main_00337214;
-        goto block_5;
-    }
-    M2C_FIELD(arg0, s8 *, 0x58) = 1;
-    temp_r5 = M2C_FIELD(arg0, s32 *, 8);
+    Part_sub_main_002FDADC(arg0, temp_r0);
+    s32 temp_r5 = M2C_FIELD(arg0, s32 *, 8);
     reinterpret_cast<Unk_main_vtable_005DB8C8 *>(arg0)->vf4();
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s32), 0xC)(arg0, temp_r5);
 }

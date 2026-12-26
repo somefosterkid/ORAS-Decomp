@@ -97,8 +97,8 @@ extern "C" void sub_main_0043E8EC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
 
     M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0) & ~0x7F000000) | 0x92000000);
     temp_r4 = arg0 + 0x70;
-    M2C_FIELD(arg0, s32 *, 0x8C) = (s32) ((((((M2C_FIELD(arg0, s32 *, 0x8C) & ~0x4000 & ~0x3F80) | (arg1 << 7)) & ~0x400000 & ~0x3F8000) | (arg2 << 0xF)) & ~0x40) | (arg3 << 6));
-    { s16 *at_2 = &M2C_FIELD(arg0, s16 *, 0x90); *at_2 = (s16) arg4; }
+    M2C_FIELD(temp_r4, s32 *, 0x1C) = (s32) ((((((M2C_FIELD(temp_r4, s32 *, 0x1C) & ~0x4000 & ~0x3F80) | (arg1 << 7)) & ~0x400000 & ~0x3F8000) | (arg2 << 0xF)) & ~0x40) | (arg3 << 6));
+    { s16 *at_2 = &M2C_FIELD(temp_r4, s16 *, 0x20); *at_2 = (s16) arg4; }
     sub_main_001399F0(&t);
     sub_main_0012B724((Unk_sub_main_0012B724_Arg0 *) &t);
     temp_r6 = sub_main_0012FBDC(&t);

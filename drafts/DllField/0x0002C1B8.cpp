@@ -102,9 +102,9 @@ extern "C" void sub_DllField_0002C1B8(u8 *arg0) {
         if (M2C_FIELD(arg0, u8 *, 0x24) == 0) {
             count = M2C_FIELD(arg0, u32 *, 0x6C) + 1;
             total = M2C_FIELD(arg0, u32 *, 0x64);
-            M2C_FIELD(arg0, u32 *, 0x6C) = count;
+            { u32 *at_0 = &M2C_FIELD(arg0, u32 *, 0x6C); *at_0 = count; }
             if (count >= total) {
-                M2C_FIELD(arg0, s32 *, 4) = (s32)(M2C_FIELD(arg0, s32 *, 4) & ~4);
+                { s32 *at_1 = &M2C_FIELD(arg0, s32 *, 4); *at_1 = (s32)(M2C_FIELD(arg0, s32 *, 4) & ~4); }
             }
             t = (f32)count / (f32)total;
             t_in = t;

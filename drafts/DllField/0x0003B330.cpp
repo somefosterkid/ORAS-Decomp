@@ -31,13 +31,13 @@ extern "C" void sub_DllField_0003B330(Unk_DllField_vtable_0010806C *self, u8 par
     self->m_1c0 = param_5;
     self->m_1bc = param_6;
     self->m_4c8 = actor;
-    self->m_4e0 = false;
-    self->m_4e4 = Vec3Init(0.0f, 0.0f, 0.0f);
-    self->m_4f0 = Vec3Init(0.0f, 0.0f, 1.0f);
+    self->m_4d0.m_free = false;
+    self->m_4d0.m_pos = Vec3Init(0.0f, 0.0f, 0.0f);
+    self->m_4d0.m_turn = Vec3Init(0.0f, 0.0f, 1.0f);
     if (param_10 < 3) {
-        self->m_4d0 = sub_DllField_00084634(actor, data_000F4957[param_10]);
+        self->m_4d0.m_joint = sub_DllField_00084634(actor, data_000F4957[param_10]);
     } else {
-        self->m_4d0 = 0;
+        self->m_4d0.m_joint = 0;
     }
     self->m_1c4 = param_3;
     self->m_1c8 = param_4;

@@ -82,25 +82,25 @@ extern "C" void sub_DllField_0003BC08(Unk_DllField_vtable_0010806C *self)
     Vec3 pos;
     Vec3 rot;
     Mtx mtx;
-    if (self->m_4e0) {
-        CopyVec(pos, self->m_4e4);
+    if (self->m_4d0.m_free) {
+        CopyVec(pos, self->m_4d0.m_pos);
         f32 x = 0.0f;
-        f32 arg1_0 = self->m_4f0.x;
-        f32 y = sub_DllField_00001F58(arg1_0, self->m_4f0.z) * 0.024543693f;
+        f32 arg1_0 = self->m_4d0.m_turn.x;
+        f32 y = sub_DllField_00001F58(arg1_0, self->m_4d0.m_turn.z) * 0.024543693f;
         f32 z = 0.0f;
         rot.x = x;
         rot.y = y;
         rot.z = z;
         RotRad(&mtx, rot);
-    } else if (self->m_4d0 != 0) {
+    } else if (self->m_4d0.m_joint != 0) {
         Vec3 t;
-        sub_DllField_0008461C(&t, reinterpret_cast<const Mtx *>(&self->m_4d0->m_30));
+        sub_DllField_0008461C(&t, reinterpret_cast<const Mtx *>(&self->m_4d0.m_joint->m_30));
         CopyVec(pos, t);
-        GetAngles(rot, reinterpret_cast<const Mtx *>(&self->m_4d0->m_30));
-        CopyMtx(&mtx, *reinterpret_cast<const Mtx *>(&self->m_4d0->m_30));
-        if (self->m_4d4.x != data_00672DA0.x || self->m_4d4.y != data_00672DA0.y || self->m_4d4.z != data_00672DA0.z) {
+        GetAngles(rot, reinterpret_cast<const Mtx *>(&self->m_4d0.m_joint->m_30));
+        CopyMtx(&mtx, *reinterpret_cast<const Mtx *>(&self->m_4d0.m_joint->m_30));
+        if (self->m_4d0.m_rot.x != data_00672DA0.x || self->m_4d0.m_rot.y != data_00672DA0.y || self->m_4d0.m_rot.z != data_00672DA0.z) {
             Mtx turn;
-            sub_DllField_00083BD4(&turn, true, RAD_TO_FIDX(self->m_4d4.x), RAD_TO_FIDX(self->m_4d4.y), RAD_TO_FIDX(self->m_4d4.z));
+            sub_DllField_00083BD4(&turn, true, RAD_TO_FIDX(self->m_4d0.m_rot.x), RAD_TO_FIDX(self->m_4d0.m_rot.y), RAD_TO_FIDX(self->m_4d0.m_rot.z));
             Mtx *m = &mtx;
             sub_DllField_00001EE0(m, m, &turn);
             Mtx result;

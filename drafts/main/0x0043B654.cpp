@@ -116,7 +116,7 @@ extern "C" s32 sub_main_0036F060(void* obj);
 
 
 
-extern s32 data_005F488C;
+extern u8 data_005F488C[];
 
 extern "C" s32 sub_main_0043B654(u8 *arg0) {
     s32 sp28;
@@ -204,7 +204,7 @@ block_20:
         s32 val_in_2 = val;
         const s32 &k_7 = 0x19000;
         s32 val_in = val_in_2;
-        temp_r4 = sub_main_001FE414(val_in, M2C_FIELD(((s32 *)data_005F488C), s32 *, 4), k, k_2, temp_r0_5, temp_r6, (s32) M2C_FIELD(&spA0, s32 *, 4), (s32) M2C_FIELD(&spA0, u16 *, 8), k_3, k_4, k_5, k_6, k_7);
+        temp_r4 = sub_main_001FE414(val_in, M2C_FIELD(((s32 *)((s32)data_005F488C)), s32 *, 4), k, k_2, temp_r0_5, temp_r6, (s32) M2C_FIELD(&spA0, s32 *, 4), (s32) M2C_FIELD(&spA0, u16 *, 8), k_3, k_4, k_5, k_6, k_7);
     }
     sub_main_00139DA4(temp_r0_5);
     if (!(var_r5_2 == 0)) {

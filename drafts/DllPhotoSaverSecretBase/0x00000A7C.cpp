@@ -1,11 +1,8 @@
-//@flags: fpreg
 //! DllPhotoSaverSecretBase:0x00000A7C sub_DllPhotoSaverSecretBase_00000A7C
 #include "types.h"
-#include "DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_00003394.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-typedef double f64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -128,12 +125,19 @@ extern "C" s32 sub_DllPhotoSaverSecretBase_000002F0(s32);
 
 
 
-extern "C" void sub_DllPhotoSaverSecretBase_00000A7C(Unk_DllPhotoSaverSecretBase_vtable_00003394 *arg0) {
+static __forceinline bool Ask1(s32 temp_r0) {
+    if (temp_r0 == 0) {
+        return true;
+    }
+    return false;
+}
+
+extern "C" void sub_DllPhotoSaverSecretBase_00000A7C(u8 *arg0) {
     s32 (***temp_r0_7)(void *);
     s32 (***temp_r0_8)(s32);
     s32 (***temp_r0_9)(s32);
+    s32 var_r1;
     s32 temp_r0;
-    s32 temp_r0_c;
     s32 temp_r0_10;
     s32 temp_r0_11;
     s32 temp_r0_2;
@@ -152,171 +156,215 @@ extern "C" void sub_DllPhotoSaverSecretBase_00000A7C(Unk_DllPhotoSaverSecretBase
     s8 temp_r0_3;
     s8 temp_r1;
     s32 var_r0;
-    s32 temp_v;
-
-    sub_DllPhotoSaverSecretBase_00000268(((u8 *)arg0));
-    temp_r0 = M2C_FIELD(((u8 *)arg0), s32 *, 0x80);
-    temp_r0_c = temp_r0;
-    if (temp_r0_c == 0) goto block_10;
-    var_r5 = 0;
-    if (M2C_FIELD(((u8 *)arg0), u8 *, 0x88) == 0) goto block_6;
-    temp_r1 = M2C_FIELD(((u8 *)arg0), s8 *, 0x7C);
-    if (!(temp_r1 == 1)) {
-      if (temp_r1 == 3) goto block_5;
-      goto block_6;
-    }
+    sub_DllPhotoSaverSecretBase_00000268(arg0);
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x80);
+    if (!(Ask1(temp_r0))) {
+        var_r5 = 0;
+        if (M2C_FIELD(arg0, u8 *, 0x88) != 0) {
+            temp_r1 = M2C_FIELD(arg0, s8 *, 0x7C);
+            if (!(temp_r1 == 1)) {
+                if (temp_r1 == 3) {
+                    goto block_5;
+                }
+                goto block_6;
+            }
 block_5:
-    var_r5 = sub_DllPhotoSaverSecretBase_00000270(temp_r0_c);
+            var_r5 = sub_DllPhotoSaverSecretBase_00000270(temp_r0);
+        }
 block_6:
-    sub_DllPhotoSaverSecretBase_00000278(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0)));
-    temp_r0_2 = arg0->m_84;
-    if (!(temp_r0_2 == 0)) {
-      sub_DllPhotoSaverSecretBase_00000280(temp_r0_2);
-    }
-    temp_r0_3 = M2C_FIELD(((u8 *)arg0), s8 *, 0x7C);
-    switch (temp_r0_3) {
-    case 0: goto sw0_0;
-    case 1: goto sw0_1;
-    case 2: goto sw0_2;
-    case 3: goto sw0_3;
-    case 4: goto sw0_4;
-    case 5: goto sw0_5;
-    case 6: goto sw0_6;
-    case 7: goto sw0_7;
-    case 8: goto sw0_8;
-    case 9: goto sw0_9;
-    case 10: goto sw0_10;
-    case 11: goto sw0_11;
-    default: goto block_10;
+        sub_DllPhotoSaverSecretBase_00000278(sub_DllPhotoSaverSecretBase_00000218(arg0));
+        temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x84);
+        if (!(temp_r0_2 == 0)) {
+            sub_DllPhotoSaverSecretBase_00000280(temp_r0_2);
+        }
+        temp_r0_3 = M2C_FIELD(arg0, s8 *, 0x7C);
+        switch (temp_r0_3) {
+        case 0:
+            goto sw0_0;
+        case 1:
+            goto sw0_1;
+        case 2:
+            goto sw0_2;
+        case 3:
+            goto sw0_3;
+        case 4:
+            goto sw0_4;
+        case 5:
+            goto sw0_5;
+        case 6:
+            goto sw0_6;
+        case 7:
+            goto sw0_7;
+        case 8:
+            goto sw0_8;
+        case 9:
+            goto sw0_9;
+        case 10:
+            goto sw0_10;
+        case 11:
+            goto sw0_11;
+        default:
+            goto block_10;
+        }
     }
 block_10:
     return;
 sw0_0:
-    temp_r5 = sub_DllPhotoSaverSecretBase_00000288(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0)), 1);
-    temp_r6 = M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0), s32 (**)(u8 *, s32), 0x3C)(((u8 *)arg0), 2);
-    sub_DllPhotoSaverSecretBase_00000290(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0)), temp_r5, temp_r6);
-    sub_DllPhotoSaverSecretBase_00000298(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0)), temp_r5);
-    sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0));
+    temp_r5 = sub_DllPhotoSaverSecretBase_00000288(sub_DllPhotoSaverSecretBase_00000218(arg0), 1);
+    temp_r6 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s32), 0x3C)(arg0, 2);
+    sub_DllPhotoSaverSecretBase_00000290(sub_DllPhotoSaverSecretBase_00000218(arg0), temp_r5, temp_r6);
+    sub_DllPhotoSaverSecretBase_00000298(sub_DllPhotoSaverSecretBase_00000218(arg0), temp_r5);
+    sub_DllPhotoSaverSecretBase_00000218(arg0);
     sub_DllPhotoSaverSecretBase_000002A0();
     sub_DllPhotoSaverSecretBase_000002A8();
-    sub_DllPhotoSaverSecretBase_000002B8(M2C_FIELD(((u8 *)arg0), s32 *, 0x80), 0, 0.0f);
-    goto block_43;
+    var_r1 = 0;
+    goto block_32;
 sw0_1:
     if (!(var_r5 == 7)) {
-      if (var_r5 != 8) goto block_10;
-      goto block_30;
+        if (var_r5 != 8) {
+            goto block_10;
+        }
+        goto block_30;
     }
-    temp_r0_4 = sub_DllPhotoSaverSecretBase_000002B0(M2C_FIELD(((u8 *)arg0), s32 *, 0x80));
+    temp_r0_4 = sub_DllPhotoSaverSecretBase_000002B0(M2C_FIELD(arg0, s32 *, 0x80));
     if (!(temp_r0_4 != 0)) {
-      var_r0 = 4;
-      goto block_53;
-    }
-    if (temp_r0_4 != 1) goto block_10;
+        var_r0 = 4;
+    } else {
+        if (temp_r0_4 != 1) {
+            goto block_10;
+        }
 block_30:
-    var_r0 = 2;
-    goto block_53;
-sw0_2:
-    temp_r5_2 = sub_DllPhotoSaverSecretBase_00000288(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0)), 1);
-    temp_r6_2 = M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0), s32 (**)(u8 *, s32), 0x3C)(((u8 *)arg0), 3);
-    sub_DllPhotoSaverSecretBase_00000290(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0)), temp_r5_2, temp_r6_2);
-    sub_DllPhotoSaverSecretBase_00000298(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0)), temp_r5_2);
-    sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0));
-    sub_DllPhotoSaverSecretBase_000002A0();
-    sub_DllPhotoSaverSecretBase_000002A8();
-    sub_DllPhotoSaverSecretBase_000002B8(M2C_FIELD(((u8 *)arg0), s32 *, 0x80), 1, 0.0f);
-    goto block_43;
-sw0_3:
-    if (!(var_r5 == 7)) {
-      if (var_r5 != 8) goto block_10;
-      goto block_38;
-    }
-    temp_r0_5 = sub_DllPhotoSaverSecretBase_000002B0(M2C_FIELD(((u8 *)arg0), s32 *, 0x80));
-    if (temp_r0_5 == 0) goto block_51;
-    if (temp_r0_5 != 1) goto block_10;
-block_38:
-    var_r0 = 0;
-    goto block_53;
-sw0_4:
-    M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0), s32 (**)(u8 *, s32), 0x40)(((u8 *)arg0), M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0), s32 (**)(u8 *, s32), 0x3C)(((u8 *)arg0), 4));
-    sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0));
-    sub_DllPhotoSaverSecretBase_000002A0();
-    sub_DllPhotoSaverSecretBase_000002A8();
-    goto block_43;
-sw0_5:
-    temp_r0_6 = sub_DllPhotoSaverSecretBase_000002C0(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0)));
-    if (!(temp_r0_6 == 0)) {
-      if (temp_r0_6 == 4) goto block_43;
-      goto block_10;
-    }
-block_43:
-    var_r0 = (u8) M2C_FIELD(((u8 *)arg0), s8 *, 0x7C) + 1;
-    goto block_53;
-sw0_6:
-    temp_r0_7 = M2C_FIELD(((u8 *)arg0), s32 (****)(void *), 0x8C);
-    if (temp_r0_7 == 0) goto block_43;
-    (**temp_r0_7)(temp_r0_7);
-    goto block_43;
-sw0_7:
-    temp_r0_8 = M2C_FIELD(((u8 *)arg0), s32 (****)(s32), 0x8C);
-    if (!(temp_r0_8 == 0)) {
-      if (M2C_FIELD(*temp_r0_8, s32 (**)(s32 (***)(s32)), 4)(temp_r0_8) == 0) goto block_10;
-      temp_r0_9 = M2C_FIELD(((u8 *)arg0), s32 (****)(s32), 0x8C);
-      temp_v = (s32) M2C_FIELD(*temp_r0_9, s32 (**)(s32 (***)(s32)), 8)(temp_r0_9);
-      if (!(temp_v >= 0)) {
-        var_r0 = 8;
+        var_r0 = 2;
         goto block_53;
-      }
-      M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0), s32 (**)(u8 *, s32), 0x40)(((u8 *)arg0), M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0), s32 (**)(u8 *, s32), 0x3C)(((u8 *)arg0), temp_v));
-      M2C_FIELD(((u8 *)arg0), s8 *, 0x7C) = 0xA;
-      sub_DllPhotoSaverSecretBase_000001F0(0x6006F, 0, -1, 0);
-      return;
-    }
+sw0_2:
+        temp_r5_2 = sub_DllPhotoSaverSecretBase_00000288(sub_DllPhotoSaverSecretBase_00000218(arg0), 1);
+        temp_r6_2 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s32), 0x3C)(arg0, 3);
+        sub_DllPhotoSaverSecretBase_00000290(sub_DllPhotoSaverSecretBase_00000218(arg0), temp_r5_2, temp_r6_2);
+        sub_DllPhotoSaverSecretBase_00000298(sub_DllPhotoSaverSecretBase_00000218(arg0), temp_r5_2);
+        sub_DllPhotoSaverSecretBase_00000218(arg0);
+        sub_DllPhotoSaverSecretBase_000002A0();
+        sub_DllPhotoSaverSecretBase_000002A8();
+        var_r1 = 1;
+block_32:
+        sub_DllPhotoSaverSecretBase_000002B8(M2C_FIELD(arg0, s32 *, 0x80), var_r1, 0.0f);
+        goto block_43;
+sw0_3:
+        if (!(var_r5 == 7)) {
+            if (var_r5 != 8) {
+                goto block_10;
+            }
+            goto block_38;
+        }
+        temp_r0_5 = sub_DllPhotoSaverSecretBase_000002B0(M2C_FIELD(arg0, s32 *, 0x80));
+        if (temp_r0_5 != 0) {
+            if (temp_r0_5 != 1) {
+                goto block_10;
+            }
+block_38:
+            var_r0 = 0;
+            goto block_53;
+sw0_4:
+            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s32), 0x40)(arg0, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s32), 0x3C)(arg0, 4));
+            sub_DllPhotoSaverSecretBase_00000218(arg0);
+            sub_DllPhotoSaverSecretBase_000002A0();
+            sub_DllPhotoSaverSecretBase_000002A8();
+            goto block_43;
+sw0_5:
+            temp_r0_6 = sub_DllPhotoSaverSecretBase_000002C0(sub_DllPhotoSaverSecretBase_00000218(arg0));
+            if (!(temp_r0_6 == 0)) {
+                if (temp_r0_6 == 4) {
+                    goto block_43;
+                }
+                goto block_10;
+            }
+block_43:
+            var_r0 = (u8) M2C_FIELD(arg0, s8 *, 0x7C) + 1;
+            goto block_53;
+sw0_6:
+            temp_r0_7 = M2C_FIELD(arg0, s32 (****)(void *), 0x8C);
+            if (temp_r0_7 == 0) {
+                goto block_43;
+            }
+            (**temp_r0_7)(temp_r0_7);
+            goto block_43;
+sw0_7:
+            temp_r0_8 = M2C_FIELD(arg0, s32 (****)(s32), 0x8C);
+            if (!(temp_r0_8 == 0)) {
+                if (M2C_FIELD(*temp_r0_8, s32 (**)(s32 (***)(s32)), 4)(temp_r0_8) == 0) {
+                    goto block_10;
+                }
+                temp_r0_9 = M2C_FIELD(arg0, s32 (****)(s32), 0x8C);
+                if (!((s64) M2C_FIELD(*temp_r0_9, s32 (**)(s32 (***)(s32)), 8)(temp_r0_9) >= 0)) {
+                    var_r0 = 8;
+                    goto block_53;
+                }
+                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s32), 0x40)(arg0, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x3C)(arg0));
+                M2C_FIELD(arg0, s8 *, 0x7C) = 0xA;
+                sub_DllPhotoSaverSecretBase_000001F0(0x6006F, 0, -1, 0);
+                return;
+            }
+        }
 block_51:
-    var_r0 = 0xB;
-    goto block_53;
+        var_r0 = 0xB;
+        goto block_53;
 sw0_8:
-    M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0), s32 (**)(u8 *, s32), 0x40)(((u8 *)arg0), M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0), s32 (**)(u8 *, s32), 0x3C)(((u8 *)arg0), 5));
-    sub_DllPhotoSaverSecretBase_000001F0(0x6006E, 0, -1, 0);
-    var_r0 = (u8) M2C_FIELD(((u8 *)arg0), s8 *, 0x7C) + 1;
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s32), 0x40)(arg0, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s32), 0x3C)(arg0, 5));
+        sub_DllPhotoSaverSecretBase_000001F0(0x6006E, 0, -1, 0);
+        var_r0 = (u8) M2C_FIELD(arg0, s8 *, 0x7C) + 1;
+    }
 block_53:
-    M2C_FIELD(((u8 *)arg0), s8 *, 0x7C) = var_r0;
+    M2C_FIELD(arg0, s8 *, 0x7C) = var_r0;
     return;
 sw0_9:
     sub_DllPhotoSaverSecretBase_000002C8();
     temp_r5_3 = sub_DllPhotoSaverSecretBase_000002D8(sub_DllPhotoSaverSecretBase_000002D0(), 0);
     sub_DllPhotoSaverSecretBase_000002C8();
     temp_r6_3 = sub_DllPhotoSaverSecretBase_000002E0(sub_DllPhotoSaverSecretBase_000002D0(), 0);
-    temp_r0_10 = sub_DllPhotoSaverSecretBase_000002C0(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0)));
+    temp_r0_10 = sub_DllPhotoSaverSecretBase_000002C0(sub_DllPhotoSaverSecretBase_00000218(arg0));
     if (!(temp_r0_10 == 0)) {
-      if (temp_r0_10 == 4) goto block_57;
-      goto block_10;
+        if (temp_r0_10 == 4) {
+            goto block_57;
+        }
+        goto block_10;
     }
 block_57:
-    if (sub_DllPhotoSaverSecretBase_000002E8(temp_r5_3, 0x10, 0) != 0) goto block_51;
-    if (sub_DllPhotoSaverSecretBase_000002E8(temp_r5_3, 0x20, 0) != 0) goto block_51;
-    if (sub_DllPhotoSaverSecretBase_000002F0(temp_r6_3) != 0) goto block_51;
+    if (sub_DllPhotoSaverSecretBase_000002E8(temp_r5_3, 0x10, 0) != 0) {
+        goto block_51;
+    }
+    if (sub_DllPhotoSaverSecretBase_000002E8(temp_r5_3, 0x20, 0) != 0) {
+        goto block_51;
+    }
+    if (sub_DllPhotoSaverSecretBase_000002F0(temp_r6_3) != 0) {
+        goto block_51;
+    }
     return;
 sw0_10:
     sub_DllPhotoSaverSecretBase_000002C8();
     temp_r5_4 = sub_DllPhotoSaverSecretBase_000002D8(sub_DllPhotoSaverSecretBase_000002D0(), 0);
     sub_DllPhotoSaverSecretBase_000002C8();
     temp_r6_4 = sub_DllPhotoSaverSecretBase_000002E0(sub_DllPhotoSaverSecretBase_000002D0(), 0);
-    temp_r0_11 = sub_DllPhotoSaverSecretBase_000002C0(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0)));
+    temp_r0_11 = sub_DllPhotoSaverSecretBase_000002C0(sub_DllPhotoSaverSecretBase_00000218(arg0));
     if (!(temp_r0_11 == 0)) {
-      if (temp_r0_11 == 4) goto block_64;
-      goto block_10;
+        if (temp_r0_11 == 4) {
+            goto block_64;
+        }
+        goto block_10;
     }
 block_64:
     if (!(sub_DllPhotoSaverSecretBase_000002E8(temp_r5_4, 0x10, 0) != 0)) {
-      if (sub_DllPhotoSaverSecretBase_000002E8(temp_r5_4, 0x20, 0) != 0) goto block_67;
-      if (sub_DllPhotoSaverSecretBase_000002F0(temp_r6_4) == 0) goto block_10;
+        if (sub_DllPhotoSaverSecretBase_000002E8(temp_r5_4, 0x20, 0) != 0) {
+            goto block_67;
+        }
+        if (sub_DllPhotoSaverSecretBase_000002F0(temp_r6_4) == 0) {
+            goto block_10;
+        }
     }
 block_67:
-    M2C_FIELD(((u8 *)arg0), s8 *, 0x7C) = 0xB;
+    M2C_FIELD(arg0, s8 *, 0x7C) = 0xB;
     return;
 sw0_11:
-    if (!(sub_DllPhotoSaverSecretBase_00000220(sub_DllPhotoSaverSecretBase_00000218(((u8 *)arg0))) == 0)) {
-      M2C_FIELD(((u8 *)arg0), s8 *, 0x89) = 1;
+    if (!(sub_DllPhotoSaverSecretBase_00000220(sub_DllPhotoSaverSecretBase_00000218(arg0)) == 0)) {
+        M2C_FIELD(arg0, s8 *, 0x89) = 1;
     }
     return;
 }

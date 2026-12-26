@@ -104,9 +104,9 @@ extern "C" void sub_DllField_00017544(s32 arg0) {
     M2C_FIELD(temp_r0, s32 *, 0x80) = 0;
     temp_r0_2 = temp_r0 + 0x84;
     M2C_FIELD(temp_r0, s32 *, 0x84) = 0;
-    M2C_FIELD(temp_r0_2, Vec3 *, 4).Set(0.0f, 0.0f, 0.0f);
-    M2C_FIELD((temp_r0_2 + 4), Vec3 *, 0xC).Set(0.0f, 0.0f, 0.0f);
-    temp_r0_4 = (temp_r0_2 + 4) + 0xC;
+    { float k0 = 0.0f; M2C_FIELD(temp_r0_2, Vec3 *, 4).Set(0.0f, k0, 0.0f);
+     }{ float k1 = 0.0f; M2C_FIELD((temp_r0_2 + 4), Vec3 *, 0xC).Set(0.0f, k1, 0.0f);
+     }temp_r0_4 = (temp_r0_2 + 4) + 0xC;
     temp_r0_5 = temp_r0_4 - 0x94;
     temp_r0_6 = temp_r0_5 + 0xA0;
     {
@@ -114,8 +114,8 @@ extern "C" void sub_DllField_00017544(s32 arg0) {
         *at_8 = 0xFF;
     }
     temp_r0_8 = (temp_r0_6 + 4) - 0xA4;
-    M2C_FIELD((temp_r0_6 + 4), Vec3 *, 0).Set(0.0f, 0.0f, 0.0f);
-    M2C_FIELD(temp_r0_8, s8 *, 0xB0) = 0;
+    { float k2 = 0.0f; M2C_FIELD((temp_r0_6 + 4), Vec3 *, 0).Set(0.0f, k2, 0.0f);
+     }M2C_FIELD(temp_r0_8, s8 *, 0xB0) = 0;
     M2C_FIELD(temp_r0_8, s8 *, 0xB1) = 0;
     M2C_FIELD(temp_r0_8, s32 *, 0xC0) = 4;
     M2C_FIELD(temp_r0_8, s32 *, 0xC4) = 4;

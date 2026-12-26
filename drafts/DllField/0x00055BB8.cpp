@@ -25,6 +25,7 @@ extern "C" Unk_Obj94_55BB8 *sub_DllField_00002A00(void *mem, Unk_Param55BB8 *par
 extern "C" s32 sub_DllField_0007E8A4(Unk_Obj19C55BB8 *obj, Unk_Pos55BB8 *pos);
 extern "C" Unk_Fx55BB8 *sub_DllField_0008886C(Unk_Mgr55BB8 *mgr);
 
+static __forceinline void * Call1(const s32 &a0, Unk_Heap55BB8 * const &a1) { return sub_DllField_000001F8(a0, a1); }
 extern "C" s32 sub_DllField_00055BB8(Unk_Self55BB8 *self, FieldScriptArgs *args) {
     Unk_Pos55BB8 pos;
     pos.x = static_cast<f32>(static_cast<s32>(args->m_word[1]));
@@ -78,7 +79,7 @@ extern "C" s32 sub_DllField_00055BB8(Unk_Self55BB8 *self, FieldScriptArgs *args)
                     if (prio) {
                         order = -1;
                     }
-                    void *mem = sub_DllField_000001F8(0xC, heap);
+                    void *mem = Call1(0xC, heap);
                     if (mem) {
                         work->m_0 = sub_DllField_00000280(mem, tmpHeap);
                     } else {

@@ -133,7 +133,7 @@ extern "C" void sub_main_00431BF8(u8 *arg0) {
     case 0:
         if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), u8 *, 0x81) != 0) {
             M2C_FIELD(arg0, u8 *, 0x32) = 1U;
-            sp0 = (s32) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), u8 *, 0x1B);
+            { u8 * c27_0 = M2C_FIELD(arg0, u8 **, 0x10); sp0 = (s32) M2C_FIELD(c27_0, u8 *, 0x1B); }
             u8 *part = arg0 + 0x8;
             sp4 = M2C_FIELD(part, s32 *, 0x0);
             var_r0 = _Z12sub_001235A8jPv(0x468, M2C_FIELD(part, s32 *, 0x0));

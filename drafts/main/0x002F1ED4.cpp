@@ -19,8 +19,9 @@ static __forceinline void AddPointerArray(MemorySizeCalculator *calc, const s32 
 }
 // two of them of one size
 static __forceinline void AddPointerArrayPair(MemorySizeCalculator *calc, const s32 &count) {
+    MemorySizeCalculator *calc_s = calc;
     if (count == 0) {
-        calc->Add(0x14).Add(0x14);
+        calc_s->Add(0x14).Add(0x14);
     } else {
         calc->Add(0x14).Add(sizeof(void *) * count);
         calc->Add(0x14).Add(sizeof(void *) * count);
@@ -68,11 +69,12 @@ static __forceinline void AddAnimGroup(MemorySizeCalculator *calc, const ResAnim
 static __forceinline void Step1(MemorySizeCalculator *calc, s32 materials) {
     calc->Add(sizeof(Material *) * materials);
 }
-extern "C" void sub_main_002F1ED4(MemorySizeCalculator *calc, ResModelData *res, const ModelSizeArgs &args) {
+extern "C" void sub_main_002F1ED4(const ModelSizeArgs & args, ResModelData * res, MemorySizeCalculator * calc) {
     MemorySizeCalculator * calc_self = calc;
     const SizeArgs node = args.m_Node;
     u32 option = args.m_BufferOption;
     const Model *original = args.m_Original;
+    u32 option_in = option;
     AddTransformNode(calc_self, res, node);
     s32 meshes = res->m_MeshesCount;
     s32 visibilities = res->m_MeshNodeVisibilitiesCount;
@@ -84,7 +86,7 @@ extern "C" void sub_main_002F1ED4(MemorySizeCalculator *calc, ResModelData *res,
         Step1(calc, materials);
     } else {
         bool buffers;
-        if (option != 0) {
+        if (option_in != 0) {
             buffers = true;
         } else {
             buffers = false;
@@ -92,7 +94,7 @@ extern "C" void sub_main_002F1ED4(MemorySizeCalculator *calc, ResModelData *res,
         s32 materials = res->m_MaterialsCount;
         calc_self->Add(sizeof(Material *) * materials);
         for (s32 i = 0; i < materials; i++) {
-            sub_main_00318004(calc_self, DicValue<ResMaterialData>(&res->m_MaterialsDicOffset, i), buffers, option);
+            sub_main_00318004(calc_self, DicValue<ResMaterialData>(&res->m_MaterialsDicOffset, i), buffers, option_in);
         }
     }
     AddPointerArrayPair(calc_self, node.m_Count);

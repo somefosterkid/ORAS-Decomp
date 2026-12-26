@@ -105,7 +105,9 @@ extern "C" s32 sub_DllField_0003A190(u8 *arg0) {
             do {
                 temp_r6 = var_r1 * 0x57;
                 var_r1 += 1;
-                if (M2C_FIELD((M2C_FIELD(temp_r3, s32 *, 0xD8) + ((temp_r6 * 4) + 0xC)), s32 *, 0) == M2C_FIELD((temp_r3 + (temp_ip * 4)), s32 *, 0x34)) {
+                s32 held1 = M2C_FIELD((M2C_FIELD(temp_r3, s32 *, 0xD8) + ((temp_r6 * 4) + 0xC)), s32 *, 0);
+                s32 held2 = M2C_FIELD((temp_r3 + (temp_ip * 4)), s32 *, 0x34);
+                if (held1 == held2) {
                     var_r2 += 1;
                 }
                 var_r0 -= 1;

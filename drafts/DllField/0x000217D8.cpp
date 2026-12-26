@@ -43,12 +43,12 @@ extern "C" __softfp u32 sub_DllField_000217D8(u32 self, Unk_DllField_0008ACC0_Ob
                                               s32 dx, s32 dz, f32 speed)
 {
     Unk_DllField_0008ACC0_Elem *map = actor->m_8b4->m_18;
+    s32 fromZ;
     Unk_F36Pair34 from;
-    Unk_F36Pair34 to;
     Vec3 pos;
     s32 toX;
     s32 toZ;
-    s32 fromZ;
+    Unk_F36Pair34 to;
     s32 fromX;
     Unk_F36Pair pr;
     pr.m_a = map->m_7c;

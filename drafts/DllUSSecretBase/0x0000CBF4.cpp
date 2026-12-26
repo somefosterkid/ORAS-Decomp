@@ -27,7 +27,7 @@ static __forceinline SBGoodsObj *GetGoods(SBGoodsSetView *set, u16 index) {
 static __forceinline void Notify(SBGoodsSetView *set, u16 index, u32 kind) {
     SBGoodsObj *obj = GetGoods(set, index);
     if (obj == 0) {
-        sub_DllUSSecretBase_000001B0(0, 0, 0);
+        { s32 arg1_2 = 0; s32 arg1_1 = 0; s32 arg1_0 = 0; sub_DllUSSecretBase_000001B0(arg1_0, arg1_1, arg1_2); }
     } else {
         SBSpawn spawn;
         spawn.m_0 = set->m_24->m_48;
@@ -102,16 +102,16 @@ extern "C" void sub_DllUSSecretBase_0000CBF4(Unk_DllUSSecretBase_this_0000B9BC *
         field::PositionRecord p;
         {
             const Vec3 &pos = *sub_DllUSSecretBase_00008FEC(obj->m_4, &offset);
-    p.m_type = field::POSITION_VECTOR;
-    p.m_pos.x = pos.x;
-    p.m_pos.y = pos.y;
-    p.m_pos.z = pos.z;
-    p.m_14.x = 0.0f;
-    p.m_14.y = 0.0f;
-    p.m_14.z = 1.0f;
-    p.m_20.x = 0.0f;
-    p.m_20.y = 1.0f;
-    p.m_20.z = 0.0f;
+            p.m_type = field::POSITION_VECTOR;
+            p.m_pos.x = pos.x;
+            p.m_pos.y = pos.y;
+            p.m_pos.z = pos.z;
+            p.m_14.x = 0.0f;
+            p.m_14.y = 0.0f;
+            p.m_14.z = 1.0f;
+            p.m_20.x = 0.0f;
+            p.m_20.y = 1.0f;
+            p.m_20.z = 0.0f;
         }
         FieldAnimState setup;
         sub_DllUSSecretBase_000002E8(&setup, ctx, &p);

@@ -198,7 +198,7 @@ void f_DllField_00066F80(void *self, Unk_DrawWork_000DF7EC *work) {
             Vec3 up;
             Vec3 turn;
             Vec3 side;
-            Vec3 next;
+            __align(8) Vec3 next;
             Vec3 axis;
             Vec3 front;
             axis.Set(0.0f, 1.0f, 0.0f);

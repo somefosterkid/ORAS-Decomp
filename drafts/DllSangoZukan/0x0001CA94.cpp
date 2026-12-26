@@ -1,11 +1,10 @@
 //@flags: O2
 //! DllSangoZukan:0x0001CA94 sub_DllSangoZukan_0001CA94
 #include "types.h"
-struct Unk_DllBattle_Obj8;
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-typedef double f64;
+#include "DllSangoZukan/sub_DllSangoZukan_0001CA94.h"
+#include "Unk_DllSangoZukan_vtable_00030FAC.h"
+#include "Unk_ZukanLink.h"
+#include "nw/lyt/Pane.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -28,8 +27,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -51,17 +49,17 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH_STORE(addr) (0)
 
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -83,67 +81,58 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+extern "C" {
+s32 sub_DllSangoZukan_000002F8(void *layout, u32 id);
+nw::lyt::Pane *sub_DllSangoZukan_000002E0(void *layout, u32 id);
+s32 sub_DllSangoZukan_00000320(void *layout, u32 id, u32 on);
+s32 sub_DllSangoZukan_00000328(void *layout, u32 id, f32 v);
+s32 sub_DllSangoZukan_00000330(void *layout, u32 id, u32 on);
+s32 sub_DllSangoZukan_000003E0(void *layout, u32 id, f32 v);
+f32 sub_DllSangoZukan_00000850(void *layout, u32 id);
+s32 sub_DllSangoZukan_000197CC(Unk_ZukanLinkPage *page, s32 a);
+}
 
-extern "C" u8 *sub_DllSangoZukan_000002E0(void* set, u32 idx);
-extern "C" s32 sub_DllSangoZukan_000002F8(s32, int);
-extern "C" s32 sub_DllSangoZukan_00000320(Unk_DllBattle_Obj8* pane, u32 id, u32 on);
-extern "C" s32 sub_DllSangoZukan_00000328(...);
-extern "C" s32 sub_DllSangoZukan_00000330(Unk_DllBattle_Obj8*, u32, u32);
-extern "C" s32 sub_DllSangoZukan_000003E0(Unk_DllBattle_Obj8* pane, u32 id, f32 v);
-extern "C" s32 sub_DllSangoZukan_00000850(s32, int);
-extern "C" s32 sub_DllSangoZukan_000197CC(u8 *, int);
-
-
-
-
-
-
-
-
-extern "C" void sub_DllSangoZukan_0001CA94(u8 *arg0) {
-    s32 temp_r0;
-    s32 temp_r1;
-    u8 *temp_r0_2;
-    u8 *temp_r0_3;
-    u8 *temp_r0_4;
-    u8 *temp_r5;
-
-    s32 zero = 0;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x30C);
-    switch (temp_r0) {                              /* irregular */
-    case 3:
-        if (sub_DllSangoZukan_000002F8(M2C_FIELD(arg0, s32 *, 0x2A8), 0) != 0) {
-            temp_r0_2 = sub_DllSangoZukan_000002E0(M2C_FIELD(arg0, void **, 0x2A8), 0xBA);
-            M2C_FIELD(temp_r0_2, u8 *, 0xB7) = (u8) (M2C_FIELD(temp_r0_2, u8 *, 0xB7) & 0xFE);
-            { s32 *rt_0 = &M2C_FIELD(arg0, s32 *, 0x308); rt_0[0] = 3; rt_0[1] = zero; rt_0[2] = zero; }
-        }
-        return;
-    case 0:
-        sub_DllSangoZukan_000197CC(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x284), u8 **, 0x40), 0);
-        sub_DllSangoZukan_00000320(M2C_FIELD(arg0, Unk_DllBattle_Obj8 **, 0x2A8), 0, 0);
-        M2C_FIELD(arg0, s32 *, 0x30C) = (s32) (M2C_FIELD(arg0, s32 *, 0x30C) + 1);
-        return;
-    case 1:
-        temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x284), u8 **, 0x40);
-        sub_DllSangoZukan_00000320(M2C_FIELD(temp_r5, Unk_DllBattle_Obj8 **, 0x40), 0, 1);
-        sub_DllSangoZukan_00000850(M2C_FIELD(temp_r5, s32 *, 0x40), 0);
-        sub_DllSangoZukan_00000328(M2C_FIELD(temp_r5, s32 *, 0x40), 0);
-        sub_DllSangoZukan_000003E0(M2C_FIELD(temp_r5, Unk_DllBattle_Obj8 **, 0x40), 0, -1.0f);
-        sub_DllSangoZukan_00000330(M2C_FIELD(temp_r5, Unk_DllBattle_Obj8 **, 0x40), 0, 1);
-        M2C_FIELD(temp_r5, s32 *, 0x60) = 2;
-        M2C_FIELD(arg0, s32 *, 0x30C) = (s32) (M2C_FIELD(arg0, s32 *, 0x30C) + 1);
-        return;
-    case 2:
-        temp_r0_3 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x284), u8 **, 0x40);
-        temp_r1 = M2C_FIELD(temp_r0_3, s32 *, 0x60);
-        if ((temp_r1 == 0) || (temp_r1 == 3)) {
-            temp_r0_4 = sub_DllSangoZukan_000002E0(M2C_FIELD(temp_r0_3, void **, 0x40), 0);
-            s8 *count = &M2C_FIELD(temp_r0_4, s8 *, 0xB7);
-            (*count) = (u8) ((*count) & 0xFE);
-            sub_DllSangoZukan_00000330(M2C_FIELD(arg0, Unk_DllBattle_Obj8 **, 0x2A8), 0, 1);
-            M2C_FIELD(arg0, s32 *, 0x30C) = (s32) (M2C_FIELD(arg0, s32 *, 0x30C) + 1);
-            return;
+extern "C" void sub_DllSangoZukan_0001CA94(Unk_DllSangoZukan_vtable_00030FAC *self) {
+    u32 zero = 0;
+    switch (self->m_30c) {
+    case 0: {
+        Unk_ZukanLinkPage *page = M2C_FIELD(self->m_link284, Unk_ZukanLinkPage **, 0x40);
+        sub_DllSangoZukan_000197CC(page, 0);
+        sub_DllSangoZukan_00000320(self->m_2a8, 0, 0);
+        self->m_30c++;
+        break;
+    }
+    case 1: {
+        Unk_ZukanLinkPage *page = M2C_FIELD(self->m_link284, Unk_ZukanLinkPage **, 0x40);
+        sub_DllSangoZukan_00000320(page->m_40, 0, 1);
+        f32 fv = sub_DllSangoZukan_00000850(page->m_40, 0);
+        sub_DllSangoZukan_00000328(page->m_40, 0, fv);
+        sub_DllSangoZukan_000003E0(page->m_40, 0, -1.0f);
+        sub_DllSangoZukan_00000330(page->m_40, 0, 1);
+        M2C_FIELD(page, s32 *, 0x60) = 2;
+        self->m_30c++;
+        break;
+    }
+    case 2: {
+        Unk_ZukanLinkPage *page = M2C_FIELD(self->m_link284, Unk_ZukanLinkPage **, 0x40);
+        s32 state = M2C_FIELD(page, s32 *, 0x60);
+        if (state == 0 || state == 3) {
+            nw::lyt::Pane *pane = sub_DllSangoZukan_000002E0(page->m_40, 0);
+            M2C_FIELD(pane, u8 *, 0xB7) = (u8)(M2C_FIELD(pane, u8 *, 0xB7) & 0xFE);
+            sub_DllSangoZukan_00000330(self->m_2a8, 0, 1);
+            self->m_30c++;
         }
         break;
+    }
+    case 3: {
+        if (sub_DllSangoZukan_000002F8(self->m_2a8, 0) != 0) {
+            nw::lyt::Pane *pane = sub_DllSangoZukan_000002E0(self->m_2a8, 0xBA);
+            M2C_FIELD(pane, u8 *, 0xB7) = (u8)(M2C_FIELD(pane, u8 *, 0xB7) & 0xFE);
+            self->m_308 = 3;
+            self->m_30c = zero;
+            self->m_310 = zero;
+        }
+        break;
+    }
     }
 }

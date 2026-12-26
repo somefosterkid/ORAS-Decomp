@@ -158,7 +158,7 @@ static __forceinline bool Op1(const u32 &a, const u32 &b) { return a <= b; }
 static __forceinline bool Op2(const u32 &a, const u32 &b) { return a <= b; }
 static __forceinline u8 Op3(const u8 &a, const u8 &b) { return a & b; }
 static __forceinline u8 Op4(u8 a, const u8 &b) { return a & b; }
-extern "C" void sub_DllBattle_000153E8(u8 *arg0) {
+static inline void Forms_sub_DllBattle_000153E8(u8 *arg0, u8 *temp_r0) {
     u8 v_0;
     u32 temp_r8_2_in;
     u8 *arg0_in;
@@ -186,7 +186,6 @@ extern "C" void sub_DllBattle_000153E8(u8 *arg0) {
     u32 temp_r0_8;
     u32 temp_r4_2;
     u32 temp_r6;
-    u32 temp_r6_4;
     u32 temp_r6_5;
     u32 temp_r8_2;
     u32 var_r0_3;
@@ -210,14 +209,12 @@ extern "C" void sub_DllBattle_000153E8(u8 *arg0) {
     s32 var_r4_5;
     u8 var_r7_2;
     u8 *temp_fp;
-    u8 *temp_r0;
     u8 *temp_r2;
     u8 *temp_r5;
     u8 *temp_r6_2;
     u8 *temp_sl_5;
     u8 *var_r4;
     u8 *var_r5_5;
-    temp_r0 = M2C_FIELD(arg0, u8 **, 0x10);
     if (M2C_FIELD(temp_r0, u8 *, 0x4B) != 1) {
         temp_r1 = M2C_FIELD(temp_r0, u8 *, 0);
         if (temp_r1 == 0 || temp_r1 == 1) {
@@ -299,7 +296,7 @@ extern "C" void sub_DllBattle_000153E8(u8 *arg0) {
                     temp_sl_3 = sub_DllBattle_00000258(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), u32 *, 0x4C), var_r5_4);
                     temp_r0_6 = sub_DllBattle_00000258(temp_r8_2, var_r5_4);
                     if (sub_DllBattle_00000748(temp_r0_6) == 0) {
-                        temp_r6_4 = sub_DllBattle_00000388(temp_sl_3);
+                        u32 temp_r6_4 = sub_DllBattle_00000388(temp_sl_3);
                         temp_r0_7 = sub_DllBattle_00000388(temp_r0_6);
                         if (temp_r6_4 < temp_r0_7) {
                             temp_sl_4 = sub_DllBattle_000006A0(temp_sl_3);
@@ -404,8 +401,10 @@ extern "C" void sub_DllBattle_000153E8(u8 *arg0) {
                         break;
                     }
                 }
+                var_r0_2 = (u8) (sp4 + 1);
+            } else {
+                var_r0_2 = (u8) (sp4 + 1);
             }
-            var_r0_2 = (u8) (sp4 + 1);
             sp4 = (u8 *) var_r0_2;
             if (!((u32) var_r0_2 < 4U)) {
                 return;
@@ -414,4 +413,14 @@ extern "C" void sub_DllBattle_000153E8(u8 *arg0) {
     } else {
         return;
     }
+}
+extern "C" void sub_DllBattle_000153E8(s32 arg1, u8 *arg0) {
+    u8 * h0_2 = arg0;
+    h0_2 = h0_2;
+    h0_2 = M2C_FIELD(h0_2, u8 **, 0x10);
+    u8 *temp_r0;
+    temp_r0 = h0_2;
+    u8 * h0_0 = temp_r0;
+    u8 * h0_1 = arg0;
+    return Forms_sub_DllBattle_000153E8(h0_1, h0_0);
 }

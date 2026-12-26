@@ -10,6 +10,7 @@ static __forceinline s32 AbsS32(s32 v)
 
 extern "C" u32 sub_DllField_00021580(void *self, FieldMoveActor *actor, FieldMoveQuery *other, s32 dx, s32 dz, s32 dirIndex)
 {
+    s32 dirIndex_l = dirIndex;
     FieldMoveMapData *map = reinterpret_cast<Unk_DllField_00021580_Actor *>(actor)->m_8b4->m_18;
     s32 toX, toZ;
     s32 fromX, fromZ;
@@ -35,6 +36,7 @@ extern "C" u32 sub_DllField_00021580(void *self, FieldMoveActor *actor, FieldMov
     if (step != 0) {
         Vec3Copy dir;
         dir.Set((f32)dx, 0.0f, (f32)dz);
+        FieldMoveQuery *other_in1 = other;
         if (dx != 0 && fromZ == toZ) {
             toX -= fromX;
             if (toX != 0) {
@@ -50,7 +52,7 @@ extern "C" u32 sub_DllField_00021580(void *self, FieldMoveActor *actor, FieldMov
                     }
                 }
                 Vec3Copy arg(dir);
-                if (!sub_DllField_0008A620(self, map, actor, other, AbsS32(toX), dirIndex, arg)) {
+                if (!sub_DllField_0008A620(self, map, actor, other_in1, AbsS32(toX), dirIndex_l, arg)) {
                     return 1;
                 }
             }
@@ -69,7 +71,7 @@ extern "C" u32 sub_DllField_00021580(void *self, FieldMoveActor *actor, FieldMov
                     }
                 }
                 Vec3Copy arg(dir);
-                if (!sub_DllField_0008A620(self, map, actor, other, AbsS32(toZ), dirIndex, arg)) {
+                if (!sub_DllField_0008A620(self, map, actor, other_in1, AbsS32(toZ), dirIndex_l, arg)) {
                     return 1;
                 }
             }

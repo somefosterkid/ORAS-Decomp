@@ -44,7 +44,7 @@ extern "C" void sub_main_0037D1BC(Unk_main_Obj_0037D1BC *self, Unk_main_Env_0037
     self->m_7c = 0;
     self->m_70 = 0;
     if (desc.m_2 != 0) {
-        self->m_7c = NewElems_0037D1BC(env2->m_4, desc.m_2);
+        self->m_7c = NewElems_0037D1BC(env->m_4, desc.m_2);
         self->m_74.m_0 = self->m_7c;
         self->m_74.m_4 = desc.m_2;
         self->m_70 = &self->m_74;

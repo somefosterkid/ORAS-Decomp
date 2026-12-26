@@ -123,7 +123,8 @@ extern "C" void sub_DllSangoZukan_0001E380(u8 *arg0) {
     s32 *temp_r4;
     s32 zero = 0;
     { u8 * rc = M2C_FIELD(arg0, u8 **, 0x18); temp_r0 = rc; }
-    temp_r5 = (s32 *)(arg0 + 0x678);
+    temp_r5 = (s32 *)(arg0 + 0x400);
+    temp_r5 = (s32 *)((u8 *)temp_r5 + 0x278);
     temp_r1 = M2C_FIELD(temp_r0, s32 *, 0x60);
     if (!(temp_r1 == 1)) {
         if (temp_r1 == 3) {
@@ -242,7 +243,7 @@ block_29:
         if (sub_DllSangoZukan_00000300() == 0) {
             goto block_11;
         }
-if ((s32) M2C_FIELD(arg0, s32 *, 0x660) > 3) {
+if ((s32) M2C_FIELD(arg0, s32 *, 0x660) <= 3) {
             goto block_11;
         }
         goto block_10;

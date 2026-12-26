@@ -139,7 +139,7 @@ block_14:
     default:
         return var_r0;
     case 1:
-        var_r3 = sub_DllField_00064E10(arg0, arg1, arg2, 0);
+        { s32 arg3_3 = 0; var_r3 = sub_DllField_00064E10(arg0, arg1, arg2, arg3_3); }
         s32 first1_2 = (s32) M2C_FIELD(&data_DllField_000F1000, s32 *, 0xB0);
         s32 first2_2 = (s32) M2C_FIELD(((s32 *)((u8 *)(&data_DllField_000F1000) + 0xB0)), s32 *, 4);
         s32 first3_2 = (s32) M2C_FIELD(&data_DllField_000F1000, s32 *, 0x38);
@@ -184,7 +184,7 @@ block_24:
     case 3:
         temp_sl = sub_DllField_00000C30(M2C_FIELD(arg0, s32 *, 0xC));
         temp_r0_2 = sub_DllField_00075C1C(arg1, M2C_FIELD(arg0, s32 *, 0xC));
-        temp_r0_3 = M2C_FIELD(arg0, s32 *, 0xC);
+        { s32 rc = M2C_FIELD(arg0, s32 *, 0xC); temp_r0_3 = rc; }
         var_z = temp_r0_2 == 9;
         if (temp_r0_2 != 9) {
             var_z = temp_r0_2 == temp_sl;
@@ -196,18 +196,17 @@ block_24:
         if (sub_DllField_00000DF0(temp_r0_3) != 0) {
 block_32:
             var_r3 = sub_DllField_00064E10(arg0, arg1, arg2, 0);
-            u8 * arg0_in = arg0;
             s32 first1_3 = (s32) M2C_FIELD(&data_DllField_000F1000, s32 *, 0xB0);
+            u8 * arg0_in = arg0;
             s32 first2_3 = (s32) M2C_FIELD(&data_DllField_000F1000, s32 *, 0xB4);
             s32 first3_3 = (s32) M2C_FIELD(&data_DllField_000F1000, s32 *, 0x38);
             s32 first4_3 = (s32) M2C_FIELD(((s32 *)((u8 *)(&data_DllField_000F1000) + 0x38)), s32 *, 4);
             M2C_FIELD(&data_DllField_00141690, s32 *, 0x34) = first1_3;
-            s32 arg3_3 = var_r3;
             M2C_FIELD(&data_DllField_00141690, s32 *, 0x38) = first2_3;
             M2C_FIELD(&data_DllField_00141690, s32 *, 0x2C) = first3_3;
             M2C_FIELD(((s32 *)((u8 *)(&data_DllField_00141690) + 0x2C)), s32 *, 4) = first4_3;
             /* Duplicate return node #30. Try simplifying control flow for better match */
-            return sub_DllField_0007468C(arg0_in, arg1, arg2, arg3_3);
+            return sub_DllField_0007468C(arg0_in, arg1, arg2, var_r3);
         }
         goto block_14;
     }

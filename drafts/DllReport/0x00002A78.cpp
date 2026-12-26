@@ -133,7 +133,8 @@ extern "C" __softfp Unk_DllReportVtable_00004238 *sub_DllReport_00002A78(u8 *arg
         s32 fp = sub_DllReport_000006E0(self, 0);
         u32 j = 0;
         while (cnt > j) {
-            s32 v = sub_DllReport_000006E8(arg5_in, j);
+            u32 a_49 = j;
+            s32 v = sub_DllReport_000006E8(arg5_in, a_49);
             sub_DllReport_000006F8((void *)self->m_7c, j, v, 0, sub_DllReport_000006F0(fp, data_DllReport_0000404C[j]), 0, 0, 0);
             j += 1;
         }

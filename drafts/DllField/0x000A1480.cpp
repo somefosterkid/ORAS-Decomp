@@ -36,8 +36,7 @@ extern "C" bool sub_DllField_000A1480(Unk_DllField_AreaPosRequest_000A1480 *self
         Vec3 * out_in = out;
         {
             Vec3 *normal_at = &normal;
-            Vec3 * normal_at_in = normal_at;
-            bool rc = tracer->Trace(&work.m_10, pos_at, out_in, dz, dx, &hit, normal_at_in, 0);
+            bool rc = tracer->Trace(&work.m_10, pos_at, out_in, dz, dx, &hit, normal_at, 0);
             if (rc) {
                 work.m_10 = pos;
                 work.m_20 = hit;

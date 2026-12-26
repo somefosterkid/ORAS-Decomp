@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x004EC4D4 sub_main_004EC4D4
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -90,44 +89,55 @@ static u32 sub_main_004EC4D4_body(u8 *arg0, s32 arg1, s32 arg2, s32 k0) {
     s32 var_r0;
     u16 var_r6;
     u32 var_r4;
-
     var_r4 = k0;
-    int kHeld1 = 1;
+    int kHeld0 = 0;
     do {
-    if (!(var_r4 < (u32) ((u32) M2C_FIELD(arg0, u32 *, 0x1C) >> 1))) {
-      sub_00126174(0, 0, 0);
-      var_r6 = 0;
-      goto block_4;
-    }
-    var_r6 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (var_r4 * 2)), u16 *, 0);
+        if (!(var_r4 < (u32) ((u32) M2C_FIELD(arg0, u32 *, 0x1C) >> 1))) {
+            sub_00126174(kHeld0, kHeld0, kHeld0);
+            var_r6 = 0;
+            goto block_4;
+        }
+        var_r6 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (var_r4 * 2)), u16 *, 0);
 block_4:
-    if (var_r4 < (u32) ((u32) M2C_FIELD(arg0, u32 *, 0x1C) >> 1)) goto block_12;
-    sub_00126174(0, 0, 0);
+        if (var_r4 < (u32) ((u32) M2C_FIELD(arg0, u32 *, 0x1C) >> 1)) {
+            goto block_12;
+        }
+        {
+            s32 arg3_0 = 0;
+            s32 arg3_1 = 0;
+            s32 arg3_2 = 0;
+            sub_00126174(arg3_0, arg3_1, arg3_2);
+        }
 block_6:
-    var_r0 = 0;
+        var_r0 = kHeld0;
 block_7:
-    if (!(var_r6 != arg1)) {
-      if (arg2 != var_r0) goto block_10;
-      goto block_11;
-    }
+        if (!(var_r6 != arg1)) {
+            if (arg2 != var_r0) {
+                goto block_10;
+            }
+            goto block_11;
+        }
 block_10:
-    goto block_15;
+        goto block_15;
 block_11:
-    return var_r4;
+        return var_r4;
 block_12:
-    if (!(M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (var_r4 * 2)), u16 *, 0) == 0)) {
-      var_r0 = k0;
-      goto block_7;
-    }
-    goto block_6;
+        if (!(M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (var_r4 * 2)), u16 *, 0) == 0)) {
+            var_r0 = k0;
+            goto block_7;
+        }
+        goto block_6;
 block_15:
-    var_r4 += kHeld1;
+        var_r4 += 1;
     } while ((s32) var_r4 <= 0x2D1);
     sub_00126174(0, 0, 0);
     return 0U;
 }
 
 extern "C" u32 sub_main_004EC4D4(u8 *arg0, s32 arg1, s32 arg2) {
-    int kHeld1 = 1;
-    return sub_main_004EC4D4_body(arg0, arg1, arg2, kHeld1);
+    s32 arg1_l = arg1;
+    s32 arg2_l = arg2;
+    u8 * arg0_in = arg0;
+    const s32 &k = 1;
+    return sub_main_004EC4D4_body(arg0_in, arg1_l, arg2_l, k);
 }

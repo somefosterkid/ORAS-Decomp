@@ -81,7 +81,7 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" s32 sub_main_003A754C(s32 unused, s32 arg1, u16 * arg0) {
+extern "C" s32 sub_main_003A754C(u16 * arg0, s32 unused, s32 arg1) {
     s32 var_r1;
     u16 *temp_r2;
     u16 *var_r0;

@@ -17,14 +17,14 @@ static __forceinline undefined4 Step1(u8 *param_1, u16 uVar3) {
     }
     return 1;
 }
-extern "C" undefined4 sub_main_0034D320(u8 *param_1,int param_2)
-{
+extern "C" undefined4 sub_main_0034D320(int param_2, u8 * param_1, s32 arg0) {
     byte bVar1;
     int iVar5;
     uint uVar4;
     u16 uVar3;
     int iVar2;
     bVar1 = *(byte *)(param_1 + 0x14);
+    s32 h0 = 1;
     byte bVar1_l = bVar1;
     uVar4 = (uint)bVar1_l;
     do {
@@ -40,7 +40,7 @@ extern "C" undefined4 sub_main_0034D320(u8 *param_1,int param_2)
             break;
         case 1:
             {
-                if ((*(int *)(param_1 + 0xc) == 0) || (uVar3 = (uint)*(byte *)(*(int *)(param_1 + 0xc) + uVar4 * 4 + 1), uVar3 == 0xff)) {
+                if ((*(int *)(param_1 + 0xc) == 0) || (uVar3 = (uint)*(byte *)(*(int *)(param_1 + 0xc) + uVar4 * 4 + h0), uVar3 == 0xff)) {
                     iVar5 = *(int *)(param_1 + 8);
                     iVar2 = uVar4 * 8 + 5;
                     uVar3 = (uint)*(byte *)(iVar5 + iVar2);
@@ -73,7 +73,7 @@ extern "C" undefined4 sub_main_0034D320(u8 *param_1,int param_2)
         } else {
             uVar4 = uVar3;
         }
-    } while ((*(uint *)(param_1 + (uVar3 >> 5) * 4 + 0x18) >> (uVar3 & 0x1f) & 1) != 1);
+    } while ((*(uint *)(param_1 + (uVar3 >> 5) * 4 + 0x18) >> (uVar3 & 0x1f) & h0) != h0);
     iVar5 = *(int *)(param_1 + 0xc);
     if (iVar5 != 0) {
         switch (param_2) {
@@ -84,7 +84,7 @@ extern "C" undefined4 sub_main_0034D320(u8 *param_1,int param_2)
             break;
         case 0:
             {
-                *(byte *)(iVar5 + uVar3 * 4 + 1) = bVar1_l;
+                *(byte *)(iVar5 + uVar3 * 4 + h0) = bVar1_l;
             }
             break;
         default:

@@ -1,4 +1,3 @@
-//@flags: fpic
 //! DllField:0x000808A4 sub_DllField_000808A4
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later

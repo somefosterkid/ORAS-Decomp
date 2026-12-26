@@ -140,6 +140,7 @@ extern "C" s32 sub_DllPorocCase_0000DA04(u8 *);
 extern s32 data_DllPorocCase_0000F9F0[4];
 extern s32 data_DllPorocCase_00010C64;
 
+static __forceinline void Piece1(u8 * temp_r5, s8 v1_1) { sub_DllPorocCase_0000A624(temp_r5, v1_1 ); }
 extern "C" s32 sub_DllPorocCase_0000AF44(u8 *arg0) {
     f32 temp_s16;
     s32 temp_r0_7;
@@ -179,7 +180,9 @@ loop_1:
     case 0:
         {
             s32 cres = sub_DllPorocCase_00000444(sub_DllPorocCase_0000043C());
-            sub_DllPorocCase_00000B04(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0x30), cres);
+            s32 held1 = M2C_FIELD(arg0, s32 *, 0x44);
+            s32 held2 = M2C_FIELD(arg0, s32 *, 0x30);
+            sub_DllPorocCase_00000B04(held1, held2, cres);
         }
         goto block_29;
     case 1:
@@ -227,9 +230,9 @@ block_30:
             temp_s16 = M2C_FIELD(M2C_FIELD(sub_DllPorocCase_0000043C(), u8 **, 0x1C), f32 *, 0x14);
             temp_r0_3 = sub_DllPorocCase_000001AC(0x31C, M2C_FIELD(arg0, void **, 0x30));
             if (!(temp_r0_3 == 0)) {
-                temp_r8 = M2C_FIELD(arg0, s32 *, 0x50);
                 temp_r7 = M2C_FIELD(arg0, s32 *, 0x44);
                 temp_sb = M2C_FIELD((arg0 + 0x44), s32 *, 4);
+                temp_r8 = M2C_FIELD(arg0, s32 *, 0x50);
                 M2C_FIELD(temp_r0_3, s8 *, 0x30C) = 0;
                 M2C_FIELD(temp_r0_3, s8 *, 0x30D) = 0;
                 M2C_FIELD(temp_r0_3, f32 *, 0x310) = temp_s16;
@@ -248,8 +251,7 @@ block_30:
                 M2C_FIELD(temp_r0_3, u8 **, 0x308) = var_r0_2;
             }
             M2C_FIELD(arg0, u8 **, 0x20) = temp_r0_3;
-            s32 kept = 0x318;
-            temp_r0_4 = sub_DllPorocCase_000001AC(kept, M2C_FIELD(arg0, void **, 0x30));
+            temp_r0_4 = sub_DllPorocCase_000001AC(0x318, M2C_FIELD(arg0, void **, 0x30));
             if (!(temp_r0_4 == 0)) {
                 temp_r7_2 = M2C_FIELD(arg0, u8 **, 0x48);
                 temp_r8_2 = M2C_FIELD((arg0 + 0x48), s32 *, 4);
@@ -281,7 +283,7 @@ block_30:
             M2C_FIELD(temp_r0_5, u64 *, 0x80) = 0xFFFFFFFF00000000ULL;
             M2C_FIELD(temp_r0_5, s32 *, 0xC0) = -1;
             M2C_FIELD(temp_r0_5, s8 *, 0xFD) = 1;
-            sub_DllPorocCase_0000A624(temp_r5, M2C_FIELD(arg0, s8 *, 0x54));
+            Piece1(temp_r5, M2C_FIELD(arg0, s8 *, 0x54));
             sub_DllPorocCase_000009EC(M2C_FIELD(temp_r5, u8 **, 0x308), 1);
             sub_DllPorocCase_000009EC(M2C_FIELD(temp_r5, u8 **, 0x304), 1);
             sub_DllPorocCase_00005214(temp_r5);

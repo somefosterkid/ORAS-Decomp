@@ -47,26 +47,28 @@ static __forceinline void Notify(Unk_25144_Ctx *ctx, Unk_25144_Args *args, Unk_2
         sub_DllBattle_00071F78(ctx->m_0c, event, mon->m_19);
     }
 }
+static __forceinline u32 Step1(u32 *bits, s32 value) { u32 saved; saved = sub_DllBattle_00070FD0 ( bits ) ; sub_DllBattle_000718D0 ( ) ; sub_DllBattle_0007180C ( 0x3A , value ) ; return saved; }
+static __forceinline u32 Step2(Unk_25144_Ctx *ctx, u32 oldKind, u32 *bits) { u32 saved; s32 value; sub_DllBattle_00071F78 ( ctx -> m_0c , 0x46 , oldKind ) ; value = 0 ; saved = Step1 ( bits , value ) ; return saved; }
 extern "C" s32 sub_DllBattle_00025144(Unk_25144_Ctx *ctx, Unk_25144_Args *args) {
-    Unk_25144_Mon *mon;
-    s32 result;
-    u32 type;
-    u32 param;
-    Unk_25144_State *state;
-    u32 kind;
-    u32 *bits;
+    
+    
+    
+    
+    
+    
+    
     u32 saved;
-    u32 oldKind;
+    
     s32 value;
-    u32 next;
-    mon = GetMon(ctx->m_08, args->m_monId);
-    result = 0;
-    type = args->m_type;
+    
+    Unk_25144_Mon * mon = GetMon(ctx->m_08, args->m_monId);
+    s32 result = 0;
+    u32 type = args->m_type;
     if (type != 0) {
-        param = args->m_05;
+        u32 param = args->m_05;
         if (type < 8) {
-            state = ctx->m_1c;
-            kind = state->m_01;
+            Unk_25144_State * state = ctx->m_1c;
+            u32 kind = state->m_01;
             if (!((kind == 5 || kind == 6 || kind == 7) && (type == 1 || type == 2 || type == 3 || type == 4))) {
                 if (kind == type) {
                     if (param != 0xFF) {
@@ -80,7 +82,8 @@ extern "C" s32 sub_DllBattle_00025144(Unk_25144_Ctx *ctx, Unk_25144_Args *args) 
                     void *notifyCtx = ctx->m_0c;
                     sub_DllBattle_00071F78(notifyCtx, 0x66, mon->m_19);
                 }
-                sub_DllBattle_00069940(ctx, args->m_type, args->m_05);
+                Unk_25144_Ctx* a_11 = ctx;
+                sub_DllBattle_00069940(a_11, args->m_type, args->m_05);
                 sub_DllBattle_00071934(ctx, &args->m_effect);
                 result = 1;
                 if (args->m_notify) {
@@ -118,7 +121,7 @@ extern "C" s32 sub_DllBattle_00025144(Unk_25144_Ctx *ctx, Unk_25144_Args *args) 
             }
         }
     } else {
-        bits = &ctx->m_437c;
+        u32 * bits = &ctx->m_437c;
         if (args->m_06) {
             if (args->m_notify) {
                 void *notifyCtx = ctx->m_0c;
@@ -135,12 +138,8 @@ extern "C" s32 sub_DllBattle_00025144(Unk_25144_Ctx *ctx, Unk_25144_Args *args) 
                 sub_DllBattle_00071F78(ctx->m_0c, 0x67, mon->m_19);
             }
         } else {
-            oldKind = ResetState(ctx->m_1c);
-            sub_DllBattle_00071F78(ctx->m_0c, 0x46, oldKind);
-            value = 0;
-            saved = sub_DllBattle_00070FD0(bits);
-            sub_DllBattle_000718D0();
-            sub_DllBattle_0007180C(0x3A, value);
+            u32 oldKind = ResetState(ctx->m_1c);
+            saved = Step2(ctx, oldKind, bits);
             sub_DllBattle_00071748(0x42, 0);
             sub_DllBattle_000716F0(ctx, 0x86);
             if (!sub_DllBattle_00071668(0x42)) {
@@ -148,7 +147,7 @@ extern "C" s32 sub_DllBattle_00025144(Unk_25144_Ctx *ctx, Unk_25144_Args *args) 
             }
             sub_DllBattle_000715CC();
             *bits = saved;
-            next = ctx->m_04->m_10->m_06;
+            u32 next = ctx->m_04->m_10->m_06;
             if (next != 0) {
                 sub_DllBattle_000729B4(ctx, next, 0xFF);
             }

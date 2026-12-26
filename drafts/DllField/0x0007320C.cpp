@@ -105,7 +105,7 @@ static __forceinline f32 Step1(u8 *arg0, Unk_Rec12_DllField_000735FC &rec_8, Unk
     f32 var_s1;
     rec_20.m_8 = 0.0f;
     sub_DllField_000735FC(sub_DllField_00001300(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), void **, 0xA8)), &rec_20.m_0);
-    sub_DllField_0007412C(M2C_FIELD(arg0, u8 **, 0x10), 2, 0xB, 1);
+    { s32 arg1_3 = 1; sub_DllField_0007412C(M2C_FIELD(arg0, u8 **, 0x10), 2, 0xB, arg1_3); }
     var_s0 = -rec_20.m_0;
     rec_8.m_0 = var_s0;
     var_s1 = -rec_20.m_4;
@@ -182,7 +182,7 @@ block_10:
         temp_r0_3 = sub_DllField_00001300(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), void **, 0xA8));
         temp_r0_3_c = temp_r0_3;
         temp_s18 = M2C_FIELD(temp_r0_3_c, f32 *, 0x28);
-        temp_s19 = M2C_FIELD((temp_r0_3_c + 0x28), f32 *, 4);
+        { s32 arg1_2 = 4; temp_s19 = M2C_FIELD((temp_r0_3_c + 0x28), f32 *, arg1_2); }
         temp_r0_4 = M2C_FIELD(arg0, u8 **, 0xC);
         if (M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), u8 **, 0x60), u8 **, 0x1C), u8 **, 0x2C), u8 *, 0xA) == 0) {
             goto block_25;

@@ -25,9 +25,9 @@ static __forceinline undefined4 * Step1(u8 k0, undefined4 *puVar1, undefined4 uV
 }
 extern "C" int * sub_DllSparring_00010814(int *param_1, Unk_main_vtable_005E1930 *param_2) {
     u8 k0 = 0;
-    undefined4 *puVar1;
+    
     undefined4 uVar2;
-    int iVar3;
+    
     int iVar4;
     param_1[2] = (int)param_2;
     param_1[3] = k0;
@@ -40,10 +40,11 @@ extern "C" int * sub_DllSparring_00010814(int *param_1, Unk_main_vtable_005E1930
     param_1[0xb] = k0;
     param_1[0xc] = k0;
     param_1[0x2f0] = k0;
-    puVar1 = (undefined4 *)sub_DllSparring_00000180(0x14, param_2);
+    undefined4 * puVar1 = (undefined4 *)sub_DllSparring_00000180(0x14, param_2);
     if (puVar1 != (undefined4 *)0x0) {
         const s32 &k = 0x1000;
-        uVar2 = sub_DllSparring_00000408(param_2,k);
+        Unk_main_vtable_005E1930* a_72 = param_2;
+        uVar2 = sub_DllSparring_00000408(a_72,k);
         *puVar1 = uVar2;
         undefined4 word0 = (undefined4) (k0);
         undefined4 word2 = (undefined4) (0x1000);
@@ -57,10 +58,11 @@ extern "C" int * sub_DllSparring_00010814(int *param_1, Unk_main_vtable_005E1930
     }
     undefined4 * puVar1_t85 = puVar1;
     *param_1 = (int)puVar1_t85;
-    iVar3 = k0;
-    puVar1 = (undefined4 *)sub_DllSparring_00000180(0x14,param_2);
+    int iVar3 = k0;
+    Unk_main_vtable_005E1930 *param_2_s = param_2;
+    puVar1 = (undefined4 *)sub_DllSparring_00000180(0x14,param_2_s);
     if (puVar1 != (undefined4 *)0x0) {
-        uVar2 = sub_DllSparring_00000408(param_2,0x1000);
+        uVar2 = sub_DllSparring_00000408(param_2_s,0x1000);
         puVar1 = Step1(k0, puVar1, uVar2);
     }
     param_1[1] = (int)puVar1;

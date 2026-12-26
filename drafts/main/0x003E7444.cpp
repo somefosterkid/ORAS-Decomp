@@ -116,13 +116,14 @@ static __forceinline void Call1(const s32 &a1, const s32 &a0, const s32 &a2, con
 static __forceinline void Step1(u8 *arg0, u8 *temp_r6_2) {
     s32 temp_r7_2;
     s32 temp_r8;
-    temp_r8 = sub_main_003469D4(arg0 + 0x28, M2C_FIELD(arg0, s32 *, 0x18) + M2C_FIELD(arg0, s32 *, 0x1C));
+    s32 kept = 0;
+temp_r8 = sub_main_003469D4(arg0 + 0x28, M2C_FIELD(arg0, s32 *, 0x18) + M2C_FIELD(arg0, s32 *, 0x1C));
     temp_r7_2 = M2C_FIELD(arg0, s32 *, 0x24);
     if (M2C_FIELD(arg0, u8 *, 0x2A4) == 4) {
         u8 * val = M2C_FIELD(arg0, u8 **, 0x274);
-        Call1(0, sub_main_0036131C(val), temp_r8, temp_r7_2);
+        Call1(kept, sub_main_0036131C(val), temp_r8, temp_r7_2);
     } else {
-        sub_main_00450908(M2C_FIELD(arg0, u8 **, 0x274), 0, temp_r8, temp_r7_2);
+        sub_main_00450908(M2C_FIELD(arg0, u8 **, 0x274), kept, temp_r8, temp_r7_2);
     }
     sub_main_00361FFC(M2C_FIELD(arg0, u8 **, 0x274), 1, M2C_FIELD(temp_r6_2, s32 *, 0x27C), 0, 0);
     sub_main_003E5BFC(arg0, 0x1E);
@@ -140,9 +141,10 @@ extern "C" void sub_main_003E7444(u8 *arg0) {
     s32 *temp_r1;
     u8 *temp_r6_2;
     if (M2C_FIELD(arg0, u8 *, 0x2A4) == 4) {
-        sub_main_00450C08(M2C_FIELD(arg0, u8 **, 0x274), 0, *M2C_FIELD(_Z12sub_0014E380v(), s32 **, 0x1C) + 0x12000 + 0x9A0);
+        s32 * held1 = M2C_FIELD(_Z12sub_0014E380v(), s32 **, 0x1C);
+        sub_main_00450C08(M2C_FIELD(arg0, u8 **, 0x274), 0, *held1 + 0x12000 + 0x9A0);
         temp_r7 = sub_main_003469D4(arg0 + 0x28, M2C_FIELD(arg0, s32 *, 0x18) + M2C_FIELD(arg0, s32 *, 0x1C));
-        temp_r6 = M2C_FIELD(arg0, s32 *, 0x24);
+        { s32 arg1_2 = 0x24; temp_r6 = M2C_FIELD(arg0, s32 *, arg1_2); }
         if (M2C_FIELD(arg0, u8 *, 0x2A4) == 4) {
             sub_main_00451B58(sub_main_0036131C(M2C_FIELD(arg0, u8 **, 0x274)), 1, temp_r7, temp_r6);
         } else {

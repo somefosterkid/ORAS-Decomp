@@ -153,11 +153,12 @@ static __forceinline u32 Step2(u8 *arg0, s32 arg2) {
     return i;
 }
 extern "C" s32 sub_DllBattle_0007A360(u8 *arg0, const void *arg1, s32 arg2) {
+    const void *arg1_s = arg1;
     s32 sp0;
     s32 var_r8 = 0;
     u32 i;
     u8 *p;
-    sp0 = sub_DllBattle_000009C8(arg1);
+    sp0 = sub_DllBattle_000009C8(arg1_s);
     i = Step2(arg0, arg2);
     var_r8 = Step1(arg0, arg1, var_r8, i, p);
     if (arg2 != 0) {

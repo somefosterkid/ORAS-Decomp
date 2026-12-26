@@ -32,11 +32,12 @@ static inline void SetOff2(void *touch, s32 id, bool off) { sub_DllField_0000071
 
 extern "C" void sub_DllField_0000C978(Unk_DllField_vtable_00106C94 *self, Unk_DllField_vtable_00106C74 *pane)
 {
+    Unk_DllField_vtable_00106C74 *pane_s = pane;
     if (pane->m_38_19) {
         u16 slot = pane->m_24;
         Unk_DllFieldSlotRow *row = &data_DllField_000FD0D0[self->m_391C][slot];
         f32 x = ToF(pane->m_1C.x);
-        f32 y = pane->m_1C.y;
+        f32 y = pane_s->m_1C.y;
         if (slot < 10) {
             if (self->m_38EA) {
                 x -= 140.0f;
@@ -47,9 +48,9 @@ extern "C" void sub_DllField_0000C978(Unk_DllField_vtable_00106C94 *self, Unk_Dl
             Unk_DllField_Vec3_000DAF50 pos(x, y, 0.0f);
             if (sub_DllField_00000708(self->m_38F0[slot])) {
                 SetPos(self, row->m_08, &pos);
-            } else if ((s32)(pane->m_38_31 << 31) < 0 || self->m_40 == slot) {
+            } else if ((s32)(pane_s->m_38_31 << 31) < 0 || self->m_40 == slot) {
                 self->m_40 = -1;
-                pane->m_38_31 = 0;
+                pane_s->m_38_31 = 0;
                 SetSlotId(self, slot + self->m_10 * 10 + 0x17C);
                 SetVisible(self, row->m_00, 1);
                 SetVisible(self, row->m_08, 0);
@@ -64,12 +65,12 @@ void *touch = self->m_1C;
 s32 id = row5.m_04;
 sub_DllField_00000710(touch, id, !outside);
             }
-            if (pane->m_38_27) {
+            if (pane_s->m_38_27) {
                 pos.x = x;
                 pos.y = y;
-                SetPos(self, data_DllField_000FD580[self->m_391C][pane->m_26], &pos);
+                SetPos(self, data_DllField_000FD580[self->m_391C][pane_s->m_26], &pos);
             }
-            sub_DllField_0000CDAC(self, pane, sub_DllField_0000CF44(self, pane, x, y), x, y);
+            sub_DllField_0000CDAC(self, pane_s, sub_DllField_0000CF44(self, pane_s, x, y), x, y);
         }
     }
 }

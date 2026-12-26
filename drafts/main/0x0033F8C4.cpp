@@ -26,6 +26,7 @@ extern "C" void sub_main_0033F8C4(Unk_main_0033F8C4* self)
   Unk_main_0033F8C4* self_l = self;
     if (self_l->m_138 != 1) return;
     Unk_main_0033F8C4_Work* work = self_l->m_40->m_14;
+  Unk_main_0033F8C4_Work *work_s = work;
     if (sub_main_001EE02C(self_l->m_134) != 0) return;
     if (self_l->m_134->m_354 == 8) {
         Unk_main_0033F8C4_Sys1A4* snd = work->m_1C->m_1A4;
@@ -61,7 +62,7 @@ extern "C" void sub_main_0033F8C4(Unk_main_0033F8C4* self)
             break;
         }
         case 4: case 5: case 6: case 7: case 8: case 9: case 10:
-            work->m_68 = 1;
+            work_s->m_68 = 1;
             self_l->m_164 = 1;
             self_l->m_158->Set20(3);
             self_l->m_13C->Set2D(0);

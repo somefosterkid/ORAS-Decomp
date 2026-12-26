@@ -13,22 +13,24 @@ extern "C" nw::gfx::SceneObject *sub_main_002F6678(Unk_ModelBuilder_002F6678 *bu
     u8 *const none = 0;
     if (builder->m_1C == 0) {
         Unk_ResSkeletonData *res = nw::gfx::ResOffsetHandle<Unk_ResSkeletonData>(&resource->m_SkeletonOffset).m_Data;
-        nw::ut::AllocMoveArray<Unk_PoseTransform> transforms(res->m_BoneCount, allocator);
+        nw::os::IAllocator * arg1_1 = allocator;
+        nw::ut::AllocMoveArray<Unk_PoseTransform> transforms(res->m_BoneCount, arg1_1);
         nw::gfx::ResDicData *dic = nw::gfx::ResOffsetRef<nw::gfx::ResDicData>(&res->m_BonesDicOffset).m_Data;
         nw::gfx::ResDicEntry *entry = dic != 0 ? dic->m_Entries : 0;
         s32 boneCount = res->m_BoneCount;
         nw::gfx::ResDicEntry *end = entry + (res->m_BoneCount);
         for (; entry != end; ++entry) {
-            const Unk_ResBoneData *bone = nw::gfx::ResOffsetHandle<Unk_ResBoneData>(&entry->m_ValueOffset).m_Data;
             Unk_PoseTransform *slot = transforms.m_End;
             transforms.m_End = slot + 1;
+            const Unk_ResBoneData *bone = nw::gfx::ResOffsetHandle<Unk_ResBoneData>(&entry->m_ValueOffset).m_Data;
             if (slot != 0) {
                 slot->m_Flags = 0x801;
                 sub_003040C0(slot, bone);
             }
         }
         nw::ut::AllocMoveArray<Unk_PoseTransform> argument(transforms);
-        Unk_Shared_0038827C *made = sub_main_002FD268(res, builder->m_4, builder->m_IsFixedSizeMemory, &argument, allocator);
+        Unk_ModelBuilder_002F6678 * arg2_2 = builder;
+        Unk_Shared_0038827C *made = sub_main_002FD268(res, builder->m_4, arg2_2->m_IsFixedSizeMemory, &argument, allocator);
         skeleton.Reset(made, true);
         shared = false;
     } else {

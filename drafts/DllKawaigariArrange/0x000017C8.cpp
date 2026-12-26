@@ -13,20 +13,21 @@ extern "C" void sub_DllKawaigariArrange_00002F80(Unk_DllKawaigariArrange_this_00
 extern "C" void sub_DllKawaigariArrange_0000471C(Unk_DllKawaigariArrange_struct_00000648_34_C *a, u32 b, u8 *c);
 //! DllKawaigariArrange:0x000017C8 sub_DllKawaigariArrange_000017C8
 extern "C" void *sub_DllKawaigariArrange_000017C8(Unk_DllKawaigariArrange_this_000017C8 *self) {
+    Unk_DllKawaigariArrange_this_000017C8 *self_s = self;
     u8 pos[0x24];
     s32 i;
-    Unk_DllKawaigariArrange_struct_00000648_34 *work = self->m_34;
-    sub_DllKawaigariArrange_000002C0(self->m_10, work->m_20);
-    sub_DllKawaigariArrange_0000471C(self->m_34->m_c, self->m_10, pos);
-    sub_DllKawaigariArrange_000002C8(self->m_10, pos, self->m_3C);
+    Unk_DllKawaigariArrange_struct_00000648_34 *work = self_s->m_34;
+    sub_DllKawaigariArrange_000002C0(self_s->m_10, work->m_20);
+    sub_DllKawaigariArrange_0000471C(self_s->m_34->m_c, self_s->m_10, pos);
+    sub_DllKawaigariArrange_000002C8(self_s->m_10, pos, self_s->m_3C);
     Unk_DllKawaigariArrange_struct_00000648_34_10 *owner = work->m_10;
     if (owner->m_18 != 0) {
         delete owner->m_18;
         owner->m_18 = 0;
     }
-    sub_DllKawaigariArrange_00002F80(self);
-    if (self->m_34->m_c != 0) {
-        operator delete(self->m_34->m_c);
+    sub_DllKawaigariArrange_00002F80(self_s);
+    if (self_s->m_34->m_c != 0) {
+        operator delete(self_s->m_34->m_c);
     }
     delete self->m_34->m_10;
     Unk_DllKawaigariArrange_struct_00000648_34 *held = self->m_34;

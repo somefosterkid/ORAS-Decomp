@@ -120,8 +120,8 @@ extern "C" void sub_main_00385170(Unk_main_vtable_005DDD00 *self, Unk_EdgeModel 
         SetWrite(model, src->m_6c[mesh].m_ecBits.write);
         SetRef(model, src->m_6c[mesh].m_ecBits.ref);
     }
-    model->m_6c->SetEnable(src->m_6c[mesh].m_e8 != 0);
     u32 param_4_in = param_4;
+    model->m_6c->SetEnable(src->m_6c[mesh].m_e8 != 0);
     model->m_6c->SetKind(src->m_6c[mesh].m_e9);
     u8 val = Value1(src->m_6c, mesh);
     model->m_6c->SetAlpha(val);

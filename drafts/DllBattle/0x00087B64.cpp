@@ -91,36 +91,37 @@ extern "C" void sub_DllBattle_00087B64(s32 arg0, s32 arg1, u8 *arg2) {
     Vec3 sp10;
     s32 *var_r0;
     s32 temp_r4;
-    s32 temp_r5;
     s32 temp_r6;
     u8 *temp_r0;
     u8 *temp_r4_2;
     temp_r4 = M2C_FIELD(arg2, s32 *, 0xC);
     temp_r6 = M2C_FIELD((4 + arg2), s32 *, 4) - M2C_FIELD(arg2, s32 *, 4);
-    sub_DllBattle_00000578(arg0, &spC, 1);
+    {
+        s32 arg3_2 = 1;
+        sub_DllBattle_00000578(arg0, &spC, arg3_2);
+    }
     sub_DllBattle_00000578(arg0, &sp8, 1);
     sub_DllBattle_00001C50((u32)arg0, &sp10.x, 1);
     temp_r4_2 = M2C_FIELD((arg1_c + (temp_r4 * 4)), u8 **, 0x474);
-    switch (spC) {
-    default:
-        return;
-    case 1:
-        var_r0 = M2C_FIELD((arg1_c + (sp8 * 4)), s32 **, 0x350);
-        break;
-    case 0:
+    if (spC == 0) {
         temp_r0 = (u8 *) (arg1_c + (sp8 * 4));
         if ((s32) M2C_FIELD(temp_r0, s32 *, 0x2D8) > 0) {
-            var_r0 = M2C_FIELD(temp_r0, s32 **, 0x300);
-            break;
+        } else {
+            return;
         }
+        var_r0 = M2C_FIELD(temp_r0, s32 **, 0x300);
+    } else if (spC == 1) {
+        var_r0 = M2C_FIELD((arg1_c + (sp8 * 4)), s32 **, 0x350);
+    } else {
         return;
     }
-    temp_r5 = *var_r0;
-    if (temp_r5 != 0) {
-        M2C_FIELD(M2C_FIELD(temp_r4_2, u8 **, 0), s32 (**)(u8 *, s32 *), 0x18)(temp_r4_2, (s32 *)&sp10);
-        M2C_FIELD(temp_r4_2, s32 *, 0xCC) = temp_r5;
-        M2C_FIELD(temp_r4_2, s32 *, 0xD0) = 0;
-        M2C_FIELD((temp_r4_2 + 0xD0), s32 *, 4) = temp_r6;
-        M2C_FIELD(temp_r4_2, s8 *, 0xD8) = 1;
+    s32 temp_r5 = *var_r0;
+    if (temp_r5 == 0) {
+        return;
     }
+    M2C_FIELD(M2C_FIELD(temp_r4_2, u8 **, 0), s32 (**)(u8 *, s32 *), 0x18)(temp_r4_2, (s32 *)&sp10);
+    M2C_FIELD(temp_r4_2, s32 *, 0xCC) = temp_r5;
+    M2C_FIELD(temp_r4_2, s32 *, 0xD0) = 0;
+    M2C_FIELD((temp_r4_2 + 0xD0), s32 *, 4) = temp_r6;
+    M2C_FIELD(temp_r4_2, s8 *, 0xD8) = 1;
 }

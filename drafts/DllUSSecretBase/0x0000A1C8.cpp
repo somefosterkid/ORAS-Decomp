@@ -86,7 +86,6 @@ extern "C" void sub_DllUSSecretBase_00000500(Unk_DllUSSecretBase_Layout *a0, s32
 extern "C" void sub_DllUSSecretBase_00000570(s32 *a0);
 extern "C" Unk_DllUSSecretBase_Layout *sub_DllUSSecretBase_000003A0(const Unk_DllUSSecretBase_LayoutOwner *a0);
 extern "C" int sub_DllUSSecretBase_000003D0(Unk_DllUSSecretBase_Layout *a0, s32 a1, s32 a2, u32 a3);
-extern "C" const u8 data_DllUSSecretBase_0000A3B4[];
 
 static __forceinline s32 Step1(Unk_DllUSSecretBase_LayoutOwner *arg0, s32 zero) {
     {
@@ -118,7 +117,7 @@ extern "C" s32 sub_DllUSSecretBase_0000A1C8(Unk_DllUSSecretBase_LayoutOwner *arg
         s32 sp0[5];
         sub_DllUSSecretBase_000003B8(arg0, 0, 0x5A, arg2);
         sub_DllUSSecretBase_00007214(arg0, 1, 0);
-        sub_DllUSSecretBase_00000568(sp0, data_DllUSSecretBase_0000A3B4, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x80), s32 *, 4));
+        sub_DllUSSecretBase_00000568(sp0,((const u8 *)""), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x80), s32 *, 4));
         sub_DllUSSecretBase_000004F8(arg0->m_5C, 1, 0);
         sub_DllUSSecretBase_00000500(arg0->m_5C, sp0);
         sub_DllUSSecretBase_00000570(sp0);

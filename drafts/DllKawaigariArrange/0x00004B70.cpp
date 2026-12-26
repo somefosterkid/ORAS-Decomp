@@ -50,8 +50,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -145,6 +143,7 @@ block_5:
     temp_r4 = ((u8 *)arg0) + (var_r0 * 4);
     sp0 = M2C_FIELD(temp_r4, s32 *, 0x14);
     temp_r0_2 = sub_DllKawaigariArrange_000049A4(M2C_FIELD(((u8 *)arg0), s32 **, 0x2C), arg3);
+    u8 temp_r0_2_s = temp_r0_2;
     M2C_FIELD(temp_r4, s32 *, 0x20) = 0;
     var_r4 = 0;
     do {
@@ -210,7 +209,7 @@ block_25:
     }
     if (!(var_r4_2 >= 0xFU)) {
         do {
-            temp_r6 = (u8 *) (temp_r0_2 + (var_r4_2 * 8));
+            temp_r6 = (u8 *) (temp_r0_2_s + (var_r4_2 * 8));
             sub_DllKawaigariArrange_000001B8(M2C_FIELD(((u8 *)arg0), void **, 4), 0, M2C_FIELD(temp_r6, s32 *, 0), 0);
             sub_DllKawaigariArrange_000001B8(M2C_FIELD(((u8 *)arg0), void **, 4), 0, M2C_FIELD(temp_r6, s32 *, 4), 0);
             var_r4_2 += 1;

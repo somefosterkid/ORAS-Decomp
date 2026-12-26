@@ -91,11 +91,11 @@ extern "C" void sub_DllField_000477E8(u8 *arg0) {
     u32 var_r4;
     u8 **temp_ip;
     u8 *temp_r0;
-
-    var_r4 = 0;
-    while ((u32) M2C_FIELD(arg0, u32 *, 0xDC) > var_r4) {
+    for (var_r4 = 0; (u32) M2C_FIELD(arg0, u32 *, 0xDC) > var_r4; var_r4 += 1) {
             temp_r1 = M2C_FIELD(arg0, s32 *, 0xD8);
-            if (*(s32 *)(temp_r1 + (var_r4 * 0x15C)) != 0) {
+            s32 held1 = *(s32 *)(temp_r1 + (var_r4 * 0x15C));
+            s32 held1_in = held1;
+            if (held1_in != 0) {
                 temp_r0 = (u8 *) (temp_r1 + (var_r4 * 0x15C));
                 temp_r1_2 = M2C_FIELD(temp_r0, s32 *, 4);
                 if ((temp_r1_2 != 0) && (temp_r1_2 == 1)) {
@@ -103,6 +103,5 @@ extern "C" void sub_DllField_000477E8(u8 *arg0) {
                     M2C_FIELD(*temp_ip, s32 (**)(u8 **, u8 *, s32, s32), 0x14)(temp_ip, temp_r0 + 0x1C, M2C_FIELD(temp_r0, s32 *, 0x10), M2C_FIELD(temp_r0, s32 *, 0x14));
                 }
             }
-            var_r4 += 1;
-        }
+    }
 }

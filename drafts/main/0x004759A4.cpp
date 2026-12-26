@@ -17,7 +17,8 @@ extern "C" void sub_main_004759A4(u8 *param_1,undefined4 *param_2)
   undefined4 uVar5;
   undefined4 uVar6;
   undefined4 uVar7;
-  
+  undefined4 uVar8;
+  uVar8 = param_2[0];
   uVar1 = param_2[1];
   uVar2 = param_2[2];
   uVar3 = param_2[3];
@@ -25,7 +26,8 @@ extern "C" void sub_main_004759A4(u8 *param_1,undefined4 *param_2)
   uVar5 = param_2[5];
   uVar6 = param_2[6];
   uVar7 = param_2[7];
-  *(undefined4 *)(param_1 + 0x2f4) = *param_2;
+  param_2 = param_2 + 8;
+  *(undefined4 *)(param_1 + 0x2f4) = uVar8;
   *(undefined4 *)(param_1 + 0x2f8) = uVar1;
   *(undefined4 *)(param_1 + 0x2fc) = uVar2;
   *(undefined4 *)(param_1 + 0x300) = uVar3;
@@ -33,14 +35,14 @@ extern "C" void sub_main_004759A4(u8 *param_1,undefined4 *param_2)
   *(undefined4 *)(param_1 + 0x308) = uVar5;
   *(undefined4 *)(param_1 + 0x30c) = uVar6;
   *(undefined4 *)(param_1 + 0x310) = uVar7;
-  uVar1 = param_2[9];
-  uVar2 = param_2[10];
-  uVar3 = param_2[0xb];
-  { u8 *sb0 = param_1 + 0x314; *(undefined4 *)(sb0 + 0x0) = param_2[8];
-  *(undefined4 *)(sb0 + 0x4) = uVar1;
-  *(undefined4 *)(sb0 + 0x8) = uVar2;
-  *(undefined4 *)(sb0 + 0xC) = uVar3; }
+  uVar1 = param_2[0];
+  uVar2 = param_2[1];
+  uVar3 = param_2[2];
+  uVar4 = param_2[3];
+  *(undefined4 *)(param_1 + 0x314) = uVar1;
+  *(undefined4 *)(param_1 + 0x318) = uVar2;
+  *(undefined4 *)(param_1 + 0x31c) = uVar3;
+  *(undefined4 *)(param_1 + 0x320) = uVar4;
   sub_main_00471F30(param_1, param_2);
   return;
 }
-

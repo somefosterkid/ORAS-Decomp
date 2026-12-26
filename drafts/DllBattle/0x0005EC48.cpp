@@ -154,7 +154,7 @@ static u8 * sub_DllBattle_0005EC48_body(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, 
     rec_10.m_8 = 0x02010000;
     var_r0 = sub_DllBattle_000001E8(0x40, var_r1);
     if (var_r0 != 0) {
-        var_r0 = sub_DllBattle_00000CE0(var_r0, 0, 0, 0, 1, 0);
+        { s32 arg4_1 = 0; var_r0 = sub_DllBattle_00000CE0(var_r0, arg4_1, 0, 0, 1, 0); }
     }
     M2C_FIELD(temp_r4, s32 *, 0x154) = var_r0;
     temp_r2 = M2C_FIELD(arg1, s32 *, 0xC);
@@ -178,6 +178,5 @@ static u8 * sub_DllBattle_0005EC48_body(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, 
 }
 
 extern "C" u8 *sub_DllBattle_0005EC48(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    u8 *arg1_c = arg1;
-    return sub_DllBattle_0005EC48_body(arg0, arg1_c, arg2, arg3, 2);
+    return sub_DllBattle_0005EC48_body(arg0, arg1, arg2, arg3, 2);
 }

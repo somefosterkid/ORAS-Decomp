@@ -67,6 +67,15 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllField_00000278(int);
 #include "DllField/Unk_DllField_vtable_00107604.h"
 #include "DllField/Unk_DllField_vtable_0010AAF0.h"
+static __forceinline bool Ask1(int iVar2) {
+    if (iVar2 == 0) {
+        return true;
+    }
+    return false;
+}
+
+static __forceinline void Piece1(undefined4 *const &param_9, undefined4 *param_4, s32 val1, s32 val1_1) { CopyBlockTo < u32 , 4 > ( ( u32 * ) & param_9 [ 6 ] , ( const u32 * ) & * param_4 ) ; * ( undefined1 * ) ( param_9 + 4 ) = val1 ; param_9 [ 10 ] = val1_1 ; }
+static __forceinline void Piece2(undefined4 *param_9, undefined4 param_3_c2) { param_9 [ 2 ] = param_3_c2 ; }
 extern "C" int sub_DllField_000BB37C(int param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,undefined4 param_5, undefined4 param_6,undefined4 param_7,undefined4 param_8,undefined4 *param_9)
 {
     undefined4 param_5_c27 = param_5;
@@ -84,9 +93,9 @@ extern "C" int sub_DllField_000BB37C(int param_1,undefined4 param_2,undefined4 p
     *(undefined4 *)(param_1 + 0x48) = param_6;
     CopyBlockTo<u32, 4>((u32 *) &*(undefined4 *)(param_1 + 0x38), (const u32 *) &*param_4);
     iVar2 = sub_DllField_00005440(param_4);
-    if (iVar2 != 0) {
+    if (!Ask1(iVar2)) {
         sub_DllField_00000520(param_9,0x58);
-        param_9[2] = param_3_c2;
+        Piece2(param_9, param_3_c2);
         param_9[3] = param_7;
         param_9[4] = param_8;
         uVar1 = param_4[1];
@@ -116,15 +125,14 @@ extern "C" int sub_DllField_000BB37C(int param_1,undefined4 param_2,undefined4 p
             param_9[3] = param_8;
             uVar1 = param_4[1];
             uVar4 = param_4[2];
-            CopyBlockTo<u32, 4>((u32 *) &param_9[6], (const u32 *) &*param_4);
-            *(undefined1 *)(param_9 + 4) = 3;
-            param_9[10] = 0xd6;
+            Piece1(param_9, param_4, 3, 0xd6);
             *param_9 = param_5;
             *(undefined1 *)(param_9 + 0xb) = 0;
             *(undefined1 *)((int)param_9 + 0x2d) = 0;
             piVar3 = (int *)sub_DllField_00003C78(*(undefined4 *)(param_1 + 0x1c));
             *(int **)(param_1 + 0x20) = piVar3;
-            (**(code **)(*piVar3 + 8))(piVar3,*(undefined4 *)(param_1 + 0x1c));
+            code * held1 = *(code **)(*piVar3 + 8);
+            (*held1)(piVar3,*(undefined4 *)(param_1 + 0x1c));
         } else {
             sub_DllField_00000520(param_9,0x58);
             param_9[2] = param_3_c2;
@@ -140,7 +148,10 @@ extern "C" int sub_DllField_000BB37C(int param_1,undefined4 param_2,undefined4 p
             *(undefined4 *)(param_1 + 0x20) = uVar1;
         }
     }
-    (**(code **)(**(int **)(param_1 + 0x20) + 8)) (*(int **)(param_1 + 0x20),*(undefined4 *)(param_1 + 0x1c));
+    {
+        int * c73_0 = *(int **)(param_1 + 0x20);
+        (**(code **)(*c73_0 + 8)) (*(int **)(param_1 + 0x20),*(undefined4 *)(param_1 + 0x1c));
+    }
     return param_1;
 }
 

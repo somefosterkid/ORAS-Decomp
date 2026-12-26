@@ -69,7 +69,7 @@ void Unk_NwSkinMesh::sub_004BC8C4(Unk_NwCommandJump *jump, const Unk_NwSkinPose 
     jump->sub_001F98B4(m_8, m_c * sizeof(u32));
     Unk_NwSkinGroup *group = m_10;
     Unk_NwSkinGroup *end = m_10 + m_14;
-    for (; group != end; ++group) {
+    for (; end != group; ++group) {
         if (group->m_0 & 1) {
             Mtx34 mtx[20];
             SkinMatrices(this, mtx, pose, group);

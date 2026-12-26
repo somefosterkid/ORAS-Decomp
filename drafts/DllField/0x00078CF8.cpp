@@ -1,3 +1,4 @@
+//@flags: fpregO2
 //! DllField:0x00078CF8 sub_DllField_00078CF8
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -47,8 +48,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -116,11 +115,11 @@ loop_4:
                 if ((s32) M2C_FIELD(temp_r1_s8C, s8 *, 0x8) < 0) {
                     goto block_19;
                 }
-                u8 * temp_r1_in = temp_r1;
-                if (M2C_FIELD(temp_r1_s8C, s32 *, 0x0) != M2C_FIELD(var_r4, s32 *, 0)) {
+                s32 *at1 = &M2C_FIELD(temp_r1_s8C, s32 *, 0x0);
+                if (*at1 != M2C_FIELD(var_r4, s32 *, 0)) {
                     goto block_19;
                 }
-                temp_r7 = temp_r1_in + 0x8C;
+                temp_r7 = temp_r1 + 0x8C;
                 if (!(M2C_FIELD(arg0, u8 **, 0x26C) != temp_r7)) {
                     M2C_FIELD(arg0, u8 **, 0x26C) = (u8 *) M2C_FIELD(temp_r7, u8 **, 0x10);
                 }
@@ -134,11 +133,14 @@ loop_4:
                 }
                 M2C_FIELD(temp_r7, u8 **, 0xC) = 0;
                 M2C_FIELD(temp_r7, u8 **, 0x10) = 0;
-                sub_DllField_00004080(M2C_FIELD(arg0, s32 *, 0x278), M2C_FIELD(temp_r1_s8C, s32 *, 0x0), 0xC);
-                M2C_FIELD(temp_r1_s8C, s32 *, 0x0) = 0;
+                sub_DllField_00004080(M2C_FIELD(arg0, s32 *, 0x278), *at1, 0xC);
+                *at1 = 0;
                 M2C_FIELD(temp_r7, s32 *, 4) = 0;
-                { s8 *at = &M2C_FIELD(temp_r7, s8 *, 8); *at  = -1;
-                 }temp_r0_5 = M2C_FIELD(arg0, u8 **, 0x270);
+                {
+                    s8 *at = &M2C_FIELD(temp_r7, s8 *, 8);
+                    *at = -1;
+                }
+                temp_r0_5 = M2C_FIELD(arg0, u8 **, 0x270);
                 if (!(temp_r0_5 != 0)) {
                     M2C_FIELD(arg0, u8 **, 0x270) = temp_r7;
                     goto block_19;
@@ -159,18 +161,20 @@ block_19:
         }
         var_r4_2 = 0;
         do {
-            s32 val = 5;
-            if (!(var_r4_2 >= val)) {
+            if (!(var_r4_2 >= 5)) {
+                s16 ahead_2 = M2C_FIELD((temp_r0 + (var_r4_2 * 2)), s16 *, 4);
                 temp_r1_3 = arg0 + (var_r4_2 * 0x1C);
-                u8 * temp_r1_3_c = temp_r1_3;
-                M2C_FIELD(temp_r1_3_c, s32 *, 0) = (s32) M2C_FIELD((temp_r0 + var_r4_2), u8 *, 0);
-                M2C_FIELD(temp_r1_3_c, f32 *, 4) = 1.0f;
-                s16 ahead = M2C_FIELD((temp_r0 + (var_r4_2 * 2)), s16 *, 4);
-                M2C_FIELD(temp_r1_3_c, f32 *, 8) = -1.0f;
-                M2C_FIELD(temp_r1_3_c, f32 *, 0xC) = 1.0f;
-                M2C_FIELD(temp_r1_3_c, f32 *, 0x10) = 0.0f;
-                M2C_FIELD(temp_r1_3_c, f32 *, 0x14) = (f32) ahead;
-                M2C_FIELD(temp_r1_3_c, f32 *, 0x18) = 0.0f;
+                M2C_FIELD(temp_r1_3, s32 *, 0) = (s32) M2C_FIELD((temp_r0 + var_r4_2), u8 *, 0);
+                M2C_FIELD(temp_r1_3, f32 *, 4) = 1.0f;
+                s16 ahead = ahead_2;
+                {
+                    f32 *rt_3 = &M2C_FIELD(temp_r1_3, f32 *, 8);
+                    rt_3[0] = -1.0f;
+                    rt_3[1] = 1.0f;
+                }
+                M2C_FIELD(temp_r1_3, f32 *, 0x10) = 0.0f;
+                M2C_FIELD(temp_r1_3, f32 *, 0x14) = (f32) ahead;
+                M2C_FIELD(temp_r1_3, f32 *, 0x18) = 0.0f;
             } else {
                 sub_DllField_00000330(0, 0, 0);
             }

@@ -117,12 +117,12 @@ static void sub_DllHologramMail_00001E2C_body(u8 *arg0, s32 k0) {
     var_r0 = sub_DllHologramMail_000001A8(0x138, M2C_FIELD(temp_r5, void **, 4));
     if (var_r0 != 0) {
         temp_r0 = sub_DllHologramMail_00000338(temp_r6);
-        s32 temp_r0_in = temp_r0;
-        var_r0 = sub_DllHologramMail_00004690(var_r0, temp_r5, temp_r0_in, M2C_FIELD(arg0_s, s32 *, 0x84), M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0x1C), s32 *, 0) + 0x12000 + 0x9A0, M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0x1C), s32 *, 8));
+        s32 held1 = M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0x1C), s32 *, 0);
+        var_r0 = sub_DllHologramMail_00004690(var_r0, temp_r5, temp_r0, M2C_FIELD(arg0_s, s32 *, 0x84), held1 + 0x12000 + 0x9A0, M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0x1C), s32 *, 8));
     }
     M2C_FIELD(arg0_s, s32 *, 0x8C) = var_r0;
     sub_DllHologramMail_00001F2C(arg0_s, M2C_FIELD(arg0_s, u8 **, 0x78), M2C_FIELD((arg0_s + 0x78), s32 *, 4), sub_DllHologramMail_00000340(M2C_FIELD(arg0_s, u8 **, 0x80)));
-    sub_DllHologramMail_00000210(M2C_FIELD(arg0_s, void **, 0x5C), 0, 0, 0);
+    { s32 arg1_1 = 0; sub_DllHologramMail_00000210(M2C_FIELD(arg0_s, void **, 0x5C), arg1_1, 0, 0); }
 }
 
 extern "C" void sub_DllHologramMail_00001E2C(u8 *arg0) {

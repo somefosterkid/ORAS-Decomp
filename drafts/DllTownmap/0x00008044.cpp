@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllTownmap_00000198(u8 *, int);
 extern "C" s32 sub_DllTownmap_000001C8(int, int, int, s32);
-extern "C" s32 sub_DllTownmap_000001F8(u8 **, int);
+extern "C" s32 sub_DllTownmap_000001F8(u8 **);
 extern "C" s32 sub_DllTownmap_00000258(s32, u16);
 extern "C" s32 sub_DllTownmap_00000278(void* a, u32 b, u32 c, u32 d);
 extern "C" s32 sub_DllTownmap_00000358(...);
@@ -170,7 +170,7 @@ block_7:
     M2C_FIELD(arg0, s8 *, 0x6302) = 1;
     M2C_FIELD(arg0, s8 *, 0x6303) = 0;
     sub_DllTownmap_00000278(M2C_FIELD(arg0, void **, 0x5C), 0, 0x21D, 0);
-    if (!(M2C_FIELD(arg0, u8 *, 0x6304) == 1)) {
+    if (!(M2C_FIELD(arg0, s8 *, 0x6304) == 1)) {
         var_r0_2 = 1;
         goto block_10;
     }
@@ -197,7 +197,7 @@ block_15:
     var_r0 = 0;
     goto block_7;
 block_16:
-    sub_DllTownmap_000001F8(M2C_FIELD(arg0, u8 ***, 0x84), 0);
+    sub_DllTownmap_000001F8(M2C_FIELD(arg0, u8 ***, 0x84));
     {
         sub_DllTownmap_00000198(arg0, 0);
         sub_DllTownmap_000001C8(0x60006, 0, -1, 0);

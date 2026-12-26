@@ -28,7 +28,6 @@ extern "C" void sub_DllPssCharaMenu_00002A74(int param_1,undefined4 param_2,unde
 extern int data_000017EC;
 //! DllPssCharaMenu:0x00001450 sub_DllPssCharaMenu_00001450
 extern "C" void sub_DllPssCharaMenu_00001450(int param_1, int param_2, undefined4 param_3) {
-    int param_2_c = param_2;
     ulonglong uVar1;
     short sVar2;
     short sVar2_c;
@@ -52,7 +51,7 @@ extern "C" void sub_DllPssCharaMenu_00001450(int param_1, int param_2, undefined
     uVar3 = sub_DllPssCharaMenu_00000250(param_3);
     iMode = sub_DllPssCharaMenu_00000248(param_3);
     param_1_c87 = param_1;
-    sub_DllPssCharaMenu_000002E8(auStack_68,uVar3,*(undefined4 *)(param_2_c + 4));
+    sub_DllPssCharaMenu_000002E8(auStack_68,uVar3,*(undefined4 *)(param_2 + 4));
     switch (iMode) {
     case 0:
         iFlag = 0;
@@ -67,7 +66,7 @@ extern "C" void sub_DllPssCharaMenu_00001450(int param_1, int param_2, undefined
     sub_DllPssCharaMenu_000002F0(*(undefined4 *)(param_1_c87 + 0x5c),0,auStack_68,iFlag,0);
     sub_DllPssCharaMenu_000002F8(auStack_68);
     sub_DllPssCharaMenu_00000300(param_1_c87,0,0x56,9);
-    sub_DllPssCharaMenu_00002A74(param_1_c87,param_2_c,*(undefined4 *)(param_1_c87 + 0x88));
+    sub_DllPssCharaMenu_00002A74(param_1_c87,param_2,*(undefined4 *)(param_1_c87 + 0x88));
     if (*(int *)(param_1_c87 + 0x7c) != 0) {
         *(undefined4 *)(param_1_c87 + 0xa8) = 0;
         *(int *)(param_1_c87 + 0xa4) = (int)(*(float *)(param_1_c87 + 0x9c) - *(float *)(param_1_c87 + 0x94));
@@ -87,8 +86,7 @@ extern "C" void sub_DllPssCharaMenu_00001450(int param_1, int param_2, undefined
     }
     iVar5 = sub_DllPssCharaMenu_00000310(*(undefined4 *)(param_1_c87 + 0x8c));
     if (iVar5 != 0) {
-        undefined4 param_3_in = param_3;
-        uVar3 = sub_DllPssCharaMenu_00000318(param_1_c87, param_2_c, param_3_in);
+        uVar3 = sub_DllPssCharaMenu_00000318(param_1_c87, param_2, param_3);
         iVar5 = sub_DllPssCharaMenu_00000320(0x640,*(undefined4 *)(*(int *)(param_1_c87 + 0x78) + 4));
         uStack_5c = 0;
         iVar6 = sub_DllPssCharaMenu_00000328(uVar3,iVar5,&uStack_5c,0,100);
@@ -161,7 +159,7 @@ LAB_000017c4:
                 return;
             }
         }
-        sub_DllPssCharaMenu_00000330(param_1_c87);
+        sub_DllPssCharaMenu_00000330();
     }
     return;
 }

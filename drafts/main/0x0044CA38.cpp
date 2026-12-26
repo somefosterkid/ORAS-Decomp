@@ -39,17 +39,21 @@ extern "C" void sub_main_0044CA38(uint param_1)
     u8 *obj = *(u8 **)(c7_0 + 0x18);
     int kHeld0 = 0;
     uint flags = *(uint *)(obj + 8);
-    if ((flags & param_1) != kHeld0) {
-        flags = flags & ~param_1;
+    if ((param_1 & flags) != kHeld0) {
+        u32 h1 = flags & ~param_1;
+        flags = h1;
         *(uint *)(obj + 8) = flags;
+        s32 h0_0 = *(s32 *)(obj + 0x10);
         if (flags == kHeld0) {
             int i = kHeld0;
             int n = 0;
+            s32 h0 = 0;
             {
-                s32 a = *(s32 *)(obj + 0xc);
+                u8 * h0_1 = obj + 0xc;
+                s32 a = *(s32 *)(h0_1);
                 if (a != -1) {
-                    list[0].id = a;
-                    list[0].value = *(s32 *)(obj + 0x10);
+                    list[h0].id = a;
+                    list[0].value = h0_0;
                     n = 1;
                 }
             }
@@ -64,8 +68,8 @@ extern "C" void sub_main_0044CA38(uint param_1)
                 do {
                     rec.kind = kHeld3C;
                     rec.enable = 1;
-                    rec.a = 1.0f;
                     rec.b = 0.0f;
+                    rec.a = 1.0f;
                     rec.c = 1.0f;
                     rec.d = 1.0f;
                     rec.zero = kHeld0;

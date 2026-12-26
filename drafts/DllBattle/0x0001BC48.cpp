@@ -265,7 +265,7 @@ extern "C" void sub_DllBattle_0001BC48(Unk_DllBattle_ActHost *self, Unk_main_vta
     sp8 = arg2;
     spC = arg3;
     M2C_FIELD(self, u8 *, 0x1093) = (u8) (M2C_FIELD(self, u8 *, 0x1093) & ~0x10);
-    sp4C = sub_DllBattle_0007A85C(arg1, arg1);
+    sp4C = sub_DllBattle_0007A85C(arg1, arg2);
     temp_r0 = M2C_FIELD(self, u8 **, 0xDB4);
     M2C_FIELD(temp_r0, s16 *, 0) = 0;
     M2C_FIELD(temp_r0, s8 *, 2) = 0xA;
@@ -581,11 +581,11 @@ block_69:
                 at_2[1] = 0;
                 at_2[2] = 0;
             }
-            u16 ahead_3 = M2C_FIELD(temp_r4_5, u16 *, 2);
             M2C_FIELD(temp_r4_5, s32 *, 0x10) = 0;
             M2C_FIELD(temp_r4_5, s32 *, 0x14) = 0;
             M2C_FIELD(temp_r4_5, s32 *, 0x18) = 0;
             M2C_FIELD(temp_r4_5, s32 *, 0x1C) = 0;
+            u16 ahead_3 = M2C_FIELD(temp_r4_5, u16 *, 2);
             M2C_FIELD(temp_r4_5, s32 *, 0x20) = 0;
             M2C_FIELD(temp_r4_5, u16 *, 2) = (u16) (ahead_3 & ~0x7F);
         }

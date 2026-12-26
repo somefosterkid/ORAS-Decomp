@@ -4,7 +4,7 @@
 #include "HeapNew.h"
 #include "DllHeading/Unk_DllHeading_vtable_000152B0.h"
 
-extern "C" void sub_DllHeading_00000188(Unk_main_LytUtil* lyt, Unk_main_Heap* heap);
+extern "C" void sub_DllHeading_00000188(app::util::LytUtil* lyt, Unk_main_Heap* heap);
 extern "C" void* sub_DllHeading_000001C8(void* sys, s32 screen);
 extern "C" void sub_DllHeading_000001D0(Unk_0014D580* handle, void* screen0, void* screen1);
 extern "C" Unk_main_Heap* sub_DllHeading_00000400(u32 id);

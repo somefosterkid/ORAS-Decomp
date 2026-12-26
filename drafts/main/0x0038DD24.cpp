@@ -23,6 +23,7 @@ static __forceinline s32 Step1(s32 moved, Unk_main_vtable_005DDF40_Item *item, U
     return moved;
 }
 extern "C" bool sub_main_0038DD24(Unk_main_vtable_005DDF40 *self, Unk_main_BoundNode *node, s32 kind, s32 from, s32 to) {
+  Unk_main_BoundNode * node_l = node;
     s32 moved = 0;
     Unk_main_vtable_005DDF40_Entry *entry = &self->m_entries[to];
     Unk_main_vtable_005DDF40_Item *item = entry->m_item;
@@ -34,9 +35,9 @@ extern "C" bool sub_main_0038DD24(Unk_main_vtable_005DDF40 *self, Unk_main_Bound
             Unk_main_BoundFlagPool::Node *added = Append(lists->m_kind8);
             if (added != 0) {
                 copy = added;
-                copy->Copy(*static_cast<Unk_main_BoundFlagNode *>(node));
+                copy->Copy(*static_cast<Unk_main_BoundFlagNode *>(node_l));
             }
-            sub_main_0038FC0C(self, node, kind, from);
+            sub_main_0038FC0C(self, node_l, kind, from);
             if (added != 0) {
                 moved = Step1(moved, item, lists, copy, added);
             }
@@ -48,9 +49,9 @@ extern "C" bool sub_main_0038DD24(Unk_main_vtable_005DDF40 *self, Unk_main_Bound
             Unk_main_BoundPool::Node *added = Append(lists->m_kind11);
             if (added != 0) {
                 copy = added;
-                copy->Copy(*static_cast<Unk_main_BoundNode *>(node));
+                copy->Copy(*static_cast<Unk_main_BoundNode *>(node_l));
             }
-            sub_main_0038FC0C(self, node, kind, from);
+            sub_main_0038FC0C(self, node_l, kind, from);
             if (added != 0) {
                 if (!copy->m_object->HasNode() || Attach(item, copy->m_object)) {
                     if (copy->m_object->m_24 == 0) {
@@ -70,9 +71,9 @@ extern "C" bool sub_main_0038DD24(Unk_main_vtable_005DDF40 *self, Unk_main_Bound
             Unk_main_BoundPool::Node *added = Append(lists->m_kind9);
             if (added != 0) {
                 copy = added;
-                copy->Copy(*static_cast<Unk_main_BoundNode *>(node));
+                copy->Copy(*static_cast<Unk_main_BoundNode *>(node_l));
             }
-            sub_main_0038FC0C(self, node, kind, from);
+            sub_main_0038FC0C(self, node_l, kind, from);
             if (added != 0) {
                 if (!copy->m_object->HasNode() || Attach(item, copy->m_object)) {
                     if (copy->m_object->m_24 == 0) {
@@ -91,9 +92,9 @@ extern "C" bool sub_main_0038DD24(Unk_main_vtable_005DDF40 *self, Unk_main_Bound
             Unk_main_BoundPool::Node *added = Append(lists->m_kind12);
             if (added != 0) {
                 copy = added;
-                copy->Copy(*static_cast<Unk_main_BoundNode *>(node));
+                copy->Copy(*static_cast<Unk_main_BoundNode *>(node_l));
             }
-            sub_main_0038FC0C(self, node, kind, from);
+            sub_main_0038FC0C(self, node_l, kind, from);
             if (added != 0) {
                 if (!copy->m_object->HasNode() || Attach(item, copy->m_object)) {
                     if (copy->m_object->m_24 == 0) {
@@ -112,9 +113,9 @@ extern "C" bool sub_main_0038DD24(Unk_main_vtable_005DDF40 *self, Unk_main_Bound
             Unk_main_BoundFlagPool::Node *added = Append(lists->m_kind6);
             if (added != 0) {
                 copy = added;
-                copy->Copy(*static_cast<Unk_main_BoundFlagNode *>(node));
+                copy->Copy(*static_cast<Unk_main_BoundFlagNode *>(node_l));
             }
-            sub_main_0038FC0C(self, node, kind, from);
+            sub_main_0038FC0C(self, node_l, kind, from);
             if (added != 0) {
                 if (!copy->m_object->HasNode() || Attach(item, copy->m_object)) {
                     if (copy->m_object->m_24 == 0) {

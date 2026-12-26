@@ -95,7 +95,7 @@ extern "C" void sub_main_0034903C(Unk_Ribbon_0034903C *self, s32 segment, const 
         Vec3 tan;
         nw::math::VEC3Sub(&tan, &p3, &p1);
         nw::math::VEC3Normalize(&tan, &tan);
-        f32 t = ((p1.x - p0.x) * dir.y - (p1.y - p0.y) * dir.x) / (tan.y * dir.x - tan.x * dir.y);
+        f32 t = ((p2.x - p0.x) * dir.y - (p1.y - p0.y) * dir.x) / (tan.y * dir.x - tan.x * dir.y);
         nw::math::VEC3Scale(&tan, &tan, t);
         s32 base = segment * 8;
         {

@@ -110,7 +110,7 @@ extern "C" void sub_main_003875FC(s32 arg0, s32 arg1, u8 *arg2) {
     temp_r3 = 0x100 & 0xFF00;
     var_sb = 0;
     s32 val = 0;
-    var_r6 = (((u32) ((val & 0xFF00) | (arg0 & ~0xFF & ~0xFF00)) >> 0x10) << 0x10) | 2 | temp_r3;
+    var_r6 = (((u32) ((val & 0xFF00) | (arg1 & ~0xFF & ~0xFF00)) >> 0x10) << 0x10) | 2 | temp_r3;
     if (!(arg2 == 0)) {
         var_r6 = M2C_FIELD(arg2, s32 *, 0);
         var_r7 = M2C_FIELD(arg2, s32 *, 4);

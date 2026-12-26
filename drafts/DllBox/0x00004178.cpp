@@ -53,8 +53,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -110,6 +108,7 @@ extern "C" void sub_DllBox_00004178(Unk_DllBoxMenu *self, Unk_main_vtable_005DF5
     int kHeld3 = 3;
     Unk_DllBoxUiCtx *ui = self_l->m_50->m_00;
     Unk_DllBoxMenuView *view = self_l->m_50;
+    Unk_DllBoxMenuView *view_s = view;
     Unk_DllBoxMenuCursor *cur = &self_l->m_04;
     s32 *var_r1;
     if (cur->m_00->m_24 == 4) {
@@ -129,6 +128,6 @@ extern "C" void sub_DllBox_00004178(Unk_DllBoxMenu *self, Unk_main_vtable_005DF5
     Unk_DllBoxMenuView *v2 = self_l->m_50;
     s32 arg2_127 = cur_in->m_20;
     sub_DllBox_000132B4(&v2->m_504, v2->m_520, arg2_127, cur_in->m_1e);
-    sub_DllBox_00010FFC((Unk_DllBox_struct_0000CE78 *) view->m_00, (Unk_main_vtable_005DF560 *) view->m_08, (Unk_main_vtable_005DE89C *) cur_in->m_1e, (Unk_main_vtable_005DF560 *)1);
-    sub_DllBox_00011A14(view->m_00, 0, &self_l->m_54, view->m_520, 0);
+    sub_DllBox_00010FFC((Unk_DllBox_struct_0000CE78 *) view->m_00, (Unk_main_vtable_005DF560 *) view_s->m_08, (Unk_main_vtable_005DE89C *) cur_in->m_1e, (Unk_main_vtable_005DF560 *)1);
+    sub_DllBox_00011A14(view_s->m_00, 0, &self_l->m_54, view_s->m_520, 0);
 }

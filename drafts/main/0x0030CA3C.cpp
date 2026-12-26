@@ -15,7 +15,8 @@ extern "C" Unk_Node_0030CA3C *sub_main_0030CA3C(Unk_Obj17CBase *parent, Unk_Bloc
     node->CloneSource(heap_self);
     Unk_Obj17CBase * parent_in = parent;
     if (parent_in) {
-        AttachChildNode(parent_in, node);
+        Unk_Obj17CBase* a_97 = parent_in;
+        AttachChildNode(a_97, node);
     }
     return node;
 }

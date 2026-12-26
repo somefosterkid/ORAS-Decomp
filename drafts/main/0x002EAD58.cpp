@@ -62,13 +62,15 @@ static __forceinline void Attach(nw::gfx::SceneNode *self, nw::gfx::SceneNode *c
     if (!HasAncestor(self, child)) Add(&self->m_Children, child);
 }
 extern "C" void sub_main_002EAD58(nw::gfx::SceneNode *self, nw::gfx::SceneNode *child) {
-    if (child->m_Parent != 0) return;
+    nw::gfx::SceneNode *child_c = child;
+    if (child_c->m_Parent != 0) return;
+    nw::gfx::ResSceneNodeData *wanted = child_c->m_Res;
     nw::gfx::ResSceneNodeData *res = self->m_Res;
-    nw::gfx::ResSceneNodeData *wanted = child->m_Res;
-    s32 count = res->m_ChildrenCount;
-    for (s32 i = 0; i < count; i++) {
+    
+    for (s32 i = 0; i < (res->m_ChildrenCount); i++) {
         if (wanted == nw::gfx::ResOffsetRef<nw::gfx::ResPtr<nw::gfx::ResSceneNodeData> >(&res->m_ChildrenOffset).m_Data[i].Ref().m_Data) {
-            Attach(self, child);
+            nw::gfx::SceneNode* a_97 = child_c;
+            Attach(self, a_97);
             return;
         }
     }

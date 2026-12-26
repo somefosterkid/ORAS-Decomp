@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x000ACCF0 sub_DllField_000ACCF0
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later

@@ -9,10 +9,10 @@ __forceinline nw::gfx::ResSceneObjectData *Lookup(u8 *p, const char *name) {
 
 Unk_ResBindResult sub_00310210(Unk_ResReference *ref, Unk_ResRefFile *file) {
     Unk_ResReference * ref_c = ref;
+    bool ok = false;
     const char *path = ref_c->m_path.Handle().m_Data;
     Unk_ResRefFile * file_c = file;
     u8 *dic_p = file_c->m_dic40.Handle().m_Data;
-    bool ok = false;
     nw::gfx::ResSceneObjectData *found = Lookup(dic_p, path);
     if (found != 0) {
         ok = true;

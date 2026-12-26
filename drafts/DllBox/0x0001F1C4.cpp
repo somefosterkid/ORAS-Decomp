@@ -189,10 +189,10 @@ loop_6:
                     sub_DllBox_0000CDBC(arg0, sp0, spC);
                     sub_DllBox_000009D0(M2C_FIELD(arg0, s32 *, 4), sp0, arg6, arg1);
                 }
-block_16: ;
+block_16:
             }
             sp8 += 1;
-            if (arg5 > sp8) {
+            if (sp8 < arg5) {
                 goto loop_6;
             }
         }

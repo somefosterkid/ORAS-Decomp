@@ -11,22 +11,34 @@ static inline bool IsSpecialId(u32 id)
     return id == 0x101D || id == 0x101F || id == 0x1021 || id == 0x1022;
 }
 
-static __forceinline void Piece1(FieldPoolState *pool_in, s64 *ns) { pool_in->m_2ec0 += sub_DllField_0008097C( ns , 7, 0x20C49BA5E353F7CFLL, 7); }
+static __forceinline void Piece1(FieldPoolState *pool_in, s64 *ns) {
+    s64 * arg2_0 = ns;
+    pool_in->m_2ec0 += sub_DllField_0008097C( arg2_0 , 7, 0x20C49BA5E353F7CFLL, 7);
+}
+static __forceinline bool Ask1(FieldPoolState*pool, u32 id) {
+    if (sub_DllField_0008114C(pool, id)) {
+        return true;
+    }
+    return false;
+}
+
 extern "C" __softfp FieldSpawnObj* sub_DllField_00067AA4(FieldPoolState* pool, u32 id, u32 kindId, f32 z, f32 rot, u32 limit, s32 scale)
 {
+  FieldPoolState* pool_l = pool;
+  u32 id_l = id;
     FieldSpawnObj* obj = 0;
-    if (sub_DllField_0008114C(pool, id)) {
-        if (pool->m_2ec6 != 0 && limit != 0) {
-            if (FieldSpawnOverBudget(pool, 0x2710)) {
+    if (Ask1(pool_l, id_l)) {
+        if (pool_l->m_2ec6 != 0 && limit != 0) {
+            if (FieldSpawnOverBudget(pool_l, 0x2710)) {
                 return obj;
             }
         }
         s64 start = sub_DllField_00002170();
         u32 out;
-        obj = sub_DllField_0008109C(pool, &out);
-        FieldSpawnRes* res = sub_DllField_00081040(pool, id);
-        u32 count = FieldSpawnCount(pool, res->m_00->m_18->m_11);
-        FieldSpawnAdvance(pool, res->m_00->m_18->m_11);
+        obj = sub_DllField_0008109C(pool_l, &out);
+        FieldSpawnRes* res = sub_DllField_00081040(pool_l, id_l);
+        u32 count = FieldSpawnCount(pool_l, res->m_00->m_18->m_11);
+        FieldSpawnAdvance(pool_l, res->m_00->m_18->m_11);
         s32 index = FieldSpawnKindIndex(res->m_00->m_18->m_06 - 1);
         s32 kind = FieldSpawnKind(index);
         if (IsSpecialId(kindId)) {
@@ -34,17 +46,17 @@ extern "C" __softfp FieldSpawnObj* sub_DllField_00067AA4(FieldPoolState* pool, u
         }
         s32 index16 = (s16)index;
         f32 rot_in = rot;
-        sub_DllField_00080C78(obj, res->m_08, pool->m_2ea0->m_08, pool->m_2ea0->m_08, res->m_00->m_0c, pool->m_2c->m_34, FieldSpawnArea(pool->m_28, pool->m_1c.x, pool->m_1c.y, z), count, rot_in, 0, 0, scale, index16, kind, pool->m_2ebc);
+        { s32 arg1_10 = 0; sub_DllField_00080C78(obj, res->m_08, pool_l->m_2ea0->m_08, pool_l->m_2ea0->m_08, res->m_00->m_0c, pool_l->m_2c->m_34, FieldSpawnArea(pool_l->m_28, pool_l->m_1c.x, pool_l->m_1c.y, z), count, rot_in, 0, arg1_10, scale, index16, kind, pool_l->m_2ebc); }
         if (res->m_04) {
-            sub_DllField_00080B04(obj, res->m_54, pool->m_1c, false);
+            sub_DllField_00080B04(obj, res->m_54, pool_l->m_1c, false);
         }
         if (res->m_00->m_18->m_06) {
-            sub_DllField_00080A1C(pool, obj);
+            sub_DllField_00080A1C(pool_l, obj);
         }
         if (IsSpecialId(kindId)) {
             obj->m_140 |= 0x400;
         }
-        FieldPoolState* pool_in = pool;
+        FieldPoolState* pool_in = pool_l;
         s64 now = sub_DllField_00002170();
         s64 ns = FieldSpawnTickToNs(now - start);
         Piece1(pool_in, &ns);

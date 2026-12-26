@@ -90,33 +90,35 @@ extern "C" s32 sub_main_004BCD80(Vec4 *, s32);
 
 
 extern "C" float sub_main_0034DA50(u8 *arg0, u8 *arg1, s32 arg2) {
-    u8 * arg1_c = arg1;
-    u8 * arg0_c = arg0;
+    s32 arg2_c = arg2;
+    u8 *arg1_c;
+    u8 *arg0_c;
+    f32 temp_s0;
+    f32 temp_s1;
+    f32 var_s0;
+    f32 var_s1;
+    s32 temp_r5;
+    u8 *temp_r1;
+    arg1_c = arg1;
+    arg0_c = arg0;
     Vec4 sp0;
-    u8 * temp_r1 = M2C_FIELD(arg1_c, u8 **, 0x30);
-    s32 temp_r5 = M2C_FIELD(((u8 *)&data_005F3DC0 + (M2C_FIELD(arg1_c, u16 *, 0x1C) * 0x34)), s32 *, 0x28);
-    u8 * temp_r0 = temp_r1 + 0x28;
+    temp_r1 = M2C_FIELD(arg1_c, u8 **, 0x30);
+    temp_r5 = M2C_FIELD(((u8 *)&data_005F3DC0 + (M2C_FIELD(arg1_c, u16 *, 0x1C) * 0x34)), s32 *, 0x28);
+    s32 arg3_1 = *(u32 *)((u8 *)arg1 + 0x30);
     temp_r5 = data_005F3DC0[M2C_FIELD(arg1, u16 *, 0x1C)].m_28;
-    CopyBlockTo<f32, 2>((f32 *) &M2C_FIELD(arg0_c, f32 *, 0x28), (const f32 *) &M2C_FIELD(temp_r0, f32 *, 4));
-    sub_main_004BCD80(&sp0, *(u32 *)((u8 *)arg1 + 0x30));
-    f32 var_s0 = sp0.z - sp0.x;
-    if (var_s0 >= 0.0f) {
-        var_s0 = var_s0;
-    } else {
-        var_s0 = -var_s0;
-    }
-    f32 var_s1 = sp0.w - sp0.y;
-    if (var_s1 >= 0.0f) {
-    } else {
-        var_s1 = -var_s1;
-    }
-    f32 temp_s0 = M2C_FIELD(arg0_c, f32 *, 0) + var_s0;
+    CopyBlockTo<f32, 2>((f32 *) &M2C_FIELD(arg0_c, f32 *, 0x28), (const f32 *) &M2C_FIELD(((u8 *) (temp_r1 + 0x28)), f32 *, 4));
+    sub_main_004BCD80(&sp0, arg3_1);
+    var_s0 = sp0.z - sp0.x;
+    var_s0 = var_s0 >= 0.0f ? var_s0 : -var_s0;
+    var_s1 = sp0.w - sp0.y;
+    var_s1 = var_s1 >= 0.0f ? var_s1 : -var_s1;
+    temp_s0 = M2C_FIELD(arg0_c, f32 *, 0) + var_s0;
     M2C_FIELD(arg0_c, f32 *, 0) = temp_s0;
     M2C_FIELD(arg0_c, f32 *, 4) = (f32) (M2C_FIELD(arg0_c, f32 *, 4) - var_s1);
-    f32 temp_s1 = temp_s0 + -15.0f;
+    temp_s1 = temp_s0 + -15.0f;
     M2C_FIELD(arg0_c, f32 *, 0) = temp_s1;
     M2C_FIELD(arg0_c, f32 *, 4) = (f32) (M2C_FIELD(arg0_c, f32 *, 4) + (f32) temp_r5);
-    if (arg2 != 0) {
+    if (arg2_c != 0) {
         if (M2C_BITWISE(s32, (temp_s1 + 10.0f)) > 0x43C80000) {
             M2C_FIELD(arg0_c, f32 *, 0) = 390.0f;
         }

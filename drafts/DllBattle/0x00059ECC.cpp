@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBattle:0x00059ECC sub_DllBattle_00059ECC
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_WazaPanel59ECC.h"

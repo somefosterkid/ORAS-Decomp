@@ -95,85 +95,63 @@ extern "C" s32 sub_DllTradeDemo_00000268(s32, s32, u8 **);
 
 
 
-extern "C" void sub_DllTradeDemo_00000E3C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5) {
-    s32 arg5_c = arg5;
-    u8 *a3 = arg3;
-    u8 *a4 = arg4;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r8;
-    u8 **var_r7;
+static __forceinline bool MatchCode(u8 *arg4, s32 r8) {
+    s32 v = M2C_FIELD(arg4, s32 *, 8);
+    if (v == 0) {
+        return false;
+    }
+    s32 h = sub_DllTradeDemo_00000258(v);
+    return r8 == h;
+}
 
-    temp_r0 = sub_DllTradeDemo_00000190(0x10, M2C_FIELD(a3, void **, 4));
-    if (temp_r0 != 0) {
-        goto block_2;
-    }
-    var_r7 = 0;
-    goto block_3;
-block_2:
-    var_r7 = sub_DllTradeDemo_000001F8(temp_r0, 0x78, M2C_FIELD(a3, s32 *, 4));
-block_3:
-    temp_r8 = sub_DllTradeDemo_00000250(M2C_FIELD(a4, s32 *, 0xC));
-    if (arg5_c == 4) {
-        goto block_8;
-    }
-    if (arg5_c == 2) {
-        goto block_11;
-    }
-    if (arg5_c == 3) {
-        goto block_12;
-    }
-    if (arg5_c == 5) {
-        goto block_13;
-    }
-    goto block_17;
-block_8:
-    sub_DllTradeDemo_00000260(arg1, 0x23, var_r7);
-    sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x50), var_r7);
-    temp_r0_2 = M2C_FIELD(a4, s32 *, 8);
-    if (temp_r0_2 == 0) {
-        goto block_16;
-    }
-    s32 v_h = sub_DllTradeDemo_00000258(temp_r0_2); if (temp_r8 == v_h) {
-        goto block_15;
-    }
-    goto block_16;
-block_11:
-    sub_DllTradeDemo_00000260(arg1, 0x24, var_r7);
-    sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x50), var_r7);
-    goto block_17;
-block_12:
-    sub_DllTradeDemo_00000260(arg1, 0x27, var_r7);
-    sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x54), var_r7);
-    sub_DllTradeDemo_00000260(arg1, 0x28, var_r7);
-    sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x58), var_r7);
-    goto block_17;
-block_13:
-    temp_r0_3 = M2C_FIELD(a4, s32 *, 8);
-    if (temp_r0_3 == 0) {
-        goto block_16;
-    }
-    if (temp_r8 != sub_DllTradeDemo_00000258(temp_r0_3)) {
-        goto block_16;
-    }
-block_15:
+static __forceinline void Tail15(u8 *arg0, s32 arg1, s32 arg2, u8 **var_r7) {
     sub_DllTradeDemo_00000260(arg1, 0x25, var_r7);
     sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x54), var_r7);
     sub_DllTradeDemo_00000260(arg1, 0x28, var_r7);
     sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x58), var_r7);
-    goto block_17;
-block_16:
+}
+
+static __forceinline void Tail16(u8 *arg0, s32 arg1, s32 arg2, u8 **var_r7) {
     sub_DllTradeDemo_00000260(arg1, 0x26, var_r7);
     sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x54), var_r7);
     sub_DllTradeDemo_00000260(arg1, 0x29, var_r7);
     sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x58), var_r7);
-block_17:
-    if (var_r7 == 0) {
-        goto block_19;
+}
+
+extern "C" void sub_DllTradeDemo_00000E3C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5) {
+    u8 **var_r7;
+    s32 temp_r8;
+    s32 temp_r0 = sub_DllTradeDemo_00000190(0x10, M2C_FIELD(arg3, void **, 4));
+    if (temp_r0 != 0) {
+        var_r7 = sub_DllTradeDemo_000001F8(temp_r0, 0x78, M2C_FIELD(arg3, s32 *, 4));
+    } else {
+        var_r7 = 0;
     }
-    M2C_FIELD(*var_r7, s32 (**)(u8 **), 4)(var_r7);
-    return;
-block_19:
-    return;
+    temp_r8 = sub_DllTradeDemo_00000250(M2C_FIELD(arg4, s32 *, 0xC));
+    if (arg5 == 4) {
+        sub_DllTradeDemo_00000260(arg1, 0x23, var_r7);
+        sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x50), var_r7);
+        if (MatchCode(arg4, temp_r8)) {
+            Tail15(arg0, arg1, arg2, var_r7);
+        } else {
+            Tail16(arg0, arg1, arg2, var_r7);
+        }
+    } else if (arg5 == 2) {
+        sub_DllTradeDemo_00000260(arg1, 0x24, var_r7);
+        sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x50), var_r7);
+    } else if (arg5 == 3) {
+        sub_DllTradeDemo_00000260(arg1, 0x27, var_r7);
+        sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x54), var_r7);
+        sub_DllTradeDemo_00000260(arg1, 0x28, var_r7);
+        sub_DllTradeDemo_00000268(arg2, M2C_FIELD(arg0, s32 *, 0x58), var_r7);
+    } else if (arg5 == 5) {
+        if (MatchCode(arg4, temp_r8)) {
+            Tail15(arg0, arg1, arg2, var_r7);
+        } else {
+            Tail16(arg0, arg1, arg2, var_r7);
+        }
+    }
+    if (var_r7 != 0) {
+        M2C_FIELD(*var_r7, s32 (**)(u8 **), 4)(var_r7);
+    }
 }

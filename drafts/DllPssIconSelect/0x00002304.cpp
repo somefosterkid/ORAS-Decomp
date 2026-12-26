@@ -129,14 +129,14 @@ extern "C" s32 sub_DllPssIconSelect_00002304(Unk_DllPssIconSelect_this_00002304 
         }
     }
     p_cd434 = &arg0->m_cd4;
-    temp_r0 = (u16) var_r6 | ((*p_cd434) << 0x10);
+    temp_r0 = ((*p_cd434) << 0x10) | (u16) var_r6;
+    M2C_FIELD(temp_r1_2_s, s32 *, 0) = arg1;
     M2C_FIELD(temp_r1_2, s8 *, 0x13) = 0;
     M2C_FIELD(temp_r1_2, s8 *, 0x14) = 0;
     {
         s16 *at_2 = &M2C_FIELD(temp_r1_2_s, s16 *, 0x10);
         *at_2 = 8;
     }
-    M2C_FIELD(temp_r1_2_s, s32 *, 0) = arg1;
     M2C_FIELD(temp_r1_2_s, s32 *, 4) = temp_r0;
     M2C_FIELD(temp_r1_2_s, s32 *, 8) = temp_r0;
     {

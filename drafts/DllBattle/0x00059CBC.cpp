@@ -135,11 +135,11 @@ extern "C" u8 *sub_DllBattle_00059CBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f3
     temp_fp = M2C_FIELD(&arg9, s32 *, 4);
     M2C_FIELD(&sp4, s32 *, 0) = 0x22F;
     M2C_FIELD(&sp4, s32 *, 4) = 0x90000;
-    M2C_FIELD(&sp4, s32 *, 8) = arg3;
+    M2C_FIELD(&sp4, s32 *, 8) = arg2;
     sp10 = arg4;
     const s32 &k = 0x22F;
     const s32 &k_2 = 0x90000;
-    temp_r0 = sub_DllBattle_00057FA8(arg0_in, arg1, 0x22E, 0x3000, 0x22E, k, k_2, arg3, sp10);
+    temp_r0 = sub_DllBattle_00057FA8(arg0_in, arg1, 0x22E, 0x3000, 0x22E, k, k_2, arg9, sp10);
     M2C_FIELD(temp_r0, s8 *, 0xDC) = 5;
     M2C_FIELD(temp_r0, s32 *, 0xD4) = 0;
     M2C_FIELD(temp_r0, s32 *, 0xD8) = 0;

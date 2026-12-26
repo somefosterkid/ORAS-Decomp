@@ -27,20 +27,20 @@ extern "C" void sub_DllColosseum_00002A30(Unk_DllColosseum_SlotView *self)
                 sub_DllColosseum_00000198(0, 0, 0);
             }
         } else {
-            Unk_DllColosseum_SlotLayout *lyt = self_l->m_layout8;
             void * portrait_in = ((void *) (self_l->m_src28->m_portrait18[i]));
-            Unk_DllColosseum_PaneIds texs = data.m_texs37C;
             Unk_DllColosseum_PaneIds panes = data.m_panes36C;
-            Unk_DllColosseum_SlotLayout * lyt_in = lyt;
+            Unk_DllColosseum_PaneIds texs = data.m_texs37C;
+            Unk_DllColosseum_SlotLayout *lyt = self_l->m_layout8;
             if (icon >= 4) {
                 sub_DllColosseum_00000198(0, 0, 0);
             } else if (portrait_in == 0) {
-                sub_DllColosseum_00000260(lyt_in, 2, panes.m_id[icon], texs.m_id[icon]);
+                sub_DllColosseum_00000260(lyt, 2, panes.m_id[icon], texs.m_id[icon]);
             } else {
                 Unk_DllColosseum_TexHolder tex;
-                sub_DllColosseum_00000378(&tex, 0xd, lyt_in->m_res78->m_heap4);
+                sub_DllColosseum_00000378(&tex, 0xd, lyt->m_res78->m_heap4);
+                Unk_DllColosseum_SlotLayout * h1 = lyt;
                 sub_DllColosseum_00000380(portrait_in, &tex);
-                sub_DllColosseum_00000390(lyt_in, 2, panes.m_id[icon], sub_DllColosseum_00000388(&tex));
+                sub_DllColosseum_00000390(h1, 2, panes.m_id[icon], sub_DllColosseum_00000388(&tex));
                 sub_DllColosseum_00000398(&tex);
             }
         }

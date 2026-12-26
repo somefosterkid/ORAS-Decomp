@@ -2,9 +2,13 @@
 //! DllBag:0x0001199C sub_DllBag_0001199C
 #include "types.h"
 #include "DllBag/DllBagLists.h"
-extern "C" void sub_DllBag_00000218(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllBag_00000368(s32, u16, s32);
-extern "C" void sub_DllBag_00000560(s32, DllBagSortEntry *);
+
+extern "C" {
+void sub_DllBag_00000218(s32 a0, s32 a1, s32 a2);
+s32 sub_DllBag_00000368(s32 a0, s32 a1, s32 a2);
+void sub_DllBag_00000560(s32 bag, DllBagSortEntry *a, DllBagSortEntry *b);
+}
+
 extern "C" void sub_DllBag_0001199C(DllBagSelectSelf *self, DllBagSortEntry *list, u32 n) {
     u32 n_s = n;
     DllBagFlagBlock *fl = &self->m_8;
@@ -35,7 +39,7 @@ extern "C" void sub_DllBag_0001199C(DllBagSelectSelf *self, DllBagSortEntry *lis
                 for (;;) {
                     if (list[j].m_0 == 0) break;
                     if (c->m_13c[i] > c->m_13c[j]) {
-                        sub_DllBag_00000560(fl->m_0->m_30, &list[i]);
+                        sub_DllBag_00000560(fl->m_0->m_30, &list[i], &list[j]);
                         u32 t = c->m_13c[i];
                         c->m_13c[i] = c->m_13c[j];
                         c->m_13c[j] = t;

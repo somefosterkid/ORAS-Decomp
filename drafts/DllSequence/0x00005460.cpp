@@ -7,13 +7,13 @@ extern "C" void sub_DllSequence_00000330(u32 a, Unk_main_0044F8A8_Params *p, u32
 static __forceinline void SetSlot(Unk_SeqSlot *slots, s32 i, s32 v) { slots[i].m_14 = v; }
 static __forceinline void Init(Unk_main_0044F8A8_Params &p, u16 id) {
     p.m_0 = 0;
-    p.m_18 = 0;
+    p.m_C = 0.0f;
     p.m_4 = 1.0f;
     p.m_8 = 1.0f;
-    p.m_C = 0.0f;
+    p.m_2 = id;
     p.m_10 = 1.0f;
     p.m_14 = 1.0f;
-    p.m_2 = id;
+    p.m_18 = 0;
 }
 static __forceinline f32 MidiRatio(s32 v) { return (f32)v * (1.0f / 127.0f); }
 static __forceinline f32 PanRatio(s32 v) { if (v >= 0) { return 1.0f + (f32)v * (1.0f / 127.0f); } return 0.5f + (f32)(v + 0x7F) * 0.5f * (1.0f / 127.0f); }

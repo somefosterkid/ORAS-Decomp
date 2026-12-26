@@ -129,8 +129,9 @@ static __forceinline void ShowEnd(s32 arg1, s8 arg2, Unk_DllBattle_PokeParam *mo
     sub_DllBattle_0006D88C(arg1, action);
 }
 
-extern "C" void sub_DllBattle_000C0648(Btl_Rec38 *arg0, s32 arg1, s8 arg2, u8 *arg3) {
-    if (sub_DllBattle_00071668(2) == arg2) {
+static inline void TwinHeld(s32 arg1, Btl_Rec38 * arg0, s8 arg2, u8 * arg3, int kHeld)
+{
+    if (sub_DllBattle_00071668(kHeld) == arg2) {
         Unk_DllBattle_PokeParam *mon = sub_DllBattle_00058C4C(arg1, arg2);
         if (M2C_FIELD(arg3, s32 *, 0x18) != 0) {
             s32 left = M2C_FIELD(arg3, s32 *, 0);
@@ -156,4 +157,9 @@ extern "C" void sub_DllBattle_000C0648(Btl_Rec38 *arg0, s32 arg1, s8 arg2, u8 *a
             RemoveRecs(arg0, mon);
         }
     }
+}
+
+extern "C" void sub_DllBattle_000C0648(Btl_Rec38 *arg0, s32 arg1, s8 arg2, u8 *arg3) {
+    u8 * arg4_3 = arg3;
+    TwinHeld(arg1, arg0, arg2, arg4_3, 2);
 }

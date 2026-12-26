@@ -97,7 +97,8 @@ extern "C" s32 sub_DllBag_0000A04C(u8 *, int);
 static inline void bagPick(Unk_DllBag_this_00008C58 *arg0, s32 id) {
     s32 r = sub_DllBag_00000300((*(s32 *)&arg0->m_8), 1);
     sub_DllBag_00000308((*(s32 *)&arg0->m_8), r, id);
-    sub_DllBag_00000310((*(s32 *)&arg0->m_8), r);
+    s32 arg3_1 = r;
+    sub_DllBag_00000310((*(s32 *)&arg0->m_8), arg3_1);
     sub_DllBag_0000A04C(((u8 *)arg0), 1);
 }
 extern "C" void sub_DllBag_00009E74(Unk_DllBag_this_00008C58 *arg0, u32 arg1, s32 arg2) {

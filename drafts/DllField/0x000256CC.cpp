@@ -94,13 +94,13 @@ extern "C" s32 sub_DllField_000256CC(Unk_DllField_Mover_00025504 *self, Vec3 *ou
     {
         f32 maxX = data_00672DA0.x;
         f32 maxY = data_00672DA0.y;
-        f32 maxZ = data_00672DA0.z;
         f32 minX = maxX;
+        f32 maxZ = data_00672DA0.z;
         f32 minY = maxY;
         f32 minZ = maxZ;
         Unk_sub_main_00484DE8_Hit hits[0x40];
         __aeabi_vec_ctor_nocookie_nodtor(hits, sub_DllField_000D8E74, sizeof(hits[0]), 0x40);
-        s32 count = sub_DllField_00001708(hits, 0x40, pos, mesh->m_60, mesh->m_1A60, 8.0f);
+        s32 count = sub_DllField_00001708(hits, 0x40, dir, mesh->m_60, mesh->m_1A60, 8.0f);
         for (s32 i = 0; i < count; i++) {
             const Vec3 point = hits[i].m_00;
             Vec3 normal = Normalize(hits[i].m_0C);

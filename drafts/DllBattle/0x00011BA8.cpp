@@ -36,26 +36,28 @@ extern "C" s32 sub_DllBattle_00011BA8(BtlSetupProc *self, s32 *step) {
         }
         break;
     case 1:
-        if (sub_DllBattle_00075150(self)) {
-            sub_DllBattle_000750D8(self);
-            {
-                BtlSetupProc *me = self;
-                u32 id = 0x10;
-                sub_DllBattle_000752C8(me, id, 0, 0);
-            }
-            (*step)++;
+        if (!(sub_DllBattle_00075150(self))) {
+            break;
         }
+        sub_DllBattle_000750D8(self);
+        {
+            BtlSetupProc *me = self;
+            u32 id = 0x10;
+            sub_DllBattle_000752C8(me, id, 0, 0);
+        }
+        (*step)++;
         break;
     case 2:
-        if (sub_DllBattle_00075150(self)) {
-            sub_DllBattle_000750D8(self);
-            u8 result = sub_DllBattle_00074AFC(self->m_work->m_4328, self->m_work);
-            if (self->m_ctx->m_812 == 7) {
-                self->m_ctx->m_812 = result;
-            }
-            SetFn(self, data_DllBattle_000DB258[28]);
+        if (!(sub_DllBattle_00075150(self))) {
+            break;
         }
-        break;
+        sub_DllBattle_000750D8(self);
+        u8 result = sub_DllBattle_00074AFC(self->m_work->m_4328, self->m_work);
+        if (self->m_ctx->m_812 == 7) {
+            self->m_ctx->m_812 = result;
+        }
+        SetFn(self, data_DllBattle_000DB258[28]);
+        return 0;
     }
     return 0;
 }

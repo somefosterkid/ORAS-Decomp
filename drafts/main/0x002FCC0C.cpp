@@ -9,8 +9,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 //! 0x002FCC0C sub_main_002FCC0C
-extern "C" void sub_main_002FCC0C(u8 *param_1, u8 *param_2)
-{
+extern "C" void sub_main_002FCC0C(u8 * param_1, s32 arg0, u8 * param_2) {
     int *piVar1;
     int *piVar4;
     {
@@ -24,7 +23,7 @@ extern "C" void sub_main_002FCC0C(u8 *param_1, u8 *param_2)
         }
     }
     {
-        u8 *sb1 = param_2 + 0x30;
+        u8 *sb1 = param_1 + 0x30;
         piVar4 = *(int **)(sb1 + 0x4);
         for (piVar1 = *(int **)(sb1 + 0x0); piVar1 != piVar4; piVar1 = piVar1 + 2) {
             {

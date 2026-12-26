@@ -28,7 +28,9 @@ static __forceinline void Unpack(u16 v, u32 *r, u32 *g, u32 *b, u32 *a) {
 static __forceinline u16 Pack(u32 r, u32 g, u32 b, u32 a) {
     return (r << 11) | (g << 6) | (b << 1) | a;
 }
+static __forceinline u16 Value1(s32 val_1) { s32 r = val_1 - 1; return r; }
 extern "C" void sub_main_003C5D10(Unk_Rec44_003C5D10 *image, Unk_Rec44_003C5D10 *over) {
+    Unk_Rec44_003C5D10 *image_c = image;
     u32 oa;
     u32 ob;
     u32 og;
@@ -46,12 +48,12 @@ extern "C" void sub_main_003C5D10(Unk_Rec44_003C5D10 *image, Unk_Rec44_003C5D10 
     s32 y;
     Unk_PixelDesc_003C5804 imageDesc;
     Unk_PixelDesc_003C5804 overDesc;
-    sub_main_003C6348(image, over, &imageDesc, &overDesc);
-    s32 h = image->m_10 - 1;
-    for (x = image->m_C - 1, h = image->m_10 - 1; x >= 0; x--) {
+    sub_main_003C6348(image_c, over, &imageDesc, &overDesc);
+    s32 h = Value1(image_c->m_10);
+    for (x = image_c->m_C - 1, h = image_c->m_10 - 1; x >= 0; x--) {
         for (y = h; y >= 0; y--) {
             Unpack(Read(over, over->m_20 + y, over->m_1C + x), &orr, &og, &ob, &oa);
-            Unpack(Read(image, y, x), &cr, &cg, &cb, &ca);
+            Unpack(Read(image_c, y, x), &cr, &cg, &cb, &ca);
             inv = 1 - oa;
             b = ob * oa + cb * inv;
             r = orr * oa + cr * inv;
@@ -60,7 +62,7 @@ extern "C" void sub_main_003C5D10(Unk_Rec44_003C5D10 *image, Unk_Rec44_003C5D10 
             if (al > 1) {
                 al = 1;
             }
-            Write(image, x, y, Pack(r, g, b, al));
+            Write(image_c, x, y, Pack(r, g, b, al));
         }
     }
 }

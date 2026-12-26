@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x000DB988 sub_DllField_000DB988
 #include "types.h"
 #include "DllField/FieldJointEffect.h"
@@ -20,9 +21,12 @@ static inline bool GetJointPos(void *model, u32 id, Vec3 *pos)
     if (joint != 0) {
         Vec3 v;
         sub_DllField_0008461C(&v, &joint->m_30);
-        pos->x = v.x;
-        pos->y = v.y;
-        pos->z = v.z;
+        
+f32 part1 = v.y;
+pos->x = ((f32) (v.x));
+f32 part2 = v.z;
+pos->y = part1;
+pos->z = part2;
         return true;
     }
     return false;
@@ -46,9 +50,9 @@ extern "C" void sub_DllField_000DB988(FieldJointEffect *self, FieldJointEffectWo
     u32 tex = sub_DllField_00066F14(ctx->m_1c, 0x17);
     work->m_objs = new (mem.m_0->m_heap) Unk_main_vtable_005DE120[2];
     for (u32 i = 0; i < 2; i++) {
-        
-        if (data_DllField_000F49B4[self->m_kind][i] != 14) {
-            if (GetJointPos(model, data_DllField_000F49B4[self->m_kind][i], &pos)) {
+        FieldJointEffect *self_in1 = self;
+        if (data_DllField_000F49B4[self_in1->m_kind][i] != 14) {
+            if (GetJointPos(model, data_DllField_000F49B4[self_in1->m_kind][i], &pos)) {
                 sub_DllField_00005AB8(&work->m_objs[i], mem, tex, 0);
                 sub_DllField_00003900(&work->m_objs[i], &pos);
                 work->m_objs[i].vf7(1);

@@ -28,17 +28,22 @@ static inline bool MoveOn(Unk_main_vtable_005DF560 *p, u8 i)
 }
 extern "C" undefined4 sub_DllBattle_00076EF4(undefined4 param_1,Unk_main_vtable_005DF560 *param_2,Unk_main_vtable_005DF560 *param_3, uint param_4)
 {
-  Unk_main_vtable_005DF560 *p = param_2;
-  if (sub_DllBattle_0007A934(p, 0xd) != 0) {
-    uint r = sub_DllBattle_00076DB0(param_3);
-    u8 n = param_2->m_152;
-    for (uint i = 0; i < n; i++) {
-      u16 id = MoveId(param_2, i);
-      if (!MoveOn(param_2, i)) continue;
-      if (sub_DllBattle_00000438(id) == 0) continue;
-      if (sub_DllBattle_00079B78(param_1, param_2, id, 0) != 0) continue;
-      if (sub_DllBattle_00076D1C(sub_DllBattle_00000440(id), r) >= param_4) return 1;
+    Unk_main_vtable_005DF560 *p = param_2;
+    if (sub_DllBattle_0007A934(p, 0xd) != 0) {
+        uint r = sub_DllBattle_00076DB0(param_3);
+        u8 n = param_2->m_152;
+        for (uint i = 0; i < n; i++) {
+            u16 id = MoveId(param_2, i);
+            if (!MoveOn(param_2, i) || sub_DllBattle_00000438(id) == 0) {
+                continue;
+            }
+            if (sub_DllBattle_00079B78(param_1, param_2, id, 0) != 0) {
+                continue;
+            }
+            if (sub_DllBattle_00076D1C(sub_DllBattle_00000440(id), r) >= param_4) {
+                return 1;
+            }
+        }
     }
-  }
-  return 0;
+    return 0;
 }

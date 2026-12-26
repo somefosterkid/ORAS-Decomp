@@ -99,13 +99,14 @@ extern "C" void sub_main_0039F5D0(u8 *arg0, f32 arg_s0) {
     case 2:
         var_r4 = M2C_FIELD(arg0, u8 ***, 0x30);
         var_r4 = nw::ut::CheckedCast(var_r4, &data_0062B064);
-        f32 arg_s0_c_c = arg_s0_c;
-        M2C_FIELD(var_r4, f32 *, 0x48) = arg_s0_c_c;
-        if (M2C_FIELD(var_r4, f32 *, 0x38) > arg_s0_c_c) {
-            temp_r0 = M2C_FIELD(var_r4, f32 *, 0x38);
-            M2C_FIELD(var_r4, f32 *, 0x38) = M2C_FIELD(var_r4, f32 (**)(s32, f32, f32, f32), 0x4C)(M2C_FIELD(var_r4, s32 *, 0x50), M2C_FIELD(var_r4, f32 *, 0x44), arg_s0_c_c, arg_s0_c_c);
+        f32 arg_c = arg_s0_c;
+        M2C_FIELD(var_r4, f32 *, 0x48) = arg_c;
+        if (arg_c < M2C_FIELD(var_r4, f32 *, 0x38)) {
+            f32 res = M2C_FIELD(var_r4, f32 (**)(s32, f32, f32, f32), 0x4C)(M2C_FIELD(var_r4, s32 *, 0x50), M2C_FIELD(var_r4, f32 *, 0x44), arg_c, arg_c);
+            s32 old = M2C_FIELD(var_r4, s32 *, 0x38);
+            M2C_FIELD(var_r4, f32 *, 0x38) = res;
             u8 ** var_r4_in = var_r4;
-            M2C_FIELD(var_r4_in, s32 *, 0x3C) = M2C_FIELD(var_r4, f32 *, 0x38);
+            M2C_FIELD(var_r4_in, s32 *, 0x3C) = old;
             M2C_FIELD(var_r4_in, s8 *, 0x58) = 1;
         }
         /* fallthrough */

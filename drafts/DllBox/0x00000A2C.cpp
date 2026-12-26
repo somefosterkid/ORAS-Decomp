@@ -88,6 +88,7 @@ extern "C" u32 sub_DllBox_000131F4(void *, s32, s32, s32);
 extern "C" s8 sub_DllBox_0001E118(void *, void *, s32, s32, void *, s32);
 
 extern "C" s32 sub_DllBox_00000A2C(u8 *arg0, s32 arg1, s32 arg2) {
+    u8 *arg0_s = arg0;
     u8 *obj = M2C_FIELD(arg0, u8 **, 0x50);
     bool keep = false;
     {
@@ -144,8 +145,8 @@ extern "C" s32 sub_DllBox_00000A2C(u8 *arg0, s32 arg1, s32 arg2) {
         void *a = sub_DllBox_00000198(M2C_FIELD(obj, const void **, 0x520));
         sub_DllBox_000132B4(obj + 0x400 + 0x104, M2C_FIELD(obj, void **, 0x520), M2C_FIELD(obj, u8 *, 0x532), M2C_FIELD(obj, u8 *, 0x533));
         void *b = sub_DllBox_00000198(M2C_FIELD(obj, const void **, 0x520));
-        M2C_FIELD(obj, s8 *, 0x568) = sub_DllBox_0001E118(obj + 0x504, M2C_FIELD(obj, void **, 0x520), M2C_FIELD(obj, u8 *, 0x530), M2C_FIELD(obj, u8 *, 0x531), b, M2C_FIELD(arg0, s32 *, 0x18));
-        M2C_FIELD(obj, s8 *, 0x569) = sub_DllBox_0001E118(obj + 0x504, M2C_FIELD(obj, void **, 0x520), M2C_FIELD(obj, u8 *, 0x532), M2C_FIELD(obj, u8 *, 0x533), a, M2C_FIELD(arg0, s32 *, 0x18));
+        M2C_FIELD(obj, s8 *, 0x568) = sub_DllBox_0001E118(obj + 0x504, M2C_FIELD(obj, void **, 0x520), M2C_FIELD(obj, u8 *, 0x530), M2C_FIELD(obj, u8 *, 0x531), b, M2C_FIELD(arg0_s, s32 *, 0x18));
+        M2C_FIELD(obj, s8 *, 0x569) = sub_DllBox_0001E118(obj + 0x504, M2C_FIELD(obj, void **, 0x520), M2C_FIELD(obj, u8 *, 0x532), M2C_FIELD(obj, u8 *, 0x533), a, M2C_FIELD(arg0_s, s32 *, 0x18));
     }
     return 0;
 }

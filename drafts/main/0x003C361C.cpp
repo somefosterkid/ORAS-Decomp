@@ -86,8 +86,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" s32 sub_main_004CFFF4(u8 *, u8 *, u8 *);
 
 extern "C" u8 sub_main_003C361C(u8 *arg0, u8 *arg1, u8 *arg2) {
-    u32 var_r4;
-    s32 var_r1;
     u8 *var_r2;
     s8 temp_r4;
     s32 var_r0;
@@ -96,7 +94,6 @@ extern "C" u8 sub_main_003C361C(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 temp_r1;
     u8 temp_r3;
     u8 *temp_ip_2;
-    u8 *temp_r2;
     u8 *temp_r6;
     var_r2 = arg2;
     temp_ip = M2C_FIELD(arg0, u8 **, 0x110);
@@ -104,18 +101,20 @@ extern "C" u8 sub_main_003C361C(u8 *arg0, u8 *arg1, u8 *arg2) {
         temp_r3 = *temp_ip;
         temp_ip_2 = temp_ip + 1;
         u8 * arg0_in = arg0;
-        var_r1 = 0;
+        s32 var_r1 = 0;
         if (*var_r2 != 0) {
             do {
                 temp_r4 = *var_r2;
                 var_r2 += 1;
                 var_r1 = (var_r1 * 0x83) ^ temp_r4;
             } while (*var_r2 != 0);
+            var_r2_2 = (s32) (temp_ip_2 + temp_r3 + 3) & ~3;
+        } else {
+            var_r2_2 = (s32) (temp_ip_2 + temp_r3 + 3) & ~3;
         }
-        var_r2_2 = (s32) (temp_ip_2 + temp_r3 + 3) & ~3;
-        var_r4 = 0;
+        u32 var_r4 = 0;
         while ((u32) temp_r3 > var_r4) {
-            temp_r2 = (u8 *) (var_r2_2 + 4);
+            u8 *temp_r2 = (u8 *) (var_r2_2 + 4);
             if (M2C_FIELD(var_r2_2, s32 *, 0) == var_r1) {
                 if (arg1 != 0) {
                     temp_r1 = M2C_FIELD((temp_ip_2 + var_r4), u8 *, 0);
@@ -124,7 +123,10 @@ extern "C" u8 sub_main_003C361C(u8 *arg0, u8 *arg1, u8 *arg2) {
                     if (lim > ch) {
                         var_r0 = (temp_r1 * M2C_FIELD(arg0_in, u16 *, 0x4C)) + M2C_FIELD(arg0_in, s32 *, 0x40);
                     } else {
-                        var_r0 = M2C_FIELD(arg0_in, s32 *, 0x40);
+                        {
+                            s32 rc = M2C_FIELD(arg0_in, s32 *, 0x40);
+                            var_r0 = rc;
+                        }
                     }
                     temp_r6 = (u8 *) (var_r0 + 0x30);
                     sub_main_004CFFF4(temp_r6, arg1, temp_r2);

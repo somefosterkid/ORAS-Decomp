@@ -87,6 +87,8 @@ extern "C" s32 sub_00145334(void* dst, const void* src, u32 size);
 extern "C" s32 sub_main_003016E0(u8 *, int);
 
 
+static __forceinline u8 * Value1(s32 arg0_1) { u8 *r = ( u8 * ) ( arg0_1 + 0x264 ); return r; }
+static __forceinline u8 * Value2(s32 arg0_2) { u8 *r = ( u8 * ) ( arg0_2 + 0x70 ); return r; }
 extern "C" void sub_main_00466A04(s32 arg0) {
     s32 temp_r0;
     s32 var_r4;
@@ -119,7 +121,7 @@ loop_4:
     if (var_r5 != 0) {
         goto loop_4;
     }
-    temp_r7 = (u8 *)(arg0 + 0x264);
+    temp_r7 = Value1(arg0);
     var_r5_2 = 0;
 loop_6:
     temp_r4 = temp_r7 + (var_r5_2 << 5);
@@ -151,11 +153,12 @@ block_9:
     return;
 block_10:
     sub_00145334((void *)(arg0 + (var_r0 * 0x64) + 0xD4), (const void *)(arg0 + 0x70), 0x64);
-    var_r6 = (u8 *)(arg0 + 0x70);
+    var_r6 = Value2(arg0);
     var_r5_4 = 0;
 loop_11:
     temp_r4_3 = var_r6 + (var_r5_4 << 5);
-    sub_main_003016E0(temp_r4_3, 0x1A);
+    u8 * arg1_0 = temp_r4_3;
+    sub_main_003016E0(arg1_0, 0x1A);
     var_r5_4 += 1;
     M2C_FIELD(temp_r4_3, s32 *, 0x18) = (s32) (u16) M2C_FIELD(temp_r4_3, s32 *, 0x18);
     M2C_FIELD(temp_r4_3, u32 *, 0x1C) = (u32) (((u32) M2C_FIELD(temp_r4_3, u32 *, 0x1C) >> 0xC) << 0xC);

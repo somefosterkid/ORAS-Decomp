@@ -52,16 +52,17 @@ extern "C" u8 *sub_DllUSGymElec_00003EC4(u8 *arg0, u8 *arg1) {
     M2C_FIELD(temp_r4, s32 *, 0x10) = zero;
     s32 idx;
     s32 cnt;
-    idx = zero;
     cnt = zero;
+    idx = zero;
     M2C_FIELD(temp_r4, s32 *, 0x14) = zero;
     do {
-        M2C_FIELD((((u8 *) (temp_r4 + 0x2)) + (idx * 4)), s32 *, 0x16) = zero;
-        s32 next = idx + 1;
-        u8 *q = temp_r4 + (next * 4);
+        u8 *a = temp_r4 + idx * 4;
+        idx = idx + 1;
         cnt += 2;
-        idx = next + 1;
-        M2C_FIELD(q, s32 *, 0x18) = zero;
+        u8 *b = temp_r4 + idx * 4;
+        M2C_FIELD(a, s32 *, 0x18) = zero;
+        idx = idx + 1;
+        M2C_FIELD(b, s32 *, 0x18) = zero;
     } while (cnt < 0x28);
     return temp_r4;
 }

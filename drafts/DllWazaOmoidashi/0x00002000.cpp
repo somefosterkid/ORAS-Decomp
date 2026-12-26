@@ -1,59 +1,52 @@
+//@flags: fpreg
 //! DllWazaOmoidashi:0x00002000 sub_DllWazaOmoidashi_00002000
 #include "types.h"
-#include <string.h>
 #include "DllWazaOmoidashi/Unk_WazaOmoidashiList.h"
 
-// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
-typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
-typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
-typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern int data_DllWazaOmoidashi_00006430;
-extern u8 data_DllWazaOmoidashi_00006400[];
+extern const Unk_WazaOmoidashiWindowParam data_DllWazaOmoidashi_00006430;
+extern const Unk_WazaOmoidashiTable data_DllWazaOmoidashi_00006400;
 
-// 12-byte word triple copied as one record (ldm/stm)
-struct WazaWords3 { u32 w0; u32 w1; u32 w2; };
+static __forceinline void SetRec(Unk_WazaOmoidashiListParam *list, const Unk_WazaOmoidashiWords3 &v, u32 last) {
+    list->m_0 = v;
+    list->m_c = last;
+}
 
-//! DllWazaOmoidashi:0x00002000 sub_DllWazaOmoidashi_00002000
-extern "C" void sub_DllWazaOmoidashi_00002000(u8 *param_1,u8 *param_2,uint param_3)
-{
-    int iVar1;
-    undefined4 uStack_7c [5];
-    undefined4 uStack_68 [22];
-    sub_DllWazaOmoidashi_000002F8(uStack_68,&data_DllWazaOmoidashi_00006430,0x54);
-    uStack_68[0] = (u32)((Unk_WazaOmoidashiWork *) (reinterpret_cast<Unk_WazaOmoidashiWork *>(param_2)))->m_4;
-    uStack_68[1] = sub_DllWazaOmoidashi_00000300(param_1, 0);
-    uStack_68[17] = (undefined4)(param_1 + 0x74);
-    uStack_68[4] = param_3;
-    uStack_68[19] = *(undefined4 *)(param_1 + 0x18);
-    uStack_68[20] = *(undefined4 *)(param_1 + 0xa8);
-    iVar1 = (int)sub_DllWazaOmoidashi_000001B0(0xe0,((Unk_WazaOmoidashiWork *) (reinterpret_cast<Unk_WazaOmoidashiWork *>(param_2)))->m_4);
-    if (iVar1) {
-        iVar1 = (int)sub_DllWazaOmoidashi_00000308((void *)iVar1,(Unk_WazaOmoidashiWindowParam *)uStack_68,0);
-    }
-    {
-        int *at_0 = (int *)(param_1 + 0x98);
-        *at_0 = iVar1;
-    }
-    undefined4 w90 = *(undefined4 *)(data_DllWazaOmoidashi_00006400 + 0x90);
-    *reinterpret_cast<WazaWords3 *>(uStack_7c) = *reinterpret_cast<const WazaWords3 *>(data_DllWazaOmoidashi_00006400 + 0x84);
-    uStack_7c[3] = w90;
-    uStack_7c[4] = uStack_68[4];
-    if (uStack_7c[4] < uStack_68[5]) {
-        uStack_7c[4] = 0;
+static __forceinline void SetupList(Unk_WazaOmoidashiListParam &list, Unk_WazaOmoidashiWindowParam &param) {
+    const Unk_WazaOmoidashiTable *tbl = &data_DllWazaOmoidashi_00006400;
+    SetRec(&list, tbl->m_84, tbl->m_90);
+    list.m_10 = param.m_10;
+    if (list.m_10 < param.m_14) {
+        list.m_10 = 0;
     } else {
-        uStack_7c[4] -= uStack_68[5];
+        list.m_10 -= param.m_14;
     }
-    iVar1 = (int)sub_DllWazaOmoidashi_000001B0(0x30,((Unk_WazaOmoidashiWork *) (reinterpret_cast<Unk_WazaOmoidashiWork *>(param_2)))->m_4);
-    if (iVar1 != 0) {
-        iVar1 = (int)sub_DllWazaOmoidashi_00000310 ((void *)iVar1,((Unk_WazaOmoidashiWork *) (reinterpret_cast<Unk_WazaOmoidashiWork *>(param_2)))->m_4,*(undefined4 *)(param_1 + 0x58),(Unk_WazaOmoidashiListParam *)uStack_7c ,0,0,0);
+}
+
+extern "C" void sub_DllWazaOmoidashi_00002000(Unk_WazaOmoidashiScreen2000 *screen, Unk_WazaOmoidashiWork *work, u32 count) {
+    Unk_WazaOmoidashiListParam listParam;
+    Unk_WazaOmoidashiWindowParam windowParam;
+    sub_DllWazaOmoidashi_000002F8(&windowParam, &data_DllWazaOmoidashi_00006430, sizeof(windowParam));
+    windowParam.m_0 = work->m_4;
+    windowParam.m_4 = sub_DllWazaOmoidashi_00000300(screen, 0);
+    windowParam.m_44 = &screen->m_74;
+    windowParam.m_10 = count;
+    windowParam.m_4c = screen->m_18;
+    windowParam.m_50 = screen->m_a8;
+    void *window = sub_DllWazaOmoidashi_000001B0(0xe0, work->m_4);
+    if (window != 0) {
+        window = sub_DllWazaOmoidashi_00000308(window, &windowParam, 0);
     }
-    *(int *)(param_1 + 0x9c) = iVar1;
-    sub_DllWazaOmoidashi_00000318((Unk_WazaOmoidashiList *)iVar1,0);
-    *(undefined1 *)(param_1 + 0xb0) = 1;
-    if (uStack_7c[4] == 0) {
-        *(undefined1 *)(param_1 + 0xb0) = 0;
-        sub_DllWazaOmoidashi_00000320(*(Unk_WazaOmoidashiList **)(param_1 + 0x9c),0);
+    screen->m_98 = static_cast<Unk_WazaOmoidashiWindow *>(window);
+    SetupList(listParam, windowParam);
+    void *list = sub_DllWazaOmoidashi_000001B0(0x30, work->m_4);
+    if (list != 0) {
+        list = sub_DllWazaOmoidashi_00000310(list, work->m_4, screen->m_58, &listParam, 0, 0, 0);
     }
-    return;
+    screen->m_9c = static_cast<Unk_WazaOmoidashiList *>(list);
+    sub_DllWazaOmoidashi_00000318(screen->m_9c, 0);
+    screen->m_b0 = 1;
+    if (listParam.m_10 == 0) {
+        screen->m_b0 = 0;
+        sub_DllWazaOmoidashi_00000320(screen->m_9c, 0);
+    }
 }

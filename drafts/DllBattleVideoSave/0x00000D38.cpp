@@ -124,7 +124,7 @@ extern "C" void sub_DllBattleVideoSave_00000D38(u8 *param_1) {
     *(undefined4 *)(param_1 + 0x48) = uVar5;
     *(undefined4 *)(param_1 + 0x4c) = uVar6;
 LAB_00000de0:
-    *(undefined1 *)(*(int *)(param_1 + 0x38) + 0x78) = 1;
+    { int c105_0 = *(int *)(param_1 + 0x38); *(undefined1 *)(c105_0 + 0x78) = 1; }
     return;
 }
 

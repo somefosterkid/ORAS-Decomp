@@ -125,7 +125,7 @@ static __forceinline bool Ask2(s32 *var_r0_3, s32 *temp_r2_2) {
     return false;
 }
 
-extern "C" u8 *sub_main_00314884(u8 *arg0, s32 *arg1, u8 *arg2, u8 **arg3) {
+extern "C" u8 *sub_main_00314884(u8 * arg2, s32 * arg1, u8 * arg0, u8 ** arg3) {
     s32 *arg1_c = arg1;
     s32 *temp_r0_9;
     s32 *temp_r0_9_c;

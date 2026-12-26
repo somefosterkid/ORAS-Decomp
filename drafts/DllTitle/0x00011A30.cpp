@@ -131,8 +131,7 @@ extern "C" void sub_DllTitle_00011A30(u8 *arg0) {
         }
         sub_DllTitle_000002D0(&data_DllTitle_00000040);
         {
-            s32 *at_2 = &M2C_FIELD(arg0, s32 *, 0x48);
-            *at_2 = -1;
+            *(&M2C_FIELD(arg0, s32 *, 0x48)) = -1;
         }
         s32 *count = &M2C_FIELD(arg0, s32 *, 0x4C);
         temp_r0_4 = (*count);

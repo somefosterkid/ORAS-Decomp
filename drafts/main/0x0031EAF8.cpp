@@ -36,11 +36,26 @@ static __forceinline void RowDot(f32 *out, const f32 *row, f32 a, f32 b, f32 c) 
 
 static __forceinline void RotateAxisY(Vec3 *out, const Mtx34 *view, const Mtx34 *world) {
     Vec3 axis;
-    SetVec(&axis, world->m[0][1], world->m[1][1], world->m[2][1]);
+    {
+        Vec3 *out = &axis;
+        f32 y = world->m[1][1];
+        f32 z = world->m[2][1];
+        f32 x = world->m[0][1];
+    out->x = x;
+    out->y = y;
+    out->z = z;
+    }
     f32 x;
     f32 y;
     f32 z;
-    RowDot(&x, view->m[0], axis.x, axis.y, axis.z);
+    {
+        f32 *out = &x;
+        const f32 *row = view->m[0];
+        f32 a = axis.x;
+        f32 b = axis.y;
+        f32 c = axis.z;
+    *out = row[0] * a + row[1] * b + row[2] * c;
+    }
     RowDot(&y, view->m[1], axis.x, axis.y, axis.z);
     RowDot(&z, view->m[2], axis.x, axis.y, axis.z);
     out->x = x;
@@ -72,13 +87,14 @@ extern "C" void sub_main_0031EAF8(Mtx34 *out, const Mtx34 *view, const Mtx34 *wo
     if (sub_main_0031F22C(&side, &side)) {
         sub_main_002DC010(&at, &side, &up);
     } else {
-        SetVec(&side, up.y, -up.x, 0.0f);
+        const f32 kept1 = 0.0f;
+        SetVec(&side, up.y, -up.x, kept1);
         if (NormalizeXY(&side)) {
             sub_main_002DC010(&at, &side, &up);
         } else {
             side.x = 1.0f;
-            side.y = 0.0f;
-            SetVec(&at, 0.0f, -up.z, 0.0f);
+            side.y = kept1;
+            SetVec(&at, kept1, -up.z, kept1);
         }
     }
     Mtx34 * arg1_0 = out;

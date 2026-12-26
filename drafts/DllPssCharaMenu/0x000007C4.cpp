@@ -229,17 +229,17 @@ sw0_7:
     sub_DllPssCharaMenu_00002544(((u8 *)arg0));
     if (M2C_FIELD(((u8 *)arg0), u8 ***, 0xC) == 0) goto block_49;
     {
-    (*(s32 *)&arg0->m_3c) = (s32) M2C_FIELD(sub_DllPssCharaMenu_000001F8(), s32 *, 0x28);
-    (*(s32 *)&arg0->m_40) = sub_DllPssCharaMenu_00000200();
+    arg0->m_38.m_0[1] = (s32) M2C_FIELD(sub_DllPssCharaMenu_000001F8(), s32 *, 0x28);
+    arg0->m_38.m_0[2] = sub_DllPssCharaMenu_00000200();
     u32 v38 = (u32) M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 4), s32 *, 0xC);
-    (*(s32 *)&arg0->m_44) = 0;
-    u32 *p38 = &arg0->m_38;
+    arg0->m_38.m_0[3] = 0;
+    u32 *p38 = &arg0->m_38.m_0[0];
     *p38 = v38;
-    (*(s8 *)&arg0->m_50) = 5;
-    (*(s32 *)&arg0->m_48) = 0;
-    (*(s32 *)&arg0->m_4c) = 0;
-    (*(s8 *)&arg0->m_51) = 0;
-    (*(s8 *)&arg0->m_52) = 0;
+    arg0->m_38.m_18 = 5;
+    arg0->m_38.m_10 = 0;
+    arg0->m_38.m_14 = 0;
+    arg0->m_38.m_19 = 0;
+    arg0->m_38.m_1a = 0;
     temp_r0_7 = sub_DllPssCharaMenu_00000208(M2C_FIELD(((u8 *)arg0), u8 **, 0x30), p38, 5, v38);
     M2C_FIELD(((u8 *)arg0), u8 ***, 0x54) = temp_r0_7;
     M2C_FIELD(*temp_r0_7, s32 (**)(u8 **, u8 *), 8)(temp_r0_7, M2C_FIELD(((u8 *)arg0), u8 **, 0x30));

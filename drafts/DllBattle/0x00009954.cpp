@@ -193,7 +193,7 @@ extern "C" s32 sub_DllBattle_0007B274(s32);
 
 
 extern "C" s32 sub_DllBattle_00009954(u8 *arg0, s32 *arg1, u8 *arg2) {
-    s32 fld_1;
+    s8 fld_1;
     s32 var_r1_2;
     s32 temp_r0;
     u8 temp_r0_2;
@@ -238,15 +238,17 @@ extern "C" s32 sub_DllBattle_00009954(u8 *arg0, s32 *arg1, u8 *arg2) {
         }
         sub_DllBattle_0004688C(M2C_FIELD(arg0, s32 *, 0xC8), (u8) temp_r0_2, temp_r7);
         *arg1 += 1;
-        goto block_32;
+        break;
     case 1:
         if (sub_DllBattle_00045A28(M2C_FIELD(arg0, s32 *, 0xC8), arg1, arg2) == 0) {
-            return 0;
+            break;
         }
         temp_r0_4 = M2C_FIELD(arg2, s32 *, 4);
         if ((u8) temp_r0_4 != 0) {
             fld_1 = M2C_FIELD(arg2, s32 *, 0);
-            if (!(M2C_FIELD((fld_1 + ((u8) fld_1 * 0x38)), s32 *, 0x838) != 0)) {
+            u8 *elem = M2C_FIELD(arg0, u8 **, 0);
+            elem = elem + ((u8) fld_1 * 0x38);
+            if (!(M2C_FIELD(elem, s32 *, 0x838) != 0)) {
                 var_r0_2 = 1;
             } else {
                 var_r0_2 = 0;
@@ -257,25 +259,25 @@ extern "C" s32 sub_DllBattle_00009954(u8 *arg0, s32 *arg1, u8 *arg2) {
                 } else {
                     var_r1_2 = 0x29;
                 }
-block_25:
-                sub_DllBattle_000788E8(M2C_FIELD(arg0, s32 *, 0xC8), var_r1_2, arg2);
-                *arg1 += 1;
-                goto block_32;
-            }
-            if (!(var_r0_2 == 0)) {
-                var_r1_2 = 0x27;
             } else {
-                var_r1_2 = 0x28;
+                if (!(var_r0_2 == 0)) {
+                    var_r1_2 = 0x27;
+                } else {
+                    var_r1_2 = 0x28;
+                }
             }
-            goto block_25;
-        case 2:
-            if (sub_DllBattle_0007B274(M2C_FIELD(arg0, s32 *, 0xC8)) == 0) {
-                goto block_32;
-            }
+            sub_DllBattle_000788E8(M2C_FIELD(arg0, s32 *, 0xC8), var_r1_2, arg2);
+            *arg1 += 1;
+            break;
+        }
+        return 1;
+    case 2:
+        if (sub_DllBattle_0007B274(M2C_FIELD(arg0, s32 *, 0xC8)) == 0) {
+            break;
         }
         return 1;
     default:
-block_32:
-        return 0;
+        break;
     }
+    return 0;
 }

@@ -101,24 +101,26 @@ extern "C" s32 sub_DllKawaigariArrange_00002C80(Unk_DllKawaigariArrange_this_000
     void *temp_r5;
     u8 *temp_r6;
     u8 *var_r0;
+  Unk_DllKawaigariArrange_this_00000648 * self_l = self;
+    Unk_DllKawaigariArrange_this_00000648 *self_l_s = self_l;
     u32 kept = 1U;
-temp_r5 = self->m_34;
+temp_r5 = self_l->m_34;
     
     temp_r6 = M2C_FIELD(temp_r5, u8 **, 0xC);
     sub_DllKawaigariArrange_00000398(M2C_FIELD(temp_r6, u8 **, 4), 0, 0x1B4, 0xF);
     sub_DllKawaigariArrange_00000398(M2C_FIELD(temp_r6, u8 **, 4), 0, 0x1B2, 0x10);
     sub_DllKawaigariArrange_000001B8(M2C_FIELD(temp_r6, u8 **, 4), 0U, 0x1A7U, kept);
     sub_DllKawaigariArrange_000001B8(M2C_FIELD(temp_r6, u8 **, 4), 0U, 0x197U, kept);
-    var_r0 = sub_DllKawaigariArrange_00000260(0xCU, (Unk_main_Heap *) self->m_3C);
+    var_r0 = sub_DllKawaigariArrange_00000260(0xCU, (Unk_main_Heap *) self_l->m_3C);
     if (var_r0 != 0) {
         s32 temp_r0;
         temp_r6_2 = sub_DllKawaigariArrange_000003A0(M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0xC), u8 **, 4), 1);
         temp_r0 = sub_DllKawaigariArrange_000003A8(M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0xC), u8 **, 4));
         u32 ahead = M2C_FIELD(&sp20, u32 *, 4);
         f32 ahead_2 = M2C_FIELD(&sp20, f32 *, 0);
-        M2C_FIELD(&sp20, f32 *, 0) = (f32) M2C_FIELD(self, f32 *, 0x44);
-        M2C_FIELD(&sp20, u32 *, 4) = (u32) (((Unk_DllKawaigariArrange_this_00000648 *) &M2C_FIELD(self, u8 *, 0x44)))->m_4;
-        var_r0 = sub_DllKawaigariArrange_000003B0(var_r0, self->m_3C, self->m_40, self->m_8, M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0xC), s32 *, 0), temp_r0, temp_r6_2, 0, 1, 0x2D, -0x5A, 1, ahead_2, ahead);
+        M2C_FIELD(&sp20, f32 *, 0) = (f32) M2C_FIELD(self_l, f32 *, 0x44);
+        M2C_FIELD(&sp20, u32 *, 4) = (u32) (((Unk_DllKawaigariArrange_this_00000648 *) &M2C_FIELD(self_l, u8 *, 0x44)))->m_4;
+        var_r0 = sub_DllKawaigariArrange_000003B0(var_r0, self_l->m_3C, self_l->m_40, self_l_s->m_8, M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0xC), s32 *, 0), temp_r0, temp_r6_2, 0, 1, 0x2D, -0x5A, 1, ahead_2, ahead);
     }
     M2C_FIELD(temp_r5, u8 **, 0x40) = var_r0;
     return 0x14;

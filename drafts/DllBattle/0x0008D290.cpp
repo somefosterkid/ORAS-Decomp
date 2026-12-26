@@ -114,11 +114,12 @@ extern "C" void sub_DllBattle_0008D290(s32 arg0, u8 *arg1, u8 *arg2) {
     var_r4 = 0;
     temp_sb = M2C_FIELD(temp_r2, s32 *, 4) - M2C_FIELD(arg2_l, s32 *, 4);
     temp_r6 = arg1_l + (M2C_FIELD(temp_r2, s32 *, 8) * 4);
+  u8 *temp_r6_s = temp_r6;
     temp_r5 = M2C_FIELD(temp_r6, s32 *, 0x2D8);
     if (temp_r5 > 0) {
         do {
             if ((s32) M2C_FIELD(temp_r6, s32 *, 0x2D8) > var_r4) {
-                temp_r0 = (u8 **) (*(s32 *)(M2C_FIELD(temp_r6, s32 *, 0x300) + (var_r4 * 4)));
+                temp_r0 = (u8 **) (*(s32 *)(M2C_FIELD(temp_r6_s, s32 *, 0x300) + (var_r4 * 4)));
                 if (temp_r0 != 0) {
                     if (!(temp_sb != 0)) {
                         M2C_FIELD(*temp_r0, s32 (**)(...), 0x1C)(temp_r0);

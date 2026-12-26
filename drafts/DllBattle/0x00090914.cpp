@@ -100,12 +100,16 @@ extern "C" void sub_DllBattle_00090914(Unk_DllBattle_Stream *param_1, u8 *param_
     if (link != 0) {
         s32 out = 0;
         u32 v = sub_DllBattle_00047934(param_2_in, a, b);
-        s32 r = sub_DllBattle_0005D248(M2C_FIELD(param_2_in, void **, 0x1a0), 0xa0, v, &out);
+        u32 h0 = v;
+        u32 h1 = h0;
+        s32 r = sub_DllBattle_0005D248(M2C_FIELD(param_2_in, void **, 0x1a0), 0xa0, h1, &out);
         if (r == 0) {
-            u32 v_in = v;
+            u32 v_in = h1;
             void * val = M2C_FIELD(param_2_in, void **, 0x20);
-            r = sub_DllBattle_00001D60(M2C_FIELD(param_2_in, void **, 0xe8), v_in, M2C_FIELD(param_2_in, u32 *, 0x28), val, 0x80, &out);
+            s32 h4 = sub_DllBattle_00001D60(M2C_FIELD(param_2_in, void **, 0xe8), v_in, M2C_FIELD(param_2_in, u32 *, 0x28), val, 0x80, &out);
+            r = h4;
             s32 *piVar5 = (s32 *)M2C_FIELD(param_2_in, void **, 0x1a0);
+            s32 * arg1_1 = piVar5 + 2;
             void *heap = M2C_FIELD(M2C_FIELD(piVar5, void **, 0), void **, 0x1c);
             u32 *p = (u32 *)sub_DllBattle_000001E8(sizeof(u32) * 9, heap);
             if (p != 0) {
@@ -121,10 +125,13 @@ extern "C" void sub_DllBattle_00090914(Unk_DllBattle_Stream *param_1, u8 *param_
             }
             p[1] = v_in;
             p[3] = (u32)out;
+            idx = r;
             p[0] = 33;
-            p[4] = (u32)r;
-            sub_DllBattle_00001860(piVar5 + 1, piVar5 + 2, p + 7, piVar5 + 1);
+            p[4] = (u32)idx;
+            s32 * arg1_3 = piVar5 + 1;
+            sub_DllBattle_00001860(piVar5 + 1, arg1_1, p + 7, arg1_3);
         }
-        sub_DllBattle_00012C24(link, buf, r, out);
+        s32 h3 = r;
+        sub_DllBattle_00012C24(link, buf, h3, out);
     }
 }

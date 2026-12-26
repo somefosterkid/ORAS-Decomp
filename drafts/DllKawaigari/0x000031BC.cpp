@@ -7,9 +7,10 @@
 extern "C" void sub_DllKawaigari_000001C0(void *dst, const void *src, u32 n);
 extern "C" const s16 data_DllKawaigari_000D9F20[16];
 
-static inline void Box(u8 *d, u8 *e, const u8 *a, const u8 *b) {
+static __forceinline s32 Value1(u8 *e_1, u8 *d_1) { s32 r = e_1 - d_1; return r; }
+static inline void Box(const u8 *a, u8 *d, u8 *e, const u8 *b) {
     if (e > d) {
-        s32 n = e - d;
+        s32 n = Value1(e, d);
         if (n & 1) {
             *d++ = (a[0] + a[2] + b[0] + b[2]) >> 2;
             a++;
@@ -40,7 +41,7 @@ static inline void Box1(u8 *d, u8 *e, const u8 *a, const u8 *b) {
     }
 }
 
-static inline void Resize(u8 *d, const u8 *src, s16 sw, s16 stride, s16 dw, s16 dh, s32 stepX, s32 stepY) {
+static inline void Resize(u8 *d, const u8 *src, s16 dw, s16 sw, s16 stride, s16 dh, s32 stepX, s8 stepY) {
     u32 fx = 0;
     u32 fy = 0;
     s32 skip = stride - dw;
@@ -58,9 +59,10 @@ static inline void Resize(u8 *d, const u8 *src, s16 sw, s16 stride, s16 dw, s16 
                 n--;
                 i++;
                 const u8 *p = row + (fx >> 8);
+                const u8 *p_s = p;
                 s8 f = fx & 0xff;
                 u32 g = 0x100 - f;
-                *q++ = ((g * p[sw] + f * p[sw + 1]) * wy + (g * p[0] + f * p[1]) * gy) >> 16;
+                *q++ = ((g * p_s[sw] + f * p_s[sw + 1]) * wy + (g * p[0] + f * p[1]) * gy) >> 16;
             } while (n != 0);
         }
         fx = 0;
@@ -69,12 +71,12 @@ static inline void Resize(u8 *d, const u8 *src, s16 sw, s16 stride, s16 dw, s16 
     }
 }
 
-extern "C" void sub_DllKawaigari_000031BC(Unk_DllKawaigari_Smooth *img, s32 scale) {
+extern "C" void sub_DllKawaigari_000031BC(Unk_DllKawaigari_Smooth *img, s32 arg0, s32 scale) {
     s32 k;
-    s32 w;
+    s16 dw;
     s16 dh;
     s32 h_in;
-    s16 dw;
+    s32 w;
     u8 *out;
     s32 step;
     s32 n;
@@ -88,7 +90,8 @@ extern "C" void sub_DllKawaigari_000031BC(Unk_DllKawaigari_Smooth *img, s32 scal
     const u8 *end;
     const u8 *a;
     const u8 *b;
-    k = data_DllKawaigari_000D9F20[scale];
+    const s16 *table1 = data_DllKawaigari_000D9F20;
+    k = table1[scale];
     h_in = data_DllKawaigari_000F1BF0.m_h;
     w = data_DllKawaigari_000F1BF0.m_w;
     dh = (s16)((h_in * k) >> 8);
@@ -101,7 +104,8 @@ extern "C" void sub_DllKawaigari_000031BC(Unk_DllKawaigari_Smooth *img, s32 scal
         Unk_DllKawaigari_Smooth * img_in_2 = img;
         sub_DllKawaigari_000001C0(out_in, img_in_2->m_0, w_in * h_in);
     } else {
-        step = data_DllKawaigari_000F1BF0.m_8[scale];
+        const s16 *list1 = data_DllKawaigari_000F1BF0.m_8;
+        step = list1[scale];
         n = step >> 8;
         if (n < 2) {
             src = img->m_0;
@@ -125,13 +129,13 @@ extern "C" void sub_DllKawaigari_000031BC(Unk_DllKawaigari_Smooth *img, s32 scal
             shift = 4;
         }
         const u8 * src_in = src;
-        Resize(img->m_e1004, src_in, srcW, w_in, dw, dh, step >> shift, data_DllKawaigari_000F1BF0.m_c[scale] >> shift);
+        Resize(img->m_e1004, src_in, dw, srcW, w_in, dh, step >> shift, data_DllKawaigari_000F1BF0.m_c[scale] >> shift);
     }
     {
         img_in = img;
         dh_in = dh;
-        dst = img_in->m_e1008;
         p = img->m_e1004;
+        dst = img_in->m_e1008;
         end = p + (dh - 1) * data_DllKawaigari_000F1BF0.m_w;
         while (p < end) {
             a = p;
@@ -149,7 +153,7 @@ extern "C" void sub_DllKawaigari_000031BC(Unk_DllKawaigari_Smooth *img, s32 scal
             a = p;
             p += data_DllKawaigari_000F1BF0.m_w;
             b = p + data_DllKawaigari_000F1BF0.m_w;
-            Box(dst, dst + dw - 3, a, b);
+            Box(a, dst, dst + dw - 3, b);
             dst += data_DllKawaigari_000F1BF0.m_w;
         }
     }

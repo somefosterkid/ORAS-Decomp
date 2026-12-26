@@ -124,7 +124,7 @@ extern "C" void sub_DllKawaigari_0003B1FC(Unk_DllKawaigari_vtable_000E1FF4 *s)
         if (s->m_4c1) {
             KgFaceResult *result = s->m_338.m_8;
             KgFaceList list;
-            KgFaceRect faces[5];
+            __align(8) KgFaceRect faces[5];
             s32 n = list.m_0 = result->m_0.m_0;
             for (s32 i = 0; i < n; i++) {
                 KgFaceRect face;

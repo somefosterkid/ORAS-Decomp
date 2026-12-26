@@ -102,9 +102,9 @@ extern "C" s32 sub_DllBox_00015D30(Unk_DllBox_00015D30_Menu *menu)
     case 7:
         {
             Unk_DllBoxUiCtx *ctx = view->m_00;
-            sub_DllBox_00000348(ctx->m_04, 2, 0x75, 0);
-            sub_DllBox_00000350(ctx->m_04, 2, 0x75, 1, 1);
-        }
+            { void * *g_4 = &ctx->m_04; sub_DllBox_00000348((*g_4), 2, 0x75, 0);
+            sub_DllBox_00000350(ctx->m_04, 2, 0x75, 1, 1); }
+}
     case 8:
         sub_DllBox_00010FFC(view->m_00, view->m_08, c_c_2->m_1e, 0);
         if (c_c_2->m_1e < 0x1E) {
@@ -115,9 +115,9 @@ extern "C" s32 sub_DllBox_00015D30(Unk_DllBox_00015D30_Menu *menu)
     case 9:
         {
             Unk_DllBoxUiCtx *ctx = view->m_00;
-            sub_DllBox_00000348(ctx->m_04, 2, 0x76, 0);
-            sub_DllBox_00000350(ctx->m_04, 2, 0x76, 1, 1);
-        }
+            { void * *g_4 = &ctx->m_04; sub_DllBox_00000348((*g_4), 2, 0x76, 0);
+            sub_DllBox_00000350(ctx->m_04, 2, 0x76, 1, 1); }
+}
     case 10:
         sub_DllBox_00010FFC(view->m_00, view->m_08, c_c_2->m_1e, 0);
         if (c_c_2->m_1e < 0x1E) {

@@ -8,10 +8,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern code * data_0062C274;
 extern code * data_0062C278;
-//! 0x0030F594 sub_main_0030F594
-extern "C" s8 sub_main_0030F594(int *param_1)
-{
-    int * param_1_l = param_1;
+static inline s8 Part_sub_main_0030F594(int *param_1_l) {
     int *param_1_s = param_1_l;
     s32 rp16_0;
     int *piVar2;
@@ -45,12 +42,13 @@ extern "C" s8 sub_main_0030F594(int *param_1)
                 }
             }
             uVar5 = 0;
-            if (*piVar2 == -0x80000000) {
+            switch (*piVar2) {
+            case -0x80000000:
                 uVar5 = (*data_0062C274)();
-            } else {
-                if (*piVar2 == 0x40000000) {
-                    uVar5 = (*data_0062C278)();
-                }
+                break;
+            case 0x40000000:
+                uVar5 = (*data_0062C278)();
+                break;
             }
             iVar4 = iVar4 + 1;
             uVar6 = uVar6 | uVar5;
@@ -58,5 +56,11 @@ extern "C" s8 sub_main_0030F594(int *param_1)
     }
     uint uVar6_in = uVar6;
     return uVar6_in;
+}
+//! 0x0030F594 sub_main_0030F594
+extern "C" s8 sub_main_0030F594(int *param_1)
+{
+    int * param_1_l = param_1;
+    return Part_sub_main_0030F594(param_1_l);
 }
 

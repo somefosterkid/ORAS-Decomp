@@ -90,10 +90,12 @@ static __forceinline u8 ApplyRank(u8 per, u8 rank)
     return per;
 }
 extern "C" int sub_DllBattle_00067880(Unk_DllBattle_HitCheckFlow *flow, Unk_DllBattle_HitCheckPoke *attacker,                                       Unk_DllBattle_HitCheckPoke *defender, const Unk_DllBattle_HitCheckMove *move,                                       bool *reduced) {
+  Unk_DllBattle_HitCheckFlow * flow_l = flow;
+  Unk_DllBattle_HitCheckPoke * defender_l = defender;
     if (reduced) {
         *reduced = false;
     }
-    if (sub_DllBattle_0006B824(flow, attacker, defender)) {
+    if (sub_DllBattle_0006B824(flow_l, attacker, defender_l)) {
         return 1;
     }
     u16 id = move->m_move;
@@ -104,41 +106,41 @@ extern "C" int sub_DllBattle_00067880(Unk_DllBattle_HitCheckFlow *flow, Unk_DllB
     }
     sub_DllBattle_000718D0();
     sub_DllBattle_0007180C(3, attacker->m_id);
-    sub_DllBattle_0007180C(4, defender->m_id);
+    sub_DllBattle_0007180C(4, defender_l->m_id);
     sub_DllBattle_00071748(0x53, 0);
-    sub_DllBattle_000716F0(flow, 0x37);
+    sub_DllBattle_000716F0(flow_l, 0x37);
     if (sub_DllBattle_00071668(0x53)) {
         return sub_DllBattle_000715CC();
     }
     sub_DllBattle_000715CC();
-    if (defender->m_9c & 7) {
+    if (defender_l->m_9c & 7) {
         return 1;
     }
     int base = sub_DllBattle_000004A0(move->m_move, 4);
     sub_DllBattle_000718D0();
     sub_DllBattle_0007180C(3, attacker->m_id);
-    sub_DllBattle_0007180C(4, defender->m_id);
+    sub_DllBattle_0007180C(4, defender_l->m_id);
     sub_DllBattle_0007180C(0x12, move->m_move);
     sub_DllBattle_0007180C(0x1b, move->m_7);
     sub_DllBattle_00071748(0x2c, base);
     sub_DllBattle_0006D9E0(0x36, 0x1000, 0x19A, 0x20000);
-    sub_DllBattle_000716F0(flow, 0x39);
+    sub_DllBattle_000716F0(flow_l, 0x39);
     u32 hit = sub_DllBattle_00071668(0x2c);
     u32 hitRatio = sub_DllBattle_00071668(0x36);
     sub_DllBattle_000715CC();
     u32 per = MulRatio(hit, hitRatio);
     sub_DllBattle_000718D0();
     sub_DllBattle_0007180C(3, attacker->m_id);
-    sub_DllBattle_0007180C(4, defender->m_id);
+    sub_DllBattle_0007180C(4, defender_l->m_id);
     sub_DllBattle_00071748(0x4c, 0);
     sub_DllBattle_0007126C(0x28, sub_DllBattle_0007A934(attacker, 6));
-    sub_DllBattle_0007126C(0x29, sub_DllBattle_0007A934(defender, 7));
+    sub_DllBattle_0007126C(0x29, sub_DllBattle_0007A934(defender_l, 7));
     sub_DllBattle_0006D9E0(0x36, 0x1000, 0x29, 0x20000);
-    sub_DllBattle_000716F0(flow, 0x38);
+    sub_DllBattle_000716F0(flow_l, 0x38);
     s8 hitRank = (s8)sub_DllBattle_00071668(0x28);
     u32 avoidRank = (s8)sub_DllBattle_00071668(0x29);
     u8 flat = sub_DllBattle_00071668(0x4c);
-    if (((defender->m_60 & 7) != 0 && avoidRank > 6) || flat != 0) {
+    if (((defender_l->m_60 & 7) != 0 && avoidRank > 6) || flat != 0) {
         avoidRank = 6;
     }
     if (attacker->m_167 & 0x40) {
@@ -151,13 +153,13 @@ extern "C" int sub_DllBattle_00067880(Unk_DllBattle_HitCheckFlow *flow, Unk_DllB
     if (result > 100) {
         result = 100;
     }
-    if (sub_DllBattle_00077DCC(flow->m_4, defender) >= 200) {
+    if (sub_DllBattle_00077DCC(flow_l->m_4, defender_l) >= 200) {
         result = result > 10 ? result - 10 : 0;
         if (reduced) {
             *reduced = true;
         }
     }
-    if (sub_DllBattle_00000868(flow->m_4->m_10, 6)) {
+    if (sub_DllBattle_00000868(flow_l->m_4->m_10, 6)) {
         result = 100;
     }
     if (sub_DllBattle_000003E0(data_DllBattle_001092B0.m_54, 100) >= (u8)result) {

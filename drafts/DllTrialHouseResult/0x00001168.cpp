@@ -42,7 +42,7 @@ extern "C" void sub_DllTrialHouseResult_00001168(Board *self, s32 mode, Unk_DllT
     Unk_DllTrialHouseResult_Record_00001168 * record_in = record;
     {
         if (mode_in == 2) {
-            Unk_DllTrialHouseResult_TmpStr_00001168 name;
+            __align(8) Unk_DllTrialHouseResult_TmpStr_00001168 name;
             sub_DllTrialHouseResult_000002E8(&name, record_in->m_14, heap);
             sub_DllTrialHouseResult_000002F0(self->m_4, 0, &name, 0, 0);
             sub_DllTrialHouseResult_000002C0(self->m_4, 1, 0x9D, 0xA, 0);

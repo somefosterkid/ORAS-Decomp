@@ -32,7 +32,8 @@ static __forceinline bool IsToday(u8 *save, const s8 &month, s8 day) {
             day = 28;
         }
     }
-    bool same = nowMonth == month && nowDay == day;
+    s32 rhs = month;
+bool same = nowMonth == rhs && nowDay == day;
     sub_00126174(&now);
     return same;
 }

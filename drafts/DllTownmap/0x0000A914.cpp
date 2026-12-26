@@ -19,7 +19,14 @@ Unk_DllTownmap_vtable_0000F4B4::Unk_DllTownmap_vtable_0000F4B4(Unk_DllTownmap_Co
       m_9c(0.0f, 0.0f, 0.0f), m_a8(0.0f, 0.0f, 0.0f), m_b4(1.0f), m_b8(1.0f), m_bc(1), m_bd(0), m_be(0), m_c0(0), m_ec(-1),
       m_f0(*options), m_fc(0) {
     m_58 = input;
-    sub_DllTownmap_000004D8(this, m_78, layout, 1, data_DllTownmap_0000EA80 - 10, 2, data_DllTownmap_0000EA80, 1, 0x21, 1, 0, 8);
+    {
+        const s32 &k = 8;
+        u32 layout_in = layout;
+        {
+            s32 arg1_5 = 2;
+            sub_DllTownmap_000004D8(this, m_78, layout_in, 1, data_DllTownmap_0000EA80 - 10, arg1_5, data_DllTownmap_0000EA80, 1, 0x21, 1, 0, k);
+        }
+    }
     sub_DllTownmap_0000973C(this);
     sub_DllTownmap_00000350(m_5c, 0, (const u32 *)(data_DllTownmap_0000EA80 + 6), 1);
     sub_DllTownmap_00000518(this, this);

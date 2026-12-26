@@ -119,9 +119,11 @@ extern "C" void sub_DllSangoZukan_00026A3C(Unk_DllSangoZukan_vtable_00031070 *ar
     u16 temp_r1;
     temp_r3 = (*(s32 *)&arg0->m_14c);
     if (temp_r3 > 2) {
+        Unk_DllSangoZukan_MotionEntry *list1 = arg0->m_158;
+        temp_r1 = list1[1].m_flags;
+        Unk_DllSangoZukan_MotionEntry *list2 = arg0->m_158;
+        var_r0 = temp_r1 - list2[0].m_flags;
         temp_r2 = M2C_FIELD(((u8 *)arg0), u16 *, 0x162);
-        temp_r1 = arg0->m_158[1].m_flags;
-        var_r0 = temp_r1 - arg0->m_158[0].m_flags;
         temp_r1_2 = temp_r2 - temp_r1;
         if (var_r0 != 0) {
             if ((s32) (var_r0 * temp_r1_2) <= 0) {

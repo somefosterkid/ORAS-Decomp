@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_main_00164584(...);
 
-extern "C" void sub_main_0030A8E8(u8 *arg0, u8 *arg1, u8 *arg2) {
+extern "C" void sub_main_0030A8E8(u8 * arg2, u8 * arg1, u8 * arg0) {
     u8 *arg1_c;
     u8 *arg2_c;
     f32 sp0;
@@ -142,7 +142,10 @@ extern "C" void sub_main_0030A8E8(u8 *arg0, u8 *arg1, u8 *arg2) {
             M2C_FIELD(arg1_c, f32 *, 0x18) = -0.0f;
             M2C_FIELD(arg1_c, f32 *, 0x1C) = -0.0f;
         } else if (temp_r7 == 3) {
-            temp_r1 = M2C_FIELD(arg1_c, f32 *, 4);
+            {
+                f32 rc = M2C_FIELD(arg1_c, f32 *, 4);
+                temp_r1 = rc;
+            }
             temp_r1_c = temp_r1;
             M2C_FIELD(arg1_c, f32 *, 4) = (f32) -M2C_FIELD(arg1_c, f32 *, 0x14);
             M2C_FIELD(arg1_c, f32 *, 8) = -0.0f;
@@ -153,8 +156,9 @@ extern "C" void sub_main_0030A8E8(u8 *arg0, u8 *arg1, u8 *arg2) {
         } else {
             {
                 f32 *at = &M2C_FIELD(arg1, f32 *, 0);
+                f32 ahead = M2C_FIELD(arg1, f32 *, 0x10);
                 at[0] = M2C_FIELD(arg1, f32 *, 0x10);
-                at[1] = M2C_FIELD(arg1, f32 *, 0x14);
+                at[1] = ahead;
             }
             M2C_FIELD(arg1, f32 *, 0x10) = -temp_s2;
             M2C_FIELD(arg1_c, f32 *, 0x14) = -0.0f;

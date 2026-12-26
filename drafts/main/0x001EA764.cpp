@@ -107,6 +107,7 @@ extern s32 data_00581BEC;
 extern s32 data_00581BFC;
 
 extern "C" s32 sub_main_001EA764(Unk_main_flow_0014E368_A0 *self, s32 arg1, s32 arg2) {
+    s32 arg1_c = arg1;
     /* compiler-managed */
     s32 sp8;
     Unk_main_struct_0036F370 sp10;
@@ -124,7 +125,7 @@ block_1:
         sp0 = sp10.m_8;
         self->m_e = (u8) sub_main_0036BD98((Unk_main_vtable_005DD534 *) &sp0);
     } else {
-        if (sub_main_0036F4AC(&sp10, (s32) &sp8, arg1, arg2) != 0) {
+        if (sub_main_0036F4AC(&sp10, (s32) &sp8, arg1_c, arg2) != 0) {
             goto block_1;
         }
         var_r7 = 0;
@@ -134,12 +135,12 @@ block_4:
             sub_main_0011F074(0U, 0U, 0U);
         }
 loop_6:
-temp_r5 = &(&data_00581B58)[var_r7];
+        temp_r5 = &(&data_00581B58)[var_r7];
         var_r4 = 0;
         temp_r5 = &(&data_00581B58)[var_r7];
         if (!(sp8 <= 0)) {
 loop_7:
-            if (!(sub_main_00102E08(temp_r5->m_0, arg1 + (var_r4 * 0x228), temp_fp) == 0)) {
+            if (!(sub_main_00102E08(temp_r5->m_0, arg1_c + (var_r4 * 0x228), temp_fp) == 0)) {
                 var_r4 += 1;
                 if (sp8 > var_r4) {
                     goto loop_7;
@@ -151,7 +152,8 @@ loop_7:
         }
         s32 temp_fp_in = temp_fp;
         s32 r_ = sub_main_002E7078(&self->m_pad2[1], temp_fp_in, 0x104, &data_00581BEC, 5, (s32 *) (temp_r5->m_0));
-        temp_r0 = sub_main_0036D2CC(r_, self->m_0, &self->m_pad2[1]);
+        u8 *list1 = self->m_pad2;
+        temp_r0 = sub_main_0036D2CC(r_, self->m_0, &list1[1]);
         self->m_e = temp_r0;
         if (temp_r0 == 0) {
             goto block_12;

@@ -147,8 +147,8 @@ extern "C" void sub_DllUSGymEsper_00000E14(u8 *arg0) {
     sp10[0] = 0xB;
     sp10[1] = 0;
     temp_r0_3 = M2C_FIELD(arg0, u8 **, 8);
-    u8 * val = arg0 + 0x14;
-    sub_DllUSGymEsper_000002C0(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD((temp_r0_3 + 0x24), s32 *, 8), M2C_FIELD(temp_r0_3, s32 *, 0x24), 2, val, 0, &sp10[0]);
+    u8 * arg1_4 = (arg0 + 0x14);
+    sub_DllUSGymEsper_000002C0(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD((temp_r0_3 + 0x24), s32 *, 8), M2C_FIELD(temp_r0_3, s32 *, 0x24), 2, arg1_4, 0, &sp10[0]);
     temp_r5 = M2C_FIELD(arg0, u8 ***, 0x14);
     sub_DllUSGymEsper_00000198(temp_r7, temp_r5, 0);
     sub_DllUSGymEsper_000001A0(temp_r7, temp_r5, 0);
@@ -171,13 +171,13 @@ extern "C" void sub_DllUSGymEsper_00000E14(u8 *arg0) {
     var_r8 = 0;
     sp20[3] = temp_r0_4;
     do {
-        u8 var_r8_in = var_r8;
+        s32 var_r8_in = var_r8;
         if ((&sp20[0])[var_r8_in] != 0) {
             var_r4_3 = 0;
+            u8 var_r8_in_in1 = var_r8_in;
             do {
-                temp_r5_3 = &data_DllUSGymEsper_00002074 + (var_r8_in * 6) + (var_r4_3 * 2);
-                s32 val_2 = (s32) M2C_FIELD(temp_r5_3, s32 *, 0);
-                if (!(val_2 >= 0)) {
+                temp_r5_3 = &data_DllUSGymEsper_00002074 + (var_r8_in_in1 * 6) + (var_r4_3 * 2);
+                if (!(((s32) M2C_FIELD(temp_r5_3, s32 *, 0)) >= 0)) {
                 } else {
                     if (M2C_FIELD(temp_r5_3, f32 *, 4) > 0.0f) {
                         temp_r0_5 = M2C_FIELD(arg0, u8 ***, 0x14);
@@ -188,7 +188,7 @@ extern "C" void sub_DllUSGymEsper_00000E14(u8 *arg0) {
                 }
                 var_r4_3 += 1;
             } while (var_r4_3 < 3);
-            temp_r4_2 = M2C_FIELD((&data_DllUSGymEsper_00002064 + var_r8_in), s32 *, 0);
+            temp_r4_2 = M2C_FIELD((&data_DllUSGymEsper_00002064 + var_r8_in_in1), s32 *, 0);
             M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x14), s32 (**)(u8 **, s32), 0xE8)(M2C_FIELD(arg0, u8 ***, 0x14), temp_r4_2);
             temp_r0_8 = M2C_FIELD(arg0, u8 ***, 0x14);
             M2C_FIELD(*temp_r0_8, s32 (**)(u8 **, s32), 0xCC)(temp_r0_8, temp_r4_2);

@@ -6,7 +6,7 @@
 #include "DllBox/Unk_DllBoxDispatch.h"
 #include "DllBox/Unk_DllBoxMenu.h"
 #include "DllBox/Unk_DllBoxTriple.h"
-#include "DllBox/Unk_DllBox_struct_00000A2C.h"
+#include "DllBox/Unk_DllBoxMenu.h"
 #include "DllBox/sub_DllBox_000001B8.h"
 #include "DllBox/Unk_DllBox_00003EDC.h"
 extern "C" u32 sub_DllBox_00000188(Unk_DllBoxSink *reader, u32 mode);
@@ -14,7 +14,7 @@ extern "C" u32 sub_DllBox_00000190(void *a0, u32 a1);
 extern "C" int sub_DllBox_000001D0(s32 a0, s32 a1, s32 a2, s32 a3);
 extern "C" u32 sub_DllBox_00000330(void *table, s32 index, Unk_DllBoxSink *reader);
 extern "C" u32 sub_DllBox_00000338(void *table, s32 box, s32 index, Unk_DllBoxSink *reader, s32 flag);
-extern "C" s32 sub_DllBox_0000F574(Unk_DllBox_struct_00000A2C *arg0);
+extern "C" s32 sub_DllBox_0000F574(Unk_DllBoxMenu *arg0);
 extern "C" s32 sub_DllBox_0000F5E0(Unk_DllBox_00003EDC_Arg0 *self, u16 px, u16 py);
 extern "C" u32 sub_DllBox_0000FC88(Unk_DllBoxBase *a0, u32 id, Unk_DllBox_00003EDC_Pos *out, u32 flag);
 extern "C" void sub_DllBox_000132B4(Unk_DllBoxDispatch *, Unk_DllBoxSink *, s32, u32);
@@ -81,5 +81,5 @@ extern "C" s32 sub_DllBox_00003EDC(Unk_DllBox_00003EDC_Arg0 *arg0)
     for (s32 i = 0; i < 3; i++) {
         sub_DllBox_000001B8(ctx->m_04, 2, (&data_DllBox_000208D0)[i * 2], 0);
     }
-    return sub_DllBox_0000F574(reinterpret_cast<Unk_DllBox_struct_00000A2C *>(arg0));
+    return sub_DllBox_0000F574(reinterpret_cast<Unk_DllBoxMenu *>(arg0));
 }

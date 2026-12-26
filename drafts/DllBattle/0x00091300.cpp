@@ -14,7 +14,7 @@ extern "C" void sub_DllBattle_00091300(Unk_DllBattle_ArgReader* r, Unk_DllBattle
     Unk_DllBattle_FxObj*o_c = o;
     Vec3 off;
     u32 b;
-    Vec3 pos;
+    __align(8) Vec3 pos;
     Vec3 rot;
     u32 e;
     u32 id;
@@ -32,7 +32,6 @@ extern "C" void sub_DllBattle_00091300(Unk_DllBattle_ArgReader* r, Unk_DllBattle
     sub_003C4E88(r_c, &f, 1);
     off.Set(0.0f, 0.0f, 0.0f);
     if (e != 0) {
-        
         pos = (*(&o_c->m_2b0->m_1e4));
         Unk_DllBattle_FxObj * tmp = o_c;
         scale = tmp->m_2b0->m_1fc;
@@ -55,12 +54,14 @@ extern "C" void sub_DllBattle_00091300(Unk_DllBattle_ArgReader* r, Unk_DllBattle
         tmp2 = d;
         f_DllBattle_0005AA20(o_c, (a & 0xff), b, &off.x, &pos.x, a_55, reinterpret_cast<Unk_DllBattle_EffRot*>(&rot), tmp2, 1);
         pos.y = pos.y + off.y;
-        
         pos.z = off.z + pos.z;
         pos.x = pos.x + off.x;
-        if (c != 0) { u8* p_6188 = &o_c->m_200.m_61; if ((*(&(*p_6188))) != 0) {
-            rot.z = -rot.z;
-        } }
+        if (c != 0) {
+            u8* p_6188 = &o_c->m_200.m_61;
+            if ((*(&(*p_6188))) != 0) {
+                rot.z = -rot.z;
+            }
+        }
         if (id == 0x38e) {
             rot.x = -rot.x;
         }

@@ -336,8 +336,7 @@ block_68:
         s32 ret = 0x4B;
         return ret;
     }
-    u8 *arg0_s = arg0;
-    sub_DllField_000701F8(arg0_s, 0, 0);
+    sub_DllField_000701F8(arg0, 0, 0);
     sub_DllField_00005148(1);
     return 0x4B;
 block_70:

@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -142,6 +140,7 @@ extern "C" s32 sub_DllSparringMenu_00003294(u8 *, s32);
 
 
 static __forceinline void Piece1(u8 *arg0, s32 val1) { M2C_FIELD ( M2C_FIELD ( arg0 , u8 * * , 0x18 ) , s8 * , 1 ) = 0 ; M2C_FIELD ( arg0 , s32 * , 0x20 ) = 6 ; sub_DllSparringMenu_00000378 ( 2 , 0 , 8 , 0 ) ; M2C_FIELD ( arg0 , s32 * , 0x24 ) = val1 ; }
+static __forceinline void Piece2(u8 *arg0, s32 val2) { sub_DllSparringMenu_00000378 ( 2 , 0 , 8 , 0 ) ; M2C_FIELD ( arg0 , s32 * , 0x24 ) = val2 ; }
 extern "C" s32 sub_DllSparringMenu_000017DC(u8 *arg0) {
     M2C_UNK32 sp0[3];
     s32 var_r1;
@@ -249,7 +248,8 @@ sw1_6:
                     M2C_UNK32 *sp0_at = sp0;
                     M2C_FIELD(sp0_at, f32 *, 0x8) = 0.0f;
                     temp_r5_2 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), u8 **, 0);
-                    sub_DllSparringMenu_00000200(M2C_FIELD(temp_r5_2, void **, 4), 4, 0x13D, 1);
+                    const s32 &k_11 = 0x13D;
+                    sub_DllSparringMenu_00000200(M2C_FIELD(temp_r5_2, void **, 4), 4, k_11, 1);
                     sub_DllSparringMenu_00000358(M2C_FIELD(temp_r5_2, s32 *, 4), 4, 0x13D, sp0_at);
                 }
                 if (!(sub_DllSparringMenu_00000338(M2C_FIELD(arg0, s32 *, 4)) != 6)) {
@@ -343,7 +343,12 @@ sw2_0:
             }
             M2C_FIELD(arg0, s32 *, 0x58) = 8;
             temp_r5_4 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), u8 **, 0);
-            sub_DllSparringMenu_00000190(M2C_FIELD(temp_r5_4, s32 *, 4), 1, 8, 0);
+            {
+                int k0 = 1;
+                int k1 = 8;
+                int k2 = 0;
+                sub_DllSparringMenu_00000190(M2C_FIELD(temp_r5_4, s32 *, 4), k0, k1, k2);
+            }
             sp0[0] = 1;
             const s32 &k = 1;
             const s32 &k_2 = 8;
@@ -433,14 +438,18 @@ block_89:
             sub_DllSparringMenu_00002A44(arg0, M2C_FIELD(arg0, s32 *, 0x44));
             goto block_106;
 block_92:
+            s32 * arg3_402 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 **, 0x1C);
             sp0[0] = 0;
             sp0[1] = 0;
             s32 arg2_402 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0x20);
-            s32 * arg3_402 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 **, 0x1C);
-            sub_DllSparringMenu_00000390(0x35, 0, arg2_402, arg3_402);
+            const s32 &k_12 = 0x35;
+            sub_DllSparringMenu_00000390(k_12, 0, arg2_402, arg3_402);
             sub_DllSparringMenu_00000228(*M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 **, 0x1C) + 0x1C800 + 0xD4, 0x42);
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s8 *, 1) = 1;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 0x50);
+            {
+                s32 *at_26 = &M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 8);
+                *at_26 = (s32) M2C_FIELD(arg0, s32 *, 0x50);
+            }
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0x3C) = (s32) M2C_FIELD((arg0 + (M2C_FIELD(arg0, s32 *, 0x44) * 0x14)), s32 *, 0x84);
             temp_r7 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0x20);
             temp_r5_7 = sub_DllSparringMenu_00000398(temp_r7);
@@ -462,8 +471,7 @@ block_96:
             sub_DllSparringMenu_00000320(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), u8 **, 4), s32 *, 0x18), 0);
             sub_DllSparringMenu_00000388(0x1000F6, 0, -1, 0);
             M2C_FIELD(arg0, s32 *, 0x20) = 6;
-            sub_DllSparringMenu_00000378(2, 0, 8, 0);
-            M2C_FIELD(arg0, s32 *, 0x24) = 1;
+            Piece2(arg0, 1);
             return 2;
 sw1_3:
             if (!(temp_r0_2 != 0)) {

@@ -73,6 +73,5 @@ static __forceinline int StepAppeal(Unk_ContestAppealTask* t, s32 on)
 
 extern "C" int sub_DllContest_0000CBC4(Unk_ContestAppealTask* t)
 {
-  Unk_ContestAppealTask* t_l = t;
-    return StepAppeal(t_l, 1);
+    return StepAppeal(t, 1);
 }

@@ -2,6 +2,7 @@
 //! DllHeading:0x00005F00 sub_DllHeading_00005F00
 #include "types.h"
 #include "Unk_Rec8_DllHeading_00000250.h"
+#include "Unk_Rec52_DllHeading_00000190.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -132,12 +133,12 @@ extern "C" u8 *sub_DllHeading_00005F00(s32 arg0, u8 *arg1) {
     Unk_Rec8_DllHeading_00000250 rec_0;
     s32 twinVec[2];
     u8 *temp_r4 = (u8 *) (sub_DllHeading_00000180(arg0 + 4) - 4);
-    s32 kept = 0x11;
     M2C_FIELD(temp_r4, s32 **, 0) = &data_DllHeading_000152A0;
     M2C_FIELD(temp_r4, s8 *, 0xC) = ((bool) true);
-    M2C_FIELD(temp_r4, s32 *, 0x10) = -1;
-    M2C_FIELD((temp_r4 + 0x10), u8 **, 4) = arg1;
-    M2C_FIELD((temp_r4 + 0x10), s32 *, 8) = 0;
+    u8 *base1 = temp_r4 + 0x10;
+    M2C_FIELD(base1, s32 *, 0) = -1;
+    M2C_FIELD(base1, u8 **, 4) = arg1;
+    M2C_FIELD(base1, s32 *, 8) = 0;
     M2C_FIELD(temp_r4, s32 *, 0x1C) = 0;
     M2C_FIELD(temp_r4, s32 *, 0x20) = 0;
     M2C_FIELD(temp_r4, s8 *, 0x24) = 0;
@@ -146,24 +147,22 @@ extern "C" u8 *sub_DllHeading_00005F00(s32 arg0, u8 *arg1) {
     s32 temp_r5 = M2C_FIELD(arg1, s32 *, 0xC);
     u8 *temp_r4_in = temp_r4;
     s32 arg2_1 = M2C_FIELD(arg1, s32 *, 0);
-    sub_DllHeading_00000190(&twinVec[1], arg2_1, kept, 1);
+    sub_DllHeading_00000190((s32 *)&twinVec, M2C_FIELD(arg1, s32 *, 0), 0x11, 1);
     rec_0.m_4 = 0;
     rec_0.m_0 = 1;
     s32 temp_r0 = sub_DllHeading_00000198(temp_r6, temp_r5, &twinVec[1], 5);
     M2C_FIELD(temp_r4_in, s32 *, 0x1C) = temp_r0;
     sub_DllHeading_000001A0(temp_r6, temp_r0, 0x10000);
-    s32 temp_r6_in = temp_r6;
+    
     M2C_FIELD(&twinVec[0], s32 **, 0) = &data_DllHeading_00017FE4;
     M2C_FIELD(&twinVec[0], s32 *, 4) = 0;
     rec_0.m_0 = 2;
-    s32 sp10 = 0;
     rec_0.m_4 = 0x36;
-    s32 sp14 = 0;
-    s32 temp_r0_2 = sub_DllHeading_000001A8(temp_r6_in, M2C_FIELD(temp_r4_in, s32 *, 0x1C), 2, &data_DllHeading_0000B018);
+    s32 temp_r0_2 = sub_DllHeading_000001A8(temp_r6, M2C_FIELD(temp_r4_in, s32 *, 0x1C), 2, &data_DllHeading_0000B018);
     M2C_FIELD(temp_r4_in, s32 *, 0x18) = temp_r0_2;
     sub_DllHeading_000001B0(temp_r0_2, 0);
     sub_DllHeading_000001B8(M2C_FIELD(temp_r4_in, s32 *, 0x18), 2.0f);
-    sub_DllHeading_000001C0(&twinVec[1]);
+    sub_DllHeading_000001C0((s32 *)&twinVec);
     u8 *temp_r0_3 = M2C_FIELD(temp_r4_in, u8 **, 0x14);
     void *temp_r5_2 = M2C_FIELD(temp_r0_3, void **, 0);
     s32 v_18 = M2C_FIELD(temp_r0_3, s32 *, 0x18);
@@ -175,11 +174,6 @@ extern "C" u8 *sub_DllHeading_00005F00(s32 arg0, u8 *arg1) {
     M2C_FIELD(temp_r4_in, s32 *, 0x20) = var_r0;
     sub_DllHeading_00000248(var_r0, 0, &data_DllHeading_00014D78, &data_DllHeading_00000180);
     sub_DllHeading_00000250(&rec_0.m_0, &data_005A45B0, 0x4C);
-    s16 sp3C = 1;
-    s16 sp3E = 5;
-    s8 sp40 = 0;
-    s8 sp47 = 1;
-    s8 sp48 = 0;
     sub_DllHeading_00000260(sub_DllHeading_00000258(M2C_FIELD(temp_r4_in, s32 *, 0x20)), &rec_0.m_0);
     sub_DllHeading_000001D0(M2C_FIELD(temp_r4_in, s32 *, 0x18), temp_r6_2, M2C_FIELD(temp_r4_in, s32 *, 0x20));
     s32 first1 = M2C_FIELD(&data_DllHeading_00014D98, s32 *, 8);

@@ -1,4 +1,3 @@
-//@flags: fpic
 //! 0x0054BCE4 sub_main_0054BCE4
 #include "types.h"
 #include "nw_CurveSegment.h"

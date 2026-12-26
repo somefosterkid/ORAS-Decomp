@@ -7,8 +7,8 @@ extern "C" void f_DllSecretBaseQR_00000744(const char *);
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllSecretBaseQR_0000422C;
-extern s32 data_DllSecretBaseQR_00004230;
+extern char abs_0000422C[];
+extern char abs_00004230[];
 extern s32 data_DllSecretBaseQR_000055C4;
 extern s32 sub_DllSecretBaseQR_000055C4;
 extern void *data_DllSecretBaseQR_00007874;
@@ -17,7 +17,7 @@ extern "C" s32 sub_DllSecretBaseQR_000041B0(void **out, u32 sel)
     switch (sel) {
     case 0:
         out[0] = abs_00000000;
-        break;
+        return 0;
     case 1:
         data_DllSecretBaseQR_00007874 = out;
         break;
@@ -25,13 +25,13 @@ extern "C" s32 sub_DllSecretBaseQR_000041B0(void **out, u32 sel)
         out[0] = data_DllSecretBaseQR_00007874;
         break;
     case 3:
-        out[0] = &data_DllSecretBaseQR_0000422C;
-        out[1] = &data_DllSecretBaseQR_00004230;
+        out[0] = abs_0000422C;
+        out[1] = abs_00004230;
         break;
     case 4:
         out[0] = &data_DllSecretBaseQR_000055C4;
         out[1] = &sub_DllSecretBaseQR_000055C4;
-        break;
+        return 0;
     default:
         f_DllSecretBaseQR_00000744(abs_30000000);
         f_DllSecretBaseQR_00000744(abs_30000026);

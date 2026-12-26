@@ -1,5 +1,7 @@
+//@flags: fpreg
 //! DllSkyTrip:0x00008D48 sub_DllSkyTrip_00008D48
 #include "types.h"
+#include "Unk_Rec12_DllSkyTrip_00001C30.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DF70.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0_B0.h"
@@ -43,14 +45,6 @@ static inline f32 SkyMap(const f32 &v, const f32 &lo, f32 hi, f32 out) {
     return (v - lo) * (1.0f / (hi - lo)) * out;
 }
 
-static inline Vec3 SkyVec(f32 x, f32 y, f32 z) {
-    Vec3 v;
-    v.x = x;
-    v.y = y;
-    v.z = z;
-    return v;
-}
-
 static inline void SkySetPos(Unk_DllSkyTrip_vtable_0000DFA0_B0 *b, const Vec3 &pos) {
     b->m_c = pos;
     for (u32 n = 0; n < 2; n++) {
@@ -91,9 +85,46 @@ static inline void SkyAnims(Unk_DllSkyTrip_Res40 **out, const Unk_DllSkyTrip_Res
     }
 }
 
+static __forceinline void Step1(Unk_DllSkyTrip_Res40 * *anims, Unk_main_vtable_005E1930 *heap, Unk_DllSkyTrip_vtable_0000DF70 *scene, Unk_DllSkyTrip_vtable_0000DFA0_Poly *c8, Unk_DllSkyTrip_SetupOpt &opt, Unk_main_vtable_005DDA9C *holder) {
+    holder->vf11(c8, c8, anims[0], 0, &opt);
+    for (u32 k = 0; k < 3; k++) {
+        Unk_main_vtable_005DDFBC *obj = static_cast<Unk_main_vtable_005DDFBC *>(sub_DllSkyTrip_00000190(0x24, heap));
+        if (obj != 0) {
+            obj = sub_DllSkyTrip_00000550(obj);
+        }
+        scene->m_1c[k] = obj;
+        sub_DllSkyTrip_00000558(anims[k], 5, 0, obj);
+    }
+    scene->m_30 = c8;
+}
+static __forceinline void Step2(Vec3 &pos, f32 h) {
+    if (pos.y > h) {
+        h = pos.y;
+    }
+    pos.y = h;
+}
+static __forceinline void Step3(Unk_DllSkyTrip_vtable_0000DFA0 * &self, Unk_DllSkyTrip_Res40 * *anims) {
+    SkyAnims(anims, static_cast<Unk_DllSkyTrip_ResTables *>(self->m_a0));
+    {
+        Unk_main_vtable_005E1930 *heap = static_cast<Unk_main_vtable_005E1930 *>(self->m_bc);
+        Unk_main_vtable_005E1930 * heap_self = heap;
+        Unk_DllSkyTrip_vtable_0000DF70 *scene = self->m_b4;
+        Unk_DllSkyTrip_vtable_0000DFA0_Poly *c8 = self->m_c8;
+        Unk_DllSkyTrip_SetupOpt opt;
+        opt.m_0 = 1;
+        opt.m_8 = 0;
+        opt.m_4 = 0;
+        Unk_main_vtable_005DDA9C *holder = static_cast<Unk_main_vtable_005DDA9C *>(sub_DllSkyTrip_00000190(0xb0, heap_self));
+        if (holder != 0) {
+            holder = sub_DllSkyTrip_000002D8(holder);
+        }
+        scene->m_18 = holder;
+        Step1(anims, heap, scene, c8, opt, holder);
+    }
+}
 extern "C" void sub_DllSkyTrip_00008D48(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
     Unk_DllSkyTrip_Res40 *anims[3];
-    Unk_DllSkyTrip_Arg1C30 models = { static_cast<Unk_DllSkyTrip_ResTables *>(self->m_a0)->Get4C(0), static_cast<Unk_DllSkyTrip_ResTables *>(self->m_a0)->Get4C(1), static_cast<Unk_DllSkyTrip_ResTables *>(self->m_a0)->Get4C(2)};
+    Unk_DllSkyTrip_Arg1C30 models = { static_cast<Unk_DllSkyTrip_ResTables *>(self->m_a0)->Get4C(0), static_cast<Unk_DllSkyTrip_ResTables *>(self->m_a0)->Get4C(1), static_cast<Unk_DllSkyTrip_ResTables *>(self->m_a0)->Get4C(2) };
     Unk_DllSkyTrip_Work3C *work = static_cast<Unk_DllSkyTrip_Work3C *>(sub_DllSkyTrip_00000190(sizeof(Unk_DllSkyTrip_Work3C), static_cast<Unk_main_vtable_005E1930 *>(self->m_bc)));
     if (work != 0) {
         work->Init(self->m_194);
@@ -148,31 +179,7 @@ extern "C" void sub_DllSkyTrip_00008D48(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
     parts.m_80[4] = static_cast<Unk_DllSkyTrip_ResTables *>(self->m_a0)->Get4C(45);
     parts.m_98 = static_cast<Unk_DllSkyTrip_ResTables *>(self->m_a0)->Get40(6);
     sub_DllSkyTrip_00003980(self->m_b0, static_cast<Unk_main_vtable_005E1930 *>(self->m_bc), self->m_c4, self->m_c8, &parts);
-    SkyAnims(anims, static_cast<Unk_DllSkyTrip_ResTables *>(self->m_a0));
-    {
-        Unk_main_vtable_005E1930 *heap = static_cast<Unk_main_vtable_005E1930 *>(self->m_bc);
-        Unk_DllSkyTrip_vtable_0000DF70 *scene = self->m_b4;
-        Unk_DllSkyTrip_vtable_0000DFA0_Poly *c8 = self->m_c8;
-        Unk_DllSkyTrip_SetupOpt opt;
-        opt.m_0 = 1;
-    opt.m_8 = 0;
-        opt.m_4 = 0;
-        Unk_main_vtable_005DDA9C *holder = static_cast<Unk_main_vtable_005DDA9C *>(sub_DllSkyTrip_00000190(0xb0, heap));
-        if (holder != 0) {
-            holder = sub_DllSkyTrip_000002D8(holder);
-        }
-        scene->m_18 = holder;
-        holder->vf11(c8, c8, anims[0], 0, &opt);
-        for (u32 k = 0; k < 3; k++) {
-            Unk_main_vtable_005DDFBC *obj = static_cast<Unk_main_vtable_005DDFBC *>(sub_DllSkyTrip_00000190(0x24, heap));
-            if (obj != 0) {
-                obj = sub_DllSkyTrip_00000550(obj);
-            }
-            scene->m_1c[k] = obj;
-            sub_DllSkyTrip_00000558(anims[k], 5, 0, obj);
-        }
-        scene->m_30 = c8;
-    }
+    Step3(self, anims);
     self->m_b4->m_2c = self->m_b0;
     SkyAttach(self->m_b4);
     Vec3 pos;
@@ -192,7 +199,8 @@ extern "C" void sub_DllSkyTrip_00008D48(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
                 sub_DllSkyTrip_000001D8(sub_DllSkyTrip_00000578(w));
             }
             if (sub_DllSkyTrip_00008208(self->m_154, &pos, id) == 0) {
-                sub_DllSkyTrip_00000188(0, 0, 0);
+                s32 kept = 0;
+                sub_DllSkyTrip_00000188(kept, kept, kept);
             }
         }
         pos.z += SkyMap(pos.y, 500.0f, 5000.0f, 5000.0f);
@@ -207,11 +215,7 @@ extern "C" void sub_DllSkyTrip_00008D48(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
     f32 rx = rot->x;
     f32 ry = rot->y;
     f32 h = sub_DllSkyTrip_00006A38(self->m_154, pos.x, pos.z);
-    if (pos.y > h) {
-        h = pos.y;
-    }
-    pos.y = h;
-    Unk_DllSkyTrip_vtable_0000DFA0_B0 *b = self->m_b0;
+    Step2(pos, h);
     SkySetPos(self->m_b0, pos);
     SkySetRot(self->m_b0, rx, ry, rz);
 }

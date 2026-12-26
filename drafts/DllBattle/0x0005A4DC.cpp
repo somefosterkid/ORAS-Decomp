@@ -214,7 +214,7 @@ block_15:
         var_r7 = 1;
         goto block_8;
     case 4:
-        var_r7 = 2;
+        u32 h0 = 2;
         goto block_8;
     }
     M2C_FIELD(arg1_c, s32 **, 0) = sp0;

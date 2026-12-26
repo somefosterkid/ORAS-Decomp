@@ -13,36 +13,41 @@ extern "C" void sub_DllField_0008026C(float *param_1, float *param_2, float in_s
     fVar2 = -in_s1;
     if (((in_s0 < 0.0) && (0.0 < in_s1)) || ((0.0 < in_s0 && (in_s1 < 0.0)))) {
         float fVar3;
-        float fVar1;
-        fVar3 = -in_s0;
         if (!(in_s0 < 0.0)) {
             fVar3 = in_s0;
+        } else {
+            fVar3 = -in_s0;
         }
-        fVar1 = (0.0 <= in_s1) ? in_s1 : fVar2;
+        float fVar1;
+        if ((0.0 <= in_s1)) {
+            fVar1 = in_s1;
+        } else {
+            fVar1 = fVar2;
+        }
         if (!(fVar3 < fVar1)) {
             *param_2 = fVar2;
             {
                 *param_1 = in_s0 - in_s1;
-                return;
             }
+        } else {
+            *param_2 = in_s0;
+            *param_1 = 0.0;
         }
-    } else {
-        float fVar3;
-        fVar3 = -in_s0;
-        if (!(in_s0 < 0.0)) {
-            fVar3 = in_s0;
-        }
-        if (!(in_s1 < 0.0)) {
-            fVar2 = in_s1;
-        }
-        if (!(fVar3 < fVar2)) {
-            *param_2 = in_s1;
-            *param_1 = in_s0 - in_s1;
-            return;
-        }
+        return;
     }
-    *param_2 = in_s0;
-    *param_1 = 0.0;
-    return;
+    float fVar3;
+    fVar3 = (!(in_s0 < 0.0)) ? in_s0 : -in_s0;
+    if (!(in_s1 < 0.0)) {
+        fVar2 = in_s1;
+    }
+    if (!(fVar3 < fVar2)) {
+        *param_2 = in_s1;
+        *param_1 = in_s0 - in_s1;
+        return;
+    } else {
+        *param_2 = in_s0;
+        *param_1 = 0.0;
+        return;
+    }
 }
 

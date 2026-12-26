@@ -60,8 +60,8 @@ __softfp Unk_DllBattle_vtable_000E5B80::Unk_DllBattle_vtable_000E5B80(Unk_main_H
         }
     }
     sub_DllBattle_00000190();
-    void *device2 = sub_DllBattle_00000200();
     Unk_main_Heap *heap3 = m_c;
+    void *device2 = sub_DllBattle_00000200();
     m_f8 = new (heap3) Unk_main_Obj0041A21C(device2, m_e8, 2, heap3, 0);
     for (u16 i = 0; i < 2; i++) {
         m_f8->vf2(data_DllBattle_000D8018[i]);

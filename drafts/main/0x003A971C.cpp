@@ -94,8 +94,6 @@ extern "C" void sub_main_003A971C(u8 *arg0, f32 arg_s0) {
     f32 x;
     f32 y;
     f32 z;
-    Unk_SinCosPair pair0;
-    Unk_SinCosPair pair1;
     Unk_SinCosPair pair2;
     Vec3 temp;
     sub_main_0015EB50(arg0, sub_main_0017A4A8());
@@ -121,14 +119,16 @@ extern "C" void sub_main_003A971C(u8 *arg0, f32 arg_s0) {
         a = M2C_FIELD(arg0, f32 *, 8);
         b = M2C_FIELD(arg0, f32 *, 0x18);
         c = M2C_FIELD(arg0, f32 *, 0x28);
-        a *= arg_s0;
         b *= arg_s0;
+        a *= arg_s0;
         c *= arg_s0;
         M2C_FIELD(arg0, f32 *, 8) = a;
         M2C_FIELD(arg0, f32 *, 0x18) = b;
         M2C_FIELD(arg0, f32 *, 0x28) = c;
     }
     {
+        Unk_SinCosPair pair1;
+        Unk_SinCosPair pair0;
         f32 k = 40.7436638f;
         SetSinCos(&pair0, -(k * M2C_FIELD(arg0, f32 *, 0x58)));
         sub_main_003A8BC0(arg0, pair0);

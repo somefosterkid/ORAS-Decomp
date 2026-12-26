@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x003922EC sub_main_003922EC
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -119,7 +120,13 @@ extern "C" Unk_main_Globals006173F0 data_006173F0;
 
 extern s32 data_005DDC74;
 
+static __forceinline Unk_main_vtable_005DDF40_Node * Step1(Unk_main_vtable_005DDF40_List * &temp_r4, Unk_main_vtable_005DDF40_Node *var_r5, u32 &temp_r7) {
+    temp_r7 = (u32) MULTU_HI(0xAAAAAAAB, (((Unk_main_vtable_005DDF40_Node *) &M2C_FIELD(var_r5, u8 *, -((int)temp_r4->m_nodes))))) >> 4;
+    Unk_main_vtable_005DDF40_Node * var_r5_in = var_r5;
+    return var_r5_in;
+}
 extern "C" void sub_main_003922EC(Unk_main_vtable_005DDF40 *self, s32 arg1) {
+    Unk_main_vtable_005DDF40 *self_s = self;
     Unk_main_vtable_005DDF40_Flags *temp_r0;
     Unk_main_vtable_005DDF40_List *temp_r4;
     Unk_main_vtable_005DDF40_Node *temp_r6;
@@ -154,8 +161,9 @@ extern "C" void sub_main_003922EC(Unk_main_vtable_005DDF40 *self, s32 arg1) {
     sub_main_00391B74((Unk_main_vtable_005DDA0C *)self);
     var_fp = 0;
     if (!((s32) self->m_count <= 0)) {
-        do {
-            temp_r4 = self->m_entries[var_fp].m_list;
+        for (; (s32) self->m_count > (s32) var_fp; var_fp += 1) {
+            Unk_main_vtable_005DDF40_Entry *list1 = self->m_entries;
+            temp_r4 = list1[var_fp].m_list;
             temp_r8 = &temp_r4->m_end;
             var_r5 = temp_r4->m_end.m_next;
             if (!(var_r5 == temp_r8)) {
@@ -164,11 +172,8 @@ extern "C" void sub_main_003922EC(Unk_main_vtable_005DDF40 *self, s32 arg1) {
                     var_r5->m_object->m_140 = 0;
                     var_r5->m_prev->m_next = var_r5->m_next;
                     var_r5->m_next->m_prev = var_r5->m_prev;
-                    {
-                        u32 rc = (u32) MULTU_HI(0xAAAAAAAB, (((Unk_main_vtable_005DDF40_Node *) &M2C_FIELD(var_r5, u8 *, -((int)temp_r4->m_nodes))))) >> 4;
-                        temp_r7 = rc;
-                    }
-                    Unk_main_vtable_005DDF40_Node * var_r5_in = var_r5;
+                    Unk_main_vtable_005DDF40_Node * temp_r6_in = temp_r6;
+                    Unk_main_vtable_005DDF40_Node *var_r5_in = Step1(temp_r4, var_r5, temp_r7);
                     ((s32 (*)(Unk_main_vtable_005DDF40_Node *, void *)) temp_r4->m_reset)(var_r5_in, temp_r4->m_arg);
                     var_r5->m_prev = 0;
                     var_r5->m_next = 0;
@@ -177,21 +182,20 @@ extern "C" void sub_main_003922EC(Unk_main_vtable_005DDF40 *self, s32 arg1) {
                         temp_r0_2 = temp_r0->m_bits;
                         temp_r0_2[temp_r7 >> 3] = temp_r0_2[temp_r7 >> 3] & ~(1 << (temp_r7 & 7));
                     }
-                    var_r5 = temp_r6;
+                    var_r5 = temp_r6_in;
                     temp_r4->m_count -= 1;
                 } while (temp_r6 != temp_r8);
             }
-            var_fp += 1;
-        } while ((s32) self->m_count > (s32) var_fp);
+        }
     }
     temp_r5 = (u8 *) self->m_50;
     if (!(temp_r5 == 0)) {
         var_r4 = 0;
-        goto loop_9;
+    } else {
+        goto block_18;
     }
-    goto block_18;
 loop_9:
-    temp_r0_3 = M2C_FIELD((temp_r5 + (var_r4 * 4)), u8 ***, 0);
+    { u8 ** rc = M2C_FIELD((temp_r5 + (var_r4 * 4)), u8 ***, 0); temp_r0_3 = rc; }
     if (!(temp_r0_3 == 0)) {
         M2C_FIELD(*temp_r0_3, s32 (**)(u8 **), 4)(temp_r0_3);
         M2C_FIELD((temp_r5 + (var_r4 * 4)), s32 *, 0) = 0;
@@ -206,10 +210,7 @@ loop_9:
     if (var_r4 < 3U) {
         goto loop_9;
     }
-    {
-        s32 rc = M2C_FIELD(temp_r5, s32 *, 0x1C);
-        temp_r2 = rc;
-    }
+    temp_r2 = M2C_FIELD(temp_r5, s32 *, 0x1C);
     if (!(temp_r2 == 0)) {
         if (data_006173F0.m_d0 == 0) {
             goto block_17;
@@ -266,13 +267,12 @@ block_25:
     }
     if (!(self->m_44 == 0)) {
         var_r4_3 = 0;
-        goto loop_32;
-    }
-    goto block_36;
+    } else {
+        goto block_36;
 block_31:
-    sub_main_00391EB4((u8 *)self, M2C_FIELD(M2C_FIELD((M2C_FIELD(temp_r0_6, s32 *, 0x10) + (var_r4_3 * 4)), u8 **, 0), u32 *, 0x10));
-    var_r4_3 += 1;
-loop_32:
+        { s32 *g_10 = &M2C_FIELD(temp_r0_6, s32 *, 0x10); sub_main_00391EB4((u8 *)self, M2C_FIELD(M2C_FIELD(((*g_10) + (var_r4_3 * 4)), u8 **, 0), u32 *, 0x10));
+        var_r4_3 += 1; }
+}
     temp_r0_6 = self->m_44;
     if ((u32) M2C_FIELD(temp_r0_6, u32 *, 0xC) > var_r4_3) {
         goto block_31;
@@ -322,10 +322,7 @@ block_36:
         do {
             temp_r5_3 = M2C_FIELD(((u8 *)self->m_30 + (var_r4_4 * 0xC)), u8 **, 0);
             if (!(temp_r5_3 == 0)) {
-                {
-                    u8 * rc = M2C_FIELD(temp_r5_3, u8 **, 4);
-                    temp_r6_3 = rc;
-                }
+                temp_r6_3 = M2C_FIELD(temp_r5_3, u8 **, 4);
                 if (!(temp_r6_3 == 0)) {
                     (*M2C_FIELD(temp_r6_3, s32 (***)(u8 *), 0))(temp_r6_3);
                     temp_r0_10 = M2C_FIELD(temp_r6_3, u8 ***, 4);
@@ -349,18 +346,18 @@ block_36:
     temp_r0_12 = self->m_3c;
     if (!(temp_r0_12 == 0)) {
         M2C_FIELD(M2C_FIELD(temp_r0_12, u8 **, 0), s32 (**)(u32), 4)(temp_r0_12);
-        self->m_3c = 0;
+        self_s->m_3c = 0;
     }
-    self->m_count = 0;
-    self->m_20 = 0;
-    self->m_entries = 0;
-    self->m_30 = 0;
-    self->m_34 = 0;
-    self->m_38 = 0;
-    self->m_40 = 0;
-    self->m_44 = 0;
-    self->m_48 = 0;
-    self->m_4c = 0;
-    self->m_50 = 0;
+    self_s->m_count = 0;
+    self_s->m_20 = 0;
+    self_s->m_entries = 0;
+    self_s->m_30 = 0;
+    self_s->m_34 = 0;
+    self_s->m_38 = 0;
+    self_s->m_40 = 0;
+    self_s->m_44 = 0;
+    self_s->m_48 = 0;
+    self_s->m_4c = 0;
+    self_s->m_50 = 0;
     return;
 }

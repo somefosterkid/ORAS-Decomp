@@ -86,6 +86,7 @@ extern "C" s32 sub_DllUSSecretBase_0000702C(u8 *, u32, u32, f32 *);
 
 
 extern "C" s32 sub_DllUSSecretBase_0000E7A0(u8 *arg0, u32 arg1, u32 arg2, f32 *arg3, u32 arg4) {
+    u32 arg1_s = arg1;
     u32 arg2_s = arg2;
     u32 cnt = 0;
     u8 *cur = M2C_FIELD(arg0, u8 **, 0x2C);
@@ -109,7 +110,7 @@ extern "C" s32 sub_DllUSSecretBase_0000E7A0(u8 *arg0, u32 arg1, u32 arg2, f32 *a
         u32 w = M2C_FIELD(e, u32 *, 4);
         if ((w > arg1) && (M2C_FIELD(e, u32 *, 8) > arg2)) {
             u8 **tbl = M2C_FIELD(e, u8 ***, 0);
-            u8 *ent = tbl[(((w - 1) * arg2_s) + arg1) * 2];
+            u8 *ent = tbl[(((w - 1) * arg2_s) + arg1_s) * 2];
             if (ent != 0) {
                 if (arg4 > cnt) {
                     cnt = (u16) (cnt + 1);
@@ -125,5 +126,5 @@ extern "C" s32 sub_DllUSSecretBase_0000E7A0(u8 *arg0, u32 arg1, u32 arg2, f32 *a
         }
         i -= 1;
     } while (i != 0);
-    return sub_DllUSSecretBase_0000702C(arg0, arg1, arg2_s, arg3);
+    return sub_DllUSSecretBase_0000702C(arg0, arg1_s, arg2_s, arg3);
 }

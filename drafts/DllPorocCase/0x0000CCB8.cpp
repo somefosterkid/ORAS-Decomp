@@ -232,7 +232,7 @@ static s32 sub_DllPorocCase_0000CCB8_body(Unk_main_vtable_005DCC40 *self, Unk_Dl
     return (s32) temp_r4;
 }
 
-extern "C" s32 sub_DllPorocCase_0000CCB8(Unk_main_vtable_005DCC40 *self, Unk_DllField_vtable_00107604 *arg1, s32 arg2, s32 arg3) {
+extern "C" s32 sub_DllPorocCase_0000CCB8(Unk_main_vtable_005DCC40 * self, s32 arg3, s32 arg2, Unk_DllField_vtable_00107604 * arg1) {
     Unk_DllField_vtable_00107604 *arg1_c = arg1;
     s32 arg3_in = arg3;
     return sub_DllPorocCase_0000CCB8_body(self, arg1_c, arg2, arg3_in, 1);

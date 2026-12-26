@@ -27,11 +27,12 @@ extern "C" bool sub_DllBattle_0006B990(Unk_DllBattle_00074AFC_Work *self)
     for (u32 i = 0; i < 4; i++) {
         if (!self->m_4->HasClient(i)) continue;
         const Unk_DllBattle_00074AFC_Party *party = GetParty(self->m_8, i);
+    const Unk_DllBattle_00074AFC_Party *party_s = party;
         u32 side = i & 1;
         u32 count;
         s32 j;
         for (count = j = 0; j < party->m_18; j++) {
-            Unk_DllBattle_00074AFC_Poke *p = party->m_0[j];
+            Unk_DllBattle_00074AFC_Poke *p = party_s->m_0[j];
             if (sub_DllBattle_00000828(p->m_0, 2) == 0 && sub_DllBattle_0007A934(p, 0xD) != 0) {
                 count++;
             }

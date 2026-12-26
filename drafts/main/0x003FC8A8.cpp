@@ -17,11 +17,6 @@ typedef unsigned long long u64;
 
 
 /* Unknown types */
-typedef s32 M2C_UNK;
-typedef s8  M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 
 /* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -87,10 +82,7 @@ extern "C" void *sub_main_003FE758(void *self);  // D1 (d0fix)
 
 
 
-static __forceinline void Part1(u8 *val_1, s32 val_2) { s32 temp_r1; u32 var_r0; var_r0 = 0 ; temp_r1 = M2C_FIELD ( val_1 , s32 * , 0x14 ) ; for ( ; ; ) { { s32 rhs_2 = ( ( var_r0 * 6 ) + 5 ) ; s32 rhs_2_in = rhs_2 ; if ( * ( u8 * ) ( temp_r1 + rhs_2_in ) == 1 && ( * ( u16 * ) ( temp_r1 + ( var_r0 * 6 ) ) ) == ( val_2 ) ) { s32 rhs = ( ( var_r0 * 6 ) + 5 ) ; * ( s32 * ) ( temp_r1 + rhs ) = 0 ; break ; } } var_r0 += 1 ; if ( var_r0 >= 8U ) { sub_00126174 ( 0 , 0 , 0 ) ; break ; } } }
 extern "C" void sub_main_003FC8A8(u8 *arg0) {
-    s32 temp_r1;
-    u32 var_r0;
     u32 var_r4;
     u8 *temp_r0;
     u8 *temp_r0_2;
@@ -98,9 +90,13 @@ extern "C" void sub_main_003FC8A8(u8 *arg0) {
     u8 *temp_r7;
     var_r4 = 0;
     do {
-        temp_r5 = arg0 + (var_r4 * 4);
+        temp_r5 = &arg0[var_r4 * 4];
         if ((temp_r0 = M2C_FIELD(temp_r5, u8 **, 0xC)) != 0) {
-            Part1(M2C_FIELD(arg0, u8 **, 4), M2C_FIELD(temp_r0, s32 *, 0x94));
+            s32 arg1_1 = M2C_FIELD(temp_r0, s32 *, 0x94);
+            {
+                u8 *val_1 = M2C_FIELD(arg0, u8 **, 4);
+ s32 temp_r1; u32 var_r0; var_r0 = 0 ; temp_r1 = M2C_FIELD ( val_1 , s32 * , 0x14 ) ; for ( ; ; ) { {  s32 rhs_2_in = ((s32) (( ( var_r0 * 6 ) + 5 ))) ; if ( * ( u8 * ) ( temp_r1 + rhs_2_in ) == 1 && ( * ( u16 * ) ( temp_r1 + ( var_r0 * 6 ) ) ) == ( arg1_1 ) ) { s32 rhs = ( ( var_r0 * 6 ) + 5 ) ; * ( u8 * ) ( temp_r1 + rhs ) = 0 ; break ; } } var_r0 += 1 ; if ( var_r0 >= 8U ) { sub_00126174 ( 0 , 0 , 0 ) ; break ; } } 
+            }
             temp_r7 = M2C_FIELD(temp_r5, u8 **, 0xC);
             if (M2C_FIELD(temp_r7, s32 *, 0x90) != 0) {
                 operator delete(sub_main_003FE758(M2C_FIELD(temp_r7, void **, 0x90)));
@@ -121,3 +117,4 @@ extern "C" void sub_main_003FC8A8(u8 *arg0) {
         var_r4 += 1;
     } while (var_r4 < 8U);
 }
+

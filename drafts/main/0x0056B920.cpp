@@ -7,16 +7,17 @@ static __forceinline u32 Bit8(u32 n) { u8 b = 1 << n; return b; }
 static __forceinline u32 Bit16(u32 n) { u16 b = 1 << n; return b; }
 
 extern "C" void sub_main_0056B920(Unk_Finder_0056B920 *self, Unk_Filter_0056B920 filter) {
+    Unk_Filter_0056B920 filter_s = filter;
     u64 none;
     sub_main_0056B2CC(&self->m_8, 0, *sub_main_00410C78(&none));
     Unk_PairArray_004E56B0 &arr = self->m_8;
-    u32 count = filter.m_4->Size();
+    u32 count = filter_s.m_4->Size();
     arr.m_c = count;
     if (arr.m_8 < count) {
         sub_main_0056B474(&arr, count);
     }
     sub_main_0056B3D8(&arr);
-    for (const Unk_Pair_004E56B0 *it = filter.m_4->m_10; it != filter.m_4->m_14; it++) {
+    for (const Unk_Pair_004E56B0 *it = filter_s.m_4->m_10; it != filter_s.m_4->m_14; it++) {
         Unk_Entry_0056B920 *entry = sub_004E5624(self->m_0, it);
         if (entry == 0) {
             continue;

@@ -116,7 +116,7 @@ extern "C" void sub_DllField_000A0BF8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, M2
     s32 temp_r7;
     u8 *temp_r0;
     u8 *temp_r5;
-    temp_r5 = *M2C_FIELD(arg0_self, u8 ***, 0xAC);
+    { u8 * rc = *M2C_FIELD(arg0_self, u8 ***, 0xAC); temp_r5 = rc; }
     u8 *ptr0 = M2C_FIELD(temp_r5, u8 **, 0x100);
     temp_r7 = M2C_FIELD(ptr0, s32 *, 0x34);
     if (M2C_FIELD(arg0_self, s32 *, 0x46C) == 0) {

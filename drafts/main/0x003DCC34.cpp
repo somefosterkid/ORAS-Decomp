@@ -1,10 +1,8 @@
 //@flags: fpreg
 //! 0x003DCC34 sub_main_003DCC34
 #include "types.h"
+#include "HeapNew.h"
 #include "Unk_Rec12_00111B94.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -49,17 +47,17 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH_STORE(addr) (0)
 
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -81,129 +79,95 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+extern "C" s32 data_00587250[];
+extern "C" u8 data_0066EC78[];
 
-extern "C" s32 _Z12sub_001120ACjjjjj(...);
-extern "C" u8 *_Z12sub_001235A8jPv(...);
-extern "C" s32 _Z12sub_0012BCA4j(...);
-extern "C" s32 _Z12sub_004195F4Pvji(...);
-extern "C" s32 _Z14Btl_Call139A34Pvjj(...);
-extern "C" s32 _Z14Btl_Call13D2D8PvS_j(...);
-extern "C" u8 *_Z16Zukan_BufferInitPvjS_(...);
-extern "C" u8 *_ZN24Unk_main_vtable_005DE60CC1Ej(...);
-extern "C" u8 *sub_main_00111B94(u8 *, s32 *, u8 *, s32);
-extern "C" s32 sub_main_00117514(s32);
-extern "C" u8 *sub_main_0011CA2C(u8 *, s32, int, int);
-extern "C" s32 sub_main_0011DA70(...);
-extern "C" s32 sub_main_0011DB6C(...);
-extern "C" u8 *sub_main_0011EAF4(u8 *, s32, int, s32, s32, s32);
-extern "C" s32 sub_main_0011FCC4(int);
-extern "C" u8 *sub_main_00120D18(u8 *, s32);
-extern "C" s32 sub_main_0037189C(s32, u8 *);
-extern "C" s32 sub_main_00372020(s32, u8 *, u8 *, int, s32, s32, s32);
-extern "C" s32 sub_main_00450C10(u8 *, int, s32);
-extern "C" s32 sub_main_004C8CE0(s32, int);
+extern "C" void *_ZN24Unk_main_vtable_005DE60CC1Ej(void *mem, void *heap);
+extern "C" void *sub_main_00117514(void *a0);
+extern "C" void sub_main_0037189C(void *a0, void *a1);
+extern "C" void *sub_main_00111B94(void *mem, s32 *value, void *a2, void *a3);
+extern "C" void *sub_main_0011CA2C(void *mem, Unk_main_Heap *heap, s32 a2, s32 a3);
+extern "C" void *sub_main_00372020(void *a0, void *a1, void *a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern "C" void *sub_main_0011DB6C(void *a0, void *a1, s32 a2, void *a3, s32 a4, s32 a5, void *a6, s32 a7, s32 a8, s32 a9);
+extern "C" void sub_main_0011DA70(void *a0, s32 a1, s32 a2);
+extern "C" void *_Z16Zukan_BufferInitPvjS_(void *mem, u32 size, void *heap);
+extern "C" void *sub_main_0011FCC4(s32 a0);
+extern "C" void *sub_main_0011EAF4(void *mem, void *a1, s32 a2, Unk_main_Heap *heap, s32 a4, s32 a5);
+extern "C" void *sub_main_00120D18(void *mem, Unk_main_Heap *heap);
+extern "C" void sub_main_00450C10(void *a0, s32 a1, s32 a2);
+extern "C" void _Z14Btl_Call139A34Pvjj(void *a0, s32 a1, void *a2);
+extern "C" void _Z14Btl_Call13D2D8PvS_j(void *a0, void *a1, void *a2);
+extern "C" void *sub_main_004C8CE0(void *a0, s32 a1);
+extern "C" void _Z12sub_004195F4Pvji(void *a0, void *a1, s32 a2);
 
+static __forceinline void *Make0011EAF4(u8 *self, u16 kind) {
+    void *obj = operator new(0x28, M2C_FIELD(self, Unk_main_Heap **, 0x24));
+    if (obj != 0) {
+        obj = sub_main_0011EAF4(obj, sub_main_0011FCC4(8), kind, M2C_FIELD(self, Unk_main_Heap **, 0x24), 0, 5);
+    }
+    return obj;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-extern s32 data_00587250;
-extern s32 data_0066EC78;
-
-static __forceinline void Piece1(s32 var_r5, u8 ** count, u8 * v1_1) { _Z14Btl_Call139A34Pvjj( v1_1 , var_r5, (*count)); }
 extern "C" s32 sub_main_003DCC34(u8 *arg0) {
     s32 var_r5;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r0_4;
-    s32 temp_r0_5;
-    s32 temp_r0_6;
-    s32 temp_r5;
+    void *temp_r5;
+    void *temp_r5_2;
     u8 *temp_r1;
-    u8 *temp_r5_2;
-    u8 *var_r0;
-    u8 *var_r0_2;
-    u8 *var_r0_3;
-    u8 *var_r0_4;
-    u8 *var_r0_5;
-    u8 *var_r0_6;
-    u8 *var_r0_7;
-    temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), s32 *, 0x14);
-    temp_r0 = _Z12sub_0012BCA4j(0x16);
+    void *var_r0;
+    void *var_r0_2;
+    void *var_r0_3;
+    void *var_r0_4;
+    void *var_r0_5;
+    void *var_r0_7;
+    temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), void **, 0x14);
+    M2C_FIELD(arg0, Unk_main_Heap **, 0x24) = sub_001120AC(sub_0012BCA4(0x16), 0x110, 0x200000, 0, 0);
+    M2C_FIELD(arg0, Unk_main_Heap **, 0x28) = sub_001120AC(sub_0012BCA4(0x17), 0x111, 0x800000, 0, 0);
+    var_r0 = operator new(0xC, M2C_FIELD(arg0, Unk_main_Heap **, 0x24));
+    if (var_r0 != 0) {
+        var_r0 = _ZN24Unk_main_vtable_005DE60CC1Ej(var_r0, M2C_FIELD(arg0, Unk_main_Heap **, 0x28));
+    }
+    M2C_FIELD(arg0, void **, 0x30) = var_r0;
+    void *made = sub_main_00117514(temp_r5);
+    M2C_FIELD(arg0, void **, 0x2C) = made;
+    sub_main_0037189C(made, M2C_FIELD(arg0, void **, 0x30));
     {
         Unk_Rec12_00111B94 rec_0;
-        rec_0.m_0 = 0;
-        M2C_FIELD(arg0, s32 *, 0x24) = _Z12sub_001120ACjjjjj(temp_r0, 0x110, 0x200000, 0);
-        temp_r0_2 = _Z12sub_0012BCA4j(0x17);
-        rec_0.m_0 = 0;
-        M2C_FIELD(arg0, s32 *, 0x28) = _Z12sub_001120ACjjjjj(temp_r0_2, 0x111, 0x800000, 0);
-        var_r0 = _Z12sub_001235A8jPv(0xC, M2C_FIELD(arg0, s32 *, 0x24));
-        if (var_r0 != 0) {
-            var_r0 = _ZN24Unk_main_vtable_005DE60CC1Ej(var_r0, M2C_FIELD(arg0, s32 *, 0x28));
-        }
-        M2C_FIELD(arg0, u8 **, 0x30) = var_r0;
-        temp_r0_3 = sub_main_00117514(temp_r5);
-        M2C_FIELD(arg0, s32 *, 0x2C) = temp_r0_3;
-        sub_main_0037189C(temp_r0_3, M2C_FIELD(arg0, u8 **, 0x30));
-        temp_r5_2 = M2C_FIELD(arg0, u8 **, 0x30);
-        u32 pv = *(u32 *)((u8 *)arg0 + 0x30);
-        s32 f4 = M2C_FIELD(temp_r5_2, s32 *, 4);
-        rec_0.m_0 = M2C_FIELD(&data_00587250, s32 *, 4);
-        var_r0_2 = _Z12sub_001235A8jPv(4, f4);
+        temp_r5_2 = M2C_FIELD(arg0, void **, 0x30);
+        Unk_main_Heap *heap = M2C_FIELD(temp_r5_2, Unk_main_Heap **, 4);
+        rec_0.m_0 = data_00587250[1];
+        var_r0_2 = operator new(4, heap);
         if (var_r0_2 != 0) {
-            var_r0_2 = sub_main_00111B94(var_r0_2, &rec_0.m_0, temp_r5_2, pv);
+            var_r0_2 = sub_main_00111B94(var_r0_2, &rec_0.m_0, temp_r5_2, temp_r5_2);
         }
     }
-    M2C_FIELD(arg0, u8 **, 0x34) = var_r0_2;
-    var_r0_3 = _Z12sub_001235A8jPv(0x78, M2C_FIELD(arg0, s32 *, 0x24));
+    M2C_FIELD(arg0, void **, 0x34) = var_r0_2;
+    var_r0_3 = operator new(0x78, M2C_FIELD(arg0, Unk_main_Heap **, 0x24));
     if (var_r0_3 != 0) {
-        var_r0_3 = sub_main_0011CA2C(var_r0_3, M2C_FIELD(arg0, s32 *, 0x24), 0xE8, 5);
+        var_r0_3 = sub_main_0011CA2C(var_r0_3, M2C_FIELD(arg0, Unk_main_Heap **, 0x24), 0xE8, 5);
     }
-    M2C_FIELD(arg0, u8 **, 0x38) = var_r0_3;
-    temp_r0_4 = sub_main_00372020(M2C_FIELD((arg0 + 0x30), s32 *, 4), M2C_FIELD(arg0, u8 **, 0x30), var_r0_3, 0, 1, 1, 0);
-    M2C_FIELD(arg0, s32 *, 0x40) = temp_r0_4;
-    temp_r0_5 = sub_main_0011DB6C(M2C_FIELD(arg0, u8 **, 0x34), temp_r0_4, 1, &data_00587250, 1, 1, &data_0066EC78, 1, 1, 0);
-    M2C_FIELD(arg0, s32 *, 0x3C) = temp_r0_5;
-    sub_main_0011DA70(temp_r0_5, 0, 0);
+    M2C_FIELD(arg0, void **, 0x38) = var_r0_3;
+    void *res = sub_main_00372020(M2C_FIELD((arg0 + 0x30), void **, 4), M2C_FIELD(arg0, void **, 0x30), var_r0_3, 0, 1, 1, 0);
+    M2C_FIELD(arg0, void **, 0x40) = res;
+    void *task = sub_main_0011DB6C(M2C_FIELD(arg0, void **, 0x34), res, 1, data_00587250, 1, 1, data_0066EC78, 1, 1, 0);
+    M2C_FIELD(arg0, void **, 0x3C) = task;
+    sub_main_0011DA70(task, 0, 0);
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    var_r0_4 = _Z12sub_001235A8jPv(0x10, M2C_FIELD(arg0, s32 *, 0x24));
+    var_r0_4 = operator new(0x10, M2C_FIELD(arg0, Unk_main_Heap **, 0x24));
     if (var_r0_4 != 0) {
-        var_r0_4 = _Z16Zukan_BufferInitPvjS_(var_r0_4, 0x100, M2C_FIELD(arg0, s32 *, 0x24));
+        var_r0_4 = _Z16Zukan_BufferInitPvjS_(var_r0_4, 0x100, M2C_FIELD(arg0, Unk_main_Heap **, 0x24));
     }
-    M2C_FIELD(arg0, u8 **, 0x44) = var_r0_4;
-    var_r0_5 = _Z12sub_001235A8jPv(0x10, M2C_FIELD(arg0, s32 *, 0x24));
+    M2C_FIELD(arg0, void **, 0x44) = var_r0_4;
+    var_r0_5 = operator new(0x10, M2C_FIELD(arg0, Unk_main_Heap **, 0x24));
     if (var_r0_5 != 0) {
-        var_r0_5 = _Z16Zukan_BufferInitPvjS_(var_r0_5, 0x100, M2C_FIELD(arg0, s32 *, 0x24));
+        var_r0_5 = _Z16Zukan_BufferInitPvjS_(var_r0_5, 0x100, M2C_FIELD(arg0, Unk_main_Heap **, 0x24));
     }
-    u8 * *count = &M2C_FIELD(arg0, u8 **, 0x48);
-    (*count) = var_r0_5;
-    var_r0_6 = _Z12sub_001235A8jPv(0x28, M2C_FIELD(arg0, s32 *, 0x24));
-    if (var_r0_6 != 0) {
-        temp_r0_6 = sub_main_0011FCC4(8);
-        var_r0_6 = sub_main_0011EAF4(var_r0_6, temp_r0_6, 0x7E, M2C_FIELD(arg0, s32 *, 0x24), 0, 5);
-    }
-    M2C_FIELD(arg0, u8 **, 0x4C) = var_r0_6;
-    var_r0_7 = _Z12sub_001235A8jPv(0x28, M2C_FIELD(arg0, s32 *, 0x24));
+    M2C_FIELD(arg0, void **, 0x48) = var_r0_5;
+    M2C_FIELD(arg0, void **, 0x4C) = Make0011EAF4(arg0, 0x7E);
+    var_r0_7 = operator new(0x28, M2C_FIELD(arg0, Unk_main_Heap **, 0x24));
     if (var_r0_7 != 0) {
-        var_r0_7 = sub_main_00120D18(var_r0_7, M2C_FIELD(arg0, s32 *, 0x24));
+        var_r0_7 = sub_main_00120D18(var_r0_7, M2C_FIELD(arg0, Unk_main_Heap **, 0x24));
     }
-    M2C_FIELD(arg0, u8 **, 0x50) = var_r0_7;
+    M2C_FIELD(arg0, void **, 0x50) = var_r0_7;
     temp_r1 = M2C_FIELD(arg0, u8 **, 0x54);
     if (M2C_FIELD(temp_r1, u8 *, 4) == 0) {
         var_r5 = 3;
@@ -211,8 +175,8 @@ extern "C" s32 sub_main_003DCC34(u8 *arg0) {
         var_r5 = 2;
     }
     sub_main_00450C10(var_r0_7, 1, M2C_FIELD(temp_r1, s32 *, 8));
-    Piece1(var_r5, count, M2C_FIELD(arg0, u8 **, 0x4C));
-    _Z14Btl_Call13D2D8PvS_j(M2C_FIELD(arg0, u8 **, 0x50), M2C_FIELD(arg0, u8 **, 0x44), M2C_FIELD((arg0 + 0x44), s32 *, 4));
-    _Z12sub_004195F4Pvji(sub_main_004C8CE0(M2C_FIELD(arg0, s32 *, 0x3C), 0), M2C_FIELD(arg0, u8 **, 0x44), -1);
+    _Z14Btl_Call139A34Pvjj(M2C_FIELD(arg0, void **, 0x4C), var_r5, M2C_FIELD(arg0, void **, 0x48));
+    _Z14Btl_Call13D2D8PvS_j(M2C_FIELD(arg0, void **, 0x50), M2C_FIELD(arg0, void **, 0x44), M2C_FIELD((arg0 + 0x44), void **, 4));
+    _Z12sub_004195F4Pvji(sub_main_004C8CE0(M2C_FIELD(arg0, void **, 0x3C), 0), M2C_FIELD(arg0, void **, 0x44), -1);
     return 1;
 }

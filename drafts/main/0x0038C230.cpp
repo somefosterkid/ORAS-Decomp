@@ -112,9 +112,8 @@ extern "C" void _ZN10Unk_KeyMap6UpdateEji(s32 arg0, s32 arg1, u32 arg2) {
     temp_r3 = M2C_FIELD(temp_r0, u8 **, 0xC);
     var_r2 = 0;
     var_r1 = 0;
-    temp_ip = M2C_FIELD(temp_r3, u32 *, 0);
-    u32 val_2 = 0U;
-    if (temp_ip <= val_2) {
+    u32 val = 0U;
+    if ((temp_ip = M2C_FIELD(temp_r3, u32 *, 0)) <= val) {
         s16 const &c0 = -1;
         M2C_FIELD(temp_r0, s16 *, 8) = c0;
         return;
@@ -146,21 +145,18 @@ block_12:
     M2C_FIELD(temp_r0, s16 *, 8) = c2;
     return;
 block_15:
-    var_r1_3 = 0;
-    u32 val = 0U;
-    if (!(temp_ip <= val)) {
-        do {
-            if (!(temp_ip <= var_r1_3)) {
-                if (((u8) M2C_FIELD((M2C_FIELD(temp_r3, s32 *, 4) + (var_r1_3 >> 3)), u8 *, 0) >> (var_r1_3 & 7)) & 1) {
-                    if (!(&sp8 == 0)) {
-                        sp8 = var_r1_3;
-                    }
-                    var_r1_2 = sp8;
-                    goto block_12;
+    u32 temp_ip_in = temp_ip;
+    for (var_r1_3 = 0; temp_ip_in > var_r1_3; var_r1_3 += 1) {
+        if (!(temp_ip_in <= var_r1_3)) {
+            u8 * temp_r3_in = temp_r3;
+            if (((u8) M2C_FIELD((M2C_FIELD(temp_r3_in, s32 *, 4) + (var_r1_3 >> 3)), u8 *, 0) >> (var_r1_3 & 7)) & 1) {
+                if (!(&sp8 == 0)) {
+                    sp8 = var_r1_3;
                 }
+                var_r1_2 = sp8;
+                goto block_12;
             }
-            var_r1_3 += 1;
-        } while (temp_ip > var_r1_3);
+        }
     }
     var_r1_2 = sp8;
     goto block_12;

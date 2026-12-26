@@ -116,6 +116,7 @@ extern "C" s32 sub_DllBattle_000718D0(u32);
 
 extern "C" void sub_DllBattle_000222F8(u8 *arg0, u16 *arg1, u8 *arg2, u8 *arg3) {
     u16 *arg1_c = arg1;
+    u8 *arg2_c = arg2;
     s32 sp0;
     s32 *sp4;
     u8 sp8;
@@ -131,7 +132,7 @@ extern "C" void sub_DllBattle_000222F8(u8 *arg0, u16 *arg1, u8 *arg2, u8 *arg3) 
     u8 *temp_r0_2;
     u8 *temp_r0_4;
     u8 *var_r0_2;
-    if (sub_DllBattle_000697D0(arg0, arg2, arg1_c) != 0) {
+    if (sub_DllBattle_000697D0(arg0, arg2_c, arg1_c) != 0) {
         goto block_19;
     }
     temp_r0 = *arg1_c;
@@ -157,7 +158,7 @@ extern "C" void sub_DllBattle_000222F8(u8 *arg0, u16 *arg1, u8 *arg2, u8 *arg3) 
     var_r8 = 1;
 block_8:
     sub_DllBattle_000718D0(var_r0);
-    sub_DllBattle_0007180C(3U, M2C_FIELD(arg2, u8 *, 0x19));
+    sub_DllBattle_0007180C(3U, M2C_FIELD(arg2_c, u8 *, 0x19));
     temp_r6 = M2C_FIELD(arg3, u8 *, 0x6E);
     temp_fp = M2C_FIELD(arg3, u8 *, 0x6F);
     sub_DllBattle_0007180C(5U, temp_r6);
@@ -167,7 +168,7 @@ block_8:
     if (!(!IsIndexValid(0, (u32) temp_r6))) {
         do {
             if (!((u32) M2C_FIELD(arg3, u8 *, 0x6E) <= var_r4)) {
-                  var_r0_2 = *(u8 **) (arg3 + (var_r4 * 4));
+                var_r0_2 = *(u8 **) (arg3 + (var_r4 * 4));
                 goto block_12;
             }
             var_r0_2 = 0;
@@ -186,10 +187,11 @@ block_12:
     sub_DllBattle_000716F0(arg0, 0xAC);
     goto block_21;
 block_15:
-    sub_DllBattle_00027520(arg0, arg2, arg3);
+    u8 * arg4_0 = arg0;
+    sub_DllBattle_00027520(arg4_0, arg2_c, arg3);
     return;
 block_16:
-    if (!(sub_DllBattle_00021EDC(arg0, arg2) == 0)) {
+    if (!(sub_DllBattle_00021EDC(arg0, arg2_c) == 0)) {
         temp_r0_2 = M2C_FIELD(arg0, u8 **, 0xDB4);
         temp_r1 = M2C_FIELD(temp_r0_2, u8 *, 5);
         if (temp_r1 & 1) {

@@ -120,6 +120,7 @@ extern "C" void sub_DllSecretBaseQR_0000352C(u8 *arg0) {
     s32 sp74;
     s32 sp78;
     s32 temp_r0;
+    s32 temp_r0_c;
     s32 temp_r0_2;
     s32 var_r0;
     u8 *temp_r1;
@@ -128,14 +129,13 @@ extern "C" void sub_DllSecretBaseQR_0000352C(u8 *arg0) {
     temp_r1 = M2C_FIELD(arg0, u8 **, 0x7C);
     M2C_UNK32 ahead_2 = M2C_FIELD(temp_r1, M2C_UNK32 *, 8);
     sp0[0] = M2C_FIELD(temp_r1, M2C_UNK32 *, 8);
-    M2C_UNK32 ahead = ahead_2;
     sp70 = 0xD;
     M2C_FIELD(sp0, s8 *, 0x36) = 0;
     sp78 = 0xD;
     M2C_FIELD(sp0, s8 *, 0x37) = 4;
     M2C_FIELD(sp0, s8 *, 0x34) = 5;
     M2C_FIELD(sp0, s8 *, 0x2A) = 1;
-    sp0[1] = ahead;
+    sp0[1] = ahead_2;
     sp74 = 0xD;
     M2C_FIELD(sp0, s8 *, 0xA) = 0;
     M2C_FIELD(sp0, s8 *, 0x2B) = 0;
@@ -146,9 +146,10 @@ extern "C" void sub_DllSecretBaseQR_0000352C(u8 *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x204) = var_r0;
     temp_r0 = sub_DllSecretBaseQR_00000560(var_r0, 0);
-    M2C_FIELD(arg0, s32 *, 0x208) = temp_r0;
-    if (temp_r0 != 0) {
-        sub_DllSecretBaseQR_00000568(temp_r0);
+    temp_r0_c = temp_r0;
+    M2C_FIELD(arg0, s32 *, 0x208) = temp_r0_c;
+    if (temp_r0_c != 0) {
+        sub_DllSecretBaseQR_00000568(temp_r0_c);
         sub_DllSecretBaseQR_00000570(M2C_FIELD(arg0, s32 *, 0x208));
         temp_r0_2 = sub_DllSecretBaseQR_00000578(M2C_FIELD(arg0, s32 *, 0x208));
         M2C_FIELD(arg0, s32 *, 0x210) = temp_r0_2;

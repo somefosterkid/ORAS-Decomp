@@ -91,7 +91,9 @@ extern "C" s32 sub_main_0044E454(u32, u8 *, int);
 extern s32 data_0058E014;
 extern s32 data_005F4F88;
 
+static __forceinline void Part1(u32 var_r4_1, u8 *temp_r6_1, s32 neg1_1, s32 arg1_l_1, const f32 &arg_s0_in_1) { u32 var_r0_2; u8 var_r1_2; if ( sub_main_0044E454 ( var_r4_1 , temp_r6_1 , neg1_1 ) != 0 ) { var_r0_2 = var_r4_1 ; if ( ( u8 ) M2C_FIELD ( & data_005F4F88 , s8 * , 1 ) == 0 ) { var_r1_2 = 4 ; } else { if ( var_r0_2 >= 0xBU ) { sub_00126174 ( 0 , 0 , 0 ) ; var_r0_2 = 0 ; } var_r1_2 = var_r0_2 + 4 ; } if ( ( u32 ) ( var_r1_2 - 4 ) <= 0xAU ) { { u8 * c49_0 = M2C_FIELD ( & data_005F4F88 , u8 * * , 0x10 ) ; sub_main_003A560C ( M2C_FIELD ( c49_0 , u8 * * , 4 ) , var_r1_2 , arg1_l_1 , arg_s0_in_1 ) ; } } } }
 extern "C" s32 sub_main_0044E91C(u8 *arg0, s32 arg1, f32 arg_s0) {
+    s32 arg1_l = arg1;
     f32 arg_s0_s = arg_s0;
     s32 var_r1;
     u32 var_r0_2;
@@ -129,27 +131,10 @@ extern "C" s32 sub_main_0044E91C(u8 *arg0, s32 arg1, f32 arg_s0) {
             temp_r6 = var_r0;
             f32 arg_s0_in = arg_s0;
             if (M2C_FIELD(&data_005F4F88, s8 *, 1) != 0) {
-                    s32 neg1 = -1;
+                s32 neg1 = -1;
                 var_r4 = 0;
                 do {
-                        if (sub_main_0044E454(var_r4, temp_r6, neg1) != 0) {
-                        var_r0_2 = var_r4;
-                        if ((u8) M2C_FIELD(&data_005F4F88, s8 *, 1) == 0) {
-                            var_r1_2 = 4;
-                        } else {
-                            if (var_r0_2 >= 0xBU) {
-                                sub_00126174(0, 0, 0);
-                                var_r0_2 = 0;
-                            }
-                            var_r1_2 = var_r0_2 + 4;
-                        }
-                        if ((u32) (var_r1_2 - 4) <= 0xAU) {
-                            {
-                                u8 * c49_0 = M2C_FIELD(&data_005F4F88, u8 **, 0x10);
-                                sub_main_003A560C(M2C_FIELD(c49_0, u8 **, 4), var_r1_2, arg1, arg_s0_in);
-                            }
-                        }
-                    }
+                    Part1(var_r4, temp_r6, neg1, arg1_l, arg_s0_in);
                     var_r0 = (u8 *)(var_r4 + 1);
                     var_r4 = (u32) (u8) var_r0;
                 } while (var_r4 < 0xBU);

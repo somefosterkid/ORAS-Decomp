@@ -20,7 +20,8 @@ static inline s32 Pow(s32 base, u32 exp) {
 static inline f32 Max(f32 a, f32 b) { return a > b ? a : b; }
 static inline f32 Min(f32 a, f32 b) { if (a > b) { return b; } else { return a; } }
 static __forceinline void VEC3Max(Vec3 *out, const Vec3 *a, const Vec3 *b) { out->x = Max(a->x, b->x); out->y = Max(a->y, b->y); out->z = Max(a->z, b->z); }
-static __forceinline void VEC3Min(Vec3 *out, const Vec3 *a, const Vec3 *b) { out->x = Min(a->x, b->x); out->y = Min(a->y, b->y); out->z = Min(a->z, b->z); }
+static __forceinline void VEC3Min(Vec3 *out, const Vec3 *a, const Vec3 *b) { out->x = Min(a->x, b->x); const Vec3 *a_s = a;
+  out->y = Min(a_s->y, b->y); out->z = Min(a_s->z, b->z); }
 static inline void Copy(Vec3 *out, const Vec3 *v) { out->x = v->x; out->y = v->y; out->z = v->z; }
 
 extern "C" void sub_main_0048078C(Unk_CollTree_0048078C *self, const Unk_CollChunk_0048078C *chunk) {

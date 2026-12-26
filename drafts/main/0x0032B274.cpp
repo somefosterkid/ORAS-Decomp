@@ -1,3 +1,4 @@
+//@flags: O2
 //! 0x0032B274 _ZN24Unk_main_vtable_005DC21CC2Ev
 #include "types.h"
 #include "Unk_main_vtable_005DC21C.h"
@@ -82,8 +83,12 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 typedef double f64;
 
 Unk_main_vtable_005DC21C::Unk_main_vtable_005DC21C() {
-    m_4.x = 0.7853982f;
-    m_4.y = 0.5235988f;
-    m_4.z = 2.0943952f;
-    m_4.w = 0.0f;
+    const f32 a = 0.7853982f;
+    const f32 b = 0.5235988f;
+    const f32 c = 2.0943952f;
+    const f32 d = 0.0f;
+    m_4.x = a;
+    m_4.y = b;
+    m_4.z = c;
+    m_4.w = d;
 }

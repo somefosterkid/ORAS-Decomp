@@ -52,9 +52,10 @@ static inline void TwinHeld(char * pcVar1, int iVar2, undefined4 uVar3, u8 iVar4
     *(undefined4 *)(iVar4 + 0x20) = uVar3;
 }
 
+static __forceinline int Step1(int iVar2) { if ( iVar2 != 0 ) { sub_DllKawaigari_00000A50 ( 0 ) ; } iVar2 = ( ( int ) data_DllKawaigari_0010CD64 ) ; sub_DllKawaigari_00000A58 ( * ( undefined4 * ) ( * ( int * ) ( ( ( int ) data_DllKawaigari_0010CD64 ) + 4 ) + 0xf8 ) , * ( undefined4 * ) ( * ( int * ) ( ( ( int ) data_DllKawaigari_0010CD64 ) + 4 ) + 0x14 ) ) ; return iVar2; }
 extern "C" undefined4 sub_DllKawaigari_0003F05C(u8 *param_1)
 {
-    u8 *param_1_c = param_1;
+    
     char *pcVar1;
     int iVar2;
     undefined4 uVar3;
@@ -69,11 +70,7 @@ extern "C" undefined4 sub_DllKawaigari_0003F05C(u8 *param_1)
     int *piVar12;
     int iVar13;
     iVar2 = sub_DllKawaigari_00000A48();
-    if (iVar2 != 0) {
-        sub_DllKawaigari_00000A50(0);
-    }
-    iVar2 = ((int)data_DllKawaigari_0010CD64);
-    sub_DllKawaigari_00000A58 (*(undefined4 *)(*(int *)(((int)data_DllKawaigari_0010CD64) + 4) + 0xf8), *(undefined4 *)(*(int *)(((int)data_DllKawaigari_0010CD64) + 4) + 0x14));
+    iVar2 = Step1(iVar2);
     uVar3 = sub_DllKawaigari_00000A60();
     sub_DllKawaigari_00000A68(uVar3,*(undefined4 *)(iVar2 + 0x14));
     if (*(int **)(iVar2 + 0x14) != (int *)0x0) {
@@ -126,7 +123,7 @@ extern "C" undefined4 sub_DllKawaigari_0003F05C(u8 *param_1)
     *(undefined4 *)(iVar2 + 0xc) = 0;
     pcVar1 = data_005F63E6;
     {
-        u8 *sb0 = param_1_c + 0x18;
+        u8 *sb0 = param_1 + 0x18;
         iVar4 = *(int *)(sb0 + 0x10);
         piVar12 = *(int **)(sb0 + 0x8);
         if (iVar4 != 0) {

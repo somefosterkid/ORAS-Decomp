@@ -134,7 +134,7 @@ extern "C" void sub_DllBattle_000C1DFC(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     u8 *temp_ip;
     u8 *temp_r0_6;
     if (sub_DllBattle_00071668(3U) == arg2) {
-        sp8[0] = sub_DllBattle_0004F878(arg1);
+        sp8[0] = sub_DllBattle_0004F878(arg2);
         var_r8 = 0;
         temp_r0 = sub_DllBattle_00020E2C(arg1_self, arg2);
         M2C_FIELD(sp8, s32 *, 0x4) = temp_r0;

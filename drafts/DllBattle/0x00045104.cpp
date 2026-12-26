@@ -36,7 +36,7 @@ bool Unk_DllBattle_vtable_000E57E0::f_00045104() {
         switch (vf25()) {
         case 0:
             if (m_12c) {
-FitGauge(field_154[1], m_models[1]);
+FitGauge(reinterpret_cast<Unk_DllBattle_Gfx *>(field_154[1]), m_models[1]);
             }
             m_models[1]->vf68(1, 0);
             field_6CC = 1;
@@ -46,8 +46,8 @@ FitGauge(field_154[1], m_models[1]);
             break;
         case 1:
             if (m_12c) {
-FitGaugeR(m_models[1], field_154[1]);
-FitGaugeR(m_models[3], field_154[3]);
+FitGaugeR(m_models[1], reinterpret_cast<Unk_DllBattle_Gfx *>(field_154[1]));
+FitGaugeR(m_models[3], reinterpret_cast<Unk_DllBattle_Gfx *>(field_154[3]));
             }
             m_models[1]->vf68(1, 0);
             m_models[3]->vf68(1, 0);

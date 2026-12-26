@@ -209,8 +209,8 @@ block_10:
     if (temp_s8_2 > temp_s18) {
         goto block_16;
     }
-    f32 val = M2C_FIELD((temp_r7 + 4), f32 *, 4);
-    temp_s11_2 = -((M2C_FIELD(temp_ip, f32 *, 0xC) * temp_s11) + (M2C_FIELD(temp_r7, f32 *, 4) * temp_s13)) - (val * temp_s15);
+    
+    temp_s11_2 = -((M2C_FIELD(temp_ip, f32 *, 0xC) * temp_s11) + (M2C_FIELD(temp_r7, f32 *, 4) * temp_s13)) - ((M2C_FIELD((temp_r7 + 4), f32 *, 4)) * temp_s15);
     temp_s11_2_c = temp_s11_2;
     if (!(temp_s11_2_c >= temp_s7_2)) {
         goto block_16;

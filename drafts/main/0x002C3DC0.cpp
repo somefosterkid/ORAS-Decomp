@@ -16,14 +16,16 @@ extern "C" u32 sub_main_002C57D8(u32 *handle, u8 *arg1, void *arg2, u32 size);
 
 extern "C" u32 sub_002C3DC0(u32 id, u32 count, void *arg2, void *data, u32 size, u32 arg5, u32 type, u32 arg7, u32 arg8)
 {
-    nn::nex::Unk_ScopedRecursiveMutexLock lock(&data_0066E880);
+    u32 arg7_l = arg7;
+    nn::nex::Unk_ScopedRecursiveMutexLock lock();
     if (!data_006172A8.m_1) {
         return 0xE0A113F8;
     }
-   if (arg2 != 0) {
+    if (arg2 != 0) {
         return 0xE10113EA;
     }
-    if (count <= 1 || count > 0x10 || (id != 0xFF && data == 0) || size < 8 || size > 0xFF) {
+    void * data_in = data;
+    if (count <= 1 || type > 0x10 || (id != 0xFF && data_in == 0) || size < 8 || size > 0xFF) {
         return 0xE10113FD;
     }
     if (type != 0 && type != 1 && type != 6 && type != 0xB) {
@@ -37,7 +39,7 @@ extern "C" u32 sub_002C3DC0(u32 id, u32 count, void *arg2, void *data, u32 size,
     if (data_006172A8.m_0) {
         type = data_006172A8.m_0;
     }
-    Unk_Result result = { sub_main_002C4560(data_0066E778, arg2, id, count, type, arg7, arg8) };
+    Unk_Result result = { sub_main_002C4560(data_0066E778, arg2, id, count, type, arg7_l, arg8) };
     bool failed = result.IsFailure();
     if (failed) {
         return result.m_value;

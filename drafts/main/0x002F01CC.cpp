@@ -4,6 +4,7 @@
 #include "Unk_main_vtable_005DB58C.h"
 
 bool Unk_main_vtable_005DB58C::ChangeAnim(const nw::gfx::ResAnimData *animData) {
+    const nw::gfx::ResAnimData *animData_s = animData;
     const f32 zero = 0.0f;
     m_AnimData = animData;
     m_Controller.m_StepFrame = 1.0f;
@@ -11,7 +12,7 @@ bool Unk_main_vtable_005DB58C::ChangeAnim(const nw::gfx::ResAnimData *animData) 
     m_Controller.m_EndFrame = animData->m_FrameSize;
     m_Controller.m_Frame.m_PreviousFrame = zero;
     m_Controller.m_Frame.m_Frame = zero;
-    switch (animData->m_LoopMode) {
+    switch (animData_s->m_LoopMode) {
     case 0:
         m_Controller.m_Policy = sub_003372A0;
         break;
@@ -23,11 +24,11 @@ bool Unk_main_vtable_005DB58C::ChangeAnim(const nw::gfx::ResAnimData *animData) 
     nw::gfx::AnimGroup *group = m_AnimGroup;
     vf4();
     bool bound = Bind(group);
-    nw::ut::ResizeArray(m_Results, animData->m_MemberCount);
+    nw::ut::ResizeArray(m_Results, animData_s->m_MemberCount);
     if (!m_59 && m_Work != 0) {
         m_Allocator->Free(m_Work);
         m_Work = 0;
-        if (animData->m_MemberCount != 0) {
+        if (animData_s->m_MemberCount != 0) {
             m_Work = m_Allocator->Alloc(GetWorkSize(), 4);
             sub_002F09AC(this);
         }

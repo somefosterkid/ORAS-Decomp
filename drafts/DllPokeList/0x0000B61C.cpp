@@ -144,7 +144,7 @@ extern "C" s32 sub_DllPokeList_0000B61C(PokeListCursor *m)
             sub_DllPokeList_00008C88(m, &p);
             sub_DllPokeList_00008304(m->m_24, m->m_1c->m_bytes[0x41]);
             m->m_40++;
-            break;
+            return 0;
         }
     case 1:
         sub_DllPokeList_00007B30(m);
@@ -176,7 +176,7 @@ extern "C" s32 sub_DllPokeList_0000B61C(PokeListCursor *m)
         if (sub_DllPokeList_00007FEC(m, 1, 1) != 0) {
             sub_DllPokeList_00008A40(m);
             m->m_40 = 3;
-            return 0;
+            break;
         }
         if (sub_DllPokeList_00007BDC(m) != 6) {
             sub_DllPokeList_000081E8(m, &data_DllPokeList_000110D4);
@@ -184,7 +184,7 @@ extern "C" s32 sub_DllPokeList_0000B61C(PokeListCursor *m)
             return 0;
         }
         if (sub_DllPokeList_00007F78(m, 1) != 0) {
-            break;
+            return 0;
         }
         return 0;
     case 2:
@@ -209,7 +209,7 @@ extern "C" s32 sub_DllPokeList_0000B61C(PokeListCursor *m)
             break;
         case 4:
         case 5:
-            break;
+            return 0;
         }
         break;
     case 3:
@@ -220,7 +220,6 @@ extern "C" s32 sub_DllPokeList_0000B61C(PokeListCursor *m)
             sub_DllPokeList_0000817C(m, 0, slot);
             PokeListResetPos(m, data_DllPokeList_000112C0);
         }
-        break;
     }
     return 0;
 }

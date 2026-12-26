@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBattle:0x0008F290 sub_DllBattle_0008F290
 #include "types.h"
 #include "InlineCopy.h"
@@ -129,10 +130,11 @@ extern "C" void sub_DllBattle_0008F290(void *arg0, u8 *arg1, u8 *arg2) {
     twinVec[7] = 0;
     twinVec[8] = 0;
     sub_DllBattle_00001C90(arg0, &twinVec[0], 0x20, 1);
-    sub_DllBattle_00000578(arg0, &sp28, 1);
-    sub_DllBattle_00001C50(arg0, &twinVec[11], 1);
+    void *arg0_in1 = arg0;
+    sub_DllBattle_00000578(arg0_in1, &sp28, 1);
+    sub_DllBattle_00001C50(arg0_in1, &twinVec[11], 1);
     M2C_UNK32 *sp2C_at = &sp2C;
-    sub_DllBattle_00001C68(arg0, sp2C_at, 1);
+    sub_DllBattle_00001C68(arg0_in1, sp2C_at, 1);
     sp3C = (arg1 + (temp_r4 * 4));
     temp_sl = M2C_FIELD((arg1 + (temp_r4 * 4)), s32 *, 0x328);
     var_sb = 0;

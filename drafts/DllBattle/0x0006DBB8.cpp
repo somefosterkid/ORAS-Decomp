@@ -45,6 +45,7 @@ static __forceinline Unk_DllBattle_PokeParam *GetMember(const Unk_DllBattle_Swap
 
 extern "C" void sub_DllBattle_0006DBB8(Unk_DllBattle_SwapCtx *ctx, u32 side, u8 idxA, u8 idxB, s32 silent) {
     u32 side_c = side;
+    u8 idxB_c = idxB;
     u32 side_l = side_c;
     u32 side_s = side_l;
     Unk_DllBattle_SwapParties *parties = ctx->m_8;
@@ -53,7 +54,7 @@ extern "C" void sub_DllBattle_0006DBB8(Unk_DllBattle_SwapCtx *ctx, u32 side, u8 
     }
     Unk_DllBattle_SwapParty &party = parties->m_parties[side_l];
     u8 slotA = FindSlot(ctx->m_4, side_l, idxA);
-    u8 slotB = FindSlot(ctx->m_4, side_l, idxB);
+    u8 slotB = FindSlot(ctx->m_4, side_l, idxB_c);
     u8 slotA_in = slotA;
     Unk_DllBattle_SwapBoard &board = ctx->m_120c;
     Unk_DllBattle_SwapEntry &entryA = board.m_entries[slotA_in];
@@ -69,12 +70,12 @@ extern "C" void sub_DllBattle_0006DBB8(Unk_DllBattle_SwapCtx *ctx, u32 side, u8 
     if (entryB.m_2 != 0x1F) {
         board.m_lookup.At(entryB.m_2) = slotB;
     }
-    SwapMembers(party, idxA, idxB);
+    SwapMembers(party, idxA, idxB_c);
     if (silent == 0) {
         void* v_c5 = ctx->m_c;
         sub_DllBattle_00071F78(v_c5, 0x4C, side_l, slotA_in, slotB);
         Unk_DllBattle_PokeParam *monA = GetMember(party, idxA);
-        Unk_DllBattle_PokeParam *monB = GetMember(party, idxB);
+        Unk_DllBattle_PokeParam *monB = GetMember(party, idxB_c);
         if (sub_DllBattle_0007A934(monA, 0xD) != 0) {
             monA->m_166[1] |= 0x10;
         }

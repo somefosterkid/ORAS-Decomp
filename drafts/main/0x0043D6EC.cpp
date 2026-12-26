@@ -33,7 +33,7 @@ extern "C" undefined4 sub_main_0043D6EC(u8 *param_1)
      !Bit(*(uint *)(param_1 + 0x50))) {
     {
         undefined4 auStack_20 [4];
-        u8 *sb0 = param_1 + 0x44;
+        undefined4 uPad;
         int h = piVar5[0x69];
         undefined4 w0 = *(undefined4 *)((param_1 + 0x44) + 0x0);
         undefined4 w1 = *(undefined4 *)((param_1 + 0x44) + 0x4);
@@ -42,6 +42,7 @@ extern "C" undefined4 sub_main_0043D6EC(u8 *param_1)
         auStack_20[2] = w1_t24;
         auStack_20[3] = w2;
         auStack_20[0] = w0;
+        auStack_20[1] = uPad;
         uVar4 = sub_main_0044212C(h, auStack_20, 0);
     }
     return uVar4;

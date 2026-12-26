@@ -25,6 +25,7 @@ extern "C" undefined4 sub_DllBag_00011898(int param_1)
     undefined4 uVar3;
     code *pcVar4;
     bool bVar5;
+    int kHeld5 = 5;
     {
         int sb0 = param_1 + 0x8;
         bVar5 = *(int *)(*(int *)(sb0 + 0x0) + 0x24) != 0;
@@ -62,7 +63,7 @@ LAB_0001190c:
         iVar1 = (*pcVar4)();
         *(int *)(sb0 + 0x38) = iVar1;
         if (iVar1 == 0x4d) {
-            uVar3 = 5;
+            uVar3 = kHeld5;
         } else if (iVar1 == 0x26) {
             uVar3 = 1;
         } else if (iVar1 == 0x28) {

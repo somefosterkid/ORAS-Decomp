@@ -180,7 +180,7 @@ extern "C" s32 sub_DllBattle_0001FBD4(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s8
     if (M2C_FIELD(slot, u8 **, 0x84) == 0) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
-    u8 * arg0_in = arg0;
+    u8 * arg0_in = arg2;
     u8 *ent = M2C_FIELD(slot, u8 **, 0x84);
     sub_DllBattle_000718D0();
     sub_DllBattle_0007180C(2, M2C_FIELD(ent, u8 *, 0x19));

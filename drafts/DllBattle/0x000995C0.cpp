@@ -10,7 +10,7 @@ extern "C" u8 *sub_DllBattle_00000208(void *device, u32 i);
 extern "C" void sub_DllBattle_00000240(int id, int a, int b, int c);
 extern "C" s32 sub_DllBattle_00000248(u8 *pad, u32 mask, s32 a2);
 extern "C" void sub_DllBattle_00001610(Unk_DllBattle_vtable_000E5BC8_Poly *list);
-extern "C" void sub_DllBattle_000016E8(Unk_main_LytUtil &lyt, gfl::grp::RenderTargetController *ctrl, u32 a2, u32 a3, u32 a4);
+extern "C" void sub_DllBattle_000016E8(app::util::LytUtil &lyt, gfl::grp::RenderTargetController *ctrl, u32 a2, u32 a3, u32 a4);
 extern "C" void sub_DllBattle_00001708(Unk_Tiny65_E *cursor, u32 i);
 extern "C" s32 sub_DllBattle_00001B80(Unk_DllBattle_vtable_000E5BC8_Poly *list);
 extern "C" s32 sub_DllBattle_00001B98(Unk_DllBattle_vtable_000E5BC8_Poly *list);

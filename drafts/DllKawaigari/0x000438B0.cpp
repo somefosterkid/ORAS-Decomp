@@ -135,7 +135,6 @@ extern "C" u8 *sub_DllKawaigari_000438B0(u8 *arg0, s32 arg1, void *arg2, s32 arg
     u8 **var_r6;
     u8 *temp_r0;
     u8 *temp_r0_5;
-
     temp_r0 = arg0_c + 0xC;
     M2C_FIELD(arg0_c, f32 *, 0) = (f32) M2C_FIELD(&arg4, f32 *, 8);
     M2C_FIELD(arg0_c, f32 *, 0xA0) = 0.0f;
@@ -147,10 +146,10 @@ extern "C" u8 *sub_DllKawaigari_000438B0(u8 *arg0, s32 arg1, void *arg2, s32 arg
     M2C_FIELD(arg0_c, f32 *, 8) = (f32) M2C_FIELD(&arg4, f32 *, 0xC);
     M2C_FIELD(arg0_c, s32 *, 0xC) = arg1;
     M2C_FIELD(temp_r0, s32 *, 8) = arg3;
-M2C_FIELD(temp_r0, s32 *, 4) = (s32) (arg2);
-    M2C_FIELD(arg0_c, M2C_UNK32 *, 0x18) = (M2C_UNK32) M2C_FIELD(&arg1, M2C_UNK32 *, 0);
+    M2C_FIELD(temp_r0, s32 *, 4) = (s32) (arg2);
+    M2C_FIELD(arg0_c, M2C_UNK32 *, 0x18) = (M2C_UNK32) M2C_FIELD(&arg3, M2C_UNK32 *, 0);
     M2C_FIELD((arg0_c + 0x18), f32 *, 4) = (f32) M2C_FIELD(&arg4, f32 *, 4);
-    M2C_FIELD(arg0_c, s32 *, 0x60) = 0;
+    M2C_FIELD(temp_r0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0_c, s32 *, 0x64) = 0;
     u8* a_33 = arg0_c;
     M2C_FIELD(a_33, s32 *, 0x68) = 0;

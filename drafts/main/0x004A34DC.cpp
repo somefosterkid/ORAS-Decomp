@@ -185,14 +185,17 @@ static inline void AddB(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C
 }
 
 extern "C" void sub_main_004A34DC(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2) {
+    s16 slot5;
+    Unk_main_vtable_005DE60C * a1_l = a1;
+    Unk_main_vtable_005DE60C * a2_l = a2;
     if (self->m_1418.m_4[12] != -1) {
-        AddA(self, a1, a2);
+        AddA(self, a1_l, a2_l);
     } else if (self->m_1418.m_4[13] != -1) {
-        AddB(self, a1, a2);
+        AddB(self, a1_l, a2_l);
     } else if (NoneBut<4>(self->m_1418.m_4)) {
-        sub_main_004A116C(self, a1, a2);
+        sub_main_004A116C(self, a1_l, a2_l);
     } else if (NoneBut<5>(self->m_1418.m_4)) {
-        sub_main_004A1E6C(self, a1, a2, 2);
+        sub_main_004A1E6C(self, a1_l, a2_l, 2);
     } else {
         s16 slot6 = self->m_1418.m_4[6];
         s16 slot3 = self->m_1418.m_4[3];
@@ -201,10 +204,10 @@ extern "C" void sub_main_004A34DC(Unk_main_vtable_005E1C5C *self, Unk_main_vtabl
             has = 0;
         }
         if (slot3 == -1 && has) {
-            sub_main_004A3090(self, a1, a2);
-            sub_main_004A3DAC(self, a1, a2);
+            sub_main_004A3090(self, a1_l, a2_l);
+            sub_main_004A3DAC(self, a1_l, a2_l);
         } else {
-            s16 slot5 = self->m_1418.m_4[5];
+            slot5 = self->m_1418.m_4[5];
             Unk_main_DressUpPartTable *table = self->m_8;
             s32 full = 1;
             if (slot5 == -1) {
@@ -215,12 +218,12 @@ extern "C" void sub_main_004A34DC(Unk_main_vtable_005E1C5C *self, Unk_main_vtabl
                 full = 0;
             }
             if (slot3 == -1 && full) {
-                sub_main_004A1E6C(self, a1, a2, 2);
-                sub_main_004A3DAC(self, a1, a2);
+                sub_main_004A1E6C(self, a1_l, a2_l, 2);
+                sub_main_004A3DAC(self, a1_l, a2_l);
             } else if (NoneBut2<8, 7>(self->m_1418.m_4)) {
-                sub_main_004A3BDC(self, a1, a2);
+                sub_main_004A3BDC(self, a1_l, a2_l);
             } else {
-                sub_main_004A387C(self, a1, a2);
+                sub_main_004A387C(self, a1_l, a2_l);
             }
         }
     }

@@ -85,7 +85,7 @@ extern "C" s32 sub_main_004EC88C(u8 *, s8, s32, int, int);
 extern "C" s32 sub_main_004EC928(u8 *, s8, int, s16 * *, s16 * *);
 extern "C" s16 sub_main_004EC988(u8 *, s8, int, int, int);
 
-static __forceinline s16 FindStride8(u8 *sl, s8 mode, s32 r6, s16 spC, s32 flag) {
+static __forceinline s16 FindStride8(u8 *const &sl, s8 mode, s32 r6, s16 spC, s32 flag) {
     s16 spC_in = spC;
     u8 * sl_in = sl;
     s16 found = -1;
@@ -147,22 +147,24 @@ extern "C" s16 sub_main_0047E624(u8 *arg0) {
         s32 r6 = sub_main_0047EFA4(self->m_18, (u8 *)&self->m_1c, self->m_19, &sp10, &spC, &sp14, &sp18);
         s8 mode = self->m_18;
         u16 h26 = M2C_FIELD(arg0, u16 *, 0x26);
-        Unk_main_vtable_005E1144 * self_in = self;
+        u8 *arg0_in1 = arg0;
+        u16 *at1 = &M2C_FIELD(arg0_in1, u16 *, 0x1c);
         if (mode == 0 && h26 == 0x29) {
-            s8 idx = self_in->m_19;
-            if (idx == 2) {
-                return (s16)(M2C_FIELD(arg0, u16 *, 0x1c) + 0x5f);
+            s8 idx = self->m_19;
+            switch (idx) {
+            case 2:
+                return (s16)(*at1 + 0x5f);
             }
-            if (idx == 5) {
+            if (idx != 5) {
+            } else {
                 return 0x5f;
             }
         }
         if (mode != 0 && h26 == 0x1E) {
             s8 idx = self->m_19;
             if (idx == 2) {
-                return (s16)(M2C_FIELD(arg0, u16 *, 0x1c) + 0xe5);
-            }
-            if (idx == 5) {
+                return (s16)(*at1 + 0xe5);
+            } else if (idx == 5) {
                 return 0xe5;
             }
         }
@@ -201,8 +203,6 @@ extern "C" s16 sub_main_0047E624(u8 *arg0) {
             break;
         case 7:
             result = FindStride6(sl, mode, r6, 7);
-            break;
-        default:
             break;
         }
     }

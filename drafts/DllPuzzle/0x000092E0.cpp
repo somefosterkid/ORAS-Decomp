@@ -62,8 +62,12 @@ static __forceinline void InitDesc(Unk_Rec52_DllPuzzle_000008F8 *desc)
     desc->m_30 = 0;
 }
 
-extern "C" void sub_DllPuzzle_000092E0(Unk_DllPuzzle_this_000092E0 *self)
-{
+extern "C" void sub_DllPuzzle_000092E0(Unk_DllPuzzle_this_000092E0 *self) {
+    void *r_;
+    u32 id;
+    void *table;
+    void *entry;
+    Unk_DllPuzzle_this_000092E0 *self_in;
     u32 elems[2][25];
     sub_DllPuzzle_00000528(elems, data_DllPuzzle_0000BEC8, sizeof(elems[0]), 2);
     elems[0][0] = 0x400;
@@ -82,18 +86,18 @@ extern "C" void sub_DllPuzzle_000092E0(Unk_DllPuzzle_this_000092E0 *self)
         InitRec(&rec, elems[0]);
         sub_DllPuzzle_000008C8(self->m_30, self->m_C, &rec, 0);
     }
-    void * r_ = sub_DllPuzzle_000008D0(self->m_30, 0xf1);
+    r_ = sub_DllPuzzle_000008D0(self->m_30, 0xf1);
     static_cast<Unk_DllPuzzle_Host_000092E0 *>(self->m_30)->vf2();
-    u32 id = sub_DllPuzzle_000002C8(r_);
-    void *table = sub_DllPuzzle_000008D8(id);
-    void *entry = sub_DllPuzzle_000008E8(table, sub_DllPuzzle_000008E0(id, 1));
+    id = sub_DllPuzzle_000002C8(self->m_14);
+    table = sub_DllPuzzle_000008D8(id);
+    entry = sub_DllPuzzle_000008E8(table, sub_DllPuzzle_000008E0(id, 1));
     Unk_Rec52_DllPuzzle_000008F8 desc;
     InitDesc(&desc);
     Unk_DllPuzzle_Params_000092E0 params;
     params.m_0 = 0;
     params.m_4 = 1;
     params.m_8 = 0.0f;
-      params.m_C = 1.0f;
+    params.m_C = 1.0f;
     params.m_10 = 4;
     params.m_14 = 0;
     desc.m_20 = sub_DllPuzzle_000008F0(entry, &params);
@@ -101,11 +105,11 @@ extern "C" void sub_DllPuzzle_000092E0(Unk_DllPuzzle_this_000092E0 *self)
     params.m_10 = 1;
     sub_DllPuzzle_000008F8(self->m_30, self->m_8, self->m_C, 8, &desc, &desc, 0);
     Unk_DllPuzzle_Item_000092E0 item;
-    Unk_DllPuzzle_this_000092E0 * self_in = self;
+    self_in = self;
     sub_DllPuzzle_00000900(&item);
     item.m_0 = 7;
-    item.m_4 = 1;
     item.m_8 = 5;
+    item.m_4 = 1;
     item.m_C = 0;
     sub_DllPuzzle_00000908(self_in->m_30, self_in->m_8, self_in->m_C, &item, id, 0);
     sub_DllPuzzle_00000910(self_in->m_30, self_in->m_8, self_in->m_C, id);

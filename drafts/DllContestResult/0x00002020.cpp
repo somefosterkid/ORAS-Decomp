@@ -25,11 +25,12 @@ extern "C" void sub_DllContestResult_00002020(u8 *arg0) {
     u8 *arg0_s = arg0;
     u32 i;
     u32 j;
+    ContestResultEntry *tbl = data_DllContestResult_00004140;
 
     i = 0;
     do {
         u8 *p4 = M2C_FIELD(arg0, u8 **, 4);
-        const ContestResultEntry &e = data_DllContestResult_00004140[i];
+        const ContestResultEntry &e = tbl[i];
         Words4 b;
         b.w[0] = e.b0;
         b.w[1] = e.b1;

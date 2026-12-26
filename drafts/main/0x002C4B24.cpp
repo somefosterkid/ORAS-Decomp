@@ -20,13 +20,7 @@ extern u32 data_005A3CDC[];
 extern u8 data_006172A8[];
 extern "C" int sub_main_002C4B24(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4, uint param_5,int param_6)
 {
-    undefined4 param_1_l = param_1;
-    undefined4 param_2_l = param_2;
-    undefined4 param_3_l = param_3;
-    int param_4_l = param_4;
-    uint param_5_l = param_5;
-    int param_6_l = param_6;
-    int param_6_c = param_6_l;
+    int param_6_c = param_6;
     
     void *uVar1;
     bool iVar2;
@@ -41,13 +35,13 @@ extern "C" int sub_main_002C4B24(undefined4 param_1,undefined4 param_2,undefined
     int auStack_30 [2];
     undefined4 uStack_28;
     uVar1 = *(void * *)&data_0066E880;
-    sub_main_00160294(data_0066E880, param_2_l, param_3_l, param_4_l);
+    sub_main_00160294(data_0066E880, param_2, param_3, param_4);
     iVar2 = ((int)data_006172A8);
     iVar4 = ((int)0xE0A113F8);
-    if (((*(char *)(((int)data_006172A8) + 1) != '\0') && (iVar4 = ((int)0xE10113FD), param_4_l != 0)) && (param_5_l <= 0xD)) {
+    if (((*(char *)(((int)data_006172A8) + 1) != '\0') && (iVar4 = ((int)0xE10113FD), param_4 != 0)) && (param_5 <= 0xD)) {
         uStack_64[2] = 0x421;
-        if (param_5_l != 0) {
-            uStack_64[2] = (undefined2)(1 << (param_5_l - 1 & 0xff));
+        if (param_5 != 0) {
+            uStack_64[2] = (undefined2)(1 << (param_5 - 1 & 0xff));
         }
         uStack_64[1] = 2;
         puStack_70 = (undefined2 *)*data_005A3CDC;
@@ -81,9 +75,9 @@ extern "C" int sub_main_002C4B24(undefined4 param_1,undefined4 param_2,undefined
         } else {
             uStack_28 = *(undefined4 *)(iVar2 + 0xc);
             puStack_70 = uStack_64;
-            iStack_6c = param_4_l;
-            uStack_68 = param_3_l;
-            iVar4 = sub_main_002C5D70(&uStack_28,puVar5,param_1_l,param_2_l);
+            iStack_6c = param_4;
+            uStack_68 = param_3;
+            iVar4 = sub_main_002C5D70(&uStack_28,puVar5,param_1,param_2);
             if (puVar5 != (undefined2 *)0x0) {
                 armintr_svc35();
             }

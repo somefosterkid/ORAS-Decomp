@@ -26,13 +26,14 @@ static __forceinline double FromQ(s32 v, s32 bits) {
 
 extern "C" s32 sub_DllKawaigari_0000D548(const Unk_DllKawaigari_Contour *contour, s32 idx, s16 *nx, s16 *ny)
 {
-  s16 * nx_l = nx;
-  s16 * ny_l = ny;
+    s16 * nx_l = nx;
+    s16 * ny_l = ny;
     s16 *nx_c = nx_l;
-    const Unk_DllKawaigari_Point16 &p = ContourPoint(contour, idx);
+    s32 h1 = idx;
+    const Unk_DllKawaigari_Point16 &p = ContourPoint(contour, h1);
     s32 pxq = p.x;
     s32 pyq = p.y;
-    const Unk_DllKawaigari_ContourLink *link = &contour->m_links[idx];
+    const Unk_DllKawaigari_ContourLink *link = &contour->m_links[h1];
     double px = FromQ(pxq, 7);
     double py = FromQ(pyq, 7);
     const Unk_DllKawaigari_Point16 &q = ContourPoint(contour, link->m_prev8);
@@ -45,23 +46,25 @@ extern "C" s32 sub_DllKawaigari_0000D548(const Unk_DllKawaigari_Contour *contour
     s32 rxq = r.x;
     s32 ryq = r.y;
     double bx = FromQ(rxq, 7) - px;
-    double by = FromQ(ryq, 7) - py;
+    double by = FromQ((s16)ryq, 7) - py;
     double lb = sqrt(bx * bx + by * by);
-    double sx = lb * ax + la * bx;
+    double h6 = (double) (-(lb * ax + la * bx));
     double m = fabs(((double) (lb * ay + la * by)));
-    if (fabs(((double) (-sx))) <= m) {
+    if (fabs((h6)) <= m) {
     } else {
-        m = fabs(((double) (-sx)));
+        m = fabs(((double) (-(lb * ax + la * bx))));
     }
     double ux;
     double uy;
+    double h5 = by;
     if (m < 1e-10) {
+        double h4 = h5;
         if (la >= lb) {
             ax = ax;
-            ay = la >= lb ? ay : by;
+            ay = la >= lb ? ay : h5;
         } else {
             ax = bx;
-            ay = la >= lb ? ay : by;
+            ay = la >= lb ? ay : h4;
         }
         if ((m = fabs(ax)) >= fabs(ay)) {
         } else {
@@ -73,10 +76,13 @@ extern "C" s32 sub_DllKawaigari_0000D548(const Unk_DllKawaigari_Contour *contour
         }
         ux = ay / m;
     } else {
-        ux = ((double) (lb * ay + la * by)) / m;
-        uy = ((double) (-sx)) / m;
+        ux = ((double) (lb * ay + la * h5)) / m;
+        double h2 = m;
+        double h0 = h2;
+        uy = ((double) (-(lb * ax + la * bx))) / h0;
     }
     *nx_c = ToQ14(ux);
-    *ny_l = ToQ14(uy);
+    s32 h3 = ToQ14(uy);
+    *ny_l = h3;
     return 0;
 }

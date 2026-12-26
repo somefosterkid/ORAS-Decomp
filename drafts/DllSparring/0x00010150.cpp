@@ -83,8 +83,8 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 
-static __forceinline void Part1(u8 *val_1, s32 val_2, s32 temp_r6_1) { u8 *temp_r3; temp_r3 = val_1 + ( val_2 * 0x1B4 ) + ( temp_r6_1 * 8 ) ; if ( ! ( * temp_r3 == 0 ) ) { * temp_r3 = 0 ; } }
-extern "C" void sub_DllSparring_00010150(u8 *arg0, s32 arg1, u8 *arg2) {
+static __forceinline void Part1(u8 *val_1, const s32 &val_2, u8 temp_r6_1) { u8 *temp_r3; temp_r3 = val_1 + ( val_2 * 0x1B4 ) + ( temp_r6_1 * 8 ) ; if ( ! ( * temp_r3 == 0 ) ) { * temp_r3 = 0 ; } }
+static void sub_DllSparring_00010150_body(u8 *arg0, s32 arg1, u8 *arg2, s32 k0) {
     u8 *arg0_s = arg0;
     s32 temp_r1;
     s32 temp_r6;
@@ -92,20 +92,19 @@ extern "C" void sub_DllSparring_00010150(u8 *arg0, s32 arg1, u8 *arg2) {
     u8 *temp_r1_2;
     u8 *temp_r3;
     u8 *temp_r0;
-    {
-        s32 rc = M2C_FIELD(arg2, s32 *, 4);
-        temp_r1 = rc;
-    }
+    temp_r1 = M2C_FIELD(arg2, s32 *, 4);
     if (!(temp_r1 != -1)) {
-        var_r1 = 0;
+        var_r1 = k0;
         goto loop_5;
     }
     {
-        u8 * rc = M2C_FIELD(arg0, u8 * *, 0x20) + (M2C_FIELD(arg2, s32 *, 0) * 0x1B4) + (temp_r1 * 0x28);
-        temp_r1_2 = rc;
+        u8 * held1 = M2C_FIELD(arg0, u8 * *, 0x20);
+        s32 held2 = M2C_FIELD(arg2, s32 *, 0);
+        
+        temp_r1_2 = (held1 + (held2 * 0x1B4) + (temp_r1 * 0x28));
     }
     if (!(*temp_r1_2 == 0)) {
-        *temp_r1_2 = 0;
+        int const &c0 = 0; *temp_r1_2 = c0;
     }
     goto block_8;
 loop_5:
@@ -117,12 +116,13 @@ loop_5:
     }
 block_8:
     if (!(M2C_FIELD(arg2, u8 *, 8) == 0)) {
-        {
-            u8 * rc = M2C_FIELD(arg0_s, u8 **, 0x1C);
-            temp_r0 = rc;
-        }
-        M2C_FIELD(temp_r0, s32 *, 0x48) = 0;
-        M2C_FIELD(temp_r0, s8 *, 0x84) = 1;
+        temp_r0 = M2C_FIELD(arg0_s, u8 **, 0x1C);
+        s32 const &c1 = 0; M2C_FIELD(temp_r0, s32 *, 0x48) = c1;
+        s8 const &c2 = 1; M2C_FIELD(temp_r0, s8 *, 0x84) = c2;
     }
     return;
+}
+
+extern "C" void sub_DllSparring_00010150(u8 *arg0, s32 arg1, u8 *arg2) {
+    sub_DllSparring_00010150_body(arg0, arg1, arg2, 0);
 }

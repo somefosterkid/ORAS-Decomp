@@ -35,8 +35,10 @@ static __forceinline void SetPane(Board *self, const int &screen, const int &pan
 static __forceinline void ShowDate(Board *self, int year, int month, int day)
 {
     sub_DllTrialHouseResult_000002B8(self->m_4, 0, year, 4, 0, 1);
-    sub_DllTrialHouseResult_000002B8(self->m_4, 1, month, 2, 2, 1);
-    sub_DllTrialHouseResult_000002B8(self->m_4, 2, day, 2, 2, 1);
+    s32 kept = 2;
+sub_DllTrialHouseResult_000002B8(self->m_4, 1, month, 2, kept, 1);
+    s32 kept_2 = 2;
+sub_DllTrialHouseResult_000002B8(self->m_4, kept_2, day, 2, 2, 1);
 }
 
 extern "C" void sub_DllTrialHouseResult_00001578(Board *self, s32 type, s32 rank, Unk_DllTrialHouseResult_data_00001578 *data, Unk_main_Heap *heap)

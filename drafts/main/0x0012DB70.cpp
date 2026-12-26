@@ -125,7 +125,7 @@ block_5:
     goto block_10;
 block_6:
     if (!(arg2 == 0)) {
-        if (arg2 == 1) {
+        if (arg3 == 1) {
             goto block_9;
         }
         goto block_5;

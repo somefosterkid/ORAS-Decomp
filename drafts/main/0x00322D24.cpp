@@ -1,9 +1,6 @@
 //! 0x00322D24 sub_main_00322D24
 #include "types.h"
-#include "nw_ut_LinkIter.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include "nw/lyt/Pane.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -26,8 +23,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -49,17 +45,17 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH_STORE(addr) (0)
 
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -81,25 +77,20 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+using nw::lyt::Pane;
+using nw::lyt::PaneList;
 
-
-extern "C" void sub_main_00322D24(u8 *arg0, s32 arg1) {
-    u8 *arg0_s = arg0;
-    s32 var_r0;
-    u8 *var_r4;
-    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x40)(arg0);
-    var_r0 = M2C_FIELD(arg0, u8 *, 0xB7) & 1;
-    if (var_r0 != 0) {
-        var_r0 = 1;
+extern "C" void sub_main_00322D24(Pane *self, u32 option) {
+    self->Slot40();
+    s32 visible = self->m_flag & 1;
+    if (visible != 0) {
+        visible = 1;
     }
-    if (!(arg1 & ~var_r0 & 1)) {
-        var_r4 = M2C_FIELD(arg0, u8 **, 0x14);
-        if (var_r4 != (arg0 + 0x14)) {
-            do {
-                s32 val = 4;
-                M2C_FIELD(M2C_FIELD(var_r4, u8 **, -4), s32 (**)(u8 *, s32), 0x3C)(var_r4 - val, arg1);
-                var_r4 = M2C_FIELD(var_r4, u8 **, 0);
-            } while (nw::ut::LinkIter<u8>(var_r4) != nw::ut::LinkIter<u8>((arg0_s + 0x14)));
+    if (!(option & ~visible & 1)) {
+        for (PaneList::Iterator it = self->m_children.GetBeginIter(); it != self->m_children.GetEndIter(); ++it) {
+            Pane &child = *it;
+            u8 *obj = reinterpret_cast<u8 *>(&child);
+            M2C_FIELD(M2C_FIELD(obj, u8 **, 0), void (**)(u8 *, u32), 0x3C)(obj, option);
         }
     }
 }

@@ -127,7 +127,8 @@ extern "C" void sub_main_00352B5C(Unk_main_GridCursor *self) {
                     sub_main_003471BC(self->m_b0, 0);
                 }
                 target = &self->m_ec;
-                *target = self->m_8c - DivStub(self->m_c8, self->m_9e) * self->m_90 - 1;
+                Unk_main_GridCursor * arg2_1 = self;
+                *target = self->m_8c - DivStub(self->m_c8, arg2_1->m_9e) * self->m_90 - 1;
                 Part1(self->m_d4, self->m_c8, self->m_9e, self->m_104, self);
             }
         }

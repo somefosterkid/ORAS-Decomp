@@ -1,4 +1,4 @@
-//@flags: fpregO2
+//@flags: O2
 //! 0x0056BEE8 sub_main_0056BEE8
 #include "types.h"
 
@@ -19,8 +19,7 @@ extern "C" void sub_main_0056BEE8(int *param_1)
     if (param_1_s != (int *)0x0) {
         puVar2 = (undefined4 *)*param_1_s;
         puVar3 = (undefined4 *)param_1_s[1];
-        undefined4 * puVar2_t55 = puVar2;
-        puVar1 = puVar2_t55;
+        puVar1 = puVar2;
         if (puVar2 != puVar3) {
             undefined4 * puVar2_in = puVar2;
             do {

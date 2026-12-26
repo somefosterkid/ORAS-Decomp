@@ -161,7 +161,13 @@ sw0_0:
         var_r0 = sub_main_0019C498(var_r0, sub_main_0012BC9C(temp_r6));
     }
     sub_main_00108D40(temp_r6, var_r0);
-    temp_r1 = M2C_FIELD(arg0, u8 **, 0x1C);
+    {
+        {
+            u8 * *g_1c = &M2C_FIELD(arg0, u8 **, 0x1C);
+            u8 * rc = (*g_1c);
+            temp_r1 = rc;
+        }
+    }
     temp_r1_c = temp_r1;
     temp_ip = temp_r1_c + 0x2C;
     temp_r1_2 = M2C_FIELD(temp_r1_c, s32 *, 0x2C);
@@ -185,20 +191,22 @@ block_20:
     f32 fc = M2C_FIELD(temp_ip, f32 *, 8);
     f32 fd = M2C_FIELD(temp_ip, f32 *, 0xC);
     f32 fe = M2C_FIELD(temp_ip, f32 *, 0x10);
-    M2C_FIELD(var_r0, s32 *, 0x18) = temp_r1_2;
-    M2C_FIELD(var_r0, f32 *, 0x1C) = fa;
-    M2C_FIELD(var_r0, f32 *, 0x20) = fb;
-    M2C_FIELD(var_r0, f32 *, 0x24) = fc;
-    M2C_FIELD(var_r0, f32 *, 0x28) = fd;
-    M2C_FIELD(var_r0, f32 *, 0x2C) = fe;
-    M2C_FIELD(var_r0, u8 *, 0x30) = (u8) M2C_FIELD(temp_r1_c, u8 *, 1);
-    M2C_FIELD(var_r0, s8 *, 0x31) = one;
+    u8 *part = var_r0 + 0x18;
+    M2C_FIELD(part, s32 *, 0x0) = temp_r1_2;
+    M2C_FIELD(part, f32 *, 0x4) = fa;
+    M2C_FIELD(part, f32 *, 0x8) = fb;
+    M2C_FIELD(part, f32 *, 0xC) = fc;
+    M2C_FIELD(part, f32 *, 0x10) = fd;
+    M2C_FIELD(part, f32 *, 0x14) = fe;
+    M2C_FIELD(part, u8 *, 0x18) = (u8) M2C_FIELD(temp_r1_c, u8 *, 1);
+    M2C_FIELD(part, s8 *, 0x19) = one;
     M2C_FIELD(var_r0, s32 **, 0x40) = var_r5;
     goto block_28;
 sw0_1:
     temp_r0_2 = sub_main_0052B1FC(M2C_FIELD(arg1, s32 *, 0x18));
     M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32), 0x20)(temp_r0_2, 1);
-    M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32, s32), 0x18)(temp_r0_2, 0, 0);
+    u8 ** temp_r0_2_in = temp_r0_2;
+    M2C_FIELD(*temp_r0_2_in, s32 (**)(u8 **, s32, s32), 0x18)(temp_r0_2_in, 0, 0);
     goto block_28;
 sw0_2:
     temp_r7 = M2C_FIELD(arg1, void **, 0x18);
@@ -214,7 +222,7 @@ sw0_2:
 block_25:
     sub_main_00108D40(temp_r7, var_r6);
     M2C_FIELD(var_r6, u8 **, 0x1C) = (u8 *) M2C_FIELD(arg0, u8 **, 0x1C);
-    sub_main_0016A720(M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x1C), s32 *, 0) + 0x1C800 + 0xD4, 6);
+    sub_main_0016A720(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), s32 *, 0) + 0x1C800 + 0xD4, 6);
     sub_main_0016A720(M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x1C), s32 *, 0) + 0x1C800 + 0xD4, 0x73);
     goto block_28;
 sw0_3:
@@ -238,7 +246,8 @@ sw0_5:
     sub_main_0044E358(M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x1C), s32 *, 0x24), -1);
     {
         u32 *at_12 = &M2C_FIELD(arg0, u32 *, 0x18);
-        unsigned int const &c0 = 7U; *at_12 = c0;
+        unsigned int const &c0 = 7U;
+        *at_12 = c0;
     }
     goto block_33;
 sw0_6:

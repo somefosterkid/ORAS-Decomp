@@ -239,9 +239,9 @@ block_12:
         M2C_FIELD((temp_r0_5 + 0x58), u32 *, 4) = var_r4;
         temp_r0_6 = temp_r0_5 - 0xC;
         M2C_FIELD(temp_r0_6, u8 **, 0x78) = (u8 *) (arg0 + 0x74);
-        M2C_FIELD(temp_r0_6, s32 *, 0x74) = 0;
         M2C_FIELD(temp_r0_6, s32 *, 0x6C) = 0;
         M2C_FIELD(temp_r0_6, s32 *, 0x70) = 0;
+        M2C_FIELD(temp_r0_6, s32 *, 0x74) = 0;
         M2C_FIELD(temp_r0_6, s8 *, 0x7C) = 0;
         var_r1_2 = sub_DllPoke3Select_000003FC(temp_r0_6 + 0x80, &sub_DllPoke3Select_0000063C, 0x3C, 3) - 0x80;
         var_r0_3 = 0;

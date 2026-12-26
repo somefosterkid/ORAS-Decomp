@@ -167,7 +167,7 @@ extern "C" void *sub_DllWazaOmoidashi_00000810(void * param_1, void * param_2, v
     m = sub_DllWazaOmoidashi_000001B0(0xb8, Heap(Link(self_in)));
     if (m != 0) {
         void *t = sub_DllWazaOmoidashi_000001D8(self_in);
-        r = sub_DllWazaOmoidashi_000048AC(m, param_2_in_2, M2C_FIELD(self_in, void **, 0x58), t, M2C_FIELD(self_in, void **, 0x88));
+        { void * rc = sub_DllWazaOmoidashi_000048AC(m, param_2_in_2, M2C_FIELD(self_in, void **, 0x58), t, M2C_FIELD(self_in, void **, 0x88)); r = rc; }
     } else {
         r = 0;
     }

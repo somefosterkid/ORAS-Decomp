@@ -5,7 +5,7 @@
 typedef long long s64;
 typedef unsigned long long u64;
 #include "main/Unk_Heap.h"
-#include "Unk_VfObj7.h"
+#include "HeapNew.h"
 #include "main/Unk_main_flow_002ECAD4_A0.h"
 #include "Unk_main_vtable_005D79E8.h"
 #include "Unk_main_vtable_005DDA40.h"

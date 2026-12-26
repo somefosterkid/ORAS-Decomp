@@ -84,16 +84,22 @@ extern "C" s32 sub_DllPssMainMenu_000002D8(u8 *a0, Unk_main_Heap *a1);
 extern "C" u32 sub_DllPssMainMenu_000001F8(u32 a0);
 extern "C" s32 sub_DllPssMainMenu_000001E0(u8 *a0, Unk_main_Heap * a1);
 extern "C" s32 sub_DllPssMainMenu_000001F0(u8 *a0);
-extern "C" s32 sub_DllPssMainMenu_000001C8(void *a0);
+extern "C" s32 sub_DllPssMainMenu_000001C8(void *a0, s32);
 extern "C" s32 sub_DllPssMainMenu_000001E8(void *a0, s32 a1);
 extern "C" void sub_DllPssMainMenu_000012C8(Unk_DllPssMainMenu_vtable_000033D0 *self, s32 msg, s32 arg);
 
 static __forceinline s32 Call1(u8 * const &a0, Unk_main_Heap * const &a1) { return sub_DllPssMainMenu_000001E0(a0, a1); }
+static __forceinline void Set3(Unk_DllPssMainMenu_vtable_000033D0 *o, u8 v, bool a, bool b) {
+    o->m_20->m_d = v;
+    o->m_25 = a;
+    o->m_26 = b;
+}
+static __forceinline void Piece1(Unk_DllPssMainMenu_vtable_000033D0 *self, s32 val1) { { s32 arg1_1 = 0x14F ; s32 arg1_2 = val1 ; sub_DllPssMainMenu_000012C8 ( self , arg1_1 , arg1_2 ) ; } }
 extern "C" void sub_DllPssMainMenu_0000116C(Unk_DllPssMainMenu_vtable_000033D0 *self) {
     s32 flag = sub_DllPssMainMenu_00000180();
     if (flag == 0) {
         self->m_24 = 4;
-        sub_DllPssMainMenu_000012C8(self, 0x14F, 3);
+        Piece1(self, 3);
         return;
     }
     if (sub_DllPssMainMenu_00000228(flag) != 0) {
@@ -121,10 +127,8 @@ extern "C" void sub_DllPssMainMenu_0000116C(Unk_DllPssMainMenu_vtable_000033D0 *
         }
         return;
     }
-    M2C_FIELD(self->m_20, u8 *, 0xD) = 6;
-    self->m_25 = 1;
-    self->m_26 = 0;
-    sub_DllPssMainMenu_000001C8(self->m_4);
+    Set3(self, 6, 1, 0);
+    sub_DllPssMainMenu_000001C8(self->m_4, 0);
     sub_DllPssMainMenu_000001E8(self->m_b4, 7);
     self->m_27 = 0;
 }

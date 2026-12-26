@@ -1,6 +1,8 @@
+//@flags: fpreg
 //! DllBag:0x00006930 sub_DllBag_00006930
 #include "types.h"
 #include "Vec3.h"
+#include "main/Unk_sub_003875FC_Self.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -101,12 +103,13 @@ extern "C" s32 sub_DllBag_0000C7B4(u8 *);
 
 
 
-static __forceinline void Step1(u8 *arg0, M2C_UNK32 &sp0, u8 *temp_r4) {
+static __forceinline void Step1(u8 *const &arg0, M2C_UNK32 &sp0, u8 *temp_r4) {
     sub_DllBag_00000248(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), s32 *, 8), 1, 0xB0, &sp0);
     u8 *part = arg0 + 0x8;
     M2C_FIELD(M2C_FIELD(part, u8 **, 0x0), s16 *, 0x40) = 0;
     M2C_FIELD(M2C_FIELD(part, u8 **, 0x0), s16 *, 0x42) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0x4D;
+    s32 kept = 0x4D;
+    M2C_FIELD(arg0, s32 *, 0x44) = kept;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     {
         int k2 = 0;
@@ -117,7 +120,9 @@ extern "C" s32 sub_DllBag_00006930(u8 *arg0) {
     u8 * arg0_self = arg0;
     M2C_UNK32 sp0;
     s32 sp4;
-    u16 twinVec[2];
+    s32 kept = 0x4D;
+    s32 kept_2 = 1;
+    __align(8) u16 twinVec[2];
     u16 *temp_r0_2;
     u16 var_r0;
     u32 temp_r0;
@@ -169,7 +174,7 @@ sw1_7:
 block_17:
             M2C_FIELD(arg0_self, s32 *, 0x4C) = 0;
             sub_DllBag_00000270(2, 0, 8, 0);
-            M2C_FIELD(arg0_self, s32 *, 0x48) = 1;
+            M2C_FIELD(arg0_self, s32 *, 0x48) = kept_2;
             return kHeld4D;
         }
         sub_DllBag_00000218(0, 0, 0);
@@ -189,7 +194,7 @@ sw1_9:
         sp4 = 1;
         sub_DllBag_0000C178(M2C_FIELD(temp_r4, u8 **, 0), M2C_FIELD(temp_r4, s32 *, 0x10), &twinVec[0], arg0_self + 0x5C);
         return 0x48;
-sw1_0:
+sw1_0: ;
     }
 block_22:
     temp_r0_3 = sub_DllBag_0000B004(M2C_FIELD(temp_r4, u8 **, 4));
@@ -229,7 +234,7 @@ sw2_3:
     sub_DllBag_00000248(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), s32 *, 8), 1, 0xB0, &sp0);
     M2C_FIELD(M2C_FIELD(arg0_self, u8 **, 8), s16 *, 0x40) = 0;
     M2C_FIELD(M2C_FIELD(arg0_self, u8 **, 8), s16 *, 0x42) = 1;
-    M2C_FIELD(arg0_self, s32 *, 0x44) = 0x4D;
+    M2C_FIELD(arg0_self, s32 *, 0x44) = kept;
     M2C_FIELD(arg0_self, s32 *, 0x4C) = 0;
     {
         int k0 = 0;
@@ -238,9 +243,7 @@ sw2_3:
     M2C_FIELD(arg0_self, s32 *, 0x48) = 1;
     goto block_36;
 sw2_4:
-    M2C_FIELD(&sp0, M2C_UNK32 *, 0) = 0xC3A00000;
-    M2C_FIELD(&sp0, f32 *, 4) = 0.0f;
-    M2C_FIELD(&sp0, f32 *, 8) = 0.0f;
+    ((Unk_sub_003875FC_State *) (&sp0))->Set(0xC3A00000, 0.0f, 0.0f);
     Step1(arg0, sp0, temp_r4);
     M2C_FIELD(arg0_self, s32 *, 0x48) = 1;
 block_36:

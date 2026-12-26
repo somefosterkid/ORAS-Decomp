@@ -95,6 +95,7 @@ extern "C" int sub_main_0054C534(TextWriter *self, Rect *pRect, const u16 **pStr
         }
         code = reader.Next();
     }
-    *pStr = static_cast<const u16 *>(reader.GetCurrentPos());
+    const u16 **pStr_s = pStr;
+    *pStr_s = static_cast<const u16 *>(reader.GetCurrentPos());
     return bOverflow;
 }

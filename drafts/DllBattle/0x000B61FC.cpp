@@ -107,7 +107,7 @@ extern "C" void sub_DllBattle_000B61FC(s32 arg0) {
                     sub_DllBattle_00051108(M2C_FIELD(temp_r5, s32 *, 0));
                     M2C_FIELD(temp_r5, s32 *, 0) = 0;
                     u8 var_r4_t94 = var_r4;
-                    sub_DllBattle_0002132C((u8)arg0, var_r7, var_r4_t94);
+                    sub_DllBattle_0002132C(arg0, (u8)var_r7, var_r4_t94);
                 }
             }
             var_r4 += 1;

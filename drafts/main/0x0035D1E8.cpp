@@ -118,7 +118,8 @@ extern "C" u32 sub_main_0035D1E8(u8 *arg0, void *arg1, u32 arg2) {
         var_r4 = 0;
         if (IsIndexValid(0, temp_r3)) {
 loop_5:
-            if (M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x25C) + (var_r4 * 4)), s32 *, 0) != 0) {
+            s32 held1 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x25C) + (var_r4 * 4)), s32 *, 0);
+            if (held1 != 0) {
                 var_r4 += 1;
                 if (temp_r3 <= var_r4) {
                     /* Duplicate return node #7. Try simplifying control flow for better match */
@@ -153,12 +154,11 @@ loop_5:
                 M2C_FIELD(temp_r0_3, f32 *, 8) = 0.0f;
                 M2C_FIELD(temp_r0_3, f32 *, 0xC) = 0.7f;
                 M2C_FIELD(temp_r0_3, f32 *, 4) = 0.0f;
-                u8 *temp_r0_3_c = temp_r0_3 + 0xC;
-                M2C_FIELD(((u8 *) (temp_r0_3_c)), f32 *, 4) = 0.7f;
+                M2C_FIELD(((u8 *) ((temp_r0_3 + 0xC))), f32 *, 4) = 0.7f;
                 M2C_FIELD(((u8 *) (((u8 *) (temp_r0_3 + 0xC)))), f32 *, 8) = 0.7f;
                 u8 *temp_r0_3_c_2 = temp_r0_3 + 0xC;
                 M2C_FIELD(((u8 *) (((u8 *) (temp_r0_3_c_2)))), f32 *, 0xC) = 0.3f;
-                temp_r0_5 = ((u8 *) (((u8 *) (temp_r0_3 + 0xC)))) + 0xC;
+                temp_r0_5 = ((u8 *) (((u8 *) (temp_r0_3_c_2)))) + 0xC;
                 M2C_FIELD(temp_r0_5, f32 *, 4) = 0.3f;
                 M2C_FIELD(temp_r0_5, f32 *, 8) = 0.3f;
                 M2C_FIELD(temp_r0_5, f32 *, 0xC) = 1.0f;

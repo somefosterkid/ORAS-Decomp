@@ -32,12 +32,12 @@ static __forceinline f32 Height(Unk_main_vtable_005DEDE0 *self, u32 to, f32 wv, 
     return w;
 }
 static __forceinline void Amounts(u32 to, Unk_main_vtable_005DEDE0 *self, f32 *w, f32 *z, f32 wv) {
-    self->vf6(w, z, 1, to, wv, 8.0f);
+    self->vf6(w, z, 1, to, wv, 9.0f);
 }
 static __forceinline void GetAmounts(Unk_main_vtable_005DEDE0 *sys, const field_RailLocation &loc, f32 *out1, f32 *out0)
 {
     f32 w = Height(sys, 1, loc.m_c, loc.m_8, (u8)loc.m_kind);
-    f32 wv = (!(w >= 0.0f)) ? -8.0f : 8.0f;
+    f32 wv = (!(w >= 0.0f)) ? -9.0f : 9.0f;
     Amounts((u8)loc.m_kind, sys, out1, out0, wv);
 }
 extern "C" u8 sub_main_004D6C44(Unk_main_vtable_005DEDE0 *self, const field_RailLocation *at, f32 *out0, f32 *out1) {

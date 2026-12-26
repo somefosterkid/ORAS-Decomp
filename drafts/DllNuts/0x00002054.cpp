@@ -6,7 +6,7 @@
 #include "Unk_main_Rec005A45B0.h"
 #include "DllNuts/Unk_DllNuts_vtable_0000E6A4.h"
 
-extern "C" void sub_DllNuts_00000198(Unk_main_LytUtil*, Unk_main_Heap*);
+extern "C" void sub_DllNuts_00000198(app::util::LytUtil*, Unk_main_Heap*);
 extern "C" void sub_DllNuts_00004F8C(Unk_DllNuts_vtable_0000E6A4*);
 extern "C" u32 sub_DllNuts_000001A8(void*, u32, Unk_main_vtable_005DD6F8*, int, int, int);
 extern "C" void sub_DllNuts_000001B0(void*, u32, int);

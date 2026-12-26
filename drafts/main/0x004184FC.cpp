@@ -4,7 +4,7 @@
 #include "main/Unk_sub_004184FC.h"
 
 extern "C" int sub_main_002CD4E0(Unk_sub_004184FC_Reader *reader, const u8 *data, u32 size, bool flag);
-extern "C" u32 sub_main_002CD55C(s32 width, s32 height, s32 format);
+extern "C" u32 sub_main_002CD55C(s32 width, s32 height);
 extern "C" u32 sub_main_002CD61C(Unk_sub_004184FC_Reader *reader, u8 *dst, u32 dstSize, const u8 *data, u32 size, s32 width, s32 height, s32 format, s32 arg8);
 extern "C" u32 sub_main_002CD6C4(Unk_sub_004184FC_Reader *reader, u8 *dst, u32 dstSize, const u8 *data, u32 size, s32 width, s32 height, s32 format, s32 arg8, s32 shift);
 extern "C" u32 sub_main_00418168(Unk_sub_004184FC_Reader *reader, u8 *leftDst, u8 *rightDst, u32 dstSize, const u8 *data, u32 size, s32 width, s32 height, u32 limit, s32 format, s32 shift);
@@ -62,10 +62,10 @@ static __forceinline void Decode(Unk_sub_004184FC *self, s32 format, bool flag) 
             return;
         }
         if (self->m_52) {
-            self->m_5c = sub_main_002CD55C(outWidth, outHeight, format);
+            self->m_5c = sub_main_002CD55C(outWidth, outHeight);
             self->m_54 = static_cast<u8 *>((*sub_main_0040B000())->Alloc(self->m_5c, 0x20));
             self->m_58 = static_cast<u8 *>((*sub_main_0040B000())->Alloc(self->m_5c, 0x20));
-        } else if (self->m_5c < sub_main_002CD55C(outWidth, outHeight, format)) {
+        } else if (self->m_5c < sub_main_002CD55C(outWidth, outHeight)) {
             return;
         }
         s32 shift = self->m_68;
@@ -87,7 +87,8 @@ static __forceinline void Decode(Unk_sub_004184FC *self, s32 format, bool flag) 
     }
 }
 
-extern "C" bool sub_main_004184FC(Unk_sub_004184FC *self, s32 format, bool flag) {
+extern "C" bool sub_main_004184FC(Unk_sub_004184FC * self, bool flag, s32 format) {
+    Unk_sub_004184FC *self_s = self;
     if (self->m_52) {
         if (self->m_54 != 0) {
             (*sub_main_0040B000())->Free(self->m_54);
@@ -102,12 +103,12 @@ extern "C" bool sub_main_004184FC(Unk_sub_004184FC *self, s32 format, bool flag)
     self->m_64 = format;
     self->m_60 = 0;
     Decode(self, format, flag);
-    if (self->m_60 == 0 && self->m_52) {
-        (*sub_main_0040B000())->Free(self->m_54);
-        (*sub_main_0040B000())->Free(self->m_58);
-        self->m_54 = 0;
-        self->m_58 = 0;
-        self->m_5c = 0;
+    if (self_s->m_60 == 0 && self_s->m_52) {
+        (*sub_main_0040B000())->Free(self_s->m_54);
+        (*sub_main_0040B000())->Free(self_s->m_58);
+        self_s->m_54 = 0;
+        self_s->m_58 = 0;
+        self_s->m_5c = 0;
     }
-    return self->m_60 != 0;
+    return self_s->m_60 != 0;
 }

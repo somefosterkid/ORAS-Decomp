@@ -97,7 +97,8 @@ static inline void TwinHeld(u16 var_r2_2, const int &kHeld)
 static __forceinline s32 Step1(u8 *arg0, s32 var_r0) {
     u16 var_r2;
     var_r2 = 0xA;
-            if (!(M2C_FIELD(arg0, u16 *, 2) != 9)) {
+            u16 held1 = M2C_FIELD(arg0, u16 *, 2);
+            if (!(held1 != 9)) {
                 var_r0 = 1;
                 M2C_FIELD(arg0, u16 *, 2) = 0xAU;
             }
@@ -115,18 +116,21 @@ static __forceinline s32 Step2(u8 *arg0, u16 &var_r2) {
     return var_r0;
 }
 extern "C" s32 sub_DllField_00039BB0(u8 *arg0, s32 *arg1) {
-    u8 *arg0_c2 = arg0;
-    u8 *arg0_c = arg0_c2;
+  u8 * arg0_l = arg0;
+  s32 * arg1_l = arg1;
+    u8 *arg0_c = arg0_l;
     u8 *arg0_s = arg0_c;
     s32 temp_r6;
+    s32 temp_r6_c;
     s32 var_r0;
     u16 temp_r1;
     u16 var_r2;
     u16 var_r2_2;
-    temp_r6 = sub_DllField_00000C00(*arg1);
-    if (sub_DllField_000013E8(*arg1) == 0xFF) {
-        if (!(sub_DllField_000016E0(temp_r6) != 0)) {
-            if (sub_DllField_000016E8(temp_r6) == 0) {
+    temp_r6 = sub_DllField_00000C00(*arg1_l);
+    temp_r6_c = temp_r6;
+    if (sub_DllField_000013E8(*arg1_l) == 0xFF) {
+        if (!(sub_DllField_000016E0(temp_r6_c) != 0)) {
+            if (sub_DllField_000016E8(temp_r6_c) == 0) {
                 return 0;
             }
         }
@@ -134,7 +138,7 @@ extern "C" s32 sub_DllField_00039BB0(u8 *arg0, s32 *arg1) {
         temp_r1 = M2C_FIELD(arg0_c, u16 *, 4);
         if (!(temp_r1 != 0xD)) {
             u16 const &c1 = 0xEU;
-            { u16 *at_2 = &M2C_FIELD(arg0_c, u16 *, 4); *at_2 = c1; }
+            M2C_FIELD(arg0_c, u16 *, 4) = c1;
         } else {
             if (var_r0 == 0) {
                 goto block_9;

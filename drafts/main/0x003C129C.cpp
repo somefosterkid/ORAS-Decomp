@@ -90,12 +90,14 @@ extern "C" void sub_main_003C129C(Unk_main_flow_003AD7E4_A0 *self, Vec3 *pos, Ve
     }
     nodes->m_c8p[0].v = nodes->m_30p[0].v;
     nodes->m_c8p[0].w = nodes->m_30p[0].w;
-    Unk_main_flow_Row34 *entry = &nodes->m_30p[1];
-    nodes->m_c8p[1].v = entry->v;
-    nodes->m_c8p[1].w = entry->w;
+    {
+        Unk_main_flow_Row34 *entry = &nodes->m_30p[1];
+        nodes->m_c8p[1].v = entry->v;
+        nodes->m_c8p[1].w = entry->w;
+    }
     nodes->m_c8p[2].v = nodes->m_30p[2].v;
-    nodes->m_c8p[2].w = nodes->m_30p[2].w;
     s32 count = self->m_48;
+    nodes->m_c8p[2].w = nodes->m_30p[2].w;
     for (s32 i = 0; i < count; i++, nodes++) {
         CopyRows(nodes->m_c8r, nodes->m_30r);
         CopyRow(&nodes->m_f8, &nodes->m_60);

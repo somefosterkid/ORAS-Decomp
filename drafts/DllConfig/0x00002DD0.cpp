@@ -109,6 +109,7 @@ extern s32 data_DllConfig_0000463C;
 
 #include "DllConfig/Unk_DllConfig_vtable_00004618.h"
 extern s32 data_DllConfig_000045C8;
+static __forceinline void Part1(u8 *obj1) { s32 *vt; vt = & data_DllConfig_00004618 ; M2C_FIELD ( obj1 , s32 * * , 0 ) = vt ; M2C_FIELD ( obj1 , u8 * * , 8 ) = ( u8 * ) ( vt + 5 ) ; }
 extern "C" u8 *sub_DllConfig_00002DD0(u8 *arg0, u8 *arg1) {
     s32 temp_r5;
     s32 temp_r6;
@@ -120,16 +121,13 @@ extern "C" u8 *sub_DllConfig_00002DD0(u8 *arg0, u8 *arg1) {
     u8 *temp_r0;
     u8 *temp_r4;
     s32 *vt;
-
     M2C_FIELD(arg0, s32 **, 0) = &data_DllConfig_0000463C;
     M2C_FIELD(arg0, s8 *, 4) = 0;
     temp_r4 = (u8 *) (sub_DllConfig_00000288(sub_DllConfig_000002A8(arg0 + 8) + 0x14) - 0x1C);
-    vt = &data_DllConfig_00004618;
-    M2C_FIELD(temp_r4, s32 **, 0) = vt;
-    M2C_FIELD(temp_r4, u8 **, 8) = (u8 *) (vt + 5);
+    Part1(temp_r4);
     M2C_FIELD(temp_r4, u8 **, 0x24) = arg1;
-    { s8 *g_28 = &M2C_FIELD(temp_r4, s8 *, 0x28); g_28[0] = -1;
-    g_28[1] = -1;
+    M2C_FIELD(temp_r4, s8 *, 0x28) = -1;
+    M2C_FIELD(temp_r4, s8 *, 0x29) = -1;
     M2C_FIELD(temp_r4, s32 *, 0x30) = 0;
     M2C_FIELD(temp_r4, s32 *, 0x34) = 0;
     M2C_FIELD(temp_r4, s32 *, 0x38) = 0;
@@ -153,5 +151,5 @@ extern "C" u8 *sub_DllConfig_00002DD0(u8 *arg0, u8 *arg1) {
     M2C_FIELD(*obj, s32 (**)(u8 **, s32), 8)(obj, 3);
     temp_r0_2 = M2C_FIELD(temp_r4, u8 ***, 0x2C);
     M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32), 8)(temp_r0_2, 5);
-    return temp_r4; }
+    return temp_r4;
 }

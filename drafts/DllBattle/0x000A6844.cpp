@@ -17,18 +17,16 @@ static inline undefined4 ihget_lBattle_000A6844_2_c(int p) { return *(undefined4
 static inline undefined1 ihget_lBattle_000A6844_3_c(int p) { return *(undefined1 *)(p + 0x868); }
 extern "C" void sub_DllBattle_000A6844(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4)
 {
-  int iVar1;
-  
-  if (param_2 == 4) {
-    return;
-  }
-  iVar1 = data_0000F474 + param_2 * 0x38;
-  if (ihget_lBattle_000A6844_0_c(iVar1) != 0) {
-    sub_DllBattle_000015A8(data_DllBattle_0000F474.m_8,param_1,ihget_lBattle_000A6844_1_c(iVar1),param_4);
-    return;
-  }
-  sub_DllBattle_00001568
-              (data_DllBattle_0000F474.m_8,param_1,ihget_lBattle_000A6844_2_c(iVar1),ihget_lBattle_000A6844_3_c(iVar1),0);
-  return;
+    int iVar1;
+    if (param_2 != 4) {
+        iVar1 = data_0000F474 + param_2 * 0x38;
+    } else {
+        return;
+    }
+    if (ihget_lBattle_000A6844_0_c(iVar1) != 0) {
+        sub_DllBattle_000015A8(data_DllBattle_0000F474.m_8,param_1,ihget_lBattle_000A6844_1_c(iVar1),param_4);
+        return;
+    }
+    sub_DllBattle_00001568 (data_DllBattle_0000F474.m_8,param_1,ihget_lBattle_000A6844_2_c(iVar1),ihget_lBattle_000A6844_3_c(iVar1),0);
 }
 

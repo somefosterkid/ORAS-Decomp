@@ -102,14 +102,14 @@ static __forceinline void Step1(u8 *arg4, u8 *arg1_c, Vec3 &sp28) {
 }
 extern "C" s32 sub_main_004B6EA8(u8 *arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg5) {
     u8 * arg4_self = arg4;
-    u8 *arg1_c = arg1;
+    u8 *arg1_c = arg3;
     u8 *arg3_c = arg3;
     Unk_Rec36_00196048 rec_4;
     Vec3 sp28;
     f32 temp_r0_2;
     f32 temp_s0;
     f32 temp_s0_2;
-    s32 temp_r0;
+    u8 temp_r0;
     s32 temp_r0_3;
     u8 *temp_r7;
     u8 *temp_r7_2;

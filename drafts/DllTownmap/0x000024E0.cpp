@@ -99,7 +99,9 @@ extern "C" u8 *sub_DllTownmap_0000A914(...);
 
 
 extern "C" void sub_DllTownmap_000024E0(u8 *arg0, u8 *arg1) {
-    u8 *arg1_c = arg1;
+    u8 *arg1_c3 = arg1;
+    u8 *arg1_c2 = arg1_c3;
+    u8 *arg1_c = arg1_c2;
     s8 sp8[3];
     void *temp_r1;
     u8 *var_r0;

@@ -117,15 +117,17 @@ extern "C" void sub_DllHeading_00004104(u8 *arg0) {
     u8 *temp_r5;
     if (M2C_FIELD(arg0, u8 *, 0xB4) != 0) {
         temp_fp = sub_DllHeading_000002C8(M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), s32 *, 0x10));
-        sp10[0] = 0.0f;
-        sp10[1] = 0.0f;
-        sp10[2] = 0.0f;
-        sp10[3] = 0.0f;
+        f32 lit0 = 0.0f;
+        sp10[0] = lit0;
+        sp10[1] = lit0;
+        sp10[2] = lit0;
+        sp10[3] = lit0;
         sub_DllHeading_00000540(temp_fp, 1, 0, 1.0f, &sp10[0], 1, 0, 0);
         var_r6 = 0;
         do {
             temp_r5 = arg0 + (var_r6 * 0x34);
-            var_r7 = (u16) (u32) (((M2C_FIELD(&data_DllHeading_0000015C, f32 *, 0x10) + 225.0f) - M2C_FIELD(temp_r5, f32 *, 0x24)) + 160.0f);
+            f32 held1 = M2C_FIELD(&data_DllHeading_0000015C, f32 *, 0x10);
+            var_r7 = (u16) (u32) (((held1 + 225.0f) - M2C_FIELD(temp_r5, f32 *, 0x24)) + 160.0f);
             temp_r0 = sub_DllHeading_000003B0(M2C_FIELD(temp_r5, s32 *, 0x10));
             switch (temp_r0) {
                 /* irregular */

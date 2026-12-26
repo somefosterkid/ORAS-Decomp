@@ -65,8 +65,8 @@ __forceinline void RotAxisNormal(Mtx33f *out, const Vec3 &axis, f32 fidx)
     sub_00164584(&s, &c, fidx);
     f32 t = 1.0f - c;
     f32 x = axis.x;
-    f32 y = axis.y;
     f32 z = axis.z;
+    f32 y = axis.y;
     f32 xs = x * x;
     f32 ys = y * y;
     f32 zs = z * z;
@@ -131,7 +131,7 @@ __forceinline Vec3 BlendPosition(const Unk_CameraBlend_0048370C *self, const Mtx
         f32 dist = LerpF(a->m_dist, b->m_dist, t);
         return SubD(target, ScaleC(Column(rot, 2), dist));
     }
-    Vec3 p;
+    __align(8) Vec3 p;
     sub_0056B238(&p, &a->m_pos, &b->m_pos, t);
     return p;
 }

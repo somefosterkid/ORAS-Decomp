@@ -348,7 +348,7 @@ extern "C" void sub_DllPorocCase_00006FD0(u8 *arg0) {
             if (temp_r0_5 == 1) {
                 goto block_36;
             }
-            sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(), 0, 0xD, 0);
+            sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0), 0, 0xD, 0);
             sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0), 0, 0x169, 0);
             sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0), 0, 0x120, 1);
             sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0), 0, 0x11B, 1);
@@ -432,7 +432,7 @@ extern "C" void sub_DllPorocCase_00006FD0(u8 *arg0) {
             sub_DllPorocCase_00007B68(arg0, 0, 0);
             goto block_91;
 block_36:
-            sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(), 0, 0xD, 0);
+            sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0), 0, 0xD, 0);
             sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0), 0, 0x169, 0);
             sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0), 0, 0x120, 0);
             sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0), 0, 0x11B, 1);
@@ -475,14 +475,15 @@ block_36:
                 goto block_90;
             }
             temp_r0_14 = sub_DllPorocCase_0000091C(M2C_FIELD(arg0, void **, 0x118));
-            if (temp_r0_14 == 0) {
+            switch (temp_r0_14) {
+            case 0:
                 goto block_72;
-            }
-            if (temp_r0_14 == 2) {
+            case 2:
                 M2C_FIELD(arg0, s8 *, 0x11D) = 3;
                 goto block_91;
-            }
-            if (temp_r0_14 != 3) {
+            case 3:
+                break;
+            default:
                 goto block_91;
             }
             goto block_60;

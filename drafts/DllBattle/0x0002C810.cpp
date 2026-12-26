@@ -114,8 +114,8 @@ extern "C" void sub_DllBattle_0002C810(u8 *arg0, s32 arg1) {
     M2C_FIELD(sp4, s8 *, 0x11) = 1;
     sp4[5] = 0;
     sp4[6] = 0;
-    sp4[8] = -1;
     sp4[7] = 0;
+    sp4[8] = -1;
     M2C_FIELD(sp4, s8 *, 0x24) = 0;
     sp4[10] = 0;
     M2C_FIELD(sp4, s8 *, 0x2C) = 0;
@@ -177,9 +177,8 @@ block_13:
         *at_15 = 1;
     }
     M2C_FIELD(sp4, s8 *, 0x4) = 1;
-    M2C_FIELD(sp4, s8 *, 0x8) = 1;
     s32 ahead = M2C_FIELD(arg0, s32 *, 0x1A4);
-    sp4[10] = M2C_FIELD(arg0, s32 *, 0x1A4);
+    sp4[10] = ahead;
     sp4[2] = (ahead * 4) + 0x1D;
     {
         u8 * c73_0 = M2C_FIELD(arg0, u8 **, 0xB8);

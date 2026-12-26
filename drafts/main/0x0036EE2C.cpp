@@ -1,3 +1,4 @@
+//@flags: O2
 //! 0x0036EE2C sub_main_0036EE2C
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -87,8 +88,11 @@ extern "C" void *sub_main_0012BB30(s32, s32 *, int, int);
 extern "C" void *sub_main_00132378(void *);
 extern "C" s32 sub_main_00139DA4(void* allocation);
 extern "C" s32 sub_main_0014B918(void *, s32 *, s32, s32);
+static __forceinline void * Call1(s32 a0, s32 * const &a1, int a2, s32 a3) { return sub_main_0012BB30(a0, a1, a2, a3); }
+static __forceinline void Piece1(u8 *arg0, s32 arg1_in, s32 * *sp4) { sub_main_0012894C(arg0, arg1_in, sp4 ); }
+static __forceinline void Piece2(void *temp_r5_in) { sub_main_00139DA4(temp_r5_in); }
 extern "C" void sub_main_0036EE2C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, u32 *arg5) {
-    u8 *arg0_s = arg0;
+    s32 arg3_c = arg3;
     s32 spC;
     s32 *sp0;
     s32 *sp4;
@@ -97,22 +101,24 @@ extern "C" void sub_main_0036EE2C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *
     void *temp_r5;
     u32 temp_r6_2;
     void *temp_r6_2_p;
-    sub_main_0012894C(arg0, arg2, &sp0);
+    sub_main_0012894C(arg0, arg1, &sp0);
     temp_r6 = sp0;
-    temp_r5 = sub_main_0012BB30(arg2, temp_r6, -4, 1);
+    temp_r5 = Call1(arg2, temp_r6, -4, 1);
     s32 arg1_in = arg1;
     sp10[0] = 0;
-    sub_main_0012894C(arg0, arg1_in, &sp4);
-    sub_main_001288DC(arg0_s, spC, sp4, temp_r5, sp10);
+    Piece1(arg0, arg1_in, &sp4);
+    void * temp_r5_in = temp_r5;
+    u8 * arg6_0 = arg0;
+    sub_main_001288DC(arg6_0, spC, sp4, temp_r5_in, sp10);
     if (sp10[0] > 0) {
-        s32 arg3_in = arg3;
-        temp_r6_2_p = sub_main_00132378(temp_r5);
-        if ((temp_r5 != 0) && (temp_r6_2_p <= arg4)) {
-            sub_main_0014B918(temp_r5, temp_r6, arg3_in, M2C_FIELD(arg0_s, s32 *, 4));
+        s32 arg3_in = arg3_c;
+        { void * rc = sub_main_00132378(temp_r5_in); temp_r6_2_p = rc; }
+        if ((temp_r5_in != 0) && (temp_r6_2_p <= arg4)) {
+            sub_main_0014B918(temp_r5_in, temp_r6, arg3_in, M2C_FIELD(arg0, s32 *, 4));
             if (arg5 != 0) {
                 *(void * *)arg5 = temp_r6_2_p;
             }
         }
     }
-    sub_main_00139DA4(temp_r5);
+    Piece2(temp_r5_in);
 }

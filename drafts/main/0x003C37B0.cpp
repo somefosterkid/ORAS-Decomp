@@ -94,8 +94,7 @@ extern s32 data_005DECDC;
 
 // inlined constructor body: the stores go through its own 'self' parameter
 static inline void InitObject(u8 *self, u8 *owner) {
-    bool kHeld0 = false;
-    M2C_FIELD(self, s16 *, 4) = kHeld0;
+    M2C_FIELD(self, s16 *, 4) = false;
     M2C_FIELD(self, s32 *, 0x10) = 0;
     M2C_FIELD(self, f32 *, 0x14) = 0.0f;
     M2C_FIELD(self, f32 *, 0x18) = 0.0f;
@@ -127,6 +126,7 @@ static inline void InitObject(u8 *self, u8 *owner) {
     M2C_FIELD(self, s32 *, 0x88) = (s32)(self != 0);
 }
 
+static __forceinline void Piece1(u8 *var_r7, u8 *arg0) { if ( var_r7 != 0 ) { { M2C_FIELD ( var_r7 , s16 * , 4 ) = false ; M2C_FIELD ( var_r7 , s32 * , 0x10 ) = 0 ; M2C_FIELD ( var_r7 , f32 * , 0x14 ) = 0.0f ; M2C_FIELD ( var_r7 , f32 * , 0x18 ) = 0.0f ; M2C_FIELD ( var_r7 , f32 * , 0x1C ) = 0.0f ; M2C_FIELD ( ( var_r7 + 0x1C ) , f32 * , 4 ) = 1.0f ; M2C_FIELD ( var_r7 , s16 * , 0x24 ) = 0 ; { s32 * rt_3 = & M2C_FIELD ( var_r7 , s32 * , 0x28 ) ; rt_3 [ 0 ] = 0 ; rt_3 [ 1 ] = 0 ; rt_3 [ 2 ] = 0 ; } M2C_FIELD ( var_r7 , u8 * * , 0x40 ) = 0 ; M2C_FIELD ( var_r7 , s32 * , 0x44 ) = 0 ; M2C_FIELD ( var_r7 , s16 * , 0x4A ) = 0 ; M2C_FIELD ( var_r7 , s8 * , 0x50 ) = 0 ; M2C_FIELD ( var_r7 , s32 * , 0x54 ) = 0 ; M2C_FIELD ( var_r7 , s32 * , 0x5C ) = 0 ; M2C_FIELD ( var_r7 , s32 * , 0x60 ) = 0 ; M2C_FIELD ( var_r7 , s8 * , 0x77 ) = 0 ; M2C_FIELD ( var_r7 , s32 * , 0x78 ) = 0 ; M2C_FIELD ( var_r7 , s8 * , 0x7C ) = 0 ; M2C_FIELD ( var_r7 , s32 * , 0x80 ) = 0 ; M2C_FIELD ( var_r7 , u8 * * * , 0x84 ) = 0 ; M2C_FIELD ( var_r7 , s32 * * , 0 ) = & data_005DECDC ; M2C_FIELD ( var_r7 , u8 * * , 0xBC ) = arg0 ; M2C_FIELD ( var_r7 , s32 * , 0xC0 ) = 0 ; M2C_FIELD ( var_r7 , s8 * , 0xC5 ) = 0 ; { s32 * at = & M2C_FIELD ( var_r7 , s32 * , 0x88 ) ; * at = ( s32 ) ( var_r7 != 0 ) ; } } } }
 extern "C" u8 *sub_main_003C37B0(u8 *arg0, s32 arg1, s32 arg2, void *arg3, u8 **arg4) {
     s32 var_r5;
     u8 temp_sb;
@@ -134,7 +134,6 @@ extern "C" u8 *sub_main_003C37B0(u8 *arg0, s32 arg1, s32 arg2, void *arg3, u8 **
     u8 *var_r4;
     u8 *var_r6;
     u8 *var_r7;
-  s32 arg2_l = arg2;
     var_r6 = M2C_FIELD(arg0, u8 **, 0xE0);
     if ((var_r6 != 0) && (var_r0 = M2C_FIELD(var_r6, u8 **, 0xC0), (var_r0 != 0))) {
         do {
@@ -143,42 +142,8 @@ extern "C" u8 *sub_main_003C37B0(u8 *arg0, s32 arg1, s32 arg2, void *arg3, u8 **
         } while (var_r0 != 0);
     }
     var_r7 = sub_main_001235A8(0xC8, arg3);
-    if (var_r7 != 0) {
-        {
-    bool kHeld0 = false;
-    M2C_FIELD(var_r7, s16 *, 4) = kHeld0;
-    M2C_FIELD(var_r7, s32 *, 0x10) = 0;
-    M2C_FIELD(var_r7, f32 *, 0x14) = 0.0f;
-    M2C_FIELD(var_r7, f32 *, 0x18) = 0.0f;
-    M2C_FIELD(var_r7, f32 *, 0x1C) = 0.0f;
-    M2C_FIELD((var_r7 + 0x1C), f32 *, 4) = 1.0f;
-    M2C_FIELD(var_r7, s16 *, 0x24) = 0;
-    {
-        s32 *rt_3 = &M2C_FIELD(var_r7, s32 *, 0x28);
-        rt_3[0] = 0;
-        rt_3[1] = 0;
-        rt_3[2] = 0;
-    }
-    M2C_FIELD(var_r7, u8 **, 0x40) = 0;
-    M2C_FIELD(var_r7, s32 *, 0x44) = 0;
-    M2C_FIELD(var_r7, s16 *, 0x4A) = 0;
-    M2C_FIELD(var_r7, s8 *, 0x50) = 0;
-    M2C_FIELD(var_r7, s32 *, 0x54) = 0;
-    M2C_FIELD(var_r7, s32 *, 0x5C) = 0;
-    M2C_FIELD(var_r7, s32 *, 0x60) = 0;
-    M2C_FIELD(var_r7, s8 *, 0x77) = 0;
-    M2C_FIELD(var_r7, s32 *, 0x78) = 0;
-    M2C_FIELD(var_r7, s8 *, 0x7C) = 0;
-    M2C_FIELD(var_r7, s32 *, 0x80) = 0;
-    M2C_FIELD(var_r7, u8 ***, 0x84) = 0;
-    M2C_FIELD(var_r7, s32 **, 0) = &data_005DECDC;
-    M2C_FIELD(var_r7, u8 **, 0xBC) = arg0;
-    M2C_FIELD(var_r7, s32 *, 0xC0) = 0;
-    M2C_FIELD(var_r7, s8 *, 0xC5) = 0;
-    M2C_FIELD(var_r7, s32 *, 0x88) = (s32)(var_r7 != 0);
-        }
-    }
-    if (sub_main_003ADA70(var_r7, arg2_l, arg3) != 0) {
+    Piece1(var_r7, arg0);
+    if (sub_main_003ADA70(var_r7, arg2, arg3) != 0) {
         M2C_FIELD(var_r7, u8 ***, 0x84) = arg4;
         if (arg4 != 0) {
             temp_sb = M2C_FIELD(var_r7, u8 *, 0x48);

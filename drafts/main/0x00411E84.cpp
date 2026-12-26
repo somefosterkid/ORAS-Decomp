@@ -28,11 +28,12 @@ static __forceinline s32 RunKind1(void *self, const Unk_Record_0056B920 *record,
 
 static __forceinline s32 RunKind2(void *self, const Unk_Record_0056B920 *record, s32 arg)
 {
+    const Unk_Record_0056B920 *record_s = record;
     void * self_c = self;
     s32 result = sub_main_00415F34(self_c, record, 0, arg);
     if (self == 0 && data_0062F864->vf4() != 0) {
         Unk_Record50_0041789C copy;
-        sub_main_0041789C(&copy, record, 1, 1);
+        sub_main_0041789C(&copy, record_s, 1, 1);
         sub_main_00415F34(self, &copy, 1, arg);
     }
     return result;

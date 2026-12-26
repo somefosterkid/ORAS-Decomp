@@ -109,58 +109,53 @@ extern "C" u32 sub_main_004D2A2C(...);
 
 
 //! 0x003B4DF0 sub_main_003B4DF0
-extern "C" void sub_main_003B4DF0(u8 *arg0, u32 arg1, u32 arg2) {
-    s32 temp_sb_2;
-    s32 temp_sb_3;
-    s32 temp_sb_4;
-    s32 temp_sb_5;
-    u32 temp_r0;
-    u32 temp_r6;
-    u32 temp_sb;
-    s32 var_r5;
-    var_r5 = arg2;
-    temp_r6 = sub_main_004D2A2C(var_r5, arg1);
+extern "C" void sub_main_003B4DF0(u32 arg2, u32 arg1, u8 * arg0) {
+    u8 *arg0_s = arg0;
+    u32 arg1_c32;
+    s32 var_r5 = arg2;
+    arg1_c32 = arg1;
+    u32 temp_r6 = sub_main_004D2A2C(var_r5, arg1_c32);
+    u32 temp_r6_c = temp_r6;
     if (var_r5 >= 0xFCU) {
         var_r5 = 0xFC;
     }
-    if (temp_r6 < var_r5) {
+    if (temp_r6_c < var_r5) {
         u8 * arg0_in = arg0;
-        int kHeld1FE_in = 0x1FE;
-        temp_sb = sub_main_004D2A2C(arg0_in, 0);
-        temp_sb_2 = temp_sb + sub_main_004D2A2C(arg0_in, 1);
-        temp_sb_3 = temp_sb_2 + sub_main_004D2A2C(arg0_in, 2);
-        temp_sb_4 = temp_sb_3 + sub_main_004D2A2C(arg0_in, 3);
-        temp_sb_5 = temp_sb_4 + sub_main_004D2A2C(arg0_in, 4);
-        temp_r0 = sub_main_004D2A2C(arg0_in, 5) + temp_sb_5 + (var_r5 - temp_r6);
-        if (temp_r0 > kHeld1FE_in) {
-            int k1 = kHeld1FE_in;
+        u32 temp_sb = sub_main_004D2A2C(arg0_in, 0);
+        s32 temp_sb_2 = temp_sb + sub_main_004D2A2C(arg0_in, 1);
+        s32 temp_sb_3 = temp_sb_2 + sub_main_004D2A2C(arg0_in, 2);
+        s32 temp_sb_4 = temp_sb_3 + sub_main_004D2A2C(arg0_in, 3);
+        s32 temp_sb_5 = temp_sb_4 + sub_main_004D2A2C(arg0_in, 4);
+        u32 temp_r0 = sub_main_004D2A2C(arg0_in, 5) + temp_sb_5 + (var_r5 - temp_r6_c);
+        if (temp_r0 > 0x1FE) {
+            int k1 = 0x1FE;
             var_r5 -= temp_r0 - k1;
         }
     }
-    switch (arg1) {
+    switch (arg1_c32) {
     case 0:
-        sub_main_003B2BBC(M2C_FIELD(arg0, s32 *, 0xC), (u8) var_r5);
-        sub_main_0013A4B4(arg0, 1);
+        sub_main_003B2BBC(M2C_FIELD(arg0_s, s32 *, 0xC), (u8) var_r5);
+        sub_main_0013A4B4(arg0_s, 1);
         return;
     case 1:
-        sub_main_003B2CFC(M2C_FIELD(arg0, s32 *, 0xC), (u8) var_r5);
-        sub_main_0014F658(arg0);
+        sub_main_003B2CFC(M2C_FIELD(arg0_s, s32 *, 0xC), (u8) var_r5);
+        sub_main_0014F658(arg0_s);
         return;
     case 2:
-        sub_main_003B2D28(M2C_FIELD(arg0, s32 *, 0xC), (u8) var_r5);
-        sub_main_0014F72C(arg0);
+        sub_main_003B2D28(M2C_FIELD(arg0_s, s32 *, 0xC), (u8) var_r5);
+        sub_main_0014F72C(arg0_s);
         return;
     case 3:
-        sub_main_003B2E4C(M2C_FIELD(arg0, s32 *, 0xC), (u8) var_r5);
-        sub_main_0014F93C(arg0);
+        sub_main_003B2E4C(M2C_FIELD(arg0_s, s32 *, 0xC), (u8) var_r5);
+        sub_main_0014F93C(arg0_s);
         return;
     case 4:
-        sub_main_003B2E78(M2C_FIELD(arg0, s32 *, 0xC), (u8) var_r5);
-        sub_main_0014FA10(arg0);
+        sub_main_003B2E78(M2C_FIELD(arg0_s, s32 *, 0xC), (u8) var_r5);
+        sub_main_0014FA10(arg0_s);
         return;
     case 5:
-        sub_main_003B2CD0(M2C_FIELD(arg0, s32 *, 0xC), (u8) var_r5);
-        sub_main_0014F584(arg0);
+        sub_main_003B2CD0(M2C_FIELD(arg0_s, s32 *, 0xC), (u8) var_r5);
+        sub_main_0014F584(arg0_s);
         return;
     default:
         sub_main_0014EA9C(0, 0, 0);

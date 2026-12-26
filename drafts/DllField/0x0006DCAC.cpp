@@ -87,12 +87,12 @@ extern "C" void sub_DllField_0006DCAC(Self *self, s32 flag) {
         sub_DllField_00003C38(self_self->m_14c[0].m_00, 0);
     }
     for (i = 0; i < 6; i++) {
-        mon = sub_DllField_000010A8(self_self->m_e8, i);
+        { Unk_DllField_0006DCAC_Mon * rc = sub_DllField_000010A8(self_self->m_e8, i); mon = rc; }
         if (sub_DllField_00000B40(mon) != 0 && (sub_DllField_00000B38(mon, 2) != 0 || (sub_DllField_00002588(mon) | found) == 0)) {
             back++;
         }
     }
-    back = sub_DllField_00000B28(self_self->m_e8) - back;
+    { s32 rc = sub_DllField_00000B28(self_self->m_e8) - back; back = rc; }
     for (i = 0; i < 6; i++) {
         mon = sub_DllField_000010A8(self_t->m_e8, index);
         if (sub_DllField_00000B40(mon) != 0 && (sub_DllField_00002588(mon) | found) != 0 && sub_DllField_00000B38(mon, 2) == 0) {

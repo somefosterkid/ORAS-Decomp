@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -88,22 +86,24 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern "C" s32 sub_DllSangoZukan_000009D8(u8 *, u8 *);
 
 extern "C" s32 sub_DllSangoZukan_0001A320(Unk_DllSangoZukan_vtable_00030A34 *arg0, u8 *arg1) {
-    s32 var_r4;
-    u8 *temp_r6;
-    var_r4 = 0;
+    s32 var_r4 = 0;
     if (!((s32) (*(s32 *)&arg0->m_10) > 0)) {
         return 0;
     }
     for (;;) {
-        temp_r6 = M2C_FIELD(((u8 *)arg0), u8 * *, 0x4C) + (var_r4 << 5);
+        u8 *temp_r6 = M2C_FIELD(((u8 *)arg0), u8 * *, 0x4C) + (var_r4 << 5);
         if (M2C_FIELD(temp_r6, u8 *, 0x10) != 0 || M2C_FIELD(temp_r6, u8 *, 0x11) != 0) {
-            if ((sub_DllSangoZukan_000009D8(temp_r6, arg1) != 0) && (M2C_FIELD(temp_r6, s32 *, 0xC) == M2C_FIELD(arg1, s32 *, 0xC))) {
-                return (*(s32 *)&arg0->m_4c) + (var_r4 << 5);
+            if (sub_DllSangoZukan_000009D8(temp_r6, arg1) != 0) {
+                s32 b = M2C_FIELD(arg1, s32 *, 0xC);
+                if (M2C_FIELD(temp_r6, s32 *, 0xC) == b) {
+                    return (*(s32 *)&arg0->m_4c) + (var_r4 << 5);
+                }
             }
         }
-        var_r4 += 1;
-        if ((s32) (*(s32 *)&arg0->m_10) <= var_r4) {
-            return 0;
+        var_r4++;
+        if (!((s32) (*(s32 *)&arg0->m_10) > var_r4)) {
+            break;
         }
     }
+    return 0;
 }

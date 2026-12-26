@@ -142,10 +142,11 @@ extern "C" void sub_DllBattle_000786E4(u8 *arg0) {
     sub_DllBattle_00064094(arg0, 0);
     {
         s8 *at = &M2C_FIELD(arg0, s8 *, 0x104);
-        at[0] = 6;
-        at[1] = 6;
-        at[2] = 6;
-        at[3] = 6;
+    s8 *at_s = at;
+        at_s[0] = 6;
+        at_s[1] = 6;
+        at_s[2] = 6;
+        at_s[3] = 6;
         at[4] = 6;
         at[5] = 6;
     }

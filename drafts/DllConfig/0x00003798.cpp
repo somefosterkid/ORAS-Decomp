@@ -18,10 +18,11 @@ extern "C" u32 *sub_DllConfig_00003798(void)
 
   iVar1 = sub_DllConfig_00000590();
   p = sub_DllConfig_00000598(iVar1 + 0x20);
-  u8 *vt = data_00004650;
-  *p = (u32)(vt + 0x2c);
+  u32 sum = (u32)data_00004650 + 0x2c;
+  u32 vt = (u32)data_00004650;
+  *p = sum;
   p -= 8;
-  *p = (u32)vt;
+  *p = vt;
   p[0xe] = 0;
   p[0x10] = 0;
   p[0x18] = 0;

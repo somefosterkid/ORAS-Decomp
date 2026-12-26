@@ -114,6 +114,8 @@ static __forceinline bool IsDead(u8 *p) {
     return false;
 }
 
+static __forceinline bool Same1(u8 *party, u32 j, s32 shown) { u32 rhs = shown; u32 lhs = M2C_FIELD(MemberAt(party, j), s32 *, 0); return lhs == rhs; }
+static __forceinline bool Same2(u8 *member, s32 arg3_0) { u32 rhs = sub_DllBattle_00000740(arg3_0); u32 lhs = M2C_FIELD(member, u16 *, 0xC); return lhs != rhs; }
 extern "C" void sub_DllBattle_000ADE00(u8 *arg0, u32 arg1, s32 arg2) {
     u8 * arg0_in = arg0;
     u8 order[6];
@@ -137,7 +139,7 @@ extern "C" void sub_DllBattle_000ADE00(u8 *arg0, u32 arg1, s32 arg2) {
                 shown = M2C_FIELD(member, s32 *, 0);
             }
             for (u32 j = 0; count > j; j++) {
-                if (M2C_FIELD(MemberAt(party, j), s32 *, 0) == shown) {
+                if (Same1(party, j, shown)) {
                     order[i] = j;
                     break;
                 }
@@ -149,7 +151,7 @@ extern "C" void sub_DllBattle_000ADE00(u8 *arg0, u32 arg1, s32 arg2) {
         s32 poke = sub_DllBattle_00000258(source_in, i);
         s32 arg3_0 = poke;
         u8 *member = MemberAt(party, i);
-        if (M2C_FIELD(member, u16 *, 0xC) != sub_DllBattle_00000740(arg3_0)) {
+        if (Same2(member, arg3_0)) {
             sub_DllBattle_000003A8(0, 0, 0);
         }
         M2C_FIELD(member, s32 *, 0) = poke;

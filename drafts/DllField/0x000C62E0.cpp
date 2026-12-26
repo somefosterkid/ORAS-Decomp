@@ -1,39 +1,59 @@
 //@flags: fpreg
 //! DllField:0x000C62E0 sub_DllField_000C62E0
 #include "types.h"
-#include "DllField/Unk_DllField_000C62E0.h"
+extern "C" u8 data_DllField_000FA530[];
 
-extern "C" void sub_DllField_000C62E0(Unk_DllField_C62E0_Self *self) {
-    s32 i;
-    void *mem = sub_DllField_000001F8(0x24, self->m_4->m_4);
-    Unk_DllField_C62E0_Table *tbl = static_cast<Unk_DllField_C62E0_Table *>(mem);
-    if (tbl != 0) {
-        void *r = sub_DllField_000004F0(self->m_E4);
-        
-        tbl = sub_DllField_000056B0(mem, self->m_4->m_4, self->m_4->m_8, 6, r, 0);
+// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
+typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
+typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
+typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
+typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
+extern "C" int sub_DllField_000001F8(u32 size, void* heap);
+extern "C" undefined4 sub_DllField_000004F0(void* owner);
+extern "C" undefined4 sub_DllField_00000B30(int, int);
+extern "C" byte sub_DllField_00000B38(...);
+extern "C" undefined2 sub_DllField_00000B40(void);
+extern "C" undefined1 sub_DllField_00001038(int);
+extern "C" undefined1 sub_DllField_00002480(...);
+extern "C" int sub_DllField_000056B0(...);
+extern "C" void sub_DllField_000C62E0(u8 *param_1)
+{
+    undefined1 uVar1;
+    undefined1 uVar2;
+    byte bVar3;
+    undefined2 uVar4;
+    int iVar5;
+    undefined4 uVar6;
+    int iVar7;
+    u8 *iVar7_p;
+    undefined4 uStack_30 [3];
+    iVar5 = sub_DllField_000001F8(0x24,*(void **)(*(int *)(param_1 + 4) + 4));
+    uVar6 = 0;
+    if (iVar5 != 0) {
+        uStack_30[0] = sub_DllField_000004F0(*(void **)(param_1 + 0xe4));
+        int const &c0 = 0;
+        uStack_30[1] = c0;
+        uVar6 = sub_DllField_000056B0 (iVar5,*(undefined4 *)(*(int *)(param_1 + 4) + 4), *(undefined4 *)(*(int *)(param_1 + 4) + 8),6);
     }
-    self->m_F0 = tbl;
-    for (i = 0; i < 6; i++) {
-        u32 val = data_DllField_000FA530[i];
-        u16 a;
-        u8 b, c, d;
-        {
-        Unk_DllField_C62E0_Node node = sub_DllField_00000B30(self->m_E8, i);
-        a = sub_DllField_00000B40(node);
-        b = sub_DllField_00002480(node);
-        c = sub_DllField_00001038(node);
-        d = sub_DllField_00000B38(node, 2);
-        }
-        {
-        Unk_DllField_C62E0_Rec rec = {0};
-        rec.m_0 = a;
-        rec.m_2 = b;
-        rec.m_3 = c;
-        rec.m_5 = d;
-        self->m_F0->v08(i, &rec, 0);
-        }
-        self->m_20C[i].m_0 = 1;
-        self->m_20C[i].m_4 = 0;
-        self->m_20C[i].m_8 = val;
-    }
+    iVar5 = 0;
+    *(undefined4 *)(param_1 + 0xf0) = uVar6;
+    do {
+        uVar6 = *(undefined4 *)(iVar5 * 4 + data_DllField_000FA530);
+        uStack_30[0] = sub_DllField_00000B30(*(undefined4 *)(param_1 + 0xe8),iVar5);
+        uVar4 = sub_DllField_00000B40();
+        uVar1 = sub_DllField_00002480(uStack_30[0]);
+        uVar2 = sub_DllField_00001038(uStack_30[0]);
+        bVar3 = sub_DllField_00000B38(uStack_30[0],2);
+        uStack_30[2] = 0;
+        uStack_30[0] = ((u32)(uVar2) << 24 | (u32)((u32)(((u32)(uVar1) << 16 | (u32)(u16)(uVar4))) & 0xFFFFFF));
+        uStack_30[1] = (uint)bVar3 << 8;
+        (**(code **)(**(int **)(param_1 + 0xf0) + 8))(*(int **)(param_1 + 0xf0),iVar5,uStack_30,0);
+        iVar7_p = param_1 + iVar5 * 0xc;
+        iVar5 = iVar5 + 1;
+        *(undefined1 *)((u8 *)iVar7_p + 0x20c) = 1;
+        *(undefined4 *)((u8 *)iVar7_p + 0x210) = 0;
+        *(undefined4 *)((u8 *)iVar7_p + 0x214) = uVar6;
+    } while (iVar5 < 6);
+    return;
 }
+

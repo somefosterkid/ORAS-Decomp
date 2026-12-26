@@ -130,8 +130,8 @@ extern "C" s32 sub_main_002B32E0(u8 **arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
         twinVec[0] = 0 - arg4;
         do {
             if (var_r5 != 0 && (temp_r0 = M2C_FIELD((arg2_c + (var_r5 * 2)), u16 *, -2), (temp_r0 != 0x20))) {
-                if ((s32) temp_r0 <= 0x20) {
-                    if (!((u32) (temp_r0 - 9) <= 4U)) {
+                if ( temp_r0 <= 0x20) {
+                    if (!( (temp_r0 - 9) <= 4U)) {
                         var_sb = 0;
                     } else {
                         var_sb = 1;
@@ -194,9 +194,9 @@ extern "C" s32 sub_main_002B32E0(u8 **arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
                         temp_r4 = (u16 *) (arg2_c + ((var_r5 + var_r7) * 2));
                         temp_r0_4 = *temp_r4;
                         if (temp_r0_4 != 0x20) {
-                            val = (s32) temp_r0_4;
+                            val =  temp_r0_4;
                             if (val <= 0x20) {
-                                if (!((u32) (temp_r0_4 - 9) <= 4U)) {
+                                if (!( (temp_r0_4 - 9) <= 4U)) {
                                     var_r6 = 0;
                                 } else {
                                     var_r6 = 1;
@@ -259,7 +259,7 @@ L71:
                         if (*(u16 *)(arg2_c + ((var_r5 + var_r7) * 2)) == 0) {
                             goto L24;
                         }
-                    } while (!((s32) sp0 <= 0));
+                    } while (!( sp0 <= 0));
                 }
             }
 L24:

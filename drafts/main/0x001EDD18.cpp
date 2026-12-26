@@ -126,7 +126,9 @@ extern "C" s32 sub_main_001EDD18(u8 *arg0) {
         var_r4 = 0;
         if ((s32) M2C_FIELD((arg0 + 0xD800), s32 *, 0x308) > 0) {
             do {
-                if ((M2C_FIELD(((u8 *) (arg0 + (var_r4 * 0x228))), u8 *, 0x585) == 0) && (M2C_FIELD((((u8 *) (arg0 + (var_r4 * 0x228))) + 0x400), u8 *, 0x184) == 0)) {
+                u8 *obj_p = (u8 *) (arg0 + (var_r4 * 0x228));
+                u8 *p = obj_p + 0x400 + 0x184;
+                if (M2C_FIELD(obj_p, u8 *, 0x585) == 0 && *p == 0) {
                     temp_ret = sub_main_001029FE(((u8 *) (arg0 + (var_r4 * 0x228))) + 0x368, 0, 0x10);
                     temp_r0_3 = (u32) temp_ret;
                     temp_r1 = (u32) (temp_ret >> 32);

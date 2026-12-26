@@ -119,7 +119,6 @@ static void sub_DllSangoZukan_000043A4_body(Unk_DllSangoZukan_vtable_00030AF4 *a
             var_s0 = -150.0f;
             temp_r0_2 = sub_DllSangoZukan_00000470(&sp0[0], var_r1, var_r2);
             var_s1 = 0.0f;
-            Unk_DllSangoZukan_vtable_00030AF4 * arg0_in = arg0;
             var_r0 = 150.0f;
             if (temp_r0_2 <= 0x3F0U) {
                 var_s0 = -M2C_FIELD((((s32 *)((u8 *)&data_DllSangoZukan_0002E354 + (temp_r0_2 * 4)))), f32 *, 0);
@@ -143,12 +142,12 @@ static void sub_DllSangoZukan_000043A4_body(Unk_DllSangoZukan_vtable_00030AF4 *a
             M2C_FIELD(temp_r5, f32 *, 0x2284) = (f32) (var_s16 + temp_s0);
             M2C_FIELD(temp_r5, f32 *, 0x2DEC) = temp_s0_2;
             if (var_r4 == 0) {
-                M2C_FIELD(((u8 *)arg0_in), f32 *, 0x3954) = (f32) (arg0_in->m_2284 - 970.0f);
+                M2C_FIELD(((u8 *)arg0), f32 *, 0x3954) = (f32) (arg0->m_2284 - 970.0f);
             }
-            temp_r0 = arg0_in->m_48;
+            temp_r0 = arg0->m_48;
             var_r2 = temp_r0 - 1;
             if (var_r2 == var_r4) {
-                arg0_in->m_3958 = (f32) (M2C_FIELD(temp_r5, f32 *, 0x2DEC) + 970.0f);
+                arg0->m_3958 = (f32) (M2C_FIELD(temp_r5, f32 *, 0x2DEC) + 970.0f);
             }
             var_s16 = temp_s0_2;
             var_r4 += 1;
@@ -157,5 +156,5 @@ static void sub_DllSangoZukan_000043A4_body(Unk_DllSangoZukan_vtable_00030AF4 *a
 }
 
 extern "C" void sub_DllSangoZukan_000043A4(Unk_DllSangoZukan_vtable_00030AF4 *arg0, u8 *arg1, s32 arg2) {
-    sub_DllSangoZukan_000043A4_body(arg0, arg1, arg2, 0);
+    { s32 arg3_3 = 0; sub_DllSangoZukan_000043A4_body(arg0, arg1, arg2, arg3_3); }
 }

@@ -210,7 +210,8 @@ block_23:
         M2C_FIELD(sp0, f32 *, 4) = 0.0f;
         M2C_FIELD(sp0, f32 *, 8) = 0.0f;
         const s32 &k = 0;
-        sub_DllPuzzle_000003F0(arg0 + 4, M2C_FIELD(arg0, s32 *, 0x14), k, &sp0[0]);
+        M2C_UNK32 * h2_1 = &sp0[0];
+        sub_DllPuzzle_000003F0(arg0 + 4, M2C_FIELD(arg0, s32 *, 0x14), k, h2_1);
         sub_DllPuzzle_000007E8(M2C_FIELD(arg0, s32 *, 0x28), 0.0f);
 block_25:
         if (sub_DllPuzzle_00006264(arg0, 0) != 0) {
@@ -243,7 +244,8 @@ sw0_4:
         sub_DllPuzzle_000003C0(arg0 + 4, M2C_FIELD(arg0, s32 *, 0x14), 0xA, 0);
         sub_DllPuzzle_00000388(arg0 + 4, M2C_FIELD(arg0, s32 *, 0x14), 0x14B);
     }
-    Piece1(arg0, 0x5F, M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0x20));
+    u8 * h1 = M2C_FIELD(arg0, u8 **, 0xC);
+    Piece1(arg0, 0x5F, M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(h1, s32 *, 0x20));
 block_36:
     return;
 sw0_5:

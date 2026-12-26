@@ -102,22 +102,30 @@ extern "C" s32 sub_DllKawaigariArrange_00002EAC(u8 *arg0) {
     u8 temp_r6;
     u8 *temp_ip;
     u8 *temp_r2;
-
-
     temp_ip = M2C_FIELD(arg0_c99, u8 **, 0x34);
     temp_r2 = M2C_FIELD(temp_ip, u8 **, 0xC);
-    { s32 rc = M2C_FIELD(temp_r2, s16 *, 0x40); var_r1 = rc; }
+    {
+        s32 rc = M2C_FIELD(temp_r2, s16 *, 0x40);
+        var_r1 = rc;
+    }
     var_r1_c = var_r1;
-    { { s16 *g_42 = &M2C_FIELD(temp_r2, s16 *, 0x42); s16 rc = (*g_42); temp_r3 = rc; }
-}
+    {
+        {
+            s16 *g_42 = &M2C_FIELD(temp_r2, s16 *, 0x42);
+            s16 rc = (*g_42);
+            temp_r3 = rc;
+        }
+    }
     if ((s32) var_r1_c < 0) {
         var_r1_c += temp_r3;
     } else if ((s32) temp_r3 <= (s32) var_r1_c) {
         var_r1_c -= temp_r3;
     }
-    var_r4 = 0;
-    var_lr = 0;
-    var_r5 = 0;
+    const s32 kept1 = 0;
+    var_r4 = kept1;
+    var_lr = kept1;
+    const s32 kept1_in1 = kept1;
+    var_r5 = kept1_in1;
 loop_5:
     temp_r6 = M2C_FIELD((temp_r2 + var_lr), u8 *, 0x116);
     u8 temp_r6_t21 = temp_r6;
@@ -128,7 +136,7 @@ loop_5:
     }
     if (!var_hi) {
         var_lr += 1;
-        const int &k0 = 0;
+        const int &k0 = kept1_in1;
         if (var_lr >= 0xE) {
             var_lr = k0;
         } else {
@@ -136,29 +144,34 @@ loop_5:
         }
     }
     u8 *temp_r2_s = temp_r2;
-    if ((u32) M2C_FIELD((var_lr + temp_r2_s), u8 *, 0x116) > (u32) (M2C_FIELD(temp_ip, u8 *, 0x31))) {
-        var_lr_2 = 0;
-        var_ip = 0;
-loop_13:
-        temp_r3_2 = M2C_FIELD((temp_r2_s + var_ip), u8 *, 0x116);
-        temp_r3_2_c = temp_r3_2;
-        var_hi_2 = (u32) temp_r3_2_c > 0U;
-        if (temp_r3_2_c != 0) {
-            var_lr_2 += 1;
-            var_hi_2 = var_lr_2 > (u32) var_r1_c;
-        }
-        if (var_hi_2) {
-            var_r5 = var_ip;
-        } else {
-            var_ip += 1;
-            if (var_ip < 0xE) {
-                goto loop_13;
+    u8 held1 = M2C_FIELD((var_lr + temp_r2_s), u8 *, 0x116);
+    u8 held2 = M2C_FIELD(temp_ip, u8 *, 0x31);
+    if ((u32) held1 > (u32) (held2)) {
+        var_lr_2 = kept1_in1;
+        var_ip = kept1_in1;
+        for (;;) {
+            temp_r3_2 = M2C_FIELD((temp_r2_s + var_ip), u8 *, 0x116);
+            temp_r3_2_c = temp_r3_2;
+            var_hi_2 = (u32) temp_r3_2_c > 0U;
+            if (temp_r3_2_c != 0) {
+                var_lr_2 += 1;
+                var_hi_2 = (u32) var_r1_c < var_lr_2;
             }
+            if (var_hi_2) {
+                var_r5 = var_ip;
+            } else {
+                var_ip += 1;
+                if (var_ip < 0xE) {
+                    continue;
+                }
+            }
+            if (sub_DllKawaigariArrange_000003C0(M2C_FIELD(arg0_c99, s32 *, 0x10), *((var_r5 * 0xF) + temp_r2_s + 0x44 + (M2C_FIELD(temp_ip, u8 *, 0x31)))) != 0) {
+                return 1;
+            }
+            {
+            }
+            break;
         }
-        if (sub_DllKawaigariArrange_000003C0(M2C_FIELD(arg0_c99, s32 *, 0x10), *((var_r5 * 0xF) + temp_r2_s + 0x44 + (M2C_FIELD(temp_ip, u8 *, 0x31)))) != 0) {
-            return 1;
-        }
-        { return 0; }
     }
     return 0;
 }

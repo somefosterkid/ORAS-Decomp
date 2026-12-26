@@ -334,5 +334,14 @@ static void sub_main_004043C0_body(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, s32 k
 }
 
 extern "C" void sub_main_004043C0(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
-    sub_main_004043C0_body(arg0, arg1, arg2, arg3, 1);
+    u8 * h4_1 = arg0;
+    u8 * h2 = arg3;
+    u8 * h3;
+    s32 h0 = arg2;
+    arg2 = h0;
+    s32 h5 = arg2;
+    s32 h1 = h5;
+    h3 = h2;
+    s32 h4_0 = arg1;
+    sub_main_004043C0_body(h4_1, h4_0, h1, h3, 1);
 }

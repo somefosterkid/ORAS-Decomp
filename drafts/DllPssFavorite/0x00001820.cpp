@@ -100,6 +100,7 @@ extern "C" s32 sub_DllPssFavorite_000015E4(u8 *, u8 *);
 extern s32 data_DllPssFavorite_00003050;
 
 static __forceinline void Piece1(void * v1_1, s32 v2_1, s32 v3_1) { sub_DllPssFavorite_00000228( v1_1 , v2_1 , v3_1 , 1); }
+static __forceinline void Part1(s32 var_r0_1, u8 *obj1, u8 *obj2, u8 *var_r5_in_2_1) { void *temp_r0_2; s32 temp_r7; s32 *temp_r6; if ( ( u32 ) var_r0_1 >= ( u32 ) ( ( u32 ) ( M2C_FIELD ( obj1 , s32 * , 0x24 ) + 0xF0 ) >> 1 ) ) { temp_r0_2 = M2C_FIELD ( obj2 , void * * , 0xC ) ; if ( temp_r0_2 != 0 ) { temp_r7 = M2C_FIELD ( ( var_r5_in_2_1 - 0x2C ) , s32 * , 0x20 ) ; temp_r6 = ( s32 * ) ( ( u8 * ) ( & data_DllPssFavorite_00003050 ) + ( temp_r7 * 0x1C ) ) ; sub_DllPssFavorite_00000228 ( temp_r0_2 , M2C_FIELD ( obj2 , s32 * , 0x18 ) , M2C_FIELD ( temp_r6 , s32 * , 0 ) , 0 ) ; sub_DllPssFavorite_00000228 ( M2C_FIELD ( obj2 , void * * , 0xC ) , M2C_FIELD ( obj2 , s32 * , 0x18 ) , M2C_FIELD ( temp_r6 , s32 * , 8 ) , 0 ) ; sub_DllPssFavorite_00000228 ( M2C_FIELD ( obj2 , void * * , 0xC ) , M2C_FIELD ( obj2 , s32 * , 0x18 ) , M2C_FIELD ( temp_r6 , s32 * , 0xC ) , 0 ) ; M2C_FIELD ( ( obj2 + temp_r7 + 0x1400 ) , s8 * , 0x208 ) = 0 ; } M2C_FIELD ( var_r5_in_2_1 , u8 * , - 3 ) = 0U ; M2C_FIELD ( var_r5_in_2_1 , s32 * , - 0xC ) = 0 ; } }
 extern "C" void sub_DllPssFavorite_00001820(u8 *arg0) {
     Vec3 sp0;
     Vec3 spC;
@@ -113,57 +114,53 @@ extern "C" void sub_DllPssFavorite_00001820(u8 *arg0) {
     u8 *var_r5;
     sp0.z = 0.0f;
     u8 *arg0_1640 = arg0 + 0x1640;
-    var_r5 = M2C_FIELD(((u8 *) (arg0_1640)), u8 **, 4);
-    if (var_r5 != (((u8 *) (arg0 + 0x1640)) + 4)) {
+    {
+        s32 arg1_2 = 4;
+        var_r5 = M2C_FIELD(((u8 *) (arg0_1640)), u8 **, arg1_2);
+    }
+    u8 * arg0_in = arg0;
+    if (var_r5 != (((u8 *) (arg0_in + 0x1640)) + 4)) {
         do {
             temp_r1 = var_r5 - 0x2C;
-            u16 *at1 = &M2C_FIELD(arg0, u16 *, 0x1C);
+            u16 *at1 = &M2C_FIELD(arg0_in, u16 *, 0x1C);
+            s16 held1 = M2C_FIELD(var_r5, s16 *, -0xE);
             s16 val = (s16) (0 - *at1);
-            var_r0 = val + M2C_FIELD(var_r5, s16 *, -0xE);
+            var_r0 = val + held1;
             u8 * var_r5_in_2 = var_r5;
             if (M2C_FIELD(var_r5_in_2, u8 *, -3) != 0) {
                 if (var_r0 < 0) {
                     var_r0 = 0 - var_r0;
                 }
-                if ((u32) var_r0 >= (u32) ((u32) (M2C_FIELD(temp_r1, s32 *, 0x24) + 0xF0) >> 1)) {
-                    temp_r0_2 = M2C_FIELD(arg0, void **, 0xC);
-                    if (temp_r0_2 != 0) {
-                        temp_r7 = M2C_FIELD((var_r5_in_2 - 0x2C), s32 *, 0x20);
-                        temp_r6 = (s32 *)((u8 *)(&data_DllPssFavorite_00003050) + (temp_r7 * 0x1C));
-                        sub_DllPssFavorite_00000228(temp_r0_2, M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(temp_r6, s32 *, 0), 0);
-                        sub_DllPssFavorite_00000228(M2C_FIELD(arg0, void **, 0xC), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(temp_r6, s32 *, 8), 0);
-                        sub_DllPssFavorite_00000228(M2C_FIELD(arg0, void **, 0xC), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(temp_r6, s32 *, 0xC), 0);
-                        M2C_FIELD((arg0 + temp_r7 + 0x1400), s8 *, 0x208) = 0;
-                    }
-                    M2C_FIELD(var_r5_in_2, u8 *, -3) = 0U;
-                    M2C_FIELD(var_r5_in_2, s32 *, -0xC) = 0;
-                }
+                Part1(var_r0, temp_r1, arg0_in, var_r5_in_2);
             } else {
                 if (var_r0 < 0) {
                     var_r0 = 0 - var_r0;
                 }
                 if ((u32) var_r0 < (u32) ((u32) (M2C_FIELD(temp_r1, s32 *, 0x24) + 0xF0) >> 1)) {
-                    sub_DllPssFavorite_000015E4(arg0, var_r5_in_2 - 0x2C);
+                    sub_DllPssFavorite_000015E4(arg0_in, var_r5_in_2 - 0x2C);
                 }
             }
             if (M2C_FIELD(var_r5, u8 *, -3) != 0) {
                 temp_r7_2 = M2C_FIELD(var_r5, s32 *, -0xC);
                 temp_r6_2 = (s32 *)((u8 *)(&data_DllPssFavorite_00003050) + (temp_r7_2 * 0x1C));
-                sp0.x = (f32) M2C_FIELD(var_r5, s16 *, -0x10);
-                sp0.y = (f32) M2C_FIELD(var_r5, s16 *, -0xE) - (f32) (s16) *at1;
-                sub_DllPssFavorite_000003B8(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(temp_r6_2, s32 *, 0), &sp0);
-                if (sub_DllPssFavorite_000003C0(M2C_FIELD((arg0 + (temp_r7_2 * 4) + 0x1000), s32 *, 0x610)) != 0) {
-                    sub_DllPssFavorite_000003C8(&spC, M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(temp_r6_2, s32 *, 4));
-                    sub_DllPssFavorite_000003B8(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(temp_r6_2, s32 *, 0xC), &spC);
+                {
+                    s32 arg1_2 = -0x10;
+                    sp0.x = (f32) M2C_FIELD(var_r5, s16 *, arg1_2);
+                }
+                sp0.y = (f32) M2C_FIELD(var_r5, s16 *, -0xE) - (f32) (s16) *(&M2C_FIELD(arg0_in, u16 *, 0x1C));
+                sub_DllPssFavorite_000003B8(M2C_FIELD(arg0_in, s32 *, 0xC), M2C_FIELD(arg0_in, s32 *, 0x18), M2C_FIELD(temp_r6_2, s32 *, 0), &sp0);
+                if (sub_DllPssFavorite_000003C0(M2C_FIELD((arg0_in + (temp_r7_2 * 4) + 0x1000), s32 *, 0x610)) != 0) {
+                    sub_DllPssFavorite_000003C8(&spC, M2C_FIELD(arg0_in, s32 *, 0xC), M2C_FIELD(arg0_in, s32 *, 0x18), M2C_FIELD(temp_r6_2, s32 *, 4));
+                    sub_DllPssFavorite_000003B8(M2C_FIELD(arg0_in, s32 *, 0xC), M2C_FIELD(arg0_in, s32 *, 0x18), M2C_FIELD(temp_r6_2, s32 *, 0xC), &spC);
                 } else if (M2C_FIELD(var_r5, u8 *, -2) != 0) {
                     M2C_FIELD(var_r5, u8 *, -2) = 0U;
                     s32 arg1_2 = temp_r7_2 + 0x38;
-                    sub_DllPssFavorite_000003A8(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x18), arg1_2, 0);
-                    Piece1(M2C_FIELD(arg0, void **, 0xC), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(temp_r6_2, s32 *, 4));
-                    sub_DllPssFavorite_00000228(M2C_FIELD(arg0, void **, 0xC), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(temp_r6_2, s32 *, 0xC), 0);
+                    sub_DllPssFavorite_000003A8(M2C_FIELD(arg0_in, s32 *, 0xC), M2C_FIELD(arg0_in, s32 *, 0x18), arg1_2, 0);
+                    Piece1(M2C_FIELD(arg0_in, void **, 0xC), M2C_FIELD(arg0_in, s32 *, 0x18), M2C_FIELD(temp_r6_2, s32 *, 4));
+                    sub_DllPssFavorite_00000228(M2C_FIELD(arg0_in, void **, 0xC), M2C_FIELD(arg0_in, s32 *, 0x18), M2C_FIELD(temp_r6_2, s32 *, 0xC), 0);
                 }
             }
             var_r5 = M2C_FIELD(var_r5, u8 **, 0);
-        } while (var_r5 != (arg0 + 0x1400 + 0x244));
+        } while (var_r5 != (arg0_in + 0x1400 + 0x244));
     }
 }

@@ -14,7 +14,8 @@ __softfp Unk_DllBattle_vtable_000E5BA4::Unk_DllBattle_vtable_000E5BA4(Unk_main_H
     m_d4 = 0;
     m_d8 = 0;
     m_dc = 3;
-    m_f2 = 0x16;
+    s32 kept1 = 0x16;
+    m_f2 = kept1;
     m_e0 = 0;
     m_e4 = 0;
     m_e8 = 0;
@@ -25,13 +26,23 @@ __softfp Unk_DllBattle_vtable_000E5BA4::Unk_DllBattle_vtable_000E5BA4(Unk_main_H
     void *mgr = m_1c;
     {
         s32 val = 1;
-        Unk_main_vtable_005DD6F8 arc(m_c, 5, val);
-        m_e4 = sub_DllBattle_00000B70(mgr, part, &arc, 7, 1, 0x2D);
-        sub_DllBattle_00000B78(mgr, m_e4, 0x10000);
+        s32 val_in = val;
+        Unk_main_vtable_005DD6F8 arc(m_c, 5, val_in);
+        {
+            s32 arg1_3 = 7;
+            m_e4 = sub_DllBattle_00000B70(mgr, part, &arc, arg1_3, 1, 0x2D);
+        }
+        {
+            s32 arg1_2 = 0x10000;
+            sub_DllBattle_00000B78(mgr, m_e4, arg1_2);
+        }
         sub_DllBattle_00057EE0(this, m_e4);
         sub_DllBattle_00057D98(this, m_e4);
         sub_DllBattle_00057D1C(this);
-        m_e0 = sub_DllBattle_000018B0(mgr, part, part, m_e4, 9, data_DllBattle_000DA52C.m_ids, 6, 0x15, data_DllBattle_00109124, 0, 0, 0);
+        {
+            s32 arg1_7 = 0x15;
+            m_e0 = sub_DllBattle_000018B0(mgr, part, part, m_e4, 9, data_DllBattle_000DA52C.m_ids, 6, arg1_7, data_DllBattle_00109124, 0, 0, 0);
+        }
         sub_DllBattle_00057C44(this, m_e0, 0x1F);
     }
     Unk_DllBattle_SetPanes(m_e0, data_DllBattle_000DA52C);
@@ -40,10 +51,10 @@ __softfp Unk_DllBattle_vtable_000E5BA4::Unk_DllBattle_vtable_000E5BA4(Unk_main_H
     sub_DllBattle_00000190();
     void *device = sub_DllBattle_00000200();
     Unk_main_Heap *heap2 = m_c;
-    m_e8 = new (heap2) Unk_main_Sheet0034CE9C(heap2, device, 3, 0x16);
+    m_e8 = new (heap2) Unk_main_Sheet0034CE9C(heap2, device, 3, kept1);
     for (u32 i = 0; i < 3; i++) {
-        Unk_main_Heap *h = m_c;
         const Unk_DllBattle_CategoryRow &r = data_DllBattle_000DA594[i];
+        Unk_main_Heap *h = m_c;
         sub_DllBattle_00001720(m_e8, h, i, m_e0, r.m_4, r.m_c, r.m_d, r.m_e, r.m_f, r.m_10, 0);
         if (!m_20 || !m_20->vf13()) {
             sub_DllBattle_000016D8(m_e8, i, r.m_14);

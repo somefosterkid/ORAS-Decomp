@@ -69,7 +69,8 @@ extern "C" void sub_main_0037F550(Unk_Screen_0037F550 *self, Unk_Env_0037F550 *e
      }}
     desc.m_44 = 4;
     self->m_10FC = NewPane(env->m_4);
-    sub_main_0014C804(self->m_10FC, env, arg2, &desc);
+    Unk_Env_0037F550* a_97 = env;
+    sub_main_0014C804(self->m_10FC, a_97, arg2, &desc);
     sub_main_0037F93C(self, env, arg2);
     sub_main_0037FBE8(self, env, arg2, arg5);
 }

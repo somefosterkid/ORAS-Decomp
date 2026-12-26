@@ -15,23 +15,24 @@ extern "C" void sub_DllSequence_00008664(u8 *param_1)
     u8 *param_1_c = param_1;
     sub_DllSequence_00000568(*(undefined4 *)(*(int *)(param_1_c + 0xc) + 0x10),param_1_c + 0x44);
     sub_DllSequence_00000570(*(undefined4 *)(*(int *)(param_1_c + 0xc) + 0x10),param_1_c + 0x68);
-    *(float *)(param_1_c + 0x2c) = *(float *)(param_1_c + 0x2c) + *(float *)(param_1_c + 0x44);
-    *(float *)(param_1_c + 0x30) = *(float *)(param_1_c + 0x30) + *(float *)(param_1_c + 0x48);
+    { float *at_0 = (float *)(param_1_c + 0x2c); *at_0 = *(float *)(param_1_c + 0x2c) + *(float *)(param_1_c + 0x44); }
+    { float *at_1 = (float *)(param_1_c + 0x30); *at_1 = *(float *)(param_1_c + 0x30) + *(float *)(param_1_c + 0x48); }
     *(float *)(param_1_c + 0x34) = *(float *)(param_1_c + 0x34) + *(float *)(param_1_c + 0x4c);
     *(float *)(param_1_c + 0x50) = *(float *)(param_1_c + 0x50) + *(float *)(param_1_c + 0x68);
     *(float *)(param_1_c + 0x54) = *(float *)(param_1_c + 0x54) + *(float *)(param_1_c + 0x6c);
     *(float *)(param_1_c + 0x58) = *(float *)(param_1_c + 0x58) + *(float *)(param_1_c + 0x70);
     if (*(int *)(param_1_c + 0x20) != (*(int *)(param_1_c + 0x1c))) {
         float dy = *(float *)(param_1_c + 0x30) - *(float *)(param_1_c + 0x48);
-        float dz = *(float *)(param_1_c + 0x34) - *(float *)(param_1_c + 0x4c);
         float dx = *(float *)(param_1_c + 0x2c) - *(float *)(param_1_c + 0x44);
+        float dz = *(float *)(param_1_c + 0x34) - *(float *)(param_1_c + 0x4c);
         float inv = 1.0f / (float)(int)(*(int *)(param_1_c + 0x20) - *(int *)(param_1_c + 0x1c));
         *(float *)(param_1_c + 0x38) = dx * inv;
         *(float *)(param_1_c + 0x3c) = dy * inv;
         *(float *)(param_1_c + 0x40) = dz * inv;
         float ez = *(float *)(param_1_c + 0x58) - *(float *)(param_1_c + 0x70);
         ey = *(float *)(param_1_c + 0x54) - *(float *)(param_1_c + 0x6c);
-        float ex = *(float *)(param_1_c + 0x50) - *(float *)(param_1_c + 0x68);
+        float held1 = *(float *)(param_1_c + 0x68);
+        float ex = *(float *)(param_1_c + 0x50) - held1;
         float inv2 = 1.0f / (float)(int)(*(int *)(param_1_c + 0x20) - *(int *)(param_1_c + 0x1c));
         *(float *)(param_1_c + 0x5c) = ex * inv2;
         *(float *)(param_1_c + 0x60) = ey * inv2;

@@ -22,8 +22,7 @@ extern "C" void sub_main_003F40AC(field::mmodel::MoveModelBase *m, Vec3 *out)
         if (m->unk_e8 == 1) {
             Turn(m, out);
         }
-        return;
-    }
+} else {
     if (out == 0) {
         return;
     }
@@ -31,4 +30,5 @@ extern "C" void sub_main_003F40AC(field::mmodel::MoveModelBase *m, Vec3 *out)
     if (m->unk_e8 != 1) {
         Call1(m, out);
     }
+}
 }

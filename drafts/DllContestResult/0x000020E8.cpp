@@ -1,4 +1,4 @@
-//@flags: fpreg
+//@flags: O2
 //! DllContestResult:0x000020E8 sub_DllContestResult_000020E8
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -85,36 +85,21 @@ extern "C" s32 sub_DllContestResult_00000368(s32, u32);
 extern "C" s32 sub_DllContestResult_00001B18(u8 *, u32, int, int, float, float);
 
 
+static __forceinline void Part1(u8 *obj1, u32 var_r4_1) { u32 temp_r0_2; u32 temp_r0_3; temp_r0_2 = M2C_FIELD ( obj1 , u32 * , 0x34 ) ; if ( temp_r0_2 <= 1U ) { M2C_FIELD ( obj1 , u32 * , 0x34 ) = ( u32 ) ( temp_r0_2 + 1 ) ; } else { sub_DllContestResult_00001B18 ( obj1 , M2C_FIELD ( obj1 , u32 * , 0x38 ) , 1 , 0 , 0.0f , 1.0f ) ; temp_r0_3 = M2C_FIELD ( obj1 , u32 * , 0x38 ) + 1 ; M2C_FIELD ( obj1 , u32 * , 0x38 ) = temp_r0_3 ; M2C_FIELD ( obj1 , u32 * , 0x34 ) = var_r4_1 ; if ( temp_r0_3 >= 4U ) { M2C_FIELD ( obj1 , s32 * , 0x28 ) = ( s32 ) ( M2C_FIELD ( obj1 , s32 * , 0x28 ) + 1 ) ; } } }
 extern "C" s32 sub_DllContestResult_000020E8(u8 *arg0) {
     s32 temp_r0;
     s32 var_r6;
-    u32 temp_r0_2;
-    u32 temp_r0_3;
     u32 var_r4;
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x28);
     var_r4 = 0;
     switch (temp_r0) {
     case 0:
         M2C_FIELD(arg0, s32 *, 0x28) = 1;
-        M2C_FIELD(arg0, u32 *, 0x34) = 0U;
-        M2C_FIELD(arg0, u32 *, 0x38) = 0U;
+        M2C_FIELD(arg0, u32 *, 0x34) = var_r4;
+        M2C_FIELD(arg0, u32 *, 0x38) = var_r4;
         break;
     case 1:
-        temp_r0_2 = M2C_FIELD(arg0, u32 *, 0x34);
-        if (temp_r0_2 <= 1U) {
-            M2C_FIELD(arg0, u32 *, 0x34) = (u32) (temp_r0_2 + 1);
-        } else {
-            {
-                float k0 = 0.0f;
-                sub_DllContestResult_00001B18(arg0, M2C_FIELD(arg0, u32 *, 0x38), 1, 0, k0, 1.0f);
-            }
-            temp_r0_3 = M2C_FIELD(arg0, u32 *, 0x38) + 1;
-            M2C_FIELD(arg0, u32 *, 0x38) = temp_r0_3;
-            M2C_FIELD(arg0, u32 *, 0x34) = 0U;
-            if (temp_r0_3 >= 4U) {
-                M2C_FIELD(arg0, s32 *, 0x28) = (s32) (M2C_FIELD(arg0, s32 *, 0x28) + 1);
-            }
-        }
+        Part1(arg0, var_r4);
         break;
     case 2:
         var_r6 = 1;

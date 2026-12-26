@@ -25,7 +25,7 @@ static inline u32 Unk_NextInt(u32 *seed, u16 max)
     return ((Unk_Next(seed) << 8) >> 16) % max;
 }
 
-static inline f32 Unk_NextFloat(f32 max, u32 *seed)
+static inline f32 Unk_NextFloat(u32 *seed, f32 max)
 {
     return (f32)(Unk_Next(seed) >> 16) * (1.0f / 65536.0f) * max;
 }
@@ -85,6 +85,20 @@ static __forceinline Vec3 Unk_Normalize(const Vec3 &v)
     return r;
 }
 
+static __forceinline bool Ask1(f32 len) {
+    if (len == 0.0f) {
+        return true;
+    }
+    return false;
+}
+
+static __forceinline bool Ask2(f32 x) {
+    if (x == 0.0f) {
+        return true;
+    }
+    return false;
+}
+
 extern "C" void sub_main_002E8E24(Unk_002E8E24_Object *self, s32 offset, s32 count, s32 stride, f32 time)
 {
     Unk_002E8E24_Streams *streams = self->m_4C;
@@ -93,7 +107,7 @@ extern "C" void sub_main_002E8E24(Unk_002E8E24_Object *self, s32 offset, s32 cou
     for (Unk_002E8E24_Entry *it = self->m_58; it != end;) {
         Unk_002E8E24_Entry *entry = it++;
         Unk_002E8E24_Param *param = entry->m_4;
-        if (param == 0) {
+        if ( param != 0 ) {
             continue;
         }
         if (!param->IsValid()) {
@@ -149,9 +163,9 @@ extern "C" void sub_main_002E8E24(Unk_002E8E24_Object *self, s32 offset, s32 cou
             {
                 {
                     f32 x = param->m_10;
-                    f32 y = param->m_14;
                     f32 z = param->m_18;
-                    if (x != 0.0f || y != 0.0f || z != 0.0f) {
+                    f32 y = param->m_14;
+                    if (!Ask2(x) || y != 0.0f || z != 0.0f) {
                         f32 spread = param->m_1C;
                         f32 speed = param->m_C;
                         f32 e1y = 0.0f;
@@ -159,7 +173,7 @@ extern "C" void sub_main_002E8E24(Unk_002E8E24_Object *self, s32 offset, s32 cou
                         f32 sq = 1.0f - z * z;
                         f32 inv = static_cast<s32>(SceneParam::FloatBits(sq)) < 0x38D1B717 ? 0.0f : 1.0f / sqrtf(sq);
                         f32 len = sq * inv;
-                        if (len != 0.0f) {
+                        if (!Ask1(len)) {
                             e1y = -(x * inv);
                             e1x = y * inv;
                         }
@@ -173,8 +187,8 @@ extern "C" void sub_main_002E8E24(Unk_002E8E24_Object *self, s32 offset, s32 cou
                             f32 r = sub_main_0019BD60(&self->m_50);
                             f32 angle = UNK_PI * 0.5f - spread * r;
                             sub_00164584(&sinT, &cosT, angle * UNK_RAD_TO_FIDX);
-                            sinA = sinT;
                             cosA = cosT;
+                            sinA = sinT;
                             sub_00164584(&sinT, &cosT, sub_main_0019BD60(&self->m_50) * (UNK_PI * 2.0f) * UNK_RAD_TO_FIDX);
                             u16 i = *idx;
                             idx += stride;
@@ -217,7 +231,7 @@ extern "C" void sub_main_002E8E24(Unk_002E8E24_Object *self, s32 offset, s32 cou
                 const u16 *idx = indices;
                 for (s32 n = count; n != 0; --n) {
                     u16 i = *idx;
-                    f32 angleA = Unk_NextFloat(2.0f, &self->m_50) * UNK_PI;
+                    f32 angleA = Unk_NextFloat(&self->m_50, 2.0f) * UNK_PI;
                     idx += stride;
                     f32 angleB = sub_main_0019BDA8(&self->m_50) * UNK_PI;
                     f32 sinA = 0.0f;

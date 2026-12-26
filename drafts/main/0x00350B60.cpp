@@ -26,11 +26,11 @@ static __forceinline void UpdateFocusLost(Unk_main_vtable_005DD24C *self, Unk_ma
 {
     const Unk_main_vtable_005DD064 *current = self->m_c->m_c;
     const Unk_main_vtable_005DD064 *window = button->m_ref.m_window;
-    if (window == current && button->m_ref.m_index == window->m_2c) {
-        SetState(self, button, 2);
-    } else if (window == current && button->m_ref.m_index != window->m_2c) {
+    if (!(window == current && button->m_ref.m_index == window->m_2c)) { if (window == current && button->m_ref.m_index != window->m_2c) {
         SetState(self, button, 0);
     }
+} else { SetState(self, button, 2);
+}
 }
 
 static __forceinline void UpdateTouched(Unk_main_vtable_005DD24C *self, Unk_main_005DD24C_Button *button)
@@ -64,7 +64,8 @@ extern "C" void sub_main_00350B60(Unk_main_vtable_005DD24C *self, Unk_main_005DD
         sub_00126174(0, 0, 0);
         break;
     case 0:
-        UpdateIdle(self, button);
+        Unk_main_vtable_005DD24C* a_11 = self;
+        UpdateIdle(a_11, button);
         return;
     case 1:
         UpdateFocusLost(self, button);

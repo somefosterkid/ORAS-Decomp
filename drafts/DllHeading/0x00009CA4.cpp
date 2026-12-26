@@ -140,7 +140,10 @@ static __forceinline u8 * Step2(u8 *temp_r4) {
     temp_r4_2 = temp_r4 + 0x24;
     {
         float q106 = -200.0f;
-        M2C_FIELD(temp_r4_2, Vec3 *, 0xC).Set(0.0f, q106, 0.0f);
+        {
+            f32 arg1_4 = 0.0f;
+            M2C_FIELD(temp_r4_2, Vec3 *, 0xC).Set(0.0f, q106, arg1_4);
+        }
     }
     {
         float q108 = 120.0f;
@@ -151,8 +154,11 @@ static __forceinline u8 * Step2(u8 *temp_r4) {
         float q112 = -290.0f;
         M2C_FIELD(&data_DllHeading_00017FE4, Vec3 *, 0).Set(0.0f, q112, 0.0f);
     }
-    M2C_FIELD(&data_DllHeading_00017FE4, f32 *, 0xC) = 1.0f;
-    M2C_FIELD(&data_DllHeading_00017FE4, f32 *, 0x10) = 1.0f;
+    {
+        f32 *rt_0 = &M2C_FIELD(&data_DllHeading_00017FE4, f32 *, 0xc);
+        rt_0[0] = 1.0f;
+        rt_0[1] = 1.0f;
+    }
     {
         M2C_FIELD(&data_DllHeading_00017FE4, Vec3 *, 0x14).Set(0.0f, 0.0f, 0.0f);
     }
@@ -184,7 +190,9 @@ static __forceinline u8 * Step2(u8 *temp_r4) {
     return temp_r4_4;
 }
 extern "C" void sub_DllHeading_00009CA4(void) {
-    M2C_FIELD(&data_DllHeading_0000039C, f32 *, 0) = 0.7f;
+    f32 lit0 = 1.0f;
+    f32 lit1 = 0.7f;
+    M2C_FIELD(&data_DllHeading_0000039C, f32 *, 0) = lit1;
     f32 depth = -290.0f;
     s32 *temp_r0;
     u8 *temp_r4;
@@ -193,14 +201,14 @@ extern "C" void sub_DllHeading_00009CA4(void) {
     u8 *temp_r4_4;
     u8 *temp_r4_5;
     u8 *temp_r4_6;
-    M2C_FIELD(&data_DllHeading_0000039C, f32 *, 4) = 0.7f;
-    M2C_FIELD(&data_DllHeading_0000039C, f32 *, 8) = 1.0f;
-    M2C_FIELD(&data_DllHeading_0000039C, f32 *, 0xC) = 1.0f;
+    M2C_FIELD(&data_DllHeading_0000039C, f32 *, 4) = lit1;
+    M2C_FIELD(&data_DllHeading_0000039C, f32 *, 8) = lit0;
+    M2C_FIELD(&data_DllHeading_0000039C, f32 *, 0xC) = lit0;
     temp_r0 = (s32 *)((u8 *)(&data_DllHeading_0000039C) - 0x360);
+    f32 kept1 = 100.0f;
     {
         float q1 = -290.0f;
-        float q2 = 100.0f;
-        M2C_FIELD(temp_r0, Vec3 *, 0).Set(0.0f, q1, q2);
+        M2C_FIELD(temp_r0, Vec3 *, 0).Set(0.0f, q1, kept1);
     }
     {
         M2C_FIELD(&data_DllHeading_00000048, Vec3 *, 0).Set(0.0f, 1.0f, 0.0f);
@@ -213,15 +221,14 @@ extern "C" void sub_DllHeading_00009CA4(void) {
         float q10 = -290.0f;
         M2C_FIELD(&data_DllHeading_00017ED0, Vec3 *, 0).Set(0.0f, q10, 0.0f);
     }
-    M2C_FIELD(&data_DllHeading_00017EDC, f32 *, 0) = 1.0f;
-    M2C_FIELD(&data_DllHeading_00017EDC, f32 *, 4) = 1.0f;
+    M2C_FIELD(&data_DllHeading_00017EDC, f32 *, 0) = lit0;
+    M2C_FIELD(&data_DllHeading_00017EDC, f32 *, 4) = lit0;
     {
         M2C_FIELD(&data_DllHeading_00017EDC, Vec3 *, 8).Set(0.0f, 0.0f, 0.0f);
     }
     {
         float q16 = -290.0f;
-        float q17 = 100.0f;
-        M2C_FIELD(&data_DllHeading_00000060, Vec3 *, 0).Set(0.0f, q16, q17);
+        M2C_FIELD(&data_DllHeading_00000060, Vec3 *, 0).Set(0.0f, q16, kept1);
     }
     {
         M2C_FIELD(&data_DllHeading_0000006C, Vec3 *, 0).Set(0.0f, 1.0f, 0.0f);
@@ -231,8 +238,8 @@ extern "C" void sub_DllHeading_00009CA4(void) {
         M2C_FIELD(&data_DllHeading_00000078, Vec3 *, 0).Set(0.0f, q22, 0.0f);
     }
     {
-        float q24 = -100.0f;
         float q25 = 480.0f;
+        float q24 = -100.0f;
         M2C_FIELD(&data_DllHeading_00000084, Vec3 *, 0).Set(q24, q25, 0.0f);
     }
     {
@@ -240,9 +247,8 @@ extern "C" void sub_DllHeading_00009CA4(void) {
         M2C_FIELD(&data_DllHeading_00000090, Vec3 *, 0).Set(0.0f, q28, 0.0f);
     }
     {
-        float q30 = 100.0f;
         float q31 = 480.0f;
-        M2C_FIELD(&data_DllHeading_0000009C, Vec3 *, 0).Set(q30, q31, 0.0f);
+        M2C_FIELD(&data_DllHeading_0000009C, Vec3 *, 0).Set(kept1, q31, 0.0f);
     }
     {
         float q33 = -100.0f;
@@ -254,23 +260,21 @@ extern "C" void sub_DllHeading_00009CA4(void) {
         M2C_FIELD(&data_DllHeading_000000B4, Vec3 *, 0).Set(0.0f, q37, 0.0f);
     }
     {
-        float q39 = 100.0f;
         float q40 = 580.0f;
-        M2C_FIELD(&data_DllHeading_000000C0, Vec3 *, 0).Set(q39, q40, 0.0f);
+        M2C_FIELD(&data_DllHeading_000000C0, Vec3 *, 0).Set(kept1, q40, 0.0f);
     }
     {
         float q43 = -290.0f;
         M2C_FIELD(&data_DllHeading_00017EF4, Vec3 *, 0).Set(0.0f, q43, 0.0f);
     }
-    M2C_FIELD(&data_DllHeading_00017F00, f32 *, 0) = 1.0f;
-    M2C_FIELD(&data_DllHeading_00017F00, f32 *, 4) = 1.0f;
+    M2C_FIELD(&data_DllHeading_00017F00, f32 *, 0) = lit0;
+    M2C_FIELD(&data_DllHeading_00017F00, f32 *, 4) = lit0;
     {
         M2C_FIELD(&data_DllHeading_00017F00, Vec3 *, 8).Set(0.0f, 0.0f, 0.0f);
     }
     {
         float q49 = -290.0f;
-        float q50 = 100.0f;
-        M2C_FIELD(&data_DllHeading_000000CC, Vec3 *, 0).Set(0.0f, q49, q50);
+        M2C_FIELD(&data_DllHeading_000000CC, Vec3 *, 0).Set(0.0f, q49, kept1);
     }
     {
         M2C_FIELD(&data_DllHeading_000000D8, Vec3 *, 0).Set(0.0f, 1.0f, 0.0f);
@@ -282,14 +286,13 @@ extern "C" void sub_DllHeading_00009CA4(void) {
     {
         M2C_FIELD(&data_DllHeading_00017F18, Vec3 *, 0).Set(0.0f, 0.0f, 0.0f);
     }
-    M2C_FIELD(&data_DllHeading_00017F24, f32 *, 0) = 1.0f;
-    M2C_FIELD(&data_DllHeading_00017F24, f32 *, 4) = 1.0f;
+    M2C_FIELD(&data_DllHeading_00017F24, f32 *, 0) = lit0;
+    M2C_FIELD(&data_DllHeading_00017F24, f32 *, 4) = lit0;
     {
         M2C_FIELD(&data_DllHeading_00017F24, Vec3 *, 8).Set(0.0f, 0.0f, 0.0f);
     }
     {
-        float q65 = 100.0f;
-        M2C_FIELD(&data_DllHeading_000000F0, Vec3 *, 0).Set(0.0f, 0.0f, q65);
+        M2C_FIELD(&data_DllHeading_000000F0, Vec3 *, 0).Set(0.0f, 0.0f, kept1);
     }
     {
         M2C_FIELD(&data_DllHeading_000000FC, Vec3 *, 0).Set(0.0f, 1.0f, 0.0f);
@@ -302,15 +305,14 @@ extern "C" void sub_DllHeading_00009CA4(void) {
     }
     {
         f32 *rt_6 = &M2C_FIELD(&data_DllHeading_00017F3C, f32 *, 0xc);
-        rt_6[0] = 1.0f;
-        rt_6[1] = 1.0f;
+        rt_6[0] = lit0;
+        rt_6[1] = lit0;
     }
     {
         M2C_FIELD(&data_DllHeading_00017F3C, Vec3 *, 0x14).Set(0.0f, 0.0f, 0.0f);
     }
     {
-        float q80 = 100.0f;
-        M2C_FIELD(&data_DllHeading_00000114, Vec3 *, 0).Set(0.0f, 0.0f, q80);
+        M2C_FIELD(&data_DllHeading_00000114, Vec3 *, 0).Set(0.0f, 0.0f, kept1);
     }
     {
         M2C_FIELD(&data_DllHeading_00000114, Vec3 *, 0xC).Set(0.0f, 1.0f, 0.0f);
@@ -322,15 +324,17 @@ extern "C" void sub_DllHeading_00009CA4(void) {
         float q88 = -290.0f;
         M2C_FIELD(&data_DllHeading_00017F60, Vec3 *, 0).Set(0.0f, q88, 0.0f);
     }
-    M2C_FIELD(&data_DllHeading_00017F60, f32 *, 0xC) = 1.0f;
-    M2C_FIELD(&data_DllHeading_00017F60, f32 *, 0x10) = 1.0f;
+    {
+        f32 *at_12 = &M2C_FIELD(&data_DllHeading_00017F60, f32 *, 0xC);
+        *at_12 = lit0;
+    }
+    M2C_FIELD(&data_DllHeading_00017F60, f32 *, 0x10) = lit0;
     {
         M2C_FIELD(&data_DllHeading_00017F60, Vec3 *, 0x14).Set(0.0f, 0.0f, 0.0f);
     }
     {
         float q94 = -290.0f;
-        float q95 = 100.0f;
-        M2C_FIELD(&data_DllHeading_00000114, Vec3 *, 0x24).Set(0.0f, q94, q95);
+        M2C_FIELD(&data_DllHeading_00000114, Vec3 *, 0x24).Set(0.0f, q94, kept1);
     }
     temp_r4 = (u8 *)((s32 *)((u8 *)(&data_DllHeading_00000114) + 0x24));
     {
@@ -443,9 +447,9 @@ extern "C" void sub_DllHeading_00009CA4(void) {
     }
     {
         f32 *at = &M2C_FIELD(&data_DllHeading_0001802C, f32 *, 0xC);
-        *at = 1.0f;
+        *at = lit0;
     }
-    M2C_FIELD(&data_DllHeading_0001802C, f32 *, 0x10) = 1.0f;
+    M2C_FIELD(&data_DllHeading_0001802C, f32 *, 0x10) = lit0;
     {
         M2C_FIELD(&data_DllHeading_0001802C, Vec3 *, 0x14).Set(0.0f, 0.0f, 0.0f);
     }
@@ -463,16 +467,15 @@ extern "C" void sub_DllHeading_00009CA4(void) {
     }
     {
         f32 *at_17 = &M2C_FIELD(&data_DllHeading_00018008, f32 *, 0xC);
-        *at_17 = 1.0f;
+        *at_17 = lit0;
     }
-    M2C_FIELD(&data_DllHeading_00018008, f32 *, 0x10) = 1.0f;
+    M2C_FIELD(&data_DllHeading_00018008, f32 *, 0x10) = lit0;
     {
         M2C_FIELD(&data_DllHeading_00018008, Vec3 *, 0x14).Set(0.0f, 0.0f, 0.0f);
     }
     {
         float q211 = -290.0f;
-        float q212 = 100.0f;
-        M2C_FIELD(((u8 *) (temp_r4_5 - 0x24)), Vec3 *, 0).Set(0.0f, q211, q212);
+        M2C_FIELD(((u8 *) (temp_r4_5 - 0x24)), Vec3 *, 0).Set(0.0f, q211, kept1);
     }
     temp_r4_6 = temp_r4_5 - 0x24;
     {
@@ -486,8 +489,8 @@ extern "C" void sub_DllHeading_00009CA4(void) {
         float q220 = -290.0f;
         M2C_FIELD(&data_DllHeading_00018050, Vec3 *, 0).Set(0.0f, q220, 0.0f);
     }
-    M2C_FIELD(&data_DllHeading_00018050, f32 *, 0xC) = 1.0f;
-    M2C_FIELD(&data_DllHeading_00018050, f32 *, 0x10) = 1.0f;
+    M2C_FIELD(&data_DllHeading_00018050, f32 *, 0xC) = lit0;
+    M2C_FIELD(&data_DllHeading_00018050, f32 *, 0x10) = lit0;
     {
         M2C_FIELD(&data_DllHeading_00018050, Vec3 *, 0x14).Set(0.0f, 0.0f, 0.0f);
     }

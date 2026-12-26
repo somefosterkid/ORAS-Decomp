@@ -37,8 +37,8 @@ extern "C" void sub_main_003AB318(Unk_main_vtable_005DE6D8 *self, Unk_main_vtabl
 {
     Release(self);
     sub_main_003016E0(&self->m_amx, sizeof(AMX));
-    self->m_8e = 0;
-    self->m_8c = 0;
+    int const &c0 = 0; self->m_8e = c0;
+    int const &c1 = 0; self->m_8c = c1;
     u8 *base = src->m_amx.base;
     AMX *src_amx = &src->m_amx;
     AMX *amx = &self->m_amx;

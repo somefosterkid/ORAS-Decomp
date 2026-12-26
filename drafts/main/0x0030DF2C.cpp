@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x0030DF2C sub_main_0030DF2C
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -117,6 +118,7 @@ extern "C" s32 sub_main_0030DF2C(u8 **arg0, u8 **arg1) {
     u8 *var_r1;
     u8 *var_r5;
     u8 *var_r6;
+    int kHeld70 = 0x70;
     var_r4 = 0;
     M2C_FIELD(*arg0, u8 ***, 0x14) = arg1;
     temp_r0 = *arg0;
@@ -143,15 +145,15 @@ block_7:
             temp_r0_3 = (s32 *)(var_r0_2 + (var_r4 * 4));
             temp_r1_3 = *temp_r0_3;
             if (!(temp_r1_3 == 0)) {
-            var_r5 = (u8 *)temp_r0_3 + temp_r1_3;
+                var_r5 = (u8 *)temp_r0_3 + temp_r1_3;
                 goto block_10;
             }
             var_r5 = 0;
 block_10:
             M2C_FIELD((var_r6 + (var_r4 * 4)), u8 **, 0) = var_r5;
-            const s32 &k_2 = 0x70;
+            const s32 &k_2 = kHeld70;
             M2C_FIELD(var_r5, s32 *, 0x18) = M2C_FIELD(*arg1, s32 (**)(u8 **, s32, s32), 8)(arg1, k_2, 4);
-            M2C_FIELD((var_r5 + 0x18), s32 *, 4) = 0x70;
+            M2C_FIELD((var_r5 + 0x18), s32 *, 4) = kHeld70;
             var_r0 = M2C_FIELD(var_r5, u8 **, 0x20);
             if (!(var_r0 == 0)) {
                 M2C_FIELD(var_r5, u8 **, 0x24) = 0;
@@ -195,8 +197,7 @@ block_27:
             temp_r0_4 = (s32) var_r0 & 0x30000;
             sp0 = temp_r0_4;
             const s32 &k = 0x102;
-            s32 temp_r2_in = temp_r2;
-            sp4 = M2C_FIELD(&data_00616D84, s32 (**)(s32, s32, s32, s32), 0)(temp_r0_4, k, temp_r2_in, temp_sl_c);
+            sp4 = M2C_FIELD(&data_00616D84, s32 (**)(s32, s32, s32, s32), 0)(temp_r0_4, k, temp_r2, temp_sl_c);
             temp_r1_5 = M2C_FIELD(var_r5, s32 *, 0xC);
             temp_r1_5_c = temp_r1_5;
             if (!(temp_r1_5_c == 0)) {
@@ -205,14 +206,15 @@ block_27:
             }
             var_r0_5 = 0;
 block_30:
-            sub_main_0016E04C(var_r0_5, sp4, temp_sl_c);
+            u8 * arg2_0 = var_r0_5;
+            sub_main_0016E04C(arg2_0, sp4, temp_sl_c);
             M2C_FIELD(var_r5, u8 **, 0x20) = (u8 *) sp4;
             var_r0 = (u8 *) sp0;
             goto block_35;
 block_31:
             temp_r0_5 = M2C_FIELD(&data_00616D84, s32 (**)(s32, s32, s32, s32), 0)(0x10000, 0x102, temp_r2, temp_sl_c);
             sp0 = temp_r0_5;
-            temp_r1_6 = M2C_FIELD(var_r5, s32 *, 0xC);
+            { s32 arg2_2 = 0xC; temp_r1_6 = M2C_FIELD(var_r5, s32 *, arg2_2); }
             if (!(temp_r1_6 == 0)) {
                 var_r1 = temp_r1_6 + (var_r5 + 0xC);
                 goto block_34;

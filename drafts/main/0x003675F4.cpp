@@ -116,7 +116,7 @@ static void sub_main_003675F4_body(u8 *arg0, u8 *arg1, u8 *arg2, s32 k0) {
     M2C_FIELD(arg0_c, s8 *, 0x49) = 0;
     M2C_FIELD(arg0_c, s32 *, 0x118) = 0;
     M2C_FIELD(arg0_c, f32 *, 0xAC) = 1.0f;
-    M2C_FIELD(arg0_c, s32 *, 0x120) = 0;
+    { s32 *at_7 = &M2C_FIELD(arg0_c, s32 *, 0x120); *at_7 = 0; }
     M2C_FIELD(arg0_c, s8 *, 0x4B) = 0;
     M2C_FIELD(arg0_c, u8 **, 0x7C) = temp_r5;
     u8 * arg1_in = arg1;
@@ -157,8 +157,8 @@ static void sub_main_003675F4_body(u8 *arg0, u8 *arg1, u8 *arg2, s32 k0) {
     sub_main_004EA088(temp_r7, arg0_c + 0x8E);
     M2C_FIELD(arg0_c, s8 *, 0xA3) = sub_main_004EA060(M2C_FIELD(temp_r5, s32 *, 0) + 0x3400 + 0x18);
     temp_r0_2 = arg0_c + 4;
-    CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0_c, s32 *, 0x24), (const u32 *) &M2C_FIELD(arg2, s32 *, 0x20));
     CopyBlockTo<f32, 8>((f32 *) &M2C_FIELD(temp_r0_2, f32 *, 0), (const f32 *) &M2C_FIELD(arg2, f32 *, 0));
+    M2C_FIELD(arg0_c, u64 *, 0x24) = M2C_FIELD(arg2, u64 *, 0x20);
     sub_main_003016E0(arg0_c + 0x18C, 0x78);
     var_r0 = 0;
     var_r1 = 6;

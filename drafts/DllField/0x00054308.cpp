@@ -58,23 +58,23 @@ static inline Unk_main_vtable_005DE3BC *NewText(u32 capacity, Unk_main_Heap *con
     }
 }
 
-extern "C" s32 sub_DllField_00054308(Unk_DllField_MsgCmd_00054308 *cmd, const Unk_DllField_MsgRequest_00054308 *req) {
+extern "C" s32 sub_DllField_00054308(s32 arg0, const Unk_DllField_MsgRequest_00054308 * req, Unk_DllField_MsgCmd_00054308 * cmd) {
     u32 flags;
     bool f3C;
     s32 count = req->m_44;
     Unk_DllField_MsgPlace_00054308 place = req->m_14;
-    const Unk_DllField_MsgRequest_00054308 * req_in = req;
-    s32 number = req_in->m_4;
-    u8 window = ((Unk_DllField_MsgSelect_00054308) (req_in->m_8)).window;
-    s16 actorNo = ((Unk_DllField_MsgSelect_00054308) (req_in->m_8)).actor;
-    u16 style = ((Unk_DllField_MsgSelect_00054308) (req_in->m_8)).style;
-    bool f34 = req_in->m_34 != 0;
-    bool f38 = req_in->m_38 != 0;
-    f3C = req_in->m_3C != 0;
-    bool useActor = req_in->m_40 != 0;
-    bool useVoice = req_in->m_48 != 0;
+    
+    s32 number = req->m_4;
+    u8 window = ((Unk_DllField_MsgSelect_00054308) (req->m_8)).window;
+    s16 actorNo = ((Unk_DllField_MsgSelect_00054308) (req->m_8)).actor;
+    u16 style = ((Unk_DllField_MsgSelect_00054308) (req->m_8)).style;
+    bool f34 = req->m_34 != 0;
+    bool f38 = req->m_38 != 0;
+    f3C = req->m_3C != 0;
+    bool useActor = req->m_40 != 0;
+    bool useVoice = req->m_48 != 0;
     Unk_DllField_MsgWork_00054308 *work = cmd->m_44;
-    flags = req_in->m_4C;
+    flags = req->m_4C;
     Unk_DllField_MsgContext_00054308 *ctx = sub_DllField_00001048();
     Unk_DllField_MsgSys_00054308 *sys = ctx->m_C;
     Unk_DllField_MsgScript_00054308 *script = ctx->m_1C;

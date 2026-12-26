@@ -9,7 +9,7 @@ extern "C" void sub_DllField_00000ED0(Unk_DllField_Actor0001BC4C *, Vec3 *);
 extern "C" void sub_DllField_00000ED8(Unk_DllField_Actor0001BC4C *, Vec3 *);
 extern "C" void sub_DllField_00000EE0(Unk_DllField_Actor0001BC4C *, Vec3 *);
 extern "C" void sub_DllField_00000EE8(Unk_DllField_Actor0001BC4C *, f32);
-extern "C" void sub_DllField_0001C1C0(Vec3 *, Vec3);
+extern "C" void sub_DllField_0001C1C0(Vec3 *);
 extern "C" void sub_DllField_0002F4D8(f32 *, Vec3 *, s32, f32);
 extern "C" void sub_DllField_000894EC(Unk_DllField_Actor0001BC4C *, Unk_DllField_World0001BC4C *, Vec3 *);
 extern "C" void sub_DllField_0008C114(Vec3 *, Vec3 *);
@@ -70,7 +70,7 @@ extern "C" void sub_DllField_0001BC4C(Unk_DllField_Mover0001BC4C *self, Unk_DllF
         }
         self->m_5c = self->m_108;
         self->m_60 = sub_DllField_00000EC8(actor);
-        sub_DllField_0001C1C0(&self->m_4, self->m_10c);
+        sub_DllField_0001C1C0(&self->m_4);
     }
     sub_DllField_0002F4D8(&self->m_18c, &self->m_4, moved, t_in);
     bool busy = world->GetUnit()->m_50 != 0;

@@ -16,7 +16,7 @@ extern "C" void sub_main_00304790(const Unk_MorphAnim *anim, Unk_MorphMesh *mesh
 extern "C" void sub_main_00305C78(const Unk_MorphAnim *anim, Unk_MorphMesh *mesh, u8 *mtx, f32 frame, f32 prevFrame);
 extern "C" void sub_main_0030B56C(const Unk_MorphAnim *anim, Unk_MorphMesh *mesh, u32 i, f32 frame);
 extern "C" void sub_main_0030B284(const Unk_MorphAnim *anim, Unk_MorphMesh *mesh, u32 i, f32 frame, f32 t);
-extern "C" void sub_main_0030B808(const Unk_MorphAnim *anim, Unk_MorphMesh *mesh, u32 i, f32 frame, f32 t);
+extern "C" void sub_main_0030B808(const Unk_MorphAnim *anim, Unk_MorphMesh *mesh, u32 i, f32 frame);
 extern "C" void sub_main_0030BF60(const Unk_MorphAnim *anim, Unk_MorphMesh *mesh, u32 i, f32 frame, f32 t);
 extern "C" void sub_main_0030AD9C(const Unk_MorphAnim *anim, Unk_MorphMesh *mesh, Vec3 *src);
 extern "C" void sub_main_0030AFA8(const Unk_MorphAnim *anim, Unk_MorphMesh *mesh, u32 i, f32 frame);
@@ -174,7 +174,6 @@ static __forceinline void RebuildIndices(Unk_Morph *self, Unk_MorphCtx *ctx, Unk
 
 //! 0x002E81AC sub_main_002E81AC
 extern "C" void sub_main_002E81AC(Unk_Morph *self, Unk_MorphCtx *ctx, s32 mode) {
-    void *prev;
     f32 prevFrame = self->m_0C->m_258;
     f32 frame = self->m_0C->m_254;
     f32 dt = frame - prevFrame;
@@ -192,8 +191,8 @@ extern "C" void sub_main_002E81AC(Unk_Morph *self, Unk_MorphCtx *ctx, s32 mode) 
         sub->m_30 = mesh->m_D0;
         s32 vertices = mesh->m_1A6 + 1;
         for (s32 i = 0; i < 16;) {
-            void *src = mesh->m_E4[i][oldBank];
             void *dst = mesh->m_E4[i][((u8) (1 - oldBank))];
+            void *src = mesh->m_E4[i][oldBank];
             if (i == 13) {
                 i = 14;
                 continue;
@@ -268,7 +267,7 @@ extern "C" void sub_main_002E81AC(Unk_Morph *self, Unk_MorphCtx *ctx, s32 mode) 
                             if (!HasBits(e->m_18, 1)) {
                                 FillVector(out, anim, mesh);
                             } else {
-                                sub_main_0030B808(anim, mesh, index, frame, dt);
+                                sub_main_0030B808(anim, mesh, index, frame);
                             }
                             break;
                         case 0x800004:
@@ -292,7 +291,7 @@ extern "C" void sub_main_002E81AC(Unk_Morph *self, Unk_MorphCtx *ctx, s32 mode) 
                             break;
                         case 0x4000000:
                             {
-                                prev = mode != 0 ? mesh->GetPrevious(13) : mesh->GetBuffer(13);
+                                void * prev = mode != 0 ? mesh->GetPrevious(13) : mesh->GetBuffer(13);
                                 s32 start, step;
                                 DirectionRange(self->m_08, total, start, step);
                                 sub_main_003051AC(anim, mesh, prev, start, frame, prevFrame, step, count, e->m_08.m_param, self, ctx, self->m_50);
@@ -321,13 +320,14 @@ extern "C" void sub_main_002E81AC(Unk_Morph *self, Unk_MorphCtx *ctx, s32 mode) 
     }
     s32 first = mesh->m_1A4;
     s32 last = mesh->m_1A6;
+    Unk_Morph * self_in = self;
     s32 range = last - first;
     s32 vertices = (((range + 8) & ~7) + first + 2) / 3;
-    s32 mode_in = mode;
+    
     s32 used = 0;
-    if (mode_in != 0) {
-        RebuildIndices(self, ctx, mesh, first, last, range, vertices, true, frame, total, used);
+    if (mode != 0) {
+        RebuildIndices(self_in, ctx, mesh, first, last, range, vertices, true, frame, total, used);
     } else {
-        RebuildIndices(self, ctx, mesh, first, last, range, vertices, false, frame, total, used);
+        RebuildIndices(self_in, ctx, mesh, first, last, range, vertices, false, frame, total, used);
     }
 }

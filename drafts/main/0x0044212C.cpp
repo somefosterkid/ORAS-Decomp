@@ -102,7 +102,7 @@ extern "C" s32 sub_main_0044212C(u8 *arg0, u8 *arg1, s32 *arg2) {
     for (;;) {
         temp_r0 = M2C_FIELD(arg1, s32 *, 0);
         var_r2 = (var_r4 - 0xC00) - 0x94;
-        if ((temp_r0 == M2C_FIELD(var_r4, s32 *, -0xC94) && temp_r0 != 0) || ((temp_r0_2 = M2C_FIELD(arg1, s32 *, 0xC), temp_r1 = M2C_FIELD(arg1, s32 *, 8), var_r2 = (u8 *) ((M2C_FIELD(var_r2, s32 *, 8) ^ temp_r1) | (M2C_FIELD(var_r2, s32 *, 0xC) ^ temp_r0_2)), (var_r2 == 0)) && (temp_r0_2 | temp_r1) != 0)) {
+        if ((temp_r0 == M2C_FIELD(var_r4, s32 *, -0xC94) && temp_r0 != 0) || ((temp_r0_2 = M2C_FIELD(arg1, s32 *, 0xC), temp_r1 = M2C_FIELD(arg0, s32 *, 8), var_r2 = (u8 *) ((M2C_FIELD(var_r2, s32 *, 8) ^ temp_r1) | (M2C_FIELD(var_r2, s32 *, 0xC) ^ temp_r0_2)), (var_r2 == 0)) && (temp_r0_2 | temp_r1) != 0)) {
             temp_r0_3 = sub_main_00151D10(data_0062F808, arg1, (s32) var_r2);
             if (temp_r0_3 != 0) {
                 temp_r0_4 = M2C_FIELD(temp_r0_3, u8 *, 0xC3);

@@ -93,20 +93,22 @@ extern "C" void sub_DllField_000DA064(u8 *arg0, u8 *arg1) {
     f32 temp_s18_c;
     f32 temp_s19;
     f32 temp_s2;
-
     temp_s17 = sub_DllField_00001DF0(M2C_FIELD(arg0, f32 *, 0x114) * 0.7111111f);
     temp_s18 = sub_DllField_00001728(M2C_FIELD(arg0, f32 *, 0x114) * 0.7111111f);
     temp_s18_c = temp_s18;
     temp_s19 = sub_DllField_00001DF0(M2C_FIELD(arg0, f32 *, 0x118) * 0.7111111f);
     u8 *arg0_s = arg0;
     temp_s2 = M2C_FIELD(arg0_s, f32 *, 0x104) + ((M2C_FIELD(arg0_s, f32 *, 0x120)) * (temp_s18_c * sub_DllField_00001728(M2C_FIELD(arg0_s, f32 *, 0x118) * 0.7111111f)));
-    f32 vl0 = M2C_FIELD(arg0_s, f32 *, 0xFC);
     f32 vl1 = M2C_FIELD(arg0_s, f32 *, 0x100);
+    f32 vl0 = M2C_FIELD(arg0_s, f32 *, 0xFC);
     spv = Vec3Init(vl0 - ((M2C_FIELD(arg0_s, f32 *, 0x120)) * (temp_s19 * temp_s18_c)), (f32) (vl1 - ((M2C_FIELD(arg0_s, f32 *, 0x120)) * temp_s17)), temp_s2);
     f32 vs4 = (f32) (spv.x + M2C_FIELD(arg0_s, f32 *, 0x108));
     f32 vs5 = (f32) (spv.y + M2C_FIELD((arg0_s + 0x10C), f32 *, 0));
     f32 vs6 = (f32) (spv.z + M2C_FIELD((arg0_s + 0x10C), f32 *, 4));
     M2C_FIELD(arg1, f32 *, 0) = vs4;
-    { f32 *at = &M2C_FIELD(arg1, f32 *, 4); *at  = vs5;
-     }M2C_FIELD(arg1, f32 *, 8) = vs6;
+    {
+        f32 *at = &M2C_FIELD(arg1, f32 *, 4);
+        *at = vs5;
+    }
+    M2C_FIELD(arg1, f32 *, 8) = vs6;
 }

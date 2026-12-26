@@ -119,7 +119,7 @@ extern "C" s32 sub_DllBattle_0007A934(u8 *, int);
 
 
 
-extern "C" s32 sub_DllBattle_00023BA0(u8 *arg0, u8 *arg1, s32 arg2) {
+extern "C" s32 sub_DllBattle_00023BA0(s32 arg2, u8 * arg1, u8 * arg0) {
     s32 sp50;
     u8 *sp10;
     /* compiler-managed */
@@ -153,10 +153,9 @@ extern "C" s32 sub_DllBattle_00023BA0(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *var_sl;
     var_sl = 0;
     temp_r0 = M2C_FIELD(arg1, s32 *, 0) << 0x13;
-    u32 temp_r0_in = temp_r0;
-    if (!((temp_r0_in >> 0x1B) == 0x1F)) {
+    if (!((temp_r0 >> 0x1B) == 0x1F)) {
         temp_r6 = M2C_FIELD(arg0, s32 *, 8);
-        temp_r5 = temp_r0_in >> 0x1B;
+        temp_r5 = temp_r0 >> 0x1B;
         if (!(temp_r5 < 0x18U)) {
             sub_DllBattle_000003A8(0, 0, 0);
         }
@@ -170,7 +169,8 @@ extern "C" s32 sub_DllBattle_00023BA0(u8 *arg0, u8 *arg1, s32 arg2) {
     var_r5 = 0;
     temp_r6_2 = arg0 + 0x1000;
     sp3C = 0;
-    if ((u32) M2C_FIELD(arg1, u8 *, 0x16) <= 0U) {
+    u8 held1 = M2C_FIELD(arg1, u8 *, 0x16);
+    if ((u32) held1 <= 0U) {
         goto block_19;
     }
 loop_7:

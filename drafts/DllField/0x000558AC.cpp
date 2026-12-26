@@ -2,10 +2,9 @@
 //! DllField:0x000558AC sub_DllField_000558AC
 #include "types.h"
 #include "HeapNew.h"
+#include "DllField/FieldHeap.h"
+#include "DllField/sub_DllField_00000C18.h"
 #include "Unk_main_vtable_005DF0E4.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -28,8 +27,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -50,20 +48,18 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -85,44 +81,30 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-
-extern "C" s32 sub_DllField_000001F8(u32 size, void* heap);
-extern "C" s32 sub_DllField_00000278(int);
-extern "C" void *sub_DllField_00000C18(s32);
-extern "C" u8 *sub_DllField_00000C20(...);
-extern "C" s32 sub_DllField_00000C28(s32, u8 *);
 extern "C" u8 *sub_DllField_00001048(void);
-extern "C" s32 sub_DllField_00002940(u8 *);
-extern "C" s32 sub_DllField_00002C00(u8 *, s32, s32, s32);
+extern "C" Unk_DllField_Heap *sub_DllField_00000278(s32 id);
+extern "C" void sub_DllField_00000C28(void *events, void *event);
+extern "C" s32 sub_DllField_00002940(void *a0);
+extern "C" void sub_DllField_00002C00(void *a0, Unk_DllField_Heap *heap, void *a2, s32 a3);
 
+static __forceinline Unk_main_vtable_005DF0E4 *AddEvent(void *events) {
+    Unk_main_vtable_005DF0E4 *event = new (sub_DllField_00000C18(events)) Unk_main_vtable_005DF0E4(sub_DllField_00000C18(events));
+    sub_DllField_00000C28(events, event);
+    return event;
+}
 
-
-
-
-
-
-
-extern s32 data_005DF0E4;
-
-extern "C" s32 sub_DllField_000558AC(s32 arg0, u8 *arg1) {
-    s8 temp_r0;
-    s32 temp_r6;
-    s32 temp_r7;
-    s32 temp_sb;
-    u8 *temp_r0_2;
-    u8 *temp_r4;
-    u8 *temp_r8;
-    u8 *var_r5;
-
-    temp_r7 = M2C_FIELD(arg1, s32 *, 4);
-    temp_r4 = M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC);
-    temp_r6 = M2C_FIELD(temp_r4, s32 *, 0x18);
-    temp_sb = sub_DllField_00000278(8);
-    temp_r8 = sub_DllField_00001048();
-    temp_r0_2 = (__typeof__(temp_r0_2))(void*)new ((Unk_main_Heap*)(sub_DllField_00000C18(temp_r6))) Unk_main_vtable_005DF0E4((void*)(sub_DllField_00000C18(temp_r6)));
-    var_r5 = temp_r0_2 ? (__typeof__(var_r5))temp_r0_2 : 0;
-    sub_DllField_00000C28(temp_r6, var_r5);
-    sub_DllField_00002940(temp_r8);
-    sub_DllField_00002C00(var_r5, temp_sb, M2C_FIELD(temp_r4, s32 *, 0x1C), temp_r7);
+extern "C" s32 sub_DllField_000558AC(s32 unused, u8 *arg1) {
+    s32 value = M2C_FIELD(arg1, s32 *, 4);
+    u8 *work = sub_DllField_00001048();
+    u8 *sys0C = M2C_FIELD(work, u8 **, 0xC);
+    void *events = M2C_FIELD(sys0C, void **, 0x18);
+    Unk_DllField_Heap *heap = sub_DllField_00000278(8);
+    u8 *work2 = sub_DllField_00001048();
+    Unk_main_vtable_005DF0E4 *ev = AddEvent(events);
+    u8 * arg3_0 = work2;
+    sub_DllField_00002940(arg3_0);
+    Unk_DllField_Heap * arg2_1 = heap;
+    s32 arg2_3 = value;
+    sub_DllField_00002C00(ev, arg2_1, M2C_FIELD(sys0C, void **, 0x1C), arg2_3);
     return 0;
 }

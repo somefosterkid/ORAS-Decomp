@@ -8,7 +8,8 @@
 static __forceinline u32 Larger(const u32 &a, u32 b) { return a >= b ? a : b; }
 static __forceinline void ChangeAlignment(nw::os::MemorySizeCalculator *calculator, const u32 &alignment) {
     calculator->m_Alignment = alignment;
-    calculator->m_MaxAlignment = Larger(calculator->m_MaxAlignment, alignment);
+    nw::os::MemorySizeCalculator *calculator_s = calculator;
+    calculator->m_MaxAlignment = Larger(calculator_s->m_MaxAlignment, alignment);
 }
 static __forceinline u32 SetAlignment(nw::os::MemorySizeCalculator *calculator, u32 alignment) {
     u32 previous = calculator->m_Alignment;
@@ -21,12 +22,22 @@ static __forceinline void AddBlock(nw::os::MemorySizeCalculator *const &calculat
     SetAlignment(calculator, previous);
 }
 extern "C" void sub_main_002ED724(nw::os::MemorySizeCalculator *calculator, const nw::gfx::ResMember *resource) {
-    nw::gfx::ResMemberData *data = resource->m_Data;
+    nw::gfx::ResMemberTableData *table;
+    u32 kindSize;
+    u32 elementSize;
+    u32 dataSize;
+    u32 tableSize;
+    u32 size18;
+    u32 size14;
+    u32 nameSize;
+    u32 objectSize;
+    nw::gfx::ResMemberData *data;
+    data = resource->m_Data;
     const u32 zero = 0;
-    u32 objectSize = zero;
-    u32 nameSize = zero;
-    u32 size14 = zero;
-    u32 size18 = zero;
+    objectSize = zero;
+    nameSize = zero;
+    size14 = zero;
+    size18 = zero;
     switch (data->m_TypeInfo) {
     case 0:
     case 0x40000000:
@@ -108,11 +119,11 @@ extern "C" void sub_main_002ED724(nw::os::MemorySizeCalculator *calculator, cons
         objectSize = 0x1c;
         break;
     }
-    u32 tableSize = 0;
-    u32 dataSize = 0;
-    u32 elementSize = 0;
-    u32 kindSize = 0;
-    nw::gfx::ResMemberTableData *table = resource->m_Data->m_Table.Handle().m_Data;
+    tableSize = 0;
+    dataSize = 0;
+    elementSize = 0;
+    kindSize = 0;
+    table = resource->m_Data->m_Table.Handle().m_Data;
     if (table != 0) {
         s32 count = table->m_ElementCount;
         dataSize = table->m_DataSize;

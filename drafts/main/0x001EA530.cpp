@@ -110,19 +110,20 @@ extern "C" s32 sub_main_001EA530(u8 *arg0, u8 **arg1) {
   u8 ** arg1_l = arg1;
   u8 * arg0_l = arg0;
     u8 *arg0_c = arg0_l;
-    s32 sp0;
+    u8 sp0[0x78];
     s32 sp78;
     void *temp_r0;
     u8 *var_r0;
-    sub_main_0011CA2C(&sp0, arg1_l, 0xE3, 1);
-    M2C_FIELD(arg0_c, s32 *, 0x428) = sub_main_0011CA10(&sp0, 2);
+    sub_main_0011CA2C((s32 *)sp0, arg1_l, 0xE3, 1);
+    M2C_FIELD(arg0_c, s32 *, 0x428) = sub_main_0011CA10((s32 *)sp0, 2);
     temp_r0 = sub_main_0012BB4C(arg1_l, M2C_FIELD(arg0_c, s32 *, 0x428), 0 - M2C_FIELD(*arg1_l, s32 (**)(u8 **), 0x1C)(arg1_l));
     M2C_FIELD(arg0_c, void **, 0x424) = temp_r0;
     sub_main_0015EBE0(temp_r0, M2C_FIELD(arg0_c, s32 *, 0x428));
-    if (M2C_FIELD(arg0_c, s32 *, 0x428) != sub_main_00128E4C(&sp0, 2, M2C_FIELD(arg0_c, s32 *, 0x424))) {
+    s32 rv = sub_main_00128E4C((s32 *)sp0, 2, M2C_FIELD(arg0_c, s32 *, 0x424));
+    if (M2C_FIELD(arg0_c, s32 *, 0x428) != rv) {
         sub_00126174(0, 0, 0);
     }
-    sub_main_0036F060(&sp0);
+    sub_main_0036F060((s32 *)sp0);
     s32 *done = &sp78;
     const s32 &priority = 0xF;
     const s32 &started = 1;

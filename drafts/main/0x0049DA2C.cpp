@@ -29,7 +29,7 @@ static __forceinline void BuildPart(Unk_main_0049A658_Owner *const &owner, Unk_m
         p = sub_main_00374E7C(p);
     }
     *part->m_8 = (Unk_main_0049A658_Model *)p;
-    sub_main_0037447C((Unk_main_0049A658_Model *)p, owner, sys, *part->m_4, 0, 0);
+    { s32 arg1_5 = 0; sub_main_0037447C((Unk_main_0049A658_Model *)p, owner, sys, *part->m_4, 0, arg1_5); }
     void *q = sub_main_001235A8(0x10, owner->m_4);
     if (q != 0) {
         q = sub_main_0037A368(q);
@@ -62,18 +62,20 @@ extern "C" s32 sub_main_0049DA2C(Unk_main_0049A658_Player *player, Unk_main_0049
             if (item != -1) {
                 u64 key = Key(player->m_4, item);
                 if (Unk_main_0049A658_CacheFind(data_0062F81C, key, &work->m_54) != 0) {
-                    *work->m_10[0].m_4 = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
+                    { Unk_main_0049A658_Sys * *g_8 = &work->m_8; *work->m_10[0].m_4 = sub_main_0012BB4C((*g_8)->m_4, work->m_54, -0x80);
                     Unk_main_0049A658_CacheTake(data_0062F81C, key, &work->m_54, work->m_10[0].m_4);
                     work->m_50 += 2;
-                    break;
-                }
+                    break; }
+}
                 work->m_54 = sub_main_0011CA10(work->m_C, work->m_10[0].m_0);
-                void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
+                { Unk_main_0049A658_Sys * *g_8 = &work->m_8; void *buffer = sub_main_0012BB4C((*g_8)->m_4, work->m_54, -0x80);
                 *work->m_10[0].m_4 = buffer;
                 Unk_main_0049A658_Owner * v_4 = work->m_4;
-                sub_main_0036ED10(work->m_C, v_4->m_4, work->m_10[0].m_0, buffer, 0x11, 0, 0);
-                work->m_50++;
-            } else {
+                void * arg2_3 = buffer;
+                sub_main_0036ED10(work->m_C, v_4->m_4, work->m_10[0].m_0, arg2_3, 0x11, 0, 0);
+                { u32 *g_50 = &work->m_50; (*g_50)++; }
+}
+} else {
                 sub_0014EA9C(0, 0, 0);
                 return 1;
             }
@@ -149,7 +151,7 @@ extern "C" s32 sub_main_0049DA2C(Unk_main_0049A658_Player *player, Unk_main_0049
     case 10:
         if (work->m_44 != 0) {
             u32 half = (u32)sub_main_004C9AA4(*work->m_10[0].m_C) >> 1;
-            Unk_main_0049A658_Simple dst;
+            __align(8) Unk_main_0049A658_Simple dst;
             dst.m_0 = sub_main_004C9B40(*work->m_10[0].m_C) + half;
             dst.m_4 = sub_main_004C9C00(*work->m_10[0].m_C);
             dst.m_8 = half;

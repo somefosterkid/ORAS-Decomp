@@ -108,7 +108,7 @@ extern "C" s32 sub_main_004B7320(Unk_main_vtable_005DB9B4 *self, s32 arg1) {
                 var_r1 = M2C_FIELD(q, u32 *, 0);
                 if (var_r1 == 0x3F800000) {
                     var_r1 = b | 0x200;
-                    o->flags_3c.bits = var_r1;
+                    temp_r4->flags_3c.bits = var_r1;
                 }
             }
         }

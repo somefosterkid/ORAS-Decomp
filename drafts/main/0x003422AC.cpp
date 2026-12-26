@@ -12,6 +12,7 @@ static inline Unk_main_ProfileLinePos NextPos(const Unk_main_vtable_005DCEC4 *se
     return Unk_main_ProfileLinePos(x, y);
 }
 extern "C" void sub_main_003422AC(Unk_main_vtable_005DCEC4 *self, const u16 *text, Unk_main_Heap *heap, s32 label, s32 selectable, s32 scroll) {
+    const u16 *text_c = text;
     Unk_main_ProfileLinePos pos = NextPos(self);
-    self->Add(new (self->m_4->m_4) Unk_main_vtable_005DCF34(pos, self->m_30, label, text, heap, selectable, scroll));
+    self->Add(new (self->m_4->m_4) Unk_main_vtable_005DCF34(pos, self->m_30, label, text_c, heap, selectable, scroll));
 }

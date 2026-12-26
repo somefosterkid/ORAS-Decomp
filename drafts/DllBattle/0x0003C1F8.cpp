@@ -90,6 +90,7 @@ extern "C" void sub_DllBattle_0003C1F8(Unk_DllBattle_CameraOwner3C1F8 *self, Vec
     s32 *sPos;
     s32 *sTarget;
     u8 *temp_r0_9;
+    M2C_UNK32 *count = &M2C_FIELD(pos_t, M2C_UNK32 *, 0);
     arg1_c = target_t;
     if (reinterpret_cast<Unk_DllBattle_vtable_000E57E0 *>(self_t)->vf47() == 0) {
         temp_r0_7 = M2C_FIELD(self_t, u8 **, 0x100);
@@ -121,14 +122,38 @@ extern "C" void sub_DllBattle_0003C1F8(Unk_DllBattle_CameraOwner3C1F8 *self, Vec
         case 0:
             var_r6 = &data_DllBattle_000120F0;
             if (!(M2C_FIELD(&data_DllBattle_00109364, s32 *, 0x40) & 1) && sub_DllBattle_00000B60(&data_DllBattle_001093A4) != 0) {
-                M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0).Set(125.0f, 89.0f, 342.0f);
-                M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0xC).Set(155.0f, 79.0f, 386.0f);
-                M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x18).Set(186.0f, 77.0f, 410.0f);
-                M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x24).Set(233.0f, 138.0f, 434.0f);
-                M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x30).Set(238.0f, 136.0f, 453.0f);
-                M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x3C).Set(243.0f, 134.0f, 472.0f);
-                M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x48).Set(170.0f, 200.0f, 419.0f);
-                M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x54).Set(191.0f, 199.0f, 466.0f);
+                {
+                    float k0 = 125.0f;
+                    M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0).Set(k0, 89.0f, 342.0f);
+                }
+                {
+                    float k1 = 155.0f;
+                    M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0xC).Set(k1, 79.0f, 386.0f);
+                }
+                {
+                    float k2 = 186.0f;
+                    M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x18).Set(k2, 77.0f, 410.0f);
+                }
+                {
+                    float k3 = 233.0f;
+                    M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x24).Set(k3, 138.0f, 434.0f);
+                }
+                {
+                    float k4 = 238.0f;
+                    M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x30).Set(k4, 136.0f, 453.0f);
+                }
+                {
+                    float k5 = 243.0f;
+                    M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x3C).Set(k5, 134.0f, 472.0f);
+                }
+                {
+                    float k6 = 170.0f;
+                    M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x48).Set(k6, 200.0f, 419.0f);
+                }
+                {
+                    float k7 = 191.0f;
+                    M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x54).Set(k7, 199.0f, 466.0f);
+                }
                 M2C_FIELD(&data_DllBattle_000120F0, Vec3 *, 0x60).Set(218.0f, 198.0f, 513.0f);
                 sub_DllBattle_00000B68(&data_DllBattle_001093A4);
             }
@@ -234,7 +259,7 @@ extern "C" void sub_DllBattle_0003C1F8(Unk_DllBattle_CameraOwner3C1F8 *self, Vec
         }
         *fovy = 0.5235988f;
         temp_r0_46 = var_sl + (n * 0x24) + (kind * 0xC);
-        M2C_FIELD(pos_t, M2C_UNK32 *, 0) = (M2C_UNK32) M2C_FIELD(temp_r0_46, M2C_UNK32 *, 0);
+        (*count) = (M2C_UNK32) M2C_FIELD(temp_r0_46, M2C_UNK32 *, 0);
         M2C_FIELD(pos_t, M2C_UNK32 *, 4) = (M2C_UNK32) M2C_FIELD(temp_r0_46, M2C_UNK32 *, 4);
         {
             M2C_UNK32 *at_2 = &M2C_FIELD(pos_t, M2C_UNK32 *, 8);
@@ -242,8 +267,10 @@ extern "C" void sub_DllBattle_0003C1F8(Unk_DllBattle_CameraOwner3C1F8 *self, Vec
         }
         temp_r0_47 = var_r6 + (n * 0x24) + (kind * 0xC);
         M2C_FIELD(arg1_c, M2C_UNK32 *, 0) = (M2C_UNK32) M2C_FIELD(temp_r0_47, M2C_UNK32 *, 0);
-        M2C_FIELD(arg1_c, M2C_UNK32 *, 4) = (M2C_UNK32) M2C_FIELD(temp_r0_47, M2C_UNK32 *, 4);
-        M2C_FIELD(arg1_c, M2C_UNK32 *, 8) = (M2C_UNK32) M2C_FIELD(temp_r0_47, M2C_UNK32 *, 8);
+        M2C_UNK32 first1 = (M2C_UNK32) M2C_FIELD(temp_r0_47, M2C_UNK32 *, 4);
+        M2C_UNK32 first2 = (M2C_UNK32) M2C_FIELD(temp_r0_47, M2C_UNK32 *, 8);
+        M2C_FIELD(arg1_c, M2C_UNK32 *, 8) = first1;
+        M2C_FIELD(arg1_c, M2C_UNK32 *, 8) = first2;
         return;
     }
     if (!(reinterpret_cast<Unk_DllBattle_vtable_000E57E0 *>(self_t)->vf47() == 0)) {
@@ -301,12 +328,15 @@ extern "C" void sub_DllBattle_0003C1F8(Unk_DllBattle_CameraOwner3C1F8 *self, Vec
         *fovy = 0.5235988f;
         sPos = (s32 *)((u8 *)&data_DllBattle_000123E4 + (var_r8 * 0x24) + (temp_r6_c * 0xC));
         {
-            M2C_UNK32 *at = &M2C_FIELD(pos_t, M2C_UNK32 *, 0);
+            M2C_UNK32 *at = &(*count);
             *at = (M2C_UNK32) M2C_FIELD(sPos, M2C_UNK32 *, 0);
         }
         M2C_FIELD(pos_t, M2C_UNK32 *, 4) = (M2C_UNK32) M2C_FIELD(sPos, M2C_UNK32 *, 4);
-        M2C_FIELD(pos_t, M2C_UNK32 *, 8) = (M2C_UNK32) M2C_FIELD(sPos, M2C_UNK32 *, 8);
-        sTarget = &data_DllBattle_00012378 + (var_r8 * 0x24) + (temp_r6_c * 0xC);
+        {
+            M2C_UNK32 *at_4 = &M2C_FIELD(pos_t, M2C_UNK32 *, 8);
+            *at_4 = (M2C_UNK32) M2C_FIELD(sPos, M2C_UNK32 *, 8);
+        }
+        sTarget = ((s32 *)((u8 *)&data_DllBattle_00012378 + (var_r8 * 0x24) + (temp_r6_c * 0xC)));
         M2C_FIELD(arg1_c, M2C_UNK32 *, 0) = (M2C_UNK32) M2C_FIELD(sTarget, M2C_UNK32 *, 0);
         M2C_FIELD(arg1_c, M2C_UNK32 *, 4) = (M2C_UNK32) M2C_FIELD(sTarget, M2C_UNK32 *, 4);
         M2C_FIELD(arg1_c, M2C_UNK32 *, 8) = (M2C_UNK32) M2C_FIELD(sTarget, M2C_UNK32 *, 8);

@@ -48,8 +48,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -121,6 +119,7 @@ extern "C" void sub_main_0041563C(s32 arg0, s32 arg1, s32 arg2) {
     u8 var_r1;
     u8 *temp_r0_4;
     u8 *temp_r0_5;
+    s32 arg0_l = arg0;
     const s32 &k = 0x15;
     sub_main_00414F90(sp30, k, arg1, arg2);
     temp_r0 = sub_main_0040B000();
@@ -137,8 +136,7 @@ loop_6:
         if (sub_main_004172A0(sp8) != 0) {
             if (sub_main_004E6848(sp8) != 0) {
                 {
-                    s32 rc = sub_main_004E68F4(sp8);
-                    temp_r0_2 = rc;
+                    temp_r0_2 = (sub_main_004E68F4(sp8));
                 }
                 if (sub_main_004147C0(temp_r0_2, &sp0) != 0) {
                     s32 val = 6;
@@ -150,19 +148,19 @@ loop_6:
                     temp_r0_3 = sp0 - 0x64;
                     temp_r1 = temp_r0_3 + ((u32) (temp_r0_3 >> 0x1F) >> 0x1D);
                     temp_r3 = temp_r1 & ~7;
-                    if (M2C_FIELD((arg0 + (temp_r1 >> 3)), u8 *, 0) & (1 << (temp_r0_3 - temp_r3))) {
+                    if (M2C_FIELD((arg0_l + (temp_r1 >> 3)), u8 *, 0) & (1 << (temp_r0_3 - temp_r3))) {
                         if (var_ip != 0) {
-                            temp_r0_4 = (u8 *) (arg0 + (temp_r1 >> 3));
+                            temp_r0_4 = (u8 *) (arg0_l + (temp_r1 >> 3));
                             u8 *count = &M2C_FIELD(temp_r0_4, u8 *, 0x71);
                             (*count) = (u8) ((*count) | (1 << ((sp0 - 0x64) - temp_r3)));
                         }
                     } else {
-                        s32 temp_r3_in = temp_r3;
-                        temp_r0_5 = (u8 *) (arg0 + (temp_r1 >> 3));
-                        M2C_FIELD((arg0 + (temp_r1 >> 3)), s8 *, 0) = M2C_FIELD((arg0 + (temp_r1 >> 3)), u8 *, 0) | (1 << ((sp0 - 0x64) - temp_r3_in));
+                        temp_r0_5 = (u8 *) (arg0_l + (temp_r1 >> 3));
+                        M2C_FIELD((arg0_l + (temp_r1 >> 3)), u8 *, 0) = M2C_FIELD((arg0_l + (temp_r1 >> 3)), u8 *, 0) | (1 << ((sp0 - 0x64) - temp_r3));
                         temp_r1_2 = M2C_FIELD(temp_r0_5, u8 *, 0x71);
-                        temp_r2 = 1 << ((sp0 - 0x64) - temp_r3_in);
-                        var_r1 = (var_ip != 0) ? temp_r1_2 | temp_r2 : temp_r1_2 & ~temp_r2;
+                        u8 temp_r1_2_in = temp_r1_2;
+                        temp_r2 = 1 << ((sp0 - 0x64) - temp_r3);
+                        var_r1 = (var_ip != 0) ? temp_r1_2_in | temp_r2 : temp_r1_2_in & ~temp_r2;
                         {
                             u8 *g_71 = &M2C_FIELD(temp_r0_5, u8 *, 0x71);
                             (*g_71) = var_r1;

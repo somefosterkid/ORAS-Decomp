@@ -1,6 +1,7 @@
 //@flags: O2
 //! 0x00160A04 sub_main_00160A04
 #include "types.h"
+#include "InlineAtomic.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -87,61 +88,50 @@ extern "C" s32 sub_main_00178584(...);
 
 extern s32 data_0059CFB8;
 
+static inline bool Forms_sub_main_00160A04(u8 temp_r0) {
+    return temp_r0 == 2 || temp_r0 == 3;
+}
 extern "C" s32 sub_main_00160A04(u8 *arg0, s32 arg1) {
     s32 temp_r1;
     u8 temp_r0;
     u8 **temp_r0_2;
-    temp_r0 = M2C_FIELD(arg0, u8 *, 0x10);
-    if (!(temp_r0 == 2)) {
-        if (temp_r0 == 3) {
-            goto block_4;
-        }
-        if (temp_r0 == 4) {
-            goto block_4;
-        }
+    u8 * arg0_in_2 = arg0;
+    temp_r0 = M2C_FIELD(arg0_in_2, u8 *, 0x10);
+    if (Forms_sub_main_00160A04(temp_r0)) {
     } else {
-block_4:
-        goto block_23;
-    }
-    if (temp_r0 != 1) {
-block_6:
-        return 0;
-    }
-    if (!(arg1 == 2)) {
-        if (arg1 == 3) {
-            goto block_12;
-        }
-        if (arg1 == 4) {
-            goto block_12;
-        }
-        return 0;
-    }
-block_12:
-    while (0 != 0) {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
-    }
-    s32 k = 0x80010001;
-    s32 k_2 = 0x6F;
-    s32 k_3 = 0;
-    sub_main_00178584(arg0, arg1, k, &data_0059CFB8, k_2, k_3);
-    temp_r0_2 = M2C_FIELD(arg0, u8 ***, 0x50);
-    if (!(temp_r0_2 == 0)) {
-        M2C_FIELD(*temp_r0_2, s32 (**)(u8 **), 8)(temp_r0_2);
-    }
-    do {
-        temp_r1 = M2C_FIELD(arg0, s32 *, 4) - 1;
-        M2C_FIELD(arg0, s32 *, 4) = temp_r1;
-    } while (0 != 0);
-    if (!(temp_r1 != 0)) {
-        if (M2C_FIELD(arg0, u8 *, 8) != 0) {
+        if (temp_r0 == 4) {
             return 1;
         }
-        M2C_FIELD(arg0, u8 *, 8) = 1U;
-    } else {
-block_21:
-        return 1;
+        if (temp_r0 != 1) {
+            return 0;
+        }
+        if (arg1 == 2) {
+        } else if (arg1 == 3) {
+        } else if (arg1 != 4) {
+            return 0;
+        }
+        while (0 != 0) {
+            M2C_FIELD(arg0_in_2, s32 *, 4) = (s32) (M2C_FIELD(arg0_in_2, s32 *, 4) + 1);
+        }
+        s32 k = 0x80010001;
+        s32 k_2 = 0x6F;
+        s32 k_3 = 0;
+        sub_main_00178584(arg0_in_2, arg1, k, &data_0059CFB8, k_2, k_3);
+        temp_r0_2 = M2C_FIELD(arg0_in_2, u8 ***, 0x50);
+        if (!(temp_r0_2 == 0)) {
+            M2C_FIELD(*temp_r0_2, s32 (**)(u8 **), 8)(temp_r0_2);
+        }
+        u8 * arg0_in = arg0_in_2;
+        temp_r1 = AtomicDec(&M2C_FIELD(arg0_in, s32 *, 4));
+        if (temp_r1 != 0) {
+            return 1;
+        }
+        if (M2C_FIELD(arg0_in, u8 *, 8) != 0) {
+            return 1;
+        } else {
+            M2C_FIELD(arg0_in, u8 *, 8) = 1U;
+        }
+        M2C_FIELD(M2C_FIELD(arg0_in, u8 **, 0), s32 (**)(u8 *), 4)(arg0_in);
     }
-    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 4)(arg0);
-block_23:
     return 1;
 }

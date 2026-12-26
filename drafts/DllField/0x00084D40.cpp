@@ -288,11 +288,17 @@ loop_24:
         goto block_33;
     }
     if (temp_r0_3 != 5) {
-        if (temp_r0_3 == 6) {
+        switch (temp_r0_3) {
+        case 6:
+            {
             goto block_35;
-        }
-        if (temp_r0_3 == 7) {
+            }
+            break;
+        case 7:
+            {
             goto block_64;
+            }
+            break;
         }
         sub_DllField_00000330(0, 0, 0);
         temp_r1_4 = arg1[var_r6];
@@ -568,7 +574,9 @@ block_101:
     }
     if (arg5 != 0) {
         temp_r3 = arg1[sp50];
-        if (temp_r3 == 0) {
+        switch (temp_r3) {
+        case 0:
+            {
             sub_DllField_00084930(arg0, sp18 + 1, sp10 + 1);
             goto block_112;
 block_109:
@@ -577,16 +585,27 @@ block_109:
 block_110:
             sub_DllField_00084930(arg0, sp18 + 1, spC - 1);
             goto block_112;
-        } else {
-            if (temp_r3 == 1) {
+            }
+            break;
+        case 1:
+            {
                 goto block_109;
             }
-            if (temp_r3 == 2) {
+            break;
+        case 2:
+            {
                 goto block_110;
             }
-            if (temp_r3 != 3) {
+            break;
+        case 3:
+            {
+            }
+            break;
+        default:
+            {
                 goto block_112;
             }
+            break;
         }
         sub_DllField_00084930(arg0, sp14 - 1, spC - 1);
     }

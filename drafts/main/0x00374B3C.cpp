@@ -15,24 +15,24 @@ static __forceinline void Step1(int iVar6, int iVar8, int *dst, u8 *param_1_in) 
     int *piVar5;
     int iVar9;
     iVar4 = 0;
-        iVar9 = 6;
-        piVar3 = (int *)(iVar6 + 0x20);
-        *(undefined4 *)(param_1_in + 0x30) = 0;
-        undefined4 const &c0 = 0;
-        *(undefined4 *)(param_1_in + 0x34) = c0;
-        piVar5 = (int *)(iVar6 + 8);
-        do {
-            iVar8 = *piVar3;
-            piVar3 = piVar3 + 1;
-            if (iVar8 != 0) {
-                iVar8 = *piVar5 + iVar6;
-            }
-            piVar5 = piVar5 + 1;
-            dst[iVar4] = iVar8;
-            iVar9 = iVar9 + -1;
-            iVar4 = iVar4 + 1;
-        } while (iVar9 != 0);
-        dst[6] = 0;
+    iVar9 = 6;
+    piVar3 = (int *)(iVar6 + 0x20);
+    *(undefined4 *)(param_1_in + 0x30) = 0;
+    undefined4 const &c0 = 0;
+    *(undefined4 *)(param_1_in + 0x34) = c0;
+    piVar5 = (int *)(iVar6 + 8);
+    do {
+        iVar8 = *piVar3;
+        if (iVar8 != 0) {
+            iVar8 = *piVar5 + iVar6;
+        }
+        piVar3 = piVar3 + 1;
+        piVar5 = piVar5 + 1;
+        dst[iVar4] = iVar8;
+        iVar9 = iVar9 + -1;
+        iVar4 = iVar4 + 1;
+    } while (iVar9 != 0);
+    dst[6] = 0;
 }
 extern "C" void sub_main_00374B3C(u8 *param_1,u8 *param_2,u8 *param_3)
 {

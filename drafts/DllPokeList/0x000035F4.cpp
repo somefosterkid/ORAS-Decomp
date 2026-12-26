@@ -190,7 +190,12 @@ extern "C" void sub_DllPokeList_000035F4(u8 *arg0) {
                 if (!(temp_r0_4 & 1)) {
                     var_r1 = M2C_FIELD(arg0_self, s32 (**)(), 0x3C);
                 } else {
-                    var_r1 = M2C_FIELD((M2C_FIELD((arg0_self + (temp_r0_4 >> 1)), s32 *, 0) + M2C_FIELD(arg0_self, s32 *, 0x3C)), s32 (**)(), 0);
+                    {
+                        s32 arg1_2 = 0;
+                        s32 held1 = M2C_FIELD((arg0_self + (temp_r0_4 >> 1)), s32 *, 0);
+                        s32 held2 = M2C_FIELD(arg0_self, s32 *, 0x3C);
+                        var_r1 = M2C_FIELD((held1 + held2), s32 (**)(), arg1_2);
+                    }
                 }
                 if (var_r1() != 0) {
                     temp_r0_5 = Step1(arg0);

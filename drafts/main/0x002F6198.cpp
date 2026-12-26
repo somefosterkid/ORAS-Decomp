@@ -90,7 +90,7 @@ extern "C" void sub_main_002F6198(u8 *arg0, s32 arg1) {
     int kHeld0 = 0;
     M2C_FIELD(arg0_c, s32 *, 4) = arg1;
     M2C_FIELD(arg0_c, s32 **, 0) = &data_005DB65C;
-    M2C_FIELD(arg0_c, s32 *, 8) = kHeld0;
+    { s32 *g_8 = &M2C_FIELD(arg0_c, s32 *, 8); g_8[0] = kHeld0;
     u8 * arg0_in = arg0_c;
     { s32 *g_c = &M2C_FIELD(arg0_in, s32 *, 0xC); g_c[0] = kHeld0;
     M2C_FIELD(arg0_in, s8 *, 0x10) = kHeld0;
@@ -109,16 +109,16 @@ extern "C" void sub_main_002F6198(u8 *arg0, s32 arg1) {
         *at_6 = ((s32) (0x804F02B0));
     }
     {
-        s32 *at_8 = &M2C_FIELD(arg0_in, s32 *, 0x30);
-        *at_8 = -0x7FB0FD80;
-    }
+        { s32 *g_30 = &M2C_FIELD(arg0_in, s32 *, 0x30); s32 *at_8 = &(*g_30);
+        *at_8 = -0x7FB0FD80; }
+}
     {
         s32 *at = &g_c[5];
         at[0] = kHeld0;
         at[1] = kHeld0;
         at[2] = kHeld0;
     }
-    M2C_FIELD(arg0_in, s32 *, 0x2C) = 0x7FFF0000;
+    { s32 *g_2c = &M2C_FIELD(arg0_in, s32 *, 0x2C); (*g_2c) = 0x7FFF0000;
     s32 word0_2 = (s32) (kHeld0);
     s32 word1_2 = (s32) (kHeld0);
     {
@@ -130,4 +130,5 @@ extern "C" void sub_main_002F6198(u8 *arg0, s32 arg1) {
         at_2[4] = word4;
     }
     M2C_FIELD(arg0_in, s32 *, 0x48) = word5; }
+} }
 }

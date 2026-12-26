@@ -195,7 +195,7 @@ LAB_00024458:
                         } while (uVar7 = uVar8, uVar7 < uVar9);
                     }
                 }
-                sub_DllBattle_000003A8(0, 0, 0);
+                { s32 arg1_2 = 0; s32 arg1_1 = 0; s32 arg1_0 = 0; sub_DllBattle_000003A8(arg1_0, arg1_1, arg1_2); }
             }
         }
     }
@@ -207,7 +207,8 @@ LAB_00024458:
             uVar7 = sub_DllBattle_00077DCC(*(undefined4 *)(param_1 + 4),iVar10);
             if ((0x96u <= uVar7)) {
                 int iVar10_in = iVar10;
-                if ((iVar3 = sub_DllBattle_0007A934(iVar10_in,0xd), iVar3 != 0)) {
+                int arg1_0 = iVar10_in;
+                if ((iVar3 = sub_DllBattle_0007A934(arg1_0,0xd), iVar3 != 0)) {
                     uVar4 = sub_DllBattle_0007A934(iVar10_in,0xd);
                     int a_40 = iVar10_in;
                     uVar5 = sub_DllBattle_0007A934(a_40,0xe);

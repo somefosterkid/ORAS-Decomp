@@ -126,8 +126,8 @@ extern "C" u8 *sub_DllPokeList_00002288(u8 *arg0, u8 *arg1, void *arg2, u8 *arg3
     loc.tbl = M2C_FIELD(d, PokeListPmTable *, 0x35C);
     s32 first2_2 = M2C_FIELD(d, s32 *, 0x37C);
     s32 first3_2 = M2C_FIELD(d, s32 *, 0x380);
-    loc.c = M2C_FIELD(d, s32 *, 0x390);
     s32 *list1 = loc.a;
+    loc.c = M2C_FIELD(d, s32 *, 0x390);
     list1[0] = first2_2;
     loc.a[1] = first3_2;
     s32 first2 = M2C_FIELD(d, s32 *, 0x388);

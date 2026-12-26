@@ -12,12 +12,17 @@ extern "C" void sub_main_0040E730(s32 id, void *arg, Unk_IdKey_0040E050 *key);
 
 extern "C" void sub_main_0040E334(s32 id, void *arg)
 {
-    if (data_0062F264 != 0) {
+    if (data_0062F264 == 0) {
+    } else {
         return;
     }
     u16 path[0x16];
-    { s32 k0 = 0x15; s32 k1 = 1; sub_main_00414F90(path, k0, id, k1);
-     }Unk_IdList_0040E050 list;
+    {
+        s32 k0 = 0x15;
+        s32 k1 = 1;
+        sub_main_00414F90(path, k0, id, k1);
+    }
+    Unk_IdList_0040E050 list;
     sub_main_00413044(&list, id, path, 1);
     for (u32 *it = list.m_10; it != list.m_14; ++it) {
         if (data_0062F264 != 0) {

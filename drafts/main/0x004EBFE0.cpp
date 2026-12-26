@@ -89,6 +89,7 @@ extern "C" s32 sub_main_004EC59C(s32, u32, s32);
 extern s32 data_0058C194;
 
 extern "C" u32 sub_main_004EBFE0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 h6 = 0x2F120F17;
     s8 spC;
     u8 var_r0;
     s8 var_r1;
@@ -98,41 +99,49 @@ extern "C" u32 sub_main_004EBFE0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 var_r5;
     u16 var_sl;
     u16 *temp_r1;
+    s8 k2;
     spC = arg3;
     var_r5 = 1;
     var_sl = 0;
     int kHeld3 = 3;
     do {
         temp_r4 = var_r5;
-        if (M2C_FIELD(arg0, s32 *, 4) != 0x2F120F17) {
+        if (M2C_FIELD(arg0, s32 *, 4) != h6) {
+            s32 h4 = 0;
             {
-                u32 k0 = 0;
                 u32 k1 = 0;
-                u32 k2 = 0;
-                sub_main_0011F074(k0, k1, k2);
+                k2 = h4;
+                u32 h0 = k2;
+                sub_main_0011F074(0, k1, h0);
             }
         }
         if ((temp_r4 == 0) || ((u32) temp_r4 > 0x2D1U)) {
             sub_00126174(0, 0, 0);
         } else {
-            temp_r0 = temp_r4 - 1;
-            if ((*(arg0 + 0xC + (temp_r0 >> 3)) & (1 << (temp_r0 & 7))) && (sub_main_004EC59C(arg2, var_r5, arg1) != 0)) {
+            s32 h3 = temp_r4 - 1;
+            u8 * h2 = arg0 + 0xC;
+            temp_r0 = h3;
+            if ((*(h2 + (temp_r0 >> 3)) & (1 << (temp_r0 & 7))) && (sub_main_004EC59C(arg2, var_r5, arg1) != 0)) {
                 temp_r4_2 = var_r5;
                 if (arg1 != 1) {
                     sub_00126174(0, 0, 0);
                 }
+                s32* p_data_0058C1945 = &data_0058C194;
+                u16 * h8 = (u16 *)&(*p_data_0058C1945);
                 var_r0 = 1;
                 var_r1 = 0;
 loop_11:
-if (((u16 *)&data_0058C194)[var_r1] != temp_r4_2) {
+                if ((h8)[var_r1] != temp_r4_2) {
                     var_r1 += 1;
-                    if (var_r1 >= 1) {
-                        if (1 < kHeld3) {
+                    u32 h1 = (u8)var_r1;
+                    if (h1 >= 1) {
+                        int h7 = kHeld3;
+                        if (1 < h7) {
 loop_14:
-temp_r1 = ((u16 *)&data_0058C194) + var_r0;
+                            temp_r1 = ((u16 *)&(*p_data_0058C1945)) + var_r0;
                             if ((M2C_FIELD(temp_r1, u16 *, 0) != temp_r4_2) && (M2C_FIELD(temp_r1, u16 *, 2) != temp_r4_2)) {
                                 var_r0 += 2;
-                                if (var_r0 >= kHeld3) {
+                                if (var_r0 >= h7) {
                                     goto block_19;
                                 }
                                 goto loop_14;

@@ -35,7 +35,8 @@ static inline void Msg(u8 *arg0, u8 *arg1, s32 a, s32 b, u32 none)
         }
         sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x69, 0x4C, none);
     } else {
-        sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6A, 0x36E, M2C_FIELD(arg1, u8 *, 0x19), none);
+        u8 r3v = M2C_FIELD(arg1, u8 *, 0x19);
+        sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6A, 0x36E, r3v, none);
     }
 }
 extern "C" s32 sub_DllBattle_0007493C(u8 *arg0, u8 *arg1) {
@@ -43,7 +44,6 @@ extern "C" s32 sub_DllBattle_0007493C(u8 *arg0, u8 *arg1) {
     s32 temp_r5_c;
     u8 temp_r1;
     u8 temp_r6;
-    u8 *temp_r0;
     temp_r5 = sub_DllBattle_0007A770(M2C_FIELD(arg1, u8 *, 0x19));
     temp_r6 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u8 *, 0x815);
     temp_r5_c = temp_r5;

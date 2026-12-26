@@ -16,15 +16,15 @@ static __forceinline s32 Step1(s32 third, s32 i) {
 extern "C" s32 sub_DllKawaigari_0003A9DC(const u16 *str) {
     s32 count;
     s32 afterSymbol;
-    bool first;
-    s32 third;
+    bool cons;
+    s32 n;
     s32 i;
     const u16 *p_s;
     s32 ch;
-    s32 n;
-    bool cons;
-    bool vowel;
     s32 morae;
+    bool first;
+    s32 third;
+    bool vowel;
     s32 j;
     u32 c;
     afterSymbol = 0;
@@ -67,7 +67,8 @@ extern "C" s32 sub_DllKawaigari_0003A9DC(const u16 *str) {
                     if (!vowel) {
                         cons = true;
                     }
-                    if (((afterSymbol - 1) & j) == 0) {
+                    s32 h0 = j;
+                    if (((afterSymbol - 1) & h0) == 0) {
                         morae++;
                     }
                     vowel = true;
@@ -163,7 +164,8 @@ extern "C" s32 sub_DllKawaigari_0003A9DC(const u16 *str) {
             return third == 0 ? 3 : 1;
         }
         if (marks[0]) {
-            if (marks[1] || marks[2]) {
+            count = marks[1];
+            if (count || marks[2]) {
                 return 6;
             }
             return 5;

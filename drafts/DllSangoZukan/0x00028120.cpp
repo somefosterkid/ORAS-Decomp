@@ -23,11 +23,18 @@ static __forceinline void Release(Unk_ZukanSlot_00028120 *slot)
     slot->m_18 = 0;
 }
 
+static __forceinline bool Ask1(Unk_ZukanSlot_00028120 *slot) {
+    if (slot->m_10 == 0 && slot->m_11 == 0) {
+        return true;
+    }
+    return false;
+}
+
 static __forceinline Unk_ZukanSlot_00028120 *FindFree(Unk_ZukanStream_00028120 *self)
 {
     for (s32 i = 0; i < self->m_10; i++) {
         Unk_ZukanSlot_00028120 *slot = &self->m_1c[i];
-        if (slot->m_10 == 0 && slot->m_11 == 0) {
+        if (Ask1(slot)) {
             return slot;
         }
     }
@@ -36,6 +43,7 @@ static __forceinline Unk_ZukanSlot_00028120 *FindFree(Unk_ZukanStream_00028120 *
 
 static __forceinline void Erase(Unk_ZukanList_00028120 *list, Unk_ZukanNode_00028120 *node)
 {
+    Unk_ZukanNode_00028120 *node_s = node;
     for (Unk_ZukanNode_00028120 *p = list->m_04; p != 0; p = p->m_14) {
         if (p == node) {
             if (p->m_10 != 0) {
@@ -52,8 +60,8 @@ static __forceinline void Erase(Unk_ZukanList_00028120 *list, Unk_ZukanNode_0002
             break;
         }
     }
-    if (node != 0) {
-        _ZdlPv(node);
+    if (node_s != 0) {
+        _ZdlPv(node_s);
     }
 }
 
@@ -61,6 +69,7 @@ extern "C" void sub_DllSangoZukan_00028120(Unk_ZukanStream_00028120 *self)
 {
     void *file;
     Unk_ZukanSlot_00028120 *slot;
+    const int kHeld10 = 0x10;
     for (s32 i = 0; i < self->m_10; i++) {
         Unk_ZukanSlot_00028120 *slot = &self->m_1c[i];
         if (slot->m_10 == 0 && slot->m_11 == 0) {
@@ -100,8 +109,11 @@ extern "C" void sub_DllSangoZukan_00028120(Unk_ZukanStream_00028120 *self)
                 u32 size = sub_DllSangoZukan_00000D90(self->m_14->m_10->m_14, id);
                 void *buffer = sub_DllSangoZukan_00000250(self->m_0c, size, 4);
                 Unk_ZukanArcHolder_00028120 * v_14 = self->m_14;
-                const s32 &k = 0x10;
-                sub_DllSangoZukan_00000E30(v_14->m_10->m_14, self->m_0c, id, buffer, k, 0, 0);
+                const s32 &k = kHeld10;
+                Unk_ZukanArc_00028120 * arg1_0 = v_14->m_10->m_14;
+                s32 k_3 = 0;
+                s32 k_2 = 0;
+                sub_DllSangoZukan_00000E30(arg1_0, self->m_0c, id, buffer, k, k_2, k_3);
                 slot->m_18 = size;
                 slot->m_14 = buffer;
                 slot->m_10 = 1;
@@ -123,7 +135,8 @@ extern "C" void sub_DllSangoZukan_00028120(Unk_ZukanStream_00028120 *self)
         slot = FindFree(self);
         if (slot != 0) {
             slot->m_00 = node->m_00;
-            slot->m_11 = 1;
+            Unk_ZukanSlot_00028120 * slot_in = slot;
+            slot_in->m_11 = 1;
             Erase(self->m_20, node);
         }
     }

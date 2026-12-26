@@ -83,7 +83,7 @@ extern "C" s32 sub_DllPokeList_000074FC(Unk_PokeList74FC *self, u32 cmd, Unk_Pok
     switch (cmd) {
     case 0:
         *next = 4;
-        break;
+        return 1;
     case 2:
         *next = 6;
         break;
@@ -117,11 +117,13 @@ extern "C" s32 sub_DllPokeList_000074FC(Unk_PokeList74FC *self, u32 cmd, Unk_Pok
             if (move == 0x13) {
                 *next = 0xB;
                 break;
-            } else if (move != 0x87 && move != 0xD0) {
-                *next = 5;
-                break;
+            } else {
+                if (move != 0x87 && move != 0xD0) {
+                    *next = 5;
+                    break;
+                }
+                self->m_4c = move;
             }
-            self->m_4c = move;
             u32 hp = sub_DllPokeList_000002AC(poke);
             if (hp > sub_DllPokeList_00000664(poke) / 5) {
                 self->m_50 = sub_DllPokeList_00000664(poke) / 5;
@@ -142,17 +144,15 @@ extern "C" s32 sub_DllPokeList_000074FC(Unk_PokeList74FC *self, u32 cmd, Unk_Pok
         return 0;
     case 10:
         self->m_36 = 7;
-        break;
+        return 1;
     case 11:
-        if (item != 0) {
-            if (sub_DllPokeList_0000066C(bag, item, 1, work)) {
-                self->m_20->m_e4 = item;
-                SetFunc(self, data_DllPokeList_000112A0, 0);
-            } else {
-                SetFunc(self, data_DllPokeList_00011298, 0);
-            }
-        } else {
+        if (item == 0) {
             SetFunc(self, data_DllPokeList_00011290, 0);
+        } else if (!(sub_DllPokeList_0000066C(bag, item, 1, work))) {
+            SetFunc(self, data_DllPokeList_00011298, 0);
+        } else {
+            self->m_20->m_e4 = item;
+            SetFunc(self, data_DllPokeList_000112A0, 0);
         }
         return 0;
     case 12:
@@ -163,15 +163,16 @@ extern "C" s32 sub_DllPokeList_000074FC(Unk_PokeList74FC *self, u32 cmd, Unk_Pok
         }
         return 0;
     case 26:
-        if (CanUse(self->m_1c, 0x13)) {
+        if (!(CanUse(self->m_1c, 0x13))) {
+            *next = 0xC;
+            break;
+        } else {
             SetOut(out, data_DllPokeList_000112B0);
             return 0;
         }
-        *next = 0xC;
-        break;
     default:
         sub_DllPokeList_00000264(0, 0, 0);
-        break;
+        return 1;
     }
     return 1;
 }

@@ -5,15 +5,10 @@
 extern "C" u8 data_DllBattle_000DC068[][2];
 extern "C" void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
 
-static __forceinline void ClearBytes(u8 *dst, u32 value, u32 size) {
-    for (u32 i = 0; i < size; i++) {
-        dst[i] = value;
-    }
-}
-
 static __forceinline u32 GetBlockSize(u32 kind) {
     for (u32 i = 0; i < 0x3D; i++) {
-        if (data_DllBattle_000DC068[i][0] == kind) {
+        u8 k = data_DllBattle_000DC068[i][0];
+        if (k == kind) {
             return data_DllBattle_000DC068[i][1];
         }
     }

@@ -112,17 +112,20 @@ extern "C" undefined4 * sub_main_003578A4(undefined4 *param_1,undefined4 param_2
     uVar2_s1 = *(void * *)&data_005DD408;
     undefined4 param_5_in = param_5;
     param_1[0xf] = 0;
+    void * * h0_0 = (void * *)param_1;
     param_1[1] = param_6_c;
-    *(void * *)param_1 = uVar2_s1;
+    undefined4 h0 = param_1[0x13];
+    *h0_0 = uVar2_s1;
     *(undefined1 *)(param_1 + 0x10) = 0;
     *(undefined1 *)((int)param_1 + 0x41) = 0;
     param_1[4] = param_4;
-    ((void * *)param_1)[3] = param_3;
+    (h0_0)[3] = param_3;
     param_1[0x12] = 0;
-    param_1[0x13] = param_1[0x13] & 0xfffffff0;
-    param_1[5] = param_5_in;
+    param_1[0x13] = h0 & 0xfffffff0;
+    undefined4 h1 = param_5_in;
+    param_1[5] = h1;
     param_1[6] = param_2;
-    if (param_6_c == 0) {
+    if ((u8)param_6_c == 0) {
         sub_main_0011F074(0, 0, 0);
     }
     iVar1 = sub_main_001235A8(0x28,param_3);

@@ -117,8 +117,9 @@ extern "C" u8 *sub_main_00417354(u8 *arg0, s32 (****arg1)(s32, s32, s32), s8 arg
     M2C_FIELD(arg0, s8 *, 8) = arg2;
     temp_r0 = (s32 (***)(void *, s32, s32)) (*arg1);
     {
+        const int &k4 = 4;
         const s32 &k = 0x8A00;
-        const s32 &k_2 = 4;
+        const s32 &k_2 = k4;
         M2C_FIELD(arg0, s32 *, 0x14) = (**temp_r0)(temp_r0, k, k_2);
     }
     {

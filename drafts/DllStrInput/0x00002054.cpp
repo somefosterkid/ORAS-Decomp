@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllStrInput:0x00002054 sub_DllStrInput_00002054
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -137,18 +136,17 @@ extern "C" void sub_DllStrInput_00002054(u8 *arg0) {
     u8 *res3 = 0;
     u8 *res6 = 0;
     u8 *obj7;
-    const s32 k50000 = 0x50000;
 
     temp_r0 = M2C_FIELD(arg0, u8 **, 4);
     var_r7 = (M2C_FIELD(temp_r0, u8 *, 0x1E) == 0) ? 1 : 0;
     if (M2C_FIELD(temp_r0, u8 *, 0x10) != 0) {
         M2C_FIELD(arg0, s32 *, 0x80) = sub_DllStrInput_00000268(8);
         temp_r5 = sub_DllStrInput_00000268(9);
-        temp_r0_2 = sub_DllStrInput_00000268(9);
-        sub_DllStrInput_00000270(arg0 + 0x68, temp_r0_2, temp_r5, 0x8E, 0xC0000, 0x8F, k50000);
+        { s32 arg1_0 = 9; temp_r0_2 = sub_DllStrInput_00000268(arg1_0); }
+        sub_DllStrInput_00000270(arg0 + 0x68, temp_r0_2, temp_r5, 0x8E, 0xC0000, 0x8F, 0x50000);
         var_r7 = 0;
     } else {
-        sub_DllStrInput_00000278(arg0 + 0x68, 0x8E, 0xC0000, 0x8F, k50000);
+        sub_DllStrInput_00000278(arg0 + 0x68, 0x8E, 0xC0000, 0x8F, 0x50000);
         { s32 *at_0 = &M2C_FIELD(arg0, s32 *, 0x80); *at_0 = (s32) M2C_FIELD(arg0, s32 *, 0x6C); }
     }
     M2C_FIELD(arg0, u8 **, 0x64) = sub_DllStrInput_000001A8(0x2C, M2C_FIELD(arg0, void **, 0x6C));

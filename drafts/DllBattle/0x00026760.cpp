@@ -80,11 +80,22 @@ static __forceinline void Step1(BtlServerFlow * &flow, Unk_DllBattle_PokeParam *
         sub_DllBattle_00071F78(buf, 0x57, sub_DllBattle_00072018(&flow->m_120c, attacker->m_19), 0x2cb);
     }
 }
+static __forceinline void Step2(BtlServerFlow * &flow, Unk_DllBattle_PokeParam *target, const u32 &value) {
+    Unk_DllBattle_PokeParam * target_in = target;
+    if (target_in->m_12 != 0) {
+        BtlEventScope scope(flow);
+        BtlEventVar_SetPoke(2, target_in);
+        sub_DllBattle_0007180C(0x2f, value);
+        s32 val = 0x9c;
+        scope.Call(val);
+    }
+}
 extern "C" s32 sub_DllBattle_00026760(BtlServerFlow *flow, BtlWazaRef *waza, Unk_DllBattle_PokeParam *attacker, BtlPokeSet *targets, u32 rate, Unk_Rec4_DllBattle_00026760 *rec)
 {
     u8 partner = 10;
+    const int &k0 = 0;
     s32 total = 0;
-    Unk_DllBattle_PokeParam *target = GetTarget(targets, 0);
+    Unk_DllBattle_PokeParam *target = GetTarget(targets, k0);
     flow->m_1092 = target->m_19;
     if (flow->m_4->m_81c & 4) {
         {
@@ -124,14 +135,7 @@ extern "C" s32 sub_DllBattle_00026760(BtlServerFlow *flow, BtlWazaRef *waza, Unk
             break;
         }
         const u32 &value = 1;
-        Unk_DllBattle_PokeParam * target_in = target;
-        if (target_in->m_12 != 0) {
-            BtlEventScope scope(flow);
-            BtlEventVar_SetPoke(2, target_in);
-            sub_DllBattle_0007180C(0x2f, value);
-            s32 val = 0x9c;
-            scope.Call(val);
-        }
+        Step2(flow, target, value);
         if (sub_DllBattle_0007399C(attacker) == 2 && before_in != 2) {
             break;
         }

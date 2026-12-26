@@ -108,7 +108,7 @@ extern s32 data_DllKawaigari_000E0A78;
 extern s32 data_DllKawaigari_000E0BA8;
 
 extern "C" void sub_DllKawaigari_0003EC4C(Unk_DllKawaigari_vtable_000E20EC *arg0) {
-    s32 *var_r0_4;
+    u8 *var_r0_3;
     u8 *temp_r8;
     s32 *sp354;
     s16 *var_r0_2;
@@ -138,7 +138,7 @@ extern "C" void sub_DllKawaigari_0003EC4C(Unk_DllKawaigari_vtable_000E20EC *arg0
     s32 var_sb;
     u8 *temp_r6;
     s32 *sp350;
-    u8 *var_r0_3;
+    s32 *var_r0_4;
     s32 var_sb_in;
     int kHeld2C;
     s32 *rt_1;

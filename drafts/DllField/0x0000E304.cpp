@@ -104,6 +104,7 @@ extern "C" s32 sub_DllField_000006B8(...);
 
 
 static inline void Both(u8 *o, u32 pane, const u32 &pos) { sub_DllField_00000508(M2C_FIELD(o, void **, 0x5C), pane, pos, 0); sub_DllField_00000510(M2C_FIELD(o, void **, 0x5C), pane, pos, 1, 1); }
+//! DllField:0x0000E304 sub_DllField_0000E304
 extern "C" s32 sub_DllField_0000E304(u8 *arg0, u32 arg1, s32 arg2) {
     s32 var_r3;
     s32 var_r3_3;
@@ -139,7 +140,8 @@ extern "C" s32 sub_DllField_0000E304(u8 *arg0, u32 arg1, s32 arg2) {
             var_r3_3 = 0;
         }
         sub_DllField_00000498(M2C_FIELD(arg0, void **, 0x5C), 1, 0x44, var_r3_3);
-        Both(arg0, 1, var_r4);
+        u32 a_34 = var_r4;
+        Both(arg0, 1, a_34);
         if (var_r4 == 0) {
             do {
                 u32 temp_r6_2 = var_r4 + 2;

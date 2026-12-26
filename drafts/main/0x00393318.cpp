@@ -13,21 +13,22 @@ extern "C" undefined4 sub_main_0037A420(int, undefined4 *);
 extern "C" void sub_main_00393588(int, int, int, int, undefined4 *, int, int);
 extern "C" undefined4 *sub_main_00395F0C(undefined4 *);
 extern "C" void sub_main_004CE4D8(int, int, int, undefined4 *);
+static inline void Part_sub_main_00393318(undefined4 param_1, undefined4 param_2, undefined4 param_5, undefined4 *puVar1) {
+    undefined4 param_1_in = param_1;
+    s32 val = 0;
+    sub_main_00393588(param_1_in,param_2,param_2,0,puVar1,val,param_5);
+}
 extern "C" void sub_main_00393318(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4, undefined4 param_5)
 {
     undefined4 *puVar1;
     undefined4 auStack_4c [9];
-    undefined1 uStack_2f;
-    undefined4 uStack_2c;
     sub_main_00395F0C(auStack_4c);
     puVar1 = (undefined4 *)0x0;
     if (param_3 != 0) {
         sub_main_004CE4D8(param_3,5,param_4,auStack_4c);
         puVar1 = auStack_4c;
     }
-    undefined4 param_1_in = param_1;
-    s32 val = 0;
-    sub_main_00393588(param_1_in,param_2,param_2,0,puVar1,val,param_5);
+    Part_sub_main_00393318(param_1, param_2, param_5, puVar1);
     auStack_4c[0] = ((int)data_005DDFBC);
     ((undefined4 *)auStack_4c)[8] = 0;
     ((u8 *)auStack_4c)[0x1d] = 0;

@@ -28,13 +28,11 @@ extern ConTbl data_00004004;
 extern "C" void sub_DllContestResult_00003088(u8 *param_1) {
     u8 *param_1_s2 = param_1;
     u8 *param_1_s = param_1;
-    uint uVar2;
-    int iVar5;
     Q4 q1 = data_00004004.a;
     {
         Q4 q2;
-        uVar2 = 0;
-        iVar5 = *(int *)(*(int *)(param_1_s + 0xc) + 0x1c);
+        uint uVar2 = 0;
+        int iVar5 = *(int *)(*(int *)(param_1_s + 0xc) + 0x1c);
         do {
             undefined4 uVar4;
             undefined4 uVar1;
@@ -47,9 +45,8 @@ extern "C" void sub_DllContestResult_00003088(u8 *param_1) {
         uVar2 = 0;
         do {
             undefined4 uVar4;
-            int iVar3;
             undefined4 uVar1;
-            iVar3 = *(int *)(param_1 + 0xcc);
+            int iVar3 = *(int *)(param_1 + 0xcc);
             uVar1 = *(undefined4 *) (*(int *)(iVar5 + 0xcf8) + (uint)*(byte *)(iVar5 + uVar2 + 0xcf4) * 4 + 0x30);
             sub_DllContestResult_00000488(*(undefined4 *)(iVar3 + 0xc),0,uVar1);
             sub_DllContestResult_00000490(*(undefined4 *)(iVar3 + 0xc),1,uVar1);

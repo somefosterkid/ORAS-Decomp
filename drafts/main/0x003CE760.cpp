@@ -90,6 +90,7 @@ struct R587350 { u16 a; u16 b; s32 x; s32 y; s32 z; };
 extern R587350 data_00587350[];
 //! 0x003CE760 sub_main_003CE760
 static __forceinline void Part1(u8 *obj1, R587350 *tab_1, u32 i_1, R587350 *obj2) { M2C_FIELD ( obj1 , u16 * , 0x28 ) = tab_1 [ i_1 ] . b ; M2C_FIELD ( obj1 , f32 * , 0x2C ) = obj2 -> x ; }
+static __forceinline void Part2(u8 *obj3, R587350 *tab_2, u32 i_2, R587350 *obj4) { M2C_FIELD ( obj3 , u16 * , 0x28 ) = tab_2 [ i_2 ] . a ; M2C_FIELD ( obj3 , f32 * , 0x2C ) = - obj4 -> x ; }
 extern "C" void sub_main_003CE760(u8 *arg0, u8 *arg1) {
     R587350 *tab = data_00587350;
     u16 key = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg1, s32 **, 0x1C), u8 **, 0x28), u16 *, 0xC);
@@ -103,11 +104,9 @@ extern "C" void sub_main_003CE760(u8 *arg0, u8 *arg1) {
             break;
         }
         if (e->b == key) {
-            M2C_FIELD(arg0, u16 *, 0x28) = tab[i].a;
-            M2C_FIELD(arg0, f32 *, 0x2C) = -e->x;
+            Part2(arg0, tab, i, e);
             M2C_FIELD(arg0, f32 *, 0x30) = -e->z;
-            u8* a_32 = arg0;
-            M2C_FIELD(a_32, f32 *, 0x34) = -e->y;
+            M2C_FIELD(arg0, f32 *, 0x34) = -e->y;
             M2C_FIELD(arg0, s8 *, 0x2A) = 1;
             break;
         }

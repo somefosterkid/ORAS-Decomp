@@ -33,7 +33,6 @@ static __forceinline f32 CeilF(f32 x)
 extern "C" s32 sub_DllSangoZukan_00026774(Unk_DllSangoZukan_vtable_00031070 *p) {
     f32 old;
     Unk_DllSangoZukan_vtable_00031070 *p_c;
-    u32 st;
     f32 c;
     f32 v;
     s32 dir;
@@ -58,7 +57,7 @@ extern "C" s32 sub_DllSangoZukan_00026774(Unk_DllSangoZukan_vtable_00031070 *p) 
         }
     }
     {
-        st = p->m_190;
+        u32 st = p->m_190;
         if (st == 0) {
             st = p->m_194;
         }
@@ -85,25 +84,22 @@ extern "C" s32 sub_DllSangoZukan_00026774(Unk_DllSangoZukan_vtable_00031070 *p) 
                 }
                 f32 val = (f32)p->m_134;
                 v = ClampF(v, val - 1.0f, 0.0f);
-                f32 v_in = v;
-                p->m_130 = v_in;
+                p->m_130 = v;
                 c = p->m_128;
                 dir = 1;
-                if (v_in >= c) {
+                if (v >= c) {
                 } else {
-                    if (v_in < c) {
+                    if (v < c) {
                         dir = -1;
                     }
                 }
-                Unk_DllSangoZukan_vtable_00031070 * p_in_3 = p;
-                p_in_3->m_1a0 = dir;
-                Unk_DllSangoZukan_vtable_00031070 * p_in = p;
-                c += (f32)dir * p_in->m_19c;
-                p_in->m_128 = c;
-                if (dir > 0 ? c >= v_in : c <= v_in) {
-                    p_in->m_128 = v_in;
-                    p_in->m_19c = 0.0f;
-                    p_in->m_194 = 0;
+                p->m_1a0 = dir;
+                c += (f32)dir * p->m_19c;
+                p->m_128 = c;
+                if (dir > 0 ? c >= v : v >= c) {
+                    p->m_19c = 0.0f;
+                    p->m_194 = 0;
+                    p->m_128 = v;
                 }
                 break;
             }
@@ -139,7 +135,11 @@ extern "C" s32 sub_DllSangoZukan_00026774(Unk_DllSangoZukan_vtable_00031070 *p) 
     if (now < old) {
         p->m_13c = -1.0f;
     } else {
-        p->m_13c = (now > old) ? 1.0f : 0.0f;
+        if (now > old) {
+            p->m_13c = 1.0f;
+        } else {
+            p->m_13c = 0.0f;
+        }
     }
     return 1;
 }

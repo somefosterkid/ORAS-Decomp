@@ -138,6 +138,7 @@ extern "C" void sub_main_003D34CC(Unk_sub_003D3C3C_Owner *obj, Unk_sub_003D34CC_
     Unk_sub_003D3C3C_Actor *actor = sub_main_0019C360(obj);
     out->m_c = actor->m_24;
     out->m_d = sub_main_004EA060(out->m_8->m_0->m_3418);
+    Unk_sub_003D34CC_Out * out_in = out;
     sub_main_0019BF60(obj);
     {
         Unk_sub_003D3C3C_Model *mover = actor->m_c;
@@ -158,15 +159,15 @@ extern "C" void sub_main_003D34CC(Unk_sub_003D3C3C_Owner *obj, Unk_sub_003D34CC_
             u32 code = entry->m_10;
             u32 code_in1 = code;
             if (code == 0x200B) {
-                out->m_4 |= 1;
+                out_in->m_4 |= 1;
             } else if (code == 0x2009) {
                 f32 pos[3];
                 sub_main_0019C3E8(&next, pos);
-                if (IsBlocked(out, pos)) {
-                    out->m_4 |= 8;
+                if (IsBlocked(out_in, pos)) {
+                    out_in->m_4 |= 8;
                 }
             } else if (code == 0x200C || code_in1 == 0x2034) {
-                out->m_4 |= 0x10;
+                out_in->m_4 |= 0x10;
             }
         }
         {
@@ -177,7 +178,7 @@ extern "C" void sub_main_003D34CC(Unk_sub_003D3C3C_Owner *obj, Unk_sub_003D34CC_
                 u32 a;
                 sub_main_004DCCF0(mover, &here, &a);
                 if (Kind(a) == 0x41) {
-                    out->m_4 |= 0x400;
+                    out_in->m_4 |= 0x400;
                 }
             }
         }
@@ -188,58 +189,58 @@ extern "C" void sub_main_003D34CC(Unk_sub_003D3C3C_Owner *obj, Unk_sub_003D34CC_
                 Unk_sub_003D3C3C_Record *side_at = &side;
                 Step(i, d, mover, side_at);
                 if (sub_main_0019C3D8(actor, d)) {
-                    out->m_4 |= 2;
+                    out_in->m_4 |= 2;
                 }
                 u32 a;
                 GetAttr(mover, &side, &a);
                 if (Kind(a) == 0x3F && (actor->m_24 == 4 || actor->m_24 == 0xD || actor->m_24 == 0xE || actor->m_24 == 0xF)) {
-                    out->m_4 |= 4;
+                    out_in->m_4 |= 4;
                 }
             }
         } else {
             u32 a;
             sub_main_004DCCF0(mover, &next, &a);
             if (sub_main_0019C3D8(actor, dir)) {
-                out->m_4 |= 2;
+                out_in->m_4 |= 2;
             }
             if (Kind(a) == 0x3F && (actor->m_24 == 4 || actor->m_24 == 0xD || actor->m_24 == 0xE || actor->m_24 == 0xF)) {
-                out->m_4 |= 4;
+                out_in->m_4 |= 4;
             }
         }
         {
         }
-        Unk_sub_003DC7F0_Arg0_28 *zone = out->m_8->m_28;
+        Unk_sub_003DC7F0_Arg0_28 *zone = out_in->m_8->m_28;
         if (GetBit(sub_main_004D85F8(zone, 0)->m_20, 13)) {
-            out->m_4 |= 0xA0;
+            out_in->m_4 |= 0xA0;
         }
         if (GetBit(sub_main_004D85F8(zone, 0)->m_20, 12)) {
-            out->m_4 |= 0x100;
+            out_in->m_4 |= 0x100;
         }
-        if (HasZoneFlag(zone) && !sub_main_004EAF38(out->m_8->m_0->m_ef0)) {
-            out->m_4 |= 0x40;
+        if (HasZoneFlag(zone) && !sub_main_004EAF38(out_in->m_8->m_0->m_ef0)) {
+            out_in->m_4 |= 0x40;
         }
     }
-    out->m_e = 0xFFFF;
+    out_in->m_e = 0xFFFF;
     {
         s32 turns = CountTurns(0, dir);
         if (turns >= -1 && turns <= 1) {
             u32 v = sub_main_003D3130(obj, dir);
-            if (v != 0xFFFF && !sub_main_004E8938(out->m_8->m_0->m_20400, v)) {
-                AddFlag(out, 0x800);
-                out->m_e = v;
+            if (v != 0xFFFF && !sub_main_004E8938(out_in->m_8->m_0->m_20400, v)) {
+                AddFlag(out_in, 0x800);
+                out_in->m_e = v;
             }
         }
     }
-    if (sub_main_003DC828(out->m_8, 0)) {
-        out->m_4 |= 0x100;
+    if (sub_main_003DC828(out_in->m_8, 0)) {
+        out_in->m_4 |= 0x100;
     }
-    if (sub_main_003DC828(out->m_8, 1)) {
-        out->m_4 |= 8;
+    if (sub_main_003DC828(out_in->m_8, 1)) {
+        out_in->m_4 |= 8;
     }
-    if (sub_main_003DC828(out->m_8, 2)) {
-        out->m_4 |= 0x20;
+    if (sub_main_003DC828(out_in->m_8, 2)) {
+        out_in->m_4 |= 0x20;
     }
     if (!sub_main_0019C380(actor)) {
-        out->m_4 |= 0x200;
+        out_in->m_4 |= 0x200;
     }
 }

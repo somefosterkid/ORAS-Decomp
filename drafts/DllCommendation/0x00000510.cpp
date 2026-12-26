@@ -32,7 +32,10 @@ static __forceinline void SetupTables(CommendationWork *work, CommendationHeapRe
 static __forceinline CommendationWork *InitWork(void *mem, CommendationHeapRef *heap, u32 v)
 {
     CommendationWork *work = sub_DllCommendation_000001C0(mem, heap, 0, 0);
-    M2C_FIELD(work, const u8 **, 0) = data_DllCommendation_00002200;
+    {
+        const u8 * *at = &M2C_FIELD(work, const u8 **, 0);
+        *at = data_DllCommendation_00002200;
+    }
     M2C_FIELD(work, const u8 **, 0x74) = data_DllCommendation_00002200 + 0x40;
     work->m_80 = 0;
     work->m_88 = 0;
@@ -45,7 +48,9 @@ static __forceinline CommendationWork *InitWork(void *mem, CommendationHeapRef *
     work->m_a4 = 0;
     s32 val = 1;
     sub_DllCommendation_000001C8(work, heap, val);
-    SetupTables(work, heap, data_DllCommendation_000020E0);
+    CommendationWork * arg1_0 = work;
+    CommendationHeapRef * arg1_1 = heap;
+    SetupTables(arg1_0, arg1_1, data_DllCommendation_000020E0);
     void *p = sub_DllCommendation_000001B8(sizeof(CommendationWorkSub), heap->m_heap);
     work->m_9c = p ? sub_DllCommendation_000001D8(p, 0xd, heap->m_heap) : 0;
     sub_DllCommendation_000001E0(work, static_cast<CommendationWorkListener *>(work));

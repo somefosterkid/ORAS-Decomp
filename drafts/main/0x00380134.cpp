@@ -123,6 +123,46 @@ extern "C" void sub_main_003802EC(u8 *param_1)
 }
 using ::u_003802EC::sub_main_003802EC;
 
+static inline s32 Part_sub_00380134(Unk_sub_00380134 *self, Unk_sub_00380134_Arg *arg, Unk_sub_00380134_Data *data, u32 result) {
+    Unk_ResModelTables *model = self->m_10->m_28;
+    switch (self->m_14) {
+    case 1:
+        {
+            if (self->m_10->vf22() > 0) {
+                result = sub_main_0031DC54(&self->m_8, arg->m_c, model);
+            }
+        }
+        break;
+    case 2:
+        {
+            result = sub_main_0031DB3C(&self->m_8, data, model);
+        }
+        break;
+    case 3:
+        {
+            result = sub_main_0031DD6C(&self->m_8, data, model);
+        }
+        break;
+    }
+    u16 r = result;
+    self->m_1c = arg;
+    {
+        f32 *g_28 = &self->m_28;
+        (*g_28) = 0.0f;
+        self->m_2c = 0.0f;
+        self->m_30 = 1.0f;
+        self->m_34 = 0.0f;
+        self->m_38 = arg->m_c->m_8;
+        if (self->m_14 == 2) {
+            sub_main_004BC490(self->m_1c->m_c, &self->m_10->m_30, &self->m_8);
+        }
+        if (r != 0x8000) {
+            return r == 0x4000 ? 4 : 0;
+        }
+        sub_main_003802EC(self);
+        return 5;
+    }
+}
 extern "C" s32 sub_00380134(Unk_sub_00380134 *self, Unk_sub_00380134_Arg *arg) {
     if (arg == 0) {
         sub_main_003802EC(self);
@@ -131,12 +171,24 @@ extern "C" s32 sub_00380134(Unk_sub_00380134 *self, Unk_sub_00380134_Arg *arg) {
     Unk_sub_00380134_Data *data = arg->m_c;
     u32 kind = 0;
     switch (data->m_5) {
-    case 0: kind = 1; break;
-    case 1: kind = 2; break;
-    case 2: kind = 3; break;
-    case 3: kind = 4; break;
-    case 4: kind = 5; break;
-    case 5: kind = 6; break;
+    case 0:
+        kind = 1;
+        break;
+    case 1:
+        kind = 2;
+        break;
+    case 2:
+        kind = 3;
+        break;
+    case 3:
+        kind = 4;
+        break;
+    case 4:
+        kind = 5;
+        break;
+    case 5:
+        kind = 6;
+        break;
     }
     if (self->m_14 != kind) {
         sub_main_003802EC(self);
@@ -147,30 +199,5 @@ extern "C" s32 sub_00380134(Unk_sub_00380134 *self, Unk_sub_00380134_Arg *arg) {
         return 3;
     }
     u32 result = 0x8000;
-    Unk_main_vtable_005D66D0 *model = self->m_10->m_28;
-    if (self->m_14 == 1) {
-        if (self->m_10->vf22() > 0) {
-            result = sub_main_0031DC54(&self->m_8, arg->m_c, model);
-        }
-    } else if (self->m_14 == 2) {
-        result = sub_main_0031DB3C(&self->m_8, data, model);
-    } else if (self->m_14 == 3) {
-        result = sub_main_0031DD6C(&self->m_8, data, model);
-    }
-    u16 r = result;
-    self->m_1c = arg;
-
-    { f32 *g_28 = &self->m_28; (*g_28) = 0.0f;
-    self->m_2c = 0.0f;
-    self->m_30 = 1.0f;
-    self->m_34 = 0.0f;
-    self->m_38 = arg->m_c->m_8;
-    if (self->m_14 == 2) {
-        sub_main_004BC490(self->m_1c->m_c, &self->m_10->m_30, &self->m_8);
-    }
-    if (r != 0x8000) {
-        return r == 0x4000 ? 4 : 0;
-    }
-    sub_main_003802EC(self);
-    return 5; }
+    return Part_sub_00380134(self, arg, data, result);
 }

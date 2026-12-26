@@ -29,7 +29,7 @@ static void sub_main_0036B3D0_body(undefined4 *param_1, undefined4 param_2, unde
     sub_main_0012894C(param_1[5],param_3,uStack_48);
     param_1[2] = uStack_48[0];
     undefined4 param_5_in = param_5;
-    uVar2 = sub_main_0012BB30(param_5_in,uStack_48[0],0xffffff80,1);
+    { s32 arg1_2 = 0xffffff80; s32 arg1_3 = 1; uVar2 = sub_main_0012BB30(param_5_in, uStack_48[0], arg1_2, arg1_3); }
     param_1[1] = uVar2;
     param_1[6] = param_5;
     iVar1 = param_1[5];
@@ -46,11 +46,10 @@ static void sub_main_0036B3D0_body(undefined4 *param_1, undefined4 param_2, unde
 
 //! 0x0036B3D0 sub_main_0036B3D0
 extern "C" void sub_main_0036B3D0(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int *param_4, undefined4 param_5,undefined4 *param_6,uint param_7) {
-    int k31 = 120;
     undefined4* param_6_c37 = param_6;
     undefined4 param_5_c51 = param_5;
     undefined4 param_5_c41 = param_5_c51;
     undefined4 param_3_t7 = param_3;
-    sub_main_0036B3D0_body(param_1, param_2, param_3_t7, param_4, param_5_c41, param_6_c37, param_7, k31);
+    sub_main_0036B3D0_body(param_1, param_2, param_3_t7, param_4, param_5_c41, param_6_c37, param_7, 120);
 }
 

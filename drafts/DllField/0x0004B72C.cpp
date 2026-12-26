@@ -85,7 +85,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 extern "C" s32 sub_DllField_00000520(u8 *, int);
-extern "C" s32 sub_DllField_00000AC0(u8 *, int);
+extern "C" s32 sub_DllField_00000AC0(u8 *);
 extern "C" s32 sub_DllField_00000AE8(s32);
 extern "C" s32 sub_DllField_00001E48(s32);
 extern "C" s32 sub_DllField_00002258(s32);
@@ -100,7 +100,6 @@ extern "C" void sub_DllField_0004B72C(u8 *arg0) {
     s32 temp_r5;
     s32 temp_r6;
     u8 *temp_r0_3;
-
     if (M2C_FIELD(arg0, s32 *, 0x14) != -1) {
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x18);
         temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 *, 0x19C);
@@ -110,7 +109,7 @@ extern "C" void sub_DllField_0004B72C(u8 *arg0) {
                 temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x18);
                 temp_r0_3 = (u8 *) (temp_r5 + ((u8) temp_r0_2 * 0xF4) + 0x13C);
                 M2C_FIELD(temp_r0_3, s32 *, 0x78) = 0;
-                sub_DllField_00000AC0(temp_r0_3, (u8) temp_r0_2 * 3);
+                sub_DllField_00000AC0(temp_r0_3);
             }
         }
         M2C_FIELD(arg0, s32 *, 4) = 0;

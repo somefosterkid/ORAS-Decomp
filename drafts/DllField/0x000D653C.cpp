@@ -139,7 +139,8 @@ extern "C" void sub_DllField_000D653C(u8 *arg0) {
         sp0[2] = 0x10;
         goto block_61;
     }
-    if (!(sub_DllField_000059D8(M2C_FIELD(arg0, s32 *, 0x10)) == 0)) {
+    s32 held1 = M2C_FIELD(arg0, s32 *, 0x10);
+    if (!(sub_DllField_000059D8(held1) == 0)) {
         sp0[0] = 0xF;
         sp0[1] = 0xF;
         sp0[2] = 0xF;
@@ -226,7 +227,8 @@ loop_29:
     }
     goto block_61;
 loop_36:
-    if (!(((u32) (M2C_FIELD((arg0 + (temp_r3 << 5)), s32 *, 0x60) << 5) >> 0x15) == ((u32) (M2C_FIELD((arg0 + (M2C_FIELD(M2C_FIELD((arg0 + (M2C_FIELD((arg0 + (var_r0_4 * 4)), s32 *, 0x3C) * 4)), u8 **, 0x28), s32 *, 0xC) << 5)), s32 *, 0x60) << 5) >> 0x15))) {
+    s32 rhs = (temp_r3 << 5);
+    if (!(((u32) (M2C_FIELD((arg0 + rhs), s32 *, 0x60) << 5) >> 0x15) == ((u32) (M2C_FIELD((arg0 + (M2C_FIELD(M2C_FIELD((arg0 + (M2C_FIELD((arg0 + (var_r0_4 * 4)), s32 *, 0x3C) * 4)), u8 **, 0x28), s32 *, 0xC) << 5)), s32 *, 0x60) << 5) >> 0x15))) {
         temp_r6 = sub_DllField_00004920((u32) (M2C_FIELD((arg0 + (temp_r3 << 5)), s32 *, 0x60) << 5) >> 0x15);
         var_r5 = 1;
         goto loop_40;

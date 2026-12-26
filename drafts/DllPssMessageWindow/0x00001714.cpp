@@ -5,7 +5,7 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
-/* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
+/* Unknown field access, like *(type_ptr) &expr->unk_offset */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 extern "C" const wchar_t *sub_DllPssMessageWindow_00000298(u8 *w);
@@ -40,8 +40,9 @@ extern "C" void sub_DllPssMessageWindow_00001714(u8 *self, s32 arg1) {
             sub_DllPssMessageWindow_000002B0(M2C_FIELD(obj, u8 **, 0x5C), 0, &rec, kind, 0);
         }
         s32 arg1_c_c = arg1_c;
+        s32 sw = M2C_FIELD(obj, u8 *, 0x80);
         u8 * obj_c = obj;
-        switch (M2C_FIELD(obj_c, u8 *, 0x80)) {
+        switch (sw) {
         default:
             return;
         case 0:

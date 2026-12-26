@@ -1,5 +1,5 @@
-extern char data_DllField_000FADFC[];
 //@flags: fpreg
+extern char data_DllField_000FADFC[];
 //! DllField:0x000D42C8 sub_DllField_000D42C8
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -119,12 +119,14 @@ extern "C" void sub_DllField_000D42C8(u8 *arg0) {
     u8 *val;
     u32 var_r4;
     u8 *temp_r0;
+    u32 idx;
     s32 *temp_r6;
     sub_DllField_000743A0(arg0,data_DllField_000FADFC,2);
     var_r4 = 0;
     for (;;) {
-        temp_r6 = (s32 *)((u8 *)(&data_DllField_000F9E38) + (var_r4 * 0xC));
-        temp_r0 = sub_DllField_00074310(arg0, *((s32 *)((u8 *)(&data_DllField_000F9E38) + (var_r4 * 0xC))), M2C_FIELD(temp_r6, s32 *, 4));
+        idx = var_r4 * 3;
+        temp_r6 = (s32 *)(data_DllField_000FADFC) + idx;
+        temp_r0 = sub_DllField_00074310(arg0, *((s32 *)(data_DllField_000FADFC) + idx), M2C_FIELD(temp_r6, s32 *, 4));
         if (temp_r0 == 0) {
             sub_DllField_00000330(0, 0, 0);
         } else {
@@ -133,7 +135,7 @@ extern "C" void sub_DllField_000D42C8(u8 *arg0) {
         if (var_r4 == 0) {
             var_r4 = 1;
         } else {
-            sub_DllField_000742A8(arg0, *((s32 *)((u8 *)(&data_DllField_000F9E38) + (var_r4 * 0xC))), M2C_FIELD(temp_r6, s32 *, 4), 0x1A, 0);
+            sub_DllField_000742A8(arg0, *((s32 *)(data_DllField_000FADFC) + idx), M2C_FIELD(temp_r6, s32 *, 4), 0x1A, 0);
             var_r4 += 1;
             if (var_r4 >= 2U) {
                 break;

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x00357490 sub_main_00357490
 #include "types.h"
 #include "nw_gfx_SceneObject.h"
@@ -80,7 +81,7 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_main_004D3078(s32);
 extern "C" u8 *sub_main_004C9138(void *a0, s32 a1);
 extern "C" u8 *sub_main_0012FE30(s32);
-extern "C" s32 sub_main_004D3024(s32, int);
+extern "C" s32 sub_main_004D3024(s32, u8);
 extern "C" s32 sub_main_003B3DD4(s32);
 extern "C" s32 sub_main_004D3400(s32);
 extern "C" s32 sub_main_003577FC(u8 *, int, s32, s32);
@@ -94,6 +95,7 @@ extern s32 data_0057C00C[6];
 extern s32 data_006173C0;
 
 extern "C" void sub_main_00357490(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 *table1 = data_0057C00C;
     s32 kept = 1;
     if (arg1 == 0 || sub_main_004D3078(arg2) != 0) {
         u8 *p = sub_main_004C9138(M2C_FIELD(arg0, void **, 0x1C), 0x31A);
@@ -123,7 +125,8 @@ extern "C" void sub_main_00357490(u8 *arg0, s32 arg1, s32 arg2) {
     }
     u8 *reader = sub_main_0012FE30(arg2);
     if (sub_main_004D3024(arg2, kept) != 0) {
-        u8 *p3 = sub_main_004C9138(M2C_FIELD(arg0, void **, 0x1C), 0x325);
+        s32 arg3_1 = 0x325;
+        u8 *p3 = sub_main_004C9138(M2C_FIELD(arg0, void **, 0x1C), arg3_1);
         if (p3 != 0) {
             M2C_FIELD(p3, u8 *, 0xB7) = (u8) (M2C_FIELD(p3, u8 *, 0xB7) & 0xFE);
         }
@@ -149,13 +152,15 @@ extern "C" void sub_main_00357490(u8 *arg0, s32 arg1, s32 arg2) {
     sub_main_0035675C(arg0, arg2);
     sub_main_00356FC0(arg0, arg2);
     void *res7 = M2C_FIELD(arg0, void **, 0x1C);
-    u8 mask = sub_main_004D1444(arg2);
+    s32 arg4_0 = arg2;
+    u8 mask = sub_main_004D1444(arg4_0);
     for (s32 i = 0; i < 6; i++) {
-        u8 *slot = sub_main_004C9138(res7, data_0057C00C[i]);
+        u8 *slot = sub_main_004C9138(res7, table1[i]);
         if (mask & (1 << i)) {
             M2C_FIELD(slot, u8 *, 0xB4) = 0xFF;
         } else {
-            M2C_FIELD(slot, s8 *, 0xB4) = (s8) 0x7F;
+            u8 *slot_in1 = slot;
+            M2C_FIELD(slot_in1, s8 *, 0xB4) = (s8) 0x7F;
         }
     }
     sub_main_0012FE04(arg2, reader);

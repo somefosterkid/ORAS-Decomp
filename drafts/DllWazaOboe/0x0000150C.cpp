@@ -86,7 +86,7 @@ extern "C" s32 sub_DllWazaOboe_000001D0(...);
 extern "C" s32 sub_DllWazaOboe_00000228(u8 *, s32, s32);
 extern "C" u16 sub_DllWazaOboe_000002B8(s32, u8);
 extern "C" s32 sub_DllWazaOboe_00000370(u16, s32);
-extern "C" s32 sub_DllWazaOboe_00000378(s32);
+extern "C" s32 sub_DllWazaOboe_00000378(s32, s32);
 extern "C" s32 sub_DllWazaOboe_00000380(...);
 extern "C" s32 sub_DllWazaOboe_00000388(...);
 extern "C" s32 sub_DllWazaOboe_00000390(s32, s32, int);
@@ -111,48 +111,51 @@ static inline void TwinHeld(s32 arg1, u8 * arg0, u8 * temp_r5, int kHeld)
     }
 }
 
-extern "C" void sub_DllWazaOboe_0000150C(s32 arg1, u8 * arg0, s32 unused) {
+extern "C" void sub_DllWazaOboe_0000150C(u8 * arg0, s32 arg1) {
     s32 arg1_c20;
     s32 temp_r0_c;
     s32 temp_r0;
     s32 temp_r0_c2;
     s32 temp_sb;
+    s32 temp_sb_c;
     u16 var_r8;
     u16 var_r1;
     u8 temp_r8;
-    u8 *temp_r5;
-    temp_r5 = (u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30));
     if (arg1 == 4) {
-        { u16 rc = M2C_FIELD(&data_DllWazaOboe_00009FC4, u16 *, 0); var_r8 = rc; }
+        {
+            u16 rc = M2C_FIELD(&data_DllWazaOboe_00009FC4, u16 *, 0);
+            var_r8 = rc;
+        }
     } else {
-        var_r8 = sub_DllWazaOboe_000002B8(M2C_FIELD(&data_DllWazaOboe_00009FC4, s32 *, 0x14), M2C_FIELD(temp_r5, u8 *, 0));
+        var_r8 = sub_DllWazaOboe_000002B8(M2C_FIELD(&data_DllWazaOboe_00009FC4, s32 *, 0x14), M2C_FIELD(((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), u8 *, 0));
     }
     if (!(var_r8 != 0)) {
-        sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(temp_r5, s32 *, 8));
+        sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), s32 *, 8));
     } else {
         temp_r0 = sub_DllWazaOboe_00000180(arg0 + 0x1C, 0);
         temp_r0_c2 = temp_r0;
         temp_r0_c = temp_r0_c2;
         sub_DllWazaOboe_00000370(var_r8, temp_r0_c);
-        sub_DllWazaOboe_00000190(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(temp_r5, s32 *, 8), temp_r0_c);
+        sub_DllWazaOboe_00000190(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), s32 *, 8), temp_r0_c);
     }
     if (arg1 == 4) {
         var_r1 = M2C_FIELD(&data_DllWazaOboe_00009FC4, u16 *, 0);
     } else {
-        var_r1 = sub_DllWazaOboe_000002B8(M2C_FIELD(&data_DllWazaOboe_00009FC4, s32 *, 0x14), M2C_FIELD(temp_r5, u8 *, 0));
+        var_r1 = sub_DllWazaOboe_000002B8(M2C_FIELD(&data_DllWazaOboe_00009FC4, s32 *, 0x14), M2C_FIELD(((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), u8 *, 0));
     }
     if (!(var_r1 != 0)) {
-        sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(temp_r5, s32 *, 0x1C));
+        sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), s32 *, 0x1C));
     } else {
-        temp_sb = sub_DllWazaOboe_00000378(M2C_FIELD(arg0, s32 *, 0x90));
-        u8 tc2 = M2C_FIELD(temp_r5, u8 *, 0x24);
+        temp_sb = sub_DllWazaOboe_00000378(M2C_FIELD(arg0, s32 *, 0x90), var_r1);
+        temp_sb_c = temp_sb;
+        u8 tc2 = M2C_FIELD(((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), u8 *, 0x24);
         sub_DllWazaOboe_000001D0(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), (tc2), 1, 1);
         sub_DllWazaOboe_00000380(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), (tc2), 0);
-        sub_DllWazaOboe_00000388(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), (tc2), temp_sb);
+        sub_DllWazaOboe_00000388(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), (tc2), temp_sb_c);
     }
-    sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(temp_r5, s32 *, 0xC));
-    sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(temp_r5, s32 *, 0x10));
-    sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(temp_r5, s32 *, 0x14));
-    sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(temp_r5, s32 *, 0x18));
-    TwinHeld(arg1, arg0, temp_r5, 0);
+    sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), s32 *, 0xC));
+    sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), s32 *, 0x10));
+    sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), s32 *, 0x14));
+    sub_DllWazaOboe_00000228(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), s32 *, 0x18));
+    TwinHeld(arg1, arg0, ((u8 *) ((u8 *)&data_DllWazaOboe_00007454 + (arg1 * 0x30))), 0);
 }

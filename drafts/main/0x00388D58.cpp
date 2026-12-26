@@ -11,9 +11,7 @@ extern int * data_006172DC;
 //! 0x00388D58 sub_main_00388D58
 extern "C" void sub_main_00388D58(int *param_1, int param_2, int param_3, float in_s0)
 {
-  int param_3_c92 = param_3;
   int iVar4;
-  int param_3_c = param_3_c92;
   int *piVar2;
   int *piVar3;
   int iVar5;
@@ -36,7 +34,7 @@ LAB_00388b24:
   
   int k59 = 0x16c;
   
-  iVar4 = param_3_c * 0x58 + k59 + iVar5;
+  iVar4 = param_3 * 0x58 + k59 + iVar5;
   if (*(float *)(iVar4 + 0x18) != in_s0) {
     *(float *)(iVar4 + 0x18) = in_s0;
     *(undefined1 *)(iVar4 + 0x24) = 1;

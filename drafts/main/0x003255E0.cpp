@@ -96,8 +96,8 @@ extern "C" s32 sub_main_003255E0(Unk_003255E0_Layout *self, const Unk_003255E0_F
                 }
                 self->m_groups = groups;
             } else if (self->m_groups != 0 && groupLevel == 1) {
-                Unk_003255E0_Pane *root = self->m_rootPane;
                 void *mem = Alloc(sizeof(Unk_003255E0_Group));
+                Unk_003255E0_Pane *root = self->m_rootPane;
                 if (mem != 0) {
                     Unk_003255E0_Group *made = sub_main_003233D8(mem, block, root, self, arg3);
                     if (made != 0) {

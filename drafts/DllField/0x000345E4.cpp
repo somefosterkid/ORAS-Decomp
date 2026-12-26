@@ -87,7 +87,7 @@ extern "C" s32 sub_DllField_000345E4(Unk_345E4_Self *self) {
         }
     case 1:
         {
-            Unk_345E4_CamKey key;
+            __align(8) Unk_345E4_CamKey key;
             Unk_345E4_CamCtl *ctl = &self->m_1c->Get100()->m_aa0->m_1a4;
             key.m_24 = 0;
             key.m_25 = 0;

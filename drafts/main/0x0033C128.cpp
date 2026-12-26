@@ -47,14 +47,16 @@ extern "C" s32 sub_main_0033C128(Unk_main_vtable_005DCC68 *self, u8 id, Unk_004E
     if (kind == 1 || kind == 0) {
         const Unk_004E722C_Part *key = player->sub_004E722C();
         u8 *data = sub_main_00441FF0(sub_main_0014E380()->m_1c->m_1a8, key, 0);
-        if (data != 0) {
+        if (!(data != 0)) {
+          self->m_18 = *player->sub_004E722C();
+          self->m_10 = setTexture != 0 ? texture : 0;
+          self->m_2c = sub_main_0047D36C(self->m_14, self->m_8, self->m_c, texture, &self->m_18, self->m_8->v34());
+        }
+        else {
             sub_main_00300CDC(texture, data, 0x2000);
             self->m_2c = -1;
             return 1;
         }
-        self->m_18 = *player->sub_004E722C();
-        self->m_10 = setTexture != 0 ? texture : 0;
-        self->m_2c = sub_main_0047D36C(self->m_14, self->m_8, self->m_c, texture, &self->m_18, self->m_8->v34());
     } else if (kind == 0x80 || kind == 0x81) {
         self->m_2c = sub_main_0047CF00(self->m_14, self->m_8, self->m_c, texture, (u8)kind, self->m_8->v34());
     } else {

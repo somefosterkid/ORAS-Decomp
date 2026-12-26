@@ -254,6 +254,7 @@ extern "C" void sub_DllSparring_0000DF50(SparringMarkerBoard *self, SparringEffe
         }
         if (set.m_frames != 0) {
             if (set.m_wait == 0) {
+                f32 longitude;
                 set.m_frames--;
                 set.m_angle += set.m_angleSpeed;
                 if (set.m_angle >= 360.0f) {
@@ -264,7 +265,7 @@ extern "C" void sub_DllSparring_0000DF50(SparringMarkerBoard *self, SparringEffe
                 f32 swing = set.m_swing;
                 f32 angle = set.m_angle;
                 f32 latitude = CosDeg(angle) * swing;
-                f32 longitude = 90.0f + SinDeg(angle) * swing;
+                longitude = 90.0f + SinDeg(angle) * swing;
                 Polar(&position, latitude, longitude, radius);
                 position.y += radius * 0.5f;
                 Vec3 screenPosition;
@@ -300,8 +301,7 @@ extern "C" void sub_DllSparring_0000DF50(SparringMarkerBoard *self, SparringEffe
                     SendHit(effects, i, 0, shot, set.m_damage, false, 0);
                 }
             } else if (--set.m_wait == 0) {
-                s32 kept = 0;
-                self->m_screen->Play(kept, 0x25);
+                self->m_screen->Play(0, 0x25);
                 sub_DllSparring_000002E8(self->m_screen->m_layout, 0, data_DllSparring_000185B8[0], 1);
             }
         }

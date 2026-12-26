@@ -95,6 +95,7 @@ extern s32 sub_DllBattle_0007F8A4;
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x0, 0x4, 0x28, 0x2c, 0x30, 0x34, 0x38, 0x3c, 0x40, 0x44, 0x4c], gap at: 0x8. */
 extern "C" f32 sub_DllBattle_00000C90(u8 *, f32);
+static __forceinline void Piece1(u8 *temp_r0_3, s32 arg2, u8 spC) { if ( temp_r0_3 != 0 ) { M2C_FIELD ( temp_r0_3 , s32 * * , 0 ) = & data_DllBattle_000E61FC ; M2C_FIELD ( temp_r0_3 , s32 * , 4 ) = ( arg2 ) ; M2C_FIELD ( temp_r0_3 , s32 * , 0xC ) = ( arg2 ) ; M2C_FIELD ( temp_r0_3 , s32 * , 8 ) = spC ; M2C_FIELD ( temp_r0_3 , s32 * , 0x14 ) = arg2 ; u8 * temp_r0_3_s10 = temp_r0_3 + 0x10 ; M2C_FIELD ( temp_r0_3_s10 , s32 * , 0x0 ) = 0 ; M2C_FIELD ( temp_r0_3 , s8 * , 0x18 ) = 0 ; M2C_FIELD ( temp_r0_3 , s32 * * , 0 ) = & data_DllBattle_000E60C4 ; } }
 extern "C" void sub_DllBattle_0005CEF0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 uninit_s16;
     f32 uninit_s17;
@@ -107,7 +108,7 @@ extern "C" void sub_DllBattle_0005CEF0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *temp_r5;
     sp4 = arg1;
     spC = arg3;
-    temp_r0 = sub_DllBattle_00000CB0(arg0 + 4, &sub_DllBattle_0007F8A4, 0x18, 0xA);
+    { u8 * rc = sub_DllBattle_00000CB0(arg0 + 4, &sub_DllBattle_0007F8A4, 0x18, 0xA); temp_r0 = rc; }
     if (temp_r0 == 0) {
         sub_DllBattle_000003B8(0, 0, 0);
     }
@@ -135,17 +136,7 @@ extern "C" void sub_DllBattle_0005CEF0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     M2C_FIELD(temp_r5, u8 **, 0xC) = temp_r0_2;
     temp_r0_3 = _ZnwjP13Unk_main_Heap(0x1C, temp_fp);
-    if (temp_r0_3 != 0) {
-        M2C_FIELD(temp_r0_3, s32 **, 0) = &data_DllBattle_000E61FC;
-        M2C_FIELD(temp_r0_3, s32 *, 4) = (arg2);
-        M2C_FIELD(temp_r0_3, s32 *, 0xC) = (arg2);
-        M2C_FIELD(temp_r0_3, s32 *, 8) = spC;
-        M2C_FIELD(temp_r0_3, s32 *, 0x14) = arg2;
-        u8 *temp_r0_3_s10 = temp_r0_3 + 0x10;
-        M2C_FIELD(temp_r0_3_s10, s32 *, 0x0) = 0;
-        M2C_FIELD(temp_r0_3, s8 *, 0x18) = 0;
-        M2C_FIELD(temp_r0_3, s32 **, 0) = &data_DllBattle_000E60C4;
-    }
+    Piece1(temp_r0_3, arg2, spC);
     M2C_FIELD((temp_r5 + 0x10), u8 **, 0x0) = temp_r0_3;
     M2C_FIELD((temp_r5 + 0x10), s32 *, 4) = arg3;
 }

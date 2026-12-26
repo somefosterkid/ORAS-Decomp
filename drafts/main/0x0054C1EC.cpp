@@ -1,129 +1,49 @@
-//@flags: fpic
+//@flags: fpreg
 //! 0x0054C1EC sub_main_0054C1EC
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-/*
- * This header contains macros emitted by m2c in "valid syntax" mode,
- * which can be enabled by passing `--valid-syntax` on the command line.
- *
- * In this mode, unhandled types and expressions are emitted as macros so
- * that the output is compilable without human intervention.
- */
+#include "nw_CurveSegment.h"
 
+typedef nw_CurveKeyFSS Key;
+typedef nw_FloatKeyTrack<Key> Track;
 
+extern "C" f32 sub_main_002DB430(f32 v0, f32 m0, f32 v1, f32 m1, f32 dt, f32 len);
 
-
-/* Unknown types */
-typedef s32 M2C_UNK;
-typedef s8  M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-
-/* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-
-/* Bitwise (reinterpret) cast */
-#define M2C_BITWISE(type, expr) ((type)(expr))
-
-/* Unaligned reads */
-#define M2C_LWL(expr) (expr)
-#define M2C_FIRST3BYTES(expr) (expr)
-#define M2C_UNALIGNED32(expr) (expr)
-
-/* Unhandled instructions */
-#define M2C_ERROR(desc) (0)
-#define M2C_TRAP_IF(cond) (0)
-#define M2C_BREAK() (0)
-#define M2C_SYNC() (0)
-#define M2C_DCACHE_CLEAN(addr) (0)
-#define M2C_DCACHE_INVALIDATE(addr) (0)
-#define M2C_DCACHE_CLEAN_INVALIDATE(addr) (0)
-#define M2C_DCACHE_BLOCK_SETZERO(addr) (0)
-#define M2C_DCACHE_BLOCK_SETZERO_LOCKED(addr) (0)
-#define M2C_ICACHE_INVALIDATE(addr) (0)
-#define M2C_PREFETCH(addr) (0)
-#define M2C_PREFETCH_STORE(addr) (0)
-
-#define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
-#define DMULT_HI(a, b) (0)
-#define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
-#define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
-
-/* Carry/overflow bits from partially-implemented instructions */
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-
-/* Memcpy patterns */
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-
-/* Sh2 control register loads/stores */
-#define M2C_LOAD_SR() (0)
-#define M2C_LOAD_GBR() (0)
-#define M2C_LOAD_VBR() (0)
-#define M2C_STORE_SR(a)
-#define M2C_STORE_GBR(a)
-#define M2C_STORE_VBR(a)
-
-#define M2C_CMP_STR(a, b) (0)
-#define M2C_TAS_B(a) (0)
-
-
-extern "C" f32 sub_main_002DB430(f32, f32, f32, f32, f32, f32);
-
-extern "C" f32 sub_main_0054C1EC(u8 *arg0, f32 arg_s0) {
-    f32 *var_r0;
-    f32 temp_s5;
-    u16 temp_r3;
-    u8 *temp_r0;
-    u8 *temp_r2;
-    temp_r3 = M2C_FIELD(arg0, u16 *, 0);
-    temp_r2 = arg0 + (temp_r3 * 0x10);
-    u8 * temp_r2_l = temp_r2;
-    u8 *arg0_s8 = arg0 + 0x8;
-    u8 * arg0_in = arg0;
-    {
-        f32 arg_s0_m = arg_s0;
-        u8 * temp_r2_in = temp_r2_l;
-        f32 arg_s0_in = arg_s0;
-        if (M2C_FIELD(arg0_s8, f32 *, 0x0) > arg_s0_in) {
-            var_r0 = (f32 *)arg0_s8;
-        } else {
-            var_r0 = (f32 *)(temp_r2_in - 8);
-            if (!(M2C_FIELD(temp_r2_in, f32 *, -8) > arg_s0_in)) {
-            } else {
-                temp_r0 = arg0_in + ((u32) (M2C_FIELD(arg0_in, f32 *, 4) * ((f32) (temp_r3 - 1) * arg_s0_m)) * 0x10);
-                u8 *temp_r0_s8 = temp_r0 + 0x8;
-                var_r0 = (f32 *)temp_r0_s8;
-                if (M2C_FIELD(temp_r0_s8, f32 *, 0x0) > arg_s0_in) {
-                    do {
-                        var_r0 = (f32 *)((u8 *)(var_r0) - 0x10);
-                    } while (*var_r0 > arg_s0_in);
-                } else {
-                    do {
-                        var_r0 = (f32 *)((u8 *)(var_r0) + 0x10);
-                    } while (!(*var_r0 > arg_s0_in));
-                    var_r0 = (f32 *)((u8 *)(var_r0) - 0x10);
-                }
-            }
-        }
+static __forceinline const Key* FindKey(const Track* track, f32 frame) {
+    f32 time = frame;
+    const Key* key = track->m_keys;
+    if (key->m_frame > frame) {
+        return key;
     }
-    temp_s5 = M2C_FIELD(var_r0, f32 *, 0);
-    if ((arg_s0 != temp_s5) && ((u8 *)var_r0 != (temp_r2_l - 8))) {
-        f32 res = sub_main_002DB430(M2C_FIELD(var_r0, f32 *, 4), M2C_FIELD(var_r0, f32 *, 0xC), M2C_FIELD(var_r0, f32 *, 0x14), M2C_FIELD(((f32 *)((u8 *)(var_r0) + 0x14)), f32 *, 4), arg_s0 - temp_s5, M2C_FIELD(var_r0, f32 *, 0x10) - temp_s5);
-        return res;
+    key = &track->m_keys[track->m_count - 1];
+    if (key->m_frame <= time) {
+        return key;
     }
-    return M2C_FIELD(var_r0, f32 *, 4);
+    key = &track->m_keys[(u32)(track->m_invDuration * ((f32)(s32)(track->m_count - 1) * time))];
+    if (key->m_frame > frame) {
+        do {
+            --key;
+        } while (key->m_frame > frame);
+    } else {
+        do {
+            ++key;
+        } while (key->m_frame <= frame);
+        --key;
+    }
+    return key;
+}
+
+extern "C" f32 sub_main_0054C1EC(const Track* track, f32 frame) {
+    const Key* key = FindKey(track, frame);
+    const Key* last = &track->m_keys[track->m_count - 1];
+    f32 start = key->m_frame;
+    if (start != frame && key != last) {
+        f32 arg1_0 = key->m_value;
+        f32 arg1_1 = key->m_outSlope;
+        f32 arg1_2 = key[1].m_value;
+        f32 arg1_3 = key[1].m_inSlope;
+        f32 arg1_4 = frame - start;
+        f32 arg1_5 = ((f32) (key[1].m_frame)) - start;
+        return sub_main_002DB430(arg1_0, arg1_1, arg1_2, arg1_3, arg1_4, arg1_5);
+    }
+    return key->m_value;
 }

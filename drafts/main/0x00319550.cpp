@@ -47,10 +47,10 @@ static __forceinline void PutWords2(const u32 *words) {
 }
 
 static __forceinline void PutWords4(const u32 *words) {
-    u32 a = words[0];
     u32 *command = data_0061E0BC;
     u32 b = words[1];
     u32 d = words[3];
+    u32 a = words[0];
     u32 c = words[2];
     command[0] = a;
     command[1] = b;
@@ -67,10 +67,10 @@ static __forceinline u32 MulPica(u32 a, u32 b) {
     return red_in << 20 | green << 10 | blue;
 }
 
-static __forceinline void PutLight(const MaterialColorData *colors, const ResFragmentLightData *light, s32 rawSpecular1, s32 index) {
+static __forceinline void PutLight(const ResFragmentLightData *light, const MaterialColorData *colors, s32 rawSpecular1, s32 index) {
     const MaterialColorData &material = *colors;
     u32 matSpecular0 = material.m_Specular0;
-    u32 matDiffuse = material.m_Diffuse;
+    u8 matDiffuse = material.m_Diffuse;
     u32 matAmbient = material.m_Ambient;
     u32 lightSpecular0 = light->m_Specular0;
     u32 lightDiffuse = light->m_Diffuse;
@@ -121,6 +121,6 @@ extern "C" void sub_main_00319550(FragmentLightingEnv *env, void *unused, const 
     command[1] = second;
     data_0061E0BC = command + 2;
     for (s32 i = 0; i < count; i++) {
-        PutLight(material, env->m_FragmentLights[i]->m_Res, rawSpecular1, i);
+        PutLight(env->m_FragmentLights[i]->m_Res, material, rawSpecular1, i);
     }
 }

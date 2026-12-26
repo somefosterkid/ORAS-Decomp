@@ -103,7 +103,7 @@ static __forceinline void *SeqObj(Unk_DllSkyTrip_vtable_0000DFA0 *self)
     return M2C_FIELD(M2C_FIELD(self, void **, 0x150), void **, 0x24);
 }
 
-extern "C" void sub_DllSkyTrip_00009FD8(Unk_DllSkyTrip_vtable_0000DFA0 *self)
+extern "C" void sub_DllSkyTrip_00009FD8(s32 arg0, Unk_DllSkyTrip_vtable_0000DFA0 *self)
 {
     switch (M2C_FIELD(self, u8 *, 0xa5)) {
     case 0:

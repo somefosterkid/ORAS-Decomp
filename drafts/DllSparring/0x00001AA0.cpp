@@ -146,7 +146,7 @@ extern "C" s32 sub_DllSparring_00001AA0(SparringPlayState *self) {
     }
     sub_DllSparring_0000C738(self->m_ui->m_screen, 1, player.m_time);
     if (player.IsOver()) {
-        sub_DllSparring_0000C6B0(self);
+        sub_DllSparring_0000C6B0((Unk_DllSparring_vtable_00019188 *)(self));
         player.m_shoot = false;
     } else if (player.m_wait != 0) {
         player.m_wait--;
@@ -164,7 +164,7 @@ extern "C" s32 sub_DllSparring_00001AA0(SparringPlayState *self) {
                 player.m_shoot = self->m_ui->m_input->Hold(&player.m_touchX, &player.m_touchY);
                 if (shot.m_gauge < shot.m_normal.m_cost) {
                     self->m_resting = true;
-                    sub_DllSparring_0000C6B0(self);
+                    sub_DllSparring_0000C6B0((Unk_DllSparring_vtable_00019188 *)(self));
                 }
             }
         }
@@ -184,7 +184,7 @@ extern "C" s32 sub_DllSparring_00001AA0(SparringPlayState *self) {
             self->m_guardOn = true;
             self->m_guardCount = 0;
             self->m_guard->SetVisible(true);
-            sub_DllSparring_0000C6B0(self);
+            sub_DllSparring_0000C6B0((Unk_DllSparring_vtable_00019188 *)(self));
             break;
         case 1:
             if (self->m_guardFrames != 0) {

@@ -1,3 +1,4 @@
+//@flags: fpreg
 #include <math.h>
 //! DllSkyTrip:0x00001ED8 sub_DllSkyTrip_00001ED8
 #include "types.h"
@@ -111,14 +112,13 @@ extern "C" void sub_DllSkyTrip_00001ED8(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *temp_r6;
     sp0 = -1.0f;
     temp_r0 = sub_DllSkyTrip_000002C0(&sp0, 1, arg2, 30.0f);
-    var_s16 = M2C_FIELD(((u8 *)&data_DllSkyTrip_0000DCC0 + (temp_r0 * 4)), f32 *, 0);
+    { s32 arg3_2 = 0; var_s16 = M2C_FIELD(((u8 *)&data_DllSkyTrip_0000DCC0 + (temp_r0 * 4)), f32 *, arg3_2); }
     if ((temp_r0 >= 5U) && (temp_r0 != 9)) {
         var_s16 += sp0;
     }
     temp_r0_2 = M2C_FIELD(arg0, u8 ***, 8);
     f32 whole = (f32) (s32) var_s16;
-    u8 ** temp_r0_2_in = temp_r0_2;
-    M2C_FIELD(*temp_r0_2_in, s32 (**)(u8 **, s32, f32), 0xCC)(temp_r0_2_in, 1, (f32) (s32) var_s16);
+    M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32, f32), 0xCC)(temp_r0_2, 1, (f32) (s32) var_s16);
     var_r5 = 0;
     while ((u32) M2C_FIELD(arg0, u32 *, 0x24) > var_r5) {
         temp_r0_3 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x20) + (var_r5 * 4)), u8 ***, 0);

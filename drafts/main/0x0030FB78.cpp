@@ -27,7 +27,8 @@ static __forceinline Unk_RelNode0C_0030FB78 *FindNode(Unk_RelTarget **stack, Unk
     if (*stack == 0 || name == 0) {
         return 0;
     }
-    Unk_RelNode0C_0030FB78 *rec = sub_main_004B2C04(stack, name, sub_main_002FF220(name));
+    Unk_RelTarget *name_s = name;
+    Unk_RelNode0C_0030FB78 *rec = sub_main_004B2C04(stack, name, sub_main_002FF220(name_s));
     if (rec == 0) {
         return 0;
     }

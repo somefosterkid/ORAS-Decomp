@@ -81,13 +81,13 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_main_0014EA9C(int, int, int);
-extern "C" u32 sub_main_004EB490(s32);
+extern "C" u32 sub_main_004EB490(s32, s16);
 
 
 extern "C" void sub_main_00407A14(s32 arg0, s16 arg1, s32 arg2) {
     u16 temp_r1;
     u32 var_r0;
-    var_r0 = sub_main_004EB490(arg2);
+    var_r0 = sub_main_004EB490(arg2, arg1);
     if (var_r0 != 0) {
         return;
     }

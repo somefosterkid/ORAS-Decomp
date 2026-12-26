@@ -93,31 +93,32 @@ extern "C" s32 sub_main_0016035C(void* mutex);
 
 
 
+static __forceinline void Part1(u8 *arg0_1, u8 *obj1, s32 arg1_1) { s32 temp_r1; temp_r1 = ( u32 ) ( sub_main_0015EC24 ( ( M2C_FIELD ( ( arg0_1 + 0x20 ) , s32 * , 4 ) + M2C_FIELD ( obj1 , u32 * , 0x0 ) ) - 1 ) >> 32 ) ; M2C_FIELD ( arg0_1 , s32 * , 0x24 ) = temp_r1 ; * ( s32 * ) ( M2C_FIELD ( arg0_1 , s32 * , 0 ) + ( temp_r1 * 4 ) ) = arg1_1 ; }
 extern "C" void sub_main_0052B4F8(u8 *arg0, s32 arg1) {
+    u8 *arg0_c = arg0;
     s32 temp_r1;
     u8 *temp_r5;
-
-    u8 *arg0_s30 = arg0 + 0x30;
+    u8 * arg0_l = arg0_c;
+    s32 arg1_l = arg1;
+    u8 *arg0_s30 = arg0_l + 0x30;
     AtomicInc(&M2C_FIELD(arg0_s30, s32 *, 0x0));
-    u8 *arg0_s20 = arg0 + 0x20;
+    u8 *arg0_s20 = arg0_l + 0x20;
     for (;;) {
-    temp_r5 = arg0 + 0x14;
-    sub_main_00160294(temp_r5);
-    if (!((u32) M2C_FIELD(arg0_s20, u32 *, 0x0) <= (u32) M2C_FIELD(arg0, u32 *, 0x28))) {
-      temp_r1 = (u32) (sub_main_0015EC24((M2C_FIELD((arg0 + 0x20), s32 *, 4) + M2C_FIELD(arg0_s20, u32 *, 0x0)) - 1) >> 32);
-      M2C_FIELD(arg0, s32 *, 0x24) = temp_r1;
-      *(s32 *)(M2C_FIELD(arg0, s32 *, 0) + (temp_r1 * 4)) = arg1;
-      M2C_FIELD(arg0, u32 *, 0x28) = (u32) (M2C_FIELD(arg0, u32 *, 0x28) + 1);
-      if (!((s32) M2C_FIELD(arg0, s32 *, 0x2C) <= 0)) {
-        sub_main_00160208(arg0 + 4, 1);
-      }
-      sub_main_0016035C(temp_r5);
-      do {
-      M2C_FIELD(arg0_s30, s32 *, 0x0) = (s32) (M2C_FIELD(arg0_s30, s32 *, 0x0) - 1);
-      } while (0 != 0);
-      return;
-    }
-    sub_main_0016035C(temp_r5);
-    sub_main_00160154(arg0 + 0xC);
+        temp_r5 = arg0_l + 0x14;
+        sub_main_00160294(temp_r5);
+        if (!((u32) M2C_FIELD(arg0_l, u32 *, 0x20) <= (u32) M2C_FIELD(arg0_l, u32 *, 0x28))) {
+            Part1(arg0_l, arg0_s20, arg1_l);
+            M2C_FIELD(arg0_l, u32 *, 0x28) = (u32) (M2C_FIELD(arg0_l, u32 *, 0x28) + 1);
+            if (!((s32) M2C_FIELD(arg0_l, s32 *, 0x2C) <= 0)) {
+                sub_main_00160208(arg0_l + 4, 1);
+            }
+            sub_main_0016035C(temp_r5);
+            do {
+                M2C_FIELD(arg0_s30, s32 *, 0x0) = (s32) (M2C_FIELD(arg0_s30, s32 *, 0x0) - 1);
+            } while (0 != 0);
+            return;
+        }
+        sub_main_0016035C(temp_r5);
+        sub_main_00160154(arg0_l + 0xC);
     }
 }

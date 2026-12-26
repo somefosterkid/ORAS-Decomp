@@ -32,6 +32,7 @@ static __forceinline void Scale(const u8 *src, s32 srcStride, const Unk_Rec20_Dl
 }
 
 extern "C" void sub_DllKawaigari_00023324(const u8 *src, s32 srcStride, s32 arg2, Unk_Rec20_DllKawaigari_00023324 *rect, u8 *dst, s32 arg5, s32 arg6, u32 stepX, u32 stepY, u32 dstStride) {
+    u32 stepX_in = stepX;
     u32 fx0;
     u32 x1;
     u32 fy;
@@ -45,12 +46,11 @@ extern "C" void sub_DllKawaigari_00023324(const u8 *src, s32 srcStride, s32 arg2
     u32 i;
     u32 x;
     u32 fx;
-    u32 xf;
     const u8 *p;
     u32 stepY_in = stepY;
-    x0 = sub_DllKawaigari_000001E8(rect->m_0 << 8, stepX);
+    x0 = sub_DllKawaigari_000001E8(rect->m_0 << 8, stepX_in);
     u32 x0_in = x0;
-    x1 = sub_DllKawaigari_000001E8(rect->m_4 << 8, stepX);
+    x1 = sub_DllKawaigari_000001E8(rect->m_4 << 8, stepX_in);
     fy = rect->m_2 << 8;
     y0 = sub_DllKawaigari_000001E8(fy, stepY_in);
     u32 y0_in = y0;
@@ -58,6 +58,7 @@ extern "C" void sub_DllKawaigari_00023324(const u8 *src, s32 srcStride, s32 arg2
     skip = dstStride - ((u32) (x1 - x0_in));
     dst += x0_in + y0 * dstStride;
     for (y = y0_in; y < y1; y++) {
+        u32 xf;
         u32 yf;
         fx0 = rect->m_0 << 8;
         yf = fy & 0xff;
@@ -65,10 +66,11 @@ extern "C" void sub_DllKawaigari_00023324(const u8 *src, s32 srcStride, s32 arg2
         row = src + (fy >> 8) * srcStride;
         i = 0;
         for (x = x0_in; x < x1; x++) {
-            fx = fx0 + i++ * stepX;
+            fx = fx0 + i++ * stepX_in;
+            u32 yf_in = yf;
             xf = fx & 0xff;
             p = row + (fx >> 8);
-            *dst++ = ((p + srcStride)[1] * (xf * yf) + p[1] * (xf * yr) + p[0] * (((u32) (0x100 - xf)) * yr) + (p + srcStride)[0] * (((u32) (0x100 - xf)) * yf)) >> 16;
+            *dst++ = ((p + srcStride)[1] * (xf * yf_in) + p[1] * (xf * yr) + p[0] * (((u32) (0x100 - xf)) * yr) + (p + srcStride)[0] * (((u32) (0x100 - xf)) * yf_in)) >> 16;
         }
         dst += skip;
         fy += stepY_in;

@@ -27,7 +27,7 @@ extern "C" void sub_DllHeading_0000985C(Unk_DllHeading_0000985C *self) {
     sub_DllHeading_00000280(self->m_4, self->m_10, 0x17);
     sub_DllHeading_00000280(self->m_4, self->m_10, 0x19);
     sub_DllHeading_00000280(self->m_4, self->m_10, 0x77);
-    sub_DllHeading_00000288(self->m_4, self->m_10, 0x76);
+    { s32 arg1_2 = 0x76; sub_DllHeading_00000288(self->m_4, self->m_10, arg1_2); }
     sub_DllHeading_00000288(self->m_4, self->m_10, 0x87);
     self->m_1c = 0;
     for (u8 i = 0; i < 4; i++) {
@@ -64,7 +64,6 @@ extern "C" void sub_DllHeading_0000985C(Unk_DllHeading_0000985C *self) {
             sub_DllHeading_000001D8(self->m_4, self->m_10, data_DllHeading_0000B010[3], 0, 1);
         } else {
             sub_DllHeading_00000280(self->m_4, self->m_10, 0xC7);
-            Unk_DllHeading_0000985C_Info *info2 = self->m_c->m_4c;
             sub_DllHeading_00000438(self->m_4, self->m_10, group_in, self->m_c->m_48, 4, 3, self->m_c->m_4c->m_18 / 30, 2, 0, 2, 1);
             sub_DllHeading_00000288(self->m_4, self->m_10, 4);
         }

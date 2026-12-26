@@ -81,7 +81,7 @@ extern "C" void sub_main_003C681C(void *data, Unk_main_flow_003C5344_A2 *tex, Un
     f32 fg = static_cast<f32>(g) * (1.0f / 255.0f);
     s32 count = (tex->m_8 << 3) / static_cast<u32>(dst.m_10 + dst.m_c);
     if (dst.m_0 == 5 && dst.m_4 == 6 && dst.m_8 == 5) {
-        if (src->m_0 != 0) {
+        if (tex->m_0 != 0) {
             for (s32 i = 0; i < count; i++) {
                 u16 *p = static_cast<u16 *>(tex->m_0) + i;
                 u16 px = *p;

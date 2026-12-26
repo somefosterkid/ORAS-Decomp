@@ -1,9 +1,33 @@
 //@flags: fpreg
 //! 0x00408944 sub_main_00408944
+#include "types.h"
 #include "main/Unk_main_PlayData.h"
+
+extern "C" {
+Unk_main_CalendarTime sub_main_0014643C();
+u32 sub_main_0048AF80(u32 range);
+Unk_main_vtable_005DE8D4 *sub_main_003B63DC(Unk_003B62C8 *party, u32 index);
+u32 sub_main_00153310(Unk_main_vtable_005DE8D4 *mon);
+u32 sub_main_004D3024(Unk_main_vtable_005DE8D4 *mon, u32 mode);
+u32 sub_main_004D2F90(Unk_main_vtable_005DE8D4 *mon);
+s32 sub_main_004D1E84(Unk_main_vtable_005DE8D4 *mon);
+s32 sub_main_004D1658(Unk_main_vtable_005DE8D4 *mon);
+s32 sub_main_004D1E1C(Unk_main_vtable_005DE8D4 *mon);
+s32 sub_main_004D1E50(Unk_main_vtable_005DE8D4 *mon);
+void sub_main_003B32A4(Unk_main_vtable_005DE8D4 *mon, u8 value);
+bool sub_main_0045EEC4(Unk_main_struct_0045EE40 *data);
+void sub_main_0045EE40(Unk_main_struct_0045EE40 *data);
+}
 
 static __forceinline bool Ask1(s32 b) {
     if (b == 0) {
+        return true;
+    }
+    return false;
+}
+
+static __forceinline bool Ask2(Unk_main_vtable_005DE8D4 *mon) {
+    if (sub_main_004D2F90(mon)) {
         return true;
     }
     return false;
@@ -48,13 +72,6 @@ static __forceinline void UpdateParty(Unk_main_vtable_005DF63C *self, Unk_003B62
             break;
         }
     }
-}
-
-static __forceinline bool Ask2(Unk_main_vtable_005DE8D4 *mon) {
-    if (sub_main_004D2F90(mon)) {
-        return true;
-    }
-    return false;
 }
 
 extern "C" void sub_main_00408944(Unk_main_vtable_005DF63C *self)

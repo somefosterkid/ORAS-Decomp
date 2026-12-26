@@ -99,24 +99,24 @@ extern "C" __softfp void sub_main_00389C38(u8 *arg0, u8 *arg1, s32 arg2, s32 arg
     s32 sp8;
     s32 spC;
     Vec4 sp10;
-    s32 *temp_r0;
-    s32 *temp_r0_2;
-    s32 *temp_r0_3;
-    s32 *temp_r1_2;
-    s32 var_r6;
-    u8 *temp_r1;
+    
+    
+    
+    
+    
+    
     u8 *var_r5;
-    temp_r0 = M2C_FIELD(arg0_c, s32 **, 0x48);
-    var_r6 = arg4;
+    s32 * temp_r0 = M2C_FIELD(arg0_c, s32 **, 0x48);
+    s32 var_r6 = arg4;
     if (temp_r0 != 0) {
-        temp_r1 = M2C_FIELD(arg0_c, u8 **, 0x4C);
+        u8 * temp_r1 = M2C_FIELD(arg0_c, u8 **, 0x4C);
         if (temp_r1 != 0) {
             if (M2C_FIELD(temp_r1, s32 *, 0xC) != 0) {
                 if (var_r6 == -1) {
                     var_r6 = *temp_r0;
                 }
                 sub_main_0038C070(arg0_c, arg3, var_r6, &sp8, &spC);
-                temp_r0_2 = M2C_FIELD(arg0_c, s32 **, 0x48);
+                s32 * temp_r0_2 = M2C_FIELD(arg0_c, s32 **, 0x48);
                 switch (arg2) {
                     /* irregular */
                 case 0:
@@ -139,16 +139,17 @@ extern "C" __softfp void sub_main_00389C38(u8 *arg0, u8 *arg1, s32 arg2, s32 arg
                     sp10.z = c0;
                     f32 *color = &sp10.x;
                     sub_main_0011CEB0(var_r5, 1, color, 1, 1, 0xFF);
-                    temp_r0_3 = M2C_FIELD(arg0_c, s32 **, 0x48);
+                    s32 * temp_r0_3 = M2C_FIELD(arg0_c, s32 **, 0x48);
                     M2C_FIELD(temp_r0_3, s32 *, 0x1140) = 1;
                     u8 * arg1_in = arg1;
                     M2C_FIELD(temp_r0_3, s32 *, 0x1158) = 1;
                     sub_main_00392098(arg0_c, arg1_in, arg3, var_r5, var_r6, arg5);
-                    temp_r1_2 = M2C_FIELD(arg0_c, s32 **, 0x48);
+                    s32 * temp_r1_2 = M2C_FIELD(arg0_c, s32 **, 0x48);
                     M2C_FIELD(temp_r1_2, s32 *, 0x1140) = 0;
                     M2C_FIELD(temp_r1_2, s32 *, 0x1158) = 0;
                 }
-                sub_main_0038CFE0(arg0_c, arg3, var_r6, sp8, spC);
+                s32 a_49 = arg3;
+                sub_main_0038CFE0(arg0_c, a_49, var_r6, sp8, spC);
             }
         }
     }

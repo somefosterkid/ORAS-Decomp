@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllBattle:0x00046E9C sub_DllBattle_00046E9C
 #include "types.h"
+#include "Unk_Rec8_DllBattle_000D2868.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -86,8 +87,9 @@ extern "C" s32 sub_DllBattle_000D2868(u8 *, s32 *, s8, u32);
 
 extern s32 data_DllBattle_00109364;
 
+static __forceinline void Part1(u8 *obj1) { { u8 * * * at_4 = & M2C_FIELD ( obj1 , u8 * * * , 0x2C ) ; * at_4 = ( u8 * * ) M2C_FIELD ( obj1 , u8 * * * , 0x28 ) ; } { s8 * at_5 = & M2C_FIELD ( obj1 , s8 * , 0x37 ) ; * at_5 = 3 ; } }
 extern "C" void sub_DllBattle_00046E9C(u8 *arg0, s8 arg1, s32 arg2, s32 *arg3) {
-    s32 sp0[2];
+    Unk_Rec8_DllBattle_000D2868 rec_0;
     u32 temp_r6;
     u8 **temp_r0_2;
     u8 **temp_r0_3;
@@ -95,7 +97,6 @@ extern "C" void sub_DllBattle_00046E9C(u8 *arg0, s8 arg1, s32 arg2, s32 *arg3) {
     u8 **temp_r0_5;
     u8 *temp_r0;
     u8 *temp_r4;
-
     if (M2C_FIELD(&data_DllBattle_00109364, s32 *, 0x64) != 0x8F5) {
         M2C_FIELD(&data_DllBattle_00109364, s32 *, 0x64) = 0x8F5;
     }
@@ -105,6 +106,7 @@ extern "C" void sub_DllBattle_00046E9C(u8 *arg0, s8 arg1, s32 arg2, s32 *arg3) {
     temp_r4 = temp_r0 + 0x5C;
     temp_r6 = (u32) (*arg3 << 8) >> 0x10;
     M2C_FIELD(temp_r0, s32 *, 0x38) = 0;
+    s8 arg1_in = arg1;
     temp_r0_2 = M2C_FIELD(temp_r0, u8 ***, 0x7C);
     if (temp_r0_2 != 0) {
         M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32), 0x10)(temp_r0_2, 0);
@@ -113,13 +115,12 @@ extern "C" void sub_DllBattle_00046E9C(u8 *arg0, s8 arg1, s32 arg2, s32 *arg3) {
     if (temp_r0_3 != 0) {
         M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32), 0x10)(temp_r0_3, 0);
     }
-    sub_DllBattle_000D2868(temp_r4, sp0, arg1, temp_r6);
+    sub_DllBattle_000D2868(temp_r4, (s32 *)&rec_0, arg1_in, temp_r6);
     temp_r0_4 = M2C_FIELD(temp_r4, u8 ***, 0x28);
-    M2C_FIELD(*temp_r0_4, s32 (**)(u8 **, s32 *), 0x18)(temp_r0_4, sp0);
+    M2C_FIELD(*temp_r0_4, s32 (**)(u8 **, s32 *), 0x18)(temp_r0_4, (s32 *)&rec_0);
     M2C_FIELD(*M2C_FIELD(temp_r4, u8 ***, 0x28), s32 (**)(...), 8)(M2C_FIELD(temp_r4, u8 ***, 0x28));
     temp_r0_5 = M2C_FIELD(temp_r4, u8 ***, 0x28);
     M2C_FIELD(*temp_r0_5, s32 (**)(u8 **, s32), 0x10)(temp_r0_5, 1);
-    { u8 ***at_4 = &M2C_FIELD(temp_r4, u8 ***, 0x2C); *at_4 = (u8 **) M2C_FIELD(temp_r4, u8 ***, 0x28); }
-    M2C_FIELD(temp_r4, s8 *, 0x37) = 3;
-    M2C_FIELD(temp_r4, s8 *, 0x38) = arg1;
+    Part1(temp_r4);
+    M2C_FIELD(temp_r4, s8 *, 0x38) = arg1_in;
 }

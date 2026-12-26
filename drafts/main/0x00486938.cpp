@@ -12,13 +12,14 @@ using namespace nw::math;
 
 extern "C" bool sub_main_00486938(f32 maxDistSq, Vec3 *out, const Vec3 *p, const Vec3 *a, const Vec3 *b, const Vec3 *c,
                                   const Vec3 *ab, const Vec3 *ac, const Vec3 *normal) {
+    const Vec3 *ac_c = ac;
     Vec3 ap;
     VEC3Sub(&ap, p, a);
     if (VEC3Dot(&ap, normal) < 0.0f) {
         return false;
     }
     f32 d1 = VEC3Dot(&ap, ab);
-    f32 d2 = VEC3Dot(&ap, ac);
+    f32 d2 = VEC3Dot(&ap, ac_c);
     {
         f32 maxDistSq_in = maxDistSq;
         if (d1 <= 0.0f && d2 <= 0.0f) {
@@ -27,7 +28,7 @@ extern "C" bool sub_main_00486938(f32 maxDistSq, Vec3 *out, const Vec3 *p, const
             Vec3 bp;
             VEC3Sub(&bp, p, b);
             f32 d3 = VEC3Dot(&bp, ab);
-            f32 d4 = VEC3Dot(&bp, ac);
+            f32 d4 = VEC3Dot(&bp, ac_c);
             if (d3 >= 0.0f && d4 <= d3) {
                 *out = *b;
             } else {
@@ -41,7 +42,7 @@ extern "C" bool sub_main_00486938(f32 maxDistSq, Vec3 *out, const Vec3 *p, const
                     Vec3 cp;
                     VEC3Sub(&cp, p, c);
                     f32 d5 = VEC3Dot(&cp, ab);
-                    f32 d6 = VEC3Dot(&cp, ac);
+                    f32 d6 = VEC3Dot(&cp, ac_c);
                     if (d6 >= 0.0f && d5 <= d6) {
                         *out = *c;
                     } else {
@@ -49,12 +50,12 @@ extern "C" bool sub_main_00486938(f32 maxDistSq, Vec3 *out, const Vec3 *p, const
                         if (vb <= 0.0f && d2 >= 0.0f && d6 <= 0.0f) {
                             f32 w = d2 / (d2 - d6);
                             Vec3 t;
-                            VEC3Scale(&t, ac, w);
+                            VEC3Scale(&t, ac_c, w);
                             Add(out, a, &t);
                         } else {
                             f32 va = d3 * d6 - d5 * d4;
                             if (va <= 0.0f && d4 - d3 >= 0.0f && d5 - d6 >= 0.0f) {
-                                f32 w = (d4 - d3) / ((d4 - d3) + (d5 - d6));
+                                f32 w = (d4 - d3) / ((d5 - d6) + (d4 - d3));
                                 Vec3 t;
                                 VEC3Sub(&t, c, b);
                                 VEC3Scale(&t, &t, w);
@@ -64,11 +65,11 @@ extern "C" bool sub_main_00486938(f32 maxDistSq, Vec3 *out, const Vec3 *p, const
                                 Vec3 * out_in = out;
                                 f32 v = vb * denom;
                                 const Vec3 * a_in = a;
-                                f32 w = vc * denom;
                                 Vec3 t1;
                                 Vec3 t2;
                                 VEC3Scale(&t1, ab, v);
-                                VEC3Scale(&t2, ac, w);
+                                f32 w = vc * denom;
+                                VEC3Scale(&t2, ac_c, w);
                                 Add(out_in, a_in, &t1);
                                 t2.x = out_in->x + t2.x;
                                 out_in->x = t2.x;

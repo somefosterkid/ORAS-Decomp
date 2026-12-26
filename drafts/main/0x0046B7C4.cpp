@@ -100,35 +100,28 @@ extern "C" s16 sub_main_004D1BFC(s32, u8);
 
 
 extern "C" void sub_main_0046B7C4(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 arg2_c = arg2;
     s16 temp_r1;
     s16 temp_r1_2;
-    s16 temp_r8;
-    s16 temp_r8_2;
-    s32 temp_r5;
     u32 temp_r0_2;
-    u32 temp_r6;
     u32 var_r5_2;
     u32 var_r6_3;
     int var_r5;
     int var_r6;
     int var_r5_3;
     int var_r6_2;
-    temp_r5 = sub_main_001532D8(arg2_c);
-    sub_main_00139EB0(M2C_FIELD(arg0, u8 **, 0x208), sub_main_00153310(arg2_c), temp_r5);
+    sub_main_00139EB0(M2C_FIELD(arg0, u8 **, 0x208), sub_main_00153310(arg2), (sub_main_001532D8(arg2)));
     var_r6 = 0;
     M2C_FIELD(arg0, u32 *, 4) = 0U;
     do {
-        if (sub_main_004D1BFC(arg2_c, var_r6) != 0) {
+        if (sub_main_004D1BFC(arg2, var_r6) != 0) {
             var_r5 = 0;
 loop_4:
-            temp_r8 = sub_main_004D1BFC(arg2_c, var_r6);
-            if (temp_r8 != sub_main_00153344(arg2_c, var_r5)) {
+            if ((sub_main_004D1BFC(arg2, var_r6)) != sub_main_00153344(arg2, var_r5)) {
                 var_r5 += 1;
                 if (var_r5 >= 4) {
                     var_r5_2 = 0;
                     while (var_r5_2 < (u32) M2C_FIELD(arg0, u32 *, 4)) {
-                        if (sub_main_004D1BFC(arg2_c, var_r6) != M2C_FIELD((arg0 + (var_r5_2 * 2)), u16 *, 8)) {
+                        if (sub_main_004D1BFC(arg2, var_r6) != M2C_FIELD((arg0 + (var_r5_2 * 2)), u16 *, 8)) {
                             var_r5_2 += 1;
                             if ((u32) M2C_FIELD(arg0, u32 *, 4) <= var_r5_2) {
                                 goto block_9;
@@ -138,7 +131,7 @@ loop_4:
                         goto done_7;
                     }
 block_9:
-                    temp_r1 = sub_main_004D1BFC(arg2_c, var_r6);
+                    temp_r1 = sub_main_004D1BFC(arg2, var_r6);
                     {
                         s16 *dst = &M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 4) * 2)), s16 *, 8);
                         M2C_FIELD(arg0, u32 *, 4) = (u32) (M2C_FIELD(arg0, u32 *, 4) + 1);
@@ -158,12 +151,10 @@ done_7: ;
     var_r5_3 = 0;
     while ((s32) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x208), u8 *, 8) > var_r5_3) {
             if (sub_main_0016BA90(M2C_FIELD(arg0, u8 **, 0x208), var_r5_3) != 0) {
-                temp_r6 = sub_main_0016BA90(M2C_FIELD(arg0, u8 **, 0x208), var_r5_3);
-                if (temp_r6 <= sub_main_0014FD54(arg2_c)) {
+                if ((sub_main_0016BA90(M2C_FIELD(arg0, u8 **, 0x208), var_r5_3)) <= sub_main_0014FD54(arg2)) {
                     var_r6_2 = 0;
 loop_17:
-                    temp_r8_2 = sub_main_0016BACC(M2C_FIELD(arg0, u8 **, 0x208), var_r5_3);
-                    if (temp_r8_2 != sub_main_00153344(arg2_c, var_r6_2)) {
+                    if ((sub_main_0016BACC(M2C_FIELD(arg0, u8 **, 0x208), var_r5_3)) != sub_main_00153344(arg2, var_r6_2)) {
                         var_r6_2 += 1;
                         if (var_r6_2 >= 4) {
                             var_r6_3 = 0;

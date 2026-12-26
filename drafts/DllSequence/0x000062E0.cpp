@@ -12,7 +12,8 @@ extern "C" void sub_DllSequence_000062E0(Unk_DllSequence_vtable_00017CD0 *self) 
     if (self->m_1c != self->m_20) {
         sub_DllSequence_000003D8(self->m_10[self->m_18].m_8, &self->m_44);
         Vec3 t = self->m_2c;
-        Unk_SeqVec3 d(t.x - self->m_44.x, t.y - self->m_44.y, t.z - self->m_44.z);
+        f32 x0 = self->m_44.x;
+        Unk_SeqVec3 d(t.x - x0, t.y - self->m_44.y, t.z - self->m_44.z);
         self->m_38 = Unk_SeqVec3Div(d, (f32)(s32)(self->m_20 - self->m_1c));
     }
 }

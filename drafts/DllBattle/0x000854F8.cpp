@@ -33,12 +33,13 @@ static __forceinline void SetupObj(Unk_DllBattle_000854F8_Obj *obj, const Unk_Dl
     }
 }
 
-extern "C" void sub_DllBattle_000854F8(void *reader, Unk_DllBattle_000854F8_Owner *owner, Unk_DllBattle_000854F8_Frame *frame) {
+extern "C" void sub_DllBattle_000854F8(Unk_DllBattle_000854F8_Owner * owner, void * reader, s32 arg0, Unk_DllBattle_000854F8_Frame * frame) {
     u32 index = frame->m_c;
-    s32 v8, vc, v14, v18, v1c, v20, v24, v28;
+    s32 v38, v3a;
+s32 v8, vc, v14, v18, v1c, v20, v24, v28;
     s32 v3c, flag158, flag15a, flag159, multi;
     Unk_DllBattle_000854F8_Triple triple;
-    s32 v38, v3a;
+    
     s32 id;
     void * reader_in = reader;
     s32 size = frame->m_8 - frame->m_4;

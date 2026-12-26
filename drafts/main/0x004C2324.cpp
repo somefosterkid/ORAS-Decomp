@@ -84,10 +84,7 @@ typedef s64 M2C_UNK64;
 
 
 
-//! 0x004C2324 sub_main_004C2324
-extern "C" u8 *sub_main_004C2324(u8 *arg0, u32 arg1) {
-    u32 arg1_c = arg1;
-    u8* arg0_c62;
+static inline u8 * Part_sub_main_004C2324(u32 arg1, u32 arg1_c, u8*arg0_c62) {
     s32 temp_r3;
     s32 var_r0_2;
     u16 temp_ip;
@@ -96,37 +93,59 @@ extern "C" u8 *sub_main_004C2324(u8 *arg0, u32 arg1) {
     u8 temp_r0;
     u8 *temp_r2;
     u8 *var_r0;
-    arg0_c62 = arg0;
     u8* a_31 = arg0_c62;
     var_r0 = 0;
     temp_ip = M2C_FIELD(a_31, u16 *, 0);
     temp_r2 = arg0_c62 + M2C_FIELD(arg0_c62, s32 *, 4);
-    if (temp_ip == 0x6000) {
+    if (temp_ip != 0x6000) {
+        temp_r3 = (temp_ip - 0x6000) - 1;
+        if (temp_r3 == 0) {
+            if (temp_r3 == 0) {
+                var_r0_3 = 0;
+                temp_ip_2 = M2C_FIELD(temp_r2, u32 *, 0);
+                for (; var_r0_3 < temp_ip_2; var_r0_3 += 1) {
+                    if ((u32) M2C_FIELD((temp_r2 + var_r0_3), u8 *, 4) >= arg1) {
+                        int k5 = 4;
+                        var_r0_2 = M2C_FIELD((((temp_ip_2 + 3) & ~3) + (var_r0_3 * 8) + k5 + temp_r2), s32 *, 4);
+                        return var_r0_2 + temp_r2;
+                    }
+                }
+            } else {
+                return var_r0;
+            }
+            var_r0 = 0;
+        } else {
+            if (temp_r3 == 1) {
+                temp_r0 = M2C_FIELD(temp_r2, u8 *, 0);
+                if (((u32) temp_r0 <= arg1_c) && (arg1_c <= (u32) M2C_FIELD(temp_r2, u8 *, 1))) {
+                    var_r0_2 = M2C_FIELD((temp_r2 + ((arg1_c - temp_r0) * 8)), s32 *, 8);
+                    return var_r0_2 + temp_r2;
+                }
+            } else if (temp_r3 == 0) {
+                var_r0_3 = 0;
+                temp_ip_2 = M2C_FIELD(temp_r2, u32 *, 0);
+                for (; var_r0_3 < temp_ip_2; var_r0_3 += 1) {
+                    if ((u32) M2C_FIELD((temp_r2 + var_r0_3), u8 *, 4) >= arg1) {
+                        int k5 = 4;
+                        var_r0_2 = M2C_FIELD((((temp_ip_2 + 3) & ~3) + (var_r0_3 * 8) + k5 + temp_r2), s32 *, 4);
+                        return var_r0_2 + temp_r2;
+                    }
+                }
+            } else {
+                return var_r0;
+            }
+            var_r0 = 0;
+        }
+        return var_r0;
+    } else {
         var_r0 = M2C_FIELD(temp_r2, s32 *, 4) + temp_r2;
         return var_r0;
     }
-    temp_r3 = (temp_ip - 0x6000) - 1;
-    if (temp_r3 != 0) {
-        if (temp_r3 == 1) {
-            temp_r0 = M2C_FIELD(temp_r2, u8 *, 0);
-            if (((u32) temp_r0 <= arg1_c) && (arg1_c <= (u32) M2C_FIELD(temp_r2, u8 *, 1))) {
-                var_r0_2 = M2C_FIELD((temp_r2 + ((arg1_c - temp_r0) * 8)), s32 *, 8);
-                return var_r0_2 + temp_r2;
-            }
-        } else {
-            return var_r0;
-        }
-    } else {
-        var_r0_3 = 0;
-        temp_ip_2 = M2C_FIELD(temp_r2, u32 *, 0);
-        for (; var_r0_3 < temp_ip_2; var_r0_3 += 1) {
-            if ((u32) M2C_FIELD((temp_r2 + var_r0_3), u8 *, 4) >= arg1) {
-                int k5 = 4;
-                var_r0_2 = M2C_FIELD((((temp_ip_2 + 3) & ~3) + (var_r0_3 * 8) + k5 + temp_r2), s32 *, 4);
-                return var_r0_2 + temp_r2;
-            }
-        }
-    }
-    var_r0 = 0;
-    return var_r0;
+}
+//! 0x004C2324 sub_main_004C2324
+extern "C" u8 *sub_main_004C2324(u8 *arg0, u32 arg1) {
+    u32 arg1_c = arg1;
+    u8* arg0_c62;
+    arg0_c62 = arg0;
+    return Part_sub_main_004C2324(arg1, arg1_c, arg0_c62);
 }

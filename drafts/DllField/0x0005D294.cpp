@@ -88,11 +88,18 @@ extern "C" u8 *sub_DllField_00001048(void);
 extern "C" s32 sub_DllField_00003030(u8 *);
 
 
+static inline u16 Part_sub_DllField_0005D294(s32 var_r4, u8 *temp_r5) {
+    if (var_r4 != 0) {
+        sub_DllField_00003030(temp_r5);
+        return M2C_FIELD(temp_r5, u16 *, 0x2F0);
+    }
+    sub_DllField_00003030(temp_r5);
+    return M2C_FIELD(temp_r5, u16 *, 0x2F2);
+}
 extern "C" u16 sub_DllField_0005D294(s32 arg0, u8 *arg1) {
     s32 var_r4;
     s32 var_r5;
     u8 *temp_r5;
-
     if (M2C_FIELD(arg1, s32 *, 4) != 0) {
         var_r4 = 1;
     } else {
@@ -112,10 +119,5 @@ extern "C" u16 sub_DllField_0005D294(s32 arg0, u8 *arg1) {
         sub_DllField_00003030(temp_r5);
         return M2C_FIELD(temp_r5, u16 *, 0x2F6);
     }
-    if (var_r4 != 0) {
-        sub_DllField_00003030(temp_r5);
-        return M2C_FIELD(temp_r5, u16 *, 0x2F0);
-    }
-    sub_DllField_00003030(temp_r5);
-    return M2C_FIELD(temp_r5, u16 *, 0x2F2);
+    return Part_sub_DllField_0005D294(var_r4, temp_r5);
 }

@@ -134,7 +134,7 @@ extern "C" s32 sub_main_0030DBB8(u8 **arg0, s32 arg1, s32 arg2) {
     temp_r2 = *arg0;
     var_r5 = 0;
     if (!nw::ut::CheckFlag<u32>(arg0_t->m_Data->m_Flags, 0x100)) {
-        s32 arg3_1 = arg1;
+        s32 arg3_1 = arg2;
         var_r5 = sub_main_0030D47C(arg0, arg3_1, temp_r2, arg2);
     }
     var_r8 = 0;
@@ -145,7 +145,7 @@ extern "C" s32 sub_main_0030DBB8(u8 **arg0, s32 arg1, s32 arg2) {
     temp_r0 += 0x284;
     temp_r1 = M2C_FIELD(temp_r0, s32 *, 0);
     var_r2 = temp_r1 != 0 ? temp_r1 + temp_r0 : var_r8;
-    var_r5 |= sub_main_0030D328(arg0, arg1, var_r2, arg1);
+    var_r5 |= sub_main_0030D328(arg0, arg1, var_r2, arg2);
 block_7:
     if (!(nw::ut::CheckFlag<u32>(M2C_FIELD(*arg0, s32 *, 0x18), 0x200U))) {
         temp_r0_2 = *arg0 + 0x288;

@@ -88,9 +88,10 @@ extern "C" s32 sub_DllKawaigari_00009BC8(KgWork *work, u8 *data, int width, int 
             KgMtx33 toTemplate;
             if (sub_DllKawaigari_00022160(&templ, &image, p0, p1, &toTemplate, &toImage) != 0) {
                 return -1;
+            } else {
+                points[0].x = toTemplateX(toTemplate, lidL);
+                points[0].y = toTemplateY(toTemplate, lidL);
             }
-            points[0].x = toTemplateX(toTemplate, lidL);
-            points[0].y = toTemplateY(toTemplate, lidL);
             points[1].x = toTemplateX(toTemplate, lidR);
             points[1].y = toTemplateY(toTemplate, lidR);
             points[3].x = toTemplateX(toTemplate, eyeInL);

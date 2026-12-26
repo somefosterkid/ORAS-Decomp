@@ -9,8 +9,7 @@ extern "C" __softfp void sub_main_0031F2B0(Unk_sub_main_0031F3BC_Owner *self, u8
                                   Unk_sub_main_0031F3BC_Rec *r0, Unk_sub_main_0031F3BC_Rec *r1,
                                   Unk_sub_main_0031F3BC_Rec *r2, f32 a6, f32 a7);
 
-static __forceinline void Fill(Unk_sub_main_0031F3BC_Out *o, const Unk_sub_main_0031F3BC_Node *n,
-                               const Unk_sub_main_0031F3BC_Rec *rec, s32 i)
+static __forceinline void Fill(const Unk_sub_main_0031F3BC_Node *n, s32 i, const Unk_sub_main_0031F3BC_Rec *rec, Unk_sub_main_0031F3BC_Out *o)
 {
     if (n != 0) {
         o->m_8 = n->m_18;
@@ -39,9 +38,9 @@ extern "C" __softfp u32 sub_main_0031F3BC(Unk_sub_main_0031F3BC_Owner *self, s32
                                           Unk_sub_main_0031F3BC_Node *node, f32 arg3, f32 arg4)
 {
     Unk_sub_main_0031F3BC_Node *node_c = node;
-    u32 result = 0;
     Unk_sub_main_0031F3BC_Elem *end = self->m_34 + self->m_38;
-    for (Unk_sub_main_0031F3BC_Elem *e = self->m_34; e != end; e++) {
+    u32 result = 0;
+    for (Unk_sub_main_0031F3BC_Elem *e = self->m_34; end != e; e++) {
         Unk_sub_main_0031F3BC_Work work;
         sub_main_001F9A94(&work);
         s32 count = 0;
@@ -57,12 +56,13 @@ extern "C" __softfp u32 sub_main_0031F3BC(Unk_sub_main_0031F3BC_Owner *self, s32
                     *p = node_c;
                 }
             }
-            Fill(out[i], *p, &e->m_18[i], i);
+            Fill(*p, i, &e->m_18[i], out[i]);
         }
         if (count != 0) {
             Unk_sub_main_0031F3BC_Rec *rec = e->m_18;
+            Unk_sub_main_0031F3BC_Rec * arg2_3 = e->m_18;
             f32 arg4_in = arg4;
-            sub_main_0031F2B0(self, e->m_10, &work, e->m_18, e->m_18 + 1, e->m_18 + 2, arg3, arg4_in);
+            sub_main_0031F2B0(self, e->m_10, &work, arg2_3, e->m_18 + 1, e->m_18 + 2, arg3, arg4_in);
         }
     }
     return result;

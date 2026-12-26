@@ -37,6 +37,7 @@ static inline void PlayBlend(Unk_DllField_Self_0003A2E0 *self, u32 slot, void *m
 extern "C" void sub_DllField_0003A500(Unk_DllField_Self_0003A2E0 *self, const Vec3 *target, void *unused, Unk_DllField_Work_0003A500 *work, void *owner, void *world, s32 kind, s32 hold)
 {
     u8 next;
+    Unk_DllField_Work_0003A500 * work_l = work;
     if (!(data_DllField_00142190.m_4 & 1) && sub_DllField_000001E0(&data_DllField_00142194) != 0) {
         data_DllField_00000278[0].Set(-4.5f, 0.0f, -4.5f);
         data_DllField_00000278[1].Set(4.5f, 0.0f, -4.5f);
@@ -57,30 +58,36 @@ extern "C" void sub_DllField_0003A500(Unk_DllField_Self_0003A2E0 *self, const Ve
         pos.x = center.x;
         pos.y = center.y;
         pos.z = center.z;
-        pos.x += offset.x;
-        pos.y += offset.y;
-        pos.z += offset.z;
-        f32 distance = Distance(pos, *target);
-        next = 3;
-        if (hold == 0) {
-            if (distance <= nearLimit) {
-                next = 0;
-            } else if (distance <= farLimit) {
-                next = 2;
+        Vec3 h3 = pos;
+        h3.x += offset.x;
+        h3.y += offset.y;
+        h3.z += offset.z;
+        {
+            next = 3;
+            f32 distance = Distance(h3, *target);
+            if (hold == 0) {
+                if (distance <= nearLimit) {
+                    next = 0;
+                } else if (distance <= farLimit) {
+                    next = 2;
+                }
             }
         }
         if (self->m_state[i] != next) {
             if (next == 0) {
-                self->Play(i, &work->m_0[self->m_10][i + 4]);
-                void *motion = work->m_18[self->m_10][i + 4];
+                Unk_DllField_Motion_0003A500 * h1 = &work_l->m_0[self->m_10][i + 4];
+                self->Play(i, h1);
+                void *motion = work_l->m_18[self->m_10][i + 4];
                 if (motion) {
                     self->Play(i + 4, motion);
                 }
             } else if (self->m_state[i] == 0 || self->m_state[i] == 1) {
                 if (self->m_state[i] == 0 || !self->m_0->vf61(i)) {
-                    if (self->m_state[i] == 0) {
-                        self->Play(i, &work->m_0[self->m_10][i + 8]);
-                        void *motion = work->m_18[self->m_10][i + 8];
+                    u8 h0 = self->m_10;
+                    switch (self->m_state[i]) {
+                    case 0:
+                        self->Play(i, &work_l->m_0[self->m_10][i + 8]);
+                        void *motion = work_l->m_18[h0][i + 8];
                         if (motion) {
                             self->Play(i + 4, motion);
                         }
@@ -88,15 +95,16 @@ extern "C" void sub_DllField_0003A500(Unk_DllField_Self_0003A2E0 *self, const Ve
                     next = 1;
                 } else {
                     next = 2;
-                    PlayBlend(self, i, &work->m_0[self->m_10][i], kind);
-                    void *motion = work->m_18[self->m_10][i];
+                    PlayBlend(self, i, &work_l->m_0[self->m_10][i], kind);
+                    void *motion = work_l->m_18[self->m_10][i];
                     if (motion) {
                         s32 kind_in = kind;
                         u32 slot = i + 4;
                         Unk_DllField_Model_0003A2E0 *model = self->m_0;
                         model->vf48(slot, motion);
+                        bool h2 = kind_in != 1;
                         u32 slot_in = slot;
-                        if (kind_in != 1 && kind_in != 0) {
+                        if (h2 && kind_in != 0) {
                             model->vf59(slot_in, 0.0f, 10.0f);
                         } else {
                             model->vf59(slot_in, 6.0f, 10.0f);
@@ -107,15 +115,16 @@ extern "C" void sub_DllField_0003A500(Unk_DllField_Self_0003A2E0 *self, const Ve
                     }
                 }
             } else if (next == 2) {
-                PlayBlend(self, i, &work->m_0[self->m_10][i], kind);
-                void *motion = work->m_18[self->m_10][i];
+                PlayBlend(self, i, &work_l->m_0[self->m_10][i], kind);
+                void *motion = work_l->m_18[self->m_10][i];
                 void * motion_in = motion;
                 if (motion_in) {
                     s32 kind_in_2 = kind;
                     PlayBlend(self, i + 4, motion_in, kind_in_2);
                 }
             }
-            if (self->m_state[i] != 4 || next != 3) {
+            if (self->m_state[i] == 4 && next == 3) {
+            } else {
                 self->m_state[i] = next;
             }
         }
@@ -124,12 +133,13 @@ extern "C" void sub_DllField_0003A500(Unk_DllField_Self_0003A2E0 *self, const Ve
             self->m_0->vf48(i, 0);
             self->m_12[i] = 0;
         }
-        if (self->m_0->vf50(i)) {
-            f32 frame = self->m_0->vf52(i) + self->m_12[i];
-            self->m_0->vf51(i, frame);
-            if (self->m_0->vf50(i + 4)) {
-                self->m_0->vf51(i + 4, frame);
-            }
+        if (!(self->m_0->vf50(i))) {
+            continue;
+        }
+        f32 frame = self->m_0->vf52(i) + self->m_12[i];
+        self->m_0->vf51(i, frame);
+        if (self->m_0->vf50(i + 4)) {
+            self->m_0->vf51(i + 4, frame);
         }
     }
 }

@@ -4,15 +4,15 @@
 #include "DllNuts/DigitBuf.h"
 
 extern "C" {
-s32 sub_DllNuts_00000230(Unk_main_LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 id);
+s32 sub_DllNuts_00000230(app::util::LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 id);
 bool sub_DllNuts_00000248(Unk_main_flow_00111AFC_A0 *s, u32 id);
-s32 sub_DllNuts_00000238(Unk_main_LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 id);
-void sub_DllNuts_00000210(Unk_main_LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 id);
+s32 sub_DllNuts_00000238(app::util::LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 id);
+void sub_DllNuts_00000210(app::util::LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 id);
 void sub_DllNuts_000002D8(u32 a, u32 b, s32 c, u32 d);
-void sub_DllNuts_000001E8(Unk_main_LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 id, u32 c, u32 d);
-void sub_DllNuts_000004E8(Unk_main_LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 b, DigitBuf *d);
-void sub_DllNuts_000004F0(Unk_main_LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 b, DigitBuf *d);
-void sub_DllNuts_00000250(Unk_main_LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 n, u32 g, s32 id);
+void sub_DllNuts_000001E8(app::util::LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 id, u32 c, u32 d);
+void sub_DllNuts_000004E8(app::util::LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 b, DigitBuf *d);
+void sub_DllNuts_000004F0(app::util::LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 b, DigitBuf *d);
+void sub_DllNuts_00000250(app::util::LytUtil *t, Unk_main_flow_00111AFC_A0 *a, u32 n, u32 g, s32 id);
 extern const Unk_DllNuts_D498 data_DllNuts_0000D498;
 extern const Unk_DllNuts_D594 data_DllNuts_0000D594[];
 }
@@ -26,7 +26,7 @@ static __forceinline void SetRank(Unk_DllNuts_this_00003A68 *p, u32 n) {
     }
 }
 
-static __forceinline void Call1(Unk_main_LytUtil * const &a0, Unk_main_flow_00111AFC_A0 * const &a1, const s32 &a2) { sub_DllNuts_00000230(a0, a1, a2); }
+static __forceinline void Call1(app::util::LytUtil * const &a0, Unk_main_flow_00111AFC_A0 * const &a1, const s32 &a2) { sub_DllNuts_00000230(a0, a1, a2); }
 extern "C" void sub_DllNuts_00003A68(Unk_DllNuts_this_00003A68 *p) {
     {
         Unk_DllNuts_3A68_Owner * *g_c = &p->m_c;

@@ -143,9 +143,9 @@ extern "C" void sub_DllField_000E1750(s32 unused, u8 *arg1, u8 *arg2, s32 arg3, 
     u8 *temp_r0_12;
     sp20[0] = 0;
     sp20[1] = 0;
-    spC = M2C_FIELD(M2C_FIELD(arg2, u8 **, 0x14), void **, 0x34);
-    u8 * arg2_in = arg2;
-    temp_r0 = sub_DllField_00068450(M2C_FIELD(arg2_in, s32 *, 0x1C), data_DllField_000F4960);
+    u8 *part = arg2 + 0x14;
+    spC = M2C_FIELD(M2C_FIELD(part, u8 **, 0x0), void **, 0x34);
+    temp_r0 = sub_DllField_00068450(M2C_FIELD(part, s32 *, 0x8), data_DllField_000F4960);
     if (sub_DllField_00000938(temp_r0) == 0) {
         if (sub_DllField_00000948(temp_r0) != 0) {
             var_r0 = sub_DllField_000001F8(0x1C, M2C_FIELD(arg4, s32 *, 4));

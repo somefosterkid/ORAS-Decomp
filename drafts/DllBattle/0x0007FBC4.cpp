@@ -94,7 +94,6 @@ extern "C" void sub_DllBattle_0007FBC4(void * arg0, u8 * arg2, u8 * arg1) {
     s32 temp_r6;
     s32 temp_r8;
     s32 var_r4;
-    u8 **temp_r5;
     u8 *temp_r0;
     u8 *temp_r7;
     u8 *arg2_l;
@@ -104,7 +103,10 @@ extern "C" void sub_DllBattle_0007FBC4(void * arg0, u8 * arg2, u8 * arg1) {
     arg1_l = arg2;
     temp_r4 = M2C_FIELD(arg2_l, s32 *, 0xC);
     temp_r8 = M2C_FIELD((arg2_l + 4), s32 *, 4) - M2C_FIELD(arg2_l, s32 *, 4);
-    sub_DllBattle_00001C50(arg0, &rec_4.m_0, 1);
+    {
+        s32 arg3_2 = 1;
+        sub_DllBattle_00001C50(arg0, &rec_4.m_0, arg3_2);
+    }
     temp_r7 = arg1_l + (temp_r4 * 4);
     var_r4 = 0;
     if (!(rec_4.m_0 != 0.0f)) {
@@ -116,32 +118,20 @@ extern "C" void sub_DllBattle_0007FBC4(void * arg0, u8 * arg2, u8 * arg1) {
     if (!(rec_4.m_8 != 0.0f)) {
         rec_4.m_8 = 0.01f;
     }
-    {
-        s32 rc = M2C_FIELD(temp_r7, s32 *, 0x328);
-        temp_r6 = rc;
-    }
+    temp_r6 = M2C_FIELD(temp_r7, s32 *, 0x328);
     if (temp_r6 <= 0) {
         return;
     }
-loop_7:
-    {
-        u8 ** rc = M2C_FIELD((M2C_FIELD(temp_r7, s32 *, 0x350) + (var_r4 * 4)), u8 ***, 0);
-        temp_r5 = rc;
-    }
-    if (!(temp_r5 == 0)) {
-        temp_r0 = *temp_r5;
-        if (temp_r8 == 0) {
-            goto block_12;
+    do {
+        u8 **temp_r5 = M2C_FIELD((M2C_FIELD(temp_r7, s32 *, 0x350) + (var_r4 * 4)), u8 ***, 0);
+        if (temp_r5 != 0) {
+            temp_r0 = *temp_r5;
+            if (temp_r8 == 0) {
+                M2C_FIELD(temp_r0, s32 (**)(u8 **, f32 *), 0x28)(temp_r5, &rec_4.m_0);
+            } else {
+                sub_DllBattle_0005D3F0(M2C_FIELD(arg1_l, s32 *, 0x194), temp_r5, M2C_FIELD(temp_r0, s32 (**)(u8 **), 0x20)(temp_r5), &rec_4.m_0, temp_r8);
+            }
         }
-        sub_DllBattle_0005D3F0(M2C_FIELD(arg1_l, s32 *, 0x194), temp_r5, M2C_FIELD(temp_r0, s32 (**)(u8 **), 0x20)(temp_r5), &rec_4.m_0, temp_r8);
-    }
-    for (;;) {
         var_r4 += 1;
-        if (var_r4 < temp_r6) {
-            goto loop_7;
-        }
-        return;
-block_12:
-        M2C_FIELD(temp_r0, s32 (**)(u8 **, f32 *), 0x28)(temp_r5, &rec_4.m_0);
-    }
+    } while (var_r4 < temp_r6);
 }

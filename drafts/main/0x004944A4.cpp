@@ -91,6 +91,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" void sub_main_004944A4(u8 *arg0, u8 *arg1) {
+    u8 *arg0_s = arg0;
     s8 var_hi;
     u16 temp_r1;
     u16 temp_r2;
@@ -102,14 +103,14 @@ extern "C" void sub_main_004944A4(u8 *arg0, u8 *arg1) {
     u8 *var_ip;
     u8 *var_r1;
     u8 *var_r1_2;
-    M2C_FIELD(arg1, s16 *, 0x14) = (u16) M2C_FIELD(arg0, s16 *, 4);
-    temp_r1 = M2C_FIELD(arg0, s16 *, 4) + 1;
-    M2C_FIELD(arg0, s16 *, 4) = temp_r1;
+    M2C_FIELD(arg1, s16 *, 0x14) = (u16) M2C_FIELD(arg0_s, s16 *, 4);
+    temp_r1 = M2C_FIELD(arg0_s, s16 *, 4) + 1;
+    M2C_FIELD(arg0_s, s16 *, 4) = temp_r1;
     if ((u32) temp_r1 >= 0x3E80U) {
-        var_r1 = M2C_FIELD(arg0, u8 **, 0xC);
+        var_r1 = M2C_FIELD(arg0_s, u8 **, 0xC);
         var_r6 = 0;
         for (;;) {
-            if (var_r1 != (arg0 + 8)) {
+            if (var_r1 != (arg0_s + 8)) {
                 var_r1 = M2C_FIELD(var_r1, u8 **, 4);
                 var_r6 += 1;
             } else {
@@ -119,9 +120,9 @@ extern "C" void sub_main_004944A4(u8 *arg0, u8 *arg1) {
         var_r7 = 0;
         var_r5 = 0;
         if (IsIndexValid(0, var_r6)) {
-            temp_r3 = arg0 + 8;
+            temp_r3 = arg0_s + 8;
             do {
-                var_ip = M2C_FIELD(arg0, u8 **, 0xC);
+                var_ip = M2C_FIELD(arg0_s, u8 **, 0xC);
                 var_r1_2 = var_ip;
                 if (temp_r3 != var_ip) {
                     var_r4 = M2C_FIELD(var_ip, s16 *, 0x14);

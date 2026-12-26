@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllTitle:0x000139A0 sub_DllTitle_000139A0
 #include "types.h"
 
@@ -16,14 +17,14 @@ extern "C" int sub_DllTitle_00000408(...);
 extern "C" int sub_DllTitle_00000410(...);
 extern u8 data_00013B78[];
 #include "DllTitle/Unk_DllTitle_FileTable.h"
-static __forceinline s64 GetFileSize(s32 id)
+static __forceinline s64 GetFileSize(const s32 &id)
 {
     if (id < 0 || (u32)id >= data_DllTitle_00022DA0.m_count) {
         return 0;
     }
     return data_DllTitle_00022DA0.m_slots[id].m_60;
 }
-static __forceinline undefined4 Step1(u8 *param_1, uint param_3, u8 param_2) {
+static __forceinline undefined4 Step1(s8 param_2, u8 *param_1, uint param_3) {
     uint param_3_s = param_3;
     uint uVar1;
     undefined4 uVar2;
@@ -79,11 +80,16 @@ static __forceinline undefined4 Step1(u8 *param_1, uint param_3, u8 param_2) {
                 sub_DllTitle_000001A8 (*(undefined4 *)(param_1 + *(int *)(param_1 + 0x68) * 4 + 0x28),param_2 + uVar1, iVar7);
                 uVar1 = uVar1 + iVar7;
                 sub_DllTitle_00000410 (*(undefined4 *)(param_1 + *(int *)(param_1 + 0x68) * 4 + 0x28),iVar7);
-                *(int *)(param_1 + 0x68) = *(int *)(param_1 + 0x68) + 1;
-                if (*(int *)(param_1 + 0x68) == 0x10) {
-                    *(undefined4 *)(param_1 + 0x68) = 0;
+                {
+                    int *at_1 = (int *)(param_1 + 0x68);
+                    *at_1 = *(int *)(param_1 + 0x68) + 1;
                 }
-                *(int *)(param_1 + 0x70) = *(int *)(param_1 + 0x70) + 1;
+                u8 * param_1_in = param_1;
+                int held1 = *(int *)(param_1_in + 0x68);
+                if (held1 == 0x10) {
+                    *(undefined4 *)(param_1_in + 0x68) = 0;
+                }
+                *(int *)(param_1_in + 0x70) = *(int *)(param_1_in + 0x70) + 1;
             } while (uVar1 < param_3_s);
         }
         sub_DllTitle_00000188(param_1 + 0x80);
@@ -94,6 +100,6 @@ static __forceinline undefined4 Step1(u8 *param_1, uint param_3, u8 param_2) {
 extern "C" undefined4 sub_DllTitle_000139A0(u8 *param_1,int param_2,uint param_3)
 {
     uint arg1_2 = param_3;
-    return Step1(param_1, arg1_2, param_2);
+    return Step1(param_2, param_1, arg1_2);
 }
 

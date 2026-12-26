@@ -39,13 +39,14 @@ static inline void ShowCursor(Unk_main_RowLayout *o, s32 on) {
 }
 
 extern "C" void sub_main_00358E8C(Unk_main_RowLayout *o) {
+    Unk_main_RowLayout *o_s = o;
     Vec3 pos;
-    sub_main_004C64BC(&pos, o, o->m_8[0].m_0);
+    sub_main_004C64BC(&pos, o_s, o->m_8[0].m_0);
     s32 skip = o->m_2c;
     s32 item = (u32)o->m_1c + skip;
-    f32 top = o->m_20;
+    
     f32 n = (f32)skip;
-    pos.y = top - o->m_28 * n;
+    pos.y = (o->m_20) - o->m_28 * n;
     for (u32 i = 0; i < o->m_c; i++) {
         SetNodeTrans(sub_main_004C9138(o->m_4, o->m_8[i].m_0), pos);
         if (item >= 0 && o->m_10 > (u32)item) {

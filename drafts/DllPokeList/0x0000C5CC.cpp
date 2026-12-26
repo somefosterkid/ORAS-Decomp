@@ -1,17 +1,15 @@
 //! DllPokeList:0x0000C5CC sub_DllPokeList_0000C5CC
 #include "types.h"
 #include "DllPokeList/PokeListCursor.h"
+#include "DllPokeList/PokeListStepCalls.h"
+#include "DllPokeList/PokeListMessageBox.h"
 #include "DllPokeList/Unk_DllPokeList_Rodata12000.h"
 #include "proto/sub_DllPokeList_000003E4.h"
 #include "proto/sub_DllPokeList_00008AB8.h"
+
+extern "C" void sub_DllPokeList_000003EC(void *a0);
 extern "C" void sub_DllPokeList_0000040C(PokeListMessageBox *h, u32 flag);
-extern "C" void sub_DllPokeList_00008A40(PokeListCursor *m);
-extern "C" void sub_DllPokeList_00008C88(PokeListCursor *m, Unk_DllPokeList_ListParam *p);
-extern "C" void sub_DllPokeList_000003EC(nw::lyt::Layout *layout);
-extern "C" void sub_DllPokeList_000003F4(void *window);
-extern "C" s32 sub_DllPokeList_000003FC(void *window);
-extern "C" u32 sub_DllPokeList_00000404(void *window);
-extern "C" const Unk_DllPokeList_Pair data_DllPokeList_000111E0;
+extern const Unk_DllPokeList_Pair data_DllPokeList_000111E0;
 
 static __forceinline void StartAnim(PokeListWork *w, const s32 &index, const s32 &frames)
 {
@@ -30,6 +28,7 @@ static __forceinline void Reset(PokeListCursor *m, const Unk_DllPokeList_Pair &p
     m->m_38 = v;
     m->m_40 = step;
 }
+
 extern "C" s32 sub_DllPokeList_0000C5CC(PokeListCursor *m)
 {
     switch (m->m_40) {
@@ -41,9 +40,9 @@ extern "C" s32 sub_DllPokeList_0000C5CC(PokeListCursor *m)
         break;
     }
     case 1:
-        sub_DllPokeList_000003F4(m->m_10);
-        if (sub_DllPokeList_000003FC(m->m_10) != 0) {
-            switch ((u8)sub_DllPokeList_00000404(m->m_10)) {
+        sub_DllPokeList_000003F4(reinterpret_cast<Unk_sub_004C5EC0_Arg0 *>(m->m_10));
+        if (sub_DllPokeList_000003FC(reinterpret_cast<Unk_sub_004C5EC0_Arg0 *>(m->m_10)) != 0) {
+            switch ((u8)sub_DllPokeList_00000404(reinterpret_cast<Unk_sub_004C5EC0_Arg0 *>(m->m_10))) {
             case 0x12:
                 m->m_36 = 10;
                 return 1;
@@ -51,7 +50,7 @@ extern "C" s32 sub_DllPokeList_0000C5CC(PokeListCursor *m)
                 m->m_36 = 4;
                 return 1;
             case 0x14: {
-                sub_DllPokeList_0000040C(m->m_24->m_3c->m_e4, 1);
+                sub_DllPokeList_0000040C(reinterpret_cast<PokeListMessageBox *>(m->m_24->m_3c->m_e4), 1);
                 Reset(m, data_DllPokeList_000111E0, 0);
                 break;
             }

@@ -68,7 +68,7 @@ extern "C" Unk_DllTradeDemo_flow_00000820_A0 *sub_DllTradeDemo_000015F4(Unk_DllT
     sub_DllTradeDemo_00000490(self->m_c, arg1, 1, 0, 0);
     sub_DllTradeDemo_00000498(self->m_c, 1, arg1);
     sub_DllTradeDemo_000004A0(self->m_c, 2, arg1);
-    sub_DllTradeDemo_000004A8(self->m_c, 0, data_DllTradeDemo_00002028, 2, arg1, 1);
+    sub_DllTradeDemo_000004A8(self->m_c, 0, data_DllTradeDemo_00002028, 2, demo, 1);
     sub_DllTradeDemo_000004B0(self->m_c, data_DllTradeDemo_00002028, 2);
     sub_DllTradeDemo_000004B8(self->m_c, 0x10000);
     sub_DllTradeDemo_000004C0(self->m_c, data_DllTradeDemo_00002050, 0, 1, 0, 0);

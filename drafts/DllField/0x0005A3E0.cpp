@@ -15,7 +15,8 @@ extern "C" void sub_DllField_00002FE0(Unk_main_vtable_005DF24C *ev, u32 a, u32 b
 
 static __forceinline void SetGoods(Unk_main_vtable_005DF24C *e, const u16 & a, const u16 & b, const u16 & c, const u16 & d, const u16 & f, const u16 & g, const u8 &kind = 2)
 {
-    e->m_28c = a;
+    Unk_main_vtable_005DF24C *e_s = e;
+    e_s->m_28c = a;
     e->m_290 = b;
     e->m_294 = c;
     e->m_298 = d;

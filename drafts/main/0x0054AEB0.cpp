@@ -1,3 +1,4 @@
+//@flags: O2
 //! 0x0054AEB0 sub_main_0054AEB0
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -26,8 +27,9 @@ extern "C" f32 sub_main_004F42B0(f32);
 //! 0x0054AEB0 sub_main_0054AEB0
 extern "C" CurveKey12 *sub_main_0054AEB0(CurveTable *tbl, f32 t) {
     f32 t_c91 = t;
-    f32 t_t68 = t_c91;
-    u32 fr = (u32) sub_main_004F42B0((t_t68 / tbl->duration) + 0.5f);
+    f32 half = 0.5f;
+    f32 dur = tbl->duration;
+    u32 fr = (u32) sub_main_004F42B0((t_c91 / dur) + half);
     CurveKey12 *k = tbl->keys;
     if (k->frame <= fr) {
         k = tbl->keys + (tbl->count - 1);

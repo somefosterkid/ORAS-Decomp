@@ -107,11 +107,9 @@ extern "C" s32 sub_DllBattle_00017D68(u8 *arg0) {
     s32 var_r1;
     s32 var_ip;
     s32 temp_z;
-    u8 uVar8;
     var_r4 = 0;
 loop_1:
-    uVar8 = (u8)var_r4;
-    if (4 <= uVar8) {
+    if (4 <= ((u8)var_r4)) {
         return 1;
     }
     var_r0 = 0;

@@ -8,7 +8,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 //! DllKawaigari:0x0001F398 sub_DllKawaigari_0001F398
-extern "C" void sub_DllKawaigari_0001F398(undefined4 *param_1,int param_2,int param_3)
+extern "C" undefined4* sub_DllKawaigari_0001F398(undefined4 *param_1,int param_2,int param_3)
 {
   undefined4*param_1_c = param_1;
   int iVar1;
@@ -33,7 +33,7 @@ extern "C" void sub_DllKawaigari_0001F398(undefined4 *param_1,int param_2,int pa
       if (*(char *)(iVar1 + 0x21) == '\0') {
         *(undefined1 *)(param_2 + 0x1ec) = 1;
       }
-      return;
+      return param_1_c;
     }
   }
   else {
@@ -45,6 +45,6 @@ extern "C" void sub_DllKawaigari_0001F398(undefined4 *param_1,int param_2,int pa
     }
     param_1_c[2] = iVar1;
   }
-  return;
+  return param_1_c;
 }
 

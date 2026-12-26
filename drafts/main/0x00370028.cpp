@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x00370028 sub_main_00370028
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -118,6 +117,7 @@ static inline void TwinHeld(u8 * arg0, u8 ** arg1_c, u8 * temp_r0_2, u8 * temp_r
       M2C_FIELD(arg0, u8 *, 8) = (u8) (M2C_FIELD(arg0, u8 *, 8) + 1);
 }
 
+static __forceinline void Part1(u8 **arg1_c_1, u8 *obj1) { u8 *var_r0; { int k0 = 0x58 ; var_r0 = sub_main_0012BB30 ( arg1_c_1 , k0 , M2C_FIELD ( * arg1_c_1 , s32 ( * * ) ( u8 * * ) , 0x1C ) ( arg1_c_1 ) , 1 ) ; } if ( ! ( var_r0 == 0 ) ) { var_r0 = sub_main_00202990 ( var_r0 , sub_main_002020C8 ( ) ) ; } M2C_FIELD ( obj1 , u8 * * , 0xA0 ) = var_r0 ; }
 extern "C" void sub_main_00370028(u8 *arg0, u8 **arg1, s32 arg2) {
     u8 **arg1_c = arg1;
     u8 *temp_r0;
@@ -126,15 +126,7 @@ extern "C" void sub_main_00370028(u8 *arg0, u8 **arg1, s32 arg2) {
     u8 *var_r0;
     u8 *var_r0_2;
     if (!(M2C_FIELD(arg0, u8 **, 0xA0) != 0)) {
-        {
-            int k0 = 0x58;
-            u8 ** arg3_0 = arg1_c;
-            var_r0 = sub_main_0012BB30(arg3_0, k0, M2C_FIELD(*arg1_c, s32 (**)(u8 **), 0x1C)(arg1_c), 1);
-        }
-        if (!(var_r0 == 0)) {
-            var_r0 = sub_main_00202990(var_r0, sub_main_002020C8());
-        }
-        M2C_FIELD(arg0, u8 **, 0xA0) = var_r0;
+        Part1(arg1_c, arg0);
     }
     if (!(M2C_FIELD(arg0, u8 **, 0xA4) != 0)) {
         TwinHeld(arg0, arg1, temp_r0, 6);
@@ -154,8 +146,8 @@ block_9:
         }
         temp_r7 = arg0 + (arg2 * 4);
         if (!(M2C_FIELD(temp_r7, u8 **, 0x34) != 0)) {
-            u8 * arg4_3 = temp_r7;
-            TwinHeld(arg0, arg1_c, temp_r0_2, arg4_3, var_r0_2, 76);
+            u8 * arg3_0 = arg0;
+            TwinHeld(arg3_0, arg1_c, temp_r0_2, temp_r7, var_r0_2, 76);
         }
         return;
     }

@@ -9,6 +9,8 @@ typedef double f64;
 
 extern "C" const u8* sub_main_0054ADF8(Unk_Dequant* p, f32 t);
 
+static __forceinline f32 Value1(const u8 *base_1) { return * reinterpret_cast < const f32 * > ( base_1 + 0x10 ); }
+static __forceinline f32 Value2(const u8 *rec_1, f32 step_1) { f32 r = ( f32 ) rec_1 [ 0 ] * step_1; return r; }
 extern "C" f32 sub_main_0054BA24(Unk_Dequant *arg0, f32 arg_s0) {
     f32 step;
     u32 count;
@@ -20,27 +22,27 @@ extern "C" f32 sub_main_0054BA24(Unk_Dequant *arg0, f32 arg_s0) {
     f32 den;
     f32 frac;
     f32 v0;
-    f32 v1;
     const u8 *base = reinterpret_cast<const u8 *>(arg0);
     const u8 *rec = sub_main_0054ADF8(arg0, arg_s0);
-    step = *reinterpret_cast<const f32 *>(base + 0x10);
+    step = Value1(base);
+    f32 step_s = step;
     count = *reinterpret_cast<const u16 *>(base);
     const u8 *end = base + count * 6 + 0xE;
-
-    lo = (f32) rec[0] * step;
+    lo = Value2(rec, step);
     if (lo == arg_s0 || rec == end) {
         return arg0->m_bias + ((f32) (rec[1] + (rec[2] << 8)) * arg0->m_scale);
     }
-
     const u8 *next = rec + 6;
     bias = arg0->m_bias;
     scale = arg0->m_scale;
     const f32 one = 1.0f;
-    hi = (f32) next[0] * step;
+    hi = (f32) next[0] * step_s;
     num = arg_s0 - lo;
     den = hi - lo;
     frac = num / den;
     v0 = bias + ((f32) (rec[1] + (rec[2] << 8)) * scale);
-    v1 = bias + ((f32) (next[1] + (next[2] << 8)) * scale);
-    return (v0 * (1.0f - frac)) + (v1 * frac);
+    {
+        f32 fma0 = v0 * (1.0f - frac);
+        return (fma0) + (((f32) (bias + ((f32) (next[1] + (next[2] << 8)) * scale))) * frac);
+    }
 }

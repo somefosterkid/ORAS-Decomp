@@ -3,9 +3,10 @@
 
 // whether entry i of n exists
 static __forceinline bool IsIndexValid(u32 i, u32 n) {
-    if (i >= n) {
-        return false;
+    if (i < n) {
+        return true;
     }
+        return false;
     return true;
 }
 
@@ -478,10 +479,9 @@ block_92:
             } else {
                 var_r0_10 = (s32 *)(&sp10 + 0xA);
             }
+            var_r2 = (s32 *)(&sp10 + 0xA);
             if (!((u32) sp19 <= 1U)) {
                 var_r2 = (s32 *)((u8 *)(sp28) + 4);
-            } else {
-                var_r2 = (s32 *)(&sp10 + 0xA);
             }
             if (!((u32) sp19 <= 0U)) {
                 var_r3 = (s32 *)(&sp10 + 4);

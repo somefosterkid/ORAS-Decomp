@@ -14,13 +14,13 @@ extern "C" u32 sub_DllBattle_0007466C(Unk_DllBattle_FxObj *self, u32 id, int a, 
 
 extern "C" void sub_DllBattle_00091664(Unk_DllBattle_Stream *stream, Unk_DllBattle_FxObj *self, Unk_DllBattle_ArgCtx *ctx)
 {
-    u32 id0;
+    s32 aux[3];
     u32 id1;
     u32 tgt[3];
     Vec3 base;
     u32 mode[4];
     u32 flags;
-    s32 aux[3];
+    u32 id0;
     s32 range = ctx->m_4.length();
     u32 idx = ctx->m_c;
     sub_DllBattle_00000578(stream, &id0, 1);

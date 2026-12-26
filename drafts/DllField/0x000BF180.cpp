@@ -44,6 +44,13 @@ extern "C" s32 sub_DllField_00003C70(Unit *unit);
 extern "C" Part *sub_DllField_00003C90(Unit *unit);
 extern "C" Source *sub_DllField_000052B0(Unit *unit);
 extern "C" s32 sub_DllField_000052C0(Unk_DllField_000BF180_Model *model);
+static __forceinline bool Ask1(Self *self_c, Key to, Source *src) {
+    if (self_c->m_44->vf8(to, src->m_0)) {
+        return true;
+    }
+    return false;
+}
+
 static __forceinline bool Busy(Self *self) {
     Self * self_c = self;
     if (!(self_c->m_64 && sub_DllField_000005B0(self_c->m_64))) {
@@ -77,7 +84,7 @@ static __forceinline bool Busy(Self *self) {
                             to.m_0 = src->m_4;
                             to.m_8.x = src->m_8.x;
                             to.m_8.y = src->m_8.y;
-                            if (self_c->m_44->vf8(to, src->m_0) && sub_DllField_000052C0(self_c->m_44)) {
+                            if (Ask1(self_c, to, src) && sub_DllField_000052C0(self_c->m_44)) {
                                 return true;
                             }
                         }
@@ -94,7 +101,8 @@ extern "C" s32 sub_DllField_000BF180(Self *self) {
     s32 closed = sub_DllField_00005248(self->m_20, 0);
     Unk_DllField_000B90C0_Window *window = self->m_20;
     if (window && window->vf3(self->m_1c)) {
-        f_DllField_000708C4(self_t, &self_t->m_20);
+        Unk_PssWait_Window** a_72 = &self_t->m_20;
+        f_DllField_000708C4(self_t, a_72);
     }
     bool busy = Busy(self);
     if (!busy && sub_DllField_000005C0(self->m_64) == 0x29) {

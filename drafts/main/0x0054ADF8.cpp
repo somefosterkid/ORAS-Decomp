@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x0054ADF8 sub_main_0054ADF8
 #include "types.h"
 #include "proto/sub_main_004F42B0.h"
@@ -47,8 +48,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -91,21 +90,22 @@ extern "C" u8 *sub_main_0054ADF8(u8 *arg0, f32 arg_s0) {
     u8 *var_r0;
     u8 *temp_r0;
     u8 *temp_r0_2;
-
-    temp_s0 = (u32) sub_main_004F42B0((arg_s0 / M2C_FIELD(arg0, f32 *, 0x10)) + 0.5f);
+    const f32 half = 0.5f;
+    f32 keep = arg_s0;
+    f32 q = arg_s0 / M2C_FIELD(arg0, f32 *, 0x10);
+    temp_s0 = (u32) sub_main_004F42B0(q + half);
     var_r0 = arg0 + 0x14;
     if ((u32) M2C_FIELD(arg0, u8 *, 0x14) <= temp_s0) {
         temp_r2 = M2C_FIELD(arg0, u16 *, 0);
         temp_r0 = arg0 + (temp_r2 * 6);
         var_r0 = temp_r0 + 0xE;
         if (temp_s0 < (u32) M2C_FIELD(temp_r0, u8 *, 0xE)) {
-            temp_r0_2 = arg0 + ((u32) (M2C_FIELD(arg0, f32 *, 4) * ((f32) (temp_r2 - 1) * arg_s0)) * 6);
+            temp_r0_2 = arg0 + ((u32) (M2C_FIELD(arg0, f32 *, 4) * ((f32) (temp_r2 - 1) * keep)) * 6);
             var_r0 = temp_r0_2 + 0x14;
             if (temp_s0 < (u32) M2C_FIELD(temp_r0_2, u8 *, 0x14)) {
                 do {
                     var_r0 -= 6;
                 } while ((u32) *var_r0 > temp_s0);
-                /* Duplicate return node #4. Try simplifying control flow for better match */
                 return var_r0;
             }
             do {

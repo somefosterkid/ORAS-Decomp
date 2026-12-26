@@ -51,7 +51,7 @@ extern "C" void sub_DllField_0008A0C4(Unk_DllField_Self8A0C4 *self, s32 index, s
         value = sub_DllField_00000C00(self->m_48->m_164->m_0C);
     }
     sub_DllField_0007DE7C(&eff, self, 1, value, 0xFF, self->m_2C->m_1C);
-      eff.m_70 = 1;
+      int const &c0 = 1; eff.m_70 = c0;
     Step1(index, eff);
     Call1(self->m_18, self, &eff, arg2, arg3);
 }

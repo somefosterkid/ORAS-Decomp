@@ -106,7 +106,6 @@ extern "C" void sub_DllStrInput_00002C04(u8 *arg0, s32 arg1, u32 arg2, s32 arg3,
     u16 temp_r1_2;
     u16 temp_r5;
     u16 temp_r6;
-    u32 temp_sb;
     u32 temp_r0;
     u32 var_fp;
     u32 var_r0;
@@ -115,8 +114,9 @@ extern "C" void sub_DllStrInput_00002C04(u8 *arg0, s32 arg1, u32 arg2, s32 arg3,
     u8 *temp_r1;
     u8 *temp_r4;
     if (!(*arg5 == 0)) {
+        u32 h0 = 0U;
         sp0 = 0;
-        if (arg4 <= 0U) {
+        if (arg4 <= h0) {
             goto block_28;
         }
         do {
@@ -141,19 +141,19 @@ loop_5:
                 }
                 temp_r8 = M2C_FIELD(temp_r1, u16 **, 0x2C);
                 var_ip = 0;
-                temp_sb = *temp_r8;
+                u32 temp_sb = *temp_r8;
                 if ((s32) temp_sb <= 0) {
                     goto block_23;
                 }
 loop_8:
                 {
                     s32 var_ip_t9 = var_ip;
-                      temp_r4 = (u8 *)temp_r8 + (var_ip_t9 * 6) + 2;
+                    u8 * h1 = (u8 *)temp_r8 + (var_ip_t9 * 6) + 2;
+                    temp_r4 = h1;
                 }
                 var_r0 = 0;
 loop_9:
-                u8 * temp_r4_t33 = temp_r4;
-                temp_r5 = M2C_FIELD((temp_r4_t33 + (var_r0 * 2)), u16 *, 0);
+                temp_r5 = M2C_FIELD((temp_r4 + (var_r0 * 2)), u16 *, 0);
                 if (!(temp_r5 == 0x3000)) {
                     if (temp_r5 == 0x20) {
                         goto block_12;

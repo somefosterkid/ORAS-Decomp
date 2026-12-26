@@ -5,7 +5,7 @@
 #include "main/Unk_main_LDivMod.h"
 
 // 190 is passed four registers by the game (r1..r3 are live at the bl), so the declaration takes four
-extern "C" s32 sub_DllTitle_00000190(u32 a0, u32 a1, u32 a2, u32 a3);
+extern "C" s32 sub_DllTitle_00000190(u32 a0, u32 a1, u32 a2);
 extern "C" void sub_DllTitle_00000198(s32 result);
 extern "C" void sub_DllTitle_000001A8(void *dst, const void *src, u32 n);
 
@@ -18,7 +18,7 @@ extern "C" u32 sub_DllTitle_0000D6B8(Unk_DllTitle_this_0000D6B8 *self, u8 **out)
     {
         u32 *g_14 = &self_c->m_14;
         u32 ret;
-        if ((((*g_14) ^ self_c->m_1c) | (self_c->m_10 ^ self_c->m_18)) == 0) {
+        { u32 *g_18 = &self_c->m_18; if ((((*g_14) ^ self_c->m_1c) | (self_c->m_10 ^ (*g_18))) == 0) {
             ret = 0;
         } else {
             u32 uVar3 = self_c->m_10 - self_c->m_18;
@@ -27,7 +27,7 @@ extern "C" u32 sub_DllTitle_0000D6B8(Unk_DllTitle_this_0000D6B8 *self, u8 **out)
                 uVar3 = uVar4;
             }
             if (uVar3 > (self_c->m_8 - self_c->m_0)) {
-                s32 r = sub_DllTitle_00000190(self_c->m_4c, self_c->m_c, self_c->m_0, self_c->m_4);
+                s32 r = sub_DllTitle_00000190(self_c->m_4c, self_c->m_c, self_c->m_0);
                 if (r < 0) {
                     sub_DllTitle_00000198(r);
                 }
@@ -59,6 +59,6 @@ extern "C" u32 sub_DllTitle_0000D6B8(Unk_DllTitle_this_0000D6B8 *self, u8 **out)
                 }
             }
         }
-        return ret;
-    }
+        return ret; }
+}
 }

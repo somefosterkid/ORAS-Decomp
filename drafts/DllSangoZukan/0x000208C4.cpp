@@ -181,10 +181,10 @@ block_11:
 block_12:
     temp_r4 = M2C_FIELD(M2C_FIELD(self, u8 **, 0x634), u8 ***, 0x34);
     Vec3 *sp10_at = &sp10;
-    M2C_FIELD(sp10_at, Vec3 *, 0).Set(1000.0f, 1000.0f, 1000.0f);
-    sub_DllSangoZukan_00000CF8(temp_r4, sp10_at);
-    M2C_FIELD(sp10_at, Vec3 *, 0).Set(0.0f, -250.0f, 0.0f);
-    sub_DllSangoZukan_000002A0(temp_r4, sp10_at);
+    { float k0 = 1000.0f; float k1 = 1000.0f; float k2 = 1000.0f; M2C_FIELD(sp10_at, Vec3 *, 0).Set(k0, k1, k2);
+     }sub_DllSangoZukan_00000CF8(temp_r4, sp10_at);
+    { float k3 = 0.0f; float k4 = -250.0f; float k5 = 0.0f; M2C_FIELD(sp10_at, Vec3 *, 0).Set(k3, k4, k5);
+     }sub_DllSangoZukan_000002A0(temp_r4, sp10_at);
     sub_DllSangoZukan_000007E8(temp_r4, 0, 0);
     sub_DllSangoZukan_00000D00(temp_r4, 0, 6);
     twinVec[0] = 0.0f;

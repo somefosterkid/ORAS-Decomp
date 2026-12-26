@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpregO2
 //! DllBattle:0x00024388 sub_DllBattle_00024388
 #include "types.h"
 #include "InlineCopy.h"
@@ -123,7 +123,7 @@ loop_3:
         var_r0 = -1;
         var_r2 = var_r1;
         var_ip = -1;
-        temp_r8 = M2C_FIELD(arg0, u8 *, 0x108C);
+        temp_r8 = M2C_FIELD(base, u8 *, 0x8C);
         if ((s32) temp_r8 > var_r1) {
             for (;;) {
                 if ((arg0 + (var_r2 * 0x10) + 0x1000 + 0xBC) == var_r3) {
@@ -152,15 +152,11 @@ loop_3:
             }
         }
         if (var_ip >= 0 && var_r0 >= 0 && var_ip > var_r0) {
-            v1 = M2C_FIELD(var_r3, f32 *, 4);
-            v2 = M2C_FIELD(var_r3, f32 *, 8);
             v3 = M2C_FIELD(var_r3, f32 *, 0xC);
             tmp = base + 0x1FC;
             var_r2_3 = var_ip - var_r0;
             v0 = M2C_FIELD(var_r3, f32 *, 0);
-            M2C_FIELD(tmp, f32 *, 0) = v0;
-            M2C_FIELD(tmp, f32 *, 4) = v1;
-            M2C_FIELD(tmp, f32 *, 8) = v2;
+            CopyBlockTo<f32, 3>((f32 *) &M2C_FIELD(tmp, f32 *, 0), (const f32 *) &M2C_FIELD(var_r3, f32 *, 0));
             M2C_FIELD(base, f32 *, 0x208) = v3;
             if (var_r2_3 > 0) {
                 var_r1_2 = 0;
@@ -187,7 +183,7 @@ loop_3:
                 CopyBlockTo<u32, 3>(&M2C_FIELD(ent, u32 *, 0xBC), &M2C_FIELD(((u8 *) (base + 0x1FC)), u32 *, 0));
             }
             if (var_r0 >= 0) {
-                temp_r2 = M2C_FIELD(arg0, u8 *, 0x108C);
+                temp_r2 = M2C_FIELD(base, u8 *, 0x8C);
                 var_r1 = var_r0 + 1;
                 var_r3_2 = (u8) var_r1;
                 if ((u32) temp_r2 > (u32) var_r3_2) {

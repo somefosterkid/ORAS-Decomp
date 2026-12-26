@@ -72,8 +72,9 @@ extern "C" s32 sub_DllBattle_0000B6B0(BtlClientProc *p, s32 *seq) {
         if (!(p->m_c->m_a0 & 7)) {
             SetState(p, data_DllBattle_000DB258.m_fn[47]);
             break;
+        } else {
+            sub_DllBattle_0007B610(p->m_c8);
         }
-        sub_DllBattle_0007B610(p->m_c8);
         *seq = 7;
         break;
     case 1:
@@ -103,7 +104,6 @@ extern "C" s32 sub_DllBattle_0000B6B0(BtlClientProc *p, s32 *seq) {
                 default:
                     sub_DllBattle_0007B610(p->m_c8);
                     *seq = 7;
-                    break;
                 }
             } else {
                 SetState(p, data_DllBattle_000DB258.m_fn[50]);
@@ -113,18 +113,19 @@ extern "C" s32 sub_DllBattle_0000B6B0(BtlClientProc *p, s32 *seq) {
         while (p->m_bd != 0) {
             p->m_bd--;
             u32 side = p->m_90;
-            if (!sub_DllBattle_0007A5C4(p, p->m_8->List(side).Get(p->m_bd), 0)) {
-                BtlClientAction *act = &p->m_f4[ActionIndex(p)];
-                if (act->m_cmd == 3) {
-                    p->m_24c.Dec();
-                }
-                if (act->m_cmd == 2) {
-                    DropCount(p);
-                    UseItem(p);
-                }
-                SetState(p, data_DllBattle_000DB258.m_fn[43]);
-                return 0;
+            if (sub_DllBattle_0007A5C4(p, p->m_8->List(side).Get(p->m_bd), 0)) {
+                continue;
             }
+            BtlClientAction *act = &p->m_f4[ActionIndex(p)];
+            if (act->m_cmd == 3) {
+                p->m_24c.Dec();
+            }
+            if (act->m_cmd == 2) {
+                DropCount(p);
+                UseItem(p);
+            }
+            SetState(p, data_DllBattle_000DB258.m_fn[43]);
+            return 0;
         }
         sub_DllBattle_000003A8(0, 0, 0);
         break;

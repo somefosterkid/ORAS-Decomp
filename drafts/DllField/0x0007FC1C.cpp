@@ -10,7 +10,7 @@ static __forceinline u32 FindUnit_0007FC1C(Unk_DllField_MsgWinSet *self)
     }
     return 6;
 }
-extern "C" u32 sub_DllField_0007FC1C(Unk_DllField_MsgWinSet *self, const Unk_Rec80_DllField_00016BA0 *src)
+extern "C" u32 sub_DllField_0007FC1C(s32 arg0, Unk_DllField_MsgWinSet *self, const Unk_Rec80_DllField_00016BA0 *src)
 {
     Unk_DllField_MsgWinSet *self_c = self;
     const Unk_Rec80_DllField_00016BA0 *src_c = src;
@@ -45,9 +45,11 @@ extern "C" u32 sub_DllField_0007FC1C(Unk_DllField_MsgWinSet *self, const Unk_Rec
     rec.m_4C = e != 0 ? sub_DllField_00000BD0(e->m_handleC) : 0;
     s32 i;
     for (i = 0; i < 6; i++) {
-        Unk_DllField_vtable_00107218 *u = &self_c->m_units[i];
+        s32 h2 = i;
+        Unk_DllField_vtable_00107218 *u = &self_c->m_units[h2];
         if (sub_DllField_00000AE8(u->m_20)) {
-            s32 wait = u->m_a0 - 1;
+            u32 h1 = u->m_a0;
+            s32 wait = h1 - 1;
             u->m_a0 = wait;
             wait = wait > 10 ? wait : 10;
             u->m_a0 = wait;
@@ -57,11 +59,14 @@ extern "C" u32 sub_DllField_0007FC1C(Unk_DllField_MsgWinSet *self, const Unk_Rec
     if (idx == 0xff) {
         idx = FindUnit_0007FC1C(self_c);
     }
-    if (idx >= 6) {
+    u32 h0 = idx;
+    if (h0 >= 6) {
         sub_DllField_00000330(0, 0, 0);
-        if (idx >= 6) return 0;
+        if (h0 >= 6) {
+            return 0;
+        }
     }
     s32 lang = sub_DllField_00000718(&self_c->m_env704->m_60->m_save1C->m_area0->m_14F68);
-    sub_DllField_00016BA0(&self_c->m_units[idx], &rec, lang);
-    return idx;
+    sub_DllField_00016BA0(&self_c->m_units[h0], &rec, lang);
+    return h0;
 }

@@ -41,8 +41,8 @@ static void Initialize(Unk_main_vtable_005DBA14 *evaluator, const nw::gfx::Trans
         memory = evaluator->m_Allocator->Alloc(maxAnimMembers * sizeof(nw::gfx::CalculatedTransformElement), 4);
         s32 cacheResult = memory != 0 ? 0 : 0x80000000;
         if (cacheResult >= 0) {
-            s32 maxAnimMembers_in = maxAnimMembers;
             void * memory_in = memory;
+            s32 maxAnimMembers_in = maxAnimMembers;
             evaluator->m_Cache = nw::ut::AllocMoveArray<nw::gfx::CalculatedTransformElement>( static_cast<nw::gfx::CalculatedTransformElement *>(memory_in), maxAnimMembers_in, evaluator->m_Allocator);
             evaluator->m_Cache.ResizeObjects(builder_in->m_AnimData->m_MemberCount);
         }
@@ -58,5 +58,6 @@ extern "C" Unk_main_vtable_005DBA14 *sub_main_003067F0(const nw::gfx::TransformA
     }
     Unk_main_vtable_005DBA14 * evaluator_in = evaluator;
     Initialize(evaluator_in, builder);
-    return evaluator_in;
+    Unk_main_vtable_005DBA14 *evaluator_in_s = evaluator_in;
+    return evaluator_in_s;
 }

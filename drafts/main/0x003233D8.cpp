@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x003233D8 sub_main_003233D8
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -88,6 +89,7 @@ extern "C" s32 sub_main_0017A868(u8 *, u8 *, u8 *, u8 *);
 extern s32 data_005DBEA4;
 
 extern "C" u8 *sub_main_003233D8(u8 *arg0, u8 *arg1, u8 **arg2, u8 **arg3, s32 arg4) {
+    u8 *arg1_c = arg1;
     s32 temp_r0_2;
     s32 temp_r0_2_c;
     s32 temp_r0_4;
@@ -116,8 +118,7 @@ extern "C" u8 *sub_main_003233D8(u8 *arg0, u8 *arg1, u8 **arg2, u8 **arg3, s32 a
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x14) = temp_r1;
     var_r1 = arg0 + 0x18;
-    u8 * arg1_in = arg1;
-    var_r0 = arg1_in + 8;
+    var_r0 = arg1_c + 8;
     var_r2 = 0;
     M2C_FIELD(arg0, s8 *, 0x29) = 0;
     do {
@@ -132,8 +133,8 @@ extern "C" u8 *sub_main_003233D8(u8 *arg0, u8 *arg1, u8 **arg2, u8 **arg3, s32 a
         }
     } while (var_hi);
     *var_r1 = 0;
-    temp_r0 = M2C_FIELD(arg1, u16 *, 0x18);
-    temp_r6 = arg1 + 0x1C;
+    temp_r0 = M2C_FIELD(arg1_c, u16 *, 0x18);
+    temp_r6 = arg1_c + 0x1C;
     if (!(arg4 == 0)) {
         var_r4 = 0;
         if ((s32) temp_r0 <= 0) {
@@ -157,7 +158,7 @@ extern "C" u8 *sub_main_003233D8(u8 *arg0, u8 *arg1, u8 **arg2, u8 **arg3, s32 a
             }
 block_11:
             var_r4 += 1;
-        } while ((s32) M2C_FIELD(arg1, u16 *, 0x18) > var_r4);
+        } while ((s32) M2C_FIELD(arg1_c, u16 *, 0x18) > var_r4);
     } else {
         var_r4_2 = 0;
         if (!((s32) temp_r0 <= 0)) {
@@ -179,7 +180,7 @@ block_11:
                 }
 block_19:
                 var_r4_2 += 1;
-            } while ((s32) M2C_FIELD(arg1, u16 *, 0x18) > var_r4_2);
+            } while ((s32) M2C_FIELD(arg1_c, u16 *, 0x18) > var_r4_2);
         }
     }
 block_20:

@@ -55,7 +55,7 @@ static inline u32 MixColor(Unk_TexEnvColor rgb, Unk_TexEnvColor alpha) {
 }
 
 static __forceinline void Piece1(u32 *out, const nw::lyt::Material *mat, s32 val1) { out [ 0 ] = MixColor ( PackColor ( mat -> m_colors [ 0 ] ) , PackColor ( mat -> m_colors [ 0 ] ) ) ; out [ 1 ] = val1 ; }
-extern "C" u32 *sub_main_00324924(void *self, u32 *out, const nw::lyt::Material *mat) {
+extern "C" u32 *sub_main_00324924(const nw::lyt::Material * mat, void * self, u32 * out) {
     u32 bufferFlags = 0;
     const Unk_Table8_005B9CF4 sourceTable = data_005B9CF4.m_20;
     const Unk_Table8_005B9CF4 combineTable = data_005B9CF4.m_40;

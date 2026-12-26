@@ -16,8 +16,8 @@ extern "C" s32 sub_main_004EB5E0(u8 *self, s32 kind)
     }
     switch (kind) {
     case 0:
-        void * arg1_0 = *(void **)(self_c + 4);
-        return Call1(*(void **)(self_c + 0xc), first, arg1_0);
+        
+        return Call1(*(void **)(self_c + 0xc), first, (*(void **)(self_c + 4)));
     case 1:
         return sub_main_004EB63C(*(void **)(self_c + 4), false);
     }

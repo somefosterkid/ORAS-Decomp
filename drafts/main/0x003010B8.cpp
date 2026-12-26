@@ -86,7 +86,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 extern "C" s32 sub_main_003010B8(u32 arg0, s32 arg1, s32 arg2) {
-    if ((s32) (arg2 - 0x20) < 0) {
+    if ((u32) (arg2 - 0x20) < 0) {
         return arg0 << arg2;
     }
     return 0;

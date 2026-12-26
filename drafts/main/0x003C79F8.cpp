@@ -24,8 +24,8 @@ static __forceinline bool IsKindB(s32 k) {
 extern "C" s32 sub_main_003C79F8(void *a0, s32 a1, s32 a2) {
     Unk_sub_main_003C79F8_Arg0 *self = static_cast<Unk_sub_main_003C79F8_Arg0 *>(a0);
     Unk_sub_main_003C79F8_Data data;
-    s32 kept = 0;
     sub_main_003D99FC(&data, a1);
+    s32 kept = 0;
     self->m_10 = InfoOf(&data)->m_1C & ~0xFC00;
     s32 result = sub_main_003C7CB8(a0, a1, 0, InfoOf(&data)->m_26 == 0xA);
     if (result != -1) {

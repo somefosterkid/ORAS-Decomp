@@ -27,7 +27,6 @@ extern "C" undefined4 sub_DllUSGymFlight_00001930(int param_1)
   uint uVar2;
   uint uVar2_c;
   undefined4 uVar3;
-  int iVar4;
   uint uVar5;
   undefined4 uVar6;
   undefined4 uVar7;
@@ -39,8 +38,10 @@ extern "C" undefined4 sub_DllUSGymFlight_00001930(int param_1)
   iVar1 = sub_DllUSGymFlight_00000180(*(undefined4 *)(param_1 + 8));
   uVar6 = *(undefined4 *)(iVar1 + 0xc);
   iVar1 = sub_DllUSGymFlight_00000188(uVar6);
-  if (((iVar1 != 0) && (iVar1 = sub_DllUSGymFlight_00001D58(param_1), iVar1 != 0)) &&
-     (*(int *)(param_1 + 0xcc) <= *(int *)(param_1 + 200))) {
+  if (iVar1 == 0) return iVar1;
+  iVar1 = sub_DllUSGymFlight_00001D58(param_1);
+  if (iVar1 == 0) return iVar1;
+  if (*(int *)(param_1 + 0xcc) <= *(int *)(param_1 + 200)) {
     iVar1 = sub_DllUSGymFlight_00000180(*(undefined4 *)(param_1 + 8));
     sub_DllUSGymFlight_00000278(iVar1,auStack_28,auStack_1c,abStack_2c,auStack_18);
     if (((*(int **)(param_1 + 0xb8) != (int *)0x0) && (**(int **)(param_1 + 0xb8) == 0)) &&

@@ -103,26 +103,27 @@ extern "C" u8 *sub_DllHologramMail_0000510C(u8 *arg0, u8 *arg1, u8 *arg2)
     u8 *obj = sub_DllHologramMail_000007A8(arg0, arg1, 0, 0);
     M2C_FIELD(obj, s32 *, 0x74) = 0;
     M2C_FIELD(obj, s32 *, 0x78) = 0;
-    M2C_FIELD(obj, u8 **, 0) = data_DllHologramMail_0000EFB8;
-    M2C_FIELD(obj, u8 **, 0x7C) = data_DllHologramMail_0000EFB8 + 0x5C;
-    M2C_FIELD(obj, u8 **, 0x80) = data_DllHologramMail_0000EFB8 + 0x80;
+    u8 *table1 = data_DllHologramMail_0000EFB8;
+    M2C_FIELD(obj, u8 **, 0) = table1;
+    M2C_FIELD(obj, u8 **, 0x7C) = table1 + 0x5C;
+    M2C_FIELD(obj, u8 **, 0x80) = table1 + 0x80;
     M2C_FIELD(obj, u8 **, 0x84) = arg1;
     M2C_FIELD(obj, s32 *, 0x88) = 0;
     M2C_FIELD(obj, s32 *, 0x8C) = 0;
-    u8 * obj_in = obj;
-    M2C_FIELD(obj_in, s32 *, 0x90) = 0;
+    
+    M2C_FIELD(obj, s32 *, 0x90) = 0;
     u8 * arg1_in = arg1;
-    sub_DllHologramMail_000007B0(obj_in, arg1_in, 1);
+    sub_DllHologramMail_000007B0(obj, arg1_in, 1);
     u8 *var = (u8 *)sub_DllHologramMail_000001A8(0x40, M2C_FIELD(arg1_in, void **, 4));
     if (var != 0) {
         var = sub_DllHologramMail_000007B8(var, arg1_in);
     }
-    M2C_FIELD(obj_in, u8 **, 0x5C) = var;
+    M2C_FIELD(obj, u8 **, 0x5C) = var;
     sub_DllHologramMail_000007C0(var, arg1_in, 0x80, 0x14);
     u8 *node = (u8 *)sub_DllHologramMail_000001A8(0xD0, M2C_FIELD(arg1_in, void **, 4));
     if (node != 0) {
-        f32 s16v = M2C_FIELD(obj_in, f32 *, 0x58);
-        s32 r8v = sub_DllHologramMail_000007C8(obj_in);
+        f32 s16v = M2C_FIELD(obj, f32 *, 0x58);
+        s32 r8v = sub_DllHologramMail_000007C8(obj);
         f32 s17v = M2C_FIELD(arg2, f32 *, 0x1C);
         s32 sl = sub_DllHologramMail_00000340(arg2);
         s32 k_2 = 0;
@@ -160,23 +161,23 @@ extern "C" u8 *sub_DllHologramMail_0000510C(u8 *arg0, u8 *arg1, u8 *arg2)
         M2C_FIELD(node_in, u8 *, 0xCD) = 0;
         M2C_FIELD(node_in, u8 *, 0xCE) = 0;
     }
-    M2C_FIELD(obj_in, u8 **, 0x88) = node;
+    M2C_FIELD(obj, u8 **, 0x88) = node;
     M2C_FIELD(M2C_FIELD(node, u8 **, 0), void (**)(u8 *), 0x30)(node);
-    M2C_FIELD(M2C_FIELD(obj_in, u8 **, 0x88), u8 **, 0x80) = obj_in + 0x7C;
-    u8 *n88 = M2C_FIELD(obj_in, u8 **, 0x88);
+    M2C_FIELD(M2C_FIELD(obj, u8 **, 0x88), u8 **, 0x80) = obj + 0x7C;
+    u8 *n88 = M2C_FIELD(obj, u8 **, 0x88);
     sub_DllHologramMail_000007D0(M2C_FIELD(n88, void **, 0x5C), sub_DllHologramMail_00000340(arg2), 0, data_DllHologramMail_0000E01C, arg1_in, 0);
     s32 r0v = sub_DllHologramMail_000007D8(n88);
     sub_DllHologramMail_000007E0(M2C_FIELD(n88, void **, 0x5C), r0v, 1, 0, data_DllHologramMail_0000E024, arg1_in, 1);
-    sub_DllHologramMail_000007E8(obj_in, M2C_FIELD(obj_in, u8 **, 0x88));
+    sub_DllHologramMail_000007E8(obj, M2C_FIELD(obj, u8 **, 0x88));
     u8 *fresh = (u8 *)sub_DllHologramMail_000001A8(0xFC, M2C_FIELD(arg1_in, void **, 4));
     if (fresh != 0) {
-        s32 r3v = sub_DllHologramMail_000007C8(obj_in);
-        fresh = sub_DllHologramMail_00005A74(fresh, arg1_in, M2C_FIELD(obj_in, s32 *, 0x58), r3v, arg2);
+        s32 r3v = sub_DllHologramMail_000007C8(obj);
+        fresh = sub_DllHologramMail_00005A74(fresh, arg1_in, M2C_FIELD(obj, s32 *, 0x58), r3v, arg2);
     }
-    u8 *slot80 = obj_in + 0x80;
-    M2C_FIELD(obj_in, u8 **, 0x8C) = fresh;
+    u8 *slot80 = obj + 0x80;
+    M2C_FIELD(obj, u8 **, 0x8C) = fresh;
     M2C_FIELD(fresh, u8 **, 0xA4) = slot80;
-    u8 *n8c = M2C_FIELD(obj_in, u8 **, 0x8C);
+    u8 *n8c = M2C_FIELD(obj, u8 **, 0x8C);
     sub_DllHologramMail_00001E2C(n8c, slot80);
     u8 *t = sub_DllHologramMail_00000350(M2C_FIELD(n8c, s32 *, 0x84), 1);
     f32 s1v = 160.0f;
@@ -187,6 +188,6 @@ extern "C" u8 *sub_DllHologramMail_0000510C(u8 *arg0, u8 *arg1, u8 *arg2)
     const f32 &k = 275.0f;
     f32 val_2 = M2C_FIELD(t, f32 *, 0xA8);
     sub_DllHologramMail_00000358(M2C_FIELD(c8, void **, 0x4C), val_2, M2C_FIELD(t, f32 *, 0xA4), k);
-    sub_DllHologramMail_000007E8(obj_in, M2C_FIELD(obj_in, u8 **, 0x8C));
-    return obj_in;
+    sub_DllHologramMail_000007E8(obj, M2C_FIELD(obj, u8 **, 0x8C));
+    return obj;
 }

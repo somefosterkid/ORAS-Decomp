@@ -95,7 +95,8 @@ static inline int CountOf(const u8 *party) {
 
 extern "C" int sub_main_001E9CEC(u8 *rule, u8 *party) {
     int count = CountOf(party);
-    s32 species[6] = { data_0057A004[2] };
+    s32 held1 = data_0057A004[2];
+    s32 species[6] = { held1 };
     s32 level[6] = { 0 };
     int left = count;
     for (int i = 0; i < count; i++) {

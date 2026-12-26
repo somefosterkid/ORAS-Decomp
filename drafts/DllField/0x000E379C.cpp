@@ -28,9 +28,10 @@ extern "C" void sub_DllField_000E379C(void)
         lStack_28 = val_3 + (val_2 + (s64)(((u64) ((u64)lo * 0xBAD34AEEU)) >> 32));
         {
             unsigned int k0 = 0xD7B634DBU;
-            unsigned int k1 = 0x431BDE82U;
+            
             int k2 = 0x12;
-            iVar3 = sub_DllField_0008097C (&lStack_28,(int)((ulonglong)lStack_28 >> 0x20),k0,k1,k2 );
+            longlong* a_72 = &lStack_28;
+            iVar3 = sub_DllField_0008097C (a_72,(int)((ulonglong)lStack_28 >> 0x20),k0,0x431BDE82U,k2 );
         }
     }
     if ((s32)0x14DU < (s32)iVar3) {

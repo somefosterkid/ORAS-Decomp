@@ -193,7 +193,18 @@ extern "C" u32 sub_main_004D7F64(s32, s32);
 
 extern s32 data_005F45BC;
 
+static inline void TwinHeld(u16 kHeld)
+{
+    {
+        s32 arg4_0 = kHeld;
+        s32 arg4_1 = kHeld;
+        s32 arg4_2 = kHeld;
+        sub_main_0011F074(arg4_0, arg4_1, arg4_2);
+    }
+}
+
 extern "C" s32 sub_main_004D812C(s32 arg0, u8 *arg1, s32 *arg2, s32 arg3) {
+    u8 *arg1_s = arg1;
     Vec4 sp0;
     f32 sp18;
     Vec4 sp20;
@@ -209,10 +220,7 @@ extern "C" s32 sub_main_004D812C(s32 arg0, u8 *arg1, s32 *arg2, s32 arg3) {
                 goto block_6;
             }
         }
-        M2C_FIELD(&sp0, f32 *, 0) = 1.0f;
-        M2C_FIELD(&sp0, f32 *, 4) = 1.0f;
-        M2C_FIELD(&sp0, f32 *, 8) = 1.0f;
-        M2C_FIELD(&sp0, f32 *, 0xC) = 1.0f;
+        M2C_FIELD(&sp0, Vec4 *, 0).Set(1.0f, 1.0f, 1.0f, 1.0f);
         f32 ahead = M2C_FIELD(&sp0, f32 *, 4);
         f32 ahead_2 = M2C_FIELD(&sp0, f32 *, 0);
         M2C_FIELD(arg1, f32 *, 0xC) = (f32) M2C_FIELD(&sp0, f32 *, 0xC);
@@ -222,13 +230,16 @@ extern "C" s32 sub_main_004D812C(s32 arg0, u8 *arg1, s32 *arg2, s32 arg3) {
 block_4:
         return 0;
     }
-    sub_main_0011F074(0, 0, 0);
+    TwinHeld(0);
     return 0;
 block_6:
     u8 * val = M2C_FIELD(&data_005F45BC, u8 **, 4);
     temp_r4 = val + (temp_r0 * 0x14) + 0xC;
     sp18 = -1.0f;
-    temp_r0_2 = (u32) sub_main_001E80D0((s32) &sp18, 1, (s32) temp_r2, 1.0f);
+    {
+        f32 arg4_3 = 1.0f;
+        temp_r0_2 = (u32) sub_main_001E80D0((s32) &sp18, 1, (s32) temp_r2, arg4_3);
+    }
     switch (temp_r0_2) {
     case 0:
         goto sw0_0;
@@ -279,33 +290,37 @@ sw0_5:
     sub_main_004D93B8(&sp20, temp_r4 + 0xC);
     sub_main_004D93B8(&sp0, temp_r4);
     M2C_FIELD(arg1, f32 *, 0) = (f32) (sp20.x + (sp18 * (sp0.x - sp20.x)));
-    M2C_FIELD(arg1, f32 *, 4) = (f32) (sp20.y + (sp18 * (sp0.y - sp20.y)));
-    M2C_FIELD(arg1, f32 *, 8) = (f32) (sp20.z + (sp18 * (sp0.z - sp20.z)));
-    M2C_FIELD(arg1, f32 *, 0xC) = (f32) (sp20.w + (sp18 * (sp0.w - sp20.w)));
+    M2C_FIELD(arg1_s, f32 *, 4) = (f32) (sp20.y + (sp18 * (sp0.y - sp20.y)));
+    M2C_FIELD(arg1_s, f32 *, 8) = (f32) (sp20.z + (sp18 * (sp0.z - sp20.z)));
+    M2C_FIELD(arg1_s, f32 *, 0xC) = (f32) (sp20.w + (sp18 * (sp0.w - sp20.w)));
     goto block_27;
 sw0_6:
     sub_main_004D93B8(&sp20, temp_r4);
     sub_main_004D93B8(&sp0, temp_r4 + 4);
-    M2C_FIELD(arg1, f32 *, 0) = (f32) (sp20.x + (sp18 * (sp0.x - sp20.x)));
-    M2C_FIELD(arg1, f32 *, 4) = (f32) (sp20.y + (sp18 * (sp0.y - sp20.y)));
-    M2C_FIELD(arg1, f32 *, 8) = (f32) (sp20.z + (sp18 * (sp0.z - sp20.z)));
-    M2C_FIELD(arg1, f32 *, 0xC) = (f32) (sp20.w + (sp18 * (sp0.w - sp20.w)));
+    M2C_FIELD(arg1_s, f32 *, 0) = (f32) (sp20.x + (sp18 * (sp0.x - sp20.x)));
+    M2C_FIELD(arg1_s, f32 *, 4) = (f32) (sp20.y + (sp18 * (sp0.y - sp20.y)));
+    M2C_FIELD(arg1_s, f32 *, 8) = (f32) (sp20.z + (sp18 * (sp0.z - sp20.z)));
+    M2C_FIELD(arg1_s, f32 *, 0xC) = (f32) (sp20.w + (sp18 * (sp0.w - sp20.w)));
     goto block_27;
 sw0_7:
     sub_main_004D93B8(&sp20, temp_r4 + 4);
     sub_main_004D93B8(&sp0, temp_r4 + 8);
-    M2C_FIELD(arg1, f32 *, 0) = (f32) (sp20.x + (sp18 * (sp0.x - sp20.x)));
-    M2C_FIELD(arg1, f32 *, 4) = (f32) (sp20.y + (sp18 * (sp0.y - sp20.y)));
-    M2C_FIELD(arg1, f32 *, 8) = (f32) (sp20.z + (sp18 * (sp0.z - sp20.z)));
-    M2C_FIELD(arg1, f32 *, 0xC) = (f32) (sp20.w + (sp18 * (sp0.w - sp20.w)));
+    {
+        f32 *at = &M2C_FIELD(arg1_s, f32 *, 0);
+        at[0] = (f32) (sp20.x + (sp18 * (sp0.x - sp20.x)));
+        at[1] = (f32) (sp20.y + (sp18 * (sp0.y - sp20.y)));
+        f32 *at_in1 = at;
+        at_in1[2] = (f32) (sp20.z + (sp18 * (sp0.z - sp20.z)));
+        at_in1[3] = (f32) (sp20.w + (sp18 * (sp0.w - sp20.w)));
+    }
     goto block_27;
 sw0_8:
     sub_main_004D93B8(&sp20, temp_r4 + 8);
     sub_main_004D93B8(&sp0, temp_r4 + 0xC);
-    M2C_FIELD(arg1, f32 *, 0) = (f32) (sp20.x + (sp18 * (sp0.x - sp20.x)));
-    M2C_FIELD(arg1, f32 *, 4) = (f32) (sp20.y + (sp18 * (sp0.y - sp20.y)));
-    M2C_FIELD(arg1, f32 *, 8) = (f32) (sp20.z + (sp18 * (sp0.z - sp20.z)));
-    M2C_FIELD(arg1, f32 *, 0xC) = (f32) (sp20.w + (sp18 * (sp0.w - sp20.w)));
+    M2C_FIELD(arg1_s, f32 *, 0) = (f32) (sp20.x + (sp18 * (sp0.x - sp20.x)));
+    M2C_FIELD(arg1_s, f32 *, 4) = (f32) (sp20.y + (sp18 * (sp0.y - sp20.y)));
+    M2C_FIELD(arg1_s, f32 *, 8) = (f32) (sp20.z + (sp18 * (sp0.z - sp20.z)));
+    M2C_FIELD(arg1_s, f32 *, 0xC) = (f32) (sp20.w + (sp18 * (sp0.w - sp20.w)));
 block_27:
     *arg2 = M2C_FIELD(temp_r4, s32 *, 0x10);
     return 1;

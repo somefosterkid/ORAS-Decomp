@@ -18,7 +18,7 @@ extern "C" s32 sub_DllUSGymFlight_00001248(Unk_DllUSGymFlightVtable_00009848 *se
     void *body = sub_DllUSGymFlight_00000180(self->m_8)->m_c;
     GymFlightBlock *block = static_cast<GymFlightBlock *>(self->m_b8.m_block);
     if (block != 0) {
-        Unk_DllUSGymFlight_Rec_00000218 rec;
+        __align(8) Unk_DllUSGymFlight_Rec_00000218 rec;
         u8 mtx[0x40];
         u8 setup[0x38];
         Unk_DllUSGymFlight_Obj_00001838 *obj = self->m_8->m_10c;

@@ -2,6 +2,7 @@
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_00107604.h"
 #include "Unk_main_vtable_005DAC48.h"
+#include "Unk_main_vtable_005DBE20.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -62,27 +63,26 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 extern s32 data_005F4F00;
-extern "C" void sub_main_00419190(u8 *param_1,u8 *param_2,uint param_3)
-{
-    u8 *param_1_c2 = param_1;
-    
-    
-    undefined4 uVar1;
-    s32 var_r4 = param_3;
-    if (param_3 == -1U) {
+extern "C" void sub_main_00419190(u8 *param_1,u8 *param_2,uint param_3) {
+  u8 * param_1_l = param_1;
+  u8 * param_2_l = param_2;
+  uint param_3_l = param_3;
+    u8 *param_1_c2 = param_1_l;
+    s32 var_r4 = param_3_l;
+    if (param_3_l == -1U) {
         var_r4 = M2C_FIELD(&data_005F4F00, u8 *, 1);
     }
-    f32 var_s16 = (f32) M2C_FIELD(*M2C_FIELD(param_2, u8 ***, 0xE0), s32 (**)(...), 8)(M2C_FIELD(param_2, u8 ***, 0xE0));
-    int * piVar2 = sub_main_00322A74(param_2, ((s32 *)"g_fw"));
-    if ((piVar2 != 0) || (piVar2 = sub_main_00322A74(param_2, ((s32 *)"g2d_fw")), (piVar2 != 0))) {
-        var_s16 = *(piVar2 + M2C_FIELD(piVar2, s32 *, 4));
+    f32 var_s16 = (f32) M2C_FIELD(*M2C_FIELD(param_2_l, u8 ***, 0xE0), s32 (**)(...), 8)(M2C_FIELD(param_1_l, u8 ***, 0xE0));
+    int *piVar2 = sub_main_00322A74(param_2_l, ((s32 *)"g_fw"));
+    if ((piVar2 != 0) || (piVar2 = sub_main_00322A74(param_2_l, ((s32 *)"g2d_fw")), (piVar2 != 0))) {
+        var_s16 = M2C_FIELD((piVar2 + M2C_FIELD(piVar2, s32 *, 4)), f32 *, 0);
     }
-    if (sub_main_0041942C(param_2, var_r4) != 0) {
+    if (sub_main_0041942C(param_2_l, var_r4) != 0) {
         var_s16 *= 0.78125f;
     }
     {
         s32 ld0 = M2C_FIELD(param_1_c2, s32 *, 4);
-        sub_main_00419290(ld0, M2C_FIELD(param_2, u8 ***, 0xE0), 0, var_s16);
+        sub_main_00419290(ld0, M2C_FIELD(param_2_l, u8 ***, 0xE0), 0, var_s16);
     }
 }
 

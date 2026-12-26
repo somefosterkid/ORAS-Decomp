@@ -19,13 +19,13 @@ extern "C" uint * sub_main_00322BA0(Unk_main_vtable_005DC0DC *param_1,uint param
     if (((param_1->m_b6 & 0x10) == 0) || (param_1->m_b5 != 0)) {
       param_1->vf28();
     }
-    puVar2 = (undefined4 *)(param_1->m_14);
-    ppvVar1 = &param_1->m_14;
+    puVar2 = (undefined4 *)(param_1->m_14.m_head.m_next);
+    ppvVar1 = (void **)&param_1->m_14.m_head.m_next;
     if ((void **)puVar2 != ppvVar1) {
       do {
         { undefined4 * ha = puVar2 + -1; (**(code **)(puVar2[-1] + 0x6c))(ha,param_2); }
         puVar2 = (undefined4 *)*puVar2;
-        ppvVar1 = &param_1->m_14;
+        ppvVar1 = (void **)&param_1->m_14.m_head.m_next;
       } while ((void **)puVar2 != ppvVar1);
     }
   }

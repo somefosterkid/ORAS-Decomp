@@ -49,11 +49,12 @@ extern "C" Unk_DllField_Obj000350D8 *sub_DllField_000350D8(Unk_DllField_Obj00035
     dst.m_14 = src.m_14;
     dst.m_20 = src.m_20;
     }
-    bool const &c0 = false;
-    obj->m_34 = c0;
+    
+    obj->m_34 = false;
     if (obj->m_8.m_0 == 1 && (IsUnit(obj->m_8.m_14) || IsUnit(obj->m_8.m_20))) {
-        s32 kept = 0;
-Apply(obj, 0, kept);
+        
+Unk_DllField_Obj000350D8* a_72 = obj;
+Apply(a_72, 0, 0);
     }
     return obj;
 }

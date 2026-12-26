@@ -126,7 +126,7 @@ extern "C" s32 sub_DllBattle_0001FFB0(u8 * arg1, u8 * arg0) {
     u8 *temp_r6_2;
     u8 *temp_r7_3;
     u8 *var_r6;
-    temp_r0 = M2C_FIELD(arg1, s32 *, 0) << 0x13;
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0) << 0x13;
     if (!((temp_r0 >> 0x1B) == 0x1F)) {
         temp_r7 = M2C_FIELD(arg0_c2, s32 *, 8);
         temp_r6 = temp_r0 >> 0x1B;

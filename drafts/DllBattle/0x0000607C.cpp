@@ -242,7 +242,7 @@ block_37:
         if (!(temp_r0_3 != 0)) {
             var_z = M2C_FIELD(arg0, u8 *, 0x96) == 0;
         } else {
-            M2C_FIELD(arg0, u8 *, 0x96) = 1U;
+            u8 const &c0 = 1U; M2C_FIELD(arg0, u8 *, 0x96) = c0;
         }
         if (!var_z) {
             goto block_37;

@@ -121,7 +121,7 @@ extern "C" s32 sub_DllFieldEventPokeRideAction_000007DC(u8 * arg0, u8 * arg1, s3
         return 0;
     case 0:
         if ((temp_r0_2 = M2C_FIELD(arg0_c, s32 *, 0x28)) == 0) {
-            M2C_FIELD(arg0_c, u32 *, 0x18) = 2U;
+            u32 const &c0 = 2U; M2C_FIELD(arg0_c, u32 *, 0x18) = c0;
         } else {
             sub_DllFieldEventPokeRideAction_00000278(temp_r0_2, arg0_c + 0x34C);
             if (!(data_DllFieldEventPokeRideAction_00002610 & 1) && (sub_DllFieldEventPokeRideAction_00000280(&data_DllFieldEventPokeRideAction_00002610) != 0)) {
@@ -171,7 +171,7 @@ extern "C" s32 sub_DllFieldEventPokeRideAction_000007DC(u8 * arg0, u8 * arg1, s3
                 case 4:
                     sub_DllFieldEventPokeRideAction_00000614(arg0_c, temp_r0, M2C_FIELD(arg0_c, s32 *, 0x28));
                     if (M2C_FIELD(arg0_c, s32 *, 0x28) != 0) {
-                        M2C_FIELD(arg0_c, u32 *, 0x18) = 5U;
+                        { u32 *at_24 = &M2C_FIELD(arg0_c, u32 *, 0x18); *at_24 = 5U; }
                     } else {
                         M2C_FIELD(arg0_c, u32 *, 0x18) = 6U;
                     }

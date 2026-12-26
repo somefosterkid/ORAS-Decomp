@@ -115,8 +115,7 @@ extern "C" s32 sub_main_00412108(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 ar
     s32 sp4;
     s32 sp8;
     s32 spC;
-    s32 sp10;
-    s32 sp60;
+    s32 twinVec[2];
     s32 sp70;
     s32 (***temp_r0)(void *, s32, s32);
     s32 (***temp_r0_5)(s32, s32, s32);
@@ -138,7 +137,7 @@ extern "C" s32 sub_main_00412108(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 ar
     } else {
 block_3:
         sub_main_004188CC(&sp0, arg2, arg3);
-        temp_r6 = sub_main_004183EC(&sp0);
+        { s32 rc = sub_main_004183EC(&sp0); temp_r6 = rc; }
         temp_r0 = (s32 (***)(void *, s32, s32)) (*sub_main_0040B000());
         s32 temp_r6_in = temp_r6;
         s32 temp_r6_in_2 = temp_r6;
@@ -172,26 +171,27 @@ block_9:
     if (arg0 != 0) {
         goto block_18;
 block_12:
-        sub_main_0041789C(&sp10, arg1, 1, 0);
+        sub_main_0041789C(&twinVec[0], arg1, 1, 0);
         temp_r0_3 = sub_main_004107F0();
-        sub_main_0040F594(&sp70, temp_r0_3, arg0, &sp10, 0, var_r4, arg5);
+        sub_main_0040F594(&sp70, temp_r0_3, arg0, &twinVec[0], 0, var_r4, arg5);
         var_r7 = sub_main_0040F510(&sp70);
         sub_00126174(&sp70);
     } else {
         if (M2C_FIELD(*data_0062F864, s32 (**)(u8 **), 0x10)(data_0062F864) == 0) {
             goto block_18;
         }
-        sub_main_0041789C(&sp10, arg1, 1, 1);
-        sp60 = 0;
+        sub_main_0041789C(&twinVec[0], arg1, 1, 1);
+        twinVec[1] = 0;
         spC = 0;
-        if (sub_main_004138E0(&spC, &sp60, var_r4, arg5) != 0) {
+        if (sub_main_004138E0(&spC, &twinVec[1], var_r4, arg5) != 0) {
             temp_r0_4 = sub_main_004107F0();
             {
                 s32 temp_r0_4_in = temp_r0_4;
                 sp4 = spC;
                 sp0 = 1;
-                sp8 = sp60;
-                sub_main_0040F594(&sp70, temp_r0_4_in, arg0, &sp10, sp0, sp4, sp8);
+                sp8 = twinVec[1];
+                s32 *sp70_at = &sp70;
+                sub_main_0040F594(sp70_at, temp_r0_4_in, arg0, &twinVec[0], sp0, sp4, sp8);
             }
             sub_main_0040F510(&sp70);
             sub_00126174(&sp70);

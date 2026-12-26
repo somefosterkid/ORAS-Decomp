@@ -58,7 +58,7 @@ extern "C" f32 sub_DllSkyTrip_000002C8(float);
 extern f32 data_005A5730;
 extern f32 data_DllSkyTrip_00000150[9];
 
-extern "C" void sub_DllSkyTrip_000021B4(u8 *arg0) {
+extern "C" void sub_DllSkyTrip_000021B4(s32 arg2, s32 arg1, u8 *arg0) {
     s32 *count;
     u8 *arg0_c = arg0;
     {

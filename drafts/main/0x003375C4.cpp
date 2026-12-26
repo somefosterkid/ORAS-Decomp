@@ -32,7 +32,9 @@ static __forceinline void LerpQuat(Unk_Quat_003375C4 *out, const Unk_Quat_003375
 extern "C" void sub_main_003375C4(Unk_Mtx34_003375C4 *out, u32 *flags, const Unk_Anim_003375C4 *anim, f32 frame)
 {
     Unk_Mtx34_003375C4 mtx;
-    f32 f = sub_main_00337A90(anim, frame);
+  f32 frame_l = frame;
+  f32 f = sub_main_00337A90(anim, frame_l);
+    u32 * flags_l = flags;
     if (anim->m_flags & 1) {
         f = anim->m_00;
     }
@@ -43,24 +45,22 @@ extern "C" void sub_main_003375C4(Unk_Mtx34_003375C4 *out, u32 *flags, const Unk
         Unk_Quat_003375C4 q;
         CopyQuat(&q, key->m_value);
         sub_main_002DB620(&mtx, &q, 1);
-        *flags |= key->m_flags;
+        *flags_l |= key->m_flags;
     } else if (anim->m_04 == f) {
         Unk_Quat_003375C4 q;
         index++;
         const Unk_Key_003375C4 *last = &anim->m_keys[index];
         CopyQuat(&q, last->m_value);
         sub_main_002DB620(&mtx, &q, 1);
-        *flags |= last->m_flags;
+        *flags_l |= last->m_flags;
     } else {
         Unk_Quat_003375C4 q;
         u32 nextIndex = (u32)sub_main_00337A90(anim, f + 1.0f);
         f32 blend = t;
         const Unk_Key_003375C4 *next = &anim->m_keys[nextIndex];
         LerpQuat(&q, key->m_value, next->m_value, blend);
-        Unk_Mtx34_003375C4 *mtx_at = &mtx;
-        sub_main_002DB620(mtx_at, &q, 1);
-        u32 keyFlags = key->m_flags;
-        *flags = (keyFlags & next->m_flags) | *flags;
+        sub_main_002DB620((&mtx), &q, 1);
+        *flags_l = (key->m_flags & next->m_flags) | *flags_l;
     }
     out->m[0][0] = mtx.m[0][0];
     out->m[0][1] = mtx.m[0][1];

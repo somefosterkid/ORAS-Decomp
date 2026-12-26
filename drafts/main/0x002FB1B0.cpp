@@ -52,7 +52,8 @@ extern "C" s32 sub_main_002FB1B0(Unk_ParticleEmitter_002FB8F4 *emitter, f32 from
         if (!emission->m_IsEndless && emission->m_FrameCount - 1 < frame) {
             break;
         }
-        f32 rate = Unk_EmissionRate_002FB1B0(emission, &emitter->m_RandomSeed);
+        u32* a_72 = &emitter->m_RandomSeed;
+        f32 rate = Unk_EmissionRate_002FB1B0(emission, a_72);
         if (rate < 0.0f) {
             rate = 0.0f;
         }

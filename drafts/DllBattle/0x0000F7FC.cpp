@@ -96,29 +96,29 @@ extern "C" s32 sub_DllBattle_00078E88(...);
 extern s32 data_DllBattle_000DC636;
 extern s32 sub_DllBattle_00007608;
 
+static inline s32 Part_sub_DllBattle_0000F7FC(u8 *arg0, s32 *arg1, u8 *arg2_c) {
+    s32 temp_r7;
+    temp_r7 = sub_DllBattle_00078E88(M2C_FIELD(arg0, u8 **, 0), (u8) M2C_FIELD(arg2_c, s32 *, 0));
+    if (*arg1 == 0) {
+        if (M2C_FIELD(arg0, s32 **, 0x30) != (s32 *)(data_DllBattle_00007608)) {
+        } else if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+        } else {
+            return 1;
+        }
+        if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *, 0x81C) & 4) {
+        } else {
+            while (sub_DllBattle_00076270((u16) M2C_FIELD(arg2_c, s32 *, 4), &data_DllBattle_000DC636, 0x18) != 0) {
+                return 1;
+            }
+        }
+        sub_DllBattle_00078A54(M2C_FIELD(arg0, s32 *, 0xC8), temp_r7, (u16) M2C_FIELD(arg2_c, s32 *, 4));
+        *arg1 += 1;
+    } else if (sub_DllBattle_000789E8(M2C_FIELD(arg0, s32 *, 0xC8)) != 0) {
+        return 1;
+    }
+    return 0;
+}
 extern "C" s32 sub_DllBattle_0000F7FC(u8 *arg0, s32 *arg1, u8 *arg2) {
     u8 *arg2_c = arg2;
-    s32 temp_r7;
-
-    temp_r7 = sub_DllBattle_00078E88(M2C_FIELD(arg0, u8 **, 0), (u8) M2C_FIELD(arg2_c, s32 *, 0));
-    if (!(*arg1 == 0)) {
-      if (sub_DllBattle_000789E8(M2C_FIELD(arg0, s32 *, 0xC8)) != 0) goto block_8;
-      goto block_11;
-    }
-    if (!(M2C_FIELD(arg0, s32 **, 0x30) != (s32 *)(data_DllBattle_00007608))) {
-      if (M2C_FIELD(arg0, s32 *, 0x34) != 0) goto block_6;
-      goto block_8;
-    }
-block_6:
-    if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *, 0x81C) & 4) goto block_10;
-    goto block_9;
-block_8:
-    return 1;
-block_9:
-    if (sub_DllBattle_00076270((u16) M2C_FIELD(arg2_c, s32 *, 4), &data_DllBattle_000DC636, 0x18) != 0) goto block_8;
-block_10:
-    sub_DllBattle_00078A54(M2C_FIELD(arg0, s32 *, 0xC8), temp_r7, (u16) M2C_FIELD(arg2_c, s32 *, 4));
-    *arg1 += 1;
-block_11:
-    return 0;
+    return Part_sub_DllBattle_0000F7FC(arg0, arg1, arg2_c);
 }

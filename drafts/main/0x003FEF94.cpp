@@ -18,17 +18,17 @@ extern "C" int *sub_main_0011234C(Unk_main_vtable_005DE6D8 *, Unk_main_vtable_00
 extern "C" undefined2 * sub_main_0011FBB8(...);
 extern "C" undefined4 * sub_main_003AB088(...);
 extern "C" int sub_main_003FE6AC(...);
-extern "C" int sub_main_003FE758(int, int);
+extern "C" int sub_main_003FE758(int);
 extern "C" int sub_main_00462BA0(Unk_sub_00462BA0_Arg0 *, int);
 extern "C" uint sub_main_004EA18C(Unk_sub_004EA18C_Arg0 *);
 extern int data_005DF570;
 #include "RemovedCall.h"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-extern "C" void sub_main_003FEF94(undefined4 *param_1,undefined4 param_2,Unk_main_vtable_005E1930 *param_3, Unk_main_vtable_005E1930 *param_4,undefined2 param_5, Unk_main_vtable_005E1930 *param_6) {
+static __forceinline void Piece1(int *piVar2) { piVar2 [ 0x24 ] = 0 ; }
+extern "C" void sub_main_003FEF94(undefined4 * param_1, Unk_main_vtable_005E1930 * param_3, undefined4 param_2, Unk_main_vtable_005E1930 * param_4, undefined2 param_5, Unk_main_vtable_005E1930 * param_6) {
     Unk_main_vtable_005DE6D8 *pUVar1;
     int *piVar2;
     undefined4 *puVar3;
-    undefined2 *puVar4;
     uint uVar5;
     undefined2 uVar6;
     undefined4 xo_r1;
@@ -41,16 +41,18 @@ extern "C" void sub_main_003FEF94(undefined4 *param_1,undefined4 param_2,Unk_mai
     pUVar1 = (Unk_main_vtable_005DE6D8 *)_Z12sub_001235A8jPv((Unk_main_vtable_005DDC08 *)0x94,param_6) ;
     if (pUVar1 != (Unk_main_vtable_005DE6D8 *)0x0) {
         piVar2 = sub_main_0011234C(pUVar1,param_6);
-        piVar2[0x24] = 0;
+        Piece1(piVar2);
         *piVar2 = (int)&data_005DF570;
+        puVar3 = (undefined4 *)_Z12sub_001235A8jPv((Unk_main_vtable_005DDC08 *)0x168,param_6);
+    } else {
+        puVar3 = (undefined4 *)_Z12sub_001235A8jPv((Unk_main_vtable_005DDC08 *)0x168,param_6);
     }
-    puVar3 = (undefined4 *)_Z12sub_001235A8jPv((Unk_main_vtable_005DDC08 *)0x168,param_6);
     if (puVar3 == (undefined4 *)0x0) {
         iVar8 = 0;
     } else {
         iVar8 = sub_main_003FE6AC(puVar3,param_1[3],param_6,0x80);
     }
-    puVar4 = (undefined2 *)sub_main_0011FBB8(**(int **)(*(int *)(iVar8 + 8) + 0x1c) + 0x13140,0x4010);
+    undefined2 *puVar4 = (undefined2 *)sub_main_0011FBB8(**(int **)(*(int *)(iVar8 + 8) + 0x1c) + 0x13140,0x4010);
     if (puVar4 != (undefined2 *)0x0) {
         *puVar4 = param_5;
     }
@@ -69,7 +71,7 @@ extern "C" void sub_main_003FEF94(undefined4 *param_1,undefined4 param_2,Unk_mai
         uVar7 = k0;
     }
     if (iVar8 != 0) {
-        sub_main_003FE758(iVar8,uVar7);
+        sub_main_003FE758(iVar8);
         _ZdlPv();
     }
     if (piVar2 != (int *)0x0) {
@@ -91,6 +93,5 @@ extern "C" void sub_main_003FEF94(undefined4 *param_1,undefined4 param_2,Unk_mai
         return;
     }
     sub_main_00462BA0((Unk_sub_00462BA0_Arg0 *)(iVar8 + 0x3418),1);
-    return;
 }
 

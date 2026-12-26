@@ -85,7 +85,7 @@ typedef s64 M2C_UNK64;
 extern s32 data_005D6B90;
 
 //! 0x001792E0 sub_main_001792E0
-extern "C" void sub_main_001792E0(u8 *arg0) {
+extern "C" u8 * sub_main_001792E0(u8 *arg0) {
     u8* arg0_c78 = arg0;
     M2C_FIELD(arg0_c78, s32 **, 0) = &data_005D6B90;
     int k64 ;
@@ -93,4 +93,5 @@ extern "C" void sub_main_001792E0(u8 *arg0) {
     M2C_FIELD(arg0_c78, s32 *, 4) = 0;
     M2C_FIELD(arg0_c78, s32 *, 4) = k64;
     M2C_FIELD(arg0_c78, s8 *, 8) = 0;
+    return arg0;
 }

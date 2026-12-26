@@ -2,26 +2,24 @@
 #include "types.h"
 #include "DllField/Unk_DllField_000B80AC.h"
 #include "DllField/Unk_DllField_vtable_0010AFE8.h"
+#include "InlineCopy.h"
 
-extern "C" {
-s32 sub_DllField_0006F780(Unk_DllField_vtable_0010ABCC &self, Unk_FieldUnitSet_00441A7C *unit);
-s32 sub_DllField_000B80AC(Unk_DllField_vtable_0010ABCC &self, Unk_FieldUnitSet_00441A7C *unit, s8 *sel);
-void sub_DllField_000B7BA0(Unk_DllField_vtable_0010ABCC &self, Unk_FieldUnitSet_00441A7C *unit);
-s32 sub_DllField_00005248(void *win, int arg);
-s32 sub_DllField_000129D4(void *win, int arg);
-void sub_DllField_00012A24(void *win);
-void _Z17f_DllField_000708C4PvS_(void *self, void **slot);
-void sub_DllField_00000568(int a, int b, int c, int d);
-s32 sub_DllField_00070880(Unk_DllField_vtable_0010AA50 *self);
-s32 sub_DllField_000007E8();
-void sub_DllField_00003D60();
-s32 sub_DllField_00003D68();
-s32 sub_DllField_00000600(u32 arg);
-s32 sub_DllField_00070460(Unk_DllField_vtable_0010AA50 *self, int limit);
-void sub_DllField_00000810(int a, int b);
-Unk_DllField_AA50Sub *sub_DllField_00003C78(void *parent, Unk_DllField_AA50Req *work);
-Unk_DllField_AA50Sub *sub_DllField_00003A98(void *parent, Unk_DllField_AA50Req *work);
-}
+extern "C" s32 sub_DllField_0006F780(Unk_DllField_vtable_0010ABCC &self, Unk_FieldUnitSet_00441A7C *unit);
+extern "C" s32 sub_DllField_000B80AC(Unk_DllField_vtable_0010ABCC &self, Unk_FieldUnitSet_00441A7C *unit, s8 *sel);
+extern "C" void sub_DllField_000B7BA0(Unk_DllField_vtable_0010ABCC &self, Unk_FieldUnitSet_00441A7C *unit);
+extern "C" s32 sub_DllField_000129D4(void *win, int arg);
+extern "C" void sub_DllField_00012A24(void *win);
+extern "C" void _Z17f_DllField_000708C4PvS_(void *self, void **slot);
+extern "C" void sub_DllField_00000568(int a, int b, int c, int d);
+extern "C" s32 sub_DllField_00070880(Unk_DllField_vtable_0010AA50 *self);
+extern "C" s32 sub_DllField_000007E8();
+extern "C" void sub_DllField_00003D60();
+extern "C" s32 sub_DllField_00003D68();
+extern "C" s32 sub_DllField_00000600(u32 arg);
+extern "C" s32 sub_DllField_00070460(Unk_DllField_vtable_0010AA50 *self, int limit);
+extern "C" void sub_DllField_00000810(int a, int b);
+extern "C" Unk_DllField_AA50Sub *sub_DllField_00003C78(void *parent, Unk_DllField_AA50Req *work);
+extern "C" Unk_DllField_AA50Sub *sub_DllField_00003A98(void *parent, Unk_DllField_AA50Req *work);
 
 static inline void Clear14(void *work) {
     u32 *words = static_cast<u32 *>(work);
@@ -76,26 +74,44 @@ static __forceinline void Step1(Unk_DllField_vtable_0010AFE8 * &self, s8 *sel) {
         }
     }
 }
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+extern "C" s32 sub_DllField_00005248(u8 **, int);
 extern "C" s32 sub_DllField_000C4774(Unk_DllField_vtable_0010AFE8 *self) {
-    s8 sel[4] = {0};
+    u8 *self_t = (u8 *)self;
     s32 busy;
-    if (self->m_5c != 4) {
-        busy = sub_DllField_00005248(self->m_20, 0);
+    s32 index;
+    int kHeld3;
+    int kHeld67;
+    Unk_DllField_AA50Req *work;
+    f32 *g_54;
+    Unk_DllField_AA50Sub *sub;
+    s32 sp0;
+    u8 **temp_r0;
+    s8 sel[4] = {0};
+    s32 (***temp_r0_10)(s32 *);
+    s32 (***temp_r0_12)(s32 *);
+    s32 (***temp_r0_5)(s32 *);
+    s32 (***temp_r0_9)(s32 *);
+    s32 (***temp_r1)(s32 *);
+    sp0 = 0;
+    { u8 ** rc = M2C_FIELD(self_t, u8 ***, 0x20); temp_r0 = rc; }
+    if (!(M2C_FIELD(self_t, u8 *, 0x5C) == 4)) {
+        busy = sub_DllField_00005248(temp_r0, 0);
         if (busy && self->CheckUnits(static_cast<Unk_FieldUnitSet_00441A7C *>(self->m_64))) {
             return 0xE;
         }
     } else {
         busy = sub_DllField_000129D4(self->m_20, 0);
     }
-    s32 index = self->FindPick(static_cast<Unk_FieldUnitSet_00441A7C *>(self->m_64), sel);
+    { s32 rc = self->FindPick(static_cast<Unk_FieldUnitSet_00441A7C *>(self->m_64), sel); index = rc; }
     Step1(self, sel);
-    int kHeld3 = 3;
-    int kHeld67 = 0x67;
+    kHeld3 = 3;
+    kHeld67 = 0x67;
     if (index < 0) {
         if (busy) {
 setup:
             _Z17f_DllField_000708C4PvS_(self, &self->m_20);
-            Unk_DllField_AA50Req *work = self->m_28;
+            work = self->m_28;
             Clear14(work);
             work->m_04 = self->m_2c;
             work->m_08 = self->m_68;
@@ -103,11 +119,11 @@ setup:
             work->m_10 = kHeld3;
             work->m_28 = kHeld67;
             {
-                f32 *g_54 = &self->m_54;
+                g_54 = &self->m_54;
                 work->m_00 = (*g_54);
                 work->m_2c = 0;
                 work->m_2d = 0;
-                Unk_DllField_AA50Sub *sub = sub_DllField_00003C78(self->m_1c, work);
+                { Unk_DllField_AA50Sub * rc = sub_DllField_00003C78(self->m_1c, work); sub = rc; }
                 self->m_20 = sub;
                 sub->v8(self->m_1c);
                 return 8;
@@ -118,14 +134,14 @@ setup:
         return 0xC;
     }
     if (!sub_DllField_00070880(self)) {
-        Unk_DllField_AA50Req *work = self->m_28;
+        work = self->m_28;
         Clear7(work);
         work->m_00 = self->m_2c;
         work->m_04 = self->m_68;
         work->m_08 = self->m_6c;
         work->m_0c = 0x31;
         sub_DllField_00000810(1, 0x31);
-        Unk_DllField_AA50Sub *sub = sub_DllField_00003A98(self->m_1c, work);
+        sub = sub_DllField_00003A98(self->m_1c, work);
         self->m_20 = sub;
         sub->v8(self->m_1c);
         return 7;

@@ -89,14 +89,16 @@ static __forceinline s32 * Step1(s32 *sp0, s32 sp80, s32 &var_ip_3, s32 &var_r0_
     var_r7_2 = &sp0[0] - 4;
     var_ip_3 = 0;
     if (sp80 & 1) {
-    } else {
+    
+    return var_r7_2;
+} else {
         var_r7_2 += 4;
         var_r1_3 = sp0[0];
         var_r0_2 = (0 * *var_r7_2) + 0;
         var_ip_3 = 1;
-    }
+    
     return var_r7_2;
-}
+}}
 extern "C" s32 sub_DllKawaigari_0001176C(u8 *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
     s32 sp0[32];
     s32 sp80;
@@ -145,11 +147,11 @@ extern "C" s32 sub_DllKawaigari_0001176C(u8 *arg0, u8 *arg1, s32 *arg2, s32 *arg
         return -1;
     }
     {
-        s32 rc = M2C_FIELD(arg1, s32 *, 8);
-        temp_r3 = rc;
-    }
+        { s32 *g_8 = &M2C_FIELD(arg1, s32 *, 8); s32 rc = (*g_8);
+        temp_r3 = rc; }
+}
     temp_r7 = temp_r3 + 1;
-    temp_r2 = M2C_FIELD(arg1, s32 *, 4);
+    { s32 rc = M2C_FIELD(arg1, s32 *, 4); temp_r2 = rc; }
     var_r0 = 0;
     sp80 = temp_r2;
     var_sl = M2C_FIELD(arg1, s32 *, 0);

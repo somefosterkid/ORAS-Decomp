@@ -104,6 +104,7 @@ static void sub_DllField_0000AB38_body(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s
     var_r1 = M2C_FIELD(arg1, s16 *, 0x1C) + arg2;
     int kHeld2000 = 0x2000;
     int kHeld40000 = 0x40000;
+    int kHeld40000000 = 0x40000000;
     if (temp_ip & 0x02000000) {
         if (var_r1 < 0) {
             var_r1 = 0 - var_r1;
@@ -113,7 +114,7 @@ static void sub_DllField_0000AB38_body(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s
             if (var_r1_2 < 0) {
                 var_r1_2 = 0 - var_r1_2;
             }
-            if ((var_r1_2 >= 0x78) || (((u32) (temp_ip & kHeld2000) >> 0xD) == 0) || (((u32) (temp_ip & kHeld40000) >> 0x12) == 0) || (((u32) (temp_ip & 0x40000000) >> 0x1E) == 0)) {
+            if ((var_r1_2 >= 0x78) || (((u32) (temp_ip & kHeld2000) >> 0xD) == 0) || (((u32) (temp_ip & kHeld40000) >> 0x12) == 0) || (((u32) (temp_ip & kHeld40000000) >> 0x1E) == 0)) {
                 goto block_10;
             }
         } else {
@@ -141,7 +142,7 @@ block_10:
                 var_r1_3 = 0 - var_r1_3;
             }
             if ((var_r1_3 < 0x78) && (((u32) (temp_ip & kHeld2000) >> 0xD) != 0) && (((u32) (temp_ip & kHeld40000) >> 0x12) != 0)) {
-                if (((u32) (temp_ip & 0x40000000) >> 0x1E) != 0) {
+                if (((u32) (temp_ip & kHeld40000000) >> 0x1E) != 0) {
                     var_r4 = 0;
 loop_26:
                     if (M2C_FIELD((arg0 + var_r4), s8 *, 0x389A) != 0) {
@@ -168,6 +169,6 @@ loop_26:
     }
 }
 
-extern "C" void sub_DllField_0000AB38(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+extern "C" void sub_DllField_0000AB38(s32 arg2, u8 * arg1, s32 arg3, u8 * arg0) {
     sub_DllField_0000AB38_body(arg0, arg1, arg2, arg3, 1);
 }

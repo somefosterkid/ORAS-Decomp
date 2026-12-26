@@ -208,15 +208,15 @@ extern "C" s32 sub_DllField_000D4F88(u8 *arg0) {
     s32 temp_r3;
     s32 temp_r3_2;
     s32 temp_r3_3;
+    u16 temp_r0_6;
     void *temp_r6;
     s32 temp_r7;
     s32 temp_sb;
     s32 temp_sl;
     s32 var_r5_8;
     s32 var_r8;
-    u16 temp_r0_4;
     u16 temp_r0_5;
-    u16 temp_r0_6;
+    u16 temp_r0_4;
     u16 temp_r0_7;
     u32 temp_r0;
     u32 var_r0_2;
@@ -297,9 +297,9 @@ sw0_1:
             goto block_104;
         }
         for (var_r5_3 = 0; (u32) M2C_FIELD(arg0_c, u16 *, 0x2CC) > var_r5_3; var_r5_3 += 1) {
-                if (sub_DllField_000058D0(M2C_FIELD(arg0_c, s32 *, 0x1C8), var_r5_3) == 0) {
-                    goto block_104;
-                }
+            if (sub_DllField_000058D0(M2C_FIELD(arg0_c, s32 *, 0x1C8), var_r5_3) == 0) {
+                goto block_104;
+            }
         }
         if (sub_DllField_000058D8(*M2C_FIELD(arg0_c, u8 ****, 0x194)) == 0) {
             goto block_104;

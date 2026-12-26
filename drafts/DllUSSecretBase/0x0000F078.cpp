@@ -12,9 +12,10 @@ extern "C" float * sub_DllUSSecretBase_00008FEC(...);
 //! DllUSSecretBase:0x0000F078 sub_DllUSSecretBase_0000F078
 extern "C" int sub_DllUSSecretBase_0000F078(int param_1, int param_2)
 {
+  int param_2_c2 = param_2;
   int a_86_t51;
   int a_86;
-  int param_2_c = param_2;
+  int param_2_c = param_2_c2;
   int param_1_c = param_1;
   float *pfVar1;
   float fVar2;
@@ -28,13 +29,13 @@ extern "C" int sub_DllUSSecretBase_0000F078(int param_1, int param_2)
   *pfVar1 = *pfVar1 + *(float *)(param_1_c_t93 + 0x28);
   pfVar1[1] = pfVar1[1] + *(float *)(param_1_c + 0x2c);
   pfVar1[2] = pfVar1[2] + *(float *)(param_1_c + 0x30);
-  if (!(*(ushort *)(param_1_c + 4) - 0x76 <= 9)) {
+  if (!((uint)*(ushort *)(param_1_c + 4) - 0x76u <= 9u)) {
     fVar2 = 0.25;
   } else {
     fVar2 = 0.5;
   }
   float fStack_14_t13 = rec_18.m_4;
-  *(float *)(param_2_c + 4) = *(float *)(param_2_c + 4) + fStack_14_t13 * fVar2;
+  float held1 = *(float *)(param_2_c + 4);
+  *(float *)(param_2_c + 4) = held1 + fStack_14_t13 * fVar2;
   return param_2_c;
 }
-

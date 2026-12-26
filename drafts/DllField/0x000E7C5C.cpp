@@ -75,7 +75,7 @@ extern "C" s32 sub_DllField_000E7C5C(FieldSlide *self, const FieldSlideHit *in, 
         result = sub_DllField_00064BFC(self, &hit, out, 0);
         break;
     case 4:
-        result = FieldSlide_Move(self, &hit, out, 0);
+        { s32 rc = FieldSlide_Move(self, &hit, out, 0); result = rc; }
         break;
     case 2:
     case 3:

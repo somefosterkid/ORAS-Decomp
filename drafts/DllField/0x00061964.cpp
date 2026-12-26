@@ -24,7 +24,7 @@ extern "C" ushort sub_DllField_00061964(undefined4 param_1,u8 *param_2)
       {
     iVar3 = sub_DllField_000034F8(uVar2);
     if (iVar3 == 0) {
-      sub_DllField_00000330(0,0);
+      sub_DllField_00000330(0, 0, 0);
       return 0;
     }
     uVar1 = (ushort)*(byte *)(iVar3 + 2);
@@ -33,15 +33,15 @@ extern "C" ushort sub_DllField_00061964(undefined4 param_1,u8 *param_2)
   case 1:
       {
     iVar3 = sub_DllField_000034F8(uVar2);
-    if (iVar3 == 0) { sub_DllField_00000330(0,0); return 0; }
+    if (iVar3 == 0) { sub_DllField_00000330(0, 0, 0); return 0; }
     uVar1 = *(ushort *)(iVar3 + 0x10);
       }
       break;
   default:
       {
     uVar1 = 0;
-    sub_DllField_00000330(0,0);
-      }
+    { int k0 = 0; int k1 = 0; sub_DllField_00000330(k0,k1);
+       }}
       break;
   }
   return uVar1;

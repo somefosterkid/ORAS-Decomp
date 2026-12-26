@@ -1,6 +1,7 @@
 //@flags: fpregO2
 //! 0x00314C70 sub_main_00314C70
 #include "types.h"
+#include "Unk_RelPtrCalls.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -182,11 +183,7 @@ extern "C" u8 *sub_main_00314C70(u8 *arg0) {
     temp_r6 = M2C_FIELD(arg0, u8 ***, 4);
     if (temp_r4_2 != M2C_FIELD(arg0, s32 **, 0x174)) {
         temp_r0 = *temp_r4_2;
-        if (temp_r0 != 0) {
-            var_r1 = temp_r0 + temp_r4_2;
-        } else {
-            var_r1 = 0;
-        }
+        var_r1 = (s32 *)((Unk_RelPtr *)(temp_r4_2))->Get();
         M2C_FIELD(*temp_r6, s32 (**)(u8 **, s32 *), 0xC)(temp_r6, var_r1);
         u8 ** temp_r6_in = temp_r6;
         s32 * temp_r4_2_in = temp_r4_2;
@@ -440,7 +437,10 @@ extern "C" u8 *sub_main_00314C70(u8 *arg0) {
         } while ((s32) ((temp_r2_4 >> 2) + 1) > var_r1_5);
     }
     temp_r4 = temp_r3_2 + 4;
-    M2C_FIELD(temp_r3_2, s32 *, 0xC) = (s32) M2C_FIELD(temp_r3_2, s32 *, 8);
+    {
+        s32 *at = &M2C_FIELD(temp_r3_2, s32 *, 0xC);
+        *at = (s32) M2C_FIELD(temp_r3_2, s32 *, 8);
+    }
     temp_r0_20 = M2C_FIELD(temp_r3_2, u8 ***, 4);
     if ((temp_r0_20 != 0) && (M2C_FIELD(temp_r4, s32 *, 4) != 0)) {
         M2C_FIELD(*temp_r0_20, s32 (**)(u8 **), 0xC)(temp_r0_20);

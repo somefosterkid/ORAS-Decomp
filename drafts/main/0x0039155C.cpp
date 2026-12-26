@@ -84,7 +84,9 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" void sub_main_0039155C(u8 *arg0, u8 *arg1, u8 *arg2) {
+static __forceinline void Piece1(u8 *temp_r3, u32 temp_r0_2) { M2C_FIELD ( temp_r3 , u32 * , 8 ) = ( u32 ) ( temp_r0_2 + 0x10 ) ; }
+static __forceinline void Part1(u32 val_1, u8 *temp_r3_1, Vec3 &val_2, u8 *var_ip_1) { u32 temp_r0_2; temp_r0_2 = val_1 ; Piece1 ( temp_r3_1 , temp_r0_2 ) ; if ( temp_r0_2 != 0 ) { M2C_FIELD ( temp_r0_2 , Vec3 * , 0 ) = val_2 ; M2C_FIELD ( ( temp_r0_2 + 8 ) , f32 * , 4 ) = ( f32 ) M2C_FIELD ( ( var_ip_1 + 8 ) , f32 * , 4 ) ; } }
+extern "C" void sub_main_0039155C(u8 *arg0, s32 arg3, u8 *arg1, u8 *arg2) {
     M2C_UNK32 temp_r8_3;
     M2C_UNK32 temp_sb_2;
     s32 temp_r3_2;
@@ -123,7 +125,10 @@ extern "C" void sub_main_0039155C(u8 *arg0, u8 *arg1, u8 *arg2) {
     temp_r4 = M2C_FIELD(arg0, u8 **, 0x34);
     temp_r0 = M2C_FIELD(temp_r4, u32 *, 0x10);
     temp_r3 = temp_r4 + 8;
-    temp_ip = M2C_FIELD(temp_r4, u32 *, 0xC);
+    {
+        u32 rc = M2C_FIELD(temp_r3, u32 *, 4);
+        temp_ip = rc;
+    }
     temp_r5 = temp_r0 - temp_ip;
     if (temp_r0 > temp_ip) {
         var_r0 = (u32) (temp_r5 << 0x1B) >> 0x1F;
@@ -137,16 +142,11 @@ extern "C" void sub_main_0039155C(u8 *arg0, u8 *arg1, u8 *arg2) {
         } while ((s32) ((temp_r5 >> 4) + 1) > var_r0_2);
     }
     M2C_FIELD(temp_r3, u32 *, 8) = temp_ip;
-    temp_r5_2 = M2C_FIELD(arg1, u8 **, 8);
+    temp_r5_2 = M2C_FIELD(arg3, u8 **, 8);
     var_ip = M2C_FIELD(arg1, u8 **, 4);
     if (var_ip != temp_r5_2) {
         do {
-            temp_r0_2 = M2C_FIELD(temp_r3, u32 *, 8);
-            M2C_FIELD(temp_r3, u32 *, 8) = (u32) (temp_r0_2 + 0x10);
-            if (temp_r0_2 != 0) {
-                M2C_FIELD(temp_r0_2, Vec3 *, 0) = M2C_FIELD(var_ip, Vec3 *, 0);
-                M2C_FIELD((temp_r0_2 + 8), f32 *, 4) = (f32) M2C_FIELD((var_ip + 8), f32 *, 4);
-            }
+            Part1(M2C_FIELD(temp_r3, u32 *, 8), temp_r3, M2C_FIELD(var_ip, Vec3 *, 0), var_ip);
             var_ip += 0x10;
         } while (var_ip != temp_r5_2);
     }

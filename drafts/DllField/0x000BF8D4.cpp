@@ -10,7 +10,7 @@ extern "C" __softfp Unk_000BF8D4 *sub_DllField_000BF8D4(Unk_000BF8D4 *self, Unk_
     self->m_54 = b;
     Unk_000BF8D4_Mem *m = self->m_28;
     m->Clear();
-    self->m_50 = sub_DllField_000005E8(sub_DllField_00000660(), v);
+    self->m_50 = sub_DllField_000005E8((s32) sub_DllField_00000660(), v);
     if (self->m_50 != 0) {
         m->f.m_4 = self->m_2c;
         m->f.m_8 = c;

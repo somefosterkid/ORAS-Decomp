@@ -117,39 +117,41 @@ extern "C" s32 sub_main_0032D664(Unk_main_vtable_005DC360 *self, Unk_main_vtable
         banks[3].m_0 = seqInfo->m_4[3];
     }
     for (u32 i = 0; i < 4; i++) {
-        if (self->m_114 == 0 || banks[i].m_4 == 0 || archives[i].m_4 == 0) {
-            u32 fileId = 0xFFFFFFFF;
-            if (sub_main_00152980(self->m_4, banks[i].m_0, &fileId)) {
-                const void *bank = Call1(fileId, self->m_110);
-                banks[i].m_4 = bank;
-                if (bank == 0) {
-                    if (canLoad) {
-                        load = true;
-                        break;
-                    }
-                    continue;
-                }
-                switch (sub_main_00331524(&archives[i], &loaded[i], bank, self->m_4, self->m_110)) {
-                case 0:
-                case 1:
-                    break;
-                case 2:
-                    if (canLoad) {
-                        load = true;
-                    }
-                    break;
-                case -1:
-                    if (canLoad) {
-                        load = true;
-                        break;
-                    }
-                    return 8;
-                case -2:
-                    return 0x12;
-                default:
-                    return 0xFF;
-                }
+        if (self->m_114 != 0 && banks[i].m_4 != 0 && archives[i].m_4 != 0) {
+            continue;
+        }
+        u32 fileId = 0xFFFFFFFF;
+        if (!(sub_main_00152980(self->m_4, banks[i].m_0, &fileId))) {
+            continue;
+        }
+        const void *bank = Call1(fileId, self->m_110);
+        banks[i].m_4 = bank;
+        if (bank == 0) {
+            if (canLoad) {
+                load = true;
+                break;
             }
+            continue;
+        }
+        switch (sub_main_00331524(&archives[i], &loaded[i], bank, self->m_4, self->m_110)) {
+        case 0:
+        case 1:
+            break;
+        case 2:
+            if (canLoad) {
+                load = true;
+            }
+            break;
+        case -1:
+            if (canLoad) {
+                load = true;
+                break;
+            }
+            return 8;
+        case -2:
+            return 0x12;
+        default:
+            return 0xFF;
         }
     }
     const u32 a = self->m_10;
@@ -167,7 +169,6 @@ extern "C" s32 sub_main_0032D664(Unk_main_vtable_005DC360 *self, Unk_main_vtable
         case 2:
         default:
             StartAtBegin(unit, offset);
-            break;
         }
         seqStart.m_4 = unit;
         seqStart.m_8 = offset;

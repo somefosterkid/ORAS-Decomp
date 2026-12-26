@@ -91,16 +91,16 @@ static __forceinline s32 Step1(u8 *arg0, u8 *arg1, f32 arg_s0) {
     s32 word1 = M2C_FIELD(arg1, s32 *, 0xC);
     f32 f10 = M2C_FIELD(arg1, f32 *, 0x10);
     f32 f14 = M2C_FIELD(arg1, f32 *, 0x14);
-    u16 temp_ip = M2C_FIELD(arg0, u16 *, 8);
+    
     f32 f18 = M2C_FIELD(arg1, f32 *, 0x18);
     f32 tol = data_005A4310;
     int kHeld0 = 0;
     u8 *arg0_s = arg0;
-    if (temp_ip != (u16) type1) {
+    if (M2C_FIELD(arg0, u16 *, 8) != (u16) type1) {
         return kHeld0;
     }
     int kHeld1 = 1;
-    if (temp_ip == kHeld0) {
+    if (M2C_FIELD(arg0, u16 *, 8) == kHeld0) {
         if (!(fabsf(M2C_FIELD(arg0_s, f32 *, 0xC) - M2C_BITWISE(f32, word1)) > data_005A4310) && !(fabsf(M2C_FIELD(arg0_s, f32 *, 0x10) - f10) > arg_s0) && !(fabsf(M2C_FIELD(arg0_s, f32 *, 0x14) - f14) > data_005A4310)) {
             return kHeld1;
         }

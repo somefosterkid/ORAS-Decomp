@@ -26,6 +26,7 @@ static __forceinline void Scale(Vec3 &out, const Vec3 &v, f32 s) {
 }
 
 static __forceinline void Part1(Vec3 *obj1) { obj1-> x = 2.0f ; obj1-> y = 0.001f ; obj1-> z = 2.0f ; }
+static __forceinline void Step1(Unk_DllSparring_12D38_Spawned *obj, Unk_DllSparring_12D38 *self) { obj -> m_AC = 5 ; obj -> m_A8 = self ; obj -> vf5C ( Vec3Init ( 0.5f , 0.5f , 0.5f ) ) ; }
 extern "C" s32 sub_DllSparring_00012D38(Unk_DllSparring_12D38 *self, Unk_DllSparring_12D38_Arg *arg) {
     Unk_DllSparring_12D38_Work *work;
     s32 index;
@@ -56,9 +57,7 @@ extern "C" s32 sub_DllSparring_00012D38(Unk_DllSparring_12D38 *self, Unk_DllSpar
             index = sub_DllSparring_0000D9CC(work->m_4, 3, 0);
             obj = sub_DllSparring_0000AF50(work->m_4, 3, index);
             sub_DllSparring_0000D690(obj, &self->m_10, work->m_8, 0x69, 0, 0x32, 1);
-            obj->m_AC = 5;
-            obj->m_A8 = self;
-            obj->vf5C(Vec3Init(0.5f, 0.5f, 0.5f));
+            Step1(obj, self);
             self->m_138 = self->vf34();
             self->m_144 = self->vf48();
             sub_DllSparring_0000A828(work->m_4, 0x26, 0)->vf98(0);

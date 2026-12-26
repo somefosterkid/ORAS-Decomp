@@ -40,12 +40,18 @@ static __forceinline void StartFade(Unk_DllField_9E060 *self, f32 value)
 {
     Unk_DllField_9E060_Fade fade;
     fade.m_0 = 0x1E;
-    fade.m_4 = Vec3Init(1.0f, 1.0f, 1.0f);
+    {
+        f32 arg1_2 = 1.0f;
+        f32 arg1_1 = 1.0f;
+        f32 arg1_0 = 1.0f;
+        fade.m_4 = Vec3Init(arg1_0, arg1_1, arg1_2);
+    }
     fade.m_10 = value;
     fade.m_14 = 0x30000;
     void *camera = self->m_60->m_34;
     sub_DllField_00004C00(camera, &fade.m_4, Pass(Vec3Init(0.0f, 0.0f, 0.0f)), fade.m_10, (f32)fade.m_0);
-    sub_DllField_00004C08(self->m_178, 1, &fade);
+    Unk_DllField_9E060 *self_s = self;
+    sub_DllField_00004C08(self_s->m_178, 1, &fade);
 }
 
 static __forceinline void Piece1(Unk_DllField_9E060 *self, Unk_DllField_9E060_Setup1d4 setup, Unk_main_Heap *heap) { void * view = self -> m_100 -> m_5c ; setup . m_24 = view ; self -> m_1d4 = new ( heap ) Unk_DllField_9E060_Part1d4 ; }
@@ -84,8 +90,9 @@ extern "C" s32 sub_DllField_0009DBB8(Unk_DllField_9E060 *self, s32 state)
             setup.m_10 = sub_DllField_000004F0(self->m_60);
             Unk_main_Heap *heap = self->m_4;
             setup.m_14 = self->m_164;
+            Unk_DllField_9E060 * self_in = self;
             setup.m_18 = self->m_60->m_1c->m_20;
-            setup.m_1c = self->m_10c;
+            setup.m_1c = self_in->m_10c;
             setup.m_20 = self->m_104;
             setup.m_28 = self->m_60;
             Piece1(self, setup, heap);

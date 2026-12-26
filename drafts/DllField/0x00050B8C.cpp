@@ -19,7 +19,7 @@ extern "C" int sub_DllField_00050B8C(undefined4 param_1,u8 *param_2)
     int iVar1;
     Unk_f_DllField_000D8FC4_Arg0 *a0;
     uint uVar2;
-    float afStack_18 [4];
+    float afStack_18 [3];
     uVar2 = ihget_llField_00050B8C_0_c(param_2);
     iVar1 = sub_DllField_00001048();
     a0 = (Unk_f_DllField_000D8FC4_Arg0 *) sub_DllField_000D9F54 (*(undefined4 *)(*(int *)(ihget_llField_00050B8C_1_c(iVar1) + 0x48) + 0x170),(u16)uVar2);

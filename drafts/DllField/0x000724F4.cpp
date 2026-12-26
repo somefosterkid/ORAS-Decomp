@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x000724F4 sub_DllField_000724F4
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -41,10 +42,11 @@ static __forceinline void Step1(Unk_DllField_vtable_0010A998 *self) {
     ClearIfSet(self, kHeld5);
     ClearIfSet(self, 0x15);
     self->m_1c8 = 0;
-    ClearIfSet(self, 6);
+    Unk_DllField_vtable_0010A998 *self_s = self;
+    ClearIfSet(self_s, 6);
     var_r4 = 0;
     do {
-        ClearIfSet(self, data_DllField_000FA8B8[var_r4]);
+        ClearIfSet(self_s, data_DllField_000FA8B8[var_r4]);
         var_r4 += 1;
     } while (var_r4 < 6U);
 }

@@ -36,7 +36,7 @@ static inline s32 FieldSlide_Stopped(const FieldSlide *self) {
     return 1;
 }
 
-extern "C" s32 sub_DllField_000E8870(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out) {
+extern "C" s32 sub_DllField_000E8870(s32 arg0, FieldSlide * self, FieldSlideHit * out, const FieldSlideHit * in) {
     s32 kind;
     s32 ret = 0;
     switch (self->m_14) {

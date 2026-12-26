@@ -107,8 +107,10 @@ static __forceinline u8 * Step1(u8 *arg0_c, s32 var_r1) {
     return temp_r4;
 }
 extern "C" s32 sub_DllPoke3Select_00001A7C(u8 *arg0, s32 arg1) {
+    u8 *arg0_s = arg0;
     
     u8 * arg0_c_self = arg0;
+    u8 *arg0_c_self_s = arg0_c_self;
     s32 temp_r0_3;
     s32 temp_r0_3_c;
     s32 temp_r7;
@@ -124,15 +126,15 @@ extern "C" s32 sub_DllPoke3Select_00001A7C(u8 *arg0, s32 arg1) {
     for (;;) {
         if ((&data_DllPoke3Select_00007394)[var_r1] == arg1) {
             if (M2C_FIELD(arg0_c_self, s32 *, 0xB4) == var_r1) {
-                temp_r4 = Step1(arg0, var_r1);
+                temp_r4 = Step1(arg0_s, var_r1);
                 temp_r0 = M2C_FIELD(temp_r4, u8 ***, 0x8C);
                 temp_r0_c = temp_r0;
                 M2C_FIELD(*temp_r0_c, s32 (**)(u8 **, s32, f32), 0xD4)(temp_r0_c, 0, 1.0f);
                 temp_r0_2 = M2C_FIELD(temp_r4, u8 ***, 0x8C);
                 M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32, f32), 0xCC)(temp_r0_2, 0, 0.0f);
-                temp_r0_3 = sub_DllPoke3Select_00002858(M2C_FIELD(arg0_c_self, s32 *, 0x80), (u8) (var_r1 + 4));
+                temp_r0_3 = sub_DllPoke3Select_00002858(M2C_FIELD(arg0_c_self_s, s32 *, 0x80), (u8) (var_r1 + 4));
                 temp_r0_3_c = temp_r0_3;
-                temp_r4_2 = M2C_FIELD(arg0_c_self, u8 **, 0xA8);
+                temp_r4_2 = M2C_FIELD(arg0_c_self_s, u8 **, 0xA8);
                 temp_r7 = temp_r0_3_c;
                 temp_sb = temp_r0_3_c + 0xC;
                 temp_r8 = (u32) M2C_FIELD(&data_DllPoke3Select_00007354, f32 *, 0xC);
@@ -144,8 +146,8 @@ extern "C" s32 sub_DllPoke3Select_00001A7C(u8 *arg0, s32 arg1) {
                     s8 *at_0 = &M2C_FIELD(temp_r4_2, s8 *, 0x20);
                     *at_0 = 1;
                 }
-                M2C_FIELD(arg0_c_self, u8 *, 0xBC) = 3U;
-                M2C_FIELD(arg0_c_self, s32 *, 0xB4) = var_r1;
+                M2C_FIELD(arg0_c_self_s, u8 *, 0xBC) = 3U;
+                M2C_FIELD(arg0_c_self_s, s32 *, 0xB4) = var_r1;
             } else {
                 sub_DllPoke3Select_000028F0();
             }

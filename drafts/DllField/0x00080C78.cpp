@@ -25,7 +25,7 @@ static __forceinline void *GetAt(Unk_DllField_this_00043B04 *self, u32 i) {
         return self->m_C->GetEntry(i_in);
     }
     if (!(self->m_C->GetCount() > 0)) {
-        sub_DllField_00000330(0, 0, 0);
+        { s32 arg1_0 = 0; s32 arg1_1 = 0; s32 arg1_2 = 0; sub_DllField_00000330(arg1_0, arg1_1, arg1_2); }
     }
     if (!((s32)self->m_C->GetCount() > 0)) {
         sub_DllField_00000330(0, 0, 0);
@@ -43,8 +43,9 @@ static __forceinline void *GetRes(Unk_DllField_this_00043B04 *self) {
     return 0;
 }
 
+static __forceinline f32 Value1(f32 a_1, f32 b_1) { if (a_1 > b_1) return a_1; return b_1; }
 static __forceinline f32 Max(f32 a, f32 b) {
-    return a > b ? a : b;
+    return Value1(a, b);
 }
 
 static __forceinline void Step1(Unk_DllField_this_00080C78 * &self, void *res) {
@@ -61,17 +62,20 @@ static __forceinline void Step1(Unk_DllField_this_00080C78 * &self, void *res) {
     }
 }
 extern "C" __softfp void sub_DllField_00080C78(Unk_DllField_this_00080C78 *self, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5, f32 a6, Unk_DllField_OwnerArg_00080C78 owner, u32 a9, u32 a10, f32 a11, s32 a12, f32 a13, u32 a14, s32 a15, s32 a16, f32 a17) {
+  u32 a1_l = a1;
     self->m_1A8 = a11;
     self->m_1B8 = a6;
     {
-        f32 *g_1bc = &self->m_1BC;
-        (*g_1bc) = a5;
+        {
+            f32 *g_1bc = &self->m_1BC;
+            (*g_1bc) = a5;
+        }
         self->m_1C4 = 0;
         self->m_1C0 = 0;
         self->m_1C8 = 0;
         self->m_1C1 = 0;
         self->m_1D4 = a4;
-        self->m_1D0 = a1;
+        self->m_1D0 = a1_l;
         self->m_1CC = 0;
         self->m_1D8 = self->m_1D4 != 0;
         self->m_214 = 1;
@@ -95,7 +99,7 @@ extern "C" __softfp void sub_DllField_00080C78(Unk_DllField_this_00080C78 *self,
             if (mode) {
                 mode = 5;
             }
-            sub_DllField_00043B68(&self->m_1F4, owner, self->m_1BC, a1, 0, a2, a3, mode, 8, a17);
+            sub_DllField_00043B68(&self->m_1F4, owner, self->m_1BC, a1_l, 0, a2, a3, mode, 8, a17);
         }
         sub_DllField_00043DE0(&self->m_1F4, a10);
         if (self->m_1D8) {

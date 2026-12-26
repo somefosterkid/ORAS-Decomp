@@ -1,3 +1,4 @@
+//@flags: O2
 //! DllPssCharaMenu:0x00002914 sub_DllPssCharaMenu_00002914
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -85,11 +86,13 @@ extern "C" s32 sub_DllPssCharaMenu_00000520(void);
 extern "C" s32 sub_DllPssCharaMenu_00002914(u8 *arg0, s32 arg1) {
     s32 (***temp_r0)();
 
-    M2C_FIELD(arg0, s8 *, 0xBE) = 0;
-    if (M2C_FIELD(arg0, s32 (****)(), 0x84) == 0) {
+    s32 temp_r1 = M2C_FIELD(arg0, s32 *, 0x84);
+    s8 zero = 0;
+    M2C_FIELD(arg0, s8 *, 0xBE) = zero;
+    if (temp_r1 == 0) {
         goto block_14;
     }
-    { s8 *at_1 = &M2C_FIELD(arg0, s8 *, 0xB5); *at_1 = 0; }
+    { s8 *at_1 = &M2C_FIELD(arg0, s8 *, 0xB5); *at_1 = zero; }
     if (M2C_FIELD(arg0, s32 *, 0xEC) == 0) {
         goto block_3;
     }

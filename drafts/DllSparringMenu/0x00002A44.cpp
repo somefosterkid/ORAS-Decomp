@@ -90,7 +90,6 @@ extern "C" s32 sub_DllSparringMenu_000001A8(...);
 extern "C" s32 sub_DllSparringMenu_000001B0(...);
 extern "C" s32 sub_DllSparringMenu_000001B8(s32, int);
 extern "C" s32 sub_DllSparringMenu_000001C0(...);
-extern "C" f32 sub_DllSparringMenu_000001E0(f32 *, f32, s32, s32);
 extern "C" s32 sub_DllSparringMenu_000001E8(...);
 extern "C" f32 sub_DllSparringMenu_000001F0(f32, f32);
 extern "C" s32 sub_DllSparringMenu_000001F8(...);
@@ -131,9 +130,20 @@ extern s32 data_DllSparringMenu_000061D8;
 extern s32 data_DllSparringMenu_000061F0;
 extern s32 data_DllSparringMenu_000068C4;
 extern s32 data_DllSparringMenu_000068F4;
-
+extern "C" f32 sub_DllSparringMenu_000001E0(f32 *, f32);
+static __forceinline u8 * Step1(s32 arg1, u8 *arg0_c, u8 *temp_r5, const s32 &k, const s32 &k_2) {
+    u8 *temp_r5_2;
+    sub_DllSparringMenu_00000190(M2C_FIELD(temp_r5, s32 *, 4), k, k_2, 0);
+        {
+            const int &k2 = 2;
+            s32 arg2_1 = 4;
+            sub_DllSparringMenu_00000198(M2C_FIELD(temp_r5, s32 *, 4), arg2_1, k2, 1, 1);
+        }
+        temp_r5_2 = arg0_c + (arg1 * 0x14);
+    return temp_r5_2;
+}
 extern "C" void sub_DllSparringMenu_00002A44(u8 *arg0, s32 arg1) {
-    u8 *arg0_c = arg0;
+    u8 *arg0_c;
     s32 sp12;
     s32 sp13;
     s32 sp1A;
@@ -143,7 +153,6 @@ extern "C" void sub_DllSparringMenu_00002A44(u8 *arg0, s32 arg1) {
     u16 sp10;
     f32 sp14;
     u8 sp18;
-    /* compiler-managed */
     f32 temp_s0;
     f32 temp_s16;
     s32 temp_r5_3;
@@ -159,6 +168,11 @@ extern "C" void sub_DllSparringMenu_00002A44(u8 *arg0, s32 arg1) {
     u8 *temp_r5;
     u8 *temp_r5_2;
     u8 *temp_sl;
+    s32 var_r7;
+    s32 val;
+    u16 val_2;
+    f32 k_4;
+    arg0_c = arg0;
     temp_r0 = *M2C_FIELD(arg0_c, u8 ***, 0x28);
     {
         s32 rc = M2C_FIELD(temp_r0, s32 *, 4);
@@ -174,9 +188,7 @@ extern "C" void sub_DllSparringMenu_00002A44(u8 *arg0, s32 arg1) {
         temp_r5 = *M2C_FIELD(arg0_c, u8 ***, 0x28);
         const s32 &k = 4;
         const s32 &k_2 = 2;
-        sub_DllSparringMenu_00000190(M2C_FIELD(temp_r5, s32 *, 4), k, k_2, 0);
-        sub_DllSparringMenu_00000198(M2C_FIELD(temp_r5, s32 *, 4), 4, 2, 1, 1);
-        temp_r5_2 = arg0_c + (arg1 * 0x14);
+        temp_r5_2 = Step1(arg1, arg0_c, temp_r5, k, k_2);
         if (M2C_FIELD(temp_r5_2, s32 *, 0x74) == 0) {
             goto block_9;
         }
@@ -246,7 +258,6 @@ block_13:
     }
 block_16:
     if (M2C_FIELD(arg0_c, u16 *, 0x10C) != 7) {
-        s32 var_r7;
         var_r5 = 0;
         temp_sl = (u8 *)((s32 *)((u8 *)(&data_DllSparringMenu_000068C4) + 0x18));
         do {
@@ -268,10 +279,10 @@ block_21:
             var_r5 += 1;
         } while (var_r5 <= 5);
 block_23:
-        s32 val = (s32) ((u32) (M2C_FIELD(arg0_c, u16 *, 0x10A) * 0x8889) >> 0x15);
+        val = (s32) ((u32) (M2C_FIELD(arg0_c, u16 *, 0x10A) * 0x8889) >> 0x15);
         sub_DllSparringMenu_000001E8(sp8, 0, val, 1, 0, 1);
         {
-            u16 val_2 = M2C_FIELD(arg0_c, u16 *, 0x10A);
+            val_2 = M2C_FIELD(arg0_c, u16 *, 0x10A);
             const s32 &k_5 = 0x88888889;
             sub_DllSparringMenu_000001E8(sp8, 1, M2C_FIELD(arg0_c, u16 *, 0x10A) + (((u32) MULTU_HI(k_5, val_2) >> 5) * -0x3C), 2, 2, 1);
         }
@@ -289,14 +300,14 @@ block_23:
     goto block_23;
 block_26:
     sub_DllSparringMenu_00000200(sp8, 0, 0x1F8, 1);
-    temp_s16 = sub_DllSparringMenu_000001E0(&sp14, temp_s0, 0, 0);
-    f32 k_4 = 0.016666668f;
+    temp_s16 = sub_DllSparringMenu_000001E0(&sp14, temp_s0);
+    k_4 = 0.016666668f;
     sub_DllSparringMenu_000001E8(sp8, 0, (s32) (u32) (sp14 * k_4), 1, 0, 1);
     sub_DllSparringMenu_000001E8(sp8, 1, (s32) (u32) sub_DllSparringMenu_000001F0(sp14, 60.0f), 2, 2, 1);
     sub_DllSparringMenu_000001E8(sp8, 2, (s32) (u32) (temp_s16 * 10.0f), 1, 0, 1);
     sub_DllSparringMenu_000001A0(sp8, M2C_FIELD(arg0_c, s32 *, 0xC), 0x4A);
     sub_DllSparringMenu_000001F8(sp8, 0, 0x1FF, M2C_FIELD(arg0_c, s32 *, 0xC));
-    CopyBlockTo<u32, 3>((u32 *) &M2C_FIELD(&sp18, s32 *, 0), (const u32 *) &M2C_FIELD(&data_DllSparringMenu_000068F4, s32 *, 0));
+    M2C_FIELD(&sp18, s32 *, 0) = M2C_FIELD(&data_DllSparringMenu_000068F4, s32 *, 0);
     sub_DllSparringMenu_000004C0(M2C_FIELD(arg0_c, s32 *, 4), M2C_FIELD(arg0_c, s32 *, 0x50), &sp10, M2C_FIELD(arg0_c, s8 *, 0x70));
     sp18 = sp10;
     sp1A = sp12;

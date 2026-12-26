@@ -49,6 +49,8 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
+static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
+static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -114,10 +116,15 @@ extern "C" void sub_DllField_000811E0(u8 *arg0, u8 *arg1, f32 *arg2, u8 *arg3) {
     if (temp_s1 > 0.0f) {
         temp_s0 = 1.0f / sqrtf(temp_s1);
         temp_s0_c = temp_s0;
-        { f32 *at_0 = &M2C_FIELD(arg3, f32 *, 0); *at_0 = (f32) (temp_s2 * temp_s0_c); }
-        u8 *part = arg3 + 0x4;
-        M2C_FIELD(part, f32 *, 0x0) = (f32) (temp_s4 * temp_s0_c);
-        var_s0 = M2C_FIELD(part, f32 *, 0x4) * temp_s0_c;
+        M2C_FIELD(arg3, f32 *, 0) = (f32) (temp_s2 * temp_s0_c);
+        {
+            {
+                f32 *at = &M2C_FIELD(arg3, f32 *, 4);
+                *at = (f32) (temp_s4 * temp_s0_c);
+            }
+        }
+        var_s0 = M2C_FIELD(arg3, f32 *, 8) * temp_s0_c;
+        M2C_FIELD(arg3, f32 *, 8) = var_s0;
     } else {
         if (!(var_s16 >= 0.0f)) {
             *arg2 = data_005A5730;
@@ -126,6 +133,6 @@ extern "C" void sub_DllField_000811E0(u8 *arg0, u8 *arg1, f32 *arg2, u8 *arg3) {
         }
         M2C_FIELD(arg3, f32 *, 4) = 1.0f;
         M2C_FIELD(arg3, f32 *, 0) = 0.0f;
+        M2C_FIELD(arg3, f32 *, 8) = var_s0;
     }
-    { f32 *at_3 = &M2C_FIELD(arg3, f32 *, 8); *at_3 = var_s0; }
 }

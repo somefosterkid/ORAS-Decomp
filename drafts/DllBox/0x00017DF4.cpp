@@ -107,7 +107,8 @@ extern "C" void sub_DllBox_00017DF4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     u32 var_r5;
     u8 *temp_r0;
     const int kHeld1DE = 0x1DE;
-    sub_DllBox_00000348(M2C_FIELD(arg0, s32 *, 4), 2, arg2, 0);
+    s32 held1 = M2C_FIELD(arg0, s32 *, 4);
+    sub_DllBox_00000348(held1, 2, arg2, 0);
     const s32 &k_6 = 2;
     const s32 &k_7 = 0x1E0;
     sub_DllBox_00000390(&spC, M2C_FIELD(arg0, s32 *, 4), k_6, k_7);
@@ -146,9 +147,8 @@ extern "C" void sub_DllBox_00017DF4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
         const s32 &k_12 = 2;
         sub_DllBox_00000390(&sp24, M2C_FIELD(arg0, s32 *, 4), k_12, temp_r8);
         sub_DllBox_00000410(M2C_FIELD(arg0, s32 *, 4), 2, -1, temp_r8, 2);
-        u8 * arg0_in = arg0;
-        sub_DllBox_00000398(M2C_FIELD(arg0_in, s32 *, 4), k_6, temp_r8, &sp24);
-        sub_DllBox_000001B8(M2C_FIELD(arg0_in, void **, 4), 2, *temp_r7_2, 0);
+        sub_DllBox_00000398(M2C_FIELD(arg0, s32 *, 4), k_6, temp_r8, &sp24);
+        sub_DllBox_000001B8(M2C_FIELD(arg0, void **, 4), 2, *temp_r7_2, 0);
         var_r5 += 1;
     } while (var_r5 < 0x1EU);
     temp_r0 = arg1 + 0x400 + 4;

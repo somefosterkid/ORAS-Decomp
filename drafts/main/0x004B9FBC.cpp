@@ -18,6 +18,7 @@ static __forceinline const Unk_NameTreeNode * Step1(const char *name, u32 length
     return node;
 }
 extern "C" u32 sub_main_004B9FBC(const Unk_NameTree *tree, const char *name, u32 length) {
+    const char *name_s = name;
     const Unk_NameTreeNode *nodes = tree->m_nodes;
     const Unk_NameTreeNode *node = &nodes[nodes->m_left];
     if (tree->m_num == 0) {
@@ -28,7 +29,7 @@ extern "C" u32 sub_main_004B9FBC(const Unk_NameTree *tree, const char *name, u32
         parent = node;
         u32 bit = node->m_refBit;
         u32 byte = bit >> 3;
-        node = Step1(name, length, nodes, node, parent, bit, byte);
+        node = Step1(name_s, length, nodes, node, parent, bit, byte);
     }
     if (node->m_name == 0 || sub_main_003024B4(node->m_name, name) != 0) {
         return 0xFFFF;

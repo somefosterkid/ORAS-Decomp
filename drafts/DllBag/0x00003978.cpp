@@ -120,6 +120,15 @@ extern "C" s32 sub_DllBag_0000C990(s32, int);
 
 
 
+static inline void TwinHeld(u8 * arg0, int kHeld)
+{
+    {
+        s32 one = 1;
+        sub_DllBag_00000270(2, 0, kHeld, 0);
+        M2C_FIELD(arg0, s32 *, 0x48) = one;
+    }
+}
+
 extern "C" s32 sub_DllBag_00003978(u8 *arg0) {
     s32 temp_r0_4;
     s32 temp_r1;
@@ -220,11 +229,7 @@ sw2_4:
     M2C_FIELD(*pm8, s16 *, 0x42) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0x4D;
-    {
-        s32 one = 1;
-        sub_DllBag_00000270(2, 0, 8, 0);
-        M2C_FIELD(arg0, s32 *, 0x48) = one;
-    }
+    TwinHeld(arg0, 8);
     return 2;
 sw2_5:
     sub_DllBag_0000ACAC(arg0, -1);

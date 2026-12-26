@@ -102,6 +102,7 @@ extern "C" s32 sub_DllReport_00001B58(u8 *);
 
 
 
+static __forceinline void Piece1(u8 *arg0, s32 val1) { { s32 * at_5 = & M2C_FIELD ( arg0 , s32 * , 0xA4 ) ; * at_5 = val1 ; } }
 extern "C" s32 sub_DllReport_00001E14(u8 *arg0) {
     u8 *arg0_s = arg0;
     s32 temp_r0;
@@ -128,11 +129,8 @@ extern "C" s32 sub_DllReport_00001E14(u8 *arg0) {
             return 0xA;
         }
         M2C_FIELD(arg0, s32 *, 0x50) = 0xD;
-        {
-            s32 *at_5 = &M2C_FIELD(arg0, s32 *, 0xA4);
-            *at_5 = 0x1E;
-        }
-        int kHeld5_in_2 = kHeld5;
+        Piece1(arg0, 0x0);
+        int kHeld5_in_2 = kHeld5_in;
         M2C_FIELD(arg0, s8 *, 0x44) = 0;
         {
             {
@@ -174,5 +172,5 @@ extern "C" s32 sub_DllReport_00001E14(u8 *arg0) {
         M2C_FIELD(arg0, s8 *, 0xA0) = 1;
         M2C_FIELD(arg0_s, s32 *, 0xA4) = 0x1E;
     }
-    return kHeld5;
+    return kHeld5_in;
 }

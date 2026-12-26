@@ -90,8 +90,8 @@ extern s32 sub_main_001FC2FC;
 static __forceinline void Put0(s32 * &t0, s32 &t1, s32 * v0, s32 v1) { t1 = v1; t0 = v0; }
 static __forceinline void Call1(s32 * const &a0, s32 * const &a1, s32 * const &a2, s32 * const &a3) { sub_main_00303F80(a0, a1, a2, a3); }
 extern "C" void sub_main_004FB254(void) {
-    s32 * arg1_2 = (s32 *) (&data_005B065C);
-    Put0(M2C_FIELD(&data_0068A668, s32 **, 0), M2C_FIELD(&data_0068A668, s32 *, 4), arg1_2, (s32) (0));
+    
+    Put0(M2C_FIELD(&data_0068A668, s32 **, 0), M2C_FIELD(&data_0068A668, s32 *, 4), ((s32 *) (&data_005B065C)), (s32) (0));
     {
         s8 *at_2 = &M2C_FIELD(&data_0068A668, s8 *, 8);
         *at_2 = 0;

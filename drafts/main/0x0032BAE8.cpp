@@ -86,8 +86,8 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern "C" f32 sub_main_001911E8(float, float);
 
 extern "C" void sub_main_0032BAE8(u8 *arg0, u8 *arg1, u8 *arg2, f32 *arg3, f32 arg_s0, s32 *arg4) {
-  f32 * arg3_l = arg3;
-  u8 * arg1_l = arg1;
+    f32 * arg3_l = arg3;
+    u8 * arg1_l = arg1;
     s32 *arg4_c = arg4;
     f32 arg_s0_c = arg_s0;
     f32 temp_s2;
@@ -96,7 +96,6 @@ extern "C" void sub_main_0032BAE8(u8 *arg0, u8 *arg1, u8 *arg2, f32 *arg3, f32 a
     f32 var_s0;
     s32 temp_s17;
     u8 temp_r0;
-
     temp_s3 = M2C_FIELD(arg1_l, f32 *, 0x4C);
     temp_s17 = M2C_FIELD(arg0, s32 *, 0x1C);
     var_s0 = 1.0f;
@@ -104,9 +103,11 @@ extern "C" void sub_main_0032BAE8(u8 *arg0, u8 *arg1, u8 *arg2, f32 *arg3, f32 a
     temp_s2 = M2C_FIELD(arg2, f32 *, 0x24);
     temp_r0 = M2C_FIELD(arg2, u8 *, 0x28);
     if (arg_s0_c > temp_s3) {
-        if (temp_r0 == 1) {
+        switch (temp_r0) {
+        case 1:
             var_s0 = sub_main_001911E8(temp_s2, (arg_s0_c - temp_s3) / temp_s4);
-        } else {
+            break;
+        default:
             if (temp_r0 == 2) {
                 var_s0 = 1.0f - (((arg_s0_c - temp_s3) / temp_s4) * (1.0f - temp_s2));
                 if (!(var_s0 >= 0.0f)) {

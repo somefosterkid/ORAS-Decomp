@@ -86,7 +86,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" s32 sub_DllField_00000328(int, int, int, s32);
 extern "C" u32 sub_DllField_00000EB8(void *a, s32);
-extern "C" u32 sub_DllField_00001B10(u8 **);
+extern "C" u32 sub_DllField_00001B10(u8 **, s32, s32);
 extern "C" s32 sub_DllField_0002E534(Unk_DllField_vtable_00107794 *self, s32);
 
 
@@ -98,10 +98,10 @@ extern "C" s32 sub_DllField_0002E460(Unk_DllField_vtable_00107794 *self, s32 arg
     u32 var_r4;
     u8 **temp_r0_3;
     u8 *temp_r8;
-
     temp_r0 = M2C_FIELD(self_c, s32 *, 0x28);
     temp_r8 = M2C_FIELD(arg1, u8 **, 0x48);
-    switch (temp_r0) {                              /* irregular */
+    switch (temp_r0) {
+        /* irregular */
     case 2:
         var_r0 = 1;
         break;
@@ -117,14 +117,16 @@ block_8:
         var_r0 = 0;
         break;
     case 1:
-        temp_r0_2 = sub_DllField_00001B10(M2C_FIELD(self_c, u8 ***, 0x3C));
+        temp_r0_2 = sub_DllField_00001B10(M2C_FIELD(self_c, u8 ***, 0x3C), arg1, 0);
+        s64 h1 = (s64) temp_r0_2;
         var_r4 = 0;
-        if ((s32)((s64) temp_r0_2) > (s32)0) {
+        if ((s32)(h1) > (s32)0) {
 loop_13:
             temp_r0_3 = M2C_FIELD(self_c, u8 ***, 0x3C);
             if (M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, u32), 0xF4)(temp_r0_3, var_r4) != 0) {
                 var_r4 += 1;
-                if (temp_r0_2 <= var_r4) {
+                u32 h0 = temp_r0_2;
+                if (h0 <= var_r4) {
                     goto block_15;
                 }
                 goto loop_13;

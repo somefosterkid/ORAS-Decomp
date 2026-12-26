@@ -9,7 +9,7 @@ extern "C" void sub_main_00108D40(void *mgr, void *event);
 extern "C" Unk_main_Heap *sub_main_0012BC9C(void *mgr);
 extern "C" void *sub_main_0012BAFC(void *heap, s32 size);
 extern "C" void *sub_main_0012BCA4(s32 id);
-extern "C" void sub_main_00139DA4(void *p);
+extern "C" void sub_main_00139DA4(void);
 extern "C" void sub_main_0016A720(void *p, s32 id);
 extern "C" void sub_main_0019C348(void *ctx, s32 a1);
 extern "C" void sub_main_0019C4D8(void *ctx, u16 a1, s32 a2, s32 a3);
@@ -60,7 +60,16 @@ static __forceinline u16 GetId(const Unk_003E9344_Sub120 &sub) {
 
 static __forceinline void Part1(Unk_003E9344_Item *obj1, Unk_003E9344_Sub120 &val_1) { obj1 -> m_0 = GetId ( val_1 ) ; }
 extern "C" s32 sub_main_003E9344(Unk_003E9344_Self *self, Unk_003E9344_Ctx *ctx) {
-    s32 result = 0;
+    s32 result;
+    void *heap;
+    s32 found;
+    void *arg1_3;
+    void *mgr;
+    u16 id;
+    s32 value;
+    s32 kind;
+    void *words;
+    result = 0;
     switch (self->m_20) {
     case 0:
         if (self->m_1C == 0) {
@@ -70,10 +79,10 @@ extern "C" s32 sub_main_003E9344(Unk_003E9344_Self *self, Unk_003E9344_Ctx *ctx)
         break;
     case 1:
         {
-            void *heap = sub_main_0012BCA4(8);
+            heap = sub_main_0012BCA4(8);
             if (self->m_30 == 0) {
                 sub_main_0044FF04(0xA);
-                s32 found = sub_main_004EA14C(&ctx->m_1C->m_0->m_3418);
+                found = sub_main_004EA14C(&ctx->m_1C->m_0->m_3418);
                 if (found == 0) {
                     sub_main_00462B38(&ctx->m_1C->m_0->m_3418, 1);
                     sub_main_00478B60(0x15, 0, 0, 0);
@@ -89,7 +98,7 @@ extern "C" s32 sub_main_003E9344(Unk_003E9344_Self *self, Unk_003E9344_Ctx *ctx)
                     sub_main_00467458(&ctx->m_1C->m_0->m_13648, &req, 1);
                 }
                 sub_main_0016A720(&ctx->m_1C->m_0->m_1C8D4, 0xAB);
-                void * arg1_3 = ctx->m_1C;
+                arg1_3 = ctx->m_1C;
                 sub_main_004698D8(0x44, 0, ctx->m_1C->m_14, arg1_3, 0);
                 self->m_30 = (Unk_003E9344_Item *)sub_main_0012BAFC(heap, sizeof(Unk_003E9344_Item));
                 Part1(self->m_30, ctx->m_1C->m_120);
@@ -123,7 +132,7 @@ extern "C" s32 sub_main_003E9344(Unk_003E9344_Self *self, Unk_003E9344_Ctx *ctx)
         }
     case 2:
         {
-            void *mgr = ctx->m_18;
+            mgr = ctx->m_18;
             sub_main_00108D40(mgr, new (sub_main_0012BC9C(mgr)) Unk_main_vtable_005DF124(sub_main_0012BC9C(mgr)));
             self->m_20 = 3;
             break;
@@ -150,8 +159,8 @@ extern "C" s32 sub_main_003E9344(Unk_003E9344_Self *self, Unk_003E9344_Ctx *ctx)
         break;
     case 6:
         {
-            u16 id = self->m_30->m_2E;
-            s32 value = self->m_30->m_30;
+            id = self->m_30->m_2E;
+            value = self->m_30->m_30;
             sub_main_0040570C(ctx->m_4C, 1);
             sub_main_0019C4D8(ctx, id, 0xCF, value);
             self->m_20 = 7;
@@ -159,7 +168,7 @@ extern "C" s32 sub_main_003E9344(Unk_003E9344_Self *self, Unk_003E9344_Ctx *ctx)
         }
     case 7:
         {
-            s32 kind = GetKind(ctx->m_1C->m_1D0);
+            kind = GetKind(ctx->m_1C->m_1D0);
             if (kind == 0) {
                 if (self->m_1C != 0) {
                     SetVisible(self->m_1C->m_0, false);
@@ -167,7 +176,7 @@ extern "C" s32 sub_main_003E9344(Unk_003E9344_Self *self, Unk_003E9344_Ctx *ctx)
                 self->m_20 = 8;
             } else {
                 if (((s32) (self->m_30->m_34)) >= 0 && kind == 4) {
-                    void *words = &ctx->m_1C->m_0->m_13140;
+                    words = &ctx->m_1C->m_0->m_13140;
                     sub_main_00406E94(words, ((s32) (self->m_30->m_34)));
                     sub_main_00406E94(words, self->m_30->m_3C);
                     sub_main_00478B60(0x104, 0x217, self->m_30->m_38, 0);
@@ -184,9 +193,6 @@ extern "C" s32 sub_main_003E9344(Unk_003E9344_Self *self, Unk_003E9344_Ctx *ctx)
             sub_main_0019C348(ctx, 0);
         }
         switch (self->m_30->m_28) {
-        default:
-            sub_00126174(0, 0, 0);
-            break;
         case 1:
             sub_main_00462CC0(&ctx->m_1C->m_0->m_3418, 1);
             sub_main_0016A720(&ctx->m_1C->m_0->m_1C8D4, 0xAD);
@@ -200,8 +206,11 @@ extern "C" s32 sub_main_003E9344(Unk_003E9344_Self *self, Unk_003E9344_Ctx *ctx)
         case 0:
             sub_main_00462CC0(&ctx->m_1C->m_0->m_3418, 0);
             break;
+        default:
+            sub_00126174(0, 0, 0);
+            break;
         }
-        sub_main_00139DA4(self->m_30);
+        sub_main_00139DA4();
         result = 1;
         break;
     default:

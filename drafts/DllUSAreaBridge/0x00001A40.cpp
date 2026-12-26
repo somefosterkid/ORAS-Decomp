@@ -9,7 +9,7 @@ extern "C" void *sub_DllUSAreaBridge_00000228(void *a);
 extern "C" void *sub_DllUSAreaBridge_00000230(void *a, s32 b);
 extern "C" void sub_DllUSAreaBridge_00000238(void *a, Unk_DllUSAreaBridge_00001A40_Vec2 *out);
 
-static inline bool IsInside(const Unk_DllUSAreaBridge_00001A40_Entry &e, s32 x, s32 y, s32 z)
+static inline bool IsInside(const Unk_DllUSAreaBridge_00001A40_Entry &e, s32 y, s32 x, s32 z)
 {
     f32 minX = e.m_0[0].m_4 * 18.0f;
     f32 maxX = 18.0f + e.m_0[(s16)e.m_c - 1].m_4 * 18.0f;
@@ -29,8 +29,9 @@ static inline void Search(Unk_DllUSAreaBridge_00001A40 *self, const Unk_DllUSAre
         Unk_DllUSAreaBridge_00001A40_Entry *e = &self->m_24[i];
         if (e->m_0 != 0) {
             if (!(move.x == 0.0f && move.y == 0.0f)) {
-                if (IsInside(*e, (s32)self->m_c.x, (s32)self->m_c.y, (s32)self->m_c.z)) {
-                    self->m_1c = self->m_24[i].m_0[0].m_0;
+                if (IsInside(*e, (s32)self->m_c.y, (s32)self->m_c.x, (s32)self->m_c.z)) {
+                    Unk_DllUSAreaBridge_00001A40_Entry *list1 = self->m_24;
+self->m_1c = list1[i].m_0[0].m_0;
                     return;
                 }
             } else {

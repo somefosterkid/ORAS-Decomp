@@ -105,16 +105,17 @@ extern "C" void sub_DllField_000A3E70(u8 *arg0, s32 arg1, u32 arg2, s32 arg3) {
     u32 var_r2;
     u8 temp_ip;
     u8 temp_r0;
-
     temp_r6 = sub_DllField_00004E10(arg1);
     var_r2 = arg2_c;
     if (arg2_c >= 9U) {
         sub_DllField_00000330(0, 0, 0);
         var_r2 = 0;
     }
-    var_s1 = 1.0f;
-    temp_r0 = M2C_FIELD(((u8 *)&data_DllField_000F13AC + var_r2), u8 *, 0);
-    switch (temp_r0) {                              /* irregular */
+    f32 kept1 = 1.0f;
+    var_s1 = kept1;
+    { s32 arg4_2 = 0; temp_r0 = M2C_FIELD(((u8 *)&data_DllField_000F13AC + var_r2), u8 *, arg4_2); }
+    switch (temp_r0) {
+        /* irregular */
     case 3:
         break;
     case 4:
@@ -142,20 +143,24 @@ extern "C" void sub_DllField_000A3E70(u8 *arg0, s32 arg1, u32 arg2, s32 arg3) {
             M2C_FIELD(arg0, s8 *, 0xFC) = temp_r6;
             M2C_FIELD(arg0, u8 *, 0xFD) = temp_r0;
         }
-          var_s1 = M2C_FIELD(((u8 *)var_r3 + (M2C_FIELD(arg0, u8 *, 0xFE) * 4)), f32 *, 0);
+        var_s1 = M2C_FIELD(((u8 *)var_r3 + (M2C_FIELD(arg0, u8 *, 0xFE) * 4)), f32 *, 0);
         break;
     }
     if ((u32) temp_r6 < 0xDU) {
         sp0[0] = 0;
         sp0[1] = 1;
-        M2C_FIELD(sp0, f32 *, 0x8) = 1.0f;
+        M2C_FIELD(sp0, f32 *, 0x8) = kept1;
         M2C_FIELD(sp0, f32 *, 0xC) = 0.0f;
-        { f32 *rt_3 = &M2C_FIELD(sp0, f32 *, 0x10); rt_3[0] = 1.0f; rt_3[1] = 1.0f; }
+        {
+            f32 *rt_3 = &M2C_FIELD(sp0, f32 *, 0x10);
+            rt_3[0] = kept1;
+            rt_3[1] = kept1;
+        }
         var_r0 = arg3 - 1;
         M2C_FIELD(sp0, s32 *, 0x18) = 0;
         M2C_FIELD(sp0, f32 *, 0x4) = var_s1;
         if (var_r0 >= 2) {
-            sub_DllField_00000330(0, 0, 0);
+            { s32 arg4_0 = 0; s32 arg4_1 = 0; s32 arg4_2 = 0; sub_DllField_00000330(arg4_0, arg4_1, arg4_2); }
             var_r0 = 1;
         }
         temp_r0_3 = M2C_FIELD(((u8 *)&data_DllField_000F2B10 + (temp_r6 * 0x48) + (arg2_c * 8) + (var_r0 * 4)), s32 *, 0);

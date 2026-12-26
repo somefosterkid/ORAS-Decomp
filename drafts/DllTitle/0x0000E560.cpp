@@ -246,8 +246,8 @@ extern "C" s32 sub_DllTitle_0000E560(s32 arg0) {
         temp_r0_3_c = temp_r0_3;
         {
             u8 **at_2 = &M2C_FIELD(temp_r0_3_c, u8 **, 0xC);
-            *at_2 = (u8 *) M2C_FIELD(temp_r4, u8 **, 8);
-        }
+            { u8 * *g_8 = &M2C_FIELD(temp_r4, u8 **, 8); *at_2 = (u8 *) (*g_8); }
+}
         {
             u8 **at_4 = &M2C_FIELD(temp_r4, u8 **, 8);
             *at_4 = temp_r0_3_c;

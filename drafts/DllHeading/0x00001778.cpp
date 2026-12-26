@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllHeading:0x00001778 sub_DllHeading_00001778
 #include "types.h"
+#include "Vec3.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -119,7 +120,7 @@ extern "C" void sub_DllHeading_00001778(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) 
     arg0_c68 = arg0;
     arg2_c78 = arg2;
     arg2_c40 = arg2_c78;
-    M2C_UNK32 sp4[3];
+    f32 var_s1;
     s32 sp8;
     f32 sp0;
     s32 spC;
@@ -145,7 +146,7 @@ extern "C" void sub_DllHeading_00001778(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) 
     temp_r1_c = temp_r1_c2;
     temp_r2 = M2C_FIELD(temp_r1_c, s32 *, 0);
     var_r7 = *(data_DllHeading_0000B003 + temp_r2);
-    f32 var_s1;
+    M2C_UNK32 sp4[3];
     if (!(!((!(temp_r2 & 0xffff)) && (M2C_FIELD(temp_r1_c, u8 *, 0x57) == 0)))) {
         s32 a_11 = temp_r0_c;
         sub_DllHeading_00000288(4 + arg0_c68, a_11, 2);
@@ -179,11 +180,9 @@ extern "C" void sub_DllHeading_00001778(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) 
                         sub_DllHeading_00000298(arg2_c40 + k17, M2C_FIELD(arg2_c40, s32 *, 0x10), M2C_FIELD(&data_DllHeading_00014F88, u8 *, k22), 0);
                         sp0 = 1e-45f;
                         sub_DllHeading_000001D8(arg2_c40 + 4, M2C_FIELD(arg2_c40, s32 *, 0x10), M2C_FIELD((&data_DllHeading_00014F88 + 8), u8 *, 5), 0);
-                        M2C_UNK32 *sp4_at = sp4;
-                        M2C_FIELD(sp4_at, M2C_UNK32 *, 0) = 0;
-                        M2C_FIELD(sp4_at, f32 *, 4) = -29.72f;
-                        M2C_FIELD(sp4_at, f32 *, 8) = 0.0f;
-                        sub_DllHeading_000054F0(arg3, 0, 1, sp4_at);
+                        f32 kept1 = 0.0f;
+                        M2C_FIELD(sp4, Vec3 *, 0).Set(kept1, -29.72f, kept1);
+                        sub_DllHeading_000054F0(arg3, 0, 1, sp4);
                         sub_DllHeading_00000220(0x100029, 0, -1, 0);
                     }
                     if ((u32) ((M2C_BITWISE(s32, temp_s0) + 0xBD000000) - 0xFF0000) <= 0x148U) {

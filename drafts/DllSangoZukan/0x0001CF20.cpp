@@ -270,7 +270,7 @@ extern "C" void sub_DllSangoZukan_0001CF20(u8 *arg0) {
             M2C_FIELD(&data_DllSangoZukan_0003836C, s32 *, 0x48) = 0x1C;
             M2C_FIELD(temp_r0_4, s32 *, 4) = 0x12;
             M2C_FIELD(temp_r0_4, s32 *, 8) = 0x23;
-            sub_DllSangoZukan_000002D0(&data_DllSangoZukan_00037E84);
+            sub_DllSangoZukan_000002D0();
         }
     }
     {

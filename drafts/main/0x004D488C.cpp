@@ -94,8 +94,9 @@ extern "C" s32 sub_main_004D488C(s32 arg0, s32 arg1) {
     s32 temp_r6_2;
     s32 var_r0;
     s32* p_data_0069585432 = &data_00695854;
-    s32 * temp_r0 = (s32 *)((u8 *)(p_data_0069585432) - 0x1C);
-    sub_main_003B81F4(p_data_0069585432);
+    s32 *p_data_0069585432_s = p_data_0069585432;
+    s32 * temp_r0 = (s32 *)((u8 *)(p_data_0069585432_s) - 0x1C);
+    sub_main_003B81F4(p_data_0069585432_s);
     s32 * var_r4 = M2C_FIELD(temp_r0, s32 **, 8);
     {
         s32 * temp_r6 = (s32 *)((u8 *)(var_r4) + (M2C_FIELD(temp_r0, s32 *, 0) * 4));

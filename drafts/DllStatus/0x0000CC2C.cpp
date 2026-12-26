@@ -101,7 +101,8 @@ s32 Unk_DllStatus_Page::UpdateCC2C()
         s32 cur = w->m_88;
         m_22 = w->m_80[cur];
         sub_0034B2E8(w->m_18, cur);
-        return SetNext(data_DllStatus_00010000[10]);
+        Unk_DllStatus_PageNext held1 = data_DllStatus_00010000[10];
+        return SetNext(held1);
     }
     if (TouchedItem(m_1C) != -1 && !m_28->IsBusy()) {
         s32 item = TouchedItem(m_1C);

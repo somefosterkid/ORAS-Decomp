@@ -79,8 +79,8 @@ extern "C" s32 sub_DllField_0007B868(Unk_DllField_Walk7DA *self, s32 arg1, s32 a
             f32 y = 0.0f;
             bool ng = false;
             {
-                FieldMoveMapData *map2 = self->m_20;
                 sub48 = self->m_2C->m_48;
+                FieldMoveMapData *map2 = self->m_20;
                 u32 r = sub_DllField_00000BF8(4);
                 {
                     void *model = self->m_18->m_0C;
@@ -155,7 +155,8 @@ extern "C" s32 sub_DllField_0007B868(Unk_DllField_Walk7DA *self, s32 arg1, s32 a
                 {
                     Unk_DllField_Req7DA req;
                     Unk_DllField_Env7DA *ctx2 = self->m_2C;
-                    Unk_DllField_Work7DA *work = sub_DllField_00004230(self->m_00);
+                    void * arg4_0 = self->m_00;
+                    Unk_DllField_Work7DA *work = sub_DllField_00004230(arg4_0);
                     s32 idx = sub_DllField_0007DA40(self, id);
                     if (idx == 6) {
                         self->Reset();
@@ -191,7 +192,7 @@ extern "C" s32 sub_DllField_0007B868(Unk_DllField_Walk7DA *self, s32 arg1, s32 a
                 }
                 {
                     u16 key = out.m_00;
-                    Unk_DllField_Arc7DA arc;
+                    __align(8) Unk_DllField_Arc7DA arc;
                     sub_DllField_00000E38(&arc);
                     sub_DllField_00000F68(&arc, self->m_184);
                     u32 size = sub_DllField_00000F90(&arc, 0);
@@ -214,8 +215,7 @@ extern "C" s32 sub_DllField_0007B868(Unk_DllField_Walk7DA *self, s32 arg1, s32 a
                 if (sub_DllField_00004278(self->m_00)) {
                     slot++;
                 }
-                kind = entry->m_04[slot];
-                if (!kind) {
+                if (!(kind = entry->m_04[slot])) {
                     sub_DllField_00000330(0, 0, 0);
                     kind = 1;
                 }
@@ -234,16 +234,17 @@ extern "C" s32 sub_DllField_0007B868(Unk_DllField_Walk7DA *self, s32 arg1, s32 a
                     sub_DllField_00090314(&q2, map_in->m_7C, map_in);
                     sub_DllField_00087E7C(&q2, &place.pos);
                     void* v_1C = self->m_1C;
-                    if (sub_DllField_000016D0(v_1C, &q2, 1, 0, place.pos.y, 3.4028235e38f, 259.2f)) {
+                    f32 arg5_6 = 259.2f;
+                    if (sub_DllField_000016D0(v_1C, &q2, 1, 0, place.pos.y, 3.4028235e38f, arg5_6)) {
                         if (++self->m_60 >= 20) {
                             self->Reset();
                             return 3;
                         }
-                        return 0;
                     }
                 }
                 f32 arg3_7 = outB;
-                sub_DllField_0007D340(self, type, &out, &place.pos, id, kind, out.m_14, arg3_7, 0);
+                f32 arg6_6 = out.m_14;
+                sub_DllField_0007D340(self, type, &out, &place.pos, id, kind, arg6_6, arg3_7, 0);
                 s32 kept = 1;
                 self->m_60 = 0;
                 return kept;

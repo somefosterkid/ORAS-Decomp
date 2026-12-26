@@ -49,7 +49,7 @@ static inline u32 PickBit(const s32 &sel, u32 bits) {
 extern "C" void sub_DllBox_00012478(s32 arg0, u32 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 arg4_c24;
     u32 temp_ip = *arg1;
-    u32 temp_r2 = PickBit(arg2, (temp_ip & 0xff));
+    u32 temp_r2 = (arg2 == 0) ? 0 : ((arg2 == 1) ? 1 : (temp_ip & 1));
     temp_r2 |= PickBit(arg3, temp_ip >> 1) << 2;
     arg4_c24 = arg4;
     temp_r2 |= PickBit(arg4_c24, temp_ip >> 2) << 4;

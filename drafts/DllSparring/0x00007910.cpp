@@ -1,4 +1,3 @@
-//@flags: fpic
 //! DllSparring:0x00007910 sub_DllSparring_00007910
 #include "types.h"
 #include "DllSparring/Unk_DllSparring_00007910.h"

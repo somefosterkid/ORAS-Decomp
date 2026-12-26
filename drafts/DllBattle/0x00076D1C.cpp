@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpreg
 //! DllBattle:0x00076D1C sub_DllBattle_00076D1C
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -92,18 +92,20 @@ extern "C" s32 sub_DllBattle_00076D1C(s32 arg0, s32 arg1) {
     u32 temp_r4;
     u32 temp_r7;
     u8 temp_r1;
-
     temp_r1 = arg1 & 0x1F;
     temp_r7 = (u32) (arg1 << 0x11) >> 0x1B;
-    u32 temp_r7_l = temp_r7;
     temp_r4 = (u32) (arg1 << 0x16) >> 0x1B;
     u32 temp_r4_s = temp_r4;
-    { s32 rc = sub_DllBattle_000655BC(arg0, temp_r1); var_r6 = rc; }
+    {
+        u8 arg2_1 = temp_r1;
+        s32 rc = sub_DllBattle_000655BC(arg0, arg2_1);
+        var_r6 = rc;
+    }
     if ((temp_r4 != 0x12) && (temp_r4 != temp_r1)) {
         var_r6 = sub_DllBattle_000654BC(var_r6, sub_DllBattle_000655BC(arg0, (u8) temp_r4_s));
     }
-    u32 temp_r7_s = temp_r7_l;
-    if (((u8) temp_r7_l != 0x12) && ((u8) temp_r7_s != temp_r1) && ((u8) temp_r7_s != (u8) temp_r4_s)) {
+    u32 temp_r7_s = temp_r7;
+    if (((u8) temp_r7 != 0x12) && ((u8) temp_r7_s != temp_r1) && ((u8) temp_r7_s != (u8) temp_r4_s)) {
         var_r6 = sub_DllBattle_000654BC(var_r6, sub_DllBattle_000655BC(arg0, (u8) temp_r7_s));
     }
     return var_r6;

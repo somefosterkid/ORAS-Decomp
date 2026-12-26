@@ -181,7 +181,10 @@ block_12:
             goto block_37;
         }
         if (M2C_FIELD(arg0, u8 *, 0x267) == 0) {
-            temp_r1 = M2C_FIELD(arg0, u8 *, 0x265);
+            {
+                s32 arg2_2 = 0x265;
+                temp_r1 = M2C_FIELD(arg0, u8 *, arg2_2);
+            }
             temp_r0_2 = arg0 + 0x24C;
             if (temp_r1 == 0) {
                 goto block_31;
@@ -194,9 +197,9 @@ block_12:
             temp_r0_3 = M2C_FIELD((temp_r0_2 + temp_r2), u8 *, 0);
             temp_sb = M2C_FIELD((temp_r0_2 + temp_r2), u8 *, 0x14);
             temp_sb_c = temp_sb;
-            temp_r1_2 = M2C_FIELD(arg0, u8 **, 0xB8);
+            { u8 * rc = M2C_FIELD(arg0, u8 **, 0xB8); temp_r1_2 = rc; }
             if (!((u32) M2C_FIELD(temp_r1_2, u8 *, 0x18) <= (u32) temp_r0_3)) {
-                temp_r0_4 = M2C_FIELD((temp_r1_2 + (temp_r0_3 * 4)), u8 **, 0);
+                { u8 * rc = M2C_FIELD((temp_r1_2 + (temp_r0_3 * 4)), u8 **, 0); temp_r0_4 = rc; }
                 if (temp_r0_4 == 0) {
                     goto block_25;
                 }
@@ -243,7 +246,8 @@ block_30:
             M2C_FIELD(((u8 *) (arg0 + 0x1EC)), s32 *, 8) = 0;
             goto block_37;
 block_31:
-            if (!(temp_r1 == 0)) {
+            const u8 &jt = temp_r1;
+            if (!(jt == 0)) {
                 temp_r2_2 = M2C_FIELD((temp_r1 + (temp_r0_2 - 1)), u8 *, 0);
                 if ((u32) temp_r2_2 >= 6U) {
                     goto block_34;

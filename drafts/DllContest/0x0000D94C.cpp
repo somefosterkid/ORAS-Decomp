@@ -8,17 +8,19 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 //! DllContest:0x0000D94C sub_DllContest_0000D94C
+extern s32 data_DllContest_000150D0;
 extern "C" undefined4 *sub_DllContest_0000D94C(undefined4 *param_1,int param_2)
 {
   int k26 = 4;
   int k47 = k26;
   undefined4 *param_1_c = param_1;
   undefined4 uVar1;
+  void *vtbl = (void *)&data_DllContest_000150D0;
   
   param_1_c[1] = 0;
   param_1_c[2] = 0;
   param_1_c[3] = 0x24;
-  *param_1_c = 0x150d0;
+  *(void **)param_1_c = vtbl;
   param_1_c[4] = 0;
   param_1_c[5] = 0;
   param_1_c[6] = 0;

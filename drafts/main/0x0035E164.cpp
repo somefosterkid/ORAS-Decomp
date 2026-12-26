@@ -84,13 +84,13 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" u8 *sub_main_0010018C(...);
-extern "C" s32 sub_main_0035C800(s32, s32, s32, s32, s32, f32);
+extern "C" __softfp s32 sub_main_0035C800(s32, s32, s32, s32, s32, f32);
 
 
 extern s32 data_005DD450;
 extern s32 sub_main_0014DBF0;
 
-extern "C" s32 sub_main_0035E164(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" __softfp s32 sub_main_0035E164(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     s32 arg1_c2 ;
     arg1_c2 = arg1;
     s32 temp_r4;
@@ -99,9 +99,8 @@ extern "C" s32 sub_main_0035E164(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     f32 temp_s17;
     f32 temp_s17_c;
     u8 *temp_r0;
-
-    temp_s16 = M2C_FIELD(&arg4, f32 *, 0);
-    temp_s17 = M2C_FIELD(&arg4, f32 *, 4);
+    temp_s16 = arg4;
+    temp_s17 = arg5;
     temp_s17_c = temp_s17;
     s32* p_data_005DD4501 = &data_005DD450;
     M2C_FIELD(arg0, s32 **, 0) = &(*p_data_005DD4501);
@@ -136,6 +135,7 @@ extern "C" s32 sub_main_0035E164(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     M2C_FIELD(temp_r0, s32 *, 0x208) = 0;
     s32 temp_r4_t51 = temp_r4;
     s32 a_24 = temp_r4_t51;
+    s32 temp_r4_in = temp_r4;
     sub_main_0035C800(a_24, arg1_c, arg2, 0, 0, temp_s17_c);
-    return temp_r4;
+    return temp_r4_in;
 }

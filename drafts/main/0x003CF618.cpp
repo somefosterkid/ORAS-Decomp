@@ -7,13 +7,14 @@ extern "C" void sub_00126174(s32 a, s32 b, s32 c);
 
 static __forceinline s32 IsBlocked(const Unk_Path003CF52C *path, s32 x, s32 y) {
     s32 index = y * path->m_0C.w + x;
-    if (index < path->m_0C.w * path->m_0C.h && index >= 0) {
+    if (!(index < path->m_0C.w * path->m_0C.h)) return true;
+    if (index >= 0) {
         return path->m_00[index] != 0;
     }
     return true;
 }
 
-extern "C" s32 sub_main_003CF618(const Unk_Path003CF52C *path, const GridPoint *pos, u8 dir) {
+extern "C" s32 sub_main_003CF618(u8 dir, const GridPoint * pos, s32 arg0, const Unk_Path003CF52C * path) {
     u8 blocked = 0;
     switch (dir) {
     case 0:

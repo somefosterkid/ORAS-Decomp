@@ -47,7 +47,7 @@ extern "C" s32 sub_DllBag_00002158(Unk_DllBag_00002158_Arg0 *self, s32 *out, u16
         if ((item == 0x2CE && part->m_2d == 1) || (item == 0x2CF && part->m_2d == 2)) {
             out[count++] = 1;
         } else if (item == 0xD8) {
-            out[count++] = sub_DllBag_00000378(part->m_0->m_3c) != 0 ? 3 : 2;
+            if (sub_DllBag_00000378(part->m_0->m_3c) != 0) out[count++] = 3; else out[count++] = 2;
         } else if (item == 0x1D7 && part->m_2e == 1) {
             out[count++] = 4;
         } else {

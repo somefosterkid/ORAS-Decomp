@@ -15,11 +15,6 @@ typedef unsigned long long u64;
 
 
 /* Unknown types */
-typedef s32 M2C_UNK;
-typedef s8  M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 
 /* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -116,15 +111,23 @@ extern "C" void sub_DllContest_0000EE4C(u8 *arg0) {
     u8 *temp_r6_2;
     u8 *temp_r6_3;
     var_r5 = 0;
-      s32 val = 0x30;
-    s32* p_data_DllContest_000151305 = &data_DllContest_00015130;
-    M2C_FIELD(arg0, s32 **, 0) = &(*p_data_DllContest_000151305);
+    s32 val = 0x30;
+    {
+        s32 * *at_3 = &M2C_FIELD(arg0, s32 **, 0);
+        *at_3 = &(data_DllContest_00015130);
+    }
     do {
         if (sub_DllContest_000005C8(M2C_FIELD((M2C_FIELD(arg0, u8 **, 0xCF4) + (temp_r6 = (var_r5 * 4) + val)), s32 *, 0)) != 0) {
             sub_DllContest_000005D0(M2C_FIELD((M2C_FIELD(arg0, u8 **, 0xCF4) + temp_r6), void **, 0));
         }
         switch (sub_DllContest_00000500(M2C_FIELD((M2C_FIELD(arg0, u8 **, 0xCF4) + temp_r6), s32 *, 0))) {
-        case 0x15F: case 0x17E: case 0x17F: case 0x1A5: case 0x288: case 0x2A9: case 0x2CC:
+        case 0x15F:
+        case 0x17E:
+        case 0x17F:
+        case 0x1A5:
+        case 0x288:
+        case 0x2A9:
+        case 0x2CC:
             sub_DllContest_000005D8(M2C_FIELD((M2C_FIELD(arg0, u8 **, 0xCF4) + temp_r6), s32 *, 0), 0);
             break;
         }
@@ -173,8 +176,11 @@ extern "C" void sub_DllContest_0000EE4C(u8 *arg0) {
     temp_r0_4 = M2C_FIELD(arg0, u8 ***, 0xCF0);
     if (temp_r0_4 != 0) {
         M2C_FIELD(*temp_r0_4, s32 (**)(...), 8)(temp_r0_4);
-        { u8 ** *at = &M2C_FIELD(arg0, u8 ***, 0xCF0); *at  = 0;
-     }}
+        {
+            u8 ** *at = &M2C_FIELD(arg0, u8 ***, 0xCF0);
+            *at = 0;
+        }
+    }
     temp_r0_5 = M2C_FIELD(arg0, u8 ***, 0xCDC);
     if (temp_r0_5 != 0) {
         M2C_FIELD(*temp_r0_5, s32 (**)(...), 4)(temp_r0_5);
@@ -185,7 +191,11 @@ extern "C" void sub_DllContest_0000EE4C(u8 *arg0) {
         _ZdlPv();
         M2C_FIELD(arg0, s32 *, 0xCE0) = 0;
     }
-    u8 * arg0_in = arg0;
-    { s32 r = sub_DllContest_00000600(arg0_in); s8 &f = M2C_FIELD(M2C_FIELD(arg0_in, u8 **, 0xCF4), s8 *, 0xA1); f = (r | f) != 0; }
-    sub_DllContest_00000608(arg0_in);
+    
+    {
+        s32 r = sub_DllContest_00000600(arg0);
+        s8 &f = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xCF4), s8 *, 0xA1);
+        f = (r | f) != 0;
+    }
+    sub_DllContest_00000608(arg0);
 }

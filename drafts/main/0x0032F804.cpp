@@ -92,8 +92,8 @@ extern "C" s32 sub_main_00300CDC(...);
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x4, 0x8, 0xc, 0x10, 0x2c, 0x30, 0x34, 0x38, 0x3c, 0x40, 0x44, 0x48, 0x4c], gap at: 0x14. */
+static __forceinline void Piece1(u8 *temp_r0_2_c, u8 *temp_r0, s32 val1) { M2C_FIELD ( temp_r0_2_c , s32 * , 0xC ) = ( s32 ) M2C_FIELD ( temp_r0 , s32 * , 0x184 ) ; M2C_FIELD ( temp_r0_2_c , s8 * , 4 ) = val1 ; }
 extern "C" void sub_main_0032F804(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg_s0, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg9) {
-    s32 arg1_in = arg1;
     s32 sp8;
     s32 spC;
     f32 sp24;
@@ -105,7 +105,6 @@ extern "C" void sub_main_0032F804(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 ar
     u8 *temp_r0_2;
     u8 *temp_r0_2_c;
     u8 *temp_sl;
-    s32 arg6_l = arg6;
     sp0 = arg0;
     sp8 = arg2;
     spC = arg3;
@@ -115,23 +114,21 @@ extern "C" void sub_main_0032F804(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 ar
     temp_sl = M2C_FIELD(&arg9, u8 **, 4);
     s32 arg5_in = arg5;
     M2C_FIELD(arg0, s16 *, 0x2C2C) = (s16) arg3;
-    f32 sp24_in = sp24;
     temp_r0 = sub_main_001366E8();
     sp0 = temp_r0;
-    u8 * temp_r0_in = temp_r0;
-    temp_r0_2 = sub_main_00136570(temp_r0_in, 0x19);
+    u8 * r_ = sub_main_00136570(temp_r0, 0x19);
+    temp_r0_2 = r_;
     temp_r0_2_c = temp_r0_2;
-    M2C_FIELD(temp_r0_2_c, s32 *, 0xC) = (s32) M2C_FIELD(temp_r0_in, s32 *, 0x184);
-    M2C_FIELD(temp_r0_2_c, s8 *, 4) = 0x26;
+    Piece1(temp_r0_2_c, r_, 0x26);
     M2C_FIELD(temp_r0_2_c, u8 **, 0x10) = (u8 *) (arg0 + 0x114);
-    M2C_FIELD((temp_r0_2_c + 0x10), s32 *, 4) = arg1_in;
-    M2C_FIELD(temp_r0_2_c, f32 *, 0x18) = sp24_in;
+    M2C_FIELD((temp_r0_2_c + 0x10), s32 *, 4) = arg1;
+    M2C_FIELD(temp_r0_2_c, f32 *, 0x18) = sp24;
     M2C_FIELD(temp_r0_2_c, s16 *, 0x1C) = (s16) arg3;
     sub_main_00300CDC(temp_r0_2_c + 0x1E, arg4, 0x34);
     M2C_FIELD(temp_r0_2_c, s8 *, 0x52) = (s8) arg5_in;
     {
         s8 *at_8 = &M2C_FIELD(temp_r0_2_c, s8 *, 0x53);
-        *at_8 = (s8) arg6_l;
+        *at_8 = (s8) arg6;
     }
     M2C_FIELD(temp_r0_2_c, f32 *, 0x5C) = arg_s0;
     M2C_FIELD(temp_r0_2_c, f32 *, 0x54) = temp_s17;
@@ -139,5 +136,5 @@ extern "C" void sub_main_0032F804(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 ar
     M2C_FIELD(temp_r0_2_c, s8 *, 0x60) = (s8) temp_r5;
     M2C_FIELD(temp_r0_2_c, u8 *, 0x61) = (u8) M2C_FIELD(temp_sl, u8 *, 0);
     M2C_FIELD(temp_r0_2_c, u8 *, 0x62) = (u8) M2C_FIELD(temp_sl, u8 *, 1);
-    sub_main_0013679C(temp_r0_in, temp_r0_2_c);
+    sub_main_0013679C(temp_r0, temp_r0_2_c);
 }

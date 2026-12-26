@@ -94,21 +94,12 @@ extern "C" s32 sub_DllField_000754A0(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 result;
     Unk_DllField_struct_00091AD0 sp38 = M2C_FIELD(arg1, Unk_DllField_struct_00091AD0 *, 8);
     u8 sp0[sizeof(Unk_DllField_struct_00091AD0) + 0xC];
-    u8 sp68[0xC];
+    __align(8) u8 sp68[0xC];
     Unk_DllField_struct_00091AD0 sp74;
-    field::PositionRecord *rec = reinterpret_cast<field::PositionRecord *>(&M2C_FIELD(arg0, Unk_DllField_struct_00091AD0 *, 8));
+    
     if ((M2C_FIELD(arg1, u16 *, 8) & 0xFF) == 0) {
         sub_DllField_00086AF4(sp68, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), &sp38);
-        if ((M2C_FIELD(arg0, u16 *, 8) & (arg2 - 1)) != 0) {
-            s32 first1_2 = M2C_FIELD(arg0, s32 *, 0);
-            s32 first2_2 = M2C_FIELD(arg0, s32 *, 4);
-            M2C_FIELD(sp0, void **, 0) = data_DllField_00107358;
-            M2C_FIELD(sp0, s32 *, 4) = first1_2;
-            M2C_FIELD(sp0, s32 *, 8) = first2_2;
-            sub_DllField_00091AD0((field::PositionRecord *)(&M2C_FIELD(sp0, Unk_DllField_struct_00091AD0 *, 0xC)));
-            result = sub_DllField_0008B008(sp0, sp68);
-            sub_DllField_00078044(reinterpret_cast<field::PositionRail *>(sp0), reinterpret_cast<field::PositionRecord *>(&M2C_FIELD(arg0, Unk_DllField_struct_00091AD0 *, 8)));
-        } else {
+        if (!((M2C_FIELD(arg0, u16 *, 8) & (arg2 - 1)) != 0)) {
             s32 first1_3 = M2C_FIELD(arg0, s32 *, 0);
             s32 first2_3 = M2C_FIELD(arg0, s32 *, 4);
             M2C_FIELD(sp0, void **, 0) = data_DllField_001073F0;
@@ -117,19 +108,27 @@ extern "C" s32 sub_DllField_000754A0(u8 *arg0, u8 *arg1, s32 arg2) {
             sub_DllField_000869B0(reinterpret_cast<field::PositionRecord *>(&M2C_FIELD(sp0, Unk_DllField_struct_00091AD0 *, 0xC)));
             result = sub_DllField_00077D98(sp0, sp68);
             sub_DllField_00078024(reinterpret_cast<field::PositionVector *>(sp0), reinterpret_cast<field::PositionRecord *>(&M2C_FIELD(arg0, Unk_DllField_struct_00091AD0 *, 8)));
+        } else {
+            s32 first1_2 = M2C_FIELD(arg0, s32 *, 0);
+            s32 first2_2 = M2C_FIELD(arg0, s32 *, 4);
+            M2C_FIELD(sp0, void **, 0) = data_DllField_00107358;
+            M2C_FIELD(sp0, s32 *, 4) = first1_2;
+            M2C_FIELD(sp0, s32 *, 8) = first2_2;
+            sub_DllField_00091AD0((field::PositionRecord *)(&M2C_FIELD(sp0, Unk_DllField_struct_00091AD0 *, 0xC)));
+            result = sub_DllField_0008B008(sp0, sp68);
+            sub_DllField_00078044(reinterpret_cast<field::PositionRail *>(sp0), reinterpret_cast<field::PositionRecord *>(&M2C_FIELD(arg0, Unk_DllField_struct_00091AD0 *, 8)));
         }
     } else {
         sub_DllField_00091614(sp0, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), &sp38);
         if (M2C_FIELD(arg0, u16 *, 8) == 1 || arg2 != 0) {
             s32 first1 = M2C_FIELD(arg0, s32 *, 0);
             s32 first2 = M2C_FIELD(arg0, s32 *, 4);
-            u8 *sp68_at = sp68;
-            M2C_FIELD(sp68_at, void **, 0) = data_DllField_00107358;
-            M2C_FIELD(sp68_at, s32 *, 4) = first1;
-            M2C_FIELD(sp68_at, s32 *, 8) = first2;
+            M2C_FIELD(sp68, void **, 0) = data_DllField_00107358;
+            M2C_FIELD(sp68, s32 *, 4) = first1;
+            M2C_FIELD(sp68, s32 *, 8) = first2;
             sub_DllField_00091AD0((field::PositionRecord *)(&sp74));
-            result = sub_DllField_0008B008(sp68_at, sp0);
-            sub_DllField_00078044(reinterpret_cast<field::PositionRail *>(sp68_at), rec);
+            result = sub_DllField_0008B008(sp68, sp0);
+            sub_DllField_00078044(reinterpret_cast<field::PositionRail *>(sp68), reinterpret_cast<field::PositionRecord *>(&M2C_FIELD(arg0, Unk_DllField_struct_00091AD0 *, 8)));
         } else {
             s32 first1 = M2C_FIELD(arg0, s32 *, 0);
             s32 first2 = M2C_FIELD(arg0, s32 *, 4);

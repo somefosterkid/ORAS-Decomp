@@ -4,6 +4,15 @@
 #include "HeapNew.h"
 #include "DllBattle/BtlvUiInit.h"
 #include "proto/sub_004C8604.h"
+#include "main/Unk_main_ArcCheckTypes.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E57D0.h"
+#include "DllBattle/sub_DllBattle_00077C40.h"
+
+extern "C" void sub_0012B740(void *mem, u32 size, Unk_main_Heap *heap);
+extern "C" void sub_DllBattle_00000858(void *obj, u32 n);
+extern "C" void sub_DllBattle_000D3AD8(void);
+extern "C" void sub_DllBattle_0005EDD0(Unk_DllBattle_vtable_000E57D0 *list);
+extern "C" void sub_DllBattle_00077C40(s8 *slots);
 
 Unk_DllBattle_Sub190::Unk_DllBattle_Sub190(Unk_DllBattle_vtable_000E57E0 *view)
     : m_0(view), m_5c(view, this), m_a8(view, this), m_144(view, this), m_1d8(view, this), m_234(view, this),

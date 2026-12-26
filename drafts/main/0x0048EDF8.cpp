@@ -94,12 +94,13 @@ extern "C" s32 sub_main_004902C4(u8 *);
 
 static __forceinline void Step1(u8 *arg0) {
     s32 obj;
-    obj = M2C_FIELD(arg0, s32 *, 0x130);
+    s32 kept = 0;
+obj = M2C_FIELD(arg0, s32 *, 0x130);
     if (M2C_FIELD(arg0, u8 *, 0xF9) != 0) {
         if (M2C_FIELD(arg0, u8 *, 0xF8) != 0) {
             sub_main_0044FFC4(1.0f);
         } else {
-            sub_main_0044FC88(obj, 0, -1, 0);
+            sub_main_0044FC88(obj, kept, -1, 0);
         }
     }
 }

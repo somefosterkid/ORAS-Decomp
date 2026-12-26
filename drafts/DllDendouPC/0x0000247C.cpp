@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllDendouPC:0x0000247C sub_DllDendouPC_0000247C
 #include "types.h"
 struct Unk_DllBattle_Obj8;
@@ -162,6 +161,7 @@ static __forceinline u8 * Step1(u8 *arg1, u8 *var_r0_2, u8 *arg0_c) {
     sub_DllDendouPC_00000470(temp_r0, temp_r0_24 + 0x60);
     return var_r0_2;
 }
+static __forceinline Unk_DllBattle_Obj8 * Call1(u8 * const &a0, const s32 &a1) { return sub_DllDendouPC_000001D8(a0, a1); }
 extern "C" void sub_DllDendouPC_0000247C(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 * arg0_self = arg0;
     s32 spC;
@@ -206,7 +206,7 @@ extern "C" void sub_DllDendouPC_0000247C(u8 *arg0, u8 *arg1, s32 arg2) {
     sub_DllDendouPC_00000498(arg0_self + 0x14, 0x78);
     sub_DllDendouPC_000001D0(M2C_FIELD(arg0_self, u8 **, 4), 0, 0, 1, 1);
     const s32 &k_10 = 0;
-    sub_DllDendouPC_000001E0(sub_DllDendouPC_000001D8(M2C_FIELD(arg0_self, u8 **, 4), 1), k_10, 1.0f);
+    sub_DllDendouPC_000001E0(Call1(M2C_FIELD(arg0_self, u8 **, 4), 1), k_10, 1.0f);
     const s32 &k_5 = 0;
     sub_DllDendouPC_000001D0(M2C_FIELD(arg0_self, u8 **, 4), k_5, 2, 1, 1);
     const f32 &k_17 = 1.0f;
@@ -220,7 +220,7 @@ extern "C" void sub_DllDendouPC_0000247C(u8 *arg0, u8 *arg1, s32 arg2) {
     sub_DllDendouPC_000001D0(M2C_FIELD(arg0_self, u8 **, 4), k_23, 1, k_3, k_4);
     const s32 &k_11 = 1;
     const f32 &k_12 = 1.0f;
-    sub_DllDendouPC_000001E0(sub_DllDendouPC_000001D8(M2C_FIELD(arg0_self, u8 **, 4), 1), k_11, k_12);
+    sub_DllDendouPC_000001E0(sub_DllDendouPC_000001D8(M2C_FIELD(arg0_self, u8 **, 4), k_3), k_11, k_12);
     const s32 &k_6 = 1;
     const s32 &k_7 = 0;
     const s32 &k_8 = 1;

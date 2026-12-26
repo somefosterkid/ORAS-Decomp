@@ -18,11 +18,15 @@ static __forceinline void SetArgs(Unk_StreamPrepareCommand *command, void *p0, v
 }
 
 extern "C" void sub_main_0032F8D8(Unk_main_vtable_005DC3E8 *self, u32 a1, u32 a2, u32 a3) {
-    self->m_1dc0 = a3;
+  u32 a1_l = a1;
+  Unk_main_vtable_005DC3E8 * self_l = self;
+    self_l->m_1dc0 = a3;
     Unk_main_struct_00128200 *queue = sub_main_001366E8();
+  Unk_main_struct_00128200 *queue_s = queue;
+  Unk_main_struct_00128200 *queue_s_s = queue_s;
     Unk_StreamPrepareCommand *command = (Unk_StreamPrepareCommand *)sub_main_00136570(queue, 8);
-    SetId(command, queue);
+    SetId(command, queue_s);
     command->m_4 = 0x27;
-    SetArgs(command, &self->m_member114, &self->m_member1dac, a1, a2);
-    sub_main_0013679C(queue, (u8 *)command);
+    SetArgs(command, &self_l->m_member114, &self_l->m_member1dac, a1_l, a2);
+    sub_main_0013679C(queue_s_s, (u8 *)command);
 }

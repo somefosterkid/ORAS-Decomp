@@ -100,6 +100,8 @@ extern "C" s32 sub_DllField_0000FD48(u8 *);
 
 
 extern "C" s32 sub_DllField_0000FEB0(u8 *arg0, s32 arg1, s32 arg2) {
+    u8 *arg0_s = arg0;
+    s32 arg1_c = arg1;
     u8 state = M2C_FIELD(arg0, u8 *, 0x48);
 
     u8 kept = 3;
@@ -119,36 +121,33 @@ switch (state) {
                 return 1;
             }
             sub_DllField_00000808(arg0 + 0x38);
-            s64 t38 = sub_DllField_00000818(arg0 + 0x38);
-            s64 t30 = sub_DllField_00000818(arg0 + 0x30);
-            s64 diff = t38 - t30;
-            if (diff >= limit) {
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x44), u8 *, 0x54) = 0;
-                M2C_FIELD(arg0, u8 *, 0x49) = 1;
+            if (((sub_DllField_00000818(arg0 + 0x38)) - (sub_DllField_00000818(arg0 + 0x30))) >= limit) {
+                M2C_FIELD(M2C_FIELD(arg0_s, u8 **, 0x44), u8 *, 0x54) = 0;
+                M2C_FIELD(arg0_s, u8 *, 0x49) = 1;
             } else {
-                if (M2C_FIELD(arg0, u8 *, 0x49) == 0) {
+                if (M2C_FIELD(arg0_s, u8 *, 0x49) == 0) {
                     return 1;
                 }
             }
         }
-        sub_DllField_000003F8(M2C_FIELD(arg0, u8 ***, 0x10), 0);
-        u8 *p = M2C_FIELD(arg0, u8 **, 0x44);
+        sub_DllField_000003F8(M2C_FIELD(arg0_s, u8 ***, 0x10), 0);
+        u8 *p = M2C_FIELD(arg0_s, u8 **, 0x44);
         if ((M2C_FIELD(p, u8 *, 0x53) == 0 || M2C_FIELD(p, u8 *, 0x54) == 0)
             && M2C_FIELD(p, u8 *, 0x51) == 0) {
             sub_DllField_00000568(1, 4, 1, 0);
         }
-        M2C_FIELD(arg0, u8 *, 0x48) = 2;
+        M2C_FIELD(arg0_s, u8 *, 0x48) = 2;
         return 1;
     }
       case 2: {
           u8 kept = 3;
-        if (sub_DllField_00000550(state, arg1, arg2) != 0) {
-            M2C_FIELD(arg0, u8 *, 0x48) =  kept;
+        if (sub_DllField_00000550(state, arg1_c, arg2) != 0) {
+            M2C_FIELD(arg0_s, u8 *, 0x48) =  kept;
         }
         return 1;
       }
     case 3: {
-        u8 *p = M2C_FIELD(arg0, u8 **, 0x44);
+        u8 *p = M2C_FIELD(arg0_s, u8 **, 0x44);
         if (M2C_FIELD(p, u8 *, 0x53) != 0 && M2C_FIELD(p, u8 *, 0x54) != 0) {
             return 1;
         }
@@ -158,13 +157,13 @@ switch (state) {
                 return 1;
             }
         }
-        u8 **vobj = M2C_FIELD(arg0, u8 ***, 0x10);
+        u8 **vobj = M2C_FIELD(arg0_s, u8 ***, 0x10);
         if (vobj != 0) {
             M2C_FIELD(*vobj, s32 (**)(u8 **), 0x18)(vobj);
-            M2C_FIELD(arg0, u8 ***, 0x10) = 0;
+            M2C_FIELD(arg0_s, u8 ***, 0x10) = 0;
         }
-        sub_DllField_00000270(arg0 + 0x14);
-        M2C_FIELD(arg0, u8 *, 0x48) = 4;
+        sub_DllField_00000270(arg0_s + 0x14);
+        M2C_FIELD(arg0_s, u8 *, 0x48) = 4;
         return 0;
     }
     case 4:

@@ -77,6 +77,7 @@ extern "C" void sub_DllField_00027E10(Unk_DllField_Heading *self, Unk_DllField_H
                                       Unk_DllField_HeadingPose *prev, Unk_DllField_HeadingOwner *owner,
                                       Unk_DllField_HeadingInput *input, Unk_DllField_HeadingParam *param, int active, f32 dt)
 {
+  Unk_DllField_HeadingOwner * owner_l = owner;
     self->m_36 = 1;
     u8 oldState = self->m_35;
     self->m_35 = 1;
@@ -97,15 +98,15 @@ extern "C" void sub_DllField_00027E10(Unk_DllField_Heading *self, Unk_DllField_H
         if (!locked) {
             f32 angle = 0.0f;
             Vec3 slope;
-            const Unk_DllField_HeadingDir &sz = SlopeDir(owner->m_00);
-            const Unk_DllField_HeadingDir &sx = SlopeDir(owner->m_00);
+            const Unk_DllField_HeadingDir &sz = SlopeDir(owner_l->m_00);
+            const Unk_DllField_HeadingDir &sx = SlopeDir(owner_l->m_00);
             slope.Set(sx.x, 0.0f, sz.z);
             if (sub_DllField_00000E90(&slope, 0, &slope)) {
                 angle = ClampedAcos(slope.z);
             } else {
                 Vec3 dir;
                 sub_DllField_00001820(&dir, prev->m_24);
-                Vec3 look = owner->m_4C;
+                Vec3 look = owner_l->m_4C;
                 look.y = 0.0f;
                 if (sub_DllField_00000E90(&look, 0, &look)) {
                     angle = ClampedAcos(dir.x * look.x + dir.y * look.y + dir.z * look.z);
@@ -119,7 +120,7 @@ extern "C" void sub_DllField_00027E10(Unk_DllField_Heading *self, Unk_DllField_H
                 if (self->m_34 != 1) {
                     self->m_35 = 0;
                 } else {
-                    Unk_DllField_HeadingBody *body = owner->m_00;
+                    Unk_DllField_HeadingBody *body = owner_l->m_00;
                     if (body->m_9E == 1 || body->m_9E == 2) {
                         turnTime = 0.01f;
                         tiltOn = 1;
@@ -151,7 +152,7 @@ extern "C" void sub_DllField_00027E10(Unk_DllField_Heading *self, Unk_DllField_H
         } else if (self->m_35 == 1) {
             heading = input->m_00;
         } else {
-            Vec3 wall = owner->m_00->m_7C4;
+            Vec3 wall = owner_l->m_00->m_7C4;
             f32 zero_in = zero;
             if (wall.x * pose->m_18.x + wall.y * pose->m_18.y + wall.z * pose->m_18.z < zero_in) {
                 Negate(wall, -1.0f);

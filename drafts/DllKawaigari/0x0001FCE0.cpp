@@ -87,15 +87,18 @@ extern "C" s32 sub_DllKawaigari_00000468(void*, u32, u32);
 
 static __forceinline s32 Step1(s32 arg0, s32 arg1, u8 *arg2, s32 &var_ip, s32 var_r0, u8 * &temp_r1_2, u8 *temp_r2) {
     s32 temp_r3;
-    temp_r1_2 = arg2 + (var_r0 * 4);
-    if (!((s32) M2C_FIELD((M2C_FIELD(temp_r2, s32 *, 4) + arg1), u8 *, 0) <= (s32) M2C_FIELD((arg0 + (var_r0 * 4)), s32 *, 0x12CC))) {
+    s32 val = 4;
+    u8 * temp_r2_in = temp_r2;
+    s32 var_r0_in = var_r0;
+    temp_r1_2 = arg2 + (var_r0_in * val);
+    if (!((s32) M2C_FIELD((M2C_FIELD(temp_r2_in, s32 *, 4) + arg1), u8 *, 0) <= (s32) M2C_FIELD((arg0 + (var_r0_in * 4)), s32 *, 0x12CC))) {
         var_ip = 1;
-        M2C_FIELD((arg2 + 0xD0 + (var_r0 * 4)), s32 *, 0) = var_ip;
+        M2C_FIELD((arg2 + 0xD0 + (var_r0_in * 4)), s32 *, 0) = var_ip;
     } else {
         var_ip = 0;
     }
-    M2C_FIELD((arg2 + 0xD0 + (var_r0 * 4)), s32 *, 0) = var_ip;
-    temp_r3 = M2C_FIELD(temp_r2, s32 *, 0x5C);
+    M2C_FIELD((arg2 + 0xD0 + (var_r0_in * 4)), s32 *, 0) = var_ip;
+    temp_r3 = M2C_FIELD(temp_r2_in, s32 *, 0x5C);
     return temp_r3;
 }
 extern "C" void sub_DllKawaigari_0001FCE0(s32 arg0, s32 arg1, u8 *arg2) {
@@ -126,11 +129,13 @@ extern "C" void sub_DllKawaigari_0001FCE0(s32 arg0, s32 arg1, u8 *arg2) {
     u8 *temp_r2;
     u8 *var_r1_2;
     u8 *var_r2_3;
-    temp_r1 = (u8 *) (arg0 + 0x1000);
+    s32 *count = &M2C_FIELD(arg2_self, s32 *, 0x198);
+    s32 arg0_in = arg0;
+    temp_r1 = (u8 *) (arg0_in + 0x1000);
     sp0 = arg2_self + 4;
     temp_r8 = M2C_FIELD(temp_r1, s32 *, 0x2C0);
     temp_r5 = M2C_FIELD((temp_r1 + 0x2C0), s32 *, 8);
-    M2C_FIELD(arg2_self, s32 *, 0x198) = 0;
+    (*count) = 0;
     temp_fp = temp_r5 * 4;
     sub_DllKawaigari_00000468(sp0, temp_fp, 0xF);
     sub_DllKawaigari_000001A8(arg2_self, temp_fp);
@@ -213,7 +218,7 @@ block_22:
             *var_r0_2 = var_r3_3;
             var_r2_3 -= 4;
             var_r1_2 -= 4;
-            M2C_FIELD(arg2_self, s32 *, 0x198) = (s32) (var_r3_3 + M2C_FIELD(arg2_self, s32 *, 0x198));
+            (*count) = (s32) (var_r3_3 + (*count));
         }
         var_r3_4 = temp_r5 >> 1;
         if (var_r3_4 == 0) {
@@ -230,7 +235,7 @@ block_28:
             var_ip_2 = 0;
         }
         M2C_FIELD(var_r0_2, s32 *, -4) = var_ip_2;
-        M2C_FIELD(arg2_self, s32 *, 0x198) = (s32) (var_ip_2 + M2C_FIELD(arg2_self, s32 *, 0x198));
+        (*count) = (s32) (var_ip_2 + (*count));
         if (M2C_FIELD(var_r0_2, s32 *, -8) != 0) {
             if ((s32) M2C_FIELD(var_r2_3, s32 *, -8) <= (s32) M2C_FIELD(var_r1_2, s32 *, -8)) {
                 goto block_32;
@@ -245,7 +250,7 @@ block_32:
         var_r3_4 -= 1;
         var_r2_3 -= 8;
         var_r1_2 -= 8;
-        M2C_FIELD(arg2_self, s32 *, 0x198) = (s32) (M2C_FIELD(arg2_self, s32 *, 0x198) + *var_r0_2);
+        (*count) = (s32) ((*count) + *var_r0_2);
         if (var_r3_4 != 0) {
             goto loop_25;
         }

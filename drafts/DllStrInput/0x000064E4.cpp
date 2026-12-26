@@ -111,11 +111,12 @@ extern "C" u8 *sub_DllStrInput_000064E4(s32 arg0, u8 *arg1) {
     u8 *temp_r0;
     u8 *temp_r0_5;
     u8 *temp_r4;
-    temp_r0 = sub_DllStrInput_000005F8(arg0);
+    { u8 * rc = sub_DllStrInput_000005F8(arg0); temp_r0 = rc; }
     M2C_FIELD(temp_r0, s32 **, 0) = &data_DllStrInput_00009628;
     int kHeld0 = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x30) = kHeld0;
-    M2C_FIELD((temp_r0 + 0x30), s32 *, 4) = 0;
+    u8 *base1 = temp_r0 + 0x30;
+    M2C_FIELD(base1, s32 *, 0) = kHeld0;
+    M2C_FIELD(base1, s32 *, 4) = 0;
     if (!(M2C_FIELD(arg1, u8 *, 0x10) == 0)) {
         var_r0 = 8;
     } else {
@@ -135,10 +136,11 @@ extern "C" u8 *sub_DllStrInput_000064E4(s32 arg0, u8 *arg1) {
     temp_r0_5 = (u8 *) (temp_r0_4 - 0x50);
     M2C_FIELD(temp_r0_5, s32 *, 0) = 0;
     M2C_FIELD(temp_r0_5, u8 **, -0x14) = arg1;
-    sub_DllStrInput_000023EC(var_r7, 0);
+    s32 arg2_0 = var_r7;
+    sub_DllStrInput_000023EC(arg2_0, 0);
     temp_r0_6 = sub_DllStrInput_00000180();
     switch (temp_r0_6) {
-        default:
+    default:
         M2C_FIELD(temp_r4, s32 *, 0x50) = 1;
         M2C_FIELD(temp_r4, s32 *, 0x4C) = 0;
         for (;;) {
@@ -150,8 +152,8 @@ block_11:
             M2C_FIELD(temp_r0, u8 **, 0x28) = arg1;
             M2C_FIELD(temp_r0, s32 *, 0x24) = var_r7;
             return temp_r0;
-            case 8:
-            case 1:
+        case 8:
+        case 1:
             M2C_FIELD(temp_r4, s32 *, 0x4C) = (s32) M2C_FIELD((((s32 *)((u8 *)&data_DllStrInput_00007050 + (M2C_FIELD(arg1, s32 *, 4) * 4)))), u16 *, 2);
             M2C_FIELD((temp_r4 + 0x4C), s32 *, 4) = 0;
         }

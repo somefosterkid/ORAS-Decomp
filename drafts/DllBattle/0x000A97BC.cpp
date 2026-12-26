@@ -96,48 +96,48 @@ extern "C" u8 sub_DllBattle_00078024(s32, s32, u8 *, u16);
 extern s32 data_DllBattle_001092B0;
 
 extern "C" void sub_DllBattle_000A97BC(u8 *arg0) {
-    u8 sp0;
-    s32 temp_fp;
-    s32 temp_ip;
-    s32 temp_r8;
-    s32 var_ip;
-    s32 var_ip_2;
-    s32 var_r0_4;
-    s32 var_r3;
-    s32 var_r3_c;
-    s32 var_r3_2;
-    s32 var_r3_3;
-    s32 var_r4;
-    s32 var_r6;
-    s32 var_sb;
-    u16 temp_r0;
-    u16 temp_r4_2;
-    u32 temp_sb_3;
-    u32 var_r0;
-    u32 var_r0_2;
-    u32 var_r1;
-    u32 var_r1_2;
-    u32 var_r2;
-    u32 var_r3_4;
-    u8 *var_r2_3;
-    u8 temp_r1;
-    u8 temp_r3_2;
-    u8 temp_r4;
-    u8 temp_r4_3;
-    u8 temp_r7;
-    s32 var_r0_3;
-    s32 var_r0_5;
-    u32 var_r0_6;
-    u32 var_r0_7;
-    u8 var_r2_2;
-    u8 var_r4_2;
-    u8 var_r6_2;
-    u8 *temp_r6;
-    u8 *temp_r6_2;
-    u8 *temp_r6_2_c;
-    u8 *temp_r7_2;
-    u8 *temp_sb;
     u8 *temp_sb_2;
+    u8 *temp_sb;
+    u8 *temp_r7_2;
+    u8 *temp_r6_2_c;
+    u8 *temp_r6_2;
+    u8 *temp_r6;
+    u8 var_r6_2;
+    u8 var_r4_2;
+    u8 var_r2_2;
+    u32 var_r0_7;
+    u32 var_r0_6;
+    s32 var_r0_5;
+    s32 var_r0_3;
+    u8 temp_r7;
+    u8 temp_r4_3;
+    u8 temp_r4;
+    u8 temp_r3_2;
+    u8 temp_r1;
+    u8 *var_r2_3;
+    u32 var_r3_4;
+    u32 var_r2;
+    u32 var_r1_2;
+    u32 var_r1;
+    u32 var_r0_2;
+    u32 var_r0;
+    u32 temp_sb_3;
+    u16 temp_r4_2;
+    u16 temp_r0;
+    s32 var_sb;
+    s32 var_r6;
+    s32 var_r4;
+    s32 var_r3_3;
+    s32 var_r3_2;
+    s32 var_r3_c;
+    s32 var_r3;
+    s32 var_r0_4;
+    s32 var_ip_2;
+    s32 var_ip;
+    s32 temp_r8;
+    s32 temp_ip;
+    s32 temp_fp;
+    u8 sp0;
     var_r2 = 0;
     var_r4 = 1;
     var_r6 = 0x64;
@@ -273,6 +273,7 @@ block_41:
             if (var_r0_4 == 0) {
                 u8 * arg0_c = arg0;
                 u8 *arg0_c_s = arg0_c;
+    u8 *arg0_c_s_s = arg0_c_s;
                 var_ip = 0;
                 var_r2_2 = 0xA;
                 var_r3_2 = 0;
@@ -286,7 +287,7 @@ loop_43:
                         goto block_49;
                     }
                     if (!(var_r3_2 == 0)) {
-                        if ((s32) M2C_FIELD((arg0_c_s + (var_r0_5 * 0x10) + (var_r4_2 * 4)), s32 *, 0xD0) <= var_ip) {
+                        if ((s32) M2C_FIELD((arg0_c_s_s + (var_r0_5 * 0x10) + (var_r4_2 * 4)), s32 *, 0xD0) <= var_ip) {
                             goto block_49;
                         }
                     }

@@ -111,6 +111,7 @@ extern "C" s32 sub_main_0036F518(s32 arg0, s32 arg1) {
     u32 var_r0_2;
     u8 *temp_r4;
     temp_r4 = data_0062F824;
+    u8 *temp_r4_s = temp_r4;
     if (arg1 == 0) {
         goto block_2;
     }
@@ -155,7 +156,7 @@ loop_13:
     if (M2C_FIELD(((M2C_FIELD(temp_r4, s32 *, 0x10)) + (var_r0_2 * 4)), s32 *, 0) == var_r0) {
         goto block_16;
     }
-    if (M2C_FIELD(((M2C_FIELD(temp_r4, s32 *, 0x10)) + ((var_r0_2 * 4) + 4)), s32 *, 0) != var_r0) {
+    if (M2C_FIELD(((M2C_FIELD(temp_r4_s, s32 *, 0x10)) + ((var_r0_2 * 4) + 4)), s32 *, 0) != var_r0) {
         goto block_23;
     }
     var_r0_2 += 1;

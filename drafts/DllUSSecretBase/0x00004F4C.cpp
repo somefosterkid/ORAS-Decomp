@@ -10,6 +10,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllUSSecretBase_00007F34(Unk_DllUSSecretBase_this_00004C38 *);
 extern "C" undefined4 sub_DllUSSecretBase_00004F4C(Unk_DllUSSecretBase_this_00004C38 *param_1,u8 *param_2)
 {
+    Unk_DllUSSecretBase_this_00004C38 *param_1_s = param_1;
     ushort uVar1;
     char *pcVar2;
     uint uVar3;
@@ -24,13 +25,13 @@ extern "C" undefined4 sub_DllUSSecretBase_00004F4C(Unk_DllUSSecretBase_this_0000
             iVar4 = 0;
         }
         uVar5 = 0;
-        pcVar2 = (char *)(param_1->m_4);
-        if (param_1->m_8 != 0) {
-            while (uVar5 < param_1->m_8) {
+        pcVar2 = (char *)(param_1_s->m_4);
+        if (param_1_s->m_8 != 0) {
+            while (uVar5 < param_1_s->m_8) {
                 if (*(int *)(pcVar2 + 4) == iVar4) {
                     if (*pcVar2 == '\0') {
                         *pcVar2 = '\x01';
-                        param_1->m_10 = param_1->m_10 + 1;
+                        param_1_s->m_10 = param_1_s->m_10 + 1;
                     }
                     break;
                 }

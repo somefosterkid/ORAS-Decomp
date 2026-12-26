@@ -97,36 +97,43 @@ extern "C" s32 sub_DllSangoZukan_00014F10(u8 *arg0, s32 af_p1, s32 af_p2) {
     s32 var_r3;
     u16 temp_ip_2;
     u16 temp_ip_3;
+    f32 fma0;
     u16 temp_r0_2;
     f32 v_130;
-    f32 fma0;
     s32 *at_7;
     arg0_t = (Unk_DllSangoZukan_Scroll14F10 *)arg0;
     const int kHeld2 = 2;
     temp_r0 = sub_DllSangoZukan_00011978(arg0_t);
-    temp_ip = M2C_FIELD(arg0, s32 *, 0x14C);
+    u32 h0 = M2C_FIELD(arg0, s32 *, 0x14C);
+    temp_ip = h0;
+    int h7 = kHeld2;
     if (temp_r0 != 0) {
+        f32 h5 = 0.0f;
         if (!(temp_ip < 3)) {
             {
                 v_130 = M2C_FIELD(arg0, f32 *, 0x130);
-                fma0 = (f32) (M2C_FIELD(arg0, u16 *, 0x15E) - M2C_FIELD(arg0, u16 *, 0x15A)) * 0.008333334f;
+                f32 h12 = (f32) (M2C_FIELD(arg0, u16 *, 0x15E) - M2C_FIELD(arg0, u16 *, 0x15A));
+                f32 h6 = 0.008333334f;
+                fma0 = h12 * h6;
                 var_s0 = v_130 + (fma0);
             }
-            M2C_FIELD(arg0, f32 *, 0x130) = var_s0;
             f32 one_f = 1.0f;
-            temp_s3 = (f32) M2C_FIELD(arg0, s16 *, 0x134) - one_f;
+            M2C_FIELD(arg0, f32 *, 0x130) = var_s0;
+            temp_s3 = (f32) (M2C_FIELD(arg0, s16 *, 0x134)) - one_f;
+            h5 = h5;
             if (var_s0 >= temp_s3) {
                 var_s0 = temp_s3;
-                if (!(var_s0 > 0.0f)) {
-                    var_s0 = 0.0f;
+                if (!(var_s0 > h5)) {
+                    var_s0 = h5;
                 }
             }
             var_r0 = 1;
-            M2C_FIELD(arg0, f32 *, 0x130) = var_s0;
+            f32 h9 = var_s0;
+            M2C_FIELD(arg0, f32 *, 0x130) = h9;
             M2C_FIELD(arg0, s32 *, 0x190) = kHeld2;
             M2C_FIELD(arg0, f32 *, 0x19C) = 1400.0f;
             temp_s1 = M2C_FIELD(arg0, f32 *, 0x128);
-              if (!(var_s0 >= temp_s1)) {
+            if (!(var_s0 >= temp_s1)) {
                 goto block_12;
             }
             if (var_s0 >= temp_s1) {
@@ -141,15 +148,15 @@ block_8:
             temp_s0 = M2C_FIELD(arg0, f32 *, 0x128);
             M2C_FIELD(arg0, s32 *, 0x190) = kHeld2;
             M2C_FIELD(arg0, f32 *, 0x19C) = 1400.0f;
-            M2C_FIELD(arg0, f32 *, 0x130) = temp_s0;
+            { f32 *g_130 = &M2C_FIELD(arg0, f32 *, 0x130); (*g_130) = temp_s0;
             var_r0 = 1;
             if (temp_s0 >= temp_s0) {
                 goto block_12;
             }
             if (!(temp_s0 >= temp_s0)) {
                 goto block_8;
-            }
-        }
+            } }
+}
 block_12:
         {
             at_7 = &M2C_FIELD(arg0, s32 *, 0x1A0);
@@ -160,13 +167,15 @@ block_12:
         if ((u32) (temp_ip - 2) >= 0xDU) {
             return temp_r0;
         }
+        s32 h2 = temp_r0;
         if (M2C_FIELD(arg0, s8 *, 0x184) != 0) {
-            return temp_r0;
+            return h2;
         }
         if (M2C_FIELD(arg0, s8 *, 0x185) == 0) {
             return temp_r0;
         }
-        if ((u32) (M2C_FIELD(arg0, u16 *, 0x180) - 0x14) > 0x69U) {
+        s32 h3 = M2C_FIELD(arg0, u16 *, 0x180);
+        if ((u32) (h3 - 0x14) > 0x69U) {
             return temp_r0;
         }
         temp_ip_2 = M2C_FIELD(arg0, u16 *, 0x182);
@@ -191,10 +200,13 @@ block_12:
             return temp_r0;
         }
         temp_r0_3 = M2C_FIELD(arg0, s32 *, 0x188);
-        if (!(*(s32 *)(M2C_FIELD(arg0, s32 *, 0x14) + ((temp_r0_3 * 4) + 0x6A)) & 0x200)) {
+        s32 h4 = temp_r0_3;
+        s32 h10 = M2C_FIELD(arg0, s32 *, 0x14);
+        s32 h1 = (h4 * 4) + 0x6A;
+        if (!(*(s32 *)(h10 + (h1)) & 0x200)) {
             return temp_r0;
         }
-        M2C_FIELD(arg0, s32 *, 0x190) = kHeld2;
+        M2C_FIELD(arg0, s32 *, 0x190) = h7;
         var_r3 = 1;
         temp_s0_2 = (f32) temp_r0_3;
         M2C_FIELD(arg0, f32 *, 0x130) = temp_s0_2;
@@ -207,11 +219,11 @@ block_12:
             var_r3 = -1;
         }
 block_27:
-        M2C_FIELD(arg0, s32 *, 0x1A0) = var_r3;
+        { s32 *g_1a0 = &M2C_FIELD(arg0, s32 *, 0x1A0); (*g_1a0) = var_r3;
         M2C_FIELD(arg0, s8 *, 0x1A4) = 1;
         M2C_FIELD(arg0, s32 *, 0x144) = temp_r0_3;
-        M2C_FIELD(arg0, s8 *, 0x140) = 1;
-    }
+        M2C_FIELD(arg0, s8 *, 0x140) = 1; }
+}
 block_28:
     return temp_r0;
 }

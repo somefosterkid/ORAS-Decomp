@@ -1,4 +1,4 @@
-//@flags: fpregO2
+//@flags: fpreg
 //! DllSangoZukan:0x0002A27C sub_DllSangoZukan_0002A27C
 #include "types.h"
 
@@ -94,18 +94,15 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" s32 sub_DllSangoZukan_00000608(void* p, u32 n);
 
-extern "C" void sub_DllSangoZukan_0002A27C(u8 * arg0, s32 arg1, bool * arg2, void * arg3) {
+static __forceinline void Call1(void * const &a0, const s32 &a1) { sub_DllSangoZukan_00000608(a0, a1); }
+extern "C" void sub_DllSangoZukan_0002A27C(u8 * arg0, s32 arg1, s8 * arg2, void * arg3) {
     s32 temp_ip;
     s32 *tab;
-    s32 temp_r1;
     s32 var_r2;
     u32 var_r0;
-    *arg2 = false;
-    sub_DllSangoZukan_00000608(arg3, 0xB4);
-    {
-        s32 * rc = M2C_FIELD(arg0, s32 **, 0x1C);
-        tab = rc;
-    }
+    *arg2 = 0;
+    Call1(arg3, 0xB4);
+    tab = M2C_FIELD(arg0, s32 **, 0x1C);
     var_r2 = M2C_FIELD((arg0 + 0x1C), s32 *, 0xC);
     temp_ip = var_r2 * arg1;
     if (var_r2 > 0xB4) {
@@ -118,35 +115,36 @@ extern "C" void sub_DllSangoZukan_0002A27C(u8 * arg0, s32 arg1, bool * arg2, voi
         }
     }
     do {
-        temp_r1 = tab[temp_ip + var_r0];
+        s32 temp_r1 = tab[temp_ip + var_r0];
         if (temp_r1 & 0x3DF) {
-            *arg2 = true;
+            *arg2 = 1;
             if (temp_r1 & 1) {
-                ((u8 *)arg3)[var_r0] |= 1;
+                M2C_FIELD((((u8 *)arg3) + var_r0), s8 *, 0) = M2C_FIELD((((u8 *)arg3) + var_r0), u8 *, 0) | 1;
             }
             if (temp_r1 & 2) {
-                ((u8 *)arg3)[var_r0] |= 1;
+                u8 held1 = M2C_FIELD((((u8 *)arg3) + var_r0), u8 *, 0);
+                M2C_FIELD((((u8 *)arg3) + var_r0), s8 *, 0) = held1 | 1;
             }
             if (temp_r1 & 4) {
-                ((u8 *)arg3)[var_r0] |= 1;
+                M2C_FIELD((((u8 *)arg3) + var_r0), s8 *, 0) = M2C_FIELD((((u8 *)arg3) + var_r0), u8 *, 0) | 1;
             }
             if (temp_r1 & 8) {
-                ((u8 *)arg3)[var_r0] |= 2;
+                M2C_FIELD((((u8 *)arg3) + var_r0), s8 *, 0) = M2C_FIELD((((u8 *)arg3) + var_r0), u8 *, 0) | 2;
             }
             if (temp_r1 & 0x10) {
-                ((u8 *)arg3)[var_r0] |= 2;
+                M2C_FIELD((((u8 *)arg3) + var_r0), s8 *, 0) = M2C_FIELD((((u8 *)arg3) + var_r0), u8 *, 0) | 2;
             }
             if (temp_r1 & 0x40) {
-                ((u8 *)arg3)[var_r0] |= 4;
+                M2C_FIELD((((u8 *)arg3) + var_r0), s8 *, 0) = M2C_FIELD((((u8 *)arg3) + var_r0), u8 *, 0) | 4;
             }
             if (temp_r1 & 0x80) {
-                ((u8 *)arg3)[var_r0] |= 4;
+                M2C_FIELD((((u8 *)arg3) + var_r0), s8 *, 0) = M2C_FIELD((((u8 *)arg3) + var_r0), u8 *, 0) | 4;
             }
             if (temp_r1 & 0x100) {
-                ((u8 *)arg3)[var_r0] |= 4;
+                M2C_FIELD((((u8 *)arg3) + var_r0), s8 *, 0) = M2C_FIELD((((u8 *)arg3) + var_r0), u8 *, 0) | 4;
             }
             if (temp_r1 & 0x200) {
-                ((u8 *)arg3)[var_r0] |= 1;
+                M2C_FIELD((((u8 *)arg3) + var_r0), s8 *, 0) = M2C_FIELD((((u8 *)arg3) + var_r0), u8 *, 0) | 1;
             }
         }
         var_r0 += 1;

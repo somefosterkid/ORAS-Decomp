@@ -1,4 +1,4 @@
-//@flags: fpicO2
+//@flags: O2
 //! 0x0054BDF4 sub_main_0054BDF4
 #include "types.h"
 #include "nw_CurveSegment.h"
@@ -14,7 +14,8 @@ static inline f32 KeyValue(const Track48* p, const nw_CurveKey48* k) {
 }
 
 static inline f32 KeyFrame(const Track48* p, const nw_CurveKey48* k) {
-    return k->m_frame * 0.03125f * p->m_frameScale;
+    const nw_CurveKey48* k_in = k;
+return k_in->m_frame * 0.03125f * p->m_frameScale;
 }
 
 extern "C" f32 sub_main_0054BDF4(const nw_KeyTrack<nw_CurveKey48>* p, f32 t) {
@@ -25,5 +26,6 @@ extern "C" f32 sub_main_0054BDF4(const nw_KeyTrack<nw_CurveKey48>* p, f32 t) {
         return KeyValue(p, k);
     }
     const nw_CurveKey48* n = k + 1;
-    return sub_main_002DB430(KeyValue(p, k), k->m_slope * 0.00390625f, KeyValue(p, n), n->m_slope * 0.00390625f, t - f0, KeyFrame(p, n) - f0);
+    f32 rhs = f0;
+    return sub_main_002DB430(KeyValue(p, k), k->m_slope * 0.00390625f, KeyValue(p, n), n->m_slope * 0.00390625f, t - rhs, KeyFrame(p, n) - f0);
 }

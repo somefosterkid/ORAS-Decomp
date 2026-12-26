@@ -75,7 +75,7 @@ extern "C" undefined4 sub_DllField_0009BE34(u8 *param_1,uint param_2)
     int *piVar11;
     int *piVar12;
     undefined1 auStack_e01c [4];
-    undefined4 auStack_e018 [14331];
+    __align(8) undefined4 auStack_e018 [14331];
     uVar1 = *(undefined4 *)(*(int *)(param_1 + 0x60) + 0x54);
     iVar10 = *(int *)(*(int *)(*(int *)(param_1 + 0x60) + 0x1c) + 0x1c);
     iVar2 = sub_DllField_00004A20();
@@ -90,12 +90,15 @@ extern "C" undefined4 sub_DllField_0009BE34(u8 *param_1,uint param_2)
     }
     sub_DllField_00004A38(*(undefined4 *)(param_1 + 0xf4),1);
     uVar3 = sub_DllField_000030B8(*(undefined4 *)(param_1 + 0xf4),1,0);
+    int a_11 = iVar10;
     uVar4 = sub_DllField_00004280(*(undefined4 *)(param_1 + 0xf4),1,0);
-    sub_DllField_00004A40(iVar10,param_2 & 0xffff,uVar3,uVar4,0);
+    sub_DllField_00004A40(a_11,param_2 & 0xffff,uVar3,uVar4,0);
     uVar3 = sub_DllField_000030B8(*(undefined4 *)(param_1 + 0xf4),2,0);
     uVar4 = sub_DllField_00004280(*(undefined4 *)(param_1 + 0xf4),2,0);
     sub_DllField_00004A48(uVar1,uVar3,uVar4,param_2 & 0xffff);
-    sub_DllField_00004A50 (uVar1,*(undefined4 *)(iVar10 + 0x2c),*(undefined4 *)(iVar10 + 0x30),param_2 & 0xffff,6, 0);
+    undefined4 held1 = *(undefined4 *)(iVar10 + 0x2c);
+    undefined4 held2 = *(undefined4 *)(iVar10 + 0x30);
+    sub_DllField_00004A50 (uVar1,held1,held2,param_2 & 0xffff,6, 0);
     iVar2 = sub_DllField_00001C38(*(undefined4 *)(param_1 + 0xf4));
     if (iVar2 == 10) {
         sub_DllField_00004A58(*(undefined4 *)(*(int *)(param_1 + 0x60) + 0x1c));

@@ -131,7 +131,7 @@ extern "C" void sub_DllBattle_00052EC4(Unk_DllBattle_vtable_000E5F28 *self, s32 
     var_sb = 1;
     } else {
         var_sb = 1;
-        if (sub_DllBattle_00000828(*M2C_FIELD(temp_r0_sE0, s32 **, 0x4), 1) == 0) {
+        if (sub_DllBattle_00000828(*M2C_FIELD(temp_r0_sE0, s32 **, 0x4), 1, 0) == 0) {
             goto block_11;
         }
     }

@@ -88,38 +88,39 @@ extern "C" s32 sub_DllSequence_00000718(s32, s32, s32);
 
 
 extern "C" void sub_DllSequence_0000AB90(u8 *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 temp_r2_2;
-    s32 temp_r2_3;
-    s32 temp_r5;
+    
+    
+    
+    
+    
+    
+    
     s32 var_r1;
-    s32 var_r6;
-    u8 *temp_r2;
+    
+    
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x44);
+    s32 temp_r0 = M2C_FIELD(arg0, s32 *, 0x44);
     if (temp_r0 != 0) {
-        temp_r2 = M2C_FIELD(arg0, u8 **, 0xC);
+        u8 * temp_r2 = M2C_FIELD(arg0, u8 **, 0xC);
         if (M2C_FIELD(temp_r2, s32 *, 0x80) != 0) {
-            temp_r1 = M2C_FIELD(arg0, s32 *, 0x1C);
-            temp_r2_2 = M2C_FIELD(temp_r2, s32 *, 0x2D8);
-            var_r6 = -1;
+            s32 temp_r1 = M2C_FIELD(arg0, s32 *, 0x1C);
+            s32 temp_r2_2 = M2C_FIELD(temp_r2, s32 *, 0x2D8);
+            s32 var_r6 = -1;
             if (temp_r1 <= temp_r2_2) {
                 var_r1 = temp_r2_2 - temp_r1;
             } else {
                 var_r1 = -1;
             }
-            temp_r2_3 = M2C_FIELD(arg0, s32 *, 0x3C);
-            temp_r5 = var_r1 - temp_r2_3;
+            s32 temp_r2_3 = M2C_FIELD(arg0, s32 *, 0x3C);
+            s32 temp_r5 = var_r1 - temp_r2_3;
             if (temp_r5 > 0) {
                 sub_DllSequence_00000710(temp_r0, 1.0f);
-                sub_DllSequence_00000718(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0xC), temp_r5, M2C_FIELD(arg0, s32 *, 0x44));
+                s32 a_97 = temp_r5;
+                sub_DllSequence_00000718(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0xC), a_97, M2C_FIELD(arg0, s32 *, 0x44));
                 sub_DllSequence_00000710(M2C_FIELD(arg0, s32 *, 0x44), 0.0f);
             }
-            temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x1C);
-            temp_r1_2 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0x2D8);
+            s32 temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x1C);
+            s32 temp_r1_2 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0x2D8);
             if (temp_r0_2 <= temp_r1_2) {
                 var_r6 = temp_r1_2 - temp_r0_2;
             }

@@ -1,4 +1,3 @@
-//@flags: fpic
 //! 0x00341D44 sub_main_00341D44
 #include "types.h"
 struct Unk_main_vtable_005DCC80_Target;

@@ -109,7 +109,7 @@ extern "C" void sub_DllHeading_00000D18(Unk_DllHeading_view_00000D18 *self, s32 
             sub_DllHeading_00000220(0x10002B, 0, -1, 0);
         } else if (self->m_entries[idx].m_type == 1) {
             sub_DllHeading_00000220(0x10004B, 0, -1, 0);
-        } else if (self->m_entries[idx].m_type == 2) {
+        } else if (self->m_entries[idx].m_type != 2) {
             sub_DllHeading_00000220(0x10004C, 0, -1, 0);
         } else {
             sub_DllHeading_00000220(0x100027, 0, -1, 0);

@@ -38,7 +38,7 @@ extern "C" undefined4 sub_main_00323128(undefined4 param_1,undefined4 param_2,in
                 do {
                     if (cStack_3c != '\0') {
                         sub_main_00320810(param_1);
-                        uVar4 = sub_main_00323310(param_1,param_4);
+                        { uint rc = sub_main_00323310(param_1,param_4); uVar4 = rc; }
                         sub_main_00320810(param_1,&data_005B0F8C);
                         uVar2 = uVar4;
                         if (uVar4 != 0xffffffff) {

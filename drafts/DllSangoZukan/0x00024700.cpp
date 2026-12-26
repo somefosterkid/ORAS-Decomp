@@ -92,9 +92,9 @@ extern u8 data_DllSangoZukan_00030CB4;
 extern "C" s32 sub_DllSangoZukan_00024700(Unk_DllSangoZukan_vtable_00031044 *self, Unk_main_vtable_005DDC08 *arg1) {
     Unk_DllSangoZukan_vtable_00031044_Poly *temp_r0_2;
     Unk_DllSangoZukan_vtable_00031044_Poly *temp_s18;
-    Unk_DllSangoZukan_vtable_00031044_Poly *temp_s19;
-    f32 temp_s16;
     u32 temp_s17;
+    f32 temp_s16;
+    Unk_DllSangoZukan_vtable_00031044_Poly *temp_s19;
     u8 *temp_r0;
     void *temp_s20;
     f32 temp_s21;

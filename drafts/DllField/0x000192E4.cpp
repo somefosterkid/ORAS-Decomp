@@ -127,7 +127,8 @@ extern "C" Unk_F36Pair34 *sub_DllField_00090314(Unk_F36Pair34 *, Unk_F36Pair);
 extern s32 data_005F46D0;
 
 static __forceinline FieldEvent_000192E4 *Make(s32 mgr, s32 value) {
-    FieldEvent_000192E4 *event = new (sub_DllField_00000C18(mgr)) FieldEvent_000192E4(sub_DllField_00000C18(mgr));
+    s32 mgr_s = mgr;
+    FieldEvent_000192E4 *event = new (sub_DllField_00000C18(mgr_s)) FieldEvent_000192E4(sub_DllField_00000C18(mgr));
     event->m_14 = value;
     sub_DllField_00000C28(mgr, (u8 *) event);
     return event;

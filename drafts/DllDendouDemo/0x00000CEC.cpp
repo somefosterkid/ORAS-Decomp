@@ -147,7 +147,6 @@ extern "C" s32 sub_DllDendouDemo_00000CEC(Unk_DllDendouDemo_flow_000007CC_A0 *ar
     s32 temp_sl;
     s32 temp_sl_2;
     s32 var_r0;
-    s8 temp_r0;
     s8 temp_r0_5;
     s8 temp_r1;
     u32 var_r0_2;
@@ -170,11 +169,10 @@ extern "C" s32 sub_DllDendouDemo_00000CEC(Unk_DllDendouDemo_flow_000007CC_A0 *ar
     sub_DllDendouDemo_000022C0(((u8 *)arg0), M2C_FIELD(temp_r4, s32 *, 0x5C));
     temp_s17 = sub_DllDendouDemo_000001B8(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), s32 *, 0x18));
     temp_r1 = M2C_FIELD(temp_r4, s8 *, 0x21);
-    temp_r0 = M2C_FIELD(temp_r4, s8 *, 0x22);
     temp_s16 = data_005A4314 * 0.0055555557f;
-    temp_r6 = (u8 *) ((u8 *)&data_DllDendouDemo_00004030 + (temp_r0 * 0x14));
-    if (temp_r0 != temp_r1) {
-        temp_r5 = (temp_r0 - temp_r1) - 1;
+    temp_r6 = (u8 *) ((u8 *)&data_DllDendouDemo_00004030 + ((M2C_FIELD(temp_r4, s8 *, 0x22)) * 0x14));
+    if ((M2C_FIELD(temp_r4, s8 *, 0x22)) != temp_r1) {
+        temp_r5 = ((M2C_FIELD(temp_r4, s8 *, 0x22)) - temp_r1) - 1;
         if ((M2C_FIELD(temp_r6, f32 *, 0) == temp_s17) && (M2C_FIELD(temp_r4, u8 *, 0x20) != temp_r5)) {
             temp_sl = M2C_FIELD((temp_r4 + (temp_r5 * 4)), s32 *, 8);
             if (sub_DllDendouDemo_00000210(0x64) < 0x3CU) {
@@ -202,7 +200,7 @@ extern "C" s32 sub_DllDendouDemo_00000CEC(Unk_DllDendouDemo_flow_000007CC_A0 *ar
             if ((temp_s16 * temp_s0) != sp0) {
                 temp_s1 = (180.0f / data_005A4314) * sp0;
                 M2C_FIELD(temp_r4_2, f32 *, 0x28) = temp_s1;
-                M2C_FIELD(temp_r4_2, s32 *, 0x34) = 0x13;
+                s32 const &c0 = 0x13; M2C_FIELD(temp_r4_2, s32 *, 0x34) = c0;
                 M2C_FIELD(temp_r4_2, f32 *, 0x30) = (f32) ((temp_s0 - temp_s1) / 19.0f);
                 M2C_FIELD(temp_r4_2, s8 *, 0x24) = 1;
             }

@@ -134,7 +134,7 @@ extern "C" void sub_main_0034DF60(u8 *arg0, s32 arg1, f32 arg_s0, f32 arg_s1) {
     f32 temp_s16 = M2C_FIELD(temp_r0, f32 *, 8);
     f32 temp_s20 = M2C_FIELD(temp_r0, f32 *, 0xC);
     M2C_FIELD(arg0_l, s32 *, 0x24) = arg1_l;
-    s32 temp_r0_2 = sub_main_004C8CE0(M2C_FIELD(arg1_l, s32 *, 8), 0x50);
+    s32 temp_r0_2 = sub_main_004C8CE0(M2C_FIELD(arg0_l, s32 *, 8), 0x50);
     sp0.x = temp_s16;
     sp0.y = -temp_s20;
     sp0.z = 0.0f;

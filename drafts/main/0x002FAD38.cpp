@@ -90,7 +90,9 @@ extern "C" f32 sub_main_0019BDA8(u32 *);
 
 //! 0x002FAD38 sub_main_002FAD38
 extern "C" void sub_main_002FAD38(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
-    u8**arg0_c = arg0;
+    u8 **arg0_c2 = arg0;
+    s32 arg1_c = arg1;
+    u8**arg0_c = arg0_c2;
     float k49 = 0.00001f;
     u8** arg0_c73 = arg0_c;
     f32 sp0;
@@ -138,16 +140,17 @@ extern "C" void sub_main_002FAD38(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
     if (fabsf(var_s22) < 1e-05f) {
         var_s22 = 0.00001f;
     }
-    if (arg1 > 0) {
+    if (arg1_c > 0) {
         do {
             temp_r0_3 = (*arg2 * 0x343FD) + 0x269EC3;
             *arg2 = temp_r0_3;
             temp_s1_3 = M2C_FIELD(*arg0_c73, f32 *, 8);
             temp_s0 = (f32) (temp_r0_3 >> 0x10) * 0.000015258789f;
+            const f32 kept1 = 1.0f;
             if (temp_s1_3 == 0.0f) {
                 var_s18 = 1.0f - (temp_s0 * temp_s0 * temp_s0);
             } else if (temp_s1_3 == 1.0f) {
-                var_s18 = 1.0f;
+                var_s18 = kept1;
             } else {
                 temp_s18 = 1.0f - (temp_s0 * temp_s0 * temp_s0);
                 var_s18 = temp_s18 + (temp_s1_3 * (1.0f - temp_s18));
@@ -162,22 +165,23 @@ extern "C" void sub_main_002FAD38(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
                 var_s20 += sub_main_0019BDA8(arg2) * M2C_FIELD(*arg0_c73, f32 *, 0x14);
             }
             sp0 = 0.0f;
-            spC = 1.0f;
+            spC = kept1;
             sp4 = 0.0f;
             if (var_s19_c != 0.0f) {
                 sub_main_00164584(&sp0, &spC, 40.743664f * var_s19_c);
             }
-            sp8 = 1.0f;
+            sp8 = kept1;
             if (var_s20 != 0.0f) {
                 sub_main_00164584(&sp4, &sp8, var_s20 * 40.743664f);
             }
             temp_r0_5 = var_r5 * 3;
             var_r5 += 1;
             temp_r0_6 = (u8 *) (arg3 + (temp_r0_5 * 4));
-            M2C_FIELD(temp_r0_6, f32 *, 4) = (f32) (var_s18 * -sp4 * var_s17);
-            M2C_FIELD(temp_r0_6, f32 *, 0) = (f32) (var_s18 * -(sp0 * sp8) * var_s16);
-            f32 var_s22_t60 = var_s22;
-            M2C_FIELD(temp_r0_6, f32 *, 8) = (f32) (spC * sp8 * var_s18 * var_s22_t60);
-        } while (var_r5 < arg1);
+            f32 first1 = (f32) (var_s18 * -sp4 * var_s17);
+            f32 first2 = (f32) (var_s18 * -(sp0 * sp8) * var_s16);
+            M2C_FIELD(temp_r0_6, f32 *, 4) = first1;
+            M2C_FIELD(temp_r0_6, f32 *, 0) = first2;
+            M2C_FIELD(temp_r0_6, f32 *, 8) = (f32) (spC * sp8 * var_s18 * var_s22);
+        } while (var_r5 < arg1_c);
     }
 }

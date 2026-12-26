@@ -97,6 +97,7 @@ extern "C" s32 sub_main_004CBB74(u8 **, f32 *);
 extern s32 data_005A55FC;
 extern s32 data_006173F0;
 
+static __forceinline void Part1(f32 *twinvec_1, f32 val_1, u8 *obj1, f32 temp_s17_1, f32 temp_s16_1) { f32 k = 0.0f ; f32 arg3_0 = twinvec_1 [ 1 ] - val_1 ; M2C_FIELD ( obj1 , f32 * , 0 ) = ( f32 ) ( f_Code_002DBEFC ( arg3_0 , sqrtf ( ( temp_s17_1 * temp_s17_1 ) + ( k * k ) + ( temp_s16_1 * temp_s16_1 ) ) ) * 0.024543693f ) ; }
 extern "C" void sub_main_004CBC34(u8 **arg0, u8 *arg1, s32 arg2) {
     f32 twinVec[2];
     f32 sp8;
@@ -107,11 +108,10 @@ extern "C" void sub_main_004CBC34(u8 **arg0, u8 *arg1, s32 arg2) {
     sub_main_004CBB74(arg0, &twinVec[0]);
     u8 ** arg0_in = arg0;
     temp_r0 = M2C_FIELD(*arg0_in, u8 *(**)(u8 **), 0x54)(arg0_in);
-    temp_s17 = twinVec[0] - M2C_FIELD(temp_r0, f32 *, 0x58);
+    f32 held1 = M2C_FIELD(temp_r0, f32 *, 0x58);
+    temp_s17 = twinVec[0] - held1;
     temp_s16 = sp8 - M2C_FIELD(temp_r0, f32 *, 0x68);
-    f32 arg3_0 = twinVec[1] - M2C_FIELD(temp_r0, f32 *, 0x68);
-    f32 k = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0) = (f32) (f_Code_002DBEFC(arg3_0, sqrtf((temp_s17 * temp_s17) + (k * k) + (temp_s16 * temp_s16))) * 0.024543693f);
+    Part1(twinVec, M2C_FIELD(temp_r0, f32 *, 0x68), arg1, temp_s17, temp_s16);
     M2C_FIELD(arg1, f32 *, 4) = (f32) (f_Code_002DBEFC(temp_s17, -temp_s16) * 0.024543693f);
     if (!(arg2 == 1)) {
         if (sub_main_004CB8A0(arg0) == 0) {

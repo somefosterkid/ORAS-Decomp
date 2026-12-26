@@ -165,7 +165,7 @@ extern "C" s32 sub_DllField_00064698(FieldMoveCtrl *self, u32 mode, u32 *out, Fi
         attrX = -1;
         u32 resX;
         if (sub_DllField_0008F450(&queryX, dx, 0)) {
-            resX = sub_DllField_00076F44(self, &queryX, mode, 0);
+            { u32 rc = sub_DllField_00076F44(self, &queryX, mode, 0); resX = rc; }
             if (!sub_DllField_00000CB0(GetActor(self), &queryX, &attrX)) {
                 attrX = -1;
             } else if (sub_DllField_00000CA0(attrX, modeY)) {
@@ -185,7 +185,7 @@ extern "C" s32 sub_DllField_00064698(FieldMoveCtrl *self, u32 mode, u32 *out, Fi
             resY = 0x10;
         }
         if (resX & 2) {
-            if (sub_DllField_000038B0(*out) && sub_DllField_000038B0(cur_in)) {
+            if (sub_DllField_000038B0(*id) && sub_DllField_000038B0(cur_in)) {
                 resX &= ~0xA;
             }
             if (attrX != -1) {

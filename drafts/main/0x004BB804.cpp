@@ -24,7 +24,8 @@ extern "C" void sub_main_004BB804(Unk_MatAnimSet *set, int index, Unk_MatAnimSta
     const Unk_MatAnimValues *values = set->m_entries[index].m_values;
     if (values) {
         state->m_flags00 |= values->m_flags04;
-        state->m_unk3C[0] = values->m_unk58[0];
+        u32 *list1 = state->m_unk3C;
+        list1[0] = values->m_unk58[0];
         state->m_unk3C[1] = values->m_unk58[1];
         state->m_unk3C[2] = values->m_unk58[2];
         state->m_unk3C[3] = values->m_unk58[3];
@@ -103,6 +104,7 @@ extern "C" void sub_main_004BB804(Unk_MatAnimSet *set, int index, Unk_MatAnimSta
     }
     const Unk_MatAnimTexture *tex2 = entry.m_tex2;
     if (tex2) {
-        state->SetTexture(2, 4, tex2->m_size[2], tex2->m_format);
+        const Unk_MatAnimTexture * tex2_in = tex2;
+        state->SetTexture(2, 4, tex2_in->m_size[2], tex2_in->m_format);
     }
 }

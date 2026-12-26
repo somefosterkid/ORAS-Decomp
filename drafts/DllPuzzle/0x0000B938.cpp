@@ -90,16 +90,17 @@ extern "C" s32 sub_DllPuzzle_00000AC8(u8 *, int, s32 *);
 
 extern s32 sub_DllPuzzle_0000BF58;
 
-extern "C" void sub_DllPuzzle_0000B938(s32 arg0) {
+static __forceinline void Piece1(u8 *temp_r0, u8 *temp_r3_3, u8 *temp_r3) { M2C_FIELD ( temp_r0 , f32 * , 8 ) = ( f32 ) ( M2C_FIELD ( temp_r0 , f32 * , 8 ) + M2C_FIELD ( temp_r3_3 , f32 * , 8 ) ) ; M2C_FIELD ( temp_r3 , f32 * , 0x0 ) = ( f32 ) ( M2C_FIELD ( temp_r3 , f32 * , 0x0 ) + ( M2C_FIELD ( temp_r3_3 - 0x228 + 0x228 , f32 * , 0 ) ) ) ; }
+static __forceinline void Piece2(u8 *temp_r0, f32 held1, u8 *temp_r3_3, u8 *temp_r3) { M2C_FIELD ( temp_r0 , f32 * , 4 ) = ( f32 ) ( held1 + M2C_FIELD ( temp_r3_3 , f32 * , 4 ) ) ; Piece1 ( temp_r0 , temp_r3_3 , temp_r3 ) ; }
+extern "C" void sub_DllPuzzle_0000B938(s32 arg1, s32 arg0) {
     s32 sp8;
     Unk_Rec32_DllPuzzle_00000AC0 rec_28;
     s32 sp48;
     u8 var_r0;
-    s32 var_r5;
+    s8 var_r5;
     u8 var_r5_2;
     u8 *temp_ip;
     u8 *temp_r0;
-    u8 *temp_r0_2;
     u8 *temp_r0_3;
     u8 *temp_r1;
     u8 *temp_r1_2;
@@ -138,10 +139,13 @@ extern "C" void sub_DllPuzzle_0000B938(s32 arg0) {
         }
         temp_r3_3 = (M2C_FIELD(temp_r6, u8 **, 8)) + 0x228;
         f32 ahead = M2C_FIELD(temp_r3_3 - 0x228 + 0x228, f32 *, 0);
-        M2C_FIELD(temp_r0, f32 *, 0) = (f32) (M2C_FIELD(temp_r0, f32 *, 0) + M2C_FIELD((M2C_FIELD(temp_r6, u8 **, 8)), f32 *, 0x228));
-        M2C_FIELD(temp_r0, f32 *, 4) = (f32) (M2C_FIELD(temp_r0, f32 *, 4) + M2C_FIELD(temp_r3_3, f32 *, 4));
-        M2C_FIELD(temp_r0, f32 *, 8) = (f32) (M2C_FIELD(temp_r0, f32 *, 8) + M2C_FIELD(temp_r3_3, f32 *, 8));
-        M2C_FIELD(temp_r3, f32 *, 0x0) = (f32) (M2C_FIELD(temp_r3, f32 *, 0x0) + (M2C_FIELD(temp_r3_3 - 0x228 + 0x228, f32 *, 0)));
+        {
+            u8 * c51_0 = M2C_FIELD(temp_r6, u8 **, 8);
+            f32 held1 = M2C_FIELD(temp_r0, f32 *, 0);
+            M2C_FIELD(temp_r0, f32 *, 0) = (f32) (held1 + M2C_FIELD((c51_0), f32 *, 0x228));
+        }
+        f32 held1 = M2C_FIELD(temp_r0, f32 *, 4);
+        Piece2(temp_r0, held1, temp_r3_3, temp_r3);
         M2C_FIELD(temp_r3, f32 *, 4) = (f32) (M2C_FIELD(temp_r3, f32 *, 4) + M2C_FIELD(temp_r3_3, f32 *, 4));
         M2C_FIELD(temp_r3, f32 *, 8) = (f32) (M2C_FIELD(temp_r3, f32 *, 8) + M2C_FIELD(temp_r3_3, f32 *, 8));
         var_r5 += 1;
@@ -160,6 +164,7 @@ extern "C" void sub_DllPuzzle_0000B938(s32 arg0) {
     } while ((u8)((u32) var_r5) < 3U);
     var_r5_2 = 0;
     do {
+        u8 *temp_r0_2;
         {
             f32 sp4;
             {

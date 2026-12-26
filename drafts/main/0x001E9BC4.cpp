@@ -100,7 +100,8 @@ extern "C" void sub_main_003B5638(void *arg0, u32 arg1);
 
 extern "C" u32 sub_main_001E9BC4(u8 *param_1, u8 *param_2)
 {
-    if (M2C_FIELD(param_1, u32 *, 8) == 0) {
+    u8 * param_1_l = param_1;
+    if (M2C_FIELD(param_1_l, u32 *, 8) == 0) {
         return sub_0014EA9C(0, 0, 0);
     }
     u32 uVar8 = 0;
@@ -108,20 +109,25 @@ extern "C" u32 sub_main_001E9BC4(u8 *param_1, u8 *param_2)
     if (IsIndexValid(0, sub_main_004C5018(param_2))) {
         do {
             void *uVar1 = sub_main_003B63DC(param_2, uVar8);
-            
             if (sub_main_004D3024(uVar1, 2) == 0) {
                 u32 uVar3 = sub_main_0014FD54(uVar1);
                 uVar7 = uVar3;
-                u32 uVar4 = sub_main_001E87F8(M2C_FIELD(param_1, u32 *, 8), 6);
-                u32 iVar2 = sub_main_001E87F8(M2C_FIELD(param_1, u32 *, 8), 7);
-                if (iVar2 == 3) {
+                u32 uVar4 = sub_main_001E87F8(M2C_FIELD(param_1_l, u32 *, 8), 6);
+                u32 iVar2 = sub_main_001E87F8(M2C_FIELD(param_2, u32 *, 8), 7);
+                switch (iVar2) {
+                case 3:
                     if (uVar3 > uVar4) {
                         uVar7 = uVar4;
                     }
-                } else if (iVar2 == 4 || (iVar2 == 5 && uVar3 < uVar4)) {
-                    uVar7 = uVar4;
+                    break;
+                default:
+                    if (iVar2 != 4 && (iVar2 != 5 || uVar3 >= uVar4)) {
+                    } else {
+                        uVar7 = uVar4;
+                    }
                 }
-                if (uVar3 != uVar7) {
+                if (uVar3 == uVar7) {
+                } else {
                     u32 uVar5 = sub_main_00153310(uVar1);
                     u32 uVar6 = sub_main_001532D8(uVar1);
                     sub_main_0016886C(uVar5, uVar6);
@@ -130,7 +136,7 @@ extern "C" u32 sub_main_001E9BC4(u8 *param_1, u8 *param_2)
                 }
             }
             uVar8 = uVar8 + 1;
-            uVar7 = sub_main_004C5018(param_1);
+            uVar7 = sub_main_004C5018(param_2);
         } while (uVar7 > uVar8);
     }
     return M2C_FIELD(param_2, u8 *, 0x18);

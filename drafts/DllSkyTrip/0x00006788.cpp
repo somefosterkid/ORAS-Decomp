@@ -33,8 +33,8 @@ static __forceinline Unk_DllSkyTrip_AreaHit FindArea(const Unk_DllSkyTrip_AreaMa
     Unk_DllSkyTrip_AreaHit hit = { -1, 0xffffffff, 0 };
     Vec2Ret at = sub_DllSkyTrip_00006FC0(map, x, z);
     const Unk_DllSkyTrip_AreaFile *file = map->m_file;
-    const Unk_DllSkyTrip_Area *areas = file->GetAreas();
     u32 count = file->m_count;
+    const Unk_DllSkyTrip_Area *areas = file->GetAreas();
     for (u32 i = 0; i < count; i++) {
         const Unk_DllSkyTrip_Area &area = areas[i];
         if (map->m_shown[i] != 0 && Contains(area, at)) {
@@ -51,14 +51,15 @@ static __forceinline Unk_DllSkyTrip_AreaHit FindArea(const Unk_DllSkyTrip_AreaMa
 
 extern "C" bool sub_DllSkyTrip_00006788(Unk_DllSkyTrip_Flyer *self)
 {
-    f32 x = self->m_c.x;
-    f32 y = self->m_c.y;
-    f32 z = self->m_c.z;
+  Unk_DllSkyTrip_Flyer * self_l = self;
+    f32 x = self_l->m_c.x;
+    f32 y = self_l->m_c.y;
+    f32 z = self_l->m_c.z;
     f32 dist = (y - 500.0f) * 0.00022222222f * 5000.0f;
     Vec3Init dir(0.0f, 0.0f, 1.0f);
-    sub_DllSkyTrip_0000704C(self, &dir);
-    self->m_a8 = FindArea(self->m_164, x + dir.x * dist, z + dir.z * dist);
-    if (self->m_a8.m_id < 0) {
+    sub_DllSkyTrip_0000704C(self_l, &dir);
+    self_l->m_a8 = FindArea(self_l->m_164, x + dir.x * dist, z + dir.z * dist);
+    if (self_l->m_a8.m_id < 0) {
         return false;
     }
     return true;

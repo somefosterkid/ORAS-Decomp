@@ -31,7 +31,6 @@ extern u8 data_003CF078[];
 extern u8 data_003F5848[];
 extern "C" void sub_main_003F5524(int param_1,undefined4 param_2,int param_3,undefined4 param_4,int param_5, undefined4 param_6)
 {
-    
     undefined4 uVar1;
     undefined4 *uVar1_p;
     undefined4 *uVar1_p2;
@@ -80,7 +79,7 @@ extern "C" void sub_main_003F5524(int param_1,undefined4 param_2,int param_3,und
         puVar4[2] = 0;
         puVar4[4] = 0;
         puVar4[3] = 0;
-puVar4[5] = 0;
+        puVar4[5] = 0;
         puVar4[6] = 0;
         puVar4[7] = 0;
         puVar4[8] = 0;
@@ -90,12 +89,12 @@ puVar4[5] = 0;
         puVar4[0xc] = 0;
         puVar4[0xd] = 0;
         *(undefined1 *)(puVar4 + 0xe) = 0;
-puVar5 = (undefined4 *)sub_main_00123574(8 + 0x18 * puVar4[9],uVar7);
+        puVar5 = (undefined4 *)sub_main_00123574(8 + 0x18 * puVar4[9],uVar7);
         uVar1 = 0;
         if (puVar5 != (undefined4 *)0x0) {
             *puVar5 = 0x18;
             puVar5[1] = 0x31;
-            uVar1 = sub_main_0010018C(puVar5 + 2,((int)&sub_main_003CF078),0x18,0x31);
+            uVar1 = sub_main_0010018C(puVar5 + 2, ((int)&sub_main_003CF078), 0x18);
         }
         puVar4[0xb] = uVar1;
     }
@@ -103,9 +102,9 @@ puVar5 = (undefined4 *)sub_main_00123574(8 + 0x18 * puVar4[9],uVar7);
         undefined4 **at_8 = (undefined4 **)(data_003F5838 + param_1_c);
         *at_8 = puVar4;
     }
-uVar1_p = sub_main_00123574(puVar4[9],uVar7);
+    uVar1_p = sub_main_00123574(puVar4[9],uVar7);
     *(undefined4 * *)(data_003F583C + param_1_c) = uVar1_p;
-uVar1_p2 = sub_main_00123574(puVar4[9],uVar7);
+    uVar1_p2 = sub_main_00123574(puVar4[9],uVar7);
     *(undefined4 * *)(data_003CF078 + param_1_c) = uVar1_p2;
     uVar1 = sub_main_0012BAFC(uVar7,((int)0xE3A01001));
     uVar6 = 0;

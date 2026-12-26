@@ -15,7 +15,8 @@ static __forceinline void Start(Unk_DllHologramMail_vtable_0000F3A0 *person, Unk
     desc.m_4 = 1;
     desc.m_0 = 2;
     void *resource = person->m_c->m_30[0];
-    person->m_14->vf65(person->m_4->m_c, resource, 0, &desc);
+    Unk_main_vtable_005E118C * v_14 = person->m_14;
+v_14->vf65(person->m_4->m_c, resource, 0, &desc);
     person->m_10 = sub_00453970(system, person->m_4->m_c, param);
 }
 

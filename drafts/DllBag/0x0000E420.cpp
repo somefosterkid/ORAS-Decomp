@@ -43,11 +43,12 @@ static __forceinline u32 FindTouched(u8 x, s32 y, DllBagListHost *host)
 
 static __forceinline s32 GetTouchedSlot(Unk_DllBag_Self_0000E420 *self)
 {
+    Unk_DllBag_Self_0000E420 *self_s = self;
     if (sub_DllBag_00000568(self->m_58->m_4->m_10) != 0) {
         u16 x;
         u16 y;
         sub_DllBag_00000258(self->m_58->m_4->m_10, &x, &y);
-        Unk_DllBag_Ctx_0000E420 *ctx = self->m_58;
+        Unk_DllBag_Ctx_0000E420 *ctx = self_s->m_58;
         u32 i = FindTouched(x, y, ctx->m_0);
         if (ctx->m_48 > i) {
             return i;
@@ -108,9 +109,11 @@ extern "C" s32 sub_DllBag_0000E420(Unk_DllBag_Self_0000E420 *self)
                             void *v_8 = ctx->m_0->m_8;
                             const s32 &k_2 = 0x16E;
                             const s32 &k_3 = 0;
-                            const s32 &k_4 = 0x92;
-                            void * arg1_4 = &self->m_5c;
-                            sub_DllBag_00000540(v_8, 0, k_2, k_4, arg1_4);
+                            {
+                                const s32 &k_4 = 0x92;
+                                void * arg1_4 = &self->m_5c;
+                                sub_DllBag_00000540(v_8, 0, k_2, k_4, arg1_4);
+                            }
                             const s32 &k = 1;
                             const s32 &k_5 = 0;
                             DllBagListHost * v_0 = ctx->m_0;

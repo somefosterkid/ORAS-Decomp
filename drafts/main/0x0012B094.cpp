@@ -90,6 +90,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
+extern "C" u8 * sub_main_00364258(const void *);
 
 
 extern "C" s32 _ZdlPv(...);
@@ -113,7 +114,7 @@ static __forceinline s32 Busy_0012B094(u8 *self)
 {
     s32 i = 0;
     do {
-        u8 t = M2C_FIELD(M2C_FIELD((self + (i * 4)), u8 **, 0x38), u8 *, 0x48);
+        u8 t = M2C_FIELD(sub_main_00364258((self + (i * 4))), u8 *, 0x48);
         if (t == 1 || t == 3) {
             return 1;
         }
@@ -124,6 +125,7 @@ extern "C" void sub_main_0012B094(u8 *arg0) {
     s32 sp0[2];
     s32 var_r4;
     u32 temp_r0_2;
+    u32 temp_r0_2_c;
     u32 temp_r0_3;
     u32 temp_r5;
     u32 var_r4_2;
@@ -150,10 +152,11 @@ extern "C" void sub_main_0012B094(u8 *arg0) {
             }
             if ((M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), u8 *, 0x48) == 0) && (M2C_FIELD(arg0, u8 *, 0x1C) != 0)) {
                 temp_r0_2 = M2C_FIELD(arg0, u32 *, 0x28);
-                if (temp_r0_2 != 0xFFFF) {
+                temp_r0_2_c = temp_r0_2;
+                if (temp_r0_2_c != 0xFFFF) {
                     temp_r1 = M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 4), u8 **, 0x10);
-                    if ((u32) M2C_FIELD(temp_r1, u32 *, 4) > temp_r0_2) {
-                        temp_r0_3 = M2C_FIELD(temp_r1, u32 *, 0) + (temp_r0_2 * 0x48);
+                    if ((u32) M2C_FIELD(temp_r1, u32 *, 4) > temp_r0_2_c) {
+                        temp_r0_3 = M2C_FIELD(temp_r1, u32 *, 0) + (temp_r0_2_c * 0x48);
                         if (temp_r0_3 != 0) {
                             sub_main_00138D54(temp_r0_3);
                         }
@@ -176,7 +179,7 @@ extern "C" void sub_main_0012B094(u8 *arg0) {
                                     M2C_FIELD(M2C_FIELD(temp_r2, u8 **, 4), u8 **, 0xC4) = temp_r1_4;
                                     M2C_FIELD(M2C_FIELD(temp_r1_4, u8 **, 4), u8 **, 0xC0) = temp_r2;
                                     u8 * kept = 0;
-                                    M2C_FIELD(M2C_FIELD(temp_r0_4, u8 **, 4), u8 **, 0xC4) = kept;
+                                    { u8 **at_4 = &M2C_FIELD(M2C_FIELD(temp_r0_4, u8 **, 4), u8 **, 0xC4); *at_4 = kept; }
                                     M2C_FIELD(M2C_FIELD(temp_r0_4, u8 **, 4), u8 **, 0xC0) = 0;
                                 }
                                 temp_r5 = M2C_FIELD(temp_r8, u32 *, 0xAC);

@@ -35,10 +35,13 @@ extern "C" u32 sub_DllUSMirror_000002F4(Unk_DllUSMirror_vtable_00001060 *self) {
     Unk_DllUSGymFlight_202C_Sys **sys = static_cast<Unk_DllUSGymFlight_202C_Owner *>(self->m_04)->m_60->m_1c;
     bool same;
     self->m_0c = Open(sys, 6, &same);
-    if (!same) {
-        self->m_0c[0] = 0;
-        self->m_0c[0] = -1;
-    }
+    if (!same) goto bf_late37;
+    bf_back37: ;
     self->m_10 = 1;
     return 1;
+bf_late37: {
+        self->m_0c[0] = 0;
+        self->m_0c[0] = -1;
+  }
+  goto bf_back37;
 }

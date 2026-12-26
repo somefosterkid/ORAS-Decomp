@@ -19,7 +19,7 @@ extern "C" s16 sub_DllKawaigari_0000288C(KgInput *input, s32 flags) {
         i++;
     } while (i < 20);
     work->m_selected = -1;
-    u16 width = work->m_input.m_width;
+    s16 width = work->m_input.m_width;
     u16 height = work->m_input.m_height;
     if (width == 0 || height == 0) {
         return 0;

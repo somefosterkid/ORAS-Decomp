@@ -44,7 +44,8 @@ extern "C" undefined4 sub_DllField_000C5664(byte *param_1)
     u8 *p38 = param_1 + 0x38;
     (**(code **)**(undefined4 **)(param_1 + 0x44))(auStack_30, *(undefined4 **)(param_1 + 0x44));
         int iVar3 = sub_DllField_00000878(uVar7,auStack_30);
-    iVar2 = (((iVar3 == 0) || (iVar8 = sub_DllField_000005B0(iVar3), iVar8 == 0)) || (iVar9 = sub_DllField_000B7F68(p38,uVar7), iVar9 < 0)) ? -1 : iVar9;
+    u8* a_72 = p38;
+    iVar2 = (((iVar3 == 0) || (iVar8 = sub_DllField_000005B0(iVar3), iVar8 == 0)) || (iVar9 = sub_DllField_000B7F68(a_72,uVar7), iVar9 < 0)) ? -1 : iVar9;
     if (iVar1 != 0) {
         if (iVar2 < 0) {
             _Z17f_DllField_000708C4PvS_(param_1,param_1 + 0x20);
@@ -76,7 +77,7 @@ extern "C" undefined4 sub_DllField_000C5664(byte *param_1)
             (**(code **)(*piVar5 + 8))(piVar5,*(undefined4 *)(param_1 + 0x1c));
             return 4;
         }
-        iVar3 = (**(code **)(**(int **)(param_1 + 0x44) + 0xc))();
+        iVar3 = (**(code **)(**(int **)(param_1 + 0x44) + 0xc))(*(int **)(param_1 + 0x44));
         if (iVar3 == iVar2) {
             return 5;
         }

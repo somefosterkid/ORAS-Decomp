@@ -108,52 +108,47 @@ extern "C" void sub_main_003FB244(u8 *arg0, u8 **arg1) {
         var_r0 = M2C_FIELD(arg0_l, s32 *, 8) & ~0x800000;
         goto block_6;
     }
-    if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg0_l, u32 *, 4), 0x20000U)) {
-        goto block_11;
-    }
-    if ((temp_r0 = reinterpret_cast<Unk_DllField_vtable_00107604 *>(arg1_l)->vf19()) == 0) {
-        var_r0 = M2C_FIELD(arg0_l, s32 *, 8) & ~0x800000;
-        goto block_6;
-    }
-    if (!(sub_main_004E4048(arg0_l, sp40) == 0)) {
-        if (sub_main_004C9E54(temp_r0, sp40) == 0) {
-            goto block_8;
+    if (!(nw::ut::CheckFlag<u32>(M2C_FIELD(arg0_l, u32 *, 4), 0x20000U))) {
+        if ((temp_r0 = reinterpret_cast<Unk_DllField_vtable_00107604 *>(arg1_l)->vf19()) == 0) {
+            var_r0 = M2C_FIELD(arg0_l, s32 *, 8) & ~0x800000;
+            goto block_6;
         }
-    }
-    var_r0 = M2C_FIELD(arg0_l, s32 *, 8) | 0x800000;
+        if (!(sub_main_004E4048(arg0_l, sp40) == 0)) {
+            if (sub_main_004C9E54(temp_r0, sp40) == 0) {
+                goto block_8;
+            }
+        }
+        var_r0 = M2C_FIELD(arg0_l, s32 *, 8) | 0x800000;
 block_6:
-    M2C_FIELD(arg0_l, s32 *, 8) = var_r0;
-    return;
+        M2C_FIELD(arg0_l, s32 *, 8) = var_r0;
+        return;
 block_8:
-    M2C_FIELD(arg0_l, s32 *, 8) = (s32) (M2C_FIELD(arg0_l, s32 *, 8) & ~0x800000);
-    sub_main_004CBA54(arg1_l, (twinVec + 5));
-    sub_main_004CBB74(arg1_l, twinVec);
-    {
-        sp0.x = twinVec[0] - (twinVec + 5)[0];
-        sp0.y = twinVec[1] - (twinVec + 5)[1];
-        sp0.z = twinVec[2] - (twinVec + 5)[2];
-        Vec3 pos = M2C_FIELD(arg0_l, Vec3 *, 0x114);
-        f32 dx = pos.x - (twinVec + 5)[0];
-        f32 dy = pos.y - (twinVec + 5)[1];
-        f32 dz = pos.z - (twinVec + 5)[2];
-        f32 dx_in = dx;
-        f32 dz_in = dz;
-        Vec3 *sp0_at = &sp0;
-        sub_main_001484D4(sp0_at);
-        f32 dot = (sp0.x * dx_in) + (sp0.y * dy) + (sp0.z * dz_in);
-        if (M2C_FIELD(arg0_l, u16 *, 0xC) == 0xFF) {
-            return;
+        s32 held1 = M2C_FIELD(arg0_l, s32 *, 8);
+        M2C_FIELD(arg0_l, s32 *, 8) = (s32) (held1 & ~0x800000);
+        sub_main_004CBA54(arg1_l, (twinVec + 5));
+        sub_main_004CBB74(arg1_l, twinVec);
+        {
+            sp0.Set(twinVec[0] - (twinVec + 5)[0], twinVec[1] - (twinVec + 5)[1], twinVec[2] - (twinVec + 5)[2]);
+            Vec3 pos = M2C_FIELD(arg0_l, Vec3 *, 0x114);
+            f32 dx = pos.x - (twinVec + 5)[0];
+            f32 dy = pos.y - (twinVec + 5)[1];
+            f32 dz = pos.z - (twinVec + 5)[2];
+            Vec3 *sp0_at = &sp0;
+            sub_main_001484D4(sp0_at);
+            f32 dot = (sp0.x * dx) + (sp0.y * dy) + (sp0.z * dz);
+            if (M2C_FIELD(arg0_l, u16 *, 0xC) == 0xFF) {
+                return;
+            }
+            if (M2C_BITWISE(s32, dot) > 0x42000000) {
+                return;
+            }
         }
-        if (M2C_BITWISE(s32, dot) > 0x42000000) {
-            return;
+        {
+            s32 *at_2 = &M2C_FIELD(arg0_l, s32 *, 8);
+            *at_2 = (s32) (M2C_FIELD(arg0_l, s32 *, 8) | 0x800000);
         }
+        return;
     }
-    {
-        s32 *at_2 = &M2C_FIELD(arg0_l, s32 *, 8);
-        *at_2 = (s32) (M2C_FIELD(arg0_l, s32 *, 8) | 0x800000);
-    }
-    return;
-block_11:
     var_r0 = M2C_FIELD(arg0_l, s32 *, 8) & ~0x800000;
     goto block_6;
 }

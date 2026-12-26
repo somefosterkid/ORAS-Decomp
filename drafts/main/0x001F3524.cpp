@@ -130,10 +130,7 @@ extern "C" s32 sub_main_001F3524(u8 *arg0, u8 *arg1, u32 arg2) {
             }
         default: ;
         }
-        {
-            s32 rc = sub_main_001F3F88(arg0 + 0x1D, arg0 + 4, var_r5, arg2, M2C_FIELD(arg0, s32 *, 8));
-            temp_r0_3 = rc;
-        }
+        temp_r0_3 = sub_main_001F3F88(arg0 + 0x1D, arg0 + 4, var_r5, arg2, M2C_FIELD(arg0, s32 *, 8));
         var_r6 -= temp_r0_3;
         var_r5 = &var_r5[temp_r0_3];
         if (var_r6 != 0) {
@@ -212,7 +209,7 @@ loop_21:
     }
 loop_24:
     temp_r0_7 = M2C_FIELD(arg0, u8 **, 0xC);
-    temp_r3_2 = M2C_FIELD((arg0 + 0xC), u32 *, 4);
+    { s32 arg3_2 = 4; temp_r3_2 = M2C_FIELD((arg0 + 0xC), u32 *, arg3_2); }
     temp_ip_2 = *temp_r0_7;
     u8 temp_ip_2_s = temp_ip_2;
     temp_r0_8 = temp_r3_2 >> 0x1F;

@@ -139,6 +139,7 @@ static __forceinline void Call1(s32 * a0, const s32 &a1, s32 * a2, s32 * a3) { s
 extern "C" void sub_main_0040DA64(s32 *arg0, u8 *arg1, s32 af_p2, s32 af_p3) {
     u8 *arg1_c = arg1;
     s32 *arg0_c = arg0;
+    s32 *arg0_c_s = arg0_c;
     s32 *sp0;
     s32 sp4;
     u8 sp8;
@@ -190,7 +191,7 @@ block_1:
             sp0 = (s32 *) (&sp14C);
             sp4 = 1;
             const s32 &k = 0x2C;
-            sub_main_00412D6C(&spF0, k, arg0_c, 1);
+            sub_main_00412D6C(&spF0, k, arg0_c_s, 1);
             temp_ret = sub_main_00411FE0(arg0_c, &spF0, &sp148);
             temp_r0_2 = (u32) temp_ret;
             temp_r1 = (u32) (temp_ret >> 32);

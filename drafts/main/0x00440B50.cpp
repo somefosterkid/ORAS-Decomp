@@ -92,7 +92,7 @@ extern "C" void sub_main_00440B50(u8 * arg0, u8 * arg1) {
     u8 *temp_r1_2;
     s32 v0;
     s32 v1;
-    var_r0 = M2C_FIELD(arg1, s32 *, 0x1C) & 3;
+    { u32 rc = M2C_FIELD(arg1, s32 *, 0x1C) & 3; var_r0 = rc; }
     M2C_FIELD(arg0, u32 *, 0x4C) = var_r0;
     if (var_r0 > 3U) {
         sub_00126174(0, 0, 0);
@@ -102,9 +102,9 @@ extern "C" void sub_main_00440B50(u8 * arg0, u8 * arg1) {
         }
     }
     {
-        u32 *at_1 = &M2C_FIELD(arg0, u32 *, 0x4C);
-        *at_1 = var_r0;
-    }
+        { u32 *g_4c = &M2C_FIELD(arg0, u32 *, 0x4C); u32 *at_1 = &(*g_4c);
+        *at_1 = var_r0; }
+}
     var_r0_2 = 0;
     if (var_r0 > 0U) {
         for (; (u32) M2C_FIELD(arg0, u32 *, 0x4C) > var_r0_2; var_r0_2 += 1) {
@@ -125,9 +125,9 @@ extern "C" void sub_main_00440B50(u8 * arg0, u8 * arg1) {
                 }
                 temp_ip_2 = temp_ip + 0x18;
                 M2C_FIELD(temp_ip_2, s32 *, 0) = 0;
-                M2C_FIELD(temp_ip_2, s32 *, 8) = v0;
-                M2C_FIELD(temp_ip_2, s32 *, 0xC) = v1;
-            }
+                { s32 *g_8 = &M2C_FIELD(temp_ip_2, s32 *, 8); (*g_8) = v0;
+                M2C_FIELD(temp_ip_2, s32 *, 0xC) = v1; }
+}
         }
     }
 }

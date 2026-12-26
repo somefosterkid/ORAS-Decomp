@@ -1,8 +1,6 @@
 //! DllNuts:0x0000614C sub_DllNuts_0000614C
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -15,11 +13,6 @@ typedef unsigned long long u64;
 
 
 /* Unknown types */
-typedef s32 M2C_UNK;
-typedef s8  M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 
 /* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -86,7 +79,7 @@ extern "C" s32 sub_DllNuts_00000210(u8 *, s32, int);
 extern "C" s32 sub_DllNuts_00000230(...);
 extern "C" s32 sub_DllNuts_00000240(...);
 extern "C" s32 sub_DllNuts_00000250(...);
-extern "C" s32 sub_DllNuts_00000288(...);
+extern "C" void sub_DllNuts_00000288(...);
 extern "C" s32 sub_DllNuts_00000540(...);
 extern "C" s32 sub_DllNuts_00001BBC(u8 *, u8 *);
 extern "C" s32 sub_DllNuts_000049C8(u8 *, int);
@@ -107,9 +100,7 @@ extern "C" s32 sub_DllNuts_00004CCC(u8 *, int);
 
 
 static inline s32 ihget_DllNuts_0000614C_0_c(u8 * p) { return M2C_FIELD(p, s32 *, 0x6C); }
-static inline s32 ihget_DllNuts_0000614C_1_c(u8 * p) { return M2C_FIELD(p, s32 *, 0x21C); }
 static inline s32 ihget_DllNuts_0000614C_2_c(u8 * p) { return M2C_FIELD(p, s32 *, 0xC); }
-static inline u8 ihget_DllNuts_0000614C_3_c(u8 * p) { return M2C_FIELD(p, u8 *, 0x1C); }
 static inline s32 ihget_DllNuts_0000614C_4_c(u8 * p) { return M2C_FIELD(p, s32 *, 0x10); }
 static inline s32 ihget_DllNuts_0000614C_5_c(u8 * p) { return M2C_FIELD(p, s32 *, 0x20); }
 static inline void Guard0000614C(u8 *self, u8 *other) {

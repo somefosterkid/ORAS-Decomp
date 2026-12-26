@@ -33,11 +33,13 @@ static inline void Move(Unk_DllBattle_0007274C_Self *self, u32 a, u32 b, u32 kin
 static __forceinline void Call1(u32 a2, Unk_DllBattle_0007274C_Party * a1, Unk_DllBattle_0007274C_Main * a0) { sub_DllBattle_00076970(a0, a1, a2); }
 extern "C" s32 sub_DllBattle_000770D4(Unk_DllBattle_0007274C_Self *self, s32 arg1) {
     u32 id_in;
+    u8 *count;
+    u8 prev;
     self->m_18 = 0;
     self->m_0c->m_0 = 0;
     self->m_0c->m_4 = 0;
-    u8 *count = &self->m_ca4;
-    u8 prev = 0;
+    prev = 0;
+    count = &self->m_ca4;
     if (!self->m_1088) {
         Unk_DllBattle_0007274C_Owner *owner = self->m_00;
         owner->m_18a6 = 0;
@@ -86,8 +88,8 @@ extern "C" s32 sub_DllBattle_000770D4(Unk_DllBattle_0007274C_Self *self, s32 arg
                     if (!sub_DllBattle_0007A934(self->m_entries[i].m_mon, 0xd)) {
                         u32 a = self->m_entries[i].m_0c;
                         {
-                            u32 b = f.m_4;
                             u32 kind = f.m_7;
+                            u32 b = f.m_4;
                             Unk_DllBattle_0007274C_Pos pos(a, b);
                             sub_DllBattle_0007274C(self, pos, kind);
                             sub_DllBattle_00071F78(self->m_0c, 0x44, pos, kind, 1);

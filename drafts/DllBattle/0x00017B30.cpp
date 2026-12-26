@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBattle:0x00017B30 sub_DllBattle_00017B30
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -147,15 +148,13 @@ loop_17:
         var_r1 += 1;
     }
     var_r0_2 += 2;
-    u8 * var_r0_2_in = var_r0_2;
-    if (!(*var_r0_2_in != (u8) temp_r5)) {
+    if (!(*var_r0_2 != (u8) temp_r5)) {
         var_ip += 1;
     }
     var_r3 -= 1;
     if (var_r3 != 0) {
         goto loop_17;
     }
-    s32 var_ip_in = var_ip;
     if (!(temp_r5 == 0)) {
         var_sl = 1;
     } else {
@@ -163,7 +162,7 @@ loop_17:
     }
     var_r0_3 = (u8)sub_DllBattle_000001E8(0xC40, M2C_FIELD(arg0, void **, 0));
     if (!(var_r0_3 == 0)) {
-        s32 var_ip_c = var_ip_in;
+        s32 var_ip_c = var_ip;
         u32 temp_r5_in = temp_r5;
         var_r0_3 = sub_DllBattle_000732E0(var_r0_3, arg0, arg0 + 0x400 + 0x3D8, arg0 + 0x88, k0_s, (s32) (u16) temp_r5_in, (s32) (var_r1 + var_ip_c), var_sl, k0_s, var_r7, arg0 + 0x28, M2C_FIELD(arg0, s32 *, 0));
     }

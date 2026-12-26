@@ -29,11 +29,9 @@ extern "C" void sub_main_0043D828(u32 type) {
             Unk_main_0043D828_Entry *entry = ToEntry(it.Get());
             ++it;
             if (entry->m_C8 & 0x40) {
-                s32 value = 0;
-                if (entry->m_C3 == 0) {
-                    value = 1;
-                }
-                sub_main_0012D264(ctx, entry, value, 0);
+                s32 ctx_in = ctx;
+                s32 value = (entry->m_C3 == 0) ? 1 : 0;
+                sub_main_0012D264(ctx_in, entry, value, 0);
             }
         }
     }

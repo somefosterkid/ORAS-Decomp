@@ -4,7 +4,7 @@
 #include "Vec3.h"
 #include "main/sub_main_001484D4.h"
 #include "main/Unk_sub_main_004E0960.h"
-extern "C" s32 sub_main_0019C2E0(Unk_sub_main_004E0960_Arg1 *a);
+extern "C" s32 sub_main_0019C2E0(Unk_sub_main_004E0960_Arg1 *a, s32);
 extern "C" void sub_main_0019CA40(Unk_sub_main_004E0960_Obj *o, Unk_sub_main_004E0960_Arg1 *a, f32 *height, Vec3 *normal);
 extern "C" s32 sub_main_0048519C(Vec3 *hit, Vec3 *normal, s32 a2, const Vec3 *from, const Vec3 *to,
                                  const Unk_sub_main_004E0960_Tri *tris, u32 count);
@@ -20,7 +20,7 @@ extern "C" s32 sub_main_004E0960(Unk_sub_main_004E0960_Arg0 *self, Unk_sub_main_
     if (AllSet(self->m_4, 0x800) || AllSet(self->m_8, 0x1000)) {
         return 0;
     }
-    if (sub_main_0019C2E0(obj) == 1) {
+    if (sub_main_0019C2E0(obj, self->m_8) == 1) {
         return 0;
     }
     if (!self->m_8a4) {

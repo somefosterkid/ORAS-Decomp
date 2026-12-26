@@ -82,7 +82,7 @@ extern "C" u64 sub_DllTitle_0000EB8C(uint *param_1,uint param_2)
         const int &k0 = 0;
         undefined1 uVar1_t61 = uVar1;
         uVar6 = sub_DllTitle_00000260(uVar1_t61,k0, k0, k0);
-        uVar8 = sub_DllTitle_00000258(uVar1,k0,iVar7_in + 0x38);
+        uVar8 = sub_DllTitle_00000258(uVar1, k0, iVar7_in + 0x38, param_2_in_2);
         *(undefined8 *)param_1 = uVar8;
         param_1[2] = 8 - iVar7_in;
     }

@@ -350,7 +350,7 @@ extern "C" void sub_main_00376BB4(Material *self, ResTextureData *texture, s32 k
     source = WithCommandField(source, 0xf, 0, ResTextureCombinerData::SOURCE_TEXTURE0);
     source = WithCommandField(source, 0xf, 4, ResTextureCombinerData::SOURCE_CONSTANT);
     operand = WithCommandField(operand, 0xf, 0, 1);
-    operand = WithCommandField(operand, 0xf, 4, 0);
+    { f32 arg1_1 = 0xf; s32 arg1_2 = 4; s32 arg1_3 = 0; operand = WithCommandField(operand, arg1_1, arg1_2, arg1_3); }
     sources = source;
     operands = operand;
     stage.SetCombineRgb(1);

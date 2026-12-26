@@ -35,7 +35,7 @@ __forceinline bool Unk_CreateSets_002F24A0(Unk_ParticleModel_002F24A0 *model, Un
 }
 
 __forceinline bool Unk_HasAncestor_002F24A0(Unk_TransformNode_sub_002F7D04 *node, Unk_TransformNode_sub_002F7D04 *child) {
-    return node != 0 && (node == child || sub_004B9D54(node, child));
+    if (node != 0 && (node == child || sub_004B9D54(node, child))) return 1; return 0;
 }
 
 __forceinline bool Unk_AttachChild_002F24A0(Unk_TransformNode_sub_002F7D04 *parent, Unk_TransformNode_sub_002F7D04 *child) {

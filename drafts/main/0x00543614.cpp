@@ -241,7 +241,7 @@ __forceinline void Unk_WorldMtxUpdater::CalcSoftimage(const Mtx34 *root)
     }
 }
 
-extern "C" void sub_main_00543614(Unk_WorldMtxUpdater *self, const Mtx34 *root)
+extern "C" void sub_main_00543614(Unk_WorldMtxUpdater *self, s32 arg1, s32 arg0, const Mtx34 *root)
 {
     switch (self->m_01) {
     case 0:

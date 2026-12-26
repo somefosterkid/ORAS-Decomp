@@ -14,6 +14,7 @@ typedef nw::ut::LinkIter<Unk_DNode> Iter;
 
 static inline bool InsideF(Unk_DNode *node, s16 scroll) { s32 high = data_005F4F14.m_14.x; s32 y = Line::FromNode(node)->m_4.y + scroll; return y <= high && data_005F4F14.m_14.y <= y; }
 static inline void AssignY(Lines *self, Line *line) {
+    Line *line_s = line;
     for (u32 i = 0; i < 5; i++) {
         if (self->m_26[i] == 0) {
             self->m_26[i] = 1;
@@ -23,7 +24,7 @@ static inline void AssignY(Lines *self, Line *line) {
                 const Unk_main_ProfileTab *tab = &data_0058BCB0[i];
                 Unk_main_vtable_005DCDF8 *view = self->m_c;
                 u32 layout = self->m_18;
-                line->vf4(view, layout, tab);
+                line_s->vf4(view, layout, tab);
             }
             return;
         }

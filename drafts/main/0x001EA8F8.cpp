@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x001EA8F8 sub_main_001EA8F8
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -117,9 +116,7 @@ extern s32 data_00581BEC;
 extern s32 data_0061796C;
 
 extern "C" void sub_main_001EA8F8(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
-    s32 sp10;
-    s32 sp1C;
-    s32 sp20;
+    s32 twinVec[3];
     s32 temp_fp;
     s32 temp_r6;
     s32 var_r0_2;
@@ -129,7 +126,6 @@ extern "C" void sub_main_001EA8F8(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     s8 var_r0;
     u32 temp_r0;
     s32 fileCount = 0xF;
-    s32 fileKind = 0x331;
     temp_r0 = sub_main_0036D8D0(M2C_FIELD(arg0, s32 *, 0), arg1, arg2, arg3);
     switch (temp_r0) {
     case 2:
@@ -173,9 +169,11 @@ block_16:
     var_r0 = 4;
     goto block_14;
 sw0_0:
-    sub_main_0036CBD0(M2C_FIELD(arg0, s32 *, 0), &sp1C, &sp10);
-    if (!(sp1C != fileCount)) {
-        if (sp10 != fileKind) {
+    u8 * arg5_0 = arg0;
+    u8 * arg6_0 = arg5_0;
+    sub_main_0036CBD0(M2C_FIELD(arg6_0, s32 *, 0), &twinVec[1], &twinVec[0]);
+    if (!(twinVec[1] != fileCount)) {
+        if (twinVec[0] != 0x331) {
             goto block_20;
         }
     } else {
@@ -189,18 +187,18 @@ block_20:
     if (!(var_r0_2 == 0)) {
         var_r0_2 = sub_main_0036F4CC(var_r0_2);
     }
-    sp20 = var_r0_2;
+    twinVec[2] = var_r0_2;
     temp_fp = 0x104 | (0x104 >> 8);
     {
         u8 * arg4_0 = arg0 + 0x10;
         s32 * arg4_3 = &data_00581BEC;
         sub_main_002E7078(arg4_0, temp_fp, 0x104, arg4_3, data_0061796C, L"");
-        s32 sp20_in = sp20;
+        s32 sp20_in = twinVec[2];
         var_sl = sub_main_0036F370(sp20_in, arg0 + 0x10);
     }
     if (var_sl == 0) {
         s32 spC;
-        s32 sp20_in_3 = sp20;
+        s32 sp20_in_3 = twinVec[2];
         var_sl = sub_main_0036F4AC(sp20_in_3, &spC, temp_r6, fileCount);
         if (!(var_sl != 0)) {
             var_r7 = 0;
@@ -235,9 +233,8 @@ loop_31:
         }
     }
 block_36:
-    s32 sp20_in_2 = sp20;
-    if (!(sp20_in_2 == 0)) {
-        sub_main_0036F4EC(sp20_in_2);
+    if (!(twinVec[2] == 0)) {
+        sub_main_0036F4EC(twinVec[2]);
         _ZdlPv();
     }
     _ZdaPv(temp_r6);

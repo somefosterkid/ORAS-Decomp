@@ -5,9 +5,10 @@
 
 static __forceinline void SafeDestroy(nw::gfx::GfxObject *&p) {
     nw::gfx::GfxObject *object = p;
+    nw::gfx::GfxObject *object_s = object;
     if (object != 0) {
         object->~GfxObject();
-        object->m_Allocator->Free(object);
+        object->m_Allocator->Free(object_s);
         p = 0;
     }
 }

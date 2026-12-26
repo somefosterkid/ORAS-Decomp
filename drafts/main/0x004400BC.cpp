@@ -103,7 +103,8 @@ extern "C" void sub_main_004400BC(u8 *param_1, u32 *param_2)
     if (sub_main_0012FF58(&root->m_0->m_14f68) == 0) {
         return;
     }
-    if ((param_2[0] & 0xffffff) != 0xC70539) {
+    const int kHeldC70539 = 0xC70539;
+    if ((param_2[0] & 0xffffff) != kHeldC70539) {
         return;
     }
     Unk_main_struct_00430700_Id id;

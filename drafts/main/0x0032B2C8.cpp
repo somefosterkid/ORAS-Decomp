@@ -86,12 +86,8 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" u8 *sub_main_0018CCE4(s32);
 
-extern "C" u8 *sub_main_0032B2C8(s32 arg0, s32 arg1) {
+static inline u8 * Part_sub_main_0032B2C8(s32 arg0) {
     u8 *temp_r0;
-
-    if (arg1 != 0x2C) {
-        return 0;
-    }
     temp_r0 = sub_main_0018CCE4(arg0 + 8);
     if (temp_r0 == 0) {
         return 0;
@@ -103,4 +99,10 @@ extern "C" u8 *sub_main_0032B2C8(s32 arg0, s32 arg1) {
     M2C_FIELD(temp_r0, s8 *, 0x28) = 1;
     M2C_FIELD(temp_r0, s8 *, 0x29) = 0;
     return temp_r0;
+}
+extern "C" u8 *sub_main_0032B2C8(s32 arg0, s32 arg1) {
+    if (arg1 != 0x2C) {
+        return 0;
+    }
+    return Part_sub_main_0032B2C8(arg0);
 }

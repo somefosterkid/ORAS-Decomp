@@ -21,8 +21,10 @@ extern "C" void sub_main_00146078(void);
 extern "C" uint sub_main_0041554C(u32 r);
 extern const s32 *data_005D47C0[];
 
-extern "C" undefined8 sub_main_00411FE0(int param_1,undefined4 param_2,undefined1 *param_3)
+extern "C" undefined8 sub_main_00411FE0(s32 arg0, int param_1, undefined4 param_2, undefined1 *param_3)
 {
+  undefined1 * param_3_l = param_3;
+  int param_1_l = param_1;
     u32 kHeld0 = 0;
     u32 kHeld0_in = kHeld0;
     u64 result = kHeld0_in;
@@ -56,12 +58,12 @@ extern "C" undefined8 sub_main_00411FE0(int param_1,undefined4 param_2,undefined
         if ((s32)r < 0) {
             ok = 0;
             result = 0;
-            if (param_1 == 0) {
+            if (param_1_l == 0) {
                 sub_main_0041554C(r);
             }
         }
-        if (param_3 != 0) {
-            *param_3 = ok;
+        if (param_3_l != 0) {
+            *param_3_l = ok;
         }
     }
     u64 ret = result;

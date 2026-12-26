@@ -35,10 +35,10 @@ extern "C" s32 sub_DllSangoZukan_000140FC(Unk_DllSangoZukan_Flow140FC *self, s32
                     sub_DllSangoZukan_00015ECC(self->m_18->m_44, self->m_66D);
                 }
             }
-            if (self->m_18->m_4C == 1 && self->m_18->m_55 == 0 && self->m_18->m_54 != 0) {
-                *step = 1;
-            } else {
+            if (self->m_18->m_4C != 1 || self->m_18->m_55 != 0 || self->m_18->m_54 == 0) {
                 *step = 2;
+            } else {
+                *step = 1;
             }
             break;
         case 1:
@@ -49,7 +49,8 @@ extern "C" s32 sub_DllSangoZukan_000140FC(Unk_DllSangoZukan_Flow140FC *self, s32
                     req.m_0 = panel->m_28;
                     req.m_C = 30000;
                     Unk_DllSangoZukan_Sound140FC *sound = sub_DllSangoZukan_000161D0(panel->m_24, &req);
-                    if (sound != 0) {
+                    if (sound == 0) {
+                    } else {
                         if (self->m_18->m_4C == 1 && self->m_18->m_55 == 0 && self->m_18->m_54 != 0) {
                             sub_DllSangoZukan_00000AE8(sound, 0);
                             Unk_DllSangoZukan_Record140FC *record = self->m_62C;
@@ -59,13 +60,16 @@ extern "C" s32 sub_DllSangoZukan_000140FC(Unk_DllSangoZukan_Flow140FC *self, s32
                             record->m_10 = self->m_4C.m_3;
                             if (record->m_4 != 0) {
                                 s32 count = sub_DllSangoZukan_000007F8(record->m_4);
-                                if (count > 30) {
+                                if (count <= 30) {
+                                    record->m_14 = count;
+                                } else {
                                     count = 30;
                                     sub_DllSangoZukan_000002B0(0, 0, 0);
                                     record->m_14 = count;
+                                    record->m_14 = count;
                                 }
-                                record->m_14 = count;
-                                for (s32 i = 0; i < record->m_14; i++) {
+                                s32 i = 0;
+                                while (i < record->m_14) {
                                     Unk_DllSangoZukan_Entry140FC *e = &record->m_18[i];
                                     e->m_0_0 = sub_DllSangoZukan_00000800(record->m_4, i) != 0;
                                     e->m_0_1 = sub_DllSangoZukan_00000808(record->m_4, i);
@@ -76,11 +80,12 @@ extern "C" s32 sub_DllSangoZukan_000140FC(Unk_DllSangoZukan_Flow140FC *self, s32
                                     e->m_0_20 = sub_DllSangoZukan_00000830(record->m_4, i);
                                     e->m_0_24 = sub_DllSangoZukan_00000838(record->m_4, i);
                                     e->m_0_28 = sub_DllSangoZukan_00000840(record->m_4, i);
+                                    i++;
                                 }
                             }
                         }
                         *step = 2;
-                        break;
+                        continue;
                     }
                 }
                 return 0;

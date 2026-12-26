@@ -100,11 +100,10 @@ extern "C" s32 sub_DllField_00072F8C(u8 *);
 
 
 
-extern "C" void sub_DllField_000CA430(u8 *arg0) {
+extern "C" void sub_DllField_000CA430(s32 arg1, u8 *arg0) {
     u16 temp_r1;
     u8 *temp_r0_2;
     u8 *temp_r4;
-    s32 kept = 0;
     temp_r1 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), u16 *, 0xF0);
     if (M2C_FIELD(((u8 *) (arg0 + 0x1C + 0xE4)), u16 *, 0x20) == temp_r1) {
         goto block_21;
@@ -165,7 +164,7 @@ block_16:
         goto block_4;
     }
 block_18:
-    sub_DllField_0006CF78(arg0, 0, 1, 2, kept);
+    sub_DllField_0006CF78(arg0, 0, 1, 2, 0);
     goto block_5;
 block_19:
     sub_DllField_00004B38(M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), u8 **, 0x60), u8 **, 0x1C), s32 *, 0x1F0));

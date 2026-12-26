@@ -49,8 +49,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -119,9 +117,8 @@ extern s32 data_DllStatus_00010334;
 extern s32 data_DllStatus_00015530;
 
 extern "C" void sub_DllStatus_00002DC0(Unk_DllStatus_this_00002DC0 *arg0, s32 arg1, s32 arg2) {
-    s32 *gp_data_DllStatus_00015530 = &data_DllStatus_00015530;
     s32 sp14;
-    s16 temp_r0;
+    s32 temp_r0;
     s32 temp_r8;
     s32 temp_r8_c;
     u32 temp_r7;
@@ -130,10 +127,14 @@ extern "C" void sub_DllStatus_00002DC0(Unk_DllStatus_this_00002DC0 *arg0, s32 ar
     s32 *temp_r4;
     sub_DllStatus_00000200(((u8 *)arg0), 0);
     temp_r4 = (s32 *)((u8 *)(&data_DllStatus_00010334) + (arg2 * 0x2C));
+    s32 *gp_data_DllStatus_00015530 = &data_DllStatus_00015530;
     temp_r0 = sub_DllStatus_00000428(arg1, (u8) M2C_FIELD(temp_r4, s32 *, 0));
     sub_DllStatus_00000430(M2C_FIELD(gp_data_DllStatus_00015530, FieldWorld **, 0x20), 0, temp_r0);
     sub_DllStatus_00000378(sub_DllStatus_00000348(((u8 *)arg0)), 0, M2C_FIELD(temp_r4, s32 *, 8), 0x32);
-    M2C_FIELD((((u8 *)arg0) + (arg2 * 2)), s16 *, 0x80) = temp_r0;
+    {
+        s16 *at = &M2C_FIELD((((u8 *)arg0) + (arg2 * 2)), s16 *, 0x80);
+        *at = temp_r0;
+    }
     temp_r8 = sub_DllStatus_00000438(arg1, (u8) M2C_FIELD(temp_r4, s32 *, 0));
     temp_r8_c = temp_r8;
     sp14 = sub_DllStatus_00000440(arg1, (u8) M2C_FIELD(temp_r4, s32 *, 0));

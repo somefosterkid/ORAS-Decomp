@@ -11,9 +11,11 @@ extern "C" void sub_main_0012AAA0(void *self, u32 id, u32 arg);
 extern "C" void sub_main_00362624(Self *self, s32, void *model, s32 count, Unk_sub_main_00362624_Arg4 *arg4, s32 arg5);
 
 extern "C" void sub_main_0036205C(Self *self, void *model, u32 count, u32 pairs, Unk_sub_main_00362624_Arg4 *arg4, s32 arg5, u32 arg6) {
-    self->m_c = new (arg4->m_4) u32[count];
-    Unk_sub_main_00362624_Item *items = reinterpret_cast<Unk_sub_main_00362624_Item *>(new (arg4->m_4) u8[count * sizeof(Unk_sub_main_00362624_Item)]);
-    self->m_24 = count;
+    u32 count_s2 = count;
+    u32 count_s = count_s2;
+    self->m_c = new (arg4->m_4) u32[count_s];
+    Unk_sub_main_00362624_Item *items = reinterpret_cast<Unk_sub_main_00362624_Item *>(new (arg4->m_4) u8[count_s * sizeof(Unk_sub_main_00362624_Item)]);
+    self->m_24 = count_s2;
     self->m_10 = items;
     for (u32 i = 0; i < self->m_24; i++) {
         self->m_c[i] = 0xFFFF;

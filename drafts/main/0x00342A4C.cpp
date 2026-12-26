@@ -1,10 +1,9 @@
-//! 0x00342A4C sub_main_00342A4C
+//@flags: fpreg
+//! 0x00342A4C _ZN24Unk_main_vtable_005DCEC4D1Ev
+#include <stddef.h>
 #include "types.h"
-#include <new>
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-typedef double f64;
+#include "Unk_main_vtable_005DCEC4.h"
+#include "Unk_main_vtable_005DCE84.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -27,8 +26,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -49,20 +47,18 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -84,46 +80,34 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+extern "C" void *sub_main_00366324(void *self);
+extern "C" u8 *sub_main_00165F10(void *list, u8 *node);
 
-extern "C" s32 sub_main_00165F10(u8 *, s32);
-extern "C" void *sub_main_00366324(void *self);  // D1 (d0fix)
+static __forceinline Unk_main_vtable_005DCE84 *LineFromNode(u8 *node)
+{
+    return reinterpret_cast<Unk_main_vtable_005DCE84 *>(node - offsetof(Unk_main_vtable_005DCE84, m_18));
+}
 
-
-
-extern s32 data_005DCEC4;
-
-extern "C" u8 *sub_main_00342A4C(u8 *arg0) {
-    void *temp_r0;
-    s32 temp_z;
-    s32 var_r4;
-    u8 **temp_r6;
-    u8 *temp_r0_2;
-
-    temp_r0 = M2C_FIELD(arg0, void **, 0x14);
-    M2C_FIELD(arg0, s32 **, 0) = &data_005DCEC4;
-    if (temp_r0 != 0) {
-        operator delete(sub_main_00366324(temp_r0));
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+Unk_main_vtable_005DCEC4::~Unk_main_vtable_005DCEC4()
+{
+    if (M2C_FIELD(this, void **, 0x14) != 0) {
+        operator delete(sub_main_00366324(M2C_FIELD(this, void **, 0x14)));
+        M2C_FIELD(this, void **, 0x14) = 0;
     }
-    temp_r0_2 = M2C_FIELD(arg0, u8 **, 0x38);
-    if (temp_r0_2 != 0) {
-        if ((M2C_FIELD(temp_r0_2, u8 **, 0) != 0) && (var_r4 = (s32)(M2C_FIELD(temp_r0_2, u8 **, 4)), (var_r4 != (s32)((temp_r0_2 + 4))))) {
+    Unk_DListHead *list = m_38;
+    if (list != 0) {
+        u8 *node;
+        if (list->m_list.m_count != 0 && (node = M2C_FIELD(list, u8 **, 4)) != (u8 *)&list->m_head) {
             do {
-                temp_r6 = (u8 **)(var_r4 - 0x18);
-                var_r4 = sub_main_00165F10(M2C_FIELD(arg0, u8 **, 0x38), var_r4);
-                temp_z = temp_r6 == 0;
-                if (!temp_z) {
-                    M2C_FIELD(*temp_r6, s32 (**)(u8 **), 4)(temp_r6);
-                }
-            } while (var_r4 != (s32)((M2C_FIELD(arg0, u8 **, 0x38) + 4)));
-            if (M2C_FIELD(arg0, u8 **, 0x38) != 0) {
-                goto block_9;
+                Unk_main_vtable_005DCE84 *line = LineFromNode(node);
+                { u8 * rc = sub_main_00165F10(m_38, node); node = rc; }
+                delete line;
+            } while (node != (u8 *)&m_38->m_head);
+            if (m_38 == 0) {
+                return;
             }
-        } else {
-block_9:
-            operator delete(M2C_FIELD(arg0, u8 **, 0x38));
-            M2C_FIELD(arg0, u8 **, 0x38) = 0;
         }
+        operator delete(m_38);
+        m_38 = 0;
     }
-    return arg0;
 }

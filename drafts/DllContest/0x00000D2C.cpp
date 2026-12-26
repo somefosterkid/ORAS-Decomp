@@ -127,35 +127,46 @@ extern "C" void sub_DllContest_00000D2C(u8 *arg0) {
     temp_r0 = M2C_FIELD(arg0, u32 *, 8);
     temp_r0_c = temp_r0;
     temp_ip = M2C_FIELD(temp_r6, u8 **, 0x1C);
-    temp_r5 = M2C_FIELD((temp_r6 + 0x2C), u8 **, 4);
-    { s32 rc = M2C_FIELD(temp_ip, s32 *, 0x190); temp_r8 = rc; }
+    u8 *base1 = temp_r6 + 0x2C;
+    temp_r5 = M2C_FIELD(base1, u8 **, 4);
+    {
+        s32 rc = M2C_FIELD(temp_ip, s32 *, 0x190);
+        temp_r8 = rc;
+    }
     switch (temp_r0_c) {
-        default:
+    default:
         return;
-        case 0:
+    case 0:
         var_r0 = kHeld1;
 loop_12:
         temp_r1 = M2C_FIELD((temp_ip + var_r0), u8 *, 0xCE9);
         var_r0 += kHeld1;
-        { s32 c42_0 = M2C_FIELD(temp_r6, s32 *, 0x2C); var_r3 = M2C_FIELD((c42_0 + (temp_r1 * 0x10)), s32 *, 4); }
+        {
+            s32 c42_0 = M2C_FIELD(base1, s32 *, 0);
+            var_r3 = M2C_FIELD((c42_0 + (temp_r1 * 0x10)), s32 *, 4);
+        }
         if (!(var_r3 >= 0)) {
             var_r3 = 0;
         }
         *(s32 *)(M2C_FIELD(temp_ip, s32 *, 0xCF4) + ((temp_r1 * 4) + 0x84)) = var_r3;
-        if (var_r0 < 5U) goto loop_12;
+        if (var_r0 < 5U) {
+            goto loop_12;
+        }
         for (;;) {
             var_r0_2 = M2C_FIELD(arg0, u32 *, 8) + 1;
 block_16:
             M2C_FIELD(arg0, u32 *, 8) = var_r0_2;
             return;
-            case 1:
+        case 1:
             if (!(M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0x40), u8 *, 4) == kHeld1)) {
                 var_r0_2 = 2;
                 goto block_16;
             }
-            if (sub_DllContest_000049FC(arg0) != 0) continue;
+            if (sub_DllContest_000049FC(arg0) != 0) {
+                continue;
+            }
             return;
-            case 2:
+        case 2:
             if (!(M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0x40), u8 *, 4) == kHeld1)) {
                 var_r0_2 = 3;
                 goto block_16;
@@ -183,23 +194,29 @@ block_16:
 block_29:
             sub_DllContest_000001F8(temp_r8);
             return;
-            case 3:
+        case 3:
             sub_DllContest_0000BC54(temp_r5);
             sub_DllContest_0000BB54(temp_r5, 2, 0);
             continue;
-            case 4:
+        case 4:
             temp_r0_4 = M2C_FIELD(temp_r5, s32 *, 0x2B0);
             var_r6 = kHeld1;
             var_r7 = kHeld1;
-            if (temp_r0_4 == 0) goto block_34;
+            if (temp_r0_4 == 0) {
+                goto block_34;
+            }
             switch (temp_r0_4) {
-                case 2:
+            case 2:
 block_34:
                 var_r6 = sub_DllContest_00000200(M2C_FIELD(temp_r5, s32 *, 0x1C), 0);
-                default:
+            default:
                 temp_r0_5 = M2C_FIELD(temp_r5, s32 *, 0x2B0);
-                if (temp_r0_5 == kHeld1) break;
-                if (temp_r0_5 == 2) break;
+                if (temp_r0_5 == kHeld1) {
+                    break;
+                }
+                if (temp_r0_5 == 2) {
+                    break;
+                }
                 goto block_39;
             }
             var_r7 = sub_DllContest_00000200(M2C_FIELD(temp_r5, s32 *, 0x18), 5);
@@ -209,15 +226,20 @@ block_39:
             }
             sub_DllContest_00000208(M2C_FIELD(temp_r5, s32 *, 0x1C), 0);
             sub_DllContest_00000208(M2C_FIELD(temp_r5, s32 *, 0x18), 5);
-            { s32 *at_11 = &M2C_FIELD(temp_r5, s32 *, 0x2B0); *at_11 = 0; }
+            {
+                s32 *at_11 = &M2C_FIELD(temp_r5, s32 *, 0x2B0);
+                *at_11 = 0;
+            }
             continue;
-            case 5:
+        case 5:
             sub_DllContest_0000BA58(temp_r5, kHeld1);
             continue;
-            case 6:
-            if (sub_DllContest_0000B96C(temp_r5) != 0) continue;
+        case 6:
+            if (sub_DllContest_0000B96C(temp_r5) != 0) {
+                continue;
+            }
             return;
-            case 7:
+        case 7:
             temp_r0_6 = sub_DllContest_000001C0(0xC, M2C_FIELD(temp_r6, void **, 0x14));
             if (!(temp_r0_6 == 0)) {
                 M2C_FIELD(temp_r0_6, u8 **, 4) = 0;

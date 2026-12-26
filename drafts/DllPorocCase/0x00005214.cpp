@@ -617,7 +617,7 @@ block_141:
         break;
     }
 block_142:
-    M2C_FIELD(arg0, s8 *, 0x30C) = (s8) ((u8) M2C_FIELD(arg0, s8 *, 0xC) + 1);
+    { s8 *at_13 = &M2C_FIELD(arg0, s8 *, 0x30C); *at_13 = (s8) ((u8) M2C_FIELD(arg0, s8 *, 0xC) + 1); }
     goto loop_1;
 sw1_14:
     if (sub_DllPorocCase_000095D0(M2C_FIELD(arg0, u8 **, 0x308)) == 0xC) {

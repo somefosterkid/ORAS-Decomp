@@ -117,12 +117,13 @@ typedef long long longlong;
 typedef unsigned long long undefined8;
 extern "C" void sub_main_003F7154(u8 *arg0, s16 arg1) {
     u8 *arg0_c = arg0;
+    u8 *arg0_c_s2 = arg0_c;
+    u8 *arg0_c_s = arg0_c_s2;
     u8 *temp_r5;
-    u8 * temp_r5_in = temp_r5;
     u32 var_r4 = 0;
-    if (IsIndexValid(0, M2C_FIELD(arg0_c, u16 *, 0x36A0))) {
+    if (IsIndexValid(0, M2C_FIELD(arg0_c_s, u16 *, 0x36A0))) {
         do {
-            u8 * temp_r0 = ihget_ub_main_003F7154_0_c(temp_r5_in) + (var_r4 * 0xAB0);
+            u8 * temp_r0 = ihget_ub_main_003F7154_0_c(temp_r5) + (var_r4 * 0xAB0);
             s32 temp_r1 = ihget_ub_main_003F7154_1_c(temp_r0);
             s32 var_r2 = (nw::ut::CheckFlag<u32>(temp_r1, 1U)) ? 1 : 0;
             s32 teq;
@@ -131,8 +132,8 @@ extern "C" void sub_main_003F7154(u8 *arg0, s16 arg1) {
                 if ((ihget_ub_main_003F7154_2_c(temp_r0) != temp_r2) && (ihget_ub_main_003F7154_3_c(temp_r0) != temp_r2)) {
                     u32 var_r1 = 0x80000 & ~temp_r1;
                     if (nw::ut::CheckFlag<u32>(temp_r1, 0x80000U)) {
-                        var_r1 = M2C_FIELD(arg0_c, u16 *, 0x36AC) - 1;
-                        M2C_FIELD(arg0_c, u16 *, 0x36AC) = var_r1;
+                        var_r1 = M2C_FIELD(arg0_c_s, u16 *, 0x36AC) - 1;
+                        M2C_FIELD(arg0_c_s2, u16 *, 0x36AC) = var_r1;
                     }
                     u32 a_97 = var_r1;
                     u32 temp_sl = ihget_ub_main_003F7154_4_c(temp_r0);
@@ -140,7 +141,7 @@ extern "C" void sub_main_003F7154(u8 *arg0, s16 arg1) {
                     sub_main_003F7018(arg0_c, temp_sl);
                 }
                 {
-                    s16 *at = &M2C_FIELD((ihget_ub_main_003F7154_5_c(temp_r5_in) + (var_r4 * 0xAB0)), s16 *, 0x18);
+                    s16 *at = &M2C_FIELD((ihget_ub_main_003F7154_5_c(temp_r5) + (var_r4 * 0xAB0)), s16 *, 0x18);
                     *at = 0x7D0;
                 }
             }

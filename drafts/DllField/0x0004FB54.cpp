@@ -113,7 +113,8 @@ extern "C" s32 sub_DllField_0004FB54(s32 arg0, u8 *arg1) {
     temp_r6 = M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0xC), s32 **, 0x1C);
     s32 *temp_r6_s = temp_r6;
     temp_r1 = sub_DllField_0007EB9C(r_, temp_r6_s);
-    temp_r7 = *M2C_FIELD(temp_r0, s32 **, 0x1C);
+    s32 *ptr0 = M2C_FIELD(temp_r0, s32 **, 0x1C);
+    temp_r7 = *ptr0;
     temp_r2 = *temp_r6_s + 0x1A000 + 0x420;
     switch (temp_r5_c) {
     case 0: goto sw0_0;

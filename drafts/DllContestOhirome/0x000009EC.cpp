@@ -105,6 +105,7 @@ static inline void TwinHeld(u8 ** temp_r0, int kHeld)
     }
 }
 
+static __forceinline void Part1(u8 *obj1, u8 **temp_r0_1) { { u8 * * * at_0 = & M2C_FIELD ( obj1 , u8 * * * , 0xCDC ) ; * at_0 = temp_r0_1 ; } sub_DllContestOhirome_000001E0 ( temp_r0_1 ) ; }
 extern "C" void sub_DllContestOhirome_000009EC(u8 *arg0, void *arg1, s32 arg2) {
     u32 var_r5;
     u8 **temp_r0;
@@ -118,20 +119,18 @@ extern "C" void sub_DllContestOhirome_000009EC(u8 *arg0, void *arg1, s32 arg2) {
     u8 **var_r0_7;
     u8 **var_r0_8;
     u8 *temp_r1;
-  s32 arg2_l = arg2;
-
+    s32 arg2_l = arg2;
     void *heap = arg1;
     temp_r0 = sub_DllContestOhirome_00000190(0x218, arg1);
     TwinHeld(temp_r0, 536);
     s32 flags = arg2_l;
-    { u8 ***at_0 = &M2C_FIELD(arg0, u8 ***, 0xCDC); *at_0 = temp_r0; }
-    sub_DllContestOhirome_000001E0(temp_r0);
+    Part1(arg0, temp_r0);
     sub_DllContestOhirome_000001E8(0x52, 0x52, M2C_FIELD((arg0 + 0xC00), s32 *, 0xDC) + 8);
     var_r5 = 0;
     do {
         var_r0 = sub_DllContestOhirome_00000190(0x1C, heap);
         if (var_r0 != 0) {
-            { u8 ** rc = sub_DllContestOhirome_000001F0(var_r0); var_r0 = rc; }
+            var_r0 = sub_DllContestOhirome_000001F0(var_r0);
         }
         temp_r1 = arg0 + (var_r5 * 4);
         var_r5 += 1;

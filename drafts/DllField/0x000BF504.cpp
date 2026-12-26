@@ -111,7 +111,7 @@ extern "C" __softfp Unk_FieldBase_00070CA8 *sub_DllField_000BF504(Unk_FieldBase_
     var_r7 = 0;
     sub_DllField_00070CA8(self, src, a2, a3, a9);
     first1 = M2C_FIELD(M2C_FIELD(M2C_FIELD(self, u8 **, 0x18), u8 **, 0x1C), u8 **, 0x19C);
-    first2 = M2C_FIELD(M2C_FIELD(M2C_FIELD(self, u8 **, 0x18), u8 **, 0x1C), u8 **, 0x19C);
+    { u8 * rc = M2C_FIELD(M2C_FIELD(M2C_FIELD(self, u8 **, 0x18), u8 **, 0x1C), u8 **, 0x19C); first2 = rc; }
     M2C_FIELD(self, u8 **, 0x44) = first1;
     M2C_FIELD(self, u8 **, 0x44) = first2;
     if (sub_DllField_00003A70(1) == 0) {
@@ -122,9 +122,9 @@ extern "C" __softfp Unk_FieldBase_00070CA8 *sub_DllField_000BF504(Unk_FieldBase_
     M2C_FIELD(self, f32 *, 0x68) = a5;
     M2C_FIELD(self, f32 *, 0x58) = a7;
     M2C_FIELD(self, f32 *, 0x5C) = a8;
-    ret = sub_DllField_000005E8(M2C_FIELD(M2C_FIELD(self, u8 **, 0x18), s32 *, 0x38), a6_in);
+    { s32 rc = sub_DllField_000005E8(M2C_FIELD(M2C_FIELD(self, u8 **, 0x18), s32 *, 0x38), a6_in); ret = rc; }
     if (ret != 0) {
-        tmp = sub_DllField_00003C90();
+        { u8 * rc = sub_DllField_00003C90(); tmp = rc; }
         Unk_Rec16_00151D10 rec;
         tmp_in = tmp;
         s32 first1_2 = M2C_FIELD(tmp_in, s32 *, 4);

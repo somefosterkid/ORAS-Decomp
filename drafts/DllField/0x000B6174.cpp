@@ -25,9 +25,10 @@ static __forceinline void SendGroup(Unk_000B6174 *self, Unk_FieldUnit_0016BD7C *
         for (u32 i = 0; i < 3; i++) {
             quads[i] = sub_DllField_000051D8((group->m_1c & 4) >> 2, group->m_0[i].x, group->m_0[i].y);
         }
-        sub_DllField_000051E0(self->m_3c, id, group->m_18, (group->m_1c & 4) >> 2, 0,
+        Unk_000B6174_Quad *quads_at = quads;
+sub_DllField_000051E0(self->m_3c, id, group->m_18, (group->m_1c & 4) >> 2, 0,
                               (group->m_1c & 0x800000) >> 23, (group->m_1c << 17) >> 24, (group->m_1c << 9) >> 24,
-                              (group->m_1c & 0x40) >> 6, group->m_20, group->m_1c & 3, quads,
+                              (group->m_1c & 0x40) >> 6, group->m_20, group->m_1c & 3, quads_at,
                               (group->m_1c << 26) >> 29);
     }
 }
@@ -68,7 +69,8 @@ extern "C" __softfp Unk_000B6174 *sub_DllField_000B6174(Unk_000B6174 *self, Unk_
         mem->m_53 = 1;
         mem->m_50 = sub_DllField_00000620(self->m_64) ? 2 : 4;
         Vec3 pos = data->m_3c;
-        mem->m_18.x = pos.x;
+        Unk_000B6174_Mem * mem_in = mem;
+        mem_in->m_18.x = pos.x;
         mem->m_18.z = pos.y;
         mem->m_18.w = pos.z;
         mem->m_0 = (group->m_1c << 17) >> 24;

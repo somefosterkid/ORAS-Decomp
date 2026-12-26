@@ -49,6 +49,8 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
+static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
+static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -102,11 +104,8 @@ extern "C" u8 *sub_DllUSSecretBase_0000E27C(u8 *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s8 *, 0x10) = 0;
     M2C_FIELD(arg0, s8 *, 0x11) = 0;
-    {
-        s32 *rt_4 = &M2C_FIELD(arg0, s32 *, 0x18);
-        rt_4[0] = 0;
-        rt_4[1] = 0;
-    }
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     temp_r0 = (u8 *) (sub_DllUSSecretBase_00000270(arg0 + 0x20 + 4) - 0x24);
     M2C_FIELD(temp_r0, s32 *, 0x28) = 0;
@@ -120,18 +119,17 @@ extern "C" u8 *sub_DllUSSecretBase_0000E27C(u8 *arg0, s32 arg1) {
     M2C_FIELD(temp_r0, s32 *, 0x48) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x4C) = 0;
     temp_r0_2 = sub_DllUSSecretBase_00000890(temp_r0 + 0x4C + 0xC);
+    temp_r4 = temp_r0_2 - 0x58;
     temp_r5 = temp_r0_2 + 4;
-    temp_r4 = temp_r5 - 0x5C;
     M2C_FIELD(temp_r5, s32 **, 0) = &data_DllUSSecretBase_00013384;
     M2C_FIELD(&sp0, Vec3 *, 0) = Vec3Init(0.0f, 0.0f, 0.0f);
     M2C_FIELD(temp_r5, M2C_UNK32 *, 0xC) = (M2C_UNK32) M2C_FIELD(&sp0, M2C_UNK32 *, 8);
     M2C_FIELD(temp_r5, M2C_UNK32 *, 4) = (M2C_UNK32) M2C_FIELD(&sp0, M2C_UNK32 *, 0);
     M2C_FIELD((temp_r5 + 4), M2C_UNK32 *, 4) = (M2C_UNK32) M2C_FIELD(&sp0, M2C_UNK32 *, 4);
     M2C_FIELD(&sp0, Vec3 *, 0) = Vec3Init(0.0f, 0.0f, 1.0f);
-    M2C_UNK32 first1 = (M2C_UNK32) M2C_FIELD(&sp0, M2C_UNK32 *, 8);
-    M2C_UNK32 first2 = (M2C_UNK32) M2C_FIELD(&sp0, M2C_UNK32 *, 0);
-    M2C_FIELD(temp_r5, M2C_UNK32 *, 0x18) = first1;
-    M2C_FIELD(temp_r5, M2C_UNK32 *, 0x10) = first2;
+    M2C_FIELD(temp_r5, M2C_UNK32 *, 0x18) = (M2C_UNK32) M2C_FIELD(&sp0, M2C_UNK32 *, 8);
+    M2C_UNK32 held1 = M2C_FIELD(&sp0, M2C_UNK32 *, 0);
+    M2C_FIELD(temp_r5, M2C_UNK32 *, 0x10) = (M2C_UNK32) held1;
     M2C_FIELD((temp_r5 + 0x10), M2C_UNK32 *, 4) = (M2C_UNK32) M2C_FIELD(&sp0, M2C_UNK32 *, 4);
     M2C_FIELD(temp_r4, s32 *, 0x1BC) = 0;
     M2C_FIELD(temp_r4, s32 *, 0x1C0) = 0;

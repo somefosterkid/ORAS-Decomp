@@ -87,7 +87,7 @@ extern s32 data_005DFC4C;
 
 extern s32 *data_005DFE3C;
 extern s32 *data_005DFBD4;
-extern "C" void sub_main_004305E4(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
+extern "C" u8 * sub_main_004305E4(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     
   M2C_FIELD(arg0, s32 ***, 8) = &data_005DFE3C;
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -115,4 +115,5 @@ extern "C" void sub_main_004305E4(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     M2C_FIELD(arg0_in, s8 *, 0x81) = 0;
     M2C_FIELD(arg0_in, s8 *, 0x82) = 0;
     M2C_FIELD(arg0_in, s8 *, 0x83) = 0;
+    return arg0;
 }

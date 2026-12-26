@@ -48,8 +48,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -147,7 +145,8 @@ extern "C" void sub_DllField_000095C4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s3
     var_r6 = 0;
     if (!(arg4_l == 0)) {
       if (sub_DllField_000005B0(arg2) == 0) goto block_8;
-      sub_DllField_0000E1AC(M2C_FIELD(arg0, u8 **, 4), arg2, 1);
+      u8* a_11 = arg0;
+      sub_DllField_0000E1AC(M2C_FIELD(a_11, u8 **, 4), arg2, 1);
       temp_r0 = sub_DllField_000005C0(arg2);
       if (!(temp_r0 != 3)) {
         var_r6 = 1;

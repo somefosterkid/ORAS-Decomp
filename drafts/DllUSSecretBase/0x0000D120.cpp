@@ -218,12 +218,12 @@ extern "C" s32 sub_DllUSSecretBase_0000D120(u8 *arg0, u8 *arg1) {
     s32 temp_r4;
     s32 temp_r5;
     void *temp_r8_3;
+    u32 temp_r1_3;
     s32 var_r3;
     s8 var_r0_6;
     u16 *var_r5_2;
     u16 var_r4_5;
     u32 temp_r0;
-    u32 temp_r1_3;
     u32 temp_r3_4;
     u32 var_r0_12;
     u32 var_r1_4;
@@ -429,7 +429,7 @@ sw0_1:
         sub_DllUSSecretBase_00000228(arg0 + 0x24, M2C_FIELD(arg0, s32 *, 0x20));
         goto block_119;
 sw0_2:
-        temp_sl = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C0), s32 **, 0x1C);
+        { u8 * c254_0 = M2C_FIELD(arg0, u8 **, 0x1C0); temp_sl = M2C_FIELD(c254_0, s32 **, 0x1C); }
         twinVec[0] = *temp_sl + 0x20400;
         temp_r0_7 = static_cast<u8 **>(sub_DllUSSecretBase_000001C8(8, static_cast<Unk_main_Heap *>(static_cast<void *>(M2C_FIELD(arg0, u8 ***, 0x3C)))));
         if (temp_r0_7 != 0) {
@@ -578,8 +578,8 @@ loop_70:
         }
         temp_r0_18 = static_cast<u8 **>(sub_DllUSSecretBase_000001C8(0x28, static_cast<Unk_main_Heap *>(static_cast<void *>(M2C_FIELD(arg0, u8 ***, 0x3C)))));
         if (temp_r0_18 != 0) {
-            M2C_FIELD(temp_r0_18, s32 *, 8) = 0;
             M2C_FIELD(temp_r0_18, u8 **, 4) = 0;
+            M2C_FIELD(temp_r0_18, s32 *, 8) = 0;
             M2C_FIELD(temp_r0_18, u8 **, 0) = &data_DllUSSecretBase_00012C94;
             {
                 s32 *at_3 = &M2C_FIELD(temp_r0_18, s32 *, 0xC);
@@ -593,10 +593,10 @@ loop_70:
             M2C_FIELD(temp_r0_18, u8 **, 0x24) = 0;
         }
         M2C_FIELD(arg0, u8 ***, 0x2C) = temp_r0_18;
-        temp_r0_18_m = M2C_FIELD(arg0, u8 ***, 0x2C);
         temp_sb = M2C_FIELD(arg0, u8 ***, 0x3C);
         temp_s16 = M2C_FIELD(arg0, u8 **, 0x1C0);
         temp_s17 = M2C_FIELD(arg0, u8 ***, 0x38);
+        temp_r0_18_m = M2C_FIELD(arg0, u8 ***, 0x2C);
         if (M2C_FIELD(temp_r0_18_m, u8 **, 4) != 0) {
             sub_DllUSSecretBase_000001C0(0, 0, 0);
         }

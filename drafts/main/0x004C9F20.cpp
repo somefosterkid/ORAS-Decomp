@@ -18,10 +18,11 @@ inline Vec3 Dir(const Unk_main_004C9F20_Record &r) {
 extern "C" void sub_main_004C9F20(Unk_main_004C9F20 *self, PicaWord *&cur, const PicaUniform &loop,
                const PicaUniform &records, const PicaUniform &first, const PicaUniform &second,
                const PicaUniform &third) {
-    if (self->m_Count == 0) {
+    Unk_main_004C9F20 *self_c = self;
+    if (self_c->m_Count == 0) {
         return;
     }
-    Unk_main_004C9F20 * self_in = self;
+    Unk_main_004C9F20 * self_in = self_c;
     if (self_in->m_UseShared) {
         PicaPutVertexVec4(cur, first, self_in->m_3b0, self_in->m_3b4);
         PicaPutVertexVec4(cur, second, self_in->m_3c0, self_in->m_3cc);
@@ -33,13 +34,16 @@ extern "C" void sub_main_004C9F20(Unk_main_004C9F20 *self, PicaWord *&cur, const
     reg.m_End += 0x3b;
     for (s32 i = 0; i < self_in->m_Count; i++) {
         Unk_main_004C9F20_Record r = self_in->m_Records[i];
-        PicaPutVertexVec4(cur, reg, r.m_68, 0.0f, 0.0f);
+        f32 k = 0.0f;
+        f32 k_in = k;
+        f32 k_2 = 0.0f;
+        PicaPutVertexVec4(cur, reg, r.m_68, k_in, k_2);
         reg.m_Start--;
         reg.m_End--;
         PicaPutVertexVec4(cur, reg, r.m_5c, r.m_64, (r.m_Flags & 2) ? 1.0f : 0.0f);
         reg.m_Start--;
         reg.m_End--;
-        Put5(cur, reg, Pos(r), r.m_Type == 6 ? 1.0f : 0.0f);
+        Put5(cur, reg, Pos(r), r.m_Type != 6 ? 0.0f : 1.0f);
         reg.m_Start--;
         reg.m_End--;
         Put5(cur, reg, Dir(r), r.m_Type == 5 ? 0.0f : 1.0f);

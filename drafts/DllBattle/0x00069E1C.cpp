@@ -87,7 +87,7 @@ extern "C" void sub_DllBattle_00069E1C(u8 *arg0, u8 *arg1, s32 arg2, u32 arg3) {
     switch (arg3) {
     case 2:
         u32 kept = 0xFFFF0000U;
-sub_DllBattle_0007132C(M2C_FIELD(arg0, CmdPacketBuf **, 0xC), 0x6AU, 0x135U, temp_r6, kept);
+        sub_DllBattle_0007132C(M2C_FIELD(arg0, CmdPacketBuf **, 0xC), 0x6AU, 0x135U, temp_r6, kept);
         if (sub_DllBattle_00077DCC(M2C_FIELD(arg0, s32 *, 4), arg1) >= 0x96U) {
             sub_DllBattle_0007132C(M2C_FIELD(arg0, CmdPacketBuf **, 0xC), 0x69U, 0xF9U, 0xFFFF0000U);
         }
@@ -155,7 +155,7 @@ sub_DllBattle_0007132C(M2C_FIELD(arg0, CmdPacketBuf **, 0xC), 0x6AU, 0x135U, tem
     case 1:
         sub_DllBattle_00071F78(M2C_FIELD(arg0, CmdPacketBuf **, 0xC), 0x68U, temp_r6, arg2);
         sub_DllBattle_0007132C(M2C_FIELD(arg0, CmdPacketBuf **, 0xC), 0x69U, 0x55U, temp_r6, 0xFFFF0000U);
-        return;
+        break;
     case 26:
         sub_DllBattle_00071F78(M2C_FIELD(arg0, CmdPacketBuf **, 0xC), 0x68U, temp_r6, arg2);
         sub_DllBattle_0007132C(M2C_FIELD(arg0, CmdPacketBuf **, 0xC), 0x69U, 0x100U, 0xFFFF0000U);

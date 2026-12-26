@@ -49,8 +49,10 @@ inline ModelBuildResult BuildModelBuffers(Unk_main_vtable_005E1318 *self, const 
     return sub_main_004BB9D0(model, &self->m_5c, r.m_next, &size);
 }
 
+static __forceinline u32 Step1(ModelTextureRes * *textures, s32 j, u32 levels) { if ( textures [ j ] != 0 ) { levels = textures [ j ] -> m_levelNum ; } return levels; }
 extern "C" s32 sub_main_0039A310(Unk_main_vtable_005E1318 *self, ModelHeapRef *heap, ModelHeapRef *device, ModelResFile *file,
                                  s32 index, const ModelSetupOpt *opt) {
+    Unk_main_vtable_005E1318 * r_;
     F32Blocks blocks;
     {
         u32 bytes;
@@ -87,7 +89,7 @@ extern "C" s32 sub_main_0039A310(Unk_main_vtable_005E1318 *self, ModelHeapRef *h
                 s32 count = o.m_count;
                 Unk_ParticleMemorySize size;
                 size.Clear();
-                Unk_main_vtable_005E1318 * r_ = sub_main_004BB438(self->m_28, &size, &count);
+                r_ = sub_main_004BB438(self->m_28, &size, &count);
                 self->m_2c = new (AllocModelData(heap->m_heap, sizeof(Unk_main_vtable_005DDFEC))) Unk_main_vtable_005DDFEC;
                 self->m_2c->m_4 = sub_0012BB30(heap->m_heap, size.m_total[0] + size.m_total[2] + (size.m_total[4] + size.m_total[3]) + size.m_total[5], 4, 1);
                 self->m_2c->m_8 = sub_0012BB30(device->m_heap, size.m_total[1], 4, 1);
@@ -133,11 +135,9 @@ extern "C" s32 sub_main_0039A310(Unk_main_vtable_005E1318 *self, ModelHeapRef *h
                         textures[2] = material.m_textures[2];
                         for (s32 j = 0; j < 3; ++j) {
                             u32 levels = 1;
-                            if (textures[j] != 0) {
-                                levels = textures[j]->m_levelNum;
-                            }
-                            const ModelSamplerRes &res = self->m_28->m_materials[i].m_samplers[j];
+                            levels = Step1(textures, j, levels);
                             u32 levels_in = levels;
+                            const ModelSamplerRes &res = self->m_28->m_materials[i].m_samplers[j];
                             ModelSampler &s = self->m_6c[i].m_samplers[j];
                             s.m_wrap0 = res.m_wrap0;
                             s.m_wrap1 = res.m_wrap1;

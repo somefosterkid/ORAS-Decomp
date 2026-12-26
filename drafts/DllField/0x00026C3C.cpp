@@ -175,6 +175,9 @@ extern "C" void sub_DllField_00026C3C(u8 *arg0, u8 *arg1) {
     case 9:
         var_r5 = 8;
         break;
+    case 0:
+    case 2:
+        break;
     default:
         sub_DllField_00000330(0, 0, 0);
         break;

@@ -68,7 +68,7 @@ extern "C" s32 sub_DllBattle_0000BA00(BtlClientProc *self, s32 *seq) {
             } else if (kind == 1) {
                 SetEndState(self->m_0, self->m_0->m_rule->m_40);
                 sub_DllBattle_00000470(0xA);
-                other = OtherSide(self->m_0);
+                { u8 rc = OtherSide(self->m_0); other = rc; }
                 target = TargetSide(self->m_0);
                 if (other == target) {
                     if (self->m_0->m_rule->m_1 == 4) {
@@ -125,7 +125,7 @@ extern "C" s32 sub_DllBattle_0000BA00(BtlClientProc *self, s32 *seq) {
             u32 r_ = TargetSide(self->m_0);
             u32 side = r_;
             val_2 = 0;
-            f_DllBattle_0002B170(r_, 1, val_2, 0, 0);
+            f_DllBattle_0002B170(r_, 1, val_2, 0);
             f_DllBattle_0002B170(0x2AB);
             *seq = 5;
         }

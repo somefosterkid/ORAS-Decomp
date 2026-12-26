@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllBag:0x0000316C sub_DllBag_0000316C
 #include "types.h"
 #include "DllBag/Unk_DllBag_0000316C.h"

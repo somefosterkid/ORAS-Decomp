@@ -141,7 +141,6 @@ extern s32 data_DllColosseum_00008600;
 extern s32 sub_DllColosseum_00005594;
 
 extern "C" s32 sub_DllColosseum_00004B94(Unk_DllColosseum_vtable_000069C4 *self, Unk_DllField_vtable_00107604 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) {
-    Unk_DllField_vtable_00107604 *arg1_c = arg1;
     s32 **temp_r0;
     Unk_DllColosseum_vtable_000069C4 *temp_r5;
     Unk_DllColosseum_vtable_000069C4_Poly *var_r0_2;
@@ -153,7 +152,7 @@ extern "C" s32 sub_DllColosseum_00004B94(Unk_DllColosseum_vtable_000069C4 *self,
     u32 var_r4;
     u8 var_r0;
     u8 *temp_r0_2;
-    temp_r0 = sub_DllColosseum_00000568((Unk_DllColosseum_vtable_00006998 *)self, arg1_c, 0, 0);
+    temp_r0 = sub_DllColosseum_00000568((Unk_DllColosseum_vtable_00006998 *)self, arg1, 0, 0);
     *temp_r0 = &data_DllColosseum_000069C4;
     temp_r0_2 = sub_DllColosseum_00000570(((s32 **) &M2C_FIELD(temp_r0, u8 *, 0xB0)), &sub_DllColosseum_00005594, 0xC, 4);
     {
@@ -162,8 +161,9 @@ extern "C" s32 sub_DllColosseum_00004B94(Unk_DllColosseum_vtable_000069C4 *self,
     }
     M2C_FIELD(temp_r0_2, s8 *, -4) = 0;
     temp_r5 = (Unk_DllColosseum_vtable_000069C4 *)(temp_r0_2 - 0xB0);
-    M2C_FIELD(temp_r0_2, Unk_DllField_vtable_00107604 **, -0x38) = arg1_c;
-    if (!(M2C_FIELD(arg2, u8 *, 0) != 4)) {
+    M2C_FIELD(temp_r0_2, Unk_DllField_vtable_00107604 **, -0x38) = arg1;
+    u8 held1 = M2C_FIELD(arg2, u8 *, 0);
+    if (!(held1 != 4)) {
         var_r0 = 1;
     } else {
         var_r0 = 0;
@@ -171,36 +171,32 @@ extern "C" s32 sub_DllColosseum_00004B94(Unk_DllColosseum_vtable_000069C4 *self,
     temp_r5->m_ad = var_r0;
     temp_r5->m_84 = 0;
     M2C_FIELD(temp_r5, u8 *, 0xE1) = 0;
-    s32 r_ = sub_DllColosseum_00000578(temp_r5, arg1_c, 1);
+    s32 r_ = sub_DllColosseum_00000578(temp_r5, arg1, 1);
     Unk_DllColosseum_vtable_000069C4 * temp_r5_in = temp_r5;
     sub_DllColosseum_00000580(M2C_FIELD(((u8 *)(temp_r5_in->m_78) + 4), Unk_main_Heap **, 0), r_);
     sub_DllColosseum_00000588();
     const s32 &k_2 = 0;
-    sub_DllColosseum_00000590(temp_r5, arg1_c, k_2, 4, (s32 *)((u8 *)(&data_DllColosseum_00006758) - 0x50), 4, &data_DllColosseum_00006758, 4, 0x8F, 0, 0, 8);
-    var_r0_2 = (Unk_DllColosseum_vtable_000069C4_Poly *)(sub_DllColosseum_000001A0(0x24U, M2C_FIELD(arg1_c, Unk_main_Heap **, 4)));
+    sub_DllColosseum_00000590(temp_r5, arg1, k_2, 4, (s32 *)((u8 *)(&data_DllColosseum_00006758) - 0x50), 4, &data_DllColosseum_00006758, 4, 0x8F, 0, 0, 8);
+    var_r0_2 = (Unk_DllColosseum_vtable_000069C4_Poly *)(sub_DllColosseum_000001A0(0x24U, M2C_FIELD(arg1, Unk_main_Heap **, 4)));
     if (!(var_r0_2 == 0)) {
-        var_r0_2 = sub_DllColosseum_00000598(var_r0_2, M2C_FIELD(arg1_c, Unk_main_Heap **, 4), M2C_FIELD(arg1_c, s32 *, 8), 0xC, 0, 0);
+        var_r0_2 = sub_DllColosseum_00000598(var_r0_2, M2C_FIELD(arg1, Unk_main_Heap **, 4), M2C_FIELD(arg1, s32 *, 8), 0xC, 0, 0);
     }
     temp_r5->m_88 = var_r0_2;
-    var_r0_3 = (Unk_DllColosseum_vtable_000069C4_Poly *)(sub_DllColosseum_000001A0(0x28U, M2C_FIELD(arg1_c, Unk_main_Heap **, 4)));
+    var_r0_3 = (Unk_DllColosseum_vtable_000069C4_Poly *)(sub_DllColosseum_000001A0(0x28U, M2C_FIELD(arg1, Unk_main_Heap **, 4)));
     if (!(var_r0_3 == 0)) {
-        var_r0_3 = sub_DllColosseum_000005A8(var_r0_3, sub_DllColosseum_000005A0(8), 0x9C, M2C_FIELD(arg1_c, s32 *, 8), 1, 5);
+        var_r0_3 = sub_DllColosseum_000005A8(var_r0_3, sub_DllColosseum_000005A0(8), 0x9C, M2C_FIELD(arg1, s32 *, 8), 1, 5);
     }
     temp_r5->m_7c = var_r0_3;
     sub_DllColosseum_00004034(temp_r5);
     temp_r7 = data_DllColosseum_000085E0;
     temp_sb = data_DllColosseum_0000638C;
-    sub_DllColosseum_000005B0(temp_r5, arg1_c, sub_DllColosseum_000003D8(temp_r5, 2), temp_r7, temp_sb);
-    var_r4 = 0;
+    sub_DllColosseum_000005B0(temp_r5, arg1, sub_DllColosseum_000003D8(temp_r5, 2), temp_r7, temp_sb);
     temp_sl = data_DllColosseum_00008600;
-    if (!(temp_sb <= 0U)) {
-        do {
+    for (var_r4 = 0; var_r4 < temp_sb; var_r4 += 1) {
             sub_DllColosseum_000003E8(temp_r5->m_10, M2C_FIELD((temp_r7 + (var_r4 * 0x1C)), s32 *, 0), M2C_FIELD(((u8 *)(temp_sl + (var_r4 * 8))), s32 *, 0));
             if (!(M2C_FIELD(((u8 *)(temp_sl + (var_r4 * 8))), s32 *, 4) == 0)) {
                 sub_DllColosseum_000003F0(temp_r5->m_10, M2C_FIELD((temp_r7 + (var_r4 * 0x1C)), s32 *, 0), M2C_FIELD(((u8 *)(temp_sl + (var_r4 * 8))), s32 *, 4), 0);
             }
-            var_r4 += 1;
-        } while (var_r4 < temp_sb);
     }
     var_r0_4 = (Unk_DllColosseum_vtable_000069C4_Poly *)(sub_DllColosseum_000001A0(0x24U, M2C_FIELD(temp_r5->m_78, Unk_main_Heap **, 4)));
     if (!(var_r0_4 == 0)) {

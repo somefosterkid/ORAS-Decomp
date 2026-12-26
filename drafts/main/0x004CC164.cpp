@@ -26,7 +26,8 @@ static inline void Transform(Vec4 *out, const Mtx44 &m, const Vec4 &v)
 
 extern "C" void sub_main_004CC164(Unk_QuadCamera *camera, f32 *outU, f32 *outV, const Vec3 *pos, Unk_QuadImage *image)
 {
-    Vec4Init point(pos->x, pos->y, pos->z, 1.0f);
+    const Vec3 *pos_s = pos;
+    Vec4Init point(pos->x, pos->y, pos_s->z, 1.0f);
     Mtx34 view;
     Mtx44 proj;
     sub_main_004CBDD4(camera, &view, &proj);

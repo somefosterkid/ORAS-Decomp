@@ -94,13 +94,12 @@ extern "C" f32 sub_main_003F01A0(Vec3 *, Vec3 *, Vec3 *);
 
 extern "C" void sub_main_003CA104(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 arg_s0) {
     Vec3 sp0;
-    Vec3 sp1C;
+    __align(8) Vec3 sp1C;
     Vec3 sp28;
     Vec3 sp38;
     s32 sp44;
     f32 temp_s1 = M2C_FIELD(arg0, f32 *, 8);
     f32 temp_s2 = M2C_FIELD(arg0, f32 *, 0);
-    
     f32 temp_s3 = M2C_FIELD(arg0, f32 *, 4);
     f32 temp_s16 = sqrtf((temp_s2 * temp_s2) + (temp_s3 * temp_s3) + (temp_s1 * temp_s1));
     f32 temp_s0 = 1.0f / temp_s16;

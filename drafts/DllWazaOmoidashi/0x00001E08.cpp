@@ -164,7 +164,9 @@ extern "C" u8 *sub_DllWazaOmoidashi_00001E08(s32 arg0, u8 *arg1) {
     }
     M2C_FIELD(temp_r4, u8 **, 0x44) = var_r0_2;
     temp_r1_3 = M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0x3C), u8 *, 0);
-    if (temp_r1_3 == 0) {
+    switch (temp_r1_3) {
+    case 0:
+        {
         temp_r3 = var_r0_2 + (M2C_FIELD(var_r0_2, s32 *, 0x30) * 0xC);
         first1 = (s32) M2C_FIELD(&data_DllWazaOmoidashi_00006000, s32 *, 0x10);
         first2 = (s32) M2C_FIELD(((s32 *)((u8 *)(&data_DllWazaOmoidashi_00006000) + 0x10)), s32 *, 4);
@@ -195,13 +197,22 @@ block_9:
         M2C_FIELD(var_r0_2_18, s32 *, 0x30) = (s32) (M2C_FIELD(var_r0_2_18, s32 *, 0x30) + 1);
         sub_DllWazaOmoidashi_000034D0(M2C_FIELD(temp_r4, u8 **, 0x40), 1);
         goto block_11;
-    } else {
-        if (temp_r1_3 == 1) {
+        }
+        break;
+    case 1:
+        {
             goto block_9;
         }
-        if (temp_r1_3 != 2) {
+        break;
+    case 2:
+        {
+        }
+        break;
+    default:
+        {
             goto block_11;
         }
+        break;
     }
     temp_r3_3 = var_r0_2 + (M2C_FIELD(var_r0_2, s32 *, 0x30) * 0xC);
     first1_2 = (s32) M2C_FIELD(&data_DllWazaOmoidashi_00006000, s32 *, 0x20);

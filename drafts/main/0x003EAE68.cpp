@@ -85,7 +85,7 @@ extern "C" u8 *_ZN24Unk_main_vtable_005D47C0C1EPv(...);
 
 extern s32 data_005DF32C;
 
-extern "C" void sub_main_003EAE68(void) {
+extern "C" u8 * sub_main_003EAE68(void) {
     u8 *temp_r0;
 
     temp_r0 = _ZN24Unk_main_vtable_005D47C0C1EPv();
@@ -104,4 +104,5 @@ extern "C" void sub_main_003EAE68(void) {
     M2C_FIELD(temp_r0, s32 *, 0x50) = 0;
     M2C_FIELD(temp_r0, s32 **, 0) = &data_005DF32C;
     M2C_FIELD(temp_r0, s32 *, 0x1C) = 0;
+    return temp_r0;
 }

@@ -112,9 +112,10 @@ extern "C" void sub_DllPuzzle_00007BC0(u8 *self) {
     sub_DllPuzzle_000007D0(M2C_FIELD(self, void **, 0x10), 1, 0);
     sub_DllPuzzle_000007D8(M2C_FIELD(self, void **, 0x10), &data_DllPuzzle_0000F250, 0, 1, 0, 0);
     M2C_FIELD(self, void **, 0x14) = sub_DllPuzzle_000007E0(M2C_FIELD(self, void **, 0x10), 0);
-    const s32 *anims = &M2C_FIELD(data_DllPuzzle_0000E0B4, const s32 *, 0xE20);
+    const u8 *base = data_DllPuzzle_0000E0B4;
+    const s32 *anims = (const s32 *)(base + 0xE20);
     for (u32 i = 0; i < 4; i++) {
-        const u8 *entry = data_DllPuzzle_0000E0B4 + i * 0x10;
+        const u8 *entry = base + i * 0x10;
         sub_DllPuzzle_00000520(M2C_FIELD(self, void **, 0x14), entry[0], anims[entry[1]], M2C_FIELD(entry, const s32 *, 4),
                                M2C_FIELD(entry, const s32 *, 8), M2C_FIELD(entry, const s32 *, 0xC));
     }

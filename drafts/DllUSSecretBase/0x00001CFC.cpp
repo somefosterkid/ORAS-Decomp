@@ -83,8 +83,8 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 
+static __forceinline void Piece1(u8 held1, u8 arg1, u8 *temp_r0) { if ( held1 != arg1 ) { M2C_FIELD ( temp_r0 , u8 * , 4 ) = arg1 ; M2C_FIELD ( * M2C_FIELD ( temp_r0 , u8 * * * , 0x34 ) , s32 ( * * ) ( u8 * * , s32 , s32 ) , 0xC0 ) ( M2C_FIELD ( temp_r0 , u8 * * * , 0x34 ) , 1 , M2C_FIELD ( ( temp_r0 + ( arg1 * 4 ) ) , s32 * , 0x3C ) ) ; } }
 extern "C" void sub_DllUSSecretBase_00001CFC(u8 *arg0, u8 arg1) {
-    u8 arg1_s = arg1;
     f32 temp_s16;
     u32 var_r4;
     u32 var_r4_2;
@@ -98,10 +98,8 @@ extern "C" void sub_DllUSSecretBase_00001CFC(u8 *arg0, u8 arg1) {
         var_r4 = 0;
         do {
             temp_r0 = M2C_FIELD((arg0 + (var_r8 * 0x14) + (var_r4 * 4)), u8 **, 0x38);
-            if (M2C_FIELD(temp_r0, u8 *, 4) != arg1_s) {
-                M2C_FIELD(temp_r0, u8 *, 4) = arg1_s;
-                M2C_FIELD(*M2C_FIELD(temp_r0, u8 ***, 0x34), s32 (**)(u8 **, s32, s32), 0xC0)(M2C_FIELD(temp_r0, u8 ***, 0x34), 1, M2C_FIELD((temp_r0 + (arg1 * 4)), s32 *, 0x3C));
-            }
+            u8 held1 = M2C_FIELD(temp_r0, u8 *, 4);
+            Piece1(held1, arg1, temp_r0);
             var_r4 += 1;
         } while (var_r4 < 5U);
         var_r8 += 1;

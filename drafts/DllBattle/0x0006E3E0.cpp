@@ -185,7 +185,7 @@ static __forceinline u8 * Step1(Unk_DllBattle_flow_0002FF6C_A4 *arg3_self, u32 v
     return var_r0;
 }
 static __forceinline void Piece1(u32 var_r4, u8 v1_1) { sub_DllBattle_0007180C((u8) (var_r4 + 6), v1_1 ); }
-extern "C" s32 sub_DllBattle_0006E3E0(Unk_DllBattle_ActHost *self, Unk_main_vtable_005DF560 *arg1, Unk_main_vtable_005DF560 *arg2, Unk_DllBattle_flow_0002FF6C_A4 *arg3) {
+extern "C" s32 sub_DllBattle_0006E3E0(Unk_DllBattle_ActHost * self, Unk_DllBattle_flow_0002FF6C_A4 * arg3, Unk_main_vtable_005DF560 * arg2, Unk_main_vtable_005DF560 * arg1) {
     Unk_DllBattle_flow_0002FF6C_A4 * arg3_self = arg3;
     Unk_DllBattle_ActHost *self_c = self;
     Unk_DllBattle_ActHost *sp38;

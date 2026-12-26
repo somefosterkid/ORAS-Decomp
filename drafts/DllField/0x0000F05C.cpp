@@ -58,7 +58,7 @@ static __forceinline void WalkActors(Unk_DllField_Zone7 *zz, Unk_main_vtable_005
 static __forceinline void MakePanel(Unk_DllField_Zone7 *zone) {
     Unk_DllField_ZoneHolder *holder = zone->m_holder;
     Unk_DllField_PanelDesc desc;
-    if (zone->m_38ea) {
+    if (zone->m_state.m_38ea) {
         desc = data_DllField_000FD46C.m_2d8;
     } else {
         u16 y = zone->m_391a + 0x1e;

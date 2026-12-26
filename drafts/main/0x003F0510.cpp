@@ -89,9 +89,9 @@ extern "C" s32 sub_main_00195FF4(Vec4 *, s32, s32);
 
 // The limit reaches the compare as a variable, so armcc keeps a float vcmpe
 // instead of the integer compare it uses against a literal.
+static __forceinline f32 Value1(f32 v_1, f32 lo_1) { if (( v_1 > lo_1 )) return v_1; return lo_1; }
 static inline f32 ClampMin(f32 v, f32 lo) {
-    f32 lo_s = lo;
-    return (v > lo_s) ? v : lo;
+    return Value1(v, lo);
 }
 
 extern "C" void sub_main_003F0510(u8 *arg0, s32 arg1, s32 arg2, nw::lyt::Vec2 scale) {
@@ -100,7 +100,7 @@ extern "C" void sub_main_003F0510(u8 *arg0, s32 arg1, s32 arg2, nw::lyt::Vec2 sc
     f32 var_s2;
 
     sub_main_00195FF4(&sp0, arg2, arg1);
-    var_s2 = ClampMin(fabsf(sp0.w), 0.020000001f);
+    { f32 arg3_1 = 0.020000001f; var_s2 = ClampMin(fabsf(sp0.w), arg3_1); }
     temp_s0 = sp0.x / var_s2;
     sp0.x = temp_s0;
     sp0.y /= var_s2;

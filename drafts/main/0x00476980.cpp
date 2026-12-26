@@ -1,3 +1,4 @@
+//@flags: O2
 //! 0x00476980 sub_main_00476980
 #include "types.h"
 struct Unk_FieldCamParams;
@@ -47,6 +48,8 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
+static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
+static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -85,14 +88,12 @@ extern "C" s32 sub_main_003C18BC(Unk_FieldCamParams* self, f32 v);
 extern "C" s32 sub_main_004769D0(u8 *, f32);
 
 
+static __forceinline void Part1(u8 val_1, Unk_FieldCamParams *const &val_2, f32 arg_s0_1, u8 *arg0_1) { if ( val_1 != 0 ) { sub_main_003C18BC ( val_2 , arg_s0_1 ) ; } sub_main_004769D0 ( arg0_1 , arg_s0_1 ) ; }
 extern "C" void sub_main_00476980(u8 *arg0, f32 arg_s0) {
-    u8 *arg0_s = arg0;
     M2C_FIELD(arg0, f32 *, 0x348) = arg_s0;
-    if (M2C_FIELD(arg0, s8 *, 0x339) == 0) {
+    u8 *arg0_300 = arg0 + 0x300;
+    if (M2C_FIELD(arg0_300, u8 *, 0x39) == 0) {
         return;
     }
-    if (M2C_FIELD(arg0, s8 *, 0x341) != 0) {
-        sub_main_003C18BC(M2C_FIELD(arg0, Unk_FieldCamParams **, 0x20), arg_s0);
-    }
-    sub_main_004769D0(arg0_s, arg_s0);
+    Part1(M2C_FIELD(arg0_300, u8 *, 0x41), M2C_FIELD(arg0, Unk_FieldCamParams **, 0x20), arg_s0, arg0);
 }

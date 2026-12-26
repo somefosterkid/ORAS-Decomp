@@ -61,8 +61,7 @@ extern "C" void sub_DllFieldEventTakinobori_000016E4(Unk_Takinobori16E4_Self *se
     self->m_54 = sub_DllFieldEventTakinobori_000001B8(self->m_18);
     self->m_50 = self->m_54->m_c;
 
-    Vec base;
-    Vec target;
+    Vec twinVec[2];
     Mtx start2;
     Mtx end2;
     Mtx start;
@@ -74,9 +73,9 @@ extern "C" void sub_DllFieldEventTakinobori_000016E4(Unk_Takinobori16E4_Self *se
     sub_DllFieldEventTakinobori_00000300(&start, &end);
     sub_DllFieldEventTakinobori_00000308(self->m_50, &end, &end);
     sub_DllFieldEventTakinobori_00000198(&end, &self->m_2c);
-    sub_DllFieldEventTakinobori_00000198(&self->m_54->m_6c0, &base);
+    sub_DllFieldEventTakinobori_00000198(&self->m_54->m_6c0, &twinVec[0]);
 
-    self->m_a8 = self->m_2c.y - base.y;
+    self->m_a8 = self->m_2c.y - twinVec[0].y;
     if (self->m_a8 == 0.0f) {
         sub_DllFieldEventTakinobori_00000310(0, 0, 0);
     }
@@ -116,13 +115,13 @@ extern "C" void sub_DllFieldEventTakinobori_000016E4(Unk_Takinobori16E4_Self *se
     sub_DllFieldEventTakinobori_00000320(self->m_50, &start2);
     GetEndMtx(&end2, self->m_18);
     sub_DllFieldEventTakinobori_00000300(&start2, &end2);
-    sub_DllFieldEventTakinobori_00000198(&end2, &target);
-    target.y = 0.0f;
+    sub_DllFieldEventTakinobori_00000198(&end2, &twinVec[1]);
+    twinVec[1].y = 0.0f;
 
     Vec diff;
-    diff.x = target.x - self->m_2c.x;
-    diff.y = target.y;
-    diff.z = target.z - self->m_2c.z;
+    diff.x = twinVec[1].x - self->m_2c.x;
+    diff.y = twinVec[1].y;
+    diff.z = twinVec[1].z - self->m_2c.z;
     SetNormalized(self->m_38, diff);
     if (self->m_58 < 0.0f) {
         Scale(self->m_38, -1.0f);

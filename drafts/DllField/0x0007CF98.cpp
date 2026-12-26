@@ -136,7 +136,7 @@ static inline void TwinHeld(s32 *sp20, int kHeld)
     sp20[0] = kHeld;
 }
 
-extern "C" void sub_DllField_0007CF98(u8 *arg0, s32 arg1) {
+static void sub_DllField_0007CF98_body(u8 *arg0, s32 arg1, u8 k0) {
     s32 sp0;
 /* one is set to 1 before the 0x4C allocation below */
     s32 *sp4;                                   /* compiler-managed */
@@ -169,7 +169,7 @@ extern "C" void sub_DllField_0007CF98(u8 *arg0, s32 arg1) {
     if (!(temp_r4 != 0)) {
       sub_DllField_00000330(0, 0, 0);
     }
-const s32 &one = 1;
+const s32 &one = k0;
     var_r0 = sub_DllField_000001F8(0x4C, M2C_FIELD(arg0, s32 *, 0x80));
     if (!(var_r0 == 0)) {
       var_r0 = sub_DllField_00001748(var_r0);
@@ -278,4 +278,8 @@ block_36:
     }
     sub_DllField_000017D0(&sp1C);
     return;
+}
+
+extern "C" void sub_DllField_0007CF98(u8 *arg0, s32 arg1) {
+    sub_DllField_0007CF98_body(arg0, arg1, 1);
 }

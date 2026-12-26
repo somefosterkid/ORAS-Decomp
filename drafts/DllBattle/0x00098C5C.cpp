@@ -80,7 +80,7 @@ extern "C" undefined4 * sub_DllBattle_00098C5C(undefined4 param_1,undefined4 par
         iVar3 = sub_DllBattle_000001E8(0x38,a_83);
         if (iVar3 != 0) {
             const s32 &k = 1;
-            uVar4 = sub_DllBattle_00001718(iVar3,data_DllBattle_000DAE1C,10,uVar7,0,k);
+            { undefined4 rc = sub_DllBattle_00001718(iVar3,data_DllBattle_000DAE1C,10,uVar7,0,k); uVar4 = rc; }
         }
         puVar1[0x3b] = 0;
         sub_DllBattle_00000190();

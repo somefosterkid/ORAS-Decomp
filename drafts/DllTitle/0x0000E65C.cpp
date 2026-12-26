@@ -115,7 +115,7 @@ extern "C" s32 sub_DllTitle_0000E65C(u8 *arg0, u8 *arg1) {
         temp_ip_2 = temp_r3_2_c & ~0x200000;
         s8 * count_in = count;
         (*count_in) = (s8) (0x80 | (temp_r3_2_c >> 0x15));
-        M2C_FIELD(arg1, s8 *, 1) = (s8) (0x80 | (temp_ip_2 >> 0xE));
+        M2C_FIELD(arg1, u8 *, 1) = (s8) (0x80 | (temp_ip_2 >> 0xE));
         s8 val = (s8) (0x80 | (((u32) (temp_ip_2 & ~0x1FC000)) >> 7));
         M2C_FIELD(arg1, s8 *, 2) = val;
         var_r4 = 4;

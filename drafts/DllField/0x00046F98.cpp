@@ -19,6 +19,7 @@
 #include "DllField/Unk_DllField_vtable_00109904.h"
 #include "DllField/Unk_DllField_vtable_00109A80.h"
 #include "DllField/Unk_DllField_vtable_00109D4C.h"
+#include "DllField/Unk_DllField_vtable_00109E18.h"
 #include "DllField/Unk_DllField_vtable_00109E90.h"
 #include "DllField/Unk_DllField_vtable_00109EE4.h"
 #include "DllField/Unk_DllField_vtable_00109F30.h"
@@ -56,27 +57,10 @@ void *sub_DllField_000017E8(Unk_main_Heap *heap, u32 size);
 u64 sub_DllField_00002170();
 }
 
-template <class T> static __forceinline T *NewEffect(Unk_main_Heap *heap) {
-    void *mem = sub_DllField_000001F8(sizeof(T), heap);
-    return mem ? ::new (mem) T : 0;
-}
-
-static __forceinline Unk_DllField_vtable_0010A5D8 *NewFoot(Unk_main_Heap *heap, u8 kind) {
-    void *mem = sub_DllField_000001F8(sizeof(Unk_DllField_vtable_0010A5D8), heap);
-    return mem ? ::new (mem) Unk_DllField_vtable_0010A5D8(kind) : 0;
-}
-
-static __forceinline Unk_DllField_vtable_0010A2F4 *NewTimed(Unk_main_Heap *heap) {
-    void *mem = sub_DllField_000001F8(sizeof(Unk_DllField_vtable_0010A2F4), heap);
-    Unk_DllField_vtable_0010A2F4 *p = 0;
-    if (!(mem)) {
-        return p;
-    }
-        p = ::new (mem) Unk_DllField_vtable_0010A2F4;
-        u64 tick = sub_DllField_00002170();
-        u32 *out = data_DllField_00142190.m_18;
-        *out++ = static_cast<u32>(tick);
-        *out = static_cast<u32>(tick >> 32);
+static __forceinline Unk_DllField_vtable_0010A2F4 *StampTick(Unk_DllField_vtable_0010A2F4 *const &p) {
+    u64 tick = sub_DllField_00002170();
+    data_DllField_00142190.m_18[0] = static_cast<u32>(tick);
+    data_DllField_00142190.m_18[1] = static_cast<u32>(tick >> 32);
     return p;
 }
 
@@ -92,7 +76,7 @@ extern "C" void sub_DllField_00046F98(Unk_DllField_00046F98 *self, Unk_main_Heap
     mem = sub_DllField_000001F8(sizeof(Unk_DllField_vtable_00107DA0), heap);
     self->m_34 = mem ? ::new (mem) Unk_DllField_vtable_00107DA0 : 0;
     mem = sub_DllField_000001F8(sizeof(Unk_DllField_vtable_0010A4A0), heap);
-    self->m_38 = mem ? ::new (mem) Unk_DllField_vtable_0010A4A0 : 0;
+    self->m_38 = mem ? ::new (::new (mem) Unk_DllField_vtable_00109E18) Unk_DllField_vtable_0010A4A0 : 0;
     mem = sub_DllField_000001F8(sizeof(Unk_DllField_vtable_0010A66C), heap);
     self->m_84 = mem ? ::new (mem) Unk_DllField_vtable_0010A66C : 0;
     mem = sub_DllField_000001F8(sizeof(Unk_DllField_vtable_00108010), heap);
@@ -147,7 +131,8 @@ extern "C" void sub_DllField_00046F98(Unk_DllField_00046F98 *self, Unk_main_Heap
     self->m_a4 = mem ? ::new (mem) Unk_DllField_vtable_00109F94 : 0;
     mem = sub_DllField_000001F8(sizeof(Unk_DllField_vtable_001098D4), heap);
     self->m_a8 = mem ? ::new (mem) Unk_DllField_vtable_001098D4 : 0;
-    self->m_ac = NewTimed(heap);
+    mem = sub_DllField_000001F8(sizeof(Unk_DllField_vtable_0010A2F4), heap);
+    self->m_ac = mem ? StampTick(::new (mem) Unk_DllField_vtable_0010A2F4) : 0;
     mem = sub_DllField_000001F8(sizeof(Unk_DllField_vtable_00109D4C), heap);
     self->m_c4 = mem ? ::new (mem) Unk_DllField_vtable_00109D4C : 0;
     mem = sub_DllField_000001F8(sizeof(Unk_DllField_vtable_0010A13C), heap);

@@ -11,7 +11,7 @@ extern "C" void sub_main_004D4634(Unk_main_BlockPool_004D4634 *self, u32 size, u
         if (blockSize >= size) {
             u8 *start = reinterpret_cast<u8 *>(block) + (block->m_c + sizeof(Unk_main_PoolBlock));
             u8 *last = start + (blockSize - size);
-            u8 *aligned = reinterpret_cast<u8 *>(reinterpret_cast<size_t>(last) & ~static_cast<size_t>(align - 1));
+            u8 *aligned = reinterpret_cast<u8 *>(reinterpret_cast<size_t>(last) & ~static_cast<size_t>(size - 1));
             if (static_cast<u32>(last - aligned) + size <= blockSize) {
                 if (mode == 0) {
                     return;

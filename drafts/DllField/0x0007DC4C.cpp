@@ -16,7 +16,7 @@ extern "C" undefined4 sub_DllField_0007DC4C(Unk_DllField_this_0007DBA4 *param_1,
     int k90 = 1;
     u8*param_2_c = param_2;
     undefined4 uVar1;
-    s32 iVar2;
+    bool iVar2;
     ushort *puVar3;
     uint uVar4;
     byte bVar5;
@@ -27,8 +27,8 @@ extern "C" undefined4 sub_DllField_0007DC4C(Unk_DllField_this_0007DBA4 *param_1,
     case 0:
         bVar5 = 0;
         puVar3 = (ushort *)(param_2 + 0xe);
-          param_1->m_82 = bVar5;
-          break;
+        param_1->m_82 = bVar5;
+        break;
     case 1:
         puVar3 = (ushort *)(param_2 + 0x3e);
         param_1->m_82 = 1;
@@ -36,8 +36,8 @@ extern "C" undefined4 sub_DllField_0007DC4C(Unk_DllField_this_0007DBA4 *param_1,
     case 2:
         bVar5 = 2;
         puVar3 = (ushort *)(param_2 + 0x6e);
-          param_1->m_82 = bVar5;
-          break;
+        param_1->m_82 = bVar5;
+        break;
     case 3:
         puVar3 = (ushort *)(param_2 + 0x7a);
         param_1->m_82 = kHeld3;

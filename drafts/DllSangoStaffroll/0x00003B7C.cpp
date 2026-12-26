@@ -16,7 +16,6 @@ static void sub_DllSangoStaffroll_00003B7C_body(u8 *param_1, s32 k0) {
     int *piVar3;
     int iVar4;
     int iVar5;
-    int xo_r1;
     ulonglong xo_r1_00_64;
     int iVar6;
     uint uVar7;
@@ -32,8 +31,8 @@ static void sub_DllSangoStaffroll_00003B7C_body(u8 *param_1, s32 k0) {
         iVar6 = iVar5 + *(uint *)(param_1 + 0x6c) * 0x28;
         uVar7 = *(uint *)(iVar6 + 4);
         if (0xE <= uVar7) {
-            sub_DllSangoStaffroll_000001F0(0, 0, 0);
-            iVar5 = xo_r1;
+            u64 xo_w = sub_DllSangoStaffroll_000001F0(0, 0, 0);
+            iVar5 = (u32)(xo_w >> 32);
         }
         piVar3 = (int *)(iVar1 + uVar7 * 8);
         uVar7 = piVar3[1];

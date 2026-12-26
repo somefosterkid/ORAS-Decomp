@@ -128,11 +128,11 @@ extern "C" void sub_DllField_000B301C(u8 *arg0) {
                 s32 * *at = &M2C_FIELD(temp_r0, s32 **, 0);
                 *at = &data_DllField_0010AF24;
             }
-            M2C_FIELD(temp_r0, s32 **, 0x14) = (((s32 *) (val + 0x30)));
+            M2C_FIELD(temp_r0, u8 **, 0x38) = val + 0x30;
             M2C_FIELD(temp_r0, u8 **, 0x50) = ((u8 *) ((s32 *) (val + 0x30))) + 0x10;
             u8 *temp_r0_2c = temp_r0 + 0x2C;
             u8 *temp_r0_2c_10 = temp_r0_2c + 0x10;
-            M2C_FIELD(temp_r0_2c_10, u8 **, 0x18) = (u8 *) (((s32 *) (val + 0x30)) + 0x2C);
+            M2C_FIELD(temp_r0_2c_10, u8 **, 0x18) = val + 0x5C;
         }
         M2C_FIELD(temp_r0, s8 *, 0x123) = 0;
         var_r0 = temp_r0;

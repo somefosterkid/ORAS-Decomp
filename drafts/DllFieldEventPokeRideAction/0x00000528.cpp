@@ -102,6 +102,7 @@ static __forceinline void Step1(u8 *arg0) {
 }
 extern "C" void sub_DllFieldEventPokeRideAction_00000528(u8 *arg0) {
     u8 * arg0_self = arg0;
+    u8 *arg0_self_s = arg0_self;
     int var_r4;
     u32 var_r4_2;
     u8 **temp_r0;
@@ -136,6 +137,6 @@ extern "C" void sub_DllFieldEventPokeRideAction_00000528(u8 *arg0) {
         if (temp_r0_2 != 0) {
             M2C_FIELD(*temp_r0_2, s32 (**)(...), 4)(temp_r0_2);
         }
-        M2C_FIELD(arg0_self, u8 ***, 0x38) = 0;
+        M2C_FIELD(arg0_self_s, u8 ***, 0x38) = 0;
     }
 }

@@ -69,7 +69,9 @@ extern "C" void sub_DllNuts_000013F8(Unk_DllNuts_000013F8 *self) {
             if (sub_DllNuts_00000238(&self->m_4, self->m_c, 4)) {
                 sub_DllNuts_00000210(&self->m_4, self->m_c, 4);
                 sub_DllNuts_00000230(&self->m_4, self->m_c, 0x23);
-                Show(self, 0x23, self->m_14->m_44, 0x35);
+                Unk_DllNuts_000013F8_Owner *owner = self->m_14;
+                s32 value = owner->m_44;
+                Show(self, 0x23, value, 0x35);
                 self->m_31 = 0;
                 self->m_30++;
             }
@@ -102,7 +104,9 @@ extern "C" void sub_DllNuts_000013F8(Unk_DllNuts_000013F8 *self) {
             if (sub_DllNuts_00000238(&self->m_4, self->m_c, 4)) {
                 sub_DllNuts_00000210(&self->m_4, self->m_c, 4);
                 sub_DllNuts_00000230(&self->m_4, self->m_c, 0x23);
-                Show(self, 0x23, self->m_14->m_44, 0x34);
+                Unk_DllNuts_000013F8_Owner *owner = self->m_14;
+                s32 value = owner->m_44;
+                Show(self, 0x23, value, 0x34);
                 self->m_31 = 0;
                 self->m_30++;
             }

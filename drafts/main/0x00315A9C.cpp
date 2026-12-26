@@ -9,7 +9,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 //! 0x00315A9C sub_main_00315A9C
-extern "C" void sub_main_00315A9C(undefined1 *param_1)
+extern "C" undefined1 * sub_main_00315A9C(undefined1 *param_1)
 {
   int k27 = 8;
   *param_1 = 1;
@@ -22,6 +22,6 @@ extern "C" void sub_main_00315A9C(undefined1 *param_1)
   param_1[0x14] = 1;
   *(undefined4 *)(param_1 + 0x18) = 0;
   param_1[0x1c] = 1;
-  return;
+  return param_1;
 }
 

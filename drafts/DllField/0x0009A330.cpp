@@ -67,7 +67,7 @@ extern "C" void sub_DllField_0009A330(Unk_DllField_0009A330 *self) {
         s32 minZ = center.z - 0xB;
         s32 maxX = center.x + 0xC;
         s32 maxZ = center.z + 0xC;
-        s32 minX = center.x - 0xB;
+        s32 minX = (s16)center.x - 0xB;
         for (s32 i = 0; i < count; i++) {
             Unk_DllField_GridEntry entry;
             if (sub_DllField_00004968(self->m_4, &entry, i, map->m_13140, map->m_3418, center, &flag, self->m_0->m_f0) == 0) {

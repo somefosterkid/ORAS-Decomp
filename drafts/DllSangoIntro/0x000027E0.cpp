@@ -220,8 +220,8 @@ sw0_2:
         sub_DllSangoIntro_000004C8(0x10030, 0);
         {
             u32 *at_11 = &M2C_FIELD(arg0, u32 *, 0x20);
-            *at_11 = (u32) (M2C_FIELD(arg0, u32 *, 0x20) + 1);
-        }
+            { u32 *g_20 = &M2C_FIELD(arg0, u32 *, 0x20); *at_11 = (u32) ((*g_20) + 1); }
+}
 sw0_3:
         temp_r0_2 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), u8 **, 0x18), u8 **, 0x14);
         if ((s32) M2C_FIELD(M2C_FIELD(temp_r0_2, u8 **, 0xC), s32 *, 0x2D8) < 0x1E) {

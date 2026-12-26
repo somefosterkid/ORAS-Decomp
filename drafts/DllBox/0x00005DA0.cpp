@@ -140,7 +140,7 @@ static u32 sub_DllBox_00005DA0_body(u8 *arg0, s32 k0) {
     u8 *temp_sb;
     u8 *temp_sl;
     temp_r6 = arg0 + 4;
-    temp_r4 = M2C_FIELD(arg0, u8 **, 0x50);
+    { s32 arg1_2 = 0x50; temp_r4 = M2C_FIELD(arg0, u8 **, arg1_2); }
     temp_r5 = M2C_FIELD(temp_r4, u8 **, 4);
     if (!(M2C_FIELD(temp_r5, u8 *, 0x20) != 0)) {
         M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0x28), u8 **, 0), s32 (**)(...), 0x20)(M2C_FIELD(temp_r5, u8 **, 0x28));
@@ -263,7 +263,7 @@ block_38:
     temp_sl = temp_r4 + 0x400 + 0x128;
     temp_sb = temp_r4 + 0x500 + 0x2A;
     if (sub_DllBox_00000360(M2C_FIELD(temp_r5_2, s32 *, 0x14)) != 0) {
-        if (!(temp_sl == 0)) {
+        if (!(temp_sl != 0)) {
             if (temp_sb == 0) {
                 goto block_42;
             }
@@ -290,5 +290,5 @@ block_46:
 }
 
 extern "C" u32 sub_DllBox_00005DA0(u8 *arg0) {
-    return sub_DllBox_00005DA0_body(arg0, 3);
+    return sub_DllBox_00005DA0_body(arg0, 1);
 }

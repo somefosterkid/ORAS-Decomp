@@ -98,16 +98,16 @@ extern "C" void sub_main_003AF290(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, s3
                 target = ((Unk_NodeLink3AF *) (node->m_B8))->m_0C;
                 Vec3 d;
                 d.x = target->x - world->m[0][3];
-                d.y = target->y - world->m[1][3];
                 d.z = target->z - world->m[2][3];
+                d.y = target->y - world->m[1][3];
                 lowerWorld = NodeMtx(lower, ofs);
                 Vec3 local;
                 sub_004CF8CC(world, &local, &d);
                 lenXySq = local.x * local.x + local.y * local.y;
                 lenSq = lenXySq + local.z * local.z;
                 lenXy = sqrtf(lenXySq);
-                len = sqrtf(lenSq);
                 invXy = 1.0f / lenXy;
+                len = sqrtf(lenSq);
                 Unk_SinCosPair a;
                 a.s = local.y * invXy;
                 a.c = local.x * invXy;

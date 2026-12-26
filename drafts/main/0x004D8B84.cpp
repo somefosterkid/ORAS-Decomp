@@ -28,34 +28,31 @@ static __forceinline s32 GetSideKind(u32 side)
 
 static __forceinline bool IsInBox(const Unk_main_TriggerEvent *event_, const Unk_main_GridPos *pos_, s32 useHeight_)
 {
-    const Unk_main_TriggerEvent *const &event = event_;
-    const Unk_main_GridPos *const &pos = pos_;
-    const s32 &useHeight = useHeight_;
-    if (event == 0) {
+    if (event_ == 0) {
         sub_00126174(0, 0, 0);
     }
-    if (pos == 0) {
+    if (pos_ == 0) {
         sub_00126174(0, 0, 0);
         return false;
     }
     Unk_main_GridPos work;
     s32 x;
     s32 z;
-    sub_main_0019C2E8(&work, pos->m_0, pos->m_4);
-    if (event->m_8 == 1) {
+    sub_main_0019C2E8(&work, pos_->m_0, pos_->m_4);
+    if (event_->m_8 == 1) {
         return false;
     }
-    const Unk_main_TriggerBox *const &box = &event->m_C;
-    sub_main_0019C2F0(pos, &work);
+    const Unk_main_TriggerBox *const &box = &event_->m_C;
+    sub_main_0019C2F0(pos_, &work);
     sub_main_0019C2F8(&work, &x, &z);
-    s32 y = (s32)pos->m_10;
+    s32 y = (s32)pos_->m_10;
     if (box->m_x > x || x >= box->m_x + box->m_width) {
         return false;
     }
     if (z < box->m_z || box->m_z + box->m_depth <= z) {
         return false;
     }
-    if (useHeight == 0) {
+    if (useHeight_ == 0) {
     } else {
         if (box->m_y - 18 > y || y >= box->m_y + 18) {
             return false;

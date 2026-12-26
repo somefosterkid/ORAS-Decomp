@@ -9,7 +9,7 @@ extern "C" void sub_DllKawaigari_00022048(u8 **buf);
 extern "C" s32 data_DllKawaigari_000F1BF0; // width of the detector's picture
 extern "C" s32 data_DllKawaigari_000F1BF4; // height
 
-static __forceinline bool Ask1(s32 count) {
+static __forceinline bool Ask1(u8 count) {
     if (count > 0 && count < 50) {
         return true;
     }
@@ -18,6 +18,7 @@ static __forceinline bool Ask1(s32 count) {
 
 // The faces of the last picture are searched again around their old places; without them the whole picture is searched.
 extern "C" void sub_DllKawaigari_0000A430(const KgSourceImage *src, KgFoundFaces *faces, s32 minSize, Unk_DllKawaigari_Smooth *img, u32 flags) {
+    s32 g;
     s32 maxSize = 24;
     KawaRect rect;
     s32 minScore[8] = {0, 1000, 100, 100, 100, 100, 100, 100};
@@ -113,8 +114,7 @@ extern "C" void sub_DllKawaigari_0000A430(const KgSourceImage *src, KgFoundFaces
             }
         }
     }
-    s32 arg2_0 = total;
-    groups = sub_DllKawaigari_0000D738(arg2_0, data_DllKawaigari_0004FE3C);
+    groups = sub_DllKawaigari_0000D738(total, data_DllKawaigari_0004FE3C);
     groups = groups < 50 ? groups : 50;
     for (i = 0; i < groups; i++) {
         data_DllKawaigari_00054E3C[i].m_x = 0;
@@ -125,7 +125,7 @@ extern "C" void sub_DllKawaigari_0000A430(const KgSourceImage *src, KgFoundFaces
         data_DllKawaigari_00054E3C[i].m_score = 0;
     }
     for (i = 0; i < total; i++) {
-        s32 g = data_DllKawaigari_0004FE3C[i].m_group;
+        g = data_DllKawaigari_0004FE3C[i].m_group;
         if (g < 50) {
             data_DllKawaigari_00054E3C[g].m_x += data_DllKawaigari_0004FE3C[i].m_x;
             data_DllKawaigari_00054E3C[g].m_y += data_DllKawaigari_0004FE3C[i].m_y;
@@ -202,13 +202,14 @@ extern "C" void sub_DllKawaigari_0000A430(const KgSourceImage *src, KgFoundFaces
             s32 x = data_DllKawaigari_00054E3C[i].m_x * step >> 8;
             s32 y = data_DllKawaigari_00054E3C[i].m_y * step >> 8;
             s32 size = w * step >> 8;
+            s32 size_in = size;
             faces->m_face[found].m_x0 = x;
-            faces->m_face[found].m_x1 = x + size;
+            faces->m_face[found].m_x1 = x + size_in;
             faces->m_face[found].m_y0 = y;
-            faces->m_face[found].m_y1 = y + size;
-            faces->m_face[found].m_xMid = x + size / 2;
-            faces->m_face[found].m_yMid = y + size / 2;
-            faces->m_face[found].m_size = size;
+            faces->m_face[found].m_y1 = y + size_in;
+            faces->m_face[found].m_xMid = x + size_in / 2;
+            faces->m_face[found].m_yMid = y + size_in / 2;
+            faces->m_face[found].m_size = size_in;
             faces->m_face[found].m_hits = data_DllKawaigari_00054E3C[i].m_n;
             faces->m_face[found].m_unk58 = 0;
             s16 score = data_DllKawaigari_00054E3C[i].m_score / 10;

@@ -5,7 +5,8 @@
 static __forceinline void Appear(GymEsperMain* main, GymEsperQuat* q) {
     void* h = f_DllUSGymEsper_00000190(main->m_08)->m_34;
     GymEsperActor* actor = main->m_actors[2];
-    f_DllUSGymEsper_00000198(h, actor, 0);
+    s32 kept = 0;
+f_DllUSGymEsper_00000198(h, actor, kept);
     GymEsperActor * actor_in = actor;
     f_DllUSGymEsper_000001A0(h, actor_in, 0);
     f_DllUSGymEsper_000001A8(actor_in, q);
@@ -14,10 +15,16 @@ static __forceinline void Appear(GymEsperMain* main, GymEsperQuat* q) {
     const s32 &k_2 = 0;
     const s32 &k_3 = -1;
     const s32 &k_4 = 0;
-    actor_in->Spawn(v_08->m_2c, &main->m_170, k, k_2, k_3, k_4);
+    GymEsperActor *actor_in_s = actor_in;
+    actor_in_s->Spawn(v_08->m_2c, &main->m_170, 0, k_2, k_3, k_4);
     main->m_192 = 1;
 }
 
+static inline void Forms_b_DllUSGymEsper_00000300_r(void* chara, GymEsperStep* self) {
+    GymEsperQuat q;
+    f_DllUSGymEsper_00000188(chara, &q);
+    Appear(self->m_20, &q);
+}
 extern "C" bool sub_DllUSGymEsper_00000300(GymEsperStep* self) {
     bool done = false;
     if (f_DllUSGymEsper_00000180(self->m_18) == 0) {
@@ -27,9 +34,7 @@ extern "C" bool sub_DllUSGymEsper_00000300(GymEsperStep* self) {
     switch (self->m_state) {
     case 0:
         {
-            GymEsperQuat q;
-            f_DllUSGymEsper_00000188(chara, &q);
-            Appear(self->m_20, &q);
+            Forms_b_DllUSGymEsper_00000300_r(chara, self);
             self->m_timer = 30;
             self->m_state++;
             break;
@@ -37,7 +42,8 @@ extern "C" bool sub_DllUSGymEsper_00000300(GymEsperStep* self) {
     case 1:
         {
             void* c = f_DllUSGymEsper_00000180(self->m_18)->m_0c;
-            if (!f_DllUSGymEsper_000001B0(c, 4) && self->m_20->m_actors[2]->GetFrame(0) >= 20.0f) {
+            if (f_DllUSGymEsper_000001B0(c, 4) || !(self->m_20->m_actors[2]->GetFrame(0) >= 20.0f)) {
+            } else {
                 f_DllUSGymEsper_000001B8(c, 4);
                 f_DllUSGymEsper_000001B8(c, 0x1000000);
             }
@@ -53,7 +59,7 @@ extern "C" bool sub_DllUSGymEsper_00000300(GymEsperStep* self) {
     case 2:
         {
             void* c = f_DllUSGymEsper_00000180(self->m_18)->m_0c;
-            if (!f_DllUSGymEsper_000001B0(c, 4) && self->m_20->m_actors[2]->GetFrame(0) >= 20.0f) {
+            if (!(f_DllUSGymEsper_000001B0(c, 4)) && self->m_20->m_actors[2]->GetFrame(0) >= 20.0f) {
                 f_DllUSGymEsper_000001B8(c, 4);
                 f_DllUSGymEsper_000001B8(c, 0x1000000);
             }
@@ -71,7 +77,9 @@ extern "C" bool sub_DllUSGymEsper_00000300(GymEsperStep* self) {
         }
     case 3:
         GymEsperViewOut out;
-        if (f_DllUSGymEsper_000001D8()) {
+        if (!(f_DllUSGymEsper_000001D8())) {
+            break;
+        } else {
             GymEsperHost* host = f_DllUSGymEsper_00000180(self->m_18);
             f_DllUSGymEsper_000001E0(host, &self->m_38);
             GymEsperViewWork work;
@@ -90,10 +98,13 @@ extern "C" bool sub_DllUSGymEsper_00000300(GymEsperStep* self) {
             }
             if (field->m_1250 != -1) {
                 field->m_1250 = 0;
+                self->m_state++;
+                break;
+            } else {
+                self->m_state++;
+                break;
             }
-            self->m_state++;
         }
-        break;
     case 4:
         f_DllUSGymEsper_00000218(0, 30);
         self->m_timer = 20;
@@ -102,13 +113,13 @@ extern "C" bool sub_DllUSGymEsper_00000300(GymEsperStep* self) {
     case 5:
         if (--self->m_timer <= 0) {
             self->m_state++;
+            break;
+        } else {
+            break;
         }
-        break;
     case 6:
         {
-            GymEsperQuat q;
-            f_DllUSGymEsper_00000188(chara, &q);
-            Appear(self->m_20, &q);
+            Forms_b_DllUSGymEsper_00000300_r(chara, self);
             self->m_timer = 0;
             self->m_state++;
             break;
@@ -129,9 +140,10 @@ extern "C" bool sub_DllUSGymEsper_00000300(GymEsperStep* self) {
                 GymEsperActor* actor = main->m_actors[2];
                 if (!actor->IsAnimEnd(0)) {
                     break;
+                } else {
+                    f_DllUSGymEsper_000001D0(f_DllUSGymEsper_00000190(main->m_08)->m_34, actor);
+                    main->m_192 = 0;
                 }
-                f_DllUSGymEsper_000001D0(f_DllUSGymEsper_00000190(main->m_08)->m_34, actor);
-                main->m_192 = 0;
             }
             done = true;
             self->m_state++;

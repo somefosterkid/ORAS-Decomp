@@ -169,8 +169,7 @@ extern "C" void sub_DllBattle_00037998(u8 *arg0, void *arg1, s32 arg2, u8 *arg3)
     M2C_FIELD(arg0, s32 *, 0xCD8) = 0;
     var_r5_2 = 0;
     M2C_FIELD(arg0, s32 *, 0xCDC) = 0;
-    if (temp_r0_2 > 0) {
-        do {
+    while (var_r5_2 < temp_r0_2) {
             temp_r0_3 = sub_DllBattle_00000258(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xD38), s32 *, 0x4C), var_r5_2);
             sp0 = sub_DllBattle_00000198(temp_r0_3);
             var_r0_2 = sub_DllBattle_000001E8(0x214, arg1);
@@ -180,7 +179,6 @@ extern "C" void sub_DllBattle_00037998(u8 *arg0, void *arg1, s32 arg2, u8 *arg3)
             M2C_FIELD((arg0 + (var_r5_2 * 4)), s32 *, 0xCC8) = var_r0_2;
             sub_DllBattle_0007C730(M2C_FIELD(arg0, s32 *, 0xCB8), var_r0_2);
             var_r5_2 += 1;
-        } while (var_r5_2 < temp_r0_2);
     }
     sub_DllBattle_000CF54C(M2C_FIELD(arg0, s32 *, 0xCB8));
     temp_r0_4 = sub_DllBattle_0007C71C(M2C_FIELD((arg0 + 0xC00), s32 *, 0xB8), 0);

@@ -92,6 +92,7 @@ extern "C" u32 sub_DllField_00065780(Unk_DllField_this_00062BB0 *self, Unk_main_
 extern void *data_DllField_000F3318[8][8];
 
 extern "C" u32 sub_DllField_000655C0(Unk_DllField_this_00062BB0 *self, Unk_main_vtable_005D888C *arg1, Unk_main_vtable_005DF560 *arg2, Unk_main_vtable_005DF560 *arg3) {
+    Unk_DllField_this_00062BB0 *self_s = self;
     Vec3 v;
     sub_DllField_00002EC8(self->m_C, &v);
     f32 len = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
@@ -107,9 +108,9 @@ extern "C" u32 sub_DllField_000655C0(Unk_DllField_this_00062BB0 *self, Unk_main_
         if (M2C_FIELD(arg1, u8 *, 0) != cls) {
             return 14;
         }
-        return sub_DllField_00065780(self, arg1, arg2, 0);
+        return sub_DllField_00065780(self_s, arg1, arg2, 0);
     }
-    u32 r5 = sub_DllField_000021A0(self->m_C);
+    u32 r5 = sub_DllField_000021A0(self_s->m_C);
     u8 r7 = M2C_FIELD(arg1, u8 *, 0);
     if (r5 >= 8U) {
         sub_DllField_00000330(0U, 0U, 0U);
@@ -123,26 +124,24 @@ extern "C" u32 sub_DllField_000655C0(Unk_DllField_this_00062BB0 *self, Unk_main_
     if (arg3 != 0) {
         M2C_FIELD(arg3, void **, 0) = cell;
     }
+    
     r5 = 2;
     if ((s32)arg1->m_14 <= 0x3F6ED917 && M2C_FIELD(arg1, u8 *, 0x19) == 0) {
-        return 0x12;
-    }
-    if (len < 1.0f) {
-        len = 1.0f;
-    }
-    f32 t = sub_DllField_000038F0(self->m_C);
-    if (M2C_FIELD(arg1, u8 *, 0x19) != 0) {
-        if (t > len) {
-            r5 = 6;
+        r5 = 0x12;
+    } else {
+        if (len < 1.0f) {
+            len = 1.0f;
         }
-    
-    return r5;
-} else {
-        if (M2C_FIELD(arg1, u8 *, 0x18) != 0 && M2C_FIELD(arg1, f32 *, 0x14) * t >= len) {
+        f32 t = sub_DllField_000038F0(self_s->m_C);
+        if (M2C_FIELD(arg1, u8 *, 0x19) != 0) {
+            if (t > len) {
+                r5 = 6;
+            }
+        } else if (M2C_FIELD(arg1, u8 *, 0x18) != 0 && M2C_FIELD(arg1, f32 *, 0x14) * t >= len) {
             r5 = 6;
         } else if (M2C_FIELD(arg1, f32 *, 0x14) * t >= len) {
             r5 = 6;
         }
-    
+    }
     return r5;
-}}
+}

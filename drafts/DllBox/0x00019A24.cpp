@@ -39,8 +39,9 @@ static __forceinline Unk_DllBoxIdPair MakePane(u32 row, u32 id)
 
 static __forceinline Unk_DllBoxSlotRec &SetSlot(Unk_DllBox_this_0000CF28 *self, Unk_DllBoxPaneSlot pane, Unk_main_vtable_005DE89C *poke, Unk_main_MsgData *msg)
 {
+    Unk_DllBoxPaneSlot pane_s = pane;
     Unk_DllBoxSlotRec &rec = self->m_458[pane.m_slot];
-    rec.m_0c = sub_DllBox_00000378(msg, pane.m_pane);
+    rec.m_0c = sub_DllBox_00000378(msg, pane_s.m_pane);
     bool fast = sub_DllBox_00000468(poke);
     rec.m_00 = sub_DllBox_000001E8(poke);
     rec.m_02 = sub_DllBox_000001F0(poke);
@@ -177,14 +178,15 @@ extern "C" void sub_DllBox_00019A24(Unk_DllBox_this_0000CF28 *self, u32 box, Unk
             pane.m_00 = 1;
             pane.m_04 = panes[i].m_pane;
             SetTint(self, pane, poke, tint);
-            if (!IsSelectable(dispatch, poke, filter)) {
-                sub_DllBox_000004D0(self->m_4, 1, panes[i].m_pane, 0x80);
-                sub_DllBox_00000478(poke, fast);
-            } else {
-                if (curPos < 30 && (curBox == box || (curBox == 0xfd && box == 0xff)) && IsInRect(i, cols_in, curPos, size.m_h, size.m_w)) {
+            {
+                if (!IsSelectable(dispatch, poke, filter)) {
                     sub_DllBox_000004D0(self->m_4, 1, panes[i].m_pane, 0x80);
                 } else {
-                    sub_DllBox_000004D0(self->m_4, 1, panes[i].m_pane, 0xff);
+                    if (curPos < 30 && (curBox == box || (curBox == 0xfd && box == 0xff)) && IsInRect(i, cols_in, curPos, size.m_h, size.m_w)) {
+                        sub_DllBox_000004D0(self->m_4, 1, panes[i].m_pane, 0x80);
+                    } else {
+                        sub_DllBox_000004D0(self->m_4, 1, panes[i].m_pane, 0xff);
+                    }
                 }
                 sub_DllBox_00000478(poke, fast);
             }

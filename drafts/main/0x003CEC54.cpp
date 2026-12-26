@@ -55,6 +55,7 @@ static __forceinline bool IsDir67(u8 dir) {
 
 // the direction of the best free step from the start towards the goal, 9 = none
 static __forceinline u8 Step1(Unk_Path003CF52C * &path, s32 arg2, Vec3 &diff, s32 length, u8 *dirs) {
+    u8 *dirs_s = dirs;
     u16 dist[8];
     for (s32 i = 0; i < 8; i++) {
         dist[i] = 0xFFFF;
@@ -68,7 +69,7 @@ static __forceinline u8 Step1(Unk_Path003CF52C * &path, s32 arg2, Vec3 &diff, s3
         }
         if (!sub_main_003CF618(path, &path->m_14, dirs[i])) {
             s32 x = path->m_14.x + OffsetX(dirs[i]);
-            s32 z = path->m_14.y + OffsetZ(dirs[i]);
+            s32 z = path->m_14.y + OffsetZ(dirs_s[i]);
             dist[i] = (u16)(fabsf((f32)(path->m_1C.x - x)) + fabsf((f32)(path->m_1C.y - z)));
         }
     }
@@ -77,7 +78,7 @@ static __forceinline u8 Step1(Unk_Path003CF52C * &path, s32 arg2, Vec3 &diff, s3
     for (u32 i = 0; i < 8; i++) {
         if (dist[i] < best) {
             best = dist[i];
-            result = dirs[i];
+            result = dirs_s[i];
         }
     }
     if (fabsf(diff.x) <= 1.0f && fabsf(diff.z) <= 1.0f && length <= (s32)best) {
@@ -91,7 +92,7 @@ extern "C" u8 sub_main_003CEC54(Unk_Path003CF52C *path, s32 arg1, s32 arg2) {
     diff.Set(0.0f, 0.0f, 0.0f);
     diff.x = (f32)(path->m_1C.x - path->m_14.x);
     diff.z = (f32)(path->m_1C.y - path->m_14.y);
-    s32 length = (s32)(fabsf(diff.x) + fabsf(diff.z));
+    s32 length = (s32)(fabsf(diff.z) + fabsf(diff.x));
     if (length == 0) {
         return 9;
     }

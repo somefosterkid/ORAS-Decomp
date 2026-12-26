@@ -43,6 +43,7 @@ static inline void PushArg(Unk_DllBattle_Flags *msg, u32 value) {
 }
 
 extern "C" void sub_DllBattle_00081064(u32 kind, u32 param, Unk_main_vtable_005DF560 *mon, Unk_DllBattle_Flags *msg) {
+    u32 param_s = param;
     Unk_DllBattle_Flags * msg_c = msg;
     s32 id = -1;
     switch (kind) {
@@ -96,7 +97,7 @@ extern "C" void sub_DllBattle_00081064(u32 kind, u32 param, Unk_main_vtable_005D
         break;
     case 5:
         id = 0xEA;
-        u32 param_in = param;
+        u32 param_in = param_s;
         if ((param_in & 7) != 1) {
             break;
         }

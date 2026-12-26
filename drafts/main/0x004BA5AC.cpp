@@ -47,7 +47,7 @@ __forceinline void Put(PicaWord *&cur, u32 data, u32 header) {
     cur = p;
 }
 
-__forceinline void PutStage(PicaWord *&cur, u32 stage, const Unk_main_004BA5AC_Color &c) {
+__forceinline void PutStage(PicaWord *&cur, u32 stage, Unk_main_004BA5AC_Color c) {
     PicaWord *p = cur;
     u32 data = c.m_Word & 0xffffff;
     u8 a = c.m_Word >> 24;
@@ -116,7 +116,8 @@ extern "C" void sub_main_004BA5AC(Unk_main_004BA5AC_Context *ctx, PicaWord **cmd
     if (state->m_Flags & 0x200) {
         Vec3 v0 = ToVec3(state->m_Colors[7]);
         Vec4 v1 = ToVec4(state->m_Colors[8]);
-        PicaPutVertexVec4(*cmd, ctx->m_Renderer->m_Program->m_Symbols->m_F4, v0, ctx->m_Renderer->m_88);
+        Vec3 arg1_2 = v0;
+        PicaPutVertexVec4(*cmd, ctx->m_Renderer->m_Program->m_Symbols->m_F4, arg1_2, ctx->m_Renderer->m_88);
         PicaPutVertexVec4(*cmd, ctx->m_Renderer->m_Program->m_Symbols->m_FC, v1);
     }
     if (state->m_Flags & 1) {

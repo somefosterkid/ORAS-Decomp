@@ -24,15 +24,17 @@ static __forceinline Unk_main_vtable_005DF740 *NewRecords(Unk_HeapHolder_0041069
     return records;
 }
 extern "C" void sub_main_0040F818(Unk_sub_main_00410760_Arg0 *self, Unk_HeapHolder_00410694 *heap, s32 count, u8 archive) {
-    if (self->m_0 == 0) {
-        self->m_0 = heap;
-        self->m_8 = count;
-        self->m_4 = archive;
-        s32 n = self->m_8; if (n > 0) {
-            {self->m_10.m_4 = sub_main_00410FF4(n); if (self->m_10.m_0 == 0) { self->m_10.m_0 = self->m_0->m_0->Alloc(self->m_10.m_4, 0x20); } s32 *view = &self->m_18; sub_main_00411000(view, self->m_10, self->m_8);}
-            self->m_c = NewRecords(self->m_0, count);
-            for (s32 i = 0; i < count; i++) {
-                self->m_c[i].Set(self, i);
+  Unk_sub_main_00410760_Arg0 * self_l = self;
+  s32 count_l = count;
+    if (self_l->m_0 == 0) {
+        self_l->m_0 = heap;
+        self_l->m_8 = count_l;
+        self_l->m_4 = archive;
+        s32 n = self_l->m_8; if (n > 0) {
+            {self_l->m_10.m_4 = sub_main_00410FF4(n); if (self_l->m_10.m_0 == 0) { self_l->m_10.m_0 = self_l->m_0->m_0->Alloc(self_l->m_10.m_4, 0x20); } s32 *view = &self_l->m_18; sub_main_00411000(view, self_l->m_10, self_l->m_8);}
+            self_l->m_c = NewRecords(self_l->m_0, count_l);
+            for (s32 i = 0; i < count_l; i++) {
+                self_l->m_c[i].Set(self_l, i);
             }
         }
     }

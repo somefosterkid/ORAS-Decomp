@@ -38,48 +38,47 @@ static __forceinline void CameraViewMtx(Mtx34 *m, const Vec3 *pos, const Vec3 *r
 static __forceinline void Call1(f32 a5, const Vec3 * a4, const Vec3 * a3, const Mtx34 * a2, Unk_DllField_Base * a1, Unk_DllField_Base * a0) { sub_DllSkyTrip_00007DD4(a0, a1, a2, a3, a4, a5); }
 extern "C" void sub_DllSkyTrip_00002608(Unk_DllSkyTrip_FlyerCamera *self)
 {
-    if (self->m_4 == 1) {
-        if (self->m_5 == 1 || self->m_5 == 2) {
-            self->m_18->vf18();
-            f32 offsetZ = self->m_2c->m_c.z;
-            f32 yaw = self->m_2c->m_28;
-            f32 offsetX = self->m_2c->m_c.x;
-            f32 offsetY = self->m_2c->m_c.y;
-            Vec3 rot;
-            sub_main_004CB94C(self->m_18, &rot);
-            Vec3 pos;
-            sub_main_004CBA54(self->m_18, &pos);
-            Mtx34 yawMtx;
-            nw::math::MTX34RotXYZRad(&yawMtx, 0.0f, yaw, 0.0f);
-            sub_001452D4(&pos.x, &yawMtx.m[0][0], &pos.x);
-            rot.y += yaw;
-            pos.x += offsetX;
-            pos.y += offsetY;
-            Unk_DllSkyTrip_FlyerCamera * self_in = self;
-            pos.z += offsetZ;
-            f32 toDeg = 180.0f / data_005A4314;
-            rot.x *= toDeg;
-            rot.y *= toDeg;
-            rot.z *= toDeg;
-            Mtx34 view;
-            CameraViewMtx(&view, &pos, &rot);
-            f32 frame = self_in->m_2c->m_b4[0]->GetFrame(0);
-            f32 ratio = frame / self_in->m_2c->m_b4[0]->GetFrameMax(0);
-            f32 edge = self_in->m_5 == 1 ? 0.5f : 0.25f;
-            f32 rate = 1.0f;
-            f32 scale = 1.0f / edge;
-            f32 rest = 1.0f - edge;
-            if (ratio < edge) {
-                rate = (1.0f - sub_00173EB0(NW_MATH_RAD_TO_FIDX(ratio * scale * data_005A5730))) * 0.5f;
-            } else if (ratio < rest) {
-            } else {
-                rate = 1.0f - (1.0f - sub_00173EB0(NW_MATH_RAD_TO_FIDX((ratio - rest) * scale * data_005A5730))) * 0.5f;
-            }
-            Vec3 drawPos;
-            sub_main_004CBA54(self_in->m_14, &drawPos);
-            sub_DllSkyTrip_00007DD4(self_in->m_14->m_94 ? self_in->m_14->m_94 : self_in->m_14, self_in->m_18->m_94 ? self_in->m_18->m_94 : self_in->m_18, &view, &drawPos, &pos, rate);
-            Call1(rate, &pos, &drawPos, &view, self_in->m_18->m_98s[0], self_in->m_14->m_98s[0]);
-            sub_DllSkyTrip_00007DD4(self_in->m_14->m_98s[1], self_in->m_18->m_98s[1], &view, &drawPos, &pos, rate);
+    if (self->m_4 != 1) {
+    } else if (self->m_5 == 1 || self->m_5 == 2) {
+        self->m_18->vf18();
+        f32 offsetZ = self->m_2c->m_c.z;
+        f32 yaw = self->m_2c->m_28;
+        f32 offsetX = self->m_2c->m_c.x;
+        f32 offsetY = self->m_2c->m_c.y;
+        Vec3 rot;
+        sub_main_004CB94C(self->m_18, &rot);
+        __align(8) Vec3 pos;
+        sub_main_004CBA54(self->m_18, &pos);
+        Mtx34 yawMtx;
+        nw::math::MTX34RotXYZRad(&yawMtx, 0.0f, yaw, 0.0f);
+        sub_001452D4(&pos.x, &yawMtx.m[0][0], &pos.x);
+        rot.y += yaw;
+        pos.x += offsetX;
+        pos.y += offsetY;
+        Unk_DllSkyTrip_FlyerCamera * self_in = self;
+        pos.z += offsetZ;
+        f32 toDeg = 180.0f / data_005A4314;
+        rot.x *= toDeg;
+        rot.y *= toDeg;
+        rot.z *= toDeg;
+        Mtx34 view;
+        CameraViewMtx(&view, &pos, &rot);
+        f32 frame = self_in->m_2c->m_b4[0]->GetFrame(0);
+        f32 ratio = frame / self_in->m_2c->m_b4[0]->GetFrameMax(0);
+        f32 edge = self_in->m_5 == 1 ? 0.5f : 0.25f;
+        f32 rate = 1.0f;
+        f32 scale = 1.0f / edge;
+        f32 rest = 1.0f - edge;
+        if (ratio < edge) {
+            rate = (1.0f - sub_00173EB0(NW_MATH_RAD_TO_FIDX(ratio * scale * data_005A5730))) * 0.5f;
+        } else if (ratio < rest) {
+        } else {
+            rate = 1.0f - (1.0f - sub_00173EB0(NW_MATH_RAD_TO_FIDX((ratio - rest) * scale * data_005A5730))) * 0.5f;
         }
+        Vec3 drawPos;
+        sub_main_004CBA54(self_in->m_14, &drawPos);
+        sub_DllSkyTrip_00007DD4(self_in->m_14->m_94 ? self_in->m_14->m_94 : self_in->m_14, self_in->m_18->m_94 ? self_in->m_18->m_94 : self_in->m_18, &view, &drawPos, &pos, rate);
+        Call1(rate, &pos, &drawPos, &view, self_in->m_18->m_98s[0], self_in->m_14->m_98s[0]);
+        sub_DllSkyTrip_00007DD4(self_in->m_14->m_98s[1], self_in->m_18->m_98s[1], &view, &drawPos, &pos, rate);
     }
 }

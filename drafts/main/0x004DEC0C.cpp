@@ -21,7 +21,9 @@ static __forceinline bool IsNear(Vec3 a, const Vec3 &b)
     f32 x = Value1(a.x, b.x);
     f32 y = a.y - b.y;
     f32 z = a.z - b.z;
-    return x * x + y * y + z * z < 8100.0f;
+    f32 z_in1 = z;
+    f32 y_in1 = y;
+    return x * x + y * y_in1 + z * z_in1 < 8100.0f;
 }
 
 static inline bool IsSkipped(const Unk_MoveSearch_004DEC0C *other)

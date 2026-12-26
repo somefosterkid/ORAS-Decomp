@@ -29,7 +29,8 @@ extern "C" void sub_main_003E8464(u8 *param_1,int *param_2,undefined4 param_3,un
     uint uVar5;
 sub_main_0011FB38(*param_2 + 0x13140,0xAA4);
     iVar1 = sub_main_004D85F8(param_2[10],0);
-    if ((*(uint *)(iVar1 + 0x28) & 2) == 0) {
+    uint uBit = (*(uint *)(iVar1 + 0x28) & 2) >> 1;
+    if (uBit == 0) {
         sub_main_00467004((Unk_sub_00467004_Arg0 *)(*param_2 + 0xef0),0);
     }
     sub_main_00467030((Unk_sub_00467030_Arg0 *)(*param_2 + 0xef0),0);

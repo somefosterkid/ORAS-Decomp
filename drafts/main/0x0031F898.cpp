@@ -82,16 +82,18 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" u32 sub_main_0031F898(s32 arg0, u32 *arg1, u32 arg2, u32 *arg3) {
-  u32 *arg1_c2 = arg1;
-  u32 arg2_c = arg2;
-  u32 *arg1_c = arg1_c2;
-  u32 * arg1_l = arg1_c;
-  u32 arg2_l = arg2_c;
+    u32 * h3 = arg1;
+    u32 *arg1_c2 = h3;
+    u32 *arg1_c = arg1_c2;
+    u32 arg2_c = arg2;
+    u32 * arg1_l = arg1_c;
+    u32 arg2_l = arg2_c;
     u32 *arg3_s = arg3;
-    u32 *arg3_s_s = arg3_s;
     u32 flags = 0;
+    u32 *arg3_s_s = arg3_s;
     u32 i;
-    u32 *ip = (u32 *)arg3[10];
+    s32 h5 = arg3[10];
+    u32 *ip = (u32 *)h5;
     for (i = 0; i < arg2_l; i++) {
         u32 w = arg1_l[i];
         u32 op = (w << 3) >> 28;
@@ -100,33 +102,76 @@ extern "C" u32 sub_main_0031F898(s32 arg0, u32 *arg1, u32 arg2, u32 *arg3) {
         u32 *p;
         u32 v;
         u32 k;
-        if (op != 1) off <<= 2;
-        if (sel == 2 && arg3[8] != 0) p = (u32 *)(arg3[8] + off);
-        else p = (u32 *)(arg3_s[sel] + off);
+        if (op != 1) {
+            off <<= 2;
+        }
+        if (sel == 2 && arg3[8] != 0) {
+            u32 h1 = off;
+            p = (u32 *)(arg3[8] + h1);
+        } else {
+            u32 h4 = arg3_s[sel] + off;
+            p = (u32 *)(h4);
+        }
         v = *p;
         switch (op) {
         case 3:
-            if (arg3_s[8] != 0) v += arg3_s_s[2] - arg3_s_s[8];
+            if (arg3_s[8] != 0) {
+                u32 * h2 = arg3_s_s;
+                u32 h7 = h2[2] - h2[8];
+                v += h7;
+            }
             break;
-        case 5: case 6: case 7: case 8:
-        case 10: case 11: case 12: case 13:
-            v = *ip++;
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            s32 h6 = *ip++;
+            v = h6;
             break;
-          case 0: case 1: case 2: case 4: case 9: case 14:
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+        case 9:
+        case 14:
             break;
-          default:
-              flags |= 0x80000000u;
-              flags |= 0x80u;
-              break;
+        default:
+            flags |= 0x80000000u;
+            flags |= 0x80u;
+            break;
         }
         switch (op) {
-        case 1: k = 1; break;
-        case 2: case 3: k = 2; break;
-        case 4: case 5: case 6: case 7: case 8: k = 3; break;
-        case 9: case 10: case 11: case 12: case 13: k = 4; break;
-        default: k = 0; break;
+        case 1:
+            k = 1;
+            break;
+        case 2:
+        case 3:
+            k = 2;
+            break;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            k = 3;
+            break;
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            k = 4;
+            break;
+        default:
+            k = 0;
+            break;
         }
-        *p = v - arg3_s_s[k];
+        u32 * h0 = arg3_s_s;
+        *p = v - h0[k];
     }
     return flags;
 }

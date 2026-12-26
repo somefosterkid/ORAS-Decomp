@@ -157,13 +157,13 @@ extern "C" void sub_DllPuzzle_00003EE0(u8 *arg0) {
         temp_r8 = arg0 + (var_r7 * 0x18);
         if ((sub_DllPuzzle_000001D0(sub_DllPuzzle_000001C8(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), void **, 0x14)), temp_r8 + 0x48 + 4) != 0) && (M2C_FIELD(temp_r8, u8 *, 0x58) == 0)) {
             temp_r4 = temp_r8 + 0x48;
-            temp_r6 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), s32 *, 4);
+            { u8 * c36_0 = M2C_FIELD(arg0, u8 **, 0x34); temp_r6 = M2C_FIELD(c36_0, s32 *, 4); }
             sub_DllPuzzle_000001D8(&sp4);
             s32 arg2_162 = M2C_FIELD(temp_r4, s32 *, 4);
             s32 arg3_162 = M2C_FIELD(temp_r4, s32 *, 8);
             sub_DllPuzzle_000001E0(&sp4, temp_r6, arg2_162, arg3_162, &sp44);
             if (sub_DllPuzzle_000001E8(&sp4) != 0) {
-                sub_DllPuzzle_000001F0(0, 0, 0);
+                { s32 arg1_0 = 0; sub_DllPuzzle_000001F0(arg1_0, 0, 0); }
             }
             sub_DllPuzzle_000001F8(M2C_FIELD(temp_r4, void **, 4));
             M2C_FIELD(temp_r4, s32 *, 4) = sp44;
@@ -171,7 +171,7 @@ extern "C" void sub_DllPuzzle_00003EE0(u8 *arg0) {
             temp_r0 = M2C_FIELD(arg0, u8 **, 0x34);
             temp_sb = M2C_FIELD(temp_r8, u8 ***, 0x44);
             sp14 = M2C_FIELD(temp_r0, s32 *, 8);
-            temp_r6_2 = M2C_FIELD(temp_r0, s32 *, 0xC);
+            { s32 rc = M2C_FIELD(temp_r0, s32 *, 0xC); temp_r6_2 = rc; }
             sp54 = 0x02010000;
             sp58 = 0x02010000;
             sp5C = 0x02010000;
@@ -200,7 +200,7 @@ extern "C" void sub_DllPuzzle_00003EE0(u8 *arg0) {
                     var_r4 += 1;
                 } while (temp_r0_2 > (s32) var_r4);
             }
-            M2C_FIELD(&sp64, Vec3 *, 0).Set(0.0f, 0.0f, 0.0f);
+            { f32 arg1_3 = 0.0f; f32 arg1_4 = 0.0f; M2C_FIELD(&sp64, Vec3 *, 0).Set(0.0f, arg1_3, arg1_4); }
             sub_DllPuzzle_000004E0(temp_sb, &sp64);
             sub_DllPuzzle_000004E8(M2C_FIELD(arg0, u8 ***, 0x3C), temp_sb, 1);
             sub_DllPuzzle_000004F0(M2C_FIELD(arg0, u8 ***, 0x3C), temp_sb);

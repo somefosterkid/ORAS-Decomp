@@ -150,7 +150,7 @@ extern "C" void sub_DllBattle_00032B34(Unk_DllBattle_32B34 *self, Vec3 *outPos, 
                             maxX = Abs(x[j]);
                         }
                         if (Abs(y[j]) > maxY) {
-                            maxY = Abs(y[j]);
+                            { s32 rc = Abs(y[j]); maxY = rc; }
                         }
                     }
                 }

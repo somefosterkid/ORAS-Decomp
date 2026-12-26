@@ -11,7 +11,7 @@ extern "C" void sub_DllField_00002BE0(void *h, s32 slot, s32 value, s32 mode);
 extern "C" void sub_DllField_00004E88(void *h, s32 slot, Unk_DllField_000AB354_Buf *buf, u8 sex);
 extern "C" void sub_DllField_00073D18(Unk_DllField_000AB354_Self *self, void *h, s32 slot, const u8 *src, u8 sex);
 
-static __forceinline Unk_DllField_000AB354_Self * SetName(void *h, const s32 &slot, const u8 *src, u8 sex, Unk_DllField_000AB354_Self *self)
+static __forceinline Unk_DllField_000AB354_Self * SetName(void *h, s32 slot, u8 sex, const u8 *src, Unk_DllField_000AB354_Self *self)
 {
     Unk_DllField_000AB354_Buf buf;
     sub_DllField_000006B0(&buf, src, self->m_10->m_4->m_4->vf13());
@@ -36,7 +36,7 @@ extern "C" Unk_DllField_000AB354_Info *sub_DllField_000AB354(Unk_DllField_000AB3
     sub_DllField_00073D18(self, h, 0, arg->m_10, arg->m_2d);
     sub_DllField_00001030(h, 1, info->m_0, 5, 0, 1);
     sub_DllField_00002C88(h, 2, info->m_1e);
-    Unk_DllField_000AB354_Self * r_ = SetName(h, 3, info->m_20, info->m_3e, self);
+    Unk_DllField_000AB354_Self * r_ = SetName(h, 3, info->m_3e, info->m_20, self);
     sub_DllField_00073D18(self, h, 4, info->m_4, info->m_3f);
     sub_DllField_00002C88(h, 5, info->m_3a);
     if (info->m_3c != 0) {

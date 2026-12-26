@@ -1,5 +1,6 @@
 //! DllField:0x000E0658 sub_DllField_000E0658
 #include "types.h"
+#include "Unk_Rec16_DllField_00068484.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -123,12 +124,7 @@ static inline void TwinHeld(s32 *sp18, int kHeld)
 }
 
 extern "C" void sub_DllField_000E0658(u8 **arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s32 arg5) {
-    s32 spC[1];
     s32 sp8;
-    s32 sp10;
-    s32 sp14;
-    s32 sp28[4];
-    s32 sp18[2];
     void *sp20;
     u32 var_r4;
     u32 var_r4_2;
@@ -139,11 +135,18 @@ extern "C" void sub_DllField_000E0658(u8 **arg0, u8 *arg1, u8 *arg2, s32 arg3, u
     u8 *temp_r0_3;
     u8 *temp_r0_4;
     u8 *temp_r6;
+    u8 **temp_r0;
+    u32 first1;
+    u32 first2;
+    s32 first3;
+    s32 spC[1];
+    s32 sp28[4];
+    s32 sp18[2];
     M2C_FIELD(&sp8, s32 *, 0) = arg3;
     M2C_FIELD(&sp8, s32 *, 4) = 0;
-    sp10 = 0;
-    sp14 = 0;
-    TwinHeld(sp18, 0);
+    spC[1] = 0;
+    spC[2] = 0;
+    sp18[0] = 0;
     sp18[1] = 0;
     var_r4 = 0;
     sp20 = M2C_FIELD(M2C_FIELD(arg2, u8 **, 0x14), void **, 0x34);
@@ -191,7 +194,6 @@ block_16:
     sp28[1] = 0;
     var_r4_2 = 0;
     do {
-        u8 **temp_r0;
         if (M2C_FIELD(*arg0, s32 (**)(u8 **), 0x2C)(arg0) == 0) {
             (&sp18[0])[var_r4_2] = sub_DllField_00068450(M2C_FIELD(arg2, s32 *, 0x1C), *(&data_DllField_000F49D8 + (var_r4_2 * 4)));
         } else {
@@ -220,16 +222,17 @@ block_16:
     M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32), 0x40)(temp_r0_2, 1);
     temp_r0_3 = data_DllField_00142190;
     if (!(temp_r0_3 != 0)) {
-        sub_DllField_00000420(0, 0, 0);
+        s32 kept = 0;
+        sub_DllField_00000420(kept, 0, 0);
         if (data_DllField_00142190 == 0) {
             goto block_36;
         }
     }
     temp_r0_4 = M2C_FIELD(temp_r0_3, u8 **, 0x18);
     if (!(temp_r0_4 == 0)) {
-        u32 first1 = M2C_FIELD(temp_r0_4, u32 *, 0);
-        u32 first2 = M2C_FIELD(temp_r0_4, u32 *, 4);
-        s32 first3 = (s32) M2C_FIELD(temp_r0_4, s32 *, 8);
+        first1 = M2C_FIELD(temp_r0_4, u32 *, 0);
+        first2 = M2C_FIELD(temp_r0_4, u32 *, 4);
+        first3 = (s32) M2C_FIELD(temp_r0_4, s32 *, 8);
         M2C_FIELD(arg1, u32 *, 0x18) = first1;
         M2C_FIELD(arg1, u32 *, 0x1C) = first2;
         M2C_FIELD(arg1, s32 *, 0x20) = first3;

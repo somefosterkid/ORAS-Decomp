@@ -139,7 +139,7 @@ extern "C" void sub_DllField_00069F54(u8 *arg0) {
     s8 temp_r6;
     s8 temp_r6_2;
     if (M2C_FIELD(arg0, u8 *, 0x81) & 4) {
-        temp_r5 = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), u8 **, 0x60), u8 **, 0x1C), s32 *, 0x14);
+        { s32 rc = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), u8 **, 0x60), u8 **, 0x1C), s32 *, 0x14); temp_r5 = rc; }
         if (sub_DllField_00000B28(temp_r5) != 0) {
             temp_r0 = sub_DllField_00000B30(temp_r5, sub_DllField_00003970(temp_r5));
             u8 *sp10_at = Step1(arg0, sp10, temp_r0);

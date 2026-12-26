@@ -64,6 +64,7 @@ typedef s64 M2C_UNK64;
 #define M2C_STORE_VBR(a)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
+static __forceinline void Piece1(int param_1_s, undefined1 *auStack_3c, int iVar1, u16 uVar5) { sub_DllBox_0000CE78(param_1_s,auStack_3c[3],iVar1,auStack_3c[4],uVar5,uVar5 + 0x18,0); }
 extern "C" undefined4 sub_DllBox_0001B1E8(int param_1,undefined4 *param_2,undefined4 param_3, Unk_main_vtable_005DF560 *param_4,int param_5,uint param_6)
 {
     undefined4 *param_2_c2 = param_2;
@@ -86,10 +87,11 @@ extern "C" undefined4 sub_DllBox_0001B1E8(int param_1,undefined4 *param_2,undefi
         iVar1 = iVar1 + 2;
         *(undefined2 *)(param_1 + iVar3 * 0x20 + 0x3e) = 0xffff;
         iVar3 = iVar3 + 1;
-        *(undefined2 *)(param_1 + iVar4 * 0x20 + 0x3e) = 0xffff;
+        { undefined2 *at_1 = (undefined2 *)(param_1 + iVar4 * 0x20 + 0x3e); *at_1 = 0xffff; }
     } while (iVar1 < 0x1e);
     *(undefined2 *)(param_1 + 0x418) = 0;
     *(undefined4 *)(param_1 + 0x3f8) = 0;
+    u32 param_6_c_in1 = param_6_c;
     if (param_6_c < 0x1e) {
         if ((param_5 != 0xff) || (uVar2 = sub_DllBox_000003D8(param_2_c2[2],param_3, param_3), param_6_c == uVar2 - 1)) {
             return 0;
@@ -99,26 +101,27 @@ extern "C" undefined4 sub_DllBox_0001B1E8(int param_1,undefined4 *param_2,undefi
             puVar6 = (undefined4 *)(iVar1 + uVar5 * 8);
             int param_1_in_2 = param_1;
             int param_1_s_c = param_1_s;
+            int arg1_2 = iVar1;
             auStack_3c[4] = 1;
-            auStack_3c[3] = param_1_in_2 + (uVar5 - (param_6_c + 1)) * 0x20 + 0x38;
+            auStack_3c[3] = param_1_in_2 + (uVar5 - (param_6_c_in1 + 1)) * 0x20 + 0x38;
             sub_DllBox_00000390(auStack_3c,*(undefined4 *)(param_1_in_2 + 4),2,*puVar6);
-            sub_DllBox_0000CE78(param_1_s_c,iStack_30,iVar1,uStack_2c,uVar5,uVar5 - 1,1);
+            sub_DllBox_0000CE78(param_1_s_c,iStack_30,arg1_2,uStack_2c,uVar5,uVar5 - 1,1);
             sub_DllBox_00000410(*(undefined4 *)(param_1_s_c + 4),2,0xffffffff,*puVar6,0,0);
             sub_DllBox_00000398(*(undefined4 *)(param_1_s_c + 4),2,*puVar6,auStack_3c);
         }
     } else {
         uVar2 = sub_DllBox_000001B0(*param_2_c2);
-        if (param_6_c == uVar2 - 1) {
+        if (param_6_c_in1 == uVar2 - 1) {
             return 0;
         }
         iVar1 = sub_DllBox_00012938(param_4,3);
-        for (uVar5 = param_6_c - 0x1d; uVar5 < uVar2; uVar5 = uVar5 + 1) {
+        for (uVar5 = param_6_c_in1 - 0x1d; uVar5 < uVar2; uVar5 = uVar5 + 1) {
             puVar6 = (undefined4 *)(iVar1 + uVar5 * 8);
             int const &c0 = 2;
-              uStack_2c = c0;
-            auStack_3c[3] = param_1_s + (uVar5 - (param_6_c - 0x1d)) * 0x20 + 0x38;
+            uStack_2c = c0;
+            auStack_3c[3] = param_1_s + (uVar5 - (param_6_c_in1 - 0x1d)) * 0x20 + 0x38;
             sub_DllBox_00000390(auStack_3c,*(undefined4 *)(param_1_s + 4),2,*puVar6);
-            sub_DllBox_0000CE78(param_1_s,auStack_3c[3],iVar1,auStack_3c[4],uVar5,uVar5 + 0x18,0);
+            Piece1(param_1_s, auStack_3c, iVar1, uVar5);
             sub_DllBox_00000410(*(undefined4 *)(param_1_s + 4),2,0xffffffff,*puVar6,0,0);
             sub_DllBox_00000398(*(undefined4 *)(param_1_s + 4),2,*puVar6,auStack_3c);
         }

@@ -80,25 +80,33 @@ typedef s64 M2C_UNK64;
 
 extern "C" u32 __softfp sub_main_00579798(f32 x);
 
+static __forceinline u64 Value4(u32 val_2_1_1) { u64 r = ( u64 ) ( ( val_2_1_1 & ~ 0x03C00000u ) << 3 ); return r; }
+static __forceinline u64 Value2(u32 val_2_1) { u64 r = Value4(val_2_1); return r; }
+static __forceinline u64 Value3(u32 val_1_in_1, u64 val_3, s32 num1, s32 num2) { return ( ( ( ( u64 ) val_1_in_1 ) >> num1 ) & num2 ) | val_3; }
+static __forceinline u64 Value1(u32 val_1, u32 val_2) {
+ u64 val = Value2(val_2);
+u32 val_1_in = val_1;
+return Value3(val_1_in, val, 2, 7); 
+}
 extern "C" u64 sub_main_00542CFC(s32 unused, Unk_main_00542B74_Obj *obj, u32 arg2, f32 arg_s0) {
-    Unk_main_00542B74_Obj * obj_in = obj;
+    Unk_main_00542B74_Obj * obj_l = obj;
+    u32 arg2_l = arg2;
     u64 v = sub_main_00579798(arg_s0 * 16777215.0f) & 0x00FFFFFFu;
     {
-        Unk_main_00542B74_Model *q = obj_in->m_08.model;
-        if ((((Unk_main_00542B74_Mat *) (obj_in->m_08.mat)) != 0) && (q != 0)) {
-            Unk_main_00542B74_Entry *e = q->m_164[((Unk_main_00542B74_Mat *) (obj_in->m_08.mat))->m_1C];
+        Unk_main_00542B74_Model *q = obj_l->m_08.model;
+        if ((((Unk_main_00542B74_Mat *) (obj_l->m_08.mat)) != 0) && (q != 0)) {
+            Unk_main_00542B74_Entry *e = q->m_164[((Unk_main_00542B74_Mat *) (obj_l->m_08.mat))->m_1C];
             {
                 Unk_main_00542B74_Tex * *g_8 = &e->m_08;
-                Unk_main_00542B74_Tex *b = (*g_8);
                 Unk_main_00542B74_Entry * e_in = e;
-                u64 y = ((((u64) M2C_FIELD(e_in, u32 *, 0x1C)) >> 2) & 7) | (u64)((b->m_2D4 & ~0x03C00000u) << 3);
+                u64 y = Value1(M2C_FIELD(e_in, u32 *, 0x1C), ((Unk_main_00542B74_Tex *) ((*g_8)))->m_2D4);
                 y &= ~0xE0000000ull;
                 v |= y << 24;
                 v |= ((u64)(((Unk_main_00542B74_Shader *) (((Unk_main_00542B74_Shader *) (e_in->m_2C))))->m_20 & 3)) << 54;
-                v |= (u64)(((Unk_main_00542B74_Mat *) (obj_in->m_08.mat))->m_25 & 0xF) << 49;
+                v |= (u64)(((Unk_main_00542B74_Mat *) (obj_l->m_08.mat))->m_25 & 0xF) << 49;
             }
         }
     }
-    v |= (u64)arg2 << 56;
+    v |= (u64)arg2_l << 56;
     return v;
 }

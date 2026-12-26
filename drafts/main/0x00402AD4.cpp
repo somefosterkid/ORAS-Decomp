@@ -21,26 +21,33 @@ extern "C" void sub_main_00402AD4(uint *param_1,undefined4 param_2,int param_3,i
 {
     uint uVar2;
     uint *param_1_c = param_1;
+    int h2 = param_4;
     if (Ask1(param_3, param_4)) {
-        sub_main_00402B98(param_1_c);
+        uint * h1 = param_1_c;
+        sub_main_00402B98(h1);
     }
-    if ((param_5 != (byte *)0x0) && (((*(byte *)((int)param_1_c + 5) & 1) != 0 || param_3 != 0) || 0 != param_4)) {
+    uint *param_1_c_s = param_1_c;
+    if ((param_5 != (byte *)0x0) && (((*(byte *)((int)param_1_c_s + 5) & 1) != 0 || param_3 != 0) || 0 != h2)) {
         byte bVar1;
-        if (*param_1_c < 0xFFFF) {
-            uVar2 = *param_1_c + 1;
-            *param_1_c = uVar2;
-            if ((((*(byte *)((int)param_1_c + 5) & 2) == 0) || (param_5[3] < uVar2)) && (bVar1 = (*(byte *)((int)param_1_c + 5) & 1) + (*(char *)&param_1_c[1]), *(byte *)(1 + param_1_c) = bVar1, param_5[1] <= bVar1)) {
+        if (*param_1_c_s < 0xFFFF) {
+            uVar2 = *param_1_c_s + 1;
+            *param_1_c_s = uVar2;
+            byte h4 = *(byte *)((int)param_1_c_s + 5);
+            if ((((h4 & 2) == 0) || (param_5[3] < uVar2)) && (bVar1 = (h4 & 1) + (*(char *)&param_1_c_s[1]), *(byte *)(1 + param_1_c_s) = bVar1, param_5[1] <= bVar1)) {
                 {
-                    undefined1 *at_0 = (undefined1 *)(param_1_c + 1);
+                    undefined1 *at_0 = (undefined1 *)(param_1_c_s + 1);
                     *at_0 = 0;
                 }
-                uVar2 = (uint)*(ushort *)((int)param_1_c + 6) + (uint)*param_5;
+                uVar2 = (uint)*(ushort *)((int)param_1_c_s + 6) + (uint)*param_5;
                 if (param_5[2] < uVar2) {
-                    { ushort *at_0 = (ushort *)((int)param_1_c + 6); *at_0 = (ushort)param_5[2]; }
+                    {
+                        ushort *at_0 = (ushort *)((int)param_1_c_s + 6);
+                        *at_0 = (ushort)param_5[2];
+                    }
                 }
             }
         }
-        *(byte *)((int)param_1_c + 5) = *(byte *)((int)param_1_c + 5) | 1;
+        *(byte *)((int)param_1_c_s + 5) = *(byte *)((int)param_1_c_s + 5) | 1;
     }
     return;
 }

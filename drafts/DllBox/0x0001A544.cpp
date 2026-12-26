@@ -46,7 +46,7 @@ extern "C" void sub_DllBox_0001A544(Unk_DllBox_0001A544_Owner *self, Unk_DllBoxD
     } else if (kind == 0xFD) {
         kind = 0xFF;
     }
-    u32 cols = grid->m_4F6;
+    { u8 *g_4f6 = &grid->m_4F6; u32 cols = (*g_4f6);
     Unk_DllBox_0001A544_Grid * grid_in = grid;
     u32 rows = grid->m_4F7;
     u32 base_in = base;
@@ -108,4 +108,5 @@ extern "C" void sub_DllBox_0001A544(Unk_DllBox_0001A544_Owner *self, Unk_DllBoxD
             }
         }
     } }
+}
 }

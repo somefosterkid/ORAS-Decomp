@@ -68,7 +68,7 @@ extern "C" int * sub_main_0033D5FC(undefined4 param_1,u8 *param_2,int param_3,un
     piVar2 = sub_main_0033E184(param_1, param_2, M2C_FIELD(param_2, s32 *, 0xC), M2C_FIELD(param_2, s32 *, 0x10));
     M2C_FIELD(piVar2, s32 *, 0x78) = 0;
     M2C_FIELD(piVar2, s32 **, 0) = &data_005DCB70;
-    { u8 **at_2 = &M2C_FIELD(piVar2, u8 **, 0x74); *at_2 = (u8 *) (&data_005DCB70 + 0x44); }
+    { u8 **at_2 = &M2C_FIELD(piVar2, u8 **, 0x74); *at_2 = (u8 *) ((u8 *)&data_005DCB70 + 0x44); }
     int * piVar2_in = piVar2;
     M2C_FIELD(piVar2_in, s32 *, 0x7C) = 0;
     {

@@ -70,7 +70,7 @@ extern "C" void sub_main_004B554C(u32 a0, Mtx34 *out, const Mtx34 *world, const 
         {
             Vec3 front;
             f32 x = node->m_world.m[0][3], y = node->m_world.m[1][3], z = node->m_world.m[2][3];
-            Step1(world, view, front, x, y, z);
+            Step1(world, mtx, front, x, y, z);
             {
                 Vec3 d = MakeVec3(mtx->m[0][1], mtx->m[1][1], mtx->m[2][1]);
                 sub_main_004B5324(a0, out, node, view, d, &front);

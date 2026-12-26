@@ -52,7 +52,9 @@ adv:
     Unk_KeyCurveTrackT<Key>* t = tracks;
     for (int i = 0; i < count_l; i++, t++, out_l++) {
         f32 now = frame * (1.0f / 30.0f);
-        if (t->type == 6) {
+        switch (t->type) {
+        case 6:
+            {
             f32 f0;
             f32 f1;
             int k;
@@ -96,7 +98,10 @@ found6:
                     *out_l = v0 + ((f32) (x * x * ((x + x) - 3.0f) * (v0 - t->values[k])));
                 }
             }
-        } else if (t->type == 7) {
+            }
+            break;
+        case 7:
+            {
             f32 f0;
             f32 f1;
             int k;
@@ -140,8 +145,13 @@ found7:
                 f32 v0 = t->values[j - 2];
                 *out_l = ((f32) (t->values[j + 1] * x + ((f32) (u * t->values[j - 1])))) * u * dt + x * x * ((u + u) - 1.0f) * (v0 - t->values[j]) + v0;
             }
-        } else {
+            }
+            break;
+        default:
+            {
             *out_l = t->values[0];
+            }
+            break;
         }
 next: ;
     }

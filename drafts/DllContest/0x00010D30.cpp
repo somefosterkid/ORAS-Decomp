@@ -83,7 +83,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllContest_00000208(s32);
+extern "C" s32 sub_DllContest_00000208(s32, s32);
 extern "C" s32 sub_DllContest_00000320(s32, int);
 extern "C" s32 sub_DllContest_00000328(s32, int);
 extern "C" s32 sub_DllContest_00000360(...);
@@ -123,7 +123,7 @@ extern "C" s32 sub_DllContest_00000670(u8 *);
 
 extern s32 data_DllContest_00014000;
 
-static __forceinline void Call1(void * a0, const s32 &a1, s32 a2) { sub_DllContest_000004B0(a0, a1, a2); }
+static __forceinline void Call1(void * a0, s32 a1, s32 a2) { sub_DllContest_000004B0(a0, a1, a2); }
 extern "C" void sub_DllContest_00010D30(u8 *arg0) {
     s32 sp4;
     s32 temp_fp;
@@ -195,7 +195,7 @@ block_17:
 block_18:
                 if (!(sub_DllContest_00000650(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), u8 **, 0x1C)) == 0)) {
                     if (!(M2C_FIELD(arg0, s32 *, 0x2D0) == -1)) {
-                        sub_DllContest_00000208(M2C_FIELD(arg0, s32 *, 0x18));
+                        sub_DllContest_00000208(M2C_FIELD(arg0, s32 *, 0x18), *(u32 *)((u8 *)arg0 + 0x2D0));
                         M2C_FIELD(arg0, s32 *, 0x2D0) = -1;
                     }
                     if (!(M2C_FIELD(arg0, s32 *, 0x2CC) == 0)) {
@@ -215,7 +215,6 @@ block_24:
                 sub_DllContest_000004B0(M2C_FIELD(arg0, void **, 0x20), 8, 0);
                 sub_DllContest_000004B0(M2C_FIELD(arg0, void **, 0x20), 0x11, 0);
                 Call1(M2C_FIELD(arg0, void **, 0x20), 0x12, 0);
-                return;
             }
             if ((u32) (temp_r0 - 0x11) > 1U) {
                 return;

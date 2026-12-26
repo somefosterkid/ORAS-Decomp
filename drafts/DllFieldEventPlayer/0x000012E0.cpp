@@ -421,7 +421,7 @@ extern "C" bool sub_DllFieldEventPlayer_000012E0(Unk_DllFieldEventPlayer_vtable_
             s32 b;
             FieldMoveActor *ride = self->m_28;
             SeatPair(ride, true, &a, &b);
-            Vec3 now;
+            __align(8) Vec3 now;
             Vec3 goal;
             Vec3 ofs;
             sub_DllFieldEventPlayer_00000300(actor, &pos);

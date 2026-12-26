@@ -48,6 +48,8 @@ __forceinline Vec3 Add_00005430(const Vec3 &a, const Vec3 &b)
 {
     return MakeVec3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
+static __forceinline s32 Call1(u32 a0, f32 * const &a1, f32 * a2, f32 a3, f32 a4) { return sub_DllSkyTrip_00006D14(a0, a1, a2, a3, a4); }
+static __forceinline void Part1(Vec3 *obj1, f32 y_1) { obj1-> z = y_1 ; }
 extern "C" void sub_DllSkyTrip_00005430(Unk_DllSkyTrip_flow_00005430_A0 *self) {
     Vec2f stick;
     Vec2f *p = &stick;
@@ -96,11 +98,13 @@ extern "C" void sub_DllSkyTrip_00005430(Unk_DllSkyTrip_flow_00005430_A0 *self) {
     }
     self->m_24 += (move.x - self->m_24) * data_DllSkyTrip_00011468.m_0;
     self->m_28 += (move.y - self->m_28) * data_DllSkyTrip_00011468.m_4;
-    self->m_24 = Clamp_00005430(self->m_24, -data_DllSkyTrip_00011410.m_20, data_DllSkyTrip_00011410.m_20);
+    Unk_DllSkyTrip_flow_00005430_A0 * arg4_0 = self;
+    self->m_24 = Clamp_00005430(arg4_0->m_24, -data_DllSkyTrip_00011410.m_20, data_DllSkyTrip_00011410.m_20);
     Vec3 d = Mul_00005430(Sub_00005430(rot, self->m_30), 0.2f);
     Vec3 cur = self->m_30;
     self->m_30 = Add_00005430(cur, d);
-    sub_DllSkyTrip_00006C58(self);
+    Unk_DllSkyTrip_flow_00005430_A0 * arg3_0 = self;
+    sub_DllSkyTrip_00006C58(arg3_0);
     sub_DllSkyTrip_00008574(self);
     if (self->m_60 > 0.0f) {
         return;
@@ -108,9 +112,9 @@ extern "C" void sub_DllSkyTrip_00005430(Unk_DllSkyTrip_flow_00005430_A0 *self) {
     Vec2f pos;
     pos.x = self->m_c.x;
     pos.y = self->m_c.z;
-    if (sub_DllSkyTrip_00006D14(self->m_164, &pos.x, &pos.y, pos.x, pos.y)) {
+    if (Call1(self->m_164, &pos.x, &pos.y, pos.x, pos.y)) {
         self->m_c.x = pos.x;
-        self->m_c.z = pos.y;
+        Part1(&self->m_c, pos.y);
         for (u32 i = 0; i < 2; i++) {
             sub_DllSkyTrip_00000290(self->m_b4[i], &self->m_c);
         }

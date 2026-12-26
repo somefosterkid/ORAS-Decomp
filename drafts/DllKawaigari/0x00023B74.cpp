@@ -86,6 +86,7 @@ extern "C" void sub_DllKawaigari_00024458(s32 *samples, s32 n);
 extern "C" void sub_DllKawaigari_00024108(s32 *samples, s32 n, Unk_DllKawaigari_00021188_Result *out);
 
 extern "C" s32 sub_DllKawaigari_00023B74(s32 *image0, s32 *image1, s32 x, s32 y, Unk_DllKawaigari_flow_00020600_A4 *self) {
+  Unk_DllKawaigari_flow_00020600_A4 *self_s = self;
   s32 * image0_l = image0;
   s32 x_l = x;
     self->m_4f0 = -1;
@@ -95,52 +96,52 @@ extern "C" s32 sub_DllKawaigari_00023B74(s32 *image0, s32 *image1, s32 x, s32 y,
     data_DllKawaigari_0006102C[1] = y;
     data_DllKawaigari_0006102C[2] = x_l + 0x1f;
     data_DllKawaigari_0006102C[3] = y + 0x1f;
-    sub_DllKawaigari_00023E60(image0_l, data_DllKawaigari_0006102C, self->m_0);
-    sub_DllKawaigari_00024458(self->m_0, 0x20);
-    sub_DllKawaigari_00024458(self->m_0, 0x20);
-    sub_DllKawaigari_00024108(self->m_0, 0x20, &data_DllKawaigari_0006103C);
+    sub_DllKawaigari_00023E60(image0_l, data_DllKawaigari_0006102C, self_s->m_0);
+    sub_DllKawaigari_00024458(self_s->m_0, 0x20);
+    sub_DllKawaigari_00024458(self_s->m_0, 0x20);
+    sub_DllKawaigari_00024108(self_s->m_0, 0x20, &data_DllKawaigari_0006103C);
     s32 i;
     for (i = 0; i < data_DllKawaigari_0006103C.m_4; i++) {
         Unk_DllKawaigari_00020EE0_Self *range = &data_DllKawaigari_0006103C.m_3c8[i];
         if (range->m_4 <= 0x10 && 0x10 <= range->m_8) {
-            sub_DllKawaigari_00023F14(range, self->m_0);
-            self->m_400 = *range;
-            self->m_514 = self->m_520 = range->m_10;
+            sub_DllKawaigari_00023F14(range, self_s->m_0);
+            self_s->m_400 = *range;
+            self_s->m_514 = self_s->m_520 = range->m_10;
             break;
         }
     }
     if (data_DllKawaigari_0006103C.m_4 == i) {
-        self->m_400.Clear();
-        self->m_514 = self->m_520 = -1;
+        self_s->m_400.Clear();
+        self_s->m_514 = self_s->m_520 = -1;
         return -1;
     }
-    sub_DllKawaigari_00023E60(image1, data_DllKawaigari_0006102C, self->m_80);
-    sub_DllKawaigari_00024458(self->m_80, 0x20);
-    sub_DllKawaigari_00024458(self->m_80, 0x20);
-    sub_DllKawaigari_00024108(self->m_80, 0x20, &data_DllKawaigari_0006103C);
+    sub_DllKawaigari_00023E60(image1, data_DllKawaigari_0006102C, self_s->m_80);
+    sub_DllKawaigari_00024458(self_s->m_80, 0x20);
+    sub_DllKawaigari_00024458(self_s->m_80, 0x20);
+    sub_DllKawaigari_00024108(self_s->m_80, 0x20, &data_DllKawaigari_0006103C);
     for (i = data_DllKawaigari_0006103C.m_0 - 1; i > -1; i--) {
         Unk_DllKawaigari_00020EE0_Self *range = &data_DllKawaigari_0006103C.m_8[i];
         if (range->m_c < 0x10) {
-            self->m_430 = *range;
+            self_s->m_430 = *range;
             break;
         }
     }
     if (i == -1) {
-        self->m_430.Clear();
+        self_s->m_430.Clear();
     }
     for (i = data_DllKawaigari_0006103C.m_0 - 1; i > -1; i--) {
         Unk_DllKawaigari_00020EE0_Self *range = &data_DllKawaigari_0006103C.m_8[i];
-        if (range->m_c < self->m_514) {
-            self->m_460 = *range;
+        if (range->m_c < self_s->m_514) {
+            self_s->m_460 = *range;
             break;
         }
     }
     if (i == -1) {
-        self->m_460.Clear();
-        self->m_514 = self->m_520 = -1;
+        self_s->m_460.Clear();
+        self_s->m_514 = self_s->m_520 = -1;
         return -1;
     }
-    self->m_524.Start(self->m_460.m_c, 8);
-    self->m_4f0 = 1;
-    return 0;
+    self_s->m_524.Start(self_s->m_460.m_c, 8);
+    { s8 *g_4f0 = &self_s->m_4f0; (*g_4f0) = 1;
+    return 0; }
 }

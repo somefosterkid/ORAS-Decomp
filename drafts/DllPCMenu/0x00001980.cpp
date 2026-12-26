@@ -137,48 +137,48 @@ static __forceinline const s32 & Step1(Unk_DllPCMenu_this_00001980 * &self, s32 
     return key;
 }
 extern "C" void sub_DllPCMenu_00001980(Unk_DllPCMenu_this_00001980 *self, s32 arg1, u8 *arg2, s32 arg3, Unk_main_vtable_005E1930 *arg4) {
-    u32 v_70;
-    Unk_main_vtable_005E1930 *arg4_in;
+    
+    
     s32 *var_r0;
     s32 *var_r0_2;
-    s32 temp_ip;
-    s32 temp_ip_2;
-    s32 var_r1;
-    s32 var_r4;
-    u32 temp_r0_2;
+    
+    
+    
+    
+    
     u32 var_r4_2;
-    void *temp_r0;
-    s32 *temp_r2;
-    Unk_DllPCMenu_this_00001980 *temp_r2_2;
+    
+    
+    
     {
-        u8 *var_r0_3;
-        u8 *var_r6;
-        temp_r0 = self->m_18;
-        var_r6 = arg2;
-        var_r4 = arg3;
+        
+        
+        void * temp_r0 = self->m_18;
+        u8 * var_r6 = arg2;
+        s32 var_r4 = arg3;
         if (temp_r0 != 0) {
             M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0), s32 (**)(void *), 4)(temp_r0);
             self->m_18 = 0;
         }
-        temp_r0_2 = self->m_1C;
+        u32 temp_r0_2 = self->m_1C;
         if (temp_r0_2 != 0) {
             sub_DllPCMenu_000002A8(temp_r0_2);
             _ZdlPv();
             self->m_1C = 0;
         }
-        temp_r2 = (s32 *)((u8 *)(&data_DllPCMenu_00003000) + 0xA0);
+        s32 * temp_r2 = (s32 *)((u8 *)(&data_DllPCMenu_00003000) + 0xA0);
         const s32 & key = Step1(self, arg1, var_r0, var_r0_2, var_r4, temp_r2);
         if (var_r4 != 0) {
-            var_r1 = 0;
+            s32 var_r1 = 0;
             for (;;) {
-                temp_r2_2 = ((Unk_DllPCMenu_this_00001980 *) &M2C_FIELD(self, u8 *, (var_r1 * 8)));
+                Unk_DllPCMenu_this_00001980 * temp_r2_2 = ((Unk_DllPCMenu_this_00001980 *) &M2C_FIELD(self, u8 *, (var_r1 * 8)));
                 var_r4 -= 1;
                 M2C_FIELD(temp_r2_2, s32 *, 0x24) = (s32) M2C_FIELD(var_r6, s32 *, 0);
-                temp_ip = *var_r0_2;
+                s32 temp_ip = *var_r0_2;
                 var_r0_2 = (s32 *)((u8 *)(var_r0_2) + 4);
                 var_r1 += 1;
                 M2C_FIELD(temp_r2_2, s32 *, 0x20) = temp_ip;
-                temp_ip_2 = M2C_FIELD(var_r6, s32 *, 0);
+                s32 temp_ip_2 = M2C_FIELD(var_r6, s32 *, 0);
                 var_r6 += 4;
                 M2C_FIELD(temp_r2_2, s32 *, 0x48) = temp_ip_2;
                 if (var_r4 == 0) {
@@ -186,12 +186,12 @@ extern "C" void sub_DllPCMenu_00001980(Unk_DllPCMenu_this_00001980 *self, s32 ar
                 }
             }
         }
-        v_70 = self->m_70;
-        arg4_in = arg4;
-        sub_DllPCMenu_00002778(self, ((s32) self->unk_20), (Unk_main_vtable_005E1930 *) v_70, arg4_in, key);
+        
+        
+        sub_DllPCMenu_00002778(self, ((s32) self->unk_20), (Unk_main_vtable_005E1930 *) (self->m_70), arg4, key);
         var_r4_2 = self->m_70;
         f32 *pos = &self->m_48;
-        var_r0_3 = sub_DllPCMenu_000002F8(0x38U, (Unk_main_Heap *) self->m_0);
+        u8 * var_r0_3 = sub_DllPCMenu_000002F8(0x38U, (Unk_main_Heap *) self->m_0);
         if (var_r0_3 != 0) {
             var_r0_3 = (u8 *) sub_DllPCMenu_00000370(var_r0_3, pos, 5, self->m_0, 0, 1);
         }

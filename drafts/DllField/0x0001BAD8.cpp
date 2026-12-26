@@ -98,27 +98,34 @@ extern "C" void sub_DllField_0001BAD8(u8 *arg0, s32 arg1) {
     u32 temp_r0;
     u32 temp_r4;
     u32 var_r0;
-
-    if ((temp_r0 = sub_DllField_0008D428(arg0, arg1_c62)) == -1U) goto block_7;
-    if (temp_r0 >= 0x5AU) goto block_7;
+    if ((temp_r0 = sub_DllField_0008D428(arg0, arg1_c62)) == -1U) {
+        goto block_7;
+    }
+    if (temp_r0 >= 0x5AU) {
+        goto block_7;
+    }
     temp_r4 = M2C_FIELD(arg0, u32 *, 0) + temp_r0;
-    if (temp_r4 == 0) goto block_11;
+    if (temp_r4 == 0) {
+        goto block_11;
+    }
     if (!(sub_DllField_00000D88(M2C_FIELD(arg0, void **, 8), 0xAA0) == 0)) {
-      var_r0 = 9;
-      goto block_6;
+        var_r0 = 9;
+        goto block_6;
     }
     goto block_8;
 block_6:
     goto block_10;
 block_7:
-    sub_DllField_00000330(0, 0, 0);
+    const s32 kept1 = 0;
+    sub_DllField_00000330(kept1, kept1, kept1);
     return;
 block_8:
     var_r0 = sub_DllField_00000EC0(M2C_FIELD(arg0, void **, 4));
     if (!(var_r0 < 9U)) {
-      s32 kept = 0;
-sub_DllField_00000330(kept, kept, kept);
-      var_r0 = 0;
+        s32 kept = kept1;
+        const int &k0 = kept1;
+        sub_DllField_00000330(kept, kept, kept);
+        var_r0 = k0;
     }
 block_10:
     u32 a_31 = temp_r4;

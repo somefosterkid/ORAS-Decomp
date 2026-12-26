@@ -2,17 +2,18 @@
 //! 0x00310C80 sub_main_00310C80
 #include "types.h"
 #include "main/Unk_TexUnitState00310C80.h"
+#include "nw_gfx_ResPtr.h"
 
 extern "C" u32 sub_main_00164A34(void *buffer);
 
-static __forceinline nw::gfx::Unk_TexUnitImage00310C80 *GetImage(nw::gfx::Unk_TexUnitSrc00310C80 *src, u8 index) {
+static __forceinline nw::gfx::Unk_TexUnitImage00310C80 *GetImage(nw::gfx::Unk_TexUnitSrc00310C80 *const &src, const u8 &index) {
     return src->m_images[index].Ptr();
 }
 
 static __forceinline void *GetBuffer(nw::gfx::Unk_TexUnitImage00310C80 *const &image) {
     void *buffer = image->m_buffer;
     if (!buffer) {
-        buffer = image->m_data.Ptr();
+        buffer = image->m_data.Ref().m_Data;
     }
     return buffer;
 }
@@ -52,10 +53,12 @@ extern "C" void sub_main_00310C80(nw::gfx::Unk_TexUnitDst00310C80 *dst, nw::gfx:
     nw::gfx::Unk_TexUnitWords00310C80 & words = Step1(dst, src);
     for (s32 i = 0; i < 6; i++) {
         void *buffer = GetBuffer(GetImage(src, i));
-        if (i == 0) {
-            words.m_address[0] |= (sub_main_00164A34(buffer) << 1) >> 4;
-        } else {
+        switch (i) {
+        default:
             words.m_address[i] |= (sub_main_00164A34(buffer) >> 3) & 0xe03fffff;
+            break;
+        case 0:
+            words.m_address[0] |= (sub_main_00164A34(buffer) << 1) >> 4;
         }
     }
 }

@@ -16,30 +16,29 @@ extern "C" int sub_DllStrInput_00000388(...);
 //! DllStrInput:0x00003E18 sub_DllStrInput_00003E18
 extern "C" void sub_DllStrInput_00003E18(u8 *param_1,undefined4 param_2,undefined2 *param_3,int param_4,u8 *param_5)
 {
-  u8 * param_5_l = param_5;
-  undefined4 param_2_c ;
-  param_2_c = param_2;
-  u8* param_5_c15 = param_5_l;
-  int k44 = 4;
-  u8 *k79 = data_DllStrInput_00007154;
-  u8 k7 = 0x7154;
-  undefined4 uVar1;
-  undefined4 uVar2;
-  
-  {
-    undefined2 uStack_20 [4];
-    undefined1 auStack_30 [16];
-    uStack_20[0] = *param_3;
-    uVar2 = *(undefined4 *)(param_4 * 4 + k79);
-    uStack_20[1] = 0;
-    sub_DllStrInput_00000378(auStack_30,uStack_20,*(undefined4 *)(param_5_l + 4), param_4);
-    uVar1 = sub_DllStrInput_00000350(auStack_30);
-    sub_DllStrInput_00000380(*(undefined4 *)(param_1 + k44),param_2_c,uVar2,uVar1);
-    sub_DllStrInput_00000388(auStack_30);
-  }
-  undefined4 a_23 = param_2_c;
-  sub_DllStrInput_000001B0
-            (*(undefined4 *)(param_1 + 4),a_23,*(undefined4 *)(param_4 * 4 + k7),1);
-  return;
+    u8 * param_5_l = param_5;
+    undefined4 param_2_c ;
+    param_2_c = param_2;
+    u8* param_5_c15 = param_5_l;
+    int k44 = 4;
+    u8 *k79 = data_DllStrInput_00007154;
+    u8 k7 = 0x7154;
+    undefined4 uVar1;
+    undefined4 uVar2;
+    {
+        undefined2 uStack_20 [4];
+        undefined1 auStack_30 [16];
+        uStack_20[0] = *param_3;
+        s32 h0 = *(undefined4 *)(param_4 * 4 + k79);
+        uVar2 = h0;
+        uStack_20[1] = 0;
+        sub_DllStrInput_00000378(auStack_30,uStack_20,*(undefined4 *)(param_5_l + 4), param_4);
+        uVar1 = sub_DllStrInput_00000350(auStack_30);
+        sub_DllStrInput_00000380(*(undefined4 *)(param_1 + k44),param_2_c,uVar2,uVar1);
+        sub_DllStrInput_00000388(auStack_30);
+    }
+    undefined4 a_23 = param_2_c;
+    sub_DllStrInput_000001B0 (*(undefined4 *)(param_1 + 4),a_23,*(undefined4 *)(param_4 * 4 + k7),1);
+    return;
 }
 

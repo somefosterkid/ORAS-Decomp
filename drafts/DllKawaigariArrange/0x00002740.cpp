@@ -174,10 +174,10 @@ extern "C" s32 sub_DllKawaigariArrange_00002740(u8 *arg0) {
             }
             u8 *ptr10 = M2C_FIELD(temp_r4, u8 **, 0xC);
             sub_DllKawaigariArrange_00000188(M2C_FIELD(ptr10, s32 *, 4), 0, 3, 0);
-            u8 *ptr9 = M2C_FIELD(temp_r4, u8 **, 0xC);
+            { u8 * *g_c = &M2C_FIELD(temp_r4, u8 **, 0xC); u8 *ptr9 = (*g_c);
             sub_DllKawaigariArrange_00000188(M2C_FIELD(ptr9, s32 *, 4), 0, 0x16, 0);
-            M2C_FIELD(arg0, s32 *, 0x28) = (s32) (M2C_FIELD(arg0, s32 *, 0x28) + 1);
-        }
+            { s32 *g_28 = &M2C_FIELD(arg0, s32 *, 0x28); (*g_28) = (s32) ((*g_28) + 1); } }
+}
     case 1:
 block_8:
         temp_r5 = M2C_FIELD(temp_r4, u8 **, 0x10);

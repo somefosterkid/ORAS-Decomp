@@ -91,7 +91,7 @@ extern "C" s16 sub_DllKawaigari_00037EDC(PFIDFunc *self, const PfidImage *src, c
         mode.flags = 2;
         break;
     case 3:
-        mode.flags = 4;
+        int const &c0 = 4; mode.flags = c0;
         break;
     case 4:
         mode.flags = 8;

@@ -14,9 +14,10 @@
 
 using field::mmodel::MoveModelBase;
 
+static __forceinline f32 Value1(f32 x_1, f32 num1) { if (x_1 >= num1) return x_1; return - x_1; }
 static inline f32 AbsF(f32 x)
 {
-    return x >= 0.0f ? x : -x;
+    return Value1(x, 0.0f);
 }
 
 static inline f32 ClampF(f32 x, f32 lo, f32 hi)
@@ -31,7 +32,7 @@ static inline f32 ClampF(f32 x, f32 lo, f32 hi)
 
 extern "C" void sub_main_004E2084(MoveModelBase *self, const Vec3 *moveDir, Vec3 *outStep, Vec3 *outDir, Vec3 *outZero, Vec3 *outCopy)
 {
-    f32 nx;
+    
     Vec3 pos;
     MoveModelBase *self_c = self;
     if (!self_c->flags_04.IsOn(26)) {
@@ -58,7 +59,7 @@ extern "C" void sub_main_004E2084(MoveModelBase *self, const Vec3 *moveDir, Vec3
         } else {
             sub_001484D4(&v.x, &v.x);
             f32 d = v.x * dir.x + v.y * dir.y + v.z * dir.z;
-            d = ClampF(d, -1.0f, 1.0f);
+            { f32 arg1_1 = -1.0f; f32 a_97 = d; d = ClampF(a_97, arg1_1, 1.0f); }
             Vec3 axis;
             sub_002DC010(&axis, &v, &dir);
             if (sqrtf(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z) != 0.0f) {
@@ -68,7 +69,7 @@ extern "C" void sub_main_004E2084(MoveModelBase *self, const Vec3 *moveDir, Vec3
                 axis.y = 1.0f;
                 axis.z = 0.0f;
             }
-            nx = -axis.x;
+            f32 nx = -axis.x;
             f32 ny = -axis.y;
             f32 nz = -axis.z;
             axis.x = nx;
@@ -77,7 +78,7 @@ extern "C" void sub_main_004E2084(MoveModelBase *self, const Vec3 *moveDir, Vec3
             f32 angle = sub_004F34B0(d) * 40.743664f;
             Mtx34 rot;
             if (angle < 1.0f) {
-                sub_002DB22C(&rot, &axis, 0.0f);
+                { f32 arg1_2 = 0.0f; sub_002DB22C(&rot, &axis, arg1_2); }
             } else {
                 sub_002DB22C(&rot, &axis, angle * 0.5f);
             }
@@ -87,9 +88,9 @@ extern "C" void sub_main_004E2084(MoveModelBase *self, const Vec3 *moveDir, Vec3
             v.y *= ((f32) (len - 0.2f));
             v.z *= ((f32) (len - 0.2f));
         }
-          outDir->x = v.x;
-          outDir->y = v.y;
-          outDir->z = v.z;
+        outDir->x = v.x;
+        outDir->y = v.y;
+        outDir->z = v.z;
         if (outCopy != 0) {
             *outCopy = v;
         }

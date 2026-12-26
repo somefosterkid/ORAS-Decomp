@@ -105,21 +105,20 @@ extern "C" void sub_main_0031F0C8(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 temp_s4;
     f32 temp_s4_2;
     {
-        u8 *temp_r1;
         temp_s2 = M2C_FIELD(arg2, f32 *, 4);
         temp_s3 = M2C_FIELD(arg2, f32 *, 0x14);
         temp_s4 = M2C_FIELD(arg2, f32 *, 0x24);
         {
             f32 fma0 = M2C_FIELD(arg1, f32 *, 0) * temp_s2;
-            temp_s1 = (fma0) + (M2C_FIELD(arg1, f32 *, 4) * temp_s3) + (M2C_FIELD(arg1, f32 *, 8) * temp_s4);
+            temp_s1 = (fma0) + (M2C_FIELD(arg1, f32 *, 4) * temp_s3) + (M2C_FIELD(arg2, f32 *, 8) * temp_s4);
         }
         f32 vl0 = M2C_FIELD(arg1, f32 *, 0x10);
-        f32 vl1 = M2C_FIELD(arg1, f32 *, 0x14);
-        temp_s0 = (vl0 * temp_s2) + (vl1 * temp_s3) + (M2C_FIELD((arg1 + 0x14), f32 *, 4) * temp_s4);
-        temp_r1 = arg1 + 0x20;
+        u8 *base1 = arg1 + 0x14;
+        f32 vl1 = M2C_FIELD(base1, f32 *, 0);
+        temp_s0 = (vl0 * temp_s2) + (vl1 * temp_s3) + (M2C_FIELD(base1, f32 *, 4) * temp_s4);
         sp18.x = temp_s1;
         sp18.y = temp_s0;
-        sp18.z = (M2C_FIELD(arg1, f32 *, 0x20) * temp_s2) + (M2C_FIELD(temp_r1, f32 *, 4) * temp_s3) + (M2C_FIELD(temp_r1, f32 *, 8) * temp_s4);
+        sp18.z = (M2C_FIELD(arg1, f32 *, 0x20) * temp_s2) + (M2C_FIELD(arg1, f32 *, 0x24) * temp_s3) + (M2C_FIELD(arg2, f32 *, 0x28) * temp_s4);
     }
     M2C_FIELD(&sp24, Vec3 *, 0x0).x = temp_s0;
     M2C_FIELD(&sp24, Vec3 *, 0x0).y = -temp_s1;

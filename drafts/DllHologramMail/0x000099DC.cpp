@@ -118,14 +118,15 @@ extern "C" s32 sub_DllHologramMail_000099DC(u8 *arg0, s32 arg1, s32 arg2, u32 *a
         }
     } else if ((arg2 + (((u32) MULTU_HI(0xFE334317, arg2) >> 0xF) * 0x7FFFF7F18)) == 4) {
         temp_r6 = *arg3_c;
-        temp_sb = sub_DllHologramMail_000001A8(&data_DllHologramMail_000080E4, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 8));
+        u8 *arg0_4 = arg0 + 0x4;
+        temp_sb = sub_DllHologramMail_000001A8(&data_DllHologramMail_000080E4, M2C_FIELD(M2C_FIELD(arg0_4, u8 **, 0x14), s32 *, 8));
         var_r4 = 0;
         while (var_r4 < temp_r6) {
             temp_r8 = (u32 *) ((u8 *) arg3_c + 4 + ((var_r4 * 0x101D) << 3));
             if (sub_DllHologramMail_00000C48(temp_r8) == 0) {
                 sub_DllHologramMail_00000C50(temp_r8, temp_sb);
                 if (sub_DllHologramMail_00000C58(M2C_FIELD(arg0, s32 *, 0x20), temp_sb) != 0) {
-                    M2C_FIELD(arg0, u16 *, 0x86) = (u16) (M2C_FIELD(arg0, u16 *, 0x86) + 1);
+                    M2C_FIELD(arg0, u16 *, 0x86) = (u16) (M2C_FIELD(arg0_4, u16 *, 0x86) + 1);
                 }
             }
             var_r4 += 1;

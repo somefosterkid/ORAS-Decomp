@@ -152,7 +152,7 @@ extern "C" void sub_DllBattle_00038E18(Unk_DllBattle_vtable_000E57E0 *self) {
             layers[1].m_38 = 0x80;
             layers[1].m_54 = 2000;
             layers[1].m_58 = 1;
-            s32 i;
+            s8 i;
             sub_DllBattle_00000568(slots, sub_DllBattle_000D065C, sizeof(Unk_DllBattle_SizeSlot), 0x3a);
             Unk_DllBattle_SizeSlot base;
             for (i = 0; i < 0x3a; i++) {

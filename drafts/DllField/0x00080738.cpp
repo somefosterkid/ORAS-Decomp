@@ -122,7 +122,7 @@ block_9:
     M2C_FIELD(temp_r5, u8 *, 0x2D51) = 2U;
 block_10:
     if (!(sub_DllField_00004378(temp_r5 + 0x2C00 + 0x154) == 0)) {
-      M2C_FIELD((temp_r5 + 0x2D00), s8 *, 0x51) = 3;
+      s8 const &c1 = 3; M2C_FIELD((temp_r5 + 0x2D00), s8 *, 0x51) = c1;
     }
     goto block_20;
 block_13:

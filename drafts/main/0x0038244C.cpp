@@ -30,13 +30,10 @@ static __forceinline void Init(Unk_main_vtable_005DDBE8 *item) {
     item->m_30 = 1.0f;
 }
 
+static __forceinline void Part1(Unk_sub_main_0038244C_Set *obj1, s32 count_1, Unk_sub_main_0038244C_Source *obj2) { obj1 -> m_count = count_1 ; if ( count_1 > 0 ) { obj1 -> m_items = static_cast < Unk_main_vtable_005DDBE8 * * > ( Alloc ( obj2 -> m_heap , count_1 * sizeof ( Unk_main_vtable_005DDBE8 * ) ) ) ; } }
 extern "C" s32 sub_main_0038244C(Unk_sub_main_0038244C_Set *self, Unk_sub_main_0038244C_Source *source, s32 arg2,
                                  s32 count, Unk_sub_main_0038244C_Param *params) {
-    self->m_count = count;
-    if (count > 0) {
-        self->m_items = static_cast<Unk_main_vtable_005DDBE8 **>(
-            Alloc(source->m_heap, count * sizeof(Unk_main_vtable_005DDBE8 *)));
-    }
+    Part1(self, count, source);
     for (s32 i = 0; i < self->m_count; i++) {
         self->m_items[i] = 0;
     }
@@ -47,7 +44,8 @@ extern "C" s32 sub_main_0038244C(Unk_sub_main_0038244C_Set *self, Unk_sub_main_0
             Init(item);
         }
         self->m_items[i] = item;
-        if (!sub_main_0038034C(item, source, arg2, &params[i])) {
+        Unk_sub_main_0038244C_Param * arg1_3 = &params[i];
+        if (!sub_main_0038034C(item, source, arg2, arg1_3)) {
             return 0;
         }
     }

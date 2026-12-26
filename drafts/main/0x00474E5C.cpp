@@ -18,6 +18,8 @@ static __forceinline bool Ask1(u8 flags, int n) {
 }
 
 extern "C" void sub_main_00474E5C(Unk_main_00474E5C_Self *self, Unk_main_00474E5C_Out *out,                                   Unk_main_00474E5C_Request *req, Unk_main_00474E5C_Context *ctx) {
+  Unk_main_00474E5C_Context * ctx_l = ctx;
+  Unk_main_00474E5C_Out * out_l = out;
     Unk_main_00474E5C_Request * req_self = req;
     Unk_main_00474E5C_Sheet *const &ref = self->m_448;
     Unk_main_00474E5C_Sheet *sheet = ref;
@@ -47,38 +49,38 @@ extern "C" void sub_main_00474E5C(Unk_main_00474E5C_Self *self, Unk_main_00474E5
         }
         s32 first = sub_main_0046C048(sheet, ((u16) (req->m_0)), n, dir);
         s32 second = sub_main_0046C048(ref, req->m_0, frame->m_1, 0);
-        out->m_28 = ToSize(first);
-        out->m_2c = ToSize(second);
+        out_l->m_28 = ToSize(first);
+        out_l->m_2c = ToSize(second);
         if (frame->m_0 & 1) {
-            out->m_32 = 1;
+            out_l->m_32 = 1;
         }
         if (frame->m_0 & 2) {
-            out->m_30 = 1;
+            out_l->m_30 = 1;
         }
         if (frame->m_0 & 4) {
-            out->m_31 = 1;
+            out_l->m_31 = 1;
         }
     } else {
-        Unk_main_00474E5C_Entry *table = (Unk_main_00474E5C_Entry *)sub_main_0012BAFC(ctx->m_4, sub_main_0011CA10(out->m_0, 0));
-        sub_main_00128E4C(out->m_0, 0, table);
+        Unk_main_00474E5C_Entry *table = (Unk_main_00474E5C_Entry *)sub_main_0012BAFC(ctx_l->m_4, sub_main_0011CA10(out_l->m_0, 0));
+        sub_main_00128E4C(out_l->m_0, 0, table);
         s32 size = table[req_self->m_0 - 1].m_0 * 8 + 3;
-        out->m_28 = size;
-        out->m_2c = size;
+        out_l->m_28 = size;
+        out_l->m_2c = size;
         sub_main_00139DA4(table);
     }
-    out->m_8 = -1;
-    out->m_10 = -1;
+    out_l->m_8 = -1;
+    out_l->m_10 = -1;
     if (self->m_36d == 0) {
-        out->m_14 = -1;
-        out->m_38 = 0x12;
+        out_l->m_14 = -1;
+        out_l->m_38 = 0x12;
     } else {
-        out->m_14 = -1;
-        out->m_38 = 0x1A;
+        out_l->m_14 = -1;
+        out_l->m_38 = 0x1A;
     }
     if (self->m_36d == 0) {
-        out->m_38 = 0x12;
+        out_l->m_38 = 0x12;
     } else {
-        out->m_38 = 0x1A;
+        out_l->m_38 = 0x1A;
     }
-    out->m_33 = req_self->m_4;
+    out_l->m_33 = req_self->m_4;
 }

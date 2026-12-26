@@ -140,7 +140,7 @@ extern "C" s32 sub_DllKawaigari_00040934(void *unused, u8 *arg1) {
     u32 var_r4;
     u8 temp_r1;
     u8 *temp_r0_2;
-    temp_r0 = M2C_FIELD(arg1, s32 *, 8);
+    { s32 arg2_2 = 8; temp_r0 = M2C_FIELD(arg1, s32 *, arg2_2); }
     temp_r5 = data_DllKawaigari_0010CD64.m_48->m_2c;
     if (!(temp_r0 != 0)) {
         var_sl = 0;

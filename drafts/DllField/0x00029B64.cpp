@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllField:0x00029B64 sub_DllField_00029B64
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -105,16 +104,11 @@ extern "C" s32 sub_DllField_00088FF4(u8 *, f32);
 
 
 
-extern s32 data_DllField_000F3F88;
+extern s32 data_DllField_000F3F88[];
 
 static inline void TwinHeld(s8 *sp0, int kHeld)
 {
     sp0[0] = kHeld;
-}
-
-static inline void TwinHeld(s8 *sp0, u16 kHeld)
-{
-    sp0[12] = kHeld;
 }
 
 extern "C" s32 sub_DllField_00029B64(u8 *arg0, u8 *arg1) {
@@ -144,11 +138,12 @@ block_4:
     M2C_FIELD(sp0, s32 *, 0x10) = 0;
     M2C_FIELD(sp0, s32 *, 0x4) = 0xE9;
     M2C_FIELD(sp0, s32 *, 0x14) = 0;
-    M2C_FIELD(sp0, s32 *, 0x1C) = 0;
+    { s32 *at_4 = &M2C_FIELD(sp0, s32 *, 0x1C); *at_4 = 0; }
     M2C_FIELD(sp0, s32 * *, 0x20) = 0;
     M2C_FIELD(sp0, s32 *, 0x24) = 0;
-    TwinHeld(sp0, 1);
-    M2C_FIELD(sp0, s32 *, 0x8) = M2C_FIELD((((s32 *)data_DllField_000F3F88) + (temp_r6 * 4)), s32 *, 0);
+    s32 temp_data = data_DllField_000F3F88[temp_r6];
+    sp0[12] = 1;
+    M2C_FIELD(sp0, s32 *, 0x8) = temp_data;
     M2C_FIELD(sp0, s32 *, 0x10) = M2C_FIELD(*temp_r0_2, s32 (**)(u8 **), 0x34)(temp_r0_2);
     M2C_FIELD(sp0, s32 *, 0x1C) = 0x80;
     M2C_FIELD(sp0, u8 ** *, 0x18) = temp_r0_2;

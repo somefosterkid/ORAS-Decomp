@@ -166,6 +166,12 @@ static inline void TwinHeld(Unk_main_vtable_005DF560 * arg1, s32 var_r7, u32 * t
     }
 }
 
+static __forceinline s32 Step1(Unk_DllField_vtable_00107218 * &self, Unk_main_vtable_005DF560 * &arg1, s32 &var_r7) {
+    s32 temp_r0_2;
+    temp_r0_2 = sub_DllField_000009E0(self->m_20, M2C_FIELD(arg1, u16 *, 0x1C));
+    var_r7 = temp_r0_2;
+    return temp_r0_2;
+}
 extern "C" void sub_DllField_00016BA0(Unk_DllField_vtable_00107218 *self, Unk_main_vtable_005DF560 *arg1, Unk_DllField_vtable_00107604 *arg2, s32 arg3) {
     f32 sp14;
     Unk_DllField_vtable_00107604 *var_r1;
@@ -200,8 +206,7 @@ extern "C" void sub_DllField_00016BA0(Unk_DllField_vtable_00107218 *self, Unk_ma
             goto block_11;
         }
     }
-    temp_r0_2 = sub_DllField_000009E0(self->m_20, M2C_FIELD(arg1, u16 *, 0x1C));
-    var_r7 = temp_r0_2;
+    temp_r0_2 = Step1(self, arg1, var_r7);
     if (!((u32) (temp_r0_2 - 1) > 1U)) {
 block_4:
         sub_DllField_000009E8(self);
@@ -222,14 +227,13 @@ block_4:
             }
 block_9:
             (*(&self->m_78)) = arg1->m_20;
-            sub_DllField_000009F8(self->m_20, M2C_FIELD(arg1, u16 *, 0x1C));
+            sub_DllField_000009F8(self->m_20, M2C_FIELD(arg1, u16 *, 0x1C), temp_r1);
             temp_r0_4 = (s8) arg1->unk_28[5];
             self->m_bf = (u8) temp_r0_4;
-            temp_r0_5 = self->m_20;
             if (temp_r0_4 == 0) {
                 goto block_13;
             }
-            sub_DllField_00000A00(temp_r0_5);
+            sub_DllField_00000A00((self->m_20));
             goto block_14;
 block_11:
             var_r7 = 1;
@@ -239,7 +243,7 @@ block_12:
         self->unk_F0[0] = 0;
         goto block_9;
 block_13:
-        sub_DllField_00000A08(temp_r0_5);
+        sub_DllField_00000A08((self->m_20));
 block_14:
         self->unk_B8[6] = sub_DllField_00000A10(self->m_20);
         temp_r2 = M2C_FIELD(arg1, u32 *, 0x44);
@@ -273,7 +277,8 @@ block_24:
         TwinHeld(arg1, var_r7, ((u32 *) (self->m_20)), 1);
         sub_DllField_00000A20(self->m_20, 0x3F800000U);
         sub_DllField_00000A20((u32 *) self, M2C_FIELD(arg1, u32 *, 0x44), var_r7);
-        M2C_FIELD(self->m_1c, u8 **, 0xE4) = &self->unk_6A[2];
+        u8 * h3 = self->unk_6A;
+        M2C_FIELD(self->m_1c, u8 **, 0xE4) = &h3[2];
         if (!(M2C_FIELD(arg1, s32 *, 0x38) != 1)) {
             var_r1 = (Unk_DllField_vtable_00107604 *)3;
         } else {
@@ -286,9 +291,13 @@ block_24:
         sub_DllField_00000A18(self->m_20, var_r7);
         temp_r0_7 = (*(&self->m_78));
         if (temp_r0_7 != 0) {
-            var_r6 = M2C_FIELD((temp_r0_7 + 0x800), u16 *, 0x84);
+            {
+                s32 arg4_2 = 0x84;
+                { u16 rc = M2C_FIELD((temp_r0_7 + 0x800), u16 *, arg4_2); var_r6 = rc; }
+            }
+            u8 * h4 = M2C_FIELD(self, u8 **, 0xE4);
             if (!((u32) (var_r6 - 0x7A) > 0xFU)) {
-                temp_r0_8 = *sub_DllField_00000A38(M2C_FIELD(self, u8 **, 0xE4), (s32) (u16) (var_r6 + 0x3F00 + 0xA6));
+                { u16 rc = *sub_DllField_00000A38(h4, (s32) (u16) (var_r6 + 0x3F00 + 0xA6)); temp_r0_8 = rc; }
                 if (temp_r0_8 == 0) {
                     goto block_38;
                 }
@@ -336,7 +345,8 @@ block_51:
                             sp0.y = sp8;
                             temp_r0_9 = (s8) self->unk_B8[2];
                         }
-                        if (!(temp_r0_9 != 0)) {
+                        s8 h0 = temp_r0_9 != 0;
+                        if (!(h0)) {
                             if (self->unk_B8[3] != 0) {
                                 goto block_55;
                             }
@@ -362,7 +372,8 @@ block_55:
         sub_DllField_00000A80(self->m_1c);
         self->m_b4 = (u16) (s8) arg1->unk_28[2];
         self->m_b6 = M2C_FIELD(arg1, u16 *, 0x4A);
-        if (self->m_b4 != 0) {
+        s16 h2 = self->m_b4;
+        if (h2 != 0) {
             sub_DllField_00090E80(self, M2C_FIELD(arg1, s32 *, 0x30), M2C_FIELD(arg1, s32 *, 0x34));
 block_63:
             if (!(sub_DllField_00000A88(self->m_20) != 0)) {
@@ -419,7 +430,8 @@ block_75:
                     if ((*count) == 0) {
                         goto block_82;
                     }
-                    if (self->m_bf != 0) {
+                    u8 h1 = self->m_bf;
+                    if (h1 != 0) {
                         goto block_82;
                     }
                 } else {

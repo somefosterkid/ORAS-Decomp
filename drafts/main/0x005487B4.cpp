@@ -53,7 +53,7 @@ static inline void SetLinear(Segment* seg, f32 t0, f32 t1, f32 v0, f32 v1) {
     seg->m_coef[3] = 0.0f;
 }
 
-extern "C" void sub_main_005487B4(const nw_Curve<nw_CurveKey32B>* p, nw_CurveSegment<nw_CurveKey32B>* seg, f32 t) {
+extern "C" void sub_main_005487B4(const nw_Curve<nw_CurveKey32B>* p, f32 t, s32 arg0, nw_CurveSegment<nw_CurveKey32B>* seg) {
     f32 base = 0.0f;
     u32 frame = (u32)(t / p->m_frameScale);
     const nw_CurveKey32B* last = LastKey(p);

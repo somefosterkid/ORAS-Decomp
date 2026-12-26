@@ -30,7 +30,7 @@ static __forceinline void Step2(Unk_DllPuzzle_StepView * &self) {
                 self->m_24++;
             }
 }
-extern "C" void sub_DllPuzzle_00004B30(Unk_DllPuzzle_StepView *self) {
+extern "C" void sub_DllPuzzle_00004B30(s32 arg0, Unk_DllPuzzle_StepView *self) {
     s32 result;
     s32 val;
     switch (self->m_24) {
@@ -50,8 +50,8 @@ extern "C" void sub_DllPuzzle_00004B30(Unk_DllPuzzle_StepView *self) {
             sub_DllPuzzle_00000388(&self->m_4, self->m_14, 0xCB);
             sub_DllPuzzle_00000388(&self->m_4, self->m_14, 0xC9);
             if (self->m_C->m_2C->m_0 != 3) {
-                sub_DllPuzzle_00000390(&self->m_4, self->m_14, 0xC9, self->m_C->m_20, 0x7C);
-            } else {
+                { Unk_DllPuzzle_LytView * *g_14 = &self->m_14; sub_DllPuzzle_00000390(&self->m_4, (*g_14), 0xC9, self->m_C->m_20, 0x7C); }
+} else {
                 sub_DllPuzzle_00000390(&self->m_4, self->m_14, 0xC9, self->m_C->m_20, 0x7D);
             }
         }

@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! 0x004A1B80 sub_main_004A1B80
+// twin of 0x0049ADEC sub_main_0049ADEC (tools/g6/twinxfer.py, distance 0)
 #include "main/Unk_main_0049A658.h"
 
 extern "C" s32 sub_main_004A1B80(Unk_main_0049A658_Player *player, Unk_main_0049ADEC_Work *work)
@@ -24,16 +25,14 @@ extern "C" s32 sub_main_004A1B80(Unk_main_0049A658_Player *player, Unk_main_0049
                     void *obj_a = data_0062F81C;
                     if (sub_main_004A053C(data_0062F81C, key, id) != 0) {
                         *work->m_14 = sub_main_0012BB4C(work->m_8->m_4, work->m_28, -kAlign_in);
-                        {
-                            void ** *g_14 = &work->m_14;
-                            sub_main_004A0304(data_0062F81C, (*g_14), key, id, work->m_14);
-                            work->m_24 += 2;
-                            continue;
-                        }
+                        void *obj_b = data_0062F81C;
+                        sub_main_004A0304(obj_b, work->m_14, key, id, work->m_14);
+                        work->m_24 += 2;
+                        continue;
                     }
                 }
                 {
-                    work->m_28 = sub_main_0011CA10(work->m_C, work->m_10);
+                    { void * *g_c = &work->m_C; s16 idx = work->m_10; work->m_28 = sub_main_0011CA10((*g_c), idx);
                     void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_28, -kAlign);
                     {
                         void * buffer_in = buffer;
@@ -42,8 +41,8 @@ extern "C" s32 sub_main_004A1B80(Unk_main_0049A658_Player *player, Unk_main_0049
                         Unk_main_0049A658_Owner * v_4 = work->m_4;
                         sub_main_0036ED10(work->m_C, v_4->m_4, work->m_10, buffer_in, 0x11, 0, k);
                     }
-                    work->m_24++;
-                }
+                    work->m_24++; }
+}
             case 2:
                 if (sub_main_0036ECC4(work->m_C) != 0) {
                     break;

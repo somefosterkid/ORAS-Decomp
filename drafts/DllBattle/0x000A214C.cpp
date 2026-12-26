@@ -119,6 +119,7 @@ static __forceinline Unk_DllBattle_PokeParam * Step1(Unk_DllBattle_MonPanelDC *s
             temp_sl = self->m_mon;
     return temp_sl;
 }
+static __forceinline u16 Call1(const void* const &a0, const u8 &a1) { return sub_DllBattle_000003D8(a0, a1); }
 extern "C" void sub_DllBattle_000A214C(Unk_DllBattle_MonPanelDC *self, u8 *arg1) {
     Unk_DllBattle_MonPanelDC * self_self = self;
     s32 spC;
@@ -136,9 +137,8 @@ extern "C" void sub_DllBattle_000A214C(Unk_DllBattle_MonPanelDC *self, u8 *arg1)
     temp_r7 = M2C_FIELD(&data_DllBattle_00104AC8, s32 *, 4);
     int kHeld40 = 0x40;
     {
-        int k0 = 0x4A;
         int k1 = kHeld40;
-        sub_DllBattle_000016B8(self_self->m_04, self_self->m_lyt, k0, temp_r7, k1);
+        sub_DllBattle_000016B8(self_self->m_04, self_self->m_lyt, 0x4A, temp_r7, k1);
     }
     var_r4 = 0;
     do {
@@ -151,7 +151,7 @@ extern "C" void sub_DllBattle_000A214C(Unk_DllBattle_MonPanelDC *self, u8 *arg1)
     var_r6 = 0;
     do {
         temp_r7_2 = (s32 *)((u8 *)(&data_DllBattle_000D8C44) + (var_r6 << 5));
-        s32 cond = sub_DllBattle_000003D8(self_self->m_mon->m_0, M2C_FIELD(temp_r7_2, u8 *, 0));
+        s32 cond = Call1(self_self->m_mon->m_0, M2C_FIELD(temp_r7_2, u8 *, 0));
         temp_r0 = M2C_FIELD(self_self, u8 **, 0xE4);
         if (cond == 0) {
             sub_DllBattle_00001600(temp_r0, var_r6, 1U);
@@ -159,8 +159,9 @@ extern "C" void sub_DllBattle_000A214C(Unk_DllBattle_MonPanelDC *self, u8 *arg1)
             sub_DllBattle_000016E8(self_self->m_04, self_self->m_lyt, M2C_FIELD(((s32 *)((u8 *)(&data_DllBattle_000D8BCC) + (var_r6 * 0x18))), u8 *, 0x10), 1, 1);
         } else {
             sub_DllBattle_000015F0(temp_r0, var_r6, 1U);
-            temp_sl = Step1(self, var_r6, temp_r7_2);
-            temp_r0_2 = sub_DllBattle_00056AF4(temp_sl, M2C_FIELD(temp_r7_2, u8 *, 0));
+            Unk_DllBattle_PokeParam * r_ = Step1(self, var_r6, temp_r7_2);
+            temp_sl = r_;
+            temp_r0_2 = sub_DllBattle_00056AF4(r_, M2C_FIELD(temp_r7_2, u8 *, 0));
             spC = temp_r0_2;
             sub_DllBattle_00001728(self_self->m_04, self_self->m_lyt, M2C_FIELD(temp_r7_2, s32 *, 8), temp_r0_2);
             temp_r8 = sub_DllBattle_00056F68(temp_sl, M2C_FIELD(temp_r7_2, u8 *, 0));

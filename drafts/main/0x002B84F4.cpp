@@ -109,7 +109,6 @@ extern "C" s32 sub_main_002B83DC(Unk_000D3AD8_002B83DC *);
 
 
 
-extern s32 data_002B86D8;
 
 static __forceinline Unk_main_struct_002B47AC * Step1(Unk_main_struct_002B47AC *temp_r0) {
     Unk_main_struct_002B47AC *temp_r0_c;
@@ -140,16 +139,19 @@ extern "C" u8 *sub_main_002B84F4(Unk_main_vtable_005DADA0 *self, u8 *arg1, s32 a
     }
     sp0 = var_r0;
     var_r0_2 = sub_main_002B829C(&spC, 1);
+    Unk_000A170C_002B4C74 * h1 = (Unk_000A170C_002B4C74 *) var_r0_2;
     if (var_r0_2 != 0) {
-        var_r0_2 = (Unk_main_struct_002B47AC *) sub_main_002B4C74((Unk_000A170C_002B4C74 *) var_r0_2);
+        var_r0_2 = (Unk_main_struct_002B47AC *) sub_main_002B4C74(h1);
     }
     sp4 = var_r0_2;
     {
         Unk_main_struct_002B47AC * rc = sub_main_002B829C(&spC, 2);
-        var_r0_3 = rc;
+        Unk_main_struct_002B47AC * h0 = rc;
+        var_r0_3 = h0;
     }
+    Unk_main_struct_002B47AC * h6 = (Unk_main_struct_002B47AC *) sub_main_002B66B4((Unk_main_struct_002B66B4 *) var_r0_3);
     if (var_r0_3 != 0) {
-        var_r0_3 = (Unk_main_struct_002B47AC *) sub_main_002B66B4((Unk_main_struct_002B66B4 *) var_r0_3);
+        var_r0_3 = h6;
     }
     if ((var_r0_4 = sub_main_002B829C(&spC, 2)) != 0) {
         var_r0_4 = (Unk_main_struct_002B47AC *) sub_main_002B7550((Unk_main_struct_002B7550 *) var_r0_4);
@@ -159,23 +161,28 @@ extern "C" u8 *sub_main_002B84F4(Unk_main_vtable_005DADA0 *self, u8 *arg1, s32 a
     temp_r0_c = Step1(temp_r0);
     Unk_main_struct_002B47AC * var_r0_4_c = var_r0_4_in;
     if (sub_main_002B38D4(sp0, &spC, arg2, arg3) == 0) {
-        if (sub_main_002B4954(sp4, sp0, &data_002B86D8) != 0) {
+        if (sub_main_002B4954(sp4, sp0, ((s32 *)"")) != 0) {
             var_r4 = 0;
             while (var_r4 < arg5) {
                 if (!(M2C_FIELD((arg1 + (var_r4 * 4)), s32 *, 0) & (1 << self->m_1b)) && (sub_main_002B4954(sp4, sp0, M2C_FIELD((arg4 + (var_r4 * 4)), s32 **, 0)) == 1)) {
-                    M2C_FIELD((arg1 + (var_r4 * 4)), s32 *, 0) = M2C_FIELD((arg1 + (var_r4 * 4)), s32 *, 0) | (1 << self->m_1b);
+                    u32 h2 = 1 << self->m_1b;
+                    M2C_FIELD((arg1 + (var_r4 * 4)), s32 *, 0) = M2C_FIELD((arg1 + (var_r4 * 4)), s32 *, 0) | (h2);
                 }
                 var_r4 += 1;
             }
         } else if (sub_main_002B65F8((Unk_main_flow_002B4A98_A0 *) var_r0_3, (u8 *)(&spC), (u8 *)sp0) == 0) {
             sp20 = (s32) var_r0_3->m_10;
-            if (sub_main_002B72F4((Unk_main_flow_002B64F0_A1 *) var_r0_4_c, (u8 *)(&spC), (u8 *)(&var_r0_3->m_4), &sp20) != 0) {
+            u32 h3 = sub_main_002B72F4((Unk_main_flow_002B64F0_A1 *) var_r0_4_c, (u8 *)(&spC), (u8 *)(&var_r0_3->m_4), &sp20);
+            if (h3 != 0) {
                 var_r4_2 = 0;
                 while (var_r4_2 < arg5) {
-                    if (!(M2C_FIELD((arg1 + (var_r4_2 * 4)), s32 *, 0) & (1 << self->m_1b)) && (sub_main_002B35F4(temp_r0_c, (u8 *) &var_r0_4_c->m_4, M2C_FIELD((arg4 + (var_r4_2 * 4)), s32 *, 0)) != 0)) {
+                    s32 h7 = 0;
+                    s32 h4 = var_r4_2 * 4;
+                    if (!(M2C_FIELD((arg1 + (h4)), s32 *, 0) & (1 << self->m_1b)) && (sub_main_002B35F4(temp_r0_c, (u8 *) &var_r0_4_c->m_4, M2C_FIELD((arg4 + (var_r4_2 * 4)), s32 *, h7)) != 0)) {
                         {
                             s32 *at_1 = &M2C_FIELD((arg1 + (var_r4_2 * 4)), s32 *, 0);
-                            *at_1 = M2C_FIELD((arg1 + (var_r4_2 * 4)), s32 *, 0) | (1 << self->m_1b);
+                            s32 h5 = 1 << self->m_1b;
+                            *at_1 = M2C_FIELD((arg1 + (var_r4_2 * 4)), s32 *, 0) | (h5);
                         }
                     }
                     var_r4_2 += 1;

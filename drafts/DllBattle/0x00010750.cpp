@@ -28,7 +28,7 @@ static __forceinline Unk_DllBattle_00010750_Mon *GetMon(const Unk_DllBattle_0001
 
 static __forceinline bool IsEffective(u8 type, s32 target, u32 limit)
 {
-    return sub_DllBattle_00076D1C(type, target) <= limit;
+    if (sub_DllBattle_00076D1C(type, target) <= limit) return 1; return 0;
 }
 
 static __forceinline bool Ask1(Unk_DllBattle_00010750_Self *self) {
@@ -66,7 +66,7 @@ static __forceinline bool FindTarget(Unk_DllBattle_00010750_Self *self, u8 type,
 
 static __forceinline u32 GetNum(const Unk_DllBattle_00010750_Mon *mon, s32 turn)
 {
-    return mon->m_202[turn];
+    if (mon->m_202[turn]) return 1; return 0;
 }
 
 extern "C" u32 sub_DllBattle_00010750(Unk_DllBattle_00010750_Self *self, Unk_DllBattle_00010750_Mon *mon, u8 *out)

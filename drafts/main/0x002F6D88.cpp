@@ -92,7 +92,6 @@ extern s32 data_005DBC74;
 extern s32 data_005DBD7C;
 
 extern "C" u8 *sub_main_002F6D88(u8 *arg0) {
-    u8 *temp_r3_s18;
     s32 *temp_r1_5;
     s32 *var_r0_3;
     s32 *var_r1;
@@ -359,8 +358,7 @@ extern "C" u8 *sub_main_002F6D88(u8 *arg0) {
     temp_r3 = M2C_FIELD(temp_r8_3, u8 **, 0xC);
     M2C_FIELD(temp_r8_3, s32 **, 0) = &data_005DBD7C;
     if (temp_r3 != 0) {
-        temp_r3_s18 = temp_r3 + 0x18;
-        var_r1 = M2C_FIELD(temp_r3_s18, s32 **, 0x0);
+        var_r1 = M2C_FIELD(temp_r3, s32 **, 0x18);
         temp_r2_2 = M2C_FIELD((temp_r3 + 0x18), u8 **, 4);
         u8 * temp_r2_2_in = temp_r2_2;
         for (; (u8 *)var_r1 != temp_r2_2_in && M2C_FIELD(var_r1, u8 **, 0) != temp_r8_3; var_r1 += 1) {

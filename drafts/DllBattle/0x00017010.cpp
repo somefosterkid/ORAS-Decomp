@@ -95,20 +95,21 @@ LAB_00017104:
         }
         uVar7 = uVar7 + 1;
     } while (uVar7 < 4);
-    if (((((*(int *)(param_1 + 0x828) == 0) || (*(char *)(param_1 + 0x80) != '\0')) && ((*(int *)(param_1 + 0x82c) == 0 || (*(char *)(param_1 + 0x81) != '\0')))) && ((*(int *)(param_1 + 0x830) == 0 || (*(char *)(param_1 + 0x82) != '\0')))) && ((*(int *)(param_1 + 0x834) == 0 || (*(char *)(param_1 + 0x83) != '\0')))) {
+    u8 *param_1_s = param_1;
+    if (((((*(int *)(param_1 + 0x828) == 0) || (*(char *)(param_1 + 0x80) != '\0')) && ((*(int *)(param_1 + 0x82c) == 0 || (*(char *)(param_1 + 0x81) != '\0')))) && ((*(int *)(param_1 + 0x830) == 0 || (*(char *)(param_1_s + 0x82) != '\0')))) && ((*(int *)(param_1_s + 0x834) == 0 || (*(char *)(param_1_s + 0x83) != '\0')))) {
         uVar8 = 1;
-        iVar3 = *(int *)(param_1 + (uint)*(byte *)(param_1 + 0x815) * 4 + 0x828);
+        iVar3 = *(int *)(param_1_s + (uint)*(byte *)(param_1_s + 0x815) * 4 + 0x828);
         {
-            undefined4 *at_9 = (undefined4 *)(param_1 + 2000);
+            undefined4 *at_9 = (undefined4 *)(param_1_s + 2000);
             *at_9 = *(undefined4 *)(iVar3 + 0x38);
         }
-        *(undefined1 *)(param_1 + 0x7d4) = *(undefined1 *)(iVar3 + 0x3c);
-        *(undefined1 *)(param_1 + 0x7d5) = *(undefined1 *)(iVar3 + 0x3d);
-        *(undefined1 *)(param_1 + 0x7d6) = *(undefined1 *)(iVar3 + 0x3e);
-        *(undefined1 *)(param_1 + 0x7d7) = *(undefined1 *)(iVar3 + 0x3f);
+        *(undefined1 *)(param_1_s + 0x7d4) = *(undefined1 *)(iVar3 + 0x3c);
+        *(undefined1 *)(param_1_s + 0x7d5) = *(undefined1 *)(iVar3 + 0x3d);
+        *(undefined1 *)(param_1_s + 0x7d6) = *(undefined1 *)(iVar3 + 0x3e);
+        *(undefined1 *)(param_1_s + 0x7d7) = *(undefined1 *)(iVar3 + 0x3f);
     }
-    sub_DllBattle_0007B8AC(*(undefined4 *)(param_1 + 0x14));
-    (**(code **)(**(int **)(param_1 + 0x14) + 0x34))(*(int **)(param_1 + 0x14));
+    sub_DllBattle_0007B8AC(*(undefined4 *)(param_1_s + 0x14));
+    (**(code **)(**(int **)(param_1_s + 0x14) + 0x34))(*(int **)(param_1_s + 0x14));
     return uVar8;
 }
 

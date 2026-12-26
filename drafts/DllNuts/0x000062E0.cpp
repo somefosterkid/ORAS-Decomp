@@ -149,11 +149,14 @@ extern "C" s32 sub_DllNuts_000062E0(Unk_DllNuts_vtable_0000E704 *self) {
     u32 var_r0;
     Unk_DllNuts_Part *temp_r1_3;
     Unk_DllNuts_Part *temp_r1_3_c;
-
     sub_DllNuts_00004C80(self->m_part6c, 0);
     f32 speed = 1.0f;
-    if (self->m_params.m_34 == 3) goto block_5;
-    if ((s32) self->m_params.m_38 > 0) goto block_6;
+    if (self->m_params.m_34 == 3) {
+        goto block_5;
+    }
+    if ((s32) self->m_params.m_38 > 0) {
+        goto block_6;
+    }
 block_2:
     sub_DllNuts_00000188(speed);
     temp_r5 = self->m_part74;
@@ -161,24 +164,30 @@ block_2:
     sub_DllNuts_00000540(M2C_FIELD(temp_r5, s32 *, 0xC));
     temp_r0 = self->m_part74;
     temp_r1 = M2C_FIELD(temp_r0, u32 *, 0x184);
-    if (temp_r1 == -1U) goto block_13;
-    if (temp_r1 >= 0xAU) goto block_13;
+    if (temp_r1 == -1U) {
+        goto block_13;
+    }
+    if (temp_r1 >= 0xAU) {
+        goto block_13;
+    }
     var_r1 = ((Unk_DllNuts_Part *) &M2C_FIELD(temp_r0, u8 *, (temp_r1 * 0x24) + 0x1C));
     goto block_14;
 block_5:
-    if ((s32) self->m_params.m_3c <= 0) goto block_2;
+    if ((s32) self->m_params.m_3c <= 0) {
+        goto block_2;
+    }
 block_6:
     if (!(self->m_id58 == 3)) {
-      var_r0 = self->m_params.m_38 - 1;
-      self->m_params.m_38 = var_r0;
-      if (!((s32) var_r0 > 0)) {
-        var_r0 = 0;
-      }
-      self->m_params.m_38 = var_r0;
+        var_r0 = self->m_params.m_38 - 1;
+        self->m_params.m_38 = var_r0;
+        if (!((s32) var_r0 > 0)) {
+            var_r0 = 0;
+        }
+        self->m_params.m_38 = var_r0;
     }
     p21c = (u32 *) ((u8 *) self->m_part7c + 0x21C);
     temp_r5_2 = self->m_part70;
-    sub_DllNuts_00004B10(temp_r5_2, 0, *p21c, *((s8 *) p21c + 0xC));
+    sub_DllNuts_00004B10(temp_r5_2, 0, *p21c);
     sub_DllNuts_000001E0(M2C_FIELD(temp_r5_2, s32 *, 0xC), sub_DllNuts_000001D8(M2C_FIELD(M2C_FIELD(temp_r5_2, u8 **, 0x14), s32 *, 0x18), 1), M2C_FIELD(M2C_FIELD(temp_r5_2, u8 **, 0x14), s32 *, 0x1C));
     sub_DllNuts_00000540(M2C_FIELD(temp_r5_2, s32 *, 0xC));
     temp_r5_3 = self->m_part74;
@@ -186,8 +195,12 @@ block_6:
     sub_DllNuts_00000540(M2C_FIELD(temp_r5_3, s32 *, 0xC));
     temp_r0_2 = self->m_part74;
     temp_r1_2 = M2C_FIELD(temp_r0_2, u32 *, 0x184);
-    if (temp_r1_2 == -1U) goto block_29;
-    if (temp_r1_2 >= 0xAU) goto block_29;
+    if (temp_r1_2 == -1U) {
+        goto block_29;
+    }
+    if (temp_r1_2 >= 0xAU) {
+        goto block_29;
+    }
     var_r1_2 = ((Unk_DllNuts_Part *) &M2C_FIELD(temp_r0_2, u8 *, (temp_r1_2 * 0x24) + 0x1C));
     goto block_30;
 block_13:
@@ -198,32 +211,42 @@ block_14:
     sub_DllNuts_00000540(M2C_FIELD(temp_r5_4, s32 *, 0xC));
     temp_r0_3 = self->m_part84;
     if (!(M2C_FIELD(temp_r0_3, s32 *, 0x30) != -1)) {
-      M2C_FIELD(temp_r0_3, s32 *, 0x30) = 0;
-      sub_DllNuts_000002D8(0x100035, 0, -1, 0);
+        M2C_FIELD(temp_r0_3, s32 *, 0x30) = 0;
+        sub_DllNuts_000002D8(0x100035, 0, -1, 0);
     }
     temp_r0_4 = self->m_part84;
     if (!(M2C_FIELD(temp_r0_4, s32 *, 0x5C) != -1)) {
-      M2C_FIELD(temp_r0_4, s32 *, 0x5C) = 0;
-      sub_DllNuts_000002D8(0x100035, 0, -1, 0);
+        M2C_FIELD(temp_r0_4, s32 *, 0x5C) = 0;
+        sub_DllNuts_000002D8(0x100035, 0, -1, 0);
     }
     temp_r0_5 = self->m_part84;
     if (!(M2C_FIELD(temp_r0_5, s32 *, 0x88) != -1)) {
-      { s32 *at_2 = &M2C_FIELD(temp_r0_5, s32 *, 0x88); *at_2 = 0; }
-      sub_DllNuts_000002D8(0x100035, 0, -1, 0);
+        {
+            s32 *at_2 = &M2C_FIELD(temp_r0_5, s32 *, 0x88);
+            *at_2 = 0;
+        }
+        sub_DllNuts_000002D8(0x100035, 0, -1, 0);
     }
     sub_DllNuts_00004CCC(self->m_part84, 2);
     temp_r0_6 = self->m_part84;
-    if (M2C_FIELD(temp_r0_6, s32 *, 0x30) != 0xA) goto block_42;
+    if (M2C_FIELD(temp_r0_6, s32 *, 0x30) != 0xA) {
+        goto block_42;
+    }
     sub_DllNuts_000003E8(M2C_FIELD(temp_r0_6, s32 *, 0xC), 0, 1);
     if (!(self->m_id58 == 3)) {
-      temp_r5_5 = self->m_part70;
-      { int k0 = 1; unsigned int k1 = 0U; int k2 = 0; sub_DllNuts_00004B10(temp_r5_5, k0, k1, k2);
-       }sub_DllNuts_000001E0(M2C_FIELD(temp_r5_5, s32 *, 0xC), sub_DllNuts_000001D8(M2C_FIELD(M2C_FIELD(temp_r5_5, u8 **, 0x14), s32 *, 0x18), 1), M2C_FIELD(M2C_FIELD(temp_r5_5, u8 **, 0x14), s32 *, 0x1C));
-      sub_DllNuts_00000540(M2C_FIELD(temp_r5_5, s32 *, 0xC));
-      if (M2C_FIELD(self->m_part70, u8 *, 0x1C) == 1) {
-        return 4;
-      }
-      return 3;
+        temp_r5_5 = self->m_part70;
+        {
+            int k0 = 1;
+            unsigned int k1 = 0U;
+            int k2 = 0;
+            sub_DllNuts_00004B10(temp_r5_5, k0, k1, k2);
+        }
+        sub_DllNuts_000001E0(M2C_FIELD(temp_r5_5, s32 *, 0xC), sub_DllNuts_000001D8(M2C_FIELD(M2C_FIELD(temp_r5_5, u8 **, 0x14), s32 *, 0x18), 1), M2C_FIELD(M2C_FIELD(temp_r5_5, u8 **, 0x14), s32 *, 0x1C));
+        sub_DllNuts_00000540(M2C_FIELD(temp_r5_5, s32 *, 0xC));
+        if (M2C_FIELD(self->m_part70, u8 *, 0x1C) == 1) {
+            return 4;
+        }
+        return 3;
     }
     sub_DllNuts_000002D8(0x10001A, 0, -1, 0);
     return 4;
@@ -237,8 +260,8 @@ block_30:
     sub_DllNuts_000009E8((Unk_DllNuts_this_00000750 *) self->m_part80, (s32) temp_r5_7, *p21c);
     sub_DllNuts_00004CCC(self->m_part84, 1);
     if (!(self->m_id58 != 3)) {
-      var_r0_2 = 0;
-      goto loop_35;
+        var_r0_2 = 0;
+        goto loop_35;
     }
     goto block_41;
 loop_35:
@@ -246,8 +269,10 @@ loop_35:
     temp_r1_3 = ((Unk_DllNuts_Part *) &M2C_FIELD(temp_r5_7, u8 *, (var_r0_2_t70 * 0x2C)));
     temp_r1_3_c = temp_r1_3;
     if (!(M2C_FIELD(temp_r1_3_c, u8 *, 0x24) != 5)) {
-      if (M2C_FIELD(temp_r1_3_c, u8 *, 0x28) != 1) goto block_38;
-      goto block_39;
+        if (M2C_FIELD(temp_r1_3_c, u8 *, 0x28) != 1) {
+            goto block_38;
+        }
+        goto block_39;
     }
 block_38:
     goto block_40;
@@ -256,7 +281,9 @@ block_39:
     self->m_params.m_3c -= 1;
 block_40:
     var_r0_2 += 1;
-    if ((s32) var_r0_2 < 0xA) goto loop_35;
+    if ((s32) var_r0_2 < 0xA) {
+        goto loop_35;
+    }
 block_41:
     temp_r4 = self->m_part88;
     sub_DllNuts_000049C8(temp_r4, 0);

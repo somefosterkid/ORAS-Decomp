@@ -10,7 +10,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllSangoZukan_000002E0(...);
-extern "C" int sub_DllSangoZukan_00000408(...);
 extern "C" int sub_DllSangoZukan_000005D8(...);
 extern "C" int sub_DllSangoZukan_00000640(...);
 extern "C" int sub_DllSangoZukan_00000AA0(...);
@@ -71,7 +70,16 @@ static inline u8 ihget_goZukan_0001CDB0_0_c(int p) { return M2C_FIELD(p, u8 *, 0
 static inline undefined4 ihget_goZukan_0001CDB0_1_c(int p) { return *(undefined4 *)(p + 0x18); }
 static inline undefined4 ihget_goZukan_0001CDB0_2_c(int p) { return *(undefined4 *)(p + 0x40); }
 static inline byte ihget_goZukan_0001CDB0_3_c(int p) { return *(byte *)(p + 0xe0); }
+extern "C" s32 sub_DllSangoZukan_00000408(...);
 extern "C" void sub_DllSangoZukan_0001CDB0(Unk_DllSangoZukan_vtable_00030C80 *param_1) {
+    u8 *param_1_tt = (u8 *)param_1;
+    u8 *temp_r0_3;
+    u8 *temp_r0_4;
+    u8 *temp_r0_5;
+    u8 *temp_r1_2;
+    u8 *temp_r1_3;
+    u8 *temp_r1_4;
+    u8 *param_1_t = (u8 *)param_1;
     Unk_DllSangoZukan_vtable_00030C80 *param_1_c = param_1;
     undefined1 auStack_44[48];
     int iVar2 = sub_DllSangoZukan_000002E0(param_1_c->m_3c,0x9e);
@@ -93,12 +101,17 @@ extern "C" void sub_DllSangoZukan_0001CDB0(Unk_DllSangoZukan_vtable_00030C80 *pa
         } while ((int)uVar5 < 2);
         iStack_48 = (s8)(iStack_48 + 1);
     } while (iStack_48 < 7);
-    iVar2 = *(int *)((int)param_1_c->m_18 + 0x34);
-    sub_DllSangoZukan_00000408 (*(undefined4 *)(*(int *)((int)param_1_c->m_18 + 0x1c) + 0x54),param_1_c->m_38,0x88, *(undefined4 *)(iVar2 + (uint)ihget_goZukan_0001CDB0_3_c(iVar2) * 4 + 0xc),0x7d);
-    iVar2 = *(int *)((int)param_1_c->m_18 + 0x34);
-    sub_DllSangoZukan_00000408 (*(undefined4 *)(*(int *)((int)param_1_c->m_18 + 0x1c) + 0x54),param_1_c->m_38,0x8c, *(undefined4 *)(iVar2 + (uint)ihget_goZukan_0001CDB0_3_c(iVar2) * 4 + 0xc),0x7e);
-    iVar2 = *(int *)((int)param_1_c->m_18 + 0x34);
-    sub_DllSangoZukan_00000408 (*(undefined4 *)(*(int *)((int)param_1_c->m_18 + 0x1c) + 0x54),param_1_c->m_38,0x67, *(undefined4 *)(iVar2 + (uint)ihget_goZukan_0001CDB0_3_c(iVar2) * 4 + 0xc),0x14);
-    return;
+    temp_r1_2 = M2C_FIELD(param_1_tt, u8 **, 0x18);
+    temp_r0_3 = M2C_FIELD(temp_r1_2, u8 **, 0x34);
+    u8 *e_p2 = temp_r0_3 + (M2C_FIELD(temp_r0_3, u8 *, 0xE0) * 4);
+    sub_DllSangoZukan_00000408(M2C_FIELD(M2C_FIELD(temp_r1_2, u8 **, 0x1C), s32 *, 0x54), M2C_FIELD(param_1_t, s32 *, 0x38), 0x88, M2C_FIELD(e_p2, s32 *, 0xC), 0x7D);
+    temp_r1_3 = M2C_FIELD(param_1_t, u8 **, 0x18);
+    temp_r0_4 = M2C_FIELD(temp_r1_3, u8 **, 0x34);
+    u8 *e_p3 = temp_r0_4 + (M2C_FIELD(temp_r0_4, u8 *, 0xE0) * 4);
+    sub_DllSangoZukan_00000408(M2C_FIELD(M2C_FIELD(temp_r1_3, u8 **, 0x1C), s32 *, 0x54), M2C_FIELD(param_1_t, s32 *, 0x38), 0x8C, M2C_FIELD(e_p3, s32 *, 0xC), 0x7E);
+    temp_r1_4 = M2C_FIELD(param_1_t, u8 **, 0x18);
+    temp_r0_5 = M2C_FIELD(temp_r1_4, u8 **, 0x34);
+    u8 *e_p4 = temp_r0_5 + (M2C_FIELD(temp_r0_5, u8 *, 0xE0) * 4);
+    sub_DllSangoZukan_00000408(M2C_FIELD(M2C_FIELD(temp_r1_4, u8 **, 0x1C), s32 *, 0x54), M2C_FIELD(param_1_t, s32 *, 0x38), 0x67, M2C_FIELD(e_p4, s32 *, 0xC), 0x14);
 }
 

@@ -17,9 +17,12 @@ extern "C" int sub_DllField_0007EB9C(int *param_1)
   int iVar2_c;
   int iVar3;
   int iVar4;
+  int iVar5;
   
   iVar1 = *param_1;
-  iVar2 = sub_DllField_00004328(iVar1 + 0x1a420);
+  iVar5 = iVar1 + 0x1a000;
+  iVar5 = iVar5 + 0x420;
+  iVar2 = sub_DllField_00004328(iVar5);
   iVar2_c = iVar2;
   iVar4 = 0;
   if (0 < iVar2_c) {

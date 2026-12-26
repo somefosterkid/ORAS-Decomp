@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x0036EA14 sub_main_0036EA14
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -90,6 +91,7 @@ extern "C" s32 **sub_main_0014E424(s32 **, u8 **, int, int);
 extern s32 data_005DD5FC;
 
 extern "C" s32 sub_main_0036EA14(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+    s32 arg2_c = arg2;
     u32 uninit_r7;
     s32 **temp_r0;
     s32 **temp_r1;
@@ -123,9 +125,11 @@ extern "C" s32 sub_main_0036EA14(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3, s32 ar
     }
     flags_v = (s32)((uninit_r7 & ~0xFFu) | var_r0);
     {
-        int k0 = 0x54;
-        var_r0_2 = sub_main_0012BB30(arg1, k0, 0 - M2C_FIELD(*arg1, s32 (**)(u8 **), 0x1C)(arg1), 1);
+        u8 ** arg1_in = arg1;
+        s32 arg10_1 = 0x54;
+        var_r0_2 = sub_main_0012BB30(arg1_in, arg10_1, 0 - M2C_FIELD(*arg1_in, s32 (**)(u8 **), 0x1C)(arg1_in), 1);
     }
+    u8 *arg0_in1 = arg0;
     if (var_r0_2 != 0) {
         {
             const s32 &k = 0;
@@ -134,8 +138,8 @@ extern "C" s32 sub_main_0036EA14(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3, s32 ar
         M2C_FIELD(var_r0_2, s32 **, 0) = &data_005DD5FC;
         M2C_FIELD(var_r0_2, s32 *, 0x4C) = 0;
         M2C_FIELD(var_r0_2, s8 *, 0x50) = 0;
-        M2C_FIELD(var_r0_2, s32 *, 0x30) = arg2;
-        M2C_FIELD(var_r0_2, u8 **, 0x28) = arg0;
+        M2C_FIELD(var_r0_2, s32 *, 0x30) = arg2_c;
+        M2C_FIELD(var_r0_2, u8 **, 0x28) = arg0_in1;
         M2C_FIELD(((s32 **)((u8 *)(var_r0_2) + 0x28)), s32 *, 4) = (s32) (flags_v);
         temp_r1 = (s32 **)((u8 *)(var_r0_2) + 0x34);
         M2C_FIELD(var_r0_2, f32 *, 0x34) = temp_s16;
@@ -145,7 +149,7 @@ extern "C" s32 sub_main_0036EA14(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3, s32 ar
         M2C_FIELD(temp_r1, f32 *, 0x10) = temp_s20;
         M2C_FIELD(temp_r1, f32 *, 0x14) = temp_s21;
     }
-    M2C_FIELD(arg0, s32 ***, 4) = var_r0_2;
+    M2C_FIELD(arg0_in1, s32 ***, 4) = var_r0_2;
     sub_main_00139C5C(var_r0_2, arg8);
     return 1;
 }

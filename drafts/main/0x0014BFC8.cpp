@@ -111,6 +111,7 @@ extern "C" void sub_main_0014BFC8(u8 *arg0, u8 *arg1) {
     s32 *var_ip;
     u16 temp_r7;
     u16 temp_r7_2;
+    u16 temp_r7_2_c;
     u32 temp_r0_10;
     u32 temp_r1_2;
     u32 temp_r2;
@@ -382,7 +383,8 @@ block_105:
         temp_r1_3 = M2C_FIELD(temp_r0_9, u8 **, 8);
         temp_r2_2 = M2C_FIELD(temp_r0_9, u32 *, 0x28);
         temp_r7_2 = M2C_FIELD(temp_r1_3, u16 *, 4);
-        if (!((u32) temp_r7_2 <= temp_r2_2)) {
+        temp_r7_2_c = temp_r7_2;
+        if (!((u32) temp_r7_2_c <= temp_r2_2)) {
             var_r3 = M2C_FIELD(temp_r1_3, u8 * *, 0) + (temp_r2_2 << 6);
             if (M2C_FIELD(var_r3, u8 *, 4) != 0) {
                 goto block_109;
@@ -391,7 +393,7 @@ block_105:
         var_r3 = 0;
 block_109:
         temp_r0_10 = M2C_FIELD(temp_r0_9, u32 *, 0x30);
-        if ((u32) temp_r7_2 <= temp_r0_10) {
+        if ((u32) temp_r7_2_c <= temp_r0_10) {
             goto block_95;
         }
         var_r0 = M2C_FIELD(temp_r1_3, u8 * *, 0) + (temp_r0_10 << 6);

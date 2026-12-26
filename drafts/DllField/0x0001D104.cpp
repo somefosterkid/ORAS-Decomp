@@ -47,6 +47,7 @@ static __forceinline Vec3 MakeVec3(f32 x, f32 y, f32 z) {
 static __forceinline Vec3 VecAdd(const Vec3 &a, const Vec3 &b) { return MakeVec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 static __forceinline Vec3 VecScale(const Vec3 &a, f32 s) { return MakeVec3(a.x * s, a.y * s, a.z * s); }
 
+static __forceinline void Part1(Unk_DllField_CamState *obj1, Unk_DllField_this_0001CE84 *self_1) { { const Vec3Init angle ( obj1-> m_2C , obj1-> m_30 , obj1-> m_34 ) ; sub_main_003F0AA4 ( & obj1-> m_rot , 0 , & angle , 1 , & data_000EB918 ) ; } sub_DllField_0001CED4 ( self_1 ) ; }
 extern "C" void sub_DllField_0001D104(Unk_DllField_this_0001CE84 *self, Unk_DllField_vtable_00107604 *arg1,
                                      Unk_DllField_flow_0001BBFC_A2 *arg2, Unk_DllField_CamTarget *target, f32 dt, s32 frame) {
     if (self->m_4 != -1) {
@@ -80,65 +81,61 @@ extern "C" void sub_DllField_0001D104(Unk_DllField_this_0001CE84 *self, Unk_DllF
             const Vec3 *old_at = &old;
             sub_DllField_0002A444(&self->m_21C, &self->m_state.m_pos, &self->m_68, old_at, &self->m_E8, self->m_3E8, self->m_4, speed, dt);
         }
-        f32 dt_in = dt;
         {
             const Vec3 aim = VecAdd(self->m_1B8, sub_DllField_00000B80(self->m_270, self->m_248));
             const Vec3 *aim_at = &aim;
             sub_DllField_0008C114(&self->m_state.m_pos, aim_at);
         }
-        sub_DllField_0002A328(&self->m_18C, &self->m_state.m_pos, &self->m_1B8, &old, self->m_4, dt_in);
-        sub_DllField_00027E10(&self->m_2C0, &self->m_state.m_pos, &prev.m_pos, &self->m_68, &self->m_17C.x, &self->m_E8, self->m_4, dt_in);
+        sub_DllField_0002A328(&self->m_18C, &self->m_state.m_pos, &self->m_1B8, &old, self->m_4, dt);
+        sub_DllField_00027E10(&self->m_2C0, &self->m_state.m_pos, &prev.m_pos, &self->m_68, &self->m_17C.x, &self->m_E8, self->m_4, dt);
         Unk_DllField_vtable_00107604 * arg1_in_2 = arg1;
         const s32 first = self->m_178 == 1;
         Vec3 hit;
-        Unk_DllField_vtable_00107604 * arg1_in = arg1_in_2;
-        if (sub_DllField_00025B8C(&self->m_354, &hit, &self->m_68, &self->m_21C, &work, &self->m_state.m_pos, &prev.m_20, first, self->m_4, dt_in)) {
+        if (sub_DllField_00025B8C(&self->m_354, &hit, &self->m_68, &self->m_21C, &work, &self->m_state.m_pos, &prev.m_20, first, self->m_4, dt)) {
             sub_DllField_0001C134(&self->m_state.m_pos, &hit);
             sub_DllField_0002A774(&self->m_21C, &self->m_state.m_14, &self->m_1B8);
             sub_DllField_00000F00(&self->m_18C, self->m_state.m_38);
         }
         self->m_state.m_34 = 0.0f;
+        Part1(&self->m_state, self);
         {
-            const Vec3Init angle(self->m_state.m_2C, self->m_state.m_30, self->m_state.m_34);
-            sub_main_003F0AA4(&self->m_state.m_rot, 0, &angle, 1, &data_000EB918);
-        }
-        sub_DllField_0001CED4(self);
-        Mtx34 mtx;
-        mtx.m[0][0] = self->m_state.m_rot.m[0][0];
-        mtx.m[0][1] = self->m_state.m_rot.m[0][1];
-        mtx.m[0][2] = self->m_state.m_rot.m[0][2];
-        mtx.m[0][3] = self->m_state.m_pos.x;
-        mtx.m[1][0] = self->m_state.m_rot.m[1][0];
-        mtx.m[1][1] = self->m_state.m_rot.m[1][1];
-        mtx.m[1][2] = self->m_state.m_rot.m[1][2];
-        mtx.m[1][3] = self->m_state.m_pos.y;
-        mtx.m[2][0] = self->m_state.m_rot.m[2][0];
-        mtx.m[2][1] = self->m_state.m_rot.m[2][1];
-        mtx.m[2][2] = self->m_state.m_rot.m[2][2];
-        mtx.m[2][3] = self->m_state.m_pos.z;
-        sub_DllField_00025504(&self->m_354, &mtx, &prev, &work, first, self->m_4, dt_in);
-        {
-            Vec3 pos;
-            pos.x = mtx.m[0][3];
-            pos.y = mtx.m[1][3];
-            pos.z = mtx.m[2][3];
-            const Vec3 dir = MakeVec3(mtx.m[0][2], mtx.m[1][2], mtx.m[2][2]);
-            Vec3 up;
-            up.x = mtx.m[0][1];
-            up.y = mtx.m[1][1];
-            up.z = mtx.m[2][1];
-            const f32 dist = self->m_state.m_38;
-            const Vec3 at = VecAdd(pos, VecScale(dir, dist));
-            sub_DllField_00000ED0(arg1_in, &pos);
-            sub_DllField_00000ED8(arg1_in, &at);
-            sub_DllField_00000EE0(arg1_in, &up);
-            sub_DllField_00000EE8(arg1_in, self->m_state.m_fovy);
+            Mtx34 mtx;
+            mtx.m[0][0] = self->m_state.m_rot.m[0][0];
+            mtx.m[0][1] = self->m_state.m_rot.m[0][1];
+            mtx.m[0][2] = self->m_state.m_rot.m[0][2];
+            mtx.m[0][3] = self->m_state.m_pos.x;
+            mtx.m[1][0] = self->m_state.m_rot.m[1][0];
+            mtx.m[1][1] = self->m_state.m_rot.m[1][1];
+            mtx.m[1][2] = self->m_state.m_rot.m[1][2];
+            mtx.m[1][3] = self->m_state.m_pos.y;
+            mtx.m[2][0] = self->m_state.m_rot.m[2][0];
+            mtx.m[2][1] = self->m_state.m_rot.m[2][1];
+            mtx.m[2][2] = self->m_state.m_rot.m[2][2];
+            mtx.m[2][3] = self->m_state.m_pos.z;
+            sub_DllField_00025504(&self->m_354, &mtx, &prev, &work, first, self->m_4, dt);
+            {
+                Vec3 pos;
+                pos.x = mtx.m[0][3];
+                pos.y = mtx.m[1][3];
+                pos.z = mtx.m[2][3];
+                const Vec3 dir = MakeVec3(mtx.m[0][2], mtx.m[1][2], mtx.m[2][2]);
+                Vec3 up;
+                up.x = mtx.m[0][1];
+                up.y = mtx.m[1][1];
+                up.z = mtx.m[2][1];
+                const f32 dist = self->m_state.m_38;
+                const Vec3 at = VecAdd(pos, VecScale(dir, dist));
+                sub_DllField_00000ED0(arg1_in_2, &pos);
+                sub_DllField_00000ED8(arg1_in_2, &at);
+                sub_DllField_00000EE0(arg1_in_2, &up);
+                sub_DllField_00000EE8(arg1_in_2, self->m_state.m_fovy);
+            }
         }
         f32 near = 4.0f;
         if (!first) {
             near = 7.0f;
         }
-        sub_DllField_00000F98(arg1_in, near);
+        sub_DllField_00000F98(arg1_in_2, near);
         self->m_4 = 1;
     }
 }

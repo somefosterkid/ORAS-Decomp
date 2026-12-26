@@ -100,7 +100,7 @@ extern "C" void sub_DllField_000A7388(u8 *arg0, u8 *arg1) {
     s32 *var_r0_3;
     s8 var_r0;
     u8 temp_r0;
-    u8 temp_r0_2;
+    s8 temp_r0_2;
     u8 temp_r6;
 
     if (M2C_FIELD(arg1, u8 *, 0) == 9) goto block_8;

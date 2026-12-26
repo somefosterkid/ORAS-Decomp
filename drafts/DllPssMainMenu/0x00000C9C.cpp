@@ -1,10 +1,8 @@
 //! DllPssMainMenu:0x00000C9C sub_DllPssMainMenu_00000C9C
 #include "types.h"
-#include "DllPssMainMenu/Unk_DllPssMainMenu_vtable_000033D0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-typedef double f64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -27,8 +25,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -87,9 +84,11 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" s32 sub_DllPssMainMenu_000001C8(s32);
 
-extern "C" void sub_DllPssMainMenu_00000C9C(Unk_DllPssMainMenu_vtable_000033D0 *arg0) {
-    M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0x20), s8 *, 0xD) = 0xB;
-    (*(s8 *)&arg0->m_25) = 1;
-    (*(s8 *)&arg0->m_26) = 0;
-    sub_DllPssMainMenu_000001C8((*(s32 *)&arg0->m_4));
+static __forceinline void Part1(u8 **g_20_1, u8 *obj1) { M2C_FIELD ( ( * g_20_1 ) , s8 * , 0xD ) = 0xB ; M2C_FIELD ( obj1 , s8 * , 0x25 ) = 1 ; M2C_FIELD ( obj1 , s8 * , 0x26 ) = 0 ; }
+extern "C" void sub_DllPssMainMenu_00000C9C(u8 *arg0) {
+    {
+        u8 * *g_20 = &M2C_FIELD(arg0, u8 **, 0x20);
+        Part1(g_20, arg0);
+        sub_DllPssMainMenu_000001C8(M2C_FIELD(arg0, s32 *, 4));
+    }
 }

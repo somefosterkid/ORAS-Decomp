@@ -16,11 +16,6 @@ typedef unsigned long long u64;
 
 
 /* Unknown types */
-typedef s32 M2C_UNK;
-typedef s8  M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 
 /* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -47,8 +42,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -91,7 +84,6 @@ extern "C" s32 sub_main_0038CFB8(s32, s32, s32);
 
 
 
-static inline void SetV(u8 **o, int n, s32 v) { M2C_FIELD(*o, s32 (**)(u8 **, s32, s32), 0xC0)(o, n, v); }
 extern "C" void sub_main_004792D0(u8 *arg0, u32 arg1, u32 arg2, s32 arg3, s32 arg4) {
     u8 **temp_r0;
     u8 **temp_r0_2;
@@ -122,7 +114,12 @@ extern "C" void sub_main_004792D0(u8 *arg0, u32 arg1, u32 arg2, s32 arg3, s32 ar
         M2C_FIELD(arg0, s8 *, 0x28) = (s8) arg4;
         temp_r0 = M2C_FIELD(arg0, u8 ***, 0x114);
         M2C_FIELD(*temp_r0, s32 (**)(u8 **, s32, s32), 0xC0)(temp_r0, 0, M2C_FIELD((arg0 + (M2C_FIELD(arg0, u8 *, 0x1A) * 4)), s32 *, 0x120));
-        SetV(M2C_FIELD(arg0, u8 ***, 0x114), 1, M2C_FIELD((arg0 + (M2C_FIELD(arg0, u8 *, 0x19) * 4)), s32 *, 0x134));
+        u32 idx = M2C_FIELD(arg0, u8 *, 0x19);
+        temp_r0_2 = M2C_FIELD(arg0, u8 ***, 0x114);
+        u8 *vt = *temp_r0_2;
+        u8 *elem = arg0 + idx * 4;
+        s32 slot = M2C_FIELD(elem, s32 *, 0x134);
+        M2C_FIELD(vt, s32 (**)(u8 **, s32, s32), 0xC0)(temp_r0_2, 1, slot);
         temp_r0_3 = M2C_FIELD(arg0, u8 ***, 0x114);
         M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32, f32), 0xD4)(temp_r0_3, 0, 1.0f);
         temp_r0_4 = M2C_FIELD(arg0, u8 ***, 0x114);

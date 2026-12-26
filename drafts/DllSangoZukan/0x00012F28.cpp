@@ -81,7 +81,7 @@ static __forceinline void SetIcon(Unk_ZukanGfx *gfx, Unk_ZukanLayout *layout, u3
         {
             p->SetVisible(true);
             nw::lyt::Material *material = sub_DllSangoZukan_00000AA0(layout, pane);
-            Unk_Rec20_DllSangoZukan_00000640 rec;
+            __align(8) Unk_Rec20_DllSangoZukan_00000640 rec;
             sub_DllSangoZukan_00000640(&rec, sub_DllSangoZukan_000005D8(gfx->m_18, gfx->m_3c), 0xd);
             sub_DllSangoZukan_00018F08(material, slot, &rec);
             break;

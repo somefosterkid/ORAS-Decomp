@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -107,6 +105,8 @@ extern "C" void sub_main_0035F178(u8 *obj) {
 loop_1:
     temp_r7 = obj + (var_r4 * 0x14);
     temp_r5 = temp_r7 + 0x48;
+    u8 *temp_r5_s2 = temp_r5;
+    u8 *temp_r5_s = temp_r5;
     if (M2C_FIELD(temp_r7, u8 *, 0x56) == 1) {
         goto block_4;
     }
@@ -120,8 +120,8 @@ block_4:
         goto block_12;
     }
     M2C_FIELD(*(M2C_FIELD(obj, u8 ***, 0x44)), s32 (**)(u8 **, u32, u8 *, s32), 8)((M2C_FIELD(obj, u8 ***, 0x44)), var_r4, temp_r5, 0);
-    M2C_FIELD(temp_r5, s8 *, 0xE) = 0;
-    M2C_FIELD(temp_r5, u8 *, 0xF) = 1U;
+    M2C_FIELD(temp_r5_s2, s8 *, 0xE) = 0;
+    M2C_FIELD(temp_r5_s2, u8 *, 0xF) = 1U;
 block_6:
     temp_r0_3 = M2C_FIELD(obj, u8 ***, 0x44);
     if (M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, u32), 0xC)(temp_r0_3, var_r4) == 0) {
@@ -134,8 +134,8 @@ block_6:
     const s32 &k_2 = 0;
     u8 * obj_in = obj;
     sub_main_0041F064(M2C_FIELD(obj_in, u8 ***, 0x44), arg2_1, sub_main_004C8C88(M2C_FIELD(obj_in, u8 **, 0xC), temp_r8->m_4), k, k_2);
-    M2C_FIELD(temp_r5, u8 *, 0xF) = 0U;
-    if ((temp_r0_4 = M2C_FIELD(temp_r5, u8 *, 0xC)) == 4) {
+    M2C_FIELD(temp_r5_s2, u8 *, 0xF) = 0U;
+    if ((temp_r0_4 = M2C_FIELD(temp_r5_s, u8 *, 0xC)) == 4) {
         goto block_10;
     }
     if (temp_r0_4 == 5) {

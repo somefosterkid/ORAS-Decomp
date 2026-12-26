@@ -107,7 +107,7 @@ extern "C" s32 sub_DllFieldEventScreenEffect_00000240(void* p, void* obj, u32 a)
 extern "C" s32 sub_DllFieldEventScreenEffect_00000248(u8 **);
 extern "C" s32 sub_DllFieldEventScreenEffect_00000250(u32 a, u32 b, u32 c);
 extern "C" s32 sub_DllFieldEventScreenEffect_00000258(...);
-extern "C" s32 sub_DllFieldEventScreenEffect_00000260(void* allocation);
+extern "C" s32 sub_DllFieldEventScreenEffect_00000260(void);
 extern "C" s32 sub_DllFieldEventScreenEffect_00000268(void* p, s32 *);
 static s32 sub_DllFieldEventScreenEffect_00000320_body(u8 *arg0, u8 *arg1, s32 k0) {
     struct { f32 sp14; u8 **sp18; f32 sp1C; f32 sp20; f32 sp24; f32 sp28; } spf_14;
@@ -153,7 +153,7 @@ static s32 sub_DllFieldEventScreenEffect_00000320_body(u8 *arg0, u8 *arg1, s32 k
     u8 **var_r0_4;
     u8 *temp_r6;
     u8 *temp_r6_2;
-    temp_r0 = M2C_FIELD(arg0, u32 *, 0x18);
+    { s32 arg2_2 = 0x18; temp_r0 = M2C_FIELD(arg0, u32 *, arg2_2); }
     switch (temp_r0) {
     case 0:
         goto sw0_0;
@@ -222,7 +222,8 @@ block_15:
             if (var_r5 < 3U) {
                 goto loop_12;
             }
-            var_r0_2 = sub_DllFieldEventScreenEffect_00000188(0x10, M2C_FIELD(arg0, void **, 0x34));
+            void * held1 = M2C_FIELD(arg0, void **, 0x34);
+            var_r0_2 = sub_DllFieldEventScreenEffect_00000188(0x10, held1);
             if (!(var_r0_2 == 0)) {
                 var_r0_2 = sub_DllFieldEventScreenEffect_000001F0();
             }
@@ -343,7 +344,7 @@ sw0_4:
         var_r5_2 += 1;
     } while (var_r5_2 < 3U);
     if (!(M2C_FIELD(arg0, s32 *, 0x5C) == 0)) {
-        sub_DllFieldEventScreenEffect_00000260(0);
+        sub_DllFieldEventScreenEffect_00000260();
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     }
     temp_r0_14 = M2C_FIELD(arg0, u8 ***, 0x3C);

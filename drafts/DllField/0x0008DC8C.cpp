@@ -109,7 +109,7 @@ extern "C" u8 sub_DllField_0008DC8C(FieldMoveQuery *self, FieldMoveActor *actor,
         px = sub_DllField_000010F0(Abs(px), 18.0f);
         pz = sub_DllField_000010F0(Abs(pz), 18.0f);
         px = Abs(9.0f - px);
-        pz = Abs(9.0f - pz);
+        { f32 rc = Abs(9.0f - pz); pz = rc; }
         if (side == 0) {
             if (diag & 0x10) {
                 if ((mask & 1) && pz > data_DllField_000F1000[4]) {

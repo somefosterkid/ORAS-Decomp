@@ -153,9 +153,9 @@ extern "C" void _Z12sub_003A00AC24Unk_main_vtable_005DDA9C(u8 *arg0) {
     s32 w0 = M2C_FIELD(temp_r6_in, s32 *, 0);
     s32 w1 = M2C_FIELD(temp_r6_in, s32 *, 4);
     s32 w2 = M2C_FIELD(temp_r6_in, s32 *, 8);
-    M2C_FIELD(temp_r0_5_in, s32 *, 0xC) = w0;
+    { s32 *g_c = &M2C_FIELD(temp_r0_5_in, s32 *, 0xC); (*g_c) = w0;
     M2C_FIELD(temp_r0_5_in, s32 *, 0x1C) = w1;
     M2C_FIELD(temp_r0_5_in, s32 *, 0x2C) = w2;
     M2C_FIELD(temp_r0_5_in, s32 *, 0x3C) |= 0x800;
-    M2C_FIELD(arg0_in_2, Vec3 *, 0x74) = Vec3Init(0.0f, 0.0f, 0.0f);
+    M2C_FIELD(arg0_in_2, Vec3 *, 0x74) = Vec3Init(0.0f, 0.0f, 0.0f); }
 }

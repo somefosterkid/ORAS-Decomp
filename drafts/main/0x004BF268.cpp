@@ -88,6 +88,7 @@ extern "C" f32 sub_main_004BF268(s32 *arg0) {
     s32 var_r2;
     s32 var_r5;
   s32 * arg0_l = arg0;
+    s32 *arg0_l_s = arg0_l;
     int kHeld1 = 1;
 
     var_r5 = 0;
@@ -95,7 +96,7 @@ extern "C" f32 sub_main_004BF268(s32 *arg0) {
     var_r2 = 0;
     var_ip = 2;
 loop_1:
-    if (!((1 << var_r2) & *arg0_l)) {
+    if (!((1 << var_r2) & *arg0_l_s)) {
         goto block_4;
     }
     var_r1 += 1;
@@ -104,8 +105,8 @@ loop_1:
     }
     var_r5 = 1;
 block_4:
-    var_ip -= 1;
     var_r2 += 1;
+    var_ip -= 1;
     if (var_ip != 0) {
         goto loop_1;
     }

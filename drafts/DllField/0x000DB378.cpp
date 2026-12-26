@@ -11,7 +11,8 @@ typedef double f64;
 
 static inline bool InSpan(f32 t, f32 lo, f32 hi) { return lo <= t && t < hi; }
 static inline bool inRange(u8 *p) {
-    return InSpan(M2C_FIELD(p, f32 *, 0x14) - M2C_FIELD(p, f32 *, 0x124), 0.0f, M2C_FIELD(p, f32 *, 0x128));
+    u8 * arg1_2 = p;
+    return InSpan(M2C_FIELD(p, f32 *, 0x14) - M2C_FIELD(p, f32 *, 0x124), 0.0f, M2C_FIELD(arg1_2, f32 *, 0x128));
 }
 
 static inline bool childInRange(u8 *self, u32 n) {

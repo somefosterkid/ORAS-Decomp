@@ -12,9 +12,10 @@ static __forceinline Vec3 *AddTo(Vec3 *o, const Vec3 *a, const Vec3 *b)
     f32 y = a->y + b->y;
     f32 z = a->z + b->z;
     o->x = x;
-    o->y = y;
-    o->z = z;
-    return o;
+    Vec3 *o_in1 = o;
+    o_in1->y = y;
+    o_in1->z = z;
+    return o_in1;
 }
 
 static __forceinline void GetPos(MoveModelBase *m, Vec3 *out)

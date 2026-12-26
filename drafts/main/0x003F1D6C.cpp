@@ -193,9 +193,13 @@ extern "C" bool sub_main_003F1D6C(u8 *obj, u8 *other, void *arg2, void *arg3, f3
         if (HasAll(M2C_FIELD(other, u32 *, 8), 0x1000)) {
             return false;
         }
-        s32 diff = (s32)AbsF(angle - M2C_FIELD(other, f32 *, 0x118));
-        if (diff < 0x24) {
-            if (Probe(obj, other, arg3, &shapeA, &hit)) {
+        u8 * h3 = other;
+        s32 diff = (s32)AbsF(angle - M2C_FIELD(h3, f32 *, 0x118));
+        s32 h2 = diff;
+        s32 h0 = h2;
+        if (h0 < 0x24) {
+            u8 * h1 = other;
+            if (Probe(obj, h1, arg3, &shapeA, &hit)) {
                 return true;
             }
             bool near = true;
@@ -203,7 +207,7 @@ extern "C" bool sub_main_003F1D6C(u8 *obj, u8 *other, void *arg2, void *arg3, f3
                 Unk_Shape38_003F1D6C shapeD;
                 Unk_Shape38_003F1D6C shapeE;
                 s32 x0, z0, x1, z1;
-                Unk_Pos_003F1D6C pos;
+                __align(8) Unk_Pos_003F1D6C pos;
                 sub_main_0019C2E8(&shapeD, M2C_FIELD(ctx, u32 *, 0x7C), ctx);
                 sub_main_0019C2E8(&shapeE, M2C_FIELD(ctx, u32 *, 0x7C), ctx);
                 void * arg1_0 = &shapeE;
@@ -238,7 +242,7 @@ extern "C" bool sub_main_003F1D6C(u8 *obj, u8 *other, void *arg2, void *arg3, f3
         }
         if (HasAll(M2C_FIELD(other, u32 *, 4), 0x800000) && diff < 0x24) {
             u32 index = GetIndex(other);
-            if (sub_main_0019C3F8(&shapeA, OffsetX(index), OffsetZ(index)) != 0 && Probe(obj, other, arg3, &shapeA, &hit)) {
+            if (sub_main_0019C3F8(&shapeA, OffsetX(index), OffsetZ(index)) != 0 && Probe(ctx, other, arg3, &shapeA, &hit)) {
                 return true;
             }
         }

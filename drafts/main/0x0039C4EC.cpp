@@ -112,7 +112,7 @@ extern "C" void sub_main_0039C4EC(u8 *arg0) {
             Piece1(var_r5);
             temp_r0_2 = *var_r5;
             temp_r4 = temp_r0_2 + 0x15C;
-            temp_s0 = M2C_FIELD(temp_r4, f32 (**)(s32, f32, f32, f32), 0x1C)(M2C_FIELD(temp_r0_2, s32 *, 0x17C), M2C_FIELD(temp_r4, f32 *, 0x14), M2C_FIELD((temp_r4 + 0x14), f32 *, 4), 0.0f);
+            { f32 arg1_5 = 0.0f; temp_s0 = M2C_FIELD(temp_r4, f32 (**)(s32, f32, f32, f32), 0x1C)(M2C_FIELD(temp_r0_2, s32 *, 0x17C), M2C_FIELD(temp_r4, f32 *, 0x14), M2C_FIELD((temp_r4 + 0x14), f32 *, 4), arg1_5); }
             var_r5 = (u8 **)((u8 *)(var_r5) + 4);
             M2C_FIELD(temp_r4, f32 *, 0xC) = (f32) M2C_FIELD(temp_r4, f32 *, 8);
             M2C_FIELD(temp_r4, f32 *, 8) = temp_s0;

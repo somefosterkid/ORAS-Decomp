@@ -109,6 +109,7 @@ extern "C" void sub_DllStatus_00007B7C(u8 *arg0, s32 arg1) {
     u32 var_r4_2;
     s32 *temp_r5;
     void *uVar3_p;
+  s32 arg1_l = arg1;
     u8 *arg0_in = arg0;
     M2C_FIELD(arg0_in, Unk_Words<2> *, 0x88) = MakeWords1(0u, 0u);
     sub_DllStatus_00000200(arg0_in, false);
@@ -128,7 +129,7 @@ extern "C" void sub_DllStatus_00007B7C(u8 *arg0, s32 arg1) {
     sub_DllStatus_00000350(sub_DllStatus_00000348(arg0_in), 0, 0x4C, 0);
     var_r4_2 = 0;
     do {
-        sub_DllStatus_00002DC0(arg0_in, arg1, var_r4_2);
+        sub_DllStatus_00002DC0(arg0_in, arg1_l, var_r4_2);
         var_r4_2 += 1;
     } while (var_r4_2 < 4U);
 }

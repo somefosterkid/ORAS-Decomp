@@ -220,7 +220,7 @@ extern "C" s32 sub_DllSangoZukan_00008CF8(u8 *arg0) {
         M2C_FIELD(arg0, u32 *, 0x50) = (u32) (M2C_FIELD(arg0, u32 *, 0x50) + 1);
     case 4:
         temp_r0_10 = M2C_FIELD(arg0, u8 *, 4) + 1;
-        M2C_FIELD(arg0, u8 *, 4) = (u8) (temp_r0_10 + (((u32) MULTU_HI(0xAAAAAAAB, temp_r0_10) >> 3) * -0xC));
+        M2C_FIELD(arg0, u8 *, 4) = (u8) (((u32) temp_r0_10 % 12U));
         return 0;
     }
     return 1;

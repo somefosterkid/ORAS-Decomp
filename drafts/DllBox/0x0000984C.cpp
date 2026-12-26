@@ -59,53 +59,53 @@ static __forceinline void HideAll(Unk_DllBox_0000984C_App *app) {
 }
 
 extern "C" s32 sub_DllBox_0000984C(Unk_DllBox_0000984C_Self *self) {
-    Unk_DllBox_0000984C_Self * self_l = self;
-    Unk_DllBox_0000984C_Info &info = self_l->m_4;
-    Unk_DllBox_0000984C_Ctx *ctx = self_l->m_50;
+    Unk_DllBox_0000984C_Info &info = self->m_4;
+    Unk_DllBox_0000984C_Ctx *ctx = self->m_50;
     switch (ctx->m_558) {
     case 0:
-        sub_DllBox_00010F50(self_l);
-        sub_DllBox_00011A14(ctx->m_0, 1, &self_l->m_54, ctx->m_520, 0);
+        sub_DllBox_00010F50(self);
+        sub_DllBox_00011A14(ctx->m_0, 1, &self->m_54, ctx->m_520, 0);
         ctx->m_558 = 1;
         break;
     case 1:
         switch (sub_DllBox_000002F8(ctx->m_51c)) {
         case 0:
-            Release(self_l);
+            Release(self);
             sub_DllBox_00010FFC(ctx->m_0, ctx->m_8, info.m_1e, 0);
-            SetDisp(self_l, info.m_20, info.m_1e);
+            SetDisp(self, info.m_20, info.m_1e);
             sub_DllBox_00011928(ctx->m_0, ctx->m_8, ctx->m_520, info.m_1e, info.m_34, info.m_28);
-            if (sub_DllBox_000003E8(info.m_0->m_14, sub_DllBox_00000198(ctx->m_520), 1, self_l->m_58) != 0) {
-                sub_DllBox_00011A14(ctx->m_0, 2, &self_l->m_54, ctx->m_520, 0);
+            if (sub_DllBox_000003E8(info.m_0->m_14, sub_DllBox_00000198(ctx->m_520), 1, self->m_58) != 0) {
+                sub_DllBox_00011A14(ctx->m_0, 2, &self->m_54, ctx->m_520, 0);
                 if (sub_DllBox_0001E118(Disp(ctx), ctx->m_520, info.m_20, info.m_1e, 0, info.m_18) != 0) {
-                    sub_DllBox_000177F0(self_l, info.m_20, info.m_1e);
+                    sub_DllBox_000177F0(self, info.m_20, info.m_1e);
                     sub_DllBox_0000EAF4(ctx->m_0, info.m_1e, ctx->m_8, ctx->m_520);
                 } else {
-                    SetDisp(self_l, info.m_20, info.m_1e);
+                    SetDisp(self, info.m_20, info.m_1e);
                     sub_DllBox_000003F0(ctx->m_0->m_34, ctx->m_520);
                 }
                 if (info.m_0->m_24 == 3) {
                     sub_DllBox_0000EA90(ctx->m_0, ctx->m_8, info.m_20, info.m_1e, 1);
                     sub_DllBox_000001B8(ctx->m_0->m_04, 2, 0x24F, 0);
+                    Refresh(self, info.m_20, info.m_1e);
+                } else {
+                    Refresh(self, info.m_20, info.m_1e);
                 }
-                Refresh(self_l, info.m_20, info.m_1e);
             } else {
                 sub_DllBox_000001D0(0x6000C, 0, -1, 0);
-                sub_DllBox_00011A14(ctx->m_0, 3, &self_l->m_54, 0, 0);
+                sub_DllBox_00011A14(ctx->m_0, 3, &self->m_54, 0, 0);
             }
             ctx->m_558 = 2;
             break;
         case 1:
-            Release(self_l);
+            Release(self);
             sub_DllBox_00010FFC(ctx->m_0, ctx->m_8, info.m_1e, 0);
-            SetDisp(self_l, info.m_20, info.m_1e);
+            SetDisp(self, info.m_20, info.m_1e);
             sub_DllBox_00011928(ctx->m_0, ctx->m_8, ctx->m_520, info.m_1e, info.m_34, info.m_28);
             HideAll(ctx->m_0);
             if (info.m_0->m_24 == 3) {
                 sub_DllBox_000001B8(ctx->m_0->m_04, 2, 0x24F, 0);
             }
             ctx->m_558 = 3;
-            break;
         }
         break;
     case 2:
@@ -127,16 +127,16 @@ extern "C" s32 sub_DllBox_0000984C(Unk_DllBox_0000984C_Self *self) {
         }
         break;
     case 4:
-        const s32 &k = 3;
         const s32 &k_2 = 2;
-        if (sub_DllBox_00000328(ctx->m_0->m_04, k_2, 3) != 0) {
-            sub_DllBox_00010568(ctx->m_0, ctx->m_8, 3);
-            Unk_DllBox_0000984C_App *app = ctx->m_0;
-            sub_DllBox_000001B8(app->m_04, 2, 0x10C, 1);
-            sub_DllBox_000001B8(app->m_04, 2, 0x10E, 1);
-            sub_DllBox_00011350(self_l, 1);
-            ctx->m_558 = 5;
+        if (sub_DllBox_00000328(ctx->m_0->m_04, k_2, 3) == 0) {
+            return 0xE;
         }
+        sub_DllBox_00010568(ctx->m_0, ctx->m_8, 3);
+        Unk_DllBox_0000984C_App *app = ctx->m_0;
+        sub_DllBox_000001B8(app->m_04, 2, 0x10C, 1);
+        sub_DllBox_000001B8(app->m_04, 2, 0x10E, 1);
+        sub_DllBox_00011350(self, 1);
+        ctx->m_558 = 5;
         break;
     case 5:
         return info.m_0->m_24 == 3 ? 0x2A : 8;

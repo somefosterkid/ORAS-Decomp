@@ -59,7 +59,8 @@ extern "C" s32 sub_main_003CAC90(Unk_003CAC90_Owner *owner, Unk_003CAC90_Context
     {
         const Unk_003CAC90_List *list = owner->m_1C;
         Unk_Rec56_0019C2C8 rec;
-        const Unk_003CAC90_List * list_in = list;
+        const Unk_003CAC90_List * h0_1 = list;
+        const Unk_003CAC90_List * list_in = h0_1;
         u32 n = list->m_8;
         Unk_003CAC90_Context * context_in = context;
         sub_main_0019C2C8(&rec, context_in->m_10C->m_7C, context_in->m_10C);
@@ -81,12 +82,13 @@ extern "C" s32 sub_main_003CAC90(Unk_003CAC90_Owner *owner, Unk_003CAC90_Context
                     frame.m_pos = pos;
                 }
                 sub_main_0019C2D0(&rec, &frame, 1);
-                Vec3 out;
+                __align(8) Vec3 out;
                 sub_main_0019C2D8(&rec, &out);
                 *dst = out;
                 return 1;
             }
         }
     }
-    return 0;
+    s32 h0_0 = 0;
+    return h0_0;
 }

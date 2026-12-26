@@ -101,14 +101,14 @@ extern "C" s32 sub_DllField_0008DBE4(u8 *);
 
 
 
-extern "C" void sub_DllField_000A48B4(u8 *arg0, s32 arg1, u8 *arg2) {
+extern "C" void sub_DllField_000A48B4(u8 *arg0, s32 arg3, s32 arg1, u8 *arg2) {
     s32 sp0[3];
     s32 var_r1;
     s32 temp_r0;
     s8 var_r0;
     u8 temp_r2;
     u8 temp_r2_2;
-    if (!(arg1 == 1)) {
+    if (!(arg3 == 1)) {
         if (arg1 == 0) {
             goto block_3;
         }

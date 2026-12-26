@@ -18,9 +18,10 @@ static __forceinline void SetScale(Unk_DllSangoZukan_0001771C_Pane *pane, const 
 }
 
 extern "C" void sub_DllSangoZukan_0001771C(Unk_DllSangoZukan_0001771C *self) {
-  Unk_DllSangoZukan_0001771C * self_l = self;
+    Unk_DllSangoZukan_0001771C * self_l = self;
     for (s32 i = 0; i < 6; i++) {
-        s32 end_in = ((s32) (data_DllSangoZukan_0002C04C[i][1] + 1));
+        s16 held1 = data_DllSangoZukan_0002C04C[i][1];
+        s32 end_in = ((s32) (held1 + 1));
         for (s32 n = 0, index = data_DllSangoZukan_0002C04C[i][0]; index < end_in; index++, n++) {
             s32 row = n < 80 ? n / 20 : n / 20 + 4;
             s32 col = n % 20;

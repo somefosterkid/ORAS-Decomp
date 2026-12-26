@@ -76,8 +76,8 @@ static inline void Transpose(Mtx33f *o, const Mtx33f *p) {
     o->m[0][0] = p->m[0][0];
     o->m[1][1] = p->m[1][1];
     o->m[2][2] = p->m[2][2];
-    const f32 a = p->m[0][1];
     const f32 b = p->m[0][2];
+    const f32 a = p->m[0][1];
     const f32 c = p->m[1][2];
     o->m[0][1] = p->m[1][0];
     o->m[0][2] = p->m[2][0];
@@ -148,7 +148,7 @@ extern "C" void sub_DllField_0008CC9C(Unk_DllField_flow_0008C0BC_A0 *self, f32 *
         }
     } else {
         f32 nearest = data_005A573C;
-        Mtx33f rot;
+        __align(8) Mtx33f rot;
         Transpose(&rot, &view->m_34);
         Vec3 v;
         sub_DllField_00000B80(&v, &rot, &delta);

@@ -15,7 +15,8 @@ extern "C" u32 sub_main_002FC470(Unk_main_vtable_005DB7EC *self, s32 count, u8 f
             result.m_Code |= 0x80000000;
         }
         if (!(result.IsFailure())) {
-            self_l->m_10 = nw::ut::AllocMoveArray<Unk_main_vtable_005DB46C *>(static_cast<Unk_main_vtable_005DB46C * *>(buffer), count_l, self_l->m_4);
+            nw::os::IAllocator** p_462 = &self_l->m_4;
+            self_l->m_10 = nw::ut::AllocMoveArray<Unk_main_vtable_005DB46C *>(static_cast<Unk_main_vtable_005DB46C * *>(buffer), count_l, (*p_462));
         }
     }
     if (result.IsFailure()) {

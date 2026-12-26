@@ -29,22 +29,20 @@ static __forceinline Unk_main_0018B760_Lock *GetLock()
 
 #include "main/Unk_0018B760_3.h"
 
+static __forceinline Unk_main_0018B760_Entry *Step1(Unk_main_0018B760_Table *table, u32 key, Unk_main_0018B760_Entry *begin) { Unk_main_0018B760_Entry *it; Unk_main_0018B760_Entry *it_in; it = std :: lower_bound ( begin , table -> m_end , key , KeyLess ( ) ) ; if ( table -> m_end != it && ( u8 ) key < it -> m_key ) { it = table -> m_end ; } it_in = it ; return it_in; }
 extern "C" s32 sub_main_0018B760(Unk_main_0018B760_Table *table, s32 arg1, s32 arg2) {
     u32 key;
     Unk_main_0018B760_Entry *begin;
     Unk_main_0018B760_Entry *it;
     Unk_main_0018B760_Entry * it_in;
-    Unk_main_0018B760_ScopedLock lock(GetLock());
-    key = (u8)(arg2 | (arg1 << 4));
+  Unk_main_0018B760_ScopedLock lock(GetLock());
+    s32 arg2_l = arg2;
+    key = (u8)(arg2_l | (arg1 << 4));
     u32 * arg3_1 = &key;
     Unk_main_0018B760_Table * arg3_0 = table;
     if (sub_main_0018DEB0(arg3_0, arg3_1)) {
         begin = table->m_begin;
-        it = std::lower_bound(begin, table->m_end, key, KeyLess());
-        if (table->m_end != it && (u8)key < it->m_key) {
-            it = table->m_end;
-        }
-        it_in = it;
+        it_in = Step1(table, key, begin);
         if (table->m_end != it_in && begin != table->m_end) {
             if (it_in + 1 != table->m_end) {
                 std::copy(it_in + 1, table->m_end, it_in);

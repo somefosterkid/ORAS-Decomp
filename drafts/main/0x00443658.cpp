@@ -32,7 +32,6 @@ static __forceinline u16 CharValue(u16 c)
 extern "C" u64 sub_main_00443658(Unk_main_struct_00443658 *self) {
     s32 i;
     u16 c;
-    u32 j;
     u16 text[0x11];
     sub_main_004CF360(self, text, 0x11);
     u64 value = 0;
@@ -47,12 +46,13 @@ extern "C" u64 sub_main_00443658(Unk_main_struct_00443658 *self) {
     }
     u64 sum = head >> 5;
     u64 check = sum >> 4;
-    for (j = i; j < 16; j++) {
+    for (u32 j = i; j < 16; j++) {
         c = CharValue(text[j]);
         if (c == 0xFFFF) {
             return 0xFFFF;
+        } else {
+            value |= c;
         }
-        value |= c;
         if ((u32)(i) < 15) {
             value <<= 5;
         }

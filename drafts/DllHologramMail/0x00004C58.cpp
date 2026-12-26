@@ -1,11 +1,11 @@
 //@flags: fpreg
 //! DllHologramMail:0x00004C58 sub_DllHologramMail_00004C58
 #include "types.h"
-#include "InlineCopy.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-typedef double f64;
+#include "HeapNew.h"
+#include "proto/sub_DllHologramMail_000001A8.h"
+#include "DllHologramMail/Unk_DllHologramMail_vtable_0000EF70.h"
+#include "DllHologramMail/Unk_DllHologramMail_vtable_0000EF98.h"
+#include "main/sub_main_00139C5C.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -28,8 +28,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -50,20 +49,18 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -85,51 +82,62 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-
-extern "C" u8 *sub_DllHologramMail_000001A8(u32 size, void* heap);
-extern "C" s32 sub_DllHologramMail_000001F0(u32 a, u32 b, u32 c);
-extern "C" u8 *sub_DllHologramMail_00000738(void* set, u32 idx);
-extern "C" u8 *sub_DllHologramMail_00000740(u8 *, s32, int, int);
-extern "C" s32 sub_DllHologramMail_00000748(u8 *, int, int, u8 *);
-
-
-
-
-
+extern "C" {
+u8 *sub_DllHologramMail_00000738(void *set, s32 idx);
+void sub_DllHologramMail_000001F0(u32 a, u32 b, u32 c);
+void *sub_DllHologramMail_00000740(void *obj, Unk_main_Heap *heap, u32 size, s32 a3);
+}
 extern s32 data_DllHologramMail_0000EF98;
 
-static inline void InitObj(u8 *obj, f32 value) {
-    M2C_FIELD(obj, s32 **, 0) = &data_DllHologramMail_0000EF98;
-    M2C_FIELD(obj, f32 *, 0x28) = value;
-    int kHeld0 = 0;
-    M2C_FIELD(obj, s32 *, 0x4C) = kHeld0;
+static __forceinline Unk_main_Heap *OwnerHeap(Unk_DllHologramMail_vtable_0000EF70 *self) {
+    return static_cast<Unk_main_Heap *>(static_cast<Unk_main_Heap *>(self->m_8)->m_4);
 }
 
-extern "C" void sub_DllHologramMail_00004C58(u8 *arg0) {
-    f32 temp_s16;
-    u8 *temp_r3_2;
-    u8 *temp_r5;
-    u8 *var_r0;
-    if ((M2C_FIELD(arg0, s32 *, 0x24) != 0) && (M2C_FIELD(arg0, s32 *, 0x28) != 0)) {
-        temp_r5 = sub_DllHologramMail_00000738(M2C_FIELD(arg0, void **, 0x44), 0);
-        if (M2C_FIELD(arg0, u8 **, 0x34) != 0) {
+static __forceinline bool Ask1(Unk_DllHologramMail_vtable_0000EF98 *thr) {
+    if (thr == 0) {
+        return true;
+    }
+    return false;
+}
+
+static __forceinline void Step1(Unk_DllHologramMail_vtable_0000EF70 *self, u8 *res) {
+    Unk_DllHologramMail_vtable_0000EF98 *thr = static_cast<Unk_DllHologramMail_vtable_0000EF98 *>( sub_DllHologramMail_000001A8(sizeof(Unk_DllHologramMail_vtable_0000EF98), OwnerHeap(self)));
+    if (!Ask1(thr)) {
+        f32 x = M2C_FIELD(self, f32 *, 0x2c);
+        thr = static_cast<Unk_DllHologramMail_vtable_0000EF98 *>( sub_DllHologramMail_00000740(thr, OwnerHeap(self), 0x1000, 0));
+        M2C_FIELD(thr, s32 **, 0) = &data_DllHologramMail_0000EF98;
+        M2C_FIELD(thr, f32 *, 0x28) = x;
+        thr->m_4c = 0;
+    }
+    self->m_34 = reinterpret_cast<Unk_DllHologramMail_vtable_0000EF70_Poly *>(thr);
+    f32 fx = M2C_FIELD(res, f32 *, 0x48);
+    f32 fy = M2C_FIELD(res, f32 *, 0x4c);
+    f32 v0 = M2C_FIELD(self, f32 *, 0x1c);
+    f32 v1 = M2C_FIELD(self, f32 *, 0x20);
+    f32 v2 = M2C_FIELD(self, f32 *, 0x24);
+    f32 v3 = M2C_FIELD(self, f32 *, 0x28);
+    thr->m_3c = (u32)fx;
+    thr->m_40 = (u32)fy;
+    M2C_FIELD(thr, f32 *, 0x2c) = v0;
+    M2C_FIELD(thr, f32 *, 0x30) = v1;
+    {
+        f32 *at = &M2C_FIELD(thr, f32 *, 0x34);
+        *at = v2;
+    }
+    M2C_FIELD(thr, f32 *, 0x38) = v3;
+    thr->m_44 = 6;
+    thr->m_48 = 0;
+    sub_main_00139C5C(reinterpret_cast<Unk_main_vtable_005DE48C *>(self->m_34), 0x1f);
+}
+extern "C" void sub_DllHologramMail_00004C58(Unk_DllHologramMail_vtable_0000EF70 *self)
+{
+    Unk_DllHologramMail_vtable_0000EF70 * self_self = self;
+    if (self_self->m_24 != 0 && self_self->m_28 != 0) {
+        u8 *res = sub_DllHologramMail_00000738(self_self->m_44[0], 0);
+        if (self_self->m_34 != 0) {
             sub_DllHologramMail_000001F0(0, 0, 0);
         }
-        var_r0 = sub_DllHologramMail_000001A8(0x50, M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), void **, 4));
-        if (var_r0 != 0) {
-            temp_s16 = M2C_FIELD(arg0, f32 *, 0x2C);
-            var_r0 = sub_DllHologramMail_00000740(var_r0, M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), s32 *, 4), 0x1000, 0);
-            InitObj(var_r0, temp_s16);
-        }
-        M2C_FIELD(arg0, u8 **, 0x34) = var_r0;
-        temp_r3_2 = var_r0 + 0x2C;
-        { u32 *g_3c = &M2C_FIELD(var_r0, u32 *, 0x3C); (*g_3c) = (u32) M2C_FIELD(temp_r5, f32 *, 0x48);
-        u8 *var_r0_2c = var_r0 + 0x2C;
-        M2C_FIELD(var_r0_2c, u32 *, 0x14) = (u32) M2C_FIELD(temp_r5, f32 *, 0x4C);
-        CopyBlockTo<f32, 4>((f32 *) &M2C_FIELD(var_r0, f32 *, 0x2C), (const f32 *) &M2C_FIELD(arg0, f32 *, 0x1C));
-        M2C_FIELD(var_r0, s32 *, 0x44) = 6;
-        M2C_FIELD(var_r0, bool *, 0x48) = false;
-        sub_DllHologramMail_00000748(M2C_FIELD(arg0, u8 **, 0x34), 0x1F, 6, temp_r3_2);
-        M2C_FIELD(arg0, s8 *, 0x38) = 1; }
-}
+        Step1(self, res);
+        self_self->m_38 = 1;
+    }
 }

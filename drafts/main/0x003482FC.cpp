@@ -134,23 +134,24 @@ extern "C" void sub_main_003482FC(u8 *arg0) {
         sub_main_0011DA70(M2C_FIELD(temp_r5, s32 *, 8), k, 0);
         {
             at_1 = &M2C_FIELD(temp_r5, s8 *, 0x22);
-            *at_1 = 1;
+            int const &c0 = 1; *at_1 = c0;
         }
         if (0 == temp_r7) {
-            M2C_FIELD(arg0_c, u8 *, 0x18) = 4U;
+            u8 const &c1 = 4U; M2C_FIELD(arg0_c, u8 *, 0x18) = c1;
             goto block_16;
         }
-        M2C_FIELD(arg0_c, u8 *, 0x18) = 3U;
+        u8 const &c2 = 3U; M2C_FIELD(arg0_c, u8 *, 0x18) = c2;
         if ((M2C_FIELD(arg0_c, u8 **, 0x1C)) != 0) {
             {
                 s8 *at_2 = &M2C_FIELD((sub_main_00305EC0(arg0_c)), s8 *, 0xD8);
-                *at_2 = 1;
+                int const &c3 = 1; *at_2 = c3;
             }
         case 3:
 block_16:
             temp_r0_3 = M2C_FIELD(arg0_c, u8 **, 0x1C);
             if (temp_r0_3 != 0) {
-                M2C_FIELD(M2C_FIELD(temp_r0_3, u8 **, 0), s32 (**)(), 0x14)();
+                u8 *ptr0 = M2C_FIELD(temp_r0_3, u8 **, 0);
+                M2C_FIELD(ptr0, s32 (**)(...), 0x14)(temp_r0_3);
             }
         }
         if (M2C_FIELD(arg0_c, u8 *, 0x42) == 0) {
@@ -160,19 +161,19 @@ block_16:
                 temp_r0_4_t99 = temp_r0_4_c;
                 temp_r0_4_t99->SetD8(0);
             }
-            M2C_FIELD(arg0_c, u8 *, 0x18) = 4U;
+            u8 const &c4 = 4U; M2C_FIELD(arg0_c, u8 *, 0x18) = c4;
         }
         return;
     case 4:
         temp_r0_5 = M2C_FIELD(arg0_c, u8 **, 0x1C);
         if (temp_r0_5 != 0) {
-            M2C_FIELD(arg0_c, u8 *, 0x60) = M2C_FIELD(M2C_FIELD(temp_r0_5, u8 **, 0), u8 (**)(), 0x14)();
+            M2C_FIELD(arg0_c, u8 *, 0x60) = M2C_FIELD(M2C_FIELD(temp_r0_5, u8 **, 0), u8 (**)(...), 0x14)(temp_r0_5);
         }
         temp_r1 = M2C_FIELD(arg0_c, s32 *, 0x64);
         if (!(temp_r1 != -1)) {
             if (M2C_FIELD(arg0_c, u8 *, 0x60) == 0) {
-                M2C_FIELD(arg0_c, u8 *, 0x18) = 6U;
-                M2C_FIELD(arg0_c, u8 *, 0x68) = 0U;
+                u8 const &c5 = 6U; M2C_FIELD(arg0_c, u8 *, 0x18) = c5;
+                u8 const &c6 = 0U; M2C_FIELD(arg0_c, u8 *, 0x68) = c6;
                 return;
             }
             return;
@@ -184,7 +185,7 @@ block_16:
                     *at_7 = temp_r1_2;
                 }
                 if (temp_r1_2 <= 0) {
-                    M2C_FIELD(arg0_c, u8 *, 0x18) = 6U;
+                    u8 const &c7 = 6U; M2C_FIELD(arg0_c, u8 *, 0x18) = c7;
                     M2C_FIELD(arg0_c, u8 *, 0x68) = 1U;
                 }
                 return;

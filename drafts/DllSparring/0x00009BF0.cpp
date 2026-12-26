@@ -62,9 +62,7 @@ static __forceinline int Step3(u8 *param_1, int param_3, int param_4, undefined4
 }
 extern "C" int sub_DllSparring_00009BF0(u8 *param_1,undefined4 param_2,int param_3,int param_4,undefined4 *param_5, undefined4 *param_6)
 {
-    int param_4_c5 = param_4;
-    undefined4 param_2_c0 = param_2;
-    undefined4 param_2_c50 = param_2_c0;
+    int param_4_s = param_4;
     int *piVar1;
     int iVar2;
     int iVar3;
@@ -85,15 +83,16 @@ extern "C" int sub_DllSparring_00009BF0(u8 *param_1,undefined4 param_2,int param
         return 0;
     } else {
         if (*(int *)(*(int *)(param_1 + 0xc) + param_3 * 4) == 0) {
-            piVar1 = Step2(param_1, param_2, param_3, param_2_c50, piVar1, uVar4, piVar6, iVar9);
+            piVar1 = Step2(param_1, param_2, param_3, param_2, piVar1, uVar4, piVar6, iVar9);
             piVar1[7] = (int)(piVar6 + iVar9 * 2 + iVar9 * 2);
         }
-        iVar2 = Step3(param_1, param_3, param_4, param_2_c50, iVar9, iVar11);
+        iVar2 = Step3(param_1, param_3, param_4, param_2, iVar9, iVar11);
         iVar8 = 0;
         if (0 < iVar11) {
             do {
                 if (param_4 < *(int *)(iVar9 + 8)) {
-                    iVar3 = *(int *)(iVar9 + 0x1c) + *(int *)(*(int *)(iVar9 + 0x10) + param_4 * 4) * 0xc + iVar8 * 0xc;
+                    int held1 = *(int *)(iVar9 + 0x1c);
+                    iVar3 = held1 + *(int *)(*(int *)(iVar9 + 0x10) + param_4_s * 4) * 0xc + iVar8 * 0xc;
                 } else {
                     sub_DllSparring_000001D0(0,0, 0);
                     iVar3 = 0;
@@ -106,8 +105,8 @@ extern "C" int sub_DllSparring_00009BF0(u8 *param_1,undefined4 param_2,int param
         }
         if (param_5 != (undefined4 *)0x0) {
             iVar9 = *(int *)(*(int *)(param_1 + 0xc) + param_3 * 4);
-            if (param_4 < *(int *)(iVar9 + 8)) {
-                uVar4 = *(undefined4 *)(*(int *)(iVar9 + 0xc) + param_4 * 4);
+            if (param_4_s < *(int *)(iVar9 + 8)) {
+                uVar4 = *(undefined4 *)(*(int *)(iVar9 + 0xc) + param_4_s * 4);
             } else {
                 sub_DllSparring_00000238(0, 0, 0);
                 uVar4 = 0;
@@ -116,16 +115,16 @@ extern "C" int sub_DllSparring_00009BF0(u8 *param_1,undefined4 param_2,int param
         }
         if (param_6 != (undefined4 *)0x0) {
             iVar9 = *(int *)(*(int *)(param_1 + 0xc) + param_3 * 4);
-            if (param_4_c5 < *(int *)(iVar9 + 8)) {
-                puVar7 = (undefined4 *)(*(int *)(iVar9 + 0x14) + param_4_c5 * 8);
+            if (param_4_s < *(int *)(iVar9 + 8)) {
+                puVar7 = (undefined4 *)(*(int *)(iVar9 + 0x14) + param_4_s * 8);
             } else {
                 sub_DllSparring_000001D0(0,0, 0);
                 puVar7 = (undefined4 *)0x0;
             }
             *param_6 = *puVar7;
             iVar9 = *(int *)(*(int *)(param_1 + 0xc) + param_3 * 4);
-            if (param_4_c5 < *(int *)(iVar9 + 8)) {
-                iVar9 = *(int *)(iVar9 + 0x14) + param_4_c5 * 8;
+            if (param_4_s < *(int *)(iVar9 + 8)) {
+                iVar9 = *(int *)(iVar9 + 0x14) + param_4_s * 8;
             } else {
                 sub_DllSparring_000001D0(0,0, 0);
                 iVar9 = 0;

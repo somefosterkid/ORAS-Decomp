@@ -160,7 +160,7 @@ block_7:
     temp_r5_3 = M2C_FIELD(arg0, u8 **, 0xA8);
     if (!(M2C_FIELD(temp_r5_3, s32 *, 0x3C) != 0)) {
         temp_r0_4 = sub_main_0032AB08(M2C_FIELD(temp_r5_3, s32 *, 0x24));
-        M2C_FIELD(temp_r5_3, s32 *, 0x3C) = temp_r0_4;
+        { s32 *at_7 = &M2C_FIELD(temp_r5_3, s32 *, 0x3C); *at_7 = temp_r0_4; }
         if (temp_r0_4 == 0) {
             goto block_43;
         }

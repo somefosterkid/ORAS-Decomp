@@ -121,31 +121,43 @@ extern "C" s32 sub_DllBattle_0006CF04(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
     s32 temp_r2;
     u8 *temp_r0;
     u8 *slot;
-
     temp_r2 = 0 - arg2;
     if (temp_r2 == 0) {
         return 0;
     }
     sub_DllBattle_0006B4CC(arg0, arg1, temp_r2, 1);
-    { u8 *g_166 = &M2C_FIELD(arg1, u8 *, 0x166); M2C_FIELD(arg1, u8 *, 0x166) = (u8) ((*g_166) | 4);
-    s32 zero = 0;
-    if (arg3 != 0) {
-        sub_DllBattle_00071934(arg0, arg3);
-        M2C_FIELD(arg3, s32 *, 0) = zero;
-        M2C_FIELD(arg3, s32 *, 4) = zero;
-        M2C_FIELD(arg3, s32 *, 8) = zero;
-        M2C_FIELD(arg3, s32 *, 0xC) = zero;
-        M2C_FIELD(arg3, s32 *, 0x10) = zero;
-        M2C_FIELD(arg3, s32 *, 0x14) = zero;
-        M2C_FIELD(arg3, s32 *, 0x18) = zero;
-        M2C_FIELD(arg3, s32 *, 0x1C) = zero;
-        M2C_FIELD(arg3, s32 *, 0x20) = zero;
-        M2C_FIELD(arg3, u16 *, 2) = (u16) (M2C_FIELD(arg3, u16 *, 2) & ~0x7F);
+    {
+        u8 *count = &M2C_FIELD(arg1, u8 *, 0x166);
+        u8 *g_166 = &(*count);
+        (*count) = (u8) ((*g_166) | 4);
+        {
+            s32 zero = 0;
+            if (arg3 != 0) {
+                sub_DllBattle_00071934(arg0, arg3);
+                s32 word0 = (s32) (zero);
+                s32 word1 = (s32) (zero);
+                s32 word2 = (s32) (zero);
+                s32 word3 = (s32) (zero);
+                s32 word4 = (s32) (zero);
+                s32 word5 = (s32) (zero);
+                M2C_FIELD(arg3, s32 *, 0) = word0;
+                M2C_FIELD(arg3, s32 *, 4) = word1;
+                M2C_FIELD(arg3, s32 *, 8) = word2;
+                M2C_FIELD(arg3, s32 *, 0xC) = word3;
+                M2C_FIELD(arg3, s32 *, 0x10) = word4;
+                M2C_FIELD(arg3, s32 *, 0x14) = word5;
+                M2C_FIELD(arg3, s32 *, 0x18) = zero;
+                M2C_FIELD(arg3, s32 *, 0x1C) = zero;
+                u16 ahead = M2C_FIELD(arg3, u16 *, 2);
+                M2C_FIELD(arg3, s32 *, 0x20) = zero;
+                M2C_FIELD(arg3, u16 *, 2) = (u16) (ahead & ~0x7F);
+            }
+        }
+        u32 one = 1U;
+        TwinHeld(arg0, arg1, temp_r0_2, temp_r0, slot, one, 0);
+        if (sub_DllBattle_0006A408(arg0, arg1_s, 0, 0) != 0) {
+            sub_DllBattle_0006B990(arg0);
+        }
+        return 1;
     }
-    u32 one = 1U;
-    TwinHeld(arg0, arg1, temp_r0_2, temp_r0, slot, one, 0);
-    if (sub_DllBattle_0006A408(arg0, arg1_s, 0, 0) != 0) {
-        sub_DllBattle_0006B990(arg0);
-    }
-    return 1; }
 }

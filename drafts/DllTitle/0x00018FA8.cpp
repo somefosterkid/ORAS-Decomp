@@ -41,6 +41,7 @@ static __forceinline int ReadVideo(Unk_DllTitle_vtable_0001F3B8 *self, const u8 
 int Unk_DllTitle_vtable_0001F3B8::Read(const u8 *buf, int size)
 {
     const u8 *end = buf + size;
+    const u8 *end_s = end;
     int used = ReadVideo(this, buf, size);
     if (used < 0) {
         return used;
@@ -55,7 +56,7 @@ int Unk_DllTitle_vtable_0001F3B8::Read(const u8 *buf, int size)
         m_26 = *p++;
         m_28 = *p++;
     }
-    if (p + 2 <= end) {
+    if (p + 2 <= end_s) {
         int right = m_26;
         right += *p++;
         u8 bottom = *p++;

@@ -205,10 +205,11 @@ extern "C" bool sub_DllFieldEventSecretBaseMyBasePc_00004720(MyBasePc *self) {
                     sub_DllFieldEventSecretBaseMyBasePc_00000680(self->m_owned68, self->m_table6C[GetResult(self)]);
                     self->m_234 = self->m_1F4[GetResult(self)];
                     SetState(self, 9);
+                    continue;
                 } else {
                     SetState(self, 4);
+                    continue;
                 }
-                continue;
             }
             break;
         case 8:
@@ -335,7 +336,8 @@ extern "C" bool sub_DllFieldEventSecretBaseMyBasePc_00004720(MyBasePc *self) {
                 } else {
                     sub_DllFieldEventSecretBaseMyBasePc_00000198(self->m_owned58, 0x49, self->m_owned64);
                     ShowText(self, 1);
-                    SetState(self, 0x11);
+                    MyBasePc * h0 = self;
+                    SetState(h0, 0x11);
                 }
             }
             break;
@@ -454,7 +456,8 @@ extern "C" bool sub_DllFieldEventSecretBaseMyBasePc_00004720(MyBasePc *self) {
                     sub_DllFieldEventSecretBaseMyBasePc_000001C0(0, 0, 0);
                 }
                 sub_DllFieldEventSecretBaseMyBasePc_000006A0(&ref, 8, 0);
-                sub_DllFieldEventSecretBaseMyBasePc_00000718(ctx.m_save, self->m_234);
+                Unk_MyBasePc_BaseSave * h1 = ctx.m_save;
+                sub_DllFieldEventSecretBaseMyBasePc_00000718(h1, self->m_234);
                 Unk_MyBasePc_FieldSub1F0 *sub = self->m_value1C->m_1F0;
                 sub_DllFieldEventSecretBaseMyBasePc_00000720(sub, sub_DllFieldEventSecretBaseMyBasePc_000005E0());
             }

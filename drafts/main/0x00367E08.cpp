@@ -8,13 +8,14 @@ extern "C" void sub_main_0019BFE0(CroScene* scene, Unk_main_NutsStartArg* arg);
 
 static __forceinline CroScene* StartNuts(CroSceneOwner* owner)
 {
+  CroSceneOwner*owner_s = owner;
   u32 cro = sub_main_0036F518("...", 0);
   void* mem = sub_001235A8(0x90, owner->m_heap);
   if (mem != 0) mem = sub_main_0019BFD8(mem);
   CroScene* scene = static_cast<CroScene*>(mem);
-  scene->m_owner = owner;
+  scene->m_owner = owner_s;
   scene->m_cro = cro;
-  sub_main_003AB610(owner, scene);
+  sub_main_003AB610(owner_s, scene);
   return scene;
 }
 

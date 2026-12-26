@@ -11,7 +11,7 @@ extern "C" int sub_DllField_000FCF70(int, int, int);
 extern "C" undefined4 sub_DllField_00000340(int, int);
 extern "C" int sub_DllField_00000850(int, int, int, int, int, int);
 extern code * data_000FCF74;
-extern u32 data_000127D4[];
+extern u32 data_DllField_000FCF74[];
 //! DllField:0x000126CC sub_DllField_000126CC
 typedef long long s64;
 typedef unsigned long long u64;
@@ -63,7 +63,6 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
-extern s32 data_DllField_000FCF74;
 extern "C" void sub_DllField_000126CC(s32 unused, undefined4 param_1)
 {
   undefined4 uVar1;
@@ -75,8 +74,8 @@ extern "C" void sub_DllField_000126CC(s32 unused, undefined4 param_1)
   undefined4 uVar7;
   
     uVar1 = sub_DllField_00000340(unused, 0);
-  uVar7 = *data_000127D4;
-  if (data_000127D4[5] != -1) {
+  uVar7 = *data_DllField_000FCF74;
+  if (data_DllField_000FCF74[5] != -1) {
     iVar2 = sub_DllField_00000850(uVar1,7,3,1,0x30,uVar7);
     iVar3 = sub_DllField_00000850(uVar1,8,1,1,0x30,uVar7);
     iVar4 = sub_DllField_00000850(uVar1,9,6,1,0x30,uVar7);

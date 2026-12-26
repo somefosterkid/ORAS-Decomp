@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -114,6 +112,7 @@ extern "C" s32 sub_DllField_000C02E0(u8 *);
 
 
 //! DllField:0x000BFB54 sub_DllField_000BFB54
+typedef s32 (*SlotFn)(s32 *, u8 *);
 extern "C" s32 sub_DllField_000BFB54(u8 *arg0) {
     Unk_Rec20_DllField_00000878 rec_0;
     s32 temp_r0_2;
@@ -137,7 +136,7 @@ block_3:
 block_4:
     temp_r8 = M2C_FIELD(arg0, s32 *, 0x60);
     temp_r5 = arg0 + 0x38;
-    (**M2C_FIELD(arg0, s32 (****)(s32 *), 0x40))((s32 *)&rec_0);
+    { u8 *obj40 = M2C_FIELD(arg0, u8 **, 0x40); SlotFn *vt = *(SlotFn **)obj40; (*vt)((s32 *)&rec_0, obj40); }
     if (sub_DllField_00000878(temp_r8, (s32 *)&rec_0) == 0) goto block_14;
     if (sub_DllField_000005B0() == 0) goto block_14;
     u8* a_78 = temp_r5;

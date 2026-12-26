@@ -17,10 +17,10 @@ __softfp Unk_DllBattle_vtable_000E5EE0::Unk_DllBattle_vtable_000E5EE0(Unk_main_H
 {
     memset(&m_d4, 0, sizeof(m_d4));
     m_e0 = 2;
+    m_f0 = 0;
     m_e4 = 0;
     m_e8 = 0;
     m_ec = 0;
-    m_f0 = 0;
     m_f4 = 0;
     sub_DllBattle_00000858(m_f8, sizeof(m_f8));
     m_308 = 0;
@@ -33,9 +33,8 @@ __softfp Unk_DllBattle_vtable_000E5EE0::Unk_DllBattle_vtable_000E5EE0(Unk_main_H
     {
         Unk_main_vtable_005DD6F8 arc(m_c, 5, 1);
         m_ec = sub_DllBattle_00000B70(mgr, part, &arc, 0xE, 1, 0);
-        sub_DllBattle_00000B78(mgr, m_ec, 0x10000);
-        m_e8 = sub_DllBattle_000018B0(mgr, part, part, m_ec, 6, data_DllBattle_000D815C.m_ids, 5, 0x32,
-                                      data_DllBattle_00104B0C, 0, 0, 0);
+        { s32 arg1_2 = 0x10000; sub_DllBattle_00000B78(mgr, m_ec, arg1_2); }
+        { s32 arg1_7 = 0x32; m_e8 = sub_DllBattle_000018B0(mgr, part, part, m_ec, 6, data_DllBattle_000D815C.m_ids, 5, arg1_7, data_DllBattle_00104B0C, 0, 0, 0); }
         sub_DllBattle_00057C44(this, m_e8, 0x42);
     }
     Unk_DllBattle_SetPanes(m_e8, data_DllBattle_000D815C);
@@ -48,7 +47,8 @@ __softfp Unk_DllBattle_vtable_000E5EE0::Unk_DllBattle_vtable_000E5EE0(Unk_main_H
     for (u32 i = 0; i < 9; i++) {
         Unk_main_Heap *h = m_c;
         const Unk_DllBattle_CategoryRow28 &r = data_DllBattle_000D81C0[i];
-        sub_DllBattle_00001720(m_f0, h, i, m_e8, r.m_4, r.m_c, r.m_d, r.m_e, r.m_f, r.m_10, 0);
+        Unk_main_Heap * h_in = h;
+        sub_DllBattle_00001720(m_f0, h_in, i, m_e8, r.m_4, r.m_c, r.m_d, r.m_e, r.m_f, r.m_10, 0);
         if (!m_20 || !m_20->vf13()) {
             sub_DllBattle_000016D8(m_f0, i, r.m_14);
         }
@@ -57,5 +57,8 @@ __softfp Unk_DllBattle_vtable_000E5EE0::Unk_DllBattle_vtable_000E5EE0(Unk_main_H
     for (int j = 0; j < 6; j++) {
         sub_DllBattle_000016B8(Lyt(), m_e8, data_DllBattle_000D82BC[j].m_8, g, 0x49);
     }
-    sub_DllBattle_000016B8(Lyt(), m_e8, 0x3E, g, 0x4A);
+    {
+        s32 arg1_4 = 0x4A;
+        sub_DllBattle_000016B8(Lyt(), m_e8, 0x3E, g, arg1_4);
+    }
 }

@@ -79,7 +79,7 @@ extern "C" int sub_DllField_000603DC(undefined4 param_1,u8 *param_2)
                                 uStack_108 = 0;
                                 sub_DllField_00000330(0, 0, 0);
                             }
-                            iVar1 = sub_DllField_000033E0(uStack_108);
+                            { int rc = sub_DllField_000033E0(uStack_108); iVar1 = rc; }
                             sub_DllField_000033D0(twinVec);
                             return iVar1;
                         }
@@ -101,14 +101,14 @@ extern "C" int sub_DllField_000603DC(undefined4 param_1,u8 *param_2)
                 iVar3 = sub_DllField_00001048();
                 uVar9 = *(undefined4 *)(iVar3 + 0xc);
                 uVar7 = **(undefined4 **)(iVar3 + 0x1c);
-                uVar4 = sub_DllField_000033E8(iVar1);
+                { undefined4 rc = sub_DllField_000033E8(iVar1); uVar4 = rc; }
                 uVar5 = sub_DllField_00000278(8);
                 auStack_430[1] = 0;
                 sub_DllField_00002C98(uVar9,uVar7,uVar5,uVar4, auStack_430, auStack_430[1]);
                 return 0;
             } else {
                 if (uVar6 == 3) {
-                    iVar3 = sub_DllField_00001048();
+                    { int rc = sub_DllField_00001048(); iVar3 = rc; }
                     uVar9 = *(undefined4 *)(iVar3 + 0xc);
                     uVar7 = **(undefined4 **)(iVar3 + 0x1c);
                     uVar4 = sub_DllField_000033E8(iVar1);

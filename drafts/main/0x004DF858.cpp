@@ -6,11 +6,27 @@
 
 using field::mmodel::MoveModelBase;
 
+static __forceinline f32 Step1(MoveModelBase *self, f32 vz) {
+    {
+        u32 tz = *(u32 *)&self->vec_864.z;
+        vz = *(f32 *)&tz;
+    }
+    return vz;
+}
 extern "C" void sub_main_004DF858(MoveModelBase *self, const Vec3 *moveDir, Vec3 *outStep, Vec3 *outDir, Vec3 *outZero, Vec3 *outVel)
 {
-    f32 vx = self->vec_864.x;
-    f32 vy = self->vec_864.y;
-    f32 vz = self->vec_864.z;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+    {
+        u32 tx = *(u32 *)&self->vec_864.x;
+        vx = *(f32 *)&tx;
+    }
+    {
+        u32 ty = *(u32 *)&self->vec_864.y;
+        vy = *(f32 *)&ty;
+    }
+    vz = Step1(self, vz);
     f32 len = sqrtf(vx * vx + vy * vy + vz * vz);
     f32 bound;
     u8 mode = self->unk_59;

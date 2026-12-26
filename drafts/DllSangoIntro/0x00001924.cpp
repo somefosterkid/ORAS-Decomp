@@ -32,8 +32,8 @@ static __forceinline bool IsSceneReady(Unk_DllSangoIntro_00001924_Scene *scene)
 
 extern "C" void sub_DllSangoIntro_00001924(Unk_DllSangoIntro_00001924_Self *self)
 {
-    s32 kept = 0;
-if ((u32)(self->m_20 - 14) <= 7) {
+    Unk_DllSangoIntro_00001924_Work *work;
+    if ((u32)(self->m_20 - 14) <= 7) {
         sub_DllSangoIntro_00001D38(self);
         return;
     }
@@ -76,7 +76,6 @@ if ((u32)(self->m_20 - 14) <= 7) {
         {
             if (!sub_DllSangoIntro_000003F8(self->m_18->m_18->m_14, 0xB)) {
                 self->m_28++;
-                return;
             }
             Unk_DllSangoIntro_00001924_Flow *flow = self->m_18->m_24;
             sub_DllSangoIntro_00003794(flow);
@@ -96,7 +95,8 @@ if ((u32)(self->m_20 - 14) <= 7) {
         self->m_20++;
     case 13:
         self->m_18->m_18->m_14->m_181d = 1;
-        sub_DllSangoIntro_000039B4(self->m_18->m_28, kept);
+        Unk_sub_DllSangoIntro_000039B4_Arg0 * arg1_0 = self->m_18->m_28;
+        sub_DllSangoIntro_000039B4(arg1_0, 1);
         self->m_30 = 0;
         if (self->m_1c == 4) {
             self->m_34 = 3;
@@ -107,7 +107,7 @@ if ((u32)(self->m_20 - 14) <= 7) {
         self->m_34 = 0;
     case 22:
         {
-            Unk_DllSangoIntro_00001924_Work *work = self->m_18;
+            work = self->m_18;
             if (work->m_18->m_14->m_c->m_2d8 <= 0x11C) {
                 return;
             }

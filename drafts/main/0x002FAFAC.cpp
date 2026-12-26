@@ -116,7 +116,7 @@ static __forceinline Vec3 Step1(u32 *seed, Unk_Emitter_002FAFAC *self, f32 &base
     }
     return scale;
 }
-extern "C" void sub_main_002FAFAC(u32 * seed, s32 n, Unk_Emitter_002FAFAC * self, Vec3 * out) {
+extern "C" void sub_main_002FAFAC(Unk_Emitter_002FAFAC * self, s32 n, u32 * seed, Vec3 * out) {
     f32 base;
     Vec3 scale = Step1(seed, self, base);
     if (fabsf(scale.z) < 1e-05f) {

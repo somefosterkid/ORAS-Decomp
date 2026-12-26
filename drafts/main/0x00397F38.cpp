@@ -111,13 +111,14 @@ static inline u32 *PadStream(u32 *cur, s32 size) {
 }
 
 // pads the stream so that the closing command ends on 16 bytes
-static inline void Finish(ModelCmdStream *const &stream) {
+static inline void Finish(ModelCmdStream *stream) {
     u32 *cur = stream->m_cur;
     s32 size = stream->GetSize() + 8;
     stream->m_cur = PadStream(cur, size);
 }
 
 extern "C" void sub_main_00397F38(Unk_main_vtable_005E1318 *self, ModelHeapRef *heap) {
+    ModelCmdStream *stream;
     if (self->GetCommands() != 0) {
         return;
     }
@@ -127,7 +128,7 @@ extern "C" void sub_main_00397F38(Unk_main_vtable_005E1318 *self, ModelHeapRef *
         const ModelMaterialRes *material = &self->m_28->m_materials[i];
         ModelMaterialState *state = &self->m_30[i];
         void *buffer = heap->Alloc(0x400, 0x10);
-        ModelCmdStream *stream = new (heap->m_heap) ModelCmdStream(buffer);
+        stream = new (heap->m_heap) ModelCmdStream(buffer);
         PutMaterial(material, &self->m_6c[i], stream, state);
         if (stream->GetSize() != 0) {
             Finish(stream);

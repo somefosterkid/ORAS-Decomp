@@ -34,7 +34,6 @@ static __forceinline void SetRec(Unk_DllUSGymFlight_202C *self, Unk_DllUSGymFlig
 }
 
 extern "C" s32 sub_DllUSGymFlight_0000202C(Unk_DllUSGymFlight_202C *self) {
-    Unk_DllUSGymFlight_202C_Rec *rec;
     Unk_DllUSGymFlight_202C_Res *res;
     switch (((u32) (self->m_14))) {
     case 0:
@@ -42,7 +41,7 @@ extern "C" s32 sub_DllUSGymFlight_0000202C(Unk_DllUSGymFlight_202C *self) {
         self->m_14++;
         break;
     case 1:
-        if (!sub_DllUSGymFlight_000002D0(self->m_c)) {
+        if (!(sub_DllUSGymFlight_000002D0(self->m_c))) {
             break;
         }
         self->m_14++;
@@ -51,11 +50,15 @@ extern "C" s32 sub_DllUSGymFlight_0000202C(Unk_DllUSGymFlight_202C *self) {
             Unk_DllUSGymFlight_202C_Sys **sys = self->m_4->m_60->m_1c;
             bool same = Request(&(*sys)->m_12ec, 0x14);
             res = &(*sys)->m_12ec;
-            rec = sub_DllUSGymFlight_000002D8(res, res->m_4);
+            Unk_DllUSGymFlight_202C_Rec *rec = sub_DllUSGymFlight_000002D8(res, res->m_4);
             self->m_10 = rec;
             {
                 Unk_DllUSGymFlight_202C * self_in = self;
-                if (!(same)) {
+                if (same) {
+                    Unk_DllUSGymFlight_202C_Rec tmp = {0};
+                    Unk_DllUSGymFlight_202C * r_ = Load(tmp, rec);
+                    SetRec(r_, tmp);
+                } else {
                     Unk_DllUSGymFlight_202C_Rec tmp = {0};
                     tmp.m_4 = 2;
                     tmp.m_5 = 4;
@@ -72,10 +75,6 @@ extern "C" s32 sub_DllUSGymFlight_0000202C(Unk_DllUSGymFlight_202C *self) {
                     tmp.m_c = 0;
                     tmp.m_d = 1;
                     SetRec(self_in, tmp);
-                } else {
-                    Unk_DllUSGymFlight_202C_Rec tmp = {0};
-                    Unk_DllUSGymFlight_202C * r_ = Load(tmp, rec);
-                    SetRec(r_, tmp);
                 }
             }
             self->m_14 = 5;

@@ -105,8 +105,7 @@ extern "C" void sub_DllTownmap_0000A1D4(u8 *arg0) {
     temp_s5 = M2C_FIELD(arg0_c, f32 *, 0xA0);
     temp_s4 = M2C_FIELD(arg0_c, f32 *, 0xA4);
     {
-        s32 *at_0 = &M2C_FIELD(arg0_c, s32 *, 0xC0);
-        *at_0 = 0xA;
+        *(&M2C_FIELD(arg0_c, s32 *, 0xC0)) = 0xA;
     }
     {
         f32 *rt_0 = &M2C_FIELD(arg0_c, f32 *, 0xd0);

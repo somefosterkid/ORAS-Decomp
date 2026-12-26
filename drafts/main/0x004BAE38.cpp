@@ -14,18 +14,14 @@ extern "C" void sub_main_001F98B4(u32 **cursor, u32 a, u32 b);
 extern u8 data_005A3E50[];
 extern "C" void sub_main_004BAE38(int *param_1,int *param_2,u8 *param_3) {
     u32 **param_2_t = (u32 **)param_2;
-    u8 *iVar1;
-    uint uVar2;
-    uint *puVar3;
-    u8 *pbVar4;
     byte abStack_2c [8];
-    puVar3 = (uint *)*param_2;
+    uint * puVar3 = (uint *)*param_2;
     u8 * param_3_in = param_3;
     uint *puVar3_in = puVar3;
     sub_main_00183FA0(puVar3_in,*param_1 + 0xa8,0x18);
-    iVar1 = data_005A3E50;
+    u8 * iVar1 = data_005A3E50;
     *param_2 = *param_2 + 0x18;
-    uVar2 = puVar3[2];
+    uint uVar2 = puVar3[2];
     puVar3[2] = uVar2 & 0xfffff8ff;
     puVar3[2] = uVar2 & 0xfffff8ff | (uint)*(byte *)(param_3_in + 0x19c) << 8;
     uVar2 = puVar3[4];
@@ -35,7 +31,7 @@ extern "C" void sub_main_004BAE38(int *param_1,int *param_2,u8 *param_3) {
     uVar2 = 0;
     do {
         u8 *iVar1_in = iVar1_in_2;
-        pbVar4 = *(byte **)(*param_1 + uVar2 * 4 + 0x8c);
+        u8 * pbVar4 = *(byte **)(*param_1 + uVar2 * 4 + 0x8c);
         if (pbVar4 != (byte *)0x0) {
             abStack_2c[uVar2] = *pbVar4 & 1;
             sub_main_00183FA0(*param_2,iVar1_in + (uVar2 & 0xff) * 8,8);

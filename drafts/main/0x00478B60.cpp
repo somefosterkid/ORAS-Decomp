@@ -27,8 +27,7 @@ static __forceinline Unk_PackedDate Now(const Unk_Time64 &time) {
     return date;
 }
 
-extern "C" void sub_main_00478B60(u32 index, u16 arg1, u16 arg2, u16 arg3) {
-    Unk_SaveLogHolder *holder = static_cast<Unk_SaveLogRoot *>(sub_0014E380())->m_1C;
+static inline void Part_sub_main_00478B60(u32 index, u16 arg1, u16 arg2, u16 arg3, Unk_SaveLogHolder *holder) {
     if (holder != 0) {
         Unk_SaveLog *log = &holder->m_00->m_1C2B8;
         if (log != 0) {
@@ -56,37 +55,41 @@ extern "C" void sub_main_00478B60(u32 index, u16 arg1, u16 arg2, u16 arg3) {
                 }
                 sub_00126174(&time);
             } else {
-              const Unk_SaveLogDefaults &def = data_0058DD8C;
-              if (index < 0x10B) {
-                index -= 0x100;
-                Unk_SaveLogEntry *entry = sub_0045F5DC(log->m_16C, 10);
-                entry->head = def.m_1A4;
-                entry->head.kind = 26;
-                entry->head.type = 2;
-                entry->head.num = index;
-                entry->head.arg1 = arg1;
-                entry->head.arg2 = arg2;
-                entry->head.arg3 = arg3;
-                entry->date = date;
-                sub_00126174(&time);
-            } else if (index < 0x243) {
-                index -= 0x200;
-                Unk_SaveLogEntry *entry = sub_0045F5DC(log->m_1E4, 50);
-                entry->head = def.m_1A4;
-                entry->head.kind = 26;
-                entry->head.type = 3;
-                entry->head.num = index;
-                entry->head.arg1 = arg1;
-                entry->head.arg2 = arg2;
-                entry->head.arg3 = arg3;
-                entry->date = date;
-                sub_00126174(&time);
-            } else {
-                s32 kept = 0;
-sub_00126174(kept, kept, kept);
-                sub_00126174(&time);
-            }
+                const Unk_SaveLogDefaults &def = data_0058DD8C;
+                if (index < 0x10B) {
+                    index -= 0x100;
+                    Unk_SaveLogEntry *entry = sub_0045F5DC(log->m_16C, 10);
+                    entry->head = def.m_1A4;
+                    entry->head.kind = 26;
+                    entry->head.type = 2;
+                    entry->head.num = index;
+                    entry->head.arg1 = arg1;
+                    entry->head.arg2 = arg2;
+                    entry->head.arg3 = arg3;
+                    entry->date = date;
+                    sub_00126174(&time);
+                } else if (index < 0x243) {
+                    index -= 0x200;
+                    Unk_SaveLogEntry *entry = sub_0045F5DC(log->m_1E4, 50);
+                    entry->head = def.m_1A4;
+                    entry->head.kind = 26;
+                    entry->head.type = 3;
+                    entry->head.num = index;
+                    entry->head.arg1 = arg1;
+                    entry->head.arg2 = arg2;
+                    entry->head.arg3 = arg3;
+                    entry->date = date;
+                    sub_00126174(&time);
+                } else {
+                    s32 kept = 0;
+                    sub_00126174(kept, kept, kept);
+                    sub_00126174(&time);
+                }
             }
         }
     }
+}
+extern "C" void sub_main_00478B60(u32 index, u16 arg1, u16 arg3, u16 arg2) {
+    Unk_SaveLogHolder *holder = static_cast<Unk_SaveLogRoot *>(sub_0014E380())->m_1C;
+    Part_sub_main_00478B60(index, arg1, arg2, arg3, holder);
 }

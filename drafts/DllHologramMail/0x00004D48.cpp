@@ -120,7 +120,13 @@ extern "C" u8 *sub_DllHologramMail_00004D48(Unk_DllHologramMail_vtable_0000EF70 
     self->m_39 = 0;
     self->m_3a = 1;
     sub_DllHologramMail_0000491C((Unk_DllHologramMail_this_0000491C *) self, (s32) arg1, (s32) &data_DllHologramMail_0000EF70, (s32) arg3);
-    temp_r0 = (Unk_DllHologramMail_vtable_0000EF70_Res *)(sub_DllHologramMail_000001A8(0x10U, M2C_FIELD(self->m_8, u8 **, 4)));
+    {
+        {
+            void * *g_8 = &self->m_8;
+            Unk_DllHologramMail_vtable_0000EF70_Res * rc = (Unk_DllHologramMail_vtable_0000EF70_Res *)(sub_DllHologramMail_000001A8(0x10U, M2C_FIELD((*g_8), u8 **, 4)));
+            temp_r0 = rc;
+        }
+    }
     if (temp_r0 != 0) {
         temp_r0->m_04 = 0;
     }
@@ -128,10 +134,10 @@ extern "C" u8 *sub_DllHologramMail_00004D48(Unk_DllHologramMail_vtable_0000EF70 
     temp_r0_2 = sub_DllHologramMail_00000750();
     temp_r0_3 = sub_DllHologramMail_000005D0(M2C_FIELD(self->m_8, s32 *, 8), temp_r0_2, 0x80);
     self->m_30 = temp_r0_3;
+    u32 arg6_2 = temp_r0_2;
     void* arg4_0 = self->m_2c;
-    u32 arg5_2 = temp_r0_2;
     u8 * arg5_1 = temp_r0_3;
-    sub_DllHologramMail_00000758(arg4_0, arg5_1, arg5_2);
+    sub_DllHologramMail_00000758(arg4_0, arg5_1, arg6_2);
     temp_r0_4 = sub_DllHologramMail_00000738((u8 *) self->m_44[0], 0U);
     u32 width = (u32) M2C_FIELD(temp_r0_4, f32 *, 0x48);
     s32 height = (u32) M2C_FIELD(temp_r0_4, f32 *, 0x4C);
@@ -140,7 +146,8 @@ extern "C" u8 *sub_DllHologramMail_00004D48(Unk_DllHologramMail_vtable_0000EF70 
     s32 alignedH = (height_in + 7) & ~7U;
     u64 total = (4 * (u64) alignedW) * (u64) alignedH;
     {
-        u32 size = alignedH * height_in;
+        s32 alignedH_in1 = alignedH;
+        u32 size = alignedH_in1 * height_in;
         if (total != (u64) size) {
             size = 0;
         }

@@ -23,10 +23,13 @@ static __forceinline u8 BoxColumns(u32 kind) {
 }
 
 static __forceinline u8 BoxRows(u32 kind) {
-    if (kind == 0xFE || kind == 0xFD) {
-        return 3;
-    }
-    return 5;
+    s32 ret;
+if (kind == 0xFE || kind == 0xFD) {
+ret = 3;
+} else {
+ret = 5;
+}
+return ret;
 }
 
 static __forceinline u32 BoxStride(u32 start, u32 kind) {

@@ -35,8 +35,8 @@ extern "C" void sub_main_00483114(Unk_sub_main_00483114_Arg0 *self, Unk_sub_main
     sub_00145334(self->m_0, &rec, 0x26);
     sub_00145334(self->m_28, &rec, 0x26);
     Unk_sub_00483314_Arg0 cmd;
-    cmd.m_0 = 0;
     cmd.m_2 = 1;
+    cmd.m_0 = 0;
     cmd.m_4 = 1;
     cmd.m_8 = *(u32 *)data_005A573C;
     self->m_62 = 1;

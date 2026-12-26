@@ -3,6 +3,8 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
+typedef double f64;
+#include "Unk_main_vtable_005DC048.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -25,7 +27,8 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-#define M2C_BITWISE(type, expr) ((type)(expr))
+template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
+#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -46,8 +49,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -83,36 +84,39 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 extern "C" f32 sub_main_004F3E68(f32);
-
-//! 0x004BE618 sub_main_004BE618
-extern "C" f32 sub_main_004BE618(u8 * arg1, s32 arg2, u8 * arg0) {
-    float k62 = 0.0f;
-    s32 arg2_c50 = arg2;
+extern "C" f32 sub_main_004BE618(Unk_main_vtable_005DC048 *self, s32 arg1, s32 arg2) {
+    f32 temp_s0;
     f32 var_s16;
     u32 temp_r0_2;
     u8 temp_r0;
-    int temp_r5 = M2C_FIELD(arg0, u8 *, 0xFC);
-    temp_r0 = (((u32) MULTU_HI(0xAAAAAAAB, temp_r5) >> 1) * -3) + temp_r5;
+    s32 temp_r5;
+    s32 arg2_c50;
+    temp_s0 = 0.0f;
+    arg2_c50 = arg1;
+    temp_r5 = self->m_fc;
+    temp_r0 = ((((u32) (temp_r5) / 3U)) * -3) + temp_r5;
     if (temp_r0 != 1) {
         if (temp_r0 != 2) {
             var_s16 = 0.0f;
         } else {
             var_s16 = M2C_FIELD(arg1, f32 *, 0);
         }
-    } else if (arg2_c50 == 0) {
-        var_s16 = M2C_FIELD(arg1, f32 *, 0) * 0.5f;
     } else {
-        var_s16 = sub_main_004F3E68(k62);
+        { f32 rc = M2C_FIELD(arg1, f32 *, 0) * 0.5f; temp_s0 = rc; }
+        if (arg2 == 0) {
+            var_s16 = temp_s0;
+        } else {
+            var_s16 = sub_main_004F3E68(temp_s0);
+        }
     }
     temp_r0_2 = (u32) (temp_r5 * 0xAB) >> 9;
-    switch (temp_r0_2) {                            /* irregular */
+    switch (temp_r0_2) {
     case 2:
         break;
     case 1:
-        if (arg2 == 0) {
-
+        if (arg2 == 2) {
         } else {
-            sub_main_004F3E68(M2C_FIELD(arg1, f32 *, 0));
+            sub_main_004F3E68(M2C_FIELD(arg1, f32 *, 4) * 0.5f);
         }
         break;
     }

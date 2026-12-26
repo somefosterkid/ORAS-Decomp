@@ -97,8 +97,8 @@ extern "C" s32 *sub_main_002B7CD0(u8 *arg0, u8 *arg1) {
     u16 temp_r6;
     u16 temp_sb;
     u8 *var_r4;
-    var_r4 = M2C_FIELD(arg1, u8 **, 4);
     var_r0 = M2C_FIELD(arg0, s32 **, 4);
+    var_r4 = M2C_FIELD(arg1, u8 **, 4);
     for (;;) {
         if ((u8 *)var_r0 != arg0) {
             if (var_r4 == arg1) {
@@ -115,7 +115,7 @@ extern "C" s32 *sub_main_002B7CD0(u8 *arg0, u8 *arg1) {
             temp_r1 = M2C_FIELD(var_r4, u16 *, 8);
             temp_r2 = M2C_FIELD(var_r0, u16 *, 8);
             temp_sb = M2C_FIELD(var_r0, u16 *, 0xA);
-            temp_r6 = M2C_FIELD(var_r4, u16 *, 0xA);
+            { u16 rc = M2C_FIELD(var_r4, u16 *, 0xA); temp_r6 = rc; }
             if (temp_r2 == temp_r1) {
                 if (temp_sb == temp_r6) {
                     var_r0 = M2C_FIELD(var_r0, s32 **, 4);

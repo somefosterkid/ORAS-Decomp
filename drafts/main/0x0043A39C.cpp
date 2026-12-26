@@ -14,8 +14,8 @@ static __forceinline void *GetWork() {
     void *work = sub_main_0012BA8C()->m_c;
     return work;
 }
-//! 0x0043A39C _ZN24Unk_main_vtable_005E02E8C1Ejjjh
-Unk_main_vtable_005E02E8::Unk_main_vtable_005E02E8(u32 a1, u32 a2, u32 a3, u8 a4)
+//! 0x0043A39C _ZN24Unk_main_vtable_005E02E8C1EP13Unk_main_Heapjjj
+Unk_main_vtable_005E02E8::Unk_main_vtable_005E02E8(Unk_main_Heap *a1, u32 a2, u32 a3, u32 a4)
 {
     void *heap = sub_main_0012BCA4(0xd);
     void *heap2 = sub_main_0012BCA4(0x195);

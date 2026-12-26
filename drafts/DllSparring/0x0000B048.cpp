@@ -504,7 +504,6 @@ extern "C" void sub_DllSparring_0000B048(Unk_DllSparring_struct_0000A920 *self, 
                     SendEnter(queue, self->m_14, true, true);
                     sub_DllSparring_0000C260(queue, 0x18, 0);
                     self->m_c = 5;
-                    return;
                 }
             }
             self->m_c = 6;

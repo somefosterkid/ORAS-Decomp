@@ -148,7 +148,7 @@ extern "C" void sub_DllPssIconSelect_000009B8(u8 *arg0) {
     Unk_Rec16_0016BE00 sp18pair;
     sub_DllPssIconSelect_00000190(M2C_FIELD(arg0, u8 **, 0x460), 1);
     sp18pair = *(Unk_Rec16_0016BE00 *)((u8 *)&data_DllPssIconSelect_00004000 + 4);
-    sp1C = M2C_FIELD(&data_DllPssIconSelect_00004000, void **, 8);
+    { void * rc = M2C_FIELD(&data_DllPssIconSelect_00004000, void **, 8); sp1C = rc; }
     temp_r5 = sub_DllPssIconSelect_00000238(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x458), s32 *, 0x24));
     temp_r0 = sub_DllPssIconSelect_00000240();
     Step1(arg0, sp18, temp_r0, temp_r5);

@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 extern "C" s32 *sub_DllKawaigari_00000328(...);
 extern "C" s32 sub_DllKawaigari_00000338(u8 *, s32 *, f32);
 extern "C" s32 sub_DllKawaigari_00000340(s32, f32, f32, f32);
-extern "C" s32 sub_DllKawaigari_00000348(s32, f32, f32, f32);
+extern "C" s32 sub_DllKawaigari_00000348(s32, f32, f32);
 extern "C" s32 sub_DllKawaigari_00000458(...);
 extern "C" s32 sub_DllKawaigari_00000460(...);
 extern "C" s32 sub_DllKawaigari_0001F424(u8 *, s32 *);
@@ -166,7 +166,7 @@ loop_12:
             if (temp_r3 == 0) {
                 goto block_15;
             }
-            sub_DllKawaigari_00000348(temp_r6_2, M2C_FIELD(((u8 *) ((arg0_c + (var_r4 * 0xC)) + 0x58)), f32 *, 0x0), M2C_FIELD(temp_r3, f32 *, 4), M2C_FIELD(temp_r3, f32 *, 8));
+            sub_DllKawaigari_00000348(temp_r6_2, M2C_FIELD(((u8 *) ((arg0_c + (var_r4 * 0xC)) + 0x58)), f32 *, 0x0), M2C_FIELD(temp_r3, f32 *, 4));
         }
 block_15:
         var_r4 += 1;

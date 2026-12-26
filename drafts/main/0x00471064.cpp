@@ -98,6 +98,7 @@ extern "C" s32 sub_main_00489784(s32, s32 *, f32);
 
 
 extern "C" void sub_main_00471064(u8 *arg0) {
+    u8 *arg0_s = arg0;
     s32 var_r2;
     s32 var_r4;
     s32 temp_r1;
@@ -119,63 +120,63 @@ extern "C" void sub_main_00471064(u8 *arg0) {
                 do {
                     temp_r1 = M2C_FIELD((arg0 + (var_r4 * 4)), s32 *, 0x440);
                     if (temp_r1 != 0) {
-                        sub_main_003BEE70(M2C_FIELD(arg0, u8 **, 0x20), temp_r1);
+                        sub_main_003BEE70(M2C_FIELD(arg0_s, u8 **, 0x20), temp_r1);
                     }
                     var_r4 += 1;
                 } while (var_r4 < 2);
             }
-            if (M2C_FIELD(arg0, s32 *, 0x1E4) != 0) {
-                temp_r1_2 = M2C_FIELD(arg0, s32 *, 0x1DC);
+            if (M2C_FIELD(arg0_s, s32 *, 0x1E4) != 0) {
+                temp_r1_2 = M2C_FIELD(arg0_s, s32 *, 0x1DC);
                 if (temp_r1_2 != 0) {
-                    temp_r4 = M2C_FIELD(arg0, u8 **, 0x20);
+                    temp_r4 = M2C_FIELD(arg0_s, u8 **, 0x20);
                     sub_main_003BED24(temp_r4, temp_r1_2);
                     temp_r0 = M2C_FIELD(temp_r4, u8 **, 0xE0);
                     if (temp_r0 != 0) {
                         sub_main_003BED24(temp_r0, 0);
                     }
                 }
-                var_r2 = M2C_FIELD(arg0, s32 *, 0x1E4);
+                var_r2 = M2C_FIELD(arg0_s, s32 *, 0x1E4);
                 goto block_20;
             }
-            var_r2 = M2C_FIELD(arg0, s32 *, 0x1DC);
+            var_r2 = M2C_FIELD(arg0_s, s32 *, 0x1DC);
             if (var_r2 != 0) {
 block_20:
-                sub_main_003BEF40(M2C_FIELD(arg0, u8 **, 0x20), M2C_FIELD(arg0, s32 *, 0x1D0), var_r2);
+                sub_main_003BEF40(M2C_FIELD(arg0_s, u8 **, 0x20), M2C_FIELD(arg0_s, s32 *, 0x1D0), var_r2);
             } else {
-                temp_r4_2 = M2C_FIELD(arg0, u8 **, 0x20);
-                sub_main_003BED24(temp_r4_2, M2C_FIELD(arg0, s32 *, 0x1D0));
+                temp_r4_2 = M2C_FIELD(arg0_s, u8 **, 0x20);
+                sub_main_003BED24(temp_r4_2, M2C_FIELD(arg0_s, s32 *, 0x1D0));
                 temp_r0_2 = M2C_FIELD(temp_r4_2, u8 **, 0xE0);
                 if (temp_r0_2 != 0) {
                     sub_main_003BED24(temp_r0_2, 0);
                 }
             }
-            obj = M2C_FIELD(arg0, s32 *, 0x1D4);
+            obj = M2C_FIELD(arg0_s, s32 *, 0x1D4);
             if (obj != 0) {
-                if ((M2C_FIELD(arg0, s32 *, 0x364) != -1) && (M2C_FIELD(p, u8 *, 0x42) == 1)) {
+                if ((M2C_FIELD(arg0_s, s32 *, 0x364) != -1) && (M2C_FIELD(p, u8 *, 0x42) == 1)) {
                     s32 vec[4];
                     sub_main_00488564(obj, 0, 2);
-                    s32 x0 = M2C_FIELD(arg0, s32 *, 0x2C4);
-                    s32 x1 = M2C_FIELD(arg0, s32 *, 0x2C8);
-                    s32 x2 = M2C_FIELD(arg0, s32 *, 0x2CC);
+                    s32 x0 = M2C_FIELD(arg0_s, s32 *, 0x2C4);
+                    s32 x1 = M2C_FIELD(arg0_s, s32 *, 0x2C8);
+                    s32 x2 = M2C_FIELD(arg0_s, s32 *, 0x2CC);
                     vec[0] = x0;
                     vec[1] = x1;
                     vec[2] = x2;
-                      vec[3] = M2C_FIELD(arg0, s32 *, 0x2D0);
+                      vec[3] = M2C_FIELD(arg0_s, s32 *, 0x2D0);
                     s32 *vec_at = vec;
-                    sub_main_00489784(M2C_FIELD(arg0, s32 *, 0x1D4), vec_at, M2C_FIELD(arg0, f32 *, 0x2D4));
-                    if (M2C_FIELD(arg0, s32 *, 0x1D4) == 0) {
+                    sub_main_00489784(M2C_FIELD(arg0_s, s32 *, 0x1D4), vec_at, M2C_FIELD(arg0_s, f32 *, 0x2D4));
+                    if (M2C_FIELD(arg0_s, s32 *, 0x1D4) == 0) {
                         goto done;
                     }
                 }
                 {
-                    f32 x = M2C_FIELD(arg0, f32 *, 0x2D8);
-                    f32 y = M2C_FIELD(arg0, f32 *, 0x2DC);
+                    f32 x = M2C_FIELD(arg0_s, f32 *, 0x2D8);
+                    f32 y = M2C_FIELD(arg0_s, f32 *, 0x2DC);
                     f32 fvec[4] = { x, x, x, y };
-                    sub_main_004894E8(M2C_FIELD(arg0, s32 *, 0x1D4), fvec, x, x, y, fvec[4]);
+                    sub_main_004894E8(M2C_FIELD(arg0_s, s32 *, 0x1D4), fvec, x, x, y, fvec[4]);
                 }
             }
         }
     }
 done:
-    M2C_FIELD(arg0, u8 *, 0x338) = 0;
+    M2C_FIELD(arg0_s, u8 *, 0x338) = 0;
 }

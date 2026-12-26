@@ -50,6 +50,7 @@ static __forceinline bool Ask1(GridPoint next) {
 }
 
 extern "C" bool sub_main_003CF0A8(Unk_Path003CF52C *path) {
+    s8 h0;
     GridPoint pos(path->m_30->m_04.x, path->m_30->m_04.y);
     GridPoint next = pos;
     switch (path->m_38) {
@@ -85,30 +86,33 @@ extern "C" bool sub_main_003CF0A8(Unk_Path003CF52C *path) {
         sub_00126174(0, 0, 0);
         break;
     }
-    if (!IsVisited(path, next.x, next.y) && next.x >= 0 && Ask1(next) && !IsOutside(path, next.x, next.y) && !sub_main_003CF618(path, &pos, path->m_38)) {
-        Unk_PathNode003CF52C *node = Open(path, next, path->m_30->m_0C + 1, path->m_38, path->m_30);
+    s32 h1 = next.x;
+    if (!IsVisited(path, h1, next.y) && h1 >= 0 && Ask1(next) && !IsOutside(path, h1, next.y) && !sub_main_003CF618(path, &pos, path->m_38)) {
+        Unk_PathNode003CF52C * h2 = path->m_30;
+        h0 = h2->m_0C;
+        Unk_PathNode003CF52C *node = Open(path, next, h0 + 1, path->m_38, h2);
         if (node == 0) {
             return true;
         }
-        if (IsGoal(path, next.x, next.y)) {
+        if (IsGoal(path, h1, next.y)) {
             path->m_34 = node;
             return true;
         }
     }
     path->m_38++;
     if (path->m_38 >= 8) {
-        u32 best = -1;
-        u32 min = best;
+        u32 i;
         path->m_30->m_00 = 3;
         path->m_38 = 0;
-        u32 i;
+        u32 best = -1;
+        u32 min = best;
         for (i = 0; i < path->m_24; i++) {
+            u32 cost;
             const Unk_PathNode003CF52C &node = path->m_2C[i];
-            u8 state = node.m_00;
-            u32 cost = node.m_0C;
-            if (state == 2 && cost < min) {
-                min = cost;
+            cost = node.m_0C;
+            if (node.m_00 == 2 && cost < min) {
                 best = i;
+                min = cost;
             }
         }
         if (best == -1) {

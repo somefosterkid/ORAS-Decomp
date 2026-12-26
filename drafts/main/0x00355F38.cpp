@@ -16,12 +16,13 @@ static __forceinline nw::lyt::Pane *CastPane(nw::lyt::Pane *pane, nw::lyt::Pane 
 }
 
 extern "C" void sub_main_00355F38(Unk_main_00355F38 *self, bool visible) {
+    bool visible_s = visible;
     if (self->m_4 == 0) {
         return;
     }
     nw::lyt::Pane *pane = sub_004C9138(self->m_4, self->m_78);
     pane->SetVisible(visible);
-    if (!(visible)) {
+    if (!(visible_s)) {
         return;
     }
     nw::lyt::PaneList &children = pane->m_children;

@@ -91,6 +91,7 @@ extern "C" s32 sub_main_00182210(u8 *, u8 *);
 
 
 extern "C" void sub_main_0013396C(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
+    u8 *arg2_c = arg2;
     s32 twinVec[2];
     s32 sp4;
     u8 *sp8;
@@ -108,13 +109,13 @@ extern "C" void sub_main_0013396C(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     u8 *temp_r1;
     u8 *temp_r4;
     sp4 = arg1;
-    sp8 = arg2;
+    sp8 = arg2_c;
     temp_r0 = M2C_FIELD(twinVec[1], u8 *, 0x22);
     switch (temp_r0) {
     case 0:
         sub_main_00133948(arg1, 3);
     case 3:
-        if (!(arg2 == 0)) {
+        if (!(arg2_c == 0)) {
             temp_r0_2 = M2C_FIELD(arg0, u8 **, 0xEC);
             if (temp_r0_2 == M2C_FIELD(arg0, u8 **, 0xF4)) {
                 goto block_14;
@@ -128,7 +129,8 @@ extern "C" void sub_main_0013396C(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
             M2C_FIELD(arg0, u8 **, 0xEC) = (u8 *) (twinVec[1]);
         } else {
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xF0), u8 **, 0xC) = (u8 *) (twinVec[1]);
-            M2C_FIELD(twinVec[1], u8 **, 0x10) = (u8 *) M2C_FIELD(arg0, u8 **, 0xF0);
+            u8 * held1 = M2C_FIELD(arg0, u8 **, 0xF0);
+            M2C_FIELD(twinVec[1], u8 **, 0x10) = (u8 *) held1;
         }
         M2C_FIELD(arg0, u8 **, 0xF0) = (u8 *) (twinVec[1]);
 block_13:
@@ -139,15 +141,17 @@ block_14:
         M2C_FIELD(arg0, u8 **, 0xF0) = (u8 *) (twinVec[1]);
         goto block_13;
     case 2:
-        if (!(arg2 == 0)) {
+        if (!(arg2_c == 0)) {
             temp_r0_3 = M2C_FIELD(arg0, u8 **, 0x100);
             if (temp_r0_3 == M2C_FIELD(arg0, u8 **, 0x108)) {
                 goto block_23;
             }
             M2C_FIELD(twinVec[1], u8 **, 0xC) = temp_r0_3;
             u8 *ptr0 = M2C_FIELD(arg0, u8 **, 0x100);
-            M2C_FIELD(ptr0, u8 **, 0x10) = (u8 *) (twinVec[1]);
-            M2C_FIELD(arg0, u8 **, 0x100) = (u8 *) (twinVec[1]);
+            u8 * first1_2 = (u8 *) (twinVec[1]);
+            u8 * first2_2 = (u8 *) (twinVec[1]);
+            M2C_FIELD(ptr0, u8 **, 0x10) = first1_2;
+            M2C_FIELD(arg0, u8 **, 0x100) = first2_2;
             goto block_22;
         }
         if (!(M2C_FIELD(arg0, u8 **, 0x100) != M2C_FIELD(arg0, u8 **, 0x108))) {
@@ -161,8 +165,10 @@ block_22:
         M2C_FIELD(arg0, s32 *, 0x10C) = (s32) (M2C_FIELD(arg0, s32 *, 0x10C) + 1);
         goto block_28;
 block_23:
-        M2C_FIELD(arg0, u8 **, 0x100) = (u8 *) (twinVec[1]);
-        M2C_FIELD(arg0, u8 **, 0x104) = (u8 *) (twinVec[1]);
+        u8 * first1 = (u8 *) (twinVec[1]);
+        u8 * first2 = (u8 *) (twinVec[1]);
+        M2C_FIELD(arg0, u8 **, 0x100) = first1;
+        M2C_FIELD(arg0, u8 **, 0x104) = first2;
         goto block_22;
     case 1:
         sub_main_00178848(&arg0);

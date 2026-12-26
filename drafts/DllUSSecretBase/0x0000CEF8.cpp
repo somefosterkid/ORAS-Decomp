@@ -160,10 +160,7 @@ extern "C" void sub_DllUSSecretBase_0000CEF8(u8 *arg0) {
                 if (sub_DllUSSecretBase_00000808(&sp50) != 0) {
                     temp_r6 = M2C_FIELD(arg0, u8 **, 0x2C);
                     temp_r2 = sub_DllUSSecretBase_00000798(var_r4);
-                    {
-                        u8 * rc = M2C_FIELD(temp_r6, u8 **, 4);
-                        var_r0 = rc;
-                    }
+                    { s32 arg1_2 = 4; var_r0 = M2C_FIELD(temp_r6, u8 **, arg1_2); }
                     temp_ip = M2C_FIELD((temp_r6 + 4), u32 *, 4);
                     var_r1 = 0;
                     if (!IsIndexValid(0, temp_ip)) {
@@ -185,20 +182,22 @@ loop_5:
                         goto block_11;
                     }
                     temp_r6_3 = M2C_FIELD(temp_r6_2, u8 **, 4);
-                    sp98.x = 0.0f;
-                    sp98.y = 0.0f;
-                    sp98.z = 0.0f;
+                    f32 lit0 = 1.0f;
+                    f32 lit1 = 0.0f;
+                    sp98.x = lit1;
+                    sp98.y = lit1;
+                    sp98.z = lit1;
                     temp_r0_3 = sub_DllUSSecretBase_00008FEC(temp_r6_3, &sp98);
                     sp14[0] = 0;
                     M2C_FIELD(sp14, s32 *, 0x4) = M2C_FIELD(temp_r0_3, s32 *, 0);
                     M2C_FIELD(sp14, s32 *, 0x8) = M2C_FIELD(temp_r0_3, s32 *, 4);
                     M2C_FIELD(sp14, s32 *, 0xC) = M2C_FIELD(temp_r0_3, s32 *, 8);
-                    M2C_FIELD(sp14, f32 *, 0x14) = 0.0f;
-                    M2C_FIELD(sp14, f32 *, 0x18) = 0.0f;
-                    M2C_FIELD(sp14, f32 *, 0x1C) = 1.0f;
-                    M2C_FIELD(sp14, f32 *, 0x20) = 0.0f;
-                    M2C_FIELD(sp14, f32 *, 0x24) = 1.0f;
-                    M2C_FIELD(sp14, f32 *, 0x28) = 0.0f;
+                    M2C_FIELD(sp14, f32 *, 0x14) = lit1;
+                    M2C_FIELD(sp14, f32 *, 0x18) = lit1;
+                    M2C_FIELD(sp14, f32 *, 0x1C) = lit0;
+                    M2C_FIELD(sp14, f32 *, 0x20) = lit1;
+                    M2C_FIELD(sp14, f32 *, 0x24) = lit0;
+                    M2C_FIELD(sp14, f32 *, 0x28) = lit1;
                     sub_DllUSSecretBase_000002E8(&twinVec[0], temp_sb, temp_r8, &sp14[0]);
                     sub_DllUSSecretBase_00000700(temp_r0_2, M2C_FIELD(temp_r6_3, u8 *, 0x18));
                     sub_DllUSSecretBase_000002F0(temp_r0_2, &twinVec[0]);

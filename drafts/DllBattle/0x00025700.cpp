@@ -27,6 +27,7 @@ extern "C" void sub_DllBattle_00025700(Unk_main_vtable_005DF560 *param_1,Unk_Dll
     int iVar2;
     uint uVar3;
     iVar2 = sub_DllBattle_00000830(param_2->m_0);
+    const int kHeld0 = 0;
     switch (iVar2) {
     case 7:
         {
@@ -36,7 +37,7 @@ extern "C" void sub_DllBattle_00025700(Unk_main_vtable_005DF560 *param_1,Unk_Dll
         }
     case 6:
         {
-            if (param_6 == 0) {
+            if (param_6 == kHeld0) {
                 sub_DllBattle_000653C0(param_1,param_2,param_3,param_4);
                 return;
             }
@@ -44,11 +45,11 @@ extern "C" void sub_DllBattle_00025700(Unk_main_vtable_005DF560 *param_1,Unk_Dll
         }
     case 4:
         {
-            if (param_6 == 0) {
+            if (param_6 == kHeld0) {
                 Unk_main_vtable_005DF560 *apUStack_24 [2];
                 sVar1 = sub_DllBattle_00065250 (param_1,(Unk_main_vtable_005DF560 *)(uint)param_2->m_0,param_3,param_4, apUStack_24);
-                if (((int)sVar1 != 0) && (!IsDead(param_4))) {
-                    sub_DllBattle_0006872C (param_1,param_3_s,param_1,(Unk_main_vtable_005DF560 *)(uint)param_2->m_0,(int)sVar1 ,apUStack_24[0],'\0');
+                if (((int)sVar1 != kHeld0) && (!IsDead(param_4))) {
+                    sub_DllBattle_0006872C (param_1,param_3_s,param_1,(Unk_main_vtable_005DF560 *)(uint)param_2->m_0,(int)sVar1 ,apUStack_24[0],'\kHeld0');
                 }
             }
             break;

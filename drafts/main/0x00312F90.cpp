@@ -56,10 +56,11 @@ extern "C" Unk_main_00312F90_Result sub_main_00312F90(Unk_main_00312F90_Model *m
     if (result.IsFailure()) {
         return result;
     }
-    result |= sub_main_00313C00(model, allocator);
+    Unk_main_00312F90_Model *model_s = model;
+    result |= sub_main_00313C00(model_s, allocator);
     if (result.IsFailure()) {
         return result;
     }
-    result |= CreateObject(model, allocator);
+    result |= CreateObject(model_s, allocator);
     return result;
 }

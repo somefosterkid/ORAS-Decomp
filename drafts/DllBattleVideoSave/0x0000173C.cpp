@@ -151,9 +151,10 @@ extern "C" s32 sub_DllBattleVideoSave_0000173C(u8 *arg0) {
         return 0;
     }
     M2C_FIELD(temp_r5_2, s32 *, 0x84) = 0;
-    sub_DllBattleVideoSave_000001D0(M2C_FIELD(temp_r5_2, s32 *, 0x74), 0);
-    sub_DllBattleVideoSave_000001D8(M2C_FIELD(temp_r5_2, s32 *, 0x10), 0);
-    M2C_FIELD(temp_r5_2, u64 *, 0x7C) = M2C_FIELD(gp_data_DllBattleVideoSave_00003000, u64 *, 0x78);
+    u8 *temp_r5_2_s = temp_r5_2;
+    sub_DllBattleVideoSave_000001D0(M2C_FIELD(temp_r5_2_s, s32 *, 0x74), 0);
+    sub_DllBattleVideoSave_000001D8(M2C_FIELD(temp_r5_2_s, s32 *, 0x10), 0);
+    M2C_FIELD(temp_r5_2_s, u64 *, 0x7C) = M2C_FIELD(gp_data_DllBattleVideoSave_00003000, u64 *, 0x78);
     { s8 *at_8 = &M2C_FIELD(arg0_s, s8 *, 0x58); *at_8 = 0; }
     M2C_FIELD(arg0_s, s32 *, 0x54) = 0;
     return 1;

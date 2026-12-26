@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x00467FA4 sub_main_00467FA4
 #include "types.h"
 
@@ -91,6 +92,7 @@ extern "C" u64 sub_main_0030093C(s32, s32);
 
 
 
+static __forceinline s32 Value1(s32 temp_r0_3_1) { s32 r = temp_r0_3_1 - ( temp_r0_3_1 >> 0x1F ); return r; }
 extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 sp4;
     s32 sp8;
@@ -102,6 +104,7 @@ extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     s32 sp48;
     s16 temp_r3_2;
     s32 temp_r0;
+    s32 temp_r0_c;
     s32 temp_r0_5;
     s32 temp_r1;
     s32 temp_r1_2;
@@ -119,9 +122,10 @@ extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     u8 *temp_r4_2;
     u8 *var_r4_2;
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x288);
-    temp_r1 = temp_r0 * 3;
+    temp_r0_c = temp_r0;
+    temp_r1 = temp_r0_c * 3;
     sp4 = temp_r1;
-    var_r0 = sub_main_001C9CE8(temp_r1 * temp_r0, temp_r1, arg2, arg3);
+    var_r0 = sub_main_001C9CE8(temp_r1 * temp_r0_c, temp_r1, arg2, arg3);
     sp18 = (u8 *)((void *) (var_r0));
     if (var_r0 != 0) {
         s32 sp30;
@@ -145,10 +149,11 @@ extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
             sp30 = temp_r1_3 + 2;
             temp_r0_3 = (temp_r1_3 + 2) / 3;
             temp_sb = arg2 - 1;
-            sp38 = temp_r0_3 - (temp_r0_3 >> 0x1F);
+            sp38 = Value1(temp_r0_3);
             while (spC < sp8) {
                 var_r4 = sp20;
-                sub_main_0015EBB0(var_fp, var_r4, 0xFF);
+                s32 arg7_1 = var_r4;
+                sub_main_0015EBB0(var_fp, arg7_1, 0xFF);
                 sp1C = var_r4;
                 var_r5 = 0;
                 sp48 = sp30;
@@ -180,23 +185,26 @@ extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
                 sp28 += 1;
             }
         }
-        u32 arg6_1 = (temp_r0 - spC) * sp4;
-        sub_main_0015EBB0(var_fp, arg6_1, 0xFF);
+        u32 arg6_1 = (temp_r0_c - spC) * sp4;
+        {
+            s32 arg6_2 = 0xFF;
+            sub_main_0015EBB0(var_fp, arg6_1, arg6_2);
+        }
         temp_r3 = sp4 / 3;
         temp_r4_2 = arg0 + (arg5 * 0x18);
         temp_r1_4 = M2C_FIELD(temp_r4_2, s32 *, 4);
         M2C_FIELD(temp_r4_2, s32 *, 0x10) = 0;
         M2C_FIELD(temp_r4_2, s32 *, 0xC) = 0;
         temp_r3_2 = temp_r3 - (temp_r3 >> 0x1F);
-        M2C_FIELD(temp_r4_2, s16 *, 2) = (s16) temp_r0;
+        M2C_FIELD(temp_r4_2, s16 *, 2) = (s16) temp_r0_c;
         M2C_FIELD(temp_r4_2, s16 *, 0) = temp_r3_2;
         M2C_FIELD(temp_r4_2, s32 *, 0x14) = 0;
         M2C_FIELD(temp_r4_2, s32 *, 8) = 0;
         if (temp_r1_4 != 0) {
-            sub_main_001C9C90(temp_r1_4, temp_r1_4, temp_r0, temp_r3_2);
+            sub_main_001C9C90(temp_r1_4, temp_r1_4, temp_r0_c, temp_r3_2);
         }
         M2C_FIELD(temp_r4_2, void **, 4) = sp18_in;
-        var_r0 = 1;
+        return 1;
     }
     return var_r0;
 }

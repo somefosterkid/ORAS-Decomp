@@ -1,4 +1,4 @@
-//@flags: fpregO2
+//@flags: fpreg
 //! 0x00400310 sub_main_00400310
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -96,7 +96,6 @@ extern "C" void sub_main_00400310(u8 *arg0, s32 arg1) {
     s32 temp_r1;
     u32 var_r0;
     u32 var_r6;
-    u8 *temp_r0;
     u8 *temp_r7;
 
     var_r6 = 5;
@@ -117,7 +116,7 @@ extern "C" void sub_main_00400310(u8 *arg0, s32 arg1) {
     if (data_005F46FC == 0) {
         sub_00126174(0, 0, 0);
     }
-    temp_r7 = M2C_FIELD(M2C_FIELD(M2C_FIELD(data_005F46FC, u8 **, 0xC), u8 **, 0x1C), u8 **, 0x28);
+    { u8 * c26_0 = M2C_FIELD(data_005F46FC, u8 **, 0xC); u8 * c26_1 = M2C_FIELD(c26_0, u8 **, 0x1C); temp_r7 = M2C_FIELD(c26_1, u8 **, 0x28); }
     M2C_FIELD(spf_0.sp0, s32 *, 0x4) = -1;
     spf_0.sp0[0] = 0;
     M2C_FIELD(spf_0.sp0, s32 *, 0x8) = sub_main_0041951C(8);

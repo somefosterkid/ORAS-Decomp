@@ -26,7 +26,6 @@ extern "C" void sub_DllBattle_000814F4(undefined4 param_1, int *param_2, s32 *pa
     {
         int * param_2_c = param_2;
         iVar1 = hi - lo;
-        
         sub_DllBattle_00000578(param_1,&iStack_30,1);
         sub_DllBattle_00000578(param_1,&twinVec[0],1);
         sub_DllBattle_00000578(param_1,&iStack_14,1);
@@ -37,7 +36,7 @@ extern "C" void sub_DllBattle_000814F4(undefined4 param_1, int *param_2, s32 *pa
                 iStack_30 = -iStack_30;
             }
         }
-        sub_DllBattle_000626B4(param_2_c,auStack_2c,auStack_20,0);
+        { s32 arg1_3 = 0; sub_DllBattle_000626B4(param_2_c, auStack_2c, auStack_20, arg1_3); }
         // the multiplier lives in the game's literal pool; degrees-to-radians is the best guess
         sub_DllBattle_00034F4C(param_2_c[0x65],auStack_2c,auStack_20,twinVec[0],(f32)iStack_30 * 0.017453292f,iVar1);
     }

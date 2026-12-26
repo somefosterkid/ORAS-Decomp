@@ -48,27 +48,28 @@ static __forceinline Resources *Res(UpperView *self) { return reinterpret_cast<R
 static __forceinline Resources *Res(LowerView *self) { return reinterpret_cast<Resources *>(self->m_88); }
 
 static __forceinline u32 LoadModels(UpperView *self, Context *const &context) {
+    UpperView *self_s = self;
     switch (self->m_e0) {
     case 0:
         sub_DllPoke3Select_000030F8(Res(self), data_DllPoke3Select_000073A0, 3);
         self->m_e0 = 1;
     case 1:
-        if (Res(self)->state != 3) {
+        if (Res(self_s)->state != 3) {
             break;
         }
-        self->m_e0 = 2;
+        self_s->m_e0 = 2;
     case 2:
         {
             s32 val_2 = 3;
             s32 val = 0;
-            sub_DllPoke3Select_00002EA8(reinterpret_cast<ModelSet *>(self->m_9c), context, Res(self)->ents[1].anim, self->m_78->m_14->m_38, val, val_2);
+            sub_DllPoke3Select_00002EA8(reinterpret_cast<ModelSet *>(self_s->m_9c), context, Res(self_s)->ents[1].anim, self_s->m_78->m_14->m_38, val, val_2);
         }
-        sub_DllPoke3Select_0000238C(self, context);
-        self->m_e0 = 3;
+        sub_DllPoke3Select_0000238C(self_s, context);
+        self_s->m_e0 = 3;
     case 3:
         return 1;
     }
-    sub_DllPoke3Select_00002FD0(Res(self));
+    sub_DllPoke3Select_00002FD0(Res(self_s));
     return 0;
 }
 static __forceinline u32 LoadUpper(UpperView *self, Context *context) {

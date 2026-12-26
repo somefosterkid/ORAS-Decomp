@@ -161,7 +161,6 @@ extern "C" void sub_DllPorocCase_0000887C(u8 *arg0) {
     u8 **temp_r0_7;
     u8 **temp_r0_9;
     u8 *temp_r5_2;
-    int kHeld8 = 8;
     sub_DllPorocCase_0000043C();
     temp_r7 = sub_DllPorocCase_000008C4(sub_DllPorocCase_0000050C(), 0);
     temp_r7_c = temp_r7;
@@ -275,11 +274,11 @@ block_35:
         }
         if (var_r5 != 5) {
             if (!(var_r5 == 7)) {
-                if (var_r5 == kHeld8) {
+                switch (var_r5) {
+                case 8:
                     M2C_FIELD(arg0, s8 *, 0xDD) = 8;
                     goto block_65;
-                }
-                if (var_r5 == 0xA) {
+                case 10:
                     goto block_50;
                 }
                 temp_r5_4 = sub_DllPorocCase_00000654(M2C_FIELD(arg0, void **, 0xD0));

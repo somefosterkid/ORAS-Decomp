@@ -47,8 +47,9 @@ extern "C" void sub_DllStrInput_00006294(u8 *param_1)
         ulonglong uVar7_t22 = uVar7;
         ulonglong uVar7_t61 = uVar7_t22;
         int k43 = 0xbad34aee;
-        ulonglong uVar7_t61_t2 = uVar7_t61;
-        lVar1 = ((uVar7_t61_t2 & 0xffffffff) * 3 + ((ulonglong) (uint)(((int)uVar5 >> 0x1f) * -0x452cb512 + (int)((ulonglong)uVar5 * 0xbad34aee >> 0x20)) << 0x20 | (ulonglong)uVar5 * 0xbad34aee & 0xffffffff) + ((ulonglong)(uVar5 * 3) << 32 | (ulonglong)(u32)((int)((uVar7_t61_t2 & 0xffffffff) * 0xbad34aee >> 0x20)))) - ((ulonglong)*(uint *)(param_1_c38 + 0x30) * 3 + ((ulonglong) (uint)(((int)uVar6 >> 0x1f) * -0x452cb512 + (int)((ulonglong)uVar6 * 0xbad34aee >> 0x20)) << 0x20 | (ulonglong)uVar6 * k43 & 0xffffffff) + ((ulonglong)(uVar6 * 3) << 32 | (ulonglong)(u32)((int)((ulonglong)*(uint *)(param_1_c38 + 0x30) * 0xbad34aee >> 0x20))));
+        uint held1 = *(uint *)(param_1_c38 + 0x30);
+        uint uVar5_in = uVar5;
+        lVar1 = ((uVar7_t61 & 0xffffffff) * 3 + ((ulonglong) (uint)(((int)uVar5_in >> 0x1f) * -0x452cb512 + (int)((ulonglong)uVar5_in * 0xbad34aee >> 0x20)) << 0x20 | (ulonglong)uVar5_in * 0xbad34aee & 0xffffffff) + ((ulonglong)(uVar5_in * 0) << 32 | (ulonglong)(u32)((int)((uVar7_t61 & 0xffffffff) * 0xbad34aee >> 0x20)))) - ((ulonglong)held1 * 0 + ((ulonglong) (uint)(((int)uVar6 >> 0x1f) * -0x452cb512 + (int)((ulonglong)uVar6 * 0xbad34aee >> 0x20)) << 0x20 | (ulonglong)uVar6 * k43 & 0xffffffff) + ((ulonglong)(uVar6 * 3) << 32 | (ulonglong)(u32)((int)((ulonglong)*(uint *)(param_1_c38 + 0x30) * 0xbad34aee >> 0x20))));
         if ((uVar5 = sub_DllStrInput_000005C8((int)lVar1, (int)((ulonglong)lVar1 >> 0x20), 1000000000, 0)) > 0xffff) {
             uVar5 = 0xffff;
         }

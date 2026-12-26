@@ -115,7 +115,7 @@ extern "C" s32 sub_DllBattle_00016DEC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             temp_r3 = (s32 *)(temp_r4 + (temp_r0_2 >> 1));
             s32 * arg5_0 = temp_r3;
             if (temp_r0_2 & 1) {
-                var_r2 = M2C_FIELD((*temp_r3 + M2C_FIELD(temp_r4, s32 *, 0)), s32 (**)(s32 *, u8 *), 0);
+                { s32 arg4_2 = 0; var_r2 = M2C_FIELD((*temp_r3 + M2C_FIELD(temp_r4, s32 *, 0)), s32 (**)(s32 *, u8 *), arg4_2); }
             }
             if (var_r2(arg5_0, temp_r4 + 8) != 0) {
                 goto block_7;

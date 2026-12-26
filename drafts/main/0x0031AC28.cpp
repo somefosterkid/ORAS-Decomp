@@ -125,7 +125,7 @@ block_5:
         temp_r1 = M2C_FIELD(arg1, u32 *, 8);
         M2C_FIELD(var_r4, u32 *, 8) = temp_r1;
         M2C_FIELD((var_r4 + 8), s32 *, 4) = 0xF0228;
-        if (!(((M2C_FIELD(arg1, s32 *, 0) - 0x1400) - 3) != 0)) {
+        if (!(((M2C_FIELD(arg0, s32 *, 0) - 0x1400) - 3) != 0)) {
             M2C_FIELD(var_r4, s32 *, 0) = (s32) (temp_r0 | 0x80000000);
             M2C_FIELD(var_r4, u32 *, 8) = (u32) (temp_r1 >> 1);
         }
@@ -202,11 +202,7 @@ block_20:
         return 0x70;
     }
 block_22:
-    if (var_r0_2 != 0) {
-        temp_z = 0;
-    } else {
-        temp_z = 1;
-    }
+    temp_z = (var_r0_2 != 0) ? 0 : 1;
     if (!(var_r0_2 != 0)) {
         var_r0_2 = data_0061E0BC;
     }

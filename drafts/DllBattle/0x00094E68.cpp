@@ -2,9 +2,9 @@
 #include "types.h"
 #include "DllBattle/BtlSlotPanel94E68.h"
 
-extern "C" void sub_DllBattle_000016B0(Unk_main_LytUtil *lyt, void *layout, u32 pane, u32 shown);
-extern "C" void sub_DllBattle_000016E0(Unk_main_LytUtil *lyt, void *layout, u32 pane);
-extern "C" void sub_DllBattle_000016E8(Unk_main_LytUtil *lyt, void *layout, u32 pane, u32 a3, u32 a4);
+extern "C" void sub_DllBattle_000016B0(app::util::LytUtil *lyt, void *layout, u32 pane, u32 shown);
+extern "C" void sub_DllBattle_000016E0(app::util::LytUtil *lyt, void *layout, u32 pane);
+extern "C" void sub_DllBattle_000016E8(app::util::LytUtil *lyt, void *layout, u32 pane, u32 a3, u32 a4);
 extern "C" void sub_DllBattle_000583B8(Btl_SlotPanel94E68 *panel, u32 index, void *layout, u32 pane, void *data);
 extern "C" s32 sub_DllBattle_00063DCC(void *a0);
 

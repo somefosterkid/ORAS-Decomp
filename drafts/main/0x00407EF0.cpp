@@ -91,17 +91,15 @@ extern "C" void sub_main_00407EF0(u8 *arg0, s8 arg1, s32 arg2) {
     u32 temp_r4;
     u32 var_r1;
     u8 *temp_ip_2;
-    {
-        u32 rc = M2C_FIELD(arg0, u32 *, 0x150);
-        temp_r4 = rc;
-    }
+    { s32 arg3_2 = 0x150; temp_r4 = M2C_FIELD(arg0, u32 *, arg3_2); }
     int kHeld0 = 0;
     if (temp_r4 == kHeld0) {
         goto block_10;
     }
     temp_ip = temp_r4 & 1;
+    u32 temp_ip_l = temp_ip;
     var_r1 = 0;
-    if (temp_ip <= kHeld0) {
+    if (temp_ip_l <= kHeld0) {
         goto block_4;
     }
 loop_2:
@@ -109,12 +107,12 @@ loop_2:
         goto block_8;
     }
     var_r1 += 1;
-    if (temp_ip > var_r1) {
+    if (temp_ip_l > var_r1) {
         goto loop_2;
     }
 block_4:
-    var_r1 = temp_ip;
-    if (temp_ip >= temp_r4) {
+    var_r1 = temp_ip_l;
+    if (temp_ip_l >= temp_r4) {
         goto block_9;
     }
 loop_5:

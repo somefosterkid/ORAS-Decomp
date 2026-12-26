@@ -85,32 +85,29 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_003990BC(u8 *, s32, int);
+extern "C" s32 sub_main_003990BC(u8 *, s32, int, s32);
 extern "C" s32 sub_main_004CD168(...);
 
 
 //! 0x00489A0C sub_main_00489A0C
 extern "C" void sub_main_00489A0C(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 arg2_c7 = arg2;
     s32 var_r3;
     s32 var_r4;
-
-    if (arg2_c7 != -1) {
-        int k9 = 0x20;
-        var_r3 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x190) + ((arg2_c7 * 0x24) + k9)) - arg1;
-        u8* a_72 = arg0;
+    s32 arg1_in1 = arg1;
+    if (arg2 != -1) {
+        var_r3 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x190) + ((arg2 * 0x24) + 0x20)) - arg1;
         if (var_r3 > 0xFF) {
             var_r3 = 0xFF;
         } else if (var_r3 < 0) {
             var_r3 = 0;
         }
-        sub_main_003990BC(a_72, arg1, (u8) var_r3);
+        sub_main_003990BC(arg0, arg1_in1, (u8) var_r3, var_r3);
         return;
     }
     var_r4 = 0;
     if (sub_main_004CD168(arg0) > 0) {
         do {
-            sub_main_00489A0C(arg0, arg1, var_r4);
+            sub_main_00489A0C(arg0, arg1_in1, var_r4);
             var_r4 += 1;
         } while (sub_main_004CD168(arg0) > var_r4);
     }

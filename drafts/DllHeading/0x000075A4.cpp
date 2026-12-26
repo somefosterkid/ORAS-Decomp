@@ -5,7 +5,7 @@
 #include "nw/lyt/Pane.h"
 
 extern "C" nw::lyt::Pane* sub_DllHeading_00000230(Unk_0014D580* handle, u32 pane);
-extern "C" void sub_DllHeading_00000280(Unk_main_LytUtil* lyt, Unk_0014D580* handle, s32 pane);
+extern "C" void sub_DllHeading_00000280(app::util::LytUtil* lyt, Unk_0014D580* handle, s32 pane);
 extern "C" void sub_DllHeading_00000470(Unk_DllHeading_vtable_00015280_Poly* p);
 extern "C" void sub_DllHeading_000005C0(Unk_0014D580* handle);
 extern "C" s32 sub_DllHeading_000005C8(s32 sound, s32 a1);
@@ -87,27 +87,28 @@ extern "C" s32 sub_DllHeading_000075A4(Unk_DllHeading_vtable_000152B0* self)
     s32 motion;
     if (down->m_3c != 9) {
         motion = 4;
+        sub_DllHeading_00004B74(down, motion);
     } else if (down->m_38 == 0) {
         sub_DllHeading_000051AC(self->m_partB8, 0);
         sub_DllHeading_000051AC(self->m_partB8, 1);
         sub_DllHeading_000051AC(self->m_partB8, 2);
         bool end = AtEnd(self->m_partB8);
-        if (end) {
-            sub_DllHeading_000043D0(self);
-            sub_DllHeading_000042E4(self);
-            Reset(self->m_partB8);
-            sub_DllHeading_00005624(self->m_partA4);
-            Reset(self->m_partAC);
-            sub_DllHeading_0000985C(self->m_partB0);
-            Reset(self->m_partB4);
-            sub_DllHeading_000052B0(self->m_partBC);
-            sub_DllHeading_0000540C(self->m_partC0);
-            sub_DllHeading_00000650(-0x201, 0);
-            sub_DllHeading_00000658(0x400, 0xA, 0.0f);
-            self->m_info.m_57 = end;
-            return 1;
+        if (!end) {
+            return 6;
         }
-        return 6;
+        sub_DllHeading_000043D0(self);
+        sub_DllHeading_000042E4(self);
+        Reset(self->m_partB8);
+        sub_DllHeading_00005624(self->m_partA4);
+        Reset(self->m_partAC);
+        sub_DllHeading_0000985C(self->m_partB0);
+        Reset(self->m_partB4);
+        sub_DllHeading_000052B0(self->m_partBC);
+        sub_DllHeading_0000540C(self->m_partC0);
+        sub_DllHeading_00000650(-0x201, 0);
+        sub_DllHeading_00000658(0x400, 0xA, 0.0f);
+        self->m_info.m_57 = end;
+        return 1;
     } else if (down->m_38 == 1) {
         sub_DllHeading_000043D0(self);
         sub_DllHeading_00000650(-0x201, 0);
@@ -117,10 +118,9 @@ extern "C" s32 sub_DllHeading_000075A4(Unk_DllHeading_vtable_000152B0* self)
             sub_DllHeading_00000678(0x100039, 0, -1);
         }
         return 7;
-    }
-    else {
+    } else {
         motion = 5;
+        sub_DllHeading_00004B74(down, motion);
     }
-    sub_DllHeading_00004B74(down, motion);
     return 6;
 }

@@ -92,7 +92,7 @@ extern "C" s32 sub_DllBattle_0007399C(s32 *);
 
 
 static __forceinline bool Same1(u8 *temp_r0_8, u32 var_r5) { u32 rhs = (u32) (u8) var_r5; u32 lhs = (u32) sub_DllBattle_0007FE24(temp_r0_8); return lhs <= rhs; }
-extern "C" s32 sub_DllBattle_000D352C(u8 *arg0, u32 arg1) {
+extern "C" s32 sub_DllBattle_000D352C(u32 arg1, u8 * arg0) {
     s32 *temp_r0_9;
     s32 temp_r0_3;
     s32 var_r0;
@@ -122,17 +122,17 @@ extern "C" s32 sub_DllBattle_000D352C(u8 *arg0, u32 arg1) {
             u32 val = 3U;
             if (!(var_r5 < val)) {
                 var_r0_2 = 1;
-                var_r5 = (u32) (u8) ((((u32) MULTU_HI(0xAAAAAAAB, var_r5) >> 1) * -3) + var_r5);
+                var_r5 = (u32) (u8) ((u32) var_r5 % 3U);
             } else {
                 var_r0_2 = kHeld0;
-                var_r5 = (u32) (u8) ((((u32) MULTU_HI(0xAAAAAAAB, var_r5) >> 1) * -3) + var_r5);
+                var_r5 = (u32) (u8) ((u32) var_r5 % 3U);
             }
         } else if (var_r5 < 3U) {
             var_r0_2 = 1;
-            var_r5 = (u32) (u8) ((((u32) MULTU_HI(0xAAAAAAAB, var_r5) >> 1) * -3) + var_r5);
+            var_r5 = (u32) (u8) ((u32) var_r5 % 3U);
         } else {
             var_r0_2 = kHeld0;
-            var_r5 = (u32) (u8) ((((u32) MULTU_HI(0xAAAAAAAB, var_r5) >> 1) * -3) + var_r5);
+            var_r5 = (u32) (u8) ((u32) var_r5 % 3U);
         }
     }
     temp_r0_7 = M2C_FIELD(arg0, u8 ***, 4);
@@ -142,9 +142,10 @@ extern "C" s32 sub_DllBattle_000D352C(u8 *arg0, u32 arg1) {
     } else {
         var_r1 = M2C_FIELD(temp_r1, u8 *(**)(u8 **), 0);
     }
+    const int &k3 = 3;
     temp_r0_8 = var_r1(temp_r0_7);
     if ((Same1(temp_r0_8, var_r5)) || (temp_r0_9 = sub_DllBattle_00061A04(temp_r0_8, var_r5), (sub_DllBattle_00000828(*temp_r0_9, 2) != kHeld0))) {
-        var_r5 = 3;
+        var_r5 = k3;
         return var_r5;
     }
     if (sub_DllBattle_00063DCC(temp_r0_9) != kHeld0) {

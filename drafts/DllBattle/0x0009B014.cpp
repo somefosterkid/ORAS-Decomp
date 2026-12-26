@@ -148,7 +148,7 @@ extern "C" void sub_DllBattle_0009B014(u8 *arg0, s32 arg1) {
     }
     M2C_FIELD(arg0, u8 ***, 0xF0) = var_r0;
     sub_DllBattle_00000190();
-    temp_r5_2 = sub_DllBattle_00000200();
+    { s32 rc = sub_DllBattle_00000200(); temp_r5_2 = rc; }
     temp_r6 = M2C_FIELD(arg0, void **, 0xC);
     const s32 &k = 0x30;
     var_r0_2 = sub_DllBattle_000001E8(k, temp_r6);

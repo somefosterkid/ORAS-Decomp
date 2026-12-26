@@ -187,8 +187,8 @@ extern "C" void sub_DllUSGymFlight_00000C5C(Unk_DllUSGymFlight_flow_00000AA8_A0 
     s32 * arg5_2 = (s32 *)&spC;
     s32 * arg4_2 = ((s32 *)&spC);
     sub_DllUSGymFlight_000011E0(((u8 *)arg0), 4, arg4_2);
-    spC.Set(288.0f, 110.0f, 234.0f);
-    sub_DllUSGymFlight_000011E0(((u8 *)arg0), 6, arg5_2);
+    { float k0 = 288.0f; spC.Set(k0, 110.0f, 234.0f);
+     }sub_DllUSGymFlight_000011E0(((u8 *)arg0), 6, arg5_2);
     sub_DllUSGymFlight_00000AA8(((u8 *)arg0));
     sub_DllUSGymFlight_000001F8(0xA002E, 0, 0.0f);
 }

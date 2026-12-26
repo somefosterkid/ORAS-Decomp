@@ -113,30 +113,43 @@ extern "C" u8 *sub_DllUSSecretBase_0000B18C(s32 arg0, s32 arg1, s32 arg2, s32 ar
     M2C_FIELD(temp_r0, s32 *, 0x98) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x9C) = 0;
     M2C_FIELD(temp_r0, u8 **, 0x74) = temp_r3;
-    { u8 * *at_2 = &M2C_FIELD((temp_r0 + 0x74), u8 **, 4); *at_2  = (u8 *) (temp_r3 + 0x18);
-     }M2C_FIELD(temp_r0, f32 *, 0xB8) = 0.0f;
+    {
+        u8 * *at_2 = &M2C_FIELD((temp_r0 + 0x74), u8 **, 4);
+        *at_2 = (u8 *) (temp_r3 + 0x18);
+    }
+    M2C_FIELD(temp_r0, f32 *, 0xB8) = 0.0f;
     M2C_FIELD(temp_r0, f32 *, 0xBC) = 0.0f;
-    { f32 *at_3 = &M2C_FIELD(temp_r0, f32 *, 0xC0); *at_3  = 0.0f;
-     }M2C_FIELD(temp_r0, f32 *, 0xC4) = 0.0f;
+    {
+        f32 *at_3 = &M2C_FIELD(temp_r0, f32 *, 0xC0);
+        *at_3 = 0.0f;
+    }
+    M2C_FIELD(temp_r0, f32 *, 0xC4) = 0.0f;
     M2C_FIELD(temp_r0, s8 *, 0xC8) = 0;
     M2C_FIELD(temp_r0, s8 *, 0xCA) = 0;
+    s32 h0 = 1;
     M2C_FIELD(temp_r0, s32 *, 0xD0) = 0;
     M2C_FIELD(temp_r0, s32 *, 0xE8) = 0;
     M2C_FIELD((temp_r0 + 0xE8), s32 *, 4) = -1;
     temp_r2 = temp_r0 + 0xF4;
     M2C_FIELD(temp_r0, s8 *, 0xF0) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0xF4) = 0;
-    M2C_FIELD(temp_r2, s32 *, 4) = 1;
-    M2C_FIELD(temp_r0, s32 *, 0xFC) = 0;
+    M2C_FIELD(temp_r2, s32 *, 0) = 0;
+    M2C_FIELD(temp_r2, s32 *, 4) = h0;
+    M2C_FIELD(temp_r2, s32 *, 8) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x84) = arg2;
-    s32 kept = 1;
-sub_DllUSSecretBase_000092EC(temp_r0, 0, temp_r2, kept);
+    {
+        s32 arg4_1 = 0;
+        s32 arg4_3 = 1;
+        sub_DllUSSecretBase_000092EC(temp_r0, arg4_1, temp_r2, arg4_3);
+    }
     s32 arg1_s = arg1;
     sub_DllUSSecretBase_00009AA4(temp_r0, arg1_s, arg3);
     if (!(M2C_FIELD(&data_DllUSSecretBase_00019C38, s32 *, 4) & 1) && (sub_DllUSSecretBase_00000508(&data_DllUSSecretBase_00019C3C) != 0)) {
         M2C_FIELD(&data_DllUSSecretBase_00019CAC, Vec3 *, 0).Set(0.0f, -290.0f, 0.0f);
-        { f32 *at = &M2C_FIELD(&data_DllUSSecretBase_00019CAC, f32 *, 0xC); *at  = 1.0f;
-         }M2C_FIELD(&data_DllUSSecretBase_00019CAC, f32 *, 0x10) = 1.0f;
+        {
+            f32 *at = &M2C_FIELD(&data_DllUSSecretBase_00019CAC, f32 *, 0xC);
+            *at = 1.0f;
+        }
+        M2C_FIELD(&data_DllUSSecretBase_00019CAC, f32 *, 0x10) = 1.0f;
         M2C_FIELD(&data_DllUSSecretBase_00019CAC, Vec3 *, 0x14).Set(0.0f, 0.0f, 0.0f);
         sub_DllUSSecretBase_00000510(&data_DllUSSecretBase_00019C3C);
     }

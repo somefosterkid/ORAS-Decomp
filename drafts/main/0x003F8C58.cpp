@@ -91,24 +91,26 @@ extern "C" s32 sub_main_003F2E68(u8 *, int);
 extern s8 (*const data_005F4634[])();
 
 extern "C" void sub_main_003F8C58(u8 *arg0) {
-    if (!nw::ut::CheckFlag<u32>(M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x8B4) + 0x3000), s32 *, 0x6B0), 1U)) return;
-    if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg0, s32 *, 8), 0x1000U)) {
-        sub_main_003F2E68(arg0, 0);
+    if (!nw::ut::CheckFlag<u32>(M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x8B4) + 0x3000), s32 *, 0x6B0), 1U)) {
+        return;
     }
-    u32 kind = M2C_FIELD(arg0, u8 *, 0x59);
+    if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg0, s32 *, 8), 0x1000U)) {
+        { s32 arg1_1 = 0; sub_main_003F2E68(arg0, arg1_1); }
+    }
+    { u8 *g_59 = &M2C_FIELD(arg0, u8 *, 0x59); u32 kind = (*g_59);
     s8 r = 0;
-    if (kind < 0x17U) {
-        if (data_005F4634[kind] != 0) {
-            r = data_005F4634[kind]();
-        }
+    if (kind < 0x17U && data_005F4634[kind] != 0) {
+        r = data_005F4634[kind]();
     }
     M2C_FIELD(arg0, s8 *, 0x58) = r;
-    if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg0, s32 *, 8), 2U)) return;
-    if (!nw::ut::CheckFlag<u32>(M2C_FIELD(arg0, s32 *, 4), 0x10000U)) return;
+    if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg0, s32 *, 8), 2U) || !nw::ut::CheckFlag<u32>(M2C_FIELD(arg0, s32 *, 4), 0x10000U)) {
+        return;
+    }
     u8 *a884 = arg0 + 0x800 + 0x84;
-    sub_main_0019C778((arg0 + 0x800 + 0x16C), arg0, M2C_FIELD(arg0, s32 *, 0x8B8));
+    { s32 *g_8b8 = &M2C_FIELD(arg0, s32 *, 0x8B8); sub_main_0019C778((arg0 + 0x800 + 0x16C), arg0, (*g_8b8));
     u8 **obj = sub_main_0019C5F0(a884[3]);
     M2C_FIELD(arg0, u8 ***, 0xA18) = obj;
     M2C_FIELD(*obj, s32 (**)(u8 **, u8 *), 0xC)(obj, (arg0 + 0x800 + 0x16C));
-    M2C_FIELD(arg0, s32 *, 8) |= 2;
+    { s32 *g_8 = &M2C_FIELD(arg0, s32 *, 8); (*g_8) |= 2; } }
+}
 }

@@ -3,7 +3,6 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-typedef double f64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -99,25 +98,30 @@ extern "C" s32 sub_DllDendouPC_00000C84(u8 *);
 
 
 
-static s32 sub_DllDendouPC_0000066C_body(u8 *arg0, s32 arg1, s32 arg2, s32 k0) {
+static __forceinline void Call1(void * const &a0, const s32 &a1, const s32 &a2, const s32 &a3) { sub_DllDendouPC_00000198(a0, a1, a2, a3); }
+static __forceinline void Piece1(u8 *temp_r5, s32 val1) { { s32 arg3_1 = val1 ; Call1 ( M2C_FIELD ( temp_r5 , void * * , 4 ) , arg3_1 , 0x1B , 0 ) ; } }
+extern "C" s32 sub_DllDendouPC_0000066C(u8 *arg0, s32 arg1, s32 arg2) {
     Vec4 sp0;
     s32 var_r0;
     u32 var_r5;
     u8 **temp_r6;
     u8 *temp_r5;
-
     if (M2C_FIELD(arg0, u8 ***, 0x28) == 0) {
         sub_DllDendouPC_00000A3C(arg0, arg1, arg2);
     }
-    temp_r6 = M2C_FIELD(arg0, u8 ***, 0x28);
+    {
+        u8 ** rc = M2C_FIELD(arg0, u8 ***, 0x28);
+        temp_r6 = rc;
+    }
     var_r0 = sub_DllDendouPC_00000188(M2C_FIELD(*temp_r6, s32 *, 4));
     if (var_r0 != 0) {
-        if (*M2C_FIELD(arg0, u16 **, 0) == 0) {
+        u16 * held1 = M2C_FIELD(arg0, u16 **, 0);
+        if (*held1 == 0) {
             M2C_FIELD(arg0, u16 *, 0x14) = 1U;
             M2C_FIELD(arg0, u16 *, 0x16) = 0U;
         } else {
             var_r5 = 1;
-            { u16 *at_2 = &M2C_FIELD(arg0, u16 *, 0x14); *at_2 = 0U; }
+            M2C_FIELD(arg0, u16 *, 0x14) = 0U;
 loop_9:
             if (sub_DllDendouPC_00000190(M2C_FIELD(arg0, s32 *, 0x10), var_r5) != 0) {
                 var_r5 += 1;
@@ -126,29 +130,37 @@ loop_9:
                     goto loop_9;
                 }
             }
-            M2C_FIELD(arg0, u16 *, 0x16) = (u16) M2C_FIELD(arg0, u16 *, 0x14);
+            {
+                u16 *at_4 = &M2C_FIELD(arg0, u16 *, 0x16);
+                *at_4 = (u16) M2C_FIELD(arg0, u16 *, 0x14);
+            }
         }
         if ((s32) (s16) M2C_FIELD(arg0, u16 *, 0x14) <= 1) {
             temp_r5 = *temp_r6;
-            sub_DllDendouPC_00000198(M2C_FIELD(temp_r5, void **, 4), 1, 0x1B, 0);
-            sub_DllDendouPC_000001A0(M2C_FIELD(temp_r5, s32 *, 4), 1, 0x1B, 0);
-            sub_DllDendouPC_00000198(M2C_FIELD(temp_r5, void **, 4), 1, 0x1D, 0);
-            sub_DllDendouPC_000001A0(M2C_FIELD(temp_r5, s32 *, 4), 1, 0x1D, 0);
-            sub_DllDendouPC_00000198(M2C_FIELD(temp_r5, void **, 4), 1, 0x42, 0);
+            Piece1(temp_r5, 1);
+            const s32 &k = 0;
+            sub_DllDendouPC_000001A0(M2C_FIELD(temp_r5, s32 *, 4), 1, 0x1B, k);
+            u8 * temp_r5_in = temp_r5;
+            sub_DllDendouPC_00000198(M2C_FIELD(temp_r5_in, void **, 4), 1, 0x1D, k);
+            s32 kept1 = 0;
+            sub_DllDendouPC_000001A0(M2C_FIELD(temp_r5_in, s32 *, 4), 1, 0x1D, kept1);
+            const s32 &k_2 = kept1;
+            sub_DllDendouPC_00000198(M2C_FIELD(temp_r5_in, void **, 4), 1, 0x42, k_2);
         }
         sub_DllDendouPC_00000C84(arg0);
-        sp0.x = 0.0f;
-        sp0.y = 0.0f;
-        M2C_FIELD(&sp0.z, f32 *, 0) = 0.0f;
-        M2C_FIELD(&sp0.z, f32 *, 4) = 1.0f;
+        f32 lit0 = 0.0f;
+        sp0.x = lit0;
+        sp0.y = lit0;
+        {
+            f32 *rt_0 = &M2C_FIELD(&sp0.z, f32 *, 0);
+            rt_0[0] = lit0;
+            rt_0[1] = 1.0f;
+        }
+        u8 * arg0_in = arg0;
         sub_DllDendouPC_000001A8(2, &sp0, (s32 *)(&sp0.z));
         sub_DllDendouPC_000001B0(2, 8);
         var_r0 = 2;
-        M2C_FIELD(arg0, s32 *, 0x24) = k0;
+        M2C_FIELD(arg0_in, s32 *, 0x24) = 3;
     }
     return var_r0;
-}
-
-extern "C" s32 sub_DllDendouPC_0000066C(u8 *arg0, s32 arg1, s32 arg2) {
-    return sub_DllDendouPC_0000066C_body(arg0, arg1, arg2, 3);
 }

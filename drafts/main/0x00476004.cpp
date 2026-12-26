@@ -34,10 +34,17 @@ extern "C" void sub_main_00476004(Unk_sub_00476004_Arg0 *self, f32 value) {
             end = GetLength(self->m_20->m_30) - 2;
         }
         if (value == 0.0f) {
-            for (s32 i = 0; i < self->m_124; i++) {
-                if (self->m_114[i] != 0) {
-                    sub_main_003C10A8(self->m_20, self->m_114[i]);
-                    self->m_114[i] = 0;
+            {
+                s32 i = 0;
+                if (i < self->m_124) {
+                    for (;;) {
+                        if (self->m_114[i] != 0) {
+                            sub_main_003C10A8(self->m_20, self->m_114[i]);
+                            self->m_114[i] = 0;
+                        }
+                        i++;
+                        if (!(i < self->m_124)) break;
+                    }
                 }
             }
             if (self->m_33d != 0) {
@@ -50,16 +57,23 @@ extern "C" void sub_main_00476004(Unk_sub_00476004_Arg0 *self, f32 value) {
             if (self->m_33d == 0) {
                 if (IsReached(self->m_20, end - 2)) {
                     u8 *table = self->m_20->m_40;
-                    for (s32 i = 0; i < self->m_124; i++) {
-                        Unk_sub_00476004_Entry *entry = FindEntry(self->m_20, self->m_128[i]);
-                        u32 index = (u32)(reinterpret_cast<u8 *>(entry) - table) / sizeof(Unk_sub_00476004_Entry);
-                        self->m_114[i] = sub_main_003C4744(self->m_20, index, end + 2, true, true, 0.0f, -1.0f);
-                        if (self->m_339 != 0) {
-                            self->m_114[i]->m_20 = self->m_348;
-                        } else {
-                            self->m_114[i]->m_20 = 0.0f;
+                    {
+                        s32 i = 0;
+                        if (i < self->m_124) {
+                            for (;;) {
+                                Unk_sub_00476004_Entry *entry = FindEntry(self->m_20, self->m_128[i]);
+                                u32 index = (u32)(reinterpret_cast<u8 *>(entry) - table) / sizeof(Unk_sub_00476004_Entry);
+                                self->m_114[i] = sub_main_003C4744(self->m_20, index, end + 2, true, true, 0.0f, -1.0f);
+                                if (self->m_339 != 0) {
+                                    self->m_114[i]->m_20 = self->m_348;
+                                } else {
+                                    self->m_114[i]->m_20 = 0.0f;
+                                }
+                                sub_main_003AED98(self->m_114[i], 1.0f);
+                                i++;
+                                if (!(i < self->m_124)) break;
+                            }
                         }
-                        sub_main_003AED98(self->m_114[i], 1.0f);
                     }
                     self->m_20->m_140 |= 0x100;
                 }

@@ -9,7 +9,7 @@ extern "C" s32 sub_DllSparring_000006B8(s32 *guard);
 extern "C" void sub_DllSparring_000006C0(s32 *guard);
 extern "C" void sub_DllSparring_000006C8(Mtx34 *out, const Mtx34 *in);
 extern "C" void sub_DllSparring_0000A0D8(Mtx34 *out, const Vec3 *axis, f32 angle);
-extern "C" void sub_DllSparring_0000DF10(Vec3 *out, const Vec3 *in);
+extern "C" s32 sub_DllSparring_0000DF10(Vec3 *out, const Vec3 *in);
 extern "C" s32 data_0062F878;
 extern "C" Mtx34 data_006AD54C;
 

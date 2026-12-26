@@ -90,12 +90,12 @@ extern "C" s32 sub_DllKawaigari_0000DC08(Unk_DllKawaigari_this_0000DC08 *self, U
         KgStrokeSize size2;
         KgStrokeSize size;
         KgStrokeAnim anim;
-        size.h = 10;
-        size.w = 20;
         anim.type = 1;
         anim.speed = 200;
+        size.h = 10;
         size2.h = 8;
         size2.w = 16;
+        size.w = 20;
         KgStrokePos pos;
         pos.x = (s16)(x2 + (((x2 - x0) >> 2) + ((x2 - x1) >> 2)));
         pos.y = (s16)((points->m_38.y) + ((((points->m_38.y) - y0) >> 2) + (((points->m_38.y) - y1) >> 2)));

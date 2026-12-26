@@ -103,7 +103,6 @@ extern "C" s32 sub_main_003311F8(u8 *arg0, s32 arg1, u32 arg2) {
     u8 sp5F[0x40 + 0x1F];
     s32 spA0[2];
     s32 temp_r5;
-    s32 temp_r8;
     s32 var_r0;
     s32 var_r0_2;
     u32 temp_r5_2;
@@ -121,8 +120,7 @@ extern "C" s32 sub_main_003311F8(u8 *arg0, s32 arg1, u32 arg2) {
         if (var_r0 == 0) {
             goto block_5;
         }
-        temp_r8 = sub_main_004BF684(temp_r5);
-        temp_r5_2 = temp_r8 + sub_main_004BF60C(temp_r5);
+        temp_r5_2 = (sub_main_004BF684(temp_r5)) + sub_main_004BF60C(temp_r5);
         if (temp_r5_2 > arg2) {
             goto block_4;
         }

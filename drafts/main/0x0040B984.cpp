@@ -48,6 +48,7 @@ extern "C" int sub_main_0040B984(int param_1,uint param_2,uint param_3,int param
     uint uStack_2c;
     int iStack_28;
     undefined4 *param_7_t30;
+  int param_4_l = param_4;
     int k16 = 8;
     int k15 = k16;
     undefined8 param_6_c = ((undefined8)param_6_hi << 32) | param_6_lo;
@@ -55,7 +56,7 @@ extern "C" int sub_main_0040B984(int param_1,uint param_2,uint param_3,int param
     iStack_34 = param_1;
     uStack_30 = param_2;
     uStack_2c = param_3;
-    iStack_28 = param_4;
+    iStack_28 = param_4_l;
     sub_main_00410C78(&UStack_48);
     iVar5 = param_1 + param_2 * 0x48;
     if ((uVar1 = sub_main_004E5EE8((byte *)(iVar5 + 8))) == 0) {
@@ -108,11 +109,11 @@ extern "C" int sub_main_0040B984(int param_1,uint param_2,uint param_3,int param
         Unk_Bits18 UStack_44;
         if (iStack_28 != 0 && param_5 != 0) {
             piVar3 = (int *)sub_main_004E5624(param_1,&UStack_48);
-            puStack_54 = (undefined4 *)((ulonglong)param_6_c >> 0x20);
             uVar4 = (**(code **)(*piVar3 + 4))(piVar3);
+            puStack_54 = (undefined4 *)((ulonglong)param_6_c >> 0x20);
             undefined4 uVar4_t27 = uVar4;
             undefined4 a_5 = uVar4_t27;
-            int iStack_28_t20 = param_4;
+            int iStack_28_t20 = param_4_l;
             iVar5 = sub_main_0041637C(param_2,a_5,iStack_28_t20,param_5,(int)param_6_c);
             if (0 != iVar5) {
                 sub_main_0040BE94(param_1,&UStack_48);

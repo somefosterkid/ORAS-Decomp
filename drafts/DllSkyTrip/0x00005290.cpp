@@ -19,7 +19,8 @@ extern Unk_DllSkyTrip_Vec2 data_DllSkyTrip_00011460;
 
 static __forceinline Unk_DllSkyTrip_Vec2 Scale(Unk_DllSkyTrip_Vec2 v, f32 s)
 {
-    return Unk_DllSkyTrip_Vec2(v.x * s, v.y * s);
+    Unk_DllSkyTrip_Vec2 v_s = v;
+    return Unk_DllSkyTrip_Vec2(v_s.x * s, v.y * s);
 }
 
 static __forceinline Unk_DllSkyTrip_Vec2 Add(const Unk_DllSkyTrip_Vec2 &a, const Unk_DllSkyTrip_Vec2 &b)

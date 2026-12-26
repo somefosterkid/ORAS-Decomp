@@ -33,6 +33,8 @@ extern const Unk_DllBattle_PosRec data_DllBattle_000E13E0[][5];
 }
 
 extern "C" void sub_DllBattle_0003DD40(Unk_DllBattle_vtable_000E57E0 *self, u32 side, Vec3 *pos, s32 *frame) {
+    s32 *frame_s = frame;
+    Vec3 *pos_s = pos;
     Unk_DllBattle_vtable_000E57E0 *self_c = self;
     u8 flag = sub_DllBattle_0005C1B8(self_c);
     u8 slot = self_c->field_100[side]->m_17c;
@@ -124,7 +126,7 @@ extern "C" void sub_DllBattle_0003DD40(Unk_DllBattle_vtable_000E57E0 *self, u32 
                 pos->x = data_DllBattle_00012018[slot].x;
                 pos->y = data_DllBattle_00012018[slot].y;
                 pos->z = data_DllBattle_00012018[slot].z;
-                *frame = 0;
+                *frame_s = 0;
                 break;
             }
         }
@@ -156,13 +158,13 @@ extern "C" void sub_DllBattle_0003DD40(Unk_DllBattle_vtable_000E57E0 *self, u32 
                     pos->x = -v.x;
                     pos->y = v.y;
                     pos->z = v.z;
-                    *frame = 180;
+                    *frame_s = 180;
                     break;
                 case 1:
                     pos->x = v.x;
                     pos->y = v.y;
                     pos->z = -v.z;
-                    *frame = 0;
+                    *frame_s = 0;
                     break;
                 case 2:
                     {
@@ -175,7 +177,7 @@ extern "C" void sub_DllBattle_0003DD40(Unk_DllBattle_vtable_000E57E0 *self, u32 
                         pos->x = data_DllBattle_000120A8[slot].x;
                         pos->y = data_DllBattle_000120A8[slot].y;
                         pos->z = data_DllBattle_000120A8[slot].z;
-                        *frame = 180;
+                        *frame_s = 180;
                         break;
                     }
                 case 3:
@@ -189,23 +191,23 @@ extern "C" void sub_DllBattle_0003DD40(Unk_DllBattle_vtable_000E57E0 *self, u32 
                         f32 part1 = data_DllBattle_000120CC[slot].y;
                         f32 part0 = data_DllBattle_000120CC[slot].x;
                         f32 part2 = data_DllBattle_000120CC[slot].z;
-                        pos->x = part0;
-                        pos->y = part1;
-                        pos->z = part2;
-                        *frame = 0;
+                        pos_s->x = part0;
+                        pos_s->y = part1;
+                        pos_s->z = part2;
+                        *frame_s = 0;
                         break;
                     }
                 case 4:
-                    pos->x = v.x;
-                    pos->y = v.y;
-                    pos->z = v.z;
-                    *frame = 180;
+                    pos_s->x = v.x;
+                    pos_s->y = v.y;
+                    pos_s->z = v.z;
+                    *frame_s = 180;
                     break;
                 case 5:
-                    pos->x = -v.x;
-                    pos->y = v.y;
-                    pos->z = -v.z;
-                    *frame = 0;
+                    pos_s->x = -v.x;
+                    pos_s->y = v.y;
+                    pos_s->z = -v.z;
+                    *frame_s = 0;
                     break;
                 }
             }
@@ -214,36 +216,36 @@ extern "C" void sub_DllBattle_0003DD40(Unk_DllBattle_vtable_000E57E0 *self, u32 
     case 3:
         switch (side) {
         case 0:
-            StandPosSet(pos, 0.0f, 0.0f, 250.0f);
-            *frame = 180;
+            StandPosSet(pos_s, 0.0f, 0.0f, 250.0f);
+            *frame_s = 180;
             break;
         case 1:
-            StandPosSet(pos, 0.0f, 0.0f, -250.0f);
-            *frame = 0;
+            StandPosSet(pos_s, 0.0f, 0.0f, -250.0f);
+            *frame_s = 0;
             break;
         case 2:
-            StandPosSet(pos, -170.0f, 0.0f, 544.5f);
-            *frame = 180;
+            StandPosSet(pos_s, -170.0f, 0.0f, 544.5f);
+            *frame_s = 180;
             break;
         case 3:
-            StandPosSet(pos, 170.0f, 0.0f, -544.5f);
-            *frame = 0;
+            StandPosSet(pos_s, 170.0f, 0.0f, -544.5f);
+            *frame_s = 0;
             break;
         case 4:
-            StandPosSet(pos, 170.0f, 0.0f, 544.5f);
-            *frame = 180;
+            StandPosSet(pos_s, 170.0f, 0.0f, 544.5f);
+            *frame_s = 180;
             break;
         case 5:
-            StandPosSet(pos, -170.0f, 0.0f, -544.5f);
-            *frame = 0;
+            StandPosSet(pos_s, -170.0f, 0.0f, -544.5f);
+            *frame_s = 0;
             break;
         }
         break;
     case 4:
         switch (side) {
         case 0:
-            StandPosSet(pos, 0.0f, 0.0f, 180.0f);
-            *frame = 180;
+            StandPosSet(pos_s, 0.0f, 0.0f, 180.0f);
+            *frame_s = 180;
             break;
         case 1:
         case 2:
@@ -251,11 +253,11 @@ extern "C" void sub_DllBattle_0003DD40(Unk_DllBattle_vtable_000E57E0 *self, u32 
         case 4:
         case 5:
             if (flag != 0 || self_c->m_2d0 != 0) {
-                StandPosSet(pos, data_DllBattle_000E13E0[self_c->m_2cc][side - 1].pos.x, data_DllBattle_000E13E0[self_c->m_2cc][side - 1].pos.y, data_DllBattle_000E13E0[self_c->m_2cc][side - 1].pos.z);
-                *frame = static_cast<s32>(data_DllBattle_000E13E0[self_c->m_2cc][side - 1].frame);
+                StandPosSet(pos_s, data_DllBattle_000E13E0[self_c->m_2cc][side - 1].pos.x, data_DllBattle_000E13E0[self_c->m_2cc][side - 1].pos.y, data_DllBattle_000E13E0[self_c->m_2cc][side - 1].pos.z);
+                *frame_s = static_cast<s32>(data_DllBattle_000E13E0[self_c->m_2cc][side - 1].frame);
             } else {
-                StandPosSet(pos, data_DllBattle_000E1200[self_c->m_2cc][side - 1].pos.x, data_DllBattle_000E1200[self_c->m_2cc][side - 1].pos.y, data_DllBattle_000E1200[self_c->m_2cc][side - 1].pos.z);
-                *frame = static_cast<s32>(data_DllBattle_000E1200[self_c->m_2cc][side - 1].frame);
+                StandPosSet(pos_s, data_DllBattle_000E1200[self_c->m_2cc][side - 1].pos.x, data_DllBattle_000E1200[self_c->m_2cc][side - 1].pos.y, data_DllBattle_000E1200[self_c->m_2cc][side - 1].pos.z);
+                *frame_s = static_cast<s32>(data_DllBattle_000E1200[self_c->m_2cc][side - 1].frame);
             }
             break;
         }

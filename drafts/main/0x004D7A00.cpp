@@ -28,7 +28,8 @@ extern "C" s32 sub_main_004D7A00(Unk_ResList004DB1D8 *list, const u32 *key, Unk_
     *found0C = 0;
     for (u32 i = 0; i < list->m_count; i++) {
         Unk_ResArrayBlock004DB1D8 *block = list->m_entries[i].m_block;
-        if (block != 0 && block->m_id == blockId) {
+        u32* p_id32 = &block->m_id;
+        if (block != 0 && (*p_id32) == blockId) {
             *foundEntry = &list->m_entries[i];
             Unk_ResItem004DB1D8 *item = list->m_entries[i].m_block->Find08(*key);
             if (item != 0) {

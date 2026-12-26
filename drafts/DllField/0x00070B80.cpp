@@ -12,6 +12,8 @@ extern "C" int sub_DllField_00000808(u8 *);
 extern "C" int *sub_DllField_00003C78(int, u8 *);
 extern "C" __softfp void sub_DllField_00070CA8(u8 *self, s32 a1, s32 a2, s32 a3, f32 a4);
 template <class P, class A0> static inline int ihvc_8(P p, A0 a0) { return (**(code **)(*p + 8))(p, a0); }
+static __forceinline void Piece1(u8 *param_1, undefined4 ist_00000014, undefined4 ist_00000018) { * ( undefined4 * ) ( param_1 + 0x44 ) = * ( undefined4 * ) ( param_1 + 0x2c ) ; * ( undefined4 * ) ( param_1 + 0x48 ) = ist_00000014 ; * ( undefined4 * ) ( param_1 + 0x4c ) = ist_00000018 ; }
+static __forceinline void Piece2(u8 *param_1, s32 val1) { * ( undefined1 * ) ( param_1 + 0x50 ) = 6 ; * ( undefined4 * ) ( param_1 + 0x68 ) = val1 ; }
 extern "C" __softfp u8 *sub_DllField_00070B80(u8 *param_1, s32 a1, s32 a2, s32 a3, f32 a4)
 {
     int *piVar1;
@@ -28,7 +30,8 @@ extern "C" __softfp u8 *sub_DllField_00070B80(u8 *param_1, s32 a1, s32 a2, s32 a
     undefined4 ist_00000014;
     undefined4 ist_00000018;
     undefined4 ist_0000001c;
-    sub_DllField_00070CA8(param_1, a1, a2, a3, a4);
+    u8 * arg1_0 = param_1;
+    sub_DllField_00070CA8(arg1_0, a1, a2, a3, a4);
     *(undefined4 *)(param_1 + 0x84) = ist_00000004;
     *(undefined4 *)(param_1 + 0x40) = 0;
     *(undefined4 *)(param_1 + 0x50) = 0;
@@ -41,9 +44,7 @@ extern "C" __softfp u8 *sub_DllField_00070B80(u8 *param_1, s32 a1, s32 a2, s32 a
     *(undefined4 *)(param_1 + 0x6c) = 0;
     *(undefined4 *)(param_1 + 0x70) = 0;
     *(undefined4 *)(param_1 + 0x74) = 0;
-    *(undefined4 *)(param_1 + 0x44) = *(undefined4 *)(param_1 + 0x2c);
-    *(undefined4 *)(param_1 + 0x48) = ist_00000014;
-    *(undefined4 *)(param_1 + 0x4c) = ist_00000018;
+    Piece1(param_1, ist_00000014, ist_00000018);
     uVar3 = *ist_0000000c;
     uVar4 = ist_0000000c[1];
     uVar5 = ist_0000000c[2];
@@ -66,8 +67,9 @@ extern "C" __softfp u8 *sub_DllField_00070B80(u8 *param_1, s32 a1, s32 a2, s32 a
             *(undefined4 *)(param_1 + 0x68) = 0x46;
         }
     } else {
-        *(undefined1 *)(param_1 + 0x50) = 6;
-        *(undefined4 *)(param_1 + 0x68) = 0x45;
+        {
+
+        }
     }
     *(undefined1 *)(param_1 + 0x7d) = ist_00000008;
     *(char *)(param_1 + 0x7c) = (char)ist_00000010;

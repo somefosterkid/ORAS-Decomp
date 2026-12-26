@@ -25,6 +25,7 @@ static __forceinline u32 getMoveKind(u32 attr, u32 &dirCode) {
     return sub_004032DC(attr) ? 2 : 0;
 }
 
+static __forceinline u32 Value1(u32 val_1, u32 num1, u32 num2) { u32 r = ( ( u32 ) ( val_1 & ~ num1 ) ) & ~ num2; return r; }
 extern "C" void sub_DllField_0001AA9C(FieldMoveCtrl *self) {
     self->m_7EA = 0;
     self->m_484 = 0;
@@ -206,16 +207,17 @@ extern "C" void sub_DllField_0001AA9C(FieldMoveCtrl *self) {
         u32 oldB = self->m_48C;
         u32 oldState = self->m_14;
         self->m_F5 = out.m_30;
-        u32 flags2 = ((u32) (self->m_20 & ~0x24)) & ~2;
+        u32 flags2 = Value1(self->m_20, 0x24, 2);
         self->m_20 = ((u32) (self->m_20 & ~0x24));
         if (mode == 2) {
             self->m_20 = flags2;
         }
         sub_003F4B08(self->m_C, 0x10, 0);
         u32 mode_in = mode;
+        u32 arg1_1 = mode_in;
         self->m_9E = 0;
         self->m_660 = 0;
-        sub_DllField_000A7788(self, mode_in, &rec, &out);
+        sub_DllField_000A7788(self, arg1_1, &rec, &out);
         sub_DllField_00017D04(self, oldB, oldState, raw, mode_in);
     } else {
         sub_DllField_0009058C(self);

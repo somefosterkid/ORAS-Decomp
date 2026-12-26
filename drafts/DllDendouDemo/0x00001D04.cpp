@@ -116,26 +116,17 @@ extern "C" f32 sub_DllDendouDemo_00001D04(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r6;
     if (!(M2C_FIELD(&data_DllDendouDemo_0000651C, s32 *, 0x10) & 1) && (sub_DllDendouDemo_00000448(&data_DllDendouDemo_0000652C) != 0)) {
         {
-            float k0 = 10.606583f;
-            M2C_FIELD(&data_DllDendouDemo_00000030, Vec3 *, 0).Set(k0, 40.0f, 93.94733f);
+            M2C_FIELD(&data_DllDendouDemo_00000030, Vec3 *, 0).Set(10.606583f, 40.0f, 93.94733f);
         }
         {
-            float k4 = 86.05267f;
-            float k5 = 40.0f;
-            float k6 = 190.60658f;
-            M2C_FIELD(&data_DllDendouDemo_00000030, Vec3 *, 0xC).Set(k4, k5, k6);
+            
+            M2C_FIELD(&data_DllDendouDemo_00000030, Vec3 *, 0xC).Set((float)86.05267f, 40.0f, 190.60658f);
         }
         {
-            float k7 = -10.60657f;
-            float k8 = 40.0f;
-            float k9 = 266.05267f;
-            M2C_FIELD(&data_DllDendouDemo_00000030, Vec3 *, 0x18).Set(k7, k8, k9);
+            M2C_FIELD(&data_DllDendouDemo_00000030, Vec3 *, 0x18).Set(-10.60657f, 40.0f, 266.05267f);
         }
         {
-            float k1 = -86.04367f;
-            float k2 = 40.0f;
-            float k3 = 169.39342f;
-            M2C_FIELD(&data_DllDendouDemo_00000030, Vec3 *, 0x24).Set(k1, k2, k3);
+            M2C_FIELD(&data_DllDendouDemo_00000030, Vec3 *, 0x24).Set(-86.04367f, 40.0f, 169.39342f);
         }
         M2C_FIELD(&data_DllDendouDemo_00000030, Vec3 *, 0x30).Set(13.503227f, 40.0f, 266.4566f);
         M2C_FIELD(&data_DllDendouDemo_00000030, Vec3 *, 0x3C).Set(86.05258f, 40.0f, 169.39342f);
@@ -146,7 +137,7 @@ extern "C" f32 sub_DllDendouDemo_00001D04(u8 *arg0, s32 arg1, s32 arg2) {
     sub_DllDendouDemo_00002454(sp);
     temp_r6 = (u8 *) (temp_r7 + (arg1_c * 0x34));
     sub_DllDendouDemo_00000188(M2C_FIELD(temp_r6, u8 **, 0x24), sp);
-    temp_r0_6 = M2C_FIELD(temp_r6, u8 **, 0x24);
+    { u8 * rc = M2C_FIELD(temp_r6, u8 **, 0x24); temp_r0_6 = rc; }
     f32 ex = M2C_FIELD(temp_r0_6, f32 *, 0x228);
     f32 ey = M2C_FIELD(temp_r0_6, f32 *, 0x22C);
     f32 ez = M2C_FIELD(temp_r0_6, f32 *, 0x230);
@@ -173,15 +164,17 @@ block_13:
     f32 *at1 = &M2C_FIELD(temp_r5, f32 *, 0);
     f32 ang = sub_DllDendouDemo_00000458(temp_r0_7, var_r1, arg2_155, sqrtf((temp_s3 * temp_s3) + ((ex - *at1) * (ex - *at1)))) * 0.024543693f;
     f32 temp_s16 = 180.0f / data_005A4314;
-    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) (temp_s16 * ang);
+    f32 temp_s16_t86 = temp_s16;
+    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) (temp_s16_t86 * ang);
     sub_DllDendouDemo_00000230(M2C_FIELD(arg0, s32 *, 0x18), sp);
     temp_s1_2 = M2C_FIELD(arg0, f32 *, 0x2C);
     f32 k55 = 0.0055555557f;
-    if ((data_005A4314 * k55 * temp_s1_2) != sp[0]) {
+    int kHeld13 = 0x13;
+    if (sp[0] != (data_005A4314 * k55 * temp_s1_2)) {
         f32 k = 19.0f;
         temp_s0 = temp_s16 * sp[0];
         M2C_FIELD(arg0, f32 *, 0x28) = temp_s0;
-        M2C_FIELD(arg0, s32 *, 0x34) = 0x13;
+        M2C_FIELD(arg0, s32 *, 0x34) = kHeld13;
         {
             s8 *at = &M2C_FIELD(arg0, s8 *, 0x24);
             *at = 1;

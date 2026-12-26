@@ -30,7 +30,7 @@ static __forceinline bool IsInBox(Unk_main_Area_003C769C *self, Unk_main_Pos_003
         sub_00126174(0, 0, 0);
         return false;
     }
-    Unk_Rec60_0019C2E8 rec;
+    __align(8) Unk_Rec60_0019C2E8 rec;
     s32 x;
     s32 z;
     sub_main_0019C2E8(&rec, pos->m_0, pos->m_4);

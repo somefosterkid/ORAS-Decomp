@@ -92,6 +92,7 @@ extern "C" s32 sub_main_00152618(...);
 extern s32 data_005A4768;
 
 extern "C" void sub_main_0012ABCC(u8 **arg0, u8 *arg1, u32 arg2, u8 *arg3, u8 *arg4, s32 arg5) {
+    s32 arg5_s = arg5;
     u8 *temp_r1;
     if ((arg3 != 0) && (sub_main_0013EFB8(M2C_FIELD(arg1, s32 *, 0x178), M2C_FIELD(arg3, s32 *, 8), arg2) != 0)) {
         u8 ** temp_r0 = M2C_FIELD(arg3, u8 ***, 0x1C);
@@ -113,11 +114,12 @@ extern "C" void sub_main_0012ABCC(u8 **arg0, u8 *arg1, u32 arg2, u8 *arg3, u8 *a
                         {
                             u8 * *g_4 = &M2C_FIELD(var_r4, u8 **, 4);
                             u8 * temp_r0_2 = (*g_4);
+    u8 *temp_r0_2_s = temp_r0_2;
                             if (M2C_FIELD(temp_r0_2, u8 *, 5) != 0) {
                                 u16 temp_r2 = M2C_FIELD(temp_r0_2, u16 *, 0xC);
-                                if ((arg5 != 0xFFFF) && (temp_r2 != 0xFFFF) && (arg5 != temp_r2)) {
+                                if ((arg5 != 0xFFFF) && (temp_r2 != 0xFFFF) && (arg5_s != temp_r2)) {
                                 } else {
-                                    sub_main_0014D7C4(temp_r0_2, M2C_FIELD(temp_r6, s32 *, 0), M2C_FIELD(temp_r6, s32 *, 4), sp0);
+                                    sub_main_0014D7C4(temp_r0_2_s, M2C_FIELD(temp_r6, s32 *, 0), M2C_FIELD(temp_r6, s32 *, 4), sp0);
                                 }
                             }
                             { u8 * c28_0 = M2C_FIELD(var_r4, u8 **, 4); var_r4 = M2C_FIELD(c28_0, u8 **, 0xC4); }
@@ -142,7 +144,7 @@ extern "C" void sub_main_0012ABCC(u8 **arg0, u8 *arg1, u32 arg2, u8 *arg3, u8 *a
                 u8 * temp_r0_5 = M2C_FIELD(var_r4_2, u8 **, 4);
                 if (M2C_FIELD(temp_r0_5, u8 *, 5) != 0) {
                     u16 temp_r1_2 = M2C_FIELD(temp_r0_5, u16 *, 0xC);
-                    if ((arg5 != 0xFFFF) && (temp_r1_2 != 0xFFFF) && (arg5 != temp_r1_2)) {
+                    if ((arg5_s != 0xFFFF) && (temp_r1_2 != 0xFFFF) && (arg5_s != temp_r1_2)) {
                     } else {
                         sub_main_0014D7C4(temp_r0_5, M2C_FIELD(temp_r6_2, s32 *, 0), M2C_FIELD(temp_r6_2, s32 *, 4), arg4);
                     }

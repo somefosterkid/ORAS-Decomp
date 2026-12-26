@@ -46,8 +46,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -84,25 +82,27 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 static s32 sub_main_004A9E70_body(u8 *arg0, s32 *arg1, s32 *arg2, s32 k0) {
+    u8 *arg0_s = arg0;
     s32 var_r3;
     u8 *temp_r3;
     var_r3 = (s32) (arg0 + 0x100);
     if ((M2C_FIELD(arg0, s8 *, 0x130)) != 0) {
         var_r3 = k0;
     }
-    if ((s32) (M2C_FIELD(arg0, s8 *, 0x130)) <= 0) {
+    u8 *arg0_s2 = arg0;
+    if ((s32) (M2C_FIELD(arg0_s2, s8 *, 0x130)) <= 0) {
         *arg2 = 0;
         return 0xC8810BEF;
     }
     for (;;) {
-        if (M2C_FIELD((arg0 + (var_r3 * 0xC)), s32 *, 0x70) == 4) {
-            temp_r3 = arg0 + (var_r3 * 0xC);
+        if (M2C_FIELD((arg0_s2 + (var_r3 * 0xC)), s32 *, 0x70) == 4) {
+            temp_r3 = arg0_s + (var_r3 * 0xC);
             *arg2 = M2C_FIELD(temp_r3, s32 *, 0x74);
             *arg1 = M2C_FIELD(temp_r3, s32 *, 0x78);
             return 0;
         }
         var_r3 += 1;
-        if ((s32) (M2C_FIELD(arg0, s8 *, 0x130)) <= var_r3) {
+        if ((s32) (M2C_FIELD(arg0_s, s8 *, 0x130)) <= var_r3) {
             *arg2 = 0;
             return 0xC8810BEF;
         }

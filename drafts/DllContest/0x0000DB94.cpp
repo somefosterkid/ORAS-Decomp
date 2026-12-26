@@ -94,6 +94,13 @@ extern s32 data_DllContest_00015060;
 extern s32 data_DllContest_00015070;
 extern s32 data_DllContest_0001531C;
 
+static inline void TwinHeld(u8 * temp_r0_3, int kHeld)
+{
+    if (temp_r0_3 != 0) {
+        sub_DllContest_000001E8(temp_r0_3, kHeld);
+    }
+}
+
 extern "C" void sub_DllContest_0000DB94(u8 *arg0) {
     u8 *temp_r0;
     u8 *temp_r0_2;
@@ -121,16 +128,14 @@ extern "C" void sub_DllContest_0000DB94(u8 *arg0) {
         M2C_FIELD(temp_r0_2, s32 *, 0x2C) = -1;
         M2C_FIELD(temp_r0_2, s16 *, 0x30) = 0x26E;
         M2C_FIELD(temp_r0_2, s32 *, 0x44) = -1;
-        M2C_FIELD(temp_r0_2, s16 *, 0x48) = 0x26E;
+        { s16 *g_48 = &M2C_FIELD(temp_r0_2, s16 *, 0x48); (*g_48) = 0x26E;
         M2C_FIELD(temp_r0_2, s32 *, 0x5C) = -1;
         M2C_FIELD(temp_r0_2, s16 *, 0x60) = 0x26E;
-        M2C_FIELD(temp_r0_2, s32 *, 0x74) = -1;
-    }
+        M2C_FIELD(temp_r0_2, s32 *, 0x74) = -1; }
+}
     M2C_FIELD(arg0, u8 **, 0x28) = temp_r0_2;
     temp_r0_3 = sub_DllContest_000001C0(0x50, M2C_FIELD(arg0, Unk_main_Heap **, 0x14));
-    if (temp_r0_3 != 0) {
-        sub_DllContest_000001E8(temp_r0_3, 0x50);
-    }
+    TwinHeld(temp_r0_3, 80);
     M2C_FIELD(arg0, u8 **, 0x2C) = temp_r0_3;
     temp_r0_4 = sub_DllContest_000001C0(8, M2C_FIELD(arg0, Unk_main_Heap **, 0x14));
     if (temp_r0_4 != 0) {

@@ -51,8 +51,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -118,13 +116,15 @@ extern "C" void sub_DllField_0003986C(s32 arg0) {
     M2C_FIELD(b, s32 *, 0x1D0) = 0;
     M2C_FIELD(b, s32 *, 0x1D4) = 0;
     M2C_FIELD(b, s8 *, 0x1D8) = 0;
-    s8 kept = 1;
-M2C_FIELD(b, s8 *, 0x1D9) =  kept;
+    f32 h1 = 0.0f;
+    u16 kept = 1;
+    M2C_FIELD(b, s8 *, 0x1D9) = kept;
     M2C_FIELD(b, s8 *, 0x1DA) = 0;
     M2C_FIELD(b, f32 *, 0x1DC) = 1.0f;
     M2C_FIELD(b, s8 *, 0x1E0) = 0;
     M2C_FIELD(b, s32 *, 0x1E4) = 0;
-    M2C_FIELD(b, Vec3f *, 0x1E8) = MakeVec3(0.0f, 0.0f, 0.0f);
+    Vec3f h0 = MakeVec3(h1, 0.0f, 0.0f);
+    M2C_FIELD(b, Vec3f *, 0x1E8) = h0;
     M2C_FIELD(b, s32 **, 0x1F4) = &data_DllField_0010916C;
     M2C_FIELD(b, s8 *, 0x1F8) = 0;
     M2C_FIELD(b, s32 *, 0x1FC) = 0;
@@ -149,8 +149,10 @@ M2C_FIELD(b, s8 *, 0x1D9) =  kept;
     M2C_FIELD(part, Vec3f *, 0x0) = MakeVec3(data_00672DA0.x, data_00672DA0.y, data_00672DA0.z);
     u8 *part_2 = part + 0xC;
     M2C_FIELD(part_2, Vec3f *, 0x0) = MakeVec3(data_00672DA0.x, data_00672DA0.y, data_00672DA0.z);
-    { f32 *at = &M2C_FIELD(part_2, f32 *, 0xC); *at  = 0.0f;
-     }M2C_FIELD(p, f32 *, 0x2CC) = 0.0f;
+    M2C_FIELD(part_2, f32 *, 4) = (f32) M2C_FIELD(&data_00672DA0, f32 *, 4);
+    M2C_FIELD(part_2, f32 *, 8) = (f32) M2C_FIELD(&data_00672DA0, f32 *, 8);
+    M2C_FIELD(p, f32 *, 0x298) = 0.0f;
+    M2C_FIELD(p, f32 *, 0x2CC) = 0.0f;
     M2C_FIELD(p, f32 *, 0x2D0) = 1.0f;
     M2C_FIELD(p, f32 *, 0x2D4) = 1.0f;
     M2C_FIELD(p, f32 *, 0x2D8) = 1.0f;

@@ -131,7 +131,8 @@ extern "C" void sub_main_0049ABA8(u8 *arg0, u8 *arg1, s32 arg3, s32 arg4, s32 ar
     s32 temp_r7_in;
     u8 *temp_r0_6_in;
     u8 *sp4_in;
-    arg3_c = arg3;
+  s32 arg3_l = arg3;
+    arg3_c = arg3_l;
     sp0 = arg0;
     sp4 = arg1;
     spC = arg3_c;

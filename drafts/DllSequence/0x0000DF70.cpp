@@ -85,7 +85,8 @@ static void sub_DllSequence_0000DF70_body(u8 *param_1, u8 k0) {
     piVar3 = (int *)0x0;
   }
   *(int **)(param_1 + 0x40) = piVar3;
-    (**(code **)(*piVar3 + 0x2c)) (piVar3,*(undefined4 *)(*(int *)(param_1 + 0xc) + 4), *(undefined4 *)(*(int *)(param_1 + 0xc) + 8),*(undefined4 *)(param_1 + 0x3c),auStack_20, 0);
+    u8 *param_1_s = param_1;
+  (**(code **)(*piVar3 + 0x2c)) (piVar3,*(undefined4 *)(*(int *)(param_1 + 0xc) + 4), *(undefined4 *)(*(int *)(param_1 + 0xc) + 8),*(undefined4 *)(param_1_s + 0x3c),auStack_20, 0);
   return;
 }
 

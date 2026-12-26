@@ -18,7 +18,7 @@ extern "C" undefined4 * sub_main_004188CC(undefined4 *param_1,undefined4 param_2
     undefined4*param_1_c = param_1;
     int k1 = 0x78;
     undefined4 uVar1;
-    int kHeldF0 = 0xF0;
+    
     ((undefined4 * *)param_1_c)[1] = param_1_c + 2;
     undefined4 *puVar2;
     *param_1_c = ((int)data_005DF8B0);
@@ -32,8 +32,8 @@ extern "C" undefined4 * sub_main_004188CC(undefined4 *param_1,undefined4 param_2
     param_1_c[10] = k1;
     param_1_c[0xb] = k4;
     param_1_c[0xc] = 0x300;
-    int const &c0 = 0;
-    { s32 w0 = (s32) (c0); s32 w1 = (s32) (0); s32 w2 = (s32) (0x140); s32 w3 = (s32) (kHeldF0); s32 w4 = (s32) (0); s32 w5 = (s32) (2); param_1_c[0xd] = w0; param_1_c[0xe] = w1; param_1_c[0xf] = w2; param_1_c[0x10] = w3; param_1_c[0x11] = w4; param_1_c[0x12] = w5; }
+    
+    { s32 w0 = (s32) ((int const &)0); s32 w1 = (s32) (0); s32 w2 = (s32) (0x140); s32 w3 = (s32) (0xF0); s32 w4 = (s32) (0); s32 w5 = (s32) (2); param_1_c[0xd] = w0; param_1_c[0xe] = w1; param_1_c[0xf] = w2; param_1_c[0x10] = w3; param_1_c[0x11] = w4; param_1_c[0x12] = w5; }
     param_1_c[0x13] = 2;
     *(undefined1 *)(param_1_c + 0x14) = 1;
     *(undefined1 *)((int)param_1_c + 0x51) = 1;

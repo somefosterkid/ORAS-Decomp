@@ -26,6 +26,8 @@ static inline RailVec3 *Add(RailVec3 *out, const RailVec3 *a, const RailVec3 *b)
 // vector turned from one node to the other, and side.
 extern "C" void sub_main_003CA710(const Unk_Node_003C9018 *from, const Unk_Node_003C9018 *to, RailVec3 *pos,
                                   RailVec3 *front, RailVec3 *up, RailVec3 *side, f32 t) {
+    RailVec3 * pos_l = pos;
+    RailVec3 * side_l = side;
     const f32 sx = from->m_pos.x, sy = from->m_pos.y, sz = from->m_pos.z;
     const RailVec3 start(sx, sy, sz);
     f32 x = to->m_pos.x - start.x;
@@ -34,16 +36,17 @@ extern "C" void sub_main_003CA710(const Unk_Node_003C9018 *from, const Unk_Node_
     front->x = x;
     front->y = y;
     front->z = z;
-    RailVec3 &place = *pos;
+    RailVec3 &place = *pos_l;
     place = *front;
-    sub_main_001484D4(front, front);
-    Scale(pos, pos, t);
-    Add(pos, pos, &start);
+    RailVec3 * arg1_1 = front;
+    sub_main_001484D4(front, arg1_1);
+    Scale(pos_l, pos_l, t);
+    Add(pos_l, pos_l, &start);
     RailVec3 fromUp;
     Vec3 toUp = to->m_1C;
     fromUp = RailVec3(from->m_1C.x, from->m_1C.y, from->m_1C.z);
     sub_main_003CA104(&fromUp, &toUp, up, 0, t);
-    sub_main_002DC010(side, front, up);
-    sub_main_001484D4(side, side);
-    sub_main_002DC010(up, side, front);
+    sub_main_002DC010(side_l, front, up);
+    sub_main_001484D4(side_l, side_l);
+    sub_main_002DC010(up, side_l, front);
 }

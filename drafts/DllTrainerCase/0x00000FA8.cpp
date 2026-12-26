@@ -131,8 +131,13 @@ static __forceinline void Step1(u8 *arg0) {
     s32 var_r4;
     if (!(data_DllTrainerCase_00006984 & 1) && (sub_DllTrainerCase_000002A8(&data_DllTrainerCase_00006984) != 0)) {
         M2C_FIELD(&data_DllTrainerCase_00006988, Vec3 *, 0).Set(0.0f, -290.0f, 0.0f);
-        M2C_FIELD(&data_DllTrainerCase_00006988, f32 *, 0xC) = 1.0f;
-        M2C_FIELD(&data_DllTrainerCase_00006988, f32 *, 0x10) = 1.0f;
+        {
+            f32 *rt_0 = &M2C_FIELD(&data_DllTrainerCase_00006988, f32 *, 0xc);
+            f32 word0 = (f32) (1.0f);
+            f32 word1 = (f32) (1.0f);
+            rt_0[0] = word0;
+            rt_0[1] = word1;
+        }
         M2C_FIELD(&data_DllTrainerCase_00006988, Vec3 *, 0x14).Set(0.0f, 0.0f, 0.0f);
         sub_DllTrainerCase_000002B0(&data_DllTrainerCase_00006984);
     }

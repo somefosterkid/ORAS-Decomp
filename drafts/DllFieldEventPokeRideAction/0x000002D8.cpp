@@ -118,6 +118,7 @@ extern s32 data_DllFieldEventPokeRideAction_00001000;
 
 static __forceinline void Call1(u8 * a0, s32 a1, const s32 &a2, u8 * a3) { sub_DllFieldEventPokeRideAction_000001D0(a0, a1, a2, a3); }
 extern "C" s32 sub_DllFieldEventPokeRideAction_000002D8(Unk_DllFieldEventPokeRideAction_flow_000002D8_A0 *arg0, s32 unused, s32 arg2) {
+    Unk_DllFieldEventPokeRideAction_flow_000002D8_A0 *arg0_c = arg0;
     s32 var_r1;
     s32 temp_r6;
     s32 var_r0;
@@ -127,21 +128,21 @@ extern "C" s32 sub_DllFieldEventPokeRideAction_000002D8(Unk_DllFieldEventPokeRid
     u8 *temp_sb;
     Unk_DllFieldEventPokeRideAction_flow_000002D8_A0 *arg0_in;
     s8 sp8[44];
-    if (arg0->m_2c == 0) {
+    if (arg0_c->m_2c == 0) {
         return 1;
     }
-    var_r0 = sub_DllFieldEventPokeRideAction_00000180(arg0->m_20, ((u8 *)arg0) + 0x40);
+    var_r0 = sub_DllFieldEventPokeRideAction_00000180(arg0_c->m_20, ((u8 *)arg0_c) + 0x40);
     if (var_r0 != 0) {
-        sub_DllFieldEventPokeRideAction_00000188(((u8 *)arg0) + 0x44, arg0->m_40);
+        sub_DllFieldEventPokeRideAction_00000188(((u8 *)arg0_c) + 0x44, arg0_c->m_40);
         var_r5 = 0;
-        arg0_in = arg0;
+        arg0_in = arg0_c;
         do {
             if (sub_DllFieldEventPokeRideAction_00000198(((u8 *)arg0_in) + (var_r5 << 6) + 0x48, arg0_in->m_3c, sub_DllFieldEventPokeRideAction_00000190(((u8 *)arg0_in) + 0x44, M2C_FIELD((&data_DllFieldEventPokeRideAction_00001000 + var_r5), s32 *, 0)), 0, 0, 1) == 0) {
                 sub_DllFieldEventPokeRideAction_000001A0(0, 0, 0);
             }
             var_r5 += 1;
         } while (var_r5 < 6U);
-        sp8[0] = 0;
+        int const &c0 = 0; sp8[0] = c0;
         M2C_FIELD(sp8, s32 *, 0x4) = 0;
         M2C_FIELD(sp8, s32 *, 0x8) = 0;
         M2C_FIELD(sp8, s32 *, 0xC) = 4;
@@ -152,13 +153,13 @@ extern "C" s32 sub_DllFieldEventPokeRideAction_000002D8(Unk_DllFieldEventPokeRid
         M2C_FIELD(sp8, s32 *, 0x18) = 0;
         M2C_FIELD(sp8, s32 *, 0x28) = 1;
         M2C_FIELD(sp8, s32 *, 0x1C) = 5;
-        sub_DllFieldEventPokeRideAction_000001A8(((u8 *)arg0) + 0x284, (arg0->m_3c), (arg0->m_3c), ((u8 *)arg0) + 0x48, 0, &sp8[0]);
-        sub_DllFieldEventPokeRideAction_000001B0(((u8 *)arg0) + 0x284, arg2);
+        sub_DllFieldEventPokeRideAction_000001A8(((u8 *)arg0_c) + 0x284, (arg0_c->m_3c), (arg0_c->m_3c), ((u8 *)arg0_c) + 0x48, 0, &sp8[0]);
+        sub_DllFieldEventPokeRideAction_000001B0(((u8 *)arg0_c) + 0x284, arg2);
         var_r5_2 = 0;
         do {
-            temp_sb = ((u8 *)arg0) + var_r5_2;
+            temp_sb = ((u8 *)arg0_c) + var_r5_2;
             temp_r6 = var_r5_2 + 1;
-            temp_r7 = ((u8 *)arg0) + (temp_r6 << 6);
+            temp_r7 = ((u8 *)arg0_c) + (temp_r6 << 6);
             M2C_FIELD(temp_sb, s8 *, 0x27C) = 0;
             if (sub_DllFieldEventPokeRideAction_000001B8(temp_r7 + 0x48) > 0) {
                 var_r1 = 1;
@@ -171,23 +172,23 @@ extern "C" s32 sub_DllFieldEventPokeRideAction_000002D8(Unk_DllFieldEventPokeRid
             if (sub_DllFieldEventPokeRideAction_000001C8(temp_r7 + 0x48) > 0) {
                 var_r1 = 3;
 block_15:
-                Call1(temp_r7 + 0x48, var_r1, 0, (((u8 *)arg0) + (var_r5_2 * 0x24)) + 0x1C8);
+                Call1(temp_r7 + 0x48, var_r1, 0, (((u8 *)arg0_c) + (var_r5_2 * 0x24)) + 0x1C8);
                 M2C_FIELD(sp8, s32 *, 0) = 0;
-                sub_DllFieldEventPokeRideAction_000001D8(((u8 *)arg0) + 0x284, arg0->m_3c, (((u8 *)arg0) + (var_r5_2 * 0x24)) + 0x1C8, 0, var_r5_2, -1);
-                sub_DllFieldEventPokeRideAction_000001E0(((u8 *)arg0) + 0x284, var_r5_2, 0.0f);
-                sub_DllFieldEventPokeRideAction_000001E8(((u8 *)arg0) + 0x284, var_r5_2, 0.0f);
+                sub_DllFieldEventPokeRideAction_000001D8(((u8 *)arg0_c) + 0x284, arg0_c->m_3c, (((u8 *)arg0_c) + (var_r5_2 * 0x24)) + 0x1C8, 0, var_r5_2, -1);
+                sub_DllFieldEventPokeRideAction_000001E0(((u8 *)arg0_c) + 0x284, var_r5_2, 0.0f);
+                sub_DllFieldEventPokeRideAction_000001E8(((u8 *)arg0_c) + 0x284, var_r5_2, 0.0f);
                 if (temp_r6 != 5) {
                     M2C_FIELD(temp_sb, s8 *, 0x27C) = 1;
-                } else if ((M2C_FIELD(M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0x24), u8 **, 0xC), s32 *, 0xA24) != 0) && (((sub_DllFieldEventPokeRideAction_000001F0() - 0x1000) - 7) == 0)) {
-                    sub_DllFieldEventPokeRideAction_000001E0(((u8 *)arg0) + 0x284, var_r5_2, 1.0f);
+                } else if ((M2C_FIELD(M2C_FIELD(M2C_FIELD(((u8 *)arg0_c), u8 **, 0x24), u8 **, 0xC), s32 *, 0xA24) != 0) && (((sub_DllFieldEventPokeRideAction_000001F0() - 0x1000) - 7) == 0)) {
+                    sub_DllFieldEventPokeRideAction_000001E0(((u8 *)arg0_c) + 0x284, var_r5_2, 1.0f);
                 }
             }
             var_r5_2 += 1;
         } while (var_r5_2 < 5U);
-        arg0->m_358 = 0.0f;
+        arg0_c->m_358 = 0.0f;
         var_r0 = 1;
-        arg0->m_35c = 16.0f;
-        arg0->m_2d = 1;
+        arg0_c->m_35c = 16.0f;
+        arg0_c->m_2d = 1;
         return var_r0;
     }
     return var_r0;

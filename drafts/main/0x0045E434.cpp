@@ -3,7 +3,6 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-typedef double f64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -84,14 +83,15 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" s32 sub_00126174(s32 a, s32 b, s32 c);
 
-extern "C" void sub_main_0045E434(s32 arg0, u8 * arg2, u32 arg1) {
+static __forceinline void Piece1(u32 arg1) { if ( arg1 >= 8U ) { sub_00126174 ( 0 , 0 , 0 ) ; } }
+extern "C" void sub_main_0045E434(s32 arg0, u32 arg1, u8 *arg2) {
     u8 *temp_r1;
-
-    if (arg1 >= 8U) {
-        sub_00126174(0, 0, 0);
-    }
+    Piece1(arg1);
     temp_r1 = (u8 *) (arg0 + (arg1 * 0xC));
-    { s32 *rt_1 = &M2C_FIELD(temp_r1, s32 *, 0x64); rt_1[0] = (s32) M2C_FIELD(arg2, s32 *, 0); { s32 *g_4 = &M2C_FIELD(arg2, s32 *, 4); rt_1[1] = (s32) g_4[0]; }
-}
+    {
+        s32 *rt_1 = &M2C_FIELD(temp_r1, s32 *, 0x64);
+        rt_1[0] = (s32) M2C_FIELD(arg2, s32 *, 0);
+        rt_1[1] = (s32) M2C_FIELD(arg2, s32 *, 4);
+    }
     M2C_FIELD(temp_r1, s32 *, 0x6C) = (s32) M2C_FIELD(arg2, s32 *, 8);
 }

@@ -130,7 +130,7 @@ extern "C" u32 sub_main_004E6AF0(Unk_sub_004E6AF0_Arg0 *);
 
 
 //! 0x0040BC54 sub_main_0040BC54
-static __forceinline s32 Call1(u8 * const &a0, u32 a1) { return sub_main_004E5FAC(a0, a1); }
+static __forceinline s32 Call1(u8 *const &a0, u32 a1) { return sub_main_004E5FAC(a0, a1); }
 extern "C" s32 sub_main_0040BC54(s32 arg0, u32 arg1) {
     u32 arg1_c ;
     arg1_c = arg1;
@@ -155,7 +155,8 @@ extern "C" s32 sub_main_0040BC54(s32 arg0, u32 arg1) {
     temp_r4 = (u8 *) (arg0 + (arg1_c * 0x48));
     if (sub_main_004E5EE8(temp_r4 + 8) != 0) {
         sub_main_0040B558(arg0, arg1_c);
-        if (M2C_FIELD(temp_r4, s32 *, 0x3C) == 0) {
+        s32 held1 = M2C_FIELD(temp_r4, s32 *, 0x3C);
+        if (held1 == 0) {
             var_sb = 0;
         } else {
             u8 * arg2_0 = temp_r4 + 8;
@@ -193,7 +194,7 @@ extern "C" s32 sub_main_0040BC54(s32 arg0, u32 arg1) {
                 } else {
                     var_r2 = 0;
                 }
-                var_r0 = sub_main_0040DFCC(arg1_c, var_r1, var_r2, temp_r4 + 8);
+                { s32 rc = sub_main_0040DFCC(arg1_c, var_r1, var_r2, temp_r4 + 8); var_r0 = rc; }
                 if (var_r0 == 0) {
                     goto block_23;
                 }
@@ -202,7 +203,7 @@ extern "C" s32 sub_main_0040BC54(s32 arg0, u32 arg1) {
             }
         } else {
 block_23:
-            temp_r6_2 = M2C_FIELD(temp_r4, s32 *, 0x10);
+            { s32 rc = M2C_FIELD(temp_r4, s32 *, 0x10); temp_r6_2 = rc; }
             s32 dst = arg0 + 0x98;
             var_r4 = 0;
             if (temp_r6_2 > 0) {
@@ -216,7 +217,8 @@ block_23:
                         sub_main_00410BCC((Unk_sub_00410BCC_Arg0 *) &sp0, sub_main_004E69E4(temp_r0_3));
                         sp8 = sub_main_004E6A90(temp_r0_3);
                         sub_main_00410BE8(&sp0, &sp8);
-                        sub_main_00410C58((Unk_Bits18 *) &sp0, sub_main_004E5C38(&temp_r0_3->pad_0[0x14]));
+                        u8 *list1 = temp_r0_3->pad_0;
+                        sub_main_00410C58((Unk_Bits18 *) &sp0, sub_main_004E5C38(&list1[0x14]));
                         sub_main_004E56B0(arg0, dst, &sp0);
                     }
                     var_r4 += 1;

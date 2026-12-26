@@ -326,8 +326,9 @@ sw0_3:
             u8 * temp_r0_2_in = temp_r0_2;
             M2C_FIELD(temp_r0_2_in, s32 *, 4) = 0;
             M2C_FIELD(temp_r0_2_in, u8 **, 0) = (u8 *) (temp_r5_2_in + 0x28);
-            M2C_FIELD(temp_r0_2_in, s32 *, 8) = 0;
-            M2C_FIELD(temp_r0_2_in, s32 *, 8) = 0;
+            s32 *count = &M2C_FIELD(temp_r0_2_in, s32 *, 8);
+            (*count) = 0;
+            (*count) = 0;
             M2C_FIELD(temp_r0_2_in, s16 *, 0xA) = sub_DllBox_000001E0(M2C_FIELD(M2C_FIELD(temp_r7, u8 **, 4), s32 *, 0x1C));
             M2C_FIELD(temp_r5_2_in, u8 **, 0x48) = temp_r0_2_in;
         }

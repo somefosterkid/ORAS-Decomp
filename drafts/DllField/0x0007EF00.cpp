@@ -120,7 +120,7 @@ extern "C" s32 sub_DllField_0007EF00(s32 arg0, u32 arg1, s32 arg2) {
         case 0:
         temp_r4 = sub_DllField_00002480(arg0);
         sub_DllField_00002488(sub_DllField_00000B40(arg0), temp_r4);
-        if (sub_DllField_00000B48(arg0, arg2) != 0) {
+        if (sub_DllField_00000B48(arg2, arg0) != 0) {
             return 2;
         }
         var_r0 = sub_DllField_00004340(arg0);
@@ -130,8 +130,8 @@ extern "C" s32 sub_DllField_0007EF00(s32 arg0, u32 arg1, s32 arg2) {
         return var_r0;
         case 1:
         if (!(sub_DllField_00002708(arg0, 3) != 0)) {
-            if (sub_DllField_00002708(arg0, 4) != 0) break;
-            temp_r0 = sub_DllField_00002708(arg0, 5);
+            if (sub_DllField_00002708(arg2, 4) != 0) break;
+            temp_r0 = sub_DllField_00002708(arg2, 5);
             if (temp_r0 != 0) break;
             return temp_r0;
 sw0_0:
@@ -140,8 +140,8 @@ sw0_0:
             return temp_r0_2;
 sw0_2:
             if (sub_DllField_00002708(arg0, 0) != 0) break;
-            if (sub_DllField_00002708(arg0, 1) != 0) break;
-            temp_r0_3 = sub_DllField_00002708(arg0, 2);
+            if (sub_DllField_00002708(arg2, 1) != 0) break;
+            temp_r0_3 = sub_DllField_00002708(arg2, 2);
             if (temp_r0_3 != 0) break;
             return temp_r0_3;
 sw0_3:

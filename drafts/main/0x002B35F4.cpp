@@ -41,7 +41,8 @@ static __forceinline bool Step(Unk_main_MatchState** cursor, u16 c) {
     Unk_main_MatchState* state = *cursor;
     for (Unk_main_MatchLink* it = state->m_trans.m_next; it != &state->m_trans; it = it->m_next) {
         Unk_main_MatchNode* node = static_cast<Unk_main_MatchNode*>(it);
-        if (sub_main_0056D320(&node->m_value, c)) {
+        Unk_main_MatchTrans* arg1_0 = &node->m_value;
+        if (sub_main_0056D320(arg1_0, c)) {
             *cursor = node->m_value.m_target;
             return true;
         }

@@ -281,7 +281,7 @@ extern "C" s32 sub_main_0048D2CC(u8 *arg0) {
             }
         } else {
             if (sub_main_0036EEFC(M2C_FIELD(arg0, void **, 0x54)) != 0) {
-                temp_r7 = _Z12sub_0012BCA4j(0xC);
+                temp_r7 = _Z12sub_0012BCA4j(0xC, 0);
                 const s32 &k = 0;
                 temp_r0_2 = sub_main_0011CA10(M2C_FIELD(arg0, s32 *, 0x54), k);
                 temp_r6 = sub_main_0012BB4C(temp_r7, temp_r0_2, -0x80);
@@ -350,8 +350,7 @@ block_17:
                 temp_r0_6 = sub_main_0012BB4C(temp_r5_2, 0x68000, 0x80);
                 s32 temp_r6_4_in = temp_r6_4;
                 s32 temp_r0_6_in = temp_r0_6;
-                s32 * *sp0_at = &sp0;
-                sub_main_001F3908(sp0_at, temp_r0_6_in);
+                sub_main_001F3908(&sp0, temp_r0_6_in);
                 if (sub_main_0015F814(M2C_FIELD(arg0, s32 *, 0x64), temp_r6_4_in, temp_r0_6_in) != 0) {
                     sub_00126174(0, 0, 0);
                 }

@@ -14,6 +14,7 @@ extern "C" void sub_DllBattle_000A869C(Unk_sub_DllBattle_00031424_Ctx *flow, Unk
     rec->m_04.Setup(k, k_2);
     Unk_00051210 *msg = &rec->m_04;
     msg->AddArg(id);
-    msg->AddArg(count);
+    Unk_00051210 *msg_s = msg;
+    msg_s->AddArg(count);
     sub_DllBattle_0006D88C(flow_c, rec);
 }

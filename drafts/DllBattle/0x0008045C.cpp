@@ -88,14 +88,17 @@ extern "C" s32 sub_DllBattle_00034C9C(s32, s32, s32, float, float, float);
 
 //! DllBattle:0x0008045C sub_DllBattle_0008045C
 extern "C" void sub_DllBattle_0008045C(s32 arg0, u8 *arg1, u8 *arg2) {
-    u8 *arg1_c = arg1;
+    u8 *arg2_c2 = arg2;
+    u8 *arg2_c = arg2_c2;
+    u8 *arg1_c2 = arg1;
+    u8 *arg1_c = arg1_c2;
     s32 sp0;
     f32 spC[3];
     f32 sp10;
     f32 sp14;
     s32 temp_r5;
 
-    temp_r5 = M2C_FIELD(arg2, s32 *, 8) - M2C_FIELD(arg2, s32 *, 4);
+    temp_r5 = M2C_FIELD(arg2_c, s32 *, 8) - M2C_FIELD(arg2_c, s32 *, 4);
     sub_DllBattle_00001C68(arg0, &sp10, 1);
     sub_DllBattle_00001C68(arg0, &spC[1], 1);
     sub_DllBattle_00001C68(arg0, &sp14, 1);

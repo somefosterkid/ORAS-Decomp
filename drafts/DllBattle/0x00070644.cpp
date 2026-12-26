@@ -116,8 +116,8 @@ extern "C" s32 sub_DllBattle_00070644(Unk_DllBattle_Ctx_00070644 *ctx, Unk_DllBa
         sub_DllBattle_000716F0(ctx, 0x95);
         if ((M2C_FIELD(mon, u32 *, 0x70) & 7) && sub_DllBattle_0006B618(0x42, 1)) {
             u8 id = M2C_FIELD(mon, u8 *, 0x19);
-            Unk_DllBattle_Bits_00070FD0 * arg1_0 = &ctx->m_437c;
             u8 arg1_2 = id;
+            Unk_DllBattle_Bits_00070FD0 * arg1_0 = &ctx->m_437c;
             Unk_DllBattle_Entry_00070644 *entry = sub_DllBattle_0006FCCC(arg1_0, 3, arg1_2);
             entry->m_cmd.Init(0x2E6, 2);
             

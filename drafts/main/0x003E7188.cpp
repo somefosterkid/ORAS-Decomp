@@ -46,6 +46,11 @@ static __forceinline s32 CountDigits(s32 value)
 }
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 class Unk_DllTownmap_Window;
+static inline void TwinHeld(Unk_sub_003E7188_Arg0 * self, s32 total, int kHeld)
+{
+    sub_00362580(GetWindow(self), 2, total, CountDigits(total), kHeld, kHeld);
+}
+
 extern "C" s32 sub_main_003E7188(void *a0) {
     u8 *a0_t = (u8 *)a0;
     Unk_sub_003E7188_Arg0 *self;
@@ -80,7 +85,7 @@ extern "C" s32 sub_main_003E7188(void *a0) {
         sub_main_00361FFC(self->m_274, 1, sub_main_00346A44(&self->m_28, GetIndex(self)), 0, 0);
     }
     total = sub_main_00346BB8(&self->m_28, GetIndex(self)) * self->m_24;
-    sub_00362580(GetWindow(self), 2, total, CountDigits(total), 1, 1);
+    TwinHeld(self, total, 1);
     if (self->m_235 != 0) {
         message = 0;
         switch (self->m_2a4) {

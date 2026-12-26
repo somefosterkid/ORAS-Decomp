@@ -5,6 +5,7 @@
 #include "main/Unk_main_flow_003C8BC4_A1.h"
 #include "Unk_main_vtable_005DEDE0.h"
 #include "Unk_main_vtable_005DF43C.h"
+#include "InlineCopy.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -15,8 +16,7 @@ extern "C" int sub_main_004D7A00(...);
 extern "C" int sub_main_004DA438(...);
 extern "C" int sub_main_004DB1D8(...);
 extern "C" int sub_main_004DB984(...);
-extern "C" undefined4 sub_main_004DAAF8(Unk_main_vtable_005DF43C *param_1,Unk_main_flow_003C8BC4_A1 *param_2, float *param_3,Unk_main_flow_003C8BC4_A1 *param_4)
-{
+extern "C" undefined4 sub_main_004DAAF8(Unk_main_vtable_005DF43C *param_1,Unk_main_flow_003C8BC4_A1 *param_2, float *param_3,Unk_main_flow_003C8BC4_A1 *param_4) {
     int iVar1;
     int iVar2;
     uint *puVar3;
@@ -28,17 +28,17 @@ extern "C" undefined4 sub_main_004DAAF8(Unk_main_vtable_005DF43C *param_1,Unk_ma
     uint uVar6;
     uint uVar7;
     undefined4 *puStack_64;
-    undefined4 *apuStack_60 [2];
     float fStack_58;
     float fStack_54;
     float fStack_50;
+    undefined4 *apuStack_60 [2];
     Vec3 vs_fStack_4c;
     uint auStack_3c [4];
     fStack_58 = *param_3;
-    fStack_54 = param_3[1];
     fStack_50 = param_3[2];
     puStack_64 = (undefined4 *)0x0;
-    apuStack_60[0] = (undefined4 *)0x0;
+    fStack_54 = param_3[1];
+    fStack_50 = 0;
     auStack_3c[0] = 0;
     vs_fStack_4c.x = 0.0;
     vs_fStack_4c.y = 0.0;
@@ -86,7 +86,7 @@ LAB_004daa10:
                     break;
                 }
                 iVar1 = iVar1 + 1;
-            } while (iVar1 < (int)uVar5);
+            } while ((int)uVar5 > iVar1);
         }
     }
     iVar1 = 0;

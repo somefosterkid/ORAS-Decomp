@@ -14,13 +14,16 @@ extern "C" uint sub_main_0037447C(Unk_main_flow_003741F0_A0 *param_1,Unk_main_vt
 {
   bool bVar1;
   uint uVar2;
-  
+  bool bFirst;
+
   uVar2 = 0;
-  if (param_1->m_3c == (void *)0x0) {
+  bFirst = param_1->m_3c == (void *)0x0;
+  if (bFirst) {
     param_1->m_3c = (void *)param_4;
+  }
+  if (bFirst) {
     bVar1 = sub_main_00374C80(param_1,param_2,param_3,param_5,param_6);
     uVar2 = (uint)bVar1;
   }
   return uVar2;
 }
-

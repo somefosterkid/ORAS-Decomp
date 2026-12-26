@@ -12,9 +12,11 @@ extern "C" void sub_DllBattle_0005A804(Unk_DllBattle_struct_0008952C *obj, Vec3 
 extern "C" void sub_DllBattle_0007413C(f32 *arg0, f32 *arg1, f32 angle);
 extern "C" void sub_DllBattle_000616C4(Unk_sub_DllBattle_0005AD04_Arg0 *self, Vec3 *pos, Vec3 *pos2, s32 count, f32 t, s32 c0, s32 c1);
 static __forceinline void Sub(Vec3 *out, const Vec3 &a, const Vec3 &b) {
+    f32 z;
+    f32 x;
     f32 y = a.y - b.y;
-    f32 x = a.x - b.x;
-    f32 z = a.z - b.z;
+    x = a.x - b.x;
+    z = a.z - b.z;
     out->z = z;
     out->x = x;
     out->y = y;
@@ -54,7 +56,8 @@ extern "C" void sub_DllBattle_0008952C(Unk_DllBattle_ArgReader *r, Unk_DllBattle
         obj_in_2->m_250 = 1;
         return;
     }
-    s32 span_in = span_in_2;
+    s32 h0 = span_in_2;
+    s32 span_in = h0;
     sub_DllBattle_000616C4(obj_in_2->m_194, &pos, &dest, span_in, 0.0f, 0, 0);
     return;
 }

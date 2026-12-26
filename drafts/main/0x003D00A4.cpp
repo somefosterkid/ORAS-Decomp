@@ -234,7 +234,6 @@ block_33:
             if (M2C_FIELD(temp_r4, u8 *, 0x24) != 0) {
 block_35:
                 sub_main_0011F074(0, 0, 0);
-                return;
             }
 block_36:
             M2C_FIELD(temp_r4, u8 **, 0x20) = sub_main_003AA200(8, var_r1);
@@ -304,7 +303,6 @@ block_49:
                     return;
                 }
                 sub_main_0033A2A8(1);
-                return;
             }
             M2C_FIELD(temp_r4, u8 **, 0x20) = sub_main_003AA200(8, 0x38);
             M2C_FIELD(temp_r4, u8 *, 0x24) = 1U;

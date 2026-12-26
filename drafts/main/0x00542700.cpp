@@ -229,7 +229,7 @@ block_26:
                 f32 var_s0_in = var_s0;
                 sub_main_00541498(sp18_at, sp8, (u8) temp_r0_3, (u8) sp14, var_s0_in);
             }
-            var_r4 += 4;
+            var_r4 = (u8 **)((u8 *)(var_r4) + 4);
             if ((u8 *)var_r4 != temp_r7) {
                 goto loop_19;
             }
@@ -301,7 +301,7 @@ block_45:
         M2C_FIELD(&sp8, u8 ***, 8) = var_r1_2;
         sub_main_00541498(&sp8, temp_sb, (u8) temp_r0_5, (u8) (temp_sl | ((s32) var_r6 & ~0xFF)), var_s0_2);
     }
-    var_r4_2 += 4;
+    var_r4_2 = (u8 **)((u8 *)(var_r4_2) + 4);
     if (var_r4_2 != (u8 **)(temp_r7_2)) {
         goto loop_38;
     }

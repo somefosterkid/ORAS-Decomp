@@ -94,10 +94,13 @@ extern "C" s32 sub_main_004DC718(u8 *self, s32 *path, s32 *hit);
 extern "C" void *sub_00145334(void *dst, const void *src, u32 size);
 
 static __forceinline bool Convert(s32 *src, s32 *dst) {
-    return sub_main_0019C400(src, dst) != 0 && sub_main_0019C408(dst) != 0;
+    s32 *dst_s = dst;
+    return sub_main_0019C400(src, dst_s) != 0 && sub_main_0019C408(dst) != 0;
 }
 
 extern "C" s32 sub_main_004DCB44(u8 *self, u8 *arg1, u8 *out) {
+  u8 *out_c = out;
+  u8 * out_l = out_c;
     s32 ret = -1;
     s32 result[98];
     s32 fromPath[14];
@@ -131,12 +134,12 @@ extern "C" s32 sub_main_004DCB44(u8 *self, u8 *arg1, u8 *out) {
             if (sub_main_003F4C8C(fromPos.y, toPos.y) == 0 || M2C_FIELD(self, u16 *, 0xE8) == 1) {
                 sub_main_0019C330(arg1, extra);
                 if (sub_main_004DC430(self, arg1, result) != 0) {
-                    sub_00145334(out, result, 0x184);
+                    sub_00145334(out_l, result, 0x184);
                     return 1;
                 }
             }
         }
     }
-    M2C_FIELD(out, s32 *, 0xC) = ret;
+    M2C_FIELD(out_l, s32 *, 0xC) = ret;
     return 0;
 }

@@ -12,14 +12,12 @@ static __forceinline u32 AttributeType(u32 formatType) {
     u32 type = 0;
     switch (formatType) {
     case 0x1400:
-        type = 0;
-        break;
+        return 0;
     case 0x1401:
         type = 1;
         break;
     case 0x1402:
-        type = 2;
-        break;
+        return 2;
     case 0x1406:
         type = 3;
         break;
@@ -68,6 +66,10 @@ static __forceinline u32 AttributeToFloat24(const f32 &x) {
     return mantissa | sign | (exponent & 0x7f) << 16;
 }
 
+static __forceinline u32 * Step1(u32 * &command) {
+    u32 *fixedWord = &command[11];
+    return fixedWord;
+}
 extern "C" void sub_main_002F34BC(nw::gfx::Unk_ParticleCommandCache *cache, nw::gfx::Unk_ParticleShapeOwner *owner) {
     for (s32 i = 0; i < 2; i++) {
         nw::gfx::Unk_ParticleCommandCache * cache_in = cache;
@@ -91,7 +93,7 @@ extern "C" void sub_main_002F34BC(nw::gfx::Unk_ParticleCommandCache *cache, nw::
         s32 pos = 12;
         s32 index = 0;
         u32 *formatWords = &command[10];
-        u32 *fixedWord = &command[11];
+        u32 *fixedWord = Step1(command);
         for (s32 k = 0; k < cache_in->m_AttributeCount; k++) {
             const nw::gfx::Unk_ParticleAttribute &a = cache_in->m_Attributes[k];
             if (a.m_IsStream) {

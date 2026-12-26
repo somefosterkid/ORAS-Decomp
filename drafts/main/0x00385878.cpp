@@ -169,7 +169,7 @@ extern "C" s32 sub_main_00385878(s32 unused, u32 arg0, u32 arg1, s32 arg2, s32 a
     temp_sl = (u32) (arg1 & 0xFF00) >> 8;
     sp2C = 0x10 & (temp_r2 * 0x10);
     do {
-        if (*(((s32 *)((u8 *)&data_005A45FC + (arg0 * 4)))) == arg2) {
+        if (*(((s32 *)(((u8 *)data_005A45FC) + (arg0 * 4)))) == arg2) {
             if (!(arg0 > 5U)) {
                 if ((u16) arg4 != 0) {
                     val = M2C_FIELD(unused, u8 **, 4);

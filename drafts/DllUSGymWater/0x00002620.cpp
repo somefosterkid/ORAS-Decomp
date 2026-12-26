@@ -100,7 +100,7 @@ extern "C" void sub_DllUSGymWater_00002620(void) {
         M2C_FIELD(rec0, u8 **, 0x14) = d3140_c + 0x3C;
         M2C_FIELD(rec0, s32 *, 0xC) = 0;
         M2C_FIELD(rec0, u8 **, 0x10) = d3140;
-        M2C_FIELD(rec0, s32 *, 4) = 0xFE;
+        s32 const &c0 = 0xFE; M2C_FIELD(rec0, s32 *, 4) = c0;
         M2C_FIELD(rec0, s32 *, 8) = 0x4046;
         M2C_FIELD(rec0, s8 *, 0x18) = 0;
         u8 *rec1 = rec0 + 0x1C;

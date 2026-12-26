@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x003F94E4 sub_main_003F94E4
 #include "types.h"
 #include "Vec3.h"
@@ -116,7 +115,7 @@ static __forceinline bool Ask1(u8 temp_r6) {
     return false;
 }
 
-extern "C" u8 sub_main_003F94E4(u8 *arg0, u32 arg1) {
+extern "C" u8 sub_main_003F94E4(s32 arg2, u8 *arg0, u32 arg1) {
     s32 var_r1;
     f32 temp_s0;
     s32 temp_r0_3;
@@ -158,12 +157,12 @@ block_9:
     if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg0, s32 *, 4), 0x02000000U)) {
         goto block_30;
     }
-    temp_r0_3 = sub_main_003F297C(M2C_FIELD(arg0, u8 *, 0x58));
+    u8 held1 = M2C_FIELD(arg0, u8 *, 0x58);
+    temp_r0_3 = sub_main_003F297C(held1);
     if (!(temp_r0_3 == 1)) {
-        if (temp_r0_3 == 2) {
-            goto block_14;
-        }
-        if (temp_r0_3 == 5) {
+        switch (temp_r0_3) {
+        case 2:
+        case 5:
             goto block_14;
         }
         goto block_15;
@@ -204,10 +203,10 @@ block_22:
 block_25:
     goto block_37;
 block_26:
-    if (temp_r6 == 0xA3) {
+    switch (temp_r6) {
+    case 163:
         goto block_31;
-    }
-    if (temp_r6 == 0xA4) {
+    case 164:
         goto block_33;
     }
     goto block_34;

@@ -22,19 +22,6 @@ static inline void SwapSides(Unk_DllBattle_FxEntity *e) {
         }
     }
 }
-static inline bool IsSwapped(const Unk_DllBattle_FxFlags *f, Unk_DllBattle_FxEntity *e) {
-    return (f->m_61 && !e->vf33()) || (!f->m_61 && e->vf33());
-}
-static inline bool SideSet(const Unk_DllBattle_FxFlags &f) {
-    return f.m_61 != 0;
-}
-static inline void MatchSide(const Unk_DllBattle_FxFlags *f, Unk_DllBattle_FxEntity *e) {
-    if ((f->m_61 && !e->vf33()) || (!f->m_61 && e->vf33())) {
-        if (e->vf38()) {
-            SwapSides(e);
-        }
-    }
-}
 static inline void MatchSideOf(const Unk_DllBattle_FxFlags &f, Unk_DllBattle_FxEntity *e) {
     if ((f.isSet() && !e->vf33()) || (!f.isSet() && e->vf33())) {
         if (e->vf38()) {
@@ -57,8 +44,9 @@ extern "C" void sub_DllBattle_00091E1C(Unk_DllBattle_ArgReader *stream, Unk_DllB
     sub_DllBattle_00000578(stream, &kind, 1);
     sub_DllBattle_00001C50(stream, &base, 1);
     sub_DllBattle_00000578(stream, &flags, 1);
-    const Unk_DllBattle_FxFlags *f = &self->m_200;
+    const Unk_DllBattle_FxFlags *f;
     s32 n = self->m_328[idx];
+    if (0 < n) f = &self->m_200;
     for (s32 i = 0; i < n; i++) {
         Unk_DllBattle_FxEntity *e = self->m_350[idx][i];
         id = who;

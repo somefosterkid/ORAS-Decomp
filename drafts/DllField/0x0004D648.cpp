@@ -31,13 +31,14 @@ extern "C" s32 sub_DllField_000013E8(void);
 extern "C" void sub_DllField_0008A800(FieldMoveQuery *q, s32 dx, s32 dz);
 extern "C" void sub_DllField_00000330(u32 a, u32 b, u32 c);
 
+static __forceinline void Piece1(void *vm, s16 id, s32 x, s32 y, s32 z) { sub_DllField_0007F510(vm, id, (f32)(x * 18), (f32)y, (f32)(z * 18)); }
 extern "C" s32 sub_DllField_0004D648(void *vm, const u32 *args) {
-    s16 id;
+    Unk_DllField_0004D648_Map *cur;
     s32 x0;
     s32 z0;
     s16 id_in;
     f32 y0;
-    Unk_DllField_0004D648_Sys *sys;
+    s16 id;
     Unk_DllField_0004D648_Map *map;
     FieldMoveActor *actor;
     s32 y;
@@ -51,14 +52,15 @@ extern "C" s32 sub_DllField_0004D648(void *vm, const u32 *args) {
     f32 fy;
     Unk_DllField_0004D648_World *world;
     Unk_DllField_0004D648_Obj *obj;
-    Unk_DllField_0004D648_Map *cur;
+    Unk_DllField_0004D648_Sys *sys;
     s32 y_n;
     f32 h_in;
     id = (s16)args[1];
-    x0 = sub_DllField_0007F49C(vm, id, 0, 9, 0);
-    z0 = sub_DllField_0007F49C(vm, id, 2, 9, 0);
+    s32 kept1 = 0;
+    x0 = sub_DllField_0007F49C(vm, id, kept1, 9, kept1);
+    z0 = sub_DllField_0007F49C(vm, id, 2, 9, kept1);
     id_in = id;
-    y0 = sub_DllField_0007F694(vm, id_in, 1, 9, 0);
+    y0 = sub_DllField_0007F694(vm, id_in, 1, 9, kept1);
     sys = sub_DllField_00001048()->m_0c;
     Unk_DllField_0004D648_Item * arg1_0 = sys->m_1c->m_20;
     map = sys->m_48->m_10c;
@@ -71,48 +73,47 @@ extern "C" s32 sub_DllField_0004D648(void *vm, const u32 *args) {
         sub_DllField_00000DC0(actor, &from);
         FieldMoveQuery * r_ = sub_DllField_000013F8(actor);
         sub_DllField_00001A90(r_, &to);
-        if (!sub_DllField_000024B8(actor, &to, sub_DllField_00000C30(actor))) {
-            return 0;
-        }
-        y_n = (s32)y0;
-        for (i = 0; i < 8; i++) {
-            dx = sub_DllField_00000E18((s32)(u8)i);
-            dz = sub_DllField_00000E20((s32)(u8)i);
-            x = x0 + dx;
-            z = z0 + dz;
-            y = y_n;
-            any = id != 0;
-            fy = (f32)y;
-            h = 9.0f;
-            if (any) {
-                h = 3.402823466e+38f;
-            }
-            world = sub_DllField_00001048()->m_0c->m_48;
-            obj = sub_DllField_0008C078(world);
-            cur = world->m_10c;
-            Unk_DllField_0004D648_Vec pos;
-            h_in = h;
-            pos.Set((f32)x, (f32)(y / 18), (f32)z);
-            FieldMoveQuery start;
-            FieldMoveQuery goal;
-            sub_DllField_0008F6EC(&start, cur->m_7c, cur);
-            sub_DllField_00090314(&goal, cur->m_7c, (FieldMoveMapData *)(cur));
-            sub_DllField_0007F470(&start, &pos);
-            sub_DllField_0008F630(&start, &goal);
-            sub_DllField_0007F348(&goal);
-            if (sub_DllField_000016D0(obj, &goal, 0, 0, fy, h_in, 259.2f) == 0 || sub_DllField_000013E8() == -1) {
-                sub_DllField_00000DC0(actor, &from);
-                sub_DllField_0008A800(&from, dx, dz);
-                sub_DllField_00000D60(actor, &from, &goal);
-                if (!sub_DllField_00000D68(goal.m_0)) {
-                    sub_DllField_0007F510(vm, id, (f32)(x * 18), (f32)y, (f32)(z * 18));
-                    return 0;
+        if (sub_DllField_000024B8(actor, &to, sub_DllField_00000C30(actor))) {
+            y_n = (s32)y0;
+            for (i = 0; i < 8; i++) {
+                dx = sub_DllField_00000E18((s32)(u8)i);
+                dz = sub_DllField_00000E20((s32)(u8)i);
+                x = x0 + dx;
+                z = z0 + dz;
+                y = y_n;
+                any = id != 0;
+                fy = (f32)y;
+                h = 9.0f;
+                if (any) {
+                    h = 3.402823466e+38f;
+                }
+                world = sub_DllField_00001048()->m_0c->m_48;
+                obj = sub_DllField_0008C078(world);
+                cur = world->m_10c;
+                Unk_DllField_0004D648_Vec pos;
+                h_in = h;
+                pos.Set((f32)x, (f32)(y / 18), (f32)z);
+                FieldMoveQuery start;
+                FieldMoveQuery goal;
+                sub_DllField_0008F6EC(&start, cur->m_7c, cur);
+                sub_DllField_00090314(&goal, cur->m_7c, (FieldMoveMapData *)(cur));
+                sub_DllField_0007F470(&start, &pos);
+                sub_DllField_0008F630(&start, &goal);
+                sub_DllField_0007F348(&goal);
+                if (sub_DllField_000016D0(obj, &goal, kept1, kept1, fy, h_in, 259.2f) == 0 || sub_DllField_000013E8() == -1) {
+                    sub_DllField_00000DC0(actor, &from);
+                    sub_DllField_0008A800(&from, dx, dz);
+                    sub_DllField_00000D60(actor, &from, &goal);
+                    if (!sub_DllField_00000D68(goal.m_0)) {
+                        Piece1(vm, id, x, y, z);
+                        return 0;
+                    }
                 }
             }
+            sub_DllField_00000330(kept1, kept1, kept1);
         }
-        sub_DllField_00000330(0, 0, 0);
         return 0;
     }
-    sub_DllField_00000330(0, 0, 0);
+    sub_DllField_00000330(kept1, kept1, kept1);
     return 0;
 }

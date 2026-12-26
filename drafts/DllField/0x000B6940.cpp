@@ -207,20 +207,7 @@ block_24:
             _Z17f_DllField_000708C4PvS_(arg0, arg0 + 0x20);
         }
         temp_r1 = M2C_FIELD(arg0, u8 **, 0x28);
-        M2C_FIELD(temp_r1, s32 *, 0) = 0;
-        M2C_FIELD(temp_r1, s32 *, 4) = 0;
-        M2C_FIELD(temp_r1, s32 *, 8) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0xC) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x10) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x14) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x18) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x1C) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x20) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x24) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x28) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x2C) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x30) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x34) = 0;
+        { s32 *rt_1 = &M2C_FIELD(temp_r1, s32 *, 0); rt_1[0] = 0; rt_1[1] = 0; rt_1[2] = 0; rt_1[3] = 0; rt_1[4] = 0; rt_1[5] = 0; rt_1[6] = 0; rt_1[7] = 0; rt_1[8] = 0; rt_1[9] = 0; rt_1[10] = 0; rt_1[11] = 0; rt_1[12] = 0; rt_1[13] = 0; }
         M2C_FIELD(temp_r1, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x2C);
         M2C_FIELD(temp_r1, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 0x40);
         M2C_FIELD(temp_r1, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0x44);

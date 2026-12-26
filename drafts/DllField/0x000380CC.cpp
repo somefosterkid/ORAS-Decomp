@@ -88,11 +88,11 @@ extern "C" void sub_DllField_000380CC(u8 *arg0) {
     M2C_FIELD(arg0, f32 *, 0x118) = 1.0f;
     f32 k_2 = 0.0f;
     u8 *part = arg0 + 0x100;
-    
     f32 k = 0.0f;
     f32 k_3 = 0.0f;
     M2C_FIELD(part, Vec3 *, 0x1C) = Vec3Init(k, k_2, k_3);
-    M2C_FIELD(part, s16 *, 0x28) = 0x64;
+    u8 *part_in1 = part;
+    M2C_FIELD(part_in1, s16 *, 0x28) = 0x64;
     M2C_FIELD(arg0, f32 *, 0xB4) = M2C_FIELD(arg0, f32 *, 0xC);
     M2C_FIELD(arg0, f32 *, 0xB8) = M2C_FIELD(arg0, f32 *, 0);
     f32 c0 = M2C_FIELD(arg0, f32 *, 0x108);
@@ -109,7 +109,8 @@ extern "C" void sub_DllField_000380CC(u8 *arg0) {
     const f32 &k_5 = 0.0f;
     const f32 &k_6 = 0.0f;
     M2C_FIELD(arg0, Vec3 *, 0xD0) = Vec3Init(k_4, k_5, k_6);
-    M2C_FIELD(arg0, s32 *, 0xDC) = M2C_FIELD(arg0, s32 *, 0x128);
+    u8 *arg0_s100 = arg0 + 0x100;
+    M2C_FIELD(arg0, s32 *, 0xDC) = M2C_FIELD(arg0_s100, s32 *, 0x28);
     M2C_FIELD(arg0, Vec3 *, 0xE0) = Vec3Init(0.0f, 0.0f, 0.0f);
     M2C_FIELD(arg0, Unk_main_Heap **, 0xEC) = M2C_FIELD(arg0, Unk_main_Heap **, 0x18);
     M2C_FIELD(arg0, s32 *, 0xF0) = M2C_FIELD(arg0, s32 *, 0x1C);

@@ -26,6 +26,7 @@ static inline u32 GetParadeMotion(const ZukanParadeMons &d) {
     return 0;
 }
 
+static __forceinline void Part1(Unk_DllSangoZukan_vtable_00030A34 *obj1, ZukanParadeEntry *obj2, ZukanParadeMons *obj3) { if ( obj1 -> m_44 == 0 && obj2 -> m_28 == 0 ) { Unk_main_Heap * heap = sub_DllSangoZukan_000001D0 ( 0xc ) -> vf13 ( ) ; ZukanParadeLoadDesc desc ; desc . m_10 = 0 ; if ( ( obj1 -> m_28 != 0 && ! ( obj3-> mons == 0x2cc && obj3-> form == 0 ) ) || ( obj1 -> m_28 == 0 && ! ( obj3-> mons == 0x2cc && obj3-> form == 0 ) ) ) { desc . m_11 = 0 ; } desc . m_18 . heap = heap ; desc . m_18 . subHeap = heap ; desc . m_18 . count = 1 ; if ( obj1 -> m_54 == 0 ) { if ( ! ( ( obj3-> mons == 0x19 && obj3-> form == 5 ) || ( obj3-> mons == 0x2ce && obj3-> form == 0 ) || ( obj3-> mons == 0xd4 && obj3-> form == 1 ) ) ) { obj2 -> m_3d = 1 ; obj1 -> m_54 = 1 ; desc . m_38 = 1 ; } } obj2 -> m_2c = sub_DllSangoZukan_000001D8 ( obj1 -> m_1c , & obj2 -> m_18 , obj2 -> m_10 , obj2 -> m_14 , & desc ) ; obj2 -> m_28 = 1 ; obj2 -> m_29 = 0 ; obj1 -> m_44 ++ ; } }
 extern "C" void sub_DllSangoZukan_0000116C(Unk_DllSangoZukan_vtable_00030A34 *self) {
     s32 kept = 0;
     for (s32 i = 0; i < (s32)self->m_c; i++) {
@@ -44,7 +45,7 @@ extern "C" void sub_DllSangoZukan_0000116C(Unk_DllSangoZukan_vtable_00030A34 *se
                     slot->m_10 = 1;
                 }
                 {
-                    if (self->m_28 != 0) {
+                    { u32 *g_28 = &self->m_28; if ((*g_28) != 0) {
                         e->m_2c->SetPosition(0.0f, 0.0f, 657.0f);
                         sub_DllSangoZukan_000001A0(e->m_2c->m_1d4, 0.0f);
                         sub_DllSangoZukan_000001A8(e->m_2c, GetParadeMotion(e->m_18), 0);
@@ -58,8 +59,8 @@ extern "C" void sub_DllSangoZukan_0000116C(Unk_DllSangoZukan_vtable_00030A34 *se
                     }
                     f32 k_2 = 15.0f;
                     f32 k_2_in = k_2;
-                    sub_DllSangoZukan_000001B0(e->m_2c, 60.0f, k_2_in);
-                }
+                    sub_DllSangoZukan_000001B0(e->m_2c, 60.0f, k_2_in); }
+}
                 if (e->m_29 == 2) {
                     e->m_28 = 2;
                 } else {
@@ -101,28 +102,7 @@ extern "C" void sub_DllSangoZukan_0000116C(Unk_DllSangoZukan_vtable_00030A34 *se
         }
         switch (e->m_29) {
         case 1:
-            if (self->m_44 == 0 && e->m_28 == 0) {
-                Unk_main_Heap *heap = sub_DllSangoZukan_000001D0(0xc)->vf13();
-                ZukanParadeLoadDesc desc;
-                desc.m_10 = 0;
-                if ((self->m_28 != 0 && !(e->m_18.mons == 0x2cc && e->m_18.form == 0)) || (self->m_28 == 0 && !(e->m_18.mons == 0x2cc && e->m_18.form == 0))) {
-                    desc.m_11 = 0;
-                }
-                desc.m_18.heap = heap;
-                desc.m_18.subHeap = heap;
-                desc.m_18.count = 1;
-                if (self->m_54 == 0) {
-                    if (!((e->m_18.mons == 0x19 && e->m_18.form == 5) || (e->m_18.mons == 0x2ce && e->m_18.form == 0) || (e->m_18.mons == 0xd4 && e->m_18.form == 1))) {
-                        e->m_3d = 1;
-                        self->m_54 = 1;
-                        desc.m_38 = 1;
-                    }
-                }
-                e->m_2c = sub_DllSangoZukan_000001D8(self->m_1c, &e->m_18, e->m_10, e->m_14, &desc);
-                e->m_28 = 1;
-                e->m_29 = 0;
-                self->m_44++;
-            }
+            Part1(self, e, &e->m_18);
             break;
         case 2:
             if (e->m_28 == 3) {

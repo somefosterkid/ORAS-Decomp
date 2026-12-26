@@ -21,11 +21,12 @@ static __forceinline f32 Dot(const Vec3 &a, const Vec3 &b)
     return ((Vec3) a).x * v.x + ((Vec3) a).y * v.y + ((Vec3) a).z * v.z;
 }
 
+static __forceinline f32 Value1(f32 y_2, f32 y_1) { f32 r = y_1 - y_2; return r; }
 static __forceinline f32 Distance(Vec3 a, Vec3 b)
 {
     f32 dx = a.x - b.x;
-    f32 dy = a.y - b.y;
     f32 dz = a.z - b.z;
+    f32 dy = Value1(b.y, a.y);
     return sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
@@ -55,8 +56,8 @@ extern "C" void sub_DllField_00017ED8(Unk_DllField_17ED8 *self)
             blocked = true;
         }
         {
-            f32 limit = 0.959617019f;
             Vec3Init up(0.0f, 1.0f, 0.0f);
+            f32 limit = 0.959617019f;
             const Vec3 &normal = sub_DllField_00000BE0(self->m_0c)->m_20;
             if (Dot(up, normal) < limit) {
                 blocked = true;
@@ -91,16 +92,18 @@ extern "C" void sub_DllField_00017ED8(Unk_DllField_17ED8 *self)
                 }
             }
         } else if (((u8) (self->m_24)) == 9) {
-            if (motion == 0xa1) {
+            if (motion != 0xa1) {
+                if (motion == 0xa2) {
+                    if (IsMotionEnd(actor)) {
+                        self->vf3(0, 0);
+                    }
+                }
+            } else {
                 if (self->m_7dc > 0) {
                     --*wait;
                 } else {
                     self->vf3(0xa2, 0);
                     self->m_7dc = sub_DllField_00000BF8(0x5a) + 300;
-                }
-            } else if (motion == 0xa2) {
-                if (IsMotionEnd(actor)) {
-                    self->vf3(0, 0);
                 }
             }
         }

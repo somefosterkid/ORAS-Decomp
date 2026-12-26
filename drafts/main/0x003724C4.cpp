@@ -59,7 +59,7 @@ extern "C" u32 sub_main_003724C4(Unk_main_struct_00111AF4_4 *self, s32 start, co
                                  s32 animIdx, u32 maxNum, u32 groupA, u32 groupB) {
     u32 shareNum;
     u32 count = 0;
-    s32 animIdx_in = animIdx;
+    s32 animIdx_in = start;
     const void *data = res->m_14->GetResource(0x616E696D, res->m_c[animIdx_in], 0);
     const void * data_self = data;
     Unk_lyt_AnimResource anim;
@@ -75,7 +75,8 @@ extern "C" u32 sub_main_003724C4(Unk_main_struct_00111AF4_4 *self, s32 start, co
         }
         const Unk_lyt_ShareInfo *info = &sub_004BCC9C(cur)[i];
         const char *groupName = info->m_11;
-        if (groupA != 0xFFFF && sub_main_00102DB2(groupName, res->m_8->Get(groupA)) != 0) {
+        if (groupA == 0xFFFF || sub_main_00102DB2(groupName, res->m_8->Get(groupA)) == 0) {
+        } else {
             continue;
         }
         if (sub_0016ACCC(cur) != 0 && !ContainsGroup(*cur, groupName)) {

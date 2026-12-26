@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x003B62D0 sub_main_003B62D0
 #include "types.h"
 
@@ -10,30 +11,30 @@ extern "C" int sub_main_004D3078(...);
 extern "C" uint sub_0014EA9C(uint, uint, uint);
 extern "C" uint sub_main_003B62D0(u8 *param_1,uint param_2,uint param_3)
 {
-    undefined4 uVar2;
-    int iVar3;
+    
+    
     uint uVar4;
-    int iVar5;
+    
     uint uVar6;
-    int iVar7;
-    uint uVar8;
-    int iVar9;
+    
+    
+    
     if (param_2 < 6 && param_3 < 6) {
-        uVar8 = param_3;
+        uint uVar8 = param_3;
         uVar8 = param_2 > param_3 ? param_2 : param_3;
         if (param_2 != param_3) {
-            uVar2 = *(undefined4 *)(param_1 + param_2 * 4);
-            iVar7 = 4;
+            undefined4 uVar2 = *(undefined4 *)(param_1 + param_2 * 4);
+            int iVar7 = 4;
             *(undefined4 *)(param_1 + param_2 * 4) = *(undefined4 *)(param_1 + uVar8 * 4);
             *(undefined4 *)(param_1 + uVar8 * 4) = uVar2;
             do {
-                iVar3 = sub_main_004D3078(*(undefined4 *)(param_1 + iVar7 * 4));
+                int iVar3 = sub_main_004D3078(*(undefined4 *)(param_1 + iVar7 * 4));
                 if (iVar3 != 0) {
                     uVar2 = *(undefined4 *)(param_1 + iVar7 * 4);
                     iVar3 = iVar7 + 1;
                     uVar6 = 6 - iVar3;
                     if (0 < (int)uVar6) {
-                        iVar5 = 0;
+                        int iVar5 = 0;
                         if (iVar3 < 6) {
                             uVar4 = uVar6 & 1;
                             if (uVar4 == 1) {
@@ -49,8 +50,8 @@ extern "C" uint sub_main_003B62D0(u8 *param_1,uint param_2,uint param_3)
                         for (; (int)uVar6 > (int)uVar4; uVar4 = uVar4 + 2) {
                             *(undefined4 *)(param_1 + (iVar3 + iVar5) * 4 + -4) = *(undefined4 *)(param_1 + (iVar3 + iVar5) * 4);
                             iVar5 = iVar5 + 1;
-                            iVar9 = iVar3 + iVar5;
-                            *(undefined4 *)(param_1 + iVar9 * 4 + -4) = *(undefined4 *)(param_1 + iVar9 * 4);
+                            
+                            *(undefined4 *)(param_1 + (iVar3 + iVar5) * 4 + -4) = *(undefined4 *)(param_1 + (iVar3 + iVar5) * 4);
                         }
                     }
                     *(undefined4 *)(param_1 + 0x14) = uVar2;
@@ -61,7 +62,7 @@ extern "C" uint sub_main_003B62D0(u8 *param_1,uint param_2,uint param_3)
             if (uVar6 == param_2) {
                 *(char *)(param_1 + 0x19) = (char)uVar8;
             } else if (uVar6 == uVar8) {
-                *(char *)(param_1 + 0x19) = (char)param_2;
+                *(char *)(param_1 + 0x19) = (char)param_3;
             }
             return uVar6;
         }

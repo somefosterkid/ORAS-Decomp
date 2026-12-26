@@ -195,8 +195,7 @@ static __forceinline bool FindButton(Unk_main_ProfileCursor *cursor, s32 id, Unk
 }
 
 static __forceinline void Part1(Unk_main_vtable_005DCDF8 *obj1, Unk_main_ProfileCursor *obj2, Unk_main_ProfileButtonItem *obj3) { sub_main_003421F0 ( obj1 -> m_7c , obj2 -> unk_32 [ 7 ] , obj2 -> unk_32 [ 8 ] , obj3 -> m_16 ) ; sub_main_003420D0 ( obj1 -> m_7c , 1 ) ; }
-extern "C" s32 sub_main_00341960(Unk_main_vtable_005DCDF8 *self, s32 id) {
-    Unk_main_ProfileButtonItem *item;
+static __forceinline s32 Step1(Unk_main_vtable_005DCDF8 *self, s32 id, Unk_main_ProfileButtonItem * &item) {
     if (FindButton(self->m_80, id, &item)) {
         if (self->m_80->m_31 != 0) {
             if (self->m_109c) {
@@ -215,4 +214,9 @@ extern "C" s32 sub_main_00341960(Unk_main_vtable_005DCDF8 *self, s32 id) {
         return 1;
     }
     return 0;
+}
+extern "C" s32 sub_main_00341960(Unk_main_vtable_005DCDF8 *self, s32 id) {
+    Unk_main_ProfileButtonItem *item;
+  Unk_main_vtable_005DCDF8 * self_l = self;
+    return Step1(self_l, id, item);
 }

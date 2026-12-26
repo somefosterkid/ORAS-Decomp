@@ -65,11 +65,11 @@ extern "C" void sub_main_0034526C(Unk_main_flow_00344FB8_A0 *s) {
         s16 *g_c = &s_l->m_c;
         (*g_c) = pos;
         if (pos == target) {
-            s_l->m_12 = 0;
+            int const &c0 = 0; s_l->m_12 = c0;
         } else if (s_l->m_12 != 0) {
             if (pos == min || pos == max) {
                 s_l->m_e = pos;
-                s_l->m_12 = 0;
+                int const &c1 = 0; s_l->m_12 = c1;
             }
         }
     }

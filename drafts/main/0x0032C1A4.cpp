@@ -141,8 +141,8 @@ extern "C" u8 sub_main_0032C1A4(Unk_main_vtable_005DC360 *self, Unk_sub_0032A904
         Unk_UnlockSoundHooks(self, disabled);
         return 3;
     }
-    s32 offsetType = 0;
     s32 offset = 0;
+    s32 offsetType = 0;
     s32 priority = info.m_c;
     u32 playerId = info.m_4;
     u32 actorPlayerId = info.m_8;
@@ -272,7 +272,7 @@ extern "C" u8 sub_main_0032C1A4(Unk_main_vtable_005DC360 *self, Unk_sub_0032A904
         }
     case 3:
         {
-            Unk_WaveSoundInfo waveInfo;
+            __align(8) Unk_WaveSoundInfo waveInfo;
             if (!sub_main_00152A90(self->m_4, id, &waveInfo)) {
                 wave->vf4();
                 Unk_UnlockSoundHooks(self, disabled);

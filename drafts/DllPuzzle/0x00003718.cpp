@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -94,29 +92,29 @@ extern "C" s32 sub_DllPuzzle_000067F0(u8 *, s32, int);
 extern u8 data_DllPuzzle_0000D000[];
 
 extern "C" void sub_DllPuzzle_00003718(u8 *arg0) {
-    s32 temp_r0_2;
-    s32 temp_r0_4;
-    s32 temp_r1;
-    u8 temp_r7;
-    u8 var_r4;
+    
+    
+    
+    
+    
     u8 var_r5;
-    u8 **temp_r0_3;
-    u8 **temp_r2;
-    u8 *temp_r0;
-    u8 *temp_r0_5;
-    u8 *temp_r0_6;
-    u8 *temp_r3;
-    u8 *temp_r4;
-    temp_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), u8 **, 0x2C);
-    var_r4 = M2C_FIELD(temp_r0, u8 *, 0);
+    
+    
+    
+    
+    
+    
+    
+    u8 * temp_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), u8 **, 0x2C);
+    u8 var_r4 = M2C_FIELD(temp_r0, u8 *, 0);
     if (var_r4 == 3) {
         var_r4 = M2C_FIELD(temp_r0, u8 *, 1);
     }
     if ((u32) var_r4 >= 3U) {
         sub_DllPuzzle_000002D8(0, 0, 0);
     }
-    temp_r7 = data_DllPuzzle_0000D000[var_r4];
-    temp_r3 = data_DllPuzzle_0000D000 + 0x328;
+    u8 temp_r7 = data_DllPuzzle_0000D000[var_r4];
+    u8 * temp_r3 = data_DllPuzzle_0000D000 + 0x328;
     u8 *baseB = temp_r3 + 0x240;
     u8 *baseC = temp_r3 + 0x480;
     u32 k = (u32) var_r4 * 3;
@@ -124,23 +122,23 @@ extern "C" void sub_DllPuzzle_00003718(u8 *arg0) {
     u8 *tblB = baseB + (k << 6);
     u8 *tblC = baseC + (k << 8);
     for (var_r5 = 0; var_r5 < temp_r7; var_r5++) {
-        temp_r4 = arg0 + (var_r5 * 0x74);
+        u8 * temp_r4 = arg0 + (var_r5 * 0x74);
         M2C_FIELD(temp_r4, s8 *, 0x78) = 0;
-        temp_r1 = M2C_FIELD((tblA + (var_r5 * 4)), s32 *, 0);
+        s32 temp_r1 = M2C_FIELD((tblA + (var_r5 * 4)), s32 *, 0);
         M2C_FIELD(temp_r4, s32 *, 0x7C) = temp_r1;
         M2C_FIELD(temp_r4, s32 *, 0x80) = (s32) M2C_FIELD((tblB + (var_r5 * 4)), s32 *, 0);
         M2C_FIELD(temp_r4, s8 *, 0x84) = 1;
-        temp_r0_2 = sub_DllPuzzle_000004B0(M2C_FIELD(arg0, u8 ***, 0x44), temp_r1, 1);
+        u8 * * ld0 = M2C_FIELD(arg0, u8 ***, 0x44); s32 temp_r0_2 = sub_DllPuzzle_000004B0(ld0, temp_r1, 1);
         M2C_FIELD(temp_r4, s32 *, 0x88) = temp_r0_2;
         sub_DllPuzzle_000067F0(arg0, temp_r0_2, 0);
-        temp_r0_3 = M2C_FIELD(arg0, u8 ***, 0x44);
-        temp_r0_4 = M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32), 0x7C)(temp_r0_3, M2C_FIELD(temp_r4, s32 *, 0x80));
+        u8 ** temp_r0_3 = M2C_FIELD(arg0, u8 ***, 0x44);
+        s32 temp_r0_4 = M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32), 0x7C)(temp_r0_3, M2C_FIELD(temp_r4, s32 *, 0x80));
         { s32 *at_2 = &M2C_FIELD(temp_r4, s32 *, 0x8C); *at_2  = temp_r0_4;
          }M2C_FIELD(temp_r4, s32 *, 0x90) = temp_r0_4;
         s32 temp_r0_4_in = temp_r0_4;
-        temp_r2 = M2C_FIELD(arg0, u8 ***, 0x44);
-        temp_r0_5 = M2C_FIELD(*temp_r2, u8 *(**)(u8 **, s32), 0x8C)(temp_r2, temp_r0_4_in);
-        temp_r0_6 = tblC + (var_r5 * 0x10);
+        u8 ** temp_r2 = M2C_FIELD(arg0, u8 ***, 0x44);
+        u8 * temp_r0_5 = M2C_FIELD(*temp_r2, u8 *(**)(u8 **, s32), 0x8C)(temp_r2, temp_r0_4_in);
+        u8 * temp_r0_6 = tblC + (var_r5 * 0x10);
         f32 a0 = M2C_FIELD(temp_r0_5, f32 *, 0);
         f32 a1 = M2C_FIELD(temp_r0_5, f32 *, 4);
         f32 b0 = M2C_FIELD(temp_r0_5, f32 *, 0x10);

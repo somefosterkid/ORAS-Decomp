@@ -188,14 +188,14 @@ extern "C" void sub_DllSkyTrip_0000A7E8(Unk_DllSkyTrip_0000A7E8_Self *self) {
                 case 1:
                     id = 0x282;
                     break;
-                case 2:
-                    id = 0x281;
-                    break;
                 case 3:
                     id = 0x285;
                     break;
                 case 4:
                     id = 0x1E3;
+                    break;
+                case 2:
+                    id = 0x281;
                     break;
                 case 5:
                     id = 0x1E4;
@@ -243,11 +243,14 @@ extern "C" void sub_DllSkyTrip_0000A7E8(Unk_DllSkyTrip_0000A7E8_Self *self) {
             SetPosition(self->m_B0, self->m_20->m_8);
             SetRotation(self->m_B0, self->m_20->m_14);
             SetState(self->m_B0, 0);
-            { Unk_DllSkyTrip_0000A7E8_Mgr * *g_b0 = &self->m_B0; sub_DllSkyTrip_00006788((*g_b0));
-            self->m_180 = self->m_B0->m_A8;
-            sub_DllSkyTrip_000003C8(2, 8);
-            self->m_A5++; }
-}
+            {
+                Unk_DllSkyTrip_0000A7E8_Mgr * *g_b0 = &self->m_B0;
+                sub_DllSkyTrip_00006788((*g_b0));
+                self->m_180 = self->m_B0->m_A8;
+                sub_DllSkyTrip_000003C8(2, 8);
+                self->m_A5++;
+            }
+        }
         break;
     case 4:
         if (sub_DllSkyTrip_000003B0() != 0) {

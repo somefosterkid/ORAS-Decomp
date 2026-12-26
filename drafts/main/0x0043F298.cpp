@@ -118,6 +118,7 @@ extern "C" void sub_main_0043F298(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, u64 ar
     if ((M2C_FIELD(arg1, s32 *, 4) & ~0xFF000000) != 0xC70539) {
         return;
     }
+    
     temp_r0 = M2C_FIELD(temp_r4, s32 *, 0x48);
     temp_r1 = M2C_FIELD(temp_r4, s32 *, 0x4C);
     temp_r1_c = temp_r1;
@@ -125,10 +126,10 @@ extern "C" void sub_main_0043F298(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, u64 ar
     if (((temp_r7 ^ temp_r0) | temp_r3) != 0) {
         return;
     }
+    sp0[1] = temp_r3;
+    sp0[0] = M2C_FIELD(temp_r4, s32 *, 0x44);
     sp0[2] = temp_r0;
     sp0[3] = temp_r1_c;
-    sp0[0] = M2C_FIELD(temp_r4, s32 *, 0x44);
-    sp0[1] = temp_r3;
     temp_r0_2 = sub_main_00151D10(M2C_FIELD(arg0, s32 *, 0x20), &sp0[0]);
     if (temp_r0_2 == 0 || M2C_FIELD(temp_r0_2, u8 *, 0xC3) == 3) {
         return;

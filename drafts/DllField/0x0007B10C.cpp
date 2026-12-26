@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -83,14 +81,14 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-#include "Vec2f.h"
+#include "DllField/FieldMoveQuery.h"
 extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
 extern "C" s32 sub_DllField_000013E8(void);
-extern "C" s32 sub_DllField_000016D0(s32, Vec2f *, s32, f32, f32, f32, s32);
+extern "C" s32 sub_DllField_000016D0(s32, FieldMoveQuery *, s32, f32, f32, f32, s32);
 extern "C" u8 *sub_DllField_00004230(s32);
 extern "C" s32 sub_DllField_0007C0D8(u8 *);
-extern "C" s32 sub_DllField_00087E7C(Vec2f *, u8 *);
-extern "C" s32 sub_DllField_00090314(Vec2f *, s32, s32);
+extern "C" s32 sub_DllField_00087E7C(FieldMoveQuery *, u8 *);
+extern "C" s32 sub_DllField_00090314(FieldMoveQuery *, s32, s32);
 
 
 
@@ -99,7 +97,7 @@ extern "C" s32 sub_DllField_00090314(Vec2f *, s32, s32);
 
 
 extern "C" s32 sub_DllField_0007B10C(u8 *arg0, s32 arg1, u32 arg2) {
-    Vec2f sp0;
+    FieldMoveQuery sp0;
     s32 temp_r0;
     s32 temp_r0_c;
     s32 temp_r1;

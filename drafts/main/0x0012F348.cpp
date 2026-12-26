@@ -89,12 +89,12 @@ extern "C" void sub_main_0012F348(const Unk_main_0012F348 *target, u32 mask, con
                 u8 a = (u8)(Clamp(color[3], 0.0f, 1.0f) * 15.0f + 0.5f);
                 colorValue = (u16)(a | (b << 4) | (g << 8) | (r << 12));
                 colorValue |= colorValue << 16;
-                break;
             }
         }
         colorSize = target->m_04 * target->m_08 * colorWidth / 8;
     }
-    if (mask & 0x100) {
+    if (!(mask & 0x100)) {
+    } else {
         depthAddr = target->m_18;
         if (depthAddr != 0) {
             switch (target->m_10) {
@@ -112,7 +112,6 @@ extern "C" void sub_main_0012F348(const Unk_main_0012F348 *target, u32 mask, con
             case 0x88F0:
                 depthWidth = 32;
                 depthValue = (u32)(Clamp01(depth) * 16777215.0f) | (stencil << 24);
-                break;
             }
         }
         depthSize = target->m_04 * target->m_08 * depthWidth / 8;

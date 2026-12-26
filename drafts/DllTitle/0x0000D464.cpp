@@ -93,7 +93,7 @@ extern "C" void sub_DllTitle_0000D464(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s1
     s16 *temp_ip_2;
     s16 *var_r6;
     s32 temp_sb;
-    s32 temp_r4_2;
+    s8 temp_r4_2;
     s32 temp_ip;
     s32 temp_sb_2;
     s32 temp_sl;
@@ -128,7 +128,7 @@ extern "C" void sub_DllTitle_0000D464(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s1
         if (!(var_ip > 0)) {
             var_ip = 0;
         }
-        M2C_FIELD(arg0, s32 *, 4) = var_ip;
+        { s32 *at_1 = &M2C_FIELD(arg0, s32 *, 4); *at_1 = var_ip; }
         if (!(var_ip <= kHeld58)) {
             var_ip = 0x58;
         }

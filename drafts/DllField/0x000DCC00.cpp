@@ -9,10 +9,12 @@ extern "C" const u8 data_0039D358[];
 extern "C" int sub_DllField_000DCC00(void *, FieldFadeStep *s, FieldFadeOwner *o)
 {
     u32 obj = 0;
-    if (s->m_8 == 0) {
+    s32 st = s->m_8;
+    if (st != 0) {
+    } else {
         obj = o->m_14->m_34;
     }
-    switch (s->m_8) {
+    switch (st) {
     case 0:
         sub_DllField_00005AA0(obj, s->m_4);
         sub_DllField_00005AA8(obj, s->m_4);

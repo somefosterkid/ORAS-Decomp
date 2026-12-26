@@ -73,7 +73,7 @@ static __forceinline u32 FindEntry(Unk_DllBag_struct_000087AC *obj, u16 a, u16 b
     return i;
 }
 
-extern "C" s32 sub_DllBag_00001280(Self *self)
+extern "C" s32 sub_DllBag_00001280(s32 arg0, Self *self)
 {
     Block *fl = &self->m_8;
     Ctx *c = self->m_58;
@@ -92,9 +92,6 @@ extern "C" s32 sub_DllBag_00001280(Self *self)
             sub_DllBag_00000F98(self);
             c->m_3a = 0;
             return 0xc;
-        case 8:
-            sub_DllBag_00000218(0, 0, 0);
-            return 6;
         case 9:
             sub_DllBag_0000B4B4(self);
             Hide(c->m_0);
@@ -102,6 +99,9 @@ extern "C" s32 sub_DllBag_00001280(Self *self)
         case 6:
         case 10:
             Hide(c->m_0);
+            return 6;
+        case 8:
+            sub_DllBag_00000218(0, 0, 0);
             return 6;
         }
     }
@@ -151,7 +151,7 @@ extern "C" s32 sub_DllBag_00001280(Self *self)
         break;
     case 7:
         sub_DllBag_00000218(0, 0, 0);
-        break;
+        return 6;
     case 8:
         if (HasList(fl) != 0) {
             Hide(c->m_0);
@@ -179,8 +179,10 @@ extern "C" s32 sub_DllBag_00001280(Self *self)
         {
             Hide(c->m_0);
             Ctx *d = self->m_58;
-            for (s32 i = 0; i < 11; i++) {
+            s32 i = 0;
+            while (i < 11) {
                 d->m_60.words[i] = 0;
+                i++;
             }
             d->m_60.b.m_0 = state - 9;
             d->m_60.b.m_1 = (&self->m_8)->m_34;

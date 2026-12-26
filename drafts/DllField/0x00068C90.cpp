@@ -11,13 +11,12 @@ extern "C" int sub_DllField_00001300(...);
 extern "C" uint sub_DllField_00003970(...);
 extern "C" void sub_DllField_00068C90(Unk_DllField_this_0006895C *param_1)
 {
-  uint uVar1;
   int iVar2;
   byte bVar3;
   
-  if ((uVar1 = sub_DllField_00003970(param_1->m_18)) == param_1->m_44) {
+  if (sub_DllField_00003970(param_1->m_18) == param_1->m_44) {
     iVar2 = sub_DllField_00001300(param_1->m_28,0x185);
-    { byte *at_0 = (byte *)(iVar2 + 0xb7); *at_0 = *(byte *)(iVar2 + 0xb7) & 0xfe; }
+    { byte bVar5 = *(byte *)(iVar2 + 0xb7) & 0xfe; *(byte *)(iVar2 + 0xb7) = bVar5; }
     iVar2 = sub_DllField_00001300(param_1->m_28,0x18b);
     bVar3 = *(byte *)(iVar2 + 0xb7) & 0xfe;
   }

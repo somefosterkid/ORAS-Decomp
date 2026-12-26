@@ -105,17 +105,18 @@ extern "C" void sub_main_0048343C(u8 *arg0) {
     M2C_FIELD(rec, s32 *, 8) = data_005A573C;
     M2C_FIELD(arg0, s8 *, 0x62) = 1;
     M2C_FIELD(arg0, s8 *, 0x63) = 0;
-    sub_00145334(arg0 + 0x50, rec, 0xD);
+    { s32 arg1_2 = 0xD; sub_00145334(arg0 + 0x50, rec, arg1_2); }
     M2C_FIELD(arg0, s8 *, 0xC8) = 1;
     sub_00145334(arg0 + 0xFC, arg0 + 0x28, 0x26);
-    sub_main_00196048(&rot, (const Mtx34 *)(arg0 + 0xCC));
+    Mtx33f * arg1_0 = &rot;
+    sub_main_00196048(arg1_0, (const Mtx34 *)(arg0 + 0xCC));
     // transpose the rotation in place
-      f32 a02 = rot.m[0][2];
+    f32 a02 = rot.m[0][2];
     f32 a01 = rot.m[0][1];
     f32 a10 = rot.m[1][0];
     f32 a12 = rot.m[1][2];
-    f32 a20 = rot.m[2][0];
     f32 a21 = rot.m[2][1];
+    f32 a20 = rot.m[2][0];
     rot.m[0][1] = a10;
     rot.m[0][2] = a20;
     rot.m[1][2] = a21;
@@ -124,8 +125,8 @@ extern "C" void sub_main_0048343C(u8 *arg0) {
     rot.m[2][1] = a12;
     f32 t0 = M2C_FIELD(arg0, Mtx34 *, 0xCC).m[0][3];
     f32 t1 = M2C_FIELD(arg0, Mtx34 *, 0xCC).m[1][3];
-      f32 t2 = M2C_FIELD(arg0, Mtx34 *, 0xCC).m[2][3];
-      pos.Set((-(rot.m[0][0] * t0) - (rot.m[0][1] * t1)) - (rot.m[0][2] * t2), (-(rot.m[1][0] * t0) - (rot.m[1][1] * t1)) - (rot.m[1][2] * t2), (-(rot.m[2][0] * t0) - (rot.m[2][1] * t1)) - (rot.m[2][2] * t2));
+    f32 t2 = M2C_FIELD(arg0, Mtx34 *, 0xCC).m[2][3];
+    pos.Set((-(rot.m[0][0] * t0) - (rot.m[0][1] * t1)) - (rot.m[0][2] * t2), (-(rot.m[1][0] * t0) - (rot.m[1][1] * t1)) - (rot.m[1][2] * t2), (-(rot.m[2][0] * t0) - (rot.m[2][1] * t1)) - (rot.m[2][2] * t2));
     m.m[0][0] = rot.m[0][0];
     m.m[0][1] = rot.m[0][1];
     m.m[0][2] = rot.m[0][2];

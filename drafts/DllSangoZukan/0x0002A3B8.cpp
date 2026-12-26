@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllSangoZukan:0x0002A3B8 sub_DllSangoZukan_0002A3B8
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -91,7 +92,7 @@ extern s32 data_DllSangoZukan_00037E68;
 extern s32 data_DllSangoZukan_00037E74;
 extern s32 data_DllSangoZukan_00037E94;
 
-extern "C" s32 sub_DllSangoZukan_0002A3B8(u32 arg1, u32 arg2) {
+extern "C" s32 sub_DllSangoZukan_0002A3B8(s32 unused0, u32 arg1, u32 arg2) {
     if (!(M2C_FIELD(&data_DllSangoZukan_00037E68, s32 *, 0x10) & 1) && (sub_DllSangoZukan_000002C8((s32 *)((u8 *)(&data_DllSangoZukan_00037E68) + 0x10)) != 0)) {
         {
             u16 *at_0 = &M2C_FIELD(&data_DllSangoZukan_00000000, u16 *, 0);

@@ -21,8 +21,9 @@ extern "C" s32 sub_DllField_000DDAD0(void *unused, void *work, void *param, void
     Unk_DllField_000DDAD0_Self *self = (Unk_DllField_000DDAD0_Self *)work;
     void *sys = owner;
     Unk_DllField_000DDAD0_Actor *actor = sub_DllField_00000BD0(sys);
-    if (actor != 0) {
-        f32 value = actor->m_1d8 == 0 ? 0.0f : actor->m_14;
+    Unk_DllField_000DDAD0_Actor *actor_s = actor;
+    if (actor_s != 0) {
+        f32 value = actor_s->m_1d8 == 0 ? 0.0f : actor->m_14;
         u32 kind = sub_DllField_00003908(sub_DllField_00000BE8(sys));
         if (self->m_14 != kind) {
             self->m_10 = 0.0f;

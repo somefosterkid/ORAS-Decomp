@@ -16,7 +16,7 @@ extern "C" void sub_DllKawaigari_000039C8(u32 a0, void **targets, Unk_KgCellMap 
     void *target;
     s32 count;
     s32 view[9];
-    s32 work[9];
+    __align(8) s32 work[9];
     sub_DllKawaigari_0000D0E8(a0, map, a3, a4, a5, a6, view, work);
     sub_DllKawaigari_00008C00(map);
     lists[0].m_count = 0;

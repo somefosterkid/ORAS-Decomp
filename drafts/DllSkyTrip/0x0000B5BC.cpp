@@ -129,7 +129,7 @@ extern "C" void sub_DllSkyTrip_0000B5BC(u8 *arg0) {
                 var_r7 = M2C_FIELD(M2C_FIELD(temp_r0_2, u8 **, 0xC), s32 *, 0x10);
             }
         }
-        sub_DllSkyTrip_000007B0(M2C_FIELD(arg0, s32 *, 0xD4), M2C_FIELD(arg0, s32 *, 0x144), var_r7, -1, 1, zero);
+        { s32 arg1_4 = 1; sub_DllSkyTrip_000007B0(M2C_FIELD(arg0, s32 *, 0xD4), M2C_FIELD(arg0, s32 *, 0x144), var_r7, -1, arg1_4, zero); }
         if (var_r6 != 0) {
             temp_r5 = M2C_FIELD(arg0, u8 **, 0x150);
             temp_r0_3 = M2C_FIELD(temp_r5, u8 **, 0x24);

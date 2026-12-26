@@ -23,6 +23,7 @@ extern "C" void sub_main_003F2E68(field::mmodel::MoveModelBase *self, int mode);
 extern f32 data_005A4310;
 
 static __forceinline s32 AreaId(field::mmodel::MoveModelBase *self) { return self->ptr_8a0->m_7c; }
+static __forceinline void Part1(u32 bits_1, field::mmodel::MoveModelBase *obj1, Unk_Vec3f &vec_1c_1, Vec3 &pos_1) { if ( ! nw :: ut :: CheckFlag < u32 > ( bits_1 , 8U ) ) { obj1 -> vec_34 = vec_1c_1 ; obj1 -> vec_1c = pos_1 ; } }
 extern "C" int sub_main_003F23D4(field::mmodel::MoveModelBase *self, s32 key)
 {
     Vec3 b;
@@ -33,68 +34,72 @@ extern "C" int sub_main_003F23D4(field::mmodel::MoveModelBase *self, s32 key)
     Unk_Rec56_0019C2E8 cur;
     Unk_Rec56_0019C2E8 base;
     Unk_Rec56_0019C2E8 now;
-    Unk_Rec56_0019C2E8 * arg2_0 = &cur;
-    sub_main_0019C570(arg2_0, AreaId(self), self->ptr_8a0, &self->sub_bc);
-    if (!sub_main_003EAA9C(&self->sub_90, &self->sub_bc, data_005A4310, data_005A4310)) {
+    
+    sub_main_0019C570((&cur), AreaId(self), self->ptr_8a0, &self->sub_bc);
+    if (sub_main_003EAA9C(&self->sub_90, &self->sub_bc, data_005A4310, data_005A4310)) {
+    } else {
         sub_00126174(0, 0, 0);
     }
-    if (sub_main_0019C300(&cur) != key) {
-        sub_main_0019C430(&next, AreaId(self), self->ptr_8a0, &self->unk_e8);
-        if (!sub_main_0019C578(&next, key)) {
-            return 0;
-        }
+    if (sub_main_0019C300(&cur) == key) {
+        return 1;
+    }
+    sub_main_0019C430(&next, AreaId(self), self->ptr_8a0, &self->unk_e8);
+    if (sub_main_0019C578(&next, key)) {
         pos = self->vec_1c;
-        if (self->unk_e8 == 1) {
-            sub_003EF460(self, &mtx);
-            sub_00195BC0(&pos, &mtx, &pos);
-        }
+    } else {
+        return 0;
+    }
+    if (self->unk_e8 == 1) {
+        sub_003EF460(self, &mtx);
+        sub_00195BC0(&pos, &mtx, &pos);
         a = self->vec_864;
         b = self->vec_870;
-        sub_003EF460(self, &mtx);
-        Mtx33f *mtx_at = &mtx;
+    } else {
+        a = self->vec_864;
+        b = self->vec_870;
+    }
+    sub_003EF460(self, &mtx);
+    Mtx33f *mtx_at = &mtx;
+    sub_00195BC0(&a, mtx_at, &a);
+    sub_00195BC0(&b, mtx_at, &b);
+    Unk_Rec56_0019C2E8 *next_at = &next;
+    sub_main_003F1B08(self, next_at);
+    Unk_Rec56_0019C2E8 * r_ = sub_main_0019C430(&now, AreaId(self), self->ptr_8a0, &self->unk_e8);
+    field::mmodel::MoveModelBase * arg1_2 = self;
+    sub_main_0019C2E8(r_, AreaId(self), arg1_2->ptr_8a0);
+    if (sub_main_0019C2F0(&now, &base)) {
+        sub_main_0019C558(&base, &self->sub_bc);
+    } else {
+        self->flags_08.bits |= 0x4000000;
+    }
+    self->sub_90 = self->sub_bc;
+    self->unk_14c = self->unk_148;
+    sub_main_003F2E68(self, 0);
+    if (sub_main_0019C2E0(next_at) == 1) {
+        sub_003EF460(self, mtx_at);
+        {
+            
+            f32 t = mtx.m[1][0];
+            mtx.m[1][0] = mtx.m[0][1];
+            mtx.m[0][1] = t;
+            t = mtx.m[2][0];
+            mtx.m[2][0] = mtx.m[0][2];
+            mtx.m[0][2] = t;
+            t = mtx.m[2][1];
+            mtx.m[2][1] = mtx.m[1][2];
+            mtx.m[1][2] = t;
+        }
+        sub_00195BC0(&pos, mtx_at, &pos);
         sub_00195BC0(&a, mtx_at, &a);
         sub_00195BC0(&b, mtx_at, &b);
-        Unk_Rec56_0019C2E8 *next_at = &next;
-        sub_main_003F1B08(self, next_at);
-        Unk_Rec56_0019C2E8 * r_ = sub_main_0019C430(&now, AreaId(self), self->ptr_8a0, &self->unk_e8);
-        field::mmodel::MoveModelBase * arg1_2 = self;
-        sub_main_0019C2E8(r_, AreaId(self), arg1_2->ptr_8a0);
-        if (sub_main_0019C2F0(&now, &base)) {
-            sub_main_0019C558(&base, &self->sub_bc);
-        } else {
-            self->flags_08.bits |= 0x4000000;
-        }
-        self->sub_90 = self->sub_bc;
-        self->unk_14c = self->unk_148;
-        sub_main_003F2E68(self, 0);
-        if (sub_main_0019C2E0(next_at) == 1) {
-            sub_003EF460(self, mtx_at);
-            {
-                f32 t;
-                t = mtx.m[1][0];
-                mtx.m[1][0] = mtx.m[0][1];
-                mtx.m[0][1] = t;
-                t = mtx.m[2][0];
-                mtx.m[2][0] = mtx.m[0][2];
-                mtx.m[0][2] = t;
-                t = mtx.m[2][1];
-                mtx.m[2][1] = mtx.m[1][2];
-                mtx.m[1][2] = t;
-            }
-            sub_00195BC0(&pos, mtx_at, &pos);
-            sub_00195BC0(&a, mtx_at, &a);
-            sub_00195BC0(&b, mtx_at, &b);
-        }
-        self->vec_40 = self->vec_28;
-        self->vec_28 = pos;
-        if (!nw::ut::CheckFlag<u32>(self->flags_04.bits, 8U)) {
-            self->vec_34 = self->vec_1c;
-            self->vec_1c = pos;
-        }
-        if (!nw::ut::CheckFlag<u32>(self->flags_04.bits, 0x4000000U)) {
-            self->vec_864 = a;
-            self->vec_870 = b;
-        }
+    }
+    self->vec_40 = self->vec_28;
+    self->vec_28 = pos;
+    Part1(self->flags_04.bits, self, self->vec_1c, pos);
+    if (!(!nw::ut::CheckFlag<u32>(self->flags_04.bits, 0x4000000U))) {
+    } else {
+        self->vec_864 = a;
+        self->vec_870 = b;
     }
     return 1;
 }

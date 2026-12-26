@@ -18,9 +18,9 @@ void sub_main_003939CC(Unk_Node_004829E0 *node, Mtx44 *m, int f);
 }
 
 static __forceinline void Mtx34Rot(Mtx34 *o, const Mtx33f &a) {
-    f32 f00 = a.m[0][0];
-    f32 f01 = a.m[0][1];
     f32 f02 = a.m[0][2];
+    f32 f01 = a.m[0][1];
+    f32 f00 = a.m[0][0];
     f32 f10 = a.m[1][0];
     f32 f11 = a.m[1][1];
     f32 f12 = a.m[1][2];
@@ -145,8 +145,10 @@ static __forceinline void Vec3Lerp(Vec3 *out, const Vec3 &a, const Vec3 &b, f32 
 static __forceinline void Mtx34Lerp(Mtx34 *out, f32 t, const Mtx34 *a, const Mtx34 *b) {
     Mtx33f ra;
     Mtx33f rb;
-    Mtx33f *ra_at = &ra;
-    sub_00196048(ra_at, a);
+    {
+        Mtx33f *ra_at = &ra;
+        sub_00196048(ra_at, a);
+    }
     sub_00196048(&rb, b);
     Vec4 qa;
     Vec4 qb;

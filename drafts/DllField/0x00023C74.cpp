@@ -128,7 +128,8 @@ static __forceinline u32 FindSecond(Unk_23C74_Self *self, FieldMoveActor *actor)
 extern "C" s32 sub_DllField_00023C74(Unk_23C74_Self *self)
 {
     Unk_23C74_Self * self_in = self;
-    FieldMoveActor *actor = self_in->m_14->m_c;
+    Unk_23C74_Owner * h0 = self_in->m_14;
+    FieldMoveActor *actor = h0->m_c;
     if (self->m_34 >= 4) {
         for (s32 step = -1; step < 2; step += 2) {
             if (sub_DllField_00089C3C(self, sub_DllField_00000BB8((u8)self->m_34, step))) {
@@ -144,7 +145,8 @@ extern "C" s32 sub_DllField_00023C74(Unk_23C74_Self *self)
     if (dir != 9) {
         void *ctx = self->m_c;
         void *owner = sub_DllField_00000C10(data_005F46DC, 0);
-        Unk_23C74_Task *task = static_cast<Unk_23C74_Task *>( sub_DllField_000001F8(sizeof(Unk_23C74_Task), sub_DllField_00000C18(ctx)));
+        void * h0_0 = ctx;
+        Unk_23C74_Task *task = static_cast<Unk_23C74_Task *>( sub_DllField_000001F8(sizeof(Unk_23C74_Task), sub_DllField_00000C18(h0_0)));
         if (task != 0) {
             task = sub_DllField_00001660(task, sub_DllField_00000C18(ctx));
         }
@@ -160,7 +162,8 @@ extern "C" s32 sub_DllField_00023C74(Unk_23C74_Self *self)
     }
     void *ctx = self->m_c;
     void *owner = sub_DllField_00000C10(data_005F46DC, 0);
-    Unk_23C74_Task *task = static_cast<Unk_23C74_Task *>( sub_DllField_000001F8(sizeof(Unk_23C74_Task), sub_DllField_00000C18(ctx)));
+    void * h0_1 = ctx;
+    Unk_23C74_Task *task = static_cast<Unk_23C74_Task *>( sub_DllField_000001F8(sizeof(Unk_23C74_Task), sub_DllField_00000C18(h0_1)));
     if (task != 0) {
         task = sub_DllField_00001670(task, sub_DllField_00000C18(ctx));
     }

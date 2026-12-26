@@ -27,8 +27,9 @@ static __forceinline bool Unk_HitNode_004ED480(const Unk_Box4_004ECDB8 *q, const
 
 static __forceinline s32 Unk_FindNode_004ED480(const Unk_TriMesh_004EE128<Vec4> *mesh, const Unk_Box4_004ECDB8 *q, s32 first, u8 num)
 {
+    s32 first_s = first;
     for (s32 i = 0; i < num; i++) {
-        if (Unk_HitNode_004ED480(q, ((const Unk_Box4_004ECDB8 *)mesh->nodes)[first + i])) {
+        if (Unk_HitNode_004ED480(q, ((const Unk_Box4_004ECDB8 *)mesh->nodes)[first_s + i])) {
             return first + i;
         }
     }
@@ -37,14 +38,16 @@ static __forceinline s32 Unk_FindNode_004ED480(const Unk_TriMesh_004EE128<Vec4> 
 
 static __forceinline s32 Unk_Pow_004ED480(s32 base, u32 exp)
 {
-    s32 r = (exp == 0) ? 1 : base;
-    if (exp == 0 || exp == 1) {
+    u32 exp_s2 = exp;
+    u32 exp_s = exp;
+    s32 r = (exp_s2 == 0) ? 1 : base;
+    if (exp_s2 == 0 || exp_s == 1) {
         return r;
     }
-    if ((exp & 1) == 0) {
+    if ((exp_s & 1) == 0) {
         r = base * base;
     }
-    for (u32 k = (exp - 1) >> 1; k != 0; k--) {
+    for (u32 k = (exp_s - 1) >> 1; k != 0; k--) {
         r *= base;
         r *= base;
     }
@@ -54,12 +57,13 @@ static __forceinline s32 Unk_Pow_004ED480(s32 base, u32 exp)
 extern "C" void sub_main_004ED480(Unk_TriCell_004EE128 *out, const Unk_TriMesh_004EE128<Vec4> *mesh,
                                   const Unk_Box4_004ECDB8 *box)
 {
+    const Unk_Box4_004ECDB8 *box_c = box;
     int kHeld0 = 0;
     s32 base = kHeld0;
     s32 cur = kHeld0;
     for (s32 level = 1; level < (s32)mesh->m_0; level++) {
         s32 num = mesh->m_10;
-        s32 found = Unk_FindNode_004ED480(mesh, box, cur * num + base, num);
+        s32 found = Unk_FindNode_004ED480(mesh, box_c, cur * num + base, num);
         cur = found - base;
         base += Unk_Pow_004ED480(num, level);
     }

@@ -17,9 +17,10 @@ extern const u32 data_DllUSGymElec_000069B8[3];
 extern const u32 data_DllUSGymElec_000069C4[3];
 extern const u32 data_DllUSGymElec_000069D0[3];
 
-static __forceinline void Call1(Unk_Pokecen_Object * const &a0, void * const &a1, void * const &a2, const u32 &a3, Unk_main_vtable_005DDC24 * const &a4) { sub_DllUSGymElec_000001CC(a0, a1, a2, a3, a4); }
+static __forceinline void Call1(Unk_Pokecen_Object * const &a0, void * const &a1, void * const &a2, Unk_main_vtable_005DDC24 * const &a4, const u32 &a3) { sub_DllUSGymElec_000001CC(a0, a1, a2, a3, a4); }
 static __forceinline void Call2(Unk_Pokecen_Object * const &a0, void * const &a1, void * const &a2, const u32 &a3, Unk_main_vtable_005DDC24 * const &a4) { sub_DllUSGymElec_000001CC(a0, a1, a2, a3, a4); }
 static __forceinline void Call3(Unk_Pokecen_Object * const &a0, void * const &a1, void * const &a2, const u32 &a3, Unk_main_vtable_005DDC24 * const &a4) { sub_DllUSGymElec_000001CC(a0, a1, a2, a3, a4); }
+static __forceinline void Call4(Unk_Pokecen_Object * const &a0, void * const &a1, void * const &a2, const u32 &a3, Unk_main_vtable_005DDC24 * const &a4) { sub_DllUSGymElec_000001CC(a0, a1, a2, a3, a4); }
 extern "C" void sub_DllUSGymElec_00000CCC(Gym *self) {
     s32 i;
     sub_DllUSGymElec_000001C4(self->m_c, 0, self->m_8->m_2c, -1, self->m_8->m_24);
@@ -28,12 +29,15 @@ extern "C" void sub_DllUSGymElec_00000CCC(Gym *self) {
     const u32 *id2 = id1 + 3;
     const u32 *id3 = id2 + 3;
     for (i = 0; i < 3; i++) {
-        Call1(self->m_c, self->m_8->m_2c, self->m_8->m_24, id0[i], &self->m_b8[i]);
+        Call1(self->m_c, self->m_8->m_2c, self->m_8->m_24, &self->m_b8[i], id0[i]);
         Call2(self->m_c, self->m_8->m_2c, self->m_8->m_24, id1[i], &self->m_10c[i]);
         Call3(self->m_c, self->m_8->m_2c, self->m_8->m_24, id2[i], &self->m_160[i]);
-        sub_DllUSGymElec_000001CC(self->m_c, self->m_8->m_2c, self->m_8->m_24, id3[i], &self->m_1b4[i]);
+        Call4(self->m_c, self->m_8->m_2c, self->m_8->m_24, id3[i], &self->m_1b4[i]);
     }
-    sub_DllUSGymElec_0000248C(self, 0);
+    {
+        s32 arg1_1 = 0;
+        sub_DllUSGymElec_0000248C(self, arg1_1);
+    }
     sub_DllUSGymElec_0000248C(self, 3);
     sub_DllUSGymElec_0000248C(self, 6);
     sub_DllUSGymElec_0000248C(self, 9);
@@ -53,26 +57,31 @@ extern "C" void sub_DllUSGymElec_00000CCC(Gym *self) {
     sub_DllUSGymElec_000023EC(self, 37);
     sub_DllUSGymElec_000023EC(self, 38);
     sub_DllUSGymElec_000023EC(self, 39);
-    sub_DllUSGymElec_00002374(self, 0, Vec3Init(1089.0f, 0.0f, 657.0f));
-    sub_DllUSGymElec_00002374(self, 3, Vec3Init(1089.0f, 0.0f, 657.0f));
-    sub_DllUSGymElec_00002374(self, 6, Vec3Init(135.0f, 0.0f, 765.0f));
-    sub_DllUSGymElec_00002374(self, 9, Vec3Init(135.0f, 0.0f, 765.0f));
-    sub_DllUSGymElec_00002374(self, 0xC, Vec3Init(1161.0f, 0.0f, 657.0f));
-    sub_DllUSGymElec_00002374(self, 0xF, Vec3Init(1161.0f, 0.0f, 657.0f));
-    sub_DllUSGymElec_00002374(self, 0x12, Vec3Init(207.0f, 0.0f, 693.0f));
-    sub_DllUSGymElec_00002374(self, 0x15, Vec3Init(207.0f, 0.0f, 693.0f));
-    sub_DllUSGymElec_00002374(self, 0x18, Vec3Init(135.0f, 0.0f, 621.0f));
-    sub_DllUSGymElec_00002374(self, 0x1B, Vec3Init(135.0f, 0.0f, 621.0f));
-    sub_DllUSGymElec_0000230C(self, 0x1E, Vec3Init(1053.0f, 0.0f, 693.0f));
-    sub_DllUSGymElec_0000230C(self, 0x1F, Vec3Init(1053.0f, 0.0f, 693.0f));
-    sub_DllUSGymElec_0000230C(self, 0x20, Vec3Init(1197.0f, 0.0f, 693.0f));
-    sub_DllUSGymElec_0000230C(self, 0x21, Vec3Init(1197.0f, 0.0f, 693.0f));
-    sub_DllUSGymElec_0000230C(self, 0x22, Vec3Init(99.0f, 0.0f, 729.0f));
-    sub_DllUSGymElec_0000230C(self, 0x23, Vec3Init(99.0f, 0.0f, 729.0f));
-    sub_DllUSGymElec_0000230C(self, 0x24, Vec3Init(243.0f, 0.0f, 801.0f));
-    sub_DllUSGymElec_0000230C(self, 0x25, Vec3Init(243.0f, 0.0f, 801.0f));
-    sub_DllUSGymElec_0000230C(self, 0x26, Vec3Init(243.0f, 0.0f, 657.0f));
-    sub_DllUSGymElec_0000230C(self, 0x27, Vec3Init(243.0f, 0.0f, 657.0f));
+    const f32 kept3 = 1089.0f;
+    const f32 kept2 = 0.0f;
+    sub_DllUSGymElec_00002374(self, 0, Vec3Init(kept3, kept2, 657.0f));
+    sub_DllUSGymElec_00002374(self, 3, Vec3Init(kept3, kept2, 657.0f));
+    f32 k = 135.0f;
+    f32 k_2 = 765.0f;
+    sub_DllUSGymElec_00002374(self, 6, Vec3Init(k, kept2, k_2));
+    f32 kept1 = kept2;
+    sub_DllUSGymElec_00002374(self, 9, Vec3Init(135.0f, kept1, 765.0f));
+    sub_DllUSGymElec_00002374(self, 0xC, Vec3Init(1161.0f, kept1, 657.0f));
+    sub_DllUSGymElec_00002374(self, 0xF, Vec3Init(1161.0f, kept1, 657.0f));
+    sub_DllUSGymElec_00002374(self, 0x12, Vec3Init(207.0f, kept1, 693.0f));
+    sub_DllUSGymElec_00002374(self, 0x15, Vec3Init(207.0f, kept1, 693.0f));
+    sub_DllUSGymElec_00002374(self, 0x18, Vec3Init(135.0f, kept1, 621.0f));
+    sub_DllUSGymElec_00002374(self, 0x1B, Vec3Init(135.0f, kept1, 621.0f));
+    sub_DllUSGymElec_0000230C(self, 0x1E, Vec3Init(1053.0f, kept1, 693.0f));
+    sub_DllUSGymElec_0000230C(self, 0x1F, Vec3Init(1053.0f, kept1, 693.0f));
+    sub_DllUSGymElec_0000230C(self, 0x20, Vec3Init(1197.0f, kept1, 693.0f));
+    sub_DllUSGymElec_0000230C(self, 0x21, Vec3Init(1197.0f, kept1, 693.0f));
+    sub_DllUSGymElec_0000230C(self, 0x22, Vec3Init(99.0f, kept1, 729.0f));
+    sub_DllUSGymElec_0000230C(self, 0x23, Vec3Init(99.0f, kept1, 729.0f));
+    sub_DllUSGymElec_0000230C(self, 0x24, Vec3Init(243.0f, kept1, 801.0f));
+    sub_DllUSGymElec_0000230C(self, 0x25, Vec3Init(243.0f, kept1, 801.0f));
+    sub_DllUSGymElec_0000230C(self, 0x26, Vec3Init(243.0f, kept1, 657.0f));
+    sub_DllUSGymElec_0000230C(self, 0x27, Vec3Init(243.0f, kept1, 657.0f));
     Unk_DllUSGymElec_SetVisible(self, 0, false);
     Unk_DllUSGymElec_SetVisible(self, 2, false);
     Unk_DllUSGymElec_SetVisible(self, 3, false);

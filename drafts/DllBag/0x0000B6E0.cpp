@@ -63,12 +63,13 @@ static inline s32 Count(Unk_DllBag_vtable_00015C88 *self, Unk_DllBag_MainSystemW
     }
     return sub_DllBag_00000278(w->m_30, self->m_3c);
 }
+static __forceinline Unk_DllBag_BagViewWork * Value1(void *val_1) { Unk_DllBag_BagViewWork *r = static_cast < Unk_DllBag_BagViewWork * > ( val_1 ); return r; }
 extern "C" void sub_DllBag_0000B6E0(Unk_DllBag_vtable_00015C88 *self, s32 param_2) {
     Unk_DllBag_BagViewWork *work = static_cast<Unk_DllBag_BagViewWork *>(self->m_58);
     {
-        void *const &mw = self->m_8;
-        u16 *list = sub_DllBag_000005F8(static_cast<Unk_DllBag_MainSystemWork *>(mw)->m_34);
+        { void * *g_8 = &self->m_8; void *const &mw = (*g_8);
         void *const &lw = self->m_8;
+        u16 *list = sub_DllBag_000005F8(static_cast<Unk_DllBag_MainSystemWork *>(mw)->m_34);
         for (s32 i = sub_DllBag_000002A0(static_cast<Unk_DllBag_MainSystemWork *>(lw)->m_34) - 1; i >= 0; i--) {
             Unk_DllBag_vtable_00015C88 * self_in = self;
             if (list[i] != 0 && sub_DllBag_00000678(static_cast<Unk_DllBag_MainSystemWork *>(lw)->m_30, list[i], 1, self_in->m_60) == 0) {
@@ -98,11 +99,12 @@ extern "C" void sub_DllBag_0000B6E0(Unk_DllBag_vtable_00015C88 *self, s32 param_
             views->m_20 = 0;
         }
         Unk_DllBag_BagViewWork * work_in_3 = work;
-        sub_DllBag_00013EB0(work_in_3->m_4, sub_DllBag_00000200(work_in_3->m_0->m_8, 1), self->unk_5C);
-        Unk_DllBag_vtable_00015C88 * self_in_3 = self;
+        Unk_DllBag_vtable_00015C88 * self_in_2 = self;
+        sub_DllBag_00013EB0(work_in_3->m_4, sub_DllBag_00000200(work_in_3->m_0->m_8, 1), self_in_2->unk_5C);
+        Unk_DllBag_vtable_00015C88 * self_in_3 = self_in_2;
         {
-            u32 count = work->m_48;
             Unk_DllBag_BagViews *views = work->m_4;
+            u32 count = work->m_48;
             for (u32 i = 0; i < count; i++) {
                 sub_DllBag_000006C0(views->m_18, i + 1, 1);
             }
@@ -115,7 +117,7 @@ extern "C" void sub_DllBag_0000B6E0(Unk_DllBag_vtable_00015C88 *self, s32 param_
             u32 res = sub_DllBag_00000200(work->m_0->m_8, 2);
             void *p = sub_DllBag_00000760(0x30, self_in_3->m_60);
             if (p != 0) {
-                p = sub_DllBag_00000768(p, self_in_3->m_60, views->m_0, 4, -1);
+                { void * rc = sub_DllBag_00000768(p, self_in_3->m_60, views->m_0, 4, -1); p = rc; }
             }
             views->m_1c = static_cast<Unk_main_Sheet0034CE9C *>(p);
             for (s32 i = 0; i < 4; i++) {
@@ -134,8 +136,8 @@ extern "C" void sub_DllBag_0000B6E0(Unk_DllBag_vtable_00015C88 *self, s32 param_
                 sub_DllBag_00000248(main->m_8, 1, data_DllBag_0001537C[list[i]].m_0, &pos);
                 pos.x += 32.0f;
             }
-        }
-    }
+        } }
+}
     sub_DllBag_0000CC90(work->m_0, self->m_3c, self->unk_5C);
     sub_DllBag_000010A0(self);
     {
@@ -148,7 +150,7 @@ extern "C" void sub_DllBag_0000B6E0(Unk_DllBag_vtable_00015C88 *self, s32 param_
     sub_DllBag_00012BF0(work->m_0, 6);
     sub_DllBag_0000CA88(self);
     {
-        Unk_DllBag_BagViewWork *work2 = static_cast<Unk_DllBag_BagViewWork *>(self->m_58);
+        Unk_DllBag_BagViewWork *work2 = Value1(self->m_58);
         Unk_Rec20_003660DC rec = data_DllBag_000159A8;
         rec.m_10 = Count(self, Work(self));
         if (rec.m_10 < 6) {
@@ -180,20 +182,19 @@ extern "C" void sub_DllBag_0000B6E0(Unk_DllBag_vtable_00015C88 *self, s32 param_
         sub_DllBag_00000790(main_in->m_8, arc_in, 2, &pair, self->unk_5C, 1);
         sub_DllBag_00000798(main_in->m_8, main_in);
     }
-    Unk_DllBag_vtable_00015C88 * self_in_2 = self;
-    if (self_in_2->m_3c != 5) {
-        sub_DllBag_0000CA08(work_in_2->m_0, static_cast<u16>(self_in_2->m_3c));
+    if (self->m_3c != 5) {
+        sub_DllBag_0000CA08(work_in_2->m_0, static_cast<u16>(self->m_3c));
     } else {
         for (s32 i = 0; i < 5; i++) {
             Unk_DllBag_struct_000087AC *main = work_in_2->m_0;
             u16 id = i;
-            sub_DllBag_000001C0(main->m_8, 1, id + 5, 0);
-            sub_DllBag_000001C8(main->m_8, 1, id, 1, 1);
-        }
+            { void * *g_8 = &main->m_8; sub_DllBag_000001C0((*g_8), 1, id + 5, 0);
+            sub_DllBag_000001C8(main->m_8, 1, id, 1, 1); }
+}
         sub_DllBag_0000C990(work_in_2->m_0, 0);
     }
     {
-        u16 id = self_in_2->m_3c;
+        u16 id = self->m_3c;
         Unk_DllBag_struct_000087AC *main = work_in_2->m_0;
         for (s32 i = 0; i <= 5; i++) {
             sub_DllBag_000001C0(main->m_8, 0, i, 0);

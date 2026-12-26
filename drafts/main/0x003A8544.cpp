@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpregO2
 #include <math.h>
 //! 0x003A8544 sub_main_003A8544
 #include "types.h"
@@ -84,6 +84,10 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 
+static __forceinline void Part1(u8 *obj1, f32 temp_s5_4_1, f32 temp_s7_2_1, f32 temp_s10_2_1, f32 temp_s9_2_1) {
+ u8 * obj1_in = obj1;
+M2C_FIELD ( obj1_in , f32 * , 0x14 ) = temp_s5_4_1 ; M2C_FIELD ( obj1 , f32 * , 0x18 ) = temp_s7_2_1 ; { f32 * rt_7 = & M2C_FIELD ( obj1 , f32 * , 0x20 ) ; rt_7 [ 0 ] = temp_s10_2_1 ; rt_7 [ 1 ] = temp_s9_2_1 ; } 
+}
 extern "C" void sub_main_003A8544(u8 *arg0, u8 *arg1) {
     f32 temp_s3;
     f32 temp_s5;
@@ -100,15 +104,15 @@ extern "C" void sub_main_003A8544(u8 *arg0, u8 *arg1) {
     }
     f32 temp_s2 = 1.0f / temp_s0;
     f32 temp_s3_2 = temp_s3 * temp_s2;
-    f32 temp_s5_2 = temp_s5 * temp_s2;
     f32 temp_s4_2 = temp_s4 * temp_s2;
     f32 temp_s12 = temp_s6 * temp_s2;
+    f32 temp_s5_2 = temp_s5 * temp_s2;
     f32 temp_s6_2 = temp_s3_2 * temp_s3_2;
     f32 temp_s7 = temp_s5_2 * temp_s5_2;
-    f32 temp_s11 = temp_s12 * temp_s3_2;
     f32 temp_s8 = temp_s4_2 * temp_s4_2;
     f32 temp_s9 = temp_s3_2 * temp_s5_2;
     f32 temp_s10 = temp_s3_2 * temp_s4_2;
+    f32 temp_s11 = temp_s12 * temp_s3_2;
     f32 temp_s3_3 = temp_s5_2 * temp_s4_2;
     f32 temp_s5_3 = temp_s12 * temp_s5_2;
     f32 temp_s12_2 = temp_s12 * temp_s4_2;
@@ -136,13 +140,7 @@ extern "C" void sub_main_003A8544(u8 *arg0, u8 *arg1) {
     M2C_FIELD(arg0, f32 *, 4) = temp_s8_2;
     M2C_FIELD(arg0, f32 *, 8) = temp_s6_3;
     M2C_FIELD(arg0, f32 *, 0x10) = temp_s11_2;
-    M2C_FIELD(arg0, f32 *, 0x14) = temp_s5_4;
-    M2C_FIELD(arg0, f32 *, 0x18) = temp_s7_2;
-    {
-        f32 *rt_7 = &M2C_FIELD(arg0, f32 *, 0x20);
-        rt_7[0] = temp_s10_2;
-        rt_7[1] = temp_s9_2;
-    }
+    Part1(arg0, temp_s5_4, temp_s7_2, temp_s10_2, temp_s9_2);
     M2C_FIELD(arg0, f32 *, 0x28) = temp_s1;
     if (M2C_BITWISE(s32, temp_s2_2) > 0x3C23D70A) {
         M2C_FIELD(arg0, f32 *, 0) = (f32) (temp_s3_4 * temp_s0);
@@ -151,8 +149,8 @@ extern "C" void sub_main_003A8544(u8 *arg0, u8 *arg1) {
         M2C_FIELD(arg0, f32 *, 4) = (f32) (temp_s8_2 * temp_s0);
         M2C_FIELD(arg0, f32 *, 0x14) = (f32) (temp_s5_4 * temp_s0);
         M2C_FIELD(arg0, f32 *, 8) = (f32) (temp_s6_3 * temp_s0);
-        M2C_FIELD(arg0, f32 *, 0x24) = (f32) (temp_s9_2 * temp_s0);
         M2C_FIELD(arg0, f32 *, 0x18) = (f32) (temp_s7_2 * temp_s0);
+        M2C_FIELD(arg0, f32 *, 0x24) = (f32) (temp_s9_2 * temp_s0);
         M2C_FIELD(arg0, f32 *, 0x28) = (f32) (temp_s1 * temp_s0);
     }
 }

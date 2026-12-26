@@ -14,7 +14,7 @@ static __forceinline GymFireModel* DoorAt(GymFireMain* m, s32 i) {
     }
     return 0;
 }
-static __forceinline GymFireModel* LampAt(GymFireMain* m, s32 i) {
+static __forceinline GymFireModel* LampAt(GymFireMain* m, const s32 &i) {
     GymFireMain* v_in = m;
     if (i < 12) {
         return &v_in->m_lamp[i];
@@ -48,7 +48,7 @@ extern "C" bool sub_DllUSGymFire_0000034C(GymFireStep* self) {
         {
             f_DllUSGymFire_000001C0(chara, 0x800);
             f_DllUSGymFire_000001C0(chara, 0x2000000);
-            f_DllUSGymFire_000001C8(0xa0176, 0, -1, 0);
+            { s32 arg1_0 = 0xa0176; f_DllUSGymFire_000001C8(arg1_0, 0, -1, 0); }
             GymFireModel* fire = FireAt(self->m_1c, self->m_index);
             if (fire) {
                 fire->m_model->SetVisible(true);

@@ -145,7 +145,7 @@ extern "C" void sub_DllSangoStaffroll_00005594(u8 *arg0) {
     M2C_FIELD(&rec_8.m_0, s32 **, 0) = &data_DllSangoStaffroll_000087EC;
     M2C_FIELD(&rec_8.m_0, s32 *, 4) = 1;
     M2C_FIELD(&rec_8.m_0, s32 *, 8) = 0;
-    temp_r0_2 = sub_DllSangoStaffroll_00000638(temp_r6, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x24), s32 *, 0x28), 2, 0);
+    { u8 * *g_24 = &M2C_FIELD(arg0, u8 **, 0x24); temp_r0_2 = sub_DllSangoStaffroll_00000638(temp_r6, M2C_FIELD((*g_24), s32 *, 0x28), 2, 0);
     M2C_FIELD(arg0, s32 *, 0x28) = temp_r0_2;
     sub_DllSangoStaffroll_00000640(temp_r0_2, 0);
     var_r5 = 0;
@@ -177,5 +177,5 @@ extern "C" void sub_DllSangoStaffroll_00005594(u8 *arg0) {
     M2C_FIELD(temp_r0_4, s32 *, 0x10) = (s32) ((0xF00 & (M2C_FIELD(&rec_8.m_0, u8 *, 8) << 8)) | (M2C_FIELD(temp_r0_4, s32 *, 0x10) & ~0xF00));
     sub_DllSangoStaffroll_00000738();
     M2C_FIELD(temp_r5, u8 *, 0x4D) = (u8) (M2C_FIELD(temp_r5, u8 *, 0x4D) & 0xFB);
-    M2C_FIELD(arg0, s32 *, 0x38) = 1;
+    M2C_FIELD(arg0, s32 *, 0x38) = 1; }
 }

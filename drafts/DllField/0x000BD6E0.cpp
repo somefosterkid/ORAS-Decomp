@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x000BD6E0 sub_DllField_000BD6E0
 #include "types.h"
 #include "InlineCopy.h"

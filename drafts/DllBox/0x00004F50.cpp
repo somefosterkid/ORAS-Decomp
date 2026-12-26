@@ -47,9 +47,9 @@ extern "C" s32 sub_DllBox_00004F50(Unk_DllBoxMenu *self)
         sub_DllBox_000177F0(self, c->m_20, sub_DllBox_000001E0(view->m_04->m_1c));
     }
     if (c->m_1d == 2 && state->m_10 == 1) {
-        if (state->m_00 < 0x24) {
+        if (reinterpret_cast<Unk_DllBoxMenuViewState *>(view->pad_540)->m_00 < 0x24) {
             if (sub_DllBox_000003A8(view->m_00->m_04, 2, 0x249) != 0) {
-                sub_DllBox_00012DBC(view->m_00, 1, view->m_08, &view->m_504, (s32)(view->m_520));
+                sub_DllBox_00012DBC(view->m_00, 1, view->m_08, &view->m_504, (view->m_520));
             }
         } else {
             if (sub_DllBox_000003A8(view->m_00->m_04, 2, 0x249) == 0) {

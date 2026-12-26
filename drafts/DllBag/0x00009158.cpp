@@ -18,7 +18,8 @@ static __forceinline void SetState(Unk_sub_DllBag_00009158_Arg0 *self, int flag)
 
 static __forceinline void ShowMessage(Unk_sub_DllBag_00009158_Arg0 *self, s32 msg) {
     u32 text = sub_DllBag_00000300(self->m_8, 1);
-    sub_DllBag_00000308(self->m_8, text, msg);
+    u32 arg1_1 = text;
+    sub_DllBag_00000308(self->m_8, arg1_1, msg);
     sub_DllBag_00000310(self->m_8, text);
     sub_DllBag_0000A04C(self, 1);
 }

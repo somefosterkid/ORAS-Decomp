@@ -113,7 +113,7 @@ loop_1:
             s32 val_2 = 0x278;
             temp_r7 = temp_r5_in + (var_r6_in * 0x2C);
             temp_ip = temp_r7 + 4;
-            temp_r3_2 = (u8 *) ((var_r6_in * 0x10) + (*arg1 + (M2C_FIELD(arg2, u16 *, 0x20) * val_2)));
+            { u16 *g_20 = &M2C_FIELD(arg2, u16 *, 0x20); temp_r3_2 = (u8 *) ((var_r6_in * 0x10) + (*arg1 + ((*g_20) * val_2)));
             M2C_FIELD(temp_r7, u8 *, 0xB) = (s8) ((u32) (M2C_FIELD(temp_r3_2, u8 *, 0x1B4) * M2C_FIELD(arg2, u8 *, 0x40)) >> 8);
             M2C_FIELD(temp_r7, u8 *, 0xC) = (s8) ((u32) (M2C_FIELD(temp_r3_2, u8 *, 0x1B5) * M2C_FIELD(arg2, u8 *, 0x41)) >> 8);
             M2C_FIELD(temp_r7, u8 *, 0xD) = (s8) ((u32) (M2C_FIELD(temp_r3_2, u8 *, 0x1B6) * M2C_FIELD(temp_r4, u8 *, 2)) >> 8);
@@ -127,8 +127,8 @@ loop_1:
             M2C_FIELD(temp_ip, u8 *, 0xE) = (u8) M2C_FIELD(temp_r3_2, u8 *, 0x1C1);
             M2C_FIELD(temp_ip, u8 *, 0xF) = (u8) M2C_FIELD(temp_r3_2, u8 *, 0x1C2);
             M2C_FIELD(temp_r7, u8 *, 6) = (s8) ((u32) (M2C_FIELD(*arg0, u8 *, 6) & 0x20) >> 5);
-            M2C_FIELD(temp_r7, u8 *, 7) = (s8) ((u32) (M2C_FIELD(*arg0, u8 *, 6) & 0x40) >> 6);
-        }
+            M2C_FIELD(temp_r7, u8 *, 7) = (s8) ((u32) (M2C_FIELD(*arg0, u8 *, 6) & 0x40) >> 6); }
+}
         var_r6 += 1;
         if (var_r6 < 8) {
             goto loop_1;

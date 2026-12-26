@@ -107,6 +107,7 @@ extern "C" s32 sub_DllField_00073D18(...);
 
 
 extern "C" void sub_DllField_000AA088(u8 *arg0, u8 *arg1) {
+    u8 *arg0_c = arg0;
     s32 temp_r0;
     u8 *temp_r0_2;
     s32 temp_r7;
@@ -120,12 +121,12 @@ extern "C" void sub_DllField_000AA088(u8 *arg0, u8 *arg1) {
     u8 *temp_r5;
     u8 *temp_r6;
     temp_r5 = arg1 + 0x30;
-    temp_r7 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), s32 *, 0xD0);
-    sub_DllField_00073D18(arg0, temp_r7, 0, arg1 + 0x10, (s32) M2C_FIELD(arg1, u8 *, 0x2D));
+    temp_r7 = M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0x10), s32 *, 0xD0);
+    sub_DllField_00073D18(arg0_c, temp_r7, 0, arg1 + 0x10, (s32) M2C_FIELD(arg1, u8 *, 0x2D));
     temp_r8 = M2C_FIELD(temp_r5, u16 *, 0);
-    temp_r6 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), u8 **, 4);
-    temp_r0 = sub_DllField_00001A28(0xDFA4, M2C_FIELD(temp_r6, s32 *, 4), 1);
-    temp_r0_c = temp_r0;
+    temp_r6 = M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0x10), u8 **, 4);
+    { int k0 = 0xDFA4; int k1 = 1; temp_r0 = sub_DllField_00001A28(k0, M2C_FIELD(temp_r6, s32 *, 4), k1);
+     }temp_r0_c = temp_r0;
     if (!(temp_r0_c != 0)) {
         var_r6 = 0;
     } else {
@@ -142,15 +143,16 @@ extern "C" void sub_DllField_000AA088(u8 *arg0, u8 *arg1) {
     {
         s32 sp8[4];
         u8 * val = temp_r5 + 2;
-        sub_DllField_000006B0(sp8, val, M2C_FIELD(*M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), u8 **, 4), u8 ***, 4), s32 (**)(...), 0x34)(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), u8 **, 4), u8 ***, 4)));
+        sub_DllField_000006B0(sp8, val, M2C_FIELD(*M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0x10), u8 **, 4), u8 ***, 4), s32 (**)(...), 0x34)(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0x10), u8 **, 4), u8 ***, 4)));
         sub_DllField_00002C68(temp_r7, k2, sp8, 0, 0);
         sub_DllField_000006B8(sp8);
     }
     temp_r2 = M2C_FIELD(temp_r5, u8 *, 0x46);
-    temp_r0_2 = arg0 + 0x6C;
-    temp_r1 = arg0 + 0xE8;
+    u8 temp_r2_s = temp_r2;
+    temp_r0_2 = arg0_c + 0x6C;
+    temp_r1 = arg0_c + 0xE8;
     if (temp_r2 != 0) {
-        if (temp_r2 == 2) {
+        if (temp_r2_s == 2) {
             goto block_11;
         }
         var_r1 = 0x74;

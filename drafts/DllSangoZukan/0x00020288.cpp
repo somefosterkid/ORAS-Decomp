@@ -2,10 +2,7 @@
 #include "types.h"
 #include "Vec2f.h"
 #include "Vec3.h"
-#include "main/Vec2f.h"
 #include "DllSangoZukan/Unk_DllSangoZukan_00020288.h"
-
-typedef Unk_DllSangoZukan_00020288_Obj Obj;
 
 extern "C" Unk_DllSangoZukan_00020288_Row data_DllSangoZukan_0002C908[];
 extern "C" Unk_DllSangoZukan_00020288_Entry *sub_DllSangoZukan_000002E0(void *set, u32 idx);
@@ -15,47 +12,53 @@ extern "C" void *sub_DllSangoZukan_00000360(void *dev, u32 i);
 extern "C" void sub_DllSangoZukan_00000368(void *dev, u32 i);
 extern "C" void sub_DllSangoZukan_00000370(void *dev, u32 i);
 extern "C" u32 sub_DllSangoZukan_00000378(void *dev, u32 i);
-extern "C" s32 sub_DllSangoZukan_00000398(void *p);
-extern "C" s32 sub_DllSangoZukan_000003A0(void *p);
-extern "C" s32 sub_DllSangoZukan_000003A8(void *pad, u32 mask, u32 index);
-extern "C" void sub_DllSangoZukan_000003B0(void *p, u32 id);
-extern "C" s32 sub_DllSangoZukan_000003B8(void *pad, u32 mask, u32 index);
-extern "C" void sub_DllSangoZukan_000003D0(void *p, u32 id, s32 c);
-extern "C" void sub_DllSangoZukan_000003E8(void *ui, s32 a);
-extern "C" void sub_DllSangoZukan_00000530(void *view, u32 a, void *text);
 extern "C" u32 sub_DllSangoZukan_00000550(Unk_DllSangoZukan_00020288_Screen *s);
-extern "C" u32 sub_DllSangoZukan_00000570(u8 *record);
-extern "C" void sub_DllSangoZukan_00000578(Unk_DllSangoZukan_00020288_Screen *s, Unk_DllSangoZukan_00020288_Msg *msg);
-extern "C" void sub_DllSangoZukan_00000580(Unk_DllSangoZukan_00020288_Screen *s, Vec3 *v);
-extern "C" void sub_DllSangoZukan_00000588(Unk_DllSangoZukan_00020288_Screen *s, Vec2f *v);
-extern "C" void *sub_DllSangoZukan_00000990(void *texts, u32 i);
-extern "C" s32 sub_DllSangoZukan_000009D0(void *p);
-extern "C" void sub_DllSangoZukan_00000A10(void *p, void *pad, u32 a);
-extern "C" void sub_DllSangoZukan_00000A98(void *view, void *a, void *b);
-extern "C" void sub_DllSangoZukan_00000CE0(void *view, u32 a, void *b);
-extern "C" s32 sub_DllSangoZukan_00000CE8(void *p);
-extern "C" void sub_DllSangoZukan_00000CF0(void *p, void *a);
-extern "C" void sub_DllSangoZukan_00013DBC(Obj *self);
+extern "C" void *sub_DllSangoZukan_00000530(void *a, s32 b, void *c);
+extern "C" void *sub_DllSangoZukan_00000990(void *t, s32 i);
+extern "C" void sub_DllSangoZukan_00000CE0(void *a, s32 b, void *c);
+extern "C" void sub_DllSangoZukan_00000A98(void *a, void *b, void *c);
+extern "C" u8 sub_DllSangoZukan_00000570(void *p);
+extern "C" void sub_DllSangoZukan_00000578(void *screen, void *msg, s32 extra);
+extern "C" void sub_DllSangoZukan_00000580(void *screen, Vec3 *pos);
+extern "C" void sub_DllSangoZukan_00000588(void *screen, Vec2f *size);
+extern "C" u32 sub_DllSangoZukan_00000398(void *p);
+extern "C" u32 sub_DllSangoZukan_000003A0(void *p);
+extern "C" void sub_DllSangoZukan_00000A10(void *dev, void *pad, u32 touch);
+extern "C" u32 sub_DllSangoZukan_000003A8(void *pad, u32 mask, u32 zero);
+extern "C" u32 sub_DllSangoZukan_000003B8(void *pad, u32 mask, u32 zero);
+extern "C" void sub_DllSangoZukan_000003B0(void *dev, u32 id);
+extern "C" void sub_DllSangoZukan_000003D0(void *dev, u32 id, s32 n);
+extern "C" u32 sub_DllSangoZukan_000009D0(void *p);
+extern "C" void sub_DllSangoZukan_000003E8(void *sound, u32 on);
+extern "C" u32 sub_DllSangoZukan_00000CE8(void *obj);
+extern "C" void sub_DllSangoZukan_00000CF0(void *obj, void *arg);
+extern "C" void sub_DllSangoZukan_00013DBC(Unk_DllSangoZukan_00020288_Obj *o);
 
-static __forceinline void Call1(void * const &a0, void * const &a1, const u32 &a2) { sub_DllSangoZukan_00000350(a0, a1, a2); }
-static __forceinline bool Ask1(u32 state, u32 busy) {
-    if (state == 1 && busy == 0) {
+static __forceinline bool Ask2(Unk_DllSangoZukan_00020288_Obj *self) {
+    if (self->m_6a0 == 0) {
         return true;
     }
     return false;
 }
 
-extern "C" void sub_DllSangoZukan_00020288(Obj *self)
+static __forceinline bool Ask1(Unk_DllSangoZukan_00020288_Obj *self) {
+    if (Ask2(self)) {
+        return true;
+    }
+    return false;
+}
+
+static __forceinline void Part1(void *val_1) { sub_DllSangoZukan_000003B0 ( val_1 , data_DllSangoZukan_0002C908 [ 1 ] . m_00 ) ; sub_DllSangoZukan_00000358 ( 0x60003 , 0 , - 1 , 0 ) ; }
+extern "C" void sub_DllSangoZukan_00020288(Unk_DllSangoZukan_00020288_Obj *self)
 {
     u32 state = self->m_698->vf8();
     u32 busy = sub_DllSangoZukan_00000550(self->m_698);
     void *pad = sub_DllSangoZukan_00000360(self->m_18->m_00, 1);
+    s32 kept = 3;
     sub_DllSangoZukan_00000368(self->m_18->m_00, 1);
     sub_DllSangoZukan_00000370(self->m_18->m_00, 0);
     u32 touch = sub_DllSangoZukan_00000378(self->m_18->m_00, 0);
-    Obj * self_in = self;
-    s32 &step = self_in->m_65c;
-    switch (step) {
+    switch (self->m_65c) {
     case 0:
         {
             self->m_6a0 = 0;
@@ -73,113 +76,108 @@ extern "C" void sub_DllSangoZukan_00020288(Obj *self)
             msg.m_07 = 0;
             msg.m_08 = 0;
             msg.m_0c = -1;
-            sub_DllSangoZukan_00000578(self->m_698, &msg);
+            sub_DllSangoZukan_00000578(self->m_698, &msg, -1);
             Vec3 pos;
-            pos.x = 40.0f;
-            pos.y = -175.0f;
-            pos.z = 0.0f;
+            pos.Set(40.0f, -175.0f, 0.0f);
             sub_DllSangoZukan_00000580(self->m_698, &pos);
             Vec2f size;
             size.x = 320.0f;
             size.y = 60.0f;
             sub_DllSangoZukan_00000588(self->m_698, &size);
-            step++;
-            break;
+            self->m_65c++;
         }
+        break;
     case 1:
-        if (Ask1(state, busy)) {
+        if (state == 1 && busy == 0) {
             sub_DllSangoZukan_000002E0(self->m_38, 0x4b)->m_b7_0 = 1;
             sub_DllSangoZukan_000002E0(self->m_38, 0x4d)->m_b7_0 = 1;
-            void * arg1_0 = self->m_18->m_30->m_20;
-            u32 arg1_2 = data_DllSangoZukan_0002C908[self->m_6a0].m_08;
-            sub_DllSangoZukan_00000350(arg1_0, self->m_38, arg1_2);
-            step++;
+            void *arg0 = self->m_18->m_30->m_20;
+            u32 arg2 = data_DllSangoZukan_0002C908[self->m_6a0].m_08;
+            sub_DllSangoZukan_00000350(arg0, self->m_38, arg2);
+            self->m_65c++;
         }
         break;
     case 2:
-        u32 touch_in = touch;
-        sub_DllSangoZukan_00000A10(self->m_69c, pad, touch_in);
-        switch (sub_DllSangoZukan_00000398(self->m_69c)) {
-        case 1:
-            switch (sub_DllSangoZukan_000003A0(self->m_69c)) {
+        {
+            sub_DllSangoZukan_00000A10(self->m_69c, pad, touch);
+            switch (sub_DllSangoZukan_00000398(self->m_69c)) {
             case 1:
-                self->m_6a0 = 0;
+                switch (sub_DllSangoZukan_000003A0(self->m_69c)) {
+                case 1:
+                    self->m_6a0 = 0;
+                    break;
+                case 2:
+                    self->m_6a0 = 1;
+                    break;
+                }
                 break;
-            case 2:
-                self->m_6a0 = 1;
+            case 3:
+                switch (sub_DllSangoZukan_000009D0(self->m_69c)) {
+                case 1:
+                    self->m_6a0 = 0;
+                    self->m_65c++;
+                    break;
+                case 2:
+                    self->m_6a0 = 1;
+                    self->m_65c++;
+                    break;
+                }
+                break;
+            case 0:
+                if (sub_DllSangoZukan_000003B8(pad, 4, 0)) {
+                    if (self->m_6a0 != 0 || sub_DllSangoZukan_000003A8(pad, 4, 0)) {
+                        self->m_6a0 = (s8)((self->m_6a0 + 1) % 2);
+                        sub_DllSangoZukan_00000358(0x60004, 0, -1, 0);
+                    }
+                } else if (sub_DllSangoZukan_000003B8(pad, 8, 0)) {
+                    if (self->m_6a0 != 1 || sub_DllSangoZukan_000003A8(pad, 8, 0)) {
+                        self->m_6a0 = (s8)((self->m_6a0 + 1) % 2);
+                        sub_DllSangoZukan_00000358(0x60004, 0, -1, 0);
+                    }
+                } else if (sub_DllSangoZukan_000003A8(pad, 0x10, 0)) {
+                    sub_DllSangoZukan_000003B0(self->m_69c, data_DllSangoZukan_0002C908[self->m_6a0].m_00);
+                    sub_DllSangoZukan_00000358(0x60001, 0, -1, 0);
+                    for (s32 i = 0; i < 2; i++) {
+                        sub_DllSangoZukan_000003D0(self->m_69c, data_DllSangoZukan_0002C908[i].m_00, -1);
+                    }
+                } else if (sub_DllSangoZukan_000003A8(pad, 0x20, 0)) {
+                    self->m_6a0 = 1;
+                    Part1(self->m_69c);
+                    for (s32 i = 0; i < 2; i++) {
+                        sub_DllSangoZukan_000003D0(self->m_69c, data_DllSangoZukan_0002C908[i].m_00, -1);
+                    }
+                }
                 break;
             }
-            break;
-        case 3:
-            switch (sub_DllSangoZukan_000009D0(self->m_69c)) {
-            case 1:
-                self->m_6a0 = 0;
-                step++;
-                break;
-            case 2:
-                self->m_6a0 = 1;
-                step++;
-                break;
-            }
-            break;
-        case 0:
-            if (sub_DllSangoZukan_000003B8(pad, 4, 0)) {
-                if (self->m_6a0 != 0 || sub_DllSangoZukan_000003A8(pad, 4, 0)) {
-                    self->m_6a0 = (self->m_6a0 + 1) % 2;
-                    sub_DllSangoZukan_00000358(0x60004, 0, -1, 0);
-                }
-            } else if (sub_DllSangoZukan_000003B8(pad, 8, 0)) {
-                if (self->m_6a0 != 1 || sub_DllSangoZukan_000003A8(pad, 8, 0)) {
-                    self->m_6a0 = (self->m_6a0 + 1) % 2;
-                    sub_DllSangoZukan_00000358(0x60004, 0, -1, 0);
-                }
-            } else if (sub_DllSangoZukan_000003A8(pad, 0x10, 0)) {
-                sub_DllSangoZukan_000003B0(self->m_69c, data_DllSangoZukan_0002C908[self->m_6a0].m_00);
-                sub_DllSangoZukan_00000358(0x60001, 0, -1, 0);
-                for (s32 i = 0; i < 2; i++) {
-                    sub_DllSangoZukan_000003D0(self->m_69c, data_DllSangoZukan_0002C908[i].m_00, -1);
-                }
-            } else if (sub_DllSangoZukan_000003A8(pad, 0x20, 0)) {
-                self->m_6a0 = 1;
-                sub_DllSangoZukan_000003B0(self->m_69c, data_DllSangoZukan_0002C908[1].m_00);
-                sub_DllSangoZukan_00000358(0x60003, 0, -1, 0);
-                for (s32 i = 0; i < 2; i++) {
-                    sub_DllSangoZukan_000003D0(self->m_69c, data_DllSangoZukan_0002C908[i].m_00, -1);
-                }
-            }
-            break;
+            void * arg1_0 = self->m_18->m_30->m_20;
+            u32 arg1_2 = data_DllSangoZukan_0002C908[self->m_6a0].m_08;
+            sub_DllSangoZukan_00000350(arg1_0, self->m_38, data_DllSangoZukan_0002C908[self->m_6a0].m_08);
         }
-        Call1(self->m_18->m_30->m_20, self->m_38, data_DllSangoZukan_0002C908[self->m_6a0].m_08);
         break;
     case 3:
         {
-            void *obj;
-            if (self->m_6a0 != 0) {
-                obj = self->m_18->m_10->m_14;
-                if (sub_DllSangoZukan_00000CE8(obj)) {
+            if (!Ask1(self)) {
+                void *obj = self->m_18->m_10->m_14;
+                if (sub_DllSangoZukan_00000CE8(obj) != 0) {
                     sub_DllSangoZukan_000002E0(self->m_38, 0x4b)->m_b7_0 = 0;
                     sub_DllSangoZukan_000002E0(self->m_38, 0x4d)->m_b7_0 = 0;
                     sub_DllSangoZukan_000003E8(self->m_18->m_30->m_20, 0);
                     self->m_698->vfC();
                     sub_DllSangoZukan_00013DBC(self);
-                    step++;
+                    self->m_65c++;
                     break;
                 }
-            } else {
-                {
-                    s32 val = 3;
-                    self->m_684.Set(5, val);
-                }
+                sub_DllSangoZukan_00000CF0(obj, self->m_18->m_50);
+                self->m_684.Set(5, 1);
                 self->m_674.Set(4, 0);
                 self->m_67c = 0;
-                break;
+            } else {
+                self->m_684.Set(5, kept);
+                self->m_674.Set(4, 0);
+                self->m_67c = 0;
             }
-            sub_DllSangoZukan_00000CF0(obj, self->m_18->m_50);
-            self->m_684.Set(5, 1);
-            self->m_674.Set(4, 0);
-            self->m_67c = 0;
-            break;
         }
+        break;
     case 4:
         if (state == 1 && busy == 0) {
             self->m_684.Set(5, 1);

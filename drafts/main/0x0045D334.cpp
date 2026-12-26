@@ -128,8 +128,10 @@ extern "C" u32 sub_main_0045D334(u8 *arg0, void *arg1, u8 **arg2) {
         return temp_r0;
     }
     temp_r3 = (temp_r5 * 0x30) + 8;
-    s32 arg3_2 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xC) + temp_r3), s32 *, 0);
-    var_r0 = sub_main_0036C598(M2C_FIELD(arg0, u8 **, 0), M2C_FIELD(arg0, s32 *, 0xC) + ((temp_r5 * 0x30) + 0x10), arg3_2, temp_r3);
+    u32 h1 = M2C_FIELD(arg0, s32 *, 0xC) + temp_r3;
+    s32 arg3_2 = M2C_FIELD((h1), s32 *, 0);
+    s32 h0 = (temp_r5 * 0x30) + 0x10;
+    var_r0 = sub_main_0036C598(M2C_FIELD(arg0, u8 **, 0), M2C_FIELD(arg0, s32 *, 0xC) + (h0), arg3_2, temp_r3);
     M2C_FIELD(arg0, u8 *, 0x19) = var_r0;
     if (var_r0 == 0) {
         M2C_FIELD(*arg2, s32 (**)(u8 **), 0x20)(arg2);

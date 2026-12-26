@@ -59,6 +59,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 extern "C" u16 sub_DllPorocCase_00000CB8(const s32 * param_2, s32 param_1, s32 param_3) {
+    u8 *table1 = data_DllPorocCase_0000FC50;
     const int &k0 = 0;
     s32 param_3_s = param_3;
     u16 sum = k0;
@@ -84,7 +85,7 @@ extern "C" u16 sub_DllPorocCase_00000CB8(const s32 * param_2, s32 param_1, s32 p
             }
 found:
             i = i + 1;
-            sum = (u16)(data_DllPorocCase_0000FC50[j] + sum);
+            sum = (u16)(table1[j] + sum);
         } while (i < param_3_s);
     }
     u8 cnt[8] = {0, 0, 0, 0, 0, 0, 0, 0};

@@ -145,7 +145,7 @@ static inline void DrawPath(Unk_main_0039DE78Obj *p, Unk_main_00395220Env *env, 
         sub_main_0039DBC4(p, env, 0, flag);
     }
 }
-extern "C" void sub_main_003794D0(Unk_main_003794D0Set *self, Unk_main_00395220Env *a1, Unk_main_00395220Env *a2) {
+extern "C" void sub_main_003794D0(Unk_main_003794D0Set * self, Unk_main_00395220Env * a2, Unk_main_00395220Env * a1) {
     {
         s32 val = 0;
         LoadEither(self->m_shaders[0], a2, data_0066EBE8.m_1c, "...", val);

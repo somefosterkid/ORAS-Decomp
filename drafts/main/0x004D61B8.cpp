@@ -40,7 +40,8 @@ extern "C" u32 sub_main_004D61B8(void *self, f32 *outWidth, f32 *outLength, cons
         box.max.x += margin.x;
         box.max.y += margin.y;
         box.max.z += margin.z;
-        if (!(box.min.x <= pos->x && pos->x <= box.max.x && pos->y >= box.min.y && pos->y <= box.max.y && pos->z >= box.min.z && pos->z <= box.max.z)) {
+        if (box.min.x <= pos->x && pos->x <= box.max.x && pos->y >= box.min.y && pos->y <= box.max.y && pos->z >= box.min.z && pos->z <= box.max.z) {
+        } else {
             return 0;
         }
     }
@@ -55,7 +56,8 @@ extern "C" u32 sub_main_004D61B8(void *self, f32 *outWidth, f32 *outLength, cons
     }
     f32 sideLenSq = nw::math::VEC3Dot(&side, &side);
     f32 absDot = fabsf(dot);
-    if (absDot > sideLenSq && !noClip) {
+    if (!(absDot > sideLenSq) || noClip) {
+    } else {
         return 0;
     }
     Vec3 seg;
@@ -67,7 +69,7 @@ extern "C" u32 sub_main_004D61B8(void *self, f32 *outWidth, f32 *outLength, cons
     f32 along = nw::math::VEC3Dot(&diff, &dir);
     f32 slack = nw::math::VEC3Dot(&side, &dir);
     slack = slack > 0.0f ? slack : 0.0f;
-    if (!((along < -0.00199999986f || along > slack + len + 0.00199999986f) && !noClip)) {
+    if ((!(along < -0.00199999986f) && !(along > slack + len + 0.00199999986f)) || noClip) {
         f32 ratio = absDot / sideLenSq;
         ratio = ratio > 1.0f ? 1.0f : ratio;
         Vec3 normal;

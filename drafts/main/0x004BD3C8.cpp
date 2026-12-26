@@ -6,6 +6,7 @@
 extern "C" Unk_WinFrameSize_004BD540 sub_main_004BD3C8(const Unk_Window_004BD540 *self, s32 frameNum, const Unk_WinFrame_004BD540 *frames) {
     s32 frameNum_c = frameNum;
     const Unk_WinFrame_004BD540 *frames_s = frames;
+    const Unk_WinFrame_004BD540 *frames_s_s = frames_s;
     Unk_WinFrameSize_004BD540 ret = { 0.0f, 0.0f, 0.0f, 0.0f };
 
     switch (frameNum_c) {
@@ -34,7 +35,7 @@ extern "C" Unk_WinFrameSize_004BD540 sub_main_004BD3C8(const Unk_Window_004BD540
         if (mat != 0 && (mat->m_30 & 3) != 0) {
             ret.b = mat->m_34->m_8.h;
         }
-        mat = frames_s[2].m_4;
+        mat = frames_s_s[2].m_4;
         if (mat != 0 && (mat->m_30 & 3) != 0) {
             ret.l = mat->m_34->m_8.w;
         }

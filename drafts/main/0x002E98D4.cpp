@@ -132,8 +132,8 @@ extern "C" void sub_main_002E98D4(u8 *arg0, u8 *arg1, u8 *arg2) {
         s32 *temp_r5_2;
         u8 *temp_r7;
         u32 *count = &M2C_FIELD(arg0, u32 *, 4);
-        var_r0 = M2C_FIELD(arg2, s32 *, 0x10);
-        var_ip = M2C_FIELD(arg2, s32 *, 0x14);
+        { s32 rc = M2C_FIELD(arg2, s32 *, 0x10); var_r0 = rc; }
+        { s32 rc = M2C_FIELD(arg2, s32 *, 0x14); var_ip = rc; }
         if (!(M2C_FIELD(arg1, s32 *, 0x34) <= var_r0)) {
             var_r0 = M2C_FIELD(arg1, s32 *, 0x34);
         }
@@ -207,7 +207,7 @@ extern "C" void sub_main_002E98D4(u8 *arg0, u8 *arg1, u8 *arg2) {
             } while (var_r4 != temp_r5);
         }
         u8 *arg1_40 = arg1 + 0x40;
-        temp_r0_3 = M2C_FIELD(arg1_40, s32 *, 0x0);
+        { s32 rc = M2C_FIELD(arg1_40, s32 *, 0x0); temp_r0_3 = rc; }
         if (!(temp_r0_3 == 0)) {
             var_r4_2 = (s32 *)(temp_r0_3 + (arg1_40));
         } else {

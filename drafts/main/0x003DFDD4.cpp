@@ -35,19 +35,31 @@ extern "C" void sub_main_003DFDD4(Unk_sub_003DFDD4_Self *self, Unk_sub_003DFDD4_
     entry.m_05 = sub_main_001532D8(self->m_28->m_30);
     entry.m_22 = self->m_28->m_98;
     entry.m_26 = self->m_28->m_04;
-    if (self->m_2c->m_0c != 2 && self->m_5c1) {
-        entry.m_24 = 5;
-        entry.m_23 = self->m_28->m_9c[self->m_5c8];
-        entry.m_25 = 5;
-    } else if (self->m_2c->m_0c == 2) {
-        entry.m_23 = self->m_28->m_9c[1];
-        entry.m_24 = self->m_28->m_9c[2];
-        entry.m_25 = self->m_28->m_9c[3];
+    if (self->m_2c->m_0c != 2) {
+        if (self->m_5c1) {
+            entry.m_24 = 5;
+            entry.m_23 = self->m_28->m_9c[self->m_5c8];
+            entry.m_25 = 5;
+        } else if (self->m_2c->m_0c == 2) {
+            entry.m_23 = self->m_28->m_9c[1];
+            entry.m_24 = self->m_28->m_9c[2];
+            entry.m_25 = self->m_28->m_9c[3];
+        } else {
+            entry.m_24 = 5;
+            entry.m_25 = 5;
+        }
+        sub_main_00463F30(rows, &entry);
     } else {
-        entry.m_24 = 5;
-        entry.m_25 = 5;
+        if (self->m_2c->m_0c == 2) {
+            entry.m_23 = self->m_28->m_9c[1];
+            entry.m_24 = self->m_28->m_9c[2];
+            entry.m_25 = self->m_28->m_9c[3];
+        } else {
+            entry.m_24 = 5;
+            entry.m_25 = 5;
+        }
+        sub_main_00463F30(rows, &entry);
     }
-    sub_main_00463F30(rows, &entry);
     if (self->m_2c->m_00 == 0) {
         sub_main_00463F3C(rows, self->m_28->m_00, self->m_28->m_01, self->m_28->m_9c[0]);
     }

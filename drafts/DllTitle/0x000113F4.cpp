@@ -60,7 +60,8 @@ static __forceinline bool Insert(Unk_LinkedVector_000113F4 *self, Unk_LinkedElem
         d = index_in + count;
         Unk_LinkedElem_000113F4 *end = self->m_4 + self->m_C;
         for (Unk_LinkedElem_000113F4 *src = self->m_4 + index_in; src != end; ++src) {
-            new (&tmp.m_4[d++]) Unk_LinkedElem_000113F4(*src);
+            Unk_LinkedElem_000113F4 * src_in = src;
+new (&tmp.m_4[d++]) Unk_LinkedElem_000113F4(*src_in);
         }
         Swap(self->m_4, tmp.m_4);
         Swap(self->m_8, tmp.m_8);

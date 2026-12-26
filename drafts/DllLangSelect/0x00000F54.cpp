@@ -81,41 +81,43 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllLangSelect_00000180(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllLangSelect_00000180(u32 a, u32 b, u32 c, u8);
 extern "C" s32 sub_DllLangSelect_00000188(s32, int, int, s32, int);
 
 
 extern u8 data_DllLangSelect_000020D8[];
 extern "C" s32 sub_DllLangSelect_00000F54(u8 *arg0) {
+    u8 *table1 = data_DllLangSelect_000020D8;
     u8 temp_r3;
     u8 *temp_r4;
     u8 *temp_r4_2;
     u8 *temp_r4_2_c;
     u8 *temp_r4_3;
-
+    int kHeld0 = 0;
     temp_r3 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *, 2);
-    switch (temp_r3) {                              /* irregular */
+    switch (temp_r3) {
+        /* irregular */
     case 0:
     case 1:
         temp_r4 = *M2C_FIELD(arg0, u8 ***, 0x18);
-        sub_DllLangSelect_00000188(M2C_FIELD(temp_r4, s32 *, 4), 0, 3, M2C_FIELD((u8 *)data_DllLangSelect_000020D8, s32 *, 0), 0);
+        sub_DllLangSelect_00000188(M2C_FIELD(temp_r4, s32 *, 4), 0, 3, M2C_FIELD((u8 *)table1, s32 *, 0), kHeld0);
         M2C_FIELD(temp_r4, s8 *, 0x18) = 1;
         return 6;
     default:
-        sub_DllLangSelect_00000180(0, 0, 0);
+        sub_DllLangSelect_00000180(kHeld0, kHeld0, kHeld0, temp_r3);
         return 9;
     case 2:
         temp_r4_2 = *M2C_FIELD(arg0, u8 ***, 0x18);
         temp_r4_2_c = temp_r4_2;
-        sub_DllLangSelect_00000188(M2C_FIELD(temp_r4_2_c, s32 *, 4), 0, 3, M2C_FIELD((u8 *)data_DllLangSelect_000020D8, s32 *, 0x10), 0);
-        M2C_FIELD(temp_r4_2_c, s8 *, 0x18) = 0;
+        sub_DllLangSelect_00000188(M2C_FIELD(temp_r4_2_c, s32 *, 4), 0, 3, M2C_FIELD((u8 *)table1, s32 *, 0x10), kHeld0);
+        M2C_FIELD(temp_r4_2_c, s8 *, 0x18) = kHeld0;
         return 8;
     case 3:
         temp_r4_3 = *M2C_FIELD(arg0, u8 ***, 0x18);
-        s32 kept = 0;
-sub_DllLangSelect_00000188(M2C_FIELD(temp_r4_3, s32 *, 4), kept, 3, M2C_FIELD((u8 *)data_DllLangSelect_000020D8, s32 *, 0x14), kept);
-        s8 kept_2 = 0;
-M2C_FIELD(temp_r4_3, s8 *, 0x18) =  kept_2;
+        s32 kept = kHeld0;
+        sub_DllLangSelect_00000188(M2C_FIELD(temp_r4_3, s32 *, 4), kept, 3, M2C_FIELD((u8 *)table1, s32 *, 0x14), kept);
+        s8 kept_2 = kHeld0;
+        M2C_FIELD(temp_r4_3, s8 *, 0x18) = kept_2;
         return 7;
     }
 }

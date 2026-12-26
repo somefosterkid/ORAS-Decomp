@@ -152,7 +152,7 @@ block_7:
         var_r4 = 0;
         if (!(var_r8 <= 0U)) {
 loop_9:
-            temp_sb = M2C_FIELD((sub_main_004BE940(arg1) + (var_r4 * 4)), u8 *, 1);
+            { s32 arg4_2 = 1; temp_sb = M2C_FIELD((sub_main_004BE940(arg1) + (var_r4 * 4)), u8 *, arg4_2); }
             temp_r1 = M2C_FIELD(arg1, u8 * *, 0x34) + (var_r4 << 5);
             sub_removed();
             temp_s16 = (f32) M2C_FIELD(temp_r1, u16 *, 8) / (f32) M2C_FIELD(temp_r1, u16 *, 0xC);

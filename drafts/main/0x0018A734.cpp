@@ -86,6 +86,7 @@ extern "C" void sub_main_00191010(u8 *, u8 *, s32);
 extern u8 data_006124E0;
 extern u8 data_0059D138;
 
+static __forceinline void Step1(u8 *buf, u8 *buf2, u8 *param_1) { { s32 r = sub_main_0018EDA0 ( 2 , buf , buf2 ) ; * ( u32 * ) ( param_1 + 8 ) = ( r > 0 ) ? * ( u32 * ) buf2 : 0 ; } }
 extern "C" s32 sub_main_0018A734(u8 *param_1, u8 *param_2)
 {
     u8 buf3[0x18];
@@ -100,10 +101,7 @@ extern "C" s32 sub_main_0018A734(u8 *param_1, u8 *param_2)
     }
     u8 * param_2_in = param_2;
     sub_main_001882B8(param_2_in, buf, 0x100);
-    {
-        s32 r = sub_main_0018EDA0(2, buf, buf2);
-        *(u32 *)(param_1 + 8) = (r > 0) ? *(u32 *)buf2 : 0;
-    }
+    Step1(buf, buf2, param_1);
     if (M2C_FIELD(&data_006124E0, u8 *, 0x17) != 0 && *(u32 *)(param_1 + 8) == 0) {
         void *res = sub_main_0018ED08(buf);
         if (res != 0) {
@@ -111,9 +109,9 @@ extern "C" s32 sub_main_0018A734(u8 *param_1, u8 *param_2)
             s32 sz = 0x40;
             *(u32 *)(param_1 + 8) = *(u32 *)*(void **)((u8 *)res + 0xc);
             sub_main_0018ED28(2, param_1 + 8, buf3, 0x14);
-            s32 sz_in = sz;
+            
             u8 *buf3_at = buf3;
-            sub_main_00191010(buf3_at, pBuf2, sz_in);
+            sub_main_00191010(buf3_at, pBuf2, sz);
         } else {
             return 0;
         }

@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpregO2
 //! 0x004C0348 sub_main_004C0348
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -112,7 +110,8 @@ extern "C" s32 *sub_main_004C0348(u8 *arg0, u8 *arg1, s32 arg2) {
         M2C_FIELD(arg1, u8 *, 1) = (u8) ihget_ub_main_004C0348_2_c(src);
         M2C_FIELD(arg1, u8 *, 2) = (u8) ihget_ub_main_004C0348_3_c(src);
         M2C_FIELD(arg1, u8 *, 3) = (u8) ihget_ub_main_004C0348_4_c(src);
-        n = (u8) M2C_FIELD((ihget_ub_main_004C0348_5_c(src) + src), s32 *, 0);
+        u8 *p = src + ihget_ub_main_004C0348_5_c(src);
+        n = (u8) M2C_FIELD(p, s32 *, 0);
         M2C_FIELD(arg1, u8 *, 4) = (u8) n;
         i = 0;
         if (n > 2U) {

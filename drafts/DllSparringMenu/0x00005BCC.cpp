@@ -35,8 +35,8 @@ extern "C" void sub_DllSparringMenu_00005BCC(void)
         v.z = z;
         v.w = w;
     }
-    f32 k = 0.0f;
     f32 k_3 = 1.45f;
+    f32 k = 0.0f;
     f32 k_3_in = k_3;
     f32 k_2 = 0.75f;
     Vec3 *v = &data_DllSparringMenu_00000020.m_10;

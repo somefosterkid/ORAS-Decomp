@@ -141,7 +141,7 @@ extern s32 data_DllPokeList_000112E8;
 extern s32 data_DllPokeList_00012000;
 
 extern "C" s32 sub_DllPokeList_0000AA28(Unk_DllPokeListVtable_00012A58 *arg0) {
-      u32 temp_r6;
+    u32 temp_r6;
     f32 temp_s16;
     f32 temp_s16_2;
     f32 temp_s17;
@@ -149,7 +149,7 @@ extern "C" s32 sub_DllPokeList_0000AA28(Unk_DllPokeListVtable_00012A58 *arg0) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_4;
-      u32 temp_r7;
+    u32 temp_r7;
     u32 temp_r0_3;
     u32 temp_r1;
     u32 var_r0;
@@ -250,7 +250,7 @@ sw2_3:
     sub_DllPokeList_00007A34(((u8 *)arg0), 0);
     temp_s16 = data_DllPokeList_00011238.m_0;
     temp_s17 = data_DllPokeList_00011238.m_4;
-    sub_DllPokeList_00008A40(((u8 *)arg0));
+    sub_DllPokeList_00008A40(((u8 *)arg0), 0);
     M2C_FIELD(((u8 *)arg0), f32 *, 0x38) = temp_s16;
     M2C_FIELD((((u8 *)arg0) + 0x38), f32 *, 4) = temp_s17;
     arg0->m_40 = 0U;
@@ -272,7 +272,7 @@ sw1_3:
         sub_DllPokeList_000081E8(((u8 *)arg0), &data_DllPokeList_00011130);
         sub_DllPokeList_000004B4(0x6000C, 0, -1, 0);
 block_40:
-arg0->m_40 = kHeld4;
+        arg0->m_40 = kHeld4;
         goto block_16;
     }
     sub_DllPokeList_0000817C(((u8 *)arg0), 0, temp_r5_2);
@@ -303,18 +303,18 @@ sw1_6:
     temp_r0_4 = sub_DllPokeList_00006F90(val, 1, 0);
     M2C_FIELD(((u8 *)arg0), s32 *, 0x48) = temp_r0_4;
     if (!(temp_r0_4 == 0)) {
-          temp_r6 = M2C_FIELD(&data_DllPokeList_000112E8, u32 *, 0);
-          temp_r7 = M2C_FIELD(&data_DllPokeList_000112E8, u32 *, 4);
-        sub_DllPokeList_00008A40(((u8 *)arg0));
+        temp_r6 = M2C_FIELD(&data_DllPokeList_000112E8, u32 *, 0);
+        temp_r7 = M2C_FIELD(&data_DllPokeList_000112E8, u32 *, 4);
+        sub_DllPokeList_00008A40(((u8 *)arg0), 0);
         arg0->m_40 = 0U;
-          M2C_FIELD(((u8 *)arg0), u32 *, 0x38) = temp_r6;
-          M2C_FIELD(((u8 *)arg0), u32 *, 0x3C) = temp_r7;
+        M2C_FIELD(((u8 *)arg0), u32 *, 0x38) = temp_r6;
+        M2C_FIELD(((u8 *)arg0), u32 *, 0x3C) = temp_r7;
         goto block_16;
     }
     sub_DllPokeList_00007A34(((u8 *)arg0), 0);
     temp_s16_2 = M2C_FIELD(&data_DllPokeList_00011268, f32 *, 0);
     temp_s17_2 = M2C_FIELD(&data_DllPokeList_00011268, f32 *, 4);
-    sub_DllPokeList_00008A40(((u8 *)arg0));
+    sub_DllPokeList_00008A40(((u8 *)arg0), 0);
     M2C_FIELD(((u8 *)arg0), f32 *, 0x38) = temp_s16_2;
     M2C_FIELD((((u8 *)arg0) + 0x38), f32 *, 4) = temp_s17_2;
     arg0->m_40 = 0U;

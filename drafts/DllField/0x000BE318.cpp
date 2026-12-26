@@ -83,7 +83,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u8 *sub_DllField_000001F8(u32 size, void* heap);
+
 extern "C" u8 *sub_DllField_00000278(int);
 extern "C" s32 sub_DllField_000005C8(s32);
 extern "C" u8 *sub_DllField_000005F8(void);
@@ -142,13 +142,13 @@ extern "C" u8 sub_DllField_000BE318(Unk_DllField_vtable_0010AE44 *self) {
         sub_DllField_00003D38();
         temp_r6 = sub_DllField_00000278(0xD);
         temp_r7 = sub_DllField_00000278(0x195);
-        var_r0_2 = (Unk_DllField_vtable_0010AE44_Poly *)(sub_DllField_000001F8(0x118U, temp_r6));
+        var_r0_2 = (Unk_DllField_vtable_0010AE44_Poly *)(sub_DllField_000001F8(0x118U, reinterpret_cast<Unk_main_Heap *>(temp_r6)));
         if (var_r0_2 != 0) {
-            temp_r0 = self->m_44;
+            temp_r0 = (Unk_DllField_vtable_0010AE44_Poly *) self->m_44;
             var_r0_2 = sub_DllField_00005488(var_r0_2, 1, M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0), s32 (**)(Unk_DllField_vtable_0010AE44_Poly *), 0x14)(temp_r0));
         }
         self->m_64 = var_r0_2;
-        var_r0_3 = (Unk_DllField_vtable_0010AE44_Poly *)(sub_DllField_000001F8(0x120U, (u8 *) self->m_88));
+        var_r0_3 = (Unk_DllField_vtable_0010AE44_Poly *)(sub_DllField_000001F8(0x120U, reinterpret_cast<Unk_main_Heap *>((u8 *) self->m_88)));
         if (var_r0_3 != 0) {
             var_r0_3 = sub_DllField_00005590(var_r0_3);
         }
@@ -178,14 +178,14 @@ extern "C" u8 sub_DllField_000BE318(Unk_DllField_vtable_0010AE44 *self) {
         temp_r1 = (u32) (temp_ret >> 32);
         sp28[0] = (u32) temp_ret;
         sp28[1] = temp_r1;
-        temp_r0_2 = self->m_44;
+        temp_r0_2 = (Unk_DllField_vtable_0010AE44_Poly *) self->m_44;
         if (M2C_FIELD(M2C_FIELD(temp_r0_2, u8 **, 0), s32 (**)(Unk_DllField_vtable_0010AE44_Poly *), 0x14)(temp_r0_2) != 0) {
             M2C_FIELD(sp8, s8 *, 0x18) = 2;
         }
-        temp_r0_3 = self->m_44;
+        temp_r0_3 = (Unk_DllField_vtable_0010AE44_Poly *) self->m_44;
         if (M2C_FIELD(M2C_FIELD(temp_r0_3, u8 **, 0), s32 (**)(Unk_DllField_vtable_0010AE44_Poly *), 0x14)(temp_r0_3) != 0) {
             M2C_FIELD(sp8, s8 *, 0x18) = 2;
-            temp_r0_4 = self->m_44;
+            temp_r0_4 = (Unk_DllField_vtable_0010AE44_Poly *) self->m_44;
             temp_r5 = M2C_FIELD(M2C_FIELD(temp_r0_4, u8 **, 0), s32 (**)(Unk_DllField_vtable_0010AE44_Poly *), 0x10)(temp_r0_4);
             s32 *sp30_at = &sp30;
             M2C_FIELD(M2C_FIELD(self->m_44, u8 **, 0), s32 (**)(s32 *), 0)(sp30_at);

@@ -89,7 +89,7 @@ extern "C" s32 sub_main_00441FCC(s32 *);
 extern "C" s16 sub_main_0047D4E4(u8 **, s32 *, s32, s32, u8 **, s32 *, s32);
 extern "C" u8 *sub_main_0047F1B8(void);
 extern "C" u8 **sub_main_00494474(s32 *);
-extern "C" s32 sub_main_004A5A70(u8 **, s32 *, s32 *);
+extern "C" s32 sub_main_004A5A70(u8 **, s32, s32 *, s32 *);
 
 
 
@@ -193,7 +193,7 @@ block_19:
         var_r2 = &data_005F4548;
         var_r0_3 = 0;
 block_21:
-        sub_main_004A5A70(var_r0_3, &twinVec[1], var_r2);
+        sub_main_004A5A70(var_r0_3, arg5, &twinVec[1], var_r2);
         sp0 = var_r4_2;
         M2C_FIELD(&sp4, s32 **, 0) = &twinVec[1];
         M2C_FIELD(&sp4, s32 *, 4) = arg5;

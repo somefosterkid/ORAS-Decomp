@@ -1,3 +1,4 @@
+//@flags: fpreg
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
 typedef unsigned int undefined4;
@@ -10,7 +11,8 @@ extern "C" void sub_DllField_0006E9B8(int param_1,int param_2,int param_3);
 extern "C" void sub_DllField_0006EA5C(int param_1,int param_2,undefined4 param_3,int param_4,undefined4 param_5);
 //! DllField:0x0006E4DC sub_DllField_0006E4DC
 extern "C" void sub_DllField_0006E4DC(int param_1, int param_2, int param_3) {
-    sub_DllField_0006EA5C(param_1, 1, param_2, 0, 1);
+    int param_2_s = param_2;
+    sub_DllField_0006EA5C(param_1, 1, param_2_s, 0, 1);
     sub_DllField_0006E9B8(param_1, param_2 != 0, 0);
     int self_c = param_1;
     switch (param_2) {

@@ -27,13 +27,13 @@ extern "C" void sub_main_004BA090(Unk_004BA090_Model *model, u32 **cmd, Unk_004B
     if (material->m_flags & 1) {
         Unk_004BA090_LightSet *set = &scene->m_0->m_4[material->m_20];
         sub_main_004BAE38(model, cmd, set);
-        AddCommands(cmd, material->m_c, material->m_10);
+        { u32 *g_10 = &material->m_10; AddCommands(cmd, material->m_c, (*g_10));
         for (s32 i = 0; i < 8; i++) {
             if (set->m_164[i]) {
                 WriteLight(cmd, &set->m_4[i]);
             }
-        }
-    } else {
+        } }
+} else {
         *cmd = sub_main_001F9570(*cmd, 1);
         if (material->m_flags & 0x20) {
             *cmd = sub_main_004B9EC0(&scene->m_50, *cmd, model->m_0->m_c4);

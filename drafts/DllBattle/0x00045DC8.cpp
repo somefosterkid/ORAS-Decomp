@@ -187,8 +187,8 @@ extern "C" s32 sub_DllBattle_00045DC8(u8 *arg0) {
     if (!(M2C_FIELD(&data_DllBattle_00109364, s32 *, 0x64) == 0x96D)) {
         M2C_FIELD(&data_DllBattle_00109364, s32 *, 0x64) = 0x96D;
     }
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x6BC);
-    temp_r5 = M2C_FIELD(arg0, u8 *, 0x6CC);
+    { s32 arg1_2 = 0x6BC; temp_r0 = M2C_FIELD(arg0, s32 *, arg1_2); }
+    { s32 arg1_2 = 0x6CC; temp_r5 = M2C_FIELD(arg0, u8 *, arg1_2); }
     if (temp_r0 != 4) {
         if (!(temp_r0 >= 4)) {
             if (temp_r0 == 0) {

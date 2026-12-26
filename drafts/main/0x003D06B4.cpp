@@ -180,7 +180,7 @@ block_18:
             temp_r1();
 block_21:
             var_r1 = M2C_FIELD(arg0, u8 *, 0x48);
-            var_r2 = M2C_FIELD(*temp_r5, s32 (**)(u8 **, u8), 0x20);
+            { s32 arg4_2 = 0x20; var_r2 = M2C_FIELD(*temp_r5, s32 (**)(u8 **, u8), arg4_2); }
             var_r0 = temp_r5;
 block_22:
             s32 var_r1_in = var_r1;

@@ -198,7 +198,7 @@ sw0_0:
     }
     return;
 block_15:
-    if (!(M2C_FIELD(arg0, u8 *, 0x31C) == 0)) {
+    if (!(M2C_FIELD(arg0, s8 *, 0x31C) == 0)) {
         if (!(M2C_FIELD(arg0, u8 *, 0x2F3) != 5)) {
             M2C_FIELD(arg0, u8 *, 0x2F3) = 6U;
         }
@@ -241,6 +241,7 @@ block_15:
         goto block_44;
     }
     temp_r0_4 = sub_DllSangoZukan_00000398(M2C_FIELD(arg0, void **, 0x320));
+    int kHeldA = 0xA;
     switch (temp_r0_4) {
     default:
         if (temp_r0_4 == 2) {
@@ -253,7 +254,7 @@ block_15:
             temp_r0_5 = M2C_FIELD(arg0, u16 *, 0x32E) - var_r7;
             if (temp_r0_5 < -0xA) {
             } else {
-                if (temp_r0_5 <= 0xA) {
+                if (temp_r0_5 <= kHeldA) {
                     return;
                 }
             }

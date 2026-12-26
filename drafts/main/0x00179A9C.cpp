@@ -92,9 +92,9 @@ extern "C" void sub_main_00179A9C(u8 *arg0, u8 *arg1) {
     AtomicInc(&M2C_FIELD(arg1, s32 *, 4));
     M2C_FIELD(arg0, s8 *, 4) = 0;
     M2C_FIELD(arg0, s32 **, 0) = &data_005DA800;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0x80010001;
     M2C_FIELD(arg0, s32 *, 0x18) = 0x68;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
     {
         s32 * *at_2 = &M2C_FIELD(arg0, s32 **, 0x14);
         *at_2 = ((s32 *)data_0059CFB8);
@@ -109,10 +109,13 @@ extern "C" void sub_main_00179A9C(u8 *arg0, u8 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s8 *, 0x38) = 0;
     const s32 &c = 0x10001;
+    s32 * h1_1 = (s32 *)data_0059CFB8;
     M2C_FIELD(arg0, s32 *, 0x10) = c;
-    M2C_FIELD(((u8 *) (arg0 + 0x10)), s32 **, 4) = ((s32 *)data_0059CFB8);
+    u8 * h1 = (u8 *) (arg0 + 0x14);
+    M2C_FIELD((h1), s32 **, 4) = (h1_1);
     {
-        s32 *at = &M2C_FIELD(((u8 *) (arg0 + 0x10)), s32 *, 8);
+        u8 * h3 = (u8 *) (arg0 + 0x10);
+        s32 * at = &M2C_FIELD((h3), s32 *, 8);
         *at = 0x6F;
     }
     if ((u32) M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), u32 *, 0x10) >= 4U) {

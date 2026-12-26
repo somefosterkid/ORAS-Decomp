@@ -95,8 +95,8 @@ extern "C" void sub_DllBattle_0008FB9C(Unk_DllBattle_ArgReader *self, Unk_DllBat
             Vec3 rot;
             Vec3 scale;
             sub_DllBattle_0005855C(o, who, kind, other, 0, &eye, false, &pos, &offset, &rot, &scale, flags, 1);
-            eye.x = pos.x + offset.x;
             eye.y = pos.y + offset.y;
+            eye.x = pos.x + offset.x;
             eye.z = pos.z + offset.z;
         }
         {

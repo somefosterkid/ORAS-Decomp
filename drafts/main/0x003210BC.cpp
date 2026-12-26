@@ -30,20 +30,29 @@ static __forceinline Unk_sub_003210BC_Link *FindUnbound(Unk_main_vtable_005DBDD0
 
 extern "C" void sub_main_003210BC(Unk_main_vtable_005DBDD0 *self, Unk_sub_003210BC_Target *target, u32 unused, bool recursive, u8 enable)
 {
-    Unk_sub_003210BC_Link *link = 0;
     const Unk_sub_003210BC_Res *res = static_cast<const Unk_sub_003210BC_Res *>(self->m_c);
-    const u32 *offsets = reinterpret_cast<const u32 *>(reinterpret_cast<const u8 *>(res) + res->m_10);
-    for (u16 i = 0; i < res->m_e; ++i) {
-        const Unk_sub_003210BC_Content *content = reinterpret_cast<const Unk_sub_003210BC_Content *>(reinterpret_cast<const u8 *>(res) + offsets[i]);
+    Unk_sub_003210BC_Target * h9 = target;
+    Unk_sub_003210BC_Link *link = 0;
+    s32 h1 = res->m_10;
+    const Unk_sub_003210BC_Res * h6 = res;
+    const Unk_sub_003210BC_Res * h8 = h6;
+    const u32 *offsets = reinterpret_cast<const u32 *>(reinterpret_cast<const u8 *>(h8) + h1);
+    for (u16 i = 0; i < h6->m_e; ++i) {
+        const Unk_sub_003210BC_Res * h5 = h6;
+        const Unk_sub_003210BC_Res * h0 = h5;
+        const Unk_sub_003210BC_Res * h2 = h0;
+        const u32 h4 = offsets[i];
+        const Unk_sub_003210BC_Content *content = reinterpret_cast<const Unk_sub_003210BC_Content *>(reinterpret_cast<const u8 *>(h2) + h4);
         if (content->m_15 == 0) {
-            void *pane = target->vf12(content->m_0, recursive);
-            if (pane != 0) {
+            void *pane = h9->vf12(content->m_0, recursive);
+            void * h7 = pane;
+            if (h7 != 0) {
                 link = FindUnbound(self, link);
                 if (link != 0) {
                     link->m_8 = self;
                     link->m_c = i;
                     link->m_e = enable;
-                    sub_main_0032275C(pane, link);
+                    sub_main_0032275C(h7, link);
                     ++link;
                 }
                 if (link == 0) {
@@ -53,9 +62,10 @@ extern "C" void sub_main_003210BC(Unk_main_vtable_005DBDD0 *self, Unk_sub_003210
         } else {
             void *material = target->vf14(content->m_0, recursive);
             if (material != 0) {
-                link = FindUnbound(self, link);
+                Unk_main_vtable_005DBDD0 * h10 = self;
+                link = FindUnbound(h10, link);
                 if (link != 0) {
-                    link->m_8 = self;
+                    link->m_8 = h10;
                     link->m_c = i;
                     link->m_e = enable;
                     sub_main_00328FEC(material, link);

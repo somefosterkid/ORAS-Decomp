@@ -242,7 +242,7 @@ extern "C" void sub_DllBattle_00037CE8(s32 *arg0, s32 arg1, s32 arg2) {
     u16 temp_r0_4;
     u32 temp_r0_11;
     u32 temp_r0_3;
-    u8 var_r5;
+    u32 var_r5;
     u8 **temp_r0_15;
     u8 *temp_r0;
     s32 *temp_r0_14;
@@ -346,8 +346,7 @@ block_23:
             goto block_35;
         }
 loop_29:
-        s32 * arg0_in = arg0;
-        temp_r0_4 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0_in, u8 **, 0), u8 *(**)(s32 *, u8), 0x40)(arg0_in, var_r5), u16 *, 0xC);
+        temp_r0_4 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *(**)(s32 *, u8), 0x40)(arg0, var_r5), u16 *, 0xC);
         if (temp_r0_4 != 0x4A) {
             if (temp_r0_4 == 0x3C) {
                 goto block_33;
@@ -544,9 +543,8 @@ loop_78:
         temp_r2_2 = ((s32 **) &M2C_FIELD(temp_r0_10, u8 *, 8));
         M2C_FIELD(temp_r0_10, s32 ***, 8) = temp_r2_2;
         M2C_FIELD(temp_r0_10, s32 **, 0) = arg0;
-        s32 ** temp_r2_2_in = temp_r2_2;
         M2C_FIELD(temp_r0_10, s32 *, 4) = 0;
-        M2C_FIELD(temp_r0_10, s32 ***, 0xC) = temp_r2_2_in;
+        M2C_FIELD(temp_r0_10, s32 ***, 0xC) = temp_r2_2;
     }
     M2C_FIELD(arg0, s32 ***, 0x1A0) = temp_r0_10;
     var_r0_15 = _ZnwjP13Unk_main_Heap(0x270, M2C_FIELD(arg0, s32 *, 0x1C));
@@ -739,22 +737,22 @@ block_160:
         var_r1 = 0xA;
 loop_161:
         temp_r2_4 = (s32 *)((u8 *)(arg0) + (var_r0_24 * 4));
-        var_r1 -= 1;
         M2C_FIELD(temp_r2_4, s32 *, 0x300) = 0;
         var_r0_24 += 1;
         M2C_FIELD(temp_r2_4, s32 *, 0x2D8) = 0;
+        var_r1 -= 1;
         if (var_r1 != 0) {
             goto loop_161;
         }
         var_r0_25 = 0;
 loop_163:
         temp_r1_6 = (s32 *)((u8 *)(arg0) + (var_r0_25 * 4));
-        var_r0_25 += 1;
         M2C_FIELD(temp_r1_6, s32 *, 0x350) = 0;
         M2C_FIELD(temp_r1_6, s32 *, 0x378) = 0;
         M2C_FIELD(temp_r1_6, s32 *, 0x3A0) = 0;
         M2C_FIELD(temp_r1_6, s32 *, 0x3C8) = 0;
         M2C_FIELD(temp_r1_6, s32 *, 0x3F0) = 0;
+        var_r0_25 += 1;
         if (var_r0_25 < 0xA) {
             goto loop_163;
         }
@@ -903,9 +901,9 @@ loop_169:
         M2C_FIELD(arg0, s32 *, 0x86C) = 0;
         M2C_FIELD(arg0, s32 *, 0x870) = 0;
         M2C_FIELD(arg0, s32 *, 0x874) = 0;
-        temp_r0_17 = (u8 *)((s32 *)((u8 *)(arg0) + 0x400));
         M2C_FIELD(arg0, s32 *, 0x878) = 0;
         M2C_FIELD(arg0, s32 *, 0x87C) = 0;
+        temp_r0_17 = (u8 *)((s32 *)((u8 *)(arg0) + 0x400));
         M2C_FIELD(arg0, s8 *, 0x85C) = 0;
         M2C_FIELD((temp_r0_17 + 0x2D4), s32 *, 4) = 2;
         M2C_FIELD(temp_r0_17, s32 *, 0x2D4) = 0;

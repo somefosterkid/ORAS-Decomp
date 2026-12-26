@@ -116,16 +116,18 @@ extern "C" void sub_DllField_0001F014(Unk_sub_DllField_0001F014 *self, Unk_sub_D
     self->m_1c.y = self->m_38.m[1][2];
     self->m_1c.z = self->m_38.m[2][2];
     Mtx34 mtx;
-    Vec3 pos;
-    Vec3 angle;
-    sub_DllField_00001190(&angle, &self->m_38);
-    self->m_28.x = angle.x;
-    self->m_28.y = angle.y;
-    self->m_28.z = angle.z;
-    source->GetMtx(&mtx);
-    Vec3 up18 = ScaleVec(MakeVec(mtx.m[0][1], mtx.m[1][1], mtx.m[2][1]), 18.0f);
-    SetVec(pos, mtx.m[0][3] + up18.x, mtx.m[1][3] + up18.y, mtx.m[2][3] + up18.z);
-    sub_DllField_0008D340(&self->m_c8, &pos, &self->m_4, first, self->m_68.y, t);
+    {
+        Vec3 pos;
+        Vec3 angle;
+        sub_DllField_00001190(&angle, &self->m_38);
+        self->m_28.x = angle.x;
+        self->m_28.y = angle.y;
+        self->m_28.z = angle.z;
+        source->GetMtx(&mtx);
+        Vec3 up18 = ScaleVec(MakeVec(mtx.m[0][1], mtx.m[1][1], mtx.m[2][1]), 18.0f);
+        SetVec(pos, mtx.m[0][3] + up18.x, mtx.m[1][3] + up18.y, mtx.m[2][3] + up18.z);
+        sub_DllField_0008D340(&self->m_c8, &pos, &self->m_4, first, self->m_68.y, t);
+    }
     Vec3Init offset(self->m_70.x, self->m_70.y, zero);
     sub_DllField_00000B80(&offset, &self->m_38, &offset);
     Vec3 *target = &self->m_10;

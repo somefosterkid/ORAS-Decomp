@@ -73,7 +73,12 @@ extern "C" s32 sub_main_004A4AE0(Unk_main_0049A658_Player *player, Unk_main_0049
                 }
                 work->m_50++;
             } else {
-                sub_0014EA9C(0, 0, 0);
+                {
+                    int k0 = 0;
+                    int k1 = 0;
+                    int k2 = 0;
+                    sub_0014EA9C(k0, k1, k2);
+                }
                 return 1;
             }
         }
@@ -154,7 +159,7 @@ extern "C" s32 sub_main_004A4AE0(Unk_main_0049A658_Player *player, Unk_main_0049
     case 10:
         if (work->m_44 != 0) {
             u32 half = (u32)sub_main_004C9AA4(*work->m_10[0].m_C) >> 1;
-            Unk_main_0049A658_Simple dst;
+            __align(8) Unk_main_0049A658_Simple dst;
             dst.m_0 = sub_main_004C9B40(*work->m_10[0].m_C) + half;
             dst.m_4 = sub_main_004C9C00(*work->m_10[0].m_C);
             dst.m_8 = half;
@@ -177,15 +182,14 @@ extern "C" s32 sub_main_004A4AE0(Unk_main_0049A658_Player *player, Unk_main_0049
                 work->m_50 += 2;
                 break;
             }
-            if (sub_main_0036ECC4(work->m_C) != 0) {
-                break;
+            if (sub_main_0036ECC4(work->m_C) == 0) {
+                work->m_54 = sub_main_0011CA10(work->m_C, work->m_10[2].m_0);
+                void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
+                *work->m_10[2].m_4 = buffer;
+                const s32 &k_4 = 0x11;
+                sub_main_0036ED10(work->m_C, work->m_4->m_4, work->m_10[2].m_0, buffer, k_4, 0, 0);
+                work->m_50++;
             }
-            work->m_54 = sub_main_0011CA10(work->m_C, work->m_10[2].m_0);
-            void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
-            *work->m_10[2].m_4 = buffer;
-            const s32 &k_4 = 0x11;
-            sub_main_0036ED10(work->m_C, work->m_4->m_4, work->m_10[2].m_0, buffer, k_4, 0, 0);
-            work->m_50++;
             break;
         }
     case 12:

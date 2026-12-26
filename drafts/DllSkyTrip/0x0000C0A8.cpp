@@ -33,21 +33,18 @@ extern "C" void sub_DllSkyTrip_0000C0A8(Unk_DllSkyTrip_vtable_0000DFCC *self) {
     f32 farDist;
     f32 nearDist;
     Vec3 position;
-    f32 rate;
-    f32 side;
     farDist = 6400.0f;
     nearDist = 1000.0f;
     if (self->m_50 == 0 || self->m_50 == 1) {
         farDist = 8800.0f;
         nearDist = 4200.0f;
     }
-    Unk_DllSkyTrip_vtable_0000DFCC *self_in;
-    self_in = self;
+    Unk_DllSkyTrip_vtable_0000DFCC *self_in = self;
     sub_DllSkyTrip_000002E8(self->m_74, &position);
     {
         f32 *g_24 = &self_in->m_pos.y;
         Unk_DllSkyTrip_vtable_0000DFCC * self_in_3 = self;
-        rate = (Distance(position, self_in->m_pos.x, (*g_24), self_in->m_pos.z) - nearDist) / (farDist - nearDist);
+        f32 rate = (Distance(position, self_in->m_pos.x, (*g_24), self_in->m_pos.z) - nearDist) / (farDist - nearDist);
         if (rate < 0.0f) {
             rate = 0.0f;
         } else if (rate > 1.0f) {
@@ -63,9 +60,8 @@ extern "C" void sub_DllSkyTrip_0000C0A8(Unk_DllSkyTrip_vtable_0000DFCC *self) {
         Vec3 * r_ = sub_DllSkyTrip_000081C8(&view, &view);
         Vec3 toSelf = MakeVec3(self_in->m_pos.x - position.x, self_in->m_pos.z - position.z, self_in->m_pos.y - position.y);
         sub_DllSkyTrip_000081C8(r_, &toSelf);
-        side = 1.0f - fabsf(Dot(view, toSelf));
-        if (!(view.x * toSelf.z - toSelf.x * view.z < 0.0f)) {
-        } else {
+        f32 side = 1.0f - fabsf(Dot(view, toSelf));
+        if (view.x * toSelf.z - toSelf.x * view.z < 0.0f) {
             side = -side;
         }
         sub_DllSkyTrip_000008B8(self_in->m_8c, 0, self_in->m_90, invRate);

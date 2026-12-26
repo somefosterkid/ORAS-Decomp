@@ -48,8 +48,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -107,12 +105,13 @@ extern "C" s32 sub_DllBattle_0000BFF8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (M2C_FIELD(temp_r4, u8 *, 2) == 0) {
             temp_r3 = M2C_FIELD(temp_r4, u16 *, 0);
             temp_r2 = temp_r7 - 1;
+            u8 *ha = src + 1;
             temp_r6 = temp_r3 + temp_r2;
             if (temp_r6 > 0xC00U) {
                 M2C_FIELD(temp_r4, u8 *, 2) = 1U;
             } else {
                 int k60 = 4;
-                { u8 * ha = src + 1; sub_DllBattle_00000430(temp_r4 + k60 + temp_r3, ha, temp_r2, M2C_FIELD(temp_r4, u16 *, 0)); }
+                sub_DllBattle_00000430(temp_r4 + k60 + temp_r3, ha, temp_r2, M2C_FIELD(temp_r4, u16 *, 0));
                 M2C_FIELD(temp_r4, u16 *, 0) = (u16) temp_r6;
             }
         }

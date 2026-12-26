@@ -13,7 +13,7 @@ extern "C" s32 sub_DllSkyTrip_000004F0(u32 *guard);
 extern "C" void sub_DllSkyTrip_000004F8(u32 *guard);
 extern "C" s32 sub_DllSkyTrip_00006D14(void *a, f32 *b, f32 *c, f32 x, f32 z);
 extern "C" void sub_DllSkyTrip_00006F0C(Vec2f *out, Unk_DllSkyTrip_Flyer_00007130 *self);
-extern "C" void sub_DllSkyTrip_0000704C(const Unk_DllSkyTrip_Flyer_00007130 *self, Vec3 *v);
+extern "C" const Vec3 * sub_DllSkyTrip_0000704C(const Unk_DllSkyTrip_Flyer_00007130 *self, Vec3 *v);
 extern "C" void sub_DllSkyTrip_000081C8(Vec3 *out, const Vec3 *v);
 extern "C" void sub_DllSkyTrip_0000751C(Unk_DllSkyTrip_Flyer_00007130 *self);
 
@@ -88,23 +88,22 @@ static __forceinline void ScaleTo(Vec3 *out, const Vec3 *v, const f32 &s)
 
 static inline void Advance(Unk_DllSkyTrip_Flyer_00007130 *self)
 {
-    AddAssign(self->m_c, Scale(self->m_88, self->m_60));
+    {
+        Vec3 &v = self->m_c;
+        const Vec3 &d = Scale(self->m_88, self->m_60);
+    v.x += d.x;
+    v.y += d.y;
+    v.z += d.z;
+    }
 }
 
+static __forceinline void Piece1(const f32 kept1) { if ( ! ( data_DllSkyTrip_00011410 [ 2 ] & 1 ) && sub_DllSkyTrip_000004F0 ( & data_DllSkyTrip_00011418 ) != 0 ) { data_DllSkyTrip_00000000 [ 0 ] . Set ( 0.0f , 0.0f , 0.0f ) ; data_DllSkyTrip_00000000 [ 1 ] . Set ( kept1 , 0.0f , 0.0f ) ; data_DllSkyTrip_00000000 [ 2 ] . Set ( - 1.0f , 0.0f , 0.0f ) ; data_DllSkyTrip_00000000 [ 3 ] . Set ( 0.0f , 0.0f , kept1 ) ; data_DllSkyTrip_00000000 [ 4 ] . Set ( 0.0f , 0.0f , - 1.0f ) ; data_DllSkyTrip_00000000 [ 5 ] . Set ( 0.7f , 0.0f , 0.7f ) ; data_DllSkyTrip_00000000 [ 6 ] . Set ( 0.7f , 0.0f , - 0.7f ) ; data_DllSkyTrip_00000000 [ 7 ] . Set ( - 0.7f , 0.0f , 0.7f ) ; data_DllSkyTrip_00000000 [ 8 ] . Set ( - 0.7f , 0.0f , - 0.7f ) ; sub_DllSkyTrip_000004F8 ( & data_DllSkyTrip_00011418 ) ; } }
 extern "C" void sub_DllSkyTrip_00007130(Unk_DllSkyTrip_Flyer_00007130 *self)
 {
-    if (!(data_DllSkyTrip_00011410[2] & 1) && sub_DllSkyTrip_000004F0(&data_DllSkyTrip_00011418) != 0) {
-        data_DllSkyTrip_00000000[0].Set(0.0f, 0.0f, 0.0f);
-        data_DllSkyTrip_00000000[1].Set(1.0f, 0.0f, 0.0f);
-        data_DllSkyTrip_00000000[2].Set(-1.0f, 0.0f, 0.0f);
-        data_DllSkyTrip_00000000[3].Set(0.0f, 0.0f, 1.0f);
-        data_DllSkyTrip_00000000[4].Set(0.0f, 0.0f, -1.0f);
-        data_DllSkyTrip_00000000[5].Set(0.7f, 0.0f, 0.7f);
-        data_DllSkyTrip_00000000[6].Set(0.7f, 0.0f, -0.7f);
-        data_DllSkyTrip_00000000[7].Set(-0.7f, 0.0f, 0.7f);
-        data_DllSkyTrip_00000000[8].Set(-0.7f, 0.0f, -0.7f);
-        sub_DllSkyTrip_000004F8(&data_DllSkyTrip_00011418);
-    }
+            f32 angle;
+            f32 dot;
+    const f32 kept1 = 1.0f;
+    Piece1(kept1);
     switch (self->m_2) {
     case 0:
         {
@@ -115,14 +114,14 @@ extern "C" void sub_DllSkyTrip_00007130(Unk_DllSkyTrip_Flyer_00007130 *self)
             self->m_85 = 0xD;
             self->m_88 = data_DllSkyTrip_00000000[sub_DllSkyTrip_00006D14(self->m_164, &outA, &outB, self->m_c.x, self->m_c.z)];
             Vec3 front;
-            front.Set(0.0f, 0.0f, 1.0f);
-            sub_DllSkyTrip_0000704C(self, &front);
+            front.Set(0.0f, 0.0f, kept1);
+            const Vec3 * r_ = sub_DllSkyTrip_0000704C(self, &front);
             front.y = 0.0f;
-            sub_DllSkyTrip_000081C8(&front, &front);
+            sub_DllSkyTrip_000081C8(&front, r_);
             Vec3 back = Negate(self->m_88);
-            f32 dot = back.x * front.x + back.y * front.y + back.z * front.z;
+            dot = back.x * front.x + back.y * front.y + back.z * front.z;
             f32 side = back.x * front.z - back.z * front.x;
-            f32 angle = sub_DllSkyTrip_000002D0(dot);
+            angle = sub_DllSkyTrip_000002D0(dot);
             self->m_94 = self->m_28;
             self->m_98 = side > 0.0f ? self->m_94 + angle : self->m_94 - angle;
             self->m_60 = 50.0f;

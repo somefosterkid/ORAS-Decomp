@@ -93,7 +93,8 @@ extern "C" s32 sub_main_0050D2CC(s32, s32, u16, u16, int, int);
 
 
 extern "C" void sub_main_0034F724(u8 *arg0, u8 **arg1, u32 arg2, u32 arg3) {
-    u32 arg3_c = arg3;
+  u8 * arg0_l = arg0;
+    
     s32 sp8[8];
     u16 *sp8h = reinterpret_cast<u16 *>(sp8);
     u8 *temp_r0;
@@ -103,13 +104,13 @@ extern "C" void sub_main_0034F724(u8 *arg0, u8 **arg1, u32 arg2, u32 arg3) {
         sub_main_0011F074(0, 0, 0);
     }
     temp_r0 = M2C_FIELD(*arg1, u8 *(**)(u8 **, u32), 0x28)(arg1, arg2);
-    if ((u32) (M2C_FIELD(temp_r0, s32 *, 0x30) & 3) <= arg3_c) {
+    if ((u32) (M2C_FIELD(temp_r0, s32 *, 0x30) & 3) <= arg3) {
         sub_main_0011F074(0, 0, 0);
     }
     // named address of the record: used by the first copy and the call (game keeps 'add r1,sp,#8' live)
-    temp_r0_3 = M2C_FIELD(arg0, u8 **, 8);
-    CopyBlockTo<f32, 8>(reinterpret_cast<f32 *>(sp8), reinterpret_cast<const f32 *>(M2C_FIELD(temp_r0, Unk_main_Obj34P *, 0).Get34() + (arg3_c << 5)));
-    sp8[0] = M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), s32 *, 8);
+    temp_r0_3 = M2C_FIELD(arg0_l, u8 **, 8);
+    CopyBlockTo<f32, 8>(reinterpret_cast<f32 *>(sp8), reinterpret_cast<const f32 *>(M2C_FIELD(temp_r0, Unk_main_Obj34P *, 0).Get34() + (arg3 << 5)));
+    sp8[0] = M2C_FIELD(M2C_FIELD(arg0_l, u8 **, 8), s32 *, 8);
     sp8[1] = M2C_FIELD(temp_r0_3, s32 *, 0xC);
     sp8h[4] = M2C_FIELD(temp_r0_3, u16 *, 0x10);
     sp8h[5] = M2C_FIELD(temp_r0_3, u16 *, 0x12);
@@ -117,11 +118,11 @@ extern "C" void sub_main_0034F724(u8 *arg0, u8 **arg1, u32 arg2, u32 arg3) {
     sp8h[7] = M2C_FIELD(temp_r0_3, u16 *, 0x16);
     sp8[4] = (0xF00 & (M2C_FIELD(temp_r0_3, u8 *, 0x18) << 8)) | (sp8[4] & ~0xF00);
     sub_main_00325A64(sp8);
-    CopyBlockTo<f32, 8>(reinterpret_cast<f32 *>(M2C_FIELD(temp_r0, Unk_main_Obj34P *, 0).Get34() + (arg3_c << 5)), reinterpret_cast<const f32 *>(sp8));
+    CopyBlockTo<f32, 8>(reinterpret_cast<f32 *>(M2C_FIELD(temp_r0, Unk_main_Obj34P *, 0).Get34() + (arg3 << 5)), reinterpret_cast<const f32 *>(sp8));
     M2C_FIELD(temp_r0, u8 *, 0x4D) = (u8) (M2C_FIELD(temp_r0, u8 *, 0x4D) & 0xFB);
-    temp_r0_5 = M2C_FIELD(arg0, u8 **, 8);
+    temp_r0_5 = M2C_FIELD(arg0_l, u8 **, 8);
     u16 *half = reinterpret_cast<u16 *>(temp_r0_5 + 0x10);
-    sub_main_00142C0C(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(temp_r0_5, s32 *, 0x30));
-    s32 arg1_125 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), s32 *, 0x20);
-    sub_main_0050D2CC(M2C_FIELD(arg0, s32 *, 0xC), arg1_125, half[0], half[1], 0x8056, 8);
+    sub_main_00142C0C(M2C_FIELD(arg0_l, s32 *, 0xC), M2C_FIELD(temp_r0_5, s32 *, 0x30));
+    s32 arg1_125 = M2C_FIELD(M2C_FIELD(arg0_l, u8 **, 8), s32 *, 0x20);
+    { s32 arg4_4 = 0x8056; s32 arg4_5 = 8; sub_main_0050D2CC(M2C_FIELD(arg0_l, s32 *, 0xC), arg1_125, half[0], half[1], arg4_4, arg4_5); }
 }

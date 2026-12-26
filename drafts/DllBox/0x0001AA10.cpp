@@ -42,8 +42,7 @@ extern "C" void sub_DllBox_0001AA10(Unk_DllBox_0001AA10_Owner *self, u32 page, U
     u16 y;
     u16 x;
     Unk_DllBox_0001AA10_Entry *entries = sub_DllBox_00012938(sel, 0);
-    Unk_DllBox_0001AA10_Owner *self_in = self;
-    Unk_DllBox_0001AA10_Owner * self_in_self = self_in;
+    Unk_DllBox_0001AA10_Owner * self_in_self = self;
     if (page == 0xff) {
         count = sub_DllBox_000003D8(disp->m_08, sink);
     } else {
@@ -51,12 +50,11 @@ extern "C" void sub_DllBox_0001AA10(Unk_DllBox_0001AA10_Owner *self, u32 page, U
     }
     for (i = 0; i < count; i++) {
         sub_DllBox_000132B4(disp, sink, page, i);
-        Step1(sink, i, self_in, entries);
+        Step1(sink, i, self, entries);
     }
     Unk_DllBox_0001AA10_Entry *extra = sub_DllBox_00012938(sel, 3);
     for (i = 0; i < sub_DllBox_000001B0(disp->m_00); i++) {
-        Unk_DllBoxDispatch * arg1_0 = disp;
-        sub_DllBox_000132B4(arg1_0, sink, page, i + 0x1e);
+        sub_DllBox_000132B4(disp, sink, page, i + 0x1e);
         if (sub_DllBox_00000180(sink) == 0) {
             sub_DllBox_000001B8(self_in_self->m_04, 2, extra[i].m_0, 1);
         }

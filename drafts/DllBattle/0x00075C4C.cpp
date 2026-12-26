@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllBattle_000003A8(...);
 
 //! DllBattle:0x00075C4C sub_DllBattle_00075C4C
-extern "C" s32 sub_DllBattle_00075C4C(s32 unused, u32 arg1, s32 arg2, s32 arg0) {
+extern "C" s32 sub_DllBattle_00075C4C(s32 arg2, u32 arg1, s32 arg0, s32 unused) {
     u32 arg1_c = arg1;
     s32 arg0_c = arg0;
     s32 arg2_c53;

@@ -119,6 +119,9 @@ static __forceinline void Step2(u8 *arg0, u8 *temp_r0_7) {
             }
 }
 static __forceinline void Call1(u8 * const &a0, s32 * const &a1) { sub_DllField_00083FE8(a0, a1); }
+static __forceinline void Piece1(u8 *temp_r8, Vec3 sp0) { { Vec3 * at_4 = & M2C_FIELD ( temp_r8 , Vec3 * , 0x2AC ) ; * at_4 = sp0 ; } }
+static __forceinline void Piece2(Vec3 sp0, u8 *temp_r8_1f4) { Step1(sp0, temp_r8_1f4); }
+static __forceinline u8 * Value1(u8 *temp_r5_1) { u8 *r = temp_r5_1 + 0xE90; return r; }
 extern "C" void sub_DllField_00041BF4(u8 *arg0) {
     u8 * arg0_self = arg0;
     Vec3 sp0;
@@ -151,7 +154,7 @@ extern "C" void sub_DllField_00041BF4(u8 *arg0) {
     u32 val = (u32) M2C_FIELD(temp_r6, u32 *, 0x294);
     if (!(val <= 0U)) {
         do {
-            u8 *temp_r5_e90 = temp_r5 + 0xE90;
+            u8 *temp_r5_e90 = Value1(temp_r5);
             temp_r0 = M2C_FIELD((M2C_FIELD(temp_r5_e90, s32 *, 0x0) + (var_r4 * 4)), u8 **, 0);
             if (temp_r0 != 0) {
                 temp_r1 = M2C_FIELD(temp_r0, u8 *, 0x251);
@@ -209,7 +212,10 @@ block_13:
                 } else {
                     var_r0 = 0;
                 }
-                sp0 = M2C_FIELD(var_r0, Vec3 *, 0);
+                {
+                    s32 arg1_2 = 0;
+                    sp0 = M2C_FIELD(var_r0, Vec3 *, arg1_2);
+                }
                 Call1(temp_r8, &sp10);
                 if (M2C_FIELD(spC, u8 *, 0xD8) == 0) {
                     goto block_33;
@@ -225,10 +231,7 @@ block_13:
                 }
 block_26:
                 M2C_FIELD(temp_r8, s8 *, 0x29C) = 1;
-                {
-                    Vec3 *at_4 = &M2C_FIELD(temp_r8, Vec3 *, 0x2AC);
-                    *at_4 = sp0;
-                }
+                Piece1(temp_r8, sp0);
 block_27:
                 sub_DllField_00083DFC(temp_r8, temp_sb);
             }
@@ -245,7 +248,7 @@ block_29: ;
         return;
 block_33:
         u8 *temp_r8_1f4 = temp_r8 + 0x1F4;
-        Step1(sp0, temp_r8_1f4);
+        Piece2(sp0, temp_r8_1f4);
         goto block_27;
     }
 loop_38:

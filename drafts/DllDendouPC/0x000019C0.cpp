@@ -100,9 +100,10 @@ extern "C" void sub_DllDendouPC_000019C0(Unk_DllDendouPC_flow_000007CC_A0 *arg0,
     u8 * temp_r5_2;
     u8 ** temp_r4;
     temp_r4 = M2C_FIELD(((u8 *)arg0), u8 ***, 0x28);
+    u8 **temp_r4_s = temp_r4;
     u16 * temp_r5 = (u16 *) (sub_DllDendouPC_000001B8(arg0->m_10, arg0->m_16) + (arg1 * 0x48));
     {
-        sub_DllDendouPC_000013A0(*temp_r4, temp_r5, *temp_r4);
+        sub_DllDendouPC_000013A0(*temp_r4_s, temp_r5, *temp_r4);
     }
     temp_r5_2 = *temp_r4;
     if (*temp_r5 == ((bool) false)) {

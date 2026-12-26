@@ -4,7 +4,7 @@
 #include "DllField/Unk_DllField_0002A444.h"
 
 extern "C" void sub_DllField_00000330(u32 a, u32 b, u32 c);
-extern "C" void sub_DllField_00000B70(f32 *s, f32 *c, f32 idx);
+extern "C" void sub_DllField_00000B70(f32 *s, f32 idx, f32 *c);
 extern "C" void sub_DllField_00000FB8(Unk_ApproachPointPair *self, f32 a, f32 b);
 extern "C" void sub_DllField_00001180(f32 (*mtx)[3], const Vec3 *rot);
 extern "C" void sub_DllField_000019C0(Unk_DllField_0002A444_Obj *self, const Vec3 *v);
@@ -37,7 +37,7 @@ static __forceinline void Unk_HalfSize(f32 &halfW, f32 &halfH, const Unk_DllFiel
     }
     f32 s;
     f32 c;
-    sub_DllField_00000B70(&s, &c, fovy * 0.5f * 40.743664f);
+    sub_DllField_00000B70(&s, fovy * 0.5f * 40.743664f, &c);
     halfH = s / c * dist;
     halfW = halfH * aspect;
 }
@@ -47,6 +47,7 @@ extern "C" void sub_DllField_0002A444(Unk_DllField_0002A444_Obj *self, Unk_DllFi
     Unk_DllField_0002A444_Target *target, const Vec3 *look, Unk_DllField_0002A444_Param *param, s32 arg6, s32 arg7,
     f32 halfW, f32 halfH, f32 dt)
 {
+    Unk_DllField_0002A444_Target *target_c = target;
     const Unk_DllField_0002A444_Range *range = &param->m_44;
     sub_DllField_00001180(self->m_54, &view->m_34);
     if (arg7 != 0) {
@@ -71,13 +72,18 @@ extern "C" void sub_DllField_0002A444(Unk_DllField_0002A444_Obj *self, Unk_DllFi
             self->m_38.x = -self->m_38.x;
         } else {
             if (param->m_92 == 1) {
-                Unk_DllField_0002A444_Actor *actor = target->m_0;
+                Unk_DllField_0002A444_Actor *actor = target_c->m_0;
                 if (actor->m_9e != 3 || actor->Get7C3() == 1) {
                     keep = false;
                 }
             }
-            if (target->m_4c.x * self->m_54[0][0] + target->m_4c.y * self->m_54[1][0] + target->m_4c.z * self->m_54[2][0] < ((f32) (prev == 0.0f ? 0.0f : (prev > 0.0f ? -0.342020154f : 0.342020154f)))) {
+            Unk_DllField_0002A444_Target *target_in1 = target_c;
+            Unk_DllField_0002A444_Target *target_c_in1 = target_c;
+            Unk_DllField_0002A444_Target *target_c_in1_in1 = target_c_in1;
+            if (!(!(self->m_54[0][0] * target_c_in1->m_4c.x + target_c_in1_in1->m_4c.y * self->m_54[1][0] + target_in1->m_4c.z * self->m_54[2][0] < ((f32) (prev == 0.0f ? 0.0f : (prev > 0.0f ? -0.342020154f : 0.342020154f)))))) {
                 self->m_38.x = -self->m_38.x;
+            }
+            else {
             }
         }
         if (self->m_38.x * prev < 0.0f) {

@@ -15,7 +15,7 @@ const Vec3 *sub_DllField_00000B78(u8 dir);
 extern const s8 data_DllField_000F1002[2];
 }
 
-static __forceinline bool sDllField_SlideBlocked(Unk_DllField_vtable_0010A848 *self, FieldSlideHit *in, s32 *res) {
+static __forceinline bool sDllField_SlideBlocked(Unk_DllField_vtable_0010A848 *self, FieldSlideHit *const &in, s32 *res) {
     u8 dir = sub_DllField_00000C30(self->m_c);
     if (in->m_0 != 9) {
         if (in->m_0 != dir && in->m_19 == 0) {
@@ -29,11 +29,13 @@ static __forceinline bool sDllField_SlideBlocked(Unk_DllField_vtable_0010A848 *s
 }
 
 extern "C" s32 sub_DllField_000773B8(Unk_DllField_vtable_0010A848 *self, FieldSlideHit *in, FieldSlideHit *out) {
+    Unk_DllField_vtable_0010A848 *self_s = self;
     s32 res2;
+    int kHeld2 = 2;
     for (;;) {
         if (in->m_0 == 9) {
             s32 r9;
-            if (sDllField_SlideBlocked(self, in, &r9)) {
+            if (sDllField_SlideBlocked(self_s, in, &r9)) {
                 return r9;
             }
             continue;
@@ -41,23 +43,25 @@ extern "C" s32 sub_DllField_000773B8(Unk_DllField_vtable_0010A848 *self, FieldSl
         {
             Unk_F36Pair34 ctx;
             s32 found;
-            s32 kind;
             FieldSlideHit hit;
             s32 res;
             Unk_DllField_vtable_0010A848 * self_in = self;
             sub_DllField_00090314(&ctx, ((FieldSlideOwnerData *) (self_in->m_34->m_10c))->m_7c, ((FieldSlideOwnerData *) (self_in->m_34->m_10c)));
-            kind = 0;
-            s32 r = sub_DllField_00064698(self, in->m_0, &found, &ctx, &kind, 2);
+            s32 kind = 0;
+            s32 r = sub_DllField_00064698(self, in->m_0, &found, &ctx, &kind, kHeld2);
             hit = *in;
-            res = sub_DllField_000644B8(self, r, &ctx, found, in, in->m_0, kind, 2, &hit, in);
-            if (res == 4) {
+            s32 r_in = r;
+            res = sub_DllField_000644B8(self, r_in, &ctx, found, in, in->m_0, kind, 2, &hit, in);
+            switch (res) {
+            case 4:
                 for (u32 i = 0; i < 2; i++) {
-                    u8 dir = sub_DllField_000020D8(in->m_0, data_DllField_000F1002[i]);
+                    u32 r_ = sub_DllField_000020D8(in->m_0, data_DllField_000F1002[i]);
+                    u8 dir = r_;
                     u8 dir_in = dir;
                     s32 r2 = sub_DllField_00064698(self, dir_in, &found, &ctx, &out->m_20, 1);
                     out->m_0 = dir;
                     out->m_8 = *sub_DllField_00000B78(dir);
-                    res2 = sub_DllField_000644B8(self, r2, &ctx, found, out, out->m_0, out->m_20, 2, out, in);
+                    res2 = sub_DllField_000644B8(self, r_, &ctx, found, out, out->m_0, out->m_20, 2, out, in);
                     if (res2 != 4) {
                         return res2;
                     }

@@ -118,7 +118,7 @@ extern "C" void sub_main_0040D55C(Unk_main_0040D55C *self)
                             sub_main_004E6BD8(src, nameC, len);
                             sub_main_00411624(entry->m_08, 4, nameC);
                             entry->m_state = 2;
-                            entry->m_flag = 1;
+                            int const &c0 = 1; entry->m_flag = c0;
                             update = true;
                         }
                     }

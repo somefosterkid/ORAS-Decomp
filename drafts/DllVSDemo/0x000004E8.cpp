@@ -116,7 +116,7 @@ extern "C" void sub_DllVSDemo_000004E8(u8 *arg0) {
     var_r0 = sub_DllVSDemo_000001A0(0x80, M2C_FIELD(arg0, Unk_main_Heap **, 0x10));
     if (!(var_r0 == 0)) {
         temp_r6 = arg0 + 0xC;
-        temp_r0 = sub_DllVSDemo_000001A8(var_r0, temp_r6, 0, 0);
+        { u8 * rc = sub_DllVSDemo_000001A8(var_r0, temp_r6, 0, 0); temp_r0 = rc; }
         M2C_FIELD(temp_r0, s32 **, 0) = &data_DllVSDemo_000034F8;
         M2C_FIELD(temp_r0, u8 **, 0x74) = (u8 *) ((s32 *)((u8 *)(&data_DllVSDemo_000034F8) + 0x44));
         M2C_FIELD((temp_r0 + 0x74), s32 *, 4) = 0;
@@ -125,13 +125,18 @@ extern "C" void sub_DllVSDemo_000004E8(u8 *arg0) {
         sub_DllVSDemo_000001B8(temp_r0, temp_r6, 1);
         u8 * temp_r6_in = temp_r6;
         sp1C = 8;
-        { s32 *rt_0 = &M2C_FIELD(&sp14, s32 *, 0); rt_0[0] = 0x11; rt_0[1] = 0; }
+        {
+            s32 *rt_0 = &M2C_FIELD(&sp14, s32 *, 0);
+            rt_0[0] = 0x11;
+            rt_0[1] = 0;
+        }
         {
             u8 * temp_r0_in = temp_r0;
             const s32 &k = 3;
             s32 val = 1;
             s32 val_2 = 8;
-            sub_DllVSDemo_000001C0(temp_r0_in, temp_r6_in, 0, 5, (s32 *)((u8 *)(&data_DllVSDemo_00003150) - 0x90), k, &data_DllVSDemo_00003150, 5, 0x11, val, 0, val_2);
+            s32 val_3 = 0x90;
+            sub_DllVSDemo_000001C0(temp_r0_in, temp_r6_in, 0, 5, (s32 *)((u8 *)(&data_DllVSDemo_00003150) - val_3), k, &data_DllVSDemo_00003150, 5, 0x11, val, 0, val_2);
         }
         sub_DllVSDemo_000001C8(temp_r0, temp_r0 + 0x74);
         var_r0 = temp_r0;
@@ -139,7 +144,7 @@ extern "C" void sub_DllVSDemo_000004E8(u8 *arg0) {
     M2C_FIELD(arg0, u8 **, 4) = var_r0;
     M2C_FIELD(var_r0, u8 **, 0x78) = arg0;
     u8 * arg0_c = arg0;
-    temp_r1 = M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0x28), u8 *, 1);
+    { u8 rc = M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0x28), u8 *, 1); temp_r1 = rc; }
     switch (temp_r1) {
     case 0:
     case 2:

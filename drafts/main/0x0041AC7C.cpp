@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x0041AC7C sub_main_0041AC7C
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -171,6 +170,15 @@ extern s32 data_005DF124;
 extern u8 data_005F3CB8;
 
 static __forceinline void Piece1(u8 *var_r6_in_2, u8 *arg1, s32 val1) { if ( M2C_FIELD ( var_r6_in_2 , s32 * * , 0x14 ) == 0 ) { M2C_FIELD ( var_r6_in_2 , s32 * * , 0x14 ) = sub_main_0012BAFC ( M2C_FIELD ( M2C_FIELD ( arg1 , u8 * * , 0x14 ) , s32 * , 4 ) , 4 ) ; M2C_FIELD ( ( var_r6_in_2 + 0x14 ) , s32 * , 4 ) = val1 ; } }
+static __forceinline void Piece2(u8 *arg1, s32 **var_r0_2, u8 *arg0) { sub_main_00108D40 ( M2C_FIELD ( arg1 , void * * , 0x18 ) , var_r0_2 ) ; M2C_FIELD ( arg0 , u8 * , 0x1C ) = ( u8 ) M2C_FIELD ( arg0 , u8 * , 0x4D ) ; }
+static __forceinline s32 ** Step1(s32 **var_r0_3, void *temp_sb_2) {
+    if (var_r0_3 != 0) {
+                s32 ** arg5_0 = var_r0_3;
+                var_r0_3 = _ZN24Unk_main_vtable_005D47C0C1EPv(arg5_0, sub_main_0012BC9C(temp_sb_2));
+                *var_r0_3 = &data_005DF124;
+            }
+    return var_r0_3;
+}
 extern "C" s32 sub_main_0041AC7C(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     u8 sp0;
     s32 **temp_r0_3;
@@ -205,7 +213,7 @@ extern "C" s32 sub_main_0041AC7C(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     u8 *temp_r7;
     u8 *var_r6;
     u8 *var_r7;
-    temp_r0 = M2C_FIELD(arg0, u32 *, 0x18);
+    { u32 rc = M2C_FIELD(arg0, u32 *, 0x18); temp_r0 = rc; }
     switch (temp_r0) {
     case 0:
         goto sw0_0;
@@ -258,7 +266,7 @@ sw0_0:
     var_r0 = 1;
     goto block_85;
 sw0_1:
-    temp_r6 = M2C_FIELD(arg1, s32 *, 0x1C);
+    { s32 rc = M2C_FIELD(arg1, s32 *, 0x1C); temp_r6 = rc; }
     temp_r0_2 = sub_main_001E7BB4(temp_r6);
     if (temp_r0_2 == 0) {
         goto block_27;
@@ -280,12 +288,13 @@ block_27:
             M2C_FIELD(var_r7, u8 **, 0x1C) = temp_r6_2;
             M2C_FIELD(var_r7, s32 *, 0x10) = temp_r8;
             sub_main_003AB610(temp_r6_2, var_r7);
-            var_r0_2 = sub_main_001235A8(0x18, sub_main_0012BC9C(M2C_FIELD(arg1, void **, 0x18)));
+            { s32 ** rc = sub_main_001235A8(0x18, sub_main_0012BC9C(M2C_FIELD(arg1, void **, 0x18))); var_r0_2 = rc; }
             if (var_r0_2 == 0) {
                 goto block_39;
             }
 block_33:
-            var_r0_2 = _ZN24Unk_main_vtable_005D47C0C1EPv(var_r0_2, sub_main_0012BC9C(M2C_FIELD(arg1, void **, 0x18)));
+            s32 ** arg4_0 = var_r0_2;
+            var_r0_2 = _ZN24Unk_main_vtable_005D47C0C1EPv(arg4_0, sub_main_0012BC9C(M2C_FIELD(arg1, void **, 0x18)));
             *var_r0_2 = &data_005DF124;
             goto block_39;
 sw0_2:
@@ -306,8 +315,7 @@ sw0_2:
                     goto block_33;
                 }
 block_39:
-                sub_main_00108D40(M2C_FIELD(arg1, void **, 0x18), var_r0_2);
-                M2C_FIELD(arg0, u8 *, 0x1C) = (u8) M2C_FIELD(arg0, u8 *, 0x4D);
+                Piece2(arg1, var_r0_2, arg0);
                 sub_main_0019C108(var_r7, arg0 + 0x1C);
                 var_r0 = 3;
                 goto block_85;
@@ -332,13 +340,9 @@ block_39:
             sub_main_003AB610(temp_r7, var_r6);
             temp_sb_2 = M2C_FIELD(arg1, void **, 0x18);
             var_r0_3 = sub_main_001235A8(0x18, sub_main_0012BC9C(temp_sb_2));
-            if (var_r0_3 != 0) {
-                var_r0_3 = _ZN24Unk_main_vtable_005D47C0C1EPv(var_r0_3, sub_main_0012BC9C(temp_sb_2));
-                *var_r0_3 = &data_005DF124;
-            }
+            var_r0_3 = Step1(var_r0_3, temp_sb_2);
             sub_main_00108D40(temp_sb_2, var_r0_3);
-            u8 * var_r6_in_2 = var_r6;
-            Piece1(var_r6_in_2, arg1, 1);
+            Piece1(var_r6, arg1, 1);
             {
                 u8 * var_r6_in = var_r6;
                 if (!((u32) M2C_FIELD(var_r6_in, u32 *, 0x18) > 0U)) {
@@ -468,12 +472,14 @@ sw0_13:
             }
             goto block_85;
 sw0_15:
-            u8 * val = (u8 *) (arg0 + 0x4F);
             temp_r5_2 = M2C_FIELD(arg1, u8 **, 0x14);
             M2C_FIELD(arg0, u8 *, 0x4F) = 0U;
             sub_main_0014E380();
             sub_main_0010AA20(sub_main_00117514(), 0);
-            M2C_FIELD(sub_main_00368048(temp_r5_2), u8 **, 0x54) = val;
+            {
+                u8 * *at = &M2C_FIELD(sub_main_00368048(temp_r5_2), u8 **, 0x54);
+                *at = ((u8 *) (arg0 + 0x4F));
+            }
             var_r0 = 0x10;
         }
 block_85:

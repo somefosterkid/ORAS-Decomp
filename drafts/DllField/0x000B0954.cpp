@@ -176,7 +176,7 @@ block_15:
         }
         break;
     case 2:
-        temp_r6 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xE8), u16 *, 0xF0);
+        { u8 * c50_0 = M2C_FIELD(arg0, u8 **, 0xE8); temp_r6 = M2C_FIELD(c50_0, u16 *, 0xF0); }
         if (M2C_FIELD(arg0, u16 *, 0xF0) != temp_r6) {
             temp_r5 = M2C_FIELD(arg0, u8 **, 0x134);
             if ((temp_r5 != 0) && (temp_r0_5 = M2C_FIELD(temp_r5, s32 *, 0x4C), (temp_r0_5 != 0))) {

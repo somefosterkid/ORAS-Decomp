@@ -126,7 +126,7 @@ extern "C" __softfp void sub_DllBattle_00067DD8(u8 *arg0, s32 arg1, s32 arg2, u8
 loop_1:
     for (;;) {
         temp_r1 = M2C_FIELD(arg3, u8 *, 0x70);
-        if ((u32) M2C_FIELD(arg3, u8 *, 0x6E) <= temp_r1) {
+        if ((u32) M2C_FIELD(arg0, u8 *, 0x6E) <= temp_r1) {
             break;
         }
         u8* a_2 = arg3;

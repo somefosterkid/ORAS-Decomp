@@ -86,36 +86,30 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" void sub_main_0047C6E0(s32 arg0, s32 arg1) {
     s32 sp0;
     s32 sp4;
-    s32 sp8;
     s32 spC;
-    s32 temp_r1;
-    s32 temp_r1_2;
     s32 temp_r2;
     s32 temp_r5;
-    s32 var_r0;
     s32 var_r4;
-    s32 var_r6;
     s32 var_r7;
-    s32 var_sb;
     s32 var_sl;
     var_sl = 0;
     sp4 = arg0;
     do {
-        var_sb = 0;
-        sp8 = var_sl * 5;
+        s32 var_sb = 0;
+        s32 sp8 = var_sl * 5;
         do {
             var_r7 = var_sb;
-            var_r0 = 0x40;
+            s32 var_r0 = 0x40;
             var_r4 = 8;
-            var_r6 = 0;
+            s32 var_r6 = 0;
             sp0 = var_sl;
             do {
                 temp_r5 = var_r4 * var_r4;
-                temp_r1 = temp_r5 * (var_r0 / var_r4);
+                s32 temp_r1 = temp_r5 * (var_r0 / var_r4);
                 spC = var_r7 % var_r4;
                 temp_r2 = sp0 / var_r4;
                 sp0 = sp0 % var_r4;
-                temp_r1_2 = (temp_r5 * (var_r7 / var_r4)) + (temp_r1 * temp_r2);
+                s32 temp_r1_2 = (temp_r5 * (var_r7 / var_r4)) + (temp_r1 * temp_r2);
                 var_r0 = var_r4;
                 var_r7 = spC;
                 var_r6 += temp_r1_2;
@@ -126,10 +120,11 @@ extern "C" void sub_main_0047C6E0(s32 arg0, s32 arg1) {
                     u16 *at_0 = &M2C_FIELD((arg1 + (var_r6 * 2)), u16 *, 0);
                     *at_0 = M2C_FIELD((sp4 + ((var_sb + (sp8 * 8)) * 2)), u16 *, 0);
                 }
+                var_sb += 1;
             } else {
                 M2C_FIELD((arg1 + (var_r6 * 2)), s16 *, 0) = 0;
+                var_sb += 1;
             }
-            var_sb += 1;
         } while ((u32) var_sb < 0x40U);
         var_sl += 1;
     } while ((u32) var_sl < 0x40U);

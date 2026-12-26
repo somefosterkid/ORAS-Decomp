@@ -19,8 +19,9 @@ static inline ResTextureMapperData *Mapper(ResMode &sampler) {
 
 static inline void *TexelAddress(ResImageBufferData *image) {
     u8 *address = (u8 *)image->m_LocationAddress;
+    u8 *address_s = address;
     if (address != 0) {
-        return address;
+        return address_s;
     }
     return At(image->m_Data);
 }

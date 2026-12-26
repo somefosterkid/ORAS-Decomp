@@ -89,6 +89,11 @@ extern s32 data_005F3DA4;
 extern s32 data_0062FA50;
 extern s32 data_0062FAB0;
 
+static __forceinline void Piece1(s32 *temp_r0_3, f32 val1, f32 val1_1, f32 val1_2) {
+ { float k1 = val1 ;  float k3 = val1_2 ; 
+float k2 = val1_1 ;
+Vec3SetT < f32 > ( & M2C_FIELD ( temp_r0_3 , Vec3 * , 4 ) , k1 , k2 , k3 ) ; } 
+}
 extern "C" void sub_main_004FED34(void) {
     s32 temp_r0_2;
     s32 temp_r1_2;
@@ -99,7 +104,8 @@ extern "C" void sub_main_004FED34(void) {
     s32 *temp_r0_6;
     s32 *temp_r0_7;
     u8 *temp_r1;
-    Vec3SetT<f32>(&M2C_FIELD(&data_0062FAB0, Vec3 *, 0), 0.7f, 0.7f, 1.0f);
+    f32 kept1 = 0.7f;
+    Vec3SetT<f32>(&M2C_FIELD(&data_0062FAB0, Vec3 *, 0), kept1, kept1, 1.0f);
     M2C_FIELD(&data_005F3DA4, u8 *, 0) = 0;
     M2C_FIELD(&data_005F3DA4, u8 *, 1) = 0;
     M2C_FIELD(&data_005F3DA4, u8 *, 2) = 0;
@@ -115,7 +121,10 @@ extern "C" void sub_main_004FED34(void) {
     temp_r1 = temp_r0 - 0x10;
     temp_r0_2 = M2C_FIELD(temp_r1, s32 *, 0xC);
     M2C_FIELD(temp_r1, s32 *, 0x43) = temp_r0_2;
-    M2C_FIELD(temp_r1, s32 *, 0x77) = temp_r0_2;
+    {
+        s32 *at_8 = &M2C_FIELD(temp_r1, s32 *, 0x77);
+        *at_8 = temp_r0_2;
+    }
     M2C_FIELD(temp_r1, s32 *, 0xAB) = temp_r0_2;
     M2C_FIELD(temp_r1, s32 *, 0xDF) = temp_r0_2;
     M2C_FIELD(temp_r1, s32 *, 0x113) = temp_r0_2;
@@ -129,32 +138,29 @@ extern "C" void sub_main_004FED34(void) {
     M2C_FIELD(temp_r1, s32 *, 0x27F) = temp_r1_2;
     M2C_FIELD(temp_r1, s32 *, 0x2E7) = temp_r1_2;
     M2C_FIELD(temp_r1, s32 *, 0x2B3) = temp_r0_2;
+    const f32 kept4 = 0.5f;
     {
-        float k0 = 1.0f;
-        Vec3SetT<f32>(&M2C_FIELD(&data_0062FA50, Vec3 *, 0), k0, 0.5f, 0.0f);
+        Vec3SetT<f32>(&M2C_FIELD(&data_0062FA50, Vec3 *, 0), 1.0f, kept4, 0.0f);
     }
-    M2C_FIELD(&data_0062FA50, f32 *, 0xC) = 1.0f;
+    f32 kept2 = 1.0f;
+    M2C_FIELD(&data_0062FA50, f32 *, 0xC) = kept2;
     temp_r0_3 = (s32 *)((u8 *)(&data_0062FA50) + 0x10);
-    M2C_FIELD(&data_0062FA50, f32 *, 0x10) = 0.5f;
-    {
-        float k1 = 0.0f;
-        float k2 = 1.0f;
-        float k3 = 1.0f;
-        Vec3SetT<f32>(&M2C_FIELD(temp_r0_3, Vec3 *, 4), k1, k2, k3);
-    }
+    f32 kept3 = kept4;
+    M2C_FIELD(&data_0062FA50, f32 *, 0x10) = kept3;
+    Piece1(temp_r0_3, 0.0f, kept2, kept2);
     temp_r0_4 = (s32 *)((u8 *)(&data_0062FA50) + 0x20);
-    M2C_FIELD(&data_0062FA50, f32 *, 0x20) = 1.0f;
+    M2C_FIELD(&data_0062FA50, f32 *, 0x20) = kept2;
     {
-        float k4 = 0.5f;
-        Vec3SetT<f32>(&M2C_FIELD(temp_r0_4, Vec3 *, 4), k4, 1.0f, 1.0f);
+        float k4 = kept3;
+        Vec3SetT<f32>(&M2C_FIELD(temp_r0_4, Vec3 *, 4), k4, kept2, kept2);
     }
     temp_r0_5 = (s32 *)((u8 *)(&data_0062FA50) + 0x30);
     M2C_FIELD(&data_0062FA50, f32 *, 0x30) = 0.0f;
-    Vec3SetT<f32>(&M2C_FIELD(temp_r0_5, Vec3 *, 4), 1.0f, 0.5f, 1.0f);
+    Vec3SetT<f32>(&M2C_FIELD(temp_r0_5, Vec3 *, 4), kept2, kept3, kept2);
     temp_r0_6 = (s32 *)((u8 *)(&data_0062FA50) + 0x40);
-    M2C_FIELD(&data_0062FA50, f32 *, 0x40) = 1.0f;
-    Vec3SetT<f32>(&M2C_FIELD(temp_r0_6, Vec3 *, 4), 1.0f, 0.0f, 1.0f);
+    M2C_FIELD(&data_0062FA50, f32 *, 0x40) = kept2;
+    Vec3SetT<f32>(&M2C_FIELD(temp_r0_6, Vec3 *, 4), kept2, 0.0f, kept2);
     temp_r0_7 = (s32 *)((u8 *)(&data_0062FA50) + 0x50);
     M2C_FIELD(&data_0062FA50, f32 *, 0x50) = 0.0f;
-    Vec3SetT<f32>(&M2C_FIELD(temp_r0_7, Vec3 *, 4), 0.5f, 0.5f, 1.0f);
+    Vec3SetT<f32>(&M2C_FIELD(temp_r0_7, Vec3 *, 4), kept3, kept3, kept2);
 }

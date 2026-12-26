@@ -38,11 +38,12 @@ extern "C" void sub_main_003EAA3C(u8 *param_1,undefined1 param_2,undefined1 para
   *(undefined4 *)(param_1 + 0x30) = uVar6;
   *(undefined4 *)(param_1 + 0x34) = uVar7;
   *(undefined4 *)(param_1 + 0x38) = uVar8;
-  uVar2 = param_4[9];
-  uVar3 = param_4[10];
-  *(undefined4 *)(param_1 + 0x3c) = param_4[8];
-  *(undefined4 *)(param_1 + 0x40) = uVar2;
-  *(undefined4 *)(param_1 + 0x44) = uVar3;
+  uVar2 = param_4[8];
+  uVar3 = param_4[9];
+  uVar4 = param_4[10];
+  *(undefined4 *)(param_1 + 0x3c) = uVar2;
+  *(undefined4 *)(param_1 + 0x40) = uVar3;
+  *(undefined4 *)(param_1 + 0x44) = uVar4;
   uVar1 = sub_main_004D8984(*(uint *)(*(int *)(param_6 + 0x1c) + 0x28));
   *(uint *)(param_1 + 0x4c) = uVar1;
   return;

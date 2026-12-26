@@ -9,7 +9,7 @@ struct Unk_F36Pair34;
 
 extern "C" FieldMoveQuery *sub_DllField_0008F6EC(FieldMoveQuery *query, FieldMoveGrid *grid, FieldMoveMapData *map);
 extern "C" void sub_DllField_00090314(FieldMoveQuery *query, FieldMoveGrid *grid, FieldMoveMapData *map);
-extern "C" void sub_DllField_0008F50C(FieldMoveQuery *query, Unk_F36Pair34 *src);
+extern "C" Unk_F36Pair34 * sub_DllField_0008F50C(FieldMoveQuery *query, Unk_F36Pair34 *src);
 extern "C" s32 sub_DllField_0008F630(Unk_F36Pair34 *src, FieldMoveQuery *query);
 extern "C" s32 sub_DllField_00000E18(s32 dir);
 extern "C" s32 sub_DllField_00000E20(s32 dir);
@@ -34,13 +34,14 @@ extern "C" u32 sub_DllField_0008A8BC(FieldMoveActor *actor, s32 dir, Unk_F36Pair
     sub_DllField_0008F6EC(&q0, self->m_10c->m_7C, self->m_10c);
     sub_DllField_0008F6EC(&q1, self->m_10c->m_7C, self->m_10c);
     FieldMoveQuery *q2_at = &q2;
-    sub_DllField_0008F6EC(q2_at, self->m_10c->m_7C, self->m_10c);
+    FieldMoveGrid * arg4_1 = self->m_10c->m_7C;
+    sub_DllField_0008F6EC(q2_at, arg4_1, self->m_10c);
     sub_DllField_00090314(&base, self->m_10c->m_7C, self->m_10c);
     u32 a = 0;
     u32 b = 0;
     sub_DllField_0008F50C(&q0, src);
-    sub_DllField_0008F50C(&q1, src);
-    sub_DllField_0008F50C(q2_at, src);
+    Unk_F36Pair34 * r_ = sub_DllField_0008F50C(&q1, src);
+    sub_DllField_0008F50C(q2_at, r_);
     sub_DllField_0008F630(src, &base);
     s32 dx = sub_DllField_00000E18(dir);
     s32 dy = sub_DllField_00000E20(dir);
@@ -56,7 +57,8 @@ extern "C" u32 sub_DllField_0008A8BC(FieldMoveActor *actor, s32 dir, Unk_F36Pair
         sub_DllField_00090314(&from, self->m_10c->m_7C, self->m_10c);
         sub_DllField_00090314(&to, self->m_10c->m_7C, self->m_10c);
         sub_DllField_000754A0(&from, &q0, 0);
-        sub_DllField_0008F0B4(&to, &point);
+        FieldMoveQuery * arg5_0 = &to;
+        sub_DllField_0008F0B4(arg5_0, &point);
         if (sub_DllField_00001A98(actor, &from, &to) && id != -1) {
             result = sub_DllField_00076E58(self, &from, result, id, dir, point.m_4);
         }

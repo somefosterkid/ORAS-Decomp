@@ -96,22 +96,28 @@ static inline s8 Allowed(u8 k) {
     return 0;
 }
 extern "C" s32 sub_DllBattle_000762EC(u8 *arg0, s32 arg1, u8 *arg2) {
-  u8 *arg2_c = arg2;
-  s32 arg1_c = arg1;
-  u8 * arg2_l = arg2_c;
-  s32 arg1_l = arg1_c;
+    u8 *arg2_c = arg2;
+    s32 arg1_c = arg1;
+    u8 * arg2_l = arg2_c;
+    s32 arg1_l = arg1_c;
     u8 v = sub_DllBattle_0007A934(arg2_l, 0x11);
     s32 t = sub_DllBattle_0007A770(M2C_FIELD(arg2_l, u8 *, 0x19));
     u8 cur = M2C_FIELD(arg0, u8 *, 0x90);
     if (cur != t && ((t + 2) & 3) != cur) {
-        if (Allowed(M2C_FIELD(arg2_l, u8 *, 0x19)) == 0) v = 0;
+        if (Allowed(M2C_FIELD(arg2_l, u8 *, 0x19)) == 0) {
+            v = 0;
+        }
     }
-    for (u32 i = 0; i < 5; i++) {
+    u32 i = 0;
+    while (i < 5) {
         u16 *e = data_DllBattle_000DBE48[i];
         if (arg1_l == *(u8 *)e) {
             if (e[1] != 0 && (e[1] == v || (e[2] != 0 && (e[2] == v || (e[3] != 0 && (e[3] == v || (e[4] != 0 && e[4] == v))))))) {
                 return 1;
             }
+            i++;
+        } else {
+            i++;
         }
     }
     return 0;

@@ -49,6 +49,8 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
+static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
+static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -95,23 +97,26 @@ extern "C" s32 sub_DllField_0000E0D4(u8 *arg0, const void *arg1, u8 *arg2) {
                 s32 temp_r0 = M2C_FIELD((arg0 + (idx * 4)), s32 *, 0x84);
                 if (temp_r0 != 0) {
                     u8 *base = (u8 *) (temp_r0 + 0x3000 + 0x920);
-                    u8 *node = M2C_FIELD(base, u8 **, 4);
-                    while (node != (base + 4)) {
-                        if (M2C_FIELD(node, s32 *, -0x10) & 0x40000) {
-                            s32 first1 = M2C_FIELD(node, s32 *, -0x34);
-                            s32 first2 = M2C_FIELD(node, s32 *, -0x38);
-                              u8 *src = node - 0x40;
-                              s32 first3 = M2C_FIELD(src, s32 *, 0);
-                              s32 first4 = M2C_FIELD(src, s32 *, 4);
-                            rec_0.m_C = first1;
-                            rec_0.m_8 = first2;
-                            rec_0.m_0 = first3;
-                            if (sub_DllField_000006D8(arg1, (s32 *)&rec_0) != 0) {
-                                *arg2 = (u8) i;
-                                return 1;
+                    u8 *var_r4 = M2C_FIELD(base, u8 **, 4);
+                    const void * arg1_in = arg1;
+                    if (var_r4 != (base + 4)) {
+                        do {
+                            if (M2C_FIELD(var_r4, s32 *, -0x10) & 0x40000) {
+                                u8 *temp_r0_3 = var_r4 - 0x40;
+                                s32 first1 = M2C_FIELD(var_r4, s32 *, -0x38);
+                                s32 first2 = M2C_FIELD(temp_r0_3, s32 *, 0);
+                                rec_0.m_C = M2C_FIELD(var_r4, s32 *, -0x34);
+                                rec_0.m_8 = first1;
+                                s32 first3 = M2C_FIELD(temp_r0_3, s32 *, 4);
+                                rec_0.m_0 = first2;
+                                rec_0.m_4 = first3;
+                                if (sub_DllField_000006D8(arg1_in, (s32 *)&rec_0) != 0) {
+                                    *arg2 = (u8) i;
+                                    return 1;
+                                }
                             }
-                        }
-                        node = M2C_FIELD(node, u8 **, 0);
+                            var_r4 = M2C_FIELD(var_r4, u8 **, 0);
+                        } while (var_r4 != (base + 4));
                     }
                 }
             }

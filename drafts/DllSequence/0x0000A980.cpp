@@ -100,6 +100,7 @@ static inline void TwinHeld(s32 *sp8, int kHeld)
 }
 
 extern "C" void sub_DllSequence_0000A980(u8 *arg0) {
+    u8 *arg0_s = arg0;
     s32 sp8[4];
     u8 **temp_r0_2;
     u8 **var_r0;
@@ -115,14 +116,14 @@ extern "C" void sub_DllSequence_0000A980(u8 *arg0) {
     TwinHeld(sp8, 0);
     sp8[2] = 0;
     sp8[0] = 4;
-    M2C_FIELD(*(M2C_FIELD(arg0, u8 ***, 0x3C)), s32 (**)(u8 **, s32, s32, s32, s32, s32 *), 0x104)((M2C_FIELD(arg0, u8 ***, 0x3C)), M2C_FIELD((M2C_FIELD(arg0, u8 **, 0xC)), s32 *, 4), M2C_FIELD(((M2C_FIELD(arg0, u8 **, 0xC)) + 4), s32 *, 4), M2C_FIELD(arg0, s32 *, 0x38), 0, sp8 + 2);
-    M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x3C), s32 (**)(u8 **, s32), 0x48)(M2C_FIELD(arg0, u8 ***, 0x3C), 0);
-    sub_DllSequence_00000478(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), void **, 0xC), M2C_FIELD(arg0, u8 ***, 0x3C), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0x1C));
-    if (M2C_FIELD(arg0, s32 *, 0x34) == -1) {
-        M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0x18);
+    M2C_FIELD(*(M2C_FIELD(arg0, u8 ***, 0x3C)), s32 (**)(u8 **, s32, s32, s32, s32, s32 *), 0x104)((M2C_FIELD(arg0, u8 ***, 0x3C)), M2C_FIELD((M2C_FIELD(arg0_s, u8 **, 0xC)), s32 *, 4), M2C_FIELD(((M2C_FIELD(arg0_s, u8 **, 0xC)) + 4), s32 *, 4), M2C_FIELD(arg0_s, s32 *, 0x38), 0, sp8 + 2);
+    M2C_FIELD(*M2C_FIELD(arg0_s, u8 ***, 0x3C), s32 (**)(u8 **, s32), 0x48)(M2C_FIELD(arg0_s, u8 ***, 0x3C), 0);
+    sub_DllSequence_00000478(M2C_FIELD(M2C_FIELD(arg0_s, u8 **, 0xC), void **, 0xC), M2C_FIELD(arg0_s, u8 ***, 0x3C), M2C_FIELD(M2C_FIELD(arg0_s, u8 **, 0xC), s32 *, 0x1C));
+    if (M2C_FIELD(arg0_s, s32 *, 0x34) == -1) {
+        M2C_FIELD(arg0_s, s32 *, 0x34) = (s32) M2C_FIELD(M2C_FIELD(arg0_s, u8 **, 0xC), s32 *, 0x18);
     }
-    sub_DllSequence_00000480(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), void **, 0xC), M2C_FIELD(arg0, u8 ***, 0x3C), M2C_FIELD(arg0, s32 *, 0x34));
-    if ((M2C_FIELD(arg0, s32 *, 0x5C) == 0) && (M2C_FIELD(arg0, s32 *, 0x1C) == M2C_FIELD(arg0, s32 *, 0x20))) {
+    sub_DllSequence_00000480(M2C_FIELD(M2C_FIELD(arg0_s, u8 **, 0xC), void **, 0xC), M2C_FIELD(arg0_s, u8 ***, 0x3C), M2C_FIELD(arg0_s, s32 *, 0x34));
+    if ((M2C_FIELD(arg0_s, s32 *, 0x5C) == 0) && (M2C_FIELD(arg0_s, s32 *, 0x1C) == M2C_FIELD(arg0_s, s32 *, 0x20))) {
         sub_DllSequence_00000220(0, 0, 0);
     }
 }

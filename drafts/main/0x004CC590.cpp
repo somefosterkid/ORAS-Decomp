@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x004CC590 sub_main_004CC590
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -94,26 +93,28 @@ extern "C" s32 sub_main_004CC84C(s32);
 
 
 //! 0x004CC590 sub_main_004CC590
+static __forceinline void Piece1(s32 *twinVec) { sub_main_004C2C10(&twinVec[1]); }
+static __forceinline void Piece2(s32 *twinVec, s32 arg0, s32 arg1_c) { twinVec[1] = sub_main_004C4178(arg0 + 0x20, arg1_c); }
 extern "C" f32 sub_main_004CC590(s32 arg0, s32 arg1, s32 *arg2, f32 arg_s0) {
+    s32 arg1_c = arg1;
     s32 twinVec[2];
     f32 spC;
     s32 sp10;
     s32 temp_r0;
-
     if (sub_main_004CC84C(arg0) != 0) {
         if (arg2 != 0) {
             *arg2 = 0;
         }
         return 0.0f;
     }
-    twinVec[1] = sub_main_004C4178(arg0 + 0x20, arg1);
-    sub_main_004C2C10(&twinVec[1]);
+    Piece2(twinVec, arg0, arg1_c);
+    Piece1(twinVec);
     f32 *pOut = &spC;
+    f32 * pOut_in = pOut;
     s32 *pFlag = &twinVec[0];
     *pFlag = 0;
-    s32 a_72 = arg1;
-    sp10 = sub_main_004C4178(arg0 + 0x20, a_72);
-    temp_r0 = sub_main_004C2D88(&sp10, pOut, 0, pFlag, arg_s0);
+    sp10 = sub_main_004C4178(arg0 + 0x20, arg1_c);
+    temp_r0 = sub_main_004C2D88(&sp10, pOut_in, 0, pFlag, arg_s0);
     if (arg2 != 0) {
         *arg2 = temp_r0 & 1;
     }

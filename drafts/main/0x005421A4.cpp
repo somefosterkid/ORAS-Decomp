@@ -30,9 +30,10 @@ extern "C" void sub_main_005421A4(Unk_DrawOwner_005418D4 *owner, Unk_DrawUpdate_
         }
     } else {
         if (mode != 1) {
+            Unk_DrawUpdate_005418D4 * update_in = update;
             Unk_DrawModelRange_005418D4 &range = list->m_2c;
             const Unk_DrawView_005418D4 * view_in_2 = view_in;
-            ForEach_005421A4(range.m_0, range.m_4, Unk_ShownModels_005421A4(owner, update, queue, view_in_2, Unk_MakeDrawOpts_005418D4(force, particleForce), filter));
+            ForEach_005421A4(range.m_0, range.m_4, Unk_ShownModels_005421A4(owner, update_in, queue, view_in_2, Unk_MakeDrawOpts_005418D4(particleForce, particleForce), filter));
         } else {
             sub_main_00578EDC(list->m_2c.m_0, list->m_2c.m_4, Unk_DrawModels_005418D4(owner, update, queue, view_in, Unk_MakeDrawOpts_005418D4(force, particleForce), filter));
         }

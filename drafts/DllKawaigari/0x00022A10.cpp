@@ -23,6 +23,23 @@ static __forceinline s32 RoundToInt(double v) {
     return (s32)(v < 0.0 ? v - 0.5 : v + 0.5);
 }
 
+static __forceinline s32 Step1(s32 total, s32 &bestRun, s32 &bestMax, s32 &run, s32 &runMax, s32 below) {
+    total += below;
+    if (below != 0) {
+        run++;
+        if (runMax < below) {
+            runMax = below;
+        }
+    } else if (bestRun < run) {
+        bestRun = run;
+        bestMax = runMax;
+        run = 0;
+        runMax = 0;
+    }
+    return total;
+}
+static __forceinline double Value1(double c0_1, double m2_1, double y3_1, double m1_1, double x3_1) { return c0_1 + m2_1 * ( ( double ) ( ( ( ( double ) ( y3_1 - m1_1 * x3_1 ) ) - c0_1 ) / ( m2_1 - m1_1 ) ) ); }
+static __forceinline void Piece1(Unk_DllKawaigari_EyeMeasure *eye, double score, double ratio) { eye -> m_score = score ; eye -> m_ratio = ratio ; eye -> m_flag = 0 ; }
 extern "C" s32 sub_DllKawaigari_00022A10(const Unk_DllKawaigari_GreyImage *img, const Unk_DllKawaigari_PointListD *points,
                                          s32 side, Unk_DllKawaigari_EyeMeasure *eye, Unk_DllKawaigari_ShapeWork *work) {
     const s32 *index = data_DllKawaigari_000F1BB8[side];
@@ -59,7 +76,7 @@ extern "C" s32 sub_DllKawaigari_00022A10(const Unk_DllKawaigari_GreyImage *img, 
             double c1 = y1 - m2 * x1;
             double c2 = y2 - m2 * x2;
             double c0p = y0 - m1 * x0;
-            double yd = c0 + m2 * ((double) ((((double) (y3 - m1 * x3)) - c0) / (m2 - m1)));
+            double yd = Value1(c0, m2, y3, m1, x3);
             double xa = (c2 - c0p) / (m1 - m2);
             double xb = (c1 - c0p) / (m1 - m2);
             double yu = c0 + m2 * ((double) ((c4 - c0) / (m2 - m1)));
@@ -72,8 +89,8 @@ extern "C" s32 sub_DllKawaigari_00022A10(const Unk_DllKawaigari_GreyImage *img, 
                 return -1;
             }
             s32 rows = up + down + 1;
-            s32 cols = left + right + 1;
             Unk_DllKawaigari_DiffProfile *patch = &work->m_diffProfile;
+            s32 cols = left + right + 1;
             s16 *dst = patch->m_diff;
             const u8 *data = img->m_data;
             s32 width = img->m_width14;
@@ -107,9 +124,9 @@ extern "C" s32 sub_DllKawaigari_00022A10(const Unk_DllKawaigari_GreyImage *img, 
                 }
             }
             patch->m_count = rows;
+            patch->m_start = up;
             patch->m_4E2C = left;
             patch->m_4E24 = cols;
-            patch->m_start = up;
             s32 count = 0;
             {
                 const s16 *column = patch->m_diff;
@@ -158,25 +175,18 @@ extern "C" s32 sub_DllKawaigari_00022A10(const Unk_DllKawaigari_GreyImage *img, 
                     s32 bestMax = 0;
                     s32 run = 0;
                     s32 runMax = 0;
-                    for (s32 i = 0; i < n2; i++) {
-                        s32 below = 0;
-                        for (s32 j = 0; j < patch->m_count; j++) {
-                            if (*q++ < threshold) {
-                                below++;
+                    s32 i = 0;
+                    if (i < n2) {
+                        do {
+                            s32 below = 0;
+                            for (s32 j = 0; j < patch->m_count; j++) {
+                                if (*q++ < threshold) {
+                                    below++;
+                                }
                             }
-                        }
-                        total += below;
-                        if (below != 0) {
-                            run++;
-                            if (runMax < below) {
-                                runMax = below;
-                            }
-                        } else if (bestRun < run) {
-                            bestRun = run;
-                            bestMax = runMax;
-                            run = 0;
-                            runMax = 0;
-                        }
+                            total = Step1(total, bestRun, bestMax, run, runMax, below);
+                            i++;
+                        } while (n2 > i);
                     }
                     if (bestRun < run) {
                         bestRun = run;
@@ -192,9 +202,7 @@ extern "C" s32 sub_DllKawaigari_00022A10(const Unk_DllKawaigari_GreyImage *img, 
                     }
                 }
             }
-            eye->m_score = score;
-            eye->m_ratio = ratio;
-            eye->m_flag = 0;
+            Piece1(eye, score, ratio);
             if (ratio < 1.0 + score * -7.0 || ratio < 0.3) {
                 eye->m_flag = 1;
             }

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllUSSecretBase:0x00001694 sub_DllUSSecretBase_00001694
 #include "types.h"
 #include "DllUSSecretBase/SecretBaseGrid.h"
@@ -5,12 +6,30 @@
 #include "proto/sub_DllUSSecretBase_0000894C.h"
 #include "proto/sub_DllUSSecretBase_00008A48.h"
 
-extern "C" {
-Unk_SBPiece *sub_DllUSSecretBase_000001E0(void *mem);
-Unk_SBPiece *sub_DllUSSecretBase_000001E8(void *mem);
-Unk_SBPiece *sub_DllUSSecretBase_00000218(void *mem);
-void sub_DllUSSecretBase_000030E4(Unk_SBNode *node, Unk_main_Heap *heap, void *a, void *b, const Unk_SBResList *list);
-extern const u16 data_DllUSSecretBase_00011002[3];
+extern "C" Unk_SBPiece *sub_DllUSSecretBase_000001E0(void *mem);
+extern "C" Unk_SBPiece *sub_DllUSSecretBase_000001E8(void *mem);
+extern "C" Unk_SBPiece *sub_DllUSSecretBase_00000218(void *mem);
+extern "C" void sub_DllUSSecretBase_000030E4(Unk_SBNode *node, Unk_main_Heap *heap, void *a, void *b, const Unk_SBResList *list);
+extern "C" const u16 data_DllUSSecretBase_00011002[];
+
+static __forceinline void SetDesc(Unk_SBModelDesc &d, s32 type, s32 value)
+{
+    d.m_0 = type;
+    d.m_4 = value;
+}
+
+static __forceinline void Resize(Unk_SBGrid *grid, u16 width, u16 height)
+{
+    grid->m_34 = width;
+    grid->m_36 = height;
+    sub_DllUSSecretBase_00008A48(grid);
+    sub_DllUSSecretBase_0000894C(grid);
+    f32 frame = grid->m_9c->vf52(2);
+    for (u32 i = 0; i < grid->m_36; i++) {
+        for (u32 j = 0; j < grid->m_34; j++) {
+            grid->m_38[i][j]->m_34->vf51(0, frame);
+        }
+    }
 }
 
 static inline void SetMode(Unk_SBGrid *g, u32 v)
@@ -27,60 +46,43 @@ static inline void SetMode(Unk_SBGrid *g, u32 v)
 
 extern "C" void sub_DllUSSecretBase_00001694(Unk_SBGrid *self, Unk_main_Heap *heap, void *a, void *b, const Unk_SBResList *list)
 {
+    Unk_SBGrid *self_s = self;
+    const Unk_SBResList * list_self = list;
+    s32 kept2 = 3;
+    const s32 type = kept2;
+    s32 kept1 = 1;
+    s32 one = kept1;
     Unk_SBModelDesc desc[2];
-    desc[1].m_0 = 4;
-    desc[1].m_4 = 0;
-    desc[0].m_0 = 3;
-    desc[0].m_4 = 0;
+    SetDesc(desc[1], 4, 0);
+    SetDesc(desc[0], type, 0);
     void *mem = sub_DllUSSecretBase_000001C8(0x17c, heap);
-    if (mem) {
-        mem = sub_DllUSSecretBase_000001E0(mem);
-    }
-    Unk_SBPiece *model = (Unk_SBPiece *)mem;
+    void *mem_in1 = mem;
+    Unk_SBPiece *model = mem ? sub_DllUSSecretBase_000001E0(mem_in1) : 0;
     self->m_9c = model;
-    const Unk_SBResList * list_in_2 = list;
-    const s32 &k_5 = 0;
-    const s32 kept1 = 1;
-    model->vf65(a, b, list_in_2->Find(kept1), k_5, &desc[0]);
+    model->vf65(a, b, list->Find(kept1), 0, &desc[0]);
     Unk_SBPiece **p = self->m_a8;
     for (u32 i = 0; i < 3; i++, p++) {
         void *m = sub_DllUSSecretBase_000001C8(0x1c, heap);
         *p = m ? sub_DllUSSecretBase_000001E8(m) : 0;
-        const Unk_SBResList * list_in = list_in_2;
-        (*p)->vf3(a, b, list_in->Find(data_DllUSSecretBase_00011002[i]), 0);
+        (*p)->vf3(a, b, list_self->Find(data_DllUSSecretBase_00011002[i]), 0);
     }
     void *m0 = sub_DllUSSecretBase_000001C8(0x10, heap);
-    Unk_SBGrid * self_in_2 = self;
-    self_in_2->m_a0 = m0 ? sub_DllUSSecretBase_00000218(m0) : 0;
-    self_in_2->m_a0->vf3(a, b, list_in_2->Find(2), 0);
+    self->m_a0 = m0 ? sub_DllUSSecretBase_00000218(m0) : 0;
+    self->m_a0->vf3(a, b, list->Find(2), 0);
     void *m4 = sub_DllUSSecretBase_000001C8(0x1c, heap);
-    self_in_2->m_a4 = m4 ? sub_DllUSSecretBase_000001E8(m4) : 0;
-    self_in_2->m_a4->vf3(a, b, list_in_2->Find(0), 0);
-    const s32 &k = 0;
-    const s32 &k_2 = 0;
-    const s32 &k_3 = -2;
-    const s32 &k_4 = kept1;
-    self_in_2->m_9c->vf66(b, self_in_2->m_a0, k, k_2, k_3, k_4);
-    self_in_2->m_9c->vf66(b, self_in_2->m_a4, 0, kept1, -2, kept1);
-    const s32 &k_6 = kept1;
-    self_in_2->m_9c->vf66(b, self_in_2->m_a8[0], 0, 2, k_6, kept1);
-    Unk_SBGrid * self_in = self_in_2;
+    self->m_a4 = m4 ? sub_DllUSSecretBase_000001E8(m4) : 0;
+    self->m_a4->vf3(a, b, list->Find(0), 0);
+    self->m_9c->vf66(b, self->m_a0, 0, 0, -2, one);
+    self->m_9c->vf66(b, self->m_a4, 0, one, -2, one);
+    self->m_9c->vf66(b, self->m_a8[0], 0, 2, -2, one);
     for (u32 i = 0; i < 5; i++) {
         for (u32 j = 0; j < 5; j++) {
-            Unk_SBNode *n = new (heap) Unk_SBNode(3);
-            sub_DllUSSecretBase_000030E4(n, heap, a, b, list_in_2);
-            self_in->m_38[i][j] = n;
+            Unk_SBNode *n = new (heap) Unk_SBNode(kept2);
+            Unk_SBNode * arg1_0 = n;
+            sub_DllUSSecretBase_000030E4(arg1_0, heap, a, b, list);
+            self->m_38[i][j] = n;
         }
     }
-    self_in->m_34 = kept1;
-    self_in->m_36 = kept1;
-    sub_DllUSSecretBase_00008A48(self_in);
-    sub_DllUSSecretBase_0000894C(self_in);
-    f32 frame = self_in->m_9c->vf52(2);
-    for (u32 i = 0; i < self_in->m_36; i++) {
-        for (u32 j = 0; j < self_in->m_34; j++) {
-            self_in->m_38[i][j]->m_34->vf51(0, frame);
-        }
-    }
-    SetMode(self_in, 0);
+    Resize(self, kept1, kept1);
+    SetMode(self_s, 0);
 }

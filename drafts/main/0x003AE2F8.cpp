@@ -8,7 +8,7 @@ extern "C" const f32 data_005A4300[];
 extern "C" const Vec3 data_005A475C;
 
 // 1/256 turns to radians
-static __forceinline f32 FIdxToRad(f32 fidx) {
+static __forceinline f32 FIdxToRad(const f32 &fidx) {
     return fidx * 0.024543693f;
 }
 
@@ -87,8 +87,8 @@ extern "C" f32 *sub_main_003AE2F8(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, u8
     if (next != 0) {
         next += 2;
     }
-    bool interp = false;
     f32 t = 0.0f;
+    bool interp = false;
     f32 w = self->m_20;
     if (next != 0 && w != 0.0f && w < 0.500001f) {
         f32 whole;
@@ -158,8 +158,8 @@ extern "C" f32 *sub_main_003AE2F8(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, u8
                     Mtx34 a;
                     MakeRotation(rx, key[1], &a, key[2]);
                     MakeRotation(next[0], next[1], &b, next[2]);
-                    Mtx34 *pOut = &out;
                     const Mtx34 *pB = &b;
+                    Mtx34 *pOut = &out;
                     const Mtx34 *pA = &a;
                     BlendRotation(pOut, pA, pB, t);
                     f32 m20 = out.m[2][0];
@@ -183,8 +183,8 @@ extern "C" f32 *sub_main_003AE2F8(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, u8
                         node->m_94.z = r;
                     }
                 }
-                next += 3;
                 key += 3;
+                next += 3;
             }
         }
         if (*key == 1e38f) {

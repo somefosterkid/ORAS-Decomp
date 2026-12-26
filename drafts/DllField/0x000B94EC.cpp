@@ -32,6 +32,6 @@ extern "C" void sub_DllField_000B94EC(Unk_DllField_vtable_0010AC74 *self)
         Unk_PssVec rect;
         rect = self->m_40->vf0();
         sub_DllField_000051C8(h, &rect, v, one);
-        sub_DllField_00003AF0(self->m_24, 1);
+        sub_DllField_00003AF0(self->m_24win, 1);
     }
 }

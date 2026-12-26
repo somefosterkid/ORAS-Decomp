@@ -113,7 +113,7 @@ extern "C" s32 sub_DllField_000771D4(u8 *arg0, u8 *arg1, s32 arg2) {
             goto block_40;
         }
         if (temp_r1 != 3) {
-              return 0;
+            return 0;
         }
         if (M2C_FIELD(arg1, u8 *, 0) != 9) {
             temp_r0 = M2C_FIELD(arg1, u8 *, 1);
@@ -239,9 +239,10 @@ block_52:
         return 3;
 block_53:
         if (sub_DllField_00000DF0((M2C_FIELD(arg0, s32 *, 0xC))) == 0) {
-            goto block_33;
+            return 0;
         }
     }
 block_54:
-    return sub_DllField_000773B8(arg0_s, arg1_s, arg2);
+    u8 * arg3_1 = arg1_s;
+    return sub_DllField_000773B8(arg0_s, arg3_1, arg2);
 }

@@ -16,9 +16,11 @@ static __forceinline void LoadText(Unk_DllBattle_00063DE8_Text *text, void *data
 }
 
 static void sub_DllBattle_00063DE8_body(Unk_DllBattle_00063DE8_Self *self, u32 kind, u8 k0) {
+    Unk_DllBattle_00063DE8_Self *self_s = self;
     if (kind != 0) {
         self->m_20->m_b7_0 = 1;
-        void *data = sub_DllBattle_00000508(self->m_4->m_80, self->m_4->m_190->m_9b8);
+        void *data = sub_DllBattle_00000508(self_s->m_4->m_80, self_s->m_4->m_190->m_9b8);
+    void *data_s = data;
         Unk_DllBattle_00063DE8_Text text;
         text.m_8 = k0;
         text.m_0 = k0;
@@ -37,25 +39,25 @@ static void sub_DllBattle_00063DE8_body(Unk_DllBattle_00063DE8_Self *self, u32 k
             break;
         case 5:
         case 6:
-            if (sub_DllBattle_000D2094(self->m_c) != 0) {
+            if (sub_DllBattle_000D2094(self_s->m_c) != 0) {
                 s32 val_2 = 0x16;
-                LoadText(&text, data, val_2);
+                LoadText(&text, data_s, val_2);
             } else {
                 s32 val = 0x15;
-                LoadText(&text, data, val);
+                LoadText(&text, data_s, val);
             }
             break;
         case 2:
-            LoadText(&text, data, 0x12);
+            LoadText(&text, data_s, 0x12);
             break;
         default:
-            self->m_20->m_b7_0 = k0;
+            self_s->m_20->m_b7_0 = k0;
             break;
         }
-        sub_DllBattle_00064AAC(self->m_20->vf10(0), 0, &text);
+        sub_DllBattle_00064AAC(self_s->m_20->vf10(0), 0, &text);
         return;
     }
-    self->m_20->m_b7_0 = k0;
+    self_s->m_20->m_b7_0 = k0;
     return;
 }
 

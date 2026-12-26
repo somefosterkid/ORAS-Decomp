@@ -184,7 +184,7 @@ static __forceinline u32 MakePriority(u32 actPri, u32 wazaPri, u32 agility)
     return (agility & 0xffff1fff) | (((actPri & 7) << 22) | ((wazaPri & 0x3f) << 16) | val);
 }
 
-extern "C" u32 sub_DllBattle_0006CA58(BtlActOrderWork *work, const BtlActOrderInput *input, BtlActOrderRecord *records)
+extern "C" u32 sub_DllBattle_0006CA58(s32 arg0, BtlActOrderWork *work, const BtlActOrderInput *input, BtlActOrderRecord *records)
 {
     bool moved = false;
     u8 count = 0;
@@ -273,7 +273,10 @@ extern "C" u32 sub_DllBattle_0006CA58(BtlActOrderWork *work, const BtlActOrderIn
         }
         u32 wazaPri;
         if (action->m_fight.m_cmd == 1) {
-            { u32 rc = GetWazaPriority(work, mon, action->m_fight.m_waza); wazaPri = rc; }
+            {
+                u32 rc = GetWazaPriority(work, mon, action->m_fight.m_waza);
+                wazaPri = rc;
+            }
         } else if (action->m_fight.m_cmd == 5 || action->m_fight.m_cmd == 7) {
             wazaPri = 7;
         } else if (action->m_fight.m_cmd == 6) {

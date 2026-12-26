@@ -187,11 +187,12 @@ extern "C" void sub_DllTitle_000152D8(u8 *arg0)
     }
     if (st != 8) {
     } else {
+        s32 kept1 = 2;
         {
             s32 *at_0 = &M2C_FIELD(arg0, s32 *, 0xC);
-            *at_0 = 2;
+            *at_0 = kept1;
         }
-        st = 2;
+        st = kept1;
     }
     u8 * arg0_in = arg0;
     u8 * arg0_in_self = arg0_in;
@@ -203,7 +204,7 @@ extern "C" void sub_DllTitle_000152D8(u8 *arg0)
         M2C_FIELD(arg0_in_self_self, s32 *, 0x130) = 0;
         M2C_FIELD(arg0_in_self_self, s32 *, 0x134) = 0;
         M2C_FIELD(arg0_in_self_self, s32 *, 0x140) = 0;
-        M2C_FIELD(arg0_in_self_self, s32 *, 0x144) = 0;
+        { s32 *at_4 = &M2C_FIELD(arg0_in_self_self, s32 *, 0x144); *at_4 = 0; }
         {
             u8 *part = arg0_in_self_self + 0x150;
             M2C_FIELD(part, s32 *, 0x0) = 1;

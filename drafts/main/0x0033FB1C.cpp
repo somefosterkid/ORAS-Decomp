@@ -95,8 +95,6 @@ extern "C" s32 sub_main_0033FB1C(u8 *arg0) {
     s32 temp_r4;
     s32 temp_r4_2;
     s32 temp_r5;
-    u64 temp_ret;
-    u64 temp_ret_2;
     u32 temp_r0_2;
     u8 var_r0;
     u8 *temp_r0;
@@ -112,10 +110,7 @@ extern "C" s32 sub_main_0033FB1C(u8 *arg0) {
         M2C_FIELD(arg0, s32 *, 0x168) = (s32) cnt;
         if (cnt >= 0xAU) {
             sub_main_0012B724(arg0 + 0x178);
-            temp_ret = sub_main_004CF2E4(arg0 + 0x178);
-            temp_ret_2 = sub_main_004CF2E4(arg0 + 0x170);
-            s64 diff = (s64) (temp_ret - temp_ret_2) - 0x7D0;
-            if (diff >= 0) {
+            if (((s64) ((sub_main_004CF2E4(arg0 + 0x178)) - (sub_main_004CF2E4(arg0 + 0x170))) - 0x7D0) >= 0) {
                 M2C_FIELD(arg0, Unk_main_Obj2D **, 0x13C)->Set2D(1);
                 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x13C), u8 **, 0x1094), s8 *, 0x2D) = 1;
                 temp_r0_3 = M2C_FIELD(arg0, u8 **, 4);

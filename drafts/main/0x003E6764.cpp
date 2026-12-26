@@ -2,7 +2,7 @@
 //! 0x003E6764 sub_main_003E6764
 #include "types.h"
 #include "main/Unk_sub_main_003E6764.h"
-extern "C" u8 sub_main_004C5018(const void *);
+extern "C" u32 sub_main_004C5018(const void *);
 extern "C" s32 sub_main_00364258(const void *);
 
 extern "C" Unk_3E6764_Manager *sub_main_0014E380(void);
@@ -71,13 +71,15 @@ extern "C" void sub_main_003E6764(Unk_3E6764_Event *self)
                 }
             }
             sub_main_0014E380();
-            u32 owner = sub_main_004D88E8(sub_main_0014E380()->m_1C->m_28);
-            u16 item = GetItem(self);
-            u16 count = self->m_24;
-            bool special = sub_main_004377F0(sub_main_0014E380()->m_40, 2) != 0;
-            bool flag = special | self->m_250;
-            if (count >= 10) {
-                sub_main_00448420(owner, item, count, price, flag);
+            {
+                u32 owner = sub_main_004D88E8(sub_main_0014E380()->m_1C->m_28);
+                u16 item = GetItem(self);
+                u16 count = self->m_24;
+                bool special = sub_main_004377F0(sub_main_0014E380()->m_40, 2) != 0;
+                bool flag = special | self->m_250;
+                if (count >= 10) {
+                    sub_main_00448420(owner, item, count, price, flag);
+                }
             }
             break;
         }

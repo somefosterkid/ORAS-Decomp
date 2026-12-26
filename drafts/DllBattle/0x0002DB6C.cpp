@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBattle:0x0002DB6C sub_DllBattle_0002DB6C
 #include "types.h"
 #include <math.h>
@@ -23,19 +24,18 @@ extern "C" bool sub_DllBattle_0002DB6C(int *param_1)
     float fVar5;
     float fStack_24 [3];
     param_1_c79 = param_1;
-    sub_DllBattle_000626B4(param_1_c79[0x2e],fStack_24,fStack_38,0);
+    int *param_1_c79_s = param_1_c79;
+    sub_DllBattle_000626B4(param_1_c79_s[0x2e],fStack_24,fStack_38,0);
     fVar5 = fStack_38[0] - fStack_24[0];
     fVar3 = fStack_38[1] - fStack_24[1];
     fVar4 = fStack_38[2] - fStack_24[2];
     pfVar1 = (float *)ihvc_8(param_1_c79);
-    float dx = *pfVar1 - fStack_24[0];
-    float dz = pfVar1[2] - fStack_24[2];
     float dy = pfVar1[1] - fStack_24[1];
-    float fVar4_in = fVar4;
-    float fVar3_in = fVar3;
+    float dz = pfVar1[2] - fStack_24[2];
+    float dx = *pfVar1 - fStack_24[0];
     {
-        float rc = 1.0 / SQRT(fVar5 * fVar5 + fVar3_in * fVar3_in + fVar4_in * fVar4_in);
+        float rc = 1.0 / SQRT(fVar5 * fVar5 + fVar3 * fVar3 + fVar4 * fVar4);
         fVar2 = rc;
     }
-    return fVar5 * fVar2 * dx + fVar3_in * fVar2 * dy + fVar4_in * fVar2 * dz > 32.0f;
+    return fVar5 * fVar2 * dx + fVar3 * fVar2 * dy + fVar4 * fVar2 * dz > 32.0f;
 }

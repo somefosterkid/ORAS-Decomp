@@ -95,7 +95,7 @@ extern "C" s32 sub_DllPCMenu_00001B48(u8 *, u8 *, int, u8 *);
 
 extern u8 data_DllPCMenu_00003000[];
 
-extern "C" void sub_DllPCMenu_00000530(Unk_DllPCMenu_struct_00000530 *arg0) {
+extern "C" void sub_DllPCMenu_00000530(s32 arg2, s32 arg1, Unk_DllPCMenu_struct_00000530 *arg0) {
     u8 *temp_r4;
     temp_r4 = M2C_FIELD(((u8 *)arg0), u8 **, 0x28);
     if (arg0->m_15 == 1) {

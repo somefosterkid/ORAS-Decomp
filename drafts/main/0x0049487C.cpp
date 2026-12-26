@@ -21,14 +21,21 @@ u32 Unk_main_004949C0::sub_004947A8() {
     return TailRoom();
 }
 
+static __forceinline bool Ask1(u32 space, u32 bytes) {
+    if (space >= bytes) {
+        return true;
+    }
+    return false;
+}
+
 void Unk_main_004949C0::sub_0049487C(u64 id, u32 bytes, u8 priority, u8* room, u32* missing, Block** found) {
     Block* block = *found;
     if (block == 0) {
         return;
     }
-    u32 own = block->GetBytes();
     Iterator last = Last();
     u8* limit = m_buffer + m_capacity;
+    u32 own = block->GetBytes();
     if (TailRoom() >= bytes) {
         *room = ROOM_FREE;
         return;
@@ -38,9 +45,12 @@ void Unk_main_004949C0::sub_0049487C(u64 id, u32 bytes, u8 priority, u8* room, u
         if (block->m_prev == &m_blocks) {
             space = m_capacity;
         } else {
-            space = limit - static_cast<Block*>(block->m_prev)->GetEnd();
+            {
+                u32 rc = limit - static_cast<Block*>(block->m_prev)->GetEnd();
+                space = rc;
+            }
         }
-        if (space >= bytes) {
+        if (Ask1(space, bytes)) {
             *room = ROOM_FREE;
             return;
         }

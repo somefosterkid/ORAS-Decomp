@@ -205,7 +205,7 @@ extern "C" void sub_main_004A210C(Unk_main_vtable_005E1C5C *self, Unk_main_vtabl
                                   s32 id, s32 a4, s32 part, s16 kind, s16 kind2) {
     Unk_main_vtable_005DD6F8 *arc = sub_main_0049521C(data_0062F818, self->m_4);
     Unk_main_DressUpColor colour;
-    Unk_main_DressUpColor colour2;
+    __align(8) Unk_main_DressUpColor colour2;
     s16 index = self->m_1418.m_0;
     Unk_main_DressUpPartTable *table = self->m_8;
     ListColour(colour, self->m_4, data_00580D96[0].m_0, data_00580D96[1].m_0, index);
@@ -217,7 +217,7 @@ extern "C" void sub_main_004A210C(Unk_main_vtable_005E1C5C *self, Unk_main_vtabl
     s16 count;
     s16 groups[8];
     s16 kinds[8];
-    sub_main_004997D0(table, id, part, &count, &kinds[0], &groups[0], &kinds[1], &groups[1], &kinds[2], &groups[2], &kinds[3], &groups[3], &kinds[4], &groups[4], &kinds[5], &groups[5], &kinds[6], &groups[6], &kinds[7], &groups[7]);
+    sub_main_004997D0(table, a4, part, &count, &kinds[0], &groups[0], &kinds[1], &groups[1], &kinds[2], &groups[2], &kinds[3], &groups[3], &kinds[4], &groups[4], &kinds[5], &groups[5], &kinds[6], &groups[6], &kinds[7], &groups[7]);
     memcpy(slot->m_88, kinds, r_);
     memcpy(slot->m_98, groups, sizeof(groups));
     if (entry >= 0) {
@@ -344,7 +344,7 @@ extern "C" void sub_main_004A210C(Unk_main_vtable_005E1C5C *self, Unk_main_vtabl
                                 cmd->m_c.tex.m_18 = p0;
                                 cmd->m_c.tex.m_1c = p1;
                                 cmd->m_c.tex.m_20 = value;
-                                cmd->m_c.tex.m_24 = 0;
+                                int const &c0 = 0; cmd->m_c.tex.m_24 = c0;
                                 cmd->m_c.tex.m_28 = 0;
                             }
                         }

@@ -150,7 +150,7 @@ extern "C" void sub_main_002ECB0C(u8 *arg0, u8 **arg1, u8 *arg2, s32 arg3) {
                 sub_main_002F5164(temp_r0, arg1_l);
             }
         }
-        temp_r1 = M2C_FIELD(arg2, s32 *, 0x30);
+        temp_r1 = M2C_FIELD(arg0, s32 *, 0x30);
         var_r4 = (s32 *)((Unk_RelPtr *)((arg2 + 0x30)))->Ref().m_Data;
         {
             s32 * rc = (s32 *)((u8 *)(var_r4) + (M2C_FIELD(arg2, s32 *, 0x2C) * 4));

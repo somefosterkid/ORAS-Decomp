@@ -103,8 +103,7 @@ extern "C" void sub_DllBattle_000372E8(u8 *arg0, s32 arg1) {
                 u8 *ptr4;
                 u8 *ptr5;
     if ((M2C_FIELD(arg0, s32 *, 0x24) == 0) || (sub_DllBattle_000003A8(0, 0, 0), (M2C_FIELD(arg0, s32 *, 0x24) == 0))) {
-        temp_r0 = M2C_FIELD(arg0, u8 **, 0x14);
-        temp_r0_c = temp_r0;
+        temp_r0_c = (M2C_FIELD(arg0, u8 **, 0x14));
         temp_r1 = M2C_FIELD(arg0, u8 *, 0x1C);
         temp_r7 = M2C_FIELD(temp_r0_c, s32 *, 0x1C);
         temp_r6 = M2C_FIELD((temp_r0_c + 0x1C), s32 *, 0x10);

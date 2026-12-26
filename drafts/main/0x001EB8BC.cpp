@@ -121,8 +121,9 @@ static __forceinline u32 Step1(u8 &temp_r0, u8 *temp_r7) {
             }
     return temp_r0_2;
 }
-extern "C" s32 sub_main_001EB8BC(u8 *arg0) {
+extern "C" s32 sub_main_001EB8BC(s32 arg1, u8 *arg0) {
     u8 *arg0_c = arg0;
+    u8 *arg0_c_s = arg0_c;
     s32 *temp_r6;
     s32 temp_r1;
     s32 temp_r5;
@@ -174,8 +175,8 @@ extern "C" s32 sub_main_001EB8BC(u8 *arg0) {
                 if (*(*temp_r4 + ((u8 *) (arg0_c + 0x101C90))) != 1) {
                     sub_00126174(0, 0, 0);
                 }
-                *(*temp_r4 + ((u8 *) (arg0_c + 0x101C90))) = 0;
-                sub_main_001EBAEC(arg0_c, *temp_r4);
+                *(*temp_r4 + ((u8 *) (arg0_c_s + 0x101C90))) = 0;
+                sub_main_001EBAEC(arg0_c_s, *temp_r4);
                 var_r0 = *temp_r4;
                 if (!(var_r0 >= 0x20U)) {
                 } else {
@@ -184,9 +185,9 @@ extern "C" s32 sub_main_001EB8BC(u8 *arg0) {
 loop_22:
                 if (var_r0 >= 0x20U) {
                     sub_00126174(0, 0, 0);
-                    var_r0_2 = M2C_FIELD(arg0_c, u8 *, 0x101C90);
+                    var_r0_2 = M2C_FIELD(arg0_c_s, u8 *, 0x101C90);
                 } else {
-                    var_r0_2 = M2C_FIELD((var_r0 + arg0_c), u8 *, 0x101C90);
+                    var_r0_2 = M2C_FIELD((var_r0 + arg0_c_s), u8 *, 0x101C90);
                 }
                 temp_r0_2 = *temp_r4;
                 if (var_r0_2 != 1) {
@@ -208,7 +209,7 @@ block_30:
                 return 0;
             }
             sub_00126174(0, 0, 0);
-            M2C_FIELD(arg0_c, s8 *, 0x101CBA) = 1;
+            M2C_FIELD(arg0_c_s, s8 *, 0x101CBA) = 1;
             *temp_r6 = 2;
             /* Duplicate return node #15. Try simplifying control flow for better match */
             return 1;

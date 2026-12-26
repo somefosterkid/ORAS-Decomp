@@ -92,7 +92,8 @@ extern "C" s32 sub_main_0030253C(u8 *arg0, u8 *arg1) {
     u8 var_r3;
     do {
         var_r3 = M2C_FIELD(arg1, u8 *, 0);
-        var_r2 = M2C_FIELD(arg0, u8 *, 0);
+        s8 h0 = M2C_FIELD(arg0, u8 *, 0);
+        var_r2 = h0;
         var_z = var_r2 == 1;
         if ((u32) var_r2 >= 1U) {
             var_z = var_r2 == var_r3;

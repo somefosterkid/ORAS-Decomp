@@ -59,6 +59,7 @@ static __forceinline void Load(Unk_main_Obj00121458 *self, s32 owner)
     }
 }
 
+static __forceinline void Part1(Unk_main_Obj00121458 *obj1) { obj1 -> m_C = 0x1a ; obj1 -> m_35 = sub_main_00128768 ( ) ; }
 extern "C" s32 sub_main_00121458(void *a0, s32 a1)
 {
     void * a0_l = a0;
@@ -91,8 +92,7 @@ extern "C" s32 sub_main_00121458(void *a0, s32 a1)
     Unk_main_Obj00121458 * arg2_0 = self;
     Load(arg2_0, a1_l);
     self->m_34 = sub_main_0010F1EC();
-    self->m_C = 0x1a;
-    self->m_35 = sub_main_00128768();
+    Part1(self);
     self->m_D = 1;
     sub_main_003016E0(self->m_50, sizeof(self->m_50));
     sub_main_0015EBE0(self->m_6A, 0x1a);

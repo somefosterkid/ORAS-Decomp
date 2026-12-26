@@ -116,6 +116,8 @@ extern "C" void sub_DllBag_000127D8(u8 *arg0, u8 *arg1, s32 arg2, u32 arg3, s32 
     s32 var_r5_2;
     Unk_Rec16_DllBag_00000590 rec_0;
     Unk_Rec8_DllBag_00000A28 rec_10;
+    s32 c0;
+    s32 c1;
     temp_fp = sub_DllBag_00000A08(arg2);
     temp_r5 = sub_DllBag_00000400(arg2);
     temp_r0 = sub_DllBag_000003F8(arg2);
@@ -161,10 +163,12 @@ extern "C" void sub_DllBag_000127D8(u8 *arg0, u8 *arg1, s32 arg2, u32 arg3, s32 
     sub_DllBag_00000A20(M2C_FIELD(arg0, s32 *, 0x60), M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD((arg1 + 0xC), s32 *, 4), var_r5);
     if (arg3 >= 6U) {
         sub_DllBag_00000590((s32 *)&rec_0, M2C_FIELD(arg0, s32 *, 8), 1, 0xBA);
+        c0 = M2C_FIELD(&rec_0, s32 *, 0x0); c1 = M2C_FIELD(&rec_0, s32 *, 0x4);
     } else {
         sub_DllBag_00000590((s32 *)&rec_0, M2C_FIELD(arg0, s32 *, 8), 1, M2C_FIELD(((u8 *)&data_DllBag_000153A4 + (arg3 * 0x28)), s32 *, 4));
+        c0 = M2C_FIELD(&rec_0, s32 *, 0x0); c1 = M2C_FIELD(&rec_0, s32 *, 0x4);
     }
-    CopyBlockTo<s32, 2>((s32 *) (s32 *)&rec_10, (const s32 *) &M2C_FIELD(&rec_0, s32 *, 0x0));
+    M2C_FIELD(&rec_10, s32 *, 0x0) = c0; M2C_FIELD(&rec_10, s32 *, 0x4) = c1;
     sub_DllBag_00000A28(M2C_FIELD(arg0, s32 *, 0x60), (s32 *)&rec_10, 0);
     if (M2C_FIELD(arg0, s32 *, 0x64) == 2) {
         temp_r1 = (sub_DllBag_00000400(arg4) - 0x200) - 0x83;
@@ -180,10 +184,12 @@ extern "C" void sub_DllBag_000127D8(u8 *arg0, u8 *arg1, s32 arg2, u32 arg3, s32 
         sub_DllBag_00000A20(M2C_FIELD(arg0, s32 *, 0x60), M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD((arg1 + 0xC), s32 *, 4), var_r5_2);
         if (arg5 >= 6U) {
             sub_DllBag_00000590((s32 *)&rec_0, M2C_FIELD(arg0, s32 *, 8), 1, 0xBA);
+            c0 = M2C_FIELD(&rec_0, s32 *, 0x0); c1 = M2C_FIELD(&rec_0, s32 *, 0x4);
         } else {
             sub_DllBag_00000590((s32 *)&rec_0, M2C_FIELD(arg0, s32 *, 8), 1, M2C_FIELD(((u8 *)&data_DllBag_000153A4 + (arg5 * 0x28)), s32 *, 4));
+            c0 = M2C_FIELD(&rec_0, s32 *, 0x0); c1 = M2C_FIELD(&rec_0, s32 *, 0x4);
         }
-        CopyBlockTo<s32, 2>((s32 *) (s32 *)&rec_10, (const s32 *) &M2C_FIELD(&rec_0, s32 *, 0x0));
+        M2C_FIELD(&rec_10, s32 *, 0x0) = c0; M2C_FIELD(&rec_10, s32 *, 0x4) = c1;
         sub_DllBag_00000A28(M2C_FIELD(arg0, s32 *, 0x60), (s32 *)&rec_10, 1);
     }
 }

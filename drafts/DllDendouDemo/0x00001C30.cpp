@@ -59,30 +59,31 @@ extern "C" void sub_DllDendouDemo_00001C30(DemoOwner *param_1, uint param_2, uin
     w0.raw = 0x253;
     w0.f.b2 = param_3 >> 16;
     w1.raw = param_2;
+    DemoOwner * param_1_in = param_1;
     w0.f.b2 = 0;
     TwinHeld(w0, 0);
     w1.f.b0 = 0;
-    o = param_1->obj;
+    o = param_1_in->obj;
     w1.f.b1 = 0;
     o->a.w0 = w0;
     o->a.w1 = w1;
     o->a.w2 = 0;
     o->b29 = 0;
     o->b2b = 1;
-    o = param_1->obj;
+    o = param_1_in->obj;
     if (o->p24 != 0) {
         TwinHeld(o, 0);
     }
     o->b28 = 0;
     w0.raw = (w0.raw & 0xff0000) | 0xf9;
     w0.f.b3 = 2;
-    o = param_1->obj;
+    o = param_1_in->obj;
     o->b.w0 = w0;
     o->b.w1 = w1;
     o->b.w2 = 0;
     o->b5d = 0;
     o->b5f = 1;
-    o = param_1->obj;
+    o = param_1_in->obj;
     if (o->p58 != 0) {
         sub_DllDendouDemo_00000228(o->p58, kept, 1);
     }

@@ -96,6 +96,7 @@ extern "C" s32 sub_DllField_00001E58(...);
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 static void sub_DllField_000381F0_body(u8 *arg0, u8 k0) {
+    u8 *arg0_s = arg0;
     s32 temp_r0;
     s32 var_r4;
     s32 var_r8;
@@ -124,8 +125,8 @@ static void sub_DllField_000381F0_body(u8 *arg0, u8 k0) {
             sub_DllField_00001E58(spC_at, arg0 + (var_sb * 0xF4) + 0x15C, k0_in);
             s32 *sp0_at = sp0;
             memcpy(sp0_at, spC_at, 12);
-            sub_DllField_00001E40(M2C_FIELD(arg0, s32 *, 0x34), sp0_at);
-            sub_DllField_00001E08(M2C_FIELD(arg0, s32 *, 0x34), 1);
+            sub_DllField_00001E40(M2C_FIELD(arg0_s, s32 *, 0x34), sp0_at);
+            sub_DllField_00001E08(M2C_FIELD(arg0_s, s32 *, 0x34), 1);
         } else {
             sub_DllField_00000330(0, 0, 0);
         }

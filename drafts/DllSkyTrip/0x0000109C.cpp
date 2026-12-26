@@ -104,6 +104,7 @@ extern "C" s32 sub_DllSkyTrip_00000280(s32, u16);
 
 
 
+static __forceinline bool Same1(u16 temp_r5, s32 sp0, u16 var_r4) { u32 rhs = sub_DllSkyTrip_00000280(sp0, var_r4); u32 lhs = temp_r5; return lhs != rhs; }
 extern "C" s32 sub_DllSkyTrip_0000109C(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     u8 *arg2_c = arg2;
     s32 sp0;
@@ -145,14 +146,15 @@ extern "C" s32 sub_DllSkyTrip_0000109C(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
         if (M2C_FIELD(arg2_c, s32 *, 4) != 0x14040300) {
             return 0;
         }
-        { u32 rc = M2C_FIELD(arg2_c, u32 *, 8); temp_sb = rc; }
-        temp_sl = arg2_c + M2C_FIELD(arg2_c, s32 *, 0x14);
+        temp_sb = M2C_FIELD(arg2_c, u32 *, 8);
+        s32 held1 = M2C_FIELD(arg2_c, s32 *, 0x14);
+        temp_sl = arg2_c + held1;
         M2C_FIELD(arg0, s32 *, 0x40) = sub_DllSkyTrip_00000240(temp_sb, arg3);
         sp4 = (void *) (*M2C_FIELD(sub_DllSkyTrip_00000260(), s32 **, 0x1C) + 0x13140);
         temp_r0 = *M2C_FIELD(sub_DllSkyTrip_00000260(), s32 **, 0x1C) + 0x27C00 + 0x2D8;
         sp0 = temp_r0;
         M2C_FIELD(arg0, u16 *, 0x44) = sub_DllSkyTrip_00000268(temp_r0);
-        { u16 rc = sub_DllSkyTrip_00000270(sp0); temp_r7 = rc; }
+        temp_r7 = sub_DllSkyTrip_00000270(sp0);
         var_r6 = 0;
         if (temp_sb > 0U) {
             goto loop_7;
@@ -181,7 +183,7 @@ loop_7:
                     goto block_19;
                 }
 loop_16:
-                if (temp_r5 != sub_DllSkyTrip_00000280(sp0, var_r4)) {
+                if (Same1(temp_r5, sp0, var_r4)) {
                     goto block_18;
                 }
                 break;

@@ -90,10 +90,7 @@ extern "C" s32 sub_main_003CD5B0(u8 *arg0, s32 arg1) {
     f32 v[3];
     u8 *p;
     s32 x;
-    s32 y;
     s32 z;
-    s16 py;
-
     if (arg0 == 0) {
         sub_00126174(0, 0, 0);
     }
@@ -101,7 +98,7 @@ extern "C" s32 sub_main_003CD5B0(u8 *arg0, s32 arg1) {
         p = arg0 + 8;
         sub_main_0019C2D8(arg1, v);
         x = (s32) v[0];
-        y = (s32) v[1];
+        s32 y = (s32) v[1];
         z = (s32) v[2];
         if (M2C_FIELD(p, u16 *, 6) == 0) {
             sub_00126174(0, 0, 0);
@@ -109,10 +106,11 @@ extern "C" s32 sub_main_003CD5B0(u8 *arg0, s32 arg1) {
         if (M2C_FIELD(p, u16 *, 8) == 0) {
             sub_00126174(0, 0, 0);
         }
-        if (((s32) (M2C_FIELD(p, s16 *, 0) - 9) <= x) && (x < (s32) (M2C_FIELD(p, s16 *, 0) + ((M2C_FIELD(p, u16 *, 6) * 0x12) - 9)))) {
-            py = M2C_FIELD(p, s16 *, 2);
-            if ((y >= (s32) (py - 0x24)) && ((s32) (py + 0x24) >= y)) {
-                if ((z >= (s32) (M2C_FIELD(p, s16 *, 4) - 9)) && (z < (s32) ((M2C_FIELD(p, u16 *, 8) * 0x12) - 9 + M2C_FIELD(p, s16 *, 4)))) {
+        s32 rhs = x;
+        if (((s32) (M2C_FIELD(p, s16 *, 0) - 9) <= rhs) && (x < (s32) (M2C_FIELD(p, s16 *, 0) + ((M2C_FIELD(p, u16 *, 6) * 0x12) - 9)))) {
+            s32 y_in1 = y;
+            if ((y >= (s32) (M2C_FIELD(p, s16 *, 2) - 0x24)) && ((s32) (M2C_FIELD(p, s16 *, 2) + 0x24) >= y_in1)) {
+                if (z >= (s32) (M2C_FIELD(p, s16 *, 4) - 9) && z < (s32) ((M2C_FIELD(p, u16 *, 8) * 0x12) - 9 + M2C_FIELD(p, s16 *, 4))) {
                     return 1;
                 }
             }

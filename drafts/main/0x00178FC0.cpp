@@ -21,10 +21,10 @@ extern "C" void sub_main_00178FC0(Unk_main_vtable_005D66D0 *param_1,u8 *param_2)
   
   sub_main_00178848(&auStack_18);
   param_1_c->m_40 = auStack_18;
-  fVar1 = *(float *)(param_2_c + 8);
-  param_1_c->m_50.x = *(float *)(param_2_c + 4);
+  { u8 *sb0 = param_2_c + 0x4; fVar1 = *(float *)(sb0 + 0x4);
+  param_1_c->m_50.x = *(float *)(sb0 + 0x0);
   param_1_c->m_50.y = fVar1;
-  param_1_c->m_58 = *(uint *)(param_2_c + 0xc);
+  param_1_c->m_58 = *(uint *)(sb0 + 0x8); }
   return;
 }
 

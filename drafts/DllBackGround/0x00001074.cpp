@@ -187,7 +187,7 @@ sw0_3:
     }
     M2C_FIELD(((u8 *)arg0), u8 ***, 0x150) = var_r0;
     sub_DllBackGround_00000220(var_r0, M2C_FIELD(((u8 *)arg0), u8 **, 8), M2C_FIELD((((u8 *)arg0) + 8), s32 *, 4), M2C_FIELD(((u8 *)arg0), s32 *, 0x144), 0, (M2C_UNK32 *)1);
-    var_r0_2 = sub_DllBackGround_00000210(0x4C, M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0xC), void **, 4));
+    { u8 ** rc = sub_DllBackGround_00000210(0x4C, M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0xC), void **, 4)); var_r0_2 = rc; }
     if (!(var_r0_2 == 0)) {
         var_r0_2 = sub_DllBackGround_00000218();
     }

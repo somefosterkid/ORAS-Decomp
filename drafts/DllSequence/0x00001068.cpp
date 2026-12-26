@@ -96,14 +96,10 @@ static __forceinline void Piece1(f32 temp_s0, f32 temp_s16, s32 v1_1, f32 v2_1) 
 static __forceinline f32 Step1(u8 *arg0, f32 *sp0, f32 temp_s16, f32 temp_s1, f32 &temp_s1_2) {
     f32 ahead = M2C_FIELD(arg0, f32 *, 0x44);
         sp0[0] = temp_s1 + ((M2C_FIELD(arg0, f32 *, 0x44) - temp_s1) * temp_s16);
-        {
-            f32 rc = M2C_FIELD(arg0, f32 *, 0x30);
-            temp_s1_2 = rc;
-        }
+        temp_s1_2 = M2C_FIELD(arg0, f32 *, 0x30);
     return ahead;
 }
 extern "C" void sub_DllSequence_00001068(u8 *arg0) {
-    u8 * arg0_self = arg0;
     f32 sp0[4];
     f32 temp_s0;
     f32 temp_s0_2;
@@ -113,24 +109,24 @@ extern "C" void sub_DllSequence_00001068(u8 *arg0) {
     f32 temp_s1_2_c;
     f32 temp_s1_3;
     f32 temp_s1_4;
-    if (M2C_FIELD(arg0_self, s32 *, 0x1C) != M2C_FIELD(arg0_self, s32 *, 0x20)) {
-        temp_s16 = sub_DllSequence_0000A904(arg0_self);
-        sp0[1] = 0.0f;
-        sp0[2] = 0.0f;
+    if (M2C_FIELD(arg0, s32 *, 0x1C) != M2C_FIELD(arg0, s32 *, 0x20)) {
+        temp_s16 = sub_DllSequence_0000A904(arg0);
+        f32 lit0 = 0.0f;
+        sp0[1] = lit0;
+        sp0[2] = lit0;
         sp0[3] = 1.0f;
-        temp_s1 = M2C_FIELD(arg0_self, f32 *, 0x2C);
+        temp_s1 = M2C_FIELD(arg0, f32 *, 0x2C);
         f32 ahead = Step1(arg0, sp0, temp_s16, temp_s1, temp_s1_2);
-        sp0[1] = temp_s1_2 + (temp_s16 * (M2C_FIELD(arg0_self, f32 *, 0x48) - temp_s1_2));
+        sp0[1] = temp_s1_2 + (temp_s16 * (M2C_FIELD(arg0, f32 *, 0x48) - temp_s1_2));
         temp_s1_3 = ahead;
-        u8 * arg0_in = arg0_self;
-        sp0[2] = temp_s1_3 + ((M2C_FIELD(arg0_in, f32 *, 0x4C) - temp_s1_3) * temp_s16);
-        sub_DllSequence_000001B0(M2C_FIELD(M2C_FIELD(arg0_in, u8 **, 0xC), s32 *, 0xC), &sp0[0]);
-        temp_s1_4 = M2C_FIELD(arg0_in, f32 *, 0x38);
+        sp0[2] = temp_s1_3 + ((M2C_FIELD(arg0, f32 *, 0x4C) - temp_s1_3) * temp_s16);
+        sub_DllSequence_000001B0(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0xC), &sp0[0]);
+        temp_s1_4 = M2C_FIELD(arg0, f32 *, 0x38);
         f32 temp_s16_in = temp_s16;
-        sub_DllSequence_000001B8(M2C_FIELD(M2C_FIELD(arg0_in, u8 **, 0xC), s32 *, 0xC), temp_s1_4 + (temp_s16_in * (M2C_FIELD(arg0_in, f32 *, 0x50) - temp_s1_4)));
-        temp_s0 = M2C_FIELD(arg0_in, f32 *, 0x3C);
-        Piece1(temp_s0, temp_s16, M2C_FIELD(M2C_FIELD(arg0_in, u8 **, 0xC), s32 *, 0xC), M2C_FIELD(arg0_in, f32 *, 0x54));
-        temp_s0_2 = M2C_FIELD(arg0_in, f32 *, 0x40);
-        sub_DllSequence_000001C8(M2C_FIELD(M2C_FIELD(arg0_in, u8 **, 0xC), s32 *, 0xC), temp_s0_2 + ((M2C_FIELD(arg0_in, f32 *, 0x58) - temp_s0_2) * temp_s16));
+        sub_DllSequence_000001B8(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0xC), temp_s1_4 + (temp_s16_in * (M2C_FIELD(arg0, f32 *, 0x50) - temp_s1_4)));
+        temp_s0 = M2C_FIELD(arg0, f32 *, 0x3C);
+        Piece1(temp_s0, temp_s16, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0xC), M2C_FIELD(arg0, f32 *, 0x54));
+        temp_s0_2 = M2C_FIELD(arg0, f32 *, 0x40);
+        sub_DllSequence_000001C8(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0xC), temp_s0_2 + ((M2C_FIELD(arg0, f32 *, 0x58) - temp_s0_2) * temp_s16));
     }
 }

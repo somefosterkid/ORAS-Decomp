@@ -51,13 +51,14 @@ extern "C" Unk_Camera_00392F54 *sub_main_00392F54(nw::os::IAllocator *allocator,
     {
         Unk_CameraBuilder builder;
         Unk_CameraBuilder *b = sub_main_00315A9C(&builder);
+    Unk_CameraBuilder *b_s = b;
         b->m_isDynamic = 1;
         b->m_8 = 0;
         b->m_4 = 0;
         Unk_CameraLookAtUpdater * view_in = view;
-        b->m_view.Reset(view_in);
-        b->m_proj.Reset(proj);
-        camera = sub_main_003156BC(b, allocator);
+        b_s->m_view.Reset(view_in);
+        b_s->m_proj.Reset(proj);
+        camera = sub_main_003156BC(b_s, allocator);
         sub_main_00315AD4(&builder);
     }
     if (!camera) {

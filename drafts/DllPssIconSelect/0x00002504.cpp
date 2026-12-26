@@ -11,14 +11,14 @@ extern "C" int sub_DllPssIconSelect_000003C8(int, int, int, int);
 extern "C" int sub_DllPssIconSelect_000004D0(u8 *, int, u8 *);
 extern u32 data_DllPssIconSelect_00004210[][4];
 //! DllPssIconSelect:0x00002504 sub_DllPssIconSelect_00002504
-extern "C" void sub_DllPssIconSelect_00002504(u8 *param_1)
-{
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+extern "C" void sub_DllPssIconSelect_00002504(u8 *param_1) {
     int *node = *(int **)(param_1 + 0xcdc);
     int *end = (int *)(param_1 + 0xcdc);
     if (node != end) {
         do {
             if (*(int *)(param_1 + 4) != 0) {
-                if (*((u8 *)node - 5) != 0) {
+                if (M2C_FIELD(node, u8 *, -5) == 0) {
                     u8 *elem = (u8 *)node - 0x18;
                     s32 idx = *(s32 *)(elem + 0xc);
                     u32 *e = data_DllPssIconSelect_00004210[idx];
@@ -35,7 +35,7 @@ extern "C" void sub_DllPssIconSelect_00002504(u8 *param_1)
             node = (int *)*node;
         } while (node != end);
     }
-    u8 * val = param_1 + 0xcd8;
+    u8 *val = param_1 + 0xcd8;
     sub_DllPssIconSelect_000004D0(val, *(int *)(param_1 + 0xcdc), param_1 + 0xcdc);
     return;
 }

@@ -33,8 +33,9 @@ static inline Unk_main_0030D47C_Texture *Deref(Unk_RelTarget *t, Unk_RelTarget *
     return p;
 }
 
+static __forceinline void Part1(Unk_main_0030D47C_Coordinator *coordinators_1, Unk_main_0030D47C_Sampler *obj1) { switch ( ( u8 ) coordinators_1 [ 0 ] . m_method ) { case 0 : case 2 : break ; case 3 : obj1 -> m_14 |= 0x30000000 ; break ; case 1 : obj1 -> m_14 |= 0x10000000 ; break ; case 5 : obj1 -> m_14 |= 0x40000000 ; break ; case 4 : obj1 -> m_14 |= 0x20000000 ; break ; } }
 extern "C" s32 sub_main_0030D47C(Unk_main_0030D47C_ModelRef *model, s32 arg1, Unk_main_0030D47C_Material *material, s32 arg3) {
-    u32 mask;
+    s8 mask;
     Unk_RelTarget *none;
     s32 count;
     u8 state;
@@ -124,52 +125,38 @@ extern "C" s32 sub_main_0030D47C(Unk_main_0030D47C_ModelRef *model, s32 arg1, Un
     mapperCount = 3;
     for (i = 0; mapperCount > i; i++) {
         Unk_RelTargetRef ref;
-        ref.m_target = Target(material->m_mappers[i], none);
+        Unk_RelPtr *list1 = material->m_mappers;
+        ref.m_target = Target(list1[i], none);
         if (ref.m_target == 0) {
             continue;
         }
         if (TargetOrNone(((Unk_main_0030D47C_Mapper *)ref.m_target)->m_texture, none) == 0) {
             continue;
         }
+        Unk_RelTarget * none_in_2 = none;
         result |= sub_main_0030F20C(&ref, arg1, arg3);
         mapper = (Unk_main_0030D47C_Mapper *)ref.m_target;
         sampler = &mapper->m_sampler;
         mapper->m_sampler.m_14 &= ~0x70000000;
         if (i == 0) {
-            switch ((u8)material->m_coordinators[0].m_method) {
-            case 0:
-            case 2:
-                break;
-            case 3:
-                sampler->m_14 |= 0x30000000;
-                break;
-            case 1:
-                sampler->m_14 |= 0x10000000;
-                break;
-            case 5:
-                sampler->m_14 |= 0x40000000;
-                break;
-            case 4:
-                sampler->m_14 |= 0x20000000;
-                break;
-            }
+            Part1(material->m_coordinators, sampler);
         }
-        if (!(result & 0x80000000)) {
-            Unk_RelTarget * none_in = none;
+        if (((s32) ((result) & 0x80000000) >= 0)) {
             if ((u8)material->m_coordinators[0].m_method == 1) {
-                if (Deref(Target(mapper->m_texture, none_in), none_in)->m_typeInfo != 0x20000009) {
+                if (Deref(Target(mapper->m_texture, none_in_2), none_in_2)->m_typeInfo != 0x20000009) {
                     result |= 0x20;
                 }
             }
-            hash ^= RotateLeft(static_cast<u32>(reinterpret_cast<uintptr_t>(Deref(Target(mapper->m_texture, none), none))), i);
+            hash ^= RotateLeft(static_cast<u32>(reinterpret_cast<uintptr_t>(Deref(Target(mapper->m_texture, none_in_2), none_in_2))), i);
         }
     }
     hash_in = hash;
     material->m_2b0 = hash_in;
+    s32 arg3_in = arg3;
     if (Target(material->m_280, none) != 0) {
         Unk_RelTargetRef ref;
         ref.m_target = Target(material->m_280, none);
-        result |= sub_main_0030F20C(&ref, arg1, arg3);
+        result |= sub_main_0030F20C(&ref, arg1, arg3_in);
     }
     if ((s32)(result & 0x80000000) >= 0) {
         model->m_model->m_flags |= 0x100;

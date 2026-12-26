@@ -49,8 +49,11 @@ static __forceinline void Step1(Unk_DllField_vtable_0010A848 *self, Unk_DllField
             }
 }
 extern "C" void sub_DllField_000A553C(Unk_DllField_vtable_0010A848 *self, u32 state, Unk_DllField_000A553C_Cmd *cmd) {
-    Unk_DllField_vtable_0010A848 * self_self = self;
-    switch (state) {
+  Unk_DllField_vtable_0010A848 * self_l = self;
+  s8 state_l = state;
+  Unk_DllField_000A553C_Cmd * cmd_l = cmd;
+    Unk_DllField_vtable_0010A848 * self_self = self_l;
+    switch (state_l) {
     case 1:
         {
             sub_DllField_000776F4(self_self, Id000A553C(self_self), 9);
@@ -58,12 +61,12 @@ extern "C" void sub_DllField_000A553C(Unk_DllField_vtable_0010A848 *self, u32 st
             break;
         }
     case 2:
-        if (cmd->m_0 == 9) {
+        if (cmd_l->m_0 == 9) {
             sub_DllField_00000330(0, 0, 0);
             self_self->m_14 = 0;
         } else {
             Reset000A553C(self_self);
-            sub_DllField_00002180(self_self->m_c, &cmd->m_8, &cmd->m_24, cmd->m_34, 1.0f);
+            sub_DllField_00002180(self_self->m_c, &cmd_l->m_8, &cmd_l->m_24, cmd_l->m_34, 1.0f);
             sub_DllField_000776F4(self_self, 0x52, 9);
             self_self->m_14 = 1;
             self_self->m_9e = 3;
@@ -71,7 +74,7 @@ extern "C" void sub_DllField_000A553C(Unk_DllField_vtable_0010A848 *self, u32 st
         }
         break;
     case 3:
-        sub_DllField_00075324(self_self, cmd);
+        sub_DllField_00075324(self_self, cmd_l);
         break;
     case 4:
         {
@@ -80,9 +83,9 @@ extern "C" void sub_DllField_000A553C(Unk_DllField_vtable_0010A848 *self, u32 st
             sub_DllField_00000C68(self_self->m_c, &zero);
             sub_DllField_00000C70(self_self->m_c, &zero);
             Reset000A553C(self_self);
-            if (cmd->m_0 != 9) {
+            if (cmd_l->m_0 != 9) {
                 Vec3Init dir(data_005A573C, data_005A573C, data_005A573C);
-                sub_DllField_00002180(self_self->m_c, &cmd->m_8, &dir, 1.0f, 1.0f);
+                sub_DllField_00002180(self_self->m_c, &cmd_l->m_8, &dir, 1.0f, 1.0f);
                 sub_DllField_000776F4(self_self, 0xF9, 9);
                 self_self->m_14 = 3;
             } else {
@@ -100,7 +103,7 @@ extern "C" void sub_DllField_000A553C(Unk_DllField_vtable_0010A848 *self, u32 st
             Reset000A553C(r_);
             self_self->m_9e = 3;
             self_self->m_ac &= ~0xF0;
-            Step1(self, cmd);
+            Step1(self_l, cmd_l);
             break;
         }
     }

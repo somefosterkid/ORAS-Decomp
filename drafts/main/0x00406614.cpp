@@ -19,14 +19,14 @@ extern "C" void sub_main_0040626C(AimSpring *self, s32 index, const Vec3 *pos, c
 extern "C" void sub_main_004063C0(AimSpring *self, Vec3 *out, const Vec3 *pos, const Vec3 *from);
 
 
-static __forceinline AimVec * Scale(AimVec *out, const AimVec *a, f32 s)
+static __forceinline AimVec * Scale(AimVec *out, f32 s, const AimVec *a)
 {
     out->x = a->x * s;
     out->y = a->y * s;
     out->z = a->z * s;
     return out;
 }
-static __forceinline AimVec * Sub(AimVec *out, const AimVec *a, const AimVec *b)
+static __forceinline AimVec * Sub(AimVec *const &out, const AimVec *a, const AimVec *const &b)
 {
     out->x = a->x - b->x;
     out->y = a->y - b->y;
@@ -35,18 +35,26 @@ static __forceinline AimVec * Sub(AimVec *out, const AimVec *a, const AimVec *b)
 }
 static __forceinline AimVec * Add(AimVec *out, const AimVec *a, const AimVec *b)
 {
+    AimVec *out_s = out;
     out->x = a->x + b->x;
-    out->y = a->y + b->y;
-    out->z = a->z + b->z;
-    return out;
+    out_s->y = a->y + b->y;
+    out_s->z = a->z + b->z;
+    return out_s;
 }
 // keeps a velocity at or below max
 static __forceinline void ClampVelocity(AimSpring *self, s32 index, f32 max)
 {
     f32 sq = self->m_60[index].SquareLen();
     if (max * max < sq) {
-        Scale(&self->m_60[index], &self->m_60[index], max / sqrtf(sq));
+        Scale(&self->m_60[index], max / sqrtf(sq), &self->m_60[index]);
     }
+}
+
+static __forceinline bool Ask1(const f32 t) {
+    if (!(t > 0.0f)) {
+        return true;
+    }
+    return false;
 }
 
 extern "C" void sub_main_00406614(AimSpring *self, AimOwner *owner, const AimRate *rate) {
@@ -62,7 +70,7 @@ extern "C" void sub_main_00406614(AimSpring *self, AimOwner *owner, const AimRat
     pos.z = mtx.m[2][3];
     AimVec from;
     sub_main_001452D4(&from, &mtx, &self->m_44);
-    if (!(t > 0.0f)) {
+    if (Ask1(t)) {
         sub_main_00406064(self, owner, &mtx, &pos, &from, rate);
         return;
     }
@@ -73,7 +81,7 @@ extern "C" void sub_main_00406614(AimSpring *self, AimOwner *owner, const AimRat
             self->m_60[0] -= d;
         }
         {
-            s = self->m_50 * self->m_0->m_0;
+            s = self->m_0->m_0 * self->m_50;
             const AimVec &d = (rate->m_1C + self->m_84 + self->m_90) * s;
             Add(&self->m_60[0], &self->m_60[0], &d);
         }
@@ -95,7 +103,7 @@ extern "C" void sub_main_00406614(AimSpring *self, AimOwner *owner, const AimRat
             s = self->m_0->m_8 * t;
             AimVec d;
             Sub(&d, &target, &self->m_54);
-            Scale(&d, &d, s);
+            Scale(&d, s, &d);
             Add(&self->m_60[1], &self->m_60[1], &d);
         }
         if (self->m_0->m_10 > 0.0f) {

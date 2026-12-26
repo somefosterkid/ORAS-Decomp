@@ -128,8 +128,8 @@ extern "C" void sub_DllBattle_00093F8C(u8 *arg0, u8 *arg1) {
     u8 *q = M2C_FIELD(arg0, u8 **, 0xDC);
     u8 *w2 = M2C_FIELD(data_DllBattle_00104AC8, u8 **, 4);
     u8 * q_in = q;
-    sub_DllBattle_000016B8((arg0 + 4), M2C_FIELD(arg0, u8 **, 0xEC), 0x63, w2, 0x4E);
-    if (q_in != 0) {
+    {  s32 k2 = 0x4E; sub_DllBattle_000016B8((arg0 + 4), M2C_FIELD(arg0, u8 **, 0xEC), 0x63, w2, k2);
+     }if (q_in != 0) {
         sub_DllBattle_00057768(arg0, 1, q_in);
     }
     if (M2C_FIELD(arg0, u8 *, 0xD4) != 0) {

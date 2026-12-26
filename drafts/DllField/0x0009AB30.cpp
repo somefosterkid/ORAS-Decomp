@@ -148,11 +148,11 @@ extern "C" s32 sub_DllField_0009AB30(FieldEncWork *work, const FieldEncEntry *ta
                 if (e->m_form != 31) {
                     if (e->m_form == 30) {
                         form = work->m_9c;
-                    } else if (e->m_form < formNum) {
-                        form = e->m_form;
-                    } else {
+                    } else if (!(e->m_form < formNum)) {
                         sub_DllField_00000330(0, 0, 0);
                         form = 0;
+                    } else {
+                        form = e->m_form;
                     }
                 } else {
                     form = 0xff;
@@ -170,13 +170,9 @@ extern "C" s32 sub_DllField_0009AB30(FieldEncWork *work, const FieldEncEntry *ta
                 }
             }
         }
-        if (!(work->m_a0 & 8)) {
-            if ((work->m_a0 & 0x80000) && work->m_94 >= top + 5) {
-                return 0;
-            }
-            if (!(work->m_a0 & 2) && (work->m_a0 & 4) && work->m_94 > top) {
-                return 0;
-            }
+        if (work->m_a0 & 8) {
+        } else if ((work->m_a0 & 0x80000 && work->m_94 >= top + 5) || (!(work->m_a0 & 2) && work->m_a0 & 4 && work->m_94 > top)) {
+            return 0;
         }
         if (chosen >= 0) {
             work->m_00[chosen].m_07 = 3;

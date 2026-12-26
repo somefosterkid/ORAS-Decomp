@@ -7,7 +7,7 @@
 #include "DllHeading/Unk_DllHeading_vtable_00015290.h"
 
 struct Unk_main_Pair371E20;
-extern "C" void sub_DllHeading_00000188(Unk_main_LytUtil*, Unk_main_Heap*);
+extern "C" void sub_DllHeading_00000188(app::util::LytUtil*, Unk_main_Heap*);
 extern "C" s32 sub_DllHeading_00000198(void*, u32, Unk_main_vtable_005DD6F8*, int, int, int);
 extern "C" void sub_DllHeading_000001A0(void*, u32, int);
 extern "C" Unk_0014D580* sub_DllHeading_000001A8(void*, u32, int, const void*, int, int, const void*, int, int, int);

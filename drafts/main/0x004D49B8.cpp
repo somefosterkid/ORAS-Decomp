@@ -12,7 +12,7 @@ extern "C" f32 sub_main_004D49B8(Unk_004D49B8 *self, Vec3 *out, f32 x, f32 z) {
     undefined4 *out_t = (undefined4 *)out;
     Vec3 twinVec[3];
     twinVec[0].x = x;
-    twinVec[0].y = 1000.0f;
+    float const &c0 = 1000.0f; twinVec[0].y = c0;
     twinVec[0].z = z;
     twinVec[1].x = x;
     twinVec[1].y = -1000.0f;

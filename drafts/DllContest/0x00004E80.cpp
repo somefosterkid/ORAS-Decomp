@@ -137,7 +137,7 @@ extern "C" void sub_DllContest_00004E80(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r6;
     u8 *temp_r8;
     temp_r0 = M2C_FIELD(arg0, u8 **, 4);
-    temp_r3 = M2C_FIELD((arg0 + 4), u32 *, 4);
+    { u32 rc = M2C_FIELD((arg0 + 4), u32 *, 4); temp_r3 = rc; }
     temp_r6 = M2C_FIELD(temp_r0, u8 **, 0x1C);
     temp_r0_2 = temp_r0 + 0x1C;
     temp_r0_3 = temp_r0_2 + 8;

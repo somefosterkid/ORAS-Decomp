@@ -154,6 +154,7 @@ extern "C" void sub_DllWazaOboe_00002FF0(Unk_DllWazaOboe_this_00002FF0 *arg0) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_4;
+    s32 temp_r0_4_c;
     s32 temp_r5;
     s32 temp_r5_2;
     s32 temp_r5_3;
@@ -264,8 +265,9 @@ block_23:
             sub_DllWazaOboe_00000228(arg0_s + 0x1C, M2C_FIELD(arg0_s, s32 *, 0x24), M2C_FIELD(((u8 *)&data_DllWazaOboe_000071B4 + (var_r6 * 0x30)), s32 *, 8));
         } else {
             temp_r0_4 = sub_DllWazaOboe_00000180(arg0_s + 0x1C, 0);
-            sub_DllWazaOboe_00000370(var_r5_3, temp_r0_4);
-            sub_DllWazaOboe_00000190(arg0_s + 0x1C, M2C_FIELD(arg0_s, s32 *, 0x24), M2C_FIELD(((u8 *)&data_DllWazaOboe_000071B4 + (var_r6 * 0x30)), s32 *, 8), temp_r0_4);
+            temp_r0_4_c = temp_r0_4;
+            sub_DllWazaOboe_00000370(var_r5_3, temp_r0_4_c);
+            sub_DllWazaOboe_00000190(arg0_s + 0x1C, M2C_FIELD(arg0_s, s32 *, 0x24), M2C_FIELD(((u8 *)&data_DllWazaOboe_000071B4 + (var_r6 * 0x30)), s32 *, 8), temp_r0_4_c);
         }
         if (var_r6 == 4) {
             var_r0 = M2C_FIELD(&data_DllWazaOboe_00009FC4, u16 *, 0);

@@ -68,13 +68,17 @@ static __forceinline void ChangeState(Btl_MoveView9FEC0 *view, u8 state, u8 next
     view->m_e9 = next;
 }
 
+static __forceinline void Call1(const s32 &a0, const s32 &a1, const s32 &a2) { sub_DllBattle_000003A8(a0, a1, a2); }
 extern "C" void sub_DllBattle_0009FEC0(Btl_MoveView9FEC0 *view) {
     switch (view->m_e8) {
     default:
         sub_DllBattle_000003A8(0, 0, 0);
     case 2:
-        if (view->m_d5 == 2) {
-            sub_DllBattle_000003A8(0, 0, 0);
+        if (view->m_d5 != 2) {
+            view->m_24 = 1;
+            break;
+        }
+        {
         }
         view->m_24 = 1;
         break;
@@ -92,8 +96,7 @@ extern "C" void sub_DllBattle_0009FEC0(Btl_MoveView9FEC0 *view) {
             if (sub_DllBattle_00000248(GetPad(), 0x10, 0) && sub_DllBattle_000016D0(view->m_e0, (u8)sub_DllBattle_00001D68(view->m_e4))) {
                 sub_DllBattle_00001BC8(view->m_e0, (u8)sub_DllBattle_00001D68(view->m_e4));
                 return;
-            }
-            if (view->m_d4 != 1 && sub_DllBattle_00000248(GetPad(), 0x20, 0)) {
+            } else if (view->m_d4 != 1 && sub_DllBattle_00000248(GetPad(), 0x20, 0)) {
                 SelectWithSe(view, 1);
                 return;
             }

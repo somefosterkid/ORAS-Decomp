@@ -15,12 +15,13 @@ static __forceinline void Erase(Unk_RegistryArray *a, Unk_RegistryObject *object
     }
 }
 static __forceinline void Release(Unk_RegistryBits *const &bits, u32 i) {
+    u32 i_s = i;
     if (bits->m_size > i) {
-        bits->m_data[i >> 3] &= ~(1 << (i & 7));
+        bits->m_data[i >> 3] &= ~(1 << (i_s & 7));
     }
 }
 //! 0x0037A420 sub_main_0037A420
-extern "C" s32 sub_main_0037A420(Unk_RegistryList *list, Unk_RegistryObject *object) {
+extern "C" s32 sub_main_0037A420(int unused_g6, Unk_RegistryObject * object, s32 arg0, Unk_RegistryList * list) {
     Unk_RegistryList *list_c = list;
     if (object->m_type == list_c->m_type) {
         s32 slot = object->m_slot;

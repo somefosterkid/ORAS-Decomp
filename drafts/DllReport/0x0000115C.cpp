@@ -40,7 +40,7 @@ extern "C" undefined4 sub_DllReport_0000115C(u8 *param_1)
          iVar1 != 0)) &&
         (iVar1 = sub_DllReport_000002E8(**(int **)(*(int *)(param_1 + 4) + 0x1c) + 0x1fde0),
         iVar1 != 0)) && (*(char *)(*(int *)(param_1 + 0x48) + 0x16) != '\0')) {
-      iVar1 = sub_DllReport_000002F0();
+      { int rc = sub_DllReport_000002F0(); iVar1 = rc; }
       iVar1 = **(int **)(iVar1 + 0x1c);
       sub_DllReport_000002F0();
 uVar2 = sub_DllReport_000002F8();
@@ -78,7 +78,7 @@ uVar2 = sub_DllReport_000002F8();
     }
     *(undefined1 *)(param_1 + 0x70) = 1;
     sub_DllReport_000002D0(*(undefined4 *)(param_1 + 0x18));
-    uVar2 = sub_DllReport_00000188(*(undefined4 *)(param_1 + 0x2c));
+    { undefined4 rc = sub_DllReport_00000188(*(undefined4 *)(param_1 + 0x2c)); uVar2 = rc; }
     undefined4 a_71 = uVar2;
     sub_DllReport_00001858(*(undefined4 *)(param_1 + 0x38),k1,a_71,0,0);
     { int k0 = 0; unsigned int k2 = 0xffffffff; sub_DllReport_000002A0(data_00001348,k0,k2);

@@ -92,45 +92,41 @@ extern "C" u32 sub_DllSkyTrip_00000370(void);
 
 extern f32 data_DllSkyTrip_00011468;
 
-extern "C" void sub_DllSkyTrip_000050EC(Unk_DllSkyTrip_this_000041CC *self, s32 arg1) {
-    SkyTripModelCtl *temp_r0_2;
-    SkyTripModelCtl *temp_r0_3;
-    f32 temp_s0;
-    f32 temp_s0_2;
-    u32 temp_r0_4;
-    u32 var_r4;
-    u8 temp_r0;
-
-    var_r4 = 0;
-    temp_r0 = self->m_84;
-    switch (temp_r0) {                              /* irregular */
-    case 1:
-        temp_r0_2 = self->m_B4[0];
-        if (temp_r0_2->IsAnimDone(0) != 0) {
-            self->m_85 = 0;
-        }
-        break;
-    default:
-        self->m_85 = 0;
-        break;
-    case 0:
-        temp_r0_3 = self->m_B4[0];
-        if (M2C_FIELD(M2C_FIELD(temp_r0_3, u8 **, 0), f32 (**)(SkyTripModelCtl *, s32), 0xD0)(temp_r0_3, 0) == 0.0f) {
-            temp_r0_4 = sub_DllSkyTrip_00000370();
-            if ((((u32) temp_r0_4 % 3U)) == 0) {
-                self->m_85 = 1;
-            }
-        }
-        break;
-    }
-    self->m_60 = 0.0f;
-    temp_s0 = self->m_24;
-    self->m_24 = temp_s0 - (temp_s0 * data_DllSkyTrip_00011468);
-    temp_s0_2 = self->m_38;
-    self->m_38 = temp_s0_2 - (temp_s0_2 * 0.2f);
+static inline void Part_sub_DllSkyTrip_000050EC(Unk_DllSkyTrip_this_000041CC *self, u32 var_r4) {
     do {
         sub_DllSkyTrip_00000290(self->m_B4[var_r4], &self->m_C);
         var_r4 += 1;
     } while (var_r4 < 2U);
     sub_DllSkyTrip_0000751C(self);
+}
+extern "C" void sub_DllSkyTrip_000050EC(Unk_DllSkyTrip_this_000041CC *self, s32 arg1) {
+    f32 temp_s0_2;
+    u32 temp_r0_4;
+    u32 var_r4;
+    u8 temp_r0;
+    var_r4 = 0;
+    temp_r0 = self->m_84;
+    if (temp_r0 == 1) {
+        SkyTripModelCtl *temp_r0_2 = self->m_B4[0];
+        if (temp_r0_2->IsAnimDone(0) != 0) {
+            self->m_85 = 0;
+        }
+    } else if (temp_r0 != 0) {
+        self->m_85 = 0;
+    } else {
+        SkyTripModelCtl *temp_r0_3 = self->m_B4[0];
+        if (M2C_FIELD(M2C_FIELD(temp_r0_3, u8 **, 0), f32 (**)(SkyTripModelCtl *, s32), 0xD0)(temp_r0_3, 0) == 0.0f) {
+            temp_r0_4 = sub_DllSkyTrip_00000370();
+            if ((((u32) temp_r0_4 % 3U)) != 0) {
+            } else {
+                self->m_85 = 1;
+            }
+        }
+    }
+    self->m_60 = 0.0f;
+    f32 temp_s0 = self->m_24;
+    self->m_24 = temp_s0 - (temp_s0 * data_DllSkyTrip_00011468);
+    temp_s0_2 = self->m_38;
+    self->m_38 = temp_s0_2 - (temp_s0_2 * 0.2f);
+    Part_sub_DllSkyTrip_000050EC(self, var_r4);
 }

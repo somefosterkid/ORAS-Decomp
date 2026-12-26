@@ -27,19 +27,20 @@ struct Owner {
     List m_list;
 };
 extern "C" void _ZdlPv(void *);
-extern "C" Link *_Z14sub_00165F10PvS_(List *, Link *);
+extern "C" Link *_Z14sub_00165F10PvS_(Owner *, Link *);
 extern "C" void sub_main_0033BD88(Owner *self) {
+    Owner *self_s = self;
     Link *n = self->m_list.Begin();
     if (It(n) != self->m_list.End()) {
         do {
             Elem *e = reinterpret_cast<Elem *>(reinterpret_cast<u8 *>(n) - 4);
-            n = _Z14sub_00165F10PvS_(&self->m_list, n);
+            n = _Z14sub_00165F10PvS_(self, n);
             if (e->m_0) {
                 delete e->m_0;
             }
             if (e) {
                 _ZdlPv(e);
             }
-        } while (It(n) != self->m_list.End());
+        } while (It(n) != self_s->m_list.End());
     }
 }

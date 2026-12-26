@@ -22,7 +22,7 @@ extern "C" s32 sub_main_004E6AF0(const Unk_Table_0056B920 *table);
 extern "C" void sub_main_00415F28(void *owner, const Unk_Table_0056B920 *table, s32 a2);
 extern "C" void sub_main_00410FC4(const Unk_Table_0056B920 *table);
 
-extern "C" s32 sub_main_0040DE34(void * owner, Unk_Entry_0056B920 * entry, bool * outEntry, bool * outTable) {
+extern "C" s32 sub_main_0040DE34(void * owner, Unk_Entry_0056B920 * entry, bool * outTable, bool * outEntry) {
     const Unk_Table_0056B920 *table = sub_main_004E600C(entry);
     Unk_sub_main_004E6230_Arg0 *info = sub_main_004E5FE0(entry);
     bool *outTable_c = outTable;

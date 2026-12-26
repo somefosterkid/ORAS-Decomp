@@ -153,11 +153,11 @@ open8:
         {
             Unk_DllBoxBrowseParent *parent = work->m_04;
             u32 text = sub_DllBox_00012334(parent, sub_DllBox_000001E0(parent->m_1c));
-            sub_DllBox_000111F8(self->m_50->m_00, text);
+            { Unk_DllBoxBrowseWork * *g_50 = &self->m_50; sub_DllBox_000111F8((*g_50)->m_00, text);
             sub_DllBox_000001D0(0x60004, 0, -1, 0);
             self->m_40 = 0xA;
-            return 0x53;
-        }
+            return 0x53; }
+}
     case 17:
         {
             work->m_560 = Unk_CommandKind(sub_DllBox_000001E0(work->m_04->m_1c));

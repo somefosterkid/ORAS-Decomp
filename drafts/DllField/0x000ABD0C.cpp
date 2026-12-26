@@ -84,7 +84,7 @@ extern "C" s32 sub_DllField_000ABD0C(Unk_DllField_ABD0C_Self *self, s32 *state) 
         }
     case 5:
         {
-            root = self->m_10->m_4;
+            { Unk_DllField_ABD0C_Work * *g_10 = &self->m_10; root = (*g_10)->m_4;
             sys = sub_DllField_000004F0(self->m_10->m_8->m_14);
             Unk_DllField_ABD0C_Req req(0x10);
             req.m_res4 = sub_DllField_00000200(8);
@@ -99,13 +99,12 @@ extern "C" s32 sub_DllField_000ABD0C(Unk_DllField_ABD0C_Self *self, s32 *state) 
             if (sub_DllField_00001358(sys, &req) == 0) {
                 sub_DllField_00000330(0, 0, 0);
             }
-            ++*state;
-        }
+            ++*state; }
+}
     case 6:
         if (sub_DllField_00001990(sub_DllField_000004F0(self->m_10->m_8->m_14), &self->m_4c) != 0) {
             root = self->m_10->m_4;
-            p = sub_DllField_000001F8(0x28, root->m_4);
-            if (p != 0) {
+            if ((p = sub_DllField_000001F8(0x28, root->m_4)) != 0) {
                 p = sub_DllField_00001220(p, self->m_4c, root->m_4);
             }
             self->m_48 = p;
@@ -115,8 +114,7 @@ extern "C" s32 sub_DllField_000ABD0C(Unk_DllField_ABD0C_Self *self, s32 *state) 
     case 7:
         {
             root = self->m_10->m_4;
-            p = sub_DllField_000001F8(0x20, root->m_4);
-            if (p != 0) {
+            if ((p = sub_DllField_000001F8(0x20, root->m_4)) != 0) {
                 p = sub_DllField_00004ED0(p, root->m_4, sub_DllField_000004F0(self->m_10->m_8->m_14), 0xf);
             }
             self->m_104 = p;

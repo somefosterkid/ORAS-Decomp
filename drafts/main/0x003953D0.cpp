@@ -85,8 +85,9 @@ extern "C" void *sub_main_00394C3C(Unk_DllBattle_Pair_003953D0 *a1, Unk_DllBattl
 extern "C" void sub_main_00394F78(Unk_DllBattle_SetupRec *self, Unk_DllBattle_Pair_003953D0 *a1, Unk_DllBattle_Pair_003953D0 *a2);
 static __forceinline void Piece1(Unk_main_003953D0 *self) { self -> m_0 = 0 ; self -> m_4 = 0 ; }
 extern "C" Unk_main_003953D0 *sub_main_003953D0(Unk_main_003953D0 *self, Unk_main_003953D0_Env *a,                                                 Unk_main_003953D0_Env *b, const Unk_DllBattle_Desc88 *src) {
+    Unk_main_003953D0_Env *a_s = a;
     Unk_DllBattle_SetupRec *self_t = (Unk_DllBattle_SetupRec *)self;
-    Unk_DllBattle_Pair_003953D0 *a_t = (Unk_DllBattle_Pair_003953D0 *)a;
+    Unk_DllBattle_Pair_003953D0 *a_t = (Unk_DllBattle_Pair_003953D0 *)a_s;
     Unk_DllBattle_Pair_003953D0 *b_t = (Unk_DllBattle_Pair_003953D0 *)b;
     Unk_main_003953D0_Env *b_in;
     b_in = b;

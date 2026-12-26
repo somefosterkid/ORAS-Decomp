@@ -84,6 +84,14 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 #include "Vec3.h"
 #include "DllField/Unk_0008461C_Src.h"
+
+static inline Vec3 MakeVec3(f32 x, f32 y, const f32 &z) {
+    Vec3 r;
+    r.x = x;
+    r.y = y;
+    r.z = z;
+    return r;
+}
 extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
 extern "C" s32 sub_DllField_000009B8(u8 *, f32 *);
 extern "C" u8 *sub_DllField_00000BD0(s32);
@@ -105,6 +113,14 @@ extern "C" s32 sub_DllField_0008461C(f32 *, s32);
 
 
 
+static __forceinline void Step1(s32 sp20, u8 *var_r4, f32 *sp18) {
+    if (M2C_FIELD(var_r4, u8 *, 0x1CC) != 0) {
+        sp18[0] = M2C_FIELD(var_r4, s32 *, 0x150);
+        sp20 = M2C_FIELD(var_r4, s32 *, 0x158);
+    } else {
+        sub_DllField_000009B8(var_r4 + 0x1D0, sp18);
+    }
+}
 extern "C" void sub_DllField_000E4BAC(u8 *arg0, u8 *arg1) {
     s32 sp20;
     f32 temp_s1;
@@ -114,6 +130,7 @@ extern "C" void sub_DllField_000E4BAC(u8 *arg0, u8 *arg1) {
     u8 *var_r4;
     s32 var_r5;
     s32 val;
+    s32 val_c;
     f32 arg0_188;
     f32 arg1_188;
     Vec3 twinVec[3];
@@ -124,15 +141,11 @@ extern "C" void sub_DllField_000E4BAC(u8 *arg0, u8 *arg1) {
     } else {
         var_r4 = 0;
     }
-    if (M2C_FIELD(var_r4, u8 *, 0x1CC) != 0) {
-        sp18[0] = M2C_FIELD(var_r4, s32 *, 0x150);
-        sp20 = M2C_FIELD(var_r4, s32 *, 0x158);
-    } else {
-        sub_DllField_000009B8(var_r4 + 0x1D0, sp18);
-    }
+    Step1(sp20, var_r4, sp18);
     if (M2C_FIELD(arg0, u8 *, 4) != 0) {
         var_r5 = 1;
-        if ((s32) M2C_FIELD(var_r4, u8 *, 0x48) > 1) {
+        s32 held1 = M2C_FIELD(var_r4, u8 *, 0x48);
+        if ((s32) held1 > 1) {
             for (;;) {
                 if ((s32) M2C_FIELD(var_r4, u8 *, 0x48) <= var_r5) {
                     var_r6 = M2C_FIELD(var_r4, s32 *, 0x40);
@@ -152,7 +165,8 @@ extern "C" void sub_DllField_000E4BAC(u8 *arg0, u8 *arg1) {
     }
     var_r5_2 = 1;
     val = (s32) M2C_FIELD(var_r4, u8 *, 0x48);
-    if (val > 1) {
+    val_c = val;
+    if (val_c > 1) {
         for (;;) {
             if ((s32) M2C_FIELD(var_r4, u8 *, 0x48) <= var_r5_2) {
                 var_r6 = M2C_FIELD(var_r4, s32 *, 0x40);
@@ -172,22 +186,19 @@ block_21:
                 twinVec[0] = twinVec[2];
             } else {
                 sub_DllField_00000330(0, 0, 0);
-                twinVec[0].x = M2C_FIELD(sp18, f32 *, 0);
-                twinVec[0].y = M2C_FIELD(sp18, f32 *, 4);
-                twinVec[0].z = M2C_FIELD(sp18, f32 *, 8);
+                twinVec[0] = MakeVec3(M2C_FIELD(sp18, f32 *, 0), M2C_FIELD(sp18, f32 *, 4), M2C_FIELD(sp18, f32 *, 8));
             }
             break;
         }
     } else {
 block_23:
         sub_DllField_00000330(0, 0, 0);
-        twinVec[0].x = M2C_FIELD(sp18, f32 *, 0);
-        twinVec[0].y = M2C_FIELD(sp18, f32 *, 4);
-        twinVec[0].z = M2C_FIELD(sp18, f32 *, 8);
+        twinVec[0] = MakeVec3(M2C_FIELD(sp18, f32 *, 0), M2C_FIELD(sp18, f32 *, 4), M2C_FIELD(sp18, f32 *, 8));
     }
     sub_DllField_00005BA8(M2C_FIELD(arg1, s32 *, 0), &twinVec[1]);
     twinVec[0].y = (M2C_FIELD(var_r4, f32 *, 0x1C));
-    twinVec[0].x += twinVec[1].x;
+    f32 h0 = twinVec[1].x;
+    twinVec[0].x += h0;
     twinVec[0].y = (M2C_FIELD(var_r4, f32 *, 0x154)) + twinVec[1].y;
     twinVec[0].z += twinVec[1].z;
     sub_DllField_000017A0(M2C_FIELD(arg1, s32 *, 8), (f32 *)&twinVec[0].x);

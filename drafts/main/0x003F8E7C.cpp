@@ -16,6 +16,7 @@ void sub_main_0012C4B8(Unk_MoveModel_Probe *out, const Vec3 *key);
 const Vec3 *sub_main_0045C1FC(Unk_FieldRockData *rock, s32 index);
 }
 
+static __forceinline void Part1(Unk_BitFlag *const &obj1, field::mmodel::MoveModel *obj2, Unk_MoveModel_Probe &probe_1) { obj1-> bits |= 0x100u ; obj2 -> sub_64 = probe_1 ; }
 extern "C" void sub_main_003F8E7C(field::mmodel::MoveModel *self, const Unk_MoveModel_Arg3F8E7C *arg) {
     field::mmodel::MoveModel *self_c = self;
     s32 index;
@@ -35,9 +36,9 @@ extern "C" void sub_main_003F8E7C(field::mmodel::MoveModel *self, const Unk_Move
                     Vec3 offset;
                     offset.Set(0.0f, 0.0f, 0.0f);
                     offset.y += -36.0f;
-                    self_c->vec_120 = offset;
-                    self_c->flags_04.bits |= 0x100u;
-                    self_c->sub_64 = probe;
+                    Vec3 offset_in1 = offset;
+                    self_c->vec_120 = offset_in1;
+                    Part1(&self_c->flags_04, self_c, probe);
                     self_c->sub_90 = probe;
                     if (sub_003EFA7C(&self_c->sub_90)) {
                         self_c->flags_08.bits |= 0x04000000u;
@@ -62,7 +63,8 @@ extern "C" void sub_main_003F8E7C(field::mmodel::MoveModel *self, const Unk_Move
             f32 y = at.pos.m_2c * (1.0f / 18.0f);
             key.Set(at.pos.m_28, y, at.pos.m_2a);
             Unk_MoveModel_Probe probe;
-            sub_main_0012C4B8(&probe, &key);
+            const Vec3 * arg1_1 = &key;
+            sub_main_0012C4B8(&probe, arg1_1);
             self_c->sub_64 = probe;
             self_c->sub_90 = probe;
             if (sub_003EFA7C(&self_c->sub_90)) {

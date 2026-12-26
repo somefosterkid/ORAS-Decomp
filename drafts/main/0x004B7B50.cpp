@@ -38,32 +38,11 @@ static inline void EvaluateMatrix(CalculatedTransform *transform, const s32 *off
     sub_main_003378D4(transform, nw::gfx::ResOffsetHandle<u8>(offset).m_Data, frame);
 }
 
+static __forceinline CalculatedTransform *Step1(Unk_main_vtable_005DBA14 *self, CalculatedTransform *target, s32 member, s32 isFull) { if ( HasCache ( self ) && ! self -> m_IsBound && self -> m_AnimData != 0 ) { * target = self -> m_Cache [ self -> m_Binds [ member ] ] ; } else { const ResTransform * original = GetElement ( self -> m_AnimGroup -> m_50 [ member ] ) ; const nw :: gfx :: ResAnimData * anim = self -> m_AnimData ; if ( anim != 0 ) { const Unk_ResTransformAnim * res = FindMemberAnim ( & anim -> m_MembersDicOffset , self -> m_Binds [ member ] ) ; switch ( res -> type ) { case 5 : sub_main_004B7CE0 ( self , target , res , original , isFull , self -> m_Controller . m_Frame . m_Frame ) ; break ; case 8 : sub_main_004B8298 ( self , target , res , original , isFull , self -> m_Controller . m_Frame . m_Frame ) ; break ; case 9 : EvaluateMatrix ( target , & res -> scale [ 0 ] . offset , self -> m_Controller . m_Frame . m_Frame ) ; break ; } } else { SetTransform ( target , original ) ; sub_main_00303528 ( self , target ) ; } } return target; }
 extern "C" const void *sub_main_004B7B50(Unk_main_vtable_005DBA14 *self, CalculatedTransform *target, s32 member, s32 isFull) {
     if (!self->HasMemberAnim(member)) {
         return 0;
     }
-    if (HasCache(self) && !self->m_IsBound && self->m_AnimData != 0) {
-        *target = self->m_Cache[self->m_Binds[member]];
-    } else {
-        const ResTransform *original = GetElement(self->m_AnimGroup->m_50[member]);
-        const nw::gfx::ResAnimData *anim = self->m_AnimData;
-        if (anim != 0) {
-            const Unk_ResTransformAnim *res = FindMemberAnim(&anim->m_MembersDicOffset, self->m_Binds[member]);
-            switch (res->type) {
-            case 5:
-                sub_main_004B7CE0(self, target, res, original, isFull, self->m_Controller.m_Frame.m_Frame);
-                break;
-            case 8:
-                sub_main_004B8298(self, target, res, original, isFull, self->m_Controller.m_Frame.m_Frame);
-                break;
-            case 9:
-                EvaluateMatrix(target, &res->scale[0].offset, self->m_Controller.m_Frame.m_Frame);
-                break;
-            }
-        } else {
-            SetTransform(target, original);
-            sub_main_00303528(self, target);
-        }
-    }
+    target = Step1(self, target, member, isFull);
     return target;
 }

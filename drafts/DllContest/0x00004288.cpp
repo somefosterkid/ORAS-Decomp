@@ -162,7 +162,7 @@ extern "C" void sub_DllContest_00004288(u8 *arg0, s32 arg1, s32 arg2) {
     temp_r0_3 = temp_r0_3 + 8;
     temp_r8 = M2C_FIELD(temp_r0_3, u8 **, 0);
     temp_r7 = M2C_FIELD(temp_r0_3, s32 *, 8);
-    temp_r4 = M2C_FIELD(temp_r0_3, u8 **, 0xC);
+    { u8 * rc = M2C_FIELD(temp_r0_3, u8 **, 0xC); temp_r4 = rc; }
     switch (temp_r3) {
     case 2:
         goto sw0_2;

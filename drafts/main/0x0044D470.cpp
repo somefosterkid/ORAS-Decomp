@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpregO2
 //! 0x0044D470 sub_main_0044D470
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -99,19 +99,21 @@ extern "C" s32 sub_main_0044D470(s32 arg0) {
     u8 *temp_r5;
     s32 temp_r4;
     s32 var_r0;
-
     if (M2C_FIELD(M2C_FIELD(&data_005F4F88, u8 **, 4), s32 *, 0x18) != 0) {
         return 0;
     }
     arg0_c86 = arg0;
     s32 arg0_c86_l = arg0_c86;
-    temp_r5 = M2C_FIELD(M2C_FIELD(&data_005F4F88, u8 **, 0x10), u8 **, 0x10);
+    u8 *tA = M2C_FIELD(&data_005F4F88, u8 **, 0x10);
+    { u8 * rc = M2C_FIELD(tA, u8 **, 0x10); temp_r5 = rc; }
     temp_r6 = ihget_ub_main_0044D470_0_c(temp_r5);
     if (temp_r6 >= 4U) {
         sub_00126174(0, 0, 0);
     }
-    u8 *ptr0 = M2C_FIELD(&data_005F4F88, u8 **, 0x10);
-    if ((temp_r4 = sub_main_00117564(M2C_FIELD(ptr0, s32 *, 4), (u8) M2C_FIELD((ihget_ub_main_0044D470_1_c(temp_r5) + (temp_r6 * 0x9C)), s32 *, 0x10))) == sub_main_00115904(arg0_c86_l)) {
+    u8 *ptr0 = tA;
+    s32 held1 = M2C_FIELD(ptr0, s32 *, 4);
+    s32 held2 = M2C_FIELD((ihget_ub_main_0044D470_1_c(temp_r5) + (temp_r6 * 0x9C)), s32 *, 0x10);
+    if ((temp_r4 = sub_main_00117564(held1, (u8) held2)) == sub_main_00115904(arg0_c86_l)) {
         var_r0 = 1;
     } else {
         var_r0 = 0;

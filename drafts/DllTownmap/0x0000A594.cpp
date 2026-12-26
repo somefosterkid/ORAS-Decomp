@@ -3,6 +3,7 @@
 #include "DllTownmap/Unk_DllTownmap_MapView_0000A594.h"
 // the game ends in a tail call to 0x00009960 (the kept draft had inlined it)
 //! DllTownmap:0x0000A594 sub_DllTownmap_0000A594
+static __forceinline f32 Step1(Unk_DllTownmap_MapView *self_c, f32 step) { switch ( self_c -> m_zoomSpeedF2 ) { case 0 : break ; case 1 : step = 0.2f ; break ; default : sub_DllTownmap_00000210 ( 0 , 0 , 0 ) ; break ; } return step; }
 extern "C" void sub_DllTownmap_0000A594(Unk_DllTownmap_MapView *self)
 {
     Unk_DllTownmap_MapView*self_c = self;
@@ -10,24 +11,19 @@ extern "C" void sub_DllTownmap_0000A594(Unk_DllTownmap_MapView *self)
     f32* p_zoomTargetB854 = &self_c->m_zoomTargetB8;
     f32 target = (*p_zoomTargetB854);
     f32 step = 0.1f;
-    switch (self_c->m_zoomSpeedF2) {
-    case 0:
-        break;
-    case 1:
-        step = 0.2f;
-        break;
-    default:
-        sub_DllTownmap_00000210(0, 0, 0);
-        break;
-    }
+    step = Step1(self_c, step);
     f32 cur = self_c->m_zoomB4;
     if (!sub_DllTownmap_00004ED4(cur, target)) {
         if (cur > target) {
             cur -= step;
-            if (cur < target) cur = target;
+            if (cur < target) {
+                cur = target;
+            }
         } else if (cur < target) {
             cur += step;
-            if (cur > target) cur = target;
+            if (cur > target) {
+                cur = target;
+            }
         }
     }
     self_c->m_zoomB4 = cur;
@@ -52,7 +48,7 @@ extern "C" void sub_DllTownmap_0000A594(Unk_DllTownmap_MapView *self)
             Unk_DllTownmap_PlaceRecord *rec = sub_DllTownmap_000002D0(self_c->m_places7c, index, 0);
             if (rec == 0) {
                 s32 kept = 0;
-sub_DllTownmap_00000210(kept, kept, kept);
+                sub_DllTownmap_00000210(kept, kept, kept);
             }
             id = rec->m_id4;
         }

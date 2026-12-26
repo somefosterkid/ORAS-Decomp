@@ -46,8 +46,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -90,10 +88,10 @@ extern "C" s32 sub_main_004E3F90(s32);
 
 
 
-extern "C" void sub_main_003F8454(s32 arg1) {
+extern "C" void sub_main_003F8454(s32 arg0, s32 arg1) {
     f32 var_s0;
     s32 temp_r0;
-    temp_r0 = sub_main_004E3F90(arg1);
+    temp_r0 = sub_main_004E3F90(arg0);
     if (temp_r0 != 0) {
         if (arg1 == 0) {
             var_s0 = 0.0f;

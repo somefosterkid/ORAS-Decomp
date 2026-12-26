@@ -90,8 +90,9 @@ extern "C" void sub_DllUSSecretBase_00004A24(u8 *self, u8 **game);
 
 static inline u8 *ActorAt(u8 *list, u32 i)
 {
+    const int kHeld0 = 0;
     if (i >= (u16)M2C_FIELD(list, u32 *, 8)) {
-        sub_DllUSSecretBase_000001C0(0, 0, 0);
+        sub_DllUSSecretBase_000001C0(kHeld0, kHeld0, kHeld0);
     }
     return M2C_FIELD(M2C_FIELD(list, u8 **, 4) + i * 8, u8 **, 4);
 }

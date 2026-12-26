@@ -79,11 +79,12 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 extern "C" u8 *sub_main_002F7D04(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3);
-extern "C" const Mtx34 *sub_main_0017A428();
-extern "C" const Mtx44 *sub_main_0017A4A8();
+extern "C" const Mtx34 *sub_main_0017A428(void);
+extern "C" const Mtx44 *sub_main_0017A4A8(void);
 extern "C" void sub_main_001452B4(Mtx34 *dst, const Mtx34 *src);
 extern "C" void sub_main_0015EB50(Mtx44 *dst, const Mtx44 *src);
-extern u8 data_005DBCA8[];
+// vtable of the class built here: the game stores its address (ldr r1,[pc] = &data_005DBCA8) at +0 of the object
+extern "C" const u8 data_005DBCA8[];
 
 static __forceinline void CopyIdentity34(Mtx34 *dst) {
     sub_main_001452B4(dst, sub_main_0017A428());
@@ -93,9 +94,9 @@ static __forceinline void CopyIdentity44(Mtx44 *dst) {
     sub_main_0015EB50(dst, sub_main_0017A4A8());
 }
 
-static u8 * sub_main_00316D54_body(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, f32 arg_s0, u8 *arg4, u8 *arg5, s32 arg6, s32 k0) {
+extern "C" u8 *sub_main_00316D54(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, f32 arg_s0, u8 *arg4, u8 *arg5, s32 arg6) {
     u8 *obj = sub_main_002F7D04(arg0, arg1, arg2, arg3);
-    M2C_FIELD(obj, const void **, 0) = data_005DBCA8;
+    M2C_FIELD(obj, const u8 **, 0) = data_005DBCA8;
     CopyIdentity34(&M2C_FIELD(obj, Mtx34 *, 0x148));
     s32 val = 0;
     CopyIdentity34(&M2C_FIELD(obj, Mtx34 *, 0x178));
@@ -107,14 +108,10 @@ static u8 * sub_main_00316D54_body(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, f32 a
     M2C_FIELD(arg4, s32 *, 0) = val;
     M2C_FIELD(obj, s32 *, 0x260) = M2C_FIELD(arg5, s32 *, 0);
     M2C_FIELD(obj, u8 *, 0x264) = M2C_FIELD(arg5, u8 *, 4);
-    M2C_FIELD(arg5, s32 *, 0) = k0;
-    M2C_FIELD(obj, s32 *, 0x268) = k0;
-    M2C_FIELD(obj, s32 *, 0x26C) = k0;
+    M2C_FIELD(arg5, s32 *, 0) = val;
+    M2C_FIELD(obj, s32 *, 0x268) = val;
+    M2C_FIELD(obj, s32 *, 0x26C) = val;
     M2C_FIELD(obj, f32 *, 0x294) = arg_s0;
     M2C_FIELD(obj, u8 *, 0x298) = (u8) arg6;
     return obj;
-}
-
-extern "C" u8 *sub_main_00316D54(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, f32 arg_s0, u8 *arg4, u8 *arg5, s32 arg6) {
-    return sub_main_00316D54_body(arg0, arg1, arg2, arg3, arg_s0, arg4, arg5, arg6, 0);
 }

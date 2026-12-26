@@ -11,11 +11,11 @@ extern "C" void sub_main_00318F00(nw::gfx::ArrayBufferPair *pair, nw::os::IAlloc
     if (fixed) {
         if (count == 0) {
             void *memory = allocator->Alloc(sizeof(WordBuffer), 4);
-            pair->m_First = memory != 0 ? new (memory) WordBuffer(allocator, 0, 0) : 0;
-            nw::os::IAllocator * allocator_in = allocator;
+            { int k0 = 0; pair->m_First = memory != 0 ? new (memory) WordBuffer(allocator, 0, k0) : 0;
+             }nw::os::IAllocator * allocator_in = allocator;
             memory = allocator_in->Alloc(sizeof(WordBuffer), 4);
-            pair->m_Second = memory != 0 ? new (memory) WordBuffer(allocator_in, 0, 0) : 0;
-        } else {
+            { int k1 = 0; pair->m_Second = memory != 0 ? new (memory) WordBuffer(allocator_in, 0, k1) : 0;
+         }} else {
             void *memory = allocator->Alloc(sizeof(WordBuffer), 4);
             WordBuffer *buffer = 0;
             void * memory_in = memory;

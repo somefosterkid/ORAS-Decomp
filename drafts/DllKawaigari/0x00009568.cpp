@@ -22,7 +22,7 @@ static inline void RemoveNext(Unk_DllKawaigari_Extremum *list, s32 index, s32 co
     }
 }
 
-extern "C" s32 sub_DllKawaigari_00009568(Unk_DllKawaigari_Extrema *self, const s32 *samples)
+extern "C" s32 sub_DllKawaigari_00009568(s32 arg0, Unk_DllKawaigari_Extrema *self, const s32 *samples)
 {
     Unk_DllKawaigari_Extremum *list = self->m_peaks;
     s32 count = self->m_peakCount;
@@ -59,7 +59,6 @@ extern "C" s32 sub_DllKawaigari_00009568(Unk_DllKawaigari_Extrema *self, const s
         }
     }
     self->m_peakCount = count;
-
     list = self->m_valleys;
     count = self->m_valleyCount;
     for (s32 i = 0; i < count - 1; i++) {

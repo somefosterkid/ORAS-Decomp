@@ -2,8 +2,16 @@
 //! 0x00484954 sub_main_00484954
 #include "types.h"
 #include <math.h>
-#include "proto/sub_00195BF8.h"
+#include "Vec3.h"
+#include "MathTypes.h"
 #include "main/Unk_sub_main_00484954.h"
+#include "main/Unk_sub_main_004CC584_Arg0.h"
+#include "proto/sub_00195BF8.h"
+
+extern "C" f32 sub_main_004CC584(Unk_sub_main_004CC584_Arg0 *arg0);
+extern "C" void sub_main_004EDF28(Unk_sub_main_004CC584_Arg0 *anim, Vec3 *pos, Vec3 *rot, f32 frame);
+extern "C" void sub_main_003F0AA4(Mtx33f *out, s32 order, const Vec3 *rot, s32 isRad, const Mtx33f *base);
+extern Vec3 data_00672DA0;
 
 static __forceinline void Vec3Scale(Vec3 &v, f32 s)
 {
@@ -52,6 +60,8 @@ static __forceinline void Mtx34Set(Mtx34 &d, const Mtx33f &r, const Vec3 &t)
     d.m[2][3] = t.z;
 }
 
+static __forceinline void Call1(Unk_sub_main_004CC584_Arg0 * a0, Vec3 * a1, Vec3 * const &a2, f32 a3) { sub_main_004EDF28(a0, a1, a2, a3); }
+static __forceinline void Call2(Mtx33f * a0, const Vec3 * const &a1, const Vec3 * a2) { sub_main_003F0A18(a0, a1, a2); }
 extern "C" bool sub_main_00484954(Unk_sub_main_00484954 *self, Mtx34 *out, const Vec3 *pos, const Vec3 *target,
                                   const Vec3 *up)
 {
@@ -74,16 +84,9 @@ extern "C" bool sub_main_00484954(Unk_sub_main_00484954 *self, Mtx34 *out, const
             }
             Vec3 animPos;
             Vec3 animRot;
-            sub_main_004EDF28(slot.m_anim00, &animPos, &animRot, frame);
+            Call1(slot.m_anim00, &animPos, &animRot, frame);
             active = true;
-            {
-                f32 s = slot.m_weight04;
-                f32 s_in_2 = s;
-                animPos.x *= s_in_2;
-                f32 s_in = s;
-                animPos.y *= s_in;
-                animPos.z *= s_in;
-            }
+            Vec3Scale(animPos, slot.m_weight04);
             Vec3Scale(animRot, slot.m_weight04);
             slot.m_frame14 += slot.m_step0C;
             Vec3Add(posSum, animPos);
@@ -94,10 +97,12 @@ extern "C" bool sub_main_00484954(Unk_sub_main_00484954 *self, Mtx34 *out, const
         return false;
     }
     Mtx33f rot;
-    Vec3 dir;
+    __align(8) Vec3 dir;
     Vec3Sub(dir, *target, *pos);
     Vec3Normalize(dir);
-    sub_main_003F0A18(&rot, &dir, up);
+    Mtx33f * arg1_0 = (Mtx33f *)((u32 *)&rot);
+    const Vec3 * arg1_2 = (const Vec3 *)((void *)up);
+    Call2(arg1_0, (const Vec3 *)((u32 *)&dir), arg1_2);
     Mtx34 view;
     Mtx34Set(view, rot, *pos);
     sub_main_003F0AA4(&rot, 0, &posSum, 1, &data_00672DEC);

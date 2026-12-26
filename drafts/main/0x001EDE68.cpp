@@ -50,8 +50,8 @@ extern "C" s32 sub_main_001EDE68(Unk_main_struct_001EDE68 *self) {
             s32 handle = sub_0014E390();
             for (u32 i = 0; i < self_l->m_8; i++) {
                 Unk_main_struct_001EDE68_Rec rec;
-                rec.m_0 = 0;
                 rec.m_8 = self_l->m_10[i];
+                rec.m_0 = 0;
                 if (sub_main_00441648(handle, 0, &rec) == 0) {
                     Unk_main_struct_001EDE68_Rec found = rec;
                     return sub_main_001ED8AC(self_l, &found);

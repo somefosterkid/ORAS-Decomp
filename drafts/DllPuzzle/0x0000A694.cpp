@@ -1,5 +1,6 @@
 //! DllPuzzle:0x0000A694 sub_DllPuzzle_0000A694
 #include "types.h"
+template <class T, class U> static inline T k6_clamp0(T v, U k) { if (k < v) v = k; return v; }
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -22,8 +23,7 @@ extern "C" undefined4 sub_DllPuzzle_0000A694(u8 *param_1)
     int iVar4;
     byte bVar5;
     bool bVar6;
-    undefined4 uStack_38;
-    undefined4 uStack_2c;
+    undefined4 twinVec[2];
     undefined4 uStack_28;
     undefined4 uStack_24;
     undefined4 uStack_20;
@@ -48,9 +48,7 @@ extern "C" undefined4 sub_DllPuzzle_0000A694(u8 *param_1)
             }
             iVar4 = *(int *)(param_1_in + 0x9c) + 1;
             *(int *)(param_1_in + 0x9c) = iVar4;
-            if (99 < iVar4) {
-                iVar4 = 99;
-            }
+            iVar4 = k6_clamp0(iVar4, 99);
             *(int *)(param_1_in + 0x9c) = iVar4;
         } else {
             *(undefined1 *)(param_1_in + 0x45) = 0;
@@ -71,11 +69,11 @@ extern "C" undefined4 sub_DllPuzzle_0000A694(u8 *param_1)
         *(undefined4 *)(param_1_in + 0xbc) = 0;
         *(undefined4 *)(param_1_in + 0x48) = 0;
         *(undefined4 *)(param_1_in + 0x4c) = 0;
-        sub_DllPuzzle_000005F8 (&uStack_38,**(int **)(param_1_in + 0x40) + 0x1228,*(undefined4 *)(param_1_in + 0xb4));
-        *(undefined4 *)(param_1_in + 0x60) = uStack_38;
+        sub_DllPuzzle_000005F8 (&twinVec[0],**(int **)(param_1_in + 0x40) + 0x1228,*(undefined4 *)(param_1_in + 0xb4));
+        *(undefined4 *)(param_1_in + 0x60) = twinVec[0];
         *(undefined4 *)(param_1_in + 100) = uStack_34;
         *(undefined4 *)(param_1_in + 0x68) = uStack_30;
-        *(undefined4 *)(param_1_in + 0x6c) = uStack_2c;
+        *(undefined4 *)(param_1_in + 0x6c) = twinVec[1];
         *(undefined4 *)(param_1_in + 0x70) = uStack_28;
         *(undefined4 *)(param_1_in + 0x74) = uStack_24;
         *(undefined4 *)(param_1_in + 0x78) = uStack_20;

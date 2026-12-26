@@ -59,7 +59,7 @@ extern "C" void sub_DllUSSecretBase_000094A8(Unk_DllUSSecretBase_flow_0000728C_A
         Vec3 arr[3];
         SecretBaseRec rec;
         Vec3 v78;
-        s32 sp88[3];
+        __align(8) s32 sp88[3];
         Vec3 sp94;
         Vec3 spA0;
         Vec3 spC8;

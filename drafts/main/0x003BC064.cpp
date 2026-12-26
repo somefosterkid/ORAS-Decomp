@@ -103,7 +103,8 @@ static inline void TwinHeld(u8 * temp_r7, int kHeld)
 
 static __forceinline u8 *LockIf(u8 *lock, bool enable) {
     u8 *held = 0;
-    if (enable) {
+    bool enable_in = enable;
+if (enable_in) {
         held = lock;
         sub_main_003B81F4(held);
     }
@@ -113,6 +114,7 @@ static __forceinline u8 *BlockData(u8 *block, u32 offset) {
     u8 *data = block + (offset + 0x10);
     return data != 0 ? data : 0;
 }
+static __forceinline u8 * Value1(s32 var_r1_2_1, s32 temp_r0_2_1) { u8 *r = ( u8 * ) ( var_r1_2_1 - temp_r0_2_1 ); return r; }
 extern "C" u8 *sub_main_003BC064(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 temp_r0_2;
     s32 var_r1;
@@ -126,12 +128,13 @@ extern "C" u8 *sub_main_003BC064(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *var_r6;
     var_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *(**)(u8 *), 0x40)(arg0);
     if (var_r0 != 0) {
-        var_r6 = LockIf(arg0 + 0x50, (M2C_FIELD(arg0, u32 *, 0x6C) & 1) != 0);
+        s32 val = 1;
+        var_r6 = LockIf(arg0 + 0x50, (M2C_FIELD(arg0, u32 *, 0x6C) & val) != 0);
         temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x90);
         var_r1_2 = M2C_FIELD(arg0, s32 *, 0x88);
 loop_6:
         temp_r2 = arg0 + 0x84;
-        temp_r5 = (u8 *) (var_r1_2 - temp_r0_2);
+        temp_r5 = Value1(var_r1_2, temp_r0_2);
         if (temp_r5 != (temp_r2 - M2C_FIELD(arg0, s32 *, 0x90))) {
             if (!((M2C_FIELD(temp_r5, u8 **, 0xC) + 0x10 + ((int)temp_r5)) == arg1)) {
                 var_r1_2 = M2C_FIELD((temp_r5 + temp_r0_2), s32 *, 4);

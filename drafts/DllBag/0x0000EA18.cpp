@@ -130,7 +130,7 @@ extern "C" Unk_main_vtable_005DE89C *sub_DllBag_00000698(void *mem, void *heap);
 extern "C" void sub_DllBag_000006A0(void *a0, Unk_main_vtable_005DE89C *mon);
 extern "C" void sub_DllBag_00009C9C(Unk_sub_DllBag_0000EA18_Arg0 *self, u16 a1, Unk_main_vtable_005DE89C *mon);
 extern "C" void sub_DllBag_00009E74(Unk_sub_DllBag_0000EA18_Panel *panel, s32 a1, s32 a2, Unk_sub_DllBag_0000EA18_HeapRef *heap);
-extern "C" void sub_DllBag_0000AC10(Unk_sub_DllBag_0000EA18_Panel *panel, s8 a1);
+extern "C" void sub_DllBag_0000AC10(Unk_sub_DllBag_0000EA18_Panel *panel, s32);
 extern "C" void sub_DllBag_0000BEFC(Unk_sub_DllBag_0000EA18_Panel *panel, s32 a1);
 
 static __forceinline void SetNext(Unk_sub_DllBag_0000EA18_Arg0 *self, u32 next) {
@@ -150,6 +150,7 @@ static __forceinline s32 Refuse(Unk_sub_DllBag_0000EA18_Arg0 *self, Unk_sub_DllB
     return 1;
 }
 
+//! DllBag:0x0000EA18 sub_DllBag_0000EA18
 extern "C" s32 sub_DllBag_0000EA18(void *a0) {
     Unk_sub_DllBag_0000EA18_Arg0 *self = static_cast<Unk_sub_DllBag_0000EA18_Arg0 *>(a0);
     Unk_sub_DllBag_0000EA18_Env &env = self->m_8;
@@ -158,14 +159,15 @@ extern "C" s32 sub_DllBag_0000EA18(void *a0) {
     if (sub_DllBag_00000388(work->m_58, 2) != 0) {
         return Refuse(self, env, work->m_0, 3);
     }
-    Unk_main_vtable_005DE89C *mon;
     void *mem = sub_DllBag_00000180(sizeof(Unk_main_vtable_005DE89C), self->m_5c.m_4, 1);
+    Unk_main_vtable_005DE89C *mon;
     if (mem == 0) {
         mon = 0;
     } else {
         mon = sub_DllBag_00000698(mem, self->m_5c.m_4);
     }
-    sub_DllBag_000006A0(env.m_c, mon);
+    Unk_main_vtable_005DE89C* a_72 = mon;
+    sub_DllBag_000006A0((self->m_8).m_c, a_72);
     s32 found = sub_DllBag_00000400(mon);
     delete mon;
     if (found != 0) {
@@ -173,7 +175,7 @@ extern "C" s32 sub_DllBag_0000EA18(void *a0) {
         s32 no = sub_DllBag_00000400(work->m_58);
         if (no == 0x284 || no == 0x283) {
             if (sub_DllBag_00000470(work->m_58) == 0) {
-                return Refuse(self, env, work->m_0, 2);
+                return Refuse(self, (self->m_8), work->m_0, 2);
             }
             s8 prev = work->m_5e;
             sub_DllBag_0000B43C(self, work->m_10c, 0);
@@ -188,5 +190,5 @@ extern "C" s32 sub_DllBag_0000EA18(void *a0) {
             return ret;
         }
     }
-    return Refuse(self, env, work->m_0, 0);
+    return Refuse(self, (self->m_8), work->m_0, 0);
 }

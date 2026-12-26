@@ -110,10 +110,9 @@ extern "C" void sub_main_00393D9C(u8 *arg0) {
     CopyBlockTo<f32, 16>((f32 *) &sp0[0], (const f32 *) &M2C_FIELD(temp_r0, f32 *, 0x1A8));
     f32 temp_s16_in = temp_s16;
     temp_s1 = temp_s16_in - temp_s17;
-    sp0[10] = temp_s16 / temp_s1;
+    sp0[10] = temp_s16_in / temp_s1;
     f32 temp_s1_in = temp_s1;
-    f32 temp_s16_in_2 = temp_s16;
-    sp0[11] = (temp_s16_in_2 * temp_s17) / temp_s1_in;
+    sp0[11] = (temp_s16_in * temp_s17) / temp_s1_in;
     sub_main_003939CC(arg0_s, &sp0[0], 1);
     if (temp_r5 == 0xA) {
         sub_main_00377C10(arg0_s, 0);

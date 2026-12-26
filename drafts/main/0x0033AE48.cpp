@@ -46,6 +46,7 @@ extern "C" s32 sub_main_0033AE48(Unk_main_vtable_005DCC20 *self, Unk_main_EventC
     u8 *save = world->m_04;
     Unk_main_ExtArc *arc = sub_main_0010E090(ctx);
     Unk_main_Heap *heap = sub_0012BCA4(0x16);
+    Unk_main_Heap *heap_s = heap;
     switch (self->m_18) {
     case 0:
         {
@@ -54,7 +55,7 @@ extern "C" s32 sub_main_0033AE48(Unk_main_vtable_005DCC20 *self, Unk_main_EventC
             self->m_1d = 1;
             self->m_20 = 0;
             self->m_1e = 1;
-            u32 status = sub_main_0045DA04(world->m_04, heap);
+            u32 status = sub_main_0045DA04(world->m_04, heap_s);
             PrintText(buf, L"...");
             switch (status) {
             case 1:
@@ -68,7 +69,7 @@ extern "C" s32 sub_main_0033AE48(Unk_main_vtable_005DCC20 *self, Unk_main_EventC
             case 0:
                 PrintText(buf, L"...");
                 PrintText(buf, L"...");
-                switch (sub_main_001E7378(world, heap)) {
+                switch (sub_main_001E7378(world, heap_s)) {
                 case 0:
                     PrintText(buf, L"...");
                     self->m_1d = 1;
@@ -81,7 +82,7 @@ extern "C" s32 sub_main_0033AE48(Unk_main_vtable_005DCC20 *self, Unk_main_EventC
                     {
                         PrintText(buf, L"...");
                         u32 kind = sub_main_004EAA90(world->m_00->m_129A0);
-                        sub_main_0033A628(kind, heap, sub_main_004EA240(world->m_00->m_14F68));
+                        sub_main_0033A628(kind, heap_s, sub_main_004EA240(world->m_00->m_14F68));
                         self->m_1c = sub_main_00128768();
                         if (sub_main_001F4B34(world)) {
                             self->m_1d = 0;
@@ -96,7 +97,7 @@ extern "C" s32 sub_main_0033AE48(Unk_main_vtable_005DCC20 *self, Unk_main_EventC
                 break;
             }
             PrintText(buf, data_0057A9AC);
-            u32 ext = sub_main_001EA8F8(arc, heap);
+            u32 ext = sub_main_001EA8F8(arc, heap_s);
             sub_main_00102868(buf, 0x10, data_0057A9A0, arc->m_00->m_468);
             sub_00126174(3, 0, 0x10);
             sub_main_00102868(buf, 0x10, data_0057A9A0, ext);

@@ -14,13 +14,20 @@ static __forceinline bool IsDead(Unk_main_vtable_005DF560 *p) {
 }
 
 //! DllBattle:0x000AE314 sub_DllBattle_000AE314
+static inline void TwinHeld(u8 *found, int kHeld)
+{
+    found[1] = kHeld;
+}
+
 extern "C" void sub_DllBattle_000AE314(Unk_DllBattle_SlotTable *t, u32 mode, u32 key, Unk_main_vtable_005DF560 *poke, s32 arg)
 {
-    u32 key_c77 = key;
+  u32 key_l = key;
+  Unk_DllBattle_SlotTable * t_l = t;
+    u32 key_c77 = key_l;
     u32 key_c93 = key_c77;
     s32 arg_c = arg;
-    Unk_DllBattle_SlotTable *t_s2 = t;
-    Unk_DllBattle_SlotTable *t_s = t;
+    Unk_DllBattle_SlotTable *t_s2 = t_l;
+    Unk_DllBattle_SlotTable *t_s = t_l;
     u8 found[4];
     u32 n;
     u32 i;
@@ -33,11 +40,11 @@ extern "C" void sub_DllBattle_000AE314(Unk_DllBattle_SlotTable *t, u32 mode, u32
     }
     n = 0;
     found[0] = 0;
-    found[1] = 0;
+    TwinHeld(found, 0);
     found[2] = 0;
     found[3] = 0;
     for (i = 0; i < 10; i++) {
-        if (t->m_rec[i].m_1 == key_c93) {
+        if (t_l->m_rec[i].m_1 == key_c93) {
             found[n] = i;
             n++;
             if (n >= 3) {
@@ -56,26 +63,27 @@ extern "C" void sub_DllBattle_000AE314(Unk_DllBattle_SlotTable *t, u32 mode, u32
         b = 0;
     }
     ia = found[a];
+  u32 ia_s = ia;
     ib = b;
     if (ia < 10) {
         ib = found[b];
     }
-    if (ia < 10 && ib < 10) {
-        Unk_DllBattle_SlotRec tmp = t->m_rec[found[0]];
-        t->m_rec[ia] = t->m_rec[ib];
-        t->m_rec[ib] = tmp;
+    if (ia_s < 10 && ib < 10) {
+        Unk_DllBattle_SlotRec tmp = t_l->m_rec[found[0]];
+        t_l->m_rec[ia_s] = t_l->m_rec[ib];
+        t_l->m_rec[ib] = tmp;
         if (IsDead(poke)) {
             int const &c0 = 0x1f;
-            t->m_rec[i].m_2 = c0;
+            t_l->m_rec[i].m_2 = c0;
         } else {
             u8 f0 = found[0];
             u8 v = poke->m_19;
-            if (t->m_rec[f0].m_0 == 0) {
+            if (t_l->m_rec[f0].m_0 == 0) {
                 sub_DllBattle_000003A8(0, 0, 0);
             }
-            t->m_rec[f0].m_2 = v;
-            t->MapAt(v) = f0;
-            sub_DllBattle_000ADFD8(t, f0, arg_c);
+            t_l->m_rec[f0].m_2 = v;
+            t_l->MapAt(v) = f0;
+            sub_DllBattle_000ADFD8(t_l, f0, arg_c);
         }
     }
     for (u32 k = 0; k < n; k++) {

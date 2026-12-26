@@ -41,8 +41,7 @@ extern "C" s32 sub_DllKawaigari_000088A8(Unk_DllKawaigari_FaceWork *work, u8 *da
         return -1;
     }
     Unk_DllKawaigari_GrayImage src;
-    u8 * data_t52 = data;
-    src.m_data = data_t52;
+    src.m_data = data;
     src.m_width = width;
     src.m_data = data;
     src.m_height = height;
@@ -74,7 +73,8 @@ extern "C" s32 sub_DllKawaigari_000088A8(Unk_DllKawaigari_FaceWork *work, u8 *da
     marks->m_points[44].y = Project(back.m[1], points[3]);
     marks->m_points[40].x = Project(back.m[0], points[4]);
     marks->m_points[40].y = Project(back.m[1], points[4]);
-    marks->m_points[48].x = Project(back.m[0], points[5]);
-    marks->m_points[48].y = Project(back.m[1], points[5]);
+    Unk_DllKawaigari_Point16 * h0_1 = marks->m_points;
+    h0_1[48].x = Project(back.m[0], points[5]);
+    h0_1[48].y = Project(back.m[1], points[5]);
     return 0;
 }

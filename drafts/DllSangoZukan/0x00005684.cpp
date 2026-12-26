@@ -94,7 +94,7 @@ extern s32 data_DllSangoZukan_0002D1B8;
 
 //! DllSangoZukan:0x00005684 sub_DllSangoZukan_00005684
 extern "C" void sub_DllSangoZukan_00005684(u8 *arg0) {
-    s32 sp14[2];
+    s32 sp14[1];
     s32 var_r0 = sub_DllSangoZukan_00000210(0x30, M2C_FIELD(arg0, s32 *, 8));
     if (var_r0 != 0) {
         var_r0 = sub_DllSangoZukan_000003C0(var_r0, M2C_FIELD(arg0, s32 *, 8), *M2C_FIELD(arg0, s32 **, 0x18), 0xA2, -1);

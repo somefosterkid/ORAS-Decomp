@@ -21,8 +21,9 @@ extern "C" nw::gfx::Result sub_main_003176A4(nw::gfx::Material *material, nw::os
         }
         if (result.IsFailure()) {
             return result;
+        } else {
+            material->m_BufferedResources = nw::ut::AllocMoveArray<ResMaterialElement>(static_cast<ResMaterialElement *>(memory), material->m_BufferCount, allocator);
         }
-        material->m_BufferedResources = nw::ut::AllocMoveArray<ResMaterialElement>(static_cast<ResMaterialElement *>(memory), material->m_BufferCount, allocator);
         for (s32 i = 0; i < material->m_BufferCount; i++) {
             if (result.IsFailure()) {
                 break;

@@ -34,6 +34,7 @@ static __forceinline f32 ArcCos(f32 d) {
     return sub_DllField_00001710(d);
 }
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+static __forceinline void Part1(Vec3 &dir_1, Unk_DllField_000E43B8_Entry *obj1, Vec3 *obj2, f32 angle_1) { dir_1 . Set ( 0.0f , angle_1 , 0.0f ) ; sub_DllField_00000D98 ( obj1 -> m_0 , & obj2-> x ) ; }
 extern "C" void sub_DllField_000E43B8(Unk_DllField_000E43B8_Owner *self, Unk_DllField_000E43B8_Entry *entry) {
     u8 *entry_t = (u8 *)entry;
     s32 i;
@@ -75,8 +76,7 @@ extern "C" void sub_DllField_000E43B8(Unk_DllField_000E43B8_Owner *self, Unk_Dll
     if (cross.y > 0.0f) {
         angle = -angle;
     }
-    dir.Set(0.0f, angle, 0.0f);
-    sub_DllField_00000D98(entry->m_0, &entry->m_10.x);
+    Part1(dir, entry, &entry->m_10, angle);
     if (sub_DllField_00001B70(M2C_FIELD(entry_t, void **, 0)) == 9) {
         y = 91.0f;
     } else {

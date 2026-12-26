@@ -50,8 +50,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -94,56 +92,56 @@ static __forceinline f32 Call1(f32 a0, f32 a1) { return sub_main_002DBEFC(a0, a1
 static __forceinline f32 Call2(f32 a0, f32 a1) { return sub_main_002DBEFC(a0, a1); }
 static __forceinline f32 Piece1(f32 temp_s0, f32 temp_s2, f32 temp_s3, f32 temp_s5) { return sqrtf((temp_s0 * temp_s0) + (temp_s2 * temp_s2) + (temp_s3 * temp_s3) + (temp_s5 * temp_s5)); }
 extern "C" void sub_main_004CF5F4(u8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    f32 *arg2_c = arg2;
-    f32 temp_ret;
-    f32 temp_s0;
-    f32 temp_s0_2;
-    f32 temp_s17;
-    f32 temp_s19;
-    f32 temp_s20;
-    f32 temp_s21;
-    f32 temp_s22;
-    f32 temp_s2;
-    f32 temp_s2_2;
-    f32 temp_s3;
-    f32 temp_s3_2;
-    f32 temp_s4;
-    f32 temp_s5;
-    f32 temp_s5_2;
-    f32 prod_a;
-    f32 prod_b;
-    temp_s0 = M2C_FIELD(arg0, f32 *, 0);
-    temp_s5 = M2C_FIELD(arg0, f32 *, 0xC);
-    temp_s2 = M2C_FIELD(arg0, f32 *, 4);
-    temp_s3 = M2C_FIELD((arg0 + 4), f32 *, 4);
-    temp_s17 = Piece1(temp_s0, temp_s2, temp_s3, temp_s5);
-    temp_s4 = 1.0f / temp_s17;
-    temp_s0_2 = temp_s0 * temp_s4;
-    temp_s2_2 = temp_s2 * temp_s4;
-    temp_s3_2 = temp_s3 * temp_s4;
-    temp_s5_2 = temp_s0_2 * temp_s0_2;
-    temp_s19 = temp_s0_2 * temp_s2_2;
-    prod_a = temp_s0_2 * temp_s3_2;
-    prod_b = ((f32) (temp_s5 * temp_s4)) * temp_s2_2;
-    temp_s20 = temp_s3_2 * temp_s3_2;
-    temp_s21 = ((f32) (temp_s5 * temp_s4)) * temp_s3_2;
+  f32 * arg1_l = arg1;
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    f32 temp_s0 = M2C_FIELD(arg0, f32 *, 0);
+    f32 temp_s5 = M2C_FIELD(arg0, f32 *, 0xC);
+    f32 temp_s2 = M2C_FIELD(arg0, f32 *, 4);
+    f32 temp_s3 = M2C_FIELD((arg0 + 4), f32 *, 4);
+    f32 temp_s17 = Piece1(temp_s0, temp_s2, temp_s3, temp_s5);
+    
+    f32 temp_s0_2 = temp_s0 * (1.0f / temp_s17);
+    f32 temp_s2_2 = temp_s2 * (1.0f / temp_s17);
+    f32 temp_s3_2 = temp_s3 * (1.0f / temp_s17);
+    f32 temp_s5_2 = temp_s0_2 * temp_s0_2;
+    f32 temp_s19 = temp_s0_2 * temp_s2_2;
+    f32 prod_a = temp_s0_2 * temp_s3_2;
+    f32 prod_b = ((f32) (temp_s5 * (1.0f / temp_s17))) * temp_s2_2;
+    f32 temp_s20 = temp_s3_2 * temp_s3_2;
+    f32 temp_s21 = ((f32) (temp_s5 * (1.0f / temp_s17))) * temp_s3_2;
     if (M2C_BITWISE(s32, ((f32) ((prod_a - prod_b) * 2.0f))) >= 0x3F7FFFEF) {
-        *arg1 = Call1((temp_s19 - temp_s21) * -2.0f, 1.0f - ((temp_s5_2 + temp_s20) * 2.0f)) * 0.024543693f;
-        *arg2_c = -1.5707964f;
+        *arg1_l = Call1((temp_s19 - temp_s21) * -2.0f, 1.0f - ((temp_s5_2 + temp_s20) * 2.0f)) * 0.024543693f;
+        *arg2 = -1.5707964f;
         *arg3 = 0.0f;
         return;
     }
     if (M2C_BITWISE(u32, ((f32) ((prod_a - prod_b) * 2.0f))) >= 0xBF7FFFEFU) {
-        *arg1 = Call2((temp_s19 - temp_s21) * 2.0f, 1.0f - ((temp_s5_2 + temp_s20) * 2.0f)) * 0.024543693f;
-        *arg2_c = 1.5707964f;
+        *arg1_l = Call2((temp_s19 - temp_s21) * 2.0f, 1.0f - ((temp_s5_2 + temp_s20) * 2.0f)) * 0.024543693f;
+        *arg2 = 1.5707964f;
         *arg3 = 0.0f;
         return;
     }
-    temp_s22 = temp_s2_2 * temp_s2_2;
-    temp_ret = sub_main_002DBEFC(((temp_s2_2 * temp_s3_2) + (((f32) (temp_s5 * temp_s4)) * temp_s0_2)) * 2.0f, 1.0f - ((temp_s5_2 + temp_s22) * 2.0f));
-    *arg1 = temp_ret * 0.024543693f;
+    f32 temp_s22 = temp_s2_2 * temp_s2_2;
+    f32 temp_ret = sub_main_002DBEFC(((temp_s2_2 * temp_s3_2) + (((f32) (temp_s5 * (1.0f / temp_s17))) * temp_s0_2)) * 2.0f, 1.0f - ((temp_s5_2 + temp_s22) * 2.0f));
+    *arg1_l = temp_ret * 0.024543693f;
     f32 temp_s19_in = temp_s19;
-    *arg2_c = sub_main_004F35DC(M2C_BITWISE(s32, temp_ret), -((f32) ((prod_a - prod_b) * 2.0f)) / temp_s17);
+    *arg2 = sub_main_004F35DC(M2C_BITWISE(s32, temp_ret), -((f32) ((prod_a - prod_b) * 2.0f)) / temp_s17);
     f32 arg4_1 = 1.0f - ((temp_s22 + temp_s20) * 2.0f);
     f32 arg4_0 = (temp_s19_in + temp_s21) * 2.0f;
     *arg3 = sub_main_002DBEFC(arg4_0, arg4_1) * 0.024543693f;

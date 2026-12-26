@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x00385FD0 sub_main_00385FD0
 #include "types.h"
 #include "nw_gfx_SceneContext.h"
@@ -113,13 +112,14 @@ static __forceinline u8 *Get54(u8 **obj) {
     return M2C_FIELD(*obj, MemberFn *, 0x54)(obj);
 }
 
+static __forceinline f32 Value1(f32 s16_1, s32 i_1, f32 s17_1) { f32 r = s16_1 + ( ( f32 ) i_1 * 0.0078125f * ( s17_1 - s16_1 ) ); return r; }
 static __forceinline void Step1(u8 *arg0, u8 **arg1, u8 *arg2) {
     u8 * arg0_l = arg0;
     u8 ** arg1_l = arg1;
-    u8 * arg2_l = arg2;
     u8 **camA = FindListOwner(M2C_FIELD(M2C_FIELD(arg0_l, u8 **, 0), u8 **(**)(u8 *), 0x24)(arg0_l));
     u8 *r6 = RelPtrAt((u8 *)M2C_FIELD(camA, u8 **, 8) + 0xC4);
     u8 **camB = FindListOwner(M2C_FIELD(M2C_FIELD(arg0_l, u8 **, 0), u8 **(**)(u8 *), 0x24)(arg0_l));
+    u8 * arg2_l = arg2;
     u8 *r7 = RelPtrAt((u8 *)M2C_FIELD(camB, u8 **, 8) + 0xC8);
     u8 *r5 = Get54(arg1_l) + 0x1E8;
     u8 ** arg1_in = arg1_l;
@@ -143,7 +143,7 @@ static __forceinline void Step1(u8 *arg0, u8 **arg1, u8 *arg2) {
             f32 t = (f32)i * -0.0078125f;
             s0 = (-M2C_FIELD(r5, f32 *, 0x2C) - (M2C_FIELD(r5, f32 *, 0x28) * t)) / (M2C_FIELD(r5, f32 *, 0x3C) + (M2C_FIELD(r5, f32 *, 0x38) * t));
         } else {
-            s0 = s16 + ((f32)i * 0.0078125f * (s17 - s16));
+            s0 = Value1(s16, i, s17);
         }
         f32 f;
         if (M2C_FIELD(arg0_l, s32 *, 0x80) == 0) {
@@ -201,6 +201,6 @@ static __forceinline void Step1(u8 *arg0, u8 **arg1, u8 *arg2) {
         s10 = s13;
     }
 }
-extern "C" void sub_main_00385FD0(u8 *arg0, u8 **arg1, u8 *arg2) {
+extern "C" void sub_main_00385FD0(u8 * arg0, u8 * arg2, u8 ** arg1) {
     Step1(arg0, arg1, arg2);
 }

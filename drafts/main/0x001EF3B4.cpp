@@ -85,7 +85,7 @@ static __forceinline u16 Step2(Unk_main_struct_001EF3B4 *self) {
 extern "C" void sub_main_001EF3B4(Unk_main_struct_001EF3B4 *self, u16 before, u16 typed, u16 *done, u16 *open, u16 *moved) {
     u16 left = 0;
     u16 joined = 0;
-    if (!done) {
+    if (!open) {
         sub_removed(0, 0, 0);
     }
     Step1(open, before, typed, moved);

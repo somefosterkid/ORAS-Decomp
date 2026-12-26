@@ -27,7 +27,8 @@ extern "C" void sub_DllDendouPC_00001A6C(u8 *param_1,ushort *param_2)
     if (*param_2 != 0) {
         uint uVar2 = *(uint *)(param_2 + 10);
         f32 fVal = *(f32 *)(param_2 + 6);
-        u8 *dst = *(u8 **)(param_1 + 0x8c) + 0x18;
+        u8 * held1 = *(u8 **)(param_1 + 0x8c);
+        u8 *dst = held1 + 0x18;
         h.a = *param_2;
         h.b = (uVar2 << 27) >> 27;
         h.c = (uVar2 & 0x7f) >> 5;

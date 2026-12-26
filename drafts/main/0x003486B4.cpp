@@ -17,7 +17,13 @@ extern "C" void sub_main_003486B4(u8 *self, u32 id, const PlaceParam *prm)
     def.scaleX = 1.0f;
     def.scaleY = 1.0f;
     def.rot.Set(0.0f, 0.0f, 0.0f);
-    u32 ret = sub_main_0034E38C(self + 0x20, *(u32 *)(self + 0x10), prm == 0 ? &def : prm, *(u32 *)(self + 0x5c), 0, id, *(u32 *)(self + 8));
+    const PlaceParam *arg;
+    if (prm == 0) {
+        arg = &def;
+    } else {
+        arg = prm;
+    }
+    u32 ret = sub_main_0034E38C(self + 0x20, *(u32 *)(self + 0x10), arg, *(u32 *)(self + 0x5c), 0, id, *(u32 *)(self + 8));
     u8 flag = 1;
     *(u32 *)(self + 0x58) = ret;
     self[0x18] = flag;

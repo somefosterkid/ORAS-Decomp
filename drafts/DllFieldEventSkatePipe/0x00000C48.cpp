@@ -21,7 +21,8 @@ extern "C" s32 sub_DllFieldEventSkatePipe_00000C48(Unk_DllFieldEventSkatePipe_00
     Unk_DllFieldEventSkatePipe_00000C48_Out out;
     sub_DllFieldEventSkatePipe_00000258(&out, model->m_7C, model, &record);
     Unk_DllFieldEventSkatePipe_00000C48_Out *out_at = &out;
+    Unk_DllFieldEventSkatePipe_00000C48_Out *out_at_s = out_at;
     sub_DllFieldEventSkatePipe_00000260(out_at);
-    sub_DllFieldEventSkatePipe_00000268(self->m_20, out_at);
+    sub_DllFieldEventSkatePipe_00000268(self->m_20, out_at_s);
     return 1;
 }

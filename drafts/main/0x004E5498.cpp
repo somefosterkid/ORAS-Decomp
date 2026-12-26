@@ -125,7 +125,8 @@ extern "C" s32 sub_main_004E5498(u8 *arg0) {
 block_4:
     goto block_21;
 block_5:
-    if ((u32) ((u16) (temp_r0 - 0x18) + (M2C_FIELD(temp_r4, u16 *, 0xC) * 0x98) + 0x18) > temp_r1) {
+    u16 held1 = M2C_FIELD(temp_r4, u16 *, 0xC);
+    if ((u32) ((u16) (temp_r0 - 0x18) + (held1 * 0x98) + 0x18) > temp_r1) {
         goto block_21;
     }
     if (M2C_FIELD(temp_r4, s32 *, 0) != 0x514A5531) {
@@ -148,24 +149,25 @@ block_5:
     }
     var_r0 = sub_main_004E6D24(temp_r4 + 0x10);
     if (!(var_r0 == 0)) {
-        { s32 rc = sub_main_004E6D08(temp_r4 + 0x10); var_r0 = rc; }
+        var_r0 = sub_main_004E6D08(temp_r4 + 0x10);
         if (var_r0 == 0) {
             goto block_20;
         }
         var_r6 = 0;
-        if (!((s32) M2C_FIELD(temp_r4, u16 *, 0xC) <= 0)) {
+        s32 held1 = M2C_FIELD(temp_r4, u16 *, 0xC);
+        if (!((s32) held1 <= 0)) {
             do {
-                { u8 * rc = M2C_FIELD(arg0, u8 **, 0); temp_r0_2 = rc; }
+                temp_r0_2 = M2C_FIELD(arg0, u8 **, 0);
                 temp_r2 = M2C_FIELD(temp_r0_2, u16 *, 0x16);
                 temp_r5_2 = temp_r0_2 + temp_r2 + (var_r6 * 0x98);
                 if (!(sub_main_004E6C2C(temp_r5_2, var_r6 * 0x13, temp_r2) == 0)) {
                     var_r4 = 0;
                     goto loop_16;
                 }
-                goto block_21;
+                return 0;
 loop_16:
                 if (sub_main_004E6800(temp_r5_2 + (var_r4 * 0x12) + 0x50) == 0) {
-                    goto block_21;
+                    return 0;
                 }
                 var_r4 += 1;
                 if (var_r4 < 4) {

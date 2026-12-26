@@ -13,7 +13,7 @@ static __forceinline bool IsLive(const Unk_DllBattle_Target_000AB904 *p)
 
 static __forceinline u8 GetKind(const Unk_DllBattle_Target_000AB904 *p)
 {
-    if (IsLive(p)) {
+    if (!IsLive(p)) {
         return 0;
     }
     return p->m_d9;
@@ -33,7 +33,7 @@ static __forceinline u32 CollectBits(const Unk_DllBattle_Sel_000AB904 *self, con
 }
 static __forceinline u32 GetSlot(const Unk_DllBattle_Sel_000AB904 *self)
 {
-    if (!IsLive(self->m_84)) {
+    if (IsLive(self->m_84)) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
     u32 slot = self->m_84->m_da;
@@ -44,6 +44,7 @@ static __forceinline u32 GetSlot(const Unk_DllBattle_Sel_000AB904 *self)
     return slot;
 }
 extern "C" u8 sub_DllBattle_000AB904(Unk_DllBattle_Sel_000AB904 *self) {
+    Unk_DllBattle_Sel_000AB904 *self_s = self;
     switch (self->m_38) {
     case 0:
         if (self->m_93 == 3) {
@@ -57,19 +58,19 @@ extern "C" u8 sub_DllBattle_000AB904(Unk_DllBattle_Sel_000AB904 *self) {
             const Unk_DllBattle_IdList_000AB904 &list = self->m_0->vf25() == 4 ? special : normal;
             self->m_54 = CollectBits(self, list.m_ids, 6);
             if (!IsLive(self->m_84)) {
-                switch (GetKind(self->m_84)) {
-                case 0:
-                default:
-                    return 2;
-                case 1:
-                    break;
-                }
-                if (self->m_84->m_da == 0xff) {
-                    return 10;
-                }
-                return GetSlot(self) + 10;
+                break;
             }
-            break;
+            switch (GetKind(self->m_84)) {
+            case 0:
+                return 2;
+            default:
+                return 2;
+            case 1:
+            }
+            if (self->m_84->m_da == 0xff) {
+                return 10;
+            }
+            return GetSlot(self_s) + 10;
         }
     }
     return 0;

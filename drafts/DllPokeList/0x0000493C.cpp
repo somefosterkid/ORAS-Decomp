@@ -142,7 +142,7 @@ extern s32 data_DllPokeList_000112D0;
 extern s32 data_DllPokeList_00012000;
 
 extern "C" s32 sub_DllPokeList_0000493C(Unk_DllPokeListVtable_00012A58 *arg0) {
-    u32 temp_r6;
+    s8 temp_r6;
     f32 temp_s16;
     f32 temp_s17;
     s32 temp_r0;
@@ -154,7 +154,6 @@ extern "C" s32 sub_DllPokeList_0000493C(Unk_DllPokeListVtable_00012A58 *arg0) {
     u32 temp_r1;
     u32 var_r0;
     u8 temp_r5_2;
-    int kHeld4 = 1;
     int kHeld0 = 0;
     temp_r1 = arg0->m_40;
     switch (temp_r1) {
@@ -215,7 +214,7 @@ block_19:
     sub_DllPokeList_0000817C(((u8 *)arg0), 0, temp_r5_2);
     sub_DllPokeList_0000040C(M2C_FIELD(M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0x24), u8 **, 0x3C), s32 *, 0xE4), 0);
     sub_DllPokeList_00008A40(((u8 *)arg0));
-    arg0->m_40 = kHeld4;
+    arg0->m_40 = 1;
     goto block_22;
 block_20:
     if (sub_DllPokeList_00007BDC(((u8 *)arg0)) != 6) {

@@ -84,12 +84,10 @@ static void sub_DllEggDemo_00000F8C_body(u8 *param_1, s32 k0) {
     iVar1 = *(int *)(param_1 + 0x30) + 1;
 code_r0x000010fc:
     *(int *)(param_1 + 0x30) = iVar1;
-    return;
   case 3:
     iVar1 = sub_DllEggDemo_00000390(*(undefined4 *)(param_1 + 8));
     if (iVar1 != 0) {
       *(int *)(param_1 + 0x30) = *(int *)(param_1 + 0x30) + 1;
-      return;
     }
     break;
   }

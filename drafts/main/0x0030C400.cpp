@@ -52,6 +52,7 @@ static __forceinline bool Ask1(Result result) {
 
 //! 0x0030C400 sub_main_0030C400
 extern "C" Result sub_main_0030C400(SceneNode005DBC04 *fog, nw::os::IAllocator *allocator) {
+    SceneNode005DBC04 *fog_s = fog;
     nw::os::IAllocator*allocator_c = allocator;
     Result result;
     AnimBinding *binding = fog->m_AnimBinding.m_Ptr;
@@ -60,9 +61,9 @@ extern "C" Result sub_main_0030C400(SceneNode005DBC04 *fog, nw::os::IAllocator *
     }
     SizeDescription description;
     ResRef<ResAnimGroupData> data ;
-    data = FirstAnimGroup(fog->ResFog());
+    data = FirstAnimGroup(fog_s->ResFog());
     description.m_00 = true;
-    AnimGroup *group = G6H_30C400_712(data, fog, description, allocator_c);
+    AnimGroup *group = G6H_30C400_712(data, fog_s, description, allocator_c);
     if (0 == group) {
         result.SetFailure();
     }
@@ -73,16 +74,16 @@ extern "C" Result sub_main_0030C400(SceneNode005DBC04 *fog, nw::os::IAllocator *
     for (s32 i = 0; i < count; ++i) {
         ResAnimGroupMemberData *member = Member(group->m_8, i).m_Data;
         if (member->m_ObjectType == 0x11) {
-            ResFogData *res = fog->ResFog();
+            ResFogData *res = fog_s->ResFog();
             const s32 &offset = member->m_FieldOffset;
             group->m_30.m_Elements[i] = res;
             group->m_40.m_Elements[i] = reinterpret_cast<u8 *>(res) + (member->m_FieldOffset);
-            ResFogData* v_OriginalValue72 = fog->m_OriginalValue;
+            ResFogData* v_OriginalValue72 = fog_s->m_OriginalValue;
             group->m_50.m_Elements[i] = reinterpret_cast<const u8 *>(v_OriginalValue72) + (member->m_FieldOffset);
         }
         group->m_20.m_Elements[i] = 0;
     }
     SetAnimGroup(binding, 0, group);
-    fog->m_AnimGroup = group;
+    fog_s->m_AnimGroup = group;
     return result;
 }

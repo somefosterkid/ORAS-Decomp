@@ -211,6 +211,9 @@ static __forceinline void Step5(u8 *arg0_c, s32 *sp4, s32 &sp10, s8 var_r0_6, u1
     }
     M2C_FIELD(arg0_c, s8 *, 0x54) = var_r0_6;
 }
+static __forceinline void Part1(u8 *obj1, u8 val_1) { M2C_FIELD ( obj1 , s8 * , 0x54 ) = ( s8 ) val_1 ; }
+static __forceinline void Step6(s32 *twinVec, u8 *arg0_c) { sub_DllFieldEventSecretBaseOthersBasePc_000001D0 ( & twinVec [ 0 ] , 0x40 , M2C_FIELD ( arg0_c , s32 * , 0x3C ) ) ; sub_DllFieldEventSecretBaseOthersBasePc_000001E8 ( M2C_FIELD ( arg0_c , s32 * , 0x58 ) , 0x25 , & twinVec [ 0 ] ) ; }
+static __forceinline u8 Step7(u8 *arg0_c) { u8 var_r0; var_r0 = M2C_FIELD ( arg0_c , u8 * , 0x20 ) ; if ( ! ( var_r0 == 0 ) ) { var_r0 = 1 ; } return var_r0; }
 extern "C" u8 sub_DllFieldEventSecretBaseOthersBasePc_000003E8(u8 *arg0) {
     u8 *arg0_c = arg0;
     s32 *sp4;
@@ -270,10 +273,7 @@ extern "C" u8 sub_DllFieldEventSecretBaseOthersBasePc_000003E8(u8 *arg0) {
     sub_DllFieldEventSecretBaseOthersBasePc_000001A0(temp_r0, &sp18);
     sub_DllFieldEventSecretBaseOthersBasePc_000001A8(sp4, temp_r7, (int)(&sp400 + 0x308));
     if (M2C_FIELD(arg0_c, u8 *, 0x259) != 0) {
-        var_r0 = M2C_FIELD(arg0_c, u8 *, 0x20);
-        if (!(var_r0 == 0)) {
-            var_r0 = 1;
-        }
+        var_r0 = Step7(arg0_c);
         return var_r0;
     }
 loop_5:
@@ -357,10 +357,10 @@ sw0_0:
     M2C_FIELD(arg0_c, s8 *, 0x54) = (s8) ((u8) M2C_FIELD(arg0_c, s8 *, 0x54) + 1);
     goto block_182;
 sw0_1:
-    temp_r0_3 = M2C_FIELD(arg0_c, s32 *, 0x23C) + 1;
+    { s32 rc = M2C_FIELD(arg0_c, s32 *, 0x23C) + 1; temp_r0_3 = rc; }
     M2C_FIELD(arg0_c, s32 *, 0x23C) = temp_r0_3;
     if (!(M2C_BITWISE(s32, (f32) temp_r0_3) < 0x40C00000)) {
-        M2C_FIELD(arg0_c, s8 *, 0x54) = (s8) M2C_FIELD(arg0_c, u8 *, 0x258);
+        Part1(arg0_c, M2C_FIELD(arg0_c, u8 *, 0x258));
         goto loop_5;
     }
     return 0U;
@@ -408,7 +408,7 @@ sw0_5:
         if (sub_DllFieldEventSecretBaseOthersBasePc_00000210(M2C_FIELD(arg0_c, s32 *, 0x238)) == 0) {
             goto block_186;
         }
-        temp_r0_5 = sub_DllFieldEventSecretBaseOthersBasePc_00000218(M2C_FIELD(arg0_c, s32 *, 0x238));
+        { u16 rc = sub_DllFieldEventSecretBaseOthersBasePc_00000218(M2C_FIELD(arg0_c, s32 *, 0x238)); temp_r0_5 = rc; }
         if (temp_r0_5 == 2) {
             M2C_FIELD(arg0_c, s8 *, 0x54) = 6;
             M2C_FIELD(arg0_c, u16 *, 0x52) = sub_DllFieldEventSecretBaseOthersBasePc_00000218(M2C_FIELD(arg0_c, s32 *, 0x238));
@@ -431,11 +431,7 @@ block_65:
 sw0_6:
             Call1(&sp10, sp4, temp_r7);
             var_r5_3 = (!(sub_DllFieldEventSecretBaseOthersBasePc_00000230(&sp10, 8) == 0)) ? 1 : 0;
-            if (!(sub_DllFieldEventSecretBaseOthersBasePc_00000238(sp4) != 0)) {
-                var_r0_4 = 1;
-            } else {
-                var_r0_4 = 0;
-            }
+            var_r0_4 = (!(sub_DllFieldEventSecretBaseOthersBasePc_00000238(sp4) != 0)) ? 1 : 0;
             if (!(var_r5_3 == 0)) {
                 sub_DllFieldEventSecretBaseOthersBasePc_000001D8(M2C_FIELD(arg0_c, s32 **, 0x68), &sp200 + 0x32);
                 M2C_FIELD(arg0_c, u16 *, 0x234) = (u16) M2C_FIELD(&sp700, u16 *, 0xA);
@@ -491,8 +487,7 @@ block_85:
 sw0_9:
             var_r3 = Step4(sp4, sp328, var_r3, temp_r7);
             sub_DllFieldEventSecretBaseOthersBasePc_000001E0(M2C_FIELD(arg0_c, s32 *, 0x5C), 0, M2C_FIELD(arg0_c, s32 **, 0x68), var_r3, 0);
-            sub_DllFieldEventSecretBaseOthersBasePc_000001D0(&twinVec[0], 0x40, M2C_FIELD(arg0_c, s32 *, 0x3C));
-            sub_DllFieldEventSecretBaseOthersBasePc_000001E8(M2C_FIELD(arg0_c, s32 *, 0x58), 0x25, &twinVec[0]);
+            Step6(twinVec, arg0_c);
             sub_DllFieldEventSecretBaseOthersBasePc_000001F0(M2C_FIELD(arg0_c, s32 *, 0x5C), M2C_FIELD(arg0_c, s32 **, 0x64), &twinVec[0]);
             sub_DllFieldEventSecretBaseOthersBasePc_00000250(M2C_FIELD(arg0_c, s32 *, 0x238), M2C_FIELD(arg0_c, s32 **, 0x60), M2C_FIELD((arg0_c + 0x60), s32 *, 4), 0, 0);
             sub_DllFieldEventSecretBaseOthersBasePc_00000260(&sp328, 8, 1);
@@ -847,7 +842,6 @@ sw0_31:
             M2C_FIELD(arg0_c, s8 *, 0x54) = (s8) ((u8) M2C_FIELD(arg0_c, s8 *, 0x54) + 1);
 block_182:
             if (0 == 0) {
-                return 0U;
             }
         } else {
             if (temp_r0_5 == 3) {

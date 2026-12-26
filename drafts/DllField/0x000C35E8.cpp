@@ -86,7 +86,7 @@ extern "C" s32 sub_DllField_000C35E8(Unk_000C35E8_Work *work)
                 Clear(param);
                 param->m_0 = work->m_2c;
                 param->m_4 = work->m_60;
-                param->m_c = 0x151;
+                int const &c0 = 0x151; param->m_c = c0;
                 param->m_8 = work->m_64;
                 param->m_c = 0x151;
                 sub_DllField_00000810(1);

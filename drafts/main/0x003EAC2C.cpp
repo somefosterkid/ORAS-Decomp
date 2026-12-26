@@ -48,6 +48,8 @@ extern "C" s32 sub_main_003EAC2C(Unk_003EAC2C_Task *self, Unk_003EAC2C_Context *
     Unk_3FBA_Mgr *mgr_s;
     Unk_main_vtable_005DF124 *event;
     u32 handle;
+    u32 handle_c2;
+    u32 handle_c;
     result = 0;
     switch (self->m_state) {
     case 0:
@@ -66,12 +68,14 @@ extern "C" s32 sub_main_003EAC2C(Unk_003EAC2C_Task *self, Unk_003EAC2C_Context *
         {
             heap = (void *)(sub_main_0012BCA4(8));
             handle = sub_main_0041B6D0(sub_main_0012BA8C(), heap);
+            handle_c2 = handle;
+            handle_c = handle_c2;
             self->m_30.m_0 = 0;
             self->m_30.m_4 = 0;
             self->m_30.m_8 = 0;
             self->m_30.m_c = 0;
             self->m_30.m_14.word = 0;
-            self->m_30.m_18 = handle;
+            self->m_30.m_18 = handle_c;
             self->m_30.m_20.word = 0;
             self->m_30.m_10 = &self->m_1c;
             self->m_30.m_14.value = self->m_2c;
@@ -83,9 +87,8 @@ extern "C" s32 sub_main_003EAC2C(Unk_003EAC2C_Task *self, Unk_003EAC2C_Context *
         }
     case 3:
         {
-            mgr = context->m_18;
-            mgr_s = mgr;
-            event = new (sub_main_0012BC9C(mgr)) Unk_main_vtable_005DF124(sub_main_0012BC9C(mgr_s));
+            mgr_s = context->m_18;
+            event = new (sub_main_0012BC9C(mgr_s)) Unk_main_vtable_005DF124(sub_main_0012BC9C(mgr_s));
             sub_main_00108D40(mgr_s, reinterpret_cast<Unk_3FBA_Event *>(event));
             self->m_state++;
             break;

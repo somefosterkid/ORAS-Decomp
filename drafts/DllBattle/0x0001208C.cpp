@@ -53,7 +53,8 @@ static __forceinline bool IsNeeded(const BtlSetupProc *self) {
         return false;
     }
     const Unk_DllBattle_00074AFC_Parties *parties = self->m_parties;
-    u8 side = self->m_ctx->m_815;
+    const BtlSetupProc *self_s = self;
+    u8 side = self_s->m_ctx->m_815;
     if (side >= 4) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
@@ -130,7 +131,7 @@ extern "C" s32 sub_DllBattle_0001208C(BtlSetupProc *self, s32 *step) {
             if (ctx->m_rule->m_4b == 1 && IsMarked(ctx)) {
                 ctx->m_812 = 2;
                 BtlSetupProcFn fn = data_DllBattle_000DB258[28];
-                self->m_step = 0;
+                int const &c0 = 0; self->m_step = c0;
                 self->m_fn = fn;
             } else {
                 sub_DllBattle_00075018(self);

@@ -13,7 +13,8 @@ extern "C" undefined4 sub_main_002CD6B8(...);
 extern "C" undefined4 * sub_main_0040B000(...);
 //! 0x0040A720 sub_main_0040A720
 static undefined4 * sub_main_0040A720_body(undefined4 *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, s32 k0, s32 k1) {
-  int k68 = 0x400;
+  int kHeld400 = 0x400;
+  int k68 = kHeld400;
   undefined4 uVar1;
   undefined4 *puVar2;
   undefined4 uVar3;

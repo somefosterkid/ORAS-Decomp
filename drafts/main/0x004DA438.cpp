@@ -83,8 +83,8 @@ extern "C" s32 sub_main_004DA438(Unk_main_vtable_005DF43C *self, field_RailLocat
         Copy(posA, p0->pos);
         Vec3 posB;
         posB.x = p1->pos.x;
-        posB.y = p1->pos.y;
         posB.z = p1->pos.z;
+        posB.y = p1->pos.y;
         Vec3 edge[4];
         Copy(edge[0], p0->edgeA);
         Copy(edge[1], p0->edgeB);

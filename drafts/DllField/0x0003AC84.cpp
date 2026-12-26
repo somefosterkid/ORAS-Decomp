@@ -91,21 +91,24 @@ extern "C" s32 sub_DllField_00082D90(u8 *);
 
 
 extern "C" void sub_DllField_0003AC84(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    u8 *arg0_s = arg0;
     s32 temp_sb;
     s32 temp_sl;
     u32 var_r4;
     u8 temp_r0;
     u8 *temp_r5;
+  s32 arg2_l = arg2;
     temp_sb = arg4;
     temp_sl = arg5;
-    var_r4 = 0;
+    int kHeld0 = 0;
+    var_r4 = kHeld0;
     do {
         temp_r5 = arg0 + (var_r4 * 4);
         sub_DllField_000017A0(M2C_FIELD(temp_r5, s32 *, 0x50), temp_sl);
         sub_DllField_000017B0(M2C_FIELD(temp_r5, s32 *, 0x50), temp_sb);
         var_r4 += 1;
     } while (var_r4 < 2U);
-    temp_r0 = M2C_FIELD(arg0, u8 *, 0x58);
+    temp_r0 = M2C_FIELD(arg0_s, u8 *, 0x58);
     switch (temp_r0) {
         case 1:
         goto sw0_1;
@@ -116,47 +119,47 @@ extern "C" void sub_DllField_0003AC84(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s3
         case 4:
         goto sw0_4;
         case 0:
-        if (arg2 != 0) {
+        if (arg2_l != 0) {
             goto block_27;
 sw0_1:
             if (!(arg3 != 0)) {
-                if (arg2 == 0) goto block_28;
-                if (sub_DllField_00082D90(arg0) == 0) break;
-                sub_DllField_000826D0(arg0, arg1, 3, arg3);
+                if (arg2_l == 0) goto block_28;
+                if (sub_DllField_00082D90(arg0_s) == 0) break;
+                sub_DllField_000826D0(arg0_s, arg1, 3, arg3);
                 break;
 sw0_2:
-                if (arg2 != 0) goto block_27;
-                if (sub_DllField_00082D90(arg0) == 0) break;
-                sub_DllField_000826D0(arg0, arg1, 0, arg3);
+                if (arg2_l != 0) goto block_27;
+                if (sub_DllField_00082D90(arg0_s) == 0) break;
+                sub_DllField_000826D0(arg0_s, arg1, 0, arg3);
                 break;
 sw0_3:
                 if (arg3 == 0) goto block_21;
             }
-            sub_DllField_000826D0(arg0, arg1, 4, arg3);
+            sub_DllField_000826D0(arg0_s, arg1, 4, arg3);
             break;
 block_21:
-            if (!(arg2 != 0)) {
+            if (!(arg2_l != 0)) {
                 goto block_28;
 sw0_4:
                 if (arg3 == 0) goto block_26;
-                sub_DllField_0003AE18(arg0, arg3, arg1);
+                sub_DllField_0003AE18(arg0_s, arg3, arg1);
             }
         }
         break;
     }
     for (;;) {
         {
-            s32 *at = &M2C_FIELD(arg0, s32 *, 0x74);
+            s32 *at = &M2C_FIELD(arg0_s, s32 *, 0x74);
             *at = arg3;
         }
         return;
 block_26:
-        if (arg2 != 0) {
+        if (arg2_l != 0) {
 block_27:
-            sub_DllField_000826D0(arg0, arg1, 1, arg3);
+            sub_DllField_000826D0(arg0_s, arg1, 1, arg3);
             continue;
         }
 block_28:
-        sub_DllField_000826D0(arg0, arg1, 2, arg3);
+        sub_DllField_000826D0(arg0_s, arg1, 2, arg3);
     }
 }

@@ -161,7 +161,8 @@ extern "C" void sub_DllStrInput_000058B4(u8 *arg0, u8 *arg1) {
     u8 *temp_r2_2;
     s32 *temp_r7_3;
     u8 *temp_r8;
-    var_r0 = sub_DllStrInput_000001A8(0x40, M2C_FIELD(arg1, void **, 4));
+    void * held1 = M2C_FIELD(arg1, void **, 4);
+    var_r0 = sub_DllStrInput_000001A8(0x40, held1);
     if (var_r0 != 0) {
         var_r0 = sub_DllStrInput_000004E8(var_r0, arg1);
     }
@@ -213,7 +214,7 @@ loop_12:
     temp_r6 = M2C_FIELD((temp_ip + (var_r0_3 * 4)), s32 *, 0);
     var_r0_3 += 1;
     temp_r1_2 = temp_r1 + 0x260;
-    M2C_FIELD(temp_r1, s32 *, 0x260) = temp_r6;
+    M2C_FIELD(temp_r1_2, s32 *, 0) = temp_r6;
     M2C_FIELD(temp_r1_2, s32 *, 4) = 0x6A;
     {
         u8 *temp_r1_2_4 = temp_r1_2 + 0x4;

@@ -116,7 +116,7 @@ extern "C" void sub_main_0035FFE0(u8 *obj) {
     do {
         temp_r0 = obj + (var_r6 * 0x14);
         temp_r4 = temp_r0 + 0x48;
-        if (M2C_FIELD(temp_r0, u8 *, 0x58) != 0) {
+        if (M2C_FIELD(temp_r4, u8 *, 0x10) != 0) {
             temp_sb = &(&data_0057BA44)[var_r6];
             var_r8 = M2C_FIELD(sub_main_004C9138(M2C_FIELD(obj, u8 **, 0xC), (u32) temp_sb->m_4), u8 *, 0xB4) + 0x10;
             if (!(var_r8 < 0xFFU)) {
@@ -125,8 +125,7 @@ extern "C" void sub_main_0035FFE0(u8 *obj) {
                 M2C_FIELD(temp_r4, s8 *, 0x10) = 0;
                 if (temp_r0_2 == 4) {
                     {
-                        u8* a_78 = temp_r4;
-                        u8 *at_1 = &M2C_FIELD(a_78, u8 *, 0xC);
+                        u8 *at_1 = &M2C_FIELD(temp_r4, u8 *, 0xC);
                         *at_1 = 2U;
                     }
                     temp_r5 = M2C_FIELD(obj, u8 **, 0x40);

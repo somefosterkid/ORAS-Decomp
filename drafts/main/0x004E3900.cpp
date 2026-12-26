@@ -2,6 +2,15 @@
 #include "types.h"
 #include "nw_ut_Flag_g6t897.h"
 #include "Unk_Rec56_0019C2C8.h"
+
+// whether entry i of n exists
+static __forceinline bool IsIndexValid(u32 i, u32 n) {
+    if (i >= n) {
+        return false;
+    }
+    return true;
+}
+
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -94,6 +103,7 @@ extern "C" u8 *sub_main_004E3F90(u8 *);
 
 
 
+static __forceinline u8 * Value1(u8 *val_1, u32 var_r6_1) { u8 *r = val_1 + ( var_r6_1 * 0xAB0 ); return r; }
 extern "C" u32 sub_main_004E3900(u8 *arg0, s32 *arg1, u32 arg2, u8 *arg3, f32 arg_s0, s32 arg4) {
     s32 sp40;
     Unk_Rec56_0019C2C8 rec_0;
@@ -127,12 +137,12 @@ extern "C" u32 sub_main_004E3900(u8 *arg0, s32 *arg1, u32 arg2, u8 *arg3, f32 ar
         goto block_33;
     }
     var_r6 = 0;
-    if ((u32) M2C_FIELD(arg0, u16 *, 0x36A0) <= 0U) {
+    if (!IsIndexValid(0, (u32) M2C_FIELD(arg0, u16 *, 0x36A0))) {
         goto block_33;
     }
     temp_r8 = arg0 + 0x3400;
 loop_7:
-    temp_r0 = M2C_FIELD(temp_r8, u8 * *, 0x29C) + (var_r6 * 0xAB0);
+    temp_r0 = Value1(M2C_FIELD(temp_r8, u8 * *, 0x29C), var_r6);
     var_r1 = M2C_FIELD(temp_r0, s32 *, 4);
     s32 teq;
     if ((teq = (nw::ut::CheckFlag<u32>(var_r1, 1U)) ^ 1, teq == 0)) {
@@ -185,7 +195,8 @@ loop_24:
         temp_r3 = *(s32 *)((M2C_FIELD(temp_r8, s32 *, 0x29C)) + ((var_r6 * 0xAB0) + 0x150));
         temp_r3_c2 = temp_r3;
         temp_r3_c = temp_r3_c2;
-        var_s0 = 0.0f;
+        f32 kept1 = 0.0f;
+        var_s0 = kept1;
         temp_ip = *(u8 *)((M2C_FIELD(temp_r8, s32 *, 0x29C)) + ((0x150 | (0x150 >> 8)) + (var_r6 * 0xAB0)));
         var_r1_2 = 1;
         if (!((u32) temp_r3_c <= 1U)) {
@@ -199,7 +210,7 @@ loop_24:
         }
         temp_r1 = (u8 *) ((M2C_FIELD(temp_r8, s32 *, 0x29C)) + (var_r6 * 0xAB0));
         temp_r1_c = temp_r1;
-        sp3C = 0.0f;
+        sp3C = kept1;
         temp_s2 = M2C_FIELD(temp_r1_c, f32 *, 0x114) - sp38;
         f32 val = M2C_FIELD(temp_r1_c, f32 *, 0x11C);
         f32 val_in = val;

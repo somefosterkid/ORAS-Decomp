@@ -118,7 +118,7 @@ extern "C" s32 sub_DllField_0000E74C(u8 *arg0, s32 arg1) {
             Stop(arg0_t, 9, 0);
             Stop(arg0_t, 1, 0);
             Stop(arg0_t, 2, 0);
-            Stop(arg0_t, 3, 0);
+            Anm(arg0_t, 0, 3, false);
             arg0_t->m_78 = false;
             Play(arg0_t, 0, 8);
             Play(arg0_t, 0, 0);
@@ -139,10 +139,10 @@ extern "C" s32 sub_DllField_0000E74C(u8 *arg0, s32 arg1) {
         case 0xcc:
             arg0_t->m_78 = true;
             arg0_t->m_79 = 1;
-            Play(arg0_t, 0, 9);
-            Unk_DllField_E74C * arg2_0 = arg0_t;
+            Unk_DllField_E74C* a_97 = arg0_t;
+            Play(a_97, 0, 9);
             Play(arg0_t, 0, 2);
-            Change(arg2_0, 2);
+            Change(arg0_t, 2);
             return false;
         case 0xd4:
             arg0_t->m_78 = true;

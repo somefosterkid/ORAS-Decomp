@@ -46,6 +46,7 @@ static __forceinline void Send4(void *buf, u32 cmd, u8 pos, const u16 &value)
     sub_DllBattle_00071F78(buf, cmd, pos, value);
 }
 extern "C" s32 sub_DllBattle_000239B4(Unk_DllBattle_TypeChangeCtx *self, Unk_DllBattle_TypeChangeArg *arg) {
+    Unk_DllBattle_TypeChangeArg *arg_s = arg;
     if (sub_DllBattle_00072018(&self->m_120c, arg->m_slot) != 0xA) {
         Unk_DllBattle_TypeChangeMon *mon = GetMon(self, arg->m_slot);
         if (sub_DllBattle_0007A934(mon, 0xD) != 0 && mon->m_0c != 0x1ED) {
@@ -59,12 +60,12 @@ extern "C" s32 sub_DllBattle_000239B4(Unk_DllBattle_TypeChangeCtx *self, Unk_Dll
             if (arg->m_07 == 0) {
                 u16 types = arg->m_types;
                 if ((types & 0x1F) == ((types >> 5) & 0x1F) && (types & 0x7C00) == 0x4800 && types != before) {
-                    sub_DllBattle_0007132C(self->m_0c, 0x6A, 0x383, arg->m_slot, types & 0x1F, 0xFFFF0000);
-                } else if (arg->m_08 != 0) {
+                    sub_DllBattle_0007132C(self->m_0c, 0x6A, 0x383, arg_s->m_slot, types & 0x1F, 0xFFFF0000);
+                } else if (arg_s->m_08 != 0) {
                     sub_DllBattle_0007132C(self->m_0c, 0x69, 0x4A, 0xFFFF0000);
                 }
             }
-            if (changed && (arg->m_flags & 0x800000)) {
+            if (changed && (arg_s->m_flags & 0x800000)) {
                 Unk_DllBattle_TypeChangeCtx * arg2_0 = self;
                 sub_DllBattle_00071F78(arg2_0->m_0c, 0x67, mon->m_19);
             }

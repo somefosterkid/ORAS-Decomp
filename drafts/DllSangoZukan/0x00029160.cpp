@@ -21,6 +21,11 @@ extern "C" void sub_DllSangoZukan_00000F08(Unk_DllSangoZukan_struct_00029160_Ani
 extern "C" void sub_DllSangoZukan_00000F10(void *obj, void *a1, void *a2, Unk_DllSangoZukan_struct_00029160_Anim *anim, void *host, int a5);
 extern "C" void sub_DllSangoZukan_00000F18(void *obj, f32 r, f32 g, f32 b, f32 a);
 
+static inline void TwinHeld(Unk_Rec64_DllSangoZukan_00000EF0 listDesc, int kHeld)
+{
+    listDesc.m_0[8] = kHeld;
+}
+
 extern "C" void sub_DllSangoZukan_00029160(Unk_DllSangoZukan_struct_00029160 *self)
 {
     Unk_DllSangoZukan_struct_00029160_Anim anim;
@@ -55,7 +60,7 @@ extern "C" void sub_DllSangoZukan_00029160(Unk_DllSangoZukan_struct_00029160 *se
     listDesc.m_0[5] = 0x100;
     listDesc.m_0[6] = 8;
     listDesc.m_0[7] = 8;
-    listDesc.m_0[8] = 8;
+    TwinHeld(listDesc, 8);
     listDesc.m_0[9] = 8;
     listDesc.m_0[10] = 0;
     listDesc.m_0[11] = 0;
@@ -105,6 +110,6 @@ extern "C" void sub_DllSangoZukan_00029160(Unk_DllSangoZukan_struct_00029160 *se
     anim.m_4 = 1;
     anim.m_8 = 5;
     sub_DllSangoZukan_00000F10(self->m_38, self->m_c, self->m_10, &anim, self->m_1c, 0);
-    sub_DllSangoZukan_00000F18(self->m_38, 0.4f, 0.4f, 0.4f, 0.0f);
-    self->m_74++;
+    { f32 k0 = 0.4f; sub_DllSangoZukan_00000F18(self->m_38, 0.4f, k0, 0.4f, 0.0f);
+     }self->m_74++;
 }

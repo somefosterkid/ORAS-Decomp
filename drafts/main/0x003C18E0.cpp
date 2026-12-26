@@ -44,9 +44,9 @@ extern "C" void sub_main_003C18E0(Unk_main_003C18E0_Owner *self)
                     end = reinterpret_cast<Unk_main_003C18E0_Rec *>(obj->m_40 + obj->m_4c * obj->m_48);
                 }
                 u8 *base = obj->m_40;
-                if (obj->m_28 != 0) {
-                    sub_main_003AE2F8(obj, base, obj->m_28, obj->m_48, src, end);
-                }
+                { void * *g_28 = &obj->m_28; if ((*g_28) != 0) {
+                    { u8 *g_48 = &obj->m_48; sub_main_003AE2F8(obj, base, obj->m_28, (*g_48), src, end); }
+}
                 Unk_main_003C18E0_BigRec *head = reinterpret_cast<Unk_main_003C18E0_BigRec *>(self->At(src->m_c4));
                 if (obj->m_66 == 0) {
                     src++;
@@ -78,8 +78,8 @@ extern "C" void sub_main_003C18E0(Unk_main_003C18E0_Owner *self)
                         obj->m_14 = 0.0f;
                     }
                 }
-                break;
-            }
+                break; }
+}
         case 2:
             sub_main_003AE880(obj);
             Unk_main_003C18E0_Node * obj_in_2 = obj;

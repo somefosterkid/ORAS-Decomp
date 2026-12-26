@@ -20,7 +20,11 @@ extern "C" int * sub_main_002EDCD8(...);
 extern "C" undefined1 sub_main_0038827C(...);
 extern "C" void sub_main_0039E260(...);
 //! 0x00388DFC sub_main_00388DFC
+static __forceinline void Step1(int *param_1, undefined1 uVar1) {
+    *(undefined1 *)((int)param_1 + 0x95) = uVar1;
+}
 extern "C" void sub_main_00388DFC(int *param_1,int param_2,undefined4 param_3,u8 *param_4,int param_5, uint *param_6) {
+    int * param_1_self = param_1;
     u8*param_4_c;
     undefined1 uVar1;
     uint uVar2;
@@ -48,7 +52,6 @@ extern "C" void sub_main_00388DFC(int *param_1,int param_2,undefined4 param_3,u8
     uint uStack_48;
     int iStack_3c;
     int *piStack_34;
-    int iStack_30;
     u8 *iStack_28;
     s32 val;
     int a_74;
@@ -58,8 +61,8 @@ extern "C" void sub_main_00388DFC(int *param_1,int param_2,undefined4 param_3,u8
     Unk_Rec72_002EDCD8 rec_90;
     undefined1 auStack_40 [4];
     iVar7 = ((int)0x0);
-    param_1[10] = 1;
-    *(Vec3 *)(param_1 + 0x1d) = Vec3Init(0.0f, 0.0f, 0.0f);
+    param_1_self[10] = 1;
+    *(Vec3 *)(param_1_self + 0x1d) = Vec3Init(0.0f, 0.0f, 0.0f);
     uVar2 = 0;
     piVar8 = (int *)0x0;
     uStack_48 = 4;
@@ -98,12 +101,11 @@ extern "C" void sub_main_00388DFC(int *param_1,int param_2,undefined4 param_3,u8
                 iStack_3c = (int)piVar3 + iStack_3c;
             }
         }
-        piStack_34 = param_1;
-        iStack_30 = param_2;
+        piStack_34 = param_1_self;
         iStack_28 = param_4_c;
         uVar1 = sub_main_0038827C(0,auStack_40);
-        *(undefined1 *)(param_1 + 0x25) = uVar1;
-        if (piVar8 == (int *)0x0 || (uVar2) != 0 || (*(char *)((int)piVar8 + 0x95) != '\x01' && *(char *)((int)piVar8 + 0x95) != '\x02')) {
+        *(undefined1 *)(param_1_self + 0x25) = uVar1;
+        if (piVar8 == (int *)0x0 || (uVar2) != 0 || (*(byte *)((int)piVar8 + 0x95) != '\x01' && *(byte *)((int)piVar8 + 0x95) != '\x02')) {
             uVar1 = 0;
             piVar3 = (int *)0x0;
         } else {
@@ -121,13 +123,13 @@ extern "C" void sub_main_00388DFC(int *param_1,int param_2,undefined4 param_3,u8
             } else {
                 piVar3 = (int *)0x0;
             }
-            if (*(char *)((int)piVar8 + 0x95) != '\x01') {
+            if (*(byte *)((int)piVar8 + 0x95) != '\x01') {
                 *(undefined1 *)((int)piVar8 + 0x95) = 2;
             }
             uVar1 = 3;
         }
-        *(undefined1 *)((int)param_1 + 0x95) = uVar1;
-        if (piVar10 == (int *)0x0 || (*(char *)((int)piVar10 + 0x96) != '\x01' && *(char *)((int)piVar10 + 0x96) != '\x02')) {
+        Step1(param_1, uVar1);
+        if (piVar10 == (int *)0x0 || (*(byte *)((int)piVar10 + 0x96) != '\x01' && *(byte *)((int)piVar10 + 0x96) != '\x02')) {
             uVar1 = 0;
             piStack_78 = (int *)0x0;
         } else {
@@ -145,12 +147,12 @@ extern "C" void sub_main_00388DFC(int *param_1,int param_2,undefined4 param_3,u8
             } else {
                 piStack_78 = (int *)0x0;
             }
-            if (*(char *)((int)piVar10 + 0x96) != '\x01') {
+            if (*(byte *)((int)piVar10 + 0x96) != '\x01') {
                 *(undefined1 *)((int)piVar10 + 0x96) = 2;
             }
             uVar1 = 3;
         }
-        *(undefined1 *)((int)param_1 + 0x96) = uVar1;
+        *(undefined1 *)((int)param_1_self + 0x96) = uVar1;
         uStack_8c = 1;
         uStack_70 = 0;
         uStack_88 = 0;
@@ -168,7 +170,7 @@ extern "C" void sub_main_00388DFC(int *param_1,int param_2,undefined4 param_3,u8
         uStack_6c = uVar9 != 0;
         piStack_7c = piVar3;
         uStack_74 = uVar9;
-        piVar10 = (int *)sub_main_002EDCD8(rec_90.m_0,iStack_30,param_3);
+        piVar10 = (int *)sub_main_002EDCD8(sub_main_004C6C78(&rec_90),param_2,param_3);
         piVar8 = data_0062B128;
         iVar7 = ((int)data_006173F0);
         if (piVar10 == (int *)0x0) {
@@ -187,46 +189,46 @@ extern "C" void sub_main_00388DFC(int *param_1,int param_2,undefined4 param_3,u8
         } while (piVar3 != (int *)0x0);
         piVar10 = (int *)0x0;
 LAB_00388e5c:
-        param_1[8] = (int)piVar10;
-        param_1[2] = *(int *)(param_4_c + 4);
-        param_1[3] = param_5;
-        *(char *)((int)param_1 + 0x97) = (char)uVar2;
-        (**(code **)(*param_1 + 0x98))(param_1,0);
-        param_1[0x21] = uVar9;
-        param_1[0x22] = rec_90.m_3C;
-        param_1[0x23] = rec_90.m_40;
-        param_1[0x26] = rec_90.m_44;
+        param_1_self[8] = (int)piVar10;
+        param_1_self[2] = *(int *)(param_4_c + 4);
+        param_1_self[3] = param_5;
+        *(byte *)((int)param_1_self + 0x97) = (char)uVar2;
+        (**(code **)(*param_1_self + 0x98))(param_1_self,0);
+        param_1_self[0x21] = uVar9;
+        param_1_self[0x22] = rec_90.m_3C;
+        param_1_self[0x23] = rec_90.m_40;
+        param_1_self[0x26] = rec_90.m_44;
         if (rec_90.m_44 != 0) {
             iVar7 = rec_90.m_44 << 2;
-            piVar8 = *(int **)(iStack_30 + 4);
+            piVar8 = *(int **)(param_2 + 4);
             uVar6 = (**(code **)(*piVar8 + 0x1c))(piVar8);
             iVar7 = sub_main_0012BB30(piVar8,iVar7,uVar6,1);
-            param_1[0x27] = iVar7;
-            iVar7 = param_1[0x26];
-            piVar8 = *(int **)(iStack_30 + 4);
+            param_1_self[0x27] = iVar7;
+            iVar7 = param_1_self[0x26];
+            piVar8 = *(int **)(param_2 + 4);
             uVar6 = (**(code **)(*piVar8 + 0x1c))(piVar8);
             val = 1;
             iVar7 = sub_main_0012BB30(piVar8,iVar7 << 2,uVar6,val);
-            param_1[0x28] = iVar7;
-            if (param_1[0x26] != 0) {
-                uVar2 = param_1[0x26] & 1;
+            param_1_self[0x28] = iVar7;
+            if (param_1_self[0x26] != 0) {
+                uVar2 = param_1_self[0x26] & 1;
                 if (uVar2 == 1) {
-                    *(undefined4 *)param_1[0x27] = 0;
-                    *(undefined4 *)param_1[0x28] = 0;
+                    *(undefined4 *)param_1_self[0x27] = 0;
+                    *(undefined4 *)param_1_self[0x28] = 0;
                 }
-                if (uVar2 < (uint)param_1[0x26]) {
+                if (uVar2 < (uint)param_1_self[0x26]) {
                     do {
-                        *(undefined4 *)(param_1[0x27] + uVar2 * 4) = 0;
+                        *(undefined4 *)(param_1_self[0x27] + uVar2 * 4) = 0;
                         iVar7 = uVar2 * 4 + 4;
-                        *(undefined4 *)(param_1[0x28] + uVar2 * 4) = 0;
+                        *(undefined4 *)(param_1_self[0x28] + uVar2 * 4) = 0;
                         uVar2 = uVar2 + 2;
-                        *(undefined4 *)(param_1[0x27] + iVar7) = 0;
-                        *(undefined4 *)(param_1[0x28] + iVar7) = 0;
-                    } while (uVar2 < (uint)param_1[0x26]);
+                        *(undefined4 *)(param_1_self[0x27] + iVar7) = 0;
+                        *(undefined4 *)(param_1_self[0x28] + iVar7) = 0;
+                    } while (uVar2 < (uint)param_1_self[0x26]);
                 }
             }
         }
-        piVar10 = (int *)(**(code **)(*param_1 + 0x24))(param_1);
+        piVar10 = (int *)(**(code **)(*param_1_self + 0x24))(param_1_self);
         piVar8 = data_006172DC;
         if (piVar10 != (int *)0x0) {
             piVar3 = (int *)(**(code **)(*piVar10 + 8))(piVar10);
@@ -239,10 +241,11 @@ LAB_00388e5c:
         }
         piVar10 = (int *)0x0;
 LAB_00388ffc:
-        a_74 = iStack_30;
+        a_74 = param_2;
         a_50 = uStack_64;
         uStack_60_in = uStack_60;
-        sub_main_0039E260(param_1 + 0x29,param_1 + 0x2a,a_74,param_3,piVar10,a_50,uStack_60_in, uStack_5c);
+        undefined4 param_3_in1 = param_3;
+        sub_main_0039E260(param_1_self + 0x29,param_1_self + 0x2a,a_74,param_3_in1,piVar10,a_50,uStack_60_in, uStack_5c);
     }
     return;
 }

@@ -391,7 +391,7 @@ extern "C" u8 *sub_main_004E3F90(...);
 
 
 static __forceinline s32 Piece1(s32 *sp0, u8 *arg0) { return (u32) (sub_main_0019C3F0(sp0, arg0 + 0xBC, 1) >> 32); }
-extern "C" u8 *sub_main_003FAF90(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" u8 *sub_main_003FAF90(u8 * arg0, s32 arg3, s32 arg2, s32 arg1) {
     u8 *temp_r0;
     u8 *temp_r6_2_c;
     int kHeld4;

@@ -138,14 +138,14 @@ extern "C" s32 sub_DllBattle_0006DDDC(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
         u8 * arg0_in = arg0;
         temp_r8 = arg0_in + 0x4000;
         temp_r8_2 = temp_r8 + 0x37C;
-        u8 * arg1_in = arg1;
         u8 * temp_r8_in = temp_r8;
-        if ((arg2 == 0) && (!IsDead(arg1_in))) {
+        u8 *arg1_in1 = arg1;
+        if ((arg2 == 0) && (!IsDead(arg1))) {
             temp_r0_3 = sub_DllBattle_00070FD0(temp_r8_2);
             sub_DllBattle_000718D0(temp_r0_3);
-            sub_DllBattle_0007180C(2, M2C_FIELD(arg1_in, u8 *, 0x19));
+            sub_DllBattle_0007180C(2, M2C_FIELD(arg1_in1, u8 *, 0x19));
             sub_DllBattle_00071748(0x42, 0);
-            if ((M2C_FIELD(arg1_in, s32 *, 0x74) & 7) || (M2C_FIELD(arg1_in, s32 *, 0x3C) & 7)) {
+            if ((M2C_FIELD(arg1_in1, s32 *, 0x74) & 7) || (M2C_FIELD(arg1_in1, s32 *, 0x3C) & 7)) {
                 sub_DllBattle_0006B618(0x42, 1);
             }
             sub_DllBattle_000716F0(arg0_t, 0xC);
@@ -162,7 +162,7 @@ extern "C" s32 sub_DllBattle_0006DDDC(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
                 temp_r0_5 = sub_DllBattle_00070FD0(temp_r8_2);
                 sp0 = temp_r0_5;
                 sub_DllBattle_000718D0(temp_r0_5);
-                sub_DllBattle_0007126C(2, M2C_FIELD(arg1, u8 *, 0x19));
+                sub_DllBattle_0007126C(2, M2C_FIELD(arg1_in1, u8 *, 0x19));
                 sub_DllBattle_00071748(0x53, 0);
                 sub_DllBattle_000716F0(arg0, 0xD);
                 temp_r0_6 = sub_DllBattle_00071668(0x53);
@@ -187,7 +187,7 @@ block_39:
                     sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), var_r1, var_r2, var_r3, sp0, sp4);
                 } else {
                     if (*M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u8 **, 0x10) == 0) {
-                        sp0 = (s32) M2C_FIELD(arg1, u8 *, 0x19);
+                        sp0 = (s32) M2C_FIELD(arg1_in1, u8 *, 0x19);
                         sp4 = 0xFFFF0000;
                         sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6B, 0x4B);
                     }

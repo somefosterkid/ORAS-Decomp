@@ -4,7 +4,7 @@
 #include "MathTypes.h"
 #include "main/Unk_sub_main_0014D7C4.h"
 
-extern "C" void sub_main_0015EB48(Unk_0014D7C4_Work *work, const Mtx44 *mtx);
+extern "C" s32 sub_main_0015EB48(Unk_0014D7C4_Work *work, const Mtx44 *mtx);
 extern "C" void sub_main_001371E8(Unk_0014D7C4_Ctx *ctx, f32 x, f32 y, f32 z);
 extern "C" int sub_main_0013F4A8(Unk_0014D7C4_Self *self, Unk_0014D7C4_Rec *rec);
 extern "C" void sub_main_0013F020(Unk_0014D7C4_Target *target, u32 x, u32 y, u32 w, u32 h, u32 arg);

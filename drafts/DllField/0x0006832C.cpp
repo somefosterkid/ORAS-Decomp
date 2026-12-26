@@ -15,7 +15,9 @@ static __forceinline u32 DirDistance(u32 from, u32 to)
         sub_DllField_00000330(0, 0, 0);
         return 0;
     }
-    s32 diff = data_DllField_000F6E04[to] - data_DllField_000F6E04[from];
+    s32 fromVal = data_DllField_000F6E04[from];
+    s32 toVal = data_DllField_000F6E04[to];
+    s32 diff = toVal - fromVal;
     u32 dist = diff < 0 ? -diff : diff;
     if (dist > 4) {
         dist = 8 - dist;

@@ -21,7 +21,7 @@ static inline void Unk_SeqVec3Scale(Vec3 &out, const Vec3 &a, f32 k) {
 }
 
 void Unk_DllSequence_vtable_00018360::vf8() {
-    f32 k;
+    
     u32 i = m_18;
     sub_DllSequence_00000610(m_10[i].m_0, &m_44);
     f32 *p = &m_2c.x;
@@ -31,8 +31,9 @@ void Unk_DllSequence_vtable_00018360::vf8() {
     p[2] += q[2];
     if (m_1c != m_20) {
         {
-            const Vec3 &a = Unk_SeqVec3Sub(m_2c, m_44);
-            k = 1.0f / (f32)(s32)(m_20 - m_1c);
+            Vec3 a_97 = m_2c;
+            const Vec3 &a = Unk_SeqVec3Sub(a_97, m_44);
+            f32 k = 1.0f / (f32)(s32)(m_20 - m_1c);
             m_38 = MakeVec3(a.x * k, a.y * k, a.z * k);
         }
     }

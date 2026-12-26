@@ -21,9 +21,9 @@ static inline s64 MultiplyShift32(s64 a, s64 b) {
 
 // upper 64 bits of the signed 128-bit product (word-wise long multiplication)
 static inline s64 MultiplyHigh(s64 a, const s64 &b) {
-    u64 aLo = a & 0xFFFFFFFF;
     s64 aHi = a >> 32;
     u64 bLo = b & 0xFFFFFFFF;
+    u64 aLo = a & 0xFFFFFFFF;
     s64 bHi = b >> 32;
     u64 low = aLo * bLo;
     s64 mid = aHi * bLo + (low >> 32);
@@ -36,7 +36,7 @@ static inline s64 NanoToMicroSeconds(s64 ns) {
     return (MultiplyHigh(ns, 0x20C49BA5E353F7CFLL) >> 7) + ((u64)ns >> 63);
 }
 
-extern "C" bool sub_DllField_0009CCC0(Unk_DllField_Obj9CCC0* self) {
+extern "C" bool sub_DllField_0009CCC0(s32 arg0, Unk_DllField_Obj9CCC0* self) {
     Unk_DllField_StepTable9CCC0 funcs = data_DllField_000F3774;
     s64 start = sub_DllField_00002170();
     u32 done;

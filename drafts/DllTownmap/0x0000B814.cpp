@@ -57,9 +57,10 @@ extern "C" int sub_DllTownmap_0000B814(Unk_DllTownmap_B814_Self *self, void *inp
         sub_DllTownmap_00000210(0, 0, 0);
     } else {
         u32 index = sub_DllTownmap_00000258(self->m_a8, sub_DllTownmap_00005EE4(self, entry->m_4)->m_148);
-        bool reachable = IsReachable(self->m_a8, index, self->m_d0);
-        sub_DllTownmap_000002D8(self->m_88, 0x24, reachable);
-    }
+        { u32 *g_d0 = &self->m_d0; { void * *g_a8 = &self->m_a8; bool reachable = IsReachable((*g_a8), index, (*g_d0));
+        sub_DllTownmap_000002D8(self->m_88, 0x24, reachable); }
+}
+}
     self->m_c4->vf00(entry->m_4);
     sub_DllTownmap_000001C8(0x60006, 0, -1, 0);
                 }

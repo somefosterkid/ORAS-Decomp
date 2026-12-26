@@ -18,9 +18,9 @@ extern "C" void sub_DllSparring_0000DF10(Vec3 *dst, const Vec3 *src);  // normal
 static inline f32 CosDeg(f32 deg) { return sub_DllSparring_000006A0(deg * 0.711111128f); }
 static inline f32 SinDeg(f32 deg) { return sub_DllSparring_000006A8(deg * 0.711111128f); }
 
-static __forceinline Unk_DllSparring_12D38_Record *GetRecord(Unk_DllSparring_12D38_Flags *table, s32 index) {
+static __forceinline Unk_DllSparring_12D38_Record *GetRecord(s32 index, Unk_DllSparring_12D38_Flags *table) {
     if (table->m_4 == 0) {
-        sub_DllSparring_000001D0(0, 0, 0);
+        { s32 arg1_0 = 0; sub_DllSparring_000001D0(arg1_0, 0, 0); }
     }
     return &table->m_4[index];
 }
@@ -60,8 +60,8 @@ static __forceinline void SumDiff(Vec3 &out, const Vec3 &a, const Vec3 &b, const
     ax += bx;
     ay += by;
     az += bz;
-    f32 cx = c.x, cy = c.y, cz = c.z;
     f32 ax_in = ax;
+    f32 cx = c.x, cy = c.y, cz = c.z;
     out.Set(ax_in - cx, ay - cy, az - cz);
 }
 
@@ -73,7 +73,7 @@ extern "C" s32 sub_DllSparring_00012678(Unk_DllSparring_12D38 *self, Unk_DllSpar
     Unk_DllSparring_12D38_Record *record_c;
     f32 scale;
     work = arg->m_C;
-    record = GetRecord(work->m_14, arg->m_8);
+    record = GetRecord(arg->m_8, work->m_14);
     record_c = record;
     switch (self->m_118) {
     case 0:
@@ -95,7 +95,13 @@ extern "C" s32 sub_DllSparring_00012678(Unk_DllSparring_12D38 *self, Unk_DllSpar
                 obj = Spawn(work_in);
                 Vec3 pos = self->m_10;
                 pos.y += record_c->m_B0 * self->m_34.y;
-                sub_DllSparring_0000D690(obj, &pos, work_in->m_8, 0x69, 0, 0x64, 1);
+                {
+                    s32 arg1_3 = 0x69;
+                    s32 arg1_4 = 0;
+                    s32 arg1_5 = 0x64;
+                    s32 arg1_6 = 1;
+                    sub_DllSparring_0000D690(obj, &pos, work_in->m_8, arg1_3, arg1_4, arg1_5, arg1_6);
+                }
             }
             obj->m_AC = 5;
             obj->m_A8 = self;
@@ -149,7 +155,8 @@ extern "C" s32 sub_DllSparring_00012678(Unk_DllSparring_12D38 *self, Unk_DllSpar
             Scale(self->m_40, 1.08f);
             Vec3 dir;
             SumDiff(dir, self->vf38(), self->m_40, pos);
-            sub_DllSparring_0000DF10(&dir, &dir);
+            Vec3 *dir_at = &dir;
+            sub_DllSparring_0000DF10(dir_at, dir_at);
             SparringMatrix34 rotation;
             {
                 Vec3Init up(0.0f, 1.0f, 0.0f);

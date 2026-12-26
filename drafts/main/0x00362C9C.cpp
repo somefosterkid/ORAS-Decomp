@@ -1,4 +1,4 @@
-//@flags: fpreg
+//@flags: fpregO2
 //! 0x00362C9C sub_main_00362C9C
 #include "types.h"
 #include "Unk_main_vtable_005DE89C.h"
@@ -14,6 +14,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_main_004C9138(void* set, Unk_main_vtable_005DE89C *);
 extern "C" void sub_main_00362C9C(u8 *param_1,int param_2,Unk_main_vtable_005DE89C *param_3, int param_4)
 {
+  int param_4_c = param_4;
   int *piVar2;
   int *piVar3;
   
@@ -24,8 +25,8 @@ extern "C" void sub_main_00362C9C(u8 *param_1,int param_2,Unk_main_vtable_005DE8
       return;
     }
     piVar3 = piVar2 + -1;
-    piVar3 = nw::ut::CheckedCast(piVar3, &data_006173C0);
-    *(byte *)((int)piVar3 + 0xb7) = *(byte *)((int)piVar3 + 0xb7) & 0xfe | param_4;
+    { int * rc = nw::ut::CheckedCast(piVar3, &data_006173C0); piVar3 = rc; }
+    *(byte *)((int)piVar3 + 0xb7) = *(byte *)((int)piVar3 + 0xb7) & 0xfe | param_4_c;
     piVar2 = (int *)*piVar2;
   } while( true );
 }

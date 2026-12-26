@@ -74,7 +74,7 @@ extern "C" void sub_DllField_000E2B1C(Unk_E2B1C_Self *self, Unk_E2B1C_Out *out, 
         out->m_4->vf4(o0, o1, model2, 0, &arg);
     }
     sub_DllField_00001F28(out->m_4, o0, 1, &rec);
-    Vec3 rot;
+    __align(8) Vec3 rot;
     {
         world = world_n;
         sub_DllField_00000968(world, out->m_4, 0);

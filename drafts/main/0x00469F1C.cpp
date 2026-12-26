@@ -115,7 +115,7 @@ static __forceinline u8 * Step1(s32 arg1, u8 *sp0, u16 &var_r0, u32 var_r8) {
     }
     return sp4;
 }
-static __forceinline bool Same1(u8 *sp0, s32 arg4_1, u32 var_r8) { u32 lhs = (u32) (sub_main_0012FC50(sp0, arg4_1) >> 1); u32 rhs = var_r8; return lhs <= rhs; }
+static __forceinline bool Same1(u8 *sp0, s32 arg4_1, u32 var_r8) { u32 lhs = (u32) (sub_main_0012FC50(sp0, arg4_1) >> 1); u32 rhs = var_r8; if (lhs <= rhs) return 1; return 0; }
 static __forceinline u16 Step2(s32 arg1, u8 *sp0, u8 *sp4, s32 kept, u16 var_r0, u32 var_r8) {
     s32 arg4_1 = arg1;
     if (Same1(sp0, arg4_1, var_r8)) {
@@ -163,6 +163,7 @@ extern "C" void sub_main_00469F1C(u8 *arg0, s32 arg1, u32 arg2, u32 arg3) {
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x1018) = 0;
+    s32 kept_in = kept;
     do {
         temp_r0_3 = M2C_FIELD(arg0, u32 *, 0x14);
         var_r7 = 0;
@@ -173,7 +174,7 @@ extern "C" void sub_main_00469F1C(u8 *arg0, s32 arg1, u32 arg2, u32 arg3) {
                 temp_r0_6 = M2C_FIELD(arg0, u32 *, 0x14);
                 temp_sl = M2C_FIELD(M2C_FIELD(temp_r0_6, s32 (***)(u32, u32), 0), s32 (**)(u32, u32), 0xC)(temp_r0_6, var_r7);
                 sp4 = sp0;
-                var_r0 = Step2(arg1, sp0, sp4, kept, var_r0, var_r8);
+                var_r0 = Step2(arg1, sp0, sp4, kept_in, var_r0, var_r8);
                 if ((temp_r6 | (temp_sl << 0xA)) == var_r0) {
                     var_r6 = 1;
                     var_r4 = 0;
@@ -184,7 +185,7 @@ extern "C" void sub_main_00469F1C(u8 *arg0, s32 arg1, u32 arg2, u32 arg3) {
                             temp_r0_8 = M2C_FIELD(temp_r0_7, s32 *, 0x1020);
                             temp_r0_9 = (s32 *)(arg0 + (temp_r0_8 >> 1));
                             if (temp_r0_8 & 1) {
-                                var_r2 = M2C_FIELD((*temp_r0_9 + M2C_FIELD(temp_r0_7, s32 *, 0x101C)), s32 (**)(s32 *, u32), 0);
+                                { s32 arg4_2 = 0; var_r2 = M2C_FIELD((*temp_r0_9 + M2C_FIELD(temp_r0_7, s32 *, 0x101C)), s32 (**)(s32 *, u32), arg4_2); }
                             }
                             if (var_r2(temp_r0_9, var_r7) & var_r6) {
                                 var_r6 = 1;

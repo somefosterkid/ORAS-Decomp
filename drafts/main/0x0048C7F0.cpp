@@ -142,9 +142,7 @@ extern "C" void sub_main_0048C7F0(u8 *arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 ar
     temp_r2 = M2C_FIELD(arg0, u8 ***, 0x28);
     if (temp_r2 != 0) {
         temp_r4 = M2C_FIELD(arg0, u8 ***, 0x20);
-        M2C_FIELD(&sp4, s32 *, 0) = -1;
-        M2C_FIELD(&sp4, s32 *, 4) = 0;
-        M2C_FIELD(*temp_r4, s32 (**)(u8 **, s32, u8 **, s32, s32), 0x108)(temp_r4, arg2, temp_r2, 0, 0);
+        M2C_FIELD(*temp_r4, s32 (**)(u8 **, s32, u8 **, s32, s32, s32, s32), 0x108)(temp_r4, arg2, temp_r2, 0, 0, -1, 0);
         M2C_FIELD(*temp_r4, s32 (**)(u8 **, f32, s32), 0xD4)(temp_r4, 1.0f, 0);
     }
 }

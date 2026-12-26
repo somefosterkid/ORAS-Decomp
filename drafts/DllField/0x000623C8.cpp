@@ -101,7 +101,7 @@ extern "C" s32 sub_DllField_000035F8(...);
 
 
 extern "C" s32 sub_DllField_000623C8(s32 arg0, u8 *arg1) {
-    s32 sp10[3];
+    s32 sp10[2];
     s32 sp0[4];
     s32 temp_r5;
     u8 temp_r4;

@@ -109,21 +109,21 @@ extern "C" void sub_main_00326FB8(u8 *arg0, u8 *arg1) {
     switch (M2C_FIELD(arg0, u8 *, 0xFD)) {
     case 1:
         break;
-    case 2:
-        var_r0 = 1;
-        break;
     case 3:
         var_r0 = 2;
+        break;
+    case 2:
+        var_r0 = 1;
         break;
     default:
         {
             u32 m3 = (u32)M2C_FIELD(arg0, u8 *, 0xFC) % 3U;
-            if ((u8)m3 == 1) {
+            if ((u8)m3 != 1 && m3 != 2) {
+            } else if ((u8)m3 == 1) {
                 var_r0 = 1;
-            } else if (m3 == 2) {
+            } else {
                 var_r0 = 2;
             }
-            break;
         }
     }
     {

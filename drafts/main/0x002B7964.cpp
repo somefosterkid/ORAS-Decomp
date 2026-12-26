@@ -28,7 +28,7 @@ extern "C" bool sub_main_002B7964(RegexList<RegexRange>& list) {
         for (;;) {
             RegexIter<RegexRange> next = it;
             ++next;
-            if (list_c.End() == next) {
+            if (next == list_c.End()) {
                 break;
             }
             RegexIter<RegexRange> gap = rest.PushBack();
@@ -36,7 +36,8 @@ extern "C" bool sub_main_002B7964(RegexList<RegexRange>& list) {
                 return false;
             }
             u16* p_lo80 = &next->m_lo;
-            gap->Set(it->m_hi + 1, (*((u16 *) (&(*p_lo80)))) - 1);
+            u32 h0 = (*((u16 *) (&(*p_lo80)))) - 1;
+            gap->Set(it->m_hi + 1, h0);
             it = next;
         }
         if (it->m_hi != 0xFFFF) {

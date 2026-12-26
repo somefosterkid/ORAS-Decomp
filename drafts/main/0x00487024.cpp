@@ -82,27 +82,29 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_004870C8(u8 *);
+extern "C" s32 sub_main_004870C8(u8 *, s32);
 extern "C" s32 sub_main_00487430(u8 *, s32);
 
 
 static inline u8 *Find(u8 *self, s32 id) {
-    for (u32 i = 0; i < M2C_FIELD(self, u32 *, 0x1C); i++) {
+    int kHeld0 = 0;
+    for (u32 i = kHeld0; i < M2C_FIELD(self, u32 *, 0x1C); i++) {
         u8 (*t)[0x11C] = M2C_FIELD(self, u8 (**)[0x11C], 0x18);
-        if (M2C_FIELD(t[i], s32 *, 0xC) == id) return t[i];
+        s32 held1 = M2C_FIELD(t[i], s32 *, 0xC);
+        if (held1 == id) return t[i];
     }
     return 0;
 }
-extern "C" void sub_main_00487024(u8 *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0x5C) == arg1) {
+extern "C" void sub_main_00487024(u8 *arg0, s32 arg2, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0x5C) == arg2) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x5C) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x5C) = arg2;
     u8 *e = Find(arg0, arg1);
     M2C_FIELD(arg0, u8 **, 0x58) = e;
     if (e != 0) {
         if ((M2C_FIELD(e, u8 *, 0x14) != 0) && (M2C_FIELD(e, s32 *, 0x10) != 0)) {
-            sub_main_004870C8(arg0 + 0x60);
+            sub_main_004870C8(arg0 + 0x60, arg2);
             return;
         }
         sub_main_00487430(arg0 + 0x60, M2C_FIELD(e, s32 *, 0x10));

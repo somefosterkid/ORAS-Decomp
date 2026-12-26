@@ -82,7 +82,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_003F3014(u8 *, s32, s32);
+extern "C" s32 sub_main_003F3014(u8 *, s32);
 extern "C" s32 sub_main_003F9914(u8 *, int, int);
 extern "C" s32 sub_main_003F9980(u8 *, int);
 extern "C" s32 sub_main_003F9C10(u8 *);
@@ -137,7 +137,7 @@ static s32 sub_main_003FA004_body(u8 *arg0, s32 k0) {
         }
     }
 block_5:
-    sub_main_003F3014(arg0, var_r1, 0);
+    sub_main_003F3014(arg0, var_r1);
 block_6:
     temp_r1 = M2C_FIELD(arg0, s32 *, 8);
     if (nw::ut::CheckFlag<u32>(temp_r1, 0x80U)) {

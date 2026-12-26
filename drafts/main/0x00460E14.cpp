@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x00460E14 sub_main_00460E14
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -89,21 +90,19 @@ extern "C" u8 *sub_main_0014E380(void);
 
 
 //! 0x00460E14 sub_main_00460E14
-extern "C" void sub_main_00460E14(u8 *arg0, s16 arg1) {
+extern "C" void sub_main_00460E14(u8 * arg0, s16 arg1, s32 arg2) {
     u8* arg0_c10;
-    s16 arg1_c = arg1;
     s32 temp_r1;
+    s32 temp_r1_c;
     u8 *temp_r1_2;
-
     temp_r1 = *M2C_FIELD(sub_main_0014E380(), s32 **, 0x1C);
+    temp_r1_c = temp_r1;
     arg0_c10 = arg0;
     M2C_FIELD(arg0_c10, s8 *, 0x6222) = 0x12;
     u8 * arg0_c10_t62 = arg0_c10;
     M2C_FIELD(arg0_c10_t62, s8 *, 0x6224) = 0;
-    int k54 = 0x12000;
-    temp_r1_2 = (u8 *) (temp_r1 + k54 + 0x9A0);
-    M2C_FIELD(arg0_c10, u8 *, 0x6225) =  M2C_FIELD(temp_r1_2, u8 *, 0xD);
-    M2C_FIELD(arg0_c10, s16 *, 0x6228) = arg1_c;
-    u8 * arg0_c10_t45 = arg0_c10;
-    sub_main_0014E1A8(arg0_c10_t45 + 0x6000 + 0x208, temp_r1_2 + 0x50);
+    temp_r1_2 = (u8 *) (temp_r1_c + 0x12000 + 0x9A0);
+    M2C_FIELD(arg0_c10, u8 *, 0x6225) = M2C_FIELD(temp_r1_2, u8 *, 0xD);
+    M2C_FIELD(arg0_c10, s16 *, 0x6228) = arg1;
+    sub_main_0014E1A8(arg0_c10 + 0x6000 + 0x208, temp_r1_2 + 0x50);
 }

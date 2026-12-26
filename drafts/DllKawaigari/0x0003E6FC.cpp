@@ -17,16 +17,14 @@ extern "C" s32 sub_DllKawaigari_0003E6FC(Unk_DllKawaigari_vtable_000E2074 *self)
     if (node == 0) {
         return 0;
     }
-    Unk_Kawaigari3E6FC_Vec target;
-    Unk_Kawaigari3E6FC_Vec origin;
-    sub_DllKawaigari_0001F510(&target, self, 0);
-    sub_DllKawaigari_00000358(data_DllKawaigari_0010CD64.m_4->m_18, &origin);
-    f32 ex = node->m_30[0][3] - origin.x;
-    f32 ez = node->m_30[2][3] - origin.z;
-    f32 dx = target.x - origin.x;
-    f32 dz = target.z - origin.z;
-    bool side = ez * dx - ex * dz < 0.0f;
-    sub_DllKawaigari_0001EED0(self, &target, 0);
+    Unk_Kawaigari3E6FC_Vec twinVec[2];
+    sub_DllKawaigari_0001F510(&twinVec[0], self, 0);
+    sub_DllKawaigari_00000358(data_DllKawaigari_0010CD64.m_4->m_18, &twinVec[1]);
+    f32 ex = node->m_30[0][3] - twinVec[1].x;
+    f32 ez = node->m_30[2][3] - twinVec[1].z;
+    f32 dx = twinVec[0].x - twinVec[1].x;
+    bool side = ez * dx - ex * ((f32) (twinVec[0].z - twinVec[1].z)) < 0.0f;
+    sub_DllKawaigari_0001EED0(self, &twinVec[0], 0);
     f32 len = side ? -10000.0f : 10000.0f;
     Unk_Kawaigari3E6FC_Vec pos;
     pos.x = model->m_8c[0][3] + model->m_8c[0][0] * len;

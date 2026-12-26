@@ -84,7 +84,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 #include "Vec3.h"
 extern "C" s32 sub_DllSequence_00000220(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllSequence_000003E8(s32, Vec3 *);
+extern "C" s32 sub_DllSequence_000003E8(s32, Vec3 *, s32);
 extern "C" s32 sub_DllSequence_00000490(s32, s32, s32, Vec3 *);
 extern "C" s32 sub_DllSequence_00000838(s32, s32 *, s32 *, Vec3 *, s32);
 extern "C" s32 sub_DllSequence_00000840(s32, u8 *, Vec3 *);
@@ -95,6 +95,7 @@ extern "C" s32 sub_DllSequence_00000848(s32, u8 *, s32 *);
 
 
 
+static __forceinline void Call1(const s32 &a0, const s32 &a1, const s32 &a2) { sub_DllSequence_00000220(a0, a1, a2); }
 extern "C" void sub_DllSequence_0000C260(u8 *arg0) {
     s32 temp_r1_2_in;
     {
@@ -113,7 +114,7 @@ extern "C" void sub_DllSequence_0000C260(u8 *arg0) {
         temp_r1 = M2C_FIELD(arg0, s32 *, 0x34);
         if ((temp_r3 = *(s32 *)((M2C_FIELD(arg0, s32 *, 0x10)) + ((temp_r1 * 0x18) + 8))) != 0) {
             s32 temp_r3_in = temp_r3;
-            sub_DllSequence_000003E8(temp_r3_in, &sp4);
+            sub_DllSequence_000003E8(temp_r3_in, &sp4, temp_r3_in);
             temp_r0_2 = M2C_FIELD(arg0, u8 **, 0xC);
             temp_r0_2_c = temp_r0_2;
             {
@@ -145,9 +146,8 @@ extern "C" void sub_DllSequence_0000C260(u8 *arg0) {
             temp_r1_2 = *(s32 *)(((*g_10)) + (temp_r1 * 0x18));
             if (temp_r1_2 != 0) {
                 temp_r1_2_in = temp_r1_2;
-                s32 temp_r1_2_in_2 = temp_r1_2;
                 sub_DllSequence_00000840(temp_r1_2_in, arg0 + 0x38, &sp4);
-                sub_DllSequence_00000848(temp_r1_2_in_2, arg0 + 0x38, &sp14);
+                sub_DllSequence_00000848(temp_r1_2, arg0 + 0x38, &sp14);
                 temp_r0_4 = M2C_FIELD(arg0, u8 **, 0xC);
                 sub_DllSequence_00000838(M2C_FIELD(temp_r0_4, s32 *, 0x10), &sp20, &sp10, &sp4, M2C_FIELD(temp_r0_4, s32 *, 0x14));
                 sp4.x = (f32) sp20;
@@ -158,5 +158,5 @@ extern "C" void sub_DllSequence_0000C260(u8 *arg0) {
             }
         }
     }
-    sub_DllSequence_00000220(0, 0, 0);
+    Call1(0, 0, 0);
 }

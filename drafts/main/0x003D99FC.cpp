@@ -111,25 +111,27 @@ extern "C" u16 sub_main_003D99FC(u8 *arg0, u32 arg1) {
     u8 *temp_r0_2;
     u8 *temp_r6;
     u8 *temp_r7;
+  u32 arg1_l = arg1;
     u8 *temp_r6_s14C0 = temp_r6 + 0x14C0;
     u8 *temp_r7_sF20 = temp_r7 + 0xF20;
     temp_r6 = arg0 + 0x8000;
     temp_r7 = arg0 + 0xD000;
     u8 *arg0_s8 = arg0 + 0x8;
     u8 * arg0_in = arg0;
-    u16 arg1_in = arg1;
+    u16 arg1_in = arg1_l;
     if (M2C_FIELD(arg0_in, u8 *, 0) != 0) {
         if (arg1_in >= 0x218U) {
             s32 kept = 0;
 sub_main_0011F074(kept, kept, kept);
         }
+        const int &k1 = 1;
         {
             s32 *at_0 = &M2C_FIELD(temp_r6_s14C0, s32 *, 0x0);
             *at_0 = (s32) (data_005F45BC + (arg1_in * 0x38));
         }
         M2C_FIELD(arg0_s8, Unk_main_Obj0 *, 0).Set0(0);
         M2C_FIELD(temp_r7_sF20, s8 *, 0x0) = 0;
-        var_r0 = 1;
+        var_r0 = k1;
         M2C_FIELD(arg0_in, s16 *, 0xC) = (s16) arg1_in;
         /* Duplicate return node #4. Try simplifying control flow for better match */
         return var_r0;
@@ -138,18 +140,18 @@ sub_main_0011F074(kept, kept, kept);
         var_r0 = 0;
         return var_r0;
     }
-    temp_r0 = sub_main_0011CA10(M2C_FIELD(arg0_in, s32 *, 4), arg1);
+    temp_r0 = sub_main_0011CA10(M2C_FIELD(arg0_in, s32 *, 4), arg1_l);
     if (temp_r0 >= 0x4A58U) {
         sub_main_0011F074(0, 0, 0);
     }
     temp_r0_2 = arg0_in + 0x9400 + 0xC8;
     sp8 = temp_r0_2;
-    sub_main_00128B34(M2C_FIELD(arg0_in, s32 *, 4), arg1, 0, temp_r0, temp_r0_2);
+    sub_main_00128B34(M2C_FIELD(arg0_in, s32 *, 4), arg1_l, 0, temp_r0, temp_r0_2);
     TwinHeld(temp_r0_2, 19032);
     sp4 = temp_r0_2;
     sub_main_0036B194(sp4, M2C_FIELD(temp_r6_s14C0, s32 *, 0x0), 0);
     M2C_FIELD(arg0_s8, s32 *, 0x0) = (s32) M2C_FIELD(temp_r6_s14C0, s32 *, 0x0);
     M2C_FIELD(temp_r7_sF20, s8 *, 0x0) = 0;
-    M2C_FIELD(arg0_in, s16 *, 0xC) = (s16) arg1;
+    M2C_FIELD(arg0_in, s16 *, 0xC) = (s16) arg1_l;
     return 1;
 }

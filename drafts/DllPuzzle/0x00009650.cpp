@@ -85,7 +85,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" s32 sub_DllPuzzle_000001C8(void* owner);
 extern "C" s32 sub_DllPuzzle_00000288(u32 size, void* heap);
-extern "C" s32 sub_DllPuzzle_000002C8(void);
+extern "C" s32 sub_DllPuzzle_000002C8(...);
 extern "C" s32 sub_DllPuzzle_00000940(...);
 extern "C" s32 sub_DllPuzzle_00000948(u32, u32);
 extern "C" s32 sub_DllPuzzle_00000950(s32, u32, s32, s32 *);
@@ -127,8 +127,9 @@ static inline void TwinHeld(s32 *sp0, u16 kHeld)
     sp0[8] = kHeld;
 }
 
-extern "C" Unk_DllPuzzle_this_000092E0 *sub_DllPuzzle_00009650(u8 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u8 *arg5, f32 arg_s0, f32 arg_s1, u8 *arg6, f32 arg7) {
+extern "C" Unk_DllPuzzle_this_000092E0 *sub_DllPuzzle_00009650(u8 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u8 *arg5, u8 *arg6, f32 arg7) {
     s32 sp0[15];
+    f32 f7 = arg7;
     s32 temp_r0;
     s32 temp_r5;
     s32 var_r0;
@@ -152,8 +153,8 @@ extern "C" Unk_DllPuzzle_this_000092E0 *sub_DllPuzzle_00009650(u8 *arg0, u32 arg
     M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(&arg4, f32 *, 0);
     M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_FIELD(&arg4, f32 *, 4);
     M2C_FIELD(arg0, u8 **, 0x14) = arg6;
-    M2C_FIELD(arg0, f32 *, 0x2C) = arg7;
-    sub_DllPuzzle_00000940(sub_DllPuzzle_000002C8(), M2C_FIELD(arg0, u32 *, 0xC));
+    M2C_FIELD(arg0, f32 *, 0x2C) = f7;
+    sub_DllPuzzle_00000940(sub_DllPuzzle_000002C8(arg6), M2C_FIELD(arg0, u32 *, 0xC));
     sub_DllPuzzle_00000948(M2C_FIELD(arg0, u32 *, 8), M2C_FIELD(arg0, u32 *, 0xC));
     sp0[1] = 8;
     sp0[2] = 0x100;
@@ -163,6 +164,7 @@ extern "C" Unk_DllPuzzle_this_000092E0 *sub_DllPuzzle_00009650(u8 *arg0, u32 arg
     sp0[6] = 0x40;
     TwinHeld(sp0, 256);
     sp0[7] = 0x40;
+    ;
     sp0[9] = 0x100;
     sp0[10] = 0x100;
     sp0[11] = 0x80;

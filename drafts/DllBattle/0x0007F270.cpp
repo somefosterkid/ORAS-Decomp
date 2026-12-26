@@ -86,13 +86,14 @@ extern "C" void sub_DllBattle_00001C38(int which, float f);
 extern "C" void sub_DllBattle_00001C40(int which, float f);
 extern s32 data_DllBattle_00002188;
 
+static __forceinline f32 Value1(s32 v8c_1, const f32 k_1) { return ( f32 ) v8c_1 * k_1; }
+static __forceinline s32 Step1(s32 v90, Unk_DllBattle_FxObj *arg1) { if ( v90 != 0xD0261 ) { switch ( M2C_FIELD ( arg1 , u16 * , 0x6E8 ) ) { case 1 : v90 = 0xD0264 ; break ; case 2 : v90 = 0xD0263 ; break ; case 3 : v90 = 0xD0262 ; break ; case 4 : v90 = 0xD0261 ; break ; default : v90 = 0xD0265 ; break ; } } return v90; }
 extern "C" void sub_DllBattle_0007F270(Unk_DllBattle_ArgReader *arg0, Unk_DllBattle_FxObj *arg1, Unk_DllBattle_ArgCtx *arg2) {
     s32 sp0[14];
     s32 buf38[13];
     s32 v90, v9c, v8c, v88, v94, v98;
     u32 idx;
     f32 bias;
-    f32 fv8c;
     f32 fv88;
     f32 fmid;
     const f32 k = 0.00787401572f;
@@ -109,27 +110,10 @@ extern "C" void sub_DllBattle_0007F270(Unk_DllBattle_ArgReader *arg0, Unk_DllBat
     if (v90 == 0) {
         v90 = 0xD0038;
     }
-   if (v90 != 0xD0261) {
-        switch (M2C_FIELD(arg1, u16 *, 0x6E8)) {
-        case 1:
-            v90 = 0xD0264;
-            break;
-        case 2:
-            v90 = 0xD0263;
-            break;
-        case 3:
-            v90 = 0xD0262;
-            break;
-        case 4:
-            v90 = 0xD0261;
-            break;
-        default:
-            v90 = 0xD0265;
-            break;
-        }
-    }
+    v90 = Step1(v90, arg1);
     sp0[0] = 0;
     sp0[6] = 0;
+    s32 v88_in = v88;
     sp0[8] = -1;
     M2C_FIELD(sp0, s16 *, 0x34) = 0;
     sp0[9] = -1;
@@ -153,18 +137,18 @@ extern "C" void sub_DllBattle_0007F270(Unk_DllBattle_ArgReader *arg0, Unk_DllBat
         sp0[0] = 2;
     }
     if (M2C_FIELD(M2C_FIELD(arg1, u8 **, 0), s32 (**)(u8 *), 0xE0)((u8 *)arg1) == 0) {
+        f32 fv8c;
         if (v94 >= 0) {
             fmid = (f32)v94;
         } else {
             bias = 0.5f;
             fmid = (f32)(v94 + 0x7F) * bias;
         }
-        fv8c = (f32)v8c * k;
-        fv88 = (f32)v88 * k;
+        fv8c = Value1(v8c, k);
+        fv88 = (f32)v88_in * k;
         fmid = bias + fmid * k;
-        f32 fv8c_in = fv8c;
         sub_DllBattle_00001C28((u8)idx, v90, sp0);
-        sub_DllBattle_00001C30((u8)idx, fv8c_in);
+        sub_DllBattle_00001C30((u8)idx, fv8c);
         sub_DllBattle_00001C38((u8)idx, fmid);
         sub_DllBattle_00001C40((u8)idx, fv88);
     }

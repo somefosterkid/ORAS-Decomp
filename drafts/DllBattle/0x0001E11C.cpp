@@ -114,10 +114,10 @@ extern "C" void sub_DllBattle_0001E11C(Unk_main_vtable_005DF560 *arg0, u8 *arg1,
     temp_r6 = M2C_FIELD(arg1, u8 *, 0x19);
     temp_r4 = (u8 *)arg0 + 0x4000;
     temp_r4 = temp_r4 + 0x33C;
-    if (arg2 == 3) {
+    switch (arg2) {
+    case 3:
         goto block_10;
-    }
-    if (arg2 == 4) {
+    case 4:
         goto block_8;
     }
     { s32 *at = &M2C_FIELD(temp_r4, s32 *, 0); at[0]  = 0;
@@ -157,7 +157,8 @@ block_3:
             return;
 block_8:
             M2C_FIELD(temp_r4, u16 *, 0) = 0x18C;
-            temp_r0 = (u32) (((M2C_FIELD(temp_r4, u16 *, 2) & ~0x7F) | 2) & 0xFFFFU) & ~0x3F80U;
+            u16 held1 = M2C_FIELD(temp_r4, u16 *, 2);
+            temp_r0 = (u32) (((held1 & ~0x7F) | 2) & 0xFFFFU) & ~0x3F80U;
             M2C_FIELD(temp_r4, u16 *, 2) = (u16) temp_r0;
             if (((temp_r0 << 0x12) >> 0x19) >= 8U) {
                 goto block_3;

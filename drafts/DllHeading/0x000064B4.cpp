@@ -6,10 +6,10 @@
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-extern "C" s32 sub_DllHeading_000001D8(Unk_main_LytUtil *set, Unk_0014D580 *h, s32 id, s32 a3, s32 a4);
-extern "C" s32 sub_DllHeading_00000280(Unk_main_LytUtil *set, Unk_0014D580 *h, s32 id);
-extern "C" s32 sub_DllHeading_00000288(Unk_main_LytUtil *set, Unk_0014D580 *h, s32 id);
-extern "C" s32 sub_DllHeading_00000298(Unk_main_LytUtil *set, Unk_0014D580 *h, s32 id, s32 a3);
+extern "C" s32 sub_DllHeading_000001D8(app::util::LytUtil *set, Unk_0014D580 *h, s32 id, s32 a3, s32 a4);
+extern "C" s32 sub_DllHeading_00000280(app::util::LytUtil *set, Unk_0014D580 *h, s32 id);
+extern "C" s32 sub_DllHeading_00000288(app::util::LytUtil *set, Unk_0014D580 *h, s32 id);
+extern "C" s32 sub_DllHeading_00000298(app::util::LytUtil *set, Unk_0014D580 *h, s32 id, s32 a3);
 extern "C" u8 data_DllHeading_0000B000[];
 extern "C" Unk_DllHeading_Step data_DllHeading_0000B038[][90];
 extern "C" s32 data_DllHeading_00014D24[];
@@ -38,12 +38,22 @@ static __forceinline void StartStep(Unk_DllHeading_vtable_000152B0 *self) {
     Unk_DllHeading_vtable_00015270 *part = self->m_partB8;
     {
         s32 mode = ModeOf(part);
-        if (mode == 0) {
+        switch (mode) {
+        case 0:
+            {
             part->m_c[1].m_20 = 0;
-        } else if (mode == 1) {
+            }
+            break;
+        case 1:
+            {
             part->m_c[0].m_20 = 0;
-        } else if (mode == 2) {
+            }
+            break;
+        case 2:
+            {
             part->m_c[2].m_20 = 0;
+            }
+            break;
         }
     }
     Unk_DllHeading_vtable_00015280 *view = self->m_partB4;

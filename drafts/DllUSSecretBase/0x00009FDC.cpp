@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllUSSecretBase:0x00009FDC sub_DllUSSecretBase_00009FDC
 #include <math.h>
 #include "types.h"
@@ -52,18 +53,18 @@ static __forceinline void LookAt(Mtx34 *out, const Vec3 *eye, const Vec3 *up, co
 }
 
 extern "C" void sub_DllUSSecretBase_00009FDC(Unk_Owner_DllUSSecretBase_00009FDC *self, f32 size, f32 rate, f32 height) {
-    f32 half = size * 0.5f;
-    Unk_Target_DllUSSecretBase_00009FDC *obj = self->m_88->m_8;
-    f32 base = (1.0f - rate) * height;
-    f32 base_in = base;
+    f32 h2 = height;
+    f32 h0 = rate;
     Vec3 eye;
     Vec3 up;
     Vec3 target;
     Mtx34 mtx;
-    eye.Set(0.0f, (base_in + 100.0f * rate) * half, half * 100.0f);
-    up.Set(0.0f, 1.0f, 0.0f);
+    f32 half = size * 0.5f;
+    Unk_Target_DllUSSecretBase_00009FDC *obj = self->m_88->m_8;
+    eye.Set(0.0f, ((1.0f - h0) * h2 + 100.0f * rate) * half, half * 100.0f);
     f32 k = 0.0f;
-    target.Set(0.0f, (base_in + k * rate) * half, 0.0f);
+    up.Set(0.0f, 1.0f, 0.0f);
+    target.Set(0.0f, ((1.0f - h0) * height + k * rate) * half, 0.0f);
     LookAt(&mtx, &eye, &up, &target);
     Mtx34 *mtx_at = &mtx;
     sub_DllUSSecretBase_00000560(obj, mtx_at, 1);

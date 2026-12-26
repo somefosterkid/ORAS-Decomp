@@ -154,7 +154,7 @@ block_13:
     }
     temp_sb = M2C_FIELD(arg2, s16 *, 0);
     if (!((s32) temp_sb < 0)) {
-        temp_r2 = M2C_FIELD(arg2, s16 *, 2);
+        temp_r2 = M2C_FIELD(arg1, s16 *, 2);
         if ((s32) temp_r2 < 0) {
             goto block_17;
         }

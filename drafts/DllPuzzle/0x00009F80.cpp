@@ -269,7 +269,9 @@ loop_24:
             {
                 Unk_DllPuzzle_vtable_0000F530 * arg0_in_2 = arg0;
                 var_r6 = (*(s32 *)&arg0_in_2->m_9c) + 1;
-                s32 tbl[3] = { data_DllPuzzle_0000F000[0x1F8 / 4], data_DllPuzzle_0000F000[0x1FC / 4], data_DllPuzzle_0000F000[0x200 / 4] };
+                s32 held1 = data_DllPuzzle_0000F000[0x1FC / 4];
+                s32 held2 = data_DllPuzzle_0000F000[0x200 / 4];
+                s32 tbl[3] = { data_DllPuzzle_0000F000[0x1F8 / 4], held1, held2 };
                 temp_r0_5 = M2C_FIELD(M2C_FIELD(((u8 *)arg0_in_2), u8 **, 0xC0), u8 **, 0x2C);
                 var_r7 = M2C_FIELD(temp_r0_5, u8 *, 0);
                 if (!(var_r7 != 3)) {

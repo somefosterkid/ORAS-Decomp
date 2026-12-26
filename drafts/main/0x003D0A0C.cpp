@@ -48,7 +48,7 @@ extern "C" void sub_main_003D0A0C(u8 *arg0, u8 *arg1, s32 *arg2) {
     sub_main_001E92E4(sp0, get7c4(M2C_FIELD(arg0, Unk_main_Obj7C4 **, 0xB8)));
     sub_main_001EA158(sp0);
     temp_r6 = (u8) sub_main_001E87F8(M2C_FIELD(arg0, s32 *, 0xB0), 3);
-    temp_r7 = (u8) sub_main_001E87F8(M2C_FIELD(arg0, s32 *, 0xB0), 4);
+    { u8 rc = (u8) sub_main_001E87F8(M2C_FIELD(arg0, s32 *, 0xB0), 4); temp_r7 = rc; }
     temp_r8 = (u16) sub_main_001E87F8(M2C_FIELD(arg0, s32 *, 0xB0), 0x16);
     if (!(sub_main_001E87F8(M2C_FIELD(arg0_s, s32 *, 0xB0), 0x15) == 1)) {
       M2C_FIELD(arg1, s32 *, 0xC) = zero;

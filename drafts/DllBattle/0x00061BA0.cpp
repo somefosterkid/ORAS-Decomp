@@ -147,7 +147,7 @@ extern "C" void sub_DllBattle_00061BA0(Unk_DllBattle_61BA0_This_00061BA0 *self) 
         self->m_4c = res;
         sub_DllBattle_00000CE8(res, arg6c, self->m_0->m_d0, data_DllBattle_000E15C0[kind].m_0, 0, 0, 0);
         self->m_54 = 0;
-        Unk_DllBattle_61BA0_Desc_00061BA0 desc;
+        __align(8) Unk_DllBattle_61BA0_Desc_00061BA0 desc;
         mem = sub_DllBattle_000001E8(sizeof(Unk_DllBattle_61BA0_Obj_00061BA0), heap);
         obj = (Unk_DllBattle_61BA0_Obj_00061BA0 *)mem;
         if (mem != 0) {

@@ -21,7 +21,7 @@ extern "C" int sub_DllFieldEventSecretBaseMyBasePc_000007A0(...);
 extern "C" int sub_DllFieldEventSecretBaseMyBasePc_000007A8(...);
 extern "C" undefined4 sub_DllFieldEventSecretBaseMyBasePc_000007B0(...);
 extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00003ABC(int param_1);
-extern undefined4 data_000066BC[];
+extern undefined4 data_DllFieldEventSecretBaseMyBasePc_00007000[];
 extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00006410(int param_1,undefined4 param_2)
 {
   undefined4 *puVar1;
@@ -128,7 +128,7 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00006410(int param_1,undefin
   if (iVar2 != 0) {
     iVar2 = sub_DllFieldEventSecretBaseMyBasePc_00000250(iVar2,0x20,*(undefined4 *)(param_1 + 0x78));
   }
-  puVar1 = data_000066BC;
+  puVar1 = data_DllFieldEventSecretBaseMyBasePc_00007000;
   *(int *)(param_1 + 100) = iVar2;
   piVar3 = (int *)(*(code *)*puVar1)(param_1);
   *(int **)(param_1 + 0x18) = piVar3;

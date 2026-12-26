@@ -88,8 +88,7 @@ extern s32 data_DllField_000F1000;
 extern s32 data_DllField_00141690;
 
 static __forceinline s32 Call1(u8 * const &a0, u8 * const &a1, const s32 &a2, u32 * const &a3) { return sub_DllField_000655C0(a0, a1, a2, a3); }
-extern "C" s32 sub_DllField_000E6744(u8 *arg0, u8 *arg1, s32 arg2)
-{
+extern "C" s32 sub_DllField_000E6744(s32 arg2, u8 * arg1, u8 * arg0) {
     switch (M2C_FIELD(arg0, u8 *, 0x14)) {
     case 0:
         {

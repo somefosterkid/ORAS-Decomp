@@ -85,7 +85,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" s32 sub_main_00544978(f32, f32, s32, s32, s32);
 extern "C" s32 sub_main_00547A9C(f32, f32, s32, u8 *, s32);
 extern "C" void sub_main_00545A68(u8 *arg0, s32 arg1, u8 arg2, s32 arg3, f32 arg_s1, f32 arg_s2) {
-    f32 arg_s1_c = arg_s1;
     u8 var_r2;
     if (!(arg1 >= 0)) {
         var_r2 = M2C_FIELD(arg0, u8 *, 8);
@@ -97,15 +96,16 @@ extern "C" void sub_main_00545A68(u8 *arg0, s32 arg1, u8 arg2, s32 arg3, f32 arg
             goto block_8;
         }
     } else {
-        sub_main_00547A9C(arg_s2, arg_s1_c, arg3, arg0, arg3);
+        sub_main_00547A9C(arg_s1, arg_s1, arg3, arg0, arg3);
         return;
 block_8:
         if (!(!(arg1 & 1))) {
             f32 val = (f32) (arg1 + 1);
-            sub_main_00544978((M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg0, f32 *, 0)) * val, arg_s1_c, arg3, arg3, arg3);
+            sub_main_00544978((M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg0, f32 *, 0)) * val, arg_s1, arg3, arg3, arg3);
             return;
         }
     }
-    sub_main_00547A9C((M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg0, f32 *, 0)) * (f32) arg1, arg_s1_c, arg3, arg0, arg3);
+    s32 arg4_4 = arg3;
+    sub_main_00547A9C((M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg0, f32 *, 0)) * (f32) arg1, arg_s1, arg3, arg0, arg4_4);
     return;
 }

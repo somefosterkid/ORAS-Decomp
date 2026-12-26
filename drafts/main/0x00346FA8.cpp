@@ -52,7 +52,8 @@ extern "C" void sub_main_00346FA8(Unk_main_sub_00346FA8 *self, const Unk_main_su
     footer.m_image.m_dataSize = dataSize;
     sub_main_00300CDC((u8 *)self->m_buffer + dataSize, &footer, sizeof(footer));
     TextureFileInfo info;
-    sub_main_00134AD8(&info, self->m_buffer, fileSize, 0x2010000);
+    TextureFileInfo* a_97 = &info;
+    sub_main_00134AD8(a_97, self->m_buffer, fileSize, 0x2010000);
     self->m_info = info;
     self->m_hasInfo = 1;
     self->m_ready = 1;

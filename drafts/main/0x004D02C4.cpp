@@ -41,7 +41,7 @@ extern "C" s32 sub_main_004D02C4(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
         temp_s5 = arg3[0];
         temp_s8 = arg3[1];
         temp_s9 = arg3[2];
-        dot1 = (temp_s0 * temp_s5) + (temp_s6 * temp_s8) + (temp_s7 * temp_s9);
+        { f32 fma0 = temp_s0 * temp_s5; dot1 = (fma0) + (temp_s6 * temp_s8) + (temp_s7 * temp_s9); }
         temp_s3_2 = temp_s3 + dot1;
         if (!(temp_s3_2 > 0.0f)) {
             temp_s2_2 = temp_s2 - dot1;

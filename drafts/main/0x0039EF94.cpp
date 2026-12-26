@@ -13,8 +13,15 @@ static __forceinline void Detach(Unk_0039E260_Vector<Unk_main_vtable_005DE18C_00
 }
 Unk_main_vtable_005DE18C_0039E260::~Unk_main_vtable_005DE18C_0039E260() {
     Unk_main_vtable_005DE18C_0039E260 *self = this;
-    for (u32 i = 0; i < self->m_10; i++) {
-        Release(self->m_14[i].m_0);
+    {
+        u32 i = 0;
+        if (i < self->m_10) {
+            for (;;) {
+                Release(self->m_14[i].m_0);
+                i++;
+                if (!(i < self->m_10)) break;
+            }
+        }
     }
     Detach(self->m_8->m_130, self);
     if (m_14 != 0) {

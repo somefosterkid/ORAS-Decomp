@@ -8,7 +8,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" void sub_DllTitle_00015724(undefined4 *param_1)
+extern "C" undefined4 * sub_DllTitle_00015724(undefined4 *param_1)
 {
   int iVar1;
   s8 iVar2;
@@ -49,6 +49,6 @@ extern "C" void sub_DllTitle_00015724(undefined4 *param_1)
   param_1[0x129] = 0;
   param_1[0x12a] = 0;
   param_1[299] = 0;
-  return;
+  return param_1;
 }
 

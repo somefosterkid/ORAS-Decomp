@@ -301,15 +301,17 @@ block_12:
         temp_r5 = M2C_FIELD(arg0, s32 *, 0x84) + (M2C_FIELD(arg0, u16 *, 0x6C) * 0x4C);
         temp_r1_2 = M2C_FIELD(arg0, s32 *, 0x7C);
         const s32 &k = 0;
-        if (sub_main_00374C80(temp_r5, temp_r1_2, temp_r1_2, k, 1) != 0) {
+        s32 arg1_0 = temp_r5;
+        s32 arg2_2 = temp_r1_2;
+        s32 arg3_2 = arg2_2;
+        if (sub_main_00374C80(arg1_0, temp_r1_2, arg3_2, k, 1) != 0) {
 block_14:
             sp10[2] = 4;
             sp10[3] = 0;
             sp10[0] = 2;
             sp10[1] = 0;
             {
-                u8 ** rc = _Z12sub_001235A8jPv(0x17C, M2C_FIELD(arg0, s32 *, 4));
-                var_r0_2 = rc;
+                var_r0_2 = (_Z12sub_001235A8jPv(0x17C, M2C_FIELD(arg0, s32 *, 4)));
             }
             if (!(var_r0_2 == 0)) {
                 var_r0_2 = sub_main_00482458(var_r0_2);
@@ -343,8 +345,7 @@ block_24:
         }
 block_25:
         var_r5_2 += 1;
-        u32 var_r5_2_in = var_r5_2;
-        if (var_r5_2_in < 2U) {
+        if (var_r5_2 < 2U) {
             goto loop_17;
         }
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, f32, f32), 0x3C)(arg0, 0.0f, 0.0f);

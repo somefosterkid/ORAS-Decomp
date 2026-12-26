@@ -20,8 +20,7 @@ static __forceinline u32 ReadEntry(Unk_Rec16_002CD7D4 *out, u8 *reader, Unk_Bloc
 
 extern "C" u32 sub_main_004183EC(Unk_main_Obj_004183EC *self) {
     Unk_Rec48_002CD3C4 header;
-    Unk_Rec16_002CD7D4 first;
-    Unk_Rec16_002CD7D4 second;
+    Unk_Rec16_002CD7D4 twinVec[2];
     Unk_Rec20_002CD2B4 entry;
     if (!sub_main_002CD3C4(self->m_8, &header, self->m_1c) || header.m_22 == 0) {
         return 0;
@@ -35,19 +34,19 @@ extern "C" u32 sub_main_004183EC(Unk_main_Obj_004183EC *self) {
     if (found == 0) {
         return found;
     }
-    if (!ReadEntry(&first, self->m_8, self->m_1c, entry)) {
+    if (!ReadEntry(&twinVec[0], self->m_8, self->m_1c, entry)) {
         return 0;
     }
     found = sub_main_002CD2B4(&entry, &header, secondIndex);
     if (found == 0) {
         return found;
     }
-    if (!ReadEntry(&second, self->m_8, self->m_1c, entry)) {
+    if (!ReadEntry(&twinVec[1], self->m_8, self->m_1c, entry)) {
         return 0;
     }
-    u32 end2 = second.m_4 + second.m_C;
-    if (((u32) (first.m_C + first.m_4)) > end2) {
-        return ((u32) (first.m_C + first.m_4));
+    u32 end2 = twinVec[1].m_4 + twinVec[1].m_C;
+    if (((u32) (twinVec[0].m_C + twinVec[0].m_4)) > end2) {
+        return ((u32) (twinVec[0].m_C + twinVec[0].m_4));
     } else {
         return end2;
     }

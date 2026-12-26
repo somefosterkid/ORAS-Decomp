@@ -44,12 +44,13 @@ static inline void SetAlpha(Unk_DllField_DetailPanel* self, Unk_DllField_Rgba* f
 
 static inline void DrawText(Unk_DllField_DetailPanel* self, s32 n, s32 pane, u16 id)
 {
+    Unk_DllField_DetailPanel*self_s = self;
     u32 msg = sub_DllField_00004838(id);
     Unk_DllField_StrBuf* src = sub_DllField_00000410(sub_DllField_00000228(self), 0);
-    Unk_DllField_StrBuf* dst = sub_DllField_00000410(sub_DllField_00000228(self), 1);
-    sub_DllField_000002B8(self->m_78, msg, src);
-    sub_DllField_00001238(self->m_80, dst, src);
-    sub_DllField_00000840(self, n, pane, dst);
+    Unk_DllField_StrBuf* dst = sub_DllField_00000410(sub_DllField_00000228(self_s), 1);
+    sub_DllField_000002B8(self_s->m_78, msg, src);
+    sub_DllField_00001238(self_s->m_80, dst, src);
+    sub_DllField_00000840(self_s, n, pane, dst);
 }
 
 extern "C" void sub_DllField_00093AA0(Unk_DllField_DetailPanel* self)

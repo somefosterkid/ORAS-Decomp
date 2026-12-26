@@ -96,7 +96,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" extern void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllBattle_00078818(Unk_DllBattle_flow_0001CC18_A1 *self, u8, s32);
+extern "C" s32 sub_DllBattle_00078818(u8, Unk_DllBattle_flow_0001CC18_A1 *self, s32);
 extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_struct_00005E64_A1 *self, u32);
 extern "C" u8 sub_DllBattle_00031648(Unk_DllBattle_flow_0001CC18_A1 *self, Unk_main_vtable_005DF560 *arg1, u8 arg2, Unk_main_vtable_005DF560 *arg3) {
     s32 var_r0;
@@ -129,7 +129,9 @@ sw0_0:
     Unk_DllBattle_struct_00005E64_A1 * val = (Unk_DllBattle_struct_00005E64_A1 *) arg1;
     Unk_DllBattle_struct_00005E64_A1 * val_in = val;
     temp_r4 = sub_DllBattle_0007A934(val_in, 0xDU);
-    if (!(temp_r4 != sub_DllBattle_0007A934((Unk_DllBattle_struct_00005E64_A1 *) arg1, 0xEU))) {
+    s32 h0 = sub_DllBattle_0007A934((Unk_DllBattle_struct_00005E64_A1 *) arg1, 0xEU);
+    s32 h1 = h0;
+    if (!(temp_r4 != h1)) {
         var_r0_2 = kHeld1;
     } else {
         var_r0_2 = 0;
@@ -145,7 +147,8 @@ sw0_1:
             goto block_19;
         }
         var_r0_3 = 2;
-        if (M2C_FIELD(arg1, u16 *, 0x132) == 0) {
+        s32 h2 = M2C_FIELD(arg1, u16 *, 0x132);
+        if (h2 == 0) {
             goto block_19;
         }
         var_r0_3 = 3;
@@ -172,7 +175,8 @@ block_25:
     return 0U;
 sw0_3:
     var_r1 = arg1->unk_154[1];
-    if (!(!(arg1->m_16a & 2))) {
+    s32 h3 = arg1->m_16a & 2;
+    if (!(!(h3))) {
         var_r1 += 2;
         if ((u32) var_r1 > 3U) {
             goto block_25;
@@ -183,7 +187,7 @@ sw0_3:
     }
     goto block_31;
 sw0_4:
-    var_r0 = sub_DllBattle_00078818((Unk_DllBattle_flow_0001CC18_A1 *) arg1, (u8) arg3, kHeld1);
+    var_r0 = sub_DllBattle_00078818((u8) arg3, (Unk_DllBattle_flow_0001CC18_A1 *) arg1, kHeld1);
     if (var_r0 == 0) {
         return (u8) var_r0;
     }

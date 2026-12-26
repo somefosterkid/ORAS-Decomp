@@ -138,6 +138,7 @@ extern s32 data_DllEggDemo_00002048;
 extern s32 data_DllEggDemo_00002070;
 
 extern "C" u8 *sub_DllEggDemo_00001324(Unk_DllEggDemo_flow_000009B4_A0 *arg0, u8 *arg1, s32 *arg2) {
+    u8 *arg1_s = arg1;
     s32 temp_r0;
     s32 temp_r6;
     s32 var_r0;
@@ -165,23 +166,27 @@ extern "C" u8 *sub_DllEggDemo_00001324(Unk_DllEggDemo_flow_000009B4_A0 *arg0, u8
     sub_DllEggDemo_000004C8(arg0->m_c, 0x10000);
     sub_DllEggDemo_000004D0(arg0->m_c, &data_DllEggDemo_00002070, 0, 1, 0, 0);
     sub_DllEggDemo_000004D8(M2C_FIELD(((u8 *)arg0), void **, 0xC), 0, 0, 0);
-    sub_DllEggDemo_0000115C(((u8 *)arg0), arg1);
+    sub_DllEggDemo_0000115C(((u8 *)arg0), arg1_s);
     arg0->m_28 = 0;
     temp_r6 = *M2C_FIELD(((u8 *)arg0), s32 **, 0);
     if (temp_r6 == 0) {
         var_r2 = 0;
     } else {
-    arg0->m_1c = sub_DllEggDemo_000004E0(temp_r6);
-    arg0->m_1e = sub_DllEggDemo_000004E8(temp_r6);
-    arg0->m_1f = sub_DllEggDemo_000004F0(temp_r6);
-    arg0->m_20 = sub_DllEggDemo_000004F8(temp_r6);
-    arg0->m_21 = sub_DllEggDemo_00000500(temp_r6, 2);
-    arg0->m_24 = sub_DllEggDemo_00000508(temp_r6);
-    var_r2 = 1;
+        arg0->m_1c = sub_DllEggDemo_000004E0(temp_r6);
+        arg0->m_1e = sub_DllEggDemo_000004E8(temp_r6);
+        arg0->m_1f = sub_DllEggDemo_000004F0(temp_r6);
+        arg0->m_20 = sub_DllEggDemo_000004F8(temp_r6);
+        arg0->m_21 = sub_DllEggDemo_00000500(temp_r6, 2);
+        arg0->m_24 = sub_DllEggDemo_00000508(temp_r6);
+        var_r2 = 1;
     }
-    { s32 *g_28 = &arg0->m_28; arg0->m_28 = (s32) ((*g_28) + var_r2);
-    sub_DllEggDemo_000009B4(((u8 *)arg0), arg1, arg2);
-    sub_DllEggDemo_00000B54(((u8 *)arg0), arg1);
-    arg0->m_30 = 0;
-    return ((u8 *)arg0); }
+    {
+        s32 *g_28 = &arg0->m_28;
+        arg0->m_28 = (s32) ((*g_28) + var_r2);
+        u8 * arg3_1 = arg1_s;
+        sub_DllEggDemo_000009B4(((u8 *)arg0), arg3_1, arg2);
+        sub_DllEggDemo_00000B54(((u8 *)arg0), arg1_s);
+        arg0->m_30 = 0;
+        return ((u8 *)arg0);
+    }
 }

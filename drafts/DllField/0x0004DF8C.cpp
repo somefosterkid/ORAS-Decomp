@@ -27,7 +27,8 @@ extern "C" s32 sub_DllField_0004DF8C(AMX *amx, const cell *params) {
     if (sub_DllField_00002308(name, "all") == 0) {
         if (sub_DllField_00002540(&twin, 1)) {
             s32 count = twin.GetCount();
-            for (s32 i = 0; i < count && i < max; i++) {
+            s32 i = 0;
+            while (i < count && i < max) {
                 const Unk_DllField_TwinEntry *entry = twin.GetEntry(i);
                 if (entry == 0) {
                     sub_DllField_00000330(0, 0, 0);
@@ -37,10 +38,10 @@ extern "C" s32 sub_DllField_0004DF8C(AMX *amx, const cell *params) {
                 cell *out = &addr[i * 2];
                 out[0] = (entry->m_0 << 16) | entry->m_2;
                 out[1] = entry->m_4;
+                i++;
             }
-            s32 kept = 1;
-sub_DllField_00002318(&twin);
-            return  kept;
+            sub_DllField_00002318(&twin);
+            return 1;
         }
     } else if (sub_DllField_00002308(name, "zen") == 0) {
         s32 result = sub_DllField_00002548(&twin, 1, all);

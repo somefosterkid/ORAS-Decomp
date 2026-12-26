@@ -274,20 +274,30 @@ static __forceinline void Choose(Unk_DllBattle_4DE0C *self, u8 pos) {
     }
 }
 
+static inline void Part_sub_DllBattle_0004CA54_r(Unk_DllBattle_4DE0C * self) {
+    Unk_DllBattle_4DE0C_Arg58 arg;
+    self->m_70 = 0;
+    sub_DllBattle_0005A4DC(self, &arg);
+    self->m_58->v6(&arg);
+}
 extern "C" void sub_DllBattle_0004CA54(Unk_DllBattle_4DE0C *self) {
     switch (self->m_73) {
     case 1:
         switch (GetResult(self->m_54)) {
         case 1:
+            self->m_73 = 2;
+            self->m_50 = self->m_58;
+            self->m_74 = self->m_54->m_115;
+            {
+                Part_sub_DllBattle_0004CA54_r(self);
+            }
+            break;
         case 2:
             self->m_73 = 2;
             self->m_50 = self->m_58;
             self->m_74 = self->m_54->m_115;
             {
-                Unk_DllBattle_4DE0C_Arg58 arg;
-                self->m_70 = 0;
-                sub_DllBattle_0005A4DC(self, &arg);
-                self->m_58->v6(&arg);
+                Part_sub_DllBattle_0004CA54_r(self);
             }
             break;
         case 0:
@@ -337,7 +347,7 @@ extern "C" void sub_DllBattle_0004CA54(Unk_DllBattle_4DE0C *self) {
             sub_DllBattle_0005A254(self);
             break;
         }
-        break;
+        return;
     case 3:
         switch (GetResult(self->m_5c)) {
         case 0:
@@ -468,10 +478,7 @@ extern "C" void sub_DllBattle_0004CA54(Unk_DllBattle_4DE0C *self) {
             self->m_73 = 2;
             self->m_50 = self->m_58;
             {
-                Unk_DllBattle_4DE0C_Arg58 arg;
-                self->m_70 = 0;
-                sub_DllBattle_0005A4DC(self, &arg);
-                self->m_58->v6(&arg);
+                Part_sub_DllBattle_0004CA54_r(self);
             }
             break;
         }
@@ -491,10 +498,7 @@ extern "C" void sub_DllBattle_0004CA54(Unk_DllBattle_4DE0C *self) {
             self->m_73 = 2;
             self->m_50 = self->m_58;
             {
-                Unk_DllBattle_4DE0C_Arg58 arg;
-                self->m_70 = 0;
-                sub_DllBattle_0005A4DC(self, &arg);
-                self->m_58->v6(&arg);
+                Part_sub_DllBattle_0004CA54_r(self);
             }
             break;
         }

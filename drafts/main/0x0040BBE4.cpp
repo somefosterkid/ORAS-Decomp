@@ -89,23 +89,20 @@ extern "C" s32 sub_main_004E5EE8(...);
 
 
 extern "C" s32 sub_main_0040BBE4(s32 arg0, s32 arg1) {
-    s32 arg0_c = arg0;
-    s32 var_r0;
-    s32 var_r6;
-    var_r6 = 0;
-    if (sub_main_004E5EE8(arg0_c + (arg1 * 0x48) + 8) != 0) {
-        sub_main_0040B558(arg0_c, arg1);
-        if (sub_main_00412EF4(arg1) != 0) {
+    s32 ret = 0;
+    s32 idx = arg1;
+    s32 base = arg0;
+    if (sub_main_004E5EE8(base + (idx * 0x48) + 8) != 0) {
+        sub_main_0040B558(base, idx);
+        if (sub_main_00412EF4(idx) != 0) {
             return 0xD;
         }
-        var_r0 = sub_main_0040B930(arg0_c, arg1);
-        var_r6 = var_r0;
-        if (var_r6 == 0) {
-            M2C_FIELD((arg0_c + arg1), s8 *, 6) = 0;
+        ret = sub_main_0040B930(base, idx);
+        if (ret == 0) {
+            M2C_FIELD((base + idx), s8 *, 6) = 0;
         } else {
-            return var_r0;
+            return ret;
         }
     }
-    var_r0 = var_r6;
-    return var_r0;
+    return ret;
 }

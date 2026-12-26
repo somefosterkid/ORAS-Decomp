@@ -1,4 +1,3 @@
-//@flags: O2
 //! 0x00320384 sub_main_00320384
 #include "types.h"
 #include "main/Unk_sub_main_00320384_Arg0.h"
@@ -27,10 +26,12 @@ static __forceinline void SetBits(u32 &color, u32 v, u32 shift, u32 mask)
     color = (color & ~mask) | ((v << shift) & mask);
 }
 extern "C" void sub_main_00320384(u8 *param_1, f32 *param_2, u32 param_3, u32 param_4) {
+    u32 param_3_c = param_3;
+    u16 idx = (u16)param_4;
     const f32 *param_2_t = (const f32 *)param_2;
     u32 *puVar1;
     u32 uVar2;
-    switch ((u16)param_4) {
+    switch (idx) {
     case 7:
         puVar1 = (u32 *)(param_1 + 0x3c);
         break;
@@ -81,16 +82,16 @@ extern "C" void sub_main_00320384(u8 *param_1, f32 *param_2, u32 param_3, u32 pa
         break;
     }
     uVar2 = *puVar1;
-    if ((param_3 & 0x10000) != 0) {
+    if ((param_3_c & 0x10000) != 0) {
         uVar2 = (uVar2 & 0xffffff00) | (ColorByte(param_2[0]) & 0xff);
     }
-    if ((param_3 & 0x20000) != 0) {
+    if ((param_3_c & 0x20000) != 0) {
         SetBits(uVar2, ToByte(param_2_t[1]), 8, 0xff00);
     }
-    if (param_3 & 0x40000) {
+    if (param_3_c & 0x40000) {
         SetBits(uVar2, ColorByte(param_2[2]), 16, 0xff0000);
     }
-    if ((param_3 & 0x80000) != 0) {
+    if ((param_3_c & 0x80000) != 0) {
         uVar2 = (uVar2 & 0xffffff) | (ColorByte(param_2[3]) << 24);
     }
     switch ((u16)param_4) {

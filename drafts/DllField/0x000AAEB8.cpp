@@ -26,6 +26,7 @@ extern "C" void sub_DllField_000AAEB8(u8 *param_1, u8 *param_2) {
     undefined4 uVar1;
     Unk_main_vtable_005DE89C *pUVar2;
     u8 *q = param_2 + 0x30;
+    u8 *q_s = q;
     pUVar2 = *(Unk_main_vtable_005DE89C **)(*(int *)(param_1 + 0x10) + 0xd0);
     Unk_main_vtable_005DE89C *pUVar2_s = pUVar2;
     Unk_main_vtable_005DE89C *pUVar2_s_s = pUVar2_s;
@@ -43,7 +44,7 @@ extern "C" void sub_DllField_000AAEB8(u8 *param_1, u8 *param_2) {
         sub_DllField_00002C68(pUVar2_s_s,slot,auStack_28,0,0);
         sub_DllField_000006B8(auStack_28);
     }
-    sub_DllField_00001030(pUVar2_s_s,4,*(undefined1 *)(q + 0x46),2,0,1);
+    sub_DllField_00001030(pUVar2_s_s,4,*(undefined1 *)(q_s + 0x46),2,0,1);
     undefined4 *p = (undefined4 *)(param_1 + 0x6c);
     if (p > (undefined4 *)(param_1 + 0xe8)) {
         sub_DllField_00000330(0, 0, 0);

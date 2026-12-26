@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllPssFavorite:0x000015E4 sub_DllPssFavorite_000015E4
 #include "types.h"
 #include "Unk_main_vtable_005DE3BC.h"
@@ -36,10 +35,11 @@ static __forceinline s32 ToSex(s32 value)
 }
 
 extern "C" s32 sub_DllPssFavorite_000015E4(Self *self, Item *item) {
+    u8 *self_t = (u8 *)self;
     u32 i;
-    if (self->m_163d == 0) {
+    if (*(char *)(self_t + 0x163d) == '\0') {
         for (i = 0; i < 8; i++) {
-            if (self->m_1608[i] == 0) {
+            if (*(char *)(self_t + i + 0x1608) == '\0') {
                 self->m_1608[i] = 1;
                 item->m_29 = 1;
                 item->m_20 = i;
@@ -68,7 +68,6 @@ extern "C" s32 sub_DllPssFavorite_000015E4(Self *self, Item *item) {
                     } else if (sub_DllPssFavorite_00000398(&record) != 0) {
                         state = 1;
                     }
-                    
                     sub_DllPssFavorite_00000310(self->m_10, self->m_18, row->m_18, state);
                     u32 arg1_1 = item->m_18;
                     sub_DllPssFavorite_000003A0(self->m_1610[i], arg1_1, &record, 0, 0);

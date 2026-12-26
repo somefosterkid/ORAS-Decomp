@@ -148,6 +148,7 @@ static __forceinline void Step1(u8 *arg0, u8 *arg1, s32 var_r1, s32 *sp10) {
     }
 }
 extern "C" void sub_DllDendouPC_000027DC(u8 *arg0, u8 *arg1, s32 arg2) {
+    u8 *arg0_s = arg0;
     s32 temp_r7;
     s32 temp_r8_c;
     s32 var_r1;
@@ -198,6 +199,6 @@ extern "C" void sub_DllDendouPC_000027DC(u8 *arg0, u8 *arg1, s32 arg2) {
         M2C_FIELD(var_r4, s32 *, 0x2C) = 0;
     }
     M2C_FIELD(arg0, u8 **, 0x8C) = var_r4;
-    sub_DllDendouPC_00001F64(arg0, arg1);
-    sub_DllDendouPC_000004F0(M2C_FIELD(arg0, u8 **, 8));
+    sub_DllDendouPC_00001F64(arg0_s, arg1);
+    sub_DllDendouPC_000004F0(M2C_FIELD(arg0_s, u8 **, 8));
 }

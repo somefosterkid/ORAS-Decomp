@@ -19,7 +19,7 @@ extern "C" undefined4 sub_DllField_0007E090(...);
 extern "C" void sub_DllField_00097D4C(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 {
     undefined4 param_2_c = param_2;
-    undefined4 param_4_c = param_4;
+    s8 param_4_c = param_4;
     int iVar1;
     uint uVar2;
     int iVar3;
@@ -38,7 +38,7 @@ extern "C" void sub_DllField_00097D4C(int *param_1,undefined4 param_2,undefined4
         int rc = (iVar1 == 0) ? 0 : sub_DllField_000030B8(uVar6,3,0);
         iVar1 = rc;
     }
-    uVar2 = sub_DllField_00004308(param_2_c);
+    { uint rc = sub_DllField_00004308(param_2_c); uVar2 = rc; }
     iVar3 = sub_DllField_00004268(param_2_c);
     if (iVar3 != 0x42) {
         if ((uVar2 & 2) != 0) {

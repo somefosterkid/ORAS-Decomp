@@ -165,7 +165,7 @@ block_16:
             }
             M2C_FIELD(arg0, s8 *, 0x1F) = var_r2;
         }
-        M2C_FIELD(arg0, s8 *, 0x21) = 0;
+        { s8 *at_8 = &M2C_FIELD(arg0, s8 *, 0x21); *at_8 = 0; }
         M2C_FIELD(arg0, s8 *, 0x29) = 0;
         M2C_FIELD(arg0, s8 *, 0x2D) = 4;
         M2C_FIELD(arg0, s8 *, 0x94) = 0;

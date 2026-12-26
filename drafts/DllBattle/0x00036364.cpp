@@ -39,7 +39,8 @@ extern "C" s32 sub_DllBattle_0005EDD0(u8 *);
 
 static inline u32 FindSlot(u8 *self, u32 kind, u8 id) {
     u32 i = kind;
-    for (;;) {
+    s32 kept = 0;
+for (;;) {
         if (i >= 6U) {
             sub_DllBattle_000003A8(0, 0, 0);
         }
@@ -51,8 +52,8 @@ static inline u32 FindSlot(u8 *self, u32 kind, u8 id) {
         if (i < 6U) {
             continue;
         }
-        sub_DllBattle_000003A8(0, 0, 0);
-        return 0;
+        sub_DllBattle_000003A8(0, 0, kept);
+        return  kept;
     }
 }
 
@@ -75,8 +76,8 @@ extern "C" void sub_DllBattle_00036364(u8 *arg0, u8 arg1) {
         s8 *at_1 = &M2C_FIELD(arg0, s8 *, 0x79);
         *at_1 = (s8) arg1;
     }
-    u8 * arg0_in = arg0;
-    u8 * arg0_in_self = arg0_in;
+    
+    u8 * arg0_in_self = arg0;
     i = FindSlot(arg0, 0, arg1);
     TwinHeld(arg0_in_self, 0);
     u8 *part = arg0_in_self + 0x4C;
@@ -84,7 +85,10 @@ extern "C" void sub_DllBattle_00036364(u8 *arg0, u8 arg1) {
         u8 ***at_2 = &M2C_FIELD(part, u8 ***, 0x0);
         *at_2 = M2C_FIELD(part, u8 ***, 0x4);
     }
-    { s8 *at_1 = &M2C_FIELD(arg0_in_self, s8 *, 0x48); *at_1 = 1; }
+    {
+        s8 *at_1 = &M2C_FIELD(arg0_in_self, s8 *, 0x48);
+        *at_1 = 1;
+    }
     M2C_FIELD(arg0_in_self, s8 *, 0x88) = 3;
     M2C_FIELD(arg0_in_self, s8 *, 0x78) = (s8) i;
     {
@@ -117,7 +121,7 @@ extern "C" void sub_DllBattle_00036364(u8 *arg0, u8 arg1) {
             p->e[k].c = 0;
             k += 1;
         } while (n != 0);
-        obj = Step1(arg0_in, p);
+        obj = Step1(arg0, p);
         M2C_FIELD(*obj, BattleVf18 *, 0x18)(obj, &r);
         obj = M2C_FIELD(arg0_in_self, u8 ***, 0x50);
         M2C_FIELD(*obj, BattleVf10 *, 0x10)(obj, 1);

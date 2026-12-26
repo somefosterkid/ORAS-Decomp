@@ -18,16 +18,16 @@ __softfp void sub_main_003D6188(void* self, void* arg, const Vec3* pos, u32 a3, 
     TwinHeld(f, 0);
     memcpy(&f.m_key.m_0, &v.x, sizeof(u32));
     {
-        f32 up_one = 1.0f;
+        
         memcpy(&f.m_key.m_4, &v.y, sizeof(u32));
         memcpy(&f.m_key.m_8, &v.z, sizeof(u32));
         {
-            const f32 &k = 0.0f;
-            const f32 &k_2 = 0.0f;
-            const f32 &k_3 = 1.0f;
-            f.m_front = Vec3Init(k, k_2, k_3);
+            
+            
+            
+            f.m_front = Vec3Init((const f32 &)0.0f, (const f32 &)0.0f, (const f32 &)1.0f);
         }
-        f.m_up = Vec3Init(0.0f, up_one, 0.0f);
+        {  f.m_up = Vec3Init((f32)0.0f, (f32)1.0f, 0.0f); }
     }
     sub_main_003D6258(self, arg, &f, a3, a0, a1, a2, b0, b1, b2);
 }

@@ -235,7 +235,7 @@ extern "C" undefined4 sub_DllPokeList_00005DA8(Unk_DllPokeListVtable_00012A58 *p
                     }
                 }
                 const s32 &k_2 = 0;
-                sub_DllPokeList_000004B4(uVar4_in, k_2, 0xffffffff, 0);
+                sub_DllPokeList_000004B4(uVar4_in, k_2, 0xffffffff);
                 {
                     Unk_DllPokeListVtable_00012A58_Step step = data_DllPokeList_00011268;
                     sub_DllPokeList_00008A40(((u8 *)param_1));

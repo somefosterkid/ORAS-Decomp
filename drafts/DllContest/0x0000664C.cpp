@@ -94,14 +94,13 @@ extern "C" void sub_DllContest_0000664C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) 
     u8 *temp_r2;
     u8 *temp_r8;
     s32 *var_sl;
-
     var_ip = arg1;
     if (var_ip == 0) {
         var_ip = 0 - M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x74) + ((arg3 * 0x10) + 0xC)), u8 *, 0);
     }
-    s32 zero = 0;
     s32 two = 2;
-    var_r8 = zero;
+    s32 kept1 = 0;
+    var_r8 = kept1;
     temp_r4 = M2C_FIELD((((s32 *)((u8 *)&data_DllContest_00014000 + arg2))), u8 *, 0);
     temp_r2 = M2C_FIELD(arg0, u8 **, 0x6C);
     if (!(temp_r4 & 1)) {
@@ -115,29 +114,36 @@ extern "C" void sub_DllContest_0000664C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) 
     }
     temp_r8 = temp_r2 + (var_r8 * 4);
     M2C_FIELD(temp_r2, u8 *, 0x264) = (u8) (temp_r4 | M2C_FIELD(temp_r2, u8 *, 0x264));
-    M2C_FIELD(temp_r8, s32 *, 0x268) = var_ip;
-    M2C_FIELD(temp_r8, s32 *, 0x278) = var_ip;
+    s32 var_ip_in = var_ip;
+    M2C_FIELD(temp_r8, s32 *, 0x268) = var_ip_in;
+    M2C_FIELD(temp_r8, s32 *, 0x278) = var_ip_in;
     M2C_FIELD(temp_r2, s32 *, 0x28C) = 0;
-    if (var_ip > 0) {
-        var_sl = ((s32 *)((u8 *)&data_DllContest_00014000 + 0x2C));
+    if (var_ip_in > 0) {
+        u8 * val = (u8 *)&data_DllContest_00014000;
+        var_sl = ((s32 *)(val + 0x2C));
     } else {
         var_sl = ((s32 *)((u8 *)&data_DllContest_00014000 + 0x34));
     }
-    M2C_FIELD(temp_r2, s32 *, 0x288) = zero;
-    { s32 *at_5 = &M2C_FIELD(temp_r2, s32 *, 0x2D8); *at_5 = two; }
+    M2C_FIELD(temp_r2, s32 *, 0x288) = kept1;
+    {
+        s32 *at_5 = &M2C_FIELD(temp_r2, s32 *, 0x2D8);
+        *at_5 = two;
+    }
     *(s64 *)((u8 *)(temp_r2) + 0x2E0) = *(s64 *)((u8 *)(var_sl) + 0x0);
     temp_r0 = M2C_FIELD(arg0, u8 * *, 0x74) + (arg3 * 0x10);
     if (arg1 == 0) {
-        u8 const &c0 = 0U; M2C_FIELD(temp_r0, u8 *, 0xC) = c0;
-        return;
-    }
-    temp_r1 = arg1 + M2C_FIELD(temp_r0, u8 *, 0xC);
-    M2C_FIELD(temp_r0, u8 *, 0xC) = (u8) temp_r1;
-    if ((s32) temp_r1 > 3) {
-        M2C_FIELD(temp_r0, u8 *, 0xC) = 3U;
-        return;
-    }
-    if ((s32) temp_r1 < 0) {
-        M2C_FIELD(temp_r0, u8 *, 0xC) = 0U;
+        u8 const &c0 = 0U;
+        M2C_FIELD(temp_r0, u8 *, 0xC) = c0;
+    } else {
+        u8 held1 = M2C_FIELD(temp_r0, u8 *, 0xC);
+        temp_r1 = arg1 + held1;
+        M2C_FIELD(temp_r0, u8 *, 0xC) = (u8) temp_r1;
+        if ((s32) temp_r1 > 3) {
+            M2C_FIELD(temp_r0, u8 *, 0xC) = 3U;
+            return;
+        }
+        if ((s32) temp_r1 < 0) {
+            M2C_FIELD(temp_r0, u8 *, 0xC) = 0U;
+        }
     }
 }

@@ -122,13 +122,13 @@ extern "C" void sub_main_0034726C(u8 *arg0, u8 *arg1, s32 arg2) {
                 u8 * rc = M2C_FIELD(var_r4, u8 **, 0xC);
                 var_r4 = rc;
             }
-            u8 * var_r4_in = var_r4;
-            if (var_r4_in == 0 || var_r4_in == temp_r5) {
+    u8 *var_r4_in_s = var_r4;
+            if (var_r4_in_s == 0 || var_r4 == temp_r5) {
                 break;
             }
-            sp0.x += M2C_FIELD(var_r4_in, f32 *, 0x28);
-            sp0.y += M2C_FIELD(var_r4_in, f32 *, 0x2C);
-            sp0.z += M2C_FIELD(var_r4_in, f32 *, 0x30);
+            sp0.x += M2C_FIELD(var_r4, f32 *, 0x28);
+            sp0.y += M2C_FIELD(var_r4, f32 *, 0x2C);
+            sp0.z += M2C_FIELD(var_r4, f32 *, 0x30);
         }
         if (M2C_FIELD(arg0_in, u8 **, 0x10) != 0) {
             sub_00322628(sub_main_004C8C30(M2C_FIELD(arg0_in, u8 **, 0x10), 0), &sp0);

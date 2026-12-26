@@ -57,8 +57,7 @@ typedef s64 M2C_UNK64;
 #define M2C_STORE_VBR(a)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
-extern "C" uint sub_main_00337C00(int *param_1,undefined4 param_2,undefined4 param_3)
-{
+extern "C" uint sub_main_00337C00(int * param_1, undefined4 param_3, undefined4 param_2) {
     undefined4 param_3_c = param_3;
     int *param_1_c = param_1;
 int iVar5 = 0;

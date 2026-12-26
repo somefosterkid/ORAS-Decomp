@@ -36,13 +36,14 @@ static __forceinline u8 IsWall(u8 v) {
 // marks the cells of the window that cannot be walked on; mode 1 only the ground, 2 only the objects, 3 nothing
 extern "C" void sub_main_003CEED8(void *self, Unk_main_003CEED8_Obj *obj, const GridSize *size, const GridPoint *origin,
                                   s32 arg, s32 mode, u8 *cells) {
+    u8 *cells_s = cells;
     Unk_Rec56_0019C2E8 objects;
     sub_main_0019C2E8(&objects, obj->m_7c, obj);
     if (mode != 1) {
         if (mode == 3) {
             return;
         }
-        sub_main_003E9B38(self, &objects, cells, size, origin, arg);
+        sub_main_003E9B38(self, &objects, cells_s, size, origin, arg);
         if (mode == 2) {
             return;
         }
@@ -53,14 +54,14 @@ extern "C" void sub_main_003CEED8(void *self, Unk_main_003CEED8_Obj *obj, const 
     for (u32 i = 0; i < size->h; i++) {
         for (u32 j = 0; j < size->w; j++) {
             GridPoint pos(origin->x + j, origin->y + i);
-            if (cells[size->w * i + j] == 0) {
+            if (cells_s[size->w * i + j] == 0) {
                 GridPoint corner(pos.x * 18, pos.y * 18);
                 Unk_main_003CEED8_Vec3 world((f32)corner.x, height, (f32)corner.y);
                 Unk_main_003CEED8_Hit hits[16];
                 sub_main_0019C350(&ground, &world);
                 if (sub_main_0019C358(obj, &ground, hits, 1) != 0) {
                     if (IsWall(hits[0].m_c)) {
-                        cells[size->w * i + j] = 1;
+                        cells_s[size->w * i + j] = 1;
                     } else {
                         cells[size->w * i + j] = 0;
                     }

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x003A47C0 sub_main_003A47C0
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -95,6 +96,7 @@ extern "C" s32 sub_main_002B9008(s32, s32 *, s32);
 
 
 
+static __forceinline s32 Call1(const s32 &a0, s32 * const &a2, const s32 &a3, s32 * const &a1) { return sub_main_002B8928(a0, a1, a2, a3); }
 extern "C" s32 sub_main_003A47C0(s32 arg0, s32 arg1, const char *arg2) {
     const char *arg2_c;
     s32 sp4;
@@ -115,10 +117,13 @@ extern "C" s32 sub_main_003A47C0(s32 arg0, s32 arg1, const char *arg2) {
         var_r0 = 1;
         goto block_18;
     }
-    sub_main_001003CC(arg0 + 0x42, arg2_c);
-    const int &k0 = 0;
-    spC = arg0 + 0x42;
-    var_r5 = k0;
+    const char * arg3_1 = arg2_c;
+    sub_main_001003CC(arg0 + 0x42, arg3_1);
+    {
+        const int &k0 = 0;
+        spC = arg0 + 0x42;
+        var_r5 = k0;
+    }
     if (arg1 == 0xFF) {
         goto block_13;
     }
@@ -136,7 +141,7 @@ block_11:
     }
     goto block_14;
 block_13:
-    var_r0_2 = sub_main_002B8928(arg0 + 4, &sp8, &spC, 1);
+    var_r0_2 = Call1(arg0 + 4, &spC, 1, &sp8);
     goto block_7;
 block_14:
     sp4 = 0;
@@ -145,7 +150,8 @@ block_14:
         goto block_19;
     }
     s32 *sp4_at_2 = &sp4;
-    sub_main_002B8EC8(arg0 + 4, sp4_at_2, arg1_in1, arg0 + 0x42);
+    s32 arg4_0 = arg0 + 4;
+    sub_main_002B8EC8(arg4_0, sp4_at_2, arg1_in1, arg0 + 0x42);
 block_16:
     if (sp4 <= 0) {
         goto block_20;

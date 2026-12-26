@@ -104,6 +104,7 @@ extern "C" s32 sub_DllPokeList_0000DFE4(Unk_DllPokeListVtable_00012B08 *arg0) {
     u8 *temp_r0_2;
     u8 *temp_r0_3;
     u8 *temp_r3;
+                s32 *at_2;
     temp_r0 = (*(s32 *)&arg0->m_124);
     switch (temp_r0) {
     default:
@@ -140,7 +141,7 @@ extern "C" s32 sub_DllPokeList_0000DFE4(Unk_DllPokeListVtable_00012B08 *arg0) {
         if (sub_DllPokeList_00000744() != 0) {
             M2C_FIELD(((u8 *)arg0), s32 *, 0x11C) = (s32) M2C_FIELD(((s32 *)data_DllPokeList_00011000), s32 *, 0x180);
             {
-                s32 *at_2 = &M2C_FIELD(temp_r3, s32 *, 4);
+                at_2 = &M2C_FIELD(temp_r3, s32 *, 4);
                 *at_2 = (s32) M2C_FIELD(((s32 *)data_DllPokeList_00011000), s32 *, 0x184);
             }
             {

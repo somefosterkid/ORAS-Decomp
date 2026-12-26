@@ -112,11 +112,10 @@ extern "C" void sub_DllSparring_00014AB4(u8 *arg0, s32 arg1) {
     
     
 
-    f32 temp_s0 = M2C_FIELD(arg0, f32 *, 0xD0);
-    if (M2C_BITWISE(s32, temp_s0) != 0x3F800000) {
-        f32 var_s0 = temp_s0 + M2C_FIELD(arg0, f32 *, 0xD4);
+    if (!(M2C_BITWISE(s32, M2C_FIELD(arg0, f32 *, 0xD0)) == 0x3F800000)) {
+        f32 var_s0 = M2C_FIELD(arg0, f32 *, 0xD0) + M2C_FIELD(arg0, f32 *, 0xD4);
         M2C_FIELD(arg0, s32 *, 0xD0) = M2C_BITWISE(s32, var_s0);
-        if (M2C_BITWISE(s32, var_s0) > 0x3F800000) {
+        if (!(M2C_BITWISE(s32, var_s0) <= 0x3F800000)) {
             var_s0 = 1.0f;
         }
         { s32 *at = &M2C_FIELD(arg0, s32 *, 0xD0); *at  = M2C_BITWISE(s32, var_s0);
@@ -126,7 +125,7 @@ extern "C" void sub_DllSparring_00014AB4(u8 *arg0, s32 arg1) {
     }
     f32 var_s0_2 = M2C_FIELD(arg0, f32 *, 0xB4) + 3.0f;
     M2C_FIELD(arg0, f32 *, 0xB4) = var_s0_2;
-    if (M2C_BITWISE(s32, var_s0_2) >= 0x43B40000) {
+    if (!(M2C_BITWISE(s32, var_s0_2) < 0x43B40000)) {
         var_s0_2 -= 360.0f;
         M2C_FIELD(arg0, f32 *, 0xB4) = var_s0_2;
     }
@@ -141,7 +140,8 @@ extern "C" void sub_DllSparring_00014AB4(u8 *arg0, s32 arg1) {
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(s32 *, u8 *), 0x58)(sp0, arg0);
     M2C_FIELD(*temp_r5_2, s32 (**)(u8 **, s32 *), 0x54)(temp_r5_2, sp0);
     u8 ** temp_r5_3 = M2C_FIELD(arg0, u8 ***, 0xA4);
-    M2C_FIELD(*temp_r5_3, s32 (**)(u8 **, s32), 0x98)(temp_r5_3, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x9C)(arg0));
+    u8 **temp_r5_3_s = temp_r5_3;
+    M2C_FIELD(*temp_r5_3, s32 (**)(u8 **, s32), 0x98)(temp_r5_3_s, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x9C)(arg0));
     u8 ** temp_r5_4 = M2C_FIELD(arg0, u8 ***, 0xAC);
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(s32 *, u8 *), 0x34)(sp30, arg0);
     M2C_FIELD(*temp_r5_4, s32 (**)(u8 **, s32 *), 0x30)(temp_r5_4, sp30);
@@ -168,7 +168,7 @@ extern "C" void sub_DllSparring_00014AB4(u8 *arg0, s32 arg1) {
             {
             f32 temp_s0_3 = M2C_FIELD(arg0, f32 *, 0x100) + 0.2f;
             M2C_FIELD(arg0, f32 *, 0x100) = temp_s0_3;
-            if (M2C_BITWISE(s32, temp_s0_3) >= 0x3F000000) {
+            if (!(M2C_BITWISE(s32, temp_s0_3) < 0x3F000000)) {
                 M2C_FIELD(arg0, f32 *, 0x100) = 0.5f;
                 M2C_FIELD(arg0, s32 *, 0xF4) = 1;
             }
@@ -178,7 +178,7 @@ extern "C" void sub_DllSparring_00014AB4(u8 *arg0, s32 arg1) {
             {
                 f32 temp_s0_2 = M2C_FIELD(arg0, f32 *, 0x100) - 0.2f;
                 M2C_FIELD(arg0, f32 *, 0x100) = temp_s0_2;
-                if (temp_s0_2 > 0.0f) {
+                if (!(temp_s0_2 <= 0.0f)) {
                 } else {
                     M2C_FIELD(arg0, f32 *, 0x100) = 0.0f;
                     M2C_FIELD(arg0, u8 *, 0xFC) = 0U;

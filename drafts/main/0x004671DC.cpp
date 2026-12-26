@@ -106,6 +106,7 @@ static __forceinline bool Ask1(u16 temp_r5) {
 }
 
 extern "C" void sub_main_004671DC(u8 *arg0, u8 *arg1, u32 arg2) {
+  u32 arg2_l = arg2;
     u8 *arg0_c = arg0;
     s32 var_r2;
     s32 temp_sb;
@@ -118,7 +119,7 @@ extern "C" void sub_main_004671DC(u8 *arg0, u8 *arg1, u32 arg2) {
     u8 temp_r8;
     u8 *temp_r0_2;
     u8 *temp_r1;
-    var_sl = arg2;
+    var_sl = arg2_l;
     if (!(M2C_FIELD(arg0_c, s32 *, 4) == 0x2F120F17)) {
         sub_main_0011F074(0, 0, 0);
     }

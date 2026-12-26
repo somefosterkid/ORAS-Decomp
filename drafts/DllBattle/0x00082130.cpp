@@ -110,15 +110,15 @@ loop_1:
                 }
                 {
                     u8 *ptr0 = M2C_FIELD(arg0, u8 **, 0x20);
-                    u8 * arg0_t67 = arg0;
                     u16 val = M2C_FIELD((temp_r5 + (var_r7 * 0xE)), u16 *, 0x11C);
                     u16 val_in = val;
                     u8 * arg0_in = arg0;
-                    u8 val_2 = M2C_FIELD(ptr0, u8 *, 0x19);
-                    if (sub_DllBattle_00069A1C(M2C_FIELD(arg0_in, s32 *, 4), M2C_FIELD(M2C_FIELD(arg0_t67, u8 **, 0x1C), u8 *, 0x19), val_2, val_in) >= 8U) {
+                    { u8 *g_19 = &M2C_FIELD(ptr0, u8 *, 0x19); u8 val_2 = (*g_19);
+                    { u8 * *g_1c = &M2C_FIELD(arg0, u8 **, 0x1C); if (sub_DllBattle_00069A1C(M2C_FIELD(arg0_in, s32 *, 4), M2C_FIELD((*g_1c), u8 *, 0x19), val_2, val_in) >= 8U) {
                         return 1;
-                    }
-                }
+                    } }
+}
+}
                 var_r7 += 1;
                 if ((u32) var_r7 >= (u32) temp_r8_c2) {
                     /* Duplicate return node #6. Try simplifying control flow for better match */

@@ -45,7 +45,6 @@ extern "C" void sub_main_00349780(Unk_main_00349780 *self)
         f32 low = MinF(color, next);
         f32 rate = 0.1f;
         for (int j = 0; j < 4; j++) {
-            
             int point = i * 8 + j;
             int vertex = i * 24 + j * 3;
             Unk_main_00349780 * self_in = self;
@@ -58,11 +57,12 @@ extern "C" void sub_main_00349780(Unk_main_00349780 *self)
             Approach(self_in->m_294[vertex + 2].pos, arg2_1->m_3c, self_in->m_a8[point + 1], t, arg1_4);
             point = i * 8 + (8 - j);
             vertex = i * 24 + (8 - j) * 3 - 1;
+            int point_in = point;
             t = Weight(self_in, next, low, j);
-            Approach(self_in->m_294[vertex].pos, self_in->m_3c, self_in->m_a8[point], t, rate);
+            Approach(self_in->m_294[vertex].pos, self_in->m_3c, self_in->m_a8[point_in], t, rate);
             t = Weight(self_in, next, low, j + 1);
             Unk_main_00349780_Vertex *list1 = self_in->m_294;
-            Approach(list1[vertex - 2].pos, self_in->m_3c, self_in->m_a8[point - 1], t, rate);
+            Approach(list1[vertex - 2].pos, self_in->m_3c, self_in->m_a8[point_in - 1], t, rate);
         }
     }
 }

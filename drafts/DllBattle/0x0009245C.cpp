@@ -90,8 +90,7 @@ extern "C" void sub_DllBattle_0005CCDC(Unk_DllBattle_EffHost *self, s32 a, s32 b
 extern "C" void sub_DllBattle_000616C4(void *ptr, Vec3 *pos, Vec3 *rot, s8 len, f32 angle, s32 opt, s32 zero);
 extern "C" void sub_DllBattle_00000C48(Unk_DllBattle_00036A78_Node *node);
 
-extern "C" void sub_DllBattle_0009245C(Unk_DllBattle_Stream *reader, Unk_DllBattle_EffHost *self, Unk_DllBattle_ActorCmd *arg)
-{
+extern "C" void sub_DllBattle_0009245C(s32 arg0, Unk_DllBattle_Stream * reader, Unk_DllBattle_ActorCmd * arg, Unk_DllBattle_EffHost * self) {
     Unk_DllBattle_EffHost * self_in_2;
     s32 len = (s32)(arg->m_8 - arg->m_4);
     Vec3 rot;

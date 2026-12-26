@@ -113,7 +113,7 @@ extern "C" void sub_DllPokeList_0000F2D8(Unk_PokeListStep *self) {
         temp_r4 = self->m_4;
         var_r0 = var_r6;
         if (var_r6 >= 8U) {
-            sub_DllPokeList_00000264(0U, 0U, 0U);
+            { s32 arg1_2 = 0U; sub_DllPokeList_00000264(0U, 0U, arg1_2); }
             var_r0 = 0;
         }
         var_r0_2 = M2C_FIELD(&temp_r4->m_bytes[var_r0], u8 *, 0x43);
@@ -142,8 +142,7 @@ extern "C" void sub_DllPokeList_0000F2D8(Unk_PokeListStep *self) {
                         sub_DllPokeList_0000086C(temp_sl, temp_r8, temp_r2);
                         temp_r8_2 = self->m_4;
                         if (var_r6 >= 8U) {
-                            u32 kept = 0U;
-sub_DllPokeList_00000264(kept, kept, kept);
+sub_DllPokeList_00000264(0U, 0U, 0U);
                         }
                         if ((u32) var_r4 >= 8U) {
                             sub_DllPokeList_00000264(0U, 0U, 0U);
@@ -151,7 +150,8 @@ sub_DllPokeList_00000264(kept, kept, kept);
                         temp_r0 = &temp_r8_2->m_bytes[var_r4];
                         temp_r1 = &temp_r8_2->m_bytes[var_r6];
                         temp_r2_2 = M2C_FIELD(temp_r1, u8 *, 0x43);
-                        M2C_FIELD(temp_r1, u8 *, 0x43) = (u8) M2C_FIELD(temp_r0, u8 *, 0x43);
+                        u8 held1 = M2C_FIELD(temp_r0, u8 *, 0x43);
+                        M2C_FIELD(temp_r1, u8 *, 0x43) = (u8) held1;
                         M2C_FIELD(temp_r0, u8 *, 0x43) = temp_r2_2;
                         break;
                     }

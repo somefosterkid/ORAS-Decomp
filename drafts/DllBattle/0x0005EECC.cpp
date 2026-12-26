@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBattle:0x0005EECC _ZN29Unk_DllBattle_vtable_000E5F04C1EP13Unk_main_HeapS1_23Unk_DllBattle_ScreenPos
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5F04.h"
@@ -99,6 +100,7 @@ extern "C" void *sub_DllBattle_000017A0(void *mem, Unk_main_Heap *heap, void *de
 extern "C" void sub_DllBattle_000016D8(Unk_main_Sheet0034CE9C *sheet, u32 index, u32 value);
 extern "C" void sub_DllBattle_00001720(Unk_main_Sheet0034CE9C *sheet, Unk_main_Heap *heap, u32 index, Unk_0014D580 *ctrl, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 
+static __forceinline void * Call1(void * a0, const void * a1, s32 a2, Unk_main_Heap * a3, const s32 &a4, s32 a5) { return sub_DllBattle_00001718(a0, a1, a2, a3, a4, a5); }
 __softfp Unk_DllBattle_vtable_000E5F04::Unk_DllBattle_vtable_000E5F04(Unk_main_Heap *heap0, Unk_main_Heap *heap1, Unk_DllBattle_ScreenPos pos)
     : Unk_iface_btl_app_IPPSelect(heap0, 0x4b, 0x3000, heap1, 0x4c, 0x100000, pos)
 {
@@ -132,7 +134,7 @@ __softfp Unk_DllBattle_vtable_000E5F04::Unk_DllBattle_vtable_000E5F04(Unk_main_H
         void *tiny = 0;
         void *mem = sub_DllBattle_000001E8(sizeof(Unk_Tiny65_E), heap);
         if (mem != 0) {
-            tiny = sub_DllBattle_00001718(mem, data_DllBattle_000D8CC4, 5, heap, 0, 1);
+            tiny = Call1(mem, data_DllBattle_000D8CC4, 5, heap, 0, 1);
         }
         m_e8 = static_cast<Unk_Tiny65_E *>(tiny);
     }
@@ -143,7 +145,7 @@ __softfp Unk_DllBattle_vtable_000E5F04::Unk_DllBattle_vtable_000E5F04(Unk_main_H
         void *mem2 = sub_DllBattle_000001E8(sizeof(Unk_main_Sheet0034CE9C), heap2);
         void *sheet;
         if (mem2 != 0) {
-            sheet = sub_DllBattle_000017A0(mem2, heap2, device, 5, 0x1f);
+            { f32 arg1_4 = 0x1f; sheet = sub_DllBattle_000017A0(mem2, heap2, device, 5, arg1_4); }
         } else {
             sheet = 0;
         }

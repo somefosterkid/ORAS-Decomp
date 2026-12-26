@@ -74,7 +74,7 @@ static __forceinline void Step1(Unk_DllConfig_flow_00001750_A0_00001ABC *self, s
     {
         Unk_DllConfig_Vec3_00001ABC * r_ = (Unk_DllConfig_Vec3_00001ABC *)sub_DllConfig_00000188(self, 0);
         void *layout = r_;
-        Unk_DllConfig_Vec3_00001ABC top;
+        __align(8) Unk_DllConfig_Vec3_00001ABC top;
         Unk_DllConfig_Vec3_00001ABC bottom;
         sub_DllConfig_00000208(self->m_14, layout, 0x5E, &top);
         sub_DllConfig_00000208(self->m_14, layout, 0x5F, r_);
@@ -98,13 +98,20 @@ static __forceinline void Step1(Unk_DllConfig_flow_00001750_A0_00001ABC *self, s
         self->m_144 = pos.y;
     }
 }
-extern "C" void sub_DllConfig_00001ABC(Unk_DllConfig_flow_00001750_A0_00001ABC *self, Unk_DllConfig_InitArg_00001ABC *arg)
+static inline void TwinHeld(Unk_DllConfig_flow_00001750_A0_00001ABC * self, Unk_DllConfig_InitArg_00001ABC * arg, int kHeld)
 {
-    for (s32 i = 0; i < 6; i++) {
+    Unk_DllConfig_flow_00001750_A0_00001ABC *self_s = self;
+    int kHeld6 = 6;
+    for (s32 i = kHeld; i < kHeld6; i++) {
         u8 value = arg->m_1c[i + 1];
         self->m_9e[i] = value;
-        self->m_a4[i] = value;
+        self_s->m_a4[i] = value;
     }
+}
+
+extern "C" void sub_DllConfig_00001ABC(Unk_DllConfig_flow_00001750_A0_00001ABC *self, Unk_DllConfig_InitArg_00001ABC *arg)
+{
+    TwinHeld(self, arg, 0);
     self->m_1ac = arg->m_24;
     self->m_1c = sub_DllConfig_00000278(sub_DllConfig_000001E0(arg->m_4), 0);
     self->m_20 = sub_DllConfig_00000278(sub_DllConfig_000001E0(arg->m_4), 1);

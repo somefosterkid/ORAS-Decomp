@@ -11,7 +11,10 @@ extern "C" f32 sub_main_003EF238(const Unk_003EF238 *self, s32 frame, f32 time, 
     s32 i = frame + n / 2;
     f32 va, vb;
     s32 j = n / 2 - frame - 1;
-    if (i >= 0 && i < n) {
+    if (i < 0) {
+        va = 1.0f;
+        vb = 1.0f;
+    } else if (i < n) {
         va = (self->m_40 && frame >= 0) ? a[j] : a[i];
         vb = (self->m_41 && frame >= 0) ? b[j] : b[i];
     } else {

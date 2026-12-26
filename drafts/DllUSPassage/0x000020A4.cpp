@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllUSPassage:0x000020A4 sub_DllUSPassage_000020A4
 #include "types.h"
+#include "Vec3.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -156,6 +157,21 @@ static __forceinline u8 ** Step1(u8 *arg0) {
     temp_r0_9 = M2C_FIELD(arg0, u8 ***, 0xC);
     return temp_r0_9;
 }
+static __forceinline void Step2(u8 *arg0_self, s32 *twinVec) {
+    u8 **temp_r0_6;
+    u8 *temp_r0_5;
+    {
+        s32 *at = &M2C_FIELD(&twinVec[1], s32 *, 4);
+        *at = 0;
+    }
+    M2C_FIELD(&twinVec[0], s32 *, 0) = 3;
+    M2C_FIELD(&twinVec[0], s32 *, 4) = 1;
+    temp_r0_5 = M2C_FIELD(arg0_self, u8 **, 8);
+    sub_DllUSPassage_00000214(M2C_FIELD(arg0_self, s32 *, 0x1C), M2C_FIELD((temp_r0_5 + 0x24), s32 *, 8), M2C_FIELD(temp_r0_5, s32 *, 0x24), 2, arg0_self + 0xC, 0, &twinVec[0]);
+    temp_r0_6 = M2C_FIELD(arg0_self, u8 ***, 0xC);
+    u8 *ptr2 = M2C_FIELD(arg0_self, u8 **, 8);
+    M2C_FIELD(*temp_r0_6, s32 (**)(u8 **, s32, s32, s32, s32, s32, s32), 0x108)(temp_r0_6, M2C_FIELD(M2C_FIELD(arg0_self, u8 **, 8), s32 *, 0x2C), M2C_FIELD(arg0_self, s32 *, 0x10), 0, 1, -2, 0);
+}
 extern "C" void sub_DllUSPassage_000020A4(u8 *arg0) {
     u8 * arg0_self = arg0;
     s32 twinVec[4];
@@ -219,17 +235,7 @@ extern "C" void sub_DllUSPassage_000020A4(u8 *arg0) {
     }
     var_r5 = 0;
     M2C_FIELD(&twinVec[1], s32 *, 0) = 4;
-    {
-        s32 *at = &M2C_FIELD(&twinVec[1], s32 *, 4);
-        *at = 0;
-    }
-    M2C_FIELD(&twinVec[0], s32 *, 0) = 3;
-    M2C_FIELD(&twinVec[0], s32 *, 4) = 1;
-    temp_r0_5 = M2C_FIELD(arg0_self, u8 **, 8);
-    sub_DllUSPassage_00000214(M2C_FIELD(arg0_self, s32 *, 0x1C), M2C_FIELD((temp_r0_5 + 0x24), s32 *, 8), M2C_FIELD(temp_r0_5, s32 *, 0x24), 2, arg0_self + 0xC, 0, &twinVec[0]);
-    temp_r0_6 = M2C_FIELD(arg0_self, u8 ***, 0xC);
-    u8 *ptr2 = M2C_FIELD(arg0_self, u8 **, 8);
-    M2C_FIELD(*temp_r0_6, s32 (**)(u8 **, s32, s32, s32, s32, s32, s32), 0x108)(temp_r0_6, M2C_FIELD(M2C_FIELD(arg0_self, u8 **, 8), s32 *, 0x2C), M2C_FIELD(arg0_self, s32 *, 0x10), 0, 1, -2, 0);
+    Step2(arg0_self, twinVec);
     temp_r0_7 = M2C_FIELD(arg0_self, u8 ***, 0xC);
     temp_r0_7_c = temp_r0_7;
     u8 *ptr1 = M2C_FIELD(arg0_self, u8 **, 8);
@@ -237,9 +243,7 @@ extern "C" void sub_DllUSPassage_000020A4(u8 *arg0) {
     temp_r0_8 = M2C_FIELD(arg0_self, u8 ***, 0xC);
     u8 *ptr0 = M2C_FIELD(arg0_self, u8 **, 8);
     M2C_FIELD(*temp_r0_8, s32 (**)(u8 **, s32, s32, s32, s32, s32, s32), 0x108)(temp_r0_8, M2C_FIELD(M2C_FIELD(arg0_self, u8 **, 8), s32 *, 0x2C), M2C_FIELD(arg0_self, s32 *, 0x18), 0, 0, -2, 0);
-    M2C_FIELD(&twinVec[2], f32 *, 0) = 360.0f;
-    M2C_FIELD(&twinVec[2], f32 *, 4) = 0.0f;
-    M2C_FIELD(&twinVec[2], f32 *, 8) = 360.0f;
+    M2C_FIELD(&twinVec[2], Vec3 *, 0).Set(360.0f, 0.0f, 360.0f);
     sub_DllUSPassage_000001BC(M2C_FIELD(arg0_self, u8 ***, 0xC), &twinVec[2]);
     temp_r0_9 = Step1(arg0);
     temp_s0 = (u32) M2C_FIELD(*temp_r0_9, f32 (**)(u8 **, s32), 0xE8)(temp_r0_9, 0);

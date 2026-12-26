@@ -64,6 +64,7 @@ extern "C" void sub_DllVSDemo_00001B90(Unk_DllVSDemo_vtable_0000343C *self)
         count = ClampCount(count);
         for (u32 j = 0; j < count; j++) {
             const u16 *ids = data_DllVSDemo_000030FC[i][j];
+    const u16 *ids_s = ids;
             void *poke = sub_DllVSDemo_00000338(party[i], j);
             void *text = sub_DllVSDemo_00000230(self->m_4);
             sub_DllVSDemo_000002C8(text, 0, ids[0], 1);
@@ -74,18 +75,18 @@ extern "C" void sub_DllVSDemo_00001B90(Unk_DllVSDemo_vtable_0000343C *self)
             sub_DllVSDemo_00000258(self->m_4, 0, ids[4], 3);
             switch (sub_DllVSDemo_00000358(poke)) {
             case 0:
-                sub_DllVSDemo_00000258(self->m_4, 0, ids[5], 4);
+                sub_DllVSDemo_00000258(self->m_4, 0, ids_s[5], 4);
                 break;
             case 1:
-                sub_DllVSDemo_00000258(self->m_4, 0, ids[5], 5);
+                sub_DllVSDemo_00000258(self->m_4, 0, ids_s[5], 5);
                 break;
             default:
-                sub_DllVSDemo_00000360(self->m_4, 0, ids[5], data_DllVSDemo_00003208);
+                sub_DllVSDemo_00000360(self->m_4, 0, ids_s[5], data_DllVSDemo_00003208);
                 break;
             }
-            sub_DllVSDemo_000002C8(text, 0, ids[6], sub_DllVSDemo_00000368(poke) != 0);
+            sub_DllVSDemo_000002C8(text, 0, ids_s[6], sub_DllVSDemo_00000368(poke) != 0);
             if (self->m_1c != 0) {
-                void *icon = sub_DllVSDemo_00000240(sub_DllVSDemo_000002F8(self->m_4, 0), ids[1]);
+                void *icon = sub_DllVSDemo_00000240(sub_DllVSDemo_000002F8(self->m_4, 0), ids_s[1]);
                 sub_DllVSDemo_00000370(self->m_1c, index, poke, 0, icon, 0, 0, 0);
             }
             index++;

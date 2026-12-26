@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpreg
 //! DllBattle:0x0000ED38 sub_DllBattle_0000ED38
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -93,9 +93,7 @@ extern "C" s32 sub_DllBattle_0000ED38(u8 *arg0, s32 arg1, u8 *arg2) {
     u8 temp_r1_3;
     u8 temp_r2;
     u8 *temp_r0;
-    u8 *temp_r0_c;
     u8 *temp_r4;
-
     temp_r1 = M2C_FIELD(arg2, s32 *, 0);
     temp_r6 = M2C_FIELD(arg0, s32 *, 8);
     if ((u32) (u8) temp_r1 >= 0x18U) {
@@ -107,14 +105,14 @@ extern "C" s32 sub_DllBattle_0000ED38(u8 *arg0, s32 arg1, u8 *arg2) {
     }
     temp_r1_2 = M2C_FIELD(arg2, s32 *, 4);
     temp_r0 = M2C_FIELD(temp_r4, u8 **, 0x84);
-    temp_r0_c = temp_r0;
     temp_r2 = temp_r1_2 & 0x1F;
-    temp_r1_3 = M2C_FIELD(temp_r0_c, u8 *, 0x100);
-    M2C_FIELD(temp_r0_c, s8 *, 0x102) = (s8) ((u32) (temp_r1_2 << 0x11) >> 0x1B);
-    M2C_FIELD(temp_r0_c, u8 *, 0x100) = temp_r2;
-    M2C_FIELD(temp_r0_c, u8 *, 0x101) = (u8) ((u32) (temp_r1_2 << 0x16) >> 0x1B);
+    u8 *part = temp_r0 + 0x100;
+    temp_r1_3 = M2C_FIELD(part, u8 *, 0x0);
+    M2C_FIELD(part, u8 *, 0x0) = temp_r2;
+    M2C_FIELD(part, u8 *, 0x1) = (u8) ((u32) (temp_r1_2 << 0x16) >> 0x1B);
+    s8 val = (s8) ((u32) (temp_r1_2 << 0x11) >> 0x1B);
+    M2C_FIELD(part, s8 *, 0x2) = val;
     if (temp_r2 == temp_r1_3) {
-
     }
     return 1;
 }

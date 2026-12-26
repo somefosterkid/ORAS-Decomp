@@ -15,7 +15,11 @@ static __forceinline Unk_DllSangoZukan_Screen *Create(const Unk_DllSangoZukan_Sc
     return new (mem) Unk_DllSangoZukan_Screen00030EB8(arg);
 }
 
-static __forceinline void Part1(Unk_DllSangoZukan_ScreenOwner000263BC *obj1) { obj1 -> m_60 = ( obj1 -> m_60 + 1 ) % 29 ; obj1 -> m_68 = true ; }
+static __forceinline void Part1(Unk_DllSangoZukan_ScreenOwner000263BC *obj1) {
+    obj1 -> m_60 = ( obj1 -> m_60 + 1 ) % 29 ;
+    Unk_DllSangoZukan_ScreenOwner000263BC *obj1_in1 = obj1;
+    obj1_in1 -> m_68 = true ;
+}
 extern "C" void sub_DllSangoZukan_000263BC(Unk_DllSangoZukan_ScreenOwner000263BC *self)
 {
     void *second;
@@ -34,7 +38,8 @@ extern "C" void sub_DllSangoZukan_000263BC(Unk_DllSangoZukan_ScreenOwner000263BC
             arg.m_18 = first;
             arg.m_1c = second;
             self->m_c4 = Create(arg);
-            self->m_c4->SetState(1);
+            s32 kept = 1;
+            self->m_c4->SetState(kept);
             sub_DllSangoZukan_00015BB0(self->m_c4);
             self->m_64++;
         }

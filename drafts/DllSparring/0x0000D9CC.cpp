@@ -87,32 +87,34 @@ extern "C" s32 sub_DllSparring_00000238(u32 a, u32 b, u32 c);
 
 
 //! DllSparring:0x0000D9CC sub_DllSparring_0000D9CC
-extern "C" s32 sub_DllSparring_0000D9CC(s32 arg2, u8 * arg0, s32 arg1) {
+extern "C" s32 sub_DllSparring_0000D9CC(s32 arg2, s32 arg1, u8 * arg0) {
+    s32 arg1_c = arg1;
     u8 *arg0_s;
-    s32 arg1_c70;
+    
     u8 *arg0_s2 = arg0;
+    u8 *arg0_s2_s = arg0_s2;
     s32 (*var_r2)(u8 **, s32);
     s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r6;
-    s32 var_r1;
-    s32 var_r4;
+    
+    
+    
+    
     u8 **var_r0;
-    var_r4 = 0;
+    s32 var_r4 = 0;
     if (!((s32) M2C_FIELD(arg0, s32 *, 4) <= 0)) {
         do {
-            arg1_c70 = arg1;
-            if (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0)) + ((var_r4 * 0x14) + 0xC)), u8 *, 0) == 0 && M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0)) + (var_r4 * 0x14)), s32 *, 0) == arg1 && M2C_FIELD(*M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0)) + ((var_r4 * 0x14) + 0x10)), u8 ***, 0), s32 (**)(...), 0xAC)(M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0)) + ((var_r4 * 0x14) + 0x10)), u8 ***, 0)) == 0) {
+            
+            if (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0)) + ((var_r4 * 0x14) + 0xC)), u8 *, 0) == 0 && M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0)) + (var_r4 * 0x14)), s32 *, 0) == arg1_c && M2C_FIELD(*M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0)) + ((var_r4 * 0x14) + 0x10)), u8 ***, 0), s32 (**)(...), 0xAC)(M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0)) + ((var_r4 * 0x14) + 0x10)), u8 ***, 0)) == 0) {
                 M2C_FIELD((M2C_FIELD(arg0_s, s32 *, 0) + ((var_r4 * 0x14) + 0xC)), s8 *, 0) = 1;
                 M2C_FIELD((M2C_FIELD(arg0_s, s32 *, 0) + ((var_r4 * 0x14) + 8)), s32 *, 0) = arg2;
-                temp_r6 = (var_r4 * 0x14) + 0x10;
+                s32 temp_r6 = (var_r4 * 0x14) + 0x10;
                 M2C_FIELD(*M2C_FIELD((M2C_FIELD(arg0_s, s32 *, 0) + temp_r6), u8 ***, 0), s32 (**)(...), 0x90)(M2C_FIELD((M2C_FIELD(arg0_s, s32 *, 0) + temp_r6), u8 ***, 0));
-                temp_r0_2 = M2C_FIELD(arg0_s, s32 *, 0x10);
-                M2C_FIELD((temp_r0_2 + (arg1_c70 * 4)), s32 *, 0) = M2C_FIELD((temp_r0_2 + (arg1_c70 * 4)), s32 *, 0) + 1;
+                s32 temp_r0_2 = M2C_FIELD(arg0_s, s32 *, 0x10);
+                M2C_FIELD((temp_r0_2 + (arg1_c * 4)), s32 *, 0) = M2C_FIELD((temp_r0_2 + (arg1_c * 4)), s32 *, 0) + 1;
                 if (M2C_FIELD(*M2C_FIELD((M2C_FIELD(arg0_s, s32 *, 0) + temp_r6), u8 ***, 0), s32 (**)(...), 0x84)(M2C_FIELD((M2C_FIELD(arg0_s, s32 *, 0) + temp_r6), u8 ***, 0)) == 0) {
                     break;
                 }
-                var_r1 = 0;
+                s32 var_r1 = 0;
                 for (;;) {
                     if (M2C_FIELD((arg0_s + var_r1), u8 *, 0x14) == 0) {
                         M2C_FIELD((arg0_s + var_r1), s8 *, 0x14) = 1;
@@ -134,12 +136,12 @@ extern "C" s32 sub_DllSparring_0000D9CC(s32 arg2, u8 * arg0, s32 arg1) {
             var_r4 += 1;
         } while ((s32) M2C_FIELD(arg0_s2, s32 *, 4) > var_r4);
     }
-    if (!((s32) M2C_FIELD(arg0_s2, s32 *, 4) > var_r4)) {
+    if (!((s32) M2C_FIELD(arg0_s2_s, s32 *, 4) > var_r4)) {
         sub_DllSparring_00000238(0, 0, 0);
     }
-    if (!((s32) M2C_FIELD(arg0_s2, s32 *, 4) > var_r4)) {
+    if (!((s32) M2C_FIELD(arg0_s2_s, s32 *, 4) > var_r4)) {
         sub_DllSparring_000001D0(0, 0, 0);
     }
-    arg0_s = arg0_s2;
+    arg0_s = arg0_s2_s;
     return M2C_FIELD((M2C_FIELD(arg0_s, s32 *, 0) + ((var_r4 * 0x14) + 4)), s32 *, 0);
 }

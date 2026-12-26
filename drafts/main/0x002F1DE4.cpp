@@ -6,7 +6,7 @@
 using namespace nw::gfx;
 using nw::os::MemorySizeCalculator;
 
-extern "C" void sub_main_002F1ED4(MemorySizeCalculator *calc, ResModelData *resource, const ModelSizeArgs &args);
+extern "C" void sub_main_002F1ED4(MemorySizeCalculator *calc, ResModelData *resource, const ModelSizeArgs &args, MemorySizeCalculator *);
 extern "C" void sub_main_002F3B78(MemorySizeCalculator *calc, s32 count);
 extern "C" void sub_main_002E98D4(MemorySizeCalculator *calc, Unk_ResParticleSet_002F24A0 *set,
                                   const Unk_ParticleSetDescription_002F24A0 *description);
@@ -32,7 +32,7 @@ static __forceinline s32 ParticlesCount(Unk_ResParticleSet_002F24A0 *set) {
 extern "C" void sub_main_002F1DE4(MemorySizeCalculator *calc, ResRef<Unk_ResParticleModelData> resource, const ModelSizeArgs &args) {
     calc->Add(0x270);
     MemorySizeCalculator * calc_in = calc;
-    sub_main_002F1ED4(calc_in, resource.m_Data, args);
+    sub_main_002F1ED4(calc_in, resource.m_Data, args, calc);
     s32 count = resource.m_Data->m_ParticleSetsCount;
     for (s32 i = 0; i < count; i++) {
         Unk_ResParticleSet_002F24A0 *set = SetResource(resource, i);

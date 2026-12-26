@@ -1,3 +1,4 @@
+//@flags: O2
 //! 0x003F3798 sub_main_003F3798
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -85,6 +86,8 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" s32 sub_main_003F3798(u32 arg0) {
     u32 temp_r1;
     u32 var_r2;
+    u32 t3;
+    s8 r0v;
     temp_r1 = arg0 >> 0x18;
     var_r2 = 1;
     if (temp_r1 == 0x20) {
@@ -100,15 +103,18 @@ extern "C" s32 sub_main_003F3798(u32 arg0) {
         }
         break;
 block_12:
+        t3 = arg0 << 0x14;
+        t3 >>= 0x14;
         if (!(arg0 == -1U)) {
             if (temp_r1 != 0xFF) {
-                var_r2 = (u32) (arg0 << 0x14) >> 0x14;
+                var_r2 = t3;
             }
         }
         if (!(var_r2 & 2)) {
+            r0v = temp_r1;
             if (temp_r1 == 0x27) break;
             if (temp_r1 == 0x1F) break;
-            if (temp_r1 == 9) break;
+            if (r0v == 9) break;
             return 0;
         }
         break;

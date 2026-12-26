@@ -34,7 +34,7 @@ extern "C" undefined4 sub_DllTownmap_0000C374(int param_1,undefined4 param_2) {
                 return uRes;
             }
             uRes = 0;
-            iVar1 = sub_DllTownmap_00000568(param_2,0x10,0);
+            { int rc = sub_DllTownmap_00000568(param_2,0x10,0); iVar1 = rc; }
             if (iVar1 != 0) {
                 iVar1 = sub_DllTownmap_000001A0(*(undefined4 *)(param_1 + 0x84));
                 uVar2 = *(undefined4 *)(data_DllTownmap_0000EC20 + iVar1 * 4);

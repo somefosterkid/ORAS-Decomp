@@ -89,38 +89,31 @@ extern "C" s32 sub_DllField_000006D8(const void* a, const void* b);
 extern "C" void sub_DllField_0000DE40(const void * arg1, s32 arg0, s32 arg2) {
     {
         Unk_Rec16_DllField_000006D8 rec_0;
-        s32 temp_r0;
         u32 var_r6;
         u8 *temp_r0_2;
         u8 *temp_r3;
-        u8 *var_r4;
         var_r6 = 0;
         do {
-            temp_r0 = M2C_FIELD((arg0 + (var_r6 * 4)), s32 *, 0x84);
+            s32 temp_r0 = M2C_FIELD((arg0 + (var_r6 * 4)), s32 *, 0x84);
             if (!(temp_r0 == 0)) {
                 temp_r0_2 = (u8 *) (temp_r0 + 0x3000 + 0x920);
                 u8* a_11 = temp_r0_2;
-                var_r4 = M2C_FIELD(a_11, u8 **, 4);
-                if (var_r4 == (temp_r0_2 + 4)) {
-                    goto block_7;
-                }
-                do {
-                    if (!(!(M2C_FIELD(var_r4, s32 *, -0x10) & 0x40000))) {
-                        temp_r3 = var_r4 - 0x40;
-                        CopyBlockTo<s32, 4>((s32 *) (s32 *)&rec_0, (const s32 *) &M2C_FIELD(temp_r3, s32 *, 0x0));
-                        if (sub_DllField_000006D8(arg1, (s32 *)&rec_0) == 0) {
-                            goto block_6;
+                u8 *var_r4 = M2C_FIELD(a_11, u8 **, 4);
+                if (var_r4 != (temp_r0_2 + 4)) {
+                    do {
+                        if (!(!(M2C_FIELD(var_r4, s32 *, -0x10) & 0x40000))) {
+                            temp_r3 = var_r4 - 0x40;
+                            CopyBlockTo<s32, 4>((s32 *) (s32 *)&rec_0, (const s32 *) &M2C_FIELD(temp_r3, s32 *, 0x0));
+                            if (sub_DllField_000006D8(arg1, (s32 *)&rec_0) != 0) {
+                                M2C_FIELD(var_r4, s32 *, -0x10) = (s32) ((M2C_FIELD(var_r4, s32 *, -0x10) & ~0x20000000) | (arg2 << 0x1D));
+                                break;
+                            }
                         }
-                        M2C_FIELD(var_r4, s32 *, -0x10) = (s32) ((M2C_FIELD(var_r4, s32 *, -0x10) & ~0x20000000) | (arg2 << 0x1D));
-                        goto block_7;
-                    }
-block_6:
-                    var_r4 = M2C_FIELD(var_r4, u8 **, 0);
-                } while (var_r4 != (temp_r0_2 + 4));
+                        var_r4 = M2C_FIELD(var_r4, u8 **, 0);
+                    } while (var_r4 != (temp_r0_2 + 4));
+                }
             }
-block_7:
             var_r6 += 1;
         } while (var_r6 < 3U);
     }
-    return;
 }

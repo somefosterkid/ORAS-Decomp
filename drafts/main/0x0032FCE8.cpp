@@ -22,11 +22,13 @@ inline void Unk_main_vtable_005DC424::Close() {
 
 Unk_main_vtable_005DC424::Unk_main_vtable_005DC424(const wchar_t *path, u32 offset, u32 length, u32 mode, Unk_FsErrorCallback callback)
     : m_4(0), m_c(0), m_10(0), m_offset(offset), m_length(length), m_errorCallback(callback), m_isAvailable(0), m_closeOnDestroy(1) {
+        s32 fileSize;
+        FsFileHandle *file;
     const wchar_t * path_in = path;
     if (sub_0013592C(&m_file.m_0, path_in, mode)) {
         m_handle = &m_file.m_0;
-        FsFileHandle *file = m_handle;
-        s32 fileSize = 0;
+        file = m_handle;
+        fileSize = 0;
         if (file->m_isReader) {
             long long length = 0;
             Unk_Result result = sub_0013E878(&file->m_handle, &length);

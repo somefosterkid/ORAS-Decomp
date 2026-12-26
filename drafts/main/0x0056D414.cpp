@@ -1,7 +1,7 @@
-//@flags: fpicO2
 //! 0x0056D414 sub_main_0056D414
 #include "types.h"
 #include "Unk_RelPtrCalls.h"
+#include "nw_gfx_ResPtr.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -29,7 +29,7 @@ static void sub_main_0056D414_body(int *param_1, u8 *param_2, undefined4 param_3
         iVar4 = k0;
     }
     piVar1 = (int *)(iVar4 + *(int *)(param_2 + 0x18) * 4);
-    iVar4 = (int)((Unk_RelPtr *)((int)piVar1))->Get();
+    iVar4 = (int)((Unk_RelPtr *)((int)piVar1))->Ref().m_Data;
     if (*(int *)(iVar4 + 0x2c) == 1) {
         piVar1 = (int *)((Unk_RelPtr *)(iVar4 + 0x30))->Get();
         if (!(*piVar1 == 0)) {
@@ -56,10 +56,10 @@ static void sub_main_0056D414_body(int *param_1, u8 *param_2, undefined4 param_3
     } else {
         rp52_3 = iVar4 + 0x1c;
         iVar2 = *(int *)(rp52_3);
-        iVar3 = *param_1 + 0x8c;
         if (iVar2 != 0) {
             iVar5 = iVar2 + rp52_3;
         }
+        iVar3 = *param_1 + 0x8c;
     }
     sub_main_002EACAC(iVar5 + 4,iVar3,param_3);
     return;

@@ -22,7 +22,7 @@ static __forceinline f32 Upper(const f32 &center, f32 width) {
     return center + width * 0.5f;
 }
 
-static __forceinline bool IsInside(const Vec3 *center, const Vec3 &pos, f32 width, f32 depth) {
+static __forceinline bool IsInside(const Vec3 &pos, f32 width, const Vec3 *center, f32 depth) {
     if (Lower(center->x, width) > pos.x) {
         return false;
     }
@@ -59,6 +59,7 @@ static __forceinline void Swap(Unk_DllField_HeightHit_0001E57C &a, Unk_DllField_
     b.m_10 = tf;
     b.m_14 = tu;
 }
+static __forceinline s32 Call1(Unk_DllField_HeightArea_0001E57C * a0, Vec3 * a1, f32 * const &a2, Unk_DllField_HeightHit_0001E57C * a3, u32 a4) { return sub_DllField_000E5FC8(a0, a1, a2, a3, a4); }
 extern "C" void sub_DllField_0001E57C(s32 arg0, s32 arg1, Unk_DllField_HeightHits_0001E57C *hits, s32 arg3,                                       Unk_DllField_HeightArea_0001E57C *area, void *res, u8 *obj, f32 size) {
     f32 best;
     u32 count;
@@ -70,7 +71,7 @@ extern "C" void sub_DllField_0001E57C(s32 arg0, s32 arg1, Unk_DllField_HeightHit
     Vec3 pos;
     best = 2000.0f;
     sub_DllField_0008F0B4(obj, &pos);
-    if (!(IsInside(sub_DllField_000010E8(area), pos, size, size))) {
+    if (!(IsInside(pos, size, sub_DllField_000010E8(area), size))) {
         return;
     }
     s32 found;
@@ -94,7 +95,8 @@ extern "C" void sub_DllField_0001E57C(s32 arg0, s32 arg1, Unk_DllField_HeightHit
             sub_DllField_00001108(&handle);
         }
         if (!(hits->m_180 & (1 << (i + 16)))) {
-            if (sub_DllField_000E5FC8(area, &pos, &hit->m_10, hit, i)) {
+            Unk_DllField_HeightHit_0001E57C * arg2_3 = hit;
+            if (Call1(area, &pos, &hit->m_10, arg2_3, i)) {
                 hits->m_180 |= 1 << (i + 16);
                 diff = hit->m_10 - local.y;
                 if (best > Abs(diff)) {

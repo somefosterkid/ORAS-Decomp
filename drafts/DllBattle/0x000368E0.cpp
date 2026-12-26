@@ -115,7 +115,7 @@ extern s32 data_005A570C;
 extern s32 data_DllBattle_000E2F60;
 
 extern "C" void sub_DllBattle_000368E0(u8 *arg0) {
-    s32 sp8[10];
+    s32 sp8[9];
     s32 temp_r0_3;
     s32 temp_r4;
     s32 temp_r6;

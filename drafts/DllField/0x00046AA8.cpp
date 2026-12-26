@@ -44,7 +44,7 @@ extern "C" u32 sub_DllField_00046AA8(FieldEventState *self)
     Turn2(self, key, a);
     sub_DllField_00081B60(self, &a, &a);
     sub_DllField_00001F88(self->m_0, &a);
-    sub_DllField_00081718(self, 1, &b, &t, &b, 0);
+    { s32 arg1_5 = 0; sub_DllField_00081718(self, 1, &b, &t, &b, arg1_5); }
     sub_DllField_00001F00(self->m_0, 0x39);
     return 1;
 }

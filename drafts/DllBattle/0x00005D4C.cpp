@@ -101,8 +101,8 @@ extern "C" undefined4 sub_DllBattle_00005D4C(u8 *param_1)
     *(byte *)(param_1_s + 0x9f) = *(byte *)(param_1_s + 0x9f) & ~0x40;
     while (uVar1 < *(byte *)(param_1_s + 0xbc)) {
         uint n = *(byte *)(param_1_s + 0x90);
-        u8 *base = *(u8 **)(param_1_s + 8);
         uint idx = uVar1 & 0xff;
+        u8 *base = *(u8 **)(param_1_s + 8);
         u8 *rec = base + n * 0x1c;
         rec += 4;
         if (idx < rec[0x18]) {
@@ -112,7 +112,7 @@ extern "C" undefined4 sub_DllBattle_00005D4C(u8 *param_1)
         }
         iVar2 = sub_DllBattle_0007A5C4(param_1_s, uVar3, 0);
         if (iVar2 == 0) {
-            *(char *)(param_1_s + 0xbf) = (char)uVar1;
+            { char *at_18 = (char *)(param_1_s + 0xbf); *at_18 = (char)uVar1; }
             break;
         }
         uVar1 = uVar1 + 1;

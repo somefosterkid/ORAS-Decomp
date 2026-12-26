@@ -108,7 +108,8 @@ extern "C" void sub_DllBattle_000265B4(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, v
         } else {
             sub_DllBattle_000003A8(0, 0, 0);
         }
-        if (r != 0) {
+        if (r == 0) {
+        } else {
             continue;
         }
         sub_DllBattle_0006F4C8(arg3_in, e);
@@ -123,10 +124,8 @@ extern "C" void sub_DllBattle_000265B4(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, v
             if (d) {
                 p = sl;
             }
-        } else if (v == 0) {
-            if (d) {
-                p = sl + 3;
-            }
+        } else if (v == 0 && d) {
+            p = sl + 3;
         }
         if (p != 0 && *p < 0x270F) {
             *p = (u16)(*p + 1);

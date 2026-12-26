@@ -1,8 +1,16 @@
 //! 0x0039EAE4 _ZN33Unk_main_vtable_005DE178_0039E260D1Ev
 #include "main/Unk_0039E260_0039E260.h"
 
+static __forceinline bool Ask1(Unk_0039E260_Item *item) {
+    if (sub_main_003883A8(item->m_2c, item, item->m_30) == 0) {
+        return true;
+    }
+    return false;
+}
+
 static __forceinline void Release(Unk_0039E260_Item *item) {
-    if (item->m_2c != 0 && sub_main_003883A8(item->m_2c, item, item->m_30) != 0) {
+    Unk_0039E260_Item *item_s = item;
+    if (item_s->m_2c != 0 && !Ask1(item)) {
         item->m_2c = 0;
         item->m_30 = -1;
     }

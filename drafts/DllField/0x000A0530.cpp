@@ -99,8 +99,9 @@ extern s32 data_00672E40;
 
 static __forceinline void Piece1(u8 *p4) { M2C_FIELD ( p4 , s8 * , 0xBC4 ) = 0xFF ; }
 extern "C" void sub_DllField_000A0530(u8 *arg0) {
-    s8 kept = 1;
-    M2C_FIELD(arg0, s8 *, 0) = kept;
+    bool kHeld1 = true;
+    s8 kept = kHeld1;
+    M2C_FIELD(arg0, u8 *, 0) = kept;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
@@ -138,9 +139,9 @@ extern "C" void sub_DllField_000A0530(u8 *arg0) {
     M2C_FIELD(d, s32 *, 0x28) = 0xF;
     M2C_FIELD(d, s32 *, 0x2C) = 0;
     M2C_FIELD(c, s32 *, 0x40) = 0;
-    M2C_FIELD(b, s8 *, 0x1434) = 1;
+    M2C_FIELD(b, s8 *, 0x1434) = kHeld1;
     M2C_FIELD(b, s32 *, 0x24) = 0;
     M2C_FIELD(b, s8 *, 0xAA8) = 0;
     M2C_FIELD(b, s32 *, 0x80) = 0;
-    M2C_FIELD(b, s32 *, 0xB74) = 1;
+    M2C_FIELD(b, s32 *, 0xB74) = kHeld1;
 }

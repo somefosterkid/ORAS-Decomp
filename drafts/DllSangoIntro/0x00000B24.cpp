@@ -20,10 +20,11 @@ extern "C" f32 sub_DllSangoIntro_000001C8(float);
 
 //! DllSangoIntro:0x00000B24 sub_DllSangoIntro_00000B24
 extern "C" void sub_DllSangoIntro_000001D0(s32, s32, s32);
-static __forceinline bool IsNearOne(f32 value)
+static __forceinline bool IsNearOne(const f32 &value)
 {
     f32 d = value - 1.0f;
-    return fabsf(d) <= data_005A4310;
+    f32 arg1_0 = d;
+    return fabsf(arg1_0) <= data_005A4310;
 }
 extern "C" void sub_DllSangoIntro_00000B24(u8 *arg0) {
     Unk_sub_DllSangoStaffroll_0000092C_Arg0 *arg0_t = (Unk_sub_DllSangoStaffroll_0000092C_Arg0 *)arg0;
@@ -33,34 +34,42 @@ extern "C" void sub_DllSangoIntro_00000B24(u8 *arg0) {
     f32 alt;
     f32 alt_c;
     f32 alt2;
-    f32 ratio;
     s32 total = sub_DllSangoIntro_000001B0();
     s32 count = sub_DllSangoIntro_000001B8() / 30;
     if (total >= 0 && count > 0) {
-        { s32 *g_a8 = &M2C_FIELD(arg0, s32 *, 0xA8); { s32 *g_a4 = &M2C_FIELD(arg0, s32 *, 0xA4); (*g_a8) = (*g_a4);
-        ratio = (f32) total / (f32) count;
-        cand = sub_DllSangoIntro_000001C0(ratio, 0.5f);
-        cur = M2C_FIELD(arg0, f32 *, 0xA8);
-        diff = cand - cur;
-        alt = sub_DllSangoIntro_000001C8(ratio);
-        alt_c = alt;
-        alt2 = alt_c - cur;
-        if (IsNearOne(diff)) {
-            arg0_t->m_a4 = cand;
-        } else if (IsNearOne(alt2)) {
-            M2C_FIELD(arg0, f32 *, 0xA4) = alt;
-        } else {
-            arg0_t->m_a4 = cand;
+        f32 ratio;
+        {
+            s32 *g_a8 = &M2C_FIELD(arg0, s32 *, 0xA8);
+            {
+                s32 *g_a4 = &M2C_FIELD(arg0, s32 *, 0xA4);
+                (*g_a8) = (*g_a4);
+                ratio = (f32) total / (f32) count;
+                cand = sub_DllSangoIntro_000001C0(ratio, 0.5f);
+                cur = M2C_FIELD(arg0, f32 *, 0xA8);
+                diff = cand - cur;
+                alt = sub_DllSangoIntro_000001C8(ratio);
+                alt_c = alt;
+                alt2 = alt_c - cur;
+                if (IsNearOne(diff)) {
+                    arg0_t->m_a4 = cand;
+                } else if (IsNearOne(alt2)) {
+                    {
+                        f32 *at_0 = &M2C_FIELD(arg0, f32 *, 0xA4);
+                        *at_0 = alt;
+                    }
+                } else {
+                    arg0_t->m_a4 = cand;
+                }
+                f32 arg0_t19 = arg0_t->m_a4;
+                if (cur > arg0_t19) {
+                    arg0_t->m_a4 = cur;
+                    sub_DllSangoIntro_000001B0();
+                } else {
+                    arg0_t->m_ac += (s32)(arg0_t->m_a4 - cur);
+                }
+            }
         }
-        f32 arg0_t19 = arg0_t->m_a4;
-        if (cur > arg0_t19) {
-            arg0_t->m_a4 = cur;
-            sub_DllSangoIntro_000001B0();
-        } else {
-            arg0_t->m_ac += (s32)(arg0_t->m_a4 - cur);
-        } }
-}
-} else {
+    } else {
         arg0_t->m_98++;
         sub_DllSangoIntro_000001D0(0, 0, 0);
     }

@@ -28,13 +28,11 @@ extern "C" u8 *sub_main_003C31B0(Unk_InterestTable003C31B0 *table, u8 *data, voi
     u8 *table_t;
     u8 **outNode_t;
     s32 var_r1;
-    u8 temp_r2;
     u8 temp_r2_c;
     u8 *var_r4;
     table_t = (u8 *)table;
     outNode_t = (u8 **)outNode;
-    temp_r2 = M2C_FIELD(data, u8 *, 1);
-    temp_r2_c = temp_r2;
+    temp_r2_c = (M2C_FIELD(data, u8 *, 1));
     var_r4 = data;
     var_r1 = M2C_FIELD(table_t, s32 *, 0x40);
     if (!((s32) M2C_FIELD(table_t, u8 *, 0x48) <= (s32) temp_r2_c)) {

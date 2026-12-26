@@ -34,7 +34,7 @@ extern "C" void *sub_main_003B6EC8(u32 size) {
     }
     for (u32 i = 0; i < count; i++) {
         Unk_NexPool *pool = &heap->m_0[i];
-        s32 rhs = pool->m_8;
+        { u32 *g_8 = &pool->m_8; s32 rhs = (*g_8);
         if (!(size_l > rhs)) {
             Unk_NexBlock *block = pool->m_10;
             if (block == 0) {
@@ -57,8 +57,8 @@ extern "C" void *sub_main_003B6EC8(u32 size) {
             }
             heap->m_d = 0;
             break;
-        }
-    }
+        } }
+}
     if (heap->m_8 < size_l) {
         result = sub_main_00184910(size_l);
     } else {

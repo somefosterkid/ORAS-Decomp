@@ -24,13 +24,17 @@ extern "C" s32 sub_DllBattle_00071C90(u8 *arg0, Unk_DllBattle_PokeParam *t, u32 
         return 0;
     }
     if (sub_DllBattle_00000868(*(s32 *)(*(u8 **)(arg0 + 4) + 0x10), 5) == 0) {
-        u8 id = t->m_19;
-        sub_DllBattle_0007B158(t, i, n);
-        sub_DllBattle_00071F78(*(s32 *)(arg0 + 0xC), 5, id, i, n);
-        Unk_DllBattle_PokeMove &m = t->m_116[i];
+        u32 arg1_3 = i;
+        Unk_DllBattle_PokeParam *t_in1 = t;
+        u8 id = t_in1->m_19;
+        u32 arg2_2 = n;
+        sub_DllBattle_0007B158(t_in1, i, arg2_2);
+        s32 held1 = *(s32 *)(arg0 + 0xC);
+        sub_DllBattle_00071F78(held1, 5, id, arg1_3, n);
+        Unk_DllBattle_PokeMove &m = t_in1->m_116[i];
         if (m.m_shown.m_5_bits.m_hi == 0) {
             m.m_shown.m_5_bits.m_hi = 1;
-            t->m_156++;
+            t_in1->m_156++;
         }
         m.m_shown.m_5_bits.m_lo = 1;
         if (m.m_c != 0) {

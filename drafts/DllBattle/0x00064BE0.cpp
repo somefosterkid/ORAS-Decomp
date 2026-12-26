@@ -361,7 +361,7 @@ block_39:
 block_43:
         if (arg7 != 0) {
             sp0 = (Unk_DllBattle_ActHost *) (arg7);
-            temp_sb = arg2->m_19;
+            temp_sb = arg3->m_19;
             u8 ahead = M2C_FIELD(temp_r4_2, u8 *, 0xB);
             temp_sl_3 = ahead;
             temp_r4_3 = temp_r5->m_19;

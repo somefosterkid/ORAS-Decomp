@@ -30,7 +30,7 @@ struct NavPos {
     f32 x, y, z;
 };
 
-extern "C" s32 sub_main_004D7F64(NavHeader **arg0, const NavPos *arg1) {
+extern "C" s32 sub_main_004D7F64(const NavPos * arg1, NavHeader ** arg0, s32 arg2) {
     s32 result = -1;
     {
         const NavHeader *hdr = *arg0;

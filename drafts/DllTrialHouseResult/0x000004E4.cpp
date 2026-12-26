@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllTrialHouseResult:0x000004E4 sub_DllTrialHouseResult_000004E4
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -94,6 +95,10 @@ extern "C" s32 sub_DllTrialHouseResult_00001168(u8 *, u8, s32, s32);
 extern "C" s32 sub_DllTrialHouseResult_00001978(u8 *, int, int);
 extern "C" s32 sub_DllTrialHouseResult_00001A38(u8 *);
 
+static __forceinline void Part1(u8 *obj1, u8 *obj2) {
+ s32 var_r2; s32 kept = 5;
+if ( M2C_FIELD ( obj1 , u8 * , 0x20 ) == 0 ) { var_r2 = 0x6000C ; } else { var_r2 = 0x60001 ; } ; sub_DllTrialHouseResult_00000190 ( M2C_FIELD ( obj2 , s32 * , 0x14 ) , kept , var_r2 ) ; 
+}
 extern "C" s32 sub_DllTrialHouseResult_000004E4(u8 *arg0, s32 arg1) {
     Vec4 sp0;
     s32 var_r2;
@@ -126,23 +131,18 @@ extern "C" s32 sub_DllTrialHouseResult_000004E4(u8 *arg0, s32 arg1) {
         temp_r4 = M2C_FIELD(temp_r6, u8 **, 4);
         temp_r7 = M2C_FIELD(arg0, u8 *, 0x21);
         temp_r8 = M2C_FIELD(arg0, u8 *, 0x22);
-        if (M2C_FIELD(arg0, u8 *, 0x20) == 0) {
-            var_r2 = 0x6000C;
-        } else {
-            var_r2 = 0x60001;
-        }
-        ;
-        sub_DllTrialHouseResult_00000190(M2C_FIELD(temp_r4, s32 *, 0x14), 5, var_r2);
+        Part1(arg0, temp_r4);
+        const int &k6 = 6;
         if (temp_r7 == 0) {
             var_r2_2 = 0x6000C;
         } else {
             var_r2_2 = 0x60001;
         }
-        sub_DllTrialHouseResult_00000190(M2C_FIELD(temp_r4, s32 *, 0x14), 6, var_r2_2);
-        if (temp_r8 == 0) {
-            var_r2_3 = 0x6000C;
-        } else {
+        sub_DllTrialHouseResult_00000190(M2C_FIELD(temp_r4, s32 *, 0x14), k6, var_r2_2);
+        if (temp_r8 != 0) {
             var_r2_3 = 0x60001;
+        } else {
+            var_r2_3 = 0x6000C;
         }
         sub_DllTrialHouseResult_00000190(M2C_FIELD(temp_r4, s32 *, 0x14), 7, var_r2_3);
         sub_DllTrialHouseResult_00000190(M2C_FIELD(temp_r4, s32 *, 0x14), 8, 0x60003);
@@ -158,9 +158,10 @@ extern "C" s32 sub_DllTrialHouseResult_000004E4(u8 *arg0, s32 arg1) {
         sp0.y = 0.0f;
         M2C_FIELD(&sp0.z, f32 *, 0) = 0.0f;
         M2C_FIELD(&sp0.z, f32 *, 4) = 1.0f;
+        const int &k3 = 3;
         sub_DllTrialHouseResult_000001B8(2, &sp0, (s32 *)(&sp0.z));
         sub_DllTrialHouseResult_000001C0(2, 8);
-        M2C_FIELD(arg0, s32 *, 0x1C) = 3;
+        M2C_FIELD(arg0, s32 *, 0x1C) = k3;
         ret = 2;
     } else {
         sub_DllTrialHouseResult_00001168(M2C_FIELD(temp_r6, u8 **, 0), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *, 4), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 *, 8), M2C_FIELD(arg0, s32 *, 0x34));

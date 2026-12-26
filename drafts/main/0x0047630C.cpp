@@ -16,19 +16,20 @@ static inline int ihget_ub_main_0047630C_1_c(u8 * p) { return *(int *)(p + 0x424
 static inline int ihget_ub_main_0047630C_2_c(u8 * p) { return *(int *)(p + 0x448); }
 extern "C" int sub_main_0047630C(u8 *param_1,int param_2,uint param_3)
 {
+    u8 *param_1_s = param_1;
     int param_2_c = param_2;
     int iVar1;
   int iVar2;
   
   if (param_3 == 0xffffffff) {
-    if (ihget_ub_main_0047630C_0_c(param_1) == 0) {
+    if (ihget_ub_main_0047630C_0_c(param_1_s) == 0) {
       param_3 = 0x1a;
     }
     else {
-      param_3 = *(ushort *)(ihget_ub_main_0047630C_0_c(param_1) + 0x4a) - 2 & 0xff;
+      param_3 = *(ushort *)(ihget_ub_main_0047630C_0_c(param_1_s) + 0x4a) - 2 & 0xff;
     }
   }
-  iVar1 = ihget_ub_main_0047630C_1_c(param_1);
+  iVar1 = ihget_ub_main_0047630C_1_c(param_1_s);
   iVar2 = 0;
   if (iVar1 != 0) {
     iVar2 = *(int *)(iVar1 + param_3 * 4);

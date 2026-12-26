@@ -39,7 +39,7 @@ extern "C" void sub_main_003237F8(int param_1,float *param_2,ushort *param_3,int
     pfVar1[6] = fVar7;
     fVar8 = (float)(int)((uint)*(byte *)(iVar5 + 4) - (uint)*(byte *)(iVar5 + 6));
     fVar7 = (float)(u32)((uint)*(byte *)(iVar5 + 6));
-    uint uVar6_in = uVar6;
+    u8 uVar6_in = uVar6;
     fVar7 = *param_2 / (fVar8 * afStack_18[uVar6_in]) + fVar7;
     pfVar2[4] = fVar7;
     *pfVar2 = fVar7;

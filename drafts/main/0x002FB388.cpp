@@ -85,17 +85,18 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" f32 sub_main_0019BD60(u32 *);
 
 extern "C" void sub_main_002FB388(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
+    u32 * h3 = arg2;
     f32 temp_s0;
-    f32 temp_s0_2;
     f32 temp_s0_3;
     f32 temp_s0_4;
+    f32 temp_s0_2;
+    f32 temp_s1;
     f32 temp_s0_4_c;
     f32 temp_s19;
-    f32 temp_s1;
-    f32 temp_s1_2;
     f32 temp_s20;
     f32 temp_s20_c;
     f32 temp_s2;
+    f32 temp_s1_2;
     f32 var_s0;
     f32 var_s16;
     f32 var_s17;
@@ -138,7 +139,7 @@ extern "C" void sub_main_002FB388(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
         }
         if (!(temp_s0_2 != 0.0f)) {
             temp_s19 = sub_main_0019BD60(arg2);
-            temp_s1 = sub_main_0019BD60(arg2);
+            temp_s1 = sub_main_0019BD60(h3);
             var_s0 = temp_s19 * var_s16;
             var_s1 = temp_s1 * var_s17;
             goto block_16;
@@ -160,12 +161,14 @@ extern "C" void sub_main_002FB388(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
                 var_s1_2 = 1.0f - temp_s0_4_c;
                 goto block_13;
             }
-            var_s1_2 = -1.0f - temp_s0_4_c;
+            f32 h5 = -1.0f - temp_s0_4_c;
+            var_s1_2 = h5;
 block_13:
             var_s0 = var_s19 * var_s16;
             var_s1 = var_s1_2 * var_s17;
+            f32 h0 = var_s1;
             if (!(var_s0 != 0.0f)) {
-                if (var_s1 != 0.0f) {
+                if (h0 != 0.0f) {
                     goto block_16;
                 }
                 var_s0 = 0.00001f;
@@ -176,14 +179,16 @@ block_16:
             temp_r0_5 = (u8 *) (arg3 + (temp_r0_4 * 4));
             M2C_FIELD(temp_r0_5, f32 *, 0) = var_s0;
             M2C_FIELD(temp_r0_5, f32 *, 4) = 0.0f;
-            M2C_FIELD(temp_r0_5, f32 *, 8) = var_s1;
+            u8 * h1 = temp_r0_5;
+            M2C_FIELD(h1, f32 *, 8) = var_s1;
             if (var_r4 < arg1) {
                 continue;
             }
             return;
 block_18:
             temp_s1_2 = sub_main_0019BD60(arg2) * 2.0f * (var_s16 + var_s17);
-            if (!(!(temp_s1_2 >= 0.0f))) {
+            f32 h4 = 0.0f;
+            if (!(!(temp_s1_2 >= h4))) {
                 if (!(!((var_s16 * 2.0f) > temp_s1_2))) {
                     var_s0 = temp_s1_2 - var_s16;
                     var_s1 = var_s17;
@@ -199,7 +204,8 @@ block_18:
                 goto block_26;
             }
             var_s0 = -var_s16;
-            var_s1 = var_s17 + (temp_s1_2 + (var_s16 * 2.0f));
+            f32 h2 = temp_s1_2;
+            var_s1 = var_s17 + (h2 + (var_s16 * 2.0f));
 block_26:
             goto block_16;
         }

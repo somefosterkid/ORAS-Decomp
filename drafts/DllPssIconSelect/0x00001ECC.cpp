@@ -69,11 +69,12 @@ extern "C" Self *sub_DllPssIconSelect_00001ECC(Self *mem, Arg *arg, void *a2, s3
     {
         const s32 &k_4 = 1;
         const s32 &k_5 = 2;
-        const s32 &k_6 = 0x48;
+        const s32 &k_6 = 0x40;
         const s32 &k_7 = 1;
         const s32 &k_8 = 0;
         const s32 &k_9 = 8;
-        sub_DllPssIconSelect_00000460(self_in, arg_in, k_3, k, data_DllPssIconSelect_000042C4, k_4, data_DllPssIconSelect_000042D8, k_5, k_6, k_7, k_8, k_9);
+        const u32 *table1 = data_DllPssIconSelect_000042C4;
+        sub_DllPssIconSelect_00000460(self_in, arg_in, k_3, k, table1, k_4, data_DllPssIconSelect_000042D8, k_5, k_6, k_7, k_8, k_9);
     }
     sub_DllPssIconSelect_000011B8(self_in);
     sub_DllPssIconSelect_00000468(self_in, arg_in, sub_DllPssIconSelect_00000380(self_in, 1), data_DllPssIconSelect_0000400C.m_0, 0xb);
@@ -87,26 +88,31 @@ extern "C" Self *sub_DllPssIconSelect_00001ECC(Self *mem, Arg *arg, void *a2, s3
     void *p = sub_DllPssIconSelect_000001D0(sizeof(Panel), arg_in->m_4);
     Panel *panel;
     if (p) {
-        panel = sub_DllPssIconSelect_00002A74(p, arg_in, self_in->m_90);
+        {
+            Panel * rc = sub_DllPssIconSelect_00002A74(p, arg_in, self_in->m_90);
+            panel = rc;
+        }
     } else {
         panel = 0;
     }
     self_in->m_7c = panel;
-    panel->m_8 = self_in;
-    panel->m_4 = sub_DllPssIconSelect_000003E0(self_in);
+    Self * h0 = self_in;
+    panel->m_8 = h0;
+    Panel * h1 = panel;
+    h1->m_4 = sub_DllPssIconSelect_000003E0(h0);
     panel->m_18 = 1;
-    Step1(self_in, panel);
-    sub_DllPssIconSelect_000014BC(self_in);
+    Step1(h0, panel);
+    sub_DllPssIconSelect_000014BC(h0);
     for (u32 i = 0; i < 8; i++) {
         u32 first = data_DllPssIconSelect_00004210[i].m_0;
         u32 second = data_DllPssIconSelect_00004210[i].m_4;
-        sub_DllPssIconSelect_000003C8(self_in->m_5c, 1, data_DllPssIconSelect_00004210[i].m_8, 0);
+        sub_DllPssIconSelect_000003C8(h0->m_5c, 1, data_DllPssIconSelect_00004210[i].m_8, 0);
         u32 first_in = first;
-        sub_DllPssIconSelect_000003C8(self_in->m_5c, 1, first_in, 0);
+        sub_DllPssIconSelect_000003C8(h0->m_5c, 1, first_in, 0);
         u32 second_in = second;
-        sub_DllPssIconSelect_000003C8(self_in->m_5c, 1, second_in, 0);
+        sub_DllPssIconSelect_000003C8(h0->m_5c, 1, second_in, 0);
     }
-    Unk_DllPssIconSelect_00001ECC_Listener &listener = *self_in;
-    sub_DllPssIconSelect_00000490(self_in, &listener);
-    return self_in;
+    Unk_DllPssIconSelect_00001ECC_Listener &listener = *h0;
+    sub_DllPssIconSelect_00000490(h0, &listener);
+    return h0;
 }

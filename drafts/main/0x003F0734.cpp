@@ -24,11 +24,12 @@ extern "C" s32 sub_main_001484D4(f32 *);
 extern "C" s32 sub_main_002DC010(f32 *, f32 *, f32 *);
 
 extern "C" void sub_main_003F0734(Mtx34Cells *out, const Vec3Cells *pos, const Vec3Cells *target, f32 *up) {
+    const Vec3Cells *pos_s = pos;
     f32 b[9];
     f32 *upv = &b[6];
     (&b[0])[0] = target->x.f - pos->x.f;
     (&b[0])[1] = target->y.f - pos->y.f;
-    (&b[0])[2] = target->z.f - pos->z.f;
+    (&b[0])[2] = target->z.f - pos_s->z.f;
     f32 * r_ = sub_001484D4((&b[0]), (&b[0]));
     sub_main_002DC010((&b[3]), r_, (&b[0]));
     sub_001484D4((&b[3]), (&b[3]));
@@ -45,13 +46,13 @@ extern "C" void sub_main_003F0734(Mtx34Cells *out, const Vec3Cells *pos, const V
     out->m[0][0].f = s0;
     out->m[0][1].f = u0;
     out->m[0][2].f = f0;
-    out->m[0][3] = pos->x;
+    out->m[0][3] = pos_s->x;
     out->m[1][0].f = s1;
     out->m[1][1].f = u1;
     out->m[1][2].f = f1;
-    out->m[1][3] = pos->y;
+    out->m[1][3] = pos_s->y;
     out->m[2][0].f = s2;
     out->m[2][1].f = u2;
     out->m[2][2].f = f2;
-    out->m[2][3] = pos->z;
+    out->m[2][3] = pos_s->z;
 }

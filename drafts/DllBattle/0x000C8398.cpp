@@ -9,7 +9,8 @@
 
 extern "C" void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
 extern "C" u16 sub_DllBattle_0001E098(void *a0, Unk_DllBattle_PokeParam *a1, s32 a2);
-extern "C" s32 sub_DllBattle_000511D8(void *a0, s32 a1);
+#include "DllBattle/Unk_00051210.h"
+extern "C" void sub_DllBattle_000511D8(Unk_00051210*, u32);
 extern "C" s32 sub_DllBattle_00051210(void *a0, s32 a1, s32 a2);
 extern "C" s32 sub_DllBattle_0006D88C(void *a0, void *a1);
 extern "C" u8 *sub_DllBattle_0006FCC0(void *a0, s32 a1, u32 a2);

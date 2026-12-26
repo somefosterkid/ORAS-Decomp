@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x0008E26C sub_DllField_0008E26C
 #include "types.h"
 
@@ -116,7 +117,7 @@ static inline bool IsSpecial(u32 state) {
     return state == 0xE || state == 0xF;
 }
 static inline bool IsFinished(const u8 *self) {
-    if (M2C_FIELD(self, const u8 *, 0x694) == 0) {
+    if (M2C_FIELD(self, const u8 *, 0x94) == 0) {
         return M2C_FIELD(self, const u8 *, 0x24) == M2C_FIELD(self, const u8 *, 0x25);
     }
     return M2C_FIELD(self, const u8 *, 0x26) == M2C_FIELD(self, const u8 *, 0x25);

@@ -48,6 +48,8 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
+static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
+static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -87,8 +89,7 @@ extern "C" s32 sub_main_00191134(...);
 
 
 static __forceinline void Call1(s32 * a3, u8 * * a2, u8 * a1, s32 * a0) { sub_main_00188A88(a0, a1, a2, a3); }
-extern "C" s32 sub_main_0056E198(u8 *arg0, s32 arg1) {
-    u8 *arg0_s = arg0;
+extern "C" s32 sub_main_0056E198(s32 arg3, u8 *arg0, s32 arg2, s32 arg1) {
     u8 *sp0;
     u8 *sp4;
     s32 sp8;
@@ -103,11 +104,11 @@ extern "C" s32 sub_main_0056E198(u8 *arg0, s32 arg1) {
     u8 *var_r5;
     u8 *var_r6;
     u8 *var_r7;
-    var_r7 = M2C_FIELD(arg0, u8 **, 0x10);
+    var_r7 = M2C_FIELD(arg3, u8 **, 0x10);
     var_r4_2 = M2C_FIELD(var_r7, u8 **, 4);
     if (var_r4_2 != 0) {
         do {
-            if (sub_main_00191134(var_r4_2 + 0x10, arg1) == 0) {
+            if (sub_main_00191134(var_r4_2 + 0x10, arg2) == 0) {
                 var_r7 = var_r4_2;
                 var_r4_2 = M2C_FIELD(var_r4_2, u8 **, 8);
             } else {
@@ -116,6 +117,7 @@ extern "C" s32 sub_main_0056E198(u8 *arg0, s32 arg1) {
         } while (var_r4_2 != 0);
     }
     var_r6 = M2C_FIELD(arg0, u8 **, 0x10);
+    u8 * arg0_in = arg0;
     var_r5 = M2C_FIELD(var_r6, u8 **, 4);
     if (var_r5 != 0) {
         do {
@@ -156,6 +158,6 @@ extern "C" s32 sub_main_0056E198(u8 *arg0, s32 arg1) {
     }
     sp8_p = sp4;
     spC = sp0;
-    Call1((s32 *)(&sp8_p), &spC, arg0_s, &sp10);
+    Call1((s32 *)(&sp8_p), &spC, arg0_in, &sp10);
     return var_r4;
 }

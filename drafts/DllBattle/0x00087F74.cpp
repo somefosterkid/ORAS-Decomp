@@ -140,9 +140,7 @@ extern "C" void sub_DllBattle_00087F74(s32 arg0, u8 *arg1) {
         if (temp_r1_2 > 0 && (s32) (temp_r0_4 + 3) > temp_r1_2) {
             while (sub_DllBattle_00001158(M2C_FIELD(M2C_FIELD(arg1_c, u8 ***, 8), s32 *, 0x164)) == 0) {
                 {
-                    int k0 = 0x989680;
-                    int k1 = 0;
-                    sub_DllBattle_00001B68(k0, k1);
+                    { s32 arg2_0 = 0x989680; s32 arg2_1 = 0; sub_DllBattle_00001B68(arg2_0, arg2_1); }
                 }
                 sub_DllBattle_00001CF0(M2C_FIELD(M2C_FIELD(arg1_c, u8 **, 0), s32 *, 0xCC));
             }
@@ -155,7 +153,7 @@ extern "C" void sub_DllBattle_00087F74(s32 arg0, u8 *arg1) {
             temp_r0_6 = M2C_FIELD(arg1_c, u8 ***, 8);
             M2C_FIELD(M2C_FIELD(temp_r0_6, u8 **, 0), s32 (**)(u8 **, f32), 0x5C)(temp_r0_6, M2C_FIELD(arg1_c, f32 *, 0x1C));
             temp_r0_7 = M2C_FIELD(arg1_c, u8 ***, 8);
-            M2C_FIELD(M2C_FIELD(temp_r0_7, u8 **, 0), s32 (**)(u8 **, f32, f32, f32), 0x1C)(temp_r0_7, 0.0f, 0.0f, 0.0f);
+            { f32 arg2_4 = 0.0f; M2C_FIELD(M2C_FIELD(temp_r0_7, u8 **, 0), s32 (**)(u8 **, f32, f32, f32), 0x1C)(temp_r0_7, 0.0f, arg2_4, 0.0f); }
             temp_r0_8 = M2C_FIELD(arg1_c, u8 ***, 8);
             Unk_FieldCamParams * arg2_0 = (Unk_FieldCamParams *)(0);
             M2C_FIELD(M2C_FIELD(temp_r0_8, u8 **, 0), s32 (**)(u8 **, s32), 0x110)(temp_r0_8, 0);

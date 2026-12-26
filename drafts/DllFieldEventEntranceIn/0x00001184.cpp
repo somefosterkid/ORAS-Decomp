@@ -55,6 +55,11 @@ static inline void Look(Unk_CamKey& next, const Unk_EntranceInLookEvent* self) {
     next.m_target10 = at;
     next.m_fov1C = (f32)self->m_fov3C;
 }
+static inline void TwinHeld(Unk_CamBlend blend, int kHeld)
+{
+    blend.m_on4 = kHeld;
+}
+
 extern "C" void sub_DllFieldEventEntranceIn_00001184(Unk_EntranceInLookEvent* self) {
     Unk_CamController* ctl = &reinterpret_cast<Unk_CamController *>(sub_DllFieldEventEntranceIn_000001D0(self->m_work1C)->m_aa0->m_1a4)[0];
     Unk_CamKey key;
@@ -66,7 +71,7 @@ extern "C" void sub_DllFieldEventEntranceIn_00001184(Unk_EntranceInLookEvent* se
     blend.m_flagC = 0;
     blend.m_frame0 = 0;
     blend.m_frames2 = self_in->m_frames3E;
-    blend.m_on4 = 1;
+    TwinHeld(blend, 1);
     blend.m_rate8 = 0.0f;
     sub_DllFieldEventEntranceIn_00000200(&ctl->m_cur0, &key, 0x26);
     sub_DllFieldEventEntranceIn_00000200(&ctl->m_next28, &next, 0x26);

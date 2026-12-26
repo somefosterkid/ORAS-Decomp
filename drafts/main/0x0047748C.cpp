@@ -216,8 +216,8 @@ extern "C" void sub_main_0047748C(u8 *arg0) {
                 temp_s2 = M2C_FIELD(arg0_c, f32 *, 0x3F0);
                 temp_s6 = vl0 * temp_s2;
                 var_s0 = vl1 * temp_s2;
-                temp_s3 = vl2 * temp_s2;
                 var_s2 = vl3;
+                temp_s3 = vl2 * temp_s2;
                 if (M2C_FIELD(arg0_c, u8 *, 0x354) != 0) {
                     var_s2 = 0.0f;
                     var_s7 = 0.0f;

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x004421F8 sub_main_004421F8
 #include "types.h"
 #include "InlineCopy.h"
@@ -90,19 +91,30 @@ extern "C" s32 sub_main_00442098(...);
 
 
 //! 0x004421F8 sub_main_004421F8
+static __forceinline void Call1(u8 * const &a0) { sub_main_00165F10(a0, 0); }
 extern "C" s32 sub_main_004421F8(u8 *arg0, s32 arg1, u32 arg2, u8 *arg3, s32 arg4) {
+  u8 * arg0_l = arg0;
+  s32 arg1_l = arg1;
+  u32 arg2_l = arg2;
+  u8 * arg3_l = arg3;
+  s32 arg4_l = arg4;
+    u8 *arg0_c = arg0_l;
     u8 *temp_r5;
     s32 temp_r3;
     u32 var_r4;
     u8 *var_r1;
-    sub_main_00442098(arg0, arg3);
-    if (M2C_FIELD(arg3, s32 *, 0x1C) == 5) {
-        { u8 * rc = M2C_FIELD(arg0, u8 **, 0x20); var_r1 = rc; }
-        if (var_r1 != (arg0 + 0x20)) {
+    sub_main_00442098(arg0_c, arg3_l);
+    u8 *arg0_in1 = arg0_c;
+    if (M2C_FIELD(arg3_l, s32 *, 0x1C) == 5) {
+        {
+            u8 * rc = M2C_FIELD(arg0_in1, u8 **, 0x20);
+            var_r1 = rc;
+        }
+        if (var_r1 != (arg0_in1 + 0x20)) {
 loop_2:
             if (M2C_FIELD(var_r1, s32 *, -4) & 0x80000000) {
                 var_r1 = M2C_FIELD(var_r1, u8 **, 0);
-                u8 *arg0_20 = arg0 + 0x20;
+                u8 *arg0_20 = arg3_l + 0x20;
                 if (var_r1 == (arg0_20)) {
                     /* Duplicate return node #11. Try simplifying control flow for better match */
                     return 0;
@@ -112,7 +124,7 @@ loop_2:
             u8* a_76 ;
             a_76 = var_r1;
             M2C_FIELD(var_r1, s32 *, -4) = (s32) (M2C_FIELD(a_76, s32 *, -4) & ~0xC0000000);
-            sub_main_00165F10(arg0 + 0x1C, 0);
+            Call1(arg0_in1 + 0x1C);
             goto block_6;
         }
         /* Duplicate return node #11. Try simplifying control flow for better match */
@@ -121,18 +133,18 @@ loop_2:
 block_6:
     var_r4 = 0;
     while (1) {
-        temp_r5 = M2C_FIELD((arg0 + (var_r4 * 4)), u8 **, 4);
+        temp_r5 = M2C_FIELD((arg0_in1 + (var_r4 * 4)), u8 **, 4);
         if (!(M2C_FIELD(temp_r5, s32 *, 0xC90) & 0x40000000)) {
-            if (0xC80U < ((u8) arg2)) {
+            if (0xC80U < ((u8) arg2_l)) {
                 goto block_10;
             }
-            sub_main_00300CDC(temp_r5 + 0x10, arg1, ( arg2));
-u32 flag_bits = (M2C_FIELD(temp_r5, s32 *, 0xC90) & 0xC0000000) | 0x40000000;
-temp_r3 = (arg2 & ~0xC0000000) | flag_bits;
+            sub_main_00300CDC(temp_r5 + 0x10, arg1_l, ( arg2_l));
+            u32 flag_bits = (M2C_FIELD(temp_r5, s32 *, 0xC90) & 0xC0000000) | 0x40000000;
+            temp_r3 = (arg2_l & ~0xC0000000) | flag_bits;
             M2C_FIELD(temp_r5, s32 *, 0xC90) = temp_r3;
-            CopyBlockTo<u32, 4>((u32 *) &M2C_FIELD(temp_r5, s32 *, 0), (const u32 *) &M2C_FIELD(arg3, s32 *, 0));
-            M2C_FIELD(temp_r5, s32 *, 0xC90) = (s32) ((temp_r3 & ~0x80000000) | (arg4 << 0x1F));
-            sub_main_0017A868(arg0 + 0x1C, arg0 + 0x20, temp_r5 + 0xC00 + 0x94);
+            CopyBlockTo<u32, 4>((u32 *) &M2C_FIELD(temp_r5, s32 *, 0), (const u32 *) &M2C_FIELD(arg3_l, s32 *, 0));
+            M2C_FIELD(temp_r5, s32 *, 0xC90) = (s32) ((temp_r3 & ~0x80000000) | (arg4_l << 0x1F));
+            sub_main_0017A868(arg0_in1 + 0x1C, arg0_in1 + 0x20, temp_r5 + 0xC00 + 0x94);
             return 1;
         }
 block_10:

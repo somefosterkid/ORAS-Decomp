@@ -109,14 +109,14 @@ extern "C" void sub_DllColosseum_00002C2C(u8 *arg0) {
     sub_DllColosseum_000003A8(arg0 + 0x10, 0x11A - (0x100000 >> 0x14), 0x120000, 0x11A, 0x100000);
     found = 0;
     if (sub_DllColosseum_000003B0() == 0) {
-        s32 sp68;
+        s32 sp68[4];
         u8 rec[0x68];
         sub_DllColosseum_000003B8();
         for (i = 0; i < 4; i++) {
             id = ((s32 *)M2C_FIELD(arg0, u8 **, 0x28) + 6)[i];
             if (id != 0) {
-                sub_DllColosseum_000001E0(id, &sp68);
-                if (sub_DllColosseum_000001F0(M2C_FIELD(sub_DllColosseum_000001E8(), s32 *, 0x38), &sp68) != 0 || sub_DllColosseum_000001F8(M2C_FIELD(sub_DllColosseum_000001E8(), s32 *, 0x38), &sp68) != 0) {
+                sub_DllColosseum_000001E0(id, sp68);
+                if (sub_DllColosseum_000001F0(M2C_FIELD(sub_DllColosseum_000001E8(), s32 *, 0x38), sp68) != 0 || sub_DllColosseum_000001F8(M2C_FIELD(sub_DllColosseum_000001E8(), s32 *, 0x38), sp68) != 0) {
                     sub_DllColosseum_00000208(rec, sub_DllColosseum_00000200(), 0x68);
                     if (rec[0x52] == 0x19 || rec[0x52] == 0x18) {
                         found = 1;

@@ -103,21 +103,23 @@ static inline s32 Get_0038EFFC(u8 *entry) {
 }
 
 extern "C" void sub_main_0038EFFC(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3, f32 arg_s0, s32 arg4) {
+    s32 arg2_c2 = arg2;
+    s32 arg4_c = arg4;
+    s32 arg4_l = arg4_c;
     u8 *arg0_l = arg0;
-    s32 arg3_l = arg3;
     u8 *temp_r6 = M2C_FIELD(arg0_l, u8 **, 0x44);
     if (temp_r6 != 0) {
         u8 **arg1_c = arg1;
-        s32 arg2_c = arg2;
-        s32 arg3_c = arg3_l;
+        f32 arg_s0_in = arg_s0;
+        s32 arg2_c = arg2_c2;
+        s32 arg3_c = arg3;
         u8 **var_r4 = M2C_FIELD(*arg1_c, u8 **(**)(u8 **), 0x24)(arg1_c);
         var_r4 = nw::ut::CheckedCast(var_r4, &data_006172DC);
-        u8 **table = M2C_FIELD(temp_r6, u8 ***, 0x10);
         s32 *list = M2C_FIELD(var_r4, s32 **, 0x164);
-        u8 *e = table[arg4];
+        u8 *e = M2C_FIELD(temp_r6, u8 ***, 0x10)[arg4_l];
         s32 obj = list[arg2_c];
         u8 n = M2C_FIELD(e, u8 *, 4);
         s32 c = M2C_FIELD(e, s32 *, 0xC);
-        sub_main_00376BB4(obj, Get_0038EFFC(e), n, arg3_c, arg_s0, c);
+        sub_main_00376BB4(obj, Get_0038EFFC(e), n, arg3_c, arg_s0_in, c);
     }
 }

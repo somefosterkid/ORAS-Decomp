@@ -1,9 +1,5 @@
 //! DllContestResult:0x00001204 sub_DllContestResult_00001204
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-typedef double f64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -26,8 +22,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -48,20 +43,18 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -83,69 +76,81 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+typedef s32 (*Slot96Fn)(u8 *self);
 
-extern "C" s32 sub_DllContestResult_00000268(u8 **);
+// Virtual slot 96 (offset 0x180) of the object, called with the object as this (game: ldr r1,[r0]; ldr r1,[r1,#0x180]; blx r1).
+static __forceinline s32 CallSlot96(u8 *self) {
+    u8 *vptr = M2C_FIELD(self, u8 **, 0);
+    return M2C_FIELD(vptr, Slot96Fn *, 0x180)(self);
+}
 
-extern "C" s32 sub_DllContestResult_00001204(u8 **arg0, s32 arg1) {
-    s32 var_r0;
-    u32 temp_r3;
-    temp_r3 = arg1 - 0x32;
-    switch (temp_r3) {
-    case 0:
-        if (M2C_FIELD(*arg0, s32 (**)(u8 **), 0x180)(arg0) == 0) {
-            break;
+extern "C" s32 sub_DllContestResult_00000268(u8 *self, s32 arg1);
+
+extern "C" s32 sub_DllContestResult_00001204(u8 *self, s32 arg1) {
+    switch ((u32)arg1 - 0x32) {
+    case 0: {
+        if (CallSlot96(self) == 0) {
+            return 1;
         }
         return 0;
-    case 1:
-        var_r0 = M2C_FIELD(*arg0, s32 (**)(u8 **), 0x180)(arg0);
-        if (var_r0 != 1) {
+    }
+    case 1: {
+        s32 v = CallSlot96(self);
+        if (v != 1) {
             return 0;
         }
-        return var_r0;
-    case 2:
-        if (M2C_FIELD(*arg0, s32 (**)(u8 **), 0x180)(arg0) == 2) {
-            break;
-        }
-        return 0;
-    case 3:
-        if (M2C_FIELD(*arg0, s32 (**)(u8 **), 0x180)(arg0) == 3) {
-            break;
-        }
-        return 0;
-    case 4:
-        if (M2C_FIELD(*arg0, s32 (**)(u8 **), 0x180)(arg0) == 4) {
-            break;
-        }
-        return 0;
-    case 5:
-        var_r0 = M2C_FIELD(*arg0, s32 (**)(u8 **), 0x180)(arg0);
-        if (var_r0 != 0) {
-            break;
-        }
-        return var_r0;
-    case 6:
-        if (M2C_FIELD(*arg0, s32 (**)(u8 **), 0x180)(arg0) != 1) {
-            break;
-        }
-        return 0;
-    case 7:
-        if (M2C_FIELD(*arg0, s32 (**)(u8 **), 0x180)(arg0) != 2) {
-            break;
-        }
-        return 0;
-    case 8:
-        if (M2C_FIELD(*arg0, s32 (**)(u8 **), 0x180)(arg0) != 3) {
-            break;
-        }
-        return 0;
-    case 9:
-        if (M2C_FIELD(*arg0, s32 (**)(u8 **), 0x180)(arg0) != 4) {
-            break;
-        }
-        return 0;
-    default:
-        return sub_DllContestResult_00000268(arg0);
+        return v;
     }
-    var_r0 = 1;
-    return var_r0;
+    case 2: {
+        if (CallSlot96(self) == 2) {
+            return 1;
+        }
+        return 0;
+    }
+    case 3: {
+        if (CallSlot96(self) == 3) {
+            return 1;
+        }
+        return 0;
+    }
+    case 4: {
+        if (CallSlot96(self) == 4) {
+            return 1;
+        }
+        return 0;
+    }
+    case 5: {
+        s32 v = CallSlot96(self);
+        if (v != 0) {
+            return 1;
+        }
+        return v;
+    }
+    case 6: {
+        if (CallSlot96(self) != 1) {
+            return 1;
+        }
+        return 0;
+    }
+    case 7: {
+        if (CallSlot96(self) != 2) {
+            return 1;
+        }
+        return 0;
+    }
+    case 8: {
+        if (CallSlot96(self) != 3) {
+            return 1;
+        }
+        return 0;
+    }
+    case 9: {
+        if (CallSlot96(self) != 4) {
+            return 1;
+        }
+        return 0;
+    }
+    default:
+        return sub_DllContestResult_00000268(self, arg1);
+    }
 }

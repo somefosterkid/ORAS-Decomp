@@ -25,6 +25,7 @@ static __forceinline Unk_DllBattle_0008FA84_Ids MakeIds(u32 a, u32 b)
     return ids;
 }
 
+//! DllBattle:0x0008FA84 sub_DllBattle_0008FA84
 extern "C" s32 sub_DllBattle_0008FA84(Unk_sub_DllBattle_0008FA84_Arg0 *arg0, Unk_sub_DllBattle_0008FA84_Arg1 *arg1)
 {
     Unk_DllBattle_PokeParam *target = sub_DllBattle_00076BF0(arg0->m_8, sub_DllBattle_00062210(arg0, arg1->m_0));
@@ -40,7 +41,8 @@ extern "C" s32 sub_DllBattle_0008FA84(Unk_sub_DllBattle_0008FA84_Arg0 *arg0, Unk
     for (u32 i = 0; i < count; i++) {
         u32 v = sub_DllBattle_000593F8(arg0->m_4, ids, MoveValue(self, i), 1, flag);
         if (best < v) {
-            best = v;
+            u32 v_t9 = v;
+            best = v_t9;
         }
     }
     u32 has;

@@ -197,8 +197,8 @@ loop_15:
             sp18[1] = 0;
             M2C_FIELD(sp18, f32 *, 0x8) = 0.0f;
             M2C_FIELD(sp18, f32 *, 0xC) = 0.0f;
-            u8 ** val = M2C_FIELD(arg0, u8 ***, 0x3C);
-            sub_DllSequence_00000558(val, var_r5, ((s32 *)"MirrorMatrix0"), &sp18[0]);
+            
+            sub_DllSequence_00000558((M2C_FIELD(arg0, u8 ***, 0x3C)), var_r5, ((s32 *)"MirrorMatrix0"), &sp18[0]);
             sp18[0] = 0;
             sp18[1] = 0x3F800000;
             sp18[0] = 0;

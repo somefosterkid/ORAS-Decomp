@@ -50,9 +50,9 @@ extern "C" s32 sub_DllBattleVideoSave_00001404(VideoSaveTask *self) {
             return 0;
         }
         self->m_state = 0;
-        const int &k0 = 0;
+        
         self->m_flag = 1;
-        sub_DllBattleVideoSave_00000270(w->m_5c, 1, 2, k0);
+        sub_DllBattleVideoSave_00000270(w->m_5c, 1, 2, (const int &)0);
         s32 val = 0;
         sub_DllBattleVideoSave_00000270(w->m_5c, 1, 0x10, val);
         return 1;

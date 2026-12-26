@@ -47,8 +47,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -86,24 +84,23 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
 
 extern "C" s32 sub_DllField_00080314(u8 *arg0, u32 arg1, u32 *arg2, s32 arg3) {
-    s32 temp_r4;
     u32 temp_r6;
     u32 var_ip;
     u8 *temp_r1;
-    u32 arg1_l = arg1;
-    if (arg1_l >= 0x29U) {
+    if (arg1 >= 0x29U) {
         sub_DllField_00000330(0, 0, 0);
         return 0;
     }
     var_ip = *arg2;
-    temp_r6 = M2C_FIELD(arg0, u32 *, 0xDC);
+    { u32 rc = M2C_FIELD(arg0, u32 *, 0xDC); temp_r6 = rc; }
     if (var_ip >= temp_r6) {
         return 0;
     }
     for (;;) {
-        temp_r1 = (u8 *) ((M2C_FIELD(arg0, s32 *, 0xD8)) + (var_ip * 0x15C));
+        s32 held1 = M2C_FIELD(arg0, s32 *, 0xD8);
+        temp_r1 = (u8 *) ((held1) + (var_ip * 0x15C));
         if (M2C_FIELD(temp_r1, s32 *, 0) != 0 && M2C_FIELD(temp_r1, s32 *, 4) != 0) {
-            if (((arg3 == 0) || (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0xD8)) + ((var_ip * 0x15C) + 4)), s32 *, 0) != 2)) && (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0xD8)) + ((var_ip * 0x15C) + 0xC)), s32 *, 0) == M2C_FIELD((arg0 + (arg1_l * 4)), s32 *, 0x34))) {
+            if (((arg3 == 0) || (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0xD8)) + ((var_ip * 0x15C) + 4)), s32 *, 0) != 2)) && (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0xD8)) + ((var_ip * 0x15C) + 0xC)), s32 *, 0) == M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x34))) {
                 *arg2 = var_ip + 1;
                 return M2C_FIELD(arg0, s32 *, 0xD8) + ((var_ip * 0x15C) + 0x1C);
             }

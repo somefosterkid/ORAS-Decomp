@@ -1,8 +1,8 @@
-//@flags: O2
 //! DllBattle:0x000482E0 sub_DllBattle_000482E0
 #include "types.h"
 #include "DllBattle/StateTrace.h"
 #include "DllBattle/ByteFill.h"
+#include "Unk_DllBattle_vtable_000E57E0.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -79,23 +79,27 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-extern "C" void sub_DllBattle_0007611C(Unk_DllBattle_0007611C *self, u32 value);
+extern "C" void sub_DllBattle_0007611C(Unk_DllBattle_0007611C *fill, u32 value);
 
-extern "C" void sub_DllBattle_000482E0(u8 *arg0, s32 arg1, s32 arg2, s8 arg3) {
-    s32 kept = 0xFF;
+static __forceinline void Step1(Unk_DllBattle_vtable_000E57E0 *self, const u32 &slot, u8 kind, const s32 zero, const u8 none) {
     TraceStep(0xC66);
-    const s32 &k = 0xC0F;
-    TraceStep(k);
-    sub_DllBattle_0007611C((Unk_DllBattle_0007611C *)(arg0 + 0x6CE), kept);
-    M2C_FIELD(arg0, u8 *, 0x6CC) = (u8)0xFF;
-    M2C_FIELD(arg0, u8 *, 0x6CD) = (u8)0xFF;
-    M2C_FIELD(arg0, s8 *, 0x261) = 0;
-    M2C_FIELD(arg0, s8 *, 0x6CC) = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s8 (**)(u8 *, s32), 0x148)(arg0, arg2);
-    M2C_FIELD(arg0, s8 *, 0x6CD) = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s8 (**)(u8 *, s32), 0x148)(arg0, arg2);
-    M2C_FIELD(arg0, s8 *, 0x6CE) = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s8 (**)(u8 *, s32), 0x148)(arg0, arg2);
-    M2C_FIELD(arg0, s8 *, 0x74C) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x6BC) = 0;
-    if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0xDC)(arg0) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x6BC) = 0x64;
+    TraceStep(0xC0F);
+    sub_DllBattle_0007611C((Unk_DllBattle_0007611C *)self->field_6CE, none);
+    self->field_6CC = none;
+    self->field_6CD = none;
+    self->m_261 = zero;
+    self->field_6CC = self->vf82(slot);
+    self->field_6CD = self->vf82(slot);
+    self->field_6CE[0] = self->vf82(slot);
+    M2C_FIELD(self, u8 *, 0x74C) = kind;
+    self->m_6bc = zero;
+    if (M2C_FIELD(M2C_FIELD(self, u8 **, 0), s32 (**)(Unk_DllBattle_vtable_000E57E0 *), 0xDC)(self) != 0) {
+        self->m_6bc = 0x64;
     }
+}
+extern "C" void sub_DllBattle_000482E0(Unk_DllBattle_vtable_000E57E0 *self, u16 id, u32 slot, u8 kind) {
+    u32 slot_c = slot;
+    const s32 zero = 0;
+    const u8 none = 0xff;
+    Step1(self, slot_c, kind, zero, none);
 }

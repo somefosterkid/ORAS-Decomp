@@ -138,8 +138,7 @@ extern "C" void sub_DllTrainerCase_00001460(Unk_DllTrainerCase_vtable_00004698 *
     sub_DllTrainerCase_00000330(uVar4,2,uVar3,2,0,1);
     sub_DllTrainerCase_00000310(param_1->m_5c,2,0x243,0xf,param_1->m_74);
     if (iVar2 != 0) {
-        sub_DllTrainerCase_000003A8(iVar2);
-        _ZdlPv();
+        _ZdlPv(sub_DllTrainerCase_000003A8(iVar2));
     }
     if ((iVar2 = sub_DllTrainerCase_00000338(a13140,0xaa0)) != 0) {
         sub_DllTrainerCase_00000260(param_1->m_5c,2,0x20a,1);
@@ -168,8 +167,7 @@ extern "C" void sub_DllTrainerCase_00001460(Unk_DllTrainerCase_vtable_00004698 *
         sub_DllTrainerCase_00000330(uVar4,2,uVar3,2,0,1);
         sub_DllTrainerCase_00000310(param_1->m_5c,2,0x20c,0xf,param_1->m_74);
         if (!Ask1(iVar2)) {
-            sub_DllTrainerCase_000003A8(iVar2);
-            _ZdlPv();
+            _ZdlPv(sub_DllTrainerCase_000003A8(iVar2));
         }
     } else {
         sub_DllTrainerCase_00000260(param_1->m_5c,2,0x20a,0);

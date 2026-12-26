@@ -181,7 +181,7 @@ extern "C" s32 sub_DllSangoIntro_00004988(u8 *arg0) {
     small.handle = temp_r0;
     small.h = 0x200;
     small.f55 = 1;
-    temp_r0_2 = M2C_FIELD(arg0, u8 ***, 0x30);
+    { u8 ** rc = M2C_FIELD(arg0, u8 ***, 0x30); temp_r0_2 = rc; }
     M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, IntroSmallDesc *), 0x10)(temp_r0_2, &small);
     s32 r_ = sub_DllSangoIntro_00000538(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 8));
     temp_r4 = r_;
@@ -209,15 +209,15 @@ extern "C" s32 sub_DllSangoIntro_00004988(u8 *arg0) {
     sub_DllSangoIntro_00000750(0.0f, 0.0f, 4e+02f, 2.4e+02f);
     var_r4 = 0;
     do {
-        temp_r8 = sub_DllSangoIntro_00000668(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0x14), data_DllSangoIntro_0000811C[var_r4]);
-        temp_r7 = sub_DllSangoIntro_00000758(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0x14), data_DllSangoIntro_0000811C[var_r4]);
+        { s32 rc = sub_DllSangoIntro_00000668(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0x14), data_DllSangoIntro_0000811C[var_r4]); temp_r8 = rc; }
+        { s32 rc = sub_DllSangoIntro_00000758(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0x14), data_DllSangoIntro_0000811C[var_r4]); temp_r7 = rc; }
         temp_r6 = arg0 + (var_r4 * 4);
         s32 *count = &M2C_FIELD(temp_r6, s32 *, 0x50);
         (*count) = sub_DllSangoIntro_00000768(M2C_FIELD(arg0, s32 *, 0xC), sub_DllSangoIntro_00000760(temp_r8), 0x80);
         sub_DllSangoIntro_00000770(temp_r8, temp_r7, (*count), M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 8), s32 (**)(...), 0x34)(M2C_FIELD(arg0, u8 ***, 8)));
         var_r4 += 1;
     } while (var_r4 < 8);
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    { s32 *at_2 = &M2C_FIELD(arg0, s32 *, 0x1C); *at_2 = 0; }
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     u8 *count = &M2C_FIELD(arg0, u8 *, 4);
     temp_r0_5 = (*count) + 1;

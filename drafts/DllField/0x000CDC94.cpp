@@ -106,7 +106,7 @@ extern "C" void sub_DllField_000CDC94(Unk_DllField_vtable_0010B094 *self, s32 ar
         }
         sub_DllField_0006C890(&sub48->m_e0, var_r1);
         sub_DllField_0006B910(&Obj48(self)->m_e0);
-        self->m_a0 = 0x1F;
+        int const &c0 = 0x1F; self->m_a0 = c0;
         s32 one = 1;
         u32 i = 0;
         do {
@@ -119,7 +119,7 @@ extern "C" void sub_DllField_000CDC94(Unk_DllField_vtable_0010B094 *self, s32 ar
         M2C_FIELD(tbl, s32 *, 8) = kept;
         sub_DllField_0006C7D0(&Obj48(self)->m_e0, &self->m_e8);
         sub_DllField_0006B910(&Obj48(self)->m_e0);
-        self->m_a0 = 0x1F;
+        int const &c1 = 0x1F; self->m_a0 = c1;
         s32 one = 1;
         u32 i = 0;
         do {
@@ -132,6 +132,6 @@ extern "C" void sub_DllField_000CDC94(Unk_DllField_vtable_0010B094 *self, s32 ar
         sub_DllField_0006C998(Obj48(self));
         sub_DllField_00003B18(M2C_FIELD(self, void **, 0x7C));
         sub_DllField_0006C4E4(&Obj48(self)->m_e0, flag, 0, 0);
-        self->m_a0 = 0x1F;
+        int const &c2 = 0x1F; self->m_a0 = c2;
     }
 }

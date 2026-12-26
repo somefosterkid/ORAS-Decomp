@@ -50,8 +50,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -106,7 +104,8 @@ static __forceinline u8 Step1(u8 arg2, u16 *twinVec, u8 &var_r2) {
     var_r1 = (u8) twinVec[0];
     return var_r1;
 }
-extern "C" s32 sub_main_003CDB58(u8 *arg0, s32 *arg1, u8 arg2) {
+extern "C" s32 sub_main_003CDB58(u8 *arg0, s32 *arg1, s8 arg2) {
+    u8 *arg0_s = arg0;
     u16 sp10;
     u16 twinVec[3];
     Vec3 sp28;
@@ -124,7 +123,7 @@ extern "C" s32 sub_main_003CDB58(u8 *arg0, s32 *arg1, u8 arg2) {
     sp10 = 1;
     twinVec[1] = 0;
     twinVec[0] = 0;
-    if (M2C_FIELD(arg0, u16 *, 6) == 0) {
+    if (M2C_FIELD(arg0_s, u16 *, 6) == 0) {
         goto block_5;
     }
     if (twinVec[2] != 1) {
@@ -133,9 +132,9 @@ block_5:
         if (twinVec[2] != 0) {
             goto block_8;
         }
-        sub_main_003CE2CC(arg0, (s32 *) &sp28, &twinVec[1], &sp10, &twinVec[0]);
+        sub_main_003CE2CC(arg0_s, (s32 *) &sp28, &twinVec[1], &sp10, &twinVec[0]);
     } else {
-        sub_main_003CE448(arg0, (int)(&twinVec[2] + 4), &twinVec[1], &sp10, &twinVec[0], temp_r7);
+        sub_main_003CE448(arg0_s, (int)(&twinVec[2] + 4), &twinVec[1], &sp10, &twinVec[0], temp_r7);
     }
 block_8:
     var_r1 = Step1(arg2, twinVec, var_r2);

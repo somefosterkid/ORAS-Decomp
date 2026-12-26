@@ -5,8 +5,9 @@ extern "C" s32 sub_DllSangoZukan_00000180(void* allocation);
 extern "C" s32 sub_DllSangoZukan_00000188(s32, u8 *);
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern "C" void sub_DllSangoZukan_00001088(u8 *arg0) {
-    for (s32 i = 0; i < M2C_FIELD(arg0, s32 *, 0x10); i++) {
-        u8 *entry = M2C_FIELD(arg0, u8 **, 0x4C) + (i << 5);
+  u8 * arg0_l = arg0;
+    for (s32 i = 0; i < M2C_FIELD(arg0_l, s32 *, 0x10); i++) {
+        u8 *entry = M2C_FIELD(arg0_l, u8 **, 0x4C) + (i << 5);
         u8 state = M2C_FIELD(entry, u8 *, 0x10);
         switch (state) {
         case 0:
@@ -35,7 +36,7 @@ extern "C" void sub_DllSangoZukan_00001088(u8 *arg0) {
         }
         if (state == 2 || state == 1) {
             if (state == 2) {
-                sub_DllSangoZukan_00000188(M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(entry, u8 **, 0x18));
+                sub_DllSangoZukan_00000188(M2C_FIELD(arg0_l, s32 *, 0x24), M2C_FIELD(entry, u8 **, 0x18));
                 M2C_FIELD(M2C_FIELD(entry, u8 **, 0x18), u8 *, 0xB7) &= 0xFE;
             }
             M2C_FIELD(entry, u8 *, 0x10) = 3;

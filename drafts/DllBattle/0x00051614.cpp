@@ -84,7 +84,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern s32 data_DllBattle_000E5314;
 
-extern "C" void sub_DllBattle_00051614(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
+extern "C" u8 * sub_DllBattle_00051614(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     u8 *arg0_c = arg0;
     { s32 *at_0 = &M2C_FIELD(arg0_c, s32 *, 4); *at_0 = arg1; }
     M2C_FIELD(arg0_c, s32 **, 0) = &data_DllBattle_000E5314;
@@ -103,4 +103,5 @@ extern "C" void sub_DllBattle_00051614(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     M2C_FIELD(arg0_c, s8 *, 0x35) = 1;
     M2C_FIELD(arg0_c, s32 *, 0x38) = -1;
     M2C_FIELD(arg0_c, s8 *, 0x44) = 0;
+    return arg0;
 }

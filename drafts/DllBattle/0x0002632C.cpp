@@ -35,6 +35,7 @@ static __forceinline s32 IsStopped(BtlServerFlow *flow, Unk_DllBattle_PokeParam 
 extern "C" s32 sub_DllBattle_0002632C(BtlServerFlow *flow, Unk_DllBattle_PokeParam *poke, u32 waza, u8 target, u8 *shown)
 {
     Unk_DllBattle_Bits_00070FD0 *state = &flow->m_state;
+    Unk_DllBattle_Bits_00070FD0 *state_s = state;
     u32 saved = sub_DllBattle_00070FD0(state);
     s32 result = IsStopped(flow, poke, &target);
     *shown = 0;
@@ -42,7 +43,7 @@ extern "C" s32 sub_DllBattle_0002632C(BtlServerFlow *flow, Unk_DllBattle_PokePar
         s32 place = _Z15Btl_FilterEventP17Unk_DllBattle_CtxP23Unk_DllBattle_SlotTableh(flow->m_4, flow->m_8, poke->m_19);
         u32 bits = flow->m_state.m_raw;
         if ((bits & 0x40000000) && nw::ut::IsFlagBitOn<u32>(bits, 0x20000000, 0x1d)) {
-            Unk_DllBattle_Bits_00070FD0 * state_in = state;
+            Unk_DllBattle_Bits_00070FD0 * state_in = state_s;
             PutWazaEffect(flow->m_cmd, place, target, waza);
             u32 inner = sub_DllBattle_00070FD0(state_in);
             sub_DllBattle_000718D0();
@@ -55,6 +56,6 @@ extern "C" s32 sub_DllBattle_0002632C(BtlServerFlow *flow, Unk_DllBattle_PokePar
             sub_DllBattle_0007132C(flow->m_cmd, 0x69, 0x4a, 0xffff0000);
         }
     }
-    state->m_raw = saved;
+    state_s->m_raw = saved;
     return result;
 }

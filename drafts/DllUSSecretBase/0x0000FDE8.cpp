@@ -30,7 +30,7 @@ extern "C" s32 sub_DllUSSecretBase_0000FDE8(Unk_DllUSSecretBase_vtable_00012344 
         {
             Vec3 local = *pos;
             Vec3 n;
-            sub_DllUSSecretBase_00006D1C(self, pos, &local);
+            sub_DllUSSecretBase_00006D1C(self, pNormal, &local);
             local.x = local.x + 9.0f - (f32)(s32)(tx * 18);
             local.z = local.z + 9.0f - (f32)(ty * 18);
             const SBSlopeGrid *g = &data_DllUSSecretBase_000001A4[ty];

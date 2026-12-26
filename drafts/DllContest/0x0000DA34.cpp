@@ -18,8 +18,8 @@ extern "C" undefined4 sub_DllContest_0000DA34(s32 unused1, s32 unused, u8 *param
     switch (*(undefined4 *)(param_1 + 8)) {
     case 0:
         {
-            int k0 = 0;
-sub_DllContest_00000520(2,k0,k0,0x14);
+            
+sub_DllContest_00000520(2,0,0x14,0);
         }
         break;
     case 1:

@@ -77,7 +77,7 @@ extern "C" void sub_main_00488A38(Unk_main_00488A38 *self, const Unk_ThumbArg_00
             u8 kind = sub_main_004C9988(&view, 0);
             sub_00126174(&view);
             if (kind != 0 && sub_main_004CDAD8(self, i, k)) {
-                Unk_TexRef_00488A38 tex;
+                __align(8) Unk_TexRef_00488A38 tex;
                 tex.m_address = sub_main_004CDF70(self, i, k);
                 u16 width = sub_main_004CDB3C(self, i, k);
                 u16 height = sub_main_004CDC84(self, i, k);
@@ -188,9 +188,9 @@ extern "C" void sub_main_00488A38(Unk_main_00488A38 *self, const Unk_ThumbArg_00
             } else {
                 object = sub_0039BAA4(mem);
             }
-            Unk_main_vtable_005DDFFC * object_in = object;
+            
             Unk_main_vtable_005DDFFC * object_in_2 = object;
-            self->m_models[i].m_object = object_in;
+            self->m_models[i].m_object = object;
             Unk_Rec8_00396570 rec;
             sub_00396570(&rec);
             rec.m_0 = 0;

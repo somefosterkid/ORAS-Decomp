@@ -101,9 +101,7 @@ extern "C" s32 sub_main_003CABA8(u8 *arg0, u8 *arg1, u8 *arg2) {
     Unk_Rec68_0019C2C8 rec_0;
     Unk_Rec12_0019C2D8 rec_44;
     s32 sp50;
-    int temp_r0;
     u16 *var_r0;
-    u16 temp_r1;
     u16 temp_r6;
     u32 var_r4;
     u8 *temp_r5;
@@ -111,9 +109,9 @@ extern "C" s32 sub_main_003CABA8(u8 *arg0, u8 *arg1, u8 *arg2) {
     temp_r6 = M2C_FIELD(temp_r5, u16 *, 2);
     sub_main_0019C2C8((s32 *)&rec_0, M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x10C), s32 *, 0x7C), *(u32 *)((u8 *)arg1 + 0x10C));
     var_r4 = 0;
-    while ((u32) var_r4 < (u32) temp_r6) {
-        temp_r1 = var_r4;
-        temp_r0 = M2C_FIELD(temp_r5, s32 *, 0xC);
+    for (; (u32) var_r4 < (u32) temp_r6; var_r4 += 1) {
+        u16 temp_r1 = var_r4;
+        int temp_r0 = M2C_FIELD(temp_r5, s32 *, 0xC);
         if (temp_r0 == 0) {
             var_r0 = 0;
         } else if ((u32) M2C_FIELD(temp_r5, u16 *, 2) > (u32) temp_r1) {
@@ -122,14 +120,14 @@ extern "C" s32 sub_main_003CABA8(u8 *arg0, u8 *arg1, u8 *arg2) {
             var_r0 = 0;
             sub_00126174(0, 0, 0);
         }
-        if (*var_r0 == 0x2A72) {
+        if (*var_r0 != 0x2A72) {
+        } else {
             sub_main_003C7364(var_r0, &sp50);
             sub_main_0019C2D0((s32 *)&rec_0, &sp50, 1);
             sub_main_0019C2D8((s32 *)&rec_0, (s32 *)&rec_44);
             CopyBlockTo<s32, 3>((s32 *) &M2C_FIELD(arg2, s32 *, 0x0), (const s32 *) (s32 *)&rec_44);
             return 1;
         }
-        var_r4 += 1;
     }
     return 0;
 }

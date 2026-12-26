@@ -51,8 +51,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -118,8 +116,10 @@ static __forceinline s32 Step1(u8 *arg1, u8 *obj_in_2) {
     kind = M2C_FIELD(arg1, u16 *, 0x4A) - 2;
     return kind;
 }
+static __forceinline void Part1(s32 *buf_at_1, u8 *obj_in_2_1, s32 val_1) { s32 * arg3_0 = buf_at_1 ; sub_DllKawaigari_0001F510 ( arg3_0 , obj_in_2_1 , 0 ) ; sub_DllKawaigari_00000338 ( val_1 , buf_at_1 , 0.125f ) ; }
 extern "C" u8 *sub_DllKawaigari_0003A108(s32 arg0, u8 *arg1) {
-    u8 * arg1_self = arg1;
+    u8 *arg1_c = arg1;
+    u8 *arg1_c_s = arg1_c;
     Vec3 vb;
     Vec3 va;
     s32 buf[3];
@@ -132,10 +132,10 @@ extern "C" u8 *sub_DllKawaigari_0003A108(s32 arg0, u8 *arg1) {
     s32 kind;
     u8 *obj;
     u8 *temp_r8;
-    obj = sub_DllKawaigari_0001F398(arg0, arg1_self, 0);
+    obj = sub_DllKawaigari_0001F398(arg0, arg1_c_s, 0);
     M2C_FIELD(obj, s32 **, 0) = &data_DllKawaigari_000E1F94;
-    M2C_FIELD(arg1_self, s32 *, 0xDC) = (s32) M2C_FIELD(obj, s32 *, 8);
-    M2C_FIELD(arg1_self, s32 *, 0x140) = (s32) (M2C_FIELD(arg1_self, s32 *, 0x140) | 0x20);
+    M2C_FIELD(arg1_c, s32 *, 0xDC) = (s32) M2C_FIELD(obj, s32 *, 8);
+    M2C_FIELD(arg1_c, s32 *, 0x140) = (s32) (M2C_FIELD(arg1_c, s32 *, 0x140) | 0x20);
     {
         s32 *at_2 = &M2C_FIELD(obj, s32 *, 0x28);
         *at_2 = 0;
@@ -144,9 +144,7 @@ extern "C" u8 *sub_DllKawaigari_0003A108(s32 arg0, u8 *arg1) {
     u8 * obj_in_2 = obj;
     if (M2C_FIELD(obj_in_2, s32 *, 8) != 0) {
         s32 *buf_at = buf;
-        s32 * arg3_0 = buf_at;
-        sub_DllKawaigari_0001F510(arg3_0, obj_in_2, 0);
-        sub_DllKawaigari_00000338(M2C_FIELD(obj_in_2, s32 *, 4), buf_at, 0.125f);
+        Part1(buf_at, obj_in_2, M2C_FIELD(obj_in_2, s32 *, 4));
     } else {
         sub_DllKawaigari_0001F510(((s32 *) buf), obj_in_2, 0);
     }
@@ -186,16 +184,17 @@ extern "C" u8 *sub_DllKawaigari_0003A108(s32 arg0, u8 *arg1) {
         oldY = 0;
     }
     sub_DllKawaigari_0001EF64(&va.x, (u16) touchX, (u16) touchY, 1);
-    sub_DllKawaigari_0001EF64(&vb.x, (u16) oldX, (u16) oldY, 1);
+    u16 arg4_1 = (u16) oldX;
+    sub_DllKawaigari_0001EF64(&vb.x, arg4_1, (u16) oldY, 1);
     M2C_FIELD(obj_in_2, Vec3 *, 0x1C).Set(va.x - vb.x, va.y - vb.y, va.z - vb.z);
     u8 *part_2 = obj_in_2 + 0x1C;
     M2C_FIELD(part_2, f32 *, 0x0) = M2C_FIELD(part_2, f32 *, 0x0) * 0.3f;
-    kind = Step1(arg1, obj_in_2);
+    kind = Step1(arg1_c, obj_in_2);
     if (kind == 0x17 || kind == 0x16) {
-        sub_DllKawaigari_0001F2C8(arg1_self, 0x18);
+        sub_DllKawaigari_0001F2C8(arg1_c, 0x18);
     } else {
-        if (!(M2C_FIELD(arg1_self, f32 *, 0x1C) > M2C_FIELD(arg1_self, f32 *, 0x14))) {
-            sub_DllKawaigari_0001F2C8(arg1_self, 0);
+        if (!(M2C_FIELD(arg1_c, f32 *, 0x1C) > M2C_FIELD(arg1_c, f32 *, 0x14))) {
+            sub_DllKawaigari_0001F2C8(arg1_c, 0);
         }
     }
     return obj_in_2;

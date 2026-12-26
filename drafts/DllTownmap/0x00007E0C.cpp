@@ -113,6 +113,7 @@ extern "C" s32 sub_DllTownmap_00000628(s32, u16 *);
 
 
 
+static __forceinline bool Same1(u8 *arg0, u16 *var_r5, u32 var_r6) { u32 lhs = sub_DllTownmap_000002C8(M2C_FIELD(arg0, s32 *, 0x80), M2C_FIELD(var_r5, u16 *, 4)); u32 rhs = var_r6; return lhs > rhs; }
 extern "C" u16 *sub_DllTownmap_00007E0C(u8 *arg0, s32 arg1) {
     s32 sp0;
     s32 sp4;
@@ -135,8 +136,6 @@ extern "C" u16 *sub_DllTownmap_00007E0C(u8 *arg0, s32 arg1) {
     u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r3;
-
-
     if (M2C_FIELD(arg0, u16 *, 0x32D0) != 0) {
         goto block_10;
     }
@@ -154,11 +153,10 @@ loop_3:
     if (M2C_FIELD(temp_r0_2, u16 *, 4) != temp_r6) {
         goto block_7;
     }
-    { s32 rc = M2C_FIELD(temp_r0_2, s32 *, 0x10); temp_r1 = rc; }
-    if (temp_r1 == 0) {
+    if ((M2C_FIELD(temp_r0_2, s32 *, 0x10)) == 0) {
         goto block_7;
     }
-    M2C_FIELD(arg0, u16 *, 0x32D0) = (u16) temp_r1;
+    M2C_FIELD(arg0, u16 *, 0x32D0) = (u16) (M2C_FIELD(temp_r0_2, s32 *, 0x10));
     goto block_8;
 block_6:
     sub_DllTownmap_00000210(0, 0, 0);
@@ -219,11 +217,12 @@ block_18:
 loop_22:
     temp_r0_5 = sub_DllTownmap_000002D0(M2C_FIELD(arg0, s32 *, 0x80), M2C_FIELD(var_r5, u16 *, 4), var_r6);
     temp_r1_3 = M2C_FIELD(temp_r0_5, u16 *, 0);
-    var_r5 = temp_r0_5;
+    s32 ahead = M2C_FIELD(arg0, s32 *, 0x80);
     temp_ip = M2C_FIELD(arg0, u32 *, 0x32B0);
-    temp_r1_4 = sub_DllTownmap_00000258(M2C_FIELD(arg0, s32 *, 0x80), temp_r1_3);
+    temp_r1_4 = sub_DllTownmap_00000258(ahead, temp_r1_3);
     var_r2 = 0;
     var_r0_2 = 0;
+    var_r5 = temp_r0_5;
     if (!IsIndexValid(0, temp_ip)) {
         goto block_30;
     }
@@ -251,7 +250,7 @@ block_29:
     return var_r5;
 block_30:
     var_r6 += 1;
-    if (sub_DllTownmap_000002C8(M2C_FIELD(arg0, s32 *, 0x80), M2C_FIELD(var_r5, u16 *, 4)) > var_r6) {
+    if (Same1(arg0, var_r5, var_r6)) {
         goto loop_22;
     }
 block_31:

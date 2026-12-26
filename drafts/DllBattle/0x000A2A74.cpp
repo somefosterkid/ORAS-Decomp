@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" void sub_DllBattle_00000190(void);
-extern "C" u8 **sub_DllBattle_000001E8(int, s32, int);
+extern "C" u8 **sub_DllBattle_000001E8(int, s32);
 extern "C" s32 sub_DllBattle_00000200(void);
 extern "C" s32 sub_DllBattle_000003A8(int, s32, s32);
 extern "C" s32 sub_DllBattle_000003E8(...);
@@ -166,16 +166,16 @@ extern "C" void sub_DllBattle_000A2A74(u8 *arg0, u8 *arg1) {
     }
     sub_DllBattle_00000190();
     temp_r6 = sub_DllBattle_00000200();
-    temp_r7 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_r7 = M2C_FIELD(arg1, s32 *, 0xC);
     temp_r6_c = temp_r6;
     {
         int k0 = 0x30;
-        var_r0 = sub_DllBattle_000001E8(k0, temp_r7, 0);
+        var_r0 = sub_DllBattle_000001E8(k0, temp_r7);
     }
     if (var_r0 != 0) {
         var_r0 = sub_DllBattle_000017A0(var_r0, temp_r7, temp_r6_c, 7, 0x32);
     }
-    M2C_FIELD(arg0, u8 ***, 0x120) = var_r0;
+    M2C_FIELD(arg1, u8 ***, 0x120) = var_r0;
     temp_sb = arg0 + 0xD4;
     CopyBlockTo<u32, 8>((u32 *) temp_sb, (const u32 *) arg1);
     temp_r1 = arg1 + 0x24;

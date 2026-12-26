@@ -59,6 +59,7 @@ static __forceinline void *MakeWork(void *src, Self *self)
     }
     return mem;
 }
+static __forceinline void Step1(Self *self) { if ( * self -> m_4 == 1 ) { sub_DllStartMenu_0000117C ( self -> m_18 , 2 ) ; } else { sub_DllStartMenu_0000117C ( self -> m_18 , 0 ) ; sub_DllStartMenu_00001214 ( self -> m_18 , self -> m_1c . m_4 , self -> m_50 , self -> m_40 , self -> m_4c , self -> m_48 , self -> m_44 , self -> m_54 ) ; sub_DllStartMenu_000001B0 ( self -> m_18 -> m_5c , 0 , 0x3C , self -> m_55 ) ; } self -> m_18 -> m_a4 = self ; sub_DllStartMenu_00000180 ( self -> m_18 , 0 ) ; }
 extern "C" s32 sub_DllStartMenu_000004F8(Self *self) {
     Obj *obj;
     void *info;
@@ -68,21 +69,13 @@ extern "C" s32 sub_DllStartMenu_000004F8(Self *self) {
     case 0:
         {
             {
-            Vec4 color;
+                Vec4 color;
                 SetColor(color, 0.0f, 0.0f, 0.0f, 1.0f);
-            sub_DllStartMenu_00000198(2, &color);
+                sub_DllStartMenu_00000198(2, &color);
             }
             sub_DllStartMenu_000001A0(&self->m_1c, 0xD5, 0x100000, 0xD6, 0x100000);
             self->m_18 = MakeObj(self);
-            if (*self->m_4 == 1) {
-                sub_DllStartMenu_0000117C(self->m_18, 2);
-            } else {
-                sub_DllStartMenu_0000117C(self->m_18, 0);
-                sub_DllStartMenu_00001214(self->m_18, self->m_1c.m_4, self->m_50, self->m_40, self->m_4c, self->m_48, self->m_44, self->m_54);
-                sub_DllStartMenu_000001B0(self->m_18->m_5c, 0, 0x3C, self->m_55);
-            }
-            self->m_18->m_a4 = self;
-            sub_DllStartMenu_00000180(self->m_18, 0);
+            Step1(self);
             if (*self->m_4 == 1) {
                 self->m_14 = 0;
                 return Finish(self, 6);
@@ -91,13 +84,13 @@ extern "C" s32 sub_DllStartMenu_000004F8(Self *self) {
             obj->m_b0 = MakeWork(self->m_5c, self);
             info = self->m_40;
             target = self->m_18;
-                count = 0;
-                Item item;
+            count = 0;
+            Item item;
             item.m_0 = !(sub_DllStartMenu_000001C0(info)) ? 0x25 : 0x26;
-                item.m_4 = sub_DllStartMenu_000001C8(info);
-                count = 1;
+            item.m_4 = sub_DllStartMenu_000001C8(info);
+            count = 1;
             target->m_b4 = sub_DllStartMenu_000001D0(target->m_b0, self->m_1c.m_4, self->m_1c.m_8, self->m_1c.m_4, self->m_1c.m_8, &item, &count, 0, 0);
-                Text text;
+            Text text;
             text.m_4 = sub_DllStartMenu_000001E0(sub_DllStartMenu_000001D8(target->m_5c, 0), 0x4E);
             sub_DllStartMenu_000001E8(target->m_b4, &text);
             self->m_14++;

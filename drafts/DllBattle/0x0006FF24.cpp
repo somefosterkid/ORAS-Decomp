@@ -56,6 +56,7 @@ extern "C" undefined4 sub_DllBattle_0006FF24(u8 *param_1,u8 *param_2,u8 *param_3
     u16 arg0_50;
     uint val;
     s32 iVar33;
+  u8 * param_1_l = param_1;
     param_2_c = param_2;
     byte abStack_28 [4];
     uStack_2c = 0;
@@ -71,7 +72,7 @@ extern "C" undefined4 sub_DllBattle_0006FF24(u8 *param_1,u8 *param_2,u8 *param_3
     sub_DllBattle_0007180C(0x1b,iVar5);
     sub_DllBattle_0007180C(0x47,param_9);
     sub_DllBattle_0007126C(0x38,0);
-    sub_DllBattle_000716F0(param_1,0x4e);
+    sub_DllBattle_000716F0(param_1_l,0x4e);
     uVar6 = sub_DllBattle_00071668(0x38);
     if (uVar6 != 0) {
         uStack_2c = 1;
@@ -86,9 +87,9 @@ extern "C" undefined4 sub_DllBattle_0006FF24(u8 *param_1,u8 *param_2,u8 *param_3
         sub_DllBattle_00071748(0x57,0);
         sub_DllBattle_00071748(0x58,0);
         sub_DllBattle_00071748(0x31,uVar7);
-        sub_DllBattle_000716F0(param_1,0x3c);
+        sub_DllBattle_000716F0(param_1_l,0x3c);
         sub_DllBattle_0006D9E0(0x32,0x1000,0x29,0x200000);
-        sub_DllBattle_000716F0(param_1,0x3d);
+        sub_DllBattle_000716F0(param_1_l,0x3d);
         uVar6 = (u16)sub_DllBattle_00071668(0x31);
         iVar8 = sub_DllBattle_00071668(0x32);
         sub_DllBattle_000715CC();
@@ -97,8 +98,8 @@ extern "C" undefined4 sub_DllBattle_0006FF24(u8 *param_1,u8 *param_2,u8 *param_3
         if (0x800 < (uVar9 & 0xfff)) {
             uVar6 = uVar6 + 1;
         }
-        iVar8 = sub_DllBattle_000210EC(param_1,param_2_c,param_3,param_4,param_7,abStack_28);
-        uVar7 = sub_DllBattle_000230D8(param_1,param_2_c,param_3,param_4,param_7);
+        iVar8 = sub_DllBattle_000210EC(param_1_l,param_2_c,param_3,param_4,param_7,abStack_28);
+        uVar7 = sub_DllBattle_000230D8(param_1_l,param_2_c,param_3,param_4,param_7);
         uVar9 = sub_DllBattle_0007A934(param_2_c,0xf);
         uVar3 = 0xCCCCCCCDU;
         lVar2 = (ulonglong)((uVar9 & 0xff) << 1) * (ulonglong)0xCCCCCCCDU;
@@ -118,11 +119,11 @@ extern "C" undefined4 sub_DllBattle_0006FF24(u8 *param_1,u8 *param_2,u8 *param_3
         }
         sub_DllBattle_000718D0(uVar6,uVar9);
         sub_DllBattle_00071748(0x42,0);
-        sub_DllBattle_000716F0(param_1,0x83);
+        sub_DllBattle_000716F0(param_1_l,0x83);
         iVar8 = sub_DllBattle_00071668(0x42);
         if (iVar8 == 0) {
             sub_DllBattle_000715CC();
-            cVar11 = *(unsigned char *)(*(int *)(param_1 + 0x1c) + 1);
+            cVar11 = *(unsigned char *)(*(int *)(param_1_l + 0x1c) + 1);
         } else {
             sub_DllBattle_000715CC();
             cVar11 = '\0';
@@ -163,7 +164,7 @@ LAB_0006fe90:
         if (cVar1 != 0) {
             uVar12 = (uint)((ulonglong)(uVar12 * 0xf) * (ulonglong)uVar3 >> 0x23);
         }
-        iVar8 = sub_DllBattle_00000868(*(undefined4 *)(*(int *)(param_1 + 4) + 0x10),7);
+        iVar8 = sub_DllBattle_00000868(*(undefined4 *)(*(int *)(param_1_l + 4) + 0x10),7);
         if (iVar8 == 0) {
             if (param_8 == 0) {
                 iVar8 = sub_DllBattle_000003E0(*(undefined4 *)(data_001092B0 + 0x54),0x10);
@@ -179,14 +180,14 @@ LAB_0006fe90:
             sub_DllBattle_000718D0();
             sub_DllBattle_0007180C(2,*(undefined1 *)(param_2_c + 0x19));
             sub_DllBattle_00071748(0x53,uVar10);
-            sub_DllBattle_000716F0(param_1,0x48);
+            sub_DllBattle_000716F0(param_1_l,0x48);
             iVar8 = sub_DllBattle_00071668(0x53);
             if (iVar8 != 0) {
                 uVar7 = 0x1800;
             }
             sub_DllBattle_0007180C(0x45,iVar8 != 0);
             sub_DllBattle_0007126C(0x36,uVar7);
-            sub_DllBattle_000716F0(param_1,0x49);
+            sub_DllBattle_000716F0(param_1_l,0x49);
             iVar8 = sub_DllBattle_00071668(0x36);
             sub_DllBattle_000715CC();
             uVar6 = uVar12 * iVar8;
@@ -208,7 +209,7 @@ LAB_0006fe90:
         }
         sub_DllBattle_0006D9E0(0x36,0x1000,0x29,0x20000);
         sub_DllBattle_0007126C(0x33,uVar6);
-        sub_DllBattle_000716F0(param_1,0x4f);
+        sub_DllBattle_000716F0(param_1_l,0x4f);
         iVar8 = sub_DllBattle_00071668(0x36);
         iVar33 = sub_DllBattle_00071668(0x33);
         uVar6 = MulFix12(iVar33, iVar8);
@@ -216,7 +217,7 @@ LAB_0006fe90:
             uVar6 = 1;
         }
     }
-    sub_DllBattle_000716F0(param_1,0x50);
+    sub_DllBattle_000716F0(param_1_l,0x50);
     sub_DllBattle_000715CC();
     *param_10 = (short)uVar6;
     return uStack_2c;

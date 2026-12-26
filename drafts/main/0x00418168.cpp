@@ -31,14 +31,17 @@ static inline bool FindImage(const Unk_Rec48_002CD3C4 &header, const s32 &index,
     if (!sub_main_002CD2B4(&entry, &header, index)) return false;
     length = entry.m_4;
     const u8 *end = data + size;
-    const u8 *start = data + entry.m_8;
-    if (data > start || &start[length] > end) return false;
+    const u8 *data_s = data;
+    const u8 *start = data_s + entry.m_8;
+    if (data_s > start || &start[length] > end) return false;
     image = start;
     return true;
 }
 
+//! 0x00418168 sub_main_00418168
 extern "C" u32 sub_main_00418168(Unk_main_flow_002CD1D8_A0 *self, u8 *leftDst, u8 *rightDst, u32 dstSize, const u8 *data, u32 size,
                                  u32 width, u32 height, u32 limit, s32 format, u32 shift) {
+    u32 limit_c41 = limit;
     Unk_Rec48_002CD3C4 header;
     Unk_Rec20_002CD2B4 leftEntry;
     Unk_Rec20_002CD2B4 rightEntry;
@@ -58,12 +61,12 @@ extern "C" u32 sub_main_00418168(Unk_main_flow_002CD1D8_A0 *self, u8 *leftDst, u
     if (shift == 0) {
         if (rightDst != 0) {
             SetFlag(self, 1);
-            SetLimit(self, limit);
+            SetLimit(self, limit_c41);
             right = sub_main_002CD61C(self, rightDst, dstSize, rightData, rightSize, width, height, format, 0);
         }
         if (leftDst != 0) {
             SetFlag(self, 1);
-            SetLimit(self, limit);
+            SetLimit(self, limit_c41);
             left = sub_main_002CD61C(self, leftDst, dstSize, leftData, leftSize, width, height, format, 0);
         }
     } else {
@@ -71,12 +74,13 @@ extern "C" u32 sub_main_00418168(Unk_main_flow_002CD1D8_A0 *self, u8 *leftDst, u
         width <<= shift;
         if (rightDst != 0) {
             SetFlag(self, 1);
-            SetLimit(self, limit);
-            right = sub_main_002CD6C4(self, rightDst, dstSize, rightData, rightSize, width, height, format, 0, shift);
+            SetLimit(self, limit_c41);
+            u32 a_34 = width;
+            right = sub_main_002CD6C4(self, rightDst, dstSize, rightData, rightSize, a_34, height, format, 0, shift);
         }
         if (leftDst != 0) {
             SetFlag(self, 1);
-            SetLimit(self, limit);
+            SetLimit(self, limit_c41);
             left = sub_main_002CD6C4(self, leftDst, dstSize, leftData, leftSize, width, height, format, 0, shift);
         }
     }

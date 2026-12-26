@@ -117,15 +117,15 @@ static __forceinline void AddArrayChecked(Unk_ParticleMemorySize *out, s32 arena
     out->m_array[index].m_num = num;
 }
 extern "C" void sub_main_004BB438(u8 *arg0, s32 *arg1, s32 *arg2) {
-    const Unk_ParticleResource *arg0_t = (const Unk_ParticleResource *)arg0;
     Unk_ParticleMemorySize *arg1_t = (Unk_ParticleMemorySize *)arg1;
     const u32 *arg2_t = (const u32 *)arg2;
+    const Unk_ParticleResource *arg0_t = (const Unk_ParticleResource *)arg0;
     u32 stride;
     s32 *rec;
     s32 count;
     s32 bytes;
     u32 i;
-    u8 half;
+    s32 half;
     arg1_t->m_total[0] = 0;
     arg1[1] = 0;
     arg1[2] = 0;
@@ -157,7 +157,8 @@ extern "C" void sub_main_004BB438(u8 *arg0, s32 *arg1, s32 *arg2) {
     AddChunk(&arg1[4], &arg1[20], M2C_FIELD(arg0_in, u32 *, 0x6C), 8);
     for (i = 0; i < M2C_FIELD(arg0_in, u32 *, 0x6C); i++) {
         u32 (*rows)[7] = M2C_FIELD(arg0_in, u32 (**)[7], 0x68);
-        arg1[4] = arg1[4] + rows[i][1] * 0x18 + 3;
+        s32 held1 = arg1[4];
+        arg1[4] = held1 + rows[i][1] * 0x18 + 3;
     }
     AddChunk(&arg1[5], &arg1[22], M2C_FIELD(arg0_in, u32 *, 0x6C), 0xC);
     for (i = 0; i < M2C_FIELD(arg0_in, u32 *, 0x6C); i++) {

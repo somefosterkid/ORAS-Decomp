@@ -53,7 +53,7 @@ extern "C" void sub_DllBox_00004264(Unk_DllBoxBrowse *self) {
                 index -= 0x1E;
             }
             u32 image = sub_DllBox_00000378(sub_DllBox_000001D8(ui->m_04, 2), rec[index].m_00);
-            sub_DllBox_00000380(ui->m_14, rec[index].m_04, sink, 0, image, 0, 0, 0);
+            sub_DllBox_00000380(*(void **)&static_cast<Unk_DllBoxUiCtx &>(*ui).pad_08[0xC], rec[index].m_04, sink, 0, image, 0, 0, 0);
             Unk_DrawSlot(self, cursor->m_20, slot);
         }
     }

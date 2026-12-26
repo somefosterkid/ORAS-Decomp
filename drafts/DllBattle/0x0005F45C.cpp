@@ -14,12 +14,12 @@ extern "C" void sub_DllBattle_000A4C60(Unk_DllBattle_vtable_000E5F74 *self);
 __softfp Unk_DllBattle_vtable_000E5F74::Unk_DllBattle_vtable_000E5F74(Unk_main_Heap *heap0, Unk_main_Heap *heap1, Unk_DllBattle_ScreenPos pos)
     : Unk_DllBattle_vtable_000E5E8C(heap0, 0x3B, 0x5000, heap1, 0x3C, 0x90000, pos)
 {
-    m_d4 = 0;
     m_d8 = 0;
     m_dc = 5;
-    m_e0 = 0;
     m_dd = 0;
+    m_e0 = 0;
     m_e4 = 0;
+    m_d4 = 0;
     m_e8 = 0;
     m_ec = 0;
     m_f0 = 0;

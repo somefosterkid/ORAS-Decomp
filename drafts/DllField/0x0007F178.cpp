@@ -102,14 +102,9 @@ extern "C" s32 sub_DllField_00091AD0(...);
 
 
 
-extern s32 data_DllField_001071DC;
 extern s32 data_DllField_0010A7A4;
-
+extern u8 data_DllField_001071DC[];
 extern "C" s32 sub_DllField_0007F178(u8 *arg0, u8 *arg1, s32 arg2) {
-    s32 *sp0;
-    s32 sp4;
-    s32 sp8;
-    s32 sp38;
     s32 sp58;
     s32 *sp68;
     s32 sp6C;
@@ -121,7 +116,9 @@ extern "C" s32 sub_DllField_0007F178(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 var_r5;
     u8 *var_r1;
     u8 *var_r1_2;
-    s32 *sp38_at = &sp38;
+    s32 *sp0;
+    s32 twinVec[3];
+    s32 *sp38_at = &twinVec[2];
     CopyBlockTo<f32, 8>((f32 *) &M2C_FIELD(sp38_at, f32 *, 0), (const f32 *) (arg1 + 8));
     CopyBlockTo<u32, 3>((u32 *) &M2C_FIELD(&sp58, s32 *, 0), (const u32 *) (arg1 + 0x28));
     if (!((u16) M2C_FIELD(arg1, u16 *, 8) & 0xFF)) {
@@ -140,8 +137,8 @@ extern "C" s32 sub_DllField_0007F178(u8 *arg0, u8 *arg1, s32 arg2) {
         s32 *sp74;
         sub_DllField_00091AD0(&sp74);
         var_r5 = sub_DllField_000917D4(&sp68, &sp0);
-        var_r1 = arg0 + 8;
         var_r0 = &sp68;
+        var_r1 = arg0 + 0x68;
 block_4:
         sub_DllField_00086C60(var_r0, var_r1);
         goto block_10;
@@ -151,9 +148,9 @@ block_5:
         temp_r0_3 = M2C_FIELD(arg0, s32 *, 0);
         if (!(!(M2C_FIELD(arg0, u16 *, 8) & (arg2 - 1)))) {
             sp0 = &data_DllField_0010A7A4;
-            sp4 = temp_r0_3;
-            sp8 = temp_r1;
-            sub_DllField_00091AD0(&sp0 + 0xC);
+            twinVec[0] = temp_r0_3;
+            twinVec[1] = temp_r1;
+            sub_DllField_00091AD0((s32 **)((u8 *)(&sp0) + 0xC));
             s32 * *sp0_at = &sp0;
             var_r5 = sub_DllField_000917D4(sp0_at, &sp68);
             var_r1 = arg0 + 8;
@@ -161,9 +158,9 @@ block_5:
             goto block_4;
         }
         sp0 = ((s32 *)data_DllField_001071DC);
-        sp4 = temp_r0_3;
-        sp8 = temp_r1;
-  sub_DllField_000869B0((s32 *) (&sp0 + 3));
+        twinVec[0] = temp_r0_3;
+        twinVec[1] = temp_r1;
+        sub_DllField_000869B0((s32 *) (&sp0 + 3));
         var_r5 = sub_DllField_000868A4(&sp0, &sp68);
         var_r1_2 = arg0 + 8;
         var_r0_2 = &sp0;

@@ -10,23 +10,23 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 #include "main/Unk_MoveModelSave.h"
 #include "main/Unk_main_MoveModel_0045C6C0.h"
+#include "main/sub_main_0014EA9C.h"
 extern "C" void *sub_00145334(void *dst, const void *src, u32 size);
 extern "C" void sub_0014EA9C(int, int, int);
 extern "C" void sub_main_003016E0(void *dst, u32 size);
 void sub_removed(int, int, int);
 
-extern "C" void sub_main_0045C6C0(Unk_MoveModelSave *self, u32 index, const Unk_main_MoveModel_0045C6C0 *model)
-{
+extern "C" void sub_main_0045C6C0(Unk_MoveModelSave *self, u32 index, const Unk_main_MoveModel_0045C6C0 *model) {
     if (index >= 0x20) {
         sub_0014EA9C(0, 0, 0);
         return;
     }
     Unk_MoveModelSaveEntry *entry = &self->entries[index];
     if (entry->m_0 & 1) {
-        s32 kept = 0;
-        sub_removed(kept, kept, kept);
-        Unk_MoveModelSaveEntry * arg1_0 = entry;
-        sub_main_003016E0(arg1_0, sizeof(Unk_MoveModelSaveEntry));
+        
+        sub_removed(0, 0, 0);
+        Unk_MoveModelSaveEntry *arg1_0 = entry;
+        sub_main_003016E0(&self->entries[index], sizeof(Unk_MoveModelSaveEntry));
     }
     entry->m_0 = model->m_4;
     entry->m_4 = model->m_c;

@@ -192,7 +192,7 @@ block_13:
 loop_21:
         temp_r0_3 = Piece1(temp_r7, M2C_FIELD(temp_r5, s16 *, 0x84));
         M2C_FIELD(temp_r5, s16 *, 0x84) = temp_r0_3;
-        if (!(M2C_FIELD((temp_r0_2 + 0x4C + (temp_r0_3 * 4)), u16 *, 0x1E) & 0x200)) {
+        if (!(M2C_FIELD((temp_r0_2_4c + (temp_r0_3 * 4)), u16 *, 0x1E) & 0x200)) {
             var_r6 += 1;
             if ((s32) temp_r7 > (s32) var_r6) {
                 goto loop_21;
@@ -219,7 +219,7 @@ block_25:
 loop_28:
             temp_r0_4 = (s16) (u32) (sub_DllSangoZukan_00000468(M2C_FIELD(temp_r5_2, s16 *, 0x84) + 1, temp_r8) >> 32);
             M2C_FIELD(temp_r5_2, s16 *, 0x84) = temp_r0_4;
-            if (!(M2C_FIELD((temp_r0_2 + 0x4C + (temp_r0_4 * 4)), u16 *, 0x1E) & 0x200)) {
+            if (!(M2C_FIELD((temp_r0_2_4c_2 + (temp_r0_4 * 4)), u16 *, 0x1E) & 0x200)) {
                 var_r6_2 += 1;
                 if ((s32) temp_r8 > (s32) var_r6_2) {
                     goto loop_28;

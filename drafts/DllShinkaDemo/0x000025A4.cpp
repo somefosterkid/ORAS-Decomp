@@ -19,6 +19,11 @@ extern f32 data_005A5704;
 extern f32 data_005A5708;
 extern s32 data_005A570C;
 
+static inline void TwinHeld(Unk_DllShinkaDemo_Rec24_000025A4 size, int kHeld)
+{
+    size.m_20 = kHeld;
+}
+
 extern "C" void sub_DllShinkaDemo_000025A4(Unk_DllShinkaDemo_flow_00000CB0_A0 *arg0, Unk_DllShinkaDemo_Arg1_000025A4 *arg1)
 {
     void *obj = sub_DllShinkaDemo_000001D0(sizeof(Unk_DllShinkaDemo_Obj4C), arg1->m_4);
@@ -30,14 +35,14 @@ extern "C" void sub_DllShinkaDemo_000025A4(Unk_DllShinkaDemo_flow_00000CB0_A0 *a
 
     Unk_DllShinkaDemo_Rec24_000025A4 size;
     size.m_C = 0x40;
-    size.m_20 = 8;
+    TwinHeld(size, 8);
     size.m_8 = 0x80;
-    size.m_10 = 0x40;
     size.m_14 = 0x40;
     size.m_18 = 0xC0;
     size.m_0 = 5;
-    size.m_4 = 5;
+    size.m_10 = 0x40;
     size.m_1C = 0x80;
+    size.m_4 = 5;
     sub_DllShinkaDemo_000006C8(arg0->m_1c, 3, 2, arg1, 0, &size);
 
     Unk_DllShinkaDemo_Rec34F_000025A4 rec = data_DllShinkaDemo_000041BC;

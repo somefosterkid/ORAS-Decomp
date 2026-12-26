@@ -1,5 +1,7 @@
+//@flags: fpregNoai
 //! 0x003AA24C sub_main_003AA24C
 #include "types.h"
+
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -105,7 +107,8 @@ extern "C" void sub_main_003AA24C(u8 **arg0, s32 arg1) {
     if ((s32) M2C_FIELD(&data_006173F0, s32 *, 0xCC) <= temp_r0) {
         goto block_26;
     }
-    if (!(M2C_FIELD((M2C_FIELD(&data_006173F0, s32 *, 0xC8) + (temp_r0 * 8)), s32 *, 4) & 1)) {
+    s32 rhs = (temp_r0 * 8);
+    if (!(M2C_FIELD((M2C_FIELD(&data_006173F0, s32 *, 0xC8) + rhs), s32 *, 4) & 1)) {
         goto block_26;
     }
     var_r4 = 0;
@@ -122,10 +125,7 @@ loop_6:
         goto block_15;
     }
     temp_r0_2 = M2C_FIELD(&data_006173F0, u8 * *, 0xC8) + (var_r4 * 8);
-    {
-        s32 rc = M2C_FIELD(temp_r0_2, s32 *, 4);
-        temp_r1 = rc;
-    }
+    temp_r1 = M2C_FIELD(temp_r0_2, s32 *, 4);
     if (!(temp_r1 & 1)) {
         goto block_10;
     }
@@ -139,10 +139,7 @@ block_11:
     if (temp_r1 & 2) {
         goto block_15;
     }
-    {
-        u8 ** rc = M2C_FIELD(temp_r0_2, u8 ***, 0);
-        temp_r0_3 = rc;
-    }
+    temp_r0_3 = M2C_FIELD(temp_r0_2, u8 ***, 0);
     if (temp_r0 != M2C_FIELD(temp_r0_3, s32 *, -0x20)) {
         goto block_15;
     }
@@ -172,7 +169,7 @@ block_17:
 block_20:
     M2C_FIELD(*temp_r4, s32 (**)(u8 **), 0x40)(temp_r4);
 block_21:
-    temp_r0_5 = M2C_FIELD((M2C_FIELD(&data_006173F0, s32 *, 0xC8) + (temp_r0 * 8)), u8 ***, 0);
+    { s32 c79_0 = M2C_FIELD(&data_006173F0, s32 *, 0xC8); temp_r0_5 = M2C_FIELD((c79_0 + (temp_r0 * 8)), u8 ***, 0); }
     M2C_FIELD(*temp_r0_5, s32 (**)(u8 **), 0x54)(temp_r0_5);
     M2C_FIELD(*arg0, s32 (**)(u8 **), 0)(arg0);
     if (M2C_FIELD((M2C_FIELD(&data_006173F0, s32 *, 0xC8) + (temp_r0 * 8)), s32 *, 4) & 2) {

@@ -31,6 +31,11 @@ static __forceinline void CopyPos(Vec3 &dst, const Vec3 &src)
     dst = src;
 }
 
+static inline void TwinHeld(Unk_DllField_E473C_Pair pair, int kHeld)
+{
+    pair.m_0 = kHeld;
+}
+
 extern "C" void sub_DllField_000E473C(void *self, Unk_DllField_E473C_Out *out, Unk_DllField_E24F0_Ctx *ctx, s32 unused,
                                       Unk_DllField_E24F0_Env *env, Unk_DllField_E24F0_Arg *arg)
 {
@@ -46,7 +51,7 @@ extern "C" void sub_DllField_000E473C(void *self, Unk_DllField_E473C_Out *out, U
     Unk_DllField_E473C_Pair pair;
     sub_DllField_00001F20(&pair);
     sub_DllField_00082FE4(ctx->m_14, &pair);
-    pair.m_0 = 0;
+    TwinHeld(pair, 0);
     Unk_DllField_E473C_Param param;
     param.m_8 = out->m_0;
     data = sub_DllField_00068450(ctx->m_1c, 0x8B);
@@ -56,15 +61,16 @@ extern "C" void sub_DllField_000E473C(void *self, Unk_DllField_E473C_Out *out, U
     }
     out->m_4 = view;
     out->m_4->Setup(env_in, arg, data, 0, &pair);
-    sub_DllField_00001F28(out->m_4, env_in, 1, &param);
-    sub_DllField_00000968(owner, out->m_4, 0);
-    sub_DllField_00000970(owner, out->m_4, 0);
+    Unk_DllField_E473C_Out *out_s = out;
+    sub_DllField_00001F28(out_s->m_4, env_in, 1, &param);
+    sub_DllField_00000968(owner, out_s->m_4, 0);
+    sub_DllField_00000970(owner, out_s->m_4, 0);
     {
         Vec3 pos;
         CopyPos(pos, *GetGlobalPos());
-        sub_DllField_000017A0(out->m_4, &pos);
+        sub_DllField_000017A0(out_s->m_4, &pos);
     }
-    out->m_4->SetItemC0(0, out->m_0);
-    out->m_4->SetItemD4(0, 1.0f);
-    out->m_8 = 0;
+    out_s->m_4->SetItemC0(0, out_s->m_0);
+    out_s->m_4->SetItemD4(0, 1.0f);
+    out_s->m_8 = 0;
 }

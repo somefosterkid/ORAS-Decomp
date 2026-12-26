@@ -20,10 +20,11 @@ static __forceinline void ScaleColumns(Mtx34 &m, const Vec3 &s)
     f32 x = s.x;
     f32 y = s.y;
     f32 z = s.z;
-    f32 z_in = z;
-    m.m[0][0] *= x;
-    m.m[1][0] *= x;
-    m.m[2][0] *= x;
+    f32 x_in = x;
+f32 z_in = z;
+    m.m[0][0] *= x_in;
+    m.m[1][0] *= x_in;
+    m.m[2][0] *= x_in;
     f32 y_in = y;
     m.m[0][1] *= y_in;
     m.m[1][1] *= y_in;
@@ -63,7 +64,8 @@ static __forceinline void Transpose33(Mtx34 &dst, const Mtx34 &src)
     dst.m[2][0] = m02; dst.m[2][1] = m12; dst.m[2][2] = m22;
 }
 
-extern "C" void sub_main_003C1CDC(Unk_main_flow_003AD7E4_A0 *self, s32 count, const Vec3 *scale)
+static __forceinline Unk_main_flow_003A84CC_A0 * Value1(Unk_main_flow_003A84CC_A0 *val_1) { Unk_main_flow_003A84CC_A0 *r = val_1 + 1; return r; }
+extern "C" void sub_main_003C1CDC(Unk_main_flow_003AD7E4_A0 *self, s32 arg0, s32 count, const Vec3 *scale)
 {
     bool updated = false;
     Mtx34 local;
@@ -74,7 +76,7 @@ extern "C" void sub_main_003C1CDC(Unk_main_flow_003AD7E4_A0 *self, s32 count, co
         f32 rate;
         f32 frame = self->m_14 - self->m_124;
         const Vec3 * scale_in = scale;
-        Unk_main_flow_003A84CC_A0 *first = self->m_40 + 1;
+        Unk_main_flow_003A84CC_A0 *first = Value1(self->m_40);
         Unk_main_flow_003A84CC_A0 * first_in = first;
         if (!HasBlendMotion(self)) {
             if (0.0f <= frame && frame < length) {

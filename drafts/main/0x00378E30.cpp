@@ -131,7 +131,7 @@ extern "C" void sub_main_00378E30(u8 *arg0, u8 *arg1, s32 arg2, u32 arg3, s32 ar
         case 4:
             goto sw0_5;
         case 5:
-              goto sw0_2;
+            goto sw0_2;
         default:
             goto block_4;
         }
@@ -208,7 +208,10 @@ block_27:
         }
 block_31:
         u16 const &c7 = 0U;
-        M2C_FIELD(arg0, u16 *, 6) = c7;
+        {
+            u16 *at = &M2C_FIELD(arg0, u16 *, 6);
+            *at = c7;
+        }
     }
 block_32:
     return;
@@ -216,7 +219,7 @@ loop_33:
     temp_r0_2 = var_r0 + 0x14;
     temp_r4_2 = var_r0 + 0x10;
     temp_r0_3 = M2C_FIELD(temp_r0_2, s32 *, 8) & ~0xC0000000;
-    if (temp_r0_3 > (s32) ((s32) (M2C_FIELD(temp_r0_2, s32 *, 4) - M2C_FIELD(var_r0, s32 *, 0x14)) >> 2)) {
+    if (temp_r0_3 > (s32) ((s32) (M2C_FIELD(temp_r0_2, s32 *, 4) - M2C_FIELD(temp_r0_2, s32 *, 0)) >> 2)) {
         goto block_38;
     }
     if (!(temp_r0_3 == 0)) {

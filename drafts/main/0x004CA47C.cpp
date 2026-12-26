@@ -68,7 +68,7 @@ static __forceinline u32 * Step1(u8 *arg0, u32 **arg1, u8 *arg2, u32 *lodRegs, u
     return cmd;
 }
 extern "C" void sub_main_004CA47C(u8 *arg0, u32 **arg1, u8 *arg2) {
-    u32 lodRegs[3];
+    __align(8) u32 lodRegs[3];
     u32 paramRegs[3];
     u32 flagWord[1];
     bool changed = false;

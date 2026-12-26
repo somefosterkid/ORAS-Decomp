@@ -90,8 +90,18 @@ extern "C" u8 *sub_DllField_00088874(...);
 
 
 //softfp-evidence: 0x0002DCA8 loads its float argument from the caller stack (vldr s16, [sp, #0x28])
+static __forceinline void Step1(s32 *arg5_c, s32 temp_r0_2, u8 *temp_r4, s32 *var_r0) {
+    if (!(temp_r0_2 <= 0)) {
+        var_r0 = (s32 *)((u8 *)(arg5_c) + 4);
+    } else {
+        var_r0 = 0;
+    }
+    M2C_FIELD(temp_r4, u8 **, 4) = (u8 *) (var_r0);
+}
 extern "C" __softfp u8 *sub_DllField_0002DCA8(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3, f32 arg4, s32 *arg5) {
+  s32 arg2_l = arg2;
     s32 *arg5_c = arg5;
+    s32 * arg5_c_self = arg5_c;
     s16 temp_r3_2;
     s16 var_r2;
     s32 temp_r0_2;
@@ -114,15 +124,10 @@ extern "C" __softfp u8 *sub_DllField_0002DCA8(u8 *arg0, u8 **arg1, s32 arg2, s32
         temp_r0 = sub_DllField_00088874(sub_DllField_00088874(arg0 + 0x18) + 0x44);
         temp_r4 = temp_r0 - 0x5C;
         M2C_FIELD(temp_r0, s8 *, 0x44) = 0;
-        temp_r0_2 = *arg5_c;
+        temp_r0_2 = *arg5_c_self;
         var_r1 = 0;
         M2C_FIELD(temp_r4, s32 *, 8) = temp_r0_2;
-        if (!(temp_r0_2 <= 0)) {
-            var_r0 = (s32 *)((u8 *)(arg5_c) + 4);
-        } else {
-            var_r0 = 0;
-        }
-        M2C_FIELD(temp_r4, u8 **, 4) = (u8 *) (var_r0);
+        Step1(arg5_c, temp_r0_2, temp_r4, var_r0);
         if (!((s32) M2C_FIELD(temp_r4, s32 *, 8) <= 0)) {
             s16 var_ip;
             do {
@@ -153,7 +158,7 @@ block_11:
                     var_r0_2 = temp_r0_3 + 0x34;
                     temp_r3_2 = M2C_FIELD(var_r0_2, s16 *, 2);
                     if (!((s32) ahead <= (s32) temp_r3_2)) {
-                        M2C_FIELD(temp_r0_3, s16 *, 0x34) = temp_r3_2;
+                        M2C_FIELD(var_r0_2, s16 *, 0) = temp_r3_2;
                         {
                             s16 *g_2 = &M2C_FIELD(var_r0_2, s16 *, 2);
                             (*g_2) = ahead;
@@ -177,7 +182,7 @@ block_15:
         }
     }
     M2C_FIELD(temp_r4, u8 ***, 0xA4) = arg1;
-    M2C_FIELD(((u8 *) (temp_r4 + 0xA4)), s32 *, 4) = arg2;
+    M2C_FIELD(((u8 *) (temp_r4 + 0xA4)), s32 *, 4) = arg2_l;
     M2C_FIELD(((u8 *) (temp_r4 + 0xA4)), s32 *, 8) = arg3;
     u8 ** arg1_in = arg1;
     M2C_FIELD(temp_r4, f32 *, 0xB0) = arg4;

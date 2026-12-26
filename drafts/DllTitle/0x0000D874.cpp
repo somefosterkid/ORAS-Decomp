@@ -12,7 +12,8 @@ static __forceinline s32 Step1(u8 *self, u32 n, s64 &pos, s64 &size) {
     }
     cur[3] += n;
     pos += n;
-    Unk_Result result = sub_DllTitle_00000190(*reinterpret_cast<void **>(self + 0x4C), n);
+    u8 *self_s = self;
+    Unk_Result result = sub_DllTitle_00000190(*reinterpret_cast<void **>(self_s + 0x4C), n);
     bool failed = result.IsFailure();
     if (failed) {
         sub_DllTitle_00000198(result);

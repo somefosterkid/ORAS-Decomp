@@ -13,10 +13,11 @@ extern "C" void sub_main_0045A63C(FieldPartH *part, u16 index, u16 kind, u8 valu
 extern "C" int sub_main_0019C550(u8 stage);
 
 static inline void Restart(FieldPartH *part, u16 index) {
+    FieldPartH *part_s = part;
     FieldEntryBuf buf;
     sub_main_004E8194(part, index, &buf);
     u16 kind = buf.m_06;
-    sub_main_0045A63C(part, index, kind, sub_main_0019C548(kind)->m_05);
+    sub_main_0045A63C(part_s, index, kind, sub_main_0019C548(kind)->m_05);
 }
 
 static __forceinline u32 MinutesOf(u16 kind, u8 stage) {
@@ -48,26 +49,30 @@ extern "C" FieldWorld **sub_main_003EFFAC(void *self, FieldWorld **world, s32 mi
     FieldPartH *part = &(*world)->m_19ddc;
     for (u32 i = 0; i < 0x5A; i++) {
         Unk_main_003EFFAC_Plant *plant = sub_main_0045A534(part, i);
-        if (plant->m_0 != 0) {
-            if (plant->m_0 >= 6) {
-                sub_00126174(0, 0, 0);
+        if (plant->m_0 == 0) {
+            continue;
+        } else if (plant->m_0 >= 6) {
+            sub_00126174(0, 0, 0);
+            Restart(part, i);
+        }
+        s32 minutes_in = minutes;
+        if (plant->m_c == 0) {
+            u32 limit = Piece1(plant);
+            u32 total = minutes_in + plant->m_2;
+            if (total >= limit) {
                 Restart(part, i);
-            }
-            s32 minutes_in = minutes;
-            if (plant->m_c == 0) {
-                u32 limit = Piece1(plant);
-                u32 total = minutes_in + plant->m_2;
-                if (total >= limit) {
-                    Restart(part, i);
-                } else {
-                    plant->m_2 = total;
-                    u8 stage = StageAt(plant->m_6, plant->m_2);
-                    plant->m_0 = stage;
-                    if (sub_main_0019C550(stage) && plant->m_4 > minutes_in) {
+            } else {
+                plant->m_2 = total;
+                u8 stage = StageAt(plant->m_6, plant->m_2);
+                plant->m_0 = stage;
+                if (sub_main_0019C550(stage)) {
+                    if (plant->m_4 > minutes_in) {
                         plant->m_4 -= minutes_in;
                     } else {
                         plant->m_4 = 0;
                     }
+                } else {
+                    plant->m_4 = 0;
                 }
             }
         }

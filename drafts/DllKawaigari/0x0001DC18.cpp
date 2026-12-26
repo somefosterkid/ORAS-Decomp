@@ -96,6 +96,9 @@ extern "C" s32 sub_DllKawaigari_00000278(...);
 extern s32 data_DllKawaigari_000E0CA0;
 extern s32 data_DllKawaigari_000E126C;
 
+static inline bool Part_ub_DllKawaigari_0001DC18(u32 var_r7) {
+    return var_r7 == 0xD || var_r7 == 0x11 || var_r7 == 0x15;
+}
 extern "C" void sub_DllKawaigari_0001DC18(u8 *arg0, u32 arg1, s32 arg2) {
     u32 arg1_c = arg1;
     s32 *temp_r6_2;
@@ -125,7 +128,7 @@ extern "C" void sub_DllKawaigari_0001DC18(u8 *arg0, u32 arg1, s32 arg2) {
             }
             var_r4 += 1;
         } while (var_r4 < 3U);
-    } else if (var_r7 == 0xD || var_r7 == 0x11 || var_r7 == 0x15) {
+    } else if (Part_ub_DllKawaigari_0001DC18(var_r7)) {
         var_r7 = M2C_FIELD((arg0 + (M2C_FIELD(arg0, s32 *, 0x60) * 4)), s32 *, 0x64) + arg1_c;
     }
     if (!(var_r7 < 0x26U)) {

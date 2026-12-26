@@ -86,7 +86,7 @@ extern "C" void *sub_DllColosseum_00000268(u8 *);
 extern "C" s32 sub_DllColosseum_00000270(void* a, u32 b, u32 c, u32 d);
 extern "C" s32 sub_DllColosseum_00000300(...);
 extern "C" s32 sub_DllColosseum_00002F68(u8 *, int);
-extern "C" s32 sub_DllColosseum_00003038(u8 *, s32);
+extern "C" s32 sub_DllColosseum_00003038(u8 *, s8, s8);
 extern "C" s32 sub_DllColosseum_000030A0(u8 *, int);
 
 
@@ -114,8 +114,7 @@ extern "C" void sub_DllColosseum_00002E00(u8 *arg0) {
             var_r1 = 3;
         }
         M2C_FIELD(temp_r5, s32 *, 0xA4) = 1;
-        u8 var_r1_t82 = var_r1;
-        sub_DllColosseum_00003038(temp_r5, (var_r1_t82 & 0xff));
+        sub_DllColosseum_00003038(temp_r5, (var_r1 & 0xff), var_r1);
         sub_DllColosseum_00000260(temp_r5, 3, 0, 2);
         sub_DllColosseum_00000270(sub_DllColosseum_00000268(temp_r5), 3, 3, 1);
         { s8 *at_2 = &M2C_FIELD(temp_r5, s8 *, 0xE1); *at_2 = 0; }

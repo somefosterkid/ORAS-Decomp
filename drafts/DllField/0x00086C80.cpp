@@ -39,6 +39,8 @@ static __forceinline void SetupModel(Unk_DllField_00086C80_Owner *const &self, U
 extern "C" void sub_DllField_00086C80(Unk_DllField_00086C80_Owner *self, Unk_DllField_00086C80_Res *res,
                                       Unk_sub_00374E7C *models, void *data, const s8 *count,
                                       Unk_sub_00374E7C *extra0, Unk_sub_00374E7C *extra1, Unk_sub_00374E7C *extra2) {
+  Unk_sub_00374E7C * extra2_l = extra2;
+  Unk_sub_00374E7C * extra0_l = extra0;
     sub_DllField_00000F68(&self->m_30, data);
     s32 num = *count;
     if (sub_DllField_00000F70(&self->m_30) != num + 1) {
@@ -46,12 +48,19 @@ extern "C" void sub_DllField_00086C80(Unk_DllField_00086C80_Owner *self, Unk_Dll
     }
     void *whole = sub_DllField_00000F80(&self->m_30, num);
     sub_DllField_00034FD8(self, res, (&models[num]), whole, 0, 0, 0, 0);
-    for (u32 i = 0; i < num; i++) {
-        Unk_DllField_00086C80_Owner * arg1_0 = self;
-        Unk_DllField_00086C80_Res * arg1_1 = res;
-        Unk_sub_00374E7C * arg1_5 = extra0;
-        Unk_sub_00374E7C * arg1_6 = extra1;
-        Unk_sub_00374E7C * arg1_7 = extra2;
-        SetupModel(arg1_0, arg1_1, &models[i], i, (&models[num]), arg1_5, arg1_6, arg1_7);
+    {
+        u32 i = 0;
+        if (i < num) {
+            for (;;) {
+                Unk_DllField_00086C80_Owner * arg1_0 = self;
+                Unk_DllField_00086C80_Res * arg1_1 = res;
+                Unk_sub_00374E7C * arg1_5 = extra0_l;
+                Unk_sub_00374E7C * arg1_6 = extra1;
+                Unk_sub_00374E7C * arg1_7 = extra2_l;
+                SetupModel(arg1_0, arg1_1, &models[i], i, (&models[num]), arg1_5, arg1_6, arg1_7);
+                i++;
+                if (!(i < num)) break;
+            }
+        }
     }
 }

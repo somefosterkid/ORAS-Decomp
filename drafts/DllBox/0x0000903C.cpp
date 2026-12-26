@@ -46,10 +46,8 @@ static __forceinline s32 KindOf(u32 id)
     return kind;
 }
 
-extern "C" s32 sub_DllBox_0000903C(Unk_DllBox153C8Menu *self)
-{
+static inline s32 Part_sub_DllBox_0000903C(Unk_DllBox153C8Menu *self, Unk_DllBox153C8State *state) {
     Unk_DllBox153C8View *current;
-    Unk_DllBox153C8State *state = &self->m_4;
     Unk_DllBox153C8View *view = self->m_50;
     switch (sub_DllBox_0001C81C(view->m_4)) {
     case 1:
@@ -61,19 +59,25 @@ extern "C" s32 sub_DllBox_0000903C(Unk_DllBox153C8Menu *self)
     case 4:
         if (state->m_1e < 0x1E) {
             Unk_DllBox153C8Ctx *ctx = view->m_0;
-            sub_DllBox_00000348(ctx->m_4, 2, 0x75, 0);
+            { s32 arg1_3 = 0; s32 arg1_2 = 0x75; s32 arg1_1 = 2; sub_DllBox_00000348(ctx->m_4, arg1_1, arg1_2, arg1_3); }
             sub_DllBox_00000350(ctx->m_4, 2, 0x75, 1, 1);
             sub_DllBox_00010FFC(view->m_0, view->m_8, state->m_1e, 0);
             Unk_DllBox153C8Menu * arg1_0 = self;
-            return WaitThen(arg1_0, view, 0x45);
+            return WaitThen(arg1_0, self->m_50, 0x45);
         }
         break;
     case 5:
         if (state->m_1e < 0x1E) {
-            sub_DllBox_00010FFC(view->m_0, view->m_8, state->m_1e, 0);
-            Unk_DllBox153C8Menu * arg4_0 = self;
-            { Unk_DllBox153C8View * *g_50 = &self->m_50; return WaitThen(arg4_0, (*g_50), 0x45); }
-}
+            {
+                u8 *g_1e = &state->m_1e;
+                sub_DllBox_00010FFC(view->m_0, view->m_8, (*g_1e), 0);
+                Unk_DllBox153C8Menu * arg4_0 = self;
+                {
+                    Unk_DllBox153C8View * *g_50 = &self->m_50;
+                    return WaitThen(arg4_0, (*g_50), 0x45);
+                }
+            }
+        }
         break;
     case 6:
         if (state->m_1e < 0x1E) {
@@ -81,16 +85,25 @@ extern "C" s32 sub_DllBox_0000903C(Unk_DllBox153C8Menu *self)
             s32 kept = 0;
             sub_DllBox_00000348(ctx->m_4, 2, 0x76, kept);
             sub_DllBox_00000350(ctx->m_4, 2, 0x76, 1, 1);
-            sub_DllBox_00010FFC(view->m_0, view->m_8, state->m_1e, 0);
-            return WaitThen(self, self->m_50, 0x46);
+            {
+                u8 *g_1e = &state->m_1e;
+                sub_DllBox_00010FFC(view->m_0, view->m_8, (*g_1e), 0);
+                return WaitThen(self, self->m_50, 0x46);
+            }
         }
         break;
     case 7:
         if (state->m_1e < 0x1E) {
-            sub_DllBox_00010FFC(view->m_0, view->m_8, state->m_1e, 0);
-            s32 arg2_2 = 0x46;
-            Unk_DllBox153C8Menu * arg3_0 = self;
-            return WaitThen(arg3_0, self->m_50, arg2_2);
+            {
+                u8 *g_1e = &state->m_1e;
+                sub_DllBox_00010FFC(view->m_0, view->m_8, (*g_1e), 0);
+                s32 arg2_2 = 0x46;
+                Unk_DllBox153C8Menu * arg3_0 = self;
+                {
+                    Unk_DllBox153C8View * *g_50 = &self->m_50;
+                    return WaitThen(arg3_0, (*g_50), arg2_2);
+                }
+            }
         }
         break;
     case 8:
@@ -109,17 +122,20 @@ extern "C" s32 sub_DllBox_0000903C(Unk_DllBox153C8Menu *self)
             }
             sub_DllBox_00010FFC(view->m_0, view->m_8, state->m_1e, 0);
             u32 index = sub_DllBox_00000358(view->m_4->m_18);
-            state->m_1e = index;
-            sub_DllBox_000177F0(self, state->m_20, (u8)index);
-            sub_DllBox_000122D0(self, 0, 0, -1);
-            return 0x3C;
+            {
+                u8 *g_1e = &state->m_1e;
+                (*g_1e) = index;
+                sub_DllBox_000177F0(self, state->m_20, (u8)index);
+                sub_DllBox_000122D0(self, 0, 0, -1);
+                return 0x3C;
+            }
         }
     case 9:
         {
             Unk_DllBox153C8Slot *slot = view->m_4;
             u32 text = sub_DllBox_00012334(slot, sub_DllBox_000001E0(slot->m_1c));
-            s32 next = 0x3A;
             current = self->m_50;
+            s32 next = 0x3A;
             sub_DllBox_000111F8(current->m_0, text);
             sub_DllBox_000001D0(0x60004, 0, -1, 0);
             self->m_40 = next;
@@ -144,4 +160,10 @@ extern "C" s32 sub_DllBox_0000903C(Unk_DllBox153C8Menu *self)
         return sub_DllBox_0001114C(self, 0x6E, 0x3B);
     }
     return 0x3A;
+}
+extern "C" s32 sub_DllBox_0000903C(Unk_DllBox153C8Menu *self)
+{
+  Unk_DllBox153C8Menu * self_l = self;
+    Unk_DllBox153C8State *state = &self_l->m_4;
+    return Part_sub_DllBox_0000903C(self_l, state);
 }

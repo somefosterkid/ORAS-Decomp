@@ -101,13 +101,13 @@ extern s32 data_DllStartMenu_00002084;
 extern s32 data_DllStartMenu_000020B4;
 extern s32 data_DllStartMenu_00002218;
 
-extern "C" u8 *sub_DllStartMenu_00001668(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
-    s32 arg1_c = arg1;
+extern "C" u8 *sub_DllStartMenu_00001668(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
+    
     s32 temp_r6;
     s32 var_r4;
     u8 *temp_r0;
     u8 *temp_r0_2;
-    temp_r0 = sub_DllStartMenu_000003E0(arg0, arg1_c, 0, 0);
+    temp_r0 = sub_DllStartMenu_000003E0(arg0, arg1, 0, 0);
     {
         s32 **at_0 = &M2C_FIELD(temp_r0, s32 **, 0);
         *at_0 = &data_DllStartMenu_00002218;
@@ -116,7 +116,7 @@ extern "C" u8 *sub_DllStartMenu_00001668(s32 arg0, s32 arg1, s32 arg2, s8 arg3) 
     temp_r0_2 = temp_r0 + 0x7C;
     M2C_FIELD(temp_r0, s32 **, 0x7C) = &data_005DF96C;
     {
-        s8 *at = &M2C_FIELD(temp_r0, s8 *, 0x80);
+        u8 *at = &M2C_FIELD(temp_r0, u8 *, 0x80);
         at[0] = 0;
         at[1] = 0;
         at[2] = 0;
@@ -129,9 +129,9 @@ extern "C" u8 *sub_DllStartMenu_00001668(s32 arg0, s32 arg1, s32 arg2, s8 arg3) 
     M2C_FIELD(temp_r0, s32 *, 0x88) = -1;
     M2C_FIELD(temp_r0_2, s32 *, 0x10) = -1;
     M2C_FIELD(temp_r0_2, f32 *, 0x18) = 0.0f;
-    M2C_FIELD(temp_r0_2, s8 *, 0x1C) = 0;
+    M2C_FIELD(temp_r0_2, u8 *, 0x1C) = 0;
     M2C_FIELD(temp_r0_2, s32 *, 0x20) = 0;
-    M2C_FIELD(temp_r0, s8 *, 0xAC) = arg3;
+    M2C_FIELD(temp_r0, u8 *, 0xAC) = arg3;
     {
         s32 *at_2 = &M2C_FIELD(temp_r0, s32 *, 0xB0);
         *at_2 = 0;
@@ -141,16 +141,18 @@ extern "C" u8 *sub_DllStartMenu_00001668(s32 arg0, s32 arg1, s32 arg2, s8 arg3) 
     M2C_FIELD(temp_r0_in, s32 *, 0xB4) = 0;
     M2C_FIELD(temp_r0_in, s32 *, 0xA8) = 0;
     const s32 &k = 1;
-    sub_DllStartMenu_000003E8(temp_r0_in, arg1_c, k);
+    sub_DllStartMenu_000003E8(temp_r0_in, arg1, k);
     const s32 &k_2 = 0;
-    const s32 &k_3 = 2;
     const s32 &k_4 = 2;
     const s32 &k_5 = 2;
     const s32 &k_6 = 0x26;
     const s32 &k_7 = 1;
     const s32 &k_8 = 0;
     const s32 &k_9 = 8;
-    sub_DllStartMenu_000003F0(temp_r0_in, arg1_c, 0, k_3, &data_DllStartMenu_00002084 - 0x3C, k_4, &data_DllStartMenu_00002084, k_5, 0x26, k_7, k_8, k_9);
+    {
+        s32 arg4_8 = 0x26;
+        sub_DllStartMenu_000003F0(temp_r0_in, arg1, 0, (const s32 &)2, (s32 *)((u8 *)(&data_DllStartMenu_00002084) - 0x3C), k_4, &data_DllStartMenu_00002084, k_5, arg4_8, k_7, k_8, k_9);
+    }
     sub_DllStartMenu_000003F8(M2C_FIELD(temp_r0_in, s32 *, 0x5C), 0, &data_DllStartMenu_000020B4, 1);
     sub_DllStartMenu_000003B8(M2C_FIELD(temp_r0_in, s32 *, 0x5C), 1, 0, 1, 1);
     sub_DllStartMenu_000003B8(M2C_FIELD(temp_r0_in, s32 *, 0x5C), 0, 5, 1, 1);

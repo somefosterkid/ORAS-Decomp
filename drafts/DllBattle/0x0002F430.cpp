@@ -126,6 +126,7 @@ static __forceinline bool Ask1(u32 i) {
 }
 
 static __forceinline u8 Step1(Unk_DllBattle_ActHost *host, u32 i, u8 *ids, Unk_DllBattle_PokeParam * *pokes, u32 count) {
+    u8 *ids_s = ids;
     {
         i = 0;
         do {
@@ -137,7 +138,7 @@ static __forceinline u8 Step1(Unk_DllBattle_ActHost *host, u32 i, u8 *ids, Unk_D
     for (i = 0; i < count; i++) {
         pokes[num] = sub_DllBattle_00076BF0(host->m_8, ids[i]);
         if (sub_DllBattle_0007A934(pokes[num], 0xD) != 0) {
-            ids[num] = ids[i];
+            ids_s[num] = ids_s[i];
             num++;
         }
     }

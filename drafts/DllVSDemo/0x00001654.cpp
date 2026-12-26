@@ -1,17 +1,29 @@
-//@flags: fpregO2
+//@flags: fpreg
 //! DllVSDemo:0x00001654 sub_DllVSDemo_00001654
 #include "types.h"
 #include "Vec3.h"
-struct V3 : public Vec3 { V3(const f32 &x_, const f32 &y_, const f32 &z_) { f32 z2 = z_; Set(x_, y_, z2); } };
-extern "C" int sub_DllVSDemo_00000320(u32, u32, const void *, Vec3 *);
-extern "C" void sub_DllVSDemo_00000328(u32, u32, u32);
-extern u8 data_DllVSDemo_000031C8[];
-extern "C" void sub_DllVSDemo_00001654(u32 param_1, u32 param_2, u32 param_3)
+#include "main/Unk_main_00361A5C.h"
+
+extern "C" s32 sub_DllVSDemo_00000310(u32 *guard);
+extern "C" void sub_DllVSDemo_00000318(u32 *guard);
+extern "C" void sub_DllVSDemo_00000320(Unk_main_Pair371E20 *pair, s32 index, const Unk_main_00361A5C_Param *param, const Unk_main_00361A5C_View *view);
+extern "C" void sub_DllVSDemo_00000328(void *obj, Unk_main_Pair371E20 *pair, s32 arg);
+extern Unk_main_00361A5C_View data_DllVSDemo_00000000[2];
+extern const Unk_main_00361A5C_Param data_DllVSDemo_000031C8;
+extern u32 data_DllVSDemo_0000503C;
+
+extern "C" void sub_DllVSDemo_00001654(void *self, void *obj, Unk_main_Pair371E20 *pair)
 {
-    static V3 tbl[6] = {
-        V3(0.0f, 0.0f, 500.0f), V3(0.0f, 1.0f, 0.0f), V3(0.0f, 0.0f, 0.0f),
-        V3(0.0f, 0.0f, 500.0f), V3(0.0f, 1.0f, 0.0f), V3(0.0f, 0.0f, 0.0f)};
-    sub_DllVSDemo_00000320(param_3, 0, data_DllVSDemo_000031C8, &tbl[0]);
-    sub_DllVSDemo_00000320(param_3, 1, data_DllVSDemo_000031C8, &tbl[3]);
-    sub_DllVSDemo_00000328(param_2, param_3, 0);
+    if (!(data_DllVSDemo_0000503C & 1) && sub_DllVSDemo_00000310(&data_DllVSDemo_0000503C)) {
+        data_DllVSDemo_00000000[0].m_eye.Set(0.0f, 0.0f, 500.0f);
+        data_DllVSDemo_00000000[0].m_up.Set(0.0f, 1.0f, 0.0f);
+        data_DllVSDemo_00000000[0].m_target.Set(0.0f, 0.0f, 0.0f);
+        data_DllVSDemo_00000000[1].m_eye.Set(0.0f, 0.0f, 500.0f);
+        data_DllVSDemo_00000000[1].m_up.Set(0.0f, 1.0f, 0.0f);
+        data_DllVSDemo_00000000[1].m_target.Set(0.0f, 0.0f, 0.0f);
+        sub_DllVSDemo_00000318(&data_DllVSDemo_0000503C);
+    }
+    sub_DllVSDemo_00000320(pair, 0, &data_DllVSDemo_000031C8, &data_DllVSDemo_00000000[0]);
+    sub_DllVSDemo_00000320(pair, 1, &data_DllVSDemo_000031C8, &data_DllVSDemo_00000000[1]);
+    sub_DllVSDemo_00000328(obj, pair, 0);
 }

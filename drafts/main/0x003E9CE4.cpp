@@ -52,6 +52,6 @@ extern "C" void sub_main_003E9CE4(Unk_003E9CE4_Owner *self, Unk_003E9CE4_Data *d
         } else {
             sub_00126174(0, 0, 0);
         }
-        self->m_18 = 1;
+        int const &c0 = 1; self->m_18 = c0;
     }
 }

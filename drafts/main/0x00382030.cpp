@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 
 extern "C" u8 *__aeabi_vec_ctor_nocookie_nodtor(...);
 extern "C" u8 *sub_main_0012BB30(...);
-extern "C" __softfp s32 sub_main_003730F0(u8 *, u8 *, s32, f32, s32, s32);
+extern "C" __softfp s32 sub_main_003730F0(u8 *, u8 *, s32, s32, s32, f32);
 extern "C" s32 sub_main_003794D0(u8 *, u8 *, s32);
 
 
@@ -102,8 +102,7 @@ static __forceinline u8 * Step1(s32 var_r1, s32 var_r3, u8 *temp_r2, u8 *var_r0)
     if (var_r0 != 0) {
             var_r0 = __aeabi_vec_ctor_nocookie_nodtor(var_r0, &sub_main_001C16E4, 0x40, 6);
             s32 zero = 0;
-            M2C_FIELD(var_r0, s32 *, 0x1C8) = zero;
-            M2C_FIELD(var_r0, s32 *, 0x1CC) = zero;
+            { s32 *rt_0 = &M2C_FIELD(var_r0, s32 *, 0x1c8); rt_0[0] = zero; rt_0[1] = zero; }
             {
                 s8 *at_3 = &M2C_FIELD(var_r0, s8 *, 0x1D0);
                 *at_3 = 0;
@@ -177,7 +176,7 @@ extern "C" __softfp void sub_main_00382030(u8 *arg0, u8 *arg1, s32 arg2, u8 *arg
         }
         M2C_FIELD(arg0, u8 **, 0x10) = temp_r0_3;
         s32 last = M2C_FIELD(arg3, s32 *, 0x10);
-        sub_main_003730F0(temp_r0_3, arg1, arg2, arg5, arg4, last);
+        sub_main_003730F0(temp_r0_3, arg1, arg2, arg4, last, arg5);
     }
 }
 

@@ -85,21 +85,23 @@ typedef s64 M2C_UNK64;
 extern "C" void sub_main_00125220(s64 *, s32);
 extern "C" void sub_main_00133878(s64 *);
 extern u8 data_006124E0[];
+static __forceinline void Piece1(s64 *twinVec) { sub_main_00133878(&twinVec[0]); }
 extern "C" void sub_main_00178848(s64 *out) {
     s64 twinVec[2];
-    if (M2C_FIELD(data_006124E0, u8 *, 0xb) != 0) {
+    u8 *table1 = data_006124E0;
+    if (M2C_FIELD(table1, u8 *, 0xb) != 0) {
         sub_main_00125220(&twinVec[1], 0);
-    } else if (M2C_FIELD(data_006124E0, u8 *, 0xa) != 0) {
-        sub_main_00133878(&twinVec[0]);
-        twinVec[1] = M2C_FIELD(data_006124E0, s64 *, 0x1e8) + twinVec[0];
+    } else if (M2C_FIELD(table1, u8 *, 0xa) != 0) {
+        Piece1(twinVec);
+        twinVec[1] = M2C_FIELD(table1, s64 *, 0x1e8) + twinVec[0];
     } else {
-        M2C_FIELD(data_006124E0, u8 *, 0xa) = 1;
+        M2C_FIELD(table1, u8 *, 0xa) = 1;
         s64 *twinVec_at = twinVec;
         sub_main_00133878(twinVec_at);
-        M2C_FIELD(data_006124E0, s64 *, 0x1e8) = 1 - twinVec[0];
+        M2C_FIELD(table1, s64 *, 0x1e8) = 1 - twinVec[0];
         twinVec[1] = 1;
     }
     s64 * out_l = out;
-    M2C_FIELD(data_006124E0, s64 *, 0x1e0) = twinVec[1];
+    M2C_FIELD(table1, s64 *, 0x1e0) = twinVec[1];
     *out_l = twinVec[1];
 }

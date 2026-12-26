@@ -6,8 +6,8 @@
 
 static __forceinline const Vec4 * Vec3Add(Vec3 *out, const Vec3 &u, Vec3 v) {
     f32 x = u.x + v.x;
-    f32 y = u.y + v.y;
     f32 z = u.z + v.z;
+    f32 y = u.y + v.y;
     out->x = x;
     out->y = y;
     out->z = z;
@@ -17,7 +17,7 @@ extern "C" {
 Unk_RailPoint *sub_main_004D5D90(Unk_main_vtable_005DF43C *self, u32 id, u32 group);
 Unk_RailNode *sub_main_004D7094(Unk_main_vtable_005DF43C *self, u32 id);
 void sub_main_004DBA6C(Unk_main_vtable_005DF43C *self, f32 *outX, f32 *outZ, u32 from, u32 to, f32 x, f32 z);
-void sub_main_004DBB54(Unk_main_vtable_005DF43C *self, Vec3 *out1, Vec3 *out2, Vec3 *out3, Vec3 *out4, Unk_RailRec *rec,
+s32 sub_main_004DBB54(Unk_main_vtable_005DF43C *self, Vec3 *out1, Vec3 *out2, Vec3 *out3, Vec3 *out4, Unk_RailRec *rec,
                        Unk_RailPoint *a, Unk_RailPoint *b, Unk_RailVal *val, f32 w, f32 z);
 void sub_main_003C9D78(Unk_RailNode *n0, Unk_RailPoint *n1, Unk_RailRec *rec, Vec3 *out, f32 range, f32 z, f32 w,
                        Vec3 *c, Vec3 *b, Vec3 *a);
@@ -59,8 +59,7 @@ extern "C" s32 sub_main_004DAF18(Unk_main_vtable_005DF43C *self, Vec3 *out1, Vec
         p.x = pos->x;
         p.y = pos->y;
         sub_main_004DBA6C(self, &p.w, &p.z, kind, kept1, pos->w, pos->z);
-        sub_main_004DBB54(self, out1, out2, out3, out4, rec1, a, b, val, p.w, p.z);
-        return 1;
+        return sub_main_004DBB54(self, out1, out2, out3, out4, rec1, a, b, val, p.w, p.z);
     } else {
         Unk_RailNode *n0;
         if (!GetNode(self, rec2->m_C, &n0)) {
@@ -91,11 +90,14 @@ extern "C" s32 sub_main_004DAF18(Unk_main_vtable_005DF43C *self, Vec3 *out1, Vec
         p.x = pos->x;
         p.y = pos->y;
         s32 kept1_in1 = kept1;
-        sub_main_004DBA6C(self, &p.w, &p.z, kind2, kept1_in1, pos->w, pos->z);
+        Unk_main_vtable_005DF43C * arg3_0 = self;
+        sub_main_004DBA6C(arg3_0, &p.w, &p.z, kind2, kept1_in1, pos->w, pos->z);
         Vec3 * arg1_9 = &a;
         sub_main_003C9D78(n0, n1, rec2, &d, range->m_4, p.z, p.w, &c, &b, arg1_9);
-        const Vec4 * r_ = Vec3Add(&d, d, val->m_8);
-        sub_main_003C8E84(self, r_, &d, &c, &b, &a);
+        Unk_RailVal * arg2_2 = val;
+        const Vec4 * r_ = Vec3Add(&d, d, arg2_2->m_8);
+        Vec3 * arg4_5 = &a;
+        sub_main_003C8E84(self, r_, &d, &c, &b, arg4_5);
         if (out1 != 0) {
             *out1 = a;
         }

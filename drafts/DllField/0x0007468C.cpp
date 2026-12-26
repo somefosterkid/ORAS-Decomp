@@ -58,9 +58,9 @@ extern "C" int sub_DllField_0007468C(FieldSlide *self, const FieldSlideHit *in, 
         Vec3 move[2];
         Vec3 pos;
         (self->*data_DllField_00141690.m_34)(kind, in, &pos, &move[0], &move[1]);
-        f32 tx = move[0].x + move[1].x;
         f32 ty = move[0].y + move[1].y;
-        f32 tz = move[0].z + move[1].z;
+        f32 tx = move[1].x + move[0].x;
+        f32 tz = move[1].z + move[0].z;
         f32 len = sqrtf(tx * tx + ty * ty + tz * tz);
         Vec3 v;
         if (Ask1(len)) {
@@ -76,7 +76,7 @@ extern "C" int sub_DllField_0007468C(FieldSlide *self, const FieldSlideHit *in, 
             void *found = sub_DllField_00062C58(self, self->m_34, self->m_c, dir, len * scale, &way, &surface, &ctx, &now.m_24, 0, &now.m_30, &order, 0);
             FieldSlideResolve resolve = data_DllField_00141690.m_2c;
             int result = (self->*resolve)(found, &ctx, surface, &now, dir2, 0, kind, &now, in);
-            if (retry != 0 && (result == 4 || result == 0x1c || result == 0x23)) {
+            if (retry != 0 && ((u16)result == 4 || result == 0x1c || result == 0x23)) {
                 if (now.m_4 != 0) {
                     now.m_4 = 0;
                 }
@@ -96,7 +96,7 @@ extern "C" int sub_DllField_0007468C(FieldSlide *self, const FieldSlideHit *in, 
                         way = n;
                     }
                     sub_DllField_00000E50(&way, &out->m_0);
-                    f32 r = scale / sqrtf(way.x * way.x + way.y * way.y + way.z * way.z);
+                    f32 r = scale / sqrtf((way.x * way.x) + (way.z * way.z) + (way.y * way.y));
                     way.x *= r;
                     way.y *= r;
                     way.z *= r;
@@ -136,8 +136,8 @@ extern "C" int sub_DllField_0007468C(FieldSlide *self, const FieldSlideHit *in, 
                         sub_DllField_00001F98(self->m_c, &target);
                         f32 l = sqrtf(size.x * size.x + size.y * size.y + size.z * size.z);
                         Vec3 grown;
-                        grown.x = out->m_8.x * l;
                         grown.y = out->m_8.y * l;
+                        grown.x = out->m_8.x * l;
                         grown.z = out->m_8.z * l;
                         sub_DllField_00000C68(self->m_c, &grown);
                         Vec3 zero;
@@ -174,5 +174,6 @@ extern "C" int sub_DllField_0007468C(FieldSlide *self, const FieldSlideHit *in, 
             return result;
         }
     }
-    return (kind == 1 || kind == 4 || kind == 0x11 || kind == 0x15 || kind == 0x16 || kind == 0x17 || kind == 0x1c || kind == 0x20 || kind == 0x23) ? kind : (kind == 0x18 || kind == 0x19) ? 0x15 : !((kind == 0x21)) ? 1 : 0x20;
+    s32 h0 = kind == 4;
+    return (kind == 1 || h0 || kind == 0x11 || kind == 0x15 || kind == 0x16 || kind == 0x17 || kind == 0x1c || kind == 0x20 || kind == 0x23) ? kind : (kind == 0x18 || kind == 0x19) ? 0x15 : !((kind == 0x21)) ? 1 : 0x20;
 }

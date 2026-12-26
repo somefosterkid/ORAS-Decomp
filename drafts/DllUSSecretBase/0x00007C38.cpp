@@ -2,6 +2,7 @@
 //! DllUSSecretBase:0x00007C38 sub_DllUSSecretBase_00007C38
 #include "types.h"
 #include "Unk_Rec8_DllUSSecretBase_00007B34.h"
+#include "DllUSSecretBase/Unk_SBSpin.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -83,12 +84,22 @@ extern "C" void sub_DllUSSecretBase_000001B0(u32 a, u32 b, u32 c);
 extern "C" u32 sub_DllUSSecretBase_00000338(u16 a0);
 extern "C" s32 sub_DllUSSecretBase_00007B34(Unk_Rec8_DllUSSecretBase_00007B34 *rec, u8 *src);
 extern "C" void sub_DllUSSecretBase_00007B48(s32 a0, u8 *a1, s32 a2, u8 **objs, u32 *count);
-
+static __forceinline s32 ActorKind(u8 *actor)
+{
+    if (M2C_FIELD(actor, u8 **, 0x44) == 0) {
+        sub_DllUSSecretBase_000001B0(0, 0, 0);
+        return 5;
+    }
+    return sub_DllUSSecretBase_00000338(M2C_FIELD(actor, u16 *, 4));
+}
 extern "C" s32 sub_DllUSSecretBase_00007C38(s32 arg0, u8 *arg1) {
-    u8 *objs[26];
     u32 count;
     u32 kind;
     u8 *first;
+    u32 i;
+    u8 *p;
+    u8 *y;
+    u8 *objs[26];
     if (sub_DllUSSecretBase_00010120(arg0, arg1) == 0) {
         return 3;
     }
@@ -106,8 +117,8 @@ extern "C" s32 sub_DllUSSecretBase_00007C38(s32 arg0, u8 *arg1) {
             return 3;
         }
         sub_DllUSSecretBase_00007B48(arg0, arg1, 1, objs, &count);
-        for (u32 i = 0; i < count; i++) {
-            u8 *p = M2C_FIELD(objs[i], u8 **, 4);
+        for (i = 0; i < count; i++) {
+            p = M2C_FIELD(objs[i], u8 **, 4);
             if (M2C_FIELD(p, u8 **, 0x44) == 0) {
                 sub_DllUSSecretBase_000001B0(0, 0, 0);
             } else if (sub_DllUSSecretBase_00000338(M2C_FIELD(p, u16 *, 4)) == 1) {
@@ -135,7 +146,6 @@ extern "C" s32 sub_DllUSSecretBase_00007C38(s32 arg0, u8 *arg1) {
     case 3:
         {
             Unk_Rec8_DllUSSecretBase_00007B34 rec;
-            u8 *y;
             sub_DllUSSecretBase_00007B48(arg0, arg1, 1, objs, &count);
             if (count != 0) {
             } else {
@@ -145,11 +155,7 @@ extern "C" s32 sub_DllUSSecretBase_00007C38(s32 arg0, u8 *arg1) {
                 return 3;
             }
             y = M2C_FIELD(objs[0], u8 **, 4);
-            if (M2C_FIELD(y, u8 **, 0x44) == 0) {
-                sub_DllUSSecretBase_000001B0(0, 0, 0);
-                return 3;
-            }
-            if (sub_DllUSSecretBase_00000338(M2C_FIELD(y, u16 *, 4)) != 2) {
+            if (ActorKind(y) != 2) {
                 return 3;
             }
             sub_DllUSSecretBase_00007B34(&rec, M2C_FIELD(arg1, u8 **, 4) + 0x3A);

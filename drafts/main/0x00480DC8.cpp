@@ -1,3 +1,4 @@
+//@flags: O2
 //! 0x00480DC8 sub_main_00480DC8
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -85,7 +86,7 @@ extern "C" s32 _ZdaPv(...);
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_main_0014EA9C(u32 a, u32 b, u32 c);
 extern "C" s32 sub_main_00397F0C(u8 *, s32, s32);
-extern "C" s32 sub_main_00481204(u8 *, s32, s32, s32);
+extern "C" s32 sub_main_00481204(u8 *, s32, s32, s32, s32);
 extern "C" s32 sub_main_004813AC(s32);
 
 
@@ -93,53 +94,62 @@ extern "C" s32 sub_main_004813AC(s32);
 
 
 
+static __forceinline s32 Piece1(s32 arg2) { return sub_main_004813AC(arg2); }
+static __forceinline void Piece2(u8 *arg0_c, s32 arg4, s32 arg2) { sub_main_00397F0C(arg0_c, arg4, arg2); }
 extern "C" void sub_main_00480DC8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 *temp_r1;
     s32 temp_r0;
     s32 temp_r7;
     u8 *arg0_c = arg0;
-    temp_r7 = sub_main_004813AC(arg2);
+    temp_r7 = Piece1(arg2);
     if (arg3 == 0) {
         if (arg2 == 0) {
-    temp_r0 = M2C_FIELD(arg0_c, s32 *, 0x160);
-    temp_r1 = M2C_FIELD((temp_r0 + (arg4 * 4)), s32 **, 0);
+            {
+                s32 rc = M2C_FIELD(arg0_c, s32 *, 0x160);
+                temp_r0 = rc;
+            }
+            temp_r1 = M2C_FIELD((temp_r0 + (arg4 * 4)), s32 **, 0);
             if (temp_r1 != 0) {
                 if (temp_r0 != 0) {
                     if (*temp_r1 != 0) {
-            _ZdaPv();
-            *M2C_FIELD((M2C_FIELD(arg0_c, s32 *, 0x160) + (arg4 * 4)), s32 **, 0) = 0;
-            if (M2C_FIELD((M2C_FIELD(arg0_c, s32 *, 0x160) + (arg4 * 4)), s32 *, 0) == 0) {
+                        _ZdaPv();
+                        *M2C_FIELD((M2C_FIELD(arg0_c, s32 *, 0x160) + (arg4 * 4)), s32 **, 0) = 0;
+                        if (M2C_FIELD((M2C_FIELD(arg0_c, s32 *, 0x160) + (arg4 * 4)), s32 *, 0) == 0) {
                             return;
-            }
-        }
-        _ZdlPv(M2C_FIELD((M2C_FIELD(arg0_c, s32 *, 0x160) + (arg4 * 4)), s32 *, 0));
-        M2C_FIELD((M2C_FIELD(arg0_c, s32 *, 0x160) + (arg4 * 4)), s32 *, 0) = 0;
+                        }
+                    }
+                    _ZdlPv(M2C_FIELD((M2C_FIELD(arg0_c, s32 *, 0x160) + (arg4 * 4)), s32 *, 0));
+                    M2C_FIELD((M2C_FIELD(arg0_c, s32 *, 0x160) + (arg4 * 4)), s32 *, 0) = 0;
                     return;
-    }
-    return;
+                }
+                return;
             }
             sub_main_00397F0C(arg0_c, arg4, arg2);
         } else {
             if (M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0), s32 (**)(u8 *, s32), 0xBC)(arg0_c, arg4) == 0) {
-    {
-        s8 sp0[20];
-        sp0[0] = 0;
-        M2C_FIELD(sp0, s32 *, 0x4) = 0;
-        M2C_FIELD(sp0, s32 *, 0xC) = 0;
-        M2C_FIELD(sp0, s32 *, 0x8) = arg1;
-        M2C_FIELD(sp0, s32 *, 0x10) = 0;
-        M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0), s32 (**)(u8 *, s32, s32, s8 *), 0xB8)(arg0_c, arg1, arg4, &sp0[0]);
-    }
+                {
+                    s8 sp0[20];
+                    sp0[0] = 0;
+                    M2C_FIELD(sp0, s32 *, 0x4) = 0;
+                    M2C_FIELD(sp0, s32 *, 0xC) = 0;
+                    M2C_FIELD(sp0, s32 *, 0x8) = arg1;
+                    M2C_FIELD(sp0, s32 *, 0x10) = 0;
+                    M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0), s32 (**)(u8 *, s32, s32, s8 *), 0xB8)(arg0_c, arg1, arg4, &sp0[0]);
+                }
             }
-    if (temp_r7 == 0) {
-                sub_main_00397F0C(arg0_c, arg4, arg2);
-            } else if (temp_r7 != 1) {
+            switch (temp_r7) {
+            case 0:
+                Piece2(arg0_c, arg4, arg2);
+                break;
+            case 1:
+                sub_main_00481204(arg0_c, arg1, arg2, arg3, arg4);
+                break;
+            default:
                 sub_main_0014EA9C(0, 0, 0);
-            } else {
-                sub_main_00481204(arg0_c, arg1, arg2, arg3);
-    }
-    }
+                break;
+            }
+        }
     } else {
-    sub_main_0014EA9C(0, 0, 0);
+        sub_main_0014EA9C(0, 0, 0);
     }
 }

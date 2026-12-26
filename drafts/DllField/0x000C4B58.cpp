@@ -35,7 +35,8 @@ extern "C" void sub_DllField_000C4B58(u8 *param_1)
     undefined4 uStack_2c;
     undefined4 uStack_28;
     undefined4 uStack_24;
-    uVar2 = sub_DllField_000005C8(*(undefined4 *)(param_1_c + 100));
+    undefined4 held1 = *(undefined4 *)(param_1_c + 100);
+    uVar2 = sub_DllField_000005C8(held1);
     uVar2_c = uVar2;
     uVar3 = sub_DllField_00000600(*(undefined4 *)(*(int *)(param_1_c + 0x18) + 0x24));
     uStack_44 = 0;
@@ -60,7 +61,8 @@ extern "C" void sub_DllField_000C4B58(u8 *param_1)
     uStack_38 = uStack_28;
     uStack_34 = uStack_24;
     uVar5 = *(uint *)(iVar4 + 0x1c);
-    sub_DllField_000051E0 (*(undefined4 *)(param_1_c + 0x3c),&uStack_40,*(undefined4 *)(iVar4 + 0x18), (uVar5 & 4) >> 2,0,(int)*(char *)(param_1_c + 0xc0),(uVar5 & 0x7fff) >> 7, (uVar5 & 0x7fffff) >> 0xf,(uVar5 & 0x40) >> 6,*(undefined2 *)(iVar4 + 0x20), *(undefined4 *)(param_1_c + 0xbc),param_1_c + 0x88,(uVar5 & 0x3f) >> 3);
+    u8 *param_1_c_60 = param_1_c + 0x60;
+    sub_DllField_000051E0 (*(undefined4 *)(param_1_c + 0x3c),&uStack_40,*(undefined4 *)(iVar4 + 0x18), (uVar5 & 4) >> 2,0,(int)*(char *)(param_1_c_60 + 0x60),(uVar5 & 0x7fff) >> 7, (uVar5 & 0x7fffff) >> 0xf,(uVar5 & 0x40) >> 6,*(undefined2 *)(iVar4 + 0x20), *(undefined4 *)(param_1_c_60 + 0x5C),param_1_c_60 + 0x28,(uVar5 & 0x3f) >> 3);
     return;
 }
 

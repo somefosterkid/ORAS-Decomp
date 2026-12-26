@@ -185,7 +185,7 @@ block_23:
     M2C_FIELD(self, u8 *, 0x20) = 0xCU;
     goto block_48;
 sw0_0:
-    temp_r0_3 = M2C_FIELD(self, u32 *, 0x560);
+    temp_r0_3 = M2C_FIELD(arg1, u32 *, 0x560);
     M2C_FIELD(self, u32 *, 0x560) = (u32) (temp_r0_3 + 1);
     if (!(temp_r0_3 < 0x78U)) {
         M2C_FIELD(self, u32 *, 0x560) = kept1;
@@ -220,7 +220,7 @@ sw0_5:
     sub_DllHologramMail_00008F60(self);
     goto block_48;
 sw0_4:
-    temp_r0_4 = M2C_FIELD(self, u32 *, 0x560);
+    temp_r0_4 = M2C_FIELD(arg1, u32 *, 0x560);
     M2C_FIELD(self, u32 *, 0x560) = (u32) (temp_r0_4 + 1);
     if (!(temp_r0_4 < 0x78U)) {
         M2C_FIELD(self, u32 *, 0x560) = kept1;

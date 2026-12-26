@@ -122,17 +122,17 @@ extern "C" void sub_DllUSSecretBase_00008688(u8 *self) {
     temp_r0 = M2C_FIELD(self, u8 ***, 0x9C);
     if (temp_r0 != 0) {
         M2C_FIELD(*temp_r0, s32 (**)(u8 **), 4)(temp_r0);
-        M2C_FIELD(self, u8 ***, 0x9C) = 0;
+        { u8 ***at_0 = &M2C_FIELD(self, u8 ***, 0x9C); *at_0 = 0; }
     }
     temp_r0_2 = M2C_FIELD(self, u8 ***, 0xA0);
     if (temp_r0_2 != 0) {
         M2C_FIELD(*temp_r0_2, s32 (**)(u8 **), 4)(temp_r0_2);
-        M2C_FIELD(self, u8 ***, 0xA0) = 0;
+        { u8 ***at_1 = &M2C_FIELD(self, u8 ***, 0xA0); *at_1 = 0; }
     }
     temp_r0_3 = M2C_FIELD(self, u8 ***, 0xA4);
     if (temp_r0_3 != 0) {
         M2C_FIELD(*temp_r0_3, s32 (**)(u8 **), 4)(temp_r0_3);
-        M2C_FIELD(self, u8 ***, 0xA4) = 0;
+        { u8 ***at_2 = &M2C_FIELD(self, u8 ***, 0xA4); *at_2 = 0; }
     }
     var_r5 = 0;
     var_r4 = (u8 ***) (self + 0xA8);
@@ -153,12 +153,12 @@ extern "C" void sub_DllUSSecretBase_00008688(u8 *self) {
                 temp_r0_5 = M2C_FIELD(temp_r6, u8 ***, 0x34);
                 if (temp_r0_5 != 0) {
                     M2C_FIELD(*temp_r0_5, s32 (**)(u8 **), 4)(temp_r0_5);
-                    M2C_FIELD(temp_r6, u8 ***, 0x34) = 0;
+                    { u8 ***at_3 = &M2C_FIELD(temp_r6, u8 ***, 0x34); *at_3 = 0; }
                 }
                 temp_r0_6 = M2C_FIELD(temp_r6, u8 ***, 0x38);
                 if (temp_r0_6 != 0) {
                     M2C_FIELD(*temp_r0_6, s32 (**)(u8 **), 4)(temp_r0_6);
-                    M2C_FIELD(temp_r6, u8 ***, 0x38) = 0;
+                    { u8 ***at_4 = &M2C_FIELD(temp_r6, u8 ***, 0x38); *at_4 = 0; }
                 }
                 u8 *temp_r6_s3C = temp_r6 + 0x3C;
                 var_r4_2 = (u8 ***) temp_r6_s3C;
@@ -175,7 +175,7 @@ extern "C" void sub_DllUSSecretBase_00008688(u8 *self) {
                 Unk_SBNode *nd = (Unk_SBNode *)temp_r6;
                 ResetNode(nd);
                 delete nd;
-                M2C_FIELD(temp_r8, u8 **, 0x38) = 0;
+                { u8 **at_5 = &M2C_FIELD(temp_r8, u8 **, 0x38); *at_5 = 0; }
             }
         }
     }

@@ -30,8 +30,9 @@ extern "C" void sub_DllStatus_000004D8(Unk_DllStatus_Draw57A8 *d, s32 a1);
 static __forceinline void SetRange(void *p, const s32 &a, const s32 &b) {
     sub_DllStatus_000003F0(p, a, b);
 }
+static __forceinline f32 Value1(f32 bottom_1, f32 top_1) { f32 r = ( 240.0f / ( bottom_1 - top_1 ) ) * 200.0f; return r; }
 static __forceinline f32 Scale(f32 top, f32 bottom) {
-    return (240.0f / (bottom - top)) * 200.0f;
+    return Value1(bottom, top);
 }
 static __forceinline void Step1(Unk_DllStatus_Obj57A8 * &self, void *heap, s32 arg3) {
     Unk_DllStatus_Win57A8 *win = static_cast<Unk_DllStatus_Win57A8 *>(sub_DllStatus_000002F8(sizeof(Unk_DllStatus_Win57A8), heap));
@@ -47,8 +48,8 @@ extern "C" void sub_DllStatus_000057A8(Unk_DllStatus_Obj57A8 *self, void *heap, 
     Vec3 top;
     self->m_1c = sub_DllStatus_000004A8(arg5, 0);
     sub_DllStatus_000002F0(&self->m_14, heap_self);
-    sub_DllStatus_000003E8(self, heap_self, arg2, arg4, 1, data_DllStatus_000103E4 + 0x8D0, 3, data_DllStatus_00010CF0, 1,
-                           data_DllStatus_000103E4, 4);
+    s32 arg4_in = arg4;
+    sub_DllStatus_000003E8(self, heap_self, arg2, arg4_in, 1, data_DllStatus_000103E4 + 0x8D0, 3, data_DllStatus_00010CF0, 1, data_DllStatus_000103E4, 4);
     s32 b = data_DllStatus_00015530[8];
     s32 a = data_DllStatus_00015530[3];
     SetRange(sub_DllStatus_00000348(self), a, b);
@@ -62,7 +63,7 @@ extern "C" void sub_DllStatus_000057A8(Unk_DllStatus_Obj57A8 *self, void *heap, 
     s32 res = data_DllStatus_00000000[4];
     Unk_DllStatus_Draw57A8 *draw = static_cast<Unk_DllStatus_Draw57A8 *>(sub_DllStatus_000002F8(sizeof(Unk_DllStatus_Draw57A8), heap_self));
     if (draw) {
-        draw = sub_DllStatus_000004B0(draw, arg4);
+        draw = sub_DllStatus_000004B0(draw, arg4_in);
     }
     self->m_1cc = draw;
     sub_DllStatus_000004B8(draw, heap_self, res, 1);

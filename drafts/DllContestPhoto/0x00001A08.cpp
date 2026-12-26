@@ -34,8 +34,9 @@ static __forceinline void CopyRotated(u32 *dst, const u32 *src, u32 width, u32 h
 {
     if (src) {
         const u32 total = width * height;
+        u32 srcStride_in = srcStride;
         for (u32 y = 0; y < width; y++) {
-            const u32 *row = src + (y + srcTop) * srcStride;
+            const u32 *row = src + (y + srcTop) * srcStride_in;
             for (u32 x = 0; x < height; x++) {
                 dst[total - (x * width + (width - y))] = row[x];
             }
@@ -48,7 +49,7 @@ extern "C" void sub_DllContestPhoto_00001A08(Unk_DllContestPhoto_Work_00001A08 *
     Unk_main_Heap *tempHeap;
     sub_DllContestPhoto_00000620(self->m_5c, sizeof(Unk_DllContestPhoto_Record));
     Unk_DllContestPhoto_Trainer *trainer = &sub_DllContestPhoto_000003E0()->m_1c->m_0->m_129a0;
-    Unk_main_vtable_005DE3BC name(0xD, self->m_34);
+    { Unk_main_Heap * *g_34 = &self->m_34; Unk_main_vtable_005DE3BC name(0xD, (*g_34));
     sub_DllContestPhoto_00000630(trainer, &name);
     Unk_DllContestPhoto_Time time;
     sub_DllContestPhoto_00000638(&time);
@@ -75,7 +76,12 @@ extern "C" void sub_DllContestPhoto_00001A08(Unk_DllContestPhoto_Work_00001A08 *
     tempHeap = self->m_38;
     void *image = sub_DllContestPhoto_00000598(tempHeap, sub_DllContestPhoto_000006B8(sub_DllContestPhoto_000006B0(), 0x8058, 400, 240), 0x10);
     const s32 &k = 256;
-    CopyRotated(static_cast<u32 *>(image), self->m_28, 400, 0x100, k, 112);
+    {
+        s32 arg1_2 = 400;
+        s32 arg1_3 = 0x100;
+        s32 arg1_5 = 0xF0;
+        CopyRotated(static_cast<u32 *>(image), self->m_28, arg1_2, arg1_3, k, arg1_5);
+    }
     Unk_DllContestPhoto_Jpeg *jpeg = new (heap) Unk_DllContestPhoto_Jpeg;
     u32 workSize = sub_DllContestPhoto_000005A0(0);
     void *work = sub_DllContestPhoto_00000598(tempHeap, workSize, 0x80);
@@ -85,5 +91,5 @@ extern "C" void sub_DllContestPhoto_00001A08(Unk_DllContestPhoto_Work_00001A08 *
     sub_DllContestPhoto_000003A8(work);
     delete jpeg;
     sub_DllContestPhoto_000003A8(image);
-    sub_DllContestPhoto_000006C0(&time);
+    sub_DllContestPhoto_000006C0(&time); }
 }

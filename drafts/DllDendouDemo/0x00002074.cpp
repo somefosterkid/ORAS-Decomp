@@ -128,9 +128,13 @@ extern "C" void sub_DllDendouDemo_00002074(u8 *arg0, u8 *arg1) {
         sub_DllDendouDemo_000004A0(&sp0, &sp4, scale * M2C_FIELD(arg1, f32 *, 0x2C));
         obj = M2C_FIELD(arg1, u8 **, 0xC);
         f32 ahead = M2C_FIELD(arg1, f32 *, 0x1C);
-        M2C_FIELD((obj + 0x228), f32 *, 0x0) = (f32) (M2C_FIELD(arg1, f32 *, 0x14) + sp0);
-        M2C_FIELD((obj + 0x228), f32 *, 0x4) = (f32) (M2C_FIELD(arg1, f32 *, 0x4) + var_s16);
-        M2C_FIELD((obj + 0x228), f32 *, 0x8) = (f32) (ahead + sp4);
+        f32 part0 = (f32) (M2C_FIELD(arg1, f32 *, 0x14) + sp0);
+        f32 part1 = (f32) (M2C_FIELD(arg1, f32 *, 0x18) + var_s16);
+        f32 part2 = (f32) (ahead + sp4);
+        u8 *base1 = obj + 0x228;
+        M2C_FIELD(base1, f32 *, 0x0) = part0;
+        M2C_FIELD(base1, f32 *, 0x4) = part1;
+        M2C_FIELD(base1, f32 *, 0x8) = part2;
         M2C_FIELD(obj, Unk_DllDendouDemo_Obj337 *, 0).Set337(1);
         obj = M2C_FIELD(arg1, u8 **, 0xC);
         u8 * obj_in = obj;

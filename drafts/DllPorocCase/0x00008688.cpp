@@ -145,7 +145,7 @@ extern "C" void sub_DllPorocCase_00008688(u8 *arg0) {
         case 4:
             goto sw0_4;
         }
-sw0_0:
+sw0_0: ;
     }
 block_2:
     return;
@@ -154,8 +154,8 @@ sw0_1:
         if (sub_DllPorocCase_000001E4(&data_DllPorocCase_000149D4) == 0) {
             goto block_11;
         }
-        s8 kept = 0;
-        M2C_FIELD(&data_DllPorocCase_00000000, s8 *, 0x14) = kept;
+        s32* p_data_DllPorocCase_0000000010 = &data_DllPorocCase_00000000;
+        M2C_FIELD(&(*p_data_DllPorocCase_0000000010), s8 *, 0x14) = 0;
         sub_DllPorocCase_000001EC(&data_DllPorocCase_000149D4);
     }
 block_11:
@@ -167,9 +167,12 @@ block_11:
     s32 word4 = (s32) (zero);
     M2C_FIELD(&data_DllPorocCase_00000000, s32 *, 0x10) = word0;
     M2C_FIELD(&data_DllPorocCase_00000000, u8 **, 0) = word1;
-    M2C_FIELD(&data_DllPorocCase_00000000, s32 *, 4) = word2;
-    M2C_FIELD(&data_DllPorocCase_00000000, s32 *, 8) = word3;
-    M2C_FIELD(&data_DllPorocCase_00000000, s32 *, 0xC) = word4;
+    {
+        s32 *rt_0 = &M2C_FIELD(&data_DllPorocCase_00000000, s32 *, 4);
+        rt_0[0] = word2;
+        rt_0[1] = word3;
+        rt_0[2] = word4;
+    }
     var_r0 = sub_DllPorocCase_000001AC(0xB8, M2C_FIELD(arg0, void **, 0x78));
     if (!(var_r0 == 0)) {
         var_r0 = sub_DllPorocCase_000027E0(var_r0, arg0 + 0x74, &data_DllPorocCase_00000000);

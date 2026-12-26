@@ -4,6 +4,7 @@
 extern "C" void sub_DllKawaigari_000001C8();
 // copies the (2*halfW+1) x (2*halfH+1) window of the 16-bit plane around (x, y) (1/128 units, y up) into diff
 // and its 2D running sum of absolute values into sum; out-of-image pixels read 0 and the result is then -1
+static __forceinline s16 Value1(s32 originy24_1, s32 y_1) { s16 r = originy24_1 - 1 - ( ( s16 ) ( y_1 + 0x40 ) >> 7 ); return r; }
 extern "C" s32 sub_DllKawaigari_0000E66C(const Unk_DllKawaigari_GreyImage *img, s16 x, s16 y, s32 halfW, s32 halfH,                                          Unk_DllKawaigari_DiffProfile *diff, Unk_DllKawaigari_SumProfile *sum) {
     const s16 *plane;
     s32 x1;
@@ -26,7 +27,7 @@ extern "C" s32 sub_DllKawaigari_0000E66C(const Unk_DllKawaigari_GreyImage *img, 
     s32 h;
     s16 *d;
     s32 acc;
-    s32 skip;
+    s16 skip;
     const s16 *src;
     const s32 *above;
     u16 m;
@@ -34,16 +35,17 @@ extern "C" s32 sub_DllKawaigari_0000E66C(const Unk_DllKawaigari_GreyImage *img, 
     s32 yy;
     s32 xx;
     s32 j;
-    halfW_c = halfW;
     oy = img->m_originY24;
     ret = 0;
     height = img->m_height18;
     width = img->m_width14;
     plane = img->m_plane4;
+    halfW_c = halfW;
     stride = img->m_stride1C;
+    s16 arg1_1 = y;
     ox = img->m_originX20;
     cx = ((s16)(x + 0x40) >> 7) + img->m_originX20;
-    cy = img->m_originY24 - 1 - ((s16)(y + 0x40) >> 7);
+    cy = Value1(img->m_originY24, arg1_1);
     x1 = cx + halfW_c;
     x0 = cx - halfW_c;
     y0 = cy - halfH;

@@ -40,23 +40,9 @@ struct SlotTable {
     s32 m_tail;             // 0xA10
 };
 
-extern "C" SlotTable *sub_main_003EDA24(SlotTable *self, s32 arg1, s32 arg2) {
-    SlotTable * self_l = self;
-    self_l->m_vtbl = &data_005DEDE0;
-    self_l->m_count = arg2;
-    self_l->m_buf = 0;
-    self_l->m_buf = sub_main_0012BAFC(arg1, arg2 * 0x14);
-    SlotTable *p = self_l;
-    s32 i = 0;
-    u32 cnt = 0;
-    do {
-        cnt += 2;
-        s32 j = i + 1;
-        p->m_slots[i].m_link = -1;
-        i = j + 1;
-        p->m_slots[j].m_link = -1;
-    } while (cnt < 0x20U);
-    u32 k = 0;
+static inline void Part_sub_main_003EDA24(SlotTable *p) {
+    int kHeld0 = 0;
+    u32 k = kHeld0;
     p->m_head = 0;
     do {
         ClearRec *r = &p->m_rec[k];
@@ -66,8 +52,30 @@ extern "C" SlotTable *sub_main_003EDA24(SlotTable *self, s32 arg1, s32 arg2) {
         r->m_b = 0;
         r->m_c = 0;
     } while (k < 0x20U);
-    p->m_vtbl = &data_005DF43C;
-    p->m_tail = 0;
+}
+static __forceinline void Step1(SlotTable *p, s32 i, u32 cnt) {
+    do {
+        cnt += 2;
+        s32 j = i + 1;
+        p->m_slots[i].m_link = -1;
+        i = j + 1;
+        p->m_slots[j].m_link = -1;
+    } while (cnt < 0x20U);
+}
+extern "C" SlotTable *sub_main_003EDA24(SlotTable *self, s32 arg1, s32 arg2) {
+    SlotTable * self_l = self;
+    self_l->m_vtbl = &data_005DEDE0;
+    self_l->m_count = arg2;
+    self_l->m_buf = 0;
+    self_l->m_buf = sub_main_0012BAFC(arg1, arg2 * 0x14);
+    SlotTable *p = self_l;
+    SlotTable * p_self = p;
+    SlotTable *p_s = p_self;
+    s32 i = 0;
+    u32 cnt = 0;
+    Step1(p, i, cnt);
+    Part_sub_main_003EDA24(p_self);
+    p_s->m_vtbl = &data_005DF43C;
+    p_s->m_tail = 0;
     return self_l;
-    return p;
 }

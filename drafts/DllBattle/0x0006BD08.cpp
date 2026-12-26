@@ -36,5 +36,5 @@ extern "C" bool sub_DllBattle_0006BD08(Unk_DllBattle_Self_6BD08 *self, Unk_DllBa
             changed = 1;
         }
     }
-    return changed != 0;
+    if (changed != 0) return 1; return 0;
 }

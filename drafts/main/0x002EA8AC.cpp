@@ -5,7 +5,7 @@
 nw::gfx::ParticleSetDtorView::~ParticleSetDtorView() {
     for (ParticleSetWorkA *it = m_WorkA.m_Elements, *end = m_WorkA.m_End; end != it; ++it) {
         if (it->m_IsAllocated) {
-            m_Allocator->Free(it->m_Memory);
+            m_Allocator->Free(it);
             it->m_Memory = 0;
         }
     }

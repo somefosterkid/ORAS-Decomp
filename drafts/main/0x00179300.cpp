@@ -1,4 +1,4 @@
-//@flags: fpreg
+//@flags: fpregO2
 //! 0x00179300 sub_main_00179300
 #include "types.h"
 /*
@@ -77,14 +77,14 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-extern "C" void sub_main_0018328C(u8 **out, u8 *base, u8 **key, u8 *head);
 extern "C" void sub_main_001838EC(u32 *out, u8 *base, u8 **a, u8 **b);
-
+extern "C" s32 sub_main_0018328C(u8 * *, u8 *, u8 * *, u8 *, u8 *);
 extern "C" void sub_main_00179300(u8 *arg0, u32 arg1) {
     u32 sp14;
     u8 *sp0;
     u8 *sp4;
     u8 *sp10;
+    u8 *g_4;
     u8 *head = M2C_FIELD(arg0, u8 **, 0x30);
     u8 *node = M2C_FIELD(head, u8 **, 4);
     u8 *lo = head;
@@ -102,11 +102,11 @@ extern "C" void sub_main_00179300(u8 *arg0, u32 arg1) {
         lo = head;
     }
     sp0 = lo;
-    u8 * val_2 = arg0 + 0x20;
-    sub_main_0018328C(&sp4, val_2, &sp0, head);
+    u8 *val_2 = arg0 + 0x20;
+    sub_main_0018328C(&sp4, val_2, &sp0, head, sp0);
     u8 *hi2 = M2C_FIELD(arg0, u8 **, 0x4C);
-    u8 * arg0_in = arg0;
-    u8 * hi2_in = hi2;
+    u8 *arg0_in = arg0;
+    u8 *hi2_in = hi2;
     node = M2C_FIELD(hi2_in, u8 **, 4);
     u8 *lo2 = hi2;
     if (node != 0) {
@@ -139,6 +139,8 @@ extern "C" void sub_main_00179300(u8 *arg0, u32 arg1) {
             sp10 = hi;
         }
     }
-    u8 * val = arg0_in + 0x3C;
-    sub_main_001838EC(&sp14, val, &sp4, &sp10);
+    u8 *val = arg0_in + 0x3C;
+    u32 * arg2_0 = &sp14;
+    u8 ** arg2_3 = &sp10;
+    sub_main_001838EC(arg2_0, val, &sp4, arg2_3);
 }

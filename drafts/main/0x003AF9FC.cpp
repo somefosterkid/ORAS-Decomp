@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x003AF9FC sub_main_003AF9FC
 #include "types.h"
 #include <stddef.h>
@@ -52,7 +51,10 @@ extern "C" s32 sub_main_003AF9FC(Unk_main_AnimTracks *self, const u16 *file, s32
             }
         }
         s32 alignment = sizeof(f32);
-        values = reinterpret_cast<const f32 *>(AlignPointer(p, alignment));
+        {
+            const f32 * rc = reinterpret_cast<const f32 *>(AlignPointer(p, alignment));
+            values = rc;
+        }
     } else {
         Unk_main_AnimTrack *tracks = self->m_tracks;
         const u16 *frames = reinterpret_cast<const u16 *>(AlignPointer(p, 2));
@@ -61,9 +63,9 @@ extern "C" s32 sub_main_003AF9FC(Unk_main_AnimTracks *self, const u16 *file, s32
                 u32 keys = *frames++;
                 const u16 *list = frames;
                 tracks[i].m_keyCount = keys;
+                frames += keys;
                 tracks[i].m_frames = list;
                 tracks[i].m_keyIndex = 0;
-                frames += keys;
             }
         }
         values = reinterpret_cast<const f32 *>(AlignPointer(reinterpret_cast<const u8 *>(frames), 4));

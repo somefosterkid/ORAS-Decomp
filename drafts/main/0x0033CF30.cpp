@@ -106,22 +106,25 @@ typedef unsigned long long ulonglong;
 typedef long long longlong;
 typedef unsigned long long undefined8;
 extern "C" void sub_main_0033CF30(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 arg2_c = arg2;
     Vec3 sp0;
     Vec3 spC;
     u8 *temp_r1;
+    u8 *temp_r1_c;
     u8 *temp_r0;
     u8 *var_r4;
 
-    sub_main_004C9138(arg1, arg2);
+    sub_main_004C9138(arg1, arg2_c);
     s32 arg1_s = arg1;
-    { u8 * rc = sub_main_004C9138(arg1_s, arg2); var_r4 = rc; }
+    { u8 * rc = sub_main_004C9138(arg1_s, arg2_c); var_r4 = rc; }
   temp_r1 = sub_main_004C8C24(arg1_s);
+  temp_r1_c = temp_r1;
     temp_r0 = var_r4 + 0x28;
     sp0 = M2C_FIELD(var_r4, Vec3 *, 0x28);
     for (;;) {
     var_r4 = M2C_FIELD(var_r4, u8 **, 0xC);
     if (!(var_r4 == 0)) {
-      if (var_r4 == temp_r1) goto block_4;
+      if (var_r4 == temp_r1_c) goto block_4;
       goto block_5;
     }
 block_4:

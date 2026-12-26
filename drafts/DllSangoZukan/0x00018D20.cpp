@@ -41,8 +41,8 @@ extern "C" undefined4 sub_DllSangoZukan_00018D20(u8 *param_1,undefined4 *param_2
     }
     puVar6 = *(undefined4 **)(*(int *)(param_1 + 0x20) + 4);
     while (puVar6 != (undefined4 *)0x0) {
-        iVar1 = sub_DllSangoZukan_000009D8(puVar6,param_2_c);
         undefined4 *param_2_c_in1 = param_2_c;
+        iVar1 = sub_DllSangoZukan_000009D8(puVar6,param_2_c);
         if ((iVar1 != 0) && (puVar6[3] == param_2_c_in1[3])) {
             if (puVar6 == (undefined4 *)0x0 || *(byte *)(puVar6 + 6) == 3) {
                 break;

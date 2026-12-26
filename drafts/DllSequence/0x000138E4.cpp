@@ -14,6 +14,7 @@ extern int data_00013A70;
 static inline char ihget_equence_000138E4_0_c(u8 * p) { return *(char *)(p + 0x28); }
 static inline int ihget_equence_000138E4_1_c(u8 * p) { return *(int *)(p + 0xc); }
 static inline int ihget_equence_000138E4_2_c(u8 * p) { return *(int *)(p + 0x1c); }
+static __forceinline bool Same1(Unk_DllSequence_flow_00013770_A0 *param_1_s, int iVar3) { u32 lhs = *(int *)(ihget_equence_000138E4_1_c(((u8 *)param_1_s)) + 0x2d8); u32 rhs = iVar3; return lhs == rhs; }
 extern "C" undefined4 sub_DllSequence_000138E4(Unk_DllSequence_flow_00013770_A0 *param_1)
 {
     Unk_DllSequence_flow_00013770_A0 *param_1_s = param_1;
@@ -41,7 +42,7 @@ extern "C" undefined4 sub_DllSequence_000138E4(Unk_DllSequence_flow_00013770_A0 
                     if (iVar1 == iVar2) {
                         (**(code **)(obj[0] + 0x20))(obj);
                     }
-                    if (*(int *)(ihget_equence_000138E4_1_c(((u8 *)param_1_s)) + 0x2d8) == iVar3) {
+                    if (Same1(param_1_s, iVar3)) {
                         int * piVar2_t77 = piVar2_in;
                         (**(code **)(piVar2_t77[-1] + 0x2c))(piVar2_t77 + -1);
                         int * piVar2_in_t33 = piVar2_in;
@@ -67,8 +68,7 @@ extern "C" undefined4 sub_DllSequence_000138E4(Unk_DllSequence_flow_00013770_A0 
             *(int *)(ihget_equence_000138E4_1_c(((u8 *)param_1_s)) + 0x2d8) = iVar4;
         }
         if (*(int *)(ihget_equence_000138E4_1_c(((u8 *)param_1_s)) + 0x2d8) + -1 != *piVar5) {
-            s32 kept = 0;
-            sub_DllSequence_00000220(kept, kept, kept);
+            sub_DllSequence_00000220(0, 0, 0);
             *(int *)(ihget_equence_000138E4_1_c(((u8 *)param_1_s)) + 0x2d8) = iVar6;
         }
         return 0;

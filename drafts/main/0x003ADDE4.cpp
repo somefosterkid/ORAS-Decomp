@@ -27,7 +27,7 @@ static __forceinline f32 *BlendKey(f32 w, f32 *next, f32 *key) {
     return next;
 }
 
-static __forceinline void CopyVec(Vec3 *d, const Vec3 *s) {
+static __forceinline void CopyVec(Vec3 *d, const Vec3 *const &s) {
     d->x = s->x;
     d->y = s->y;
     d->z = s->z;
@@ -70,8 +70,8 @@ static __forceinline void BlendRotation(Mtx34 *const &out, const Mtx34 *a, const
 }
 
 extern "C" f32 *sub_main_003ADDE4(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, u8 *keys, s32 count) {
-    f32 *key = reinterpret_cast<f32 *>(keys + 8);
     f32 *next = reinterpret_cast<f32 *>(self->m_2C);
+    f32 *key = reinterpret_cast<f32 *>(keys + 8);
     if (next != 0) {
         next += 2;
     }
@@ -80,10 +80,13 @@ extern "C" f32 *sub_main_003ADDE4(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, u8
     {
         f32 w = self->m_20;
         if (next != 0 && w != 0.0f && w < 0.500001f) {
-            f32 whole;
-            Unk_Updater3AF * self_in = self;
-            t = sub_main_004F4520(&whole, self_in->m_14);
-            interp = fabsf(t) > data_005A4300[4];
+            {
+                f32 whole;
+                Unk_Updater3AF * self_in = self;
+                t = sub_main_004F4520(&whole, self_in->m_14);
+            }
+            f32 held1 = data_005A4300[4];
+            interp = fabsf(t) > held1;
         }
         for (s32 i = 0; i < count; i++) {
             if (*key == 1e38f) {
@@ -108,44 +111,48 @@ extern "C" f32 *sub_main_003ADDE4(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, u8
                     key += 3;
                 }
             }
-            f32 rx = *key;
-            if (rx == 1e38f) {
-                key++;
-                CopyVec(&node->m_94, &node->m_88);
-                if (interp) {
-                    next++;
-                }
-            } else {
-                {
-                    if (!interp) {
-                        node->m_94 = *reinterpret_cast<Vec3 *>(key);
-                    } else {
-                        Mtx34 out;
-                        Mtx34 a;
-                        Mtx34 b;
-                        MakeRotation(&a, rx, key[1], key[2]);
-                        MakeRotation(&b, next[0], next[1], next[2]);
-                        f32 t_in = t;
-                        BlendRotation(&out, &a, &b, t_in);
-                        f32 m20 = out.m[2][0];
-                        if (m20 >= 0.999999f) {
-                            f32 r = Atan2Rad(-out.m[0][1], out.m[1][1]);
-                            node->m_94.y = -1.5707964f;
-                            node->m_94.z = 0.0f;
-                            node->m_94.x = r;
-                        } else if (m20 <= -0.999999f) {
-                            f32 r = Atan2Rad(out.m[0][1], out.m[1][1]);
-                            node->m_94.y = 1.5707964f;
-                            node->m_94.z = 0.0f;
-                            node->m_94.x = r;
-                        } else {
-                            node->m_94.x = ((f32) Atan2Rad(out.m[2][1], out.m[2][2]));
-                            node->m_94.y = sub_main_004F35DC(-m20);
-                            node->m_94.z = Atan2Rad(out.m[1][0], out.m[0][0]);
-                        }
-                        next += 3;
+            {
+                f32 rx = *key;
+                if (rx == 1e38f) {
+                    key++;
+                    CopyVec(&node->m_94, &node->m_88);
+                    if (interp) {
+                        next++;
                     }
-                    key += 3;
+                } else {
+                    {
+                        if (!interp) {
+                            node->m_94 = *reinterpret_cast<Vec3 *>(key);
+                            key += 3;
+                        } else {
+                            Mtx34 out;
+                            Mtx34 a;
+                            Mtx34 b;
+                            MakeRotation(&a, rx, key[1], key[2]);
+                            MakeRotation(&b, next[0], next[1], next[2]);
+                            f32 t_in = t;
+                            f32 arg1_3 = t_in;
+                            BlendRotation(&out, &a, &b, arg1_3);
+                            f32 m20 = out.m[2][0];
+                            if (m20 >= 0.999999f) {
+                                f32 r = Atan2Rad(-out.m[0][1], out.m[1][1]);
+                                node->m_94.y = -1.5707964f;
+                                node->m_94.z = 0.0f;
+                                node->m_94.x = r;
+                            } else if (m20 <= -0.999999f) {
+                                f32 r = Atan2Rad(out.m[0][1], out.m[1][1]);
+                                node->m_94.y = 1.5707964f;
+                                node->m_94.z = 0.0f;
+                                node->m_94.x = r;
+                            } else {
+                                node->m_94.x = ((f32) Atan2Rad(out.m[2][1], out.m[2][2]));
+                                node->m_94.y = sub_main_004F35DC(-m20);
+                                node->m_94.z = Atan2Rad(out.m[1][0], out.m[0][0]);
+                            }
+                            next += 3;
+                            key += 3;
+                        }
+                    }
                 }
             }
             if (*key == 1e38f) {

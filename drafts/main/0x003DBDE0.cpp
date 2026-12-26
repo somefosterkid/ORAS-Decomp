@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x003DBDE0 sub_main_003DBDE0
 #include "types.h"
 #include "HeapNew.h"
@@ -93,7 +92,7 @@ extern "C" s32 **sub_main_001235A8(u32 size, void* heap);
 extern "C" Unk_main_Heap *sub_main_0012BC9C(void* a0);
 extern "C" s32 **sub_main_001E7D04(s32 **);
 extern "C" s32 sub_main_003AB610(u8 *, s32 **);
-extern "C" s32 sub_main_003D450C(u8);
+extern "C" s32 sub_main_003D450C(u8, s32);
 extern "C" s32 sub_main_003D4600(void);
 extern "C" s32 sub_main_003FF4A0(s32, s32);
 extern "C" s32 sub_main_004EB01C(s32 *);
@@ -128,34 +127,38 @@ extern "C" s32 sub_main_003DBDE0(u8 *arg0, u8 *arg1) {
     u8 var_r0;
     u8 *temp_r6_3;
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x18);
-    if (temp_r0 == 0) {
-        temp_r6 = M2C_FIELD(arg1, s32 **, 0x1C);
+    switch (temp_r0) {
+    case 0:
+        {
+        { s32 * rc = M2C_FIELD(arg1, s32 **, 0x1C); temp_r6 = rc; }
         M2C_FIELD(arg0, u8 **, 0x1C) = arg1;
         M2C_FIELD(arg0, s32 *, 0x24) = (s32) (*temp_r6 + 0x12000 + 0x9A0);
-        temp_r7 = sub_main_004EB01C(temp_r6);
-        temp_r6_2 = sub_main_003D450C(M2C_FIELD((*temp_r6 + 0x12000 + 0x9A0), u8 *, 0xD));
+        s32 r_ = sub_main_004EB01C(temp_r6);
+        temp_r7 = r_;
+        u8 held1 = M2C_FIELD((*temp_r6 + 0x12000 + 0x9A0), u8 *, 0xD);
+        temp_r6_2 = sub_main_003D450C(held1, r_);
         temp_r0_2 = sub_main_003D4600();
         if (!(temp_r7 != temp_r6_2)) {
-            M2C_FIELD(arg0, u8 *, 0x20) = 0U;
+        M2C_FIELD(arg0, u8 *, 0x20) = 0U;
         } else {
-            if (!(temp_r7 != temp_r0_2)) {
-                var_r0 = 2;
-            } else {
-                var_r0 = 1;
-            }
-            M2C_FIELD(arg0, u8 *, 0x20) = var_r0;
+        if (!(temp_r7 != temp_r0_2)) {
+        var_r0 = 2;
+        } else {
+        var_r0 = 1;
+        }
+        M2C_FIELD(arg0, u8 *, 0x20) = var_r0;
         }
         temp_r6_3 = M2C_FIELD(arg1, u8 **, 0x14);
-          u8 *slot = arg0 + 0x1C;
+        u8 *slot = arg0 + 0x1C;
         var_r0_2 = sub_main_001235A8(0x58, M2C_FIELD(temp_r6_3, void **, 4));
         if (!(var_r0_2 == 0)) {
-            var_r0_2 = sub_main_001E7D04(var_r0_2);
-            M2C_FIELD(var_r0_2, s32 **, 0) = &data_005DF058;
-            {
-                u8 **at_5 = &M2C_FIELD(var_r0_2, u8 **, 0x54);
-                  *at_5 = slot;
-            }
-            M2C_FIELD(var_r0_2, s32 *, 0x20) = 0;
+        var_r0_2 = sub_main_001E7D04(var_r0_2);
+        M2C_FIELD(var_r0_2, s32 **, 0) = &data_005DF058;
+        {
+        u8 **at_5 = &M2C_FIELD(var_r0_2, u8 **, 0x54);
+        *at_5 = slot;
+        }
+        M2C_FIELD(var_r0_2, s32 *, 0x20) = 0;
         }
         M2C_FIELD(var_r0_2, u8 **, 0x1C) = temp_r6_3;
         sub_main_003AB610(temp_r6_3, var_r0_2);
@@ -167,16 +170,18 @@ extern "C" s32 sub_main_003DBDE0(u8 *arg0, u8 *arg1) {
         arg0_in = arg0;
         temp_r0_3 = M2C_FIELD(arg0_in, u8 *, 0x20);
         if (!(temp_r0_3 != 2)) {
-            var_r1 = 0x838;
+        var_r1 = 0x838;
         } else if (!(temp_r0_3 != 0)) {
-            var_r1 = 0x7D6;
+        var_r1 = 0x7D6;
         }
         sub_main_003FF4A0(M2C_FIELD(arg1, s32 *, 0x54), var_r1);
         return 0;
-    }
-    if (temp_r0 != 1) {
+        }
+    case 1:
+        break;
+    default:
         if (!(temp_r0 != 2)) {
-            return 1;
+        return 1;
         }
         return 0;
     }

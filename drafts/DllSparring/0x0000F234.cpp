@@ -103,6 +103,9 @@ extern "C" s32 sub_DllSparring_0001634C(...);
 
 
 //! DllSparring:0x0000F234 sub_DllSparring_0000F234
+static __forceinline void Piece1(Vec3 *twinVec) { twinVec[1].Set(0.0f, 1.0f, 0.0f); }
+static __forceinline void Piece2(Vec3 *twinVec) { twinVec[2].Set(1.0f, 0.0f, 0.0f); }
+static __forceinline void Piece3(Mtx34 *sp50, Vec3 *twinVec, u8 *arg2) { sub_DllSparring_0000A0D8( sp50 , &twinVec[1], M2C_FIELD(arg2, f32 *, 0x10) * 0.7111111f); }
 extern "C" void sub_DllSparring_0000F234(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 fld_1;
     s32 temp_r7;
@@ -140,9 +143,9 @@ extern "C" void sub_DllSparring_0000F234(u8 *arg0, s32 arg1, u8 *arg2) {
         if (M2C_FIELD(arg2, u16 *, 0x1A) == 0) {
             sp10.y = twinVec[0].y;
         }
-        twinVec[1].Set(0.0f, 1.0f, 0.0f);
-        twinVec[2].Set(1.0f, 0.0f, 0.0f);
-        sub_DllSparring_0000A0D8(&sp50, &twinVec[1], M2C_FIELD(arg2, f32 *, 0x10) * 0.7111111f);
+        Piece1(twinVec);
+        Piece2(twinVec);
+        Piece3(&sp50, twinVec, arg2);
         sub_DllSparring_0000A0D8(&sp80, &twinVec[2], M2C_FIELD(arg2, f32 *, 0x14) * 0.7111111f);
         sub_DllSparring_000007D0(&sp20, &sp50, &sp80);
         sub_DllSparring_000006B0(&sp10.x, &sp20, &sp10.x);

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllUSSecretBase:0x000015E8 sub_DllUSSecretBase_000015E8
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -87,7 +88,7 @@ extern "C" s32 sub_DllUSSecretBase_00000210(s32, s32, s32);
 
 
 //! DllUSSecretBase:0x000015E8 sub_DllUSSecretBase_000015E8
-extern "C" void sub_DllUSSecretBase_000015E8(u8 *arg0, s32 arg1, s32 arg3) {
+extern "C" void sub_DllUSSecretBase_000015E8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8* arg0_c14 = arg0;
     s32 temp_r3;
 
@@ -98,6 +99,6 @@ extern "C" void sub_DllUSSecretBase_000015E8(u8 *arg0, s32 arg1, s32 arg3) {
     }
     M2C_FIELD(arg0_c14, s32 *, 0x4C) = arg1;
     s32 a_37 = arg1;
-    sub_DllUSSecretBase_00000208(a_37, temp_r3, arg3);
+    sub_DllUSSecretBase_00000208(a_37, temp_r3, arg2);
     sub_DllUSSecretBase_00000210(M2C_FIELD((arg0_c14 + 0x44), s32 *, 8), M2C_FIELD(arg0_c14, s32 *, 0x44), arg3);
 }

@@ -89,25 +89,30 @@ extern "C" s32 sub_main_003B4458(...);
 
 
 extern "C" s32 sub_main_0046EA30(s32 arg0, u32 arg1) {
-  s32 self = arg0;
-  s32 t = sub_main_00153310(self);
-  if (t == 0x1EC) {
-    sub_main_003B4458(self, 0);
+    s32 self = arg0;
+    s32 t = sub_main_00153310(self);
+    if (t == 0x1EC) {
+        sub_main_003B4458(self, 0);
+        return 1;
+    }
+    if (t == 0x2A4) {
+        sub_main_003B4458(self, 0);
+        sub_main_003B2F34(self, 0);
+        sub_main_003B30B0(self, 0);
+        return 1;
+    } else {
+        if (t == 0x2D0) {
+            s32 zero = 0;
+            if (sub_main_00153310(self) != 0x2D0) {
+                return 1;
+            } else {
+                sub_main_003B4458(self, zero);
+            }
+        } else {
+            return 0;
+        }
+        sub_main_003B2F34(self, 0);
+        sub_main_003B30B0(self, 0);
+    }
     return 1;
-  }
-  if (t == 0x2A4) {
-    sub_main_003B4458(self, 0);
-  } else {
-    if (t != 0x2D0) {
-      return 0;
-    }
-    s32 zero = 0;
-    if (sub_main_00153310(self) != 0x2D0) {
-      return 1;
-    }
-    sub_main_003B4458(self, zero);
-  }
-  sub_main_003B2F34(self, 0);
-  sub_main_003B30B0(self, 0);
-  return 1;
 }

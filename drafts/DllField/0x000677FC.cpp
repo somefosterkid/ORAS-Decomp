@@ -71,14 +71,16 @@ static __forceinline void SetFrame(Unk_DllField_DrawMotion_000677FC *self, f32 v
 }
 
 extern "C" void sub_DllField_000677FC(Unk_DllField_DrawMotion_000677FC *self, Unk_DrawWork_000DF7EC *work) {
-    int id = sub_DllField_00000BE8(work->field_04);
+    bool changed;
+    int id;
+    id = sub_DllField_00000BE8(work->field_04);
     u8 prev = work->flag_09;
     Unk_DllField_MotionRec_000677FC rec = data_DllField_000F4A5C[id];
     if (sub_DllField_00000E80(work->field_04, 0x20)) {
         return;
     }
     bool found = CheckMotion(rec, work->field_04);
-    bool changed = found;
+    changed = found;
     if (work->pad_0A[0] != found) {
         changed = true;
     }

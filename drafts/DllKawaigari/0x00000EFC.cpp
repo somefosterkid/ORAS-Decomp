@@ -116,7 +116,7 @@ static __forceinline s32 followFlat(const s32 *path, s32 start, s32 delta)
     return (start + res) >> 1;
 }
 
-static __forceinline void Step1(KgPoint *points, s32 leftY) {
+static __forceinline void Step1(KgPoint *points, const s32 &leftY) {
     if (leftY >= 0) {
             points[3].y = leftY;
         }
@@ -264,7 +264,7 @@ extern "C" s32 sub_DllKawaigari_00000EFC(KgImage image, KgPoint *points, s32 lim
         s32 bright = rows[top];
         if (rows[lid] > bright) {
             bright = rows[lid] + 10;
-        } else if (dark == 1) {
+        } else if (dark != 1) {
             bright -= bright >> 2;
         } else {
             bright = quarterTowards(bright, rows[lid] * 2);

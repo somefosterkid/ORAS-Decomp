@@ -171,7 +171,7 @@ extern "C" s32 sub_DllFieldEventFishing_00001540(Unk_DllFieldEventFishing_vtable
     goto block_32;
 block_13:
     var_r5 = 0;
-    temp_r0_2 = _ZdlPv(self->m_c4);
+    { u32 rc = _ZdlPv(self->m_c4); temp_r0_2 = rc; }
     if (temp_r0_2 == 0) {
         goto block_18;
     }

@@ -132,8 +132,8 @@ extern "C" void sub_DllContestPhoto_00000C78(u8 *arg0) {
         goto block_6;
     }
     if (temp_r0 == 7) {
-        var_r1 = 1;
         sub_DllContestPhoto_000004A0(M2C_FIELD(arg0, s32 *, 0x80), 0);
+        var_r1 = 1;
 block_6:
         sub_DllContestPhoto_000004A0(M2C_FIELD(arg0, s32 *, 0x80), var_r1);
         if ((u8) M2C_FIELD(arg0, s8 *, 0x7C) == 0) {

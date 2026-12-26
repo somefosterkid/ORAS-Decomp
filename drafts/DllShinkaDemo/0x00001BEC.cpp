@@ -111,7 +111,6 @@ extern "C" s32 sub_DllShinkaDemo_000005F0(void);
 extern "C" s32 sub_DllShinkaDemo_000005F8(void);
 extern "C" s32 sub_DllShinkaDemo_00000600(void);
 extern "C" s32 sub_DllShinkaDemo_00000608(void);
-extern "C" void sub_DllShinkaDemo_00001FE8(void);
 
 
 
@@ -182,6 +181,7 @@ static __forceinline s32 * Step2(u8 *arg0, u8 **arg1, s32 sp0, s32 temp_r0_5) {
         }
     return var_r0_2;
 }
+extern "C" s32 sub_DllShinkaDemo_00001FE8(u8 *);
 extern "C" void sub_DllShinkaDemo_00001BEC(u8 *arg0, u8 **arg1) {
     s32 sp0;
     s32 *sp4;
@@ -192,18 +192,13 @@ extern "C" void sub_DllShinkaDemo_00001BEC(u8 *arg0, u8 **arg1) {
     f32 sp18;
     f32 sp1C;
     s32 sp20;
-    s32 *temp_r0_3;
     s32 *temp_r0_7;
-    s32 *var_r0;
     s32 *var_r0_2;
     s32 *var_r0_3;
-    s32 temp_r0_4;
     s32 temp_r0_5;
-    s32 temp_r7;
     s8 var_r0_4;
     u32 temp_r0;
     u32 temp_r0_6;
-    u8 *temp_r0_2;
     s32 *temp_r1;
     temp_r0 = M2C_FIELD(arg0, u32 *, 0x18);
     switch (temp_r0) {
@@ -336,8 +331,8 @@ sw1_4:
     goto block_34;
 sw1_5:
     if (sub_DllShinkaDemo_00000560(temp_r0) == 0) {
-        return;
+        goto block_35;
     }
-    sub_DllShinkaDemo_00001FE8();
-    return;
+    sub_DllShinkaDemo_00001FE8(arg0);
+        return;
 }

@@ -22,7 +22,7 @@ static __forceinline void Unk_AddT(Unk_Mtx34 &m, const Vec3 &v) {
     m.w[2][3] += v.z;
 }
 
-static __forceinline Vec3 Unk_Mk(const f32 &x, const f32 &y, const f32 &z) {
+static __forceinline Vec3 Unk_Mk(const f32 &z, const f32 &x, const f32 &y) {
     Vec3 v;
     v.x = x;
     v.y = y;
@@ -41,8 +41,8 @@ static __forceinline Vec3 Unk_Sub(Vec3 a, const Vec3 &b) {
 static __forceinline void Unk_Aim(Unk_Mtx34 *m, const Unk_Joint3C00 *j) {
     sub_main_003A84C4(m->w);
     f32 x = m->w[0][2];
-    f32 y = j->m_34.y;
     f32 z = m->w[2][2];
+    f32 y = j->m_34.y;
     f32 inv = 1.0f / sqrtf(x * x + z * z);
     Unk_SinCosPair a;
     a.c = z * inv;
@@ -103,8 +103,8 @@ extern "C" void sub_main_003C00E0(Unk_Updater3C00 *self) {
                 }
                 par->w[1][3] = y;
                 Unk_Node3C00 *n44 = r->m_44;
-                f32 tx = -((const Vec3 *) (n40->m_B0))->x;
                 f32 ty = -((const Vec3 *) (n40->m_B0))->y;
+                f32 tx = -((const Vec3 *) (n40->m_B0))->x;
                 f32 tz = -((const Vec3 *) (n40->m_B0))->z;
                 Vec3 off;
                 off.x = tx;
@@ -123,7 +123,7 @@ extern "C" void sub_main_003C00E0(Unk_Updater3C00 *self) {
                     Unk_AddT(*m44, out);
                     Unk_SetT(*cur, Unk_GetT(*m44));
                     const Vec3 *t2 = n44->m_AC;
-                    Vec3 off2 = Unk_Mk(-t2->x, -t2->y, -t2->z);
+                    Vec3 off2 = Unk_Mk(-t2->z, -t2->x, -t2->y);
                     Vec3 out2;
                     sub_main_004CFFF4(cur, &out2, &off2);
                     Unk_AddT(*cur, out2);

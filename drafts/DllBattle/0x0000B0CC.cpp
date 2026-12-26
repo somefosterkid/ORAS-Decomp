@@ -51,9 +51,10 @@ static __forceinline void SwapMembers(Unk_DllBattle_B0CCGroup *group, const u32 
 }
 
 static __forceinline void Exchange(Unk_DllBattle_B0CCCmd *self, u32 group, u32 posA) {
+    u8 posA_s = posA;
     const u32 posB = 1;
     u32 indexA = FindNth(self->m_ctx, group, posA);
-    u32 posA_c = posA;
+    u32 posA_c = posA_s;
     u32 indexB = FindNth(self->m_ctx, group, posB);
     Unk_DllBattle_B0CCMember *a = sub_DllBattle_00078E88(self->m_ctx, indexA);
     Unk_DllBattle_B0CCMember * r_ = sub_DllBattle_00078E88(self->m_ctx, indexB);

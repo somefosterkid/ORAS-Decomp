@@ -132,12 +132,14 @@ extern "C" u8 *sub_DllTitle_00011904(u8 *arg0) {
         *p1 = 0;
     }
     p2 = (s32 *)((u8 *)p1 - 0x1C);
-    sub_DllTitle_00000218(p2);
-    if (*p2 != 0) {
-        sub_DllTitle_00000220(*p2);
-        *p2 = 0;
+    s32 *p2_s = p2;
+    sub_DllTitle_00000218(p2_s);
+    if (*p2_s != 0) {
+        sub_DllTitle_00000220(*p2_s);
+        *p2_s = 0;
     }
-    base = (u8 *)p2 - 0x800;
+    s32 val = 0x800;
+    base = (u8 *)p2_s - val;
     p3 = (s32 *)((u8 *)p2 - 0x38);
     s32 arg1_0 = *p3;
     base = base - 0x1E8;

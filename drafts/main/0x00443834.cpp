@@ -30,53 +30,59 @@ extern "C" void sub_main_00443834(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 k;
     s32 out[2];
     Unk_Rec40_00145334 rec;
-    chk = sub_main_00173F0C(out, 8, 0xFFFF, arg3);
+    {
+        u32 rc = sub_main_00173F0C(out, 8, 0xFFFF, arg3);
+        chk = rc;
+    }
     hi = (u32)out[1];
     s32 kept1 = 0;
     u32 spill = kept1;
-    u16 buf[17] = {0};
-    rec.m_0 = kept1;
-    rec.m_4 = kept1;
-    rec.m_8 = kept1;
-    lo = (u32)out[0];
-    rec.m_C = kept1;
-    rec.m_10 = kept1;
-    rec.m_14 = kept1;
-    s32 i = 15;
-    rec.m_18 = kept1;
-    rec.m_1C = kept1;
-    rec.m_20 = kept1;
-    rec.m_24 = kept1;
-    for (;;) {
-        buf[i] = HexDigit(lo & 0x1F);
-        lo >>= 5;
-        if (i == 4) {
-            u32 top = chk >> 0x1C;
-            chk <<= 4;
-            spill = top | (spill << 4);
-            lo |= chk;
-            hi |= spill;
-            i = 3;
-            continue;
+    {
+        u16 buf[17] = {0};
+        rec.m_0 = kept1;
+        rec.m_4 = kept1;
+        rec.m_8 = kept1;
+        lo = (u32)out[0];
+        rec.m_C = kept1;
+        rec.m_10 = kept1;
+        rec.m_14 = kept1;
+        s32 i = 15;
+        rec.m_18 = kept1;
+        rec.m_1C = kept1;
+        rec.m_20 = kept1;
+        rec.m_24 = kept1;
+        for (;;) {
+            buf[i] = HexDigit(lo & 0x1F);
+            lo >>= 5;
+            if (i == 4) {
+                u32 top = chk >> 0x1C;
+                chk <<= 4;
+                spill = top | (spill << 4);
+                lo |= chk;
+                hi |= spill;
+                i = 3;
+                continue;
+            }
+            i -= 1;
+            if (i < 0) {
+                break;
+            }
         }
-        i -= 1;
-        if (i < 0) {
-            break;
-        }
-    }
-    if (arg3 != 0) {
-        u16 *dst = (u16 *)&rec;
-        s32 pos = kept1;
-        for (k = 0; k < 16; ++k) {
-            if ((k & 3) == 0 && k != 0) {
-                dst[pos] = 0x2D;
+        if (arg3 != 0) {
+            s32 kept1_in = kept1;
+            u16 *dst = (u16 *)&rec;
+            s32 pos = kept1_in;
+            for (k = 0; k < 16; ++k) {
+                if ((k & 3) == 0 && k != 0) {
+                    dst[pos] = 0x2D;
+                    pos += 1;
+                }
+                dst[pos] = buf[k];
                 pos += 1;
             }
-            dst[pos] = buf[k];
-            pos += 1;
+        } else {
+            sub_00145334(&rec, buf, 0x22);
         }
-    } else {
-        sub_00145334(&rec, buf, 0x22);
     }
     sub_main_003A5F00(arg2, &rec);
 }

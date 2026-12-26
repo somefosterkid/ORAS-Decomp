@@ -84,6 +84,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 
-extern "C" void sub_main_002C2D7C(s32 *arg0) {
+extern "C" s32 * sub_main_002C2D7C(s32 *arg0) {
     *arg0 = 0;
+    return arg0;
 }

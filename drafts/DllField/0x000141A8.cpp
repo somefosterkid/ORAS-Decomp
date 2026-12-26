@@ -29,7 +29,7 @@ extern int data_0010704C;
 extern int data_000FC72C[];
 extern int data_000FC678[];
 //! DllField:0x000141A8 sub_DllField_000141A8
-static inline void TwinHeld(int param_2, int param_5, s32 param_4_c12, undefined4 param_3_c, int * piVar1, int kHeld)
+static inline void TwinHeld(int param_5, int param_2, s32 param_4_c12, undefined4 param_3_c, int * piVar1, int kHeld)
 {
     if (!(!(param_4_c12 == kHeld || param_5 == kHeld))) {
         const s32 &k = 1;
@@ -39,6 +39,7 @@ static inline void TwinHeld(int param_2, int param_5, s32 param_4_c12, undefined
     }
 }
 
+static __forceinline void Call1(const int &a0, const int &a1, const s32 &a2, const undefined4 &a3, int * const &a4) { TwinHeld(a1, a0, a2, a3, a4, 0); }
 extern "C" int * sub_DllField_000141A8(Unk_DllField_vtable_0010704C *param_1,int param_2,undefined4 param_3,int param_4, int param_5,int param_6,undefined1 param_7)
 {
     int param_6_c = param_6;
@@ -68,7 +69,7 @@ extern "C" int * sub_DllField_000141A8(Unk_DllField_vtable_0010704C *param_1,int
     *(undefined1 *)((int)piVar1 + 0x95) = param_7;
     int param_4_in = param_4;
     sub_DllField_000002A0(piVar1, param_2);
-    TwinHeld(param_2, param_5_in, ((s32) param_4_in), param_3_c, piVar1, 0);
+    Call1(param_2, param_5_in, ((s32) param_4_in), param_3_c, piVar1);
     int * piVar1_in = piVar1;
     param_3_c = sub_DllField_00000340(piVar1_in,1);
     iVar8 = 0;
@@ -86,7 +87,10 @@ extern "C" int * sub_DllField_000141A8(Unk_DllField_vtable_0010704C *param_1,int
         uint uVar4_in = uVar4;
         undefined4 uVar6_in = uVar6;
         iVar8 += sub_DllField_00000850(param_3_c,uVar4_in + 0xd,3,1,uVar6,iVar5);
-        iVar3 = sub_DllField_00000850(param_3_c,uVar4 + 0x12,4,1,uVar6_in,iVar5);
+        {
+            int rc = sub_DllField_00000850(param_3_c,uVar4 + 0x12,4,1,uVar6_in,iVar5);
+            iVar3 = rc;
+        }
         iVar9 = iVar9 + iVar3;
         iVar3 = sub_DllField_00000850(param_3_c,uVar4 + 0x17,0,1,uVar6_in,iVar5);
         iVar10 = iVar10 + iVar3;

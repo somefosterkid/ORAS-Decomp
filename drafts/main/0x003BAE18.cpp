@@ -90,8 +90,8 @@ extern s32 data_00695854;
 
 static __forceinline s32 * Step1(s32 *temp_r0, s32 *var_r6, s32 var_r1) {
     if (!(var_r1 == 0)) {
-        var_r6 = temp_r0;
         sub_main_003B81F4(temp_r0);
+        var_r6 = temp_r0;
     }
     return var_r6;
 }

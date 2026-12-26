@@ -8,10 +8,11 @@ extern "C" u32 sub_DllBattle_0007466C(Unk_DllBattle_MoveOwner *o, u32 v, s32 i, 
 extern "C" void sub_DllBattle_0005A804(Unk_DllBattle_MoveOwner *o, u32 id, u32 r, u32 kind, Unk_DllBattle_MoveVec *pos, bool flag);
 extern "C" void sub_DllBattle_0005907C(Unk_sub_DllBattle_0005AD04_Arg0 *queue, Unk_DllBattle_MoveActor *actor, Unk_DllBattle_MoveVec *dest, Unk_DllBattle_MoveVec *pos, s32 duration);
 
+static __forceinline f32 Value1(f32 z_1, f32 z_2) { f32 r = z_1 + z_2; return r; }
 static __forceinline void AddVec(Unk_DllBattle_MoveVec &d, const Unk_DllBattle_MoveVec &a, Unk_DllBattle_MoveVec b) {
     f32 x = a.x + b.x;
     f32 y = a.y + b.y;
-    f32 z = a.z + b.z;
+    f32 z = Value1(a.z, b.z);
     d.x = x;
     d.y = y;
     d.z = z;
@@ -24,8 +25,9 @@ static __forceinline void SetVec(Unk_DllBattle_MoveVec &d, f32 x, f32 y, f32 z) 
 }
 
 extern "C" void sub_DllBattle_00090A68(s32 reader, Unk_DllBattle_MoveOwner *owner, Unk_DllBattle_ActorCmd *cmd) {
-    s32 duration = cmd->m_8 - cmd->m_4;
-    u32 group = cmd->m_c;
+  Unk_DllBattle_ActorCmd * cmd_l = cmd;
+    s32 duration = cmd_l->m_8 - cmd_l->m_4;
+    u32 group = cmd_l->m_c;
     u32 v0;
     u32 v3;
     u32 v1;

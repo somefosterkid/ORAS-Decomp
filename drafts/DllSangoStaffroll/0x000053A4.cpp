@@ -1,10 +1,7 @@
 //@flags: O2
 //! DllSangoStaffroll:0x000053A4 sub_DllSangoStaffroll_000053A4
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-typedef double f64;
+#include "DllSangoStaffroll/Unk_DllSangoStaffroll_vtable_00006660.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -27,8 +24,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -50,17 +46,17 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH_STORE(addr) (0)
 
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -82,20 +78,18 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+// Extern form in game store order: 0x24 zero, vptr at +0, arg at +0x20, then zeros at 0x28..0x34.
+// The vptr word is the address of the class vtable (pool load in the game).
+extern "C" u8 *sub_DllSangoStaffroll_00000708(u8 *self);
+extern "C" void *data_DllSangoStaffroll_00006660[];
 
-extern "C" u8 *sub_DllSangoStaffroll_00000708(s32);
-
-extern s32 data_DllSangoStaffroll_00006660;
-
-extern "C" void sub_DllSangoStaffroll_000053A4(s32 arg0, s32 arg1) {
-    u8 *temp_r0;
-
-    temp_r0 = sub_DllSangoStaffroll_00000708(arg0);
-    M2C_FIELD(temp_r0, s32 *, 0x24) = 0;
-    M2C_FIELD(temp_r0, s32 **, 0) = &data_DllSangoStaffroll_00006660;
-    M2C_FIELD(temp_r0, s32 *, 0x20) = arg0;
-    M2C_FIELD(temp_r0, s32 *, 0x28) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x2C) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x30) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x34) = 0;
+extern "C" void sub_DllSangoStaffroll_000053A4(u8 *arg0, void *arg1) {
+    u8 *self = sub_DllSangoStaffroll_00000708(arg0);
+    M2C_FIELD(self, u32 *, 0x24) = 0;
+    M2C_FIELD(self, void **, 0) = data_DllSangoStaffroll_00006660;
+    M2C_FIELD(self, void **, 0x20) = arg1;
+    M2C_FIELD(self, void **, 0x28) = 0;
+    M2C_FIELD(self, u32 *, 0x2c) = 0;
+    M2C_FIELD(self, u32 *, 0x30) = 0;
+    M2C_FIELD(self, void **, 0x34) = 0;
 }

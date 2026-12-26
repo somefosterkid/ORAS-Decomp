@@ -16,7 +16,8 @@ extern "C" __softfp Btl_TargetSelectView<float> *sub_DllBattle_0009BB5C(Btl_Targ
     u32 i;
     void * sys_in = sys;
     s32 x_in = x;
-    self = static_cast<Btl_TargetSelectView<float> *>( sub_DllBattle_00057FA8(self, sys_in, 0x31, 0x3500, a2, 0x32, 0xd9000, x_in, y));
+    int a2_in = a2;
+    self = static_cast<Btl_TargetSelectView<float> *>( sub_DllBattle_00057FA8(self, sys_in, 0x31, 0x3500, a2_in, 0x32, 0xd9000, x_in, y));
     self->m_d4.Init();
     const void *handle_in = handle;
     self->m_d9 = 3;
@@ -47,12 +48,14 @@ extern "C" __softfp Btl_TargetSelectView<float> *sub_DllBattle_0009BB5C(Btl_Targ
         }
         sub_DllBattle_00000B78(mgr, self->m_e8, 0x10000);
         sub_DllBattle_00057D1C(self);
-        rec.m_8 = data_DllBattle_00104D74;
+        s32 *table1 = data_DllBattle_00104D74;
+        rec.m_8 = table1;
         rec.m_C = 0;
         rec.m_10 = 0;
         rec.m_14 = 0;
         rec.m_4 = 0x40;
-        self->m_e4 = sub_DllBattle_000018B0(mgr, res, res, self->m_e8, 0x25, &data_DllBattle_000D9FF4);
+        void *res_in1 = res;
+        self->m_e4 = sub_DllBattle_000018B0(mgr, res, res_in1, self->m_e8, 0x25, &data_DllBattle_000D9FF4);
     }
     sub_DllBattle_00057C44(self, self->m_e4, 0x20);
     entries = data_DllBattle_000D9FF4.entries;
@@ -64,7 +67,8 @@ extern "C" __softfp Btl_TargetSelectView<float> *sub_DllBattle_0009BB5C(Btl_Targ
     void *cursor = sub_DllBattle_000001E8(0x38, heap);
     if (cursor) {
         const Unk_DllBattle_Team55F54 &team = data_DllBattle_00000000[self->m_d4.m_0.m_2][self->m_d4.m_0.m_3];
-        cursor = sub_DllBattle_00001718(cursor, &team.m_08[9], 9, heap, team.m_00, 1);
+        Unk_main_Heap *heap_in1 = heap;
+        cursor = sub_DllBattle_00001718(cursor, &team.m_08[9], 9, heap_in1, team.m_00, 1);
     }
     self->m_f0 = cursor;
     sub_DllBattle_00000190();

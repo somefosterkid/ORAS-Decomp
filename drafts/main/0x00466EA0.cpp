@@ -82,34 +82,33 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" u8 sub_main_00466EA0(u8 *arg0, s32 arg1) {
-    u8 *arg0_c = arg0;
+extern "C" u8 sub_main_00466EA0(u8 * arg0, s32 arg1, s32 arg2) {
     s32 temp_ip;
     s32 temp_r3;
     s32 var_r2;
     s32 var_r3;
     u8 temp_r5_2;
     u8 *temp_r4;
-    u8 *temp_r4_2;
     u8 *temp_r5;
-    u8 first = M2C_FIELD((arg0_c + arg1), u8 *, 4);
+    u8 first = M2C_FIELD((arg0 + arg2), u8 *, 4);
     if (!((temp_ip = 0x63 - arg1) <= 0)) {
+        u8 *temp_r4_2;
         var_r3 = 0;
         if (arg1 >= 0x63) {
             var_r2 = 0;
         } else {
             var_r2 = temp_ip & 1;
             if (var_r2 == 1) {
-                temp_r4 = arg1 + arg0_c;
+                temp_r4 = arg1 + arg0;
                 var_r3 = 1;
                 M2C_FIELD(temp_r4, u8 *, 4) = (u8) M2C_FIELD(temp_r4, u8 *, 5);
             }
         }
         if (!(temp_ip <= var_r2)) {
             do {
-                temp_r5 = arg1 + var_r3 + arg0_c;
+                temp_r5 = arg1 + var_r3 + arg0;
                 temp_r3 = var_r3 + 1;
-                temp_r4_2 = arg1 + temp_r3 + arg0_c;
+                temp_r4_2 = arg1 + temp_r3 + arg0;
                 M2C_FIELD(temp_r5, u8 *, 4) = (u8) M2C_FIELD(temp_r5, u8 *, 5);
                 temp_r5_2 = M2C_FIELD(temp_r4_2, u8 *, 5);
                 var_r2 += 2;
@@ -118,6 +117,6 @@ extern "C" u8 sub_main_00466EA0(u8 *arg0, s32 arg1) {
             } while (temp_ip > var_r2);
         }
     }
-    M2C_FIELD(arg0_c, u8 *, 0x67) = 0;
+    M2C_FIELD(arg0, u8 *, 0x67) = 0;
     return first;
 }

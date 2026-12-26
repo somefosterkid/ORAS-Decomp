@@ -12,7 +12,7 @@ static __forceinline u32 MulHigh(u64 value, u32 scale)
 {
     u32 low = (u32)value;
     u32 high = (u32)(value >> 32);
-    return (u32)((u64)high * scale) + (u32)(((u64)low * scale) >> 32);
+    return (u32)(((u64)low * scale) >> 32) + (u32)((u64)high * scale);
 }
 
 static __forceinline s32 Minutes(s32 seconds)
@@ -28,7 +28,8 @@ static __forceinline s32 Seconds(s32 seconds)
 extern "C" void sub_DllBattleVideoSave_0000129C(Unk_sub_DllBattleVideoSave_0000129C_Arg0 *self)
 {
     if (self->m_90 != 0) {
-        u64 elapsed = sub_DllBattleVideoSave_00000348() - self->m_88;
+        u64 elapsed = sub_DllBattleVideoSave_00000348();
+        elapsed -= self->m_88;
         s32 remain = self->m_98 - MulHigh(elapsed, 16);
         if (self->m_94 != remain && self->m_90 == 1) {
             s32 minutes = Minutes(remain);

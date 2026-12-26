@@ -43,8 +43,7 @@ static inline Unk_ResBoneHead *BoneAt(Unk_ResSkeletonHead *res, s32 i) {
     }
     return 0;
 }
-extern "C" void sub_main_004B4450(void *, Unk_SkeletonUpdate *skeleton, Unk_WorldMatrixContext *context)
-{
+extern "C" void sub_main_004B4450(Unk_WorldMatrixContext * context, Unk_SkeletonUpdate * skeleton, void *) {
     s32 i;
     Unk_ResSkeletonHead *res = skeleton->m_Res;
     const bool identity = res->m_Flags.IsOn(0);

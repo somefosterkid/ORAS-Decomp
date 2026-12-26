@@ -16,7 +16,8 @@ static __forceinline bool AllFound(const s16 *found, s32 num)
 
 extern "C" s32 sub_main_00498128(Unk_main_DressUpPartTableB *table, s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 {
-    s16 kinds[4] = { a0, a1, a2, a3 };
+  s32 a0_l = a0;
+    s16 kinds[4] = { a0_l, a1, a2, a3 };
     for (s16 i = 0; i < 4; i++) {
         if (kinds[i] == -1) {
             for (s16 j = i + 1; j < 4; j++) {

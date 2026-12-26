@@ -13,20 +13,19 @@ extern "C" s32 sub_DllStrInput_00004900(Unk_StrInputCommit *self) {
     in->m_00->m_1c = 0;
     u8 blank = in->IsBlank();
     Unk_StrInputCommit_State *st = in->m_00;
-    { u8 *g_1d = &st->m_1d; (*g_1d) = blank;
-    Unk_StrInputCommit_Input *in_s = in;
-    Unk_StrInputCommit_Input *in_in = in_s;
+    st->m_1d = blank;
+    Unk_StrInputCommit_State *ss = in->m_00;
     if (blank != 1) {
-        if (in_in->m_00->m_18 != 0) {
-            if (sub_DllStrInput_000003A8(in_in->m_00->m_18, in_in->m_24) == 0) {
-                sub_DllStrInput_00000348(in_in->m_00->m_18, in_in->m_24);
-            in_in->m_00->m_1c = 1;
+        if (ss->m_18 != 0) {
+            if (sub_DllStrInput_000003A8(ss->m_18, in->m_24) == 0) {
+                sub_DllStrInput_00000348(in->m_00->m_18, in->m_24);
+                in->m_00->m_1c = 1;
+            }
         }
-    }
-        if (in_in->m_00->m_14 != 0) {
-            if (sub_DllStrInput_000003A8(sub_DllStrInput_00000350(in_in->m_00->m_14), in_in->m_24) == 0) {
-                sub_DllStrInput_00000478(in_in->m_00->m_14, in_in->m_24);
-                in_in->m_00->m_1c = 1;
+        if (in->m_00->m_14 != 0) {
+            if (sub_DllStrInput_000003A8(sub_DllStrInput_00000350(in->m_00->m_14), in->m_24) == 0) {
+                sub_DllStrInput_00000478(in->m_00->m_14, in->m_24);
+                int const &c0 = 1; in->m_00->m_1c = c0;
             }
         }
     }
@@ -37,5 +36,5 @@ extern "C" s32 sub_DllStrInput_00004900(Unk_StrInputCommit *self) {
     }
     sub_DllStrInput_00000480(2, 0, 8, 0);
     self->m_04.m_20 = one;
-    return 2; }
+    return 2;
 }

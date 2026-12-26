@@ -47,8 +47,8 @@ extern "C" Btl_TargetSelectView<s32> *sub_DllBattle_0009ADA0(Btl_TargetSelectVie
         rec.m_C = 0;
         rec.m_10 = 0;
         rec.m_14 = 0;
-        rec.m_0 = 0x10;
         rec.m_4 = 0x40;
+        rec.m_0 = 0x10;
         self->m_e4 = sub_DllBattle_000018B0(mgr, res, res, self->m_e8, 0x13, &data_DllBattle_000DA2E8);
     }
     sub_DllBattle_00057C44(self, self->m_e4, 0x3E);

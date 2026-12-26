@@ -91,17 +91,26 @@ extern "C" s32 sub_main_004EBBD4(...);
 
 extern "C" void sub_main_003FD2F8(s32 arg1, s32 arg2, u8 * arg0) {
     s32 kept = 1;
-switch (arg1) {                                 /* irregular */
-    case 0:
-        sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), kept, M2C_FIELD((arg0 + 4), s32 *, 8));
-        return;
-    default:
+    if (arg1 == 0 && arg1 != 0) {
         s32 kept_2 = 0;
-sub_00126174(kept_2, kept_2, kept_2);
+        sub_00126174(kept_2, kept_2, kept_2);
         sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), 0, M2C_FIELD((arg0 + 4), s32 *, 8), arg1);
         return;
-    case 1:
-        sub_main_004EBA8C(M2C_FIELD(arg0, s32 *, 4), arg2);
+    } else if (arg1 == 0) {
+        sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), kept, M2C_FIELD((arg0 + 4), s32 *, 8));
+        return;
+    } else {
+        if (arg1 != 1 && arg1 != 0) {
+            s32 kept_2 = 0;
+            sub_00126174(kept_2, kept_2, kept_2);
+            sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), 0, M2C_FIELD((arg0 + 4), s32 *, 8), arg1);
+            return;
+        } else if (arg1 != 1) {
+            sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), kept, M2C_FIELD((arg0 + 4), s32 *, 8));
+            return;
+        } else {
+            sub_main_004EBA8C(M2C_FIELD(arg0, s32 *, 4), arg2);
+        }
         return;
     }
 }

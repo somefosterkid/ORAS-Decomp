@@ -125,16 +125,15 @@ extern "C" void sub_DllPokeList_00000E38(u8 *arg0, s32 arg1) {
         return;
     }
     temp_r0_2 = arg0 + (var_r0 * 0xC);
-    f32 dx = M2C_FIELD(temp_r0_2, f32 *, 0x5C) - sp14.x;
     f32 dy = M2C_FIELD(temp_r0_2, f32 *, 0x60) - sp14.y;
+    f32 dx = M2C_FIELD(temp_r0_2, f32 *, 0x5C) - sp14.x;
     f32 dz = M2C_FIELD(temp_r0_2, f32 *, 0x64) - sp14.z;
-    var_r1 = 0;
     f32 sx = dx * 0.2f;
     f32 sz = dz * 0.2f;
     f32 sy = dy * 0.2f;
     rec_8.m_0 = sp14.x + sx;
-    f32 rhs = sy;
-    rec_8.m_4 = sp14.y + rhs;
+    var_r1 = 0;
+    rec_8.m_4 = sp14.y + sy;
     rec_8.m_8 = sp14.z + sz;
     if (M2C_BITWISE(s32, fabsf(dx)) < 0x3DCCCCCD) {
         var_r1 = 1;

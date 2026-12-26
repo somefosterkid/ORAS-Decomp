@@ -96,6 +96,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong;
 typedef long long longlong;
 typedef unsigned long long undefined8;
+//! 0x00464400 sub_main_00464400
 extern "C" void sub_main_00464400(u8 * arg0, u32 arg1) {
     s32 temp_r0;
     s32 var_r0;
@@ -120,7 +121,9 @@ extern "C" void sub_main_00464400(u8 * arg0, u32 arg1) {
             }
             M2C_FIELD(temp_r1, s16 *, 0xE) = 0;
             var_r0 += 1;
-            M2C_FIELD(temp_r1, s32 *, 8) = v;
+            u8 * temp_r1_t25 = temp_r1;
+            u8 * temp_r1_t81 = temp_r1_t25;
+            M2C_FIELD(temp_r1_t81, s32 *, 8) = v;
         } while (var_r2 != 0);
     }
     M2C_FIELD(arg0, u32 *, 0x198) = (u32) (M2C_FIELD(arg0, u32 *, 0x198) - 1);

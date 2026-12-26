@@ -105,11 +105,11 @@ extern "C" s32 sub_main_003E8C68(Unk_main_3E8C68_003E8C68 *self, Unk_main_3E8C68
     case 0:
         if (self->m_18->m_0 == 0 || self->m_18->m_0 == 1) {
             found = 0;
-            current = world->m_14->m_19;
+            { Unk_main_struct_001D6CD8_A2 * *g_14 = &world->m_14; current = (*g_14)->m_19;
             other = self->m_18->m_4c;
             if (!(self->m_70.m_8)) {
                 party = world->m_14;
-                n = Count(other);
+                { u32 rc = Count(other); n = rc; }
                 if (Count(party) != n) {
                     sub_00126174(0, 0, 0);
                 }
@@ -148,9 +148,9 @@ extern "C" s32 sub_main_003E8C68(Unk_main_3E8C68_003E8C68 *self, Unk_main_3E8C68
                 sub_main_003E8A74(self, party);
             }
             sub_main_0046EDE0(world, self->m_18->m_155, self->m_18->m_11);
-            count = Count(party);
+            { s32 rc = Count(party); count = rc; }
             for (s32 i = 0; i < count; i++) {
-                mon = sub_main_003B63DC(party, i);
+                { Unk_main_3E8C68_Mon * rc = sub_main_003B63DC(party, i); mon = rc; }
                 if (!sub_main_004D3024(mon, 2) && sub_main_00153310(mon) && sub_main_004D192C(mon) == 0x1E) {
                     sub_main_003B575C(mon, 0);
                 }
@@ -171,7 +171,7 @@ extern "C" s32 sub_main_003E8C68(Unk_main_3E8C68_003E8C68 *self, Unk_main_3E8C68
                 self->m_48 = 4;
             } else {
                 kind = sub_main_0012BCA4(8);
-                mon = sub_main_003B63DC(self->m_18->m_50, self->m_18->m_11d);
+                { Unk_main_3E8C68_Mon * rc = sub_main_003B63DC(self->m_18->m_50, self->m_18->m_11d); mon = rc; }
                 self->m_20.m_18 = mon;
                 self->m_20.m_0 = 1;
                 self->m_20.m_10 = mon;
@@ -184,8 +184,8 @@ extern "C" s32 sub_main_003E8C68(Unk_main_3E8C68_003E8C68 *self, Unk_main_3E8C68
                 }
                 self->m_48 = 2;
             }
-            return 0x21;
-        }
+            return 0x21; }
+}
         self->m_48 = 7;
         break;
     case 1:

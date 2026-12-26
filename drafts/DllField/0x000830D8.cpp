@@ -49,7 +49,7 @@ static __forceinline void SetY(Vec3 &v, const f32 &y)
     v.y = y;
 }
 
-extern "C" s32 sub_DllField_000830D8(Unk_DllField_000830D8 *self, s32 end)
+extern "C" s32 sub_DllField_000830D8(s32 arg0, Unk_DllField_000830D8 *self, s32 end)
 {
     Unk_DllField_000830D8_Move &move = self->m_move;
     Unk_DllField_0008ACC0_Elem *elem = self->m_obj->m_8b4->m_18;

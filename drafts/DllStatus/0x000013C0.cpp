@@ -201,8 +201,8 @@ block_5:
         temp_r6 = M2C_FIELD(temp_r5, u32 *, 0x1B8);
         sub_DllStatus_00000250(temp_r5 + 0x14, sub_DllStatus_00000200(temp_r5, 0), *((s32 *)((u8 *)(&data_DllStatus_00010434) + (temp_r6 * 8))), &spC);
         temp_r0_2 = sub_DllStatus_00000200(temp_r5, 0);
-        temp_r6_2 = temp_r0_2;
         sp8 = 0.0f;
+        temp_r6_2 = temp_r0_2;
         sp4 = 0.0f;
         sub_DllStatus_00000250(temp_r5 + 0x14, temp_r0_2, 3, &sp18);
         sub_DllStatus_00000258(temp_r5 + 0x14, temp_r6_2, 3, &sp8, &sp4);

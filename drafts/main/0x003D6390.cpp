@@ -124,6 +124,7 @@ static __forceinline Unk_main_vtable_005DF38C_003D6390 *CreateEvent(Unk_3FBA_Mgr
     return new (mem) Unk_main_vtable_005DF38C_003D6390(sub_main_0012BC9C(mgr));
 }
 
+static __forceinline void Part1(u16 c_1, Unk_3D6390_Flags_003D6390 &val_1, Unk_3D6390_Sys_003D6390 *sys_1) { s32 v = sub_main_003E9C78 ( ( u8 ) c_1 ) ; val_1 . Set52 ( sub_main_0019C428 ( & sub_main_0019C360 ( sys_1 ) -> m_740 , v ) ) ; }
 extern "C" Unk_main_vtable_005DF38C_003D6390 *sub_main_003D6390(Unk_3D6390_Ctx_003D6390 *ctx, Unk_3D6390_Src_003D6390 *src, u8 *arg, s32 post) {
     Unk_3D6390_Refs_003D6390 &refs = ctx->m_18;
     Unk_3FBA_Mgr *mgr = refs.m_0;
@@ -162,8 +163,7 @@ extern "C" Unk_main_vtable_005DF38C_003D6390 *sub_main_003D6390(Unk_3D6390_Ctx_0
             if (sub->m_3C != 6) {
                 s32 val = 1;
                 battle->m_120.Set50(val);
-                s32 v = sub_main_003E9C78((u8)c);
-                battle->m_120.Set52(sub_main_0019C428(&sub_main_0019C360(sys)->m_740, v));
+                Part1(c, battle->m_120, sys);
             }
         }
     }

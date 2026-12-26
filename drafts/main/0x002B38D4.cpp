@@ -17,7 +17,10 @@ extern "C" s32 sub_main_002B38D4(RegexLexer& lexer, RegexPool* pool, const u16* 
                         continue;
                     }
                 } else {
-                    if (lexer.m_str[lexer.m_pos + 1] == 'E') {
+                    switch (lexer.m_str[lexer.m_pos + 1]) {
+                    default:
+                        break;
+                    case 'E':
                         lexer.m_pos += 2;
                         quoted = false;
                         continue;

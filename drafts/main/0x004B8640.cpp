@@ -160,7 +160,7 @@ const void *Unk_main_vtable_005DBB00::GetResult(void *result, s32 member) {
             if (!anim) {
                 continue;
             }
-            Vec3 weight;
+            __align(8) Vec3 weight;
             f32 w = m_20[i];
             weight.x = norm.x * w;
             weight.y = norm.y * w;

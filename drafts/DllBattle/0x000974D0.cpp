@@ -25,7 +25,7 @@ extern "C" s32 sub_DllBattle_00001BB8(Unk_main_Sheet0034CE9C *list);
 extern "C" void sub_DllBattle_00001BC8(Unk_main_Sheet0034CE9C *list, u32 i);
 extern "C" s32 sub_DllBattle_00001BD0(Unk_Tiny65_E *cursor);
 extern "C" s32 sub_DllBattle_00001D68(Unk_Tiny65_E *cursor);
-extern "C" s32 sub_DllBattle_00001D70(Unk_main_LytUtil &lyt, Unk_0014D580 *ctrl, u32 i);
+extern "C" s32 sub_DllBattle_00001D70(app::util::LytUtil &lyt, Unk_0014D580 *ctrl, u32 i);
 extern "C" void sub_DllBattle_000584D4(Unk_0014D580 *ctrl, u32 msg);
 
 static __forceinline void NotifyIfIdle(Unk_DllBattle_vtable_000E5E8C *view, u32 msg) {

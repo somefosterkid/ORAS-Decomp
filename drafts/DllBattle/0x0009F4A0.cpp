@@ -99,7 +99,7 @@ extern u8 data_DllBattle_000E5D94[];
 extern "C" u8 *sub_DllBattle_0009F4A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 arg5_c26 = arg5;
     s32 arg5_c30 = arg5_c26;
-    u8 *obj = sub_DllBattle_00057FA8(arg0, arg1, 0x2F, 0x2500, arg2, 0x30, 0x72000, arg3, arg4);
+    u8 *obj = sub_DllBattle_00057FA8(arg0, arg1, 0x2F, 0x2500, arg2, 0x30, 0x72000, arg3, arg1);
     M2C_FIELD(obj, s32 **, 0) = &data_DllBattle_000E5AE4;
     sub_DllBattle_00000880(obj + 0xD4, 0xF);
     M2C_FIELD(obj, u8 *, 0xE3) = 8;

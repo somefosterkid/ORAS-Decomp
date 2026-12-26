@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x00440E4C sub_main_00440E4C
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -104,6 +105,7 @@ extern "C" s32 sub_main_0045183C(s32, int, int);
 
 extern s32 data_0062F808;
 
+static __forceinline void Part1(u8 *val_1, u8 *temp_r6_1, u8 *arg0_1) { M2C_FIELD ( ( M2C_FIELD ( val_1 , s32 * , - 0x20 ) + temp_r6_1 ) , s8 * , 0 ) = 0 ; u8 * arg4_0 = ( arg0_1 + 0x50 ) ; _Z14sub_00165F10PvS_ ( arg4_0 ) ; }
 extern "C" s32 sub_main_00440E4C(u8 *arg0, s32 arg1) {
     s32 var_r7;
     u8 temp_r0_4;
@@ -150,14 +152,13 @@ extern "C" s32 sub_main_00440E4C(u8 *arg0, s32 arg1) {
                 var_r7 = 1;
             }
 block_8:
-            u8 * val_3 = temp_r0 + 8;
-            sub_main_003A5F00(M2C_FIELD(arg0, s32 *, 0x14), val_3);
+            u8 * arg2_1 = (temp_r0 + 8);
+            sub_main_003A5F00(M2C_FIELD(arg0, s32 *, 0x14), arg2_1);
             sub_main_0045079C(M2C_FIELD(arg0, s32 *, 0x10), 0, M2C_FIELD((arg0 + 0x10), s32 *, 4), var_r7, 0);
             temp_r7_2 = temp_r1 - 0x20;
             temp_r0_3 = M2C_FIELD(_Z12sub_0014E380v(), u8 **, 0x38);
             M2C_FIELD(arg0, u8 *, 0x1FA) = 0U;
-            temp_r1_2 = M2C_FIELD(temp_r7_2, u8 *, 0x18);
-            if (temp_r1_2 == 0x20) {
+            if ((temp_r1_2 = M2C_FIELD(temp_r7_2, u8 *, 0x18)) == 0x20) {
                 goto block_17;
             }
             if (temp_r1_2 != 0x27) {
@@ -173,9 +174,9 @@ block_13:
                     if (temp_r1_3 == (arg0_54_2)) {
                         goto block_16;
                     }
-                    M2C_FIELD((M2C_FIELD(temp_r1_3, s32 *, -0x20) + temp_r6), s8 *, 0) = 0;
-                    u8 * val = arg0 + 0x50;
-                    _Z14sub_00165F10PvS_(val);
+                    u8 * arg3_0 = (arg0 + 0x50);
+                    { s8 *at_9 = &M2C_FIELD((M2C_FIELD(temp_r1_3, s32 *, -0x20) + temp_r6), s8 *, 0); *at_9 = 0; }
+                    _Z14sub_00165F10PvS_(arg3_0);
                 }
 block_16:
                 sub_main_00176130(M2C_FIELD(_Z12sub_0014E380v(), s32 *, 0x3C), temp_r1 - 0x18);
@@ -202,9 +203,7 @@ block_21:
                     goto block_27;
                 }
 block_23:
-                M2C_FIELD((M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), s32 *, -0x20) + temp_r6), s8 *, 0) = 0;
-                u8 * val_2 = arg0 + 0x50;
-                _Z14sub_00165F10PvS_(val_2);
+                Part1(M2C_FIELD(arg0, u8 **, 0x54), temp_r6, arg0);
                 goto block_27;
             }
 block_24:

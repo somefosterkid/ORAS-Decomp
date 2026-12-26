@@ -1,5 +1,6 @@
 //! DllField:0x00020228 sub_DllField_00020228
 #include "types.h"
+#include "Vec3.h"
 #include "DllField/FloatBits.h"
 #include "DllField/Unk_DllField_001420C0.h"
 #include "DllField/Unk_DllField_00001300_Obj.h"
@@ -93,19 +94,15 @@ extern "C" void *sub_DllField_00001220(void *mem, void *src, void *heap);
 extern "C" s32 sub_DllField_00001268(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern "C" void sub_DllField_00001270(s32 a0, s32 a1, s32 a2);
 extern "C" void *sub_DllField_00001278(s32 a0, s32 a1, s32 a2, void *a3, s32 a4, s32 a5, void *a6, s32 a7, s32 a8, s32 a9);
-extern "C" void sub_DllField_00001280(void *obj, s32 id);
+extern "C" void sub_DllField_00001280(void *obj, s32 id, void *);
 extern "C" s32 sub_DllField_000012A8(void *obj, s32 id);
 extern "C" void sub_DllField_000012B0(s32 a0, void *a1, s32 a2);
 extern "C" Unk_DllField_00001300_Obj *sub_DllField_00001300(void *owner, s32 id);
 
 extern "C" void sub_DllField_00020228(u8 *arg0) {
     if (!(M2C_FIELD(((s32 *)((u8 *)(&data_DllField_001420C0) - 0xA30)), s32 *, 0x18) & 1) && (sub_DllField_000001E0(&data_DllField_001416A8) != 0)) {
-        data_DllField_001420C0.m_0 = 0.0f;
-        data_DllField_001420C0.m_4 = 0.0f;
-        data_DllField_001420C0.m_8 = 0.0f;
-        data_DllField_001420C0.m_14 = 0.0f;
-        data_DllField_001420C0.m_18 = 0.0f;
-        data_DllField_001420C0.m_1c = 0.0f;
+        (*(Vec3 *)&data_DllField_001420C0.m_0).Set(0.0f, 0.0f, 0.0f);
+        (*(Vec3 *)&data_DllField_001420C0.m_14).Set(0.0f, 0.0f, 0.0f);
         data_DllField_001420C0.m_c = 1.0f;
         data_DllField_001420C0.m_10 = 1.0f;
         sub_DllField_000001E8(&data_DllField_001416A8);
@@ -113,9 +110,10 @@ extern "C" void sub_DllField_00020228(u8 *arg0) {
     s32 r30 = sub_DllField_00001268(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0x3C), 1, 0);
     M2C_FIELD(arg0, s32 *, 0x30) = r30;
     sub_DllField_00001270(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x30), 0x10000);
-    void *obj34 = sub_DllField_00001278(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x30), 0xA, data_DllField_000F3904, 9, 0x21, &data_DllField_001420C0, 1, 1, 0);
+    void * r_ = sub_DllField_00001278(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x30), 0xA, data_DllField_000F3904, 9, 0x21, &data_DllField_001420C0, 1, 1, 0);
+    void *obj34 = r_;
     M2C_FIELD(arg0, void **, 0x34) = obj34;
-    sub_DllField_00001280(obj34, 1);
+    sub_DllField_00001280(obj34, 1, r_);
     sub_DllField_00000850(M2C_FIELD(arg0, void **, 0x34), 9, 8, 4, 0xFFFF, 0xFFFF);
     sub_DllField_00000850(M2C_FIELD(arg0, void **, 0x34), 0xD, 1, 4, 0x29, 0xFFFF);
     sub_DllField_00000850(M2C_FIELD(arg0, void **, 0x34), 0x11, 6, 4, 0x29, 0xFFFF);

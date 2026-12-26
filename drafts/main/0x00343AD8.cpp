@@ -15,7 +15,7 @@ static __forceinline u32 PackPos(u32 x, u32 y)
     return x | (y << 16);
 }
 
-extern "C" void sub_main_00343AD8(Unk_main_EnqueteList *self, s32 type)
+extern "C" void sub_main_00343AD8(Unk_main_EnqueteList *self, s32 arg0, s32 type)
 {
     u32 pos;
     self->m_26 = self->m_24;
@@ -47,9 +47,10 @@ extern "C" void sub_main_00343AD8(Unk_main_EnqueteList *self, s32 type)
             bool selected = i == current;
             u32 x = (u32)((self->m_3c << 15) - 0xA00000) >> 16;
             s32 val = 0x78;
-            pos = PackPos(x, val - (self->m_cell.m_margin + (self->m_cell.m_height >> 1)) - self->m_cell.m_height * num_in);
+            u32 arg1_0 = x;
+            pos = PackPos(arg1_0, val - (self->m_cell.m_margin + (self->m_cell.m_height >> 1)) - self->m_cell.m_height * num_in);
             u32 pos_in = pos;
-            PssProfileEnqueteFrame *frame = new (self->m_4->m_heap) PssProfileEnqueteFrame(pos_in, id_in, self->m_cell.m_height, selected, i);
+            PssProfileEnqueteFrame *frame = new (self->m_4->m_heap) PssProfileEnqueteFrame(pos_in, (u8)id_in, self->m_cell.m_height, selected, i);
             sub_0017A868(&self->m_frames->m_list, &self->m_frames->m_head, &frame->m_node);
         }
     }

@@ -103,7 +103,7 @@ static inline void TwinHeld(s32 var_r0_7, int kHeld)
 }
 
 #include "Unk_sub_main_00481CFC_Arg0.h"
-extern "C" void sub_main_00481CFC(Unk_sub_main_00481CFC_Arg0 *unused, Unk_sub_004C9344_Arg0 *arg1, s32 arg2) {
+extern "C" void sub_main_00481CFC(Unk_sub_004C9344_Arg0 * arg1, Unk_sub_main_00481CFC_Arg0 * unused, s32 arg2) {
     s32 sp120;
     int kHeld3 = 3;
     Unk_sub_004C9344_Arg0 *sp4;

@@ -137,11 +137,11 @@ static void sub_DllBattle_0002CF0C_body(u8 *arg0, s16 arg1, s8 arg2, s8 arg3, s3
     s32 arg0_137 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB8), s32 *, 0x8C);
     temp_r0_7 = sub_DllBattle_00000AF8(arg0_137, &sp40[0], M2C_FIELD(arg0, s32 *, 0x168), M2C_FIELD((arg0 + 0x168), s32 *, 4), (s32 *)&rec_4);
     M2C_FIELD(arg0, s32 *, 0x164) = temp_r0_7;
-    u8 *arg0_s = arg0;
-    M2C_FIELD(arg0_s, s16 *, 0x170) = arg1;
-    M2C_FIELD(arg0_s, s16 *, 0x172) = (s16) arg2;
-    M2C_FIELD(arg0_s, s8 *, 0x193) = z;
-    sub_DllBattle_000626F0(arg0_s, temp_r0_7);
+    u8 *arg0_p = arg0 + 0x100;
+    M2C_FIELD(arg0_p, s16 *, 0x70) = arg1;
+    M2C_FIELD(arg0_p, s16 *, 0x72) = (s16) arg2;
+    M2C_FIELD(arg0, s8 *, 0x193) = z;
+    sub_DllBattle_000626F0(arg0, temp_r0_7);
 }
 
 extern "C" void sub_DllBattle_0002CF0C(u8 *arg0, s16 arg1, s8 arg2, s8 arg3, s32 arg4) {

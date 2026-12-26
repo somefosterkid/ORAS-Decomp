@@ -140,7 +140,7 @@ extern "C" s32 sub_DllField_0007E840(s32);
 extern s32 data_DllField_00056AD8;
 extern s32 sub_DllField_00096F7C;
 
-extern "C" s32 sub_DllField_000567C0(s32 unused0, u8 *arg1) {
+extern "C" s32 sub_DllField_000567C0(u8 *arg1) {
     s32 spC;
     u64 sp8;
     s32 var_r1;

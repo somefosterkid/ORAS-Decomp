@@ -129,15 +129,16 @@ extern "C" void sub_DllKawaigari_00010B68(s32 *arg0, s32 arg1, u8 *arg2, s32 arg
     s32 *temp_r5_2;
     s32 *temp_r5_3;
     sp0 = arg2;
-    sp4C = (s32 *)(arg2 + 0x4800);
+    u8 *arg2_s4800 = arg2 + 0x4800;
+    sp4C = (s32 *)arg2_s4800;
     const s32 &c = 0;
     {
-        s32 *at = &M2C_FIELD(arg2, s32 *, 0x4800);
+        s32 *at = &M2C_FIELD(arg2_s4800, s32 *, 0x0);
         *at = c;
     }
     sub_DllKawaigari_00004C90(arg1, data_DllKawaigari_000F1BF0, data_DllKawaigari_000F1BF4);
     sp48 = 0xE;
-    sp38 = arg1 + 4;
+    sp38 = arg3 + 4;
     int kHeld1 = 1;
     sp54 = (s32 *)((u8 *)arg0 + 0x800 + 0x1B8);
 loop_1:
@@ -152,12 +153,15 @@ loop_1:
             goto block_30;
         }
         sub_DllKawaigari_000031BC(arg1, sp48);
-        temp_r1 = M2C_FIELD(((s32 *)((u8 *)(&data_DllKawaigari_000D9F20) + (sp48 * 2))), s16 *, 0);
+        {
+            s32 arg4_2 = 0;
+            temp_r1 = M2C_FIELD(((s32 *)((u8 *)(&data_DllKawaigari_000D9F20) + (sp48 * 2))), s16 *, arg4_2);
+        }
         sp4 = 0;
         temp_r2 = ((s32) (temp_r1 * data_DllKawaigari_000F1BF4) >> 8) - 0x18;
         sp1C = (s32) M2C_FIELD(temp_r5, s16 *, 0);
         sp20 = temp_r2;
-        spC = ((s32) (temp_r1 * data_DllKawaigari_000F1BF0) >> 8) - 0x18;
+        spC = ((s32) (data_DllKawaigari_000F1BF0 * temp_r1) >> 8) - 0x18;
         sp2C = (s32) M2C_FIELD(((s32 *)((u8 *)(&data_DllKawaigari_000D9EE0) + (sp48 * 2))), s16 *, 0);
         if (temp_r2 <= 0) {
             goto block_30;

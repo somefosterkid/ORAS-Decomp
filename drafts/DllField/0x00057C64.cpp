@@ -57,7 +57,7 @@ void sub_DllField_000027E0(Unk_DllField_57C64_Actor* actor, Unk_DllField_57C64_P
 
 extern "C" s32 sub_DllField_00057C64(s32 arg0, Unk_DllField_57C64_Args* args) {
     Unk_DllField_57C64_Result* result;
-    u16 species = args->m_species;
+    s32 species = args->m_species;
     s32 mode = args->m_mode;
     Unk_DllField_57C64_Party* party = args->m_party;
     Unk_DllField_57C64_Heap* heap = sub_DllField_00000278(8);

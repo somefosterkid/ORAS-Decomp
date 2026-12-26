@@ -5,14 +5,14 @@
 #include "DllTitle/Unk_DllTitle_RotMtxOwner.h"
 
 using namespace nw::math;
-static __forceinline void SinCos3(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY, f32 *pSinZ, f32 *pCosZ, f32 fx, f32 fy, f32 fz)
+static __forceinline void SinCos3(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY, f32 *pSinZ, f32 *const &pCosZ, f32 fx, f32 fy, f32 fz)
 {
-    bool negx = fx < 0.0f;
     f32 ax = FAbs(fx);
-    bool negy = fy < 0.0f;
+    bool negx = fx < 0.0f;
     f32 ay = FAbs(fy);
     bool negz = fz < 0.0f;
     f32 az = FAbs(fz);
+    bool negy = fy < 0.0f;
     while (ax >= 65536.0f) {
         ax -= 65536.0f;
     }
@@ -26,8 +26,9 @@ static __forceinline void SinCos3(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY
     u16 iy = F32ToU16(ay);
     u16 iz = F32ToU16(az);
     f32 rx = ax - U16ToF32(ix);
+    u16 arg1_0 = iz;
     f32 ry = ay - U16ToF32(iy);
-    f32 rz = az - U16ToF32(iz);
+    f32 rz = az - U16ToF32(arg1_0);
     const SinCosSample &sx = data_005A2B48[ix & 0xff];
     const SinCosSample &sy = data_005A2B48[iy & 0xff];
     const SinCosSample &sz = data_005A2B48[iz & 0xff];
@@ -35,22 +36,20 @@ static __forceinline void SinCos3(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY
     const SinCosPair dy = sy.delta;
     const SinCosPair dz = sz.delta;
     const SinCosPair vx = sx.val;
-    const SinCosPair vy = sy.val;
     const SinCosPair vz = sz.val;
-    f32 sinX = vx.sin + rx * dx.sin;
     f32 cosX = vx.cos + rx * dx.cos;
-    f32 sinY = vy.sin + ry * dy.sin;
-    f32 cosY = vy.cos + ry * dy.cos;
+    f32 sinY = ((const SinCosPair) (sy.val)).sin + ry * dy.sin;
+    f32 cosY = ((const SinCosPair) (sy.val)).cos + ry * dy.cos;
     f32 sinZ = vz.sin + rz * dz.sin;
     f32 cosZ = vz.cos + rz * dz.cos;
     *pSinY = negy ? -sinY : sinY;
-    *pSinX = negx ? -sinX : sinX;
+    *pSinX = negx ? -((f32) (vx.sin + rx * dx.sin)) : ((f32) (vx.sin + rx * dx.sin));
     *pCosX = cosX;
     *pCosY = cosY;
     *pSinZ = negz ? -sinZ : sinZ;
     *pCosZ = cosZ;
 }
-static __forceinline void RotXYZ(Mtx44 *pOut, f32 fx, f32 fy, f32 fz)
+static __forceinline void RotXYZ(Mtx44 *pOut, f32 fy, f32 fx, f32 fz)
 {
     f32 sinx, cosx, siny, cosy, sinz, cosz;
     SinCos3(&sinx, &cosx, &siny, &cosy, &sinz, &cosz, fx, fy, fz);
@@ -69,7 +68,8 @@ static __forceinline void RotXYZ(Mtx44 *pOut, f32 fx, f32 fy, f32 fz)
         f32 f1 = sinx * sinz;
         f32 f2 = cosx * cosz;
         pOut->m[0][2] = f2 * siny + f1;
-        pOut->m[1][1] = f1 * siny + f2;
+        f32 f2_in = f2;
+        pOut->m[1][1] = f1 * siny + f2_in;
     }
     pOut->m[0][3] = 0.0f;
     pOut->m[1][3] = 0.0f;
@@ -81,9 +81,10 @@ static __forceinline void RotXYZ(Mtx44 *pOut, f32 fx, f32 fy, f32 fz)
 }
 
 
-extern "C" void sub_DllTitle_0001317C(Unk_DllTitle_RotMtxOwner *self, f32 deg)
+static __forceinline void Piece1(Mtx44 *a_97, f32 deg) { RotXYZ(a_97, NW_MATH_RAD_TO_FIDX(0.0f), NW_MATH_RAD_TO_FIDX(NW_MATH_PI), NW_MATH_RAD_TO_FIDX(-NW_MATH_PI / 2.0f + NW_MATH_DEG_TO_RAD(deg))); }
+extern "C" void sub_DllTitle_0001317C(s32 arg0, Unk_DllTitle_RotMtxOwner *self, f32 deg)
 {
     Unk_DllTitle_RotMtxOwner *self_c = self;
     Mtx44* a_97 = &self_c->m_b8;
-    RotXYZ(a_97, NW_MATH_RAD_TO_FIDX(NW_MATH_PI), NW_MATH_RAD_TO_FIDX(0.0f), NW_MATH_RAD_TO_FIDX(-NW_MATH_PI / 2.0f + NW_MATH_DEG_TO_RAD(deg)));
+    Piece1(a_97, deg);
 }

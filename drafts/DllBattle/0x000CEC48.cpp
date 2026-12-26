@@ -12,6 +12,7 @@ extern "C" void sub_DllBattle_0006D88C(int param_1,uint *param_2);
 extern "C" uint *sub_DllBattle_0006FCC0(int, int, int);
 extern "C" uint sub_DllBattle_00071668(uint param_1);
 static void sub_DllBattle_000CEC48_body(undefined4 param_1, undefined4 param_2, int param_3, int *param_4, s32 k0) {
+  undefined4 param_2_s = param_2;
   int *param_4_s = param_4;
   int param_3_c = param_3;
   uint uVar1;
@@ -27,7 +28,7 @@ static void sub_DllBattle_000CEC48_body(undefined4 param_1, undefined4 param_2, 
         *puVar3 = *puVar3 | 0x800000;
         sub_DllBattle_00051210(puVar3 + 1,2,0x1c0);
         sub_DllBattle_000511D8(puVar3 + 1,param_3_c);
-        sub_DllBattle_0006D88C(param_2,puVar3);
+        sub_DllBattle_0006D88C(param_2_s,puVar3);
         break;
       }
     }

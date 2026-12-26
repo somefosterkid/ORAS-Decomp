@@ -24,7 +24,7 @@ struct Obj3EB248 {
 extern s32 data_00581C14[3];
 extern Data672DA0 data_00672DA0;
 
-extern "C" void sub_main_003EB248(Obj3EB248 *arg0) {
+extern "C" Obj3EB248 * sub_main_003EB248(Obj3EB248 *arg0) {
     arg0->m_08 = 0;
     arg0->m_0C = 0.00068f;
     arg0->m_10 = data_00672DA0.id;
@@ -38,4 +38,5 @@ extern "C" void sub_main_003EB248(Obj3EB248 *arg0) {
         arg0->m_00 = w0;
         arg0->m_04 = w1;
     }
+    return arg0;
 }

@@ -24,17 +24,11 @@ extern "C" const u32 data_DllSangoZukan_0002FD44[12];
 
 // builds the scroll bar: six coloured sections as long as their counts, a cap above the first used section and one
 // below the last (panes 0..5 sections, 6..11 top caps, 12..17 bottom caps, which share the textures of the top caps)
+static __forceinline f32 Value1(u16 val_1, f32 num1) { return val_1 - num1; }
+static __forceinline void Step1(Unk_DllSangoZukan_flow_0000AC48_A0 *self) { { Unk_00365E68_Param param ; param . m_0 = 1 ; param . m_4 = 0 ; param . m_8 = self -> m_26 ; param . m_c = self -> m_28 ; param . m_e = self -> m_2a ; param . m_10 = self -> m_20 ; self -> m_handle = new ( self -> m_4 ) Unk_00365E68 ( self -> m_4 , self -> m_14 -> m_8 , & param , 18 , Unk_00365E68_Counts ( 18 , 1 ) ) ; } }
+static __forceinline void Step2(void *system, u32 *panes, u32 i) { sub_DllSangoZukan_00000690 ( system , panes [ i + 6 ] , Vec2fInit ( 8.0f , 8.0f ) ) ; }
 extern "C" void sub_DllSangoZukan_0000AC48(Unk_DllSangoZukan_flow_0000AC48_A0 *self, const s32 *counts) {
-    {
-        Unk_00365E68_Param param;
-        param.m_0 = 1;
-        param.m_4 = 0;
-        param.m_8 = self->m_26;
-        param.m_c = self->m_28;
-        param.m_e = self->m_2a;
-        param.m_10 = self->m_20;
-        self->m_handle = new (self->m_4) Unk_00365E68(self->m_4, self->m_14->m_8, &param, 18, Unk_00365E68_Counts(18, 1));
-    }
+    Step1(self);
     sub_DllSangoZukan_00000658(self->m_handle, 1);
     sub_DllSangoZukan_00000660(self->m_handle, 0);
     void *system = sub_DllSangoZukan_00000668(self->m_handle);
@@ -61,7 +55,7 @@ extern "C" void sub_DllSangoZukan_0000AC48(Unk_DllSangoZukan_flow_0000AC48_A0 *s
         sub_DllSangoZukan_00000690(system, panes[i], Vec2fInit(0.0f, kept1));
         sub_DllSangoZukan_00000698(system, panes[i], kept1);
     }
-    f32 length = self->m_26 - 16.0f;
+    f32 length = Value1(self->m_26, 16.0f);
     f32 top = self->m_26 / 2 - 4.0f;
     f32 bottom = -self->m_26 / 2;
     f32 start = top - 4.0f;
@@ -85,15 +79,17 @@ extern "C" void sub_DllSangoZukan_0000AC48(Unk_DllSangoZukan_flow_0000AC48_A0 *s
             if (first) {
                 first = false;
                 pos = start;
-                sub_DllSangoZukan_00000690(system, panes[i + 6], Vec2fInit(8.0f, 8.0f));
+                Step2(system, panes, i);
                 sub_DllSangoZukan_000006A0(system, panes[i + 6], top);
                 sub_DllSangoZukan_000006A8(system, panes[i + 6], 1, 1);
                 sub_DllSangoZukan_00000688(system, panes[i + 6], 1);
             }
             last = i;
             s32 steps = self->m_20 + 1;
-            f32 rate = (f32)(to - from + 1) / (f32)steps;
-            span = length * rate;
+            {
+                f32 rate = (f32)(to - from + 1) / (f32)steps;
+                span = length * rate;
+            }
             center = pos - span * 0.5f;
             pos -= span;
         }

@@ -8,8 +8,7 @@ static __forceinline bool IsAligned(const u8 *address, u32 size) {
 
 u32 Unk_sub_0031F9F0_Arg0::Setup(Unk_RelocInfo *info, const Unk_RelocBases *bases) {
     u32 result = 0;
-    if (!IsAligned(bases->m_base[2], 16) || !IsAligned(bases->m_base[3], 128) || !IsAligned(bases->m_base[4], 128) ||
-        !IsAligned(bases->m_base[6], 4) || !IsAligned(bases->m_base[7], 16)) {
+    if (!IsAligned(bases->m_base[2], 16) || !IsAligned(bases->m_base[3], 128) || !IsAligned(bases->m_base[4], 128) || !IsAligned(bases->m_base[6], 4) || !IsAligned(bases->m_base[7], 16)) {
         result = 0x80000020;
     }
     Unk_RelocInfo *header = info;
@@ -25,19 +24,21 @@ u32 Unk_sub_0031F9F0_Arg0::Setup(Unk_RelocInfo *info, const Unk_RelocBases *base
     if (header->m_40 & 2) {
         result |= 0x80000008;
     }
-    if (static_cast<s32>(result & 0x80000000) < 0) {
-        return result;
+    u32 h0_1 = result;
+    if (static_cast<s32>(h0_1 & 0x80000000) < 0) {
+        return h0_1;
     }
     Unk_sub_0031F9F0_Memory work(bases->m_base[6], header->m_workSize);
     Unk_sub_0031F9F0_Memory commandWork(bases->m_24 != 0 ? bases->m_24 : bases->m_base[7], header->m_commandWorkSize);
     const u32 *entries = reinterpret_cast<const u32 *>(bases->m_base[5]);
     u32 count = header->m_size[5] / sizeof(u32);
     const Unk_RelocResult addresses = Relocate(entries, count, bases, header, &work);
-    if (addresses.IsError()) {
-        return addresses.m_flags | result;
+    Unk_RelocResult h0_0 = addresses;
+    if (h0_0.IsError()) {
+        return h0_0.m_flags | h0_1;
     }
     m_bases = *bases;
-    m_addresses = addresses.m_start;
+    m_addresses = h0_0.m_start;
     m_header = header;
     m_contents = reinterpret_cast<Unk_sub_0031F9F0_Contents *>(m_bases.m_base[0]);
     SetupShaders(&work, &commandWork, m_bases.m_24, m_bases.m_base[7]);
@@ -48,6 +49,7 @@ u32 Unk_sub_0031F9F0_Arg0::Setup(Unk_RelocInfo *info, const Unk_RelocBases *base
             m_contents->m_materials[index]->m_flags |= 0x40;
         }
     }
-    header->m_40 |= 2;
-    return result;
+    Unk_RelocInfo *header_s = header;
+    header_s->m_40 |= 2;
+    return h0_1;
 }

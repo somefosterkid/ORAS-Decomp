@@ -53,8 +53,8 @@ extern "C" void sub_DllBattle_00088194(void *reader, Unk_DllBattle_vtable_000E57
         f32 part0 = px + v.x;
         f32 part1 = py + v.y;
         f32 part2 = pz + v.z;
-        sum.x = part0;
         sum.y = part1;
+        sum.x = part0;
         sum.z = part2;
         if (len == 0) {
             self->m_208[0] = sum;

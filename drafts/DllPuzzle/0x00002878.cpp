@@ -9,7 +9,8 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern int data_00002AAC;
 //! DllPuzzle:0x00002878 sub_DllPuzzle_00002878
-extern "C" void sub_DllPuzzle_00002878(int param_1) {
+extern "C" void sub_DllPuzzle_00002878(s32 arg0, int param_1) {
+    
     uint uVar9;
     int param_1_c24;
     int iVar1;
@@ -30,17 +31,14 @@ extern "C" void sub_DllPuzzle_00002878(int param_1) {
     undefined4 uStack_20;
     undefined4 uStack_2c;
     undefined4 uStack_1c;
-    int k6 = 0;
-    s32 k0 = k6;
     undefined4 uStack_38[8];
-    param_1_c24 = param_1;
+    param_1_c24 = arg0;
     iVar1 = *(int *)(param_1_c24 + 0xc);
     pcVar2 = *(char **)(iVar1 + 0x2c);
     if (*pcVar2 == '\x03') {
         iVar5 = *(int *)(pcVar2 + 0x18);
         uVar7 = *(undefined4 *)(pcVar2 + 0x58);
         *(int *)(param_1_c24 + 0x4c) = iVar5;
-        u16 k0_t89 = k0;
         uVar3 = 0;
         *(undefined1 *)(param_1_c24 + 0x38) = 0xff;
         do {
@@ -69,12 +67,12 @@ extern "C" void sub_DllPuzzle_00002878(int param_1) {
             *(short *)(param_1 + *(char *)(param_1 + 0x38) * 2 + 0x1a) = (short)uVar7;
             uVar3 = *(byte *)(param_1 + 0x38) + 1 & 0xff;
             if (0 < (int)(5 - uVar3)) {
+                puVar4 = (undefined2 *)((int)&uStack_38[0] + uVar3 * 2);
                 iVar1 = 0;
                 uVar9 = 5 - uVar3 & 0xff;
-                puVar4 = (undefined2 *)((int)&uStack_38[0] + uVar3 * 2);
                 puVar6 = (undefined2 *)((int)&uStack_24 + uVar3 * 2);
                 do {
-                    iVar5 = param_1 + uVar3 * 2 + iVar1 * 2;
+                    iVar5 = param_1 + (uVar3 + iVar1) * 2;
                     *(undefined2 *)(iVar5 + 0x2e) = *puVar6;
                     uVar9 = uVar9 - 1 & 0xff;
                     iVar1 = iVar1 + 1;
@@ -89,7 +87,7 @@ extern "C" void sub_DllPuzzle_00002878(int param_1) {
         int*p_data_00002AAC43 = &data_00002AAC;
         int*p_data_00002AAC41 = &(*p_data_00002AAC43);
         int*p_data_00002AAC0 = &(*p_data_00002AAC41);
-        iVar5 = (int)((longlong)(int)*(uint *)(pcVar2 + 4) * (longlong)(*p_data_00002AAC0) + ((ulonglong)*(uint *)(pcVar2 + 4) << 0x20) >> 0x20);
+        iVar5 = (int)((longlong)(int)*(uint *)(pcVar2 + 4) * (longlong)(*p_data_00002AAC0) + ((ulonglong)*(uint *)(pcVar2 + 0x44) << 0x20) >> 0x20);
         iVar5 = (iVar5 >> 4) - (iVar5 >> 0x1f);
         *(int *)(param_1 + 0x4c) = iVar5;
         uVar3 = 0;
@@ -130,7 +128,7 @@ extern "C" void sub_DllPuzzle_00002878(int param_1) {
                 puVar6 = (undefined2 *)((int)&uStack_24 + uVar3 * 2);
                 puVar8 = &uStack_42 + uVar3;
                 do {
-                    iVar5 = param_1_c24 + uVar3 * 2 + iVar1 * 2;
+                    iVar5 = param_1_c24 + (uVar3 + iVar1) * 2;
                     *(undefined2 *)(iVar5 + 0x10) = *puVar8;
                     uVar9 = uVar9 - 1 & 0xff;
                     iVar1 = iVar1 + 1;

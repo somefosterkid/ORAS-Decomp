@@ -62,13 +62,21 @@ extern "C" undefined4 * sub_main_0054E7F8(undefined4 *param_1,int *param_2,undef
             (**(code **)(iVar2 + 0x6c))(((int)data_003A7FD0));
         } while (true);
     }
-    if (param_6 != 0) {
-        if (param_7_c == 0) {
+    if (param_6 == 0) {
+        do {
+            do {
+            } while (*(code **)(iVar2 + 0x6c) == (code *)0x0);
+            (**(code **)(iVar2 + 0x6c))(((int)data_003A7FD0));
+        } while (true);
+    } else {
+        switch (param_7_c) {
+        case 0:
             do {
                 do {
                 } while (*(code **)(iVar2 + 0x6c) == (code *)0x0);
                 (**(code **)(iVar2 + 0x6c))(((int)data_003A7FD0));
             } while (true);
+            break;
         }
         if (param_8 != 0) {
             (*param_4)(param_1_in + 3,param_9);
@@ -78,27 +86,33 @@ extern "C" undefined4 * sub_main_0054E7F8(undefined4 *param_1,int *param_2,undef
             iVar3 = param_1_in[1];
             s32 blk = iVar3 << 4;
             iVar2 = sub_main_0012BB30(param_2,blk,((undefined4) ((**(code **)(*param_2 + 0x1c))(param_2))),1);
-            if (iVar2 != 0) {
+            if (iVar2 == 0) {
+            } else {
                 uVar1 = sub_main_0010018C(iVar2,((int)data_003A7FD0),0x10,iVar3);
             }
             param_1_in[7] = 0;
             Step1(uVar4, param_1_in);
+            const int &k8 = 8;
             uVar1 = (**(code **)(*param_2 + 0x1c))(param_2);
-            iVar2 = sub_main_0012BB30(param_2,8,uVar1,1);
+            {
+                s32 arg1_3 = 1;
+                iVar2 = sub_main_0012BB30(param_2, k8, uVar1, arg1_3);
+            }
             uVar1 = (iVar2 != 0) ? sub_main_003A8064(iVar2,param_2,param_1_in[1]) : 0;
             param_1_in[8] = uVar1;
             return param_1_in;
-        }
-        do {
+        } else {
             do {
-            } while (*(code **)(iVar2 + 0x6c) == (code *)0x0);
-            (**(code **)(iVar2 + 0x6c))(((int)data_003A7FD0));
-        } while (true);
+                do {
+                } while (*(code **)(iVar2 + 0x6c) == (code *)0x0);
+                (**(code **)(iVar2 + 0x6c))(((int)data_003A7FD0));
+            } while (true);
+            do {
+                do {
+                } while (*(code **)(iVar2 + 0x6c) == (code *)0x0);
+                (**(code **)(iVar2 + 0x6c))(((int)data_003A7FD0));
+            } while (true);
+        }
     }
-    do {
-        do {
-        } while (*(code **)(iVar2 + 0x6c) == (code *)0x0);
-        (**(code **)(iVar2 + 0x6c))(((int)data_003A7FD0));
-    } while (true);
 }
 

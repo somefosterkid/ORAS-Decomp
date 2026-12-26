@@ -43,7 +43,7 @@ static __forceinline void Step1(int param_1, int param_3, uint param_2, int iVar
     }
     sub_DllBattle_000AE314 ((u8 *)param_1 + 0x120c,param_3,param_2,iVar2,*(undefined4 *)(param_1 + 8));
 }
-extern "C" void sub_DllBattle_0001CA90(int param_1, int param_3, uint param_2, undefined4 param_4) {
+extern "C" void sub_DllBattle_0001CA90(int param_3, uint param_2, int param_1, undefined4 param_4) {
     int iVar1;
     int iVar2;
     int iVar3;
@@ -57,7 +57,7 @@ extern "C" void sub_DllBattle_0001CA90(int param_1, int param_3, uint param_2, u
         {
             int sb0 = iVar3 + 0x4;
             piVar4 = (int *)(sb0 + 0x0);
-            sub_DllBattle_00071F78(*(undefined4 *)(param_1 + 0xc),0x52,param_3,param_2);
+            sub_DllBattle_00071F78(*(undefined4 *)(param_3 + 0xc),0x52,param_2,param_1);
             if (*(byte *)(sb0 + 0x18) < 3) {
                 sub_DllBattle_000003A8(0, 0, 0);
             }

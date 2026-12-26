@@ -39,10 +39,11 @@ static __forceinline void SetShown(Unk_sub_DllTownmap_00008ED8_Arg0 *self, s32 s
         sub_DllTownmap_00000480(self->m_98, shown_in);
     }
     Unk_sub_DllTownmap_00008ED8_Arg0 * self_c = self;
+    Unk_sub_DllTownmap_00008ED8_Arg0 *self_c_s = self_c;
     if (self_c->m_84 != 0) {
-        sub_DllTownmap_000001F8(self_c->m_84, shown_in_2);
+        sub_DllTownmap_000001F8(self_c_s->m_84, shown_in_2);
     }
-    sub_DllTownmap_00000198(self_c, shown_in_2);
+    sub_DllTownmap_00000198(self_c_s, shown_in_2);
 }
 
 static __forceinline bool IsActive(Unk_sub_DllTownmap_00008ED8_Arg0 *self)

@@ -3,7 +3,6 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-typedef double f64;
 #include "DllBox/Unk_DllBoxPane.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
@@ -95,25 +94,27 @@ extern "C" s32 sub_DllBox_00012334(...);
 
 
 extern "C" s32 sub_DllBox_00016E0C(u8 *arg0) {
+    u8 * rc;
     u8 temp_r2;
     u8 *temp_r4;
     u8 *temp_r4_2;
-    u8 *temp_r4_2_c2;
     u8 *temp_r4_2_c;
     u8 *temp_r5;
-
-    temp_r5 = M2C_FIELD(arg0, u8 **, 0x50);
+    {
+        rc = M2C_FIELD(arg0, u8 **, 0x50);
+        temp_r5 = rc;
+    }
     temp_r4 = arg0 + 4;
     sub_DllBox_0001145C(M2C_FIELD(temp_r5, Unk_DllBoxPane **, 0), (u32 *)(arg0 + 0x28), 0, 0, 0, 0);
     temp_r2 = M2C_FIELD(temp_r4, u8 *, 0x1E);
-    if (M2C_FIELD(temp_r4, u16 *, 0x20) == 0xFF) {
+    u8 *temp_r4_l_in1 = temp_r4;
+    if (M2C_FIELD(temp_r4_l_in1, u16 *, 0x20) == 0xFF) {
         sub_DllBox_000118B4(arg0, 0xB, temp_r2);
     } else {
         sub_DllBox_000118B4(arg0, 0xA, temp_r2);
     }
     temp_r4_2 = M2C_FIELD(temp_r5, u8 **, 4);
-    temp_r4_2_c2 = temp_r4_2;
-    temp_r4_2_c = temp_r4_2_c2;
+    temp_r4_2_c = temp_r4_2;
     sub_DllBox_000122D0(arg0, 1, 0, sub_DllBox_00012334(temp_r4_2_c, sub_DllBox_000001E0(M2C_FIELD(temp_r4_2_c, s32 *, 0x1C))));
     return 0x17;
 }

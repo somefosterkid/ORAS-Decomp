@@ -56,9 +56,11 @@ typedef s64 M2C_UNK64;
 extern "C" u32 data_005B10AC[];
 extern "C" void sub_main_0032A3C8(u8 *drawer, nw::lyt::Vec2f *pos, nw::lyt::Vec2f *size, s32 a, s32 b, s32 c);
 
-static __forceinline void SetVec2(nw::lyt::Vec2f &v, f32 x, f32 y) {
-    v.x = x;
-    v.y = y;
+static __forceinline void SetVec2(nw::lyt::Vec2f &v, f32 y, f32 x) {
+    f32 x_in = x;
+f32 y_in = y;
+v.x = x_in;
+    v.y = y_in;
 }
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern "C" void sub_main_00326350(Unk_main_vtable_005DBF28 *self, u8 *drawer, const nw::lyt::Vec2f *base, u8 *frame,                                   const Unk_main_WindowFrameSize_00326350 *fs, s32 alpha) {
@@ -79,17 +81,18 @@ extern "C" void sub_main_00326350(Unk_main_vtable_005DBF28 *self, u8 *drawer, co
         gfx = M2C_FIELD(drawer, u8 **, 0x80);
         pos = *base;
         flip = data_005B10AC + 8;
-        size.x = self->m_48 - fs->r;
+        size.x = self->m_width - fs->r;
         size.y = fs->t;
-        sub_main_0050C0FC(M2C_FIELD(gfx, void **, 0x1b8), (f32)(data_005B10AC[0] | flip[0]), 0.0f, 0.0f, 0.0f);
+        u8 * arg1_0 = gfx;
+        sub_main_0050C0FC(M2C_FIELD(arg1_0, void **, 0x1b8), (f32)(data_005B10AC[0] | flip[0]), 0.0f, 0.0f, 0.0f);
         sub_main_0032A3C8(drawer, &pos, &size, 0, 0, 0);
-        SetVec2(pos, base->x + self->m_48 - fs->r, base->y);
+        SetVec2(pos, base->y, base->x + self->m_width - fs->r);
         size.x = fs->r;
-        size.y = self->m_4c - fs->b;
+        size.y = self->m_height - fs->b;
         sub_main_0050C0FC(M2C_FIELD(gfx, void **, 0x1b8), (f32)(data_005B10AC[1] | flip[1]), 0.0f, 0.0f, 0.0f);
         sub_main_0032A3C8(drawer, &pos, &size, 0, 0, 0);
-        SetVec2(pos, base->x + fs->l, base->y - self->m_4c + fs->b);
-        size.x = self->m_48 - fs->l;
+        SetVec2(pos, base->y - self->m_height + fs->b, base->x + fs->l);
+        size.x = self->m_width - fs->l;
         size.y = fs->b;
         sub_main_0050C0FC(M2C_FIELD(gfx, void **, 0x1b8), (f32)(data_005B10AC[3] | flip[4]), 0.0f, 0.0f, 0.0f);
         sub_main_0032A3C8(drawer, &pos, &size, 0, 0, 0);
@@ -98,7 +101,7 @@ extern "C" void sub_main_00326350(Unk_main_vtable_005DBF28 *self, u8 *drawer, co
         pos.y = vl0 - M2C_FIELD(fs_t, f32 *, 8);
         pos.x = vl1;
         size.x = fs->l;
-        size.y = self->m_4c - fs->t;
+        size.y = self->m_height - fs->t;
         sub_main_0050C0FC(M2C_FIELD(gfx, void **, 0x1b8), (f32)(data_005B10AC[2] | flip[2]), 0.0f, 0.0f, 0.0f);
         sub_main_0032A3C8(drawer, &pos, &size, 0, 0, 0);
     }

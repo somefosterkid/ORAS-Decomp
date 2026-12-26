@@ -47,8 +47,8 @@ extern "C" void sub_DllBattle_000588F0(Unk_DllBattle_vtable_000E57E0 *self, Unk_
         {
             s32 n = 0;
             u8 who[1];
-            pos = MakeVec3(0.0f, 0.0f, 0.0f);
-            self->m_6dc = 0;
+            { float k0 = 0.0f; pos = MakeVec3(k0, 0.0f, 0.0f);
+             }self->m_6dc = 0;
             while (nextMember(self, who)) {
                 Vec3 p;
                 s32 rot[2];

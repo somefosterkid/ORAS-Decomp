@@ -18,10 +18,11 @@ const Vec3 *sub_DllKawaigari_0001FA9C();
 }
 
 static __forceinline void Transform(const Vec3 *v, const Mtx34 *m, Vec3 *out) {
-    sub_DllKawaigari_00000368(m, out, v);
-    f32 tz = m->m[2][3];
+    Vec3 *out_s = out;
+    sub_DllKawaigari_00000368(m, out_s, v);
     f32 ty = m->m[1][3];
     f32 tx = m->m[0][3];
+    f32 tz = m->m[2][3];
     out->x += tx;
     out->y += ty;
     out->z += tz;
@@ -99,7 +100,8 @@ extern "C" void sub_DllKawaigari_0001EF64(Vec3 *self, u32 x, u32 y, s32 kind) {
     SetPoint(&quad[0], &p[0]);
     SetPoint(&quad[1], &p[1]);
     SetPoint(&quad[2], &p[2]);
-    ScreenRay(&dir, &view, &proj, (f32)x, (f32)y, half);
+    Mtx44 *proj_at = &proj;
+    ScreenRay(&dir, &view, proj_at, (f32)x, (f32)y, half);
     dir.x *= 10000.0f;
     dir.y *= 10000.0f;
     dir.z *= 10000.0f;

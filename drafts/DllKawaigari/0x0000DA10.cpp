@@ -37,13 +37,10 @@ extern "C" undefined4 sub_DllKawaigari_0000DA10(double *param_1,int *param_2,int
         iVar7 = xo_r12;
     }
     dVar12 = 0.5;
-    dVar14 = (*param_1 * 128.0 <= 0.0) ? ((double) (-0.5)) : dVar14;
+    dVar14 = !((*param_1 * 128.0 <= 0.0)) ? dVar14 : ((double) (-0.5));
     uVar9 = (int)(dVar14 + *param_1 * 128.0);
-    if (!(param_1[1] * 128.0 <= 0.0)) {
-        dVar14 = dVar12;
-    } else {
-        dVar14 = ((double) (-0.5));
-    }
+    double held1 = param_1[1];
+    dVar14 = (!(held1 * 128.0 <= 0.0)) ? dVar12 : ((double) (-0.5));
     uVar10 = (int)(dVar14 + param_1[1] * 128.0);
     if (!(param_1[2] * 128.0 <= 0.0)) {
         dVar14 = dVar12;

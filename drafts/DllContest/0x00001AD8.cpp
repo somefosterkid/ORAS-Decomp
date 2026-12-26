@@ -140,7 +140,7 @@ extern "C" s32 sub_DllContest_00011F10(s32);
 
 extern s32 data_DllContest_000150F0;
 
-static __forceinline s32 Step1(s32 sp4, u8 *temp_r0, u8 *temp_r6, u8 * &temp_r6_c, u8 * &temp_r7, u8 * &temp_sb) {
+static __forceinline s32 Step1(s32 sp4, u8 *const &temp_r0, u8 *temp_r6, u8 * &temp_r6_c, u8 * &temp_r7, u8 * &temp_sb) {
     {
         u8 * ahead = M2C_FIELD(temp_r0, u8 **, 0x24);
         sp4 = M2C_FIELD(temp_r0, s32 *, 0x28);
@@ -155,7 +155,8 @@ static __forceinline s32 Step1(s32 sp4, u8 *temp_r0, u8 *temp_r6, u8 * &temp_r6_
     return sp4;
 }
 extern "C" void sub_DllContest_00001AD8(Unk_DllContestVtable_00015090 *arg0) {
-    Unk_DllContestVtable_00015090 *arg0_c = arg0;
+    Unk_DllContestVtable_00015090 *arg0_c2 = arg0;
+    Unk_DllContestVtable_00015090 *arg0_c = arg0_c2;
     s32 sp4;
     s32 sp8;
     s32 var_r5;

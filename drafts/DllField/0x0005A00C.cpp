@@ -28,8 +28,8 @@ extern "C" s32 sub_DllField_0005A00C(FieldWalkHost *host, const FieldWalkArgs *a
     u32 kind = (u16)args->m_20;
     s32 fromX = args->m_fromX;
     s32 fromY = args->m_fromY;
-    s32 toX = args->m_toX;
     s32 toY = args->m_toY;
+    s32 toX = args->m_toX;
     bool flagA = args->m_24 != 0;
     bool flagB = args->m_28 != 0;
     FieldWalkOwner *owner;

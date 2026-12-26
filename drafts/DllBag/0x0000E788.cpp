@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBag:0x0000E788 sub_DllBag_0000E788
 #include "types.h"
 #include "DllBag/Unk_DllBag_vtable_00015C68.h"
@@ -22,7 +23,7 @@ static __forceinline void Suspend(Unk_DllBag_vtable_00015C68 *self, const s32 &r
     self->m_58->m_2c = redraw;
 }
 
-static __forceinline void CloseWindow(Unk_DllBag_vtable_00015C68 *self) {
+static __forceinline void CloseWindow(Unk_DllBag_vtable_00015C68 *const &self) {
     Unk_DllBag_MainSystemView *view = self->m_58;
     if (view->m_28 != 0) {
         delete view->m_28;

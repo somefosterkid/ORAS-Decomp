@@ -25,14 +25,18 @@ static __forceinline bool HasCurve(const s32 *const &curve) {
     return false;
 }
 
+static __forceinline void Part1(MaterialColorData *obj1) { obj1 -> m_ConstantWords [ 1 ] = sub_main_00152510 ( & obj1 -> m_Constants [ 1 ] . r ) ; }
 extern "C" u32 sub_main_0047ACD4(Unk_main_vtable_005E0F20 *self, u32 anim, s32 *curves, u32 frame, MaterialColorHandle *material) {
-    u32 changed = 0;
+    u32 frame_l = frame;
+    const int kHeld0 = 0;
+    u32 changed = kHeld0;
     Unk_main_vtable_005E0F20 * self_in = self;
+    u32 anim_l = anim;
     if (HasCurve(curves)) {
         FloatColor4 c = material->m_Data->m_Constants[0];
         FloatColor4 r;
-        const s32 &k = 0;
-        sub_main_0047B1D4(&r, self_in, &c, anim, curves, k, frame);
+        const s32 &k = kHeld0;
+        sub_main_0047B1D4(&r, self_in, &c, anim_l, curves, k, frame_l);
         material->m_Data->m_Constants[0] = r;
         material->m_Data->m_ConstantWords[0] = sub_main_00152510(&material->m_Data->m_Constants[0].r);
         changed = 1;
@@ -40,17 +44,17 @@ extern "C" u32 sub_main_0047ACD4(Unk_main_vtable_005E0F20 *self, u32 anim, s32 *
     if (HasCurve(curves + 4)) {
         FloatColor4 c = material->m_Data->m_Constants[1];
         FloatColor4 r;
-        u32 anim_in = anim;
-        sub_main_0047B1D4(&r, self, &c, anim_in, curves, 1, frame);
+        u32 anim_in = anim_l;
+        sub_main_0047B1D4(&r, self, &c, anim_in, curves, 1, frame_l);
         material->m_Data->m_Constants[1] = r;
-        material->m_Data->m_ConstantWords[1] = sub_main_00152510(&material->m_Data->m_Constants[1].r);
+        Part1(material->m_Data);
         changed = 1;
     }
     if (HasCurve(curves + 8)) {
         FloatColor4 c = material->m_Data->m_Constants[2];
         FloatColor4 r;
         const s32 &k_2 = 2;
-        sub_main_0047B1D4(&r, self, &c, anim, curves, k_2, frame);
+        sub_main_0047B1D4(&r, self, &c, anim_l, curves, k_2, frame_l);
         material->m_Data->m_Constants[2] = r;
         material->m_Data->m_ConstantWords[2] = sub_main_00152510(&material->m_Data->m_Constants[2].r);
         changed = 1;
@@ -58,7 +62,7 @@ extern "C" u32 sub_main_0047ACD4(Unk_main_vtable_005E0F20 *self, u32 anim, s32 *
     if (HasCurve(curves + 12)) {
         FloatColor4 c = material->m_Data->m_Constants[3];
         FloatColor4 r;
-        sub_main_0047B1D4(&r, self, &c, anim, curves, 3, frame);
+        sub_main_0047B1D4(&r, self, &c, anim_l, curves, 3, frame_l);
         material->m_Data->m_Constants[3] = r;
         material->m_Data->m_ConstantWords[3] = sub_main_00152510(&material->m_Data->m_Constants[3].r);
         changed = 1;
@@ -66,7 +70,7 @@ extern "C" u32 sub_main_0047ACD4(Unk_main_vtable_005E0F20 *self, u32 anim, s32 *
     if (HasCurve(curves + 16)) {
         FloatColor4 c = material->m_Data->m_Constants[4];
         FloatColor4 r;
-        sub_main_0047B1D4(&r, self, &c, anim, curves, 4, frame);
+        sub_main_0047B1D4(&r, self, &c, anim_l, curves, 4, frame_l);
         material->m_Data->m_Constants[4] = r;
         material->m_Data->m_ConstantWords[4] = sub_main_00152510(&material->m_Data->m_Constants[4].r);
         changed = 1;
@@ -74,7 +78,7 @@ extern "C" u32 sub_main_0047ACD4(Unk_main_vtable_005E0F20 *self, u32 anim, s32 *
     if (HasCurve(curves + 20)) {
         FloatColor4 c = material->m_Data->m_Constants[5];
         FloatColor4 r;
-        sub_main_0047B1D4(&r, self, &c, anim, curves, 5, frame);
+        sub_main_0047B1D4(&r, self, &c, anim_l, curves, 5, frame_l);
         material->m_Data->m_Constants[5] = r;
         material->m_Data->m_ConstantWords[5] = sub_main_00152510(&material->m_Data->m_Constants[5].r);
         changed = 1;

@@ -95,7 +95,6 @@ extern "C" s32 sub_DllField_0008F0B4(s32, f32 *);
 
 
 extern "C" s32 sub_DllField_00078260(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
-    s32 arg1_c = arg1;
     f32 spC;
     s32 sp14;
     f32 temp_s16;
@@ -116,7 +115,7 @@ extern "C" s32 sub_DllField_00078260(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
 block_3:
         goto block_8;
     }
-    var_r0 = (**temp_r0)(temp_r0, arg1_c, arg2);
+    var_r0 = (**temp_r0)(temp_r0, arg1, arg2);
     if (var_r0 != 0) {
         if (var_r0 == 1) {
             {
@@ -143,9 +142,10 @@ block_8:
             goto block_31;
         }
         temp_s16 = M2C_FIELD(arg0, f32 *, 0xC);
-        temp_sb = sub_DllField_000010E8(M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x44) + (var_r4 * 4)), s32 *, 0));
-        if (sub_DllField_0008B6DC(arg1_c) != 1) {
-            sub_DllField_0008F0B4(arg1_c, &sp4);
+        s32 held1 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x44) + (var_r4 * 4)), s32 *, 0);
+        temp_sb = sub_DllField_000010E8(held1);
+        if (sub_DllField_0008B6DC(arg1) != 1) {
+            sub_DllField_0008F0B4(arg1, &sp4);
             if ((M2C_FIELD(temp_sb, f32 *, 0) - (temp_s16 * 0.5f)) > sp4) {
                 goto block_31;
             }
@@ -160,9 +160,8 @@ block_8:
                 goto block_31;
             }
         }
-        { u8 ** rc = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x44) + (var_r4 * 4)), u8 ***, 0); temp_sb_2 = rc; }
-        u8 * arg0_in = arg0;
-        M2C_FIELD(*temp_sb_2, s32 (**)(u8 **, u8 *, s32, s32 *, f32), 0x24)(temp_sb_2, arg2, arg1_c, &sp14, M2C_FIELD(arg0_in, f32 *, 0xC));
+        temp_sb_2 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x44) + (var_r4 * 4)), u8 ***, 0);
+        M2C_FIELD(*temp_sb_2, s32 (**)(u8 **, u8 *, s32, s32 *, f32), 0x24)(temp_sb_2, arg2, arg1, &sp14, M2C_FIELD(arg0, f32 *, 0xC));
         temp_r0_2 = M2C_FIELD(arg2, s32 *, 0x180);
         if (!(0x10001 & ~temp_r0_2)) {
             goto block_21;
@@ -185,7 +184,7 @@ block_24:
             var_r0 = 1;
             return var_r0;
         }
-        var_r0 = M2C_FIELD(*temp_r0_3, s32 (**)(s32 (***)(s32, s32, u8 *), s32, u8 *), 4)(temp_r0_3, arg1_c, arg2);
+        var_r0 = M2C_FIELD(*temp_r0_3, s32 (**)(s32 (***)(s32, s32, u8 *), s32, u8 *), 4)(temp_r0_3, arg1, arg2);
         if (var_r0 != 0) {
             if (var_r0 == 1) {
                 {

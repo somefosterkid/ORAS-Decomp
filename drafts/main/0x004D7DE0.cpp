@@ -91,14 +91,22 @@ extern const f32 data_005A4310;
 static inline s32 GetWidth(const u8 *p) { return M2C_FIELD(p, u16 *, 0x3C); }
 static inline s32 GetHeight(const u8 *p) { return M2C_FIELD(p, u16 *, 0x3E); }
 
+static __forceinline s32 Call1(Unk_main_vtable_005DEDE0 * a0, u32 a1, u8 ** a2, u8 ** const &a3, u8 ** a4) { return sub_main_004D7A00(a0, a1, a2, a3, a4); }
+static __forceinline bool Ask1(u8 *tile) {
+    if (tile) {
+        return true;
+    }
+    return false;
+}
+
 extern "C" s32 sub_main_004D7DE0(Unk_main_vtable_005DEDE0 *self, u32 arg1)
 {
-    s32 result;
     u8 *tile;
     u8 *map;
     u8 *layer;
     Vec4 pos;
-    if (sub_main_004D7A00(self, arg1, &tile, &map, &layer) == 0) {
+    Unk_main_vtable_005DEDE0 * arg2_0 = self;
+    if (Call1(arg2_0, arg1, &tile, &map, &layer) == 0) {
         return -1;
     }
     u8 *src = tile;
@@ -108,10 +116,10 @@ extern "C" s32 sub_main_004D7DE0(Unk_main_vtable_005DEDE0 *self, u32 arg1)
     sub_main_004D7DA8(self, arg1, &pos, (u8)M2C_FIELD(src, u32 *, 0x10));
     f32 size = M2C_FIELD(M2C_FIELD(layer, u8 **, 4), f32 *, 4);
     f32 half = size * 0.5f;
-    s32 x = sub_main_0030093C((s32)(pos.z + half), (s32)size);
+    s8 x = sub_main_0030093C((s32)(pos.z + half), (s32)size);
     s32 y = pos.w >= 0.0f ? sub_main_0030093C((s32)(pos.w + half), (s32)size) : sub_main_0030093C((s32)(pos.w - (half - data_005A4310)), (s32)size);
-    result = -1;
-    if (tile) {
+    s32 result = -1;
+    if (Ask1(tile)) {
         s32 h = GetHeight(tile);
         const s32 *cells = (const s32 *)(M2C_FIELD(tile, u8 **, 0x44) + M2C_FIELD(tile, s32 *, 0x54));
         y += h / 2;
@@ -119,11 +127,11 @@ extern "C" s32 sub_main_004D7DE0(Unk_main_vtable_005DEDE0 *self, u32 arg1)
             return cells[h * x + y];
         }
     } else {
-        u16 h = M2C_FIELD(map, u16 *, 0x3E);
+        u16 h_2 = M2C_FIELD(map, u16 *, 0x3E);
         const s32 *cells = (const s32 *)(M2C_FIELD(map, u8 **, 0x40) + M2C_FIELD(map, s32 *, 0x44));
-        y += h / 2;
-        if (x >= 0 && GetWidth(map) >= x && y >= 0 && h > y) {
-            return cells[h * x + y];
+        y += h_2 / 2;
+        if (x >= 0 && GetWidth(map) >= x && y >= 0 && h_2 > y) {
+            return cells[h_2 * x + y];
         }
     }
     return result;

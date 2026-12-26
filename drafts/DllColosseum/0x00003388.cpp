@@ -115,14 +115,22 @@ extern "C" void sub_DllColosseum_00003388(u8 *arg0, s32 arg1) {
     u8 *temp_r0_4;
     u8 *temp_r5;
     if (!(arg1 == 8)) {
-        if (arg1 == 9) {
+        switch (arg1) {
+        case 9:
+            {
             goto block_17;
-        }
-        if (arg1 == 0xA) {
+            }
+            break;
+        case 0xA:
+            {
             goto block_28;
-        }
-        if (arg1 == 0xB) {
+            }
+            break;
+        case 0xB:
+            {
             goto block_39;
+            }
+            break;
         }
         sub_DllColosseum_00000198(0, 0, 0);
         return;
@@ -207,13 +215,19 @@ block_28:
             temp_r0_3 = M2C_FIELD(arg0, u8 **, 0xC);
             var_r1 = 1;
             temp_r2_7 = M2C_FIELD(temp_r0_3, u8 *, 0x24);
-            if (temp_r2_7 == 0) {
+            switch (temp_r2_7) {
+            case 0:
+                {
                 M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
                 goto block_15;
-            }
-            if (temp_r2_7 == 3) {
+                }
+                break;
+            case 3:
+                {
                 M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
                 goto block_15;
+                }
+                break;
             }
             temp_r2_8 = M2C_FIELD(temp_r0_3, u8 *, 0x34);
             if (!(temp_r2_8 == 0)) {
@@ -240,13 +254,19 @@ block_39:
             temp_r0_4 = M2C_FIELD(arg0, u8 **, 0xC);
             var_r1 = 3;
             temp_r2_10 = M2C_FIELD(temp_r0_4, u8 *, 0x24);
-            if (temp_r2_10 == 0) {
+            switch (temp_r2_10) {
+            case 0:
+                {
                 M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
                 goto block_15;
-            }
-            if (temp_r2_10 == 3) {
+                }
+                break;
+            case 3:
+                {
                 M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
                 goto block_15;
+                }
+                break;
             }
             temp_r2_11 = M2C_FIELD(temp_r0_4, u8 *, 0x34);
             if (!(temp_r2_11 == 0)) {

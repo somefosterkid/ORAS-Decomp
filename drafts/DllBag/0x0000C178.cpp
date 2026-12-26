@@ -129,7 +129,7 @@ extern "C" void sub_DllBag_0000C178(uint param_1,undefined4 param_2,u16 *param_3
         if (iVar4 != 0) {
             iVar5 = sub_DllBag_000006F8(iVar4);
             if (!(iVar5 == 0)) {
-                iVar5 = sub_DllBag_000004B0(*(u16 *)((u8 *)param_3 + 0x0));
+                { int rc = sub_DllBag_000004B0(*(u16 *)((u8 *)param_3 + 0x0)); iVar5 = rc; }
                 int arg1_2 = iVar5 + 1;
                 sub_DllBag_000006D8(*(undefined4 *)(param_1 + 8),0,arg1_2,2,2,1);
                 sub_DllBag_000003F0(*(undefined4 *)(param_1 + 8),1,iVar4);
@@ -145,7 +145,7 @@ extern "C" void sub_DllBag_0000C178(uint param_1,undefined4 param_2,u16 *param_3
                 sub_DllBag_000003F0(*(undefined4 *)(param_1 + 8),1,iVar4);
                 sub_DllBag_000001D8(*(undefined4 *)(param_1 + 8),0,0x16c,0x32,param_4_in);
             }
-            iVar5 = sub_DllBag_00000838(iVar4);
+            { int rc = sub_DllBag_00000838(iVar4); iVar5 = rc; }
             sub_DllBag_00000840(*(undefined4 *)(param_1 + 8),0,0x164,5,iVar5 + 0x18);
             uVar3 = sub_DllBag_00000848(iVar4);
             sub_DllBag_00000840(*(undefined4 *)(param_1 + 8),0,0x166,3,uVar3);
@@ -155,7 +155,7 @@ extern "C" void sub_DllBag_0000C178(uint param_1,undefined4 param_2,u16 *param_3
             } else {
                 sub_DllBag_00000548(*(undefined4 *)(param_1 + 8),0,((int)0x17A),0x9e,uVar6,3,0,0,1);
             }
-            uVar3 = sub_DllBag_00000858(iVar4,4);
+            { undefined4 rc = sub_DllBag_00000858(iVar4,4); uVar3 = rc; }
             iVar5 = sub_DllBag_00000860(iVar4);
             if (iVar5 != 0) {
                 sub_DllBag_00000540(*(undefined4 *)(param_1 + 8),0,0x17c,0x12,param_4_in);

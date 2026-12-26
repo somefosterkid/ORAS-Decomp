@@ -153,7 +153,7 @@ extern "C" void sub_main_003E829C(u8 *arg0, u8 *arg1) {
     u8 *t1 = (u8 *)data_005862E4;
     u32 n1 = 0x4e;
     temp_r8 = M2C_FIELD(p28, u16 *, 0xC);
-    temp_r4 = sub_main_004C6C78(arg0) + 0x13140;
+    temp_r4 = sub_main_004C6C78(arg1) + 0x13140;
     var_r0 = 0;
     do {
         temp_r3 = (s32 *)(t1 + var_r0 * 0xA);

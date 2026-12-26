@@ -50,8 +50,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -107,6 +105,7 @@ static __forceinline bool Ask1(s32 temp_r0) {
 
 static __forceinline void Part1(u8 *obj1) { u8 **temp_r0_5; temp_r0_5 = M2C_FIELD ( obj1 , u8 * * * , 0x138 ) ; if ( ! ( temp_r0_5 == 0 ) ) { M2C_FIELD ( * temp_r0_5 , s32 ( * * ) ( u8 * * ) , 4 ) ( temp_r0_5 ) ; } sub_DllSparring_00000440 ( M2C_FIELD ( obj1 , void * * , 0x120 ) ) ; }
 extern "C" s32 sub_DllSparring_000064E4(Unk_DllSparring_this_000064E4 *arg0) {
+    Unk_DllSparring_this_000064E4 *arg0_s = arg0;
     s32 temp_r0;
     s32 var_r0;
     s32 var_r4;
@@ -167,5 +166,5 @@ block_10:
     sub_DllSparring_00000448(((u8 *)arg0) + 0x108);
     (*(s32 *)&arg0->m_2C0) = (s32) ((*(s32 *)&arg0->m_2C0) + 1);
 block_23:
-    return (*(s32 *)&arg0->m_8);
+    return (*(s32 *)&arg0_s->m_8);
 }

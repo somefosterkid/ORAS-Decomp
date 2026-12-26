@@ -14,15 +14,17 @@ void sub_DllKawaigari_0001FB80(Mtx33 *dst, const Mtx33 *a, const Mtx33 *b);
 extern "C" s32 sub_DllKawaigari_00014088(KgImage *dst, KgImage *src, KgPoint16 p0, KgPoint16 p1, KgPoint16 q0, KgPoint16 q1, Mtx33 *outA, Mtx33 *outB) {
     u32 sq;
     Mtx33 a;
-    Mtx33 b;
+    __align(8) Mtx33 b;
     const u8 *data = src->m_data;
+    const u8 * data_in = data;
     Mtx33 *pa = &a;
     Mtx33 *pb = &b;
     {
         Mtx33 t;
         s32 dx = (s16)(p1.x - p0.x);
         s32 dy = (s16)(p1.y - p0.y);
-        sq = dx * dx + dy * dy;
+        s32 dy_in1 = dy;
+        sq = dx * dx + dy * dy_in1;
         u32 sh = sub_DllKawaigari_0002007C(sq);
         if (sh & 1) {
             sh--;
@@ -45,11 +47,12 @@ extern "C" s32 sub_DllKawaigari_00014088(KgImage *dst, KgImage *src, KgPoint16 p
         sub_DllKawaigari_0001FB80(pa, pa, &t);
         sub_DllKawaigari_0001FCB0(&t);
         s32 c = dx * inv;
-        s32 s = dy * inv;
-        t.m[0][0] = c;
+        s32 c_in = c;
+        s32 s = dy_in1 * inv;
+        t.m[0][0] = c_in;
         t.m[0][1] = s;
         t.m[1][0] = -s;
-        t.m[1][1] = c;
+        t.m[1][1] = c_in;
         sub_DllKawaigari_0001FB80(pa, pa, &t);
         sub_DllKawaigari_0001FCB0(&t);
         t.m[0][2] = p0.x * -0x100000;
@@ -60,13 +63,12 @@ extern "C" s32 sub_DllKawaigari_00014088(KgImage *dst, KgImage *src, KgPoint16 p
         pb->m[1][2] = p0.y << 20;
         sub_DllKawaigari_0001FCB0(&t);
         t.m[0][0] = t.m[1][1] = (0x80000000u / scale) << 9;
-        Mtx33 * pb_in = pb;
-        sub_DllKawaigari_0001FB80(pb_in, pb_in, &t);
+        sub_DllKawaigari_0001FB80(pb, pb, &t);
         sub_DllKawaigari_0001FCB0(&t);
-        t.m[0][0] = c;
+        t.m[0][0] = c_in;
         t.m[0][1] = -s;
         t.m[1][0] = s;
-        t.m[1][1] = c;
+        t.m[1][1] = c_in;
         sub_DllKawaigari_0001FB80(pb, pb, &t);
         sub_DllKawaigari_0001FCB0(&t);
         t.m[0][2] = q0.x * -0x100000;
@@ -98,7 +100,7 @@ extern "C" s32 sub_DllKawaigari_00014088(KgImage *dst, KgImage *src, KgPoint16 p
             if (ix < 0 || ix >= width - 1 || iy < 0 || iy >= height - 1) {
                 *out = 0;
             } else {
-                const u8 *p = data + ix + iy * width;
+                const u8 *p = data_in + ix + iy * width;
                 s32 left = ix << 8;
                 s32 top = iy << 8;
                 s32 px = x >> 3;
@@ -107,18 +109,18 @@ extern "C" s32 sub_DllKawaigari_00014088(KgImage *dst, KgImage *src, KgPoint16 p
                 s32 fx = px - left;
                 s32 gy = top - py + 0x100;
                 s32 fy = py - top;
-                s32 v00 = p[0];
                 s32 v01 = p[1];
                 s32 v10 = p[width];
                 s32 v11 = p[width + 1];
+                s32 v00 = p[0];
                 *out = (fx * fy * v11 + gy * fx * v01 + gx * fy * v10 + gx * gy * v00) >> 16;
             }
             out++;
             x += colX;
             y += colY;
         }
-        rowX += stepX;
         rowY += stepY;
+        rowX += stepX;
     }
     for (s32 i = 0; i < 3; i++) {
         for (s32 j = 0; j < 3; j++) {

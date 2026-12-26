@@ -58,12 +58,13 @@ extern "C" s32 sub_DllHeading_00000340(s32, s32);
 extern Vec3 data_00672DA0;
 extern HeadingBest data_DllHeading_0000B000;
 
+static __forceinline void Part1(Heading *self_in_7_1) { { Heading * self_in = self_in_7_1 ; self_in -> m_78 = 0 ; } }
 extern "C" void sub_DllHeading_00001FD0(Heading *self) {
-  Heading * self_l = self;
+    Heading * self_l = self;
     self_l->m_0c = 0;
     Heading * self_in_4 = self_l;
-    self_in_4->m_10 = 0;
     Heading * self_in_7 = self_l;
+    self_in_4->m_10 = 0;
     self_in_7->r0.a = data_00672DA0;
     self_in_7->r0.b = data_00672DA0;
     Heading * self_in_6 = self_in_7;
@@ -82,25 +83,20 @@ extern "C" void sub_DllHeading_00001FD0(Heading *self) {
     self_in_7->r1.y = -1;
     self_in_7->r1.scale = 1.0f;
     self_in_7->m_74 = 0;
-    {
-        Heading * self_in = self_in_7;
-        self_in->m_78 = 0;
-    }
+    Part1(self_in_7);
     self_in_7->r2.a = data_00672DA0;
     self_in_7->r2.b = data_00672DA0;
     self_in_7->r2.id = -1;
     self_in_7->r2.cnt = 10;
     self_in_7->r2.x = -1;
-    Heading * self_in_3 = self_in_7;
-    self_in_3->r2.y = -1;
+    self_in_7->r2.y = -1;
     {
-        Heading * self_in_5 = self_in_3;
-        self_in_5->r2.scale = 1.0f;
+        self_in_7->r2.scale = 1.0f;
     }
     S32Pair score = data_DllHeading_0000B000.score;
     S32Pair idx = data_DllHeading_0000B000.idx;
-    s32 n = sub_DllHeading_00000320(((s32) (self_in_3->m_a8)));
-    Heading * self_in_2 = self_in_3;
+    s32 n = sub_DllHeading_00000320(((s32) (self_in_7->m_a8)));
+    Heading * self_in_2 = self_in_7;
     s32 n_in = n;
     s32 i = 0;
     if (n_in > 0) {

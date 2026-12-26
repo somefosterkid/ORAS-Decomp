@@ -26,8 +26,8 @@ extern "C" u32 sub_DllField_00048B60(FieldEventState *self)
         sub_DllField_00001F00(self->m_0, 0x39);
     } else {
         Vec3 zero;
-        f32 k = 0.0f;
         k_2 = 0.0f;
+        f32 k = 0.0f;
         k_3 = 0.0f;
         zero.Set(k, k_2, k_3);
         FieldEventState * self_in_2 = self;

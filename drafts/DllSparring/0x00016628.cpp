@@ -114,7 +114,7 @@ block_3:
 block_4:
         return var_r0;
     }
-    temp_r0_3 = M2C_FIELD(arg1, s32 *, 0xA8);
+    temp_r0_3 = M2C_FIELD(arg0, s32 *, 0xA8);
     if (!(temp_r0_3 != -1)) {
         var_r0 = 0;
         return var_r0;
@@ -126,7 +126,7 @@ block_4:
         var_r2 = M2C_FIELD(temp_r2, s32 (**)(), 0);
     } else {
         s32 rhs = (temp_r0_4_c >> 1);
-        var_r2 = M2C_FIELD((M2C_FIELD((arg0 + rhs), s32 *, 0) + M2C_FIELD(temp_r2, s32 *, 0)), s32 (**)(), 0);
+        var_r2 = M2C_FIELD((M2C_FIELD((arg1 + rhs), s32 *, 0) + M2C_FIELD(temp_r2, s32 *, 0)), s32 (**)(), 0);
     }
     temp_r0 = var_r2();
     temp_r0_5 = M2C_FIELD(arg0, u8 ***, 0xA4);
@@ -135,9 +135,9 @@ block_4:
         temp_r2_2(temp_r0_5, 1);
         temp_r5 = M2C_FIELD(arg0, u8 ***, 0xA4);
         const f32 &k = 0.0f;
-        const f32 &k_2 = 0.0f;
+        
         const f32 &k_3 = 0.0f;
-        twinVec[1].Set(k, k_2, k_3);
+        twinVec[1].Set(k, (const f32 &)0.0f, k_3);
         Piece1(twinVec, arg0);
         u8 ** temp_r5_in = temp_r5;
         M2C_FIELD(*temp_r5_in, s32 (**)(u8 **, Vec3 *, Vec3 *, u8 *), 8)(temp_r5_in, &twinVec[0], &twinVec[1], arg0 + 0x34);

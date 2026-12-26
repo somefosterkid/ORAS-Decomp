@@ -32,7 +32,8 @@ static __forceinline void SetUnit(Unk_0031F574_Unit *dst, const Unk_0031F574_Tex
 extern "C" u32 sub_main_0031F574(Unk_0031F574_Owner *owner, Unk_0031F574_Source *source, u32 a2, u32 a3)
 {
     Unk_0031F574_Item *end;
-    u32 result = 0;
+    int kHeld0 = 0;
+    u32 result = kHeld0;
     {
         Unk_0031F574_Item *item = owner->m_34;
         end = item + owner->m_38;

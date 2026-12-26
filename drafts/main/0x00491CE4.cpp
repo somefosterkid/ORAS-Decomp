@@ -183,9 +183,10 @@ extern "C" void sub_main_00491CE4(Unk_main_vtable_005DECDC *self, s32 arg1, Unk_
     u8 *temp_r0_3;
     u8 *temp_r0_4;
     u8 *temp_r0_5;
-    temp_r7 = sub_main_004C896C((Unk_Rec64Table *) sub_main_004C8860((Unk_sub_004C8860_Arg0 *) self), arg1);
+  Unk_main_vtable_005DECDC * self_l = self;
+    temp_r7 = sub_main_004C896C((Unk_Rec64Table *) sub_main_004C8860((Unk_sub_004C8860_Arg0 *) self_l), arg1);
     __aeabi_vec_ctor_nocookie_nodtor(&sp60, &sub_main_0017C060, 0x30, 4);
-    sub_main_0013EFB0((Unk_sub_0013EFB0_Arg0 *) self, arg1);
+    sub_main_0013EFB0((Unk_sub_0013EFB0_Arg0 *) self_l, arg1);
     sub_main_00175A58(arg2);
     s32 temp_r7_in_2 = temp_r7;
     if (!(data_0062F87C & 1) && (sub_main_003031FE(&data_0062F87C) != 0)) {
@@ -251,16 +252,18 @@ extern "C" void sub_main_00491CE4(Unk_main_vtable_005DECDC *self, s32 arg1, Unk_
     sp104 = 1.0f;
     M2C_FIELD(&sp108, f32 *, 0) = 1.0f;
     M2C_FIELD(&sp108, f32 *, 4) = temp_s18;
-    M2C_FIELD(&sp8, s32 *, 0x0) = 0;
-    M2C_FIELD(&sp8, s8 *, 0x4) = 0;
+    s32 lit0 = 0;
+    f32 lit1 = 0.7f;
+    M2C_FIELD(&sp8, s32 *, 0x0) = lit0;
+    M2C_FIELD(&sp8, s8 *, 0x4) = lit0;
     M2C_FIELD(&sp8.m[0][2], s32 *, 0) = 0x8006;
     M2C_FIELD(&sp8.m[0][2], s32 *, 4) = 0x302;
     M2C_FIELD(&sp8.m[0][2], s32 *, 8) = (s32) (0x302 | (0x8006 >> 0xF));
     M2C_FIELD(&sp8.m[1][1], Vec3 *, 0).Set(1.0f, 0.0f, 0.0f);
     temp_r0 = (u8 *)(&sp8.m[1][1] + 0xC);
-    M2C_FIELD(&sp8.m[1][1], f32 *, 0xC) = 0.7f;
-    M2C_FIELD(temp_r0, f32 *, 4) = 0.7f;
-    M2C_FIELD(temp_r0, f32 *, 8) = 0.7f;
+    M2C_FIELD(&sp8.m[1][1], f32 *, 0xC) = lit1;
+    M2C_FIELD(temp_r0, f32 *, 4) = lit1;
+    M2C_FIELD(temp_r0, f32 *, 8) = lit1;
     temp_r0_2 = temp_r0 + 0xC;
     {
         u8 *temp_r0_c = temp_r0 + 0xC;
@@ -271,7 +274,7 @@ extern "C" void sub_main_00491CE4(Unk_main_vtable_005DECDC *self, s32 arg1, Unk_
     M2C_FIELD(temp_r0_3, f32 *, 0xC) = 1.0f;
     temp_r0_4 = temp_r0_3 - 0x38;
     temp_r0_5 = temp_r0_4 + 0x48;
-    M2C_FIELD(temp_r0_4, s32 *, 0x48) = 0;
+    M2C_FIELD(temp_r0_4, s32 *, 0x48) = lit0;
     M2C_FIELD(temp_r0_5, f32 *, 4) = 0.0f;
     M2C_FIELD((temp_r0_5 + 4), f32 *, 4) = 0.0f;
     M2C_FIELD(&sp8, s32 *, 0x0) = 2;

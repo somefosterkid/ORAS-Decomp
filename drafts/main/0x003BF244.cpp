@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x003BF244 sub_main_003BF244
 #include <math.h>
 #include "types.h"
@@ -12,21 +11,24 @@ extern "C" void sub_main_003A885C(Mtx34 *m, const Unk_Vec_003BF244 *v, s32 flag)
 extern "C" void sub_main_003A8BC0(Mtx34 *m, Unk_SinCosPair r);
 extern "C" void sub_main_003AEB00(Unk_Updater_003BF244 *self, Unk_Node_003BF244 *node, s32 count);
 
-static __forceinline void SetVec(Unk_Vec_003BF244 &d, f32 x, f32 y, f32 z)
+static __forceinline void SetVec(Unk_Vec_003BF244 &d, const f32 &z, f32 y, f32 x)
 {
-    d.x = x;
+    f32 x_in = x;
+d.x = x_in;
     d.y = y;
     d.z = z;
 }
 
+static __forceinline void Part1(Unk_Node_003BF244 *node_1, Unk_Updater_003BF244 *obj1) { Unk_Node_003BF244 * arg1_1 = reinterpret_cast < Unk_Node_003BF244 * > ( reinterpret_cast < u8 * > ( node_1 ) + obj1 -> m_4c ) ; sub_main_003AEB00 ( obj1 , arg1_1 , node_1 -> m_c6 - 1 ) ; }
+static inline float Sqrt(float x) { return sqrtf(x); }
 extern "C" void sub_main_003BF244(Unk_Collider_003BF244 *self, Unk_Updater_003BF244 *updater, Unk_BallList_003BF244 *list)
 {
     f32 cx;
     f32 cz;
     Unk_Vec_003BF244 pos[8];
-    s32 count = list->m_4;
-    Unk_Ball_003BF244 *ball = list->m_0;
     Unk_Node_003BF244 *node = self->m_0;
+    Unk_Ball_003BF244 *ball = list->m_0;
+    s32 count = list->m_4;
     f32 offset = self->m_8;
     self->m_e = 0;
     if (count >= 8) {
@@ -36,7 +38,7 @@ extern "C" void sub_main_003BF244(Unk_Collider_003BF244 *self, Unk_Updater_003BF
     for (s32 i = 0; i < count; i++, ball++) {
         const Mtx34 &m = ball->m_0->m_30;
         f32 d = ball->m_8;
-        SetVec(pos[i], m.m[0][3] + m.m[0][0] * d, m.m[1][3] + m.m[1][0] * d, m.m[2][3] + m.m[2][0] * d);
+        SetVec(pos[i], m.m[2][3] + m.m[2][0] * d, m.m[1][3] + m.m[1][0] * d, m.m[0][3] + m.m[0][0] * d);
     }
     f32 radius = self->m_4;
     ball = list->m_0;
@@ -47,13 +49,15 @@ extern "C" void sub_main_003BF244(Unk_Collider_003BF244 *self, Unk_Updater_003BF
         f32 az = bm.m[2][0];
         cx = node->m_30.m[0][3] + node->m_30.m[0][0] * offset;
         f32 cy = node->m_30.m[1][3] + node->m_30.m[1][0] * offset;
-        cz = node->m_30.m[2][3] + node->m_30.m[2][0] * offset;
+        f32 offset_in1 = offset;
+        cz = node->m_30.m[2][3] + node->m_30.m[2][0] * offset_in1;
         f32 r = ball->m_4 + radius;
         {
-            f32 inv = 1.0f / sqrtf(ax * ax + ay * ay + az * az);
-            ax *= inv;
-            ay *= inv;
+            f32 inv = 1.0f / Sqrt(ax * ax + ay * ay + az * az);
             az *= inv;
+            f32 inv_in1 = inv;
+            ay *= inv_in1;
+            ax *= inv_in1;
         }
         Unk_Vec_003BF244 p = pos[i];
         f32 t = -((p.x - cx) * ax + (p.y - cy) * ay) - (p.z - cz) * az;
@@ -62,20 +66,21 @@ extern "C" void sub_main_003BF244(Unk_Collider_003BF244 *self, Unk_Updater_003BF
             f32 qx = ax * t + p.x;
             f32 qy = ay * t + p.y;
             f32 qz = az * t + p.z;
-            SetVec(v, cx - qx, cy - qy, cz - qz);
+            SetVec(v, cz - qz, cy - qy, cx - qx);
             f32 len = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
             if (r > len && len != 0.0f) {
                 f32 k = r / len;
                 v.x *= k;
                 v.y *= k;
                 v.z *= k;
-                SetVec(v, v.x + qx, v.y + qy, v.z + qz);
+                SetVec(v, v.z + qz, v.y + qy, v.x + qx);
                 self->m_e = 1;
-                sub_main_003A885C(&node->m_30, &v, 0);
+                Mtx34 * arg2_0 = &node->m_30;
+                sub_main_003A885C(arg2_0, &v, 0);
                 Unk_SinCosPair sc;
                 sub_main_00164584(&sc.s, &sc.c, node->m_94 * 40.743664f);
                 sub_main_003A8BC0(&node->m_30, sc);
-                sub_main_003AEB00(updater, reinterpret_cast<Unk_Node_003BF244 *>(reinterpret_cast<u8 *>(node) + updater->m_4c), node->m_c6 - 1);
+                Part1(node, updater);
             }
         }
     }

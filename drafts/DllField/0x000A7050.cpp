@@ -4,6 +4,8 @@
 #include "DllField/FieldSysChain.h"
 #include "DllField/sub_DllField_0008DBE4.h"
 #include "proto/sub_DllField_00000DF0.h"
+static inline int G6_fbits(const float &x) { return *(int *)&x; }
+static inline unsigned G6_ubits(float x) { return *(unsigned *)&x; }
 
 extern "C" {
 s32 sub_DllField_00074F58(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out);
@@ -52,22 +54,23 @@ static inline s32 Step1(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit
 }
 
 extern "C" s32 sub_DllField_000A7050(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out) {
+  FieldSlideHit * out_l = out;
     s32 result = 0;
     switch (self->m_14) {
     case 0:
-        result = Step1(self, in, out);
+        result = Step1(self, in, out_l);
         break;
     case 1:
-        result = sub_DllField_00074F58(self, in, out);
+        result = sub_DllField_00074F58(self, in, out_l);
         break;
     case 2:
         {
-            result = SlideProbed(self, in, out);
+            result = SlideProbed(self, in, out_l);
             break;
         }
     case 3:
         {
-            FieldSlideHit * out_c = out;
+            FieldSlideHit * out_c = out_l;
             u32 before = sub_DllField_00000C30(self->m_c);
             u32 now = sub_DllField_00075C1C(in, self->m_c);
             if (now != 9 && now != before) {
@@ -87,7 +90,7 @@ extern "C" s32 sub_DllField_000A7050(FieldSlide *self, const FieldSlideHit *in, 
             self->m_9a = 0;
         }
         f32 len = SlideLength(self);
-        self->m_34->m_100->m_aa0->m_f8 = len;
+        self->m_34->m_100->m_aa0->m_f8 = G6_fbits(len);
     } else {
         if (self->m_9d) {
             FieldMgrAA0 *p = self->m_34->m_100->m_aa0;

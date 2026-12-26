@@ -23,10 +23,12 @@ static __forceinline f32 LerpAng(f32 a, f32 b, f32 t) {
 }
 
 extern "C" void sub_DllField_00068590(Unk_DllField_flow_0002DF20_A3 *self, Unk_DllField_CamRec_6849C *out, s32 modeA, const Unk_DllField_CamRec_6849C *srcA, s32 modeB, const Unk_DllField_CamRec_6849C *srcB, f32 t) {
+  s32 modeA_l = modeA;
+  s32 modeB_l = modeB;
     Unk_DllField_CamRec_6849C a = *srcA;
-    sub_DllField_0006849C(self, &a, modeA);
+    sub_DllField_0006849C(self, &a, modeA_l);
     Unk_DllField_CamRec_6849C b = *srcB;
-    sub_DllField_0006849C(self, &b, modeB);
+    sub_DllField_0006849C(self, &b, modeB_l);
     if (t <= 0.0f) {
         *out = a;
         return;

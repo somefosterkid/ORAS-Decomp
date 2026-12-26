@@ -53,12 +53,19 @@ extern "C" void sub_DllTownmap_000056C4(Unk_DllTownmap_vtable_0000F340 *self, s1
     const u32 n = self->m_590;
     for (u32 i = 0; i < n; i++) {
         if (self->m_spots[i].m_00 == arg1) {
-            for (u32 k = 0; k < n; k++) {
-                if (self->m_spots[i].m_04 == self->m_spots[k].m_04) {
-                    if (self->m_596 == 0xFFFF) {
-                        self->m_596 = k;
+            {
+                u32 k = 0;
+                if (k < n) {
+                    for (;;) {
+                        if (self->m_spots[i].m_04 == self->m_spots[k].m_04) {
+                            if (self->m_596 == 0xFFFF) {
+                                self->m_596 = k;
+                            }
+                            self->m_598++;
+                        }
+                        k++;
+                        if (!(k < n)) break;
                     }
-                    self->m_598++;
                 }
             }
             break;
@@ -67,10 +74,17 @@ extern "C" void sub_DllTownmap_000056C4(Unk_DllTownmap_vtable_0000F340 *self, s1
     param.m_10 = self->m_598;
     void *mem = sub_DllTownmap_00000640(6 * sizeof(Vec3), self->m_b0->m_4, 1);
     Vec3 *positions = mem ? static_cast<Vec3 *>(sub_DllTownmap_00000710(mem, data_DllTownmap_0000D404, sizeof(Vec3), 6)) : 0;
-    for (u32 i = 0; i < 6; i++) {
-        Vec3 pos;
-        sub_DllTownmap_00000718(&pos, self->m_5c, 0, data_DllTownmap_0000E638[i][0]);
-        positions[i] = pos;
+    {
+        u32 i = 0;
+        if (i < 6) {
+            for (;;) {
+                Vec3 pos;
+                sub_DllTownmap_00000718(&pos, self->m_5c, 0, data_DllTownmap_0000E638[i][0]);
+                positions[i] = pos;
+                i++;
+                if (!(i < 6)) break;
+            }
+        }
     }
     param.m_4C = self->m_90;
     param.m_50 = self->m_94;
@@ -89,11 +103,18 @@ extern "C" void sub_DllTownmap_000056C4(Unk_DllTownmap_vtable_0000F340 *self, s1
     }
     sub_DllTownmap_00000730(self->m_9c, rest);
     TwinHeld(self->m_94, 0);
-    for (u32 i = 0; i < 6; i++) {
-        Unk_DllTownmap_view_00005394_Pos pos;
-        sub_DllTownmap_00000268(&pos, self->m_5c, 0, data_DllTownmap_0000E638[i][0]);
-        pos.x = positions[i].x;
-        sub_DllTownmap_00000738(self->m_5c, 0, data_DllTownmap_0000E638[i][0], &pos);
+    {
+        u32 i = 0;
+        if (i < 6) {
+            for (;;) {
+                Unk_DllTownmap_view_00005394_Pos pos;
+                sub_DllTownmap_00000268(&pos, self->m_5c, 0, data_DllTownmap_0000E638[i][0]);
+                pos.x = positions[i].x;
+                sub_DllTownmap_00000738(self->m_5c, 0, data_DllTownmap_0000E638[i][0], &pos);
+                i++;
+                if (!(i < 6)) break;
+            }
+        }
     }
     sub_DllTownmap_00000678(positions);
     sub_DllTownmap_00000370(self->m_5c, 0, 0x138, 0);

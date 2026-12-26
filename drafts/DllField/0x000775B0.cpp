@@ -96,7 +96,7 @@ extern "C" s32 sub_DllField_00090314(...);
 
 
 
-static __forceinline s32 Call1(u8 * a0, u8 a1, s32 *const &a2, Vec2f * a3, const s32 &a4, s32 a5) { return sub_DllField_00064698(a0, a1, a2, a3, a4, a5); }
+static __forceinline s32 Call1(u8 * a0, u8 a1, s32 *const &a2, Vec2f *const &a3, const s32 &a4, s32 a5) { return sub_DllField_00064698(a0, a1, a2, a3, a4, a5); }
 extern "C" u8 sub_DllField_000775B0(u8 *arg0, u8 *arg1) {
     u8 sp8[0x38];
     s32 sp40;
@@ -144,8 +144,7 @@ block_13:
         }
 block_14:
         {
-            s32 ha = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), u8 **, 0x10C), s32 *, 0x7C);
-            sub_DllField_00090314(sp8, ha, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), u8 **, 0x10C));
+            sub_DllField_00090314(sp8, (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), u8 **, 0x10C), s32 *, 0x7C)), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), u8 **, 0x10C));
         }
         temp_r6_2 = Call1(arg0, *arg1, &sp40, (Vec2f *)sp8, 0, 1);
         if (!(sp40 == -1)) {

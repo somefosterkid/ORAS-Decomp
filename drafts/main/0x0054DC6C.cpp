@@ -7,7 +7,7 @@ template <typename It, typename F> static inline F ForEach(It first, It last, F 
     }
     return f;
 }
-extern "C" Unk_RenderFunctorA sub_main_0054DC6C(Unk_RenderElement* first, Unk_RenderElement* last, Unk_RenderFunctorA f) {
+extern "C" Unk_RenderFunctorA sub_main_0054DC6C(Unk_RenderElement* last, Unk_RenderElement* first, Unk_RenderFunctorA f) {
   Unk_RenderElement*last_c2 = last;
   Unk_RenderFunctorA f_l = f;
   Unk_RenderElement* last_l = last_c2;

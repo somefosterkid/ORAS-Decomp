@@ -52,11 +52,12 @@ extern "C" ResGroupCopy sub_main_0031875C(CopyContext *context, nw::os::IAllocat
     if (copy != 0) {
         *copy = *source;
     }
-    if (copy == 0) {
+    ResGroupData *copy_s = copy;
+    if (copy_s == 0) {
         result.SetFailure();
         return ResGroupCopy(0, result);
     }
-    ResGroupData * copy_in = copy;
+    ResGroupData * copy_in = copy_s;
     ResTypedData *object = static_cast<ResTypedData *>(allocator->Alloc(sizeof(ResTypedData), 4));
     if (object == 0) {
         result.SetFailure();

@@ -32,8 +32,8 @@ extern "C" void sub_DllSparring_000042BC(Unk_DllSparring_Select_000042BC *self) 
                 const s32 &k = 0x100102;
                 sub_DllSparring_00000290(k, 0, -1, 0);
             }
-            const s32 &k_2 = -2;
-            sub_DllSparring_0000C574(self->m_170, 0, 0, 0, 0, 0, 0x61, 0, -1, self->m_268, k_2, 0);
+            
+            sub_DllSparring_0000C574(self->m_170, 0, 0, 0, 0, 0, 0x61, 0, -1, self->m_268, (const s32 &)-2, 0);
         } else if (sub_DllSparring_00000350(self->m_18->m_4->m_c, 8, 0) && !panel->m_d0 && !panel->m_d1 && !self->m_190 && self->m_18c < 2) {
             self->m_190 = 1;
             self->m_18c++;

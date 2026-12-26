@@ -57,7 +57,7 @@ extern "C" void sub_DllSparring_000002B0(s32 a, s32 b, s32 c, s32 d);
 extern "C" void sub_DllSparring_000002D0(s32 sound, s32 a);
 extern "C" u8 *sub_DllSparring_0000AF50(void *t, int a, int b);
 extern "C" s32 sub_DllSparring_0000C260(void *self, s32 kind, const void *cmd);
-extern "C" void sub_DllSparring_0000C738(u8 *screen, s32 visible, f32 time, s32);
+extern "C" void sub_DllSparring_0000C738(u8 *screen, s32 visible, f32 time);
 extern "C" void sub_DllSparring_0000CAF0(u8 *self, f32 x, f32 y);
 
 static __forceinline s32 PlayAnim(u8 *screen, const s32 &group, const s32 &anim) {
@@ -110,7 +110,7 @@ extern "C" s32 sub_DllSparring_000047F0(u8 *self) {
     case 0:
         s32 r_ = PlayAnim(*M2C_FIELD(self, u8 ***, 0x18), 0, 0x16);
         PlayAnim(*M2C_FIELD(self, u8 ***, 0x18), 0, 0xB);
-        sub_DllSparring_0000C738(*M2C_FIELD(self, u8 ***, 0x18), 0, 0.0f, r_);
+        sub_DllSparring_0000C738(*M2C_FIELD(self, u8 ***, 0x18), 0, 0.0f);
         M2C_FIELD(self, u32 *, 0x10)++;
         sub_DllSparring_000002A8(0x3C);
         break;
@@ -119,9 +119,14 @@ extern "C" s32 sub_DllSparring_000047F0(u8 *self) {
         if (IsAnimDone(*M2C_FIELD(self, u8 ***, 0x18), k, 0x16)) {
             HideActor(M2C_FIELD(self, u8 **, 0x150));
             SendEffect(M2C_FIELD(self, void **, 0x170), M2C_FIELD(self, u32 *, 0xE4));
-            { s32 k0 = 0; s32 k1 = 0x16; s32 k2 = 0; sub_DllSparring_00000228(M2C_FIELD(*M2C_FIELD(self, u8 ***, 0x18), void **, 4), k0, k1, k2);
-             }s32 kept_2 = 0;
-PlayAnim(*M2C_FIELD(self, u8 ***, 0x18), kept_2, 0x13);
+            {
+                s32 k0 = 0;
+                s32 k1 = 0x16;
+                s32 k2 = 0;
+                sub_DllSparring_00000228(M2C_FIELD(*M2C_FIELD(self, u8 ***, 0x18), void **, 4), k0, k1, k2);
+            }
+            s32 kept_2 = 0;
+            PlayAnim(*M2C_FIELD(self, u8 ***, 0x18), kept_2, 0x13);
             M2C_FIELD(self, u8 *, 0x209) = 1;
             CopyBlockTo<u32, 3>((u32 *)(self + 0x1C8), (const u32 *)(self + 0x1A4));
             M2C_FIELD(self, f32 *, 0x1C4) = 240.0f;
@@ -147,7 +152,7 @@ PlayAnim(*M2C_FIELD(self, u8 ***, 0x18), kept_2, 0x13);
     case 4:
         if (IsAnimDone(*M2C_FIELD(self, u8 ***, 0x18), 0, 0x22)) {
             s32 kept = 4;
-M2C_FIELD(self, s32 *, 8) = 0xD;
+            M2C_FIELD(self, s32 *, 8) = 0xD;
             return Leave(self, 2, kept);
         }
         break;

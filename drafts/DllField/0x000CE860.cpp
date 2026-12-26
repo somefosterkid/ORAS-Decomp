@@ -110,7 +110,8 @@ static __forceinline bool Ask1(s32 temp_r0) {
 }
 
 extern "C" s32 sub_DllField_000CE860(u8 *arg0) {
-    u8 *arg0_c = arg0;
+  u8 * arg0_l = arg0;
+    u8 *arg0_c = arg0_l;
     const int kHeld1 = 1;
     s32 state = M2C_FIELD(arg0_c, s32 *, 0xD0);
     {

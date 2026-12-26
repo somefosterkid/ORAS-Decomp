@@ -127,7 +127,7 @@ extern "C" f32 sub_main_00546388(u8 *arg0, f32 arg_s0) {
     if (!((temp_s1_3 != arg_s0) && (var_r1 != temp_r3))) {
         f32 v_14 = M2C_FIELD(arg0, f32 *, 0x14);
         u8 val = M2C_FIELD(var_r1, u8 *, 2);
-        return (f32) (((val & 0xF) << 8) + M2C_FIELD(var_r1, u8 *, 1)) * M2C_FIELD(arg0, f32 *, 0x10) + v_14;
+        { f32 fma1 = (f32) (((val & 0xF) << 8) + M2C_FIELD(var_r1, u8 *, 1)) * M2C_FIELD(arg0, f32 *, 0x10); return fma1 + v_14; }
     } else {
         {
             f32 fma0 = (f32) M2C_FIELD(var_r1, u8 *, 4) * temp_s2_2;

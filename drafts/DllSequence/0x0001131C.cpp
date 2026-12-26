@@ -89,19 +89,21 @@ static inline s32 Remaining(s32 cur, s32 total) {
 
 //! DllSequence:0x0001131C sub_DllSequence_0001131C
 extern "C" f32 sub_DllSequence_0001131C(u8 *arg0, f32 arg_s0) {
+    u8 *arg0_s = arg0;
     s32 temp_r2 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x10) + ((M2C_FIELD(arg0, s32 *, 0x18) * 0x18) + 4));
     if (temp_r2 == 0) {
         return arg_s0;
     }
-    u8 *temp_r3 = M2C_FIELD(arg0, u8 **, 0xC);
+    u8 *temp_r3 = M2C_FIELD(arg0_s, u8 **, 0xC);
     if (M2C_FIELD(temp_r3, s32 *, 0x80) == 0) {
         return arg_s0;
     }
-    if (Remaining(M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(temp_r3, s32 *, 0x2D8)) == 0) {
+    u8 *temp_r3_s = temp_r3;
+    if (Remaining(M2C_FIELD(arg0_s, s32 *, 0x1C), M2C_FIELD(temp_r3_s, s32 *, 0x2D8)) == 0) {
         return arg_s0;
     }
-    u8 *list = temp_r3 + 0x14C;
-    f32 var_s0 = (f32) Remaining(M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(temp_r3, s32 *, 0x2D8));
+    u8 *list = temp_r3_s + 0x14C;
+    f32 var_s0 = (f32) Remaining(M2C_FIELD(arg0_s, s32 *, 0x1C), M2C_FIELD(temp_r3_s, s32 *, 0x2D8));
 u8 *end = list + 0xC;
 for (u8 *node = M2C_FIELD(list, u8 **, 0xC); node != end; node = M2C_FIELD(node, u8 **, 0)) {
         if (M2C_FIELD(node, s32 *, -4) == temp_r2) {

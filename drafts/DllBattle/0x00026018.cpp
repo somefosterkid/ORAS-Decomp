@@ -116,8 +116,7 @@ extern "C" s32 sub_DllBattle_00026018(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s3
     temp_r0 = sub_DllBattle_00076DB0(arg2);
     temp_r8 = temp_r0 & 0x1F;
     sp4 = sub_DllBattle_00065118(arg0, arg1_c, arg2, M2C_FIELD(arg3, u8 *, 6), temp_r8);
-    temp_r1 = temp_r0 << 0x16;
-    if ((temp_r0 & 0x1F) != (temp_r1 >> 0x1B)) {
+    if ((temp_r0 & 0x1F) != ((temp_r1 = temp_r0 << 0x16) >> 0x1B)) {
         goto block_3;
     }
     if ((temp_r0 & 0x7C00) != 0x4800) {
@@ -207,7 +206,7 @@ block_27:
         sub_DllBattle_0007132C(M2C_FIELD(arg0, CmdPacketBuf **, 0xC), 0x6A, 0xD2, val, 0xFFFF0000);
         return temp_r5;
     }
-    at_0 = &M2C_FIELD(arg0, u32 *, 0x437C);
+    at_0 = &M2C_FIELD(arg1, u32 *, 0x437C);
     temp_sb = sub_DllBattle_00070FD0((Unk_DllBattle_Bits_00070FD0 *)at_0);
     sub_DllBattle_000718D0();
     sub_DllBattle_0007180C(2, M2C_FIELD(arg2, u8 *, 0x19));

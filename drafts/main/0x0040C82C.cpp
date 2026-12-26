@@ -139,10 +139,10 @@ extern "C" void sub_main_0040C82C(u8 **arg0, u8 *arg1, s32 arg2) {
     u8 *temp_r4;
     u8 *temp_r7;
     u8 ** arg0_in = arg0;
-    temp_r0 = M2C_FIELD(*arg0_in, u8 *(**)(...), 4)(arg0_in);
+    { u8 * rc = M2C_FIELD(*arg0_in, u8 *(**)(...), 4)(arg0_in); temp_r0 = rc; }
     *(s64 *)((u8 *)(temp_r0) + 0x14) = *(s64 *)((u8 *)(arg1_s) + 0x0);
     M2C_FIELD(temp_r0, s32 *, 0x24) = (s32) M2C_FIELD(arg1_s, s32 *, 8);
-    sub_main_0041784C(temp_r0, M2C_FIELD(arg1_s, u8 *, 0xD));
+    { u8 ha = M2C_FIELD(arg1_s, u8 *, 0xD); sub_main_0041784C(temp_r0, ha); }
     sub_main_00417904(temp_r0, arg2_l);
     sub_main_004177B4(temp_r0, M2C_FIELD(arg1_s, u8 *, 0x20));
     sub_main_00417880(temp_r0, M2C_FIELD(arg1_s, u8 *, 0xE));

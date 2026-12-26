@@ -203,7 +203,7 @@ block_17:
                 if (M2C_FIELD(M2C_FIELD(((u8 *)arg0), s32 **, 0x18), s32 *, 0x44) == 0) {
                     goto block_67;
                 }
-                temp_r0_3 = sub_DllSangoZukan_00016268();
+                { u8 * rc = sub_DllSangoZukan_00016268(); temp_r0_3 = rc; }
                 if (temp_r0_3 == 0) {
                     goto block_67;
                 }

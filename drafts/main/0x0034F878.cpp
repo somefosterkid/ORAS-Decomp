@@ -143,7 +143,9 @@ static __forceinline void Step1(u8 *arg4, u8 *arg0_c, u8 *temp_r0_4) {
     sub_main_00300CDC(M2C_FIELD(arg0_c, s32 *, 0xC), M2C_FIELD(arg0_c, s32 *, 0x10), M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 8), s32 *, 0x30));
 }
 extern "C" void sub_main_0034F878(u8 *arg0, u8 **arg1, u32 arg2, u32 arg3, u8 *arg4) {
-    u8 *arg0_c = arg0;
+  u32 arg3_l = arg3;
+  u8 * arg0_l = arg0;
+    u8 *arg0_c = arg0_l;
     f32 temp_s16;
     f32 temp_s17;
     s16 *var_r0;
@@ -161,10 +163,10 @@ extern "C" void sub_main_0034F878(u8 *arg0, u8 **arg1, u32 arg2, u32 arg3, u8 *a
         sub_main_0011F074(0, 0, 0);
     }
     temp_r0 = M2C_FIELD(*arg1, u8 *(**)(u8 **, u32), 0x28)(arg1, arg2);
-    if (!((u32) (M2C_FIELD(temp_r0, s32 *, 0x30) & 3) > arg3)) {
+    if (!((u32) (M2C_FIELD(temp_r0, s32 *, 0x30) & 3) > arg3_l)) {
         sub_main_0011F074(0, 0, 0);
     }
-    temp_r0_2 = sub_main_00327BA8(temp_r0) + (arg3 << 5);
+    temp_r0_2 = sub_main_00327BA8(temp_r0) + (arg3_l << 5);
     temp_s16 = M2C_FIELD(temp_r0_2, f32 *, 0);
     temp_s17 = M2C_FIELD(temp_r0_2, f32 *, 4);
     temp_r7 = M2C_FIELD(((u8 *) (temp_r0_2 + 8)), u32 *, 4);

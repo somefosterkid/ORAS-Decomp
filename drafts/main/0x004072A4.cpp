@@ -91,7 +91,8 @@ extern "C" s32 sub_main_00300CDC(...);
 
 
 
-extern "C" void sub_main_004072A4(u8 *arg0, s32 arg1) {
+static __forceinline void Piece1(u8 * arg0, u8 * temp_r0, u16 v1_1, u16 v2_1) { sub_main_00300CDC(arg0 + 0x8000 + 0x14, temp_r0 + 8, v1_1 * 2 * v2_1 ); }
+extern "C" void sub_main_004072A4(s32 arg1, u8 * arg0) {
     u8 *temp_r6;
     u8 *temp_r5;
     u8 *temp_r0;
@@ -129,7 +130,7 @@ extern "C" void sub_main_004072A4(u8 *arg0, s32 arg1) {
     if (!((u32) M2C_FIELD(arg0, u16 *, 0x10) < 0x20U)) {
         sub_00126174(0, 0, 0);
     }
-    sub_main_00300CDC(arg0 + 0x8000 + 0x14, temp_r0 + 8, M2C_FIELD(arg0, u16 *, 0xE) * 2 * M2C_FIELD(arg0, u16 *, 0x10));
+    Piece1(arg0, temp_r0, M2C_FIELD(arg0, u16 *, 0xE), M2C_FIELD(arg0, u16 *, 0x10));
     var_r1 = M2C_FIELD(arg0, u16 *, 0xE);
     var_r2 = M2C_FIELD(arg0, u16 *, 0x10);
     temp_r0_3 = var_r1 * var_r2 * 0x10;
@@ -198,8 +199,7 @@ block_20:
     }
 block_22:
     if (!(sub_main_0012FC50(&sp0, 1) == 0x144)) {
-        s32 kept = 0;
-        sub_00126174(kept, kept, kept);
+        sub_00126174(0, 0, 0);
     }
     sub_main_00300CDC(arg0 + 0x9000 + 0x1C, sub_main_0012FC88(&sp0, 1), 0x144);
     sub_00126174(&sp0);

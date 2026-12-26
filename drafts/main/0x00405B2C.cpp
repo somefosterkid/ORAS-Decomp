@@ -96,14 +96,15 @@ extern "C" void sub_main_00405B2C(u8 *arg0, u8 *arg1, s32 arg2) {
     temp_s3 = M2C_FIELD(arg1, f32 *, 0xC) * 0.055555556f;
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) temp_r0;
     temp_s1 = (u32) ((f32) temp_r0 * temp_s3 * temp_s3);
+    u32 temp_s1_s = temp_s1;
     M2C_FIELD(arg0, u32 *, 4) = temp_s1;
     M2C_FIELD(arg0, f32 *, 0x10) = temp_s3;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    { float k0 = 0.0f; M2C_FIELD(arg0, Vec3 *, 0x18) = Vec3Init(k0, 0.0f, 0.0f);
-     }if (M2C_FIELD(arg0, s32 *, 0) != 0) {
+    { float k0 = 0.0f; { float k1 = 0.0f; float k2 = 0.0f; M2C_FIELD(arg0, Vec3 *, 0x18) = Vec3Init(k0, k1, k2);
+      }}if (M2C_FIELD(arg0, s32 *, 0) != 0) {
         s32 kept = 0;
 sub_00126174(kept, kept, kept);
     }
-    M2C_FIELD(arg0, s32 *, 0) = sub_main_00123574(temp_s1, arg2);
+    M2C_FIELD(arg0, s32 *, 0) = sub_main_00123574(temp_s1_s, arg2);
 }

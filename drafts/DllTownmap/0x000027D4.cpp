@@ -139,14 +139,14 @@ extern "C" void sub_DllTownmap_000027D4(Unk_DllTownmap_vtable_0000F1A4 *arg0, s3
     if (M2C_FIELD(self, u8 *, 0xCC) == 2) {
         sub_DllTownmap_0000597C(self, place);
     }
-    M2C_FIELD(M2C_FIELD(self, u8 **, 0xC0), bool *, 0x7C) = false;
-    M2C_FIELD(M2C_FIELD(self, u8 **, 0xB4), bool *, 0xAC) = false;
-    M2C_FIELD(M2C_FIELD(self, u8 **, 0xBC), bool *, 0xB4) = false;
-    M2C_FIELD(M2C_FIELD(self, u8 **, 0xB8), bool *, 0xAC) = false;
+    bool const &c0 = false; M2C_FIELD(M2C_FIELD(self, u8 **, 0xC0), bool *, 0x7C) = c0;
+    bool const &c1 = false; M2C_FIELD(M2C_FIELD(self, u8 **, 0xB4), bool *, 0xAC) = c1;
+    bool const &c2 = false; M2C_FIELD(M2C_FIELD(self, u8 **, 0xBC), bool *, 0xB4) = c2;
+    bool const &c3 = false; M2C_FIELD(M2C_FIELD(self, u8 **, 0xB8), bool *, 0xAC) = c3;
     sub_DllTownmap_0000781C(M2C_FIELD(self, void **, 0xA4), 0, 1, 1);
     sub_DllTownmap_000001F8(M2C_FIELD(self, void **, 0xA0), 0);
     Unk_DllTownmap_Obj7D *panel = M2C_FIELD(self, Unk_DllTownmap_Obj7D **, 0xC8);
-    { bool *at = &M2C_FIELD(panel, bool *, 0x7C); *at  = false;
+    { bool *at = &M2C_FIELD(panel, bool *, 0x7C); bool const &c4 = false; *at = c4;
      }panel->Set7D(false);
     switch (M2C_FIELD(self, u8 *, 0xCC)) {
     default:
@@ -160,7 +160,7 @@ extern "C" void sub_DllTownmap_000027D4(Unk_DllTownmap_vtable_0000F1A4 *arg0, s3
     case 3:
         if (sub_DllTownmap_00003208(self, place, arg1, arg_s0)) {
             sub_DllTownmap_0000597C(self, place);
-            M2C_FIELD(M2C_FIELD(self, u8 **, 0xB4), bool *, 0xAC) = true;
+            bool const &c5 = true; M2C_FIELD(M2C_FIELD(self, u8 **, 0xB4), bool *, 0xAC) = c5;
         } else {
             ShowMessage(self, 0xA);
         }
@@ -170,7 +170,7 @@ extern "C" void sub_DllTownmap_000027D4(Unk_DllTownmap_vtable_0000F1A4 *arg0, s3
         if (sub_DllTownmap_00003080(self, place)) {
             sub_DllTownmap_0000597C(self, place);
             PlayDecide(self);
-            M2C_FIELD(M2C_FIELD(self, u8 **, 0xBC), bool *, 0xB4) = true;
+            bool const &c6 = true; M2C_FIELD(M2C_FIELD(self, u8 **, 0xBC), bool *, 0xB4) = c6;
         } else {
             ShowMessage(self, 0xA);
         }
@@ -180,7 +180,7 @@ extern "C" void sub_DllTownmap_000027D4(Unk_DllTownmap_vtable_0000F1A4 *arg0, s3
         if (sub_DllTownmap_00002190(self, place)) {
             sub_DllTownmap_0000597C(self, place);
             PlayDecide(self);
-            M2C_FIELD(M2C_FIELD(self, u8 **, 0xB8), bool *, 0xAC) = true;
+            bool const &c7 = true; M2C_FIELD(M2C_FIELD(self, u8 **, 0xB8), bool *, 0xAC) = c7;
         } else {
             ShowMessage(self, 0xA);
         }

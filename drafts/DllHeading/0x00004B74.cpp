@@ -125,7 +125,7 @@ extern "C" void sub_DllHeading_00004B74(u8 *arg0, u32 arg1) {
         sub_DllHeading_00000220(0x100033, 0, -1, 0);
         break;
     case 2:
-        sub_DllHeading_00000280(arg0 + 4, M2C_FIELD(arg0_s, s32 *, 0x10), 0x23);
+        sub_DllHeading_00000280(arg0 + 4, M2C_FIELD(arg0, s32 *, 0x10), 0x23);
         break;
     case 4:
         sub_DllHeading_00002E98(arg0_s);

@@ -117,7 +117,7 @@ extern "C" void sub_main_0033875C(u8 *arg0) {
     s32 var_r6;
     s32 temp_r0_3;
     s32 var_r5;
-    u32 temp_r0_4;
+    s8 temp_r0_4;
     u32 temp_r0_5;
     u8 **temp_r0_2;
     u8 *temp_r0;

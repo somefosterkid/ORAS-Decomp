@@ -93,30 +93,28 @@ extern "C" s32 sub_DllField_000776F4(Unk_DllField_vtable_0010A848 *, int, u8);
 
 
 extern "C" void sub_DllField_000A3308(Unk_DllField_vtable_0010A848 *self, Unk_DllField_vtable_0010A848 *arg1, Unk_DllField_vtable_0010A848 *arg2) {
-    u8 temp_r2;
     u8 temp_r2_2;
     u8 var_r0;
     u8 var_r2;
-
     switch (((int)arg1)) {
-    default:
-        return;
     case 1:
         var_r2 = M2C_FIELD(arg2, u8 *, 0);
         if (var_r2 == 9) {
             var_r2 = sub_DllField_00000C30(self->m_c);
+            sub_DllField_000776F4(self, 1, var_r2);
+        } else {
+            sub_DllField_000776F4(self, 1, var_r2);
         }
-        sub_DllField_000776F4(self, 1, var_r2);
         self->m_14 = 0;
         return;
     case 2:
-        sub_DllField_00075CA0(arg1, (u8 *) arg2);
+        sub_DllField_00075CA0(self, (u8 *) arg2);
         return;
     case 3:
         sub_DllField_00075E84(self, (u8 *) arg2);
         return;
     case 4:
-        temp_r2 = M2C_FIELD(arg2, u8 *, 0);
+        u8 temp_r2 = M2C_FIELD(arg2, u8 *, 0);
         if (temp_r2 != 9) {
             sub_DllField_000776F4(self, 0x1C, temp_r2);
             var_r0 = 3;
@@ -131,13 +129,11 @@ extern "C" void sub_DllField_000A3308(Unk_DllField_vtable_0010A848 *self, Unk_Dl
         if (temp_r2_2 != 9) {
             sub_DllField_000776F4(self, 0x25, temp_r2_2);
             var_r0 = 1;
-            /* Duplicate return node #18. Try simplifying control flow for better match */
             self->m_14 = var_r0;
-            return;
+            break;
         }
-        /* Duplicate return node #19. Try simplifying control flow for better match */
         sub_DllField_00000330(0U, 0U, 0U);
         self->m_14 = 0;
-        return;
     }
+    return;
 }

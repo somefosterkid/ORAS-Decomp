@@ -106,13 +106,13 @@ extern "C" void sub_DllTownmap_0000720C(Unk_Self720C *self, u32 arg)
                     if (spot == 0 || spot->m_140 == 0) {
                         break;
                     }
-                    state = SpotState(spot->m_144);
+                    { Unk_State720C rc = SpotState(spot->m_144); state = rc; }
                     break;
                 }
             case 3:
                 {
                     Unk_TableB4_720C *t = self->m_b4;
-                    state = TableState(t, sub_DllTownmap_00000258(self->m_94, entry->m_0));
+                    { Unk_State720C rc = TableState(t, sub_DllTownmap_00000258(self->m_94, entry->m_0)); state = rc; }
                     break;
                 }
             case 4:

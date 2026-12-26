@@ -87,7 +87,7 @@ extern "C" f32 sub_main_004F42B0(f32);
 
 
 static __forceinline bool Ask1(f32 arg_s0_in, f32 arg_s1) {
-    if (arg_s0_in == arg_s1) {
+    if (arg_s1 == arg_s0_in) {
         return true;
     }
     return false;

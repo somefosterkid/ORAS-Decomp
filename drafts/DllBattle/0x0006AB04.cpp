@@ -21,29 +21,29 @@ extern "C" void sub_DllBattle_0006AB04(Unk_main_vtable_005DF560 *param_1,Unk_mai
     byte abStack_28 [4];
     int iStack_24;
     s32 iVar3;
-    byte bVar1;
-    s32 r8v;
-    s32 k;
-    uint *pBase;
-    Unk_main_vtable_005DF560 *pThis;
-    bVar1 = param_2->m_19;
-    pThis = param_1;
+    
+    
+    
+    
+    
+    byte bVar1 = param_2->m_19;
+    Unk_main_vtable_005DF560 * pThis = param_1;
     sub_DllBattle_0006B408(param_1, abStack_28);
-    pBase = (uint *)&param_1->m_437c;
+    uint * pBase = (uint *)&param_1->m_437c;
     while ((iVar3 = sub_DllBattle_0006B2AC(param_1, abStack_28, &iStack_24)) != 0) {
         int iVar2 = iStack_24;
         byte b2 = *(byte *)(iVar2 + 0x19);
         if (((bVar1 == 0x1f || b2 == 0x1f) || ((0xC <= bVar1) != (0xC <= b2))) && (*(ushort *)(iVar2 + 0x12) != 0)) {
-            k = 7;
+            s32 k = 7;
             s32 r_ = sub_DllBattle_00070FD0((Unk_main_vtable_005DF560 *)pBase);
-            r8v = r_;
-            sub_DllBattle_000718D0(r8v, r_);
+            
+            sub_DllBattle_000718D0(r_, r_);
             sub_DllBattle_0007180C((Unk_main_vtable_005DF560 *)0x2, (Unk_main_vtable_005DF560 *)(uint)*(byte *)(iVar2 + 0x19));
             Unk_main_vtable_005DF560 * pThis_in = pThis;
             Call1(0x2f, k);
             sub_DllBattle_000716F0(pThis_in, (Unk_main_vtable_005DF560 *)0x9c);
             sub_DllBattle_000715CC();
-            *pBase = r8v;
+            *pBase = r_;
         }
     }
 }

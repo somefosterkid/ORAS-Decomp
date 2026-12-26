@@ -96,21 +96,21 @@ extern "C" void sub_DllField_00038FC8(Unk_DllField_this_00038CF8 *self) {
     s16 temp_r0;
     s16 temp_r0_2;
     s32 temp_r1_2;
-    if (M2C_FIELD(self, u8 *, 0x23C) == 7) {
-        goto block_9;
+if (M2C_FIELD(self, u8 *, 0x23C) == 7) {
+        return;
     }
     sub_DllField_00084114(self);
     temp_r0 = self->m_23C;
-    if (((s32) (temp_r0 >> 8)) <= 0) {
-        goto block_9;
+if (((s32) (temp_r0 >> 8)) <= 0) {
+        return;
     }
-    temp_r0_2 = (temp_r0 & ~0xFF00) | (((((s32) (temp_r0 >> 8)) << 8) - 0x100) & 0xFF00);
+    temp_r0_2 = (((((s32) (temp_r0 >> 8) - 1) << 8) & 0xFF00) | (temp_r0 & ~0xFF00));
     self->m_23C = temp_r0_2;
     temp_r1_2 = temp_r0_2 >> 8;
     if (temp_r1_2 > 0) {
-        goto block_9;
+        return;
     }
-    if (!((u8) self->m_1D8 == 0)) {
+if (!((u8) self->m_1D8 == 0)) {
         if (!(!(self->m_23E & 0xFF))) {
             sub_DllField_00001EB0(self, temp_r1_2);
             self->m_23E = 0;

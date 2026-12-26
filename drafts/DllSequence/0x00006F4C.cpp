@@ -87,20 +87,20 @@ static __forceinline bool Ask1(u8 *arg0, s32 temp_r1) {
 }
 
 extern "C" void sub_DllSequence_00006F4C(u8 *arg0) {
-    f32 temp_s0;
-    s32 temp_r1;
+    
+    
     Vec3 sp0;
-    sub_DllSequence_00000498(&sp0, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x30));
-    M2C_FIELD(arg0, Vec3 *, 0x4C) = sp0;
+    { s32 ld0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0x38); s32 ld1 = M2C_FIELD(arg0, s32 *, 0x2C); s32 ld2 = M2C_FIELD(arg0, s32 *, 0x30); sub_DllSequence_00000498(&sp0, ld0, ld1, ld2);
+     }M2C_FIELD(arg0, Vec3 *, 0x4C) = sp0;
     {
         f32 *at = &M2C_FIELD(arg0, f32 *, 0x34);
         at[0] = (f32) (M2C_FIELD(arg0, f32 *, 0x34) + sp0.x);
         at[1] = (f32) (M2C_FIELD(arg0, f32 *, 0x38) + M2C_FIELD(arg0, f32 *, 0x50));
     }
     M2C_FIELD(arg0, f32 *, 0x3C) = (f32) (M2C_FIELD(arg0, f32 *, 0x3C) + M2C_FIELD(arg0, f32 *, 0x54));
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x20);
+    s32 temp_r1 = M2C_FIELD(arg0, s32 *, 0x20);
     if (!Ask1(arg0, temp_r1)) {
-        temp_s0 = 1.0f / (f32) (M2C_FIELD(arg0, s32 *, 0x20) - M2C_FIELD(arg0, s32 *, 0x1C));
+        f32 temp_s0 = 1.0f / (f32) (M2C_FIELD(arg0, s32 *, 0x20) - M2C_FIELD(arg0, s32 *, 0x1C));
         M2C_FIELD(arg0, f32 *, 0x40) = (f32) ((M2C_FIELD(arg0, f32 *, 0x34) - M2C_FIELD(arg0, f32 *, 0x4C)) * temp_s0);
         M2C_FIELD(arg0, f32 *, 0x44) = (f32) ((M2C_FIELD(arg0, f32 *, 0x38) - M2C_FIELD(arg0, f32 *, 0x50)) * temp_s0);
         M2C_FIELD(arg0, f32 *, 0x48) = (f32) ((M2C_FIELD(arg0, f32 *, 0x3C) - M2C_FIELD(arg0, f32 *, 0x54)) * temp_s0);

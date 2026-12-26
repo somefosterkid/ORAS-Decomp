@@ -50,8 +50,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -111,7 +109,7 @@ extern "C" s32 sub_DllField_00057B9C(int unused_g6, u8 * arg1) {
     s32 temp_r6;
     s32 temp_r7;
     s32 temp_r7_c;
-    s32 var_r4;
+s32 var_r4;
     s8 var_r1;
     u8 *temp_r0;
     u8 *temp_sb;
@@ -122,12 +120,10 @@ extern "C" s32 sub_DllField_00057B9C(int unused_g6, u8 * arg1) {
     temp_r0 = sub_DllField_00001048();
     temp_s17 = M2C_FIELD(sub_DllField_000013E0(temp_r0), f32 *, 0x90);
     temp_r7 = M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0xC), s32 *, 0x18);
-    temp_r7_c = temp_r7;
+temp_r7_c = temp_r7;
     temp_sb = sub_DllField_00001048();
-    var_r4 = sub_DllField_000001F8(0x54, sub_DllField_00000C18(temp_r7_c));
-    if (var_r4 != 0) {
-        var_r4 = sub_DllField_00002D98(var_r4, sub_DllField_00000C18(temp_r7_c));
-    }
+var_r4 = sub_DllField_000001F8(0x54, sub_DllField_00000C18(temp_r7_c));
+    var_r4 = var_r4 != 0 ? sub_DllField_00002D98(var_r4, sub_DllField_00000C18(temp_r7_c)) : 0;
     sub_DllField_00000C28(temp_r7_c, var_r4);
     sub_DllField_00002940(temp_sb);
     rec_0.m_0 = temp_s17;
@@ -135,7 +131,7 @@ extern "C" s32 sub_DllField_00057B9C(int unused_g6, u8 * arg1) {
     rec_0.m_8 = temp_s16;
     var_r1 = (0 != temp_r6) ? 1 : 0;
     rec_0.m_C = var_r1;
-    s32 var_r4_t48 = var_r4;
+s32 var_r4_t48 = var_r4;
     sub_DllField_00002DA0(var_r4_t48, (f32 *)&rec_0);
     sub_DllField_00002940(temp_r0);
     return 0;

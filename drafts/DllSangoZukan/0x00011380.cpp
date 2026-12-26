@@ -29,7 +29,7 @@ static __forceinline void SetOn(Unk_DllSangoZukan_11380_Holder *o, Unk_DllSangoZ
     sub_DllSangoZukan_00000410(o->m_54, screen, pane, on);
 }
 
-extern "C" void sub_DllSangoZukan_00011380(Unk_DllSangoZukan_11380_Self *self) {
+extern "C" void sub_DllSangoZukan_00011380(s32 arg0, Unk_DllSangoZukan_11380_Self *self) {
     int i;
     for (i = 0; i < 9; i++) {
         SetOn(self->m_284->m_1c, self->m_2a8, data_DllSangoZukan_0002C0EC[i].m_10, 1);
@@ -39,7 +39,7 @@ extern "C" void sub_DllSangoZukan_00011380(Unk_DllSangoZukan_11380_Self *self) {
     sub_DllSangoZukan_00000320(self->m_2a8, 3, 1);
     for (i = 0; i < 9; i++) {
         u16 no;
-        Unk_DllSangoZukan_11380_Info info;
+        __align(8) Unk_DllSangoZukan_11380_Info info;
         {
             Unk_DllSangoZukan_11380_Key key;
             const Unk_DllSangoZukan_11380_Entry &entry = self->m_284->m_68.m_raw[i];

@@ -130,7 +130,7 @@ static inline void InitBlockHeader(u32 blk, u32 size, s8 idx, const s32 *prio) {
     M2C_FIELD(blk, s32 *, 0x40) = 0;
 }
 
-extern "C" s8 sub_main_00123074(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" s8 sub_main_00123074(s32 arg2, u8 * arg0, s32 arg3, s32 arg1) {
     u32 sp0;
     s8 var_sb;
     u32 temp_r1;
@@ -166,8 +166,8 @@ block_5:
                         u32 *var_r1;
                         u32 *temp_ip_2;
                         var_sb = (s8) sp0;
-                        InitBlockHeader(temp_r8, temp_r7, var_sb, &arg2);
                         body = temp_r8 + hdr;
+                        InitBlockHeader(temp_r8, temp_r7, var_sb, &arg2);
                         rest = temp_r7 - hdr;
                         temp_ip = body + rest;
                         temp_r0_2 = (u8 *) (temp_r8 + 0x10);

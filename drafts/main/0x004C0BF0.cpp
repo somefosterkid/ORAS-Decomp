@@ -112,8 +112,9 @@ extern "C" s32 sub_main_00335AA0(s32, int, u8 *);
 extern u8 data_0062C428;
 
 extern "C" void sub_main_004C0BF0(s32 arg0, u8 *arg1, u32 arg2, u8 arg3, s32 arg4) {
+  u8 * arg1_l = arg1;
     u8 arg3_self = arg3;
-    u8 *arg1_c = arg1;
+    u8 *arg1_c = arg1_l;
     s32 sp0;
     s16 *var_r0_15;
     s16 *var_r7;
@@ -202,7 +203,6 @@ extern "C" void sub_main_004C0BF0(s32 arg0, u8 *arg1, u32 arg2, u8 arg3, s32 arg
                     goto block_177;
                 }
                 if (arg2 != 0x89) {
-                    return;
                 }
             } else {
                 if (!(arg2 != 0xB0)) {

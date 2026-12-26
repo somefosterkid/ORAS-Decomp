@@ -26,12 +26,12 @@ extern "C" uint sub_DllBattle_00078024(u8 *param_1,undefined4 param_2,u8 *param_
 {
     unsigned char cVar2;
     undefined1 uVar3;
-    byte bVar4;
+    
     uint uVar5;
     int iVar6;
-    byte *pbVar7;
-    int iVar8;
-    int iVar9;
+    
+    
+    
     cVar2 = *(unsigned char *)(*(int *)(param_1 + 0x10) + 1);
     uVar5 = sub_DllBattle_0007969C(param_1,param_2,*(undefined1 *)(param_3 + 0x19));
     uint r4a0 = sub_DllBattle_000004A0(param_4,0x1b);
@@ -40,19 +40,15 @@ extern "C" uint sub_DllBattle_00078024(u8 *param_1,undefined4 param_2,u8 *param_
         u8 * param_3_in = param_3;
         s32 val = 7;
         iVar6 = Unk_Check75DB4(param_3_in,val);
-        if (!(iVar6 == 0)) {
-            uVar3 = 0;
-        } else {
-            uVar3 = 7;
-        }
+        uVar3 = (!(iVar6 == 0)) ? 0 : 7;
     }
     if (cVar2 == 4) {
-        bVar4 = sub_DllBattle_0007A770(*(undefined1 *)(param_3 + 0x19));
+        byte bVar4 = sub_DllBattle_0007A770(*(undefined1 *)(param_3 + 0x19));
         iVar6 = 0;
-        iVar8 = 0;
+        int iVar8 = 0;
         bVar4 = bVar4 & 1;
-        iVar9 = 5;
-        pbVar7 = (byte *)(param_1 + 0x7eb);
+        int iVar9 = 5;
+        byte * pbVar7 = (byte *)(param_1 + 0x7eb);
         bVar4 = bVar4 ^ 1;
         for (;;) {
             if (*(pbVar7 + 1) == (bVar4 ^ 1)) {
@@ -127,7 +123,8 @@ code_r0x00077e5c:
             uVar5 = sub_DllBattle_0007969C(param_1,param_2,abStack_30[uVar5]);
             return uVar5;
         }
-        iVar6 = sub_DllBattle_0006D004(param_1,uVar5,abStack_30);
+        uint a_97 = uVar5;
+        iVar6 = sub_DllBattle_0006D004(param_1,a_97,abStack_30);
         if (iVar6 != 0) {
             int a_49 = iVar6;
             uVar5 = (u8)sub_DllBattle_000003E0(data_DllBattle_001092B0[0x54 / 4],a_49);

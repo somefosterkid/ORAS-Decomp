@@ -21,7 +21,7 @@ struct Unk_004098E0 {
     s32 m_2C;      // 0x2C
 };
 
-extern "C" void sub_main_004098E0(Unk_004098E0 *self, s32 arg1, s32 arg2, s8 arg3) {
+extern "C" Unk_004098E0 * sub_main_004098E0(Unk_004098E0 *self, s32 arg1, s32 arg2, s8 arg3) {
     u64 zero = 0;
     self->m_08 = (s32)zero;
     self->m_14 = (s32)zero;
@@ -34,4 +34,5 @@ extern "C" void sub_main_004098E0(Unk_004098E0 *self, s32 arg1, s32 arg2, s8 arg
     self->m_0C = arg2;
     self->m_10 = arg3;
     self->m_2C = (s32)zero;
+    return self;
 }

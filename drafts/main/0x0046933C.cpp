@@ -94,7 +94,7 @@ extern "C" s32 sub_main_00450910(FieldWorld *, int, u32, int);
 extern "C" s32 sub_main_004509F4(FieldWorld* w, u32 a, u32 b);
 extern "C" s32 sub_main_00450F94(s32, int, s32);
 extern "C" s32 sub_main_004517E8(FieldWorld *, int, int);
-extern "C" s32 sub_main_00451950(s32, int, s32, s32 *);
+extern "C" s32 sub_main_00451950(s32, int, s32);
 extern "C" u32 sub_main_004D2720(s32, s32);
 
 
@@ -116,15 +116,15 @@ static __forceinline void Step1(FieldWorld * &arg0, s32 arg2, s32 temp_r0, s32 t
         sub_main_00450F94(temp_r0, 1, temp_r2);
     } else {
         const s32 &k = 1;
-        sub_main_00451950(temp_r0, k, temp_r2, (s32 *)(&arg0));
+        sub_main_00451950(temp_r0, k, temp_r2);
     }
 }
 extern "C" void sub_main_0046933C(FieldWorld *arg0, s32 arg1, s32 arg2, u8 **arg3, u8 **arg4, s32 arg5, s32 arg6) {
-    s32 temp_fp;
+    s8 temp_fp;
     s32 temp_r0;
     s32 temp_r2;
     s32 temp_r5;
-    s32 temp_r7;
+    s8 temp_r7;
     s32 temp_sl;
     u32 temp_r0_2;
     u32 var_r0;
@@ -214,7 +214,7 @@ sw0_4:
             goto block_41;
         }
         sub_main_004509F4(arg0, 2, var_r4);
-sw0_0:
+sw0_0: ;
     }
 block_35:
     var_r3 = sub_main_004D2720(arg1, temp_sl) + 0xA;

@@ -87,6 +87,11 @@ extern "C" s32 *sub_main_00184910(u32 size);
 extern s32 data_0059CFB8;
 extern s32 data_005D4F98;
 
+static __forceinline void Step1(u8 *part) {
+    M2C_FIELD(part, s32 *, 0x4) = 0;
+    const s32 &c_2 = 0;
+    M2C_FIELD(part, s32 *, 0xC) = c_2;
+}
 extern "C" void sub_main_0017874C(u8 *arg0) {
     s32 *temp_r0;
     s32 *temp_r5;
@@ -128,7 +133,7 @@ extern "C" void sub_main_0017874C(u8 *arg0) {
     *(s32 * *)temp_r0 = temp_r0;
     M2C_FIELD(M2C_FIELD(temp_r4, s32 **, 0x10), s32 **, 4) = M2C_FIELD(temp_r4, s32 **, 0x10);
     temp_r4_2 = temp_r4 + 0x18;
-    M2C_FIELD(temp_r4, s32 *, 0x18) = 0;
+    M2C_FIELD(temp_r4_2, s32 *, 0) = 0;
     M2C_FIELD(temp_r4_2, s32 *, 4) = 0;
     M2C_FIELD(temp_r4_2, s32 *, 8) = 0;
     {
@@ -140,9 +145,7 @@ extern "C" void sub_main_0017874C(u8 *arg0) {
         temp_r0_3 = temp_r4_2 - 0x2C;
         u8 *part = temp_r4_2 + 0x18;
         M2C_FIELD(part, s32 *, 0x0) = 0;
-        M2C_FIELD(part, s32 *, 0x4) = 0;
-        const s32 &c_2 = 0;
-        M2C_FIELD(part, s32 *, 0xC) = c_2;
+        Step1(part);
         M2C_FIELD(temp_r0_3, s32 *, 0x38) = 0x80010001;
         M2C_FIELD(temp_r0_3, s32 **, 0x3C) = &data_0059CFB8;
         M2C_FIELD(temp_r4_2, s32 *, 0x14) = 0x6F;

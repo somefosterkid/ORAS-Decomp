@@ -74,7 +74,8 @@ extern "C" u16 *sub_main_0047C280(s32 arg1, s32 heap, const u16 *src, s32 width,
                 y0 = y * scale + eps;
                 y1 = ToCell(y0 + scale, eps);
                 s32 off = (width - used) / 2;
-                x0 = ToCell(x * scale + off, eps);
+                s32 rhs_4 = scale;
+                x0 = ToCell(x * rhs_4 + off, eps);
                 x1 = ToCell(x0 + scale, eps);
             } else {
                 f32 scale = width * 0.025f;
@@ -82,8 +83,13 @@ extern "C" u16 *sub_main_0047C280(s32 arg1, s32 heap, const u16 *src, s32 width,
                 x0 = x * scale + eps;
                 s32 x0_in = x0;
                 x1 = ToCell(x0_in + scale, eps);
-                s32 off = (work.srcHeight - used) / 2;
-                y0 = ToCell(y * scale + off, eps);
+                s32 rhs_3 = used;
+                s32 rhs_5 = rhs_3;
+                s32 off = (work.srcHeight - rhs_5) / 2;
+                {
+                    s32 rc = ToCell(y * scale + off, eps);
+                    y0 = rc;
+                }
                 y1 = ToCell(y0 + scale, eps);
             }
             if (valid) {
@@ -101,8 +107,8 @@ extern "C" u16 *sub_main_0047C280(s32 arg1, s32 heap, const u16 *src, s32 width,
                     }
                 }
                 if (count > 0) {
-                    s32 count_in = count;
-                    r /= count_in;
+                    
+                    r /= count;
                     g /= count;
                     b /= count;
                     s32 rhs = ((u32)(g * 31.0f + eps) << 0xB);

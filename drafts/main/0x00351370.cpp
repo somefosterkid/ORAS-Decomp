@@ -48,16 +48,18 @@ extern "C" __softfp void sub_main_00351370(Unk_sub_main_00351370_Owner *self, vo
                                            Unk_DllField_vtable_00107604 *field, u8 flag, s32 count,
                                            s32 type, s32 value, f32 rate)
 {
+    f32 rate_c = rate;
+    s32 value_c = value;
     if (self->m_18 != 0 || count == 0) {
         s32 kept = 0;
         sub_main_0014EA9C(kept, kept, 0);
         return;
     }
     if (type != 1) {
-        self->m_18 = new (heap) Unk_sub_main_00351370_DrawerA(heap, res, count, id, flag, field, value, rate);
+        self->m_18 = new (heap) Unk_sub_main_00351370_DrawerA(heap, res, count, id, flag, field, value_c, rate_c);
     } else {
         s32 id_in = id;
-        self->m_18 = new (heap) Unk_sub_main_00351370_DrawerB(heap, res, count, id_in, flag, field, value, rate);
+        self->m_18 = new (heap) Unk_sub_main_00351370_DrawerB(heap, res, count, id_in, flag, field, value_c, rate_c);
     }
     sub_main_00350DC8(self->m_18, heap, res, field);
 }

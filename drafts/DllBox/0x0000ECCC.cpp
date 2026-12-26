@@ -36,7 +36,7 @@ static void sub_DllBox_0000ECCC_body(u8 *param_1, Unk_main_vtable_005DF560 *para
   float fStack_50 [3];
   float fStack_44 [3];
   float fStack_38 [2];
-  float fStack_30 [4];
+  float fStack_30 [3];
   
   bVar1 = param_2_c->unk_404[0xf1];
   if (bVar1 == 0xfe || bVar1 == 0xfd) {

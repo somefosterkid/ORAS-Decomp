@@ -25,6 +25,7 @@ static __forceinline bool Ask1(f32 v, f32 limit) {
 
 bool Unk_EllipseArea_003A8FA8::Clamp(Vec2f *point, Vec2f *over) const
 {
+    Vec2f *over_s = over;
     f32 radiusX = m_radiusX;
     {
         f32 radiusY = m_radiusY;
@@ -56,8 +57,8 @@ bool Unk_EllipseArea_003A8FA8::Clamp(Vec2f *point, Vec2f *over) const
                 point->y = v;
             }
             point->x = 0.0f;
-            if (over) {
-                over->x = 0.0f;
+            if (over_s) {
+                over_s->x = 0.0f;
             }
             return true;
         }
@@ -78,18 +79,18 @@ bool Unk_EllipseArea_003A8FA8::Clamp(Vec2f *point, Vec2f *over) const
                     hit = true;
                 }
             }
-            if (over) {
-                over->x = 0.0f;
+            if (over_s) {
+                over_s->x = 0.0f;
             }
             if (hit) {
-                if (over) {
-                    over->x = point->x - limit;
+                if (over_s) {
+                    over_s->x = point->x - limit;
                 }
                 point->x = v;
             }
             point->y = 0.0f;
-            if (over) {
-                over->y = 0.0f;
+            if (over_s) {
+                over_s->y = 0.0f;
             }
             return true;
         }
@@ -97,9 +98,9 @@ bool Unk_EllipseArea_003A8FA8::Clamp(Vec2f *point, Vec2f *over) const
     if (Length(Sub(*point, m_focus1)) + Length(Sub(*point, m_focus0)) > m_distanceSum) {
         if (point->x == 0.0f) {
             f32 y = point->y > 0.0f ? m_radiusY : -m_radiusY;
-            if (over) {
-                over->x = 0.0f;
-                over->y = point->y - y;
+            if (over_s) {
+                over_s->x = 0.0f;
+                over_s->y = point->y - y;
             }
             point->x = 0.0f;
             point->y = y;
@@ -110,9 +111,9 @@ bool Unk_EllipseArea_003A8FA8::Clamp(Vec2f *point, Vec2f *over) const
                 x = -x;
             }
             f32 y = slope * x;
-            if (over) {
-                over->x = point->x - x;
-                over->y = point->y - y;
+            if (over_s) {
+                over_s->x = point->x - x;
+                over_s->y = point->y - y;
             }
             point->x = x;
             point->y = y;

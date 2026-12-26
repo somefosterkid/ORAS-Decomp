@@ -31,8 +31,7 @@ extern "C" s32 sub_DllBox_000172F8(Unk_DllBox_menu_000172F8 *menu) {
     Unk_DllBox_cursor_000172F8 *cursor = &menu->m_04;
     Unk_DllBox_view_000172F8 *view = menu->m_50;
     s32 *step = &view->m_558;
-    u16 x;
-    u16 y;
+    u16 twinVec[2];
     switch (view->m_558) {
     case 0:
         {
@@ -48,12 +47,12 @@ extern "C" s32 sub_DllBox_000172F8(Unk_DllBox_menu_000172F8 *menu) {
             break;
         }
     case 1:
-        if (GetPos(view->m_4, &x, &y)) {
-            s32 dx = menu->m_50->m_528 - x;
+        if (GetPos(view->m_4, &twinVec[0], &twinVec[1])) {
+            s32 dx = menu->m_50->m_528 - twinVec[0];
             if (dx < 0) {
                 dx = -dx;
             }
-            s32 dy = menu->m_50->m_52a - y;
+            s32 dy = menu->m_50->m_52a - twinVec[1];
             if (dy < 0) {
                 dy = -dy;
             }
@@ -83,9 +82,9 @@ extern "C" s32 sub_DllBox_000172F8(Unk_DllBox_menu_000172F8 *menu) {
             sub_DllBox_00010568(view->m_0, &view->m_8, 4);
             *step = view->m_558 + 1;
         }
-        if (GetPos(view->m_4, &x, &y)) {
-            view->m_528 = x;
-            view->m_52a = y;
+        if (GetPos(view->m_4, &twinVec[0], &twinVec[1])) {
+            view->m_528 = twinVec[0];
+            view->m_52a = twinVec[1];
         }
         sub_DllBox_000198A4(view->m_0, &view->m_8, view->m_528, view->m_52a);
         break;

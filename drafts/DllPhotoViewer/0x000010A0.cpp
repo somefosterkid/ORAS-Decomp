@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpregO2
 //! DllPhotoViewer:0x000010A0 sub_DllPhotoViewer_000010A0
 #include "types.h"
 #include "Vec3.h"
@@ -29,6 +29,10 @@ extern "C" void sub_DllPhotoViewer_00000340(Vec3 *, Unk_DllPhotoViewer_Self_0000
 extern "C" Unk_DllPhotoViewer_Obj_000010A0 *sub_DllPhotoViewer_00000348(void *, Unk_DllPhotoViewer_Params_000010A0 *);
 extern "C" void sub_DllPhotoViewer_00000C48(Unk_DllPhotoViewer_Self_000010A0 *, s32);
 
+static __forceinline void Step1(Unk_DllPhotoViewer_Arg_000010A0 *arg, Unk_DllPhotoViewer_Self_000010A0 *self_in, s32 val, Unk_DllPhotoViewer_Self_000010A0 *const &self) {
+ s32 kept = 2;
+sub_DllPhotoViewer_000002E8 ( self_in , arg , 0 , val , data_DllPhotoViewer_00002174 , 3 , data_DllPhotoViewer_000021B0 , kept , 0x5B , 1 , 0 , 9 ) ; sub_DllPhotoViewer_00000C48 ( self , 0 ) ; 
+}
 extern "C" Unk_DllPhotoViewer_Self_000010A0 *sub_DllPhotoViewer_000010A0(Unk_DllPhotoViewer_Self_000010A0 *mem, Unk_DllPhotoViewer_Arg_000010A0 *arg, u32 value)
 {
     Unk_DllPhotoViewer_Self_000010A0 *self = sub_DllPhotoViewer_000002D8(mem, arg, 0, 0);
@@ -44,13 +48,13 @@ extern "C" Unk_DllPhotoViewer_Self_000010A0 *sub_DllPhotoViewer_000010A0(Unk_Dll
     self->m_90 = 0;
     self->m_94 = 0;
     sub_DllPhotoViewer_000002E0(self, arg, 1);
-    Unk_DllPhotoViewer_Self_000010A0 * self_in = self;
     s32 val = 2;
-    sub_DllPhotoViewer_000002E8(self_in, arg, 0, val, data_DllPhotoViewer_00002174, 3, data_DllPhotoViewer_000021B0, 2, 0x5B, 1, 0, 9);
-    sub_DllPhotoViewer_00000C48(self, 0);
+    Step1(arg, self, val, self);
     void *res = sub_DllPhotoViewer_000002F0(sub_DllPhotoViewer_000001F0());
     Unk_DllPhotoViewer_Self_000010A0 * self_c = self;
-    sub_DllPhotoViewer_000002F8(self_c->m_5C, res, 0, data_DllPhotoViewer_00002010, self_c->m_74, 0);
+    void * arg1_0 = self_c->m_5C;
+    void * arg2_0 = arg1_0;
+    sub_DllPhotoViewer_000002F8(arg2_0, res, 0, data_DllPhotoViewer_00002010, self_c->m_74, 0);
     u32 id = sub_DllPhotoViewer_00000300(self_c);
     sub_DllPhotoViewer_00000308(self_c->m_5C, id, 0, 0, data_DllPhotoViewer_00002018, self_c->m_74, 0);
     sub_DllPhotoViewer_00000318(sub_DllPhotoViewer_00000310(self_c, 1), 1);

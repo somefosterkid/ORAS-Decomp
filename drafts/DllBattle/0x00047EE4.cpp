@@ -100,7 +100,6 @@ extern "C" s32 sub_DllBattle_0005C088(u8 **);
 extern s32 data_DllBattle_00109364;
 
 extern "C" s32 sub_DllBattle_00047EE4(u8 *arg0) {
-    u32 temp_r0;
     u32 var_r0;
     u8 *temp_r5;
     u8 *temp_r6;
@@ -113,9 +112,6 @@ extern "C" s32 sub_DllBattle_00047EE4(u8 *arg0) {
     u8 *temp_r6_8;
     u8 *temp_r8;
     int kHeld8;
-    u8 *c22_0;
-    s32 kept;
-    s8 *at_4;
     kHeld8 = 0;
     temp_r5 = arg0 + 0x400;
     if (!(M2C_FIELD(&data_DllBattle_00109364, s32 *, 0x64) == 0x1835)) {
@@ -124,15 +120,13 @@ extern "C" s32 sub_DllBattle_00047EE4(u8 *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x6C0) == 1 && sub_DllBattle_00001038(M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x1A0), s32 *, 0xCC)) != 0) {
         sub_DllBattle_0005C088(M2C_FIELD(arg0, u8 ***, 0x1A0));
         {
-            c22_0 = M2C_FIELD(arg0, u8 **, 0x444);
-            M2C_FIELD(c22_0, s8 *, 0x14) = 0;
+            M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x444)), s8 *, 0x14) = 0;
         }
         M2C_FIELD(arg0, s32 *, 0x6C0) = 0;
     }
 block_5:
     if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x444), u8 **, 0xC), s32 *, 8) == 0) {
-        temp_r0 = M2C_FIELD(arg0, u32 *, 0x6BC);
-        switch (temp_r0) {
+        switch ((M2C_FIELD(arg0, u32 *, 0x6BC))) {
         case 0:
             goto sw0_0;
         case 1:
@@ -173,8 +167,7 @@ sw0_0:
 block_25:
             M2C_FIELD(arg0, u32 *, 0x6BC) = var_r0;
         } else {
-            kept = 0;
-            sub_DllBattle_0005B908(arg0, 0x286, kept);
+            sub_DllBattle_0005B908(arg0, 0x286, 0);
             temp_r6_2 = M2C_FIELD(arg0, u8 **, 0x444);
             sub_DllBattle_00001138(M2C_FIELD(temp_r6_2, s32 *, 0x10), -1, 1);
             sub_DllBattle_00001140(M2C_FIELD(temp_r6_2, s32 *, 0x10));
@@ -226,14 +219,13 @@ block_37:
             goto block_43;
 sw0_4:
             sub_DllBattle_0005B908(arg0, 0x28A, 0);
-            temp_r6_5 = M2C_FIELD(arg0, u8 **, 0x444);
+            {temp_r6_5 = (M2C_FIELD(arg0, u8 **, 0x444)); }
             sub_DllBattle_00001138(M2C_FIELD(temp_r6_5, s32 *, 0x10), -1, 1);
             sub_DllBattle_00001140(M2C_FIELD(temp_r6_5, s32 *, 0x10));
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x444), s8 *, 0x14) = 1;
             M2C_FIELD(arg0, s32 *, 0x6C0) = 1;
             {
-                at_4 = &M2C_FIELD(arg0, s8 *, 0x883);
-                *at_4 = 1;
+                *(&M2C_FIELD(arg0, s8 *, 0x883)) = 1;
             }
             goto block_42;
 sw0_5:

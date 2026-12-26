@@ -123,20 +123,20 @@ static __forceinline s32 Step1(u8 *arg0, s32 temp_r5_2, s32 temp_r6, s32 &temp_r
     return temp_r5_3;
 }
 extern "C" void sub_DllBattle_00056B08(u8 *arg0, s32 arg1) {
-    s32 temp_r2;
+    
     s32 temp_r5_2;
-    s32 temp_r5_3;
-    s32 temp_r6;
+    
+    
     s32 temp_r7;
-    s32 temp_r8;
-    s32 var_r1;
+    
+    
     u16 var_r7;
     u8 var_r6;
     u8 var_r8;
-    s32 *temp_r5;
-    temp_r5 = ((s32 *)((u8 *)&data_DllBattle_000DAF5C + (arg1 << 5)));
+    
+    s32 * temp_r5 = ((s32 *)((u8 *)&data_DllBattle_000DAF5C + (arg1 << 5)));
     if (arg1 != 4) {
-        temp_r8 = M2C_FIELD(arg0, s32 *, 0xF4);
+        s32 temp_r8 = M2C_FIELD(arg0, s32 *, 0xF4);
         var_r7 = sub_DllBattle_00056AF4(temp_r8, M2C_FIELD(temp_r5, u8 *, 0));
         var_r6 = sub_DllBattle_00056F68(temp_r8, M2C_FIELD(temp_r5, u8 *, 0));
         var_r8 = sub_DllBattle_00056F24(temp_r8, M2C_FIELD(temp_r5, u8 *, 0)) + var_r6;
@@ -153,15 +153,15 @@ extern "C" void sub_DllBattle_00056B08(u8 *arg0, s32 arg1) {
         u16 var_r7_in = var_r7;
         Unk_Rec12_DllBattle_00001668 rec_0;
         if (M2C_FIELD(arg0, u8 *, 0xFB) != 0) {
-            temp_r6 = M2C_FIELD(arg0, s32 *, 0xE0);
-            temp_r5_3 = Step1(arg0, temp_r5_2, temp_r6, temp_r7, var_r7_in);
-            var_r1 = M2C_FIELD(&data_DllBattle_00104AC8, s32 *, 0x10);
-            temp_r2 = (var_r1 - 0xFF00) - 0xFF;
+            s32 temp_r6 = M2C_FIELD(arg0, s32 *, 0xE0);
+            s32 temp_r5_3 = Step1(arg0, temp_r5_2, temp_r6, temp_r7, var_r7_in);
+            s32 var_r1 = M2C_FIELD(&data_DllBattle_00104AC8, s32 *, 0x10);
+            s32 temp_r2 = (var_r1 - 0xFF00) - 0xFF;
             if (temp_r2 == 0) {
                 var_r1 = M2C_FIELD(arg0, s32 *, 0x30);
             }
-            s32 * arg2_0 = (s32 *)&rec_0;
-            sub_DllBattle_00001668(arg2_0, sub_DllBattle_00000508(M2C_FIELD(arg0, s32 *, 0x1C), var_r1, temp_r2), temp_r7);
+            
+            sub_DllBattle_00001668(((s32 *)&rec_0), sub_DllBattle_00000508(M2C_FIELD(arg0, s32 *, 0x1C), var_r1, temp_r2), temp_r7);
             sub_DllBattle_00064AAC(temp_r5_3, 0, (s32 *)&rec_0);
             return;
         }

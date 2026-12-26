@@ -189,7 +189,7 @@ loop_6:
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
         return 0;
     }
-    temp_r0_2 = sub_DllPokeList_00001F80(temp_ip);
+    temp_r0_2 = sub_DllPokeList_00001F80((M2C_FIELD(arg0, u8 **, 0x1C)));
     if (temp_r0_2 == 1) {
         goto block_20;
     }

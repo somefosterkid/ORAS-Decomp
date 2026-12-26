@@ -33,6 +33,7 @@ static __forceinline void ReadMain(Unk_main_0049D4AC_Work *work)
     sub_main_0036B7D8(&file);
 }
 
+static __forceinline void Part1(Unk_main_0049D4AC_Work *obj1, Unk_main_0049A658_Owner *obj2, void *buffer_1) { sub_main_0036ED10 ( obj1 -> m_C , obj2 -> m_4 , obj1 -> m_10 , buffer_1 , 0x11 , 0 , 0 ) ; obj1 -> m_30 ++ ; }
 extern "C" s32 sub_main_0049D4AC(Unk_main_0049A658_Player *player, Unk_main_0049D4AC_Work *work)
 {
     Unk_main_0049A658_Player *player_c = player;
@@ -59,22 +60,26 @@ extern "C" s32 sub_main_0049D4AC(Unk_main_0049A658_Player *player, Unk_main_0049
                         break;
                     }
                     s16 index_in = index;
+                    s32 * id_in = id;
                     u64 key = data_0062F818->GetKey(player_c->m_4, work->m_1E[index_in]);
-                    if (Unk_main_0049A658_CacheFind(data_0062F81C, key, id) != 0) {
+                    if (Unk_main_0049A658_CacheFind(data_0062F81C, key, id_in) != 0) {
                         work->m_28[index_in] = sub_main_0012BB4C(work->m_8->m_4, work->m_34, -kAlign);
-                        Unk_main_0049A658_CacheTake(data_0062F81C, key, id, &work->m_28[index_in]);
+                        Unk_main_0049A658_CacheTake(data_0062F81C, key, id_in, &work->m_28[index_in]);
                         work->m_30 += 2;
                         again = true;
                         break;
                     }
                     work->m_34 = sub_main_0011CA10(work->m_C, work->m_1E[index_in]);
-                    void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_34, -kAlign);
-                    work->m_28[index_in] = buffer;
-                    Unk_main_0049A658_Owner *owner = work->m_4;
-                    sub_main_0036ED10(work->m_C, owner->m_4, work->m_1E[index_in], buffer, 0x11, 0, 0);
                     {
-                        u32 *g_30 = &work->m_30;
-                        (*g_30)++;
+                        Unk_main_0049A658_Sys * *g_8 = &work->m_8;
+                        void *buffer = sub_main_0012BB4C((*g_8)->m_4, work->m_34, -kAlign);
+                        work->m_28[index_in] = buffer;
+                        Unk_main_0049A658_Owner *owner = work->m_4;
+                        sub_main_0036ED10(work->m_C, owner->m_4, work->m_1E[index_in], buffer, 0x11, 0, 0);
+                        {
+                            u32 *g_30 = &work->m_30;
+                            (*g_30)++;
+                        }
                     }
                 }
             case 2:
@@ -82,8 +87,8 @@ extern "C" s32 sub_main_0049D4AC(Unk_main_0049A658_Player *player, Unk_main_0049
                     if (sub_main_0036ECC4(work->m_C) != 0) {
                         break;
                     }
-                    s32 playerId = player_c->m_4;
                     s16 index = work->m_38;
+                    s32 playerId = player_c->m_4;
                     u64 key = data_0062F818->GetKey(playerId, work->m_1E[index]);
                     if (playerId == 0) {
                         AddSlot(&work->m_28[index], work->m_34, key);
@@ -118,8 +123,7 @@ extern "C" s32 sub_main_0049D4AC(Unk_main_0049A658_Player *player, Unk_main_0049
                     work->m_34 = sub_main_0011CA10(work->m_C, work->m_10);
                     void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_34, -kAlign);
                     *work->m_14 = buffer;
-                    sub_main_0036ED10(work->m_C, work->m_4->m_4, work->m_10, buffer, 0x11, 0, 0);
-                    work->m_30++;
+                    Part1(work, work->m_4, buffer);
                 }
             case 5:
                 {

@@ -151,16 +151,14 @@ loop_10:
             u8 * temp_r6_t46 = temp_r6;
             temp_r3 = M2C_FIELD(((u8 *) (temp_r6_t46 + var_r5)), u8 *, 0xCF0);
             temp_r3_c = temp_r3;
-            if (!((u32) *(s32 *)(M2C_FIELD(temp_r6, s32 *, 0xCF4) + ((temp_r0_c * 0xC) + 0x41)) <= (u32) *(s32 *)(M2C_FIELD(temp_r6, s32 *, 0xCF4) + ((temp_r3_c * 0xC) + 0x41)))) {
+            if (!((u32) *(s32 *)(M2C_FIELD(temp_r6, s32 *, 0xCF4) + ((temp_r0_c * 0xC) + 0x41)) <= (u32) *(u8 *)(M2C_FIELD(temp_r6, s32 *, 0xCF4) + ((temp_r3_c * 0xC) + 0x41)))) {
                 { u8 *at_0 = &M2C_FIELD(temp_r1_2, u8 *, 0xCF0); *at_0 = temp_r3_c; }
                 {
                     u8 *at_1 = &M2C_FIELD(((u8 *) (temp_r6_t46 + var_r5)), u8 *, 0xCF0);
                     *at_1 = temp_r0_c;
                 }
                 u8 * temp_r6_in = temp_r6;
-                u8 a_10 = var_r4;
-                u8 a_33 = a_10;
-                sub_DllContestOhirome_00000358(temp_r6_in, a_33, var_r5);
+                sub_DllContestOhirome_00000358(temp_r6_in, (u8) var_r4, (u8) var_r5);
             }
         }
         var_r5 += 1;

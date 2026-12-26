@@ -22,6 +22,7 @@ extern int data_DllPokeList_000116E8;
 extern int data_DllPokeList_00011000;
 extern int data_0000E838;
 extern int data_0000E83C;
+static __forceinline undefined4 Call1(const int &a0, const s32 &a1) { return sub_DllPokeList_000001A4(a0, a1); }
 extern "C" void sub_DllPokeList_0000E5DC(u8 *param_1)
 {
     undefined4 uStack_30 [3];
@@ -53,7 +54,8 @@ extern "C" void sub_DllPokeList_0000E5DC(u8 *param_1)
     uVar6 = 0;
     for (;;) {
         uVar7 = 0;
-    uStack_30[0] = *(undefined4 *)((u8 *)&data_DllPokeList_00011000 + 0x24);
+        int* p_data_DllPokeList_0001100032 = &data_DllPokeList_00011000;
+        uStack_30[0] = *(undefined4 *)((u8 *)&(*p_data_DllPokeList_0001100032) + 0x24);
         iVar8 = *(int *)(param_1 + 4);
         for (;;) {
             if (*(char *)(param_1 + uVar7 + 0x52) != '\0') {
@@ -87,9 +89,9 @@ LAB_0000e6e4:
         if (*(byte *)(param_1 + uVar6 + 0x4c) != uVar7) {
             *(char *)(param_1 + uVar6 + 0x4c) = (char)uVar7;
             iVar9 = *(int *)(param_1 + 0x3c);
-            uStack_30[1] = sub_DllPokeList_000001A4(iVar9 + 0xc,0);
-            uStack_30[2] = sub_DllPokeList_000001C4(iVar9 + 0xc);
             uVar4 = 0;
+            uStack_30[1] = Call1(iVar9 + 0xc, 0);
+            uStack_30[2] = sub_DllPokeList_000001C4(iVar9 + 0xc);
             iVar8 = data_DllPokeList_000116E8 + uVar6 * 0x70;
             for (;;) {
                 sub_DllPokeList_000002A4(uStack_30[2],uStack_30[1],*(undefined1 *)(iVar8 + uVar4 + 0x62));
@@ -103,8 +105,11 @@ LAB_0000e6e4:
             uVar2 = sub_DllPokeList_00009A10(*(undefined4 *)(iVar9 + 4),uVar6);
             if (!(!(((uVar7 == 1) && (iVar5 = sub_DllPokeList_0000071C(uVar2), iVar5 == 0)) && (iVar5 = sub_DllPokeList_000002AC(uVar2), iVar5 != 0)))) {
                 uStack_30[0] = 1;
-                { undefined1 ld0 = *(undefined1 *)(iVar8 + 0x6d); sub_DllPokeList_000002BC(uStack_30[2],uStack_30[1],ld0,1);
-             }} else {
+                {
+                    undefined1 ld0 = *(undefined1 *)(iVar8 + 0x6d);
+                    sub_DllPokeList_000002BC(uStack_30[2],uStack_30[1],ld0,1);
+                }
+            } else {
                 iVar5 = sub_DllPokeList_00000284(uVar2,2);
                 if (!(iVar5 == 0)) {
                     sub_DllPokeList_000002C4(uStack_30[2],uStack_30[1],*(undefined1 *)(iVar8 + 0x6d),0);

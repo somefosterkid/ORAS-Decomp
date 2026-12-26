@@ -90,6 +90,7 @@ extern "C" void sub_main_00406CFC(u8 *arg0, f32 arg_s0) {
     s32 *var_r0;
     f32 dx;
     f32 dy;
+    f32 dy_c;
     f32 dz;
     f32 mx;
     f32 my;
@@ -114,21 +115,22 @@ extern "C" void sub_main_00406CFC(u8 *arg0, f32 arg_s0) {
     vl2 = M2C_FIELD(var_r0, f32 *, 4);
     vl0 = M2C_FIELD(var_r0, f32 *, 8);
     sz = vl0;
-    k = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), f32 *, 0xC);
+    { u8 * c29_0 = M2C_FIELD(arg0, u8 **, 0); k = M2C_FIELD(c29_0, f32 *, 0xC); }
     mz = sz * k;
     M2C_FIELD(arg0, f32 *, 0x18) = mz;
     my = vl2 * k;
     mx = vl1_c * k;
-    dz = sz - mz;
     vel[0] = mx;
-    f32 arg_s0_in = arg_s0;
     vel[1] = my;
     dy = vl2 - M2C_FIELD(arg0, f32 *, 0x14);
+    f32 arg_s0_in = arg_s0;
+    dz = sz - mz;
+    dy_c = dy;
     dx = vl1_c - mx;
     {
         f32 *rt_0 = &M2C_FIELD(arg0, f32 *, 0x1c);
         rt_0[0] = dx;
-        rt_0[1] = dy;
+        rt_0[1] = dy_c;
         rt_0[2] = dz;
     }
     if ((s32) M2C_FIELD(arg0, s32 *, 8) > 0) {

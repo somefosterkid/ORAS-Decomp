@@ -140,11 +140,11 @@ block_4:
     temp_r1_2 = (u16) (u32) var_s0;
     if (temp_r1_2 != 0) {
         u32 temp_r2_in = ((u16) uninit_r5);
-        var_r5 = ((((u32) uninit_r5) >> 0x10) << 0x10) | sub_DllField_00000B88(arg1_in, temp_r1_2, temp_r2_in);
+        { s32 rc = ((((u32) uninit_r5) >> 0x10) << 0x10) | sub_DllField_00000B88(arg1_in, temp_r1_2, temp_r2_in); var_r5 = rc; }
     } else {
         var_r5 = ((((u32) (((u16) uninit_r5) | (temp_r1_2 << 0x10))) >> 0x10) << 0x10) | 9;
     }
-    temp_r1_3 = M2C_FIELD(arg0, u32 *, 4);
+    { u32 rc = M2C_FIELD(arg0, u32 *, 4); temp_r1_3 = rc; }
     temp_r0_2 = M2C_FIELD(arg0, u32 *, 0xC);
     if (!(temp_r1_3 <= temp_r0_2)) {
         temp_r2_2 = M2C_FIELD(arg0, s32 *, 8);

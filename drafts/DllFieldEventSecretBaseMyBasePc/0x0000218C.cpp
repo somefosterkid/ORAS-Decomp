@@ -1,9 +1,8 @@
 //! DllFieldEventSecretBaseMyBasePc:0x0000218C sub_DllFieldEventSecretBaseMyBasePc_0000218C
-// fuzzy twin of DllFieldEventSecretBaseMyBasePc:0x00002240 sub_DllFieldEventSecretBaseMyBasePc_00002240 (tools/g6/fuzzytwin.py, similarity 1.000)
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include <new>
+#include "HeapNew.h"
+#include "DllFieldEventSecretBaseMyBasePc/Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073EC.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -48,17 +47,17 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH_STORE(addr) (0)
 
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -80,18 +79,12 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-
-extern "C" u8 *sub_DllFieldEventSecretBaseMyBasePc_00000248(u32 size, void* heap);
-
-extern s32 data_DllFieldEventSecretBaseMyBasePc_000073EC;
+extern "C" void *sub_DllFieldEventSecretBaseMyBasePc_00000248(u32 size, Unk_main_Heap *heap);
 
 extern "C" void sub_DllFieldEventSecretBaseMyBasePc_0000218C(u8 *arg0) {
-    u8 *temp_r0;
-
-    temp_r0 = sub_DllFieldEventSecretBaseMyBasePc_00000248(0x18, M2C_FIELD(arg0, void **, 0x78));
-    u8 *temp_r0_s = temp_r0;
-    if (temp_r0 != 0) {
-        M2C_FIELD(temp_r0, s32 **, 0) = &data_DllFieldEventSecretBaseMyBasePc_000073EC;
-        M2C_FIELD(temp_r0_s, u8 **, 4) = arg0;
+    void *mem = sub_DllFieldEventSecretBaseMyBasePc_00000248(sizeof(Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073EC), M2C_FIELD(arg0, Unk_main_Heap **, 0x78));
+    if (mem != 0) {
+        Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073EC *obj = new (mem) Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073EC;
+        M2C_FIELD(obj, u8 **, 4) = arg0;
     }
 }

@@ -43,15 +43,16 @@ static inline f32 Limit1(f32 v) {
 extern "C" void sub_main_003C9D78(const Unk_Node_003C9018 *from, const Unk_Node_003C9018 *to,
                                   const Unk_main_flow_003C8D58_A2 *curve, RailVec3 *outPos, f32 w, f32 along,
                                   f32 across, RailVec3 *up, RailVec3 *side, RailVec3 *dir) {
-    f32 ratio = sub_main_003C9D40(curve->m_3c, w, along);
-    if (ratio < 0.0f) {
-        ratio = 0.0f;
-    } else if (ratio > 1.0f) {
-        ratio = 1.0f;
+    along = sub_main_003C9D40(curve->m_3c, w, along);
+    if (along < 0.0f) {
+        along = 0.0f;
+    } else if (along > 1.0f) {
+        along = 1.0f;
     }
     bool back = false;
     f32 scale = sub_main_003C9D40(curve->m_3e, w * 0.5f, across);
-    if (scale < 0.0f) {
+    f32 h0 = 0.0f;
+    if (scale < h0) {
         scale = -scale;
         back = true;
     }
@@ -59,14 +60,13 @@ extern "C" void sub_main_003C9D78(const Unk_Node_003C9018 *from, const Unk_Node_
         scale = 1.0f;
     }
     RailVec3 pos;
-    sub_main_003CA5DC(to, from, &pos, up, side, dir, ratio);
-    f32 len = curve->m_3e * w * 0.5f * scale;
+    sub_main_003CA5DC(to, from, &pos, up, side, dir, along);
+    f32 len = curve->m_3e * 0.5f * scale * w;
     if (curve->m_10 >= 4) {
         len *= 1.4142135f;
     }
     if (!back) {
         len = -len;
     }
-    RailVec3 offset = Scaled(*dir, len);
-    *outPos = Moved(offset, pos);
+    *outPos = Moved(Scaled(*dir, len), pos);
 }

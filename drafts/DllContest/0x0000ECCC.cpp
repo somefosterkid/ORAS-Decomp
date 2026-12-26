@@ -70,8 +70,8 @@ LAB_0000edc0:
                     *(undefined4 *)(iVar4_t22 + 0xcb8) = *(undefined4 *)(iVar10 + 0xcb8);
                     *(undefined4 *)(iVar10 + 0xcb8) = uVar5;
                 } else if ((uVar7 == uVar6) && (uVar6 = sub_DllContest_00000340 (*(undefined4 *)(*(int *)(*(int *)(((u8 *)param_1) + 0xcac) + 0x40) + 8), 100), uVar6 < 0x32)) {
-                    bVar3 = *(byte *)(iVar10 + 0xce9);
                     bVar1 = *(byte *)(iVar2 + 0xce9);
+                    bVar3 = *(byte *)(iVar10 + 0xce9);
                     goto LAB_0000edc0;
                 }
                 uVar9 = uVar9 + 1;

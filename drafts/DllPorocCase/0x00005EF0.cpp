@@ -71,6 +71,7 @@ static __forceinline void Snap(Unk_DllPorocCase_vtable_00010ADC *self) {
 }
 
 static __forceinline void Part1(Unk_DllPorocCase_vtable_00010ADC *self_1) { if ( sub_DllPorocCase_00009184 ( self_1 ) == self_1 -> m_dc ) { PlaySe ( ) ; s16 last = self_1 -> m_98 - 1 ; s16 rest = last - Page ( self_1 ) * self_1 -> m_9c ; s16 r = rest / self_1 -> m_9c ; self_1 -> m_102 = r * self_1 -> m_9c + rest % self_1 -> m_9c ; self_1 -> m_120 = 0 ; self_1 -> m_11d = 1 ; } else { PlaySe ( ) ; if ( self_1 -> m_bc != 0 ) { sub_DllPorocCase_00009208 ( self_1 -> m_bc , 0 ) ; } self_1 -> m_100 = self_1 -> m_98 - ( self_1 -> m_dc / self_1 -> m_aa ) * self_1 -> m_9c - 1 ; SetPos ( self_1 , self_1 -> m_dc , ( s16 ) ( self_1 -> m_dc + self_1 -> m_aa ) ) ; self_1 -> m_f4 = 0 ; self_1 -> m_fc = 0 ; self_1 -> m_f8 = data_DllPorocCase_0000F0CC [ self_1 -> m_118 ] ; SetState ( self_1 , data_DllPorocCase_0000F000 . m_1c ) ; } }
+static __forceinline s16 Value1(s16 val_1, s32 val_2) { return val_1 % val_2 + 1; }
 extern "C" void sub_DllPorocCase_00005EF0(Unk_DllPorocCase_vtable_00010ADC *self) {
     void *key = self->m_138;
     self->m_13c = 0;
@@ -100,8 +101,8 @@ extern "C" void sub_DllPorocCase_00005EF0(Unk_DllPorocCase_vtable_00010ADC *self
         switch (self->m_120) {
         case 0:
             {
-                s16 row = self->m_102 / self->m_9c - 1;
                 s32 col = self->m_102 % self->m_9c;
+                s16 row = self->m_102 / self->m_9c - 1;
                 if (sub_DllPorocCase_00008430(self, col, row)) {
                     if (!sub_DllPorocCase_00008430(self, col, row)) {
                         sub_DllPorocCase_0000018C(0, 0, 0);
@@ -235,7 +236,8 @@ extern "C" void sub_DllPorocCase_00005EF0(Unk_DllPorocCase_vtable_00010ADC *self
         switch (self->m_120) {
         case 0:
             {
-                s16 col = self->m_102 % self->m_9c + 1;
+                Unk_DllPorocCase_vtable_00010ADC * arg2_1 = self;
+                s16 col = Value1(self->m_102, arg2_1->m_9c);
                 s16 row = self->m_102 / self->m_9c;
                 s16 row_in = row;
                 if (sub_DllPorocCase_00008430(self, col, row_in)) {

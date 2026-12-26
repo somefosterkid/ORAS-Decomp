@@ -36,15 +36,15 @@ static __forceinline bool Ask1(Vec3 pb, Vec3 pa) {
 }
 
 extern "C" void sub_main_00483CC8(Unk_sub_main_00483CC8_Arg0 *self, const Vec3 *from, const Vec3 *to, void *arg3) {
-    f32 s;
+    f32 c;
     Vec3 b;
     f32 z;
     Vec3 a;
     Vec3 v;
     f32 x;
     Mtx34 mtx;
-    f32 c;
-    f32 ay = from->y + 24.0f;
+    f32 s;
+    f32 ay = to->y + 24.0f;
     a.Set(from->x, ay, from->z);
     f32 by = to->y + 24.0f;
     b.Set(to->x, by, to->z);

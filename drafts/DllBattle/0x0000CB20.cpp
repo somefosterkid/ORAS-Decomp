@@ -94,6 +94,7 @@ extern u8 data_DllBattle_000DC666[];
 
 extern "C" s32 sub_DllBattle_0000CB20(u8 *arg0, s32, u8 *arg2) {
     u8 *arg0_c = arg0;
+    
     Unk_DllBattle_0000CB20_List list;
     u32 cnt = M2C_FIELD(arg2, u32 *, 4);
     u32 num = M2C_FIELD(arg2, u32 *, 0);
@@ -103,31 +104,33 @@ extern "C" s32 sub_DllBattle_0000CB20(u8 *arg0, s32, u8 *arg2) {
         list.m_index[i] = packed & 0x1F;
         packed >>= 5;
     }
-    u32 j = 0;
-    if (j < list.m_count) {
-        const u8 *idx = list.m_index;
-        do {
-        u16 id = M2C_FIELD((data_DllBattle_000DC666 + (j * 2)), u16 *, 0);
-        if (id == 0) {
-            return 1;
-        }
-        for (u32 k = 0; k < num; k++) {
-            u8 pos = idx[k];
-            s32 work = M2C_FIELD(arg0_c, s32 *, 8);
-            if (!((u32) pos < 0x18U)) {
-                sub_DllBattle_000003A8(0, 0, 0);
-            }
-            u8 *entry = (u8 *) (work + (pos * 4));
-            if (M2C_FIELD(entry, s32 *, 0x84) == 0) {
-                sub_DllBattle_000003A8(0, 0, 0);
-            }
-            s32 mon = M2C_FIELD(entry, s32 *, 0x84);
-            if (sub_DllBattle_0007A934(mon, 0xD) != 0) {
-                sub_DllBattle_0002ACDC(mon, id, 0, 0);
-            }
-        }
+    {
+        u32 j = 0;
+        if (j < list.m_count) {
+            const u8 *idx = list.m_index;
+            do {
+                u16 id = M2C_FIELD((data_DllBattle_000DC666 + (j * 2)), u16 *, 0);
+                if (id == 0) {
+                    return 1;
+                }
+                for (u32 k = 0; k < num; k++) {
+                    u8 pos = idx[k];
+                    s32 work = M2C_FIELD(arg0_c, s32 *, 8);
+                    if (!((u32) pos < 0x18U)) {
+                        sub_DllBattle_000003A8(0, 0, 0);
+                    }
+                    u8 *entry = (u8 *) (work + (pos * 4));
+                    if (M2C_FIELD(entry, s32 *, 0x84) == 0) {
+                        sub_DllBattle_000003A8(0, 0, 0);
+                    }
+                    s32 mon = M2C_FIELD(entry, s32 *, 0x84);
+                    if (sub_DllBattle_0007A934(mon, 0xD) != 0) {
+                        sub_DllBattle_0002ACDC(mon, id, 0, 0);
+                    }
+                }
                 j++;
-        } while (j < list.m_count && j < 0x25);
+            } while (j < list.m_count && j < 0x25);
+        }
     }
     return 1;
 }

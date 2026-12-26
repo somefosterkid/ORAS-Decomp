@@ -1,4 +1,4 @@
-//@flags: fpregO2
+//@flags: O2
 //! 0x004CC640 sub_main_004CC640
 #include "types.h"
 #include "main/Unk_main_flow_004B3C44_A1.h"
@@ -28,11 +28,11 @@ extern "C" float sub_main_004CC640(u8 *param_1,uint param_2,uint param_3,uint pa
   fVar2 = (float)(int)(param_3_c);
   iVar1 = sub_main_004CC84C();
   if (iVar1 == 0) {
-    uint *pz = auStack_38;
     f32 *pf ;
     auStack_48[0] = sub_main_004C4178(param_1 + 0x20,param_2);
     sub_main_004C2C10(auStack_48);
     pf = &fStack_2c;
+    uint *pz = auStack_38;
     pz[0] = 0;
     uStack_28 = sub_main_004C4178(param_1 + 0x20,param_2_s);
     uVar3 = sub_main_004C2D88(&uStack_28,pf,0,pz,fVar2);

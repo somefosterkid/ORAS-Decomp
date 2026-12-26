@@ -1,6 +1,7 @@
-//@flags: O2
+//@flags: fpreg
 //! DllSangoStaffroll:0x00003F60 sub_DllSangoStaffroll_00003F60
 #include "types.h"
+#include <string.h>
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -83,21 +84,18 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllSangoStaffroll_00003F60(u8 *arg0) {
-    u8 *temp_r1;
-    u8 *temp_r1_2;
-    u8 *temp_r2;
-
     if ((M2C_FIELD(arg0, u8 *, 0x5A) != 0) && (M2C_FIELD(arg0, s32 *, 0x5C) == 2)) {
         return 0;
     }
-    temp_r1 = M2C_FIELD(arg0, u8 **, 0x34);
-    M2C_FIELD(temp_r1, f32 *, 0x2C) = (f32) (M2C_FIELD(temp_r1, f32 *, 0x2C) + 2.1f);
-    M2C_FIELD(temp_r1, u8 *, 0xB7) = (u8) (M2C_FIELD(temp_r1, u8 *, 0xB7) & 0xCF);
-u8 *obj40 = M2C_FIELD(arg0, u8 **, 0x40);
-temp_r2 = obj40 + 0x28;
-    M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x40)), f32 *, 0x28) = (f32) M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x40)), f32 *, 0x28);
-    { f32 *at_3 = &M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x40)), f32 *, 0x2C); *at_3 = (f32) (M2C_FIELD(temp_r2, f32 *, 4) + 2.1f); }
-M2C_FIELD(obj40, f32 *, 0x30) = (f32) M2C_FIELD(temp_r2, f32 *, 8);
-    M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x40)), u8 *, 0xB7) = (u8) (M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x40)), u8 *, 0xB7) & 0xCF);
+    u8 *temp_r1 = M2C_FIELD(arg0, u8 **, 0x34);
+    M2C_FIELD(temp_r1, f32 *, 0x2C) = (f32)(M2C_FIELD(temp_r1, f32 *, 0x2C) + 2.1f);
+    M2C_FIELD(temp_r1, u8 *, 0xB7) = (u8)(M2C_FIELD(temp_r1, u8 *, 0xB7) & 0xCF);
+    u8 *obj = M2C_FIELD(arg0, u8 **, 0x40);
+    f32 v[3];
+    memcpy(v, obj + 0x28, 3 * sizeof(f32));
+    M2C_FIELD(obj, f32 *, 0x28) = v[0];
+    M2C_FIELD(obj, f32 *, 0x2C) = (f32)(v[1] + 2.1f);
+    M2C_FIELD(obj, f32 *, 0x30) = v[2];
+    M2C_FIELD(obj, u8 *, 0xB7) = (u8)(M2C_FIELD(obj, u8 *, 0xB7) & 0xCF);
     return 0;
 }

@@ -1,4 +1,3 @@
-//@flags: fpic
 //! 0x004B9D74 sub_main_004B9D74
 #include "types.h"
 #include "main/Unk_main_flow_0017A4A8_A0.h"

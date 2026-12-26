@@ -140,7 +140,8 @@ block_2:
 sw0_0:
     sub_DllBattle_0007A6C0(arg0, arg1);
     if (sub_DllBattle_0007A5C4(arg0, M2C_FIELD(arg0, u8 **, 0xC), M2C_FIELD((arg0 + 0xC), s32 *, 4)) != 0) {
-        M2C_FIELD(arg0, Unk_StateEntry_DllBattle_00004FD8 *, 0x1EC) = Unk_StateEntry_DllBattle_00004FD8(data_DllBattle_000DB3C0);
+        u8 *arg0_s1EC = arg0 + 0x1EC;
+        M2C_FIELD(arg0_s1EC, Unk_StateEntry_DllBattle_00004FD8 *, 0x0) = Unk_StateEntry_DllBattle_00004FD8(data_DllBattle_000DB3C0);
         goto block_35;
 block_15:
         *arg1 = var_r0;

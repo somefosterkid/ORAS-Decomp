@@ -81,8 +81,9 @@ static __forceinline void StatusTopSetAnim(Layout *layout, void *id, void *res) 
 inline Unk_DllStatus_vtable_00011384::Unk_DllStatus_vtable_00011384(Unk_main_Heap *heap, void *res) {
     m_20 = heap;
     m_1c = 0;
-    sub_DllStatus_000003E8(this, heap, res, data_DllStatus_00015530[2], 1, data_DllStatus_000109A4, 2, data_DllStatus_000109CC, 1, 0, 0);
-    StatusTopSetAnim(this, data_DllStatus_00015530[8], data_DllStatus_00015530[3]);
+    { s32 arg1_6 = 2; sub_DllStatus_000003E8(this, heap, res, data_DllStatus_00015530[2], 1, data_DllStatus_000109A4, arg1_6, data_DllStatus_000109CC, 1, 0, 0); }
+    void * held1 = data_DllStatus_00015530[8];
+    StatusTopSetAnim(this, held1, data_DllStatus_00015530[3]);
     sub_DllStatus_000003F8(sub_DllStatus_00000200(this, 0), 0);
 }
 
@@ -95,12 +96,13 @@ inline Unk_DllStatus_vtable_000113F8::Unk_DllStatus_vtable_000113F8(const void *
     sub_DllStatus_000003F0(sub_DllStatus_000001B8(this), res3, res8);
 }
 
-static __forceinline void StatusTopSetTouch(Unk_DllStatus_vtable_000113BC_Touch *t, f32 y0, f32 x0, f32 x1, f32 y1) {
+static __forceinline void StatusTopSetTouch(Unk_DllStatus_vtable_000113BC_Touch *t, f32 x0, f32 y0, f32 x1, f32 y1) {
     f32 x1_in = x1;
     sub_DllStatus_00000B68(t, 1, x0, y0, x1_in, y1, 1);
 }
 
 extern "C" u32 sub_DllStatus_0000C150(Self *self) {
+    Unk_main_Heap *heap;
     switch (self->m_value4) {
     case 0:
         sub_DllStatus_0000E234();
@@ -108,7 +110,8 @@ extern "C" u32 sub_DllStatus_0000C150(Self *self) {
         self->m_value4++;
     case 1:
         {
-            if (!sub_DllStatus_00000B10(data_DllStatus_00015530[9])) {
+            void * held1 = data_DllStatus_00015530[9];
+            if (!sub_DllStatus_00000B10(held1)) {
                 break;
             }
             Unk_main_Heap *heap = data_DllStatus_00000000[1];
@@ -124,7 +127,7 @@ extern "C" u32 sub_DllStatus_0000C150(Self *self) {
             if (!sub_DllStatus_00000B30(self->m_54)) {
                 break;
             }
-            Unk_main_Heap *heap = data_DllStatus_00000004.m_heap;
+            heap = data_DllStatus_00000004.m_heap;
             void *res = data_DllStatus_00000004.m_res;
             self->m_74 = new (heap) Unk_DllStatus_vtable_000112AC(heap);
             sub_DllStatus_0000B01C(self, self->m_74, &self->m_20);
@@ -172,7 +175,8 @@ extern "C" u32 sub_DllStatus_0000C150(Self *self) {
             sub_DllStatus_00000B58(&rect, sub_DllStatus_00000348(&main->m_layout), 0, 0x50);
             sub_DllStatus_00000B60(&pos, sub_DllStatus_00000348(&main->m_layout), 0, 0x50);
             Unk_DllStatus_vtable_000113BC_Child68 *child = self->m_68;
-            StatusTopSetTouch(&child->m_70, 120.0f - rect.top - pos.y, pos.x + rect.left + 160.0f, rect.right + pos.x + 160.0f, 120.0f - rect.bottom - pos.y);
+            f32 k = 120.0f;
+            StatusTopSetTouch(&child->m_70, rect.left + pos.x + 160.0f, k - rect.top - pos.y, rect.right + pos.x + 160.0f, k - rect.bottom - pos.y);
             child->m_a0 = false;
             self->m_90 = 0;
             self->m_80 = data_DllStatus_00010000.m_top[3];

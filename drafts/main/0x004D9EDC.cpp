@@ -22,11 +22,7 @@ static __forceinline f32 StepTowardZero(f32 &v, f32 limit)
     f32 rhs = limit;
     f32 rhs_2 = rhs;
     if (fabsf(v) > rhs_2) {
-        if (v > 0.0f) {
-            step = limit;
-        } else {
-            step = -limit;
-        }
+        step = (v > 0.0f) ? limit : -limit;
         v -= step;
     } else {
         step = v;
@@ -38,10 +34,11 @@ static __forceinline f32 StepTowardZero(f32 &v, f32 limit)
 // The direction of the piece pos lies on; 9 when there is none.
 static __forceinline u32 KindAt(Unk_main_vtable_005DF43C *self, Unk_RailPos *const &pos)
 {
-    Unk_RailItem *line;
     Unk_RailItem *curve;
+    Unk_RailItem *line;
     Unk_RailVal *val;
-    if (sub_main_004D7A00(self, pos, &line, &curve, &val)) {
+    Unk_main_vtable_005DF43C * self_in = self;
+if (sub_main_004D7A00(self_in, pos, &line, &curve, &val)) {
         if (line != 0) {
             return line->GetKind();
         }
@@ -80,46 +77,48 @@ extern "C" s32 sub_main_004D9EDC(Unk_main_vtable_005DF43C *self, Unk_RailPos *ou
     Unk_RailPos pos = *start;
     s32 ok;
     *out = pos;
-    Unk_RailItem *line;
-    Unk_RailItem *curve;
-    Unk_RailVal *val;
-    Unk_RailPos next;
-    f32 dz;
-    f32 dw;
-    f32 w = step.v[0];
-    f32 z = step.v[1];
-    do {
-        if (!(!sub_main_004D7A00(self, &pos, &line, &curve, &val))) {
-            f32 range = val->m_4->m_4;
-            if (17.0f > range) {
-                sub_00126174(0, 0, 0);
-            }
-            if (line != 0) {
-                f32 len = line->GetLength(range);
-                ToMap(self, &pos, line->GetKind());
-                do {
-                    dz = StepTowardZero(z, range);
-                    dw = StepTowardZero(w, range);
-                    ok = sub_main_004D9AEC(self, &next, &pos, line, dw, dz, len, range);
-                    pos = next;
-                } while (ok && HasRest(z, w) && line->m_id == pos.m_id);
-                ToPiece(self, pos);
+    {
+        Unk_RailItem *line;
+        Unk_RailItem *curve;
+        Unk_RailVal *val;
+        Unk_RailPos next;
+        f32 dz;
+        f32 dw;
+        f32 w = step.v[0];
+        f32 z = step.v[1];
+        do {
+            if (!(!sub_main_004D7A00(self, &pos, &line, &curve, &val))) {
+                f32 range = val->m_4->m_4;
+                if (17.0f > range) {
+                    sub_00126174(0, 0, 0);
+                }
+                if (line != 0) {
+                    f32 len = line->GetLength(range);
+                    ToMap(self, &pos, line->GetKind());
+                    do {
+                        dz = StepTowardZero(z, range);
+                        dw = StepTowardZero(w, range);
+                        ok = sub_main_004D9AEC(self, &next, &pos, line, dw, dz, len, range);
+                        pos = next;
+                    } while (ok && HasRest(z, w) && line->m_id == pos.m_id);
+                    ToPiece(self, pos);
+                } else {
+                    ToMap(self, &pos, curve->GetKind());
+                    do {
+                        dz = StepTowardZero(z, range);
+                        ok = sub_main_004DB34C(self, &next, &pos, curve, StepTowardZero(w, range), dz, range);
+                        pos = next;
+                    } while (ok && HasRest(z, w) && curve->m_id == pos.m_id);
+                    ToPiece(self, pos);
+                }
             } else {
-                ToMap(self, &pos, curve->GetKind());
-                do {
-                    dz = StepTowardZero(z, range);
-                    ok = sub_main_004DB34C(self, &next, &pos, curve, StepTowardZero(w, range), dz, range);
-                    pos = next;
-                } while (ok && HasRest(z, w) && curve->m_id == pos.m_id);
-                ToPiece(self, pos);
+                ok = 0;
             }
-        } else {
-            ok = 0;
-        }
-        if (!(fabsf(z) > data_005A4310) && data_005A4310 >= fabsf(w)) {
-            break;
-        }
-    } while (ok);
+            if (!(fabsf(z) > data_005A4310) && data_005A4310 >= fabsf(w)) {
+                break;
+            }
+        } while (ok);
+    }
     *out = pos;
     if (out4 != 0 || out3 != 0 || out2 != 0 || out1 != 0) {
         sub_main_004DAF18(self, out1, out2, out3, out4, out);

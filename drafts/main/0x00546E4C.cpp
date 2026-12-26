@@ -7,11 +7,12 @@
 extern "C" const Unk_CurveKeyHermite64* sub_main_0054A01C(const Unk_FloatCurve<Unk_CurveKeyHermite64>* curve, f32 frame);
 
 extern "C" f32 sub_main_00546E4C(const Unk_FloatCurve<Unk_CurveKeyHermite64>* curve, f32 frame) {
+    f32 frame_s = frame;
     const Unk_CurveKeyHermite64* key = sub_main_0054A01C(curve, frame);
     const Unk_CurveKeyHermite64* last = curve->Last();
     f32 keyFrame = key->Frame(curve);
     f32 result;
-    if (frame == keyFrame || last == key) {
+    if (frame_s == keyFrame || last == key) {
         result = key->Value(curve);
     } else {
         const Unk_CurveKeyHermite64* next = key + 1;
@@ -22,7 +23,7 @@ extern "C" f32 sub_main_00546E4C(const Unk_FloatCurve<Unk_CurveKeyHermite64>* cu
         f32 value1 = next->Value(curve);
         f32 slope0 = key->OutSlope();
         f32 slope1 = next->InSlope();
-        result = sub_main_002DB430(value0, slope0, value1, slope1, ((f32) (frame - keyFrame_in_2)), length);
+        result = sub_main_002DB430(value0, slope0, value1, slope1, ((f32) (frame_s - keyFrame_in_2)), length);
     }
     return result;
 }

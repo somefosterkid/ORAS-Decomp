@@ -195,10 +195,10 @@ extern "C" s32 sub_DllBag_0000780C(Unk_DllBag_flow_00004B18_A0 *self) {
         if (sub_DllBag_00000568(work->m_4->m_10) != 0) {
             u16 x;
             u16 y;
-            sub_DllBag_00000258(work->m_4->m_10, &y, &x);
+            { Unk_DllBag_CursorFlow * *g_4 = &work->m_4; sub_DllBag_00000258((*g_4)->m_10, &y, &x);
             
-            MovePane(work->m_0, Pane(cur->m_0), x, y);
-        } else {
+            MovePane(work->m_0, Pane(cur->m_0), x, y); }
+} else {
             u32 i = FindPane(work->m_0, cur->m_0);
             if (i == 5) {
                 sub_DllBag_00006FC0(self, cur->m_0);

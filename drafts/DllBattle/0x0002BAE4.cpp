@@ -48,7 +48,7 @@ extern "C" void sub_DllBattle_0002BAE4(int *param_1)
     undefined4 uVar8 = sub_DllBattle_000009B8(uVar2);
     sub_DllBattle_00000A48(sub_DllBattle_00000740(uVar2),uVar8);
     iVar4 = sub_DllBattle_00000A50((u8)cVar1);
-    iVar5 = sub_DllBattle_00000A50((byte)(cVar1 + 1));
+    { int rc = sub_DllBattle_00000A50((byte)(cVar1 + 1)); iVar5 = rc; }
     iVar6 = sub_DllBattle_0007A934(param_1_c[3],0x13);
     int diff = iVar6 - iVar4;
     Step1(param_1_c, iVar4, iVar5, iVar6, diff);

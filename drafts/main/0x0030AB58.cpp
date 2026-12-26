@@ -2,6 +2,7 @@
 //! 0x0030AB58 sub_main_0030AB58
 #include "types.h"
 #include "code_CurveAnim.h"
+#include "main/Unk_CurveWave.h"
 
 extern "C" void sub_main_0030AB58(const CurveAnimF32* a, CurveTarget* o, u32 arg, f32 frame) {
     const f32* base = static_cast<const f32*>(o->GetBuffer(10));

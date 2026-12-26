@@ -100,7 +100,7 @@ extern s32 data_00952B80;
 
 extern "C" void sub_main_0018C10C(s32 arg0, s32 arg1) {
     s32 *gp_data_00617298 = &data_00617298;
-    if (M2C_FIELD(gp_data_00617298, u8 *, 2) != 0) {
+    if ( ( u8 * ) M2C_FIELD(gp_data_00617298, u8 *, 2) != 0) {
         if (sub_main_0018C5AC(&data_0068A8EC, arg1, &data_00952B80, 0) == 0) {
             M2C_FIELD(gp_data_00617298, u8 *, 1) = 1U;
         } else {

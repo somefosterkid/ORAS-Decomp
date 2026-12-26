@@ -8,6 +8,8 @@ extern "C" void sub_DllBattle_00000AF0(Btl_AreaShape *, Btl_AreaBox *);
 
 extern "C" bool sub_DllBattle_0002CCD0(Btl_AreaOwner *self, const Vec3 *pt, f32 margin) {
     Btl_AreaBox box;
+    f32 loz;
+    f32 loy;
     box.Clear();
     if (!sub_DllBattle_00000AE8(self->m_164, &box)) {
         sub_DllBattle_00000AF0(self->m_164->m_1d4, &box);
@@ -19,9 +21,9 @@ extern "C" bool sub_DllBattle_0002CCD0(Btl_AreaOwner *self, const Vec3 *pt, f32 
         box.Mirror();
     }
     const Vec3 *pos = self->GetPos();
-    f32 loy = box.m_min.y + pos->y;
+    loy = box.m_min.y + pos->y;
     f32 hiz = box.m_max.z + pos->z;
-    f32 loz = box.m_min.z + pos->z;
+    loz = box.m_min.z + pos->z;
     f32 hix = box.m_max.x + pos->x;
     f32 hiy = box.m_max.y + pos->y;
     f32 lox = box.m_min.x + pos->x;

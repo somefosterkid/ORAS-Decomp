@@ -65,7 +65,8 @@ extern "C" s32 sub_DllField_0002E94C(Unk_DllField_Self_0002E94C *self, Unk_DllFi
             break;
         case 3:
             if (sub_DllField_000019E8(self->m_24) != 0) {
-                if (self->m_28 == 0) {
+                switch (self->m_28) {
+                case 0:
                     return 1;
                 }
                 Vec3 pos;

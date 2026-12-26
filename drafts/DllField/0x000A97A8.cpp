@@ -104,6 +104,26 @@ static inline u32 *PutWord(u32 *cur, u32 *last, u32 v) {
     return cur + 1;
 }
 
+static inline void Part_sub_DllField_000A97A8(const u8 *p, u32 *cur, u32 *last) {
+    if (p[6] != 0) {
+        if (p[7] < 0x3CU) {
+            cur = PutWord(cur, last, 0x60U);
+        } else {
+            cur = PutWord(cur, last, 0x61U);
+        }
+        u8 b8 = p[8];
+        if (b8 >= 6U) {
+            sub_DllField_00000330(0U, 0U, 0U);
+            return;
+        }
+        cur = PutWord(cur, last, data_DllField_000FBA70[b8]);
+    } else if (p[7] < 0xAU) {
+        cur = PutWord(cur, last, 0x62U);
+    } else {
+        cur = PutWord(cur, last, 0x63U);
+    }
+    PutWord(cur, last, 0x69U);
+}
 extern "C" void sub_DllField_000A97A8(Unk_DllField_vtable_0010A878 *self, const u8 *arg1) {
     const u8 *p = arg1 + 0x30;
     void *obj = M2C_FIELD(self->m_10, void **, 0xD0);
@@ -125,24 +145,5 @@ extern "C" void sub_DllField_000A97A8(Unk_DllField_vtable_0010A878 *self, const 
     } else {
         cur = PutWord(cur, last, data_DllField_000FBA60[b5]);
     }
-    if (p[6] != 0) {
-        if (p[7] < 0x3CU) {
-            cur = PutWord(cur, last, 0x60U);
-        } else {
-            cur = PutWord(cur, last, 0x61U);
-        }
-        u8 b8 = p[8];
-        if (b8 >= 6U) {
-            sub_DllField_00000330(0U, 0U, 0U);
-            return;
-        }
-        cur = PutWord(cur, last, data_DllField_000FBA70[b8]);
-    } else {
-        if (p[7] < 0xAU) {
-            cur = PutWord(cur, last, 0x62U);
-        } else {
-            cur = PutWord(cur, last, 0x63U);
-        }
-    }
-    PutWord(cur, last, 0x69U);
+    Part_sub_DllField_000A97A8(p, cur, last);
 }

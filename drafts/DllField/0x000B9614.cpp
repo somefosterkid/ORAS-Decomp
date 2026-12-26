@@ -69,7 +69,10 @@ extern "C" __softfp Unk_DllField_vtable_0010AC74 *sub_DllField_000B9614(Unk_DllF
         u32 id = sub_DllField_000005C8(self->m_68);
         bool now = self->m_40->vf7();
         bool want = !sub_DllField_000053D0(id);
-        if (sub_DllField_00003C70(self->m_6c)) {
+        if (!(sub_DllField_00003C70(self->m_6c))) {
+            self->m_54 = sub_DllField_000703C8(self);
+        }
+        else {
             Unk_DllField_000B9614_ReqA *req;
             if (now != want) {
                 u32 id2 = sub_DllField_000005C8(self->m_68);
@@ -91,8 +94,6 @@ extern "C" __softfp Unk_DllField_vtable_0010AC74 *sub_DllField_000B9614(Unk_DllF
                 return self;
             }
             Create(self, req);
-        } else {
-            self->m_54 = sub_DllField_000703C8(self);
         }
     } else {
         Unk_DllField_000B9614_ReqB *req = static_cast<Unk_DllField_000B9614_ReqB *>(self->m_28any);

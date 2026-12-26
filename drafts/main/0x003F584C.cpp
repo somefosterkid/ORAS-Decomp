@@ -1,6 +1,10 @@
 //@flags: O2
 //! 0x003F584C sub_main_003F584C
 #include "types.h"
+#include "nw_ut_Flag_g6t897.h"
+#include "main/Unk_main_flow_003F54E0_A1.h"
+#include "main/Unk_main_struct_003F584C.h"
+#include "Unk_main_vtable_005DF560.h"
 
 // true if entry i exists
 static __forceinline bool IsIndexValid(u32 i, u32 n) {
@@ -103,7 +107,9 @@ extern "C" s32 sub_main_003FAA38(u8 *, u8 *, s32);
 
 
 static __forceinline s32 Value1(u8 *arg0_1, s32 num1, s32 num2) { return M2C_FIELD ( ( arg0_1 + num1 ) , s32 * , num2 ); }
+static __forceinline s32 Value2(s32 val_1, s32 num3) { return ( ! ( num3 & ~ val_1 ) ) ? 1 : 0; }
 extern "C" u32 sub_main_003F584C(u8 *arg0, u8 *arg1, s16 arg2, s32 arg3) {
+    Unk_main_struct_003F584C *arg0_t = (Unk_main_struct_003F584C *)arg0;
     s32 temp_r1;
     s32 var_r2;
     s32 var_r3;
@@ -119,22 +125,28 @@ extern "C" u32 sub_main_003F584C(u8 *arg0, u8 *arg1, s16 arg2, s32 arg3) {
     u8 *temp_r0_2;
     u8 *temp_r1_2;
     u8 *var_r5;
+    s32 teq_2;
+    s16 arg2_in;
+    s32 teq;
     if (sub_main_0012FE90((void *)(*M2C_FIELD(arg0, s32 **, 4) + 0x13140), M2C_FIELD(arg1, u16 *, 8)) != 0) {
         sub_00126174(0, 0, 0);
     }
+    u16 held1 = M2C_FIELD(arg1, u16 *, 0x1E);
     temp_r8 = M2C_FIELD(arg1, u16 *, 0x1C);
-    if (temp_r8 != M2C_FIELD(arg1, u16 *, 0x1E)) {
+    if (temp_r8 != held1) {
         temp_r3 = M2C_FIELD(arg0, u16 *, 0x36A0);
         var_r1 = 0;
         if (IsIndexValid(0, (u32) temp_r3)) {
             temp_r2 = M2C_FIELD(arg0, u32 *, 0x369C);
 loop_6:
             temp_r0_2 = (u8 *)(temp_r2 + (var_r1 * 0xAB0));
-            var_sb = (!(1 & ~M2C_FIELD(temp_r0_2, s32 *, 4))) ? 1 : 0;
-            s32 teq_2;
+            {
+                s32 arg4_1 = 1;
+                var_sb = Value2(M2C_FIELD(temp_r0_2, s32 *, 4), arg4_1);
+            }
             if ((teq_2 = (var_sb) ^ 1, teq_2 == 0)) {
                 temp_sl = M2C_FIELD(arg1, u16 *, 0x22);
-                s16 arg2_in = arg2;
+                arg2_in = arg2;
                 if (temp_r8 == M2C_FIELD(arg1, u16 *, 0x20)) {
                     if ((M2C_FIELD(temp_r0_2, u16 *, 0x52) == arg2_in) && (M2C_FIELD(temp_r0_2, u16 *, 0x56) == temp_sl)) {
                         goto block_18;
@@ -167,10 +179,9 @@ block_21:
     temp_r2_2 = M2C_FIELD(arg0, u16 *, 0x36A0);
     var_r0 = 0;
     if (IsIndexValid(0, (u32) temp_r2_2)) {
-        temp_r1 = Value1(arg0, 0x3400, 0x29C);
+        temp_r1 = M2C_FIELD((((Unk_main_struct_003F584C *) &M2C_FIELD(arg0_t, u8 *, 0x3400))), s32 *, 0x29C);
 loop_24:
-        var_r3 = (!(1 & ~M2C_FIELD((temp_r1 + (var_r0 * 0xAB0)), s32 *, 4))) ? 1 : 0;
-        s32 teq;
+        var_r3 = (nw::ut::CheckFlag<u32>(M2C_FIELD((temp_r1 + (var_r0 * 0xAB0)), s32 *, 4), 1U)) ? 1 : 0;
         if ((teq = (var_r3) ^ 1, teq != 0)) {
             var_r5 = (u8 *)(temp_r1 + (var_r0 * 0xAB0));
         } else {

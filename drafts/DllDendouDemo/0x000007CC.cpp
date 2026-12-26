@@ -153,18 +153,19 @@ extern "C" s32 sub_DllDendouDemo_000007CC(u8 *arg0) {
                 break;
             }
             sub_DllDendouDemo_00002454(&m);
-            sub_DllDendouDemo_00000188(M2C_FIELD(temp_r5, s32 *, 0x24), &m);
+            { s32 *g_24 = &M2C_FIELD(temp_r5, s32 *, 0x24); sub_DllDendouDemo_00000188(g_24[0], &m);
             M2C_FIELD(temp_r5, f32 *, 0x150) = m.m[1][2] + m.m[0][1];
             M2C_FIELD(temp_r5, f32 *, 0x158) = m.m[2][0];
             sub_DllDendouDemo_00000188(M2C_FIELD(temp_r5, s32 *, 0x58), &m);
-            M2C_FIELD(temp_r5, f32 *, 0x154) = m.m[1][2] + m.m[0][1];
+            { f32 *g_154 = &M2C_FIELD(temp_r5, f32 *, 0x154); (*g_154) = m.m[1][2] + m.m[0][1];
             {
                 f32 *at = &M2C_FIELD(temp_r5, f32 *, 0x15C);
                 *at = m.m[2][0];
             }
             M2C_FIELD(temp_r5, f32 *, 0x160) = -190.0f;
-            M2C_FIELD(arg0, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0x24) + 1;
-        }
+            M2C_FIELD(arg0, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0x24) + 1; }
+}
+}
         // fallthrough
     case 2:
         {

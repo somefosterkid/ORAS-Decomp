@@ -35,15 +35,29 @@ extern "C" void sub_DllBox_0001BAD0(Unk_DllBoxNumberWindow *window, Unk_DllBoxNu
 extern "C" void sub_DllBox_0001C3EC(Unk_DllBoxNumberList *list);
 extern "C" __softfp void sub_DllBox_00017998(Unk_DllBoxNumberWindow *window, Unk_DllBoxNumberPool **pool, s32 a2,
                                              Unk_DllBoxNumberEntry *entry, f32 a4, u8 **a5, s32 a6, f32 a7, u8 *a8);
-extern "C" __softfp void sub_DllBox_000125DC(Unk_DllBoxNumberWindow *window, Unk_DllBoxNumberPool **pool, s32 a2,
-                                             Unk_DllBoxNumberEntry *entry, f32 a4, u8 **a5, s32 a6, u32 a7, s32 a8,
-                                             s32 a9, f32 a10, u8 *a11);
+extern "C" __softfp void sub_DllBox_000125DC(Unk_DllBoxNumberWindow *window, Unk_DllBoxNumberPool **pool, s32 a2, Unk_DllBoxNumberEntry *entry, u8 **a5, s32 a6, u32 a7, s32 a8, s32 a9, u8 *a11, f32 a4, f32 a10);
 
 static __forceinline void SetPool(Unk_DllBoxNumberView *view, Unk_DllBoxNumberPool *pool, u32 count) {
+    Unk_DllBoxNumberView *view_s = view;
     view->m_504 = pool;
-    view->m_508 = count;
+    view_s->m_508 = count;
 }
 
+static __forceinline void Step1(Unk_DllBoxNumberMenu * &menu, Unk_DllBoxNumberView * &view) {
+    {
+        Unk_DllBoxNumberWindow *window = view->m_0;
+        Unk_DllBoxNumberEntry *entries = sub_DllBox_00012938(&view->m_8, 1);
+        Unk_DllBoxNumberWindow * window_in = window;
+        for (s32 i = 0; i < 0x1E; i++) {
+            sub_DllBox_000001B8(window_in->m_4, 2, entries[i].m_0, 0);
+        }
+    }
+    {
+        Unk_DllBoxNumberWindow *window = view->m_0;
+        sub_DllBox_000001C0(window->m_34);
+        sub_DllBox_000001C8(window->m_4, 1, 0x323, 0x7F, &menu->m_54);
+    }
+}
 extern "C" s32 sub_DllBox_00000CCC(Unk_DllBoxNumberMenu *menu) {
     u8 * *g_4;
     if (menu->m_50 == 0) {
@@ -85,22 +99,13 @@ extern "C" s32 sub_DllBox_00000CCC(Unk_DllBoxNumberMenu *menu) {
             Unk_DllBoxNumberEntry * entry_in = entry;
             {
                 g_4 = &cursor->m_4;
-                sub_DllBox_000125DC(window, &view->m_504, 0, entry_in, x, &(*g_4), 6, sub_DllBox_000001B0(view->m_504), 0x1E, 0, y, cursor->m_28);
+                {
+                    s32 arg1_6 = 6;
+                    sub_DllBox_000125DC(window, &view->m_504, 0, entry_in, &(*g_4), arg1_6, sub_DllBox_000001B0(view->m_504), 0x1E, 0, cursor->m_28, x, y);
+                }
             }
         }
-        {
-            Unk_DllBoxNumberWindow *window = view->m_0;
-            Unk_DllBoxNumberEntry *entries = sub_DllBox_00012938(&view->m_8, 1);
-            Unk_DllBoxNumberWindow * window_in = window;
-            for (s32 i = 0; i < 0x1E; i++) {
-                sub_DllBox_000001B8(window_in->m_4, 2, entries[i].m_0, 0);
-            }
-        }
-        {
-            Unk_DllBoxNumberWindow *window = view->m_0;
-            sub_DllBox_000001C0(window->m_34);
-            sub_DllBox_000001C8(window->m_4, 1, 0x323, 0x7F, &menu->m_54);
-        }
+        Step1(menu, view);
         switch (cursor->m_0->m_24) {
         case 0:
             sub_DllBox_00012520(view->m_0, 1, 1, 1);

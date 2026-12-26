@@ -101,8 +101,8 @@ extern s32 data_DllSkyTrip_00011448;
 static __forceinline u8 * Step1(f32 word1_3) {
     u8 *temp_r4;
     M2C_FIELD(&data_DllSkyTrip_00011448, f32 *, 4) = word1_3;
-    u8 * val_2 = (u8 *)&data_DllSkyTrip_00011448;
-    temp_r4 = val_2 - 0x38;
+    
+    temp_r4 = ((u8 *)&data_DllSkyTrip_00011448) - 0x38;
     {
         f32 *at = &M2C_FIELD(temp_r4, f32 *, 0x20);
         *at = (f32) (data_005A5730 * 0.15f);
@@ -120,6 +120,7 @@ static __forceinline u8 * Step1(f32 word1_3) {
 }
 static __forceinline void Piece1(u8 *temp_r4, f32 val1) { ( ( f32 * ) ( temp_r4 + 0x50 ) ) [ 0 ] = 43698.0f ; ( ( f32 * ) ( temp_r4 + 0x50 ) ) [ 1 ] = val1 ; }
 static __forceinline void Piece2(u8 *temp_r0_2, f32 val2, f32 val2_1) { M2C_FIELD ( & data_DllSkyTrip_00000150 , f32 * , 0xC ) = - 10168.0f ; M2C_FIELD ( temp_r0_2 , f32 * , 4 ) = val2 ; M2C_FIELD ( temp_r0_2 , f32 * , 8 ) = val2_1 ; }
+static __forceinline void Piece3(u8 *temp_r0_3, f32 kept1, f32 val3) { M2C_FIELD ( & data_DllSkyTrip_00000150 , f32 * , 0x18 ) = - 6659.0f ; M2C_FIELD ( temp_r0_3 , f32 * , 4 ) = kept1 ; M2C_FIELD ( temp_r0_3 , f32 * , 8 ) = val3 ; }
 extern "C" void sub_DllSkyTrip_0000C910(void) {
     u8 *temp_r0;
     u8 *temp_r0_2;
@@ -128,22 +129,26 @@ extern "C" void sub_DllSkyTrip_0000C910(void) {
     // colour: four separate float stores (1.0 created first -> lower register)
     f32 hi = 1.0f;
     f32 lo = 0.7f;
-    M2C_FIELD(&data_DllSkyTrip_00000174, f32 *, 0) = lo;
-    M2C_FIELD(&data_DllSkyTrip_00000174, f32 *, 4) = lo;
+    { f32 *rt_1 = &M2C_FIELD(&data_DllSkyTrip_00000174, f32 *, 0); rt_1[0] = lo; rt_1[1] = lo; }
     M2C_FIELD(&data_DllSkyTrip_00000174, f32 *, 8) = hi;
     M2C_FIELD(&data_DllSkyTrip_00000174, f32 *, 0xC) = hi;
     temp_r0 = (u8 *)&data_DllSkyTrip_00000174 - 0x9C;
     {
-        M2C_FIELD(temp_r0, Vec3 *, 0).Set(0.0f, 1900.0f, 1750.0f);
+        { f32 arg1_3 = 1900.0f; M2C_FIELD(temp_r0, Vec3 *, 0).Set(0.0f, arg1_3, 1750.0f); }
     }
-    M2C_FIELD(&data_DllSkyTrip_000000E4, Vec3 *, 0).Set(0.0f, (f32) data_005A5730, 0.0f);
+    { f32 arg1_4 = 0.0f; M2C_FIELD(&data_DllSkyTrip_000000E4, Vec3 *, 0).Set(0.0f, (f32) data_005A5730, arg1_4); }
     f32 word0_3 = (f32) (-2247.0f);
     f32 word1_3 = (f32) (-5432.0f);
     M2C_FIELD(&data_DllSkyTrip_00011448, f32 *, 0) = word0_3;
     temp_r4 = Step1(word1_3);
     f32 val_3 = (f32) (((f32) (data_005A4314 * 0.0055555557f)) * 30.0f);
     M2C_FIELD(temp_r4, f32 *, 0x2C) = val_3;
-    M2C_FIELD(&data_DllSkyTrip_000000F0, Vec3 *, 0).Set(0.0f, 90.0f, -150.0f);
+    f32 kept1 = 90.0f;
+    {
+        f32 arg1_3 = kept1;
+        f32 arg1_4 = -150.0f;
+        M2C_FIELD(&data_DllSkyTrip_000000F0, Vec3 *, 0).Set(0.0f, arg1_3, arg1_4);
+    }
     M2C_FIELD(&data_DllSkyTrip_000000FC, Vec3 *, 0).Set(0.0f, 40.0f, 0.0f);
     M2C_FIELD(&data_DllSkyTrip_00000108, Vec3 *, 0).Set(-100.0f, 300.0f, -350.0f);
     M2C_FIELD(&data_DllSkyTrip_00000114, Vec3 *, 0).Set(0.0f, 0.0f, 0.0f);
@@ -170,11 +175,9 @@ extern "C" void sub_DllSkyTrip_0000C910(void) {
     M2C_FIELD(temp_r4, u32 *, 0x14) = p48[0];
     M2C_FIELD(temp_r4, u32 *, 0x18) = p40[1];
     M2C_FIELD(temp_r4, u32 *, 0x1C) = p48[1];
-    M2C_FIELD(&data_DllSkyTrip_00000150, Vec3 *, 0).Set(-10138.0f, 90.0f, 2433.0f);
+    M2C_FIELD(&data_DllSkyTrip_00000150, Vec3 *, 0).Set(-10138.0f, kept1, 2433.0f);
     temp_r0_2 = (u8 *)&data_DllSkyTrip_00000150 + 0xC;
-    Piece2(temp_r0_2, 90.0f, 6714.0f);
+    Piece2(temp_r0_2, kept1, 6714.0f);
     temp_r0_3 = (u8 *)&data_DllSkyTrip_00000150 + 0x18;
-    M2C_FIELD(&data_DllSkyTrip_00000150, f32 *, 0x18) = -6659.0f;
-    M2C_FIELD(temp_r0_3, f32 *, 4) = 90.0f;
-    M2C_FIELD(temp_r0_3, f32 *, 8) = 10937.0f;
+    Piece3(temp_r0_3, kept1, 10937.0f);
 }

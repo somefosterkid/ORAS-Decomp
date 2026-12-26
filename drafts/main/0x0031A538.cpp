@@ -54,7 +54,7 @@ static __forceinline void Apply(const ResLutOffset_0031A538 &offset, bool enable
     }
 }
 
-extern "C" void sub_main_0031A538(const LutState_0031A538 *state, const ResLutSet_0031A538 *set)
+extern "C" void sub_main_0031A538(const LutState_0031A538 *state, s32 arg1, s32 arg0, const ResLutSet_0031A538 *set)
 {
     const u32 flags = state->m_flags;
     const bool useD0 = nw::ut::CheckFlag<u32>(flags, 2u);

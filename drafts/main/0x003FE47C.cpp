@@ -95,6 +95,7 @@ static __forceinline u16 * Step1(u8 *arg0, u32 arg1, u32 arg1_s) {
     return var_r0;
 }
 extern "C" u32 sub_main_003FE47C(u8 *arg0, u32 arg1) {
+    u32 arg1_s2 = arg1;
     u32 arg1_s = arg1;
     u16 *var_r0;
     s32 base_p;
@@ -105,7 +106,7 @@ extern "C" u32 sub_main_003FE47C(u8 *arg0, u32 arg1) {
             goto block_7;
         }
         if (arg1 < 0xC000U) {
-            var_r0 = Step1(arg0, arg1, arg1);
+            var_r0 = Step1(arg0, arg1, arg1_s2);
 block_7:
             if (var_r0 != 0) {
                 return *var_r0;

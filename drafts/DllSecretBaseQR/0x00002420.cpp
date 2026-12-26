@@ -21,7 +21,7 @@ extern u32 data_000051DC[];
 extern int data_00005000;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern s32 data_DllSecretBaseQR_000051DC;
-extern "C" void sub_DllSecretBaseQR_00002420(u8 * param_1, int param_3, undefined4 param_2, int param_4) {
+extern "C" void sub_DllSecretBaseQR_00002420(u8 * param_1, undefined4 param_2, int param_3, int param_4) {
     int iVar1;
     uint uVar2;
     if (param_4 == 0) {

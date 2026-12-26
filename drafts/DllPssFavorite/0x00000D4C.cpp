@@ -115,7 +115,7 @@ static __forceinline s16 LimitS16(s16 v, s16 low, s16 high) {
     }
     return v;
 }
-extern "C" void sub_DllPssFavorite_00000D4C(u8 *arg0, u8 *arg1) {
+extern "C" void sub_DllPssFavorite_00000D4C(u8 *arg0, s32 arg2, u8 *arg1) {
     u8 * arg1_l = arg1;
     u8 * arg0_l = arg0;
     u8 *arg1_c = arg1_l;
@@ -129,7 +129,6 @@ extern "C" void sub_DllPssFavorite_00000D4C(u8 *arg0, u8 *arg1) {
     s16 temp_r0_3;
     s16 temp_r1;
     s16 var_r0;
-    u8 *temp_r6;
     s32 temp_r8;
     u32 temp_r0;
     u32 temp_r0_c;
@@ -188,21 +187,23 @@ block_8:
             M2C_FIELD(arg1_c, s16 *, 0x1C) = LimitS16(var_r0, temp_r1, 0);
             return;
 block_15:
-            temp_r6 = arg1_c + 0x1640;
             temp_r2 = M2C_FIELD(arg1_c, u32 *, 0x1634);
-            M2C_FIELD(temp_r0_2, s8 *, 0x29) = 0;
-            M2C_FIELD(temp_r0_2, s8 *, 0x2A) = 0;
-            M2C_FIELD(temp_r0_2, f32 *, 8) = temp_s16;
-            M2C_FIELD(((u8 *) (temp_r0_2 + 8)), f32 *, 4) = temp_s17;
-            M2C_FIELD(((u8 *) (temp_r0_2 + 8)), f32 *, 8) = temp_s18;
-            M2C_FIELD(((u8 *) (temp_r0_2 + 8)), f32 *, 0xC) = temp_s19;
-            M2C_FIELD(temp_r0_2, s32 *, 0x18) = temp_r8;
-            u16 val = 0xA00000;
-            M2C_FIELD(temp_r0_2, s32 *, 0x1C) = (u16)((s32) ((u16) ((s32) ((M2C_FIELD(arg1_c, s32 *, 0x1630) << 0xF) - val) >> 0x10) | (((0x78 - (temp_r2 >> 1)) - (temp_r2 * M2C_FIELD(arg1_s1640, u32 *, 0x0))) << 0x10)));
-            M2C_FIELD(temp_r0_2, u8 *, 0x28) = 1U;
-            M2C_FIELD(temp_r0_2, u32 *, 0x24) = temp_r2;
-            u8 *temp_r6_4 = temp_r6 + 0x4;
-            sub_DllPssFavorite_00000280(temp_r6, temp_r6_4, temp_r0_2 + 0x2C);
+            {
+                u8 * temp_r0_2_in = temp_r0_2;
+                M2C_FIELD(temp_r0_2_in, s8 *, 0x29) = 0;
+                M2C_FIELD(temp_r0_2_in, s8 *, 0x2A) = 0;
+                M2C_FIELD(temp_r0_2_in, f32 *, 8) = temp_s16;
+                M2C_FIELD(((u8 *) (temp_r0_2_in + 8)), f32 *, 4) = temp_s17;
+                M2C_FIELD(((u8 *) (temp_r0_2_in + 8)), f32 *, 8) = temp_s18;
+                M2C_FIELD(((u8 *) (temp_r0_2_in + 8)), f32 *, 0xC) = temp_s19;
+                M2C_FIELD(temp_r0_2_in, s32 *, 0x18) = temp_r8;
+                u16 val = 0xA00000;
+                M2C_FIELD(temp_r0_2_in, s32 *, 0x1C) = (u16)((s32) ((u16) ((s32) ((M2C_FIELD(arg1_c, s32 *, 0x1630) << 0xF) - val) >> 0x10) | (((0x78 - (temp_r2 >> 1)) - (temp_r2 * M2C_FIELD(arg1_s1640, u32 *, 0x0))) << 0x10)));
+                M2C_FIELD(temp_r0_2_in, u8 *, 0x28) = 1U;
+                M2C_FIELD(temp_r0_2_in, u32 *, 0x24) = temp_r2;
+                u8 *temp_r6_4 = arg1_s1640 + 0x4;
+                sub_DllPssFavorite_00000280(arg1_s1640, temp_r6_4, temp_r0_2_in + 0x2C);
+            }
             if ((u32) M2C_FIELD(arg1_s1640, u32 *, 0x0) <= 5U) {
                 continue;
             }

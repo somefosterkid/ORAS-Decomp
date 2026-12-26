@@ -39,8 +39,7 @@ extern "C" void sub_DllField_0007E308(u8 *param_1)
                     piVar3[1] = piVar3[1] + 1;
                 }
             } else if (iVar1 == 1) {
-                iVar1 = (**(code **)(*(int *)piVar3[3] + 0x10)) ((int *)piVar3[3],piVar3 + 7,piVar3[4],piVar3[5]);
-                if (iVar1 != 0) {
+                if ((iVar1 = (**(code **)(*(int *)piVar3[3] + 0x10)) ((int *)piVar3[3],piVar3 + 7,piVar3[4],piVar3[5])) != 0) {
                     piVar3[1] = piVar3[1] + 1;
                 }
             } else if ((iVar1 == 2) && (*piVar3 != 0)) {

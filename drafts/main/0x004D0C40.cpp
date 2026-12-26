@@ -16,6 +16,8 @@ extern "C" int sub_main_004D3024(int param_1,uint param_2);
 extern "C" undefined4 sub_main_004D3094(int);
 extern "C" uint sub_main_004D0C40(int *param_1, undefined4 param_2, int param_3, uint *param_4)
 {
+  int * param_1_l = param_1;
+  uint * param_4_l = param_4;
     undefined4 param_2_s = param_2;
     uint uVar2;
     int iVar3;
@@ -26,7 +28,7 @@ extern "C" uint sub_main_004D0C40(int *param_1, undefined4 param_2, int param_3,
     }
     undefined4 uVar4;
     uVar4 = sub_main_004D3094(param_2);
-    iVar3 = (**(code **)(*param_1 + 8))(param_1,uVar4);
+    iVar3 = (**(code **)(*param_1_l + 8))(param_1_l,uVar4);
     if ((iVar3 == 0) || (uVar2 == 0x40)) {
         uint uVar9;
         uint uVar5;
@@ -42,7 +44,7 @@ extern "C" uint sub_main_004D0C40(int *param_1, undefined4 param_2, int param_3,
             switch (cVar1) {
             case '\x05':
                 {
-                    *param_4 = uVar9;
+                    *param_4_l = uVar9;
                     return uVar7 & 0xffff;
                 }
                 break;
@@ -51,7 +53,7 @@ extern "C" uint sub_main_004D0C40(int *param_1, undefined4 param_2, int param_3,
                     uint uVar8;
                     uVar8 = sub_main_004D3094(param_2);
                     if (uVar8 == (uVar6 & 0xffff)) {
-                        *param_4 = uVar9;
+                        *param_4_l = uVar9;
                         return uVar7 & 0xffff;
                     }
                 }
@@ -60,9 +62,9 @@ extern "C" uint sub_main_004D0C40(int *param_1, undefined4 param_2, int param_3,
                 {
                     if ((param_3 != 0)) {
                         uVar4 = sub_main_004D3094(param_3);
-                        iVar3 = (**(code **)(*param_1 + 8))(param_1,uVar4);
+                        iVar3 = (**(code **)(*param_1_l + 8))(param_1_l,uVar4);
                         if (((iVar3 == 0) && (iVar3 = sub_main_004D3024(param_3,2), iVar3 == 0)) && (((iVar3 = sub_main_00153310(param_2_s), iVar3 == 0x268 && (iVar3 = sub_main_00153310(param_3), iVar3 == 0x24c)) || ((iVar3 = sub_main_00153310(param_2_s), iVar3 == 0x24c && (iVar3 = sub_main_00153310(param_3), iVar3 == 0x268)))))) {
-                            *param_4 = uVar9;
+                            *param_4_l = uVar9;
                             return uVar7 & 0xffff;
                         }
                     }

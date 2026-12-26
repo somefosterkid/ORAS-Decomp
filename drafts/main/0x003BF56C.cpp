@@ -130,7 +130,7 @@ block_10:
     sp0 = temp_s1;
     temp_r0_2 = arg0 + 0x34;
     sp4 = temp_s0;
-    if (!(arg3 == 0)) {
+    if (!(arg1 == 0)) {
         if (arg4 == 0) {
             goto block_14;
         }

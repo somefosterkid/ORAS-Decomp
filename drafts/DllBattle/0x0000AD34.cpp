@@ -124,6 +124,8 @@ extern "C" s32 sub_DllBattle_0000AD34(u8 *arg0, u32 *arg1, u8 *arg2) {
     s32 msg = 0x50004;
     u8 temp_r1;
     s32 temp_r4;
+    s32 temp_r4_c2;
+    s32 temp_r4_c;
     s32 temp_sl;
     s32 var_r7;
     s32 var_sb;
@@ -150,6 +152,8 @@ extern "C" s32 sub_DllBattle_0000AD34(u8 *arg0, u32 *arg1, u8 *arg2) {
     }
     temp_r1 = M2C_FIELD(arg2, s32 *, 0);
     temp_r4 = M2C_FIELD(arg2, s32 *, 4);
+    temp_r4_c2 = temp_r4;
+    temp_r4_c = temp_r4_c2;
     temp_sl = ahead;
     switch (((u32) (*arg1))) {
     case 0:
@@ -174,7 +178,7 @@ extern "C" s32 sub_DllBattle_0000AD34(u8 *arg0, u32 *arg1, u8 *arg2) {
 block_8:
     goto block_50;
 sw0_0:
-    sub_DllBattle_00041608(M2C_FIELD(arg0, s32 *, 0xC8), sub_DllBattle_00078E88(M2C_FIELD(arg0, u8 **, 0), temp_r1), (u16) temp_sl, (u8) temp_r4, var_r7, var_sb);
+    sub_DllBattle_00041608(M2C_FIELD(arg0, s32 *, 0xC8), sub_DllBattle_00078E88(M2C_FIELD(arg0, u8 **, 0), temp_r1), (u16) temp_sl, (u8) temp_r4_c, var_r7, var_sb);
     var_r0 = 1;
     goto block_27;
 sw0_1:
@@ -199,7 +203,7 @@ sw0_1:
             if (!((u32) temp_r1 < 4U)) {
                 var_r2 = 0x3F;
             } else {
-                var_r2 = M2C_FIELD(((s32 *)((u8 *)(&data_DllBattle_000DB408) + (temp_r4 * 2))), u16 *, 0);
+                var_r2 = M2C_FIELD(((s32 *)((u8 *)(&data_DllBattle_000DB408) + (temp_r4_c * 2))), u16 *, 0);
             }
             sub_DllBattle_0007A520(arg0 + 0x1F8, 1, var_r2);
             sub_DllBattle_0007A56C(M2C_FIELD(arg0, s32 *, 0xC8), arg0 + 0x1F8);

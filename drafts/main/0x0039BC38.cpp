@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpregO2
 //! 0x0039BC38 sub_main_0039BC38
 #include "types.h"
 
@@ -58,8 +58,8 @@ extern "C" undefined4 sub_main_0039BC38(u8 *param_1,int *param_2)
                     iVar11 = 0;
                     puVar6 = *(undefined4 **)(iVar1 + 0x44);
                     puVar9 = *(undefined4 **)(iVar1 + 0x48);
-                    undefined4 * puVar5_in_2 = puVar5;
-                    puVar8 = puVar5_in_2;
+                    
+                    puVar8 = puVar5;
                     if (puVar6 != puVar9) {
                         do {
                             if (puVar8 != (undefined4 *)kHeld0) {
@@ -73,8 +73,8 @@ extern "C" undefined4 sub_main_0039BC38(u8 *param_1,int *param_2)
                     if (*(int *)(iVar1 + 0x44) != kHeld0) {
                         (**(code **)(**(int **)(iVar1 + 0x40) + 0xc))(*(int **)(iVar1 + 0x40));
                     }
-                    *(undefined4 **)(iVar1 + 0x48) = puVar5_in_2 + iVar11;
-                    *(undefined4 **)(iVar1 + 0x44) = puVar5_in_2;
+                    *(undefined4 **)(iVar1 + 0x48) = puVar5 + iVar11;
+                    *(undefined4 **)(iVar1 + 0x44) = puVar5;
                     *(uint *)(iVar1 + 0x4c) = *(uint *)(iVar1 + 0x4c) & 0xc0000000 | uVar4;
                 }
             }
@@ -111,6 +111,7 @@ extern "C" undefined4 sub_main_0039BC38(u8 *param_1,int *param_2)
                     if ((uVar7 & 0xc0000000) != 0x40000000) {
                         return kHeld0;
                     }
+                    const s32 &k = 0x20;
                     puVar5 = (undefined4 *) (**(code **)(**(int **)(iVar1 + 0x14) + 8)) (*(int **)(iVar1 + 0x14),uVar4 << 2,0x20);
                     if (puVar5 == (undefined4 *)kHeld0) {
                         return kHeld0;
@@ -118,8 +119,8 @@ extern "C" undefined4 sub_main_0039BC38(u8 *param_1,int *param_2)
                     iVar11 = 0;
                     puVar6 = *(undefined4 **)(iVar1 + 0x18);
                     puVar9 = *(undefined4 **)(iVar1 + 0x1c);
-                    undefined4 * puVar5_in = puVar5;
-                    puVar8 = puVar5_in;
+                    
+                    puVar8 = puVar5;
                     if (puVar6 != puVar9) {
                         do {
                             if (puVar8 != (undefined4 *)kHeld0) {
@@ -133,8 +134,8 @@ extern "C" undefined4 sub_main_0039BC38(u8 *param_1,int *param_2)
                     if (*(int *)(iVar1 + 0x18) != kHeld0) {
                         (**(code **)(**(int **)(iVar1 + 0x14) + 0xc))(*(int **)(iVar1 + 0x14));
                     }
-                    *(undefined4 **)(iVar1 + 0x1c) = puVar5_in + iVar11;
-                    *(undefined4 **)(iVar1 + 0x18) = puVar5_in;
+                    *(undefined4 **)(iVar1 + 0x1c) = puVar5 + iVar11;
+                    *(undefined4 **)(iVar1 + 0x18) = puVar5;
                     *(uint *)(iVar1 + 0x20) = *(uint *)(iVar1 + 0x20) & 0xc0000000 | uVar4;
                 }
             }

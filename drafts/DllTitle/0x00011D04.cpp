@@ -1,8 +1,5 @@
 //! DllTitle:0x00011D04 sub_DllTitle_00011D04
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -46,20 +43,18 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -81,40 +76,30 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-
-
 extern "C" s32 sub_DllTitle_00011D04(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 arg2_l = arg2;
-    s32 arg1_l = arg1;
-    s32 (***temp_r0_2)(s32, s32, u8 *, u8 *);
-    s32 (***temp_r0_3)(void *, s32, u8 *, u8 *);
-    s32 temp_r0;
-    s32 var_gt;
-    s32 var_r0;
-    u8 *temp_r6;
-    if (arg2_l >= -1) {
-        var_gt = (s32) M2C_FIELD(arg0, s32 *, 0x2F0) > arg2_l;
-    } else {
-        var_gt = arg2_l > -1;
+  s32 arg1_l = arg1;
+    if (!(arg2 >= -1 && M2C_FIELD(arg0, s32 *, 0x2F0) > arg2)) {
+        return 0;
     }
-    if (!var_gt) {
-        var_r0 = 0;
-        return var_r0;
+    s32 cur = M2C_FIELD(arg0 + arg1_l * 4, s32 *, 0x474);
+    if (cur != arg2 && cur >= 0) {
+        M2C_FIELD(*(M2C_FIELD(arg0, u8 ***, 0x1C0)), void (**)(void *, void *, void *), 4)(M2C_FIELD(arg0, u8 ***, 0x1C0), M2C_FIELD(arg0, u8 **, 0x14), M2C_FIELD(arg0 + cur * 4, u8 **, 0x2F4));
+        cur = M2C_FIELD(arg0 + arg1_l * 4, s32 *, 0x474);
+        u8 * kept = 0;
+        M2C_FIELD(arg0 + cur * 4, u8 **, 0x2F4) = kept;
+        M2C_FIELD(arg0 + arg1_l * 4, s32 *, 0x474) = -1;
     }
-    temp_r6 = arg0 + (arg1_l * 4);
-    if (((M2C_FIELD(temp_r6, s32 *, 0x474)) != arg2_l) && ((M2C_FIELD(temp_r6, s32 *, 0x474)) >= 0)) {
-        M2C_FIELD(*(M2C_FIELD(arg0, s32 (****)(s32, s32, u8 *, u8 *), 0x1C0)), s32 (**)(s32 (***)(s32, s32, u8 *, u8 *), s32, s32), 4)((M2C_FIELD(arg0, s32 (****)(s32, s32, u8 *, u8 *), 0x1C0)), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD((arg0 + ((M2C_FIELD(temp_r6, s32 *, 0x474)) * 4)), s32 *, 0x2F4));
-        M2C_FIELD((arg0 + (M2C_FIELD(temp_r6, s32 *, 0x474) * 4)), s32 *, 0x2F4) = 0;
-        M2C_FIELD(temp_r6, s32 *, 0x474) = -1;
-    }
-    if (arg2_l >= 0) {
-        if ((**(M2C_FIELD(arg0, s32 (****)(void *, s32, u8 *, u8 *), 0x1C0)))((M2C_FIELD(arg0, s32 (****)(void *, s32, u8 *, u8 *), 0x1C0)), M2C_FIELD(arg0, s32 *, 0x14), arg0 + (arg2_l * 0x28) + 0x314, arg0 + (arg2_l * 4) + 0x2F4) != 0) {
-            M2C_FIELD(temp_r6, s32 *, 0x474) = arg2_l;
+    if (arg2 >= 0) {
+        s32 ok = M2C_FIELD(*(M2C_FIELD(arg0, u8 ***, 0x1C0)), s32 (**)(void *, void *, void *, void *), 0)(M2C_FIELD(arg0, u8 ***, 0x1C0), M2C_FIELD(arg0, u8 **, 0x14), arg0 + arg2 * 0x28 + 0x314, arg0 + arg2 * 4 + 0x2F4);
+        if (ok != 0) {
+            {
+                s32 *at = &M2C_FIELD(arg0 + arg1_l * 4, s32 *, 0x474);
+                *at = arg2;
+            }
         } else {
-            M2C_FIELD(arg0, s32 *, 0x558) = (s32) (M2C_FIELD(arg0, s32 *, 0x558) | 0x800);
+            M2C_FIELD(arg0, s32 *, 0x558) = M2C_FIELD(arg0, s32 *, 0x558) | 0x800;
             return 0;
         }
     }
-    var_r0 = 1;
-    return var_r0;
+    return 1;
 }

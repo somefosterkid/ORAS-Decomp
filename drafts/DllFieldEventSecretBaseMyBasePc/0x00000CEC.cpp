@@ -78,12 +78,14 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00000CEC(Unk_SecretBaseMyBas
     s32 found;
     Unk_SecretBaseMyBasePc_Layout *layout;
     Unk_SecretBaseMyBasePc_PcWork *work = self->m_4;
-    u16 category = work->m_20;
     Unk_SecretBaseMyBasePc_Field *field = work->m_6C;
-    arr = &work->m_70->m_1C->m_0->m_20400;
+    Unk_SecretBaseMyBasePc_SaveHolder * h3 = work->m_70->m_1C;
+    u16 category = work->m_20;
+    arr = &h3->m_0->m_20400;
     Unk_SecretBaseMyBasePc_Base *base = GetBase(field);
+    void * h4 = base->m_2C;
     self->m_10 = 0;
-    stock = static_cast<Unk_SecretBaseMyBasePc_Stock *>(base->m_2C);
+    stock = static_cast<Unk_SecretBaseMyBasePc_Stock *>(h4);
     Unk_SecretBaseMyBasePc_Window *win = NewWindow(self);
     u16 list[0xae];
     num = 0;
@@ -126,8 +128,9 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00000CEC(Unk_SecretBaseMyBas
     Unk_SecretBaseMyBasePc_UiWork *ui = self->m_4->m_74;
     sub_DllFieldEventSecretBaseMyBasePc_000002B0(ui, 1);
     layout = ui->m_64;
+    Unk_SecretBaseMyBasePc_PcWork * h1 = self->m_4;
     void *msgList = self->m_4->m_74->m_60->m_7C;
-    msgPc = sub_DllFieldEventSecretBaseMyBasePc_00000260(sub_DllFieldEventSecretBaseMyBasePc_00000258(self->m_4->m_74->m_60));
+    msgPc = sub_DllFieldEventSecretBaseMyBasePc_00000260(sub_DllFieldEventSecretBaseMyBasePc_00000258(h1->m_74->m_60));
     void *msgName = ui->m_60->m_74;
     msgHelp = ui->m_60->m_78;
     sub_DllFieldEventSecretBaseMyBasePc_00000198(msgList, 4, self->m_1C);
@@ -179,13 +182,15 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00000CEC(Unk_SecretBaseMyBas
     sub_DllFieldEventSecretBaseMyBasePc_00000300(layout, 1);
     layout->m_F8 = 0;
     if (stock->Count() == 0) {
-        layout->m_FC = 1;
+        s32 h0 = 1;
+        layout->m_FC = h0;
     }
     sub_DllFieldEventSecretBaseMyBasePc_00000308(sub_DllFieldEventSecretBaseMyBasePc_000001F0(self->m_4->m_6C), 1);
     if (win) {
         sub_DllFieldEventSecretBaseMyBasePc_00000188(sub_DllFieldEventSecretBaseMyBasePc_00000310(win));
     }
     if (self->m_4->m_44) {
-        sub_DllFieldEventSecretBaseMyBasePc_00000318(self->m_4->m_44->m_4, 0);
+        Unk_PcEvent_Actor * h2 = self->m_4->m_44->m_4;
+        sub_DllFieldEventSecretBaseMyBasePc_00000318(h2, 0);
     }
 }

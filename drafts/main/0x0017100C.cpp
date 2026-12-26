@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpreg
 //! 0x0017100C sub_main_0017100C
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -109,8 +107,7 @@ extern "C" s32 sub_main_0017100C(u8 *arg0) {
       var_r0 = 1;
       goto block_9;
     }
-    s32 kept = 0x80010001;
-sub_main_00178584(arg0, 0, kept, &data_0059CFB8, 0x6F, 0);
+{ s32 arg1_2 = 0x80010001; sub_main_00178584(arg0, 0, arg1_2, &data_0059CFB8, 0x6F, 0); }
     *(s64 *)((u8 *)(arg0) + 0x58) = 0;
     temp_r2 = M2C_FIELD(arg0, s32 **, 0x24);
     temp_r2_c = temp_r2;
@@ -119,16 +116,17 @@ loop_4:
     if (var_r0_2 == temp_r2) goto block_10;
     temp_r3 = M2C_FIELD(arg0, s32 **, 0x24);
     temp_r1 = var_r0_2;
+    s32 *temp_r1_s = temp_r1;
     if (!(var_r0_2 != temp_r3)) {
       var_r0_2 = temp_r3;
       goto loop_4;
     }
     var_r0_2 = M2C_FIELD(temp_r1, s32 **, 0);
-    *M2C_FIELD(temp_r1, s32 ***, 4) = M2C_FIELD(temp_r1, s32 **, 0);
-    M2C_FIELD(M2C_FIELD(temp_r1, s32 **, 0), s32 *, 4) = (s32) M2C_FIELD(temp_r1, s32 *, 4);
+    *M2C_FIELD(temp_r1, s32 ***, 4) = M2C_FIELD(temp_r1_s, s32 **, 0);
+    M2C_FIELD(M2C_FIELD(temp_r1_s, s32 **, 0), s32 *, 4) = (s32) M2C_FIELD(temp_r1_s, s32 *, 4);
     M2C_FIELD(arg0, s32 *, 0x28) = (s32) (M2C_FIELD(arg0, s32 *, 0x28) - 1);
-    M2C_FIELD(temp_r1, s32 **, 0) = M2C_FIELD(arg0, s32 **, 0x18);
-    M2C_FIELD(arg0, s32 **, 0x18) = temp_r1;
+    M2C_FIELD(temp_r1_s, s32 **, 0) = M2C_FIELD(arg0, s32 **, 0x18);
+    M2C_FIELD(arg0, s32 **, 0x18) = temp_r1_s;
     goto loop_4;
 block_8:
     sub_main_001788F4(&data_0059CE54, 0xDB, 0xE000000E, 0);

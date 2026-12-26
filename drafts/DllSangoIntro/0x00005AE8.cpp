@@ -139,6 +139,8 @@ static __forceinline bool Ask1(u32 var_r0_2) {
 }
 
 static __forceinline void Piece1(Unk_DllSangoIntro_vtable_000083C8 *self) { self -> m_68 = ( ( u32 ) ( self -> m_68 ) ) + 0 + ( ( 0 - ( ( ( s32 ) ( ( ( u32 ) ( self -> m_68 ) ) + 1 ) / 20 ) ) ) * 0x14 ) ; }
+static __forceinline void Piece2(u32 temp_r0_4, Unk_DllSangoIntro_vtable_000083C8 *self) { { u32 temp_r0_4_in = temp_r0_4 ; self -> m_68 = temp_r0_4_in + 1 + ( ( 0 - ( ( ( s32 ) ( temp_r0_4_in + 1 ) / 20 ) ) ) * 0x14 ) ; } }
+static __forceinline void Piece3(Unk_DllSangoIntro_vtable_000083C8 *self, u32 temp_r1_in) { self -> m_68 = temp_r1_in + 1 + ( ( 0 - ( ( ( s32 ) ( temp_r1_in + 1 ) / 20 ) ) ) * 0x14 ) ; }
 extern "C" void sub_DllSangoIntro_00005AE8(Unk_DllSangoIntro_vtable_000083C8 *self, s32 arg1, s32 arg2, s32 arg3) {
     Unk_main_Heap *sp0[5];
     Unk_DllSangoIntro_vtable_0000837C *var_r0;
@@ -281,10 +283,7 @@ block_38:
         self->m_6c += 1;
 block_40:
         temp_r0_4 = self->m_68;
-        {
-            u32 temp_r0_4_in = temp_r0_4;
-            self->m_68 = temp_r0_4_in + 1 + ((0 - (((s32) (temp_r0_4_in + 1) / 20))) * 0x14);
-        }
+        Piece2(temp_r0_4, self);
         self->m_6c = 0;
     }
 block_41:
@@ -303,10 +302,12 @@ sw1_10:
         goto block_97;
     }
     if (!(var_r0_2 == 1)) {
-        if (var_r0_2 == 2) {
+        switch (var_r0_2) {
+        case 2:
             goto block_53;
-        }
-        if (var_r0_2 != 3) {
+        case 3:
+            break;
+        default:
             goto block_109;
         }
     } else {
@@ -378,10 +379,12 @@ sw1_13:
 block_71:
         temp_r0_11 = self->m_6c;
         if (!(temp_r0_11 == 0)) {
-            if (temp_r0_11 == 1) {
+            switch (temp_r0_11) {
+            case 1:
                 goto block_76;
-            }
-            if (temp_r0_11 != 2) {
+            case 2:
+                break;
+            default:
                 goto block_109;
             }
         } else {
@@ -401,10 +404,12 @@ block_76:
 sw1_14:
             temp_r0_13 = self->m_6c;
             if (!(temp_r0_13 == 0)) {
-                if (temp_r0_13 == 1) {
+                switch (temp_r0_13) {
+                case 1:
                     goto block_87;
-                }
-                if (temp_r0_13 != 2) {
+                case 2:
+                    break;
+                default:
                     goto block_109;
                 }
                 goto block_89;
@@ -455,7 +460,7 @@ sw1_17:
         sub_DllSangoIntro_00000868(self->m_4c, 0x10D);
         temp_r1 = self->m_68;
         u32 temp_r1_in = temp_r1;
-        self->m_68 = temp_r1_in + 1 + ((0 - (((s32) (temp_r1_in + 1) / 20))) * 0x14);
+        Piece3(self, temp_r1_in);
         var_r0_3 = 0;
 block_97:
         self->m_6c = var_r0_3;

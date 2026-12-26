@@ -94,8 +94,9 @@ static inline bool IsUnder(f32 a, f32 b) {
     return a < b;
 }
 
+static __forceinline f32 Value1(f32 v_1) { if (v_1 >= 0.0f) return v_1; return - v_1; }
 static inline f32 Abs(f32 v) {
-    return v >= 0.0f ? v : -v;
+    return Value1(v);
 }
 
 extern "C" void sub_DllField_00090BA8(u8 *self, s32 active) {
@@ -140,14 +141,14 @@ extern "C" void sub_DllField_00090BA8(u8 *self, s32 active) {
                 speed = 80.0f;
             }
             if (IsUnder(pos.x + twinVec[0].x, M2C_FIELD(self_s, f32 *, 0x94) + 15.0f)) {
-                s32 val = (s32) ((f32) old - speed);
-                M2C_FIELD(self_s, s32 *, 0xEC) = val;
+                M2C_FIELD(self_s, s32 *, 0xEC) = ((s32) ((f32) old - speed));
                 if (old > 0 && M2C_FIELD(self_s, s32 *, 0xEC) < 0) {
                     s32 const &c5 = 0; M2C_FIELD(self_s, s32 *, 0xEC) = c5;
                 }
             } else {
                 M2C_FIELD(self_s, s32 *, 0xEC) = (s32) ((f32) old + speed);
-                if (old < 0 && M2C_FIELD(self_s, s32 *, 0xEC) > 0) {
+                s32 held1 = M2C_FIELD(self_s, s32 *, 0xEC);
+                if (old < 0 && held1 > 0) {
                     s32 const &c6 = 0; M2C_FIELD(self_s, s32 *, 0xEC) = c6;
                 }
             }
@@ -181,8 +182,7 @@ extern "C" void sub_DllField_00090BA8(u8 *self, s32 active) {
     }
     copy = pos;
     {
-        u8 * ha = self + 0x20;
-        sub_DllField_00004720(ha, &copy);
+        sub_DllField_00004720((self + 0x20), &copy);
     }
     sub_DllField_000909A8(self, &pos, 1);
 }

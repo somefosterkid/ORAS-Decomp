@@ -15,6 +15,7 @@ extern "C" void sub_main_0034388C(u8 *param_1)
   int *piVar1_c;
   int iVar2;
   int *piVar3;
+  int *piVar4;
   
   piVar1 = *(int **)(param_1 + 0x4c);
   if (piVar1 != (int *)0x0) {
@@ -27,7 +28,8 @@ piVar1_c = piVar1;
         if (piVar1_c != (int *)0x0) {
           (**(code **)(*piVar1_c + 4))(piVar1_c);
         }
-      } while (piVar3 != (int *)(*(int *)(param_1 + 0x4c) + 4));
+      piVar4 = (int *)(*(int *)(param_1 + 0x4c) + 4);
+      } while (piVar3 != piVar4);
     }
     iVar2 = *(int *)(param_1 + 0x4c);
     sub_main_00134924(iVar2,*(undefined4 *)(iVar2 + 4),iVar2 + 4);

@@ -6,7 +6,7 @@
 
 extern "C" void sub_DllField_00000328(s32 a0, s32 a1, s32 a2, s32 a3);
 extern "C" Unk_DllField_000CA5B0_Entry *sub_DllField_000003D0(void *a0, s32 a1);
-extern "C" s32 sub_DllField_000005F8(void);
+extern "C" s32 sub_DllField_000005F8(s32);
 extern "C" s8 sub_DllField_00000600(s32 a0);
 extern "C" void sub_DllField_00003B18(void *a0);
 extern "C" bool sub_DllField_00003BE8(void *a0);
@@ -118,22 +118,22 @@ extern "C" s32 sub_DllField_000CA5B0(Unk_DllField_000CA5B0 *self) {
             sub_DllField_00003B18(self->m_7c);
             ClearFlags(self);
             sub_DllField_000B288C(&self->m_48->m_e0);
-            self->m_a0 = 0x1f;
+            self->m_a0 = 0x17;
             return 0x14;
         }
         if (self->m_b0 & 0x800000) {
             sub_DllField_00003B18(self->m_7c);
             ClearFlags(self);
             sub_DllField_000B26DC(&self->m_48->m_e0);
-            self->m_a0 = 0x1f;
+            self->m_a0 = 0x26;
             return 0x17;
         }
         if (self->m_b0 & 0x8000000) {
             sub_DllField_00003B18(self->m_7c);
             ClearFlags(self);
             sub_DllField_000B27B4(&self->m_48->m_e0);
-            self->m_a0 = 0x1f;
-            self->m_11e = sub_DllField_00000600(sub_DllField_000005F8());
+            self->m_a0 = 0x0;
+            self->m_11e = sub_DllField_00000600(sub_DllField_000005F8(0x1f));
             return 0x1e;
         }
         if (self->m_b0 & 0x80000000) {
@@ -141,7 +141,7 @@ extern "C" s32 sub_DllField_000CA5B0(Unk_DllField_000CA5B0 *self) {
             ClearFlags(self);
             sub_DllField_000B2604(&self->m_48->m_e0);
             self->m_a0 = 0x1f;
-            self->m_11e = sub_DllField_00000600(sub_DllField_000005F8());
+            self->m_11e = sub_DllField_00000600(sub_DllField_000005F8(0x1f));
             return 0x1a;
         }
         if (self->m_b4 & 0x8000) {

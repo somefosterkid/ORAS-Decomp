@@ -109,7 +109,7 @@ extern "C" void sub_DllTrialHouseResult_00001ABC(u8 *arg0) {
 loop_1:
     temp_r0 = arg0_c + (var_r5 * 0x14);
     temp_r6 = temp_r0 + 0x14;
-    if (M2C_FIELD(temp_r0, u8 *, 0x24) == 1) {
+    if (M2C_FIELD(temp_r6, u8 *, 0x10) == 1) {
         goto block_4;
     }
     if (M2C_FIELD(temp_r6, u8 *, 0x11) == 1) {

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x0041A8A0 sub_main_0041A8A0
 #include "types.h"
 
@@ -62,7 +63,7 @@ static __forceinline undefined4 Step1(u8 *param_1, int *param_3, u8 cVar1, undef
     return uVar2;
 }
 extern "C" undefined4 sub_main_0041A8A0(u8 *param_1, int param_2, int *param_3) {
-    u8 * param_1_self = param_1;
+    u8 *param_1_c = param_1;
     u8 cVar1;
     undefined4 uVar2;
     uint uVar3;
@@ -109,29 +110,39 @@ extern "C" undefined4 sub_main_0041A8A0(u8 *param_1, int param_2, int *param_3) 
         uVar3 = sub_main_0014DFEC(psVar7);
         uVar3 = uVar3 >> 8;
         cVar1 = (u8)sub_main_0014DFEC(psVar7);
-        if (uVar3 == 0xbd) {
-            uVar2 = sub_main_0041A524(param_1_self,param_3,cVar1,psVar7);
-        } else if (uVar3 == 0xbe) {
-            switch (cVar1) {
-            case 0:
-            case 1:
-            case 3:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-                break;
+        switch (uVar3) {
+        case 0xbd:
+            {
+                uVar2 = sub_main_0041A524(param_1_c,param_3,cVar1,psVar7);
             }
-        } else if (uVar3 == 0xff) {
-            uVar2 = Step1(param_1, param_3, cVar1, uVar2, puVar4, iVar5, psVar7, uStack_30);
-            uVar2 = 1;
+            break;
+        case 0xbe:
+            {
+                switch (cVar1) {
+                case 0:
+                case 1:
+                case 3:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    break;
+                }
+            }
+            break;
+        case 0xff:
+            {
+                uVar2 = Step1(param_1_c, param_3, cVar1, uVar2, puVar4, iVar5, psVar7, uStack_30);
+                uVar2 = 1;
+            }
+            break;
         }
-        if (*(uint *)(param_1_self + 0x24) <= (uint)param_3[1]) {
+        if (*(uint *)(param_1_c + 0x24) <= (uint)param_3[1]) {
             uVar3 = param_3[1];
         } else {
-            uVar3 = *(uint *)(param_1_self + 0x24);
+            uVar3 = *(uint *)(param_1_c + 0x24);
         }
-        *(uint *)(param_1_self + 0x24) = uVar3;
+        *(uint *)(param_1_c + 0x24) = uVar3;
         iVar5 = sub_main_0014E040(psVar7);
         param_3[1] = iVar5;
         return uVar2;

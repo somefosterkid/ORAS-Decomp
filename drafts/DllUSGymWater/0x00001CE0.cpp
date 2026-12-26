@@ -66,8 +66,8 @@ extern "C" s32 sub_DllUSGymWater_00001CE0(Unk_DllUSGymWater_1CE0_Self_00001CE0 *
         u8 *flags = (*self->owner->system->save)->flags;
         Unk_DllUSGymWater_1CE0_Pos_00001CE0 pos;
         sub_DllUSGymWater_00000258(player, &pos);
-        s32 px = ToGrid(pos.x);
         s32 py = ToGrid(pos.y);
+        s32 px = ToGrid(pos.x);
         s32 pz = ToGrid(pos.z);
         for (s32 n = 0; n < 3; n++) {
             Unk_DllUSGymWater_1CE0_Floor_00001CE0 *floor = data_DllUSGymWater_00004B20[n];

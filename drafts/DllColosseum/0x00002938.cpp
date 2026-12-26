@@ -19,7 +19,7 @@ extern "C" bool sub_DllColosseum_00002938(u8 *param_1,uint param_2) {
     
     ulonglong uDiff = ((ulonglong)(uint)uStack_38 | ((ulonglong)(uint)iStack_34 << 32)) - ((ulonglong)*(uint *)(param_1 + 0x90) | ((ulonglong)*(uint *)(param_1 + 0x94) << 32));
     longlong lVar3 = (((ulonglong) (uDiff * 1000000)) & 0xffffffff) * 0x112e0be8;
-    uint uVar10 = (iStack_34 - (*(int *)(param_1 + 0x94) + (uint)(uStack_38 < *(uint *)(param_1 + 0x90)))) * 1000000 + (int)(((ulonglong) (uDiff * 1000000)) >> 0x20);
+    u8 uVar10 = (iStack_34 - (*(int *)(param_1 + 0x94) + (uint)(uStack_38 < *(uint *)(param_1 + 0x90)))) * 1000000 + (int)(((ulonglong) (uDiff * 1000000)) >> 0x20);
     longlong lVar4 = (ulonglong)uVar10 * 0x26d694b3 + ((ulonglong)(((int) ((int)uVar10 >> 0x1f)) * 0x26d694b3) << 32 | (ulonglong)(u32)((int)((((ulonglong) (uDiff * 1000000)) & 0xffffffff) * 0x26d694b3 >> 0x20)));
     uint uVar11 = (uint)((ulonglong)lVar4 >> 0x20);
     uint uVar5 = (int)((ulonglong)lVar3 >> 0x20) + (uint)(u32)(((u64)(u32)((uint)lVar4) + (u32)((uint)lVar3)) >> 32);

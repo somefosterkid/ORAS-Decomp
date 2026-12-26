@@ -170,8 +170,8 @@ block_16:
     }
     if (var_r1 != 1) {
         var_fp = 1;
-        s16 const &c0 = -2;
-        M2C_FIELD(var_r5, s16 *, 8) = c0;
+        
+        M2C_FIELD(var_r5, s16 *, 8) = (-2);
 block_20:
         return var_fp;
 block_21:

@@ -91,8 +91,10 @@ static __forceinline void SetSecond(Owner *owner, s32 value) {
 }
 
 extern "C" const void *sub_DllFieldEventSecretBaseMyBasePc_00002B84(Self *self) {
-    Sys *sys = self->m_4->m_6c;
+    Chara * h3;
     Data *data = self->m_4->m_70;
+    f32 h4;
+    Sys *sys = self->m_4->m_6c;
     void *menu = CheckWork(sys->m_1a0)->m_2c;
     Mgr *mgr = self->m_4->m_48;
     void *list = CheckWork(self->m_4->m_6c->m_1a0)->m_1c;
@@ -101,8 +103,8 @@ extern "C" const void *sub_DllFieldEventSecretBaseMyBasePc_00002B84(Self *self) 
     void * talk_c = talk;
     {
         void *base = self->m_4->m_74->m_64;
-        void *device = sub_DllFieldEventSecretBaseMyBasePc_00000458(data);
-        void *keys = sub_DllFieldEventSecretBaseMyBasePc_00000460(device, 1);
+        talk = sub_DllFieldEventSecretBaseMyBasePc_00000458(data);
+        void *keys = sub_DllFieldEventSecretBaseMyBasePc_00000460(talk, 1);
         if (self->m_18) {
             if (sub_DllFieldEventSecretBaseMyBasePc_00000270(base)) {
                 sub_DllFieldEventSecretBaseMyBasePc_000001A0(base, self->m_10);
@@ -118,26 +120,28 @@ extern "C" const void *sub_DllFieldEventSecretBaseMyBasePc_00002B84(Self *self) 
         case 0:
             {
                 Chara *chara = sub_DllFieldEventSecretBaseMyBasePc_000004A0(mgr)->m_4;
-                s32 r_ = UpdateRepeat(self->m_4, device);
-                sub_DllFieldEventSecretBaseMyBasePc_00003938(self->m_4, r_, device);
-                sub_DllFieldEventSecretBaseMyBasePc_000037C4(self->m_4, device);
+                s32 r_ = UpdateRepeat(self->m_4, talk);
+                sub_DllFieldEventSecretBaseMyBasePc_00003938(self->m_4, r_, talk);
+                sub_DllFieldEventSecretBaseMyBasePc_000037C4(self->m_4, talk);
                 sub_DllFieldEventSecretBaseMyBasePc_00003C04(self->m_4);
                 s32 result = sub_DllFieldEventSecretBaseMyBasePc_000004F8(menu, sub_DllFieldEventSecretBaseMyBasePc_000004A0(mgr), 0xff);
-                Work *work = self->m_4->m_6c->m_1a0;
                 if (!(result)) {
-                    sub_DllFieldEventSecretBaseMyBasePc_00000440(CheckWork(work)->m_30, 1);
+                    sub_DllFieldEventSecretBaseMyBasePc_00000440(CheckWork(self->m_4->m_6c->m_1a0)->m_30, 1);
                 } else {
-                    sub_DllFieldEventSecretBaseMyBasePc_00000440(CheckWork(work)->m_30, 2);
+                    sub_DllFieldEventSecretBaseMyBasePc_00000440(CheckWork(self->m_4->m_6c->m_1a0)->m_30, 2);
                 }
                 if (sub_DllFieldEventSecretBaseMyBasePc_00000470(keys, 0x10, 1)) {
-                    switch (result) {
+                    s32 h11 = result;
+                    switch (h11) {
                     case 0:
-                        sub_DllFieldEventSecretBaseMyBasePc_000004B8(chara, Vec3(0.0f, 0.0f, 0.0f));
+                        Mgr * h8 = mgr;
+                        h4 = 0.0f;
+                        sub_DllFieldEventSecretBaseMyBasePc_000004B8(chara, Vec3(h4, h4, h4));
                         sub_DllFieldEventSecretBaseMyBasePc_000004C0(mgr);
                         sub_DllFieldEventSecretBaseMyBasePc_00000500(menu);
                         sub_DllFieldEventSecretBaseMyBasePc_00000508(menu, mgr, 1);
-                        sub_DllFieldEventSecretBaseMyBasePc_00000510(menu, mgr, 1);
-                        sub_DllFieldEventSecretBaseMyBasePc_00000518(mgr);
+                        sub_DllFieldEventSecretBaseMyBasePc_00000510(menu, h8, 1);
+                        sub_DllFieldEventSecretBaseMyBasePc_00000518(h8);
                         sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x6001F, 0, -1, 0);
                         self->m_4->m_88 = 1;
                         return data_DllFieldEventSecretBaseMyBasePc_00002240;
@@ -149,80 +153,95 @@ extern "C" const void *sub_DllFieldEventSecretBaseMyBasePc_00002B84(Self *self) 
                         break;
                     case 3:
                         sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60021, 0, -1, 0);
-                        if (sub_DllFieldEventSecretBaseMyBasePc_00000288(chara->m_4) != 5) {
-                            sub_DllFieldEventSecretBaseMyBasePc_00000198(talk_c, 0x10, self->m_14);
-                            sub_DllFieldEventSecretBaseMyBasePc_00000520(base, self->m_10, self->m_14, 1, 1);
-                            self->m_18 = 1;
-                        } else {
+                        Chara * h5 = chara;
+                        u32 h0 = sub_DllFieldEventSecretBaseMyBasePc_00000288(h5->m_4);
+                        if (h0 == 5) {
                             sub_DllFieldEventSecretBaseMyBasePc_00000198(talk_c, 0x1c, self->m_14);
                             sub_DllFieldEventSecretBaseMyBasePc_00000520(base, self->m_10, self->m_14, 0, 1);
-                            self->m_18 = 1;
+                        } else {
+                            sub_DllFieldEventSecretBaseMyBasePc_00000198(talk_c, 0x10, self->m_14);
+                            sub_DllFieldEventSecretBaseMyBasePc_00000520(base, self->m_10, self->m_14, 1, 1);
                         }
+                        self->m_18 = 1;
                         break;
                     }
-                } else if (sub_DllFieldEventSecretBaseMyBasePc_00000470(keys, 0x20, 0)) {
-                    sub_DllFieldEventSecretBaseMyBasePc_000004B8(chara, Vec3(0.0f, 0.0f, 0.0f));
-                    sub_DllFieldEventSecretBaseMyBasePc_000004C0(mgr);
-                    Owner *owner = self->m_4;
-                    SetFirst(owner, sub_DllFieldEventSecretBaseMyBasePc_00000528(mgr));
-                    Owner *owner2 = self->m_4;
-                    SetSecond(owner2, sub_DllFieldEventSecretBaseMyBasePc_00000530(mgr));
-                    sub_DllFieldEventSecretBaseMyBasePc_00000538(mgr);
-                    sub_DllFieldEventSecretBaseMyBasePc_00000500(menu);
-                    sub_DllFieldEventSecretBaseMyBasePc_00000518(mgr);
-                    sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60032, 0, -1, 0);
-                    return data_DllFieldEventSecretBaseMyBasePc_00002240;
-                } else if (sub_DllFieldEventSecretBaseMyBasePc_00000470(keys, 0x80, 0)) {
-                    u16 kind = sub_DllFieldEventSecretBaseMyBasePc_000004A0(mgr)->m_4->m_4;
-                    switch (kind) {
-                    case 0xad:
-                        sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60021, 0, -1, 0);
-                        sub_DllFieldEventSecretBaseMyBasePc_00000198(talk_c, 0x16, self->m_14);
-                        sub_DllFieldEventSecretBaseMyBasePc_00000520(base, self->m_10, self->m_14, 1, 1);
-                        self->m_18 = 1;
-                        return 0;
-                    case 0x13:
-                    case 0x14:
-                    case 0x15:
-                    case 0x16:
-                    case 0x17:
-                        if (sub_DllFieldEventSecretBaseMyBasePc_00000548(save, (u8)sub_DllFieldEventSecretBaseMyBasePc_00000540(kind))) {
+                    break;
+                } else {
+                    if (sub_DllFieldEventSecretBaseMyBasePc_00000470(keys, 0x20, 0)) {
+                        f32 h10 = 0.0f;
+                        f32 h1 = 0.0f;
+                        sub_DllFieldEventSecretBaseMyBasePc_000004B8(chara, Vec3(h1, h10, h10));
+                        sub_DllFieldEventSecretBaseMyBasePc_000004C0(mgr);
+                        Owner *owner = self->m_4;
+                        SetFirst(owner, sub_DllFieldEventSecretBaseMyBasePc_00000528(mgr));
+                        Owner *owner2 = self->m_4;
+                        SetSecond(owner2, sub_DllFieldEventSecretBaseMyBasePc_00000530(mgr));
+                        Mgr * h6 = mgr;
+                        sub_DllFieldEventSecretBaseMyBasePc_00000538(h6);
+                        sub_DllFieldEventSecretBaseMyBasePc_00000500(menu);
+                        sub_DllFieldEventSecretBaseMyBasePc_00000518(h6);
+                        sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60032, 0, -1, 0);
+                        return data_DllFieldEventSecretBaseMyBasePc_00002240;
+                    } else if (sub_DllFieldEventSecretBaseMyBasePc_00000470(keys, 0x80, 0)) {
+                        u16 kind = sub_DllFieldEventSecretBaseMyBasePc_000004A0(mgr)->m_4->m_4;
+                        switch (kind) {
+                        case 0xad:
                             sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60021, 0, -1, 0);
-                            sub_DllFieldEventSecretBaseMyBasePc_00000198(talk_c, 0x17, self->m_14);
-                            sub_DllFieldEventSecretBaseMyBasePc_00000520(base, self->m_10, self->m_14, 0, 1);
+                            sub_DllFieldEventSecretBaseMyBasePc_00000198(talk_c, 0x16, self->m_14);
+                            sub_DllFieldEventSecretBaseMyBasePc_00000520(base, self->m_10, self->m_14, 1, 1);
                             self->m_18 = 1;
                             return 0;
+                        case 0x13:
+                        case 0x14:
+                        case 0x15:
+                        case 0x16:
+                        case 0x17:
+                            s32 h7 = sub_DllFieldEventSecretBaseMyBasePc_00000548(save, (u8)sub_DllFieldEventSecretBaseMyBasePc_00000540(kind));
+                            s32 h9 = h7;
+                            if (h9) {
+                                sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60021, 0, -1, 0);
+                                sub_DllFieldEventSecretBaseMyBasePc_00000198(talk_c, 0x17, self->m_14);
+                                sub_DllFieldEventSecretBaseMyBasePc_00000520(base, self->m_10, self->m_14, 0, 1);
+                                self->m_18 = 1;
+                                return 0;
+                            }
+                            break;
                         }
-                        break;
-                    }
-                    sub_DllFieldEventSecretBaseMyBasePc_00000500(menu);
-                    sub_DllFieldEventSecretBaseMyBasePc_00000508(menu, mgr, 0);
-                    if (chara->m_4c) {
-                        sub_DllFieldEventSecretBaseMyBasePc_00000320(chara);
-                    }
-                    u16 count = mgr->m_140;
-                    for (u16 i = 0; i < count; i++) {
-                        Chara *member = sub_DllFieldEventSecretBaseMyBasePc_00000550(mgr, i)->m_4;
-                        if (member->m_4c) {
-                            sub_DllFieldEventSecretBaseMyBasePc_00000320(member);
+                        sub_DllFieldEventSecretBaseMyBasePc_00000500(menu);
+                        sub_DllFieldEventSecretBaseMyBasePc_00000508(menu, mgr, 0);
+                        if (chara->m_4c) {
+                            sub_DllFieldEventSecretBaseMyBasePc_00000320(chara);
+                        }
+                        u16 count = mgr->m_140;
+                        u16 i = 0;
+                        if (i < count) {
+                            do {
+                                Chara *member = sub_DllFieldEventSecretBaseMyBasePc_00000550(mgr, i)->m_4;
+                                if (member->m_4c) {
+                                    sub_DllFieldEventSecretBaseMyBasePc_00000320(member);
+                                }
+                                i++;
+                            } while (i < count);
+                        }
+                        sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60032, 0, -1, 0);
+                        self->m_4->m_88 = 1;
+                        self->m_8 = 1;
+                    } else if (sub_DllFieldEventSecretBaseMyBasePc_00000470(keys, 0x100, 1) || sub_DllFieldEventSecretBaseMyBasePc_00000470(keys, 0x200, 1)) {
+                        h3 = chara;
+                        if (!sub_DllFieldEventSecretBaseMyBasePc_00000360(h3)) {
+                            sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60021, 0, -1, 0);
+                            sub_DllFieldEventSecretBaseMyBasePc_00000198(talk_c, 0x1b, self->m_14);
+                            sub_DllFieldEventSecretBaseMyBasePc_00000520(base, self->m_10, self->m_14, 1, 1);
+                            self->m_18 = 1;
                         }
                     }
-                    sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60032, 0, -1, 0);
-                    self->m_4->m_88 = 1;
-                    self->m_8 = 1;
-                } else if (sub_DllFieldEventSecretBaseMyBasePc_00000470(keys, 0x100, 1) || sub_DllFieldEventSecretBaseMyBasePc_00000470(keys, 0x200, 1)) {
-                    if (!sub_DllFieldEventSecretBaseMyBasePc_00000360(chara)) {
-                        sub_DllFieldEventSecretBaseMyBasePc_000001B0(0x60021, 0, -1, 0);
-                        sub_DllFieldEventSecretBaseMyBasePc_00000198(talk_c, 0x1b, self->m_14);
-                        sub_DllFieldEventSecretBaseMyBasePc_00000520(base, self->m_10, self->m_14, 1, 1);
-                        self->m_18 = 1;
-                    }
+                    break;
                 }
-                break;
             }
         case 1:
             {
-                sub_DllFieldEventSecretBaseMyBasePc_00000368(list, sub_DllFieldEventSecretBaseMyBasePc_000004A0(mgr));
+                Mgr * h2 = mgr;
+                sub_DllFieldEventSecretBaseMyBasePc_00000368(list, sub_DllFieldEventSecretBaseMyBasePc_000004A0(h2));
                 u16 count = mgr->m_140;
                 for (u16 i = 0; count > i; i++) {
                     sub_DllFieldEventSecretBaseMyBasePc_00000368(list, sub_DllFieldEventSecretBaseMyBasePc_00000550(mgr, i));

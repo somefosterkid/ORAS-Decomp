@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllPoke3Select:0x00001060 sub_DllPoke3Select_00001060
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -108,8 +109,14 @@ extern s32 data_DllPoke3Select_00007000;
 extern s32 data_DllPoke3Select_00007918;
 extern s32 data_DllPoke3Select_00007A70;
 
+static inline void Part__DllPoke3Select_00001060(u8 *temp_r0, u8 *temp_r2) {
+    M2C_FIELD(temp_r0, u8 **, 0x78) = (u8 *) (temp_r2 + 0x10);
+    M2C_FIELD(temp_r0, u8 **, 0x74) = temp_r2;
+    M2C_FIELD(temp_r0, s32 *, 0x88) = 0;
+}
 extern "C" u8 *sub_DllPoke3Select_00001060(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 *arg1_s = arg1;
+    s32 arg4_c = arg4;
+    s32 arg2_c = arg2;
     u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r2;
@@ -121,12 +128,10 @@ extern "C" u8 *sub_DllPoke3Select_00001060(s32 arg0, u8 *arg1, s32 arg2, s32 arg
     temp_r0 = sub_DllPoke3Select_000002A4(arg0, arg1, 0, 0);
     s32 *p_data_DllPoke3Select_00007918 = &data_DllPoke3Select_00007918;
     temp_r2 = (u8 *)((s32 *)((u8 *)(p_data_DllPoke3Select_00007918) + 0x44));
-    M2C_FIELD(temp_r0, u8 **, 0x78) = (u8 *) (temp_r2 + 0x10);
     M2C_FIELD(temp_r0, s32 **, 0) = p_data_DllPoke3Select_00007918;
-    M2C_FIELD(temp_r0, u8 **, 0x74) = temp_r2;
-    M2C_FIELD(temp_r0, s32 *, 0x88) = 0;
-    u8 * arg5_1 = arg1;
-    temp_r0_2 = sub_DllPoke3Select_000001F4(0x20, M2C_FIELD(arg5_1, void **, 4));
+    Part__DllPoke3Select_00001060(temp_r0, temp_r2);
+    s32 arg0_in = arg0;
+    temp_r0_2 = sub_DllPoke3Select_000001F4(0x20, M2C_FIELD(arg1, void **, 4));
     if (temp_r0_2 == 0) {
         var_r4 = 0;
     } else {
@@ -138,21 +143,21 @@ extern "C" u8 *sub_DllPoke3Select_00001060(s32 arg0, u8 *arg1, s32 arg2, s32 arg
         }
         {
             s32 * w0 = (s32 *) (&data_DllPoke3Select_00007A70);
-            s32 w1 = (s32) (arg2);
+            s32 w1 = (s32) (arg2_c);
             s32 w2 = (s32) (arg3);
             M2C_FIELD(temp_r0_2, s32 **, 0) = w0;
             M2C_FIELD(temp_r0_2, s32 *, 4) = w1;
             M2C_FIELD(temp_r0_2, s32 *, 8) = w2;
         }
         var_r4 = temp_r0_2;
-        sub_DllPoke3Select_000002AC(arg0, M2C_FIELD(arg1, s32 *, 0x10), arg2);
+        sub_DllPoke3Select_000002AC(arg0_in, M2C_FIELD(arg1, s32 *, 0x10), arg2_c);
         sub_DllPoke3Select_000002B4(M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10));
         var_r0 = sub_DllPoke3Select_000001F4(4, M2C_FIELD(arg1, void **, 4));
         if (var_r0 != 0) {
             var_r0 = sub_DllPoke3Select_000002BC(var_r0, &data_DllPoke3Select_00007000, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10));
         }
         M2C_FIELD(var_r4, u8 **, 0xC) = var_r0;
-        sub_DllPoke3Select_0000412C(var_r4, arg1, arg4);
+        sub_DllPoke3Select_0000412C(var_r4, arg1, arg4_c);
         var_r0_2 = sub_DllPoke3Select_000001F4(0x68, M2C_FIELD(arg1, void **, 4));
         if (var_r0_2 != 0) {
             var_r0_2 = sub_DllPoke3Select_000002C4(var_r0_2);
@@ -163,14 +168,14 @@ extern "C" u8 *sub_DllPoke3Select_00001060(s32 arg0, u8 *arg1, s32 arg2, s32 arg
     M2C_FIELD(temp_r0, u8 **, 0x84) = var_r4;
     var_r0_3 = sub_DllPoke3Select_000001F4(0xF4, M2C_FIELD(arg1, void **, 4));
     if (var_r0_3 != 0) {
-        var_r0_3 = sub_DllPoke3Select_000037B4(var_r0_3, arg1, M2C_FIELD(temp_r0, u8 **, 0x84), arg4);
+        var_r0_3 = sub_DllPoke3Select_000037B4(var_r0_3, arg1, M2C_FIELD(temp_r0, u8 **, 0x84), arg4_c);
     }
     M2C_FIELD(temp_r0, u8 **, 0x7C) = var_r0_3;
     M2C_FIELD(var_r0_3, u8 **, 0x80) = (u8 *) (temp_r0 + 0x78);
     sub_DllPoke3Select_000002D4(temp_r0, M2C_FIELD(temp_r0, u8 **, 0x7C));
     var_r0_4 = sub_DllPoke3Select_000001F4(0xC0, M2C_FIELD(arg1, void **, 4));
     if (var_r0_4 != 0) {
-        var_r0_4 = sub_DllPoke3Select_00001CE0(var_r0_4, arg1_s, M2C_FIELD(temp_r0, u8 **, 0x84), arg4);
+        var_r0_4 = sub_DllPoke3Select_00001CE0(var_r0_4, arg1, M2C_FIELD(temp_r0, u8 **, 0x84), arg4_c);
     }
     M2C_FIELD(temp_r0, u8 **, 0x80) = var_r0_4;
     M2C_FIELD(var_r0_4, u8 **, 0x84) = (u8 *) (temp_r0 + 0x74);

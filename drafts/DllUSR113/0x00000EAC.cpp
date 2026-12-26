@@ -18,9 +18,9 @@ extern "C" void sub_DllUSR113_00000EAC(Unk_DllUSR113_vtable_00002060 *self) {
             continue;
         }
         Unk_DllUSR113_SpotStates tmp;
-        sub_DllUSR113_000001F0(&tmp, self->m_14, sizeof(tmp));
-        states = tmp;
-        if (states.m_state[i] != 1) {
+        Unk_DllUSR113_SpotStates* a_11 = &tmp;
+        sub_DllUSR113_000001F0(a_11, self->m_14, sizeof(tmp));
+        if ((states = tmp).m_state[i] != 1) {
             sub_DllUSR113_00000DDC(self, i);
         }
     }

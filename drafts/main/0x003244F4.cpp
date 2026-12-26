@@ -16,9 +16,10 @@ static __forceinline u32 DataSize()
 // Uploads one 16-byte-stride command block whose words count is m_24 * 4 (m_25 or m_26 owner).
 static __forceinline u32 *FlushBlock(u32 *cmd, u32 *block, u32 words)
 {
+    u32 *block_s = block;
     block[2] = block[3];
-    block[3] = ((words - 1) << 20) | 0xF02C1;
-    u32 * block_c = block;
+    block_s[3] = ((words - 1) << 20) | 0xF02C1;
+    u32 * block_c = block_s;
     u32 * cmd_in = cmd;
     block_c[words + 3] = 0;
     u32 size = (words + 4) * 4;
@@ -30,7 +31,7 @@ static __forceinline u32 *FlushBlock(u32 *cmd, u32 *block, u32 words)
 extern "C" u32 *sub_main_003244F4(Unk_main_vtable_005DBEB4 *self, u32 *cmd)
 {
     Unk_main_vtable_005DBEB4 * self_in = self;
-    cmd = FlushBlock(cmd, self_in->m_88, self_in->m_24 * 4);
+    { u8 *g_24 = &self_in->m_24; cmd = FlushBlock(cmd, self_in->m_88, (*g_24) * 4);
     if (self_in->m_25 != 0) {
         {
             u32 * rc = sub_main_00338AD8(self_in, cmd);
@@ -38,7 +39,7 @@ extern "C" u32 *sub_main_003244F4(Unk_main_vtable_005DBEB4 *self, u32 *cmd)
         }
     }
     if (self_in->m_26 != 0) {
-        cmd = FlushBlock(cmd, self_in->m_448, self_in->m_26 * 4);
+        { u32 * rc = FlushBlock(cmd, self_in->m_448, self_in->m_26 * 4); cmd = rc; }
         self_in->m_26 = 0;
     }
     u32 vertices = self_in->m_24 * 6;
@@ -56,5 +57,5 @@ extern "C" u32 *sub_main_003244F4(Unk_main_vtable_005DBEB4 *self, u32 *cmd)
     sub_00145334(cmd, sub_main_004C4234(self_in), DataSize());
     self_in->m_24 = 0;
     s32 rhs = DataSize() / 4;
-    return cmd + rhs;
+    return cmd + rhs; }
 }

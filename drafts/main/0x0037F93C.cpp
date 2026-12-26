@@ -100,18 +100,18 @@ extern "C" void sub_main_0037F93C(s32 arg0, s32 arg1, s32 arg2) {
     s32 arg2_self = arg2;
     s32 sp8[6];
     s32 sp20[2];
+    s32 temp_r6;
     s32 temp_r2;
     s32 temp_r5;
-    s32 temp_r6;
     s32 temp_r6_3;
     s32 var_r0;
     s32 var_r5;
     s32 var_r5_2;
     s32 var_r6;
     s32 var_r6_2;
+    u8 *temp_r0_3;
     u8 temp_r0_2;
     s32 *temp_r0;
-    u8 *temp_r0_3;
     int kHeld0 = 0;
     if (!(M2C_FIELD(&data_0066EBE8, s32 *, 0x30) == kHeld0)) {
         temp_r6 = arg0 + 4;
@@ -120,7 +120,7 @@ extern "C" void sub_main_0037F93C(s32 arg0, s32 arg1, s32 arg2) {
             goto block_6;
         }
         var_r0 = temp_r6;
-        sub_main_0039DBC4(var_r0, arg2_self, kHeld0, kHeld0);
+        sub_main_0039DBC4(var_r0, arg2_self, kHeld0, (u16)kHeld0);
     } else {
         temp_r5 = arg0 + 4;
         if (sub_main_0039D9BC(temp_r5, arg2, "...", kHeld0) == kHeld0) {
@@ -145,16 +145,16 @@ block_11:
     temp_r0 = (s32 *)((u8 *)(&data_005A4AF8) + 0xFC);
     sp8[5] = M2C_FIELD(&data_005A4AF8, s32 *, 0x110);
     var_r5 = kHeld0;
-    s32 * first1 = M2C_FIELD(&data_005A4AF8, s32 **, 0xFC);
+    s32 * first1 = M2C_FIELD(&data_005A4AF8, s32 **, 0xc0);
     s32 first2 = (s32) M2C_FIELD(temp_r0, s32 *, 4);
     s32 first3 = (s32) M2C_FIELD(temp_r0, s32 *, 8);
-    s32 first4 = (s32) M2C_FIELD(temp_r0, s32 *, 0xC);
-    s32 first5 = (s32) M2C_FIELD(temp_r0, s32 *, 0x10);
+    s32 first4 = (s32) M2C_FIELD(temp_r0, s32 *, 0x68);
+    s32 first5 = (s32) M2C_FIELD(temp_r0, s32 *, 0x1c);
     M2C_FIELD(&sp8[0], s32 **, 0) = first1;
     M2C_FIELD(&sp8[0], s32 *, 4) = first2;
     M2C_FIELD(&sp8[0], s32 *, 8) = first3;
-    M2C_FIELD(&sp8[0], s32 *, 0xC) = first4;
-    M2C_FIELD(&sp8[0], s32 *, 0x10) = first5;
+    M2C_FIELD(&sp8[0], s32 *, 0x68) = first4;
+    M2C_FIELD(&sp8[0], s32 *, 0x64) = first5;
     CopyBlockTo<s32, 2>((s32 *) &sp20[0], (const s32 *) &M2C_FIELD(&data_005A4300, s32 *, 0x34));
     do {
         temp_r0_2 = M2C_FIELD((&sp20[0] + var_r5), u8 *, 0);
@@ -180,7 +180,6 @@ block_18:
     do {
         sub_main_0039DBC4(((s32) (arg0 + (var_r5_2 << 6))) + 0x84, arg2_self, arg0 + 4, kHeld0);
         sub_main_0039DBC4(((s32) (arg0 + (var_r5_2 << 6))) + 0x84, arg2_self, arg0 + 0x44, 0);
-        
         temp_r6_3 = arg0 + (var_r5_2 * 0xB0);
         int kHeld0_in = kHeld0;
         Call1(temp_r6_3 + 0x204, arg1, arg2_self, ((s32) (arg0 + (var_r5_2 << 6))) + 0x84, kHeld0_in, kHeld0_in);

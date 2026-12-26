@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllBattle:0x000278D8 sub_DllBattle_000278D8
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_PokeParam.h"
@@ -122,8 +121,9 @@ static __forceinline bool CountUpSick(Unk_DllBattle_PokeParam *poke) {
 }
 
 static __forceinline u8 GetSlotFlag(Unk_DllBattle_PokeParam *poke, u32 i) {
+    Unk_DllBattle_PokeParam *poke_s = poke;
     if (poke->m_152 > i) {
-        return poke->m_116[i].m_8;
+        return poke_s->m_116[i].m_8;
     }
     sub_DllBattle_000003A8(0, 0, 0);
     return 0;
@@ -159,7 +159,11 @@ static __forceinline void AddEffect(u8 *flow, Unk_DllBattle_PokeParam *poke, u32
 
 static __forceinline void Piece1(Unk_DllBattle_PokeParam * poke, u16 move, void * v1_1) { sub_DllBattle_0007132C( v1_1 , 0x6A, 0x12F, poke->m_19, move, 0xFFFF0000); }
 static __forceinline void Call1(Unk_DllBattle_PokeParam * a0, const u16 &a1, void * a2) { Piece1(a0, a1, a2); }
+static inline bool Part_sub_DllBattle_000278D8(u8 *flow, u16 move) {
+    return M2C_FIELD(M2C_FIELD(M2C_FIELD(flow, u8 **, 4), u8 **, 0x10), u8 *, 0xB0) != 0 && sub_DllBattle_000004A8(move, 0xE);
+}
 extern "C" s32 sub_DllBattle_000278D8(u8 *flow, Unk_DllBattle_PokeParam *poke, u16 move, s32 skip) {
+    Unk_DllBattle_PokeParam *poke_s2 = poke;
     if (sub_DllBattle_0007399C(poke) == 2) {
         if (CountUpSick(poke)) {
             sub_DllBattle_0006565C(flow, poke, 2, 1);
@@ -216,7 +220,7 @@ extern "C" s32 sub_DllBattle_000278D8(u8 *flow, Unk_DllBattle_PokeParam *poke, u
             return 1;
         }
     }
-    if (M2C_FIELD(M2C_FIELD(M2C_FIELD(flow, u8 **, 4), u8 **, 0x10), u8 *, 0xB0) != 0 && sub_DllBattle_000004A8(move, 0xE)) {
+    if (Part_sub_DllBattle_000278D8(flow, move)) {
         sub_DllBattle_0006F604(flow, poke, move, 0x1A);
         return 1;
     }
@@ -282,6 +286,6 @@ extern "C" s32 sub_DllBattle_000278D8(u8 *flow, Unk_DllBattle_PokeParam *poke, u
         }
         return 0;
     }
-    sub_DllBattle_0006F604(flow, poke, move, reason);
+    sub_DllBattle_0006F604(flow, poke_s2, move, reason);
     return 1;
 }

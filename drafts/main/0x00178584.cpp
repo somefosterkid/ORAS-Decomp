@@ -14,16 +14,23 @@ extern "C" void sub_main_00178584(Context *self, Context::State state, Unk_main_
         Unk_NexScopedLock lock(locks->m_58);
         const u32 unknown = 0x80010001;
         if (state == Context::STATE_1) {
-            // nothing to reset: the call starts
         } else if (state == Context::STATE_0) {
             self->m_38 = Unk_main_0017874C_Result(unknown, data_0059CFB8, 0x6f);
         }
-        if (self->m_10 == Context::STATE_1 && self->m_44 != 0) {
-            sub_main_00179300(reinterpret_cast<Unk_NexLockOwner *>(sub_main_0017F058())->m_10, self->m_44);
-            self->m_44 = 0;
+        if (self->m_10 == Context::STATE_1) {
+            if (self->m_44 == 0) {
+                self->vf3(state, result, store);
+                self->m_10 = state;
+            } else {
+                sub_main_00179300(reinterpret_cast<Unk_NexLockOwner *>(sub_main_0017F058())->m_10, self->m_44);
+                self->m_44 = 0;
+                self->vf3(state, result, store);
+                self->m_10 = state;
+            }
+        } else {
+            self->vf3(state, result, store);
+            self->m_10 = state;
         }
-        self->vf3(state, result, store);
-        self->m_10 = state;
         if (store) {
             self->m_38 = result;
         }

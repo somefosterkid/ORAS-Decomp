@@ -103,23 +103,31 @@ extern "C" void sub_DllHeading_00005C9C(Unk_DllHeading_flow_000008F0_A0 *arg0, s
     u8 temp_r2;
     s32 *temp_r0;
     u8 *temp_r4;
-    temp_r4 = ((u8 *)arg0) + (arg1 * 0x3C);
+  Unk_DllHeading_flow_000008F0_A0 * arg0_l = arg0;
+    temp_r4 = ((u8 *)arg0_l) + (arg1 * 0x3C);
     u8 *temp_r4_s = temp_r4;
-    if (!(((M2C_FIELD(temp_r4, u16 *, 0x50) - 0x100) - 0xF9) == 0)) {
-        sub_DllHeading_00000278(((u8 *)arg0) + 4, arg0->m_10, M2C_FIELD(temp_r4, u16 *, 0x50));
+    u32 h0 = (M2C_FIELD(temp_r4, u16 *, 0x50) - 0x100) - 0xF9;
+    if (!((h0) == 0)) {
+        sub_DllHeading_00000278(((u8 *)arg0_l) + 4, arg0_l->m_10, M2C_FIELD(temp_r4, u16 *, 0x50));
     }
     temp_r2 = M2C_FIELD(temp_r4, u8 *, 0x20);
     temp_r0 = (s32 *)((u8 *)(&data_DllHeading_00013958) + (arg1 * 0x34));
     switch (temp_r2) {
-        case 0:
+    case 0:
         temp_r1 = M2C_FIELD(temp_r4, u8 *, 0x21);
         if (!(temp_r1 == 0)) {
-            if (temp_r1 == 1) goto block_19;
-            if (temp_r1 != 2) goto block_77;
+            if (temp_r1 == 1) {
+                goto block_19;
+            }
+            if (temp_r1 != 2) {
+                goto block_77;
+            }
             goto block_25;
         }
         temp_r1_2 = M2C_FIELD(temp_r4, s32 *, 0x24);
-        if (temp_r1_2 & 1) goto block_39;
+        if (temp_r1_2 & 1) {
+            goto block_39;
+        }
         if (!(!(temp_r1_2 & 0x60))) {
             var_r1 = M2C_FIELD(temp_r0, u16 *, 0xA);
             goto block_15;
@@ -136,7 +144,9 @@ block_16:
         goto block_77;
 block_19:
         temp_r1_3 = M2C_FIELD(temp_r4, s32 *, 0x24);
-        if (temp_r1_3 & 1) goto block_48;
+        if (temp_r1_3 & 1) {
+            goto block_48;
+        }
         if (!(!(temp_r1_3 & 0x60))) {
             var_r1 = M2C_FIELD(temp_r0, u16 *, 0xC);
             goto block_15;
@@ -148,7 +158,9 @@ block_19:
         goto block_77;
 block_25:
         temp_r1_4 = M2C_FIELD(temp_r4_s, s32 *, 0x24);
-        if (!(temp_r1_4 & 1)) goto block_27;
+        if (!(temp_r1_4 & 1)) {
+            goto block_27;
+        }
         for (;;) {
             var_r1 = M2C_FIELD(temp_r0, u16 *, 8);
             goto block_15;
@@ -162,15 +174,21 @@ block_27:
                 goto block_15;
             }
             goto block_77;
-            case 1:
+        case 1:
             temp_r1_5 = M2C_FIELD(temp_r4_s, u8 *, 0x21);
             if (!(temp_r1_5 == 0)) {
-                if (temp_r1_5 == 1) goto block_45;
-                if (temp_r1_5 != 2) goto block_77;
-                goto block_54;
+                if (temp_r1_5 != 1) {
+                    if (temp_r1_5 != 2) {
+                        goto block_77;
+                    }
+                    goto block_54;
+                }
+                goto block_45;
             }
             temp_r1_6 = M2C_FIELD(temp_r4_s, s32 *, 0x24);
-            if (!(temp_r1_6 & 1)) goto block_40;
+            if (!(temp_r1_6 & 1)) {
+                goto block_40;
+            }
             if (!(M2C_FIELD(temp_r4_s, u8 *, 0x52) == 0)) {
                 var_r1 = M2C_FIELD(temp_r0, u16 *, 0x16);
                 goto block_15;
@@ -190,7 +208,9 @@ block_40:
             goto block_77;
 block_45:
             temp_r1_7 = M2C_FIELD(temp_r4_s, s32 *, 0x24);
-            if (!(temp_r1_7 & 1)) goto block_49;
+            if (!(temp_r1_7 & 1)) {
+                goto block_49;
+            }
             if (!(M2C_FIELD(temp_r4_s, u8 *, 0x52) == 0)) {
                 var_r1 = M2C_FIELD(temp_r0, u16 *, 0x18);
                 goto block_15;
@@ -226,7 +246,7 @@ block_54:
                 goto block_15;
             }
             goto block_77;
-            case 2:
+        case 2:
             temp_r1_9 = M2C_FIELD(temp_r4_s, s32 *, 0x24);
             if (!(!(temp_r1_9 & 1))) {
                 var_r1 = M2C_FIELD(temp_r0, u16 *, 0x28);
@@ -241,7 +261,7 @@ block_54:
                 goto block_15;
             }
             goto block_77;
-            case 3:
+        case 3:
             temp_r1_10 = M2C_FIELD(temp_r4_s, s32 *, 0x24);
             if (!(!(temp_r1_10 & 1))) {
                 var_r1 = M2C_FIELD(temp_r0, u16 *, 0x2E);
@@ -255,9 +275,9 @@ block_54:
                 var_r1 = M2C_FIELD(temp_r0, u16 *, 0x32);
                 goto block_15;
             }
-            default:
+        default:
 block_77:
-            sub_DllHeading_000001D8(((u8 *)arg0) + 4, arg0->m_10, M2C_FIELD(temp_r4_s, u16 *, 0x50), 0, 1);
+            sub_DllHeading_000001D8(((u8 *)arg0_l) + 4, arg0_l->m_10, M2C_FIELD(temp_r4_s, u16 *, 0x50), 0, 1);
             return;
         }
     }

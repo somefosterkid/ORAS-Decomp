@@ -38,7 +38,10 @@ extern "C" void sub_DllUSSecretBase_000092EC(u8 *param_1) {
     }
     *(undefined4 *)(param_1 + 0x88) = uVar2;
     iVar1 = sub_DllUSSecretBase_000003E8();
-    { int c15_0 = *(int *)(iVar1 + 0x4c); sub_DllUSSecretBase_000003F0 (*(undefined4 *)(param_1 + 0x88),*(undefined4 *)(c15_0 + 0x44)); }
+    {
+        int c15_0 = *(int *)(iVar1 + 0x4c);
+        sub_DllUSSecretBase_000003F0 (*(undefined4 *)(param_1 + 0x88),*(undefined4 *)(c15_0 + 0x44));
+    }
     {
         undefined4 uStack_c0 [10];
         uStack_c0[7] = 8;
@@ -49,19 +52,20 @@ extern "C" void sub_DllUSSecretBase_000092EC(u8 *param_1) {
         uStack_c0[0] = 0;
         uStack_c0[3] = 1;
         uStack_c0[5] = 1;
-        uStack_c0[6] = 0xc0;
         undefined4 *uStack_c0_at = uStack_c0;
-        sub_DllUSSecretBase_000003F8(((Unk_DllUSSecretBase_000092EC_Self *)param_1)->m_88, -1, 0, ((Unk_DllUSSecretBase_000092EC_Self *)param_1)->m_80, 0, uStack_c0_at);
+        uStack_c0[6] = 0xc0;
+        const s32 &k = 0;
+        sub_DllUSSecretBase_000003F8(((Unk_DllUSSecretBase_000092EC_Self *)param_1)->m_88, -1, 0, ((Unk_DllUSSecretBase_000092EC_Self *)param_1)->m_80, k, uStack_c0_at);
     }
     iVar1 = sub_DllUSSecretBase_000003E8();
-    int iVar1_in = iVar1;
-    u8 * param_1_in = param_1;
-    uVar2 = sub_DllUSSecretBase_00000400(*(undefined4 *)(*(int *)(iVar1_in + 0x4c) + 0x88), 0);
-    int v_88 = *(int *)(param_1_in + 0x88);
-    sub_DllUSSecretBase_00000408 (*(undefined4 *)(v_88 + 0x38), *(undefined4 *)(*(int *)(param_1_in + 0x80) + 0xc), *(undefined4 *)(*(int *)(param_1_in + 0x80) + 0x10),uVar2,0xffffffff);
-    sub_DllUSSecretBase_00000410 (*(undefined4 *)(param_1_in + 0x88),*(undefined4 *)(param_1_in + 0x80),1,data_DllUSSecretBase_00019C50,0,0);
-    sub_DllUSSecretBase_00000418(*(undefined4 *)(param_1_in + 0x88));
-    piVar3 = *(int **)(*(int *)(param_1_in + 0x88) + 8);
+    
+    
+    uVar2 = sub_DllUSSecretBase_00000400(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x88), 0);
+    int v_88 = *(int *)(param_1 + 0x88);
+    sub_DllUSSecretBase_00000408 (*(undefined4 *)(v_88 + 0x38), *(undefined4 *)(*(int *)(param_1 + 0x80) + 0xc), *(undefined4 *)(*(int *)(param_1 + 0x80) + 0x10),uVar2,0xffffffff);
+    sub_DllUSSecretBase_00000410 (*(undefined4 *)(param_1 + 0x88),*(undefined4 *)(param_1 + 0x80),1,data_DllUSSecretBase_00019C50,0,0);
+    sub_DllUSSecretBase_00000418(*(undefined4 *)(param_1 + 0x88));
+    piVar3 = *(int **)(*(int *)(param_1 + 0x88) + 8);
     (**(code **)(*piVar3 + 0x48))(piVar3);
     undefined4 uStack_98 [16];
     {

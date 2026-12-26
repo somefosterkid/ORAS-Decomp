@@ -71,6 +71,10 @@ extern "C" void sub_DllUSGymFire_00000F4C(u8 *param_1,undefined4 *param_2)
     int iVar3;
     Unk_Rec16_DllUSGymFire_00000260 rec_78[3];
     undefined1 auStack_48 [56];
+    undefined4 *pp;
+    undefined4 px;
+    undefined4 pz;
+    float py;
     if (param_2 == (undefined4 *)0x0) {
         return;
     }
@@ -79,15 +83,17 @@ extern "C" void sub_DllUSGymFire_00000F4C(u8 *param_1,undefined4 *param_2)
     if (iVar2 != 0) {
         iVar3 = sub_DllUSGymFire_00000188(*(undefined4 *)(param_1 + 8));
         uVar1 = *(undefined4 *)(iVar3 + 0xc);
-        s8 px = *(undefined4 *)(iVar2 + 0xc);
-        undefined4 pz = *(undefined4 *)(iVar2 + 0x20);
-        float py = *(float *)(iVar2 + 0x1c) + 3.5f;
+        py = *(float *)(iVar2 + 0x1c) + 3.5f;
+        pp = (undefined4 *)(iVar2 + 0xc);
+        px = *pp;
+        pz = pp[8];
         rec_78[0].m_0[0] = 0;
         rec_78[0].m_4 = px;
         rec_78[0].m_8 = py;
         rec_78[0].m_C = pz;
+        *(f32 *)&rec_78[1].m_C = 1.0f;
         *(f32 *)&rec_78[1].m_4 = 0.0f;
-        rec_78[1].m_8 = 0;
+        rec_78[1].m_8 = 0.0f;
         *(f32 *)rec_78[2].m_0 = 0.0f;
         *(f32 *)&rec_78[2].m_4 = 1.0f;
         rec_78[2].m_8 = 0;

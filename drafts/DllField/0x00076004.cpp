@@ -38,7 +38,7 @@ extern "C" s32 sub_DllField_00076004(Unk_DllField_00062C58_Owner *owner, FieldMo
     f32 posX, oldX, oldZ, posZ;
     sub_DllField_00090314(&query, world->m_10C->m_7C, world->m_10C);
     sub_DllField_0008F6EC(&next, world->m_10C->m_7C, world->m_10C);
-        sub_DllField_0008345C(start, &startZ, &startX);
+    sub_DllField_0008345C(start, &startZ, &startX);
     sub_DllField_00089C18(&query, pos);
     sub_DllField_0008345C(&query, &posX, &posZ);
     if (!sub_DllField_0008E904(&query)) {
@@ -77,12 +77,12 @@ extern "C" s32 sub_DllField_00076004(Unk_DllField_00062C58_Owner *owner, FieldMo
                 if (!(Abs(move->x + (f32)dx) > Abs((f32)dx))) {
                     continue;
                 }
-                if (dx < 0) {
-                    side = 2;
-                } else if (dx > 0) {
+                if (dx >= 0 && dx <= 0) {
+                    continue;
+                } else if (dx >= 0) {
                     side = 3;
                 } else {
-                    continue;
+                    side = 2;
                 }
                 sub_DllField_00089C18(&query, pos);
                 if (!sub_DllField_00080090(&query, (f32)dx, 0.0f)) {
@@ -93,10 +93,10 @@ extern "C" s32 sub_DllField_00076004(Unk_DllField_00062C58_Owner *owner, FieldMo
                 if (!(Abs(move->z + (f32)dz) > Abs((f32)dz))) {
                     continue;
                 }
-                if (dz < 0) {
-                    side = 0;
-                } else if (dz > 0) {
+                if (dz >= 0 && dz > 0) {
                     side = 1;
+                } else if (dz < 0) {
+                    side = 0;
                 } else {
                     continue;
                 }
@@ -117,13 +117,12 @@ extern "C" s32 sub_DllField_00076004(Unk_DllField_00062C58_Owner *owner, FieldMo
         }
         bool useX = false;
         bool useZ = false;
-        if (dx == baseX && hit[0]) {
-            if (Abs(move->x + (f32)baseX) > Abs((f32)baseX)) {
-                f32 diff = oldX - startX;
-                if (move->x * diff > 0.0f && Abs(diff) >= Abs(move->x)) {
-                    if (Abs(oldX - posX) < Abs(*outX)) {
-                        useX = true;
-                    }
+        if (dx != baseX || !(hit[0])) {
+        } else if (Abs(move->x + (f32)baseX) > Abs((f32)baseX)) {
+            f32 diff = oldX - startX;
+            if (move->x * diff > 0.0f && Abs(diff) >= Abs(move->x)) {
+                if (Abs(oldX - posX) < Abs(*outX)) {
+                    useX = true;
                 }
             }
         }

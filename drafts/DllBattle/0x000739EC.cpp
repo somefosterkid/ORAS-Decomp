@@ -88,21 +88,30 @@ extern "C" s32 sub_DllBattle_00074768(s32, u8 *);
 extern s32 data_DllBattle_000DB328;
 
 extern "C" void sub_DllBattle_000739EC(u8 *arg0) {
+    s32 arg1_0;
+    u8 * h6 = arg0;
+    u8 * h1 = h6;
+    u8 * h7 = h6;
+    s32 * h5 = &M2C_FIELD(h7, s32 *, 0);
     s8 *at_3;
     u32 var_r2;
-    u8 *temp_r1;
     u8 *var_r1;
-    CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0), (const u32 *) &M2C_FIELD(&data_DllBattle_000DB328, s32 *, 0));
+    CopyBlockTo<u32, 2>((u32 *) h5, (const u32 *) &M2C_FIELD(&data_DllBattle_000DB328, s32 *, 0));
+    u8 *temp_r1;
+    u8 * h0 = h1;
     {
         bool kHeld0 = false;
-        M2C_FIELD(arg0, s32 *, 8) = kHeld0;
+        M2C_FIELD(h6, s32 *, 8) = kHeld0;
         var_r2 = kHeld0;
         do {
-            var_r1 = arg0 + (var_r2 * 0xC);
+            var_r1 = h0 + (var_r2 * 0xC);
             if (M2C_FIELD(var_r1, u8 *, 0x27) != 0xFF) {
                 temp_r1 = M2C_FIELD(var_r1, u8 **, 0x1C);
+                u8 * h8 = temp_r1;
+                u8 * h4_0 = h8;
                 {
-                    s8 *at = &M2C_FIELD(temp_r1, s8 *, 0x1782);
+                    u8 * h3 = h4_0;
+                    s8 *at = &M2C_FIELD(h3, s8 *, 0x1782);
                     *at = 0;
                 }
                 var_r1 = (temp_r1 + 0x1700) + 0x83;
@@ -110,12 +119,14 @@ extern "C" void sub_DllBattle_000739EC(u8 *arg0) {
                     at_3 = &M2C_FIELD(temp_r1, s8 *, 0x1780);
                     *at_3 = kHeld0;
                 }
-                u8 *count = &M2C_FIELD((temp_r1 + 0x1700), u8 *, 0x83);
-                (*count) = (u8) ((*count) & ~0xF);
+                u8 * h4 = &M2C_FIELD((temp_r1 + 0x1700), u8 *, 0x83);
+                s8 h9 = (u8) ((*&M2C_FIELD((temp_r1 + 0x1700), u8 *, 0x83)) & ~0xF);
+                (*h4) = h9;
             }
             var_r2 += 1;
         } while (var_r2 < 4U);
     }
-    s32 arg1_0 = M2C_FIELD(arg0, s32 *, 0x4C);
+    s32 h2 = M2C_FIELD(h6, s32 *, 0x4C);
+    arg1_0 = h2;
     sub_DllBattle_00074768(arg1_0, var_r1);
 }

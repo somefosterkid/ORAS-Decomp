@@ -126,7 +126,7 @@ static __forceinline s32 Step2(s32 *var_r6, s32 var_r0_10) {
 }
 static __forceinline s32 Step3(s32 arg9, s32 sp54, s32 * &sp74, s32 *var_r6, s32 var_r0_8, s32 var_r0_9, s32 var_sl) {
     if (var_r0_8 != 0) {
-        sub_main_002FAFAC(&sp74, var_sl, arg9, sp54);
+        sub_main_002FAFAC(&sp74, arg9, var_sl, sp54);
     }
     if (var_r6 == 0) {
         var_r0_9 = 0;

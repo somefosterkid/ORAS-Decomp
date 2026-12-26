@@ -162,8 +162,8 @@ block_19:
             temp_r0_3 = *(data_DllSangoZukan_0002C001 + var_r4_2);
             M2C_FIELD(arg0, s32 *, 0xE4) = (s32) temp_r0_3;
             sub_DllSangoZukan_000003B0(M2C_FIELD(arg0, s32 *, 0x10), sub_DllSangoZukan_00000748(arg0, temp_r0_3));
-            temp_r6 = sub_DllSangoZukan_0001633C(arg0, &sp0);
             var_r4_3 = 0;
+            temp_r6 = sub_DllSangoZukan_0001633C(arg0, &sp0);
             if (sp0 > 0U) {
                 goto loop_35;
             }

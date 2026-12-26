@@ -53,11 +53,11 @@ extern "C" void sub_main_001F2648(const u8 *src, u8 *dst, u16 *work) {
     u32 count = 0;
     u32 lengthBytes = Step1(lengthTable, size, in);
     in += lengthBytes;
-    u32 distBytes = LHReadTable(distTable, in, 5);
+    s16 distBytes = LHReadTable(distTable, in, 5);
+    u32 bitCount = 0;
     in += distBytes;
     u32 pos = 0;
     u32 cur = 0;
-    u32 bitCount = 0;
     while (count < size) {
         u16 *node = lengthTable + 1;
         u16 value;
@@ -68,33 +68,39 @@ extern "C" void sub_main_001F2648(const u8 *src, u8 *dst, u16 *work) {
             }
             bitCount--;
             u32 bit = (cur >> bitCount) & 1;
-            u32 offset = bit + ((((*node & 0x7f) + 1) << 1));
+            u32 offset = (s16)bit + ((((*node & 0x7f) + 1) << 1));
             u32 leaf = *node & (0x100 >> bit);
             node = (u16 *)((uintptr_t)node & ~(uintptr_t)3);
             if (leaf) {
                 value = node[offset];
                 break;
             }
-            node += offset;
+            node += (u8)offset;
         }
+        u32 h1 = size;
         if (value < 0x100) {
             dst[count++] = value;
         } else {
             u16 length = (value & 0xff) + 3;
             node = distTable + 1;
+            u32 h0 = count + (s8)length;
             u16 n;
             for (;;) {
+                s32 h2 = 8;
+                s16 h5 = (s16)h2;
                 if (bitCount == 0) {
-                    bitCount = 8;
+                    bitCount = (u8)h5;
                     cur = in[pos++];
                 }
                 bitCount--;
-                u32 bit = (cur >> bitCount) & 1;
-                u32 offset = (((*node & 7) + 1) << 1) + bit;
-                u32 leaf = *node & (0x8 >> bit);
+                u8 bit = (cur >> bitCount) & 1;
+                s32 h4 = *node;
+                u32 offset = (((h4 & 7) + 1) << 1) + bit;
+                u32 leaf = (*node) & (0x8 >> (s16)bit);
                 node = (u16 *)((uintptr_t)node & ~(uintptr_t)3);
+                u32 h3 = offset;
                 if (leaf) {
-                    n = node[offset];
+                    n = node[h3];
                     break;
                 }
                 node += offset;
@@ -113,10 +119,10 @@ extern "C" void sub_main_001F2648(const u8 *src, u8 *dst, u16 *work) {
                 }
             }
             dist++;
-            if (count + length > size) {
-                length = size - count;
+            if (h0 > size) {
+                length = h1 - count;
             }
-            while (length--) {
+            while ((s8)length--) {
                 dst[count] = dst[count - dist];
                 count++;
             }

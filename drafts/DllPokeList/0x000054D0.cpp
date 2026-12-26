@@ -207,7 +207,7 @@ sw0_4:
             Vec2f v = *(const Vec2f *)&data_DllPokeList_00011238;
             const u32 &zero = 0;
             sub_DllPokeList_00008A40(arg0);
-            *(Vec2f *)(arg0 + 0x38) = v;
+            { Vec2f *at_4 = (Vec2f *)(arg0 + 0x38); *at_4 = v; }
             M2C_FIELD(arg0, u32 *, 0x40) = zero;
         }
     }

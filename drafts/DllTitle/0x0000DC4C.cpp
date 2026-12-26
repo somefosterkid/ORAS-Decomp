@@ -100,10 +100,10 @@ extern s32 data_DllTitle_000000EC;
 extern s32 data_DllTitle_00022DA0;
 
 extern "C" u32 sub_DllTitle_0000DC4C(s32 arg0, s32 arg1, s32 arg2) {
-    s32 val_2;
+    u32 var_r0;
     s32 val;
     s32 temp_r0;
-    u32 var_r0;
+    s32 val_2;
     u32 var_r4;
     u8 *temp_r1;
     var_r4 = 0;

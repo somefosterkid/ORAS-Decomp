@@ -82,7 +82,7 @@ typedef s64 M2C_UNK64;
 extern s32 data_DllSparring_000198A8;
 extern s32 data_0062F878;
 extern "C" s32 sub_DllSparring_000006B8(s32 *flag);
-extern "C" void sub_DllSparring_000006C0(s32 *flag);
+extern "C" void sub_DllSparring_000006C0(void);
 
 extern "C" u8 *sub_DllSparring_00009E68(u8 *arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &data_DllSparring_000198A8;
@@ -117,7 +117,7 @@ extern "C" u8 *sub_DllSparring_00009E68(u8 *arg0) {
         data_006AD54C.m_24 = 0.0f;
         data_006AD54C.m_28 = 1.0f;
         data_006AD54C.m_2c = 0.0f;
-        sub_DllSparring_000006C0(&data_0062F878);
+        sub_DllSparring_000006C0();
     }
     M2C_FIELD(arg0_in, Vec3 *, 0x60).Set(data_006AD54C.m_4, data_006AD54C.m_8, data_006AD54C.m_c);
     M2C_FIELD(arg0_in, f32 *, 0x78) = data_006AD54C.m_18;

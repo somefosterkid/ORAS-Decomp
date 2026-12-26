@@ -56,27 +56,29 @@ static __forceinline void SetPair(Unk_DllContestPhoto_7D0_Pair &d, const s32 *s)
 }
 
 extern "C" void sub_DllContestPhoto_000007D0(Unk_DllContestPhoto_7D0_Self *self, Unk_DllContestPhoto_7D0_Env *env, s32 arg2) {
-    Unk_DllContestPhoto_7D0_Entry *table;
-    s32 arg2_in;
-    s32 id;
+    
+    
+    
     f32 x;
     f32 y;
     f32 z;
-    void *made;
-    void *view;
-    table = data_DllContestPhoto_00005264.m_20;
+    
+    
+  s32 arg2_l = arg2;
+    Unk_DllContestPhoto_7D0_Entry * table = data_DllContestPhoto_00005264.m_20;
     Unk_DllContestPhoto_7D0_Entry * table_l = table;
     if (!(data_DllContestPhoto_00005264.m_4 & 1) && sub_DllContestPhoto_000003B8(&data_DllContestPhoto_00005264.m_4)) {
         InitTable(table_l, 0x2B);
         sub_DllContestPhoto_000003C0(&data_DllContestPhoto_00005264.m_4);
     }
-    arg2_in = arg2;
+    s32 arg2_in = arg2_l;
     s32 arg2_in_l = arg2_in;
     const s32 &k = 0x8B;
     const s32 &k_2 = 2;
     Unk_DllContestPhoto_7D0_Entry * table_in = table_l;
     const s32 &k_3 = 8;
-    sub_DllContestPhoto_000003C8(self, env, arg2_in_l, 2, table_in, 3, data_DllContestPhoto_00003088, k_2, 0x8B, 1, 0, k_3);
+    s32 a_11 = arg2_in_l;
+    sub_DllContestPhoto_000003C8(self, env, a_11, 2, table_in, 3, data_DllContestPhoto_00003088, k_2, 0x8B, 1, 0, k_3);
     sub_DllContestPhoto_000003D8(sub_DllContestPhoto_000003D0(self), 1, 0, 1, 1);
     {
         Unk_DllContestPhoto_7D0_Pair pos;
@@ -84,7 +86,7 @@ extern "C" void sub_DllContestPhoto_000007D0(Unk_DllContestPhoto_7D0_Self *self,
         void *name = sub_DllContestPhoto_000003E8(sub_DllContestPhoto_000003E0());
         sub_DllContestPhoto_000003F0(sub_DllContestPhoto_000003D0(self), name, 0, &pos, env, 1);
     }
-    id = sub_DllContestPhoto_000003F8(self);
+    s32 id = sub_DllContestPhoto_000003F8(self);
     sub_DllContestPhoto_00000400(sub_DllContestPhoto_000003D0(self), id, 1, 0, data_DllContestPhoto_0000300C, env, 0);
     if (self->m_7C == 7) {
         sub_DllContestPhoto_00000408(sub_DllContestPhoto_000003D0(self), 0, 0, 0);
@@ -112,7 +114,7 @@ extern "C" void sub_DllContestPhoto_000007D0(Unk_DllContestPhoto_7D0_Self *self,
         }
         sub_DllContestPhoto_000003C0(&data_DllContestPhoto_0000526C);
     }
-    made = sub_DllContestPhoto_00000410(sizeof(Unk_DllContestPhoto_7D0_Obj18), env->m_4);
+    void * made = sub_DllContestPhoto_00000410(sizeof(Unk_DllContestPhoto_7D0_Obj18), env->m_4);
     self->m_88 = made ? sub_DllContestPhoto_00000420(made, sub_DllContestPhoto_00000418(self)) : 0;
     sub_DllContestPhoto_00000430(self->m_88, sub_DllContestPhoto_00000428(self->m_88, env->m_4, env->m_10, 1), &data_DllContestPhoto_000052C0, 0);
     sub_DllContestPhoto_00000438(self->m_88, 1);
@@ -148,7 +150,7 @@ extern "C" void sub_DllContestPhoto_000007D0(Unk_DllContestPhoto_7D0_Self *self,
         param.m_3C = self->m_7C == 0 ? 0x60001 : 0x60003;
         param.m_4C = sub_DllContestPhoto_000003E8(sub_DllContestPhoto_000003E0());
         param.m_50 = self->m_88;
-        view = sub_DllContestPhoto_00000410(sizeof(Unk_DllContestPhoto_7D0_ObjE0), env->m_4);
+        void * view = sub_DllContestPhoto_00000410(sizeof(Unk_DllContestPhoto_7D0_ObjE0), env->m_4);
         if (view) {
             view = sub_DllContestPhoto_00000470(view, &param, 0);
         }

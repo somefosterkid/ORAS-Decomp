@@ -67,9 +67,10 @@ static __forceinline Vec3 Scale(Vec3 a, f32 s)
 
 static __forceinline Vec3 Add(const Vec3 &a, Vec3 b)
 {
+    Vec3 b_s = b;
     Vec3 r;
-    r.x = a.x + b.x;
-    r.y = a.y + b.y;
+    r.x = a.x + b_s.x;
+    r.y = a.y + b_s.y;
     r.z = a.z + b.z;
     return r;
 }
@@ -82,12 +83,14 @@ static __forceinline Vec3 Normalize(Vec3 a)
 extern "C" s32 sub_DllField_00054730(Unk_F54730Self *self, const Unk_F54730Args *args)
 {
     Unk_F54730Sys2 *sys;
+    Unk_F54730Obj *obj;
+    Unk_F54730Ctx *ctx;
     bool own = args->m_04 != 0;
     f32 dist = args->m_0c;
     s16 actor = (s16)args->m_08;
-    Unk_F54730Ctx *ctx = self->m_44;
+    ctx = self->m_44;
     sys = sub_DllField_00001048()->m_0c;
-    Unk_F54730Obj *obj = sys->m_48->Get100()->m_aa0;
+    obj = sys->m_48->Get100()->m_aa0;
     if (obj->m_f0 != 0 && obj->m_f0->m_0c != -1) {
         return 0;
     }

@@ -86,6 +86,7 @@ extern "C" s32 sub_DllSangoZukan_00000498(...);
 
 extern s32 data_DllSangoZukan_0002C04C;
 
+//! DllSangoZukan:0x00017670 sub_DllSangoZukan_00017670
 extern "C" void sub_DllSangoZukan_00017670(Unk_DllSangoZukan_vtable_00030B8C *arg0) {
     s32*p_data_DllSangoZukan_0002C04C5;
     s16 temp_r6;
@@ -97,7 +98,8 @@ extern "C" void sub_DllSangoZukan_00017670(Unk_DllSangoZukan_vtable_00030B8C *ar
     u8 *temp_r0_4;
     var_r1 = 1;
     for (;;) {
-        temp_r0 = ((u8 *)arg0) + (var_r1 * 4);
+        s32 tmp = var_r1;
+        temp_r0 = ((u8 *)arg0) + (tmp * 4);
         var_r1 += 1;
         temp_r0_2 = M2C_FIELD(temp_r0, u8 **, 0x38);
         M2C_FIELD(temp_r0_2, u8 *, 0xB7) = (u8) (M2C_FIELD(temp_r0_2, u8 *, 0xB7) & 0xFE);

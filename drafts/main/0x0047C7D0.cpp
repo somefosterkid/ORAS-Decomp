@@ -80,7 +80,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
-extern "C" extern void sub_002FFAAC(void* ptr);
+extern "C" extern void sub_002FFAAC(void);
 
 
 extern "C" s32 _ZdlPv(...);
@@ -96,7 +96,7 @@ extern "C" s32 sub_main_003AFF28(u8 **, int, int, int, int);
 extern "C" s32 sub_main_003B0404(u8 **);
 extern "C" u8 **sub_main_003B0494(u8 **, s32, s32, int);
 extern "C" s32 sub_main_003B062C(u8 **);
-extern "C" s32 sub_main_003B0664(u8 **, int, u8 *);
+extern "C" s32 sub_main_003B0664(u8 **, int);
 extern "C" s32 sub_main_003B06B0(u8 **, s32, int, u8 *, int);
 extern "C" s32 sub_main_003B0788(u8 **);
 extern "C" u8 **sub_main_003B07AC(u8 **);
@@ -197,7 +197,7 @@ extern "C" void sub_main_0047C7D0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     var_r4 = 0;
     sp47C = 0;
     sp410[1] = 0;
-    var_r0 = sub_main_001235A8(0x920, arg1);
+    var_r0 = sub_main_001235A8(0x920, arg3);
     var_r0 = Step1(sp410, var_r0);
     sub_main_003A59E4(var_r0, arg1);
     if (!(sub_main_004CF28C(var_r0, &arg1) != 0)) {
@@ -205,7 +205,7 @@ extern "C" void sub_main_0047C7D0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     if (!(var_r0 == 0)) {
         sub_00126174(var_r0);
-        sub_002FFAAC(var_r0);
+        sub_002FFAAC();
     }
     if (var_r4 != 0) {
         s32 sp464;
@@ -228,7 +228,7 @@ extern "C" void sub_main_0047C7D0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(temp_r2, s32 *, 4) = 0;
         temp_sb = &sp400 + 8;
         var_r4_3 = 0;
-        temp_r0_2 = sub_main_003B0664(var_r0_2, 0, (u8 *)temp_r2);
+        temp_r0_2 = sub_main_003B0664(var_r0_2, 0);
         if (!((s64) temp_r0_2 <= 0)) {
             do {
                 u8 ** sp470_in = sp470;

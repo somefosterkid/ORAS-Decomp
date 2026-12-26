@@ -7,10 +7,10 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
+extern u8 data_DllPorocCase_0000F000[];
 extern "C" undefined4 sub_DllPorocCase_00000884(...);
 extern "C" int sub_DllPorocCase_0000088C(...);
 extern "C" int sub_DllPorocCase_0000089C(...);
-extern int data_DllPorocCase_0000A9F4;
 static __forceinline void Step1(u8 *param_1, int iVar1, int iVar2, undefined4 uVar3, undefined4 uVar4, int *piVar6, int param_2_l) {
     int *piVar5;
     piVar5 = *(int **)(param_1 + 0x128);
@@ -51,7 +51,7 @@ extern "C" void sub_DllPorocCase_0000A928(u8 *param_1,int param_2)
     int *piVar5;
     int *piVar6;
     int param_2_l = param_2;
-    iVar1 = data_DllPorocCase_0000A9F4;
+    iVar1 = ((int)data_DllPorocCase_0000F000);
     Step1(param_1, iVar1, iVar2, uVar3, uVar4, piVar6, param_2_l);
 }
 

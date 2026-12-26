@@ -103,10 +103,8 @@ extern "C" s32 sub_DllBattle_0000CD58(u8 *arg0, s32 *arg1, u8 *arg2) {
         }
         sub_DllBattle_00078A54(M2C_FIELD(arg0, s32 *, 0xC8), temp_r7, (u16) M2C_FIELD(arg2_c, s32 *, 4));
         *arg1 += 1;
-        return 0;
+    } else if (sub_DllBattle_000789E8(M2C_FIELD(arg0, s32 *, 0xC8)) != 0) {
+        return 1;
     }
-    if (sub_DllBattle_000789E8(M2C_FIELD(arg0, s32 *, 0xC8)) == 0) {
-        return 0;
-    }
-    return 1;
+    return 0;
 }

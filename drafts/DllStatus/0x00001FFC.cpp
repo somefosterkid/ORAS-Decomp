@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllStatus:0x00001FFC sub_DllStatus_00001FFC
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -93,23 +92,19 @@ extern "C" s32 sub_DllStatus_000002A0(s32, s32, int);
 
 extern s32 data_DllStatus_00015530;
 
-static void sub_DllStatus_00001FFC_body(u8 *arg0, s32 k0) {
-    void *temp_r0;
-    s32 temp_r5;
-    u8 *temp_r0_2;
-    u8 *temp_r4;
-
-    temp_r4 = M2C_FIELD(arg0, u8 **, 0x18);
-    temp_r5 = data_DllStatus_00015530;
-    s32 temp_r5_s = temp_r5;
-    temp_r0 = sub_DllStatus_00000200(temp_r4, 0);
-    temp_r0_2 = sub_DllStatus_00000288(temp_r0, 0);
-    { s32 *at_0 = &M2C_FIELD(temp_r0_2, s32 *, 0x2C); *at_0 = (s32) M2C_FIELD(temp_r4, s32 *, 0xE4); }
-    M2C_FIELD(temp_r0_2, u8 *, 0xB7) = (M2C_FIELD(temp_r0_2, u8 *, 0xB7) & 0xCF);
-    sub_DllStatus_00000298(temp_r0, temp_r5, 1, sub_DllStatus_00000290(temp_r5_s, 1), k0);
-    sub_DllStatus_000002A0(M2C_FIELD(temp_r4, s32 *, 0x1CC), temp_r5_s, 1);
-}
-
 extern "C" void sub_DllStatus_00001FFC(u8 *arg0) {
-    sub_DllStatus_00001FFC_body(arg0, 0);
+    s32 *at_0;
+    s32 *temp_p = &data_DllStatus_00015530;
+    u8 *temp_r4 = M2C_FIELD(arg0, u8 **, 0x18);
+    s32 temp_r5 = *temp_p;
+    void *temp_r6 = sub_DllStatus_00000200(temp_r4, 0);
+    u8 *temp_r0_2 = sub_DllStatus_00000288(temp_r6, 0);
+    s32 temp_r7 = 0;
+    {
+        at_0 = &M2C_FIELD(temp_r0_2, s32 *, 0x2C);
+        *at_0 = (s32) M2C_FIELD(temp_r4, s32 *, 0xE4);
+    }
+    M2C_FIELD(temp_r0_2, u8 *, 0xB7) = (M2C_FIELD(temp_r0_2, u8 *, 0xB7) & 0xCF);
+    sub_DllStatus_00000298(temp_r6, temp_r5, 1, sub_DllStatus_00000290(temp_r5, 1), temp_r7);
+    sub_DllStatus_000002A0(M2C_FIELD(temp_r4, s32 *, 0x1CC), temp_r5, 1);
 }

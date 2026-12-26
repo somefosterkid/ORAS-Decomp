@@ -172,7 +172,8 @@ static s32 sub_DllBattle_00070C78_body(u8 *arg0, Unk_DllBattle_struct_00005E64_A
             }
         }
     }
-    return sub_DllBattle_0006DDDC(arg0_c, arg1, var_r5, 0);
+    Unk_DllBattle_struct_00005E64_A1 *arg1_s = arg1;
+    return sub_DllBattle_0006DDDC(arg0_c, arg1_s, var_r5, 0);
 }
 
 extern "C" s32 sub_DllBattle_00070C78(Unk_DllBattle_struct_00005E64_A1 * arg1, s32 arg2, u8 * arg0) {

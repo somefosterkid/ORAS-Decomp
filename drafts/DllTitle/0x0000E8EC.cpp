@@ -12,7 +12,6 @@ extern int data_DllTitle_0001E290;
 template <class P, class A0> static inline int ihvc_0(P p, A0 a0) { return (**(code **)*p)(p, a0); }
 template <class P, class A0, class A1> static inline int ihvc_8(P p, A0 a0, A1 a1) { return (**(code **)(*p + 8))(p, a0, a1); }
 static void sub_DllTitle_0000E8EC_body(undefined4 *param_1, u8 k0) {
-  undefined4 *param_1_s = param_1;
   undefined1 *puVar1;
   uint uVar2;
   uint uVar6;
@@ -53,10 +52,10 @@ static void sub_DllTitle_0000E8EC_body(undefined4 *param_1, u8 k0) {
       puVar4[2] = iVar5;
       *puVar4 = param_1[1];
       puVar4[1] = uVar6;
-      ((undefined4 * *)param_1_s)[1] = puVar4;
+      ((undefined4 * *)param_1)[1] = puVar4;
       puVar1 = (undefined1 *)puVar4[2];
-      ((undefined1 * *)param_1_s)[4] = puVar1 + uVar6 * 0x24;
-      ((undefined1 * *)param_1_s)[3] = puVar1 + 0x24;
+      ((undefined1 * *)param_1)[4] = puVar1 + uVar6 * 0x24;
+      ((undefined1 * *)param_1)[3] = puVar1 + 0x24;
     }
   }
   *(undefined4 *)(puVar1 + 4) = k0;
@@ -67,6 +66,6 @@ static void sub_DllTitle_0000E8EC_body(undefined4 *param_1, u8 k0) {
   return;
 }
 
-extern "C" void sub_DllTitle_0000E8EC(undefined4 *param_1) {
+extern "C" void sub_DllTitle_0000E8EC(s32 arg0, undefined4 *param_1) {
     sub_DllTitle_0000E8EC_body(param_1, 0);
 }

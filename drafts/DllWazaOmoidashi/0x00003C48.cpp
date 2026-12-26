@@ -148,9 +148,10 @@ extern "C" s32 sub_DllWazaOmoidashi_00003C48(Unk_DllWazaOmoidashi_vtable_00006B1
     f32 temp_s17;
     u8 *temp_r0_2;
     u8 *temp_r4;
+  Unk_DllField_vtable_00107604 * arg1_l = arg1;
     temp_s16 = M2C_FIELD(&arg4, f32 *, 0);
     temp_s17 = M2C_FIELD(&arg4, f32 *, 4);
-    temp_r0 = sub_DllWazaOmoidashi_000001A0(self, arg1, 0, 0);
+    { s32 ** rc = sub_DllWazaOmoidashi_000001A0(self, arg1_l, 0, 0); temp_r0 = rc; }
     *temp_r0 = &data_DllWazaOmoidashi_00006B14;
     temp_r0_2 = sub_DllWazaOmoidashi_00000630((u8 *)temp_r0 + 0x74);
     
@@ -161,7 +162,7 @@ extern "C" s32 sub_DllWazaOmoidashi_00003C48(Unk_DllWazaOmoidashi_vtable_00006B1
     u8 * temp_r4_in_self = temp_r4;
     M2C_FIELD(temp_r0_2, s32 *, -0x1C) = arg2;
     TwinHeld();
-    sub_DllWazaOmoidashi_000001F0(temp_r4, arg1, arg3, 1, &data_DllWazaOmoidashi_00008F7C, 5, &data_DllWazaOmoidashi_00006584, 1, 0xB, 1, 0, 8);
+    sub_DllWazaOmoidashi_000001F0(temp_r4, arg1_l, arg3, 1, &data_DllWazaOmoidashi_00008F7C, 5, &data_DllWazaOmoidashi_00006584, 1, 0xB, 1, 0, 8);
     sub_DllWazaOmoidashi_00000570(sub_DllWazaOmoidashi_00000268(temp_r4), 0, 0, 1, 1);
     sub_DllWazaOmoidashi_000001F8(M2C_FIELD(temp_r4, s32 *, 0x5C), 0, &data_DllWazaOmoidashi_0000659C, 5);
     sub_DllWazaOmoidashi_00003A50(temp_r4, arg6);

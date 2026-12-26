@@ -84,7 +84,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" s32 sub_DllSangoZukan_000185C4(u8 *arg0, u32 arg1, u32 arg2, s32 arg3, f32 *arg4) {
-    u8 *arg0_c = arg0;
     f32 *arg4_c = arg4;
     f32 temp_s1;
     f32 temp_s1_2;
@@ -96,19 +95,19 @@ extern "C" s32 sub_DllSangoZukan_000185C4(u8 *arg0, u32 arg1, u32 arg2, s32 arg3
     u16 temp_r4;
     u16 temp_r4_c;
     u16 temp_r5;
-    if (M2C_FIELD(arg0_c, u8 *, 0x30) == 0) {
+    if (M2C_FIELD(arg0, u8 *, 0x30) == 0) {
         return 0;
     }
-    temp_r5 = M2C_FIELD(arg0_c, u16 *, 0x24);
-    temp_r4 = M2C_FIELD(arg0_c, u16 *, 0x26);
+    temp_r5 = M2C_FIELD(arg0, u16 *, 0x24);
+    temp_r4 = M2C_FIELD(arg0, u16 *, 0x26);
     temp_r4_c = temp_r4;
     temp_s1 = 120.0f - (f32) arg2;
-    temp_s6 = (f32) M2C_FIELD(arg0_c, s16 *, 0x28);
-    temp_s4 = (f32) M2C_FIELD(arg0_c, s16 *, 0x2A);
+    temp_s6 = (f32) M2C_FIELD(arg0, s16 *, 0x28);
+    u8 *arg0_in1 = arg0;
+    temp_s4 = (f32) M2C_FIELD(arg0_in1, s16 *, 0x2A);
     u32 arg1_in = arg1;
     temp_s2 = (f32) arg1_in - 160.0f;
-    u16 temp_r5_in = temp_r5;
-    temp_s5 = (f32) temp_r5_in * 0.5f;
+    temp_s5 = (f32) temp_r5 * 0.5f;
     temp_s3 = (f32) temp_r4_c * 0.5f;
     if (!(arg3 != 0)) {
         if (!((temp_s6 - temp_s5) > temp_s2)) {
@@ -128,7 +127,7 @@ extern "C" s32 sub_DllSangoZukan_000185C4(u8 *arg0, u32 arg1, u32 arg2, s32 arg3
             goto block_16;
         }
     }
-    if (M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0x18), u8 *, 8) != 0) {
+    if (M2C_FIELD(M2C_FIELD(arg0_in1, u8 **, 0x18), u8 *, 8) != 0) {
         temp_s1_2 = (temp_s6 - temp_s5) + 8.0f;
         if (temp_s1_2 > temp_s2) {
         } else {

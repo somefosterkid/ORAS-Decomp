@@ -53,6 +53,7 @@ static __forceinline s32 GetDir(Unk_DllHologramMail_2210_Self *self, s32 mode, u
     }
 }
 extern "C" s32 sub_DllHologramMail_00002210(Unk_DllHologramMail_2210_Self *self, s32 mode, u8 id0, u8 id1, u8 id2, u8 id3) {
+    Unk_DllHologramMail_2210_Self *self_s = self;
     s32 i;
     bool done;
     Unk_DllHologramMail_this_000060F0 *item;
@@ -65,9 +66,9 @@ extern "C" s32 sub_DllHologramMail_00002210(Unk_DllHologramMail_2210_Self *self,
     ids[3] = id3;
     Unk_DllHologramMail_this_000060F0 *items[4] = { 0 };
     for (i = 0; i < 4; i++) {
-        items[i] = self->m_8C->Find(ids[i]);
+        items[i] = self_s->m_8C->Find(ids[i]);
     }
-    switch (self->m_98) {
+    switch (self_s->m_98) {
     case 0:
         for (i = 0; i < 4; i++) {
             if (items[i] != 0) {

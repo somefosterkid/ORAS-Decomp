@@ -48,8 +48,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -97,11 +95,11 @@ static inline void TwinHeld(u8 * arg0, s32 temp_r0, u16 var_r0, int kHeld)
         }
 }
 
-extern "C" void sub_main_00397D78(u8 *arg0) {
+extern "C" void sub_main_00397D78(u8 *arg0, int unused_g6) {
     s32 temp_r0;
     u16 var_r0;
 
-    if ((ihget_ub_main_00397D78_0_c(arg0) != 0) && (temp_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x5C)(arg0), (temp_r0 >= 0))) {
+    if ((ihget_ub_main_00397D78_0_c(arg0) != 0) && (temp_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, int), 0x5C)(arg0, unused_g6), (temp_r0 >= 0))) {
         TwinHeld(arg0, temp_r0, var_r0, 65535);
     }
 }

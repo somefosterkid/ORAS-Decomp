@@ -28,24 +28,39 @@ static __forceinline const Unk_PlaceBox_003CE064 *GetBox(const Unk_PlaceEvent_00
 
 extern "C" void sub_main_003CE064(const Unk_PlaceEvent_003CE064 *event, Unk_PlaceFrame_003C7364 *out)
 {
-    const Unk_PlaceEvent_003CE064 *event_c = event;
-    if (event_c->m_06 != 0) {
+    event = event;
+    s32 h8 = event->m_06;
+    if (h8 != 0) {
         Unk_PlacePos pos;
-        sub_main_003CDCE8(event_c, &pos);
+        sub_main_003CDCE8(event, &pos);
         out->m_0 = 1;
-        SetPos(&out->m_pos, 0xFFFFFFFF, 9);
-        out->m_front = Vec3Init(1.0f, 1.0f, 1.0f);
-        out->m_up = Vec3Init(1.0f, 1.0f, 1.0f);
+        s32 h1 = 0xFFFFFFFF;
+        u8 h5 = 9;
+        SetPos(&out->m_pos, h1, h5);
+        f32 h0 = 1.0f;
+        f32 h7 = 1.0f;
+        f32 h15 = 1.0f;
+        out->m_front = Vec3Init(h7, 1.0f, h15);
+        f32 h12 = 1.0f;
+        out->m_up = Vec3Init(h12, h0, 1.0f);
         out->m_pos = pos;
     } else {
-        const Unk_PlaceBox_003CE064 *box = GetBox(event_c);
+        const Unk_PlaceBox_003CE064 *box = GetBox(event);
         Vec3 v;
-        v.x = (f32)(box->m_x - 9);
-        v.y = (f32)box->m_y;
-        v.z = (f32)(box->m_z - 9);
-        v.x += 18.0f * (f32)box->m_width * 0.5f;
+        s16 h10 = box->m_x;
+        f32 h2 = 18.0f;
+        s32 h14 = h10 - 9;
         Unk_PlaceFrame_003C7364 * arg1_0 = out;
-        v.z += 18.0f * (f32)box->m_depth * 0.5f;
+        f32 h11 = 18.0f;
+        v.x = (f32)(h14);
+        v.y = (f32)box->m_y;
+        s32 h13 = box->m_z - 9;
+        v.z = (f32)(h13);
+        f32 h3 = (f32)box->m_width;
+        v.x += h3 * h2 * 0.5f;
+        f32 h6 = h11 * (f32)box->m_depth;
+        f32 h4 = 0.5f;
+        v.z += (h6) * h4;
         sub_main_0012C4B8(arg1_0, &v);
     }
 }

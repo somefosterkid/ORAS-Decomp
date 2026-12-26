@@ -63,32 +63,38 @@ extern "C" undefined4 sub_main_0040AE08(int *param_1,Unk_main_vtable_005DAE24 *p
     Unk_main_vtable_005DAE24 *param_2_c = param_2;
     *param_1 = (int)param_2_c;
     param_1[1] = param_3;
-    if (param_2_c != (Unk_main_vtable_005DAE24 *)0x0 && param_3 != 0) {
-        if (param_3 < (param_5 + param_4 * 0x10 + 0x37U & 0xffffffe0)) {
-            return 0;
-        }
-        uint a_97 = param_3;
-        sub_main_0015EBE0(param_2_c,a_97);
-        undefined4 * puVar3 = (undefined4 *)*param_1;
-        undefined4 uVar1 = ((undefined4)0xE0855000);
-        puVar3[2] = 0;
-        puVar3[3] = 0;
-        puVar3[4] = 0;
-        puVar3[5] = 0;
-        undefined4 uVar2 = ((undefined4)0xE3550078);
-        puVar3[1] = uVar2;
-        *puVar3 = uVar1;
-        *(u16 *)(puVar3 + 2) = (u16)param_4;
-        *(u16 *)((int)puVar3 + 0x16) = (u16)param_5 + 0x18;
-        int iVar4 = 0;
-        while (iVar4 < param_4) {
-            puVar3 = (undefined4 *)(*param_1 + (uint)*(ushort *)(*param_1 + 0x16) + iVar4 * 0x10);
-            *puVar3 = 0;
-            iVar4 = iVar4 + 1;
-            puVar3[1] = 0;
-            puVar3[2] = 0;
-            puVar3[3] = 0x800000;
-        }
+    switch (param_3) {
+    case 0:
+        return 1;
+    }
+    if (param_2_c == (Unk_main_vtable_005DAE24 *)0x0) {
+        return 1;
+    }
+    if (param_3 < (param_5 + param_4 * 0x10 + 0x37U & 0xffffffe0)) {
+        return 0;
+    }
+    uint a_97 = param_3;
+    sub_main_0015EBE0(param_2_c,a_97);
+    undefined4 * puVar3 = (undefined4 *)*param_1;
+    undefined4 uVar1 = ((undefined4)0x50495430);
+    s32 kept1 = 0;
+    puVar3[2] = 0;
+    puVar3[3] = kept1;
+    puVar3[4] = kept1;
+    puVar3[5] = kept1;
+    undefined4 uVar2 = ((undefined4)0xE3550078);
+    puVar3[1] = uVar2;
+    *puVar3 = uVar1;
+    *(u16 *)(puVar3 + 2) = (u16)param_4;
+    *(u16 *)((int)puVar3 + 0x16) = (u16)param_5 + 0x18;
+    int iVar4 = kept1;
+    while (iVar4 < param_4) {
+        puVar3 = (undefined4 *)(*param_1 + (uint)*(ushort *)(*param_1 + 0x16) + iVar4 * 0x10);
+        *puVar3 = kept1;
+        iVar4 = iVar4 + 1;
+        puVar3[1] = kept1;
+        puVar3[2] = kept1;
+        puVar3[3] = 0x800000;
     }
     return 1;
 }

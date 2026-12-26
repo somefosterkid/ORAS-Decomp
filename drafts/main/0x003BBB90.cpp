@@ -97,13 +97,14 @@ extern "C" u8 *sub_main_003BBB90(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     u8 *ret;
     u8 *obj;
     u8 *tail;
-    s32 arg3_in = arg3;
+    
     self = sub_main_003BD310(arg0);
     u8 *part = self + 0x10;
     M2C_FIELD(part, const s32 **, 0x0) = data_005DE994;
-    M2C_FIELD(part, const s32 **, 0x4) = data_005B977C;
+    const s32 *table1 = data_005B977C;
+    M2C_FIELD(part, const s32 **, 0x4) = table1;
     M2C_FIELD(self, const s32 **, 0) = data_005DEBE8;
-    ret = sub_main_003B80D0(self + 0x18, self, data_005B977C);
+    ret = sub_main_003B80D0(self + 0x18, self, table1);
     obj = ret - 0x18;
     {
         s32 *at_3 = &M2C_FIELD(ret, s32 *, 0x38);
@@ -123,7 +124,7 @@ extern "C" u8 *sub_main_003BBB90(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     M2C_FIELD(obj_in, s32 *, 0x6C) = 0x7FFFFFFF;
     {
         s32 *rt_3 = &M2C_FIELD(obj_in, s32 *, 0x70);
-        rt_3[0] = arg3_in;
+        rt_3[0] = arg3;
         rt_3[1] = 1;
     }
     M2C_FIELD(obj_in, s32 **, 0x78) = arg2;

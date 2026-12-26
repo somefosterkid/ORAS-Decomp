@@ -11,20 +11,19 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllContest_0000E9E8(int *param_1)
 {
   uint uVar1;
-  float fVar2;
   float auStack_28 [3];
   int iStack_1c;
-  
   uVar1 = 0;
   if (0 < param_1[0xb2]) {
-    fVar2 = -1.0f;
+    const float fZero = 0.0f;
+    const float fNeg = -1.0f;
     do {
       (**(code **)(*param_1 + 0x138))(param_1,uVar1 & 0xff,auStack_28,&iStack_1c);
       (**(code **)(*(int *)param_1[uVar1 + 0x40] + 0xc))((int *)param_1[uVar1 + 0x40],auStack_28);
-      (**(int (**)(int *, f32, f32, f32))(*(int *)param_1[uVar1 + 0x40] + 0x1c))((int *)param_1[uVar1 + 0x40], 0.0f, 0.0f, 0.0f);
+      (**(int (**)(int *, f32, f32, f32))(*(int *)param_1[uVar1 + 0x40] + 0x1c))((int *)param_1[uVar1 + 0x40], fZero, fZero, fZero);
       (**(int (**)(int *, float))(*(int *)param_1[uVar1 + 0x40] + 0x60))((int *)param_1[uVar1 + 0x40], (float)iStack_1c);
       if (param_1[uVar1 + 0x55] != 0) {
-        auStack_28[1] = fVar2;
+        auStack_28[1] = fNeg;
         (**(code **)(*(int *)param_1[uVar1 + 0x55] + 0xc))((int *)param_1[uVar1 + 0x55],auStack_28);
         (**(int (**)(int *, float))(*(int *)param_1[uVar1 + 0x55] + 0x60))((int *)param_1[uVar1 + 0x55], (float)(iStack_1c + 0xb4));
       }
@@ -33,4 +32,3 @@ extern "C" void sub_DllContest_0000E9E8(int *param_1)
   }
   return;
 }
-

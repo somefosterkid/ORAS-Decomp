@@ -120,7 +120,7 @@ extern "C" void sub_DllBattle_0005DAB4(u8 *arg0, s32 arg1) {
     if (var_r0 != 0) {
         const s32 &kind = 3;
         sub_DllBattle_000004E0(M2C_FIELD(temp_r4, s32 *, 0x14), kind);
-        sub_DllBattle_00000500(M2C_FIELD(temp_r4, s32 *, 0x14), 1, 0);
+        { s32 one = 1; s32 zero = 0; sub_DllBattle_00000500(M2C_FIELD(temp_r4, s32 *, 0x14), one, zero); }
         Play(temp_r4, 1);
         return;
     }

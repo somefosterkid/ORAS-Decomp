@@ -82,18 +82,19 @@ typedef s64 M2C_UNK64;
 
 extern "C" u8 *sub_DllFieldEventSecretBaseMyBasePc_00000248(int, s32);
 
+extern "C" u8 data_DllFieldEventSecretBaseMyBasePc_00007408[];
 //! DllFieldEventSecretBaseMyBasePc:0x000021B8 sub_DllFieldEventSecretBaseMyBasePc_000021B8
-extern "C" void sub_DllFieldEventSecretBaseMyBasePc_000021B8(u8 *arg0) {
+extern "C" void sub_DllFieldEventSecretBaseMyBasePc_000021B8(u8 *arg0)
+{
     u8 *temp_r0;
-
     temp_r0 = sub_DllFieldEventSecretBaseMyBasePc_00000248(0x288, M2C_FIELD(arg0, s32 *, 0x78));
     if (temp_r0 != 0) {
-        M2C_FIELD(temp_r0, s32 *, 0) = 0x7408;
+        M2C_FIELD(temp_r0, u8 **, 0) = ((u8 *) data_DllFieldEventSecretBaseMyBasePc_00007408);
         M2C_FIELD(temp_r0, u8 **, 4) = arg0;
         M2C_FIELD(temp_r0, s8 *, 8) = 0;
         M2C_FIELD(temp_r0, s8 *, 9) = 0;
         M2C_FIELD(temp_r0, s32 *, 0xC) = 0xAE;
-        u8* a_97 = temp_r0;
+        u8 *a_97 = temp_r0;
         M2C_FIELD(a_97, f32 *, 0x10) = 0.0f;
         M2C_FIELD(temp_r0, s8 *, 0x14) = 0;
         M2C_FIELD(temp_r0, s32 *, 0x18) = 0;

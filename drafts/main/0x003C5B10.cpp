@@ -22,7 +22,8 @@ static __forceinline void SetPixel(const Unk_Image_003C5B10 *img, const Unk_Pixe
 }
 
 extern "C" void sub_main_003C5B10(Unk_Image_003C5B10 *dst, Unk_ImageArea_003C5B10 *src, s32 mode) {
-    if (mode != 1) {
+  s32 mode_l = mode;
+    if (mode_l != 1) {
         sub_00126174(0, 0, 0);
     }
     Unk_PixelDesc_003C5804 dstDesc;

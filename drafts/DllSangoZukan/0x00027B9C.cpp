@@ -155,6 +155,6 @@ extern "C" s32 sub_DllSangoZukan_00027B9C(Unk_DllSangoZukan_vtable_0003119C *arg
     s32 temp_r6_c_c = temp_r6_c;
     Step1(rt_6, k5b, temp_r8, temp_r0, var_r0_2, temp_r6_c_c);
     temp_r0_2 = arg0->m_4 + 1;
-    arg0->m_4 = (temp_r0_2 + (((u32) MULTU_HI(0xAAAAAAAB, temp_r0_2) >> 3) * -0xC));
+    arg0->m_4 = (((u32) temp_r0_2 % 12U));
     return 1;
 }

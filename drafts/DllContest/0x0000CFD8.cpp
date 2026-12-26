@@ -10,26 +10,27 @@ extern "C" s32 sub_DllContest_00000238(void*, u32, void*);
 extern "C" void sub_DllContest_00000248(void*, void*, u32);
 extern "C" void sub_DllContest_0000A134(Unk_ContestStepTask*, u32, u32, s32);
 extern "C" void sub_DllContest_0000A244(Unk_ContestStepTask*, int, u32, u32);
-extern "C" void sub_DllContest_0000A308(Unk_DllContestUi*, u8, s32, f32);
+extern "C" void sub_DllContest_0000A308(Unk_DllContestUi*, u8, f32, s32);
 extern "C" void sub_DllContest_0000A408(Unk_DllContestUi*, u8, s32);
 extern "C" void sub_DllContest_0000B3B0(Unk_DllContestUi*, u8, s32);
 extern "C" u32 sub_DllContest_0000B4D8(Unk_DllContestUi*);
 
-static inline u8 TypeOf(Unk_ContestEntry* table, u16 move) {
+static inline u8 TypeOf(u16 move, Unk_ContestEntry* table) {
   Unk_ContestEntry* e = &table[move - 1];
   return e->m_3;
 }
 
 // True when the two recorded moves have the same type.
-static inline bool SameType(Unk_ContestStepTask* t, u32 a, u32 b) {
+static inline bool SameType(u32 b, u32 a, Unk_ContestStepTask* t) {
     u16 move = t->m_78[a].m_move;
     u16 prev = t->m_78[b].m_prevMove;
     Unk_ContestEntry* table = t->m_4->m_38->m_8;
-    return move != 0 && prev != 0 && TypeOf(table, move) == TypeOf(table, prev);
+    return move != 0 && prev != 0 && TypeOf(move, table) == TypeOf(prev, table);
 }
 
 extern "C" int sub_DllContest_0000CFD8(Unk_ContestStepTask* t, s32 bonus) {
-    Unk_ContestStepTask*t_c = t;
+    Unk_ContestStepTask*t_c2 = t;
+    Unk_ContestStepTask*t_c = t_c2;
     s32 points;
     u32 i;
     Unk_ContestStepEntry*e;
@@ -41,7 +42,7 @@ extern "C" int sub_DllContest_0000CFD8(Unk_ContestStepTask* t, s32 bonus) {
     switch (t_c->m_step) {
     case 0:
         const u8* v_7090 = t_c->m_70;
-        if (t_c->m_54 != *t_c->m_70) {
+        if (*t_c->m_70 != t_c->m_54) {
             for (i = 0; i < t_c->m_count; i++) {
                 e = &t_c->m_74[t_c->m_68->m_CE9[t_c->m_first + i]];
                 Unk_ContestStepEntry * e_in = e;
@@ -49,7 +50,7 @@ extern "C" int sub_DllContest_0000CFD8(Unk_ContestStepTask* t, s32 bonus) {
                     sub_DllContest_0000A408(t_c->m_6C, data_DllContest_00014000.m_slot[t_c->m_base + i], 1);
                     s32 k = 3;
                     f32 k_2 = 1.0f;
-                    sub_DllContest_0000A308(t_c->m_6C, data_DllContest_00014000.m_slot[t_c->m_base + i], k, k_2);
+                    sub_DllContest_0000A308(t_c->m_6C, data_DllContest_00014000.m_slot[t_c->m_base + i], k_2, k);
                     t_c->m_58 = 1;
                 }
             }
@@ -77,14 +78,16 @@ extern "C" int sub_DllContest_0000CFD8(Unk_ContestStepTask* t, s32 bonus) {
                     entry_in = entry;
                     if (!(e->m_flags & 0x14c)) {
                         points = t_c->m_points;
-                        if (SameType(t_c, t_c->m_20, entry_in)) {
+                        if (SameType(entry_in, t_c->m_20, t_c)) {
                             points = bonus;
                         }
                         if (e->m_flags & 1) {
-                            sub_DllContest_0000A244(t_c, -(points * 2), t_c->m_base + i, entry_in);
+                            u32 arg1_3 = entry_in;
+                            sub_DllContest_0000A244(t_c, -(points * 2), t_c->m_base + i, arg1_3);
                         } else {
                             points_in = points;
-                            sub_DllContest_0000A244(t_c, -points_in, t_c->m_base + i, entry_in);
+                            Unk_ContestStepTask * arg2_0 = t_c;
+                            sub_DllContest_0000A244(arg2_0, -points_in, t_c->m_base + i, entry_in);
                         }
                     }
                 }

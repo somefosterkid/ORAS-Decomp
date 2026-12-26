@@ -86,9 +86,10 @@ static inline void GetPressed(Unk_DllBoxSlot *slot, u16 *tray, u16 *pos) {
 }
 
 static inline void ShowName(Unk_DllBoxMenu *self, u32 mode) {
+    Unk_DllBoxMenu *self_s = self;
     Unk_DllBoxSlot *slot = self->m_50->m_04;
     u32 r = sub_DllBox_00012334(slot, sub_DllBox_000001E0(slot->m_1c));
-    sub_DllBox_000122D0(self, 1, mode, r);
+    sub_DllBox_000122D0(self_s, 1, mode, r);
 }
 
 static inline u32 SetBoxName(Unk_DllBoxSlot *slot, s32 pos) {
@@ -133,9 +134,9 @@ static inline s32 Fits(u32 r, u32 kind, Unk_DllBoxHeld *held) {
 }
 
 extern "C" s32 sub_DllBox_00013D0C(Unk_DllBoxMenu *self) {
+    s32 kept = 1;
     Unk_DllBoxMenuCursor *c = &self->m_04;
     Unk_DllBoxMenuView *view = self->m_50;
-    s32 kept = 1;
     u16 tray;
     u16 pos;
     switch (view->m_558) {
@@ -326,7 +327,9 @@ extern "C" s32 sub_DllBox_00013D0C(Unk_DllBoxMenu *self) {
                     view->m_558 = 0;
                     return 0x51;
                 }
-                ResetHeld(self, view, c);
+                Unk_DllBoxMenu * arg4_0 = self;
+                Unk_DllBoxMenuCursor * arg4_2 = c;
+                ResetHeld(arg4_0, view, arg4_2);
                 break;
             }
         }

@@ -246,8 +246,8 @@ sw0_12:
     sub_DllBox_0000FE38(arg0, 1);
     return sub_DllBox_0000FDC0(arg0, temp_r4_2, M2C_FIELD(temp_r5, s16 *, 0x20), 0x29, 1);
 sw0_13:
-    st = 0x29;
     sub_DllBox_000177F0(arg0, M2C_FIELD(temp_r5, s16 *, 0x20), sub_DllBox_000001E0(M2C_FIELD(M2C_FIELD(temp_r4_3, u8 **, 4), s32 *, 0x1C)));
+    st = 0x29;
     temp_r4_6 = M2C_FIELD(temp_r4_3, u8 **, 4);
     sub_DllBox_000111F8(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), s32 *, 0), sub_DllBox_00012334(temp_r4_6, sub_DllBox_000001E0(M2C_FIELD(temp_r4_6, s32 *, 0x1C))));
     sub_DllBox_000001D0(0x60004, 0, -1, 0);

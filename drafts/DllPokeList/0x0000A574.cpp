@@ -113,9 +113,11 @@ static __forceinline s32 SlotFromCode(const u32 &code)
 static __forceinline void RefreshSlot(Unk_DllPokeList_SelectCursor *c, PokeListPageState *state, const s32 &slot)
 {
     if (sub_DllPokeList_0000052C(M2C_FIELD(M2C_FIELD(c->m_24, u8 **, 0x3C), void **, 0x54), 0) != 0) {
-        PokeListWork *work = c->m_24;
+        
         u32 i = static_cast<u8>(slot);
-        if (i >= 8) {
+        
+PokeListWork *work = c->m_24;
+if (i >= 8) {
             sub_DllPokeList_00000264(0, 0, 0);
             i = 0;
         }
@@ -129,13 +131,13 @@ extern "C" s32 sub_DllPokeList_0000A574(Unk_DllPokeList_SelectCursor *m) {
     s32 slot;
     s32 slot_c;
     PokeListPageState *state;
-    u8 *view;
+    f32 *dst;
     s32 kept;
     PokeListWork *work;
     u8 selected;
     f32 x;
     f32 y;
-    f32 *dst;
+    u8 *view;
     switch (m->m_40) {
     case 0:
         PokeListOpen(m, data_DllPokeList_00012000.m_3d0);
@@ -158,7 +160,7 @@ extern "C" s32 sub_DllPokeList_0000A574(Unk_DllPokeList_SelectCursor *m) {
             slot = SlotFromCode(M2C_FIELD(m, u32 *, 0x48) & 0xFF);
             RefreshSlot(m, state, slot);
             if (sub_DllPokeList_00000534(M2C_FIELD(M2C_FIELD(m->m_24, u8 **, 0x3C), void **, 0x54), 0) != 0) {
-                view = M2C_FIELD(m->m_24, u8 **, 0x3C);
+                { u8 * rc = M2C_FIELD(m->m_24, u8 **, 0x3C); view = rc; }
                 sub_DllPokeList_0000053C(M2C_FIELD(view, void **, 0x54), 0);
                 sub_DllPokeList_00000544(M2C_FIELD(view, void **, 0x54), 0);
                 sub_DllPokeList_0000054C(0, sub_DllPokeList_00009A60(state, static_cast<u8>(slot)), 0, 0);
@@ -202,9 +204,22 @@ extern "C" s32 sub_DllPokeList_0000A574(Unk_DllPokeList_SelectCursor *m) {
         {
             state = m->m_1c;
             slot = SlotFromCode(M2C_FIELD(m, u32 *, 0x48) >> 8);
-            RefreshSlot(m, state, slot);
+            {
+    if (sub_DllPokeList_0000052C(M2C_FIELD(M2C_FIELD(m->m_24, u8 **, 0x3C), void **, 0x54), 0) != 0) {
+        
+        u32 i = static_cast<u8>(slot);
+        
+PokeListWork *work = m->m_24;
+if (i >= 8) {
+            sub_DllPokeList_00000264(0, 0, 0);
+            i = 0;
+        }
+        u8 page = M2C_FIELD(state, u8 *, i + 0x43);
+        sub_DllPokeList_00009164(M2C_FIELD(work, void **, 0x3C), page, sub_DllPokeList_00009A10(M2C_FIELD(work, void **, 4), page));
+    }
+            }
             if (sub_DllPokeList_00000534(M2C_FIELD(M2C_FIELD(m->m_24, u8 **, 0x3C), void **, 0x54), 0) != 0) {
-                view = M2C_FIELD(m->m_24, u8 **, 0x3C);
+                { u8 * rc = M2C_FIELD(m->m_24, u8 **, 0x3C); view = rc; }
                 sub_DllPokeList_0000053C(M2C_FIELD(view, void **, 0x54), 0);
                 sub_DllPokeList_00000544(M2C_FIELD(view, void **, 0x54), 0);
                 sub_DllPokeList_0000054C(0, sub_DllPokeList_00009A60(state, static_cast<u8>(slot)), 0, 0);

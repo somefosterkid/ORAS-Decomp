@@ -86,13 +86,14 @@ static __forceinline void ClearSlot(u8 *arg1, u32 i) {
     (arg1 + 0xB4)[i] = 0;
 }
 extern "C" void sub_DllBattle_0006565C(Unk_DllBattle_BtlSetup *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+    u8 *arg1_s = arg1;
     u8 temp_r7 = M2C_FIELD(arg1, u8 *, 0x19);
     u32 i = 1;
     for (;;) {
         ClearSlot(arg1, i);
         if ((u16)i == 2) {
-            M2C_FIELD(arg1, s32 *, 0x40) = 0;
-            M2C_FIELD(arg1, u8 *, 0xBD) = 0;
+            M2C_FIELD(arg1_s, s32 *, 0x40) = 0;
+            M2C_FIELD(arg1_s, u8 *, 0xBD) = 0;
         }
         i++;
         if (i >= 6) break;

@@ -122,10 +122,7 @@ extern "C" s32 sub_DllField_00019E20(Unk_DllField_vtable_00107254 *self, void *o
     if (self->m_15 != 3 && self->m_15 != 0) {
         return 0;
     }
-    if (self->m_24 != 0 && self->m_24 != 3 && self->m_24 != 0xC) {
-        return 0;
-    }
-    if (actor == 0) {
+    if ((self->m_24 != 0 && self->m_24 != 3 && self->m_24 != 0xC) || actor == 0) {
         return 0;
     }
     FieldMoveQuery query;
@@ -142,10 +139,7 @@ extern "C" s32 sub_DllField_00019E20(Unk_DllField_vtable_00107254 *self, void *o
     default:
         return 0;
     }
-    if (!sub_DllField_00000DE8(sub_DllField_00000C00(self->m_c))) {
-        return 0;
-    }
-    if (!sub_DllField_00000DF0(actor)) {
+    if (!sub_DllField_00000DE8(sub_DllField_00000C00(self->m_c)) || !sub_DllField_00000DF0(actor)) {
         return 0;
     }
     Unk_DllField_0009224C dir;
@@ -169,10 +163,7 @@ extern "C" s32 sub_DllField_00019E20(Unk_DllField_vtable_00107254 *self, void *o
     SetVec(diff, target.x - diff.x, target.y - diff.y, target.z - diff.z);
     Unk_DllField_vtable_00107254 * self_in = self;
     sub_DllField_0009224C(&diff, &diff);
-    if (Abs(Dot(dir, diff)) > 0.56f) {
-        return 0;
-    }
-    if (!(Abs(Dot(selfDir, diff)) > 0.8f)) {
+    if (Abs(Dot(dir, diff)) > 0.56f || !(Abs(Dot(selfDir, diff)) > 0.8f)) {
         return 0;
     }
     s32 kind = GetKind(id);

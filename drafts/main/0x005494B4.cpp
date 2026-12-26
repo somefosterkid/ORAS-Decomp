@@ -20,9 +20,10 @@ static inline const nw_CurveKeyFS* LastKey(const Curve* p) {
 }
 
 static inline void SetCubic(Segment* seg, const f32 &t0, f32 t1, f32 v0, f32 v1, f32 slope0, f32 slope1) {
+    f32 t1_s = t1;
     seg->m_start = t0;
     seg->m_end = t1;
-    f32 dt = t1 - t0;
+    f32 dt = t1_s - t0;
     f32 dv = v0 - v1;
     f32 inv = 1.0f / dt;
     f32 dv_in = dv;

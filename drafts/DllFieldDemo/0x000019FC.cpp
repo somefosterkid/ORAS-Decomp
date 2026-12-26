@@ -28,8 +28,10 @@ extern "C" s32 data_005A5704;
 extern "C" s32 data_005A5708;
 extern "C" s32 data_005A570C;
 
+static __forceinline void Part1(Vec3 *const &obj1, f32 kept1_1) { obj1-> x = kept1_1 ; obj1-> y = kept1_1 ; obj1-> z = 800.0f ; }
 extern "C" void sub_DllFieldDemo_000019FC(Unk_DllFieldDemo_this_0000084C *self, IntroArgs *args)
 {
+    DemoDesc desc;
     void *mem = sub_DllFieldDemo_00000188(sizeof(IntroScene), args->m_heap);
     IntroScene *scene = static_cast<IntroScene *>(mem);
     if (mem != 0) {
@@ -38,10 +40,8 @@ extern "C" void sub_DllFieldDemo_000019FC(Unk_DllFieldDemo_this_0000084C *self, 
     self->m_C = scene;
     sub_DllFieldDemo_00000490(scene, args, 0);
     sub_DllFieldDemo_0000084C(self, args);
-    DemoDesc desc = data_DllFieldDemo_00003000.desc;
-    desc.cam.pos.x = 0.0f;
-    desc.cam.pos.y = 0.0f;
-    desc.cam.pos.z = 800.0f;
+    desc = data_DllFieldDemo_00003000.desc;
+    Part1(&desc.cam.pos, 0.0f);
     desc.cam.tgt.x = 0.0f;
     desc.cam.tgt.y = 0.0f;
     desc.cam.tgt.z = 0.0f;
@@ -49,7 +49,11 @@ extern "C" void sub_DllFieldDemo_000019FC(Unk_DllFieldDemo_this_0000084C *self, 
     desc.opt.m_8 = data_005A5704;
     desc.opt.m_C = data_005A5708;
     desc.opt.m_10 = data_005A570C != 0;
-    sub_DllFieldDemo_00000498(self->m_C, args, 1, &desc, 0, 0);
+    {
+        s32 arg1_2 = 1;
+        DemoDesc * arg2_3 = &desc;
+        sub_DllFieldDemo_00000498(self->m_C, args, arg1_2, arg2_3, 0, 0);
+    }
     IntroScene *cur = self->m_C;
     self->m_2C = cur->m_8;
     sub_DllFieldDemo_000004A0(cur, args, 0x14);

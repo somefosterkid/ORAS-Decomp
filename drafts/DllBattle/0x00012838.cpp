@@ -41,7 +41,8 @@ extern "C" s32 sub_DllBattle_00012838(Unk_DllBattle_00012838_Self *self, s32 *st
                 sub_DllBattle_000003A8(0, 0, 0);
             }
             if (*obj->m_0 == 0) {
-                self->SetProc(data_DllBattle_000DB258[31]);
+                Unk_00011FD4_Pair held1 = data_DllBattle_000DB258[31];
+                self->SetProc(held1);
             } else {
                 ctx = self->m_4C;
                 item = GetItem(ctx->m_8->m_lists[ctx->m_4->m_815], 0);

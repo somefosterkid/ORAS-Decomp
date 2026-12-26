@@ -86,7 +86,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" s32 sub_DllBoxSearch_00000188(s32);
 extern "C" s32 sub_DllBoxSearch_00000190(...);
 extern "C" s32 sub_DllBoxSearch_00000198(void* a, u32 b, u32 c, u32 d);
-extern "C" s32 sub_DllBoxSearch_000001A0(s32, Vec4 *, s32 *);
+extern "C" s32 sub_DllBoxSearch_000001A0(s32, Vec4 *);
 extern "C" s32 sub_DllBoxSearch_000001A8(int, int);
 extern "C" s32 sub_DllBoxSearch_000009E0(u8 *, s32, s32, s32);
 extern "C" s32 sub_DllBoxSearch_0000314C(...);
@@ -105,30 +105,28 @@ static __forceinline void Finish(u8 *arg0, const s32 next) {
         sp0.y = 0.0f;
         M2C_FIELD(&sp0.z, f32 *, 0) = 0.0f;
         M2C_FIELD(&sp0.z, f32 *, 4) = 1.0f;
-        sub_DllBoxSearch_000001A0(2, &sp0, (s32 *)(&sp0.z));
+        sub_DllBoxSearch_000001A0(2, &sp0);
         sub_DllBoxSearch_000001A8(2, 8);
         M2C_FIELD(arg0, s32 *, 0x20) = next;
 }
+static __forceinline void Part1(const s32 *b_s_1, u8 *obj1, const s32 *b_1) { u32 var_r4; const s32 * c = b_s_1 - 13 ; for ( var_r4 = 0 ; var_r4 < 0xDU ; var_r4 ++ ) { sub_DllBoxSearch_00000190 ( M2C_FIELD ( obj1 , s32 * , 4 ) , c [ var_r4 ] , b_1 [ var_r4 ] , data_DllBoxSearch_00006388 [ var_r4 ] ) ; } }
 extern "C" s32 sub_DllBoxSearch_000005DC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_r8; s32 *temp_r8_p;
+    s32 temp_r8;
+    s32 *temp_r8_p;
     s32 var_r0;
     u32 var_r4;
     u8 *temp_r4;
     u8 *temp_r4_2;
     u8 *temp_r5;
-
     if (M2C_FIELD(arg0, u8 ***, 0x28) == 0) {
         sub_DllBoxSearch_000009E0(arg0, arg1, arg2, arg3);
     }
     var_r0 = sub_DllBoxSearch_00000188(M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x28), s32 *, 4));
     if (var_r0 != 0) {
         temp_r5 = *M2C_FIELD(arg0, u8 ***, 0x28);
-        const s32 *a = data_DllBoxSearch_00006388;
-        const s32 *b = a - 13;
-        const s32 *c = b - 13;
-        for (var_r4 = 0; var_r4 < 0xDU; var_r4++) {
-            sub_DllBoxSearch_00000190(M2C_FIELD(temp_r5, s32 *, 4), c[var_r4], b[var_r4], a[var_r4]);
-        }
+        const s32 *b = data_DllBoxSearch_00006388 - 13;
+        const s32 *b_s = b;
+        Part1(b_s, temp_r5, b);
         temp_r4 = *M2C_FIELD(arg0, u8 ***, 0x28);
         sub_DllBoxSearch_00000198(M2C_FIELD(temp_r4, void **, 4), 0, 0x107, 0);
         sub_DllBoxSearch_00000198(M2C_FIELD(temp_r4, void **, 4), 0, 0x11A, 0);

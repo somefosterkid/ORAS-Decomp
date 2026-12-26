@@ -94,10 +94,11 @@ static __forceinline u8 * Step1(u8 *arg0, s32 var_r1, u32 temp_r6, u32 newhead, 
             M2C_FIELD(arg0, u32 *, 0x14) = newhead;
             len = temp_r6;
             temp_r4 = arg0 + 0x2C;
-            temp_r5 = M2C_FIELD(temp_r4, u32 *, 8);
+    u8 *temp_r4_s = temp_r4;
+            temp_r5 = M2C_FIELD(temp_r4_s, u32 *, 8);
             start = var_r1;
             if (temp_r6 > temp_r5) {
-                sub_DllTitle_000116FC(temp_r4, start, temp_r5);
+                sub_DllTitle_000116FC(temp_r4_s, start, temp_r5);
                 len = temp_r6 - temp_r5;
                 start = 0;
             }

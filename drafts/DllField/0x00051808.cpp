@@ -18,20 +18,21 @@ extern "C" bool sub_DllField_0007F2E8(...);
 extern "C" int sub_DllField_0008BF88(...);
 extern "C" undefined4 sub_DllField_00051808(undefined4 param_1,u8 *param_2) {
     const u32 *param_2_t = (const u32 *)param_2;
-    bool bVar1;
-    int iVar2;
-    int iVar3;
-    u8 uVar4;
-    int iVar5;
-    int iVar6;
-    int iVar7;
+    
+    
+    
+    
+    
+    
+    
     int r_ = sub_DllField_00001048();
-    iVar2 = r_;
-    iVar5 = *(int *)(iVar2 + 0xc);
+    int iVar2 = r_;
+    int iVar5 = *(int *)(iVar2 + 0xc);
     int iVar5_in = iVar5;
-    iVar6 = *(int *)(iVar5_in + 0x48);
-    iVar7 = param_2_t[1];
-    iVar3 = sub_DllField_00000BD0(*(undefined4 *)(*(int *)(iVar6 + 0x164) + 0xc), r_);
+    int iVar6 = *(int *)(iVar5_in + 0x48);
+    int iVar7 = param_2_t[1];
+    int a_72 = r_;
+    int iVar3 = sub_DllField_00000BD0(*(undefined4 *)(*(int *)(iVar6 + 0x164) + 0xc), a_72);
     if (iVar3 == 0) {
         sub_DllField_00000330(0, 0, 0);
         return 0;
@@ -42,8 +43,8 @@ extern "C" undefined4 sub_DllField_00051808(undefined4 param_1,u8 *param_2) {
         if (*(char *)(iVar3 + 4) != '\x02') {
             sub_DllField_0008BF88 (*(int *)(iVar2 + 0xb7c),*(Unk_main_vtable_005DDC80 **)(iVar3 + 0x1fc), *(undefined4 *)(iVar3 + 0x208),iVar7);
         }
-        bVar1 = sub_DllField_0007F2E8(*(Unk_0007F2E8 **)(iVar6 + 0x164));
-        uVar4 = 0;
+        bool bVar1 = sub_DllField_0007F2E8(*(Unk_0007F2E8 **)(iVar6 + 0x164));
+        u8 uVar4 = 0;
         if (bVar1) {
             do {
                 uVar4 = uVar4 + 1;

@@ -13,6 +13,7 @@ extern "C" void sub_DllContest_0000A408(Unk_DllContestUi*, u8, s32);
 extern "C" void sub_DllContest_0000B3B0(Unk_DllContestUi*, u8, s32);
 extern "C" u32 sub_DllContest_0000B4D8(Unk_DllContestUi*);
 
+static __forceinline void Part1(u32 flags_1, Unk_ContestStepEntry *obj1, Unk_ContestStepTask*obj2, u32 i_1) { if ( ! ( ! ( flags_1 & 0x4c ) && obj1 -> m_C ) ) { if ( ! ( ( flags_1 & 4 ) && obj1 -> m_C ) ) { obj2 -> m_64 [ i_1 ] = 1 ; } } else { obj2 -> m_58 = 1 ; const s32 & k = 1 ; sub_DllContest_0000A408 ( obj2 -> m_6C , data_DllContest_00014000 . m_slot [ obj2 -> m_base + i_1 ] , k ) ; sub_DllContest_0000A308 ( obj2 -> m_6C , data_DllContest_00014000 . m_slot [ obj2 -> m_base + i_1 ] , 3 , 1.0f ) ; s32 val = 10 ; obj2 -> m_wait . Start ( val ) ; } }
 extern "C" int sub_DllContest_000085D8(Unk_ContestStepTask* t)
 {
     Unk_ContestStepTarget* s;
@@ -23,18 +24,7 @@ extern "C" int sub_DllContest_000085D8(Unk_ContestStepTask* t)
                 u32 entry = t->m_68->m_CE9[t->m_first + i];
                 Unk_ContestStepEntry* e = &t->m_74[entry];
                 u32 flags = e->m_flags;
-                if (!(!(flags & 0x4c) && e->m_C)) {
-                    if (!((flags & 4) && e->m_C)) {
-                        t->m_64[i] = 1;
-                    }
-                } else {
-                    t->m_58 = 1;
-                    const s32 &k = 1;
-                    sub_DllContest_0000A408(t->m_6C, data_DllContest_00014000.m_slot[t->m_base + i], k);
-                    sub_DllContest_0000A308(t->m_6C, data_DllContest_00014000.m_slot[t->m_base + i], 3, 1.0f);
-                    s32 val = 10;
-                    t->m_wait.Start(val);
-                }
+                Part1(flags, e, t, i);
             }
         }
         t->m_step++;
@@ -56,7 +46,8 @@ extern "C" int sub_DllContest_000085D8(Unk_ContestStepTask* t)
                 if (!(flags & 0x4c)) {
                     Unk_ContestStepEntry * e_in = e;
                     t->m_6C->AddPoints(data_DllContest_00014000.m_slot[t->m_base + i], -e_in->m_C);
-                    e->m_C = 0;
+                    Unk_ContestStepEntry * e_in_2 = e;
+                    e_in_2->m_C = 0;
                 }
             }
         }
@@ -73,7 +64,9 @@ extern "C" int sub_DllContest_000085D8(Unk_ContestStepTask* t)
     case 4:
         if (sub_DllContest_0000B4D8(t->m_6C)) {
             for (u32 i = 0; i < t->m_count; i++) {
-                sub_DllContest_0000A134(t, t->m_68->m_CE9[t->m_first + i], t->m_base + i, t->m_64[i]);
+                u32 arg1_1 = t->m_68->m_CE9[t->m_first + i];
+                s32 arg1_3 = t->m_64[i];
+                sub_DllContest_0000A134(t, arg1_1, t->m_base + i, arg1_3);
             }
             t->m_step = 0;
             return 1;

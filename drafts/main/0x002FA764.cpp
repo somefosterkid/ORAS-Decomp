@@ -151,7 +151,7 @@ extern "C" void sub_main_002FA764(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
     temp_s23 = var_s17 * var_s18;
     temp_s26 = temp_s23 + (var_s18 * var_s16);
 loop_8:
-    temp_s0 = M2C_FIELD(*arg0_c, f32 *, 8);
+    { s32 arg4_2 = 8; temp_s0 = M2C_FIELD(*arg0_c, f32 *, arg4_2); }
     if (!(temp_s0 != 0.0f)) {
         temp_s19 = sub_main_0019BD60(arg2);
         temp_s20 = sub_main_0019BD60(arg2);

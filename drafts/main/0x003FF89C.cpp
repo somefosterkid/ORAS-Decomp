@@ -112,6 +112,7 @@ typedef long long longlong;
 typedef unsigned long long undefined8;
 extern uint data_003FF6EC;
 extern uint data_003FF6F0;
+static __forceinline void Piece1(u8 *temp_r7_in, s16 arg3, u8 *temp_r7, u8 *arg0) { M2C_FIELD ( temp_r7_in , s32 * , 0x98 ) = ( s32 ) * ( & data_00587D5C + ( arg3 * 4 ) ) ; sub_main_003BD790 ( temp_r7 , M2C_FIELD ( arg0 , s32 * , 0x3C ) , M2C_FIELD ( ( arg0 + 0x3C ) , s32 * , 4 ) , 0 ) ; sub_main_003FBFE4 ( temp_r7 , M2C_FIELD ( temp_r7 , s32 * , 0x98 ) ) ; M2C_FIELD ( temp_r7 , s8 * , 0x94 ) = 1 ; }
 extern "C" void sub_main_003FF89C(u8 *arg0, s32 arg1, s32 arg2, s16 arg3) {
     u8 spC;
     s32 sp0;
@@ -136,13 +137,11 @@ extern "C" void sub_main_003FF89C(u8 *arg0, s32 arg1, s32 arg2, s16 arg3) {
         s16 *at_0 = &M2C_FIELD(arg0, s16 *, 0x38);
         *at_0 = arg3;
     }
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
-    M2C_FIELD((arg0 + 0x3C), s32 *, 4) = arg2;
+    u8 *base1 = arg0 + 0x3C;
+    M2C_FIELD(base1, s32 *, 0) = arg1;
+    M2C_FIELD(base1, s32 *, 4) = arg2;
     u8 * temp_r7_in = temp_r7;
-    M2C_FIELD(temp_r7_in, s32 *, 0x98) = (s32) *(&data_00587D5C + (arg3 * 4));
-    sub_main_003BD790(temp_r7, M2C_FIELD(arg0, s32 *, 0x3C), M2C_FIELD((arg0 + 0x3C), s32 *, 4), 0);
-    sub_main_003FBFE4(temp_r7, M2C_FIELD(temp_r7, s32 *, 0x98));
-    M2C_FIELD(temp_r7, s8 *, 0x94) = 1;
+    Piece1(temp_r7_in, arg3, temp_r7, arg0);
     temp_r5 = M2C_FIELD(arg0, u8 **, 0x20);
     var_r0 = 0;
     var_r1 = 8;
@@ -185,7 +184,9 @@ block_11:
                 goto block_17;
             }
             M2C_FIELD(temp_r5 + (temp_r2_2 * 8), s32 *, 0) = M2C_FIELD(&sp4[0], s32 *, 0);
-            M2C_FIELD((temp_r5 + (M2C_FIELD(temp_r5, u8 *, 0x40) * 8)), u16 *, 4) = (u16) M2C_FIELD(&sp4[0], s32 *, 4);
+            u8 held1 = M2C_FIELD(temp_r5, u8 *, 0x40);
+            s32 held2 = M2C_FIELD(&sp4[0], s32 *, 4);
+            M2C_FIELD((temp_r5 + (held1 * 8)), u16 *, 4) = (u16) held2;
             M2C_FIELD((temp_r5 + (M2C_FIELD(temp_r5, u8 *, 0x40) * 8)), u16 *, 6) = (u16) spC;
             M2C_FIELD(temp_r5, u8 *, 0x40) = (u8) (M2C_FIELD(temp_r5, u8 *, 0x40) + 1);
         }

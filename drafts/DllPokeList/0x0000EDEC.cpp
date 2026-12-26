@@ -138,7 +138,8 @@ extern s32 data_DllPokeList_00012B24;
 extern s32 data_DllPokeList_00012B1C;
 extern s32 data_DllPokeList_00012BE4;
 
-extern "C" u8 *sub_DllPokeList_0000EDEC(u8 *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
+static __forceinline u8 *Step1(u8 *temp_r0_6_in) { u8 *var_r0_6; sub_DllPokeList_00000484 ( sub_DllPokeList_00000864 ( temp_r0_6_in , temp_r0_6_in + 0x84 ) , temp_r0_6_in , 0 ) ; var_r0_6 = temp_r0_6_in ; return var_r0_6; }
+extern "C" u8 *sub_DllPokeList_0000EDEC(s32 * arg2, u8 * arg1, u8 * arg0, s32 * arg3) {
     s32 *sp0;
     s32 *temp_r0_4;
     s32 *temp_r0_5;
@@ -271,8 +272,7 @@ extern "C" u8 *sub_DllPokeList_0000EDEC(u8 *arg0, u8 *arg1, s32 *arg2, s32 *arg3
         M2C_FIELD(temp_r0_6, u8 **, 0x84) = (u8 *) ((s32 *)((u8 *)(&data_DllPokeList_00012B1C) + 0xB4));
         u8 * temp_r0_6_in = temp_r0_6;
         M2C_FIELD((temp_r0_6_in + 0x84), s32 *, 4) = 0;
-        sub_DllPokeList_00000484(sub_DllPokeList_00000864(temp_r0_6_in, temp_r0_6_in + 0x84), temp_r0_6_in, 0);
-        var_r0_6 = temp_r0_6_in;
+        var_r0_6 = Step1(temp_r0_6_in);
     }
     M2C_FIELD(temp_r4, u8 **, 0x58) = var_r0_6;
     u8 * temp_r4_in = temp_r4;

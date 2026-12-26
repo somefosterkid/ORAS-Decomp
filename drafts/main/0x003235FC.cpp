@@ -86,7 +86,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" void sub_main_003235FC(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3) {
-    u8 *arg2_c = arg2;
+    u8 *arg2_c = arg1;
     f32 sp[2];
     u16 sp4 = M2C_FIELD(arg2_c, u16 *, 2);
     u8 *temp_r3 = (u8 *)((s32 *)((u8 *)(0xEE310A00) + (arg3 * 0xA)));

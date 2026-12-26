@@ -22,8 +22,9 @@ extern "C" void sub_main_002EFE7C(u8 *param_1,u8 *param_2)
     undefined4 *puVar5;
     int iVar6;
     piVar4 = *(int **)(param_2 + 0xf0);
+    int kHeld0 = 0;
     for (piVar2 = *(int **)(param_2 + 0xec); piVar2 != piVar4; piVar2 = piVar2 + 1) {
-        sub_main_002E70A4(*(undefined4 *)(*piVar2 + 0x28),0);
+        sub_main_002E70A4(*(undefined4 *)(*piVar2 + 0x28),kHeld0);
     }
     {
         u8 *sb0 = param_2 + 0xC;
@@ -39,12 +40,12 @@ extern "C" void sub_main_002EFE7C(u8 *param_1,u8 *param_2)
             (**(code **)(*(int *)*piVar2 + 0xc))((int *)*piVar2,*(undefined4 *)(param_1 + 0x10),param_2);
         }
         piVar4 = *(int **)(param_2 + 0xf0);
-        s32 kept1 = 1;
+        u8 kept1 = 1;
         for (piVar2 = *(int **)(param_2 + 0xec); piVar2 != piVar4; piVar2 = piVar2 + 1) {
             sub_main_002E70A4(*(undefined4 *)(*piVar2 + 0x28), kept1);
         }
         piVar2 = *(int **)(param_2 + 0x3c);
-        piVar4 = *(int **)(param_2 + 0x40);
+        piVar4 = *(int **)(param_1 + 0x40);
         iVar6 = kept1;
         iVar1 = (int)piVar4 - (int)piVar2 >> 2;
         if (1 < iVar1 + 1) {

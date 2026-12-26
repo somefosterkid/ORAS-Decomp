@@ -47,8 +47,8 @@ extern "C" void sub_main_00324224(u8 *param_1,int param_2,undefined4 param_3)
                 afStack_50[iVar6 * 4 + 2] = 1.0f;
                 afStack_50[iVar6 * 4 + 3] = fVar7;
             }
-            bVar1 = false;
             afStack_50[iVar3 * 4 + 3] = afStack_50[iVar3 * 4 + 3] * fVar7;
+            bVar1 = false;
         } else {
             if ((bVar1 == 0)) {
                 afStack_50[iVar3 * 4] = 1.0f;

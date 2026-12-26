@@ -83,24 +83,25 @@ static inline u8 ihget_llField_00092C34_0_c(u8 * p) { return M2C_FIELD(p, u8 *, 
 static inline u16 ihget_llField_00092C34_1_c(u8 * p) { return M2C_FIELD(p, u16 *, 0x391A); }
 static __forceinline void Part1(s32 arg1_1, u8 *val_1, u32 val_4) { if ( arg1_1 != 0 ) { { u8 * c10_0 = val_1 ; M2C_FIELD ( c10_0 , u32 * , - 0x2C ) = val_4 ; } } }
 static __forceinline void Part2(s32 arg1_2, u8 *val_5, u32 val_6) { if ( arg1_2 != 0 ) { { u8 * c27_0 = val_5 ; M2C_FIELD ( c27_0 , u32 * , - 0x2C ) = val_6 ; } } }
-extern "C" void sub_DllField_00092C34(u8 *arg0, s32 arg1)
+static __forceinline u32 Value1(u32 val_7, s32 val_3_1) { return ( ( ( ( val_7 >> 16 ) - val_3_1 ) & 0xFFFF ) << 16 ) | ( ( val_7 & 0xFFFF ) ); }
+extern "C" void sub_DllField_00092C34(u8 *arg0, s32 arg2, s32 arg3, s32 arg1)
 {
     u8 *hdr = arg0 + 0x3920;
     if (ihget_llField_00092C34_0_c(arg0) != 0) {
         u32 val = (u32) M2C_FIELD(&data_DllField_000FD06C, s32 *, 4);
         if (M2C_FIELD(hdr, u32 *, 0) != 0) {
             u8 *cur = hdr + 4;
-            if (cur != M2C_FIELD(hdr, u8 **, 4)) {
+            if (cur != M2C_FIELD(cur, u8 **, 0)) {
                 do {
                     {
                         u8 * c8_0 = M2C_FIELD(cur, u8 **, 4);
                         M2C_FIELD(c8_0, u32 *, -0x28) = val;
                     }
-                    Part1(arg1, M2C_FIELD(cur, u8 **, 4), val);
+                    Part1(arg2, M2C_FIELD(cur, u8 **, 4), val);
                     cur = M2C_FIELD(cur, u8 **, 4);
                     if (M2C_FIELD(cur, u32 *, -0x10) & 0x40000) {
                         s32 val_3 = 0x28;
-                        val = ((((val >> 16) - val_3) & 0xFFFF) << 16) | ((val & 0xFFFF));
+                        val = Value1(val, val_3);
                     }
                 } while (cur != M2C_FIELD(hdr, u8 **, 4));
             }
@@ -109,7 +110,7 @@ extern "C" void sub_DllField_00092C34(u8 *arg0, s32 arg1)
         u32 val = 0xFF79 | ((u32) ihget_llField_00092C34_1_c(arg0) << 16);
         if (M2C_FIELD(hdr, u32 *, 0) != 0) {
             u8 *cur = hdr + 4;
-            if (cur != M2C_FIELD(hdr, u8 **, 4)) {
+            if (cur != M2C_FIELD(cur, u8 **, 0)) {
                 do {
                     {
                         u8 * c25_0 = M2C_FIELD(cur, u8 **, 4);

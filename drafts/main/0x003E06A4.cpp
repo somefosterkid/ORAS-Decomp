@@ -142,6 +142,7 @@ extern s32 sub_main_003EF9B8;
 
 extern "C" s32 sub_main_003E06A4(u8 *arg0, u8 *arg1) {
     u8 *arg1_s = arg1;
+    u8 *arg1_s_s = arg1_s;
     s32 **var_r0;
     s32 *vtbl = &data_005DF124;
     s32 *temp_r5_2;
@@ -286,7 +287,7 @@ block_35:
     M2C_FIELD(arg0, u32 *, 0x1C) = (u32) (M2C_FIELD(arg0, u32 *, 0x1C) + 1);
     goto block_38;
 sw0_7:
-    temp_r0_8 = sub_main_0052B114(M2C_FIELD(arg1_s, s32 *, 0x18));
+    temp_r0_8 = sub_main_0052B114(M2C_FIELD(arg1_s_s, s32 *, 0x18));
     M2C_FIELD(*temp_r0_8, s32 (**)(u8 **), 0x1C)(temp_r0_8);
     sub_main_0044D288();
     goto block_35;

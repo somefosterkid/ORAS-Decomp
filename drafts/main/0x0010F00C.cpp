@@ -36,7 +36,7 @@ extern "C" s32 sub_main_0010F00C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (*(u8 *)0x1FF80014 & 1) {
         return 0;
     }
-    temp_r0 = sub_main_00118D0C(&buf5, arg1, arg2, arg3);
+    temp_r0 = sub_main_00118D0C(&buf5, arg0, arg2, arg3);
     if ((s32)(temp_r0 & 0x80000000) < 0) {
         temp_r1 = __current_pc();
         u32 temp_r1_in = temp_r1;

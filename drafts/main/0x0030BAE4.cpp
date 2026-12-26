@@ -23,7 +23,7 @@ static inline undefined4 ihget_ub_main_0030BAE4_9_c(u8 * p) { return *(undefined
 static inline ushort ihget_ub_main_0030BAE4_10_c(u8 * p) { return *(ushort *)(p + 0xA4); }
 static inline undefined4 ihget_ub_main_0030BAE4_11_c(u8 * p) { return *(undefined4 *)(p + 0x24); }
 static inline ushort ihget_ub_main_0030BAE4_12_c(u8 * p) { return *(ushort *)(p + 0xA6); }
-extern "C" void sub_main_0030BAE4(u8 *param_1, u8 *param_2, float in_s0) {
+extern "C" void sub_main_0030BAE4(s32 arg0, u8 *param_1, u8 *param_2, float in_s0) {
     float in_s0_c;
     u8*param_1_c59;
     u8*param_1_c2;
@@ -34,7 +34,7 @@ extern "C" void sub_main_0030BAE4(u8 *param_1, u8 *param_2, float in_s0) {
     float fVar3;
     uint uVar4;
     int uVar5;
-    int iVar6;
+    s8 iVar6;
     int iVar7;
     int iVar8;
     uint uVar9;
@@ -60,11 +60,7 @@ extern "C" void sub_main_0030BAE4(u8 *param_1, u8 *param_2, float in_s0) {
     param_1_c2 = param_1_c59;
     param_2_c34 = param_2;
     param_1_c = param_1_c2;
-    if (ihget_ub_main_0030BAE4_0_c(param_2_c34) != '\0') {
-        iVar6 = *(int *)(param_2_c34 + (uint)(ihget_ub_main_0030BAE4_1_c(param_2_c34) != '\0') * 4 + 0xE4);
-    } else {
-        iVar6 = 0;
-    }
+    iVar6 = (ihget_ub_main_0030BAE4_0_c(param_2_c34) != '\0') ? *(int *)(param_2_c34 + (uint)(ihget_ub_main_0030BAE4_1_c(param_2_c34) != '\0') * 4 + 0xE4) : 0;
     fStack_14 = 1.0f;
     uVar9 = ihget_ub_main_0030BAE4_2_c(param_1_c);
     if (!(ihget_ub_main_0030BAE4_3_c(param_2_c34) == '\0')) {

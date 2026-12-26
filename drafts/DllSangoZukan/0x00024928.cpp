@@ -303,15 +303,15 @@ extern "C" void sub_DllSangoZukan_00024928(Unk_DllSangoZukan_vtable_000310E0 *se
                 param.m_c = self->m_2c;
                 param.m_10 = self->m_9c->m_50;
                 param.m_14 = self->m_c4;
-                Unk_DllSangoZukan_Proc0000AAA0 *proc = static_cast<Unk_DllSangoZukan_Proc0000AAA0 *>(
-                    sub_DllSangoZukan_00000210(sizeof(Unk_DllSangoZukan_Proc0000AAA0), self->m_20));
+                { Unk_DllSangoZukan_ParentHeap * *g_20 = &self->m_20; Unk_DllSangoZukan_Proc0000AAA0 *proc = static_cast<Unk_DllSangoZukan_Proc0000AAA0 *>(
+                    sub_DllSangoZukan_00000210(sizeof(Unk_DllSangoZukan_Proc0000AAA0), (*g_20)));
                 if (proc)
                     proc = sub_DllSangoZukan_0000AAA0(proc, &param);
                 self->m_bc = proc;
                 proc->m_4 = 1;
                 sub_DllSangoZukan_00015BB0(self->m_bc);
-                self->m_64++;
-            }
+                self->m_64++; }
+}
             case 1:
                 if (self->m_bc->m_4 != 5)
                     break;

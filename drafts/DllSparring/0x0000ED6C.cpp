@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -107,9 +105,10 @@ extern "C" void sub_DllSparring_0000ED6C(u8 *arg0, s32 arg1, u8 *arg2) {
         temp_s19 = M2C_FIELD(arg2_c, f32 *, 4);
         temp_s20 = M2C_FIELD(arg2_c, f32 *, 8);
         sub_DllSparring_0000A460(temp_r8, 0x4B, M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0), s32 (**)(u8 *), 0x18)(temp_r0) + 0xC, 1);
-        M2C_FIELD(temp_r0, f32 *, 0xA4) = temp_s18;
-        M2C_FIELD((temp_r0 + 0xA4), f32 *, 4) = temp_s19;
-        M2C_FIELD((temp_r0 + 0xA4), f32 *, 8) = temp_s20;
+        u8 *dst = temp_r0 + 0xA4;
+        M2C_FIELD(dst, f32 *, 0) = temp_s18;
+        M2C_FIELD(dst, f32 *, 4) = temp_s19;
+        M2C_FIELD(dst, f32 *, 8) = temp_s20;
         M2C_FIELD(temp_r0, s32 *, 4) = 0;
         M2C_FIELD(temp_r0, f32 *, 0x10) = 0.0f;
         M2C_FIELD(temp_r0, f32 *, 0x14) = 0.0f;

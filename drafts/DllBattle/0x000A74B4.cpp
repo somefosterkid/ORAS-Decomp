@@ -84,15 +84,25 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" u32 sub_DllBattle_000003E0(void *rng, u32 max);
 extern "C" Unk_DllBattle_NodeMgr data_DllBattle_001092B0;
+static __forceinline bool Ask2(u16 held1, u16 var_r2, u8 *temp_ip) {
+    if ((held1 == var_r2) || (M2C_FIELD(temp_ip, u16 *, 2) == var_r2)) {
+        return true;
+    }
+    return false;
+}
+
 static __forceinline bool Ask1(u8 *temp_ip, u16 var_r2) {
-    if ((M2C_FIELD(temp_ip, u16 *, 0) == var_r2) || (M2C_FIELD(temp_ip, u16 *, 2) == var_r2)) {
+    u16 held1 = M2C_FIELD(temp_ip, u16 *, 0);
+    if (Ask2(held1, var_r2, temp_ip)) {
         return true;
     }
     return false;
 }
 
 //! DllBattle:0x000A74B4 sub_DllBattle_000A74B4
+static __forceinline u8 * Value1(s32 arg0_1, u32 var_r3_1) { u8 *r = ( u8 * ) ( arg0_1 + ( var_r3_1 * 2 ) ); return r; }
 extern "C" u16 sub_DllBattle_000A74B4(s32 arg0, u32 arg1) {
+    s32 arg0_c = arg0;
     u32 arg1_c = arg1;
     u16 *temp_ip_2;
     u16 var_r2;
@@ -101,22 +111,23 @@ extern "C" u16 sub_DllBattle_000A74B4(s32 arg0, u32 arg1) {
     u32 var_r3;
     u8 *temp_ip;
     var_r6 = 0;
-    u16 *tbl = (u16 *)M2C_FIELD(&data_DllBattle_001092B0, s32 *, 0x58);
+    s32 held1 = M2C_FIELD(&data_DllBattle_001092B0, s32 *, 0x58);
+    u16 *tbl = (u16 *)held1;
     var_r2 = 1;
-    int kHeld26E = 0x26E;
     do {
         u32 skip = 0;
         if (arg1_c != 0) {
             var_r3 = arg1_c & 1;
             for (var_ip = 0; var_ip < var_r3; var_ip++) {
-                if (M2C_FIELD((arg0 + (var_ip * 2)), u16 *, 0) == var_r2) {
+                u16 held1 = M2C_FIELD((arg0_c + (var_ip * 2)), u16 *, 0);
+                if (held1 == var_r2) {
                     skip = 1;
                     break;
                 }
             }
-            if (skip == 0 && arg1 > var_r3) {
-                for (; arg1 > var_r3; var_r3 += 2) {
-                    temp_ip = (u8 *)(arg0 + (var_r3 * 2));
+            if (skip == 0 && arg1_c > var_r3) {
+                for (; arg1_c > var_r3; var_r3 += 2) {
+                    temp_ip = Value1(arg0_c, var_r3);
                     if (Ask1(temp_ip, var_r2)) {
                         skip = 1;
                         break;
@@ -130,7 +141,7 @@ extern "C" u16 sub_DllBattle_000A74B4(s32 arg0, u32 arg1) {
             *temp_ip_2 = var_r2;
         }
         var_r2 += 1;
-    } while ((u32) var_r2 < kHeld26E);
+    } while ((u32) var_r2 < 0x26E);
     if (var_r6 == 0) {
         return 0U;
     }

@@ -24,6 +24,7 @@ extern "C" u32 sub_DllContest_00009E44(AppealUi *self, u32 id);
 //! DllContest:0x000109E8 sub_DllContest_000109E8
 extern "C" u32 sub_DllContest_000109E8(AppealUi *self, u32 id, u32 prev)
 {
+    AppealUi *self_s = self;
     u32 next = id;
     for (u32 i = 0; i < 4; i++) {
         sub_DllContest_000004A0(self->m_part20, i, data_DllContest_000142F0[i].m_idleAnim);
@@ -72,15 +73,15 @@ extern "C" u32 sub_DllContest_000109E8(AppealUi *self, u32 id, u32 prev)
         self->m_contestant24C = next;
         sub_DllContest_00009C58(self, sub_DllContest_00009E44(self, next));
         sub_DllContest_00009B78(self, 0, next);
-        sub_DllContest_00009A94(self);
-        sub_DllContest_000003C8(self->m_buffers14[1], 0x16C, 1);
-        sub_DllContest_0000966C(self);
-        sub_DllContest_000095BC(self);
-        sub_DllContest_00009DBC(self, 1);
-        sub_DllContest_00009D5C(self, 5, 0x60);
-        sub_DllContest_0000979C(self, self->m_contestant24C);
+        sub_DllContest_00009A94(self_s);
+        sub_DllContest_000003C8(self_s->m_buffers14[1], 0x16C, 1);
+        sub_DllContest_0000966C(self_s);
+        sub_DllContest_000095BC(self_s);
+        sub_DllContest_00009DBC(self_s, 1);
+        sub_DllContest_00009D5C(self_s, 5, 0x60);
+        sub_DllContest_0000979C(self_s, self_s->m_contestant24C);
     }
-    sub_DllContest_00009CF8(self, next);
+    sub_DllContest_00009CF8(self_s, next);
     sub_DllContest_00000360(0x6000F, 0, -1, 0);
     return next;
 }

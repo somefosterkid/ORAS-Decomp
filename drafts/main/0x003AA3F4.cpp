@@ -71,6 +71,7 @@ static __forceinline void Compose(Mtx34 *out, const Mtx33f &r, const Vec3 &t)
 // the pose between a and b at t: the rotation by slerp, the translation in a straight line
 extern "C" void sub_main_003AA3F4(Mtx34 *out, f32 t, const Mtx34 *a, const Mtx34 *b)
 {
+    const Mtx34 *a_s = a;
     Vec4 q;
     Vec4 qa;
     Mtx34 ma;
@@ -78,7 +79,7 @@ extern "C" void sub_main_003AA3F4(Mtx34 *out, f32 t, const Mtx34 *a, const Mtx34
     Mtx33f r;
     Mtx34 mq;
     Mtx34 mb;
-    sub_00196048(&ra, a);
+    sub_00196048(&ra, a_s);
     Mtx33f rb;
     Mtx33f *rb_at = &rb;
     sub_00196048(rb_at, b);

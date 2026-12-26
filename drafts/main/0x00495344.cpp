@@ -37,6 +37,7 @@ static inline bool NewCore(Unk_main_vtable_005E1930 *self, u32 slot, u32 kind, U
 
 extern "C" __softfp Unk_main_vtable_005E1AA8 *sub_main_00495344(Unk_main_vtable_005E1930 *self, u32 slot, u32 kind, u32 a3, Unk_Vec2f v0,
         f32 f0, f32 f1, f32 f2, f32 f3, Unk_Vec2f v1, f32 f4, Unk_Vec2f v2) {
+    Unk_Vec2f v1_c = v1;
     Unk_Vec2f v2_c2 = v2;
     Unk_Vec2f v2_c = v2_c2;
     f32 x3;
@@ -51,7 +52,9 @@ extern "C" __softfp Unk_main_vtable_005E1AA8 *sub_main_00495344(Unk_main_vtable_
             self->m_1c[slot][kind] = core;
             if (core) {
                 f32 x4 = f4;
-                core->vf4(self->m_4, self->m_8, a3, v0_c, f0, x1, f2_c, x3, v1, x4, v2_c);
+                f32 f0_in = f0;
+                Unk_main_vtable_005E1930 * self_in = self;
+                core->vf4(self_in->m_4, self_in->m_8, a3, v0_c, f0_in, x1, f2_c, x3, v1_c, x4, v2_c);
             }
         }
     }

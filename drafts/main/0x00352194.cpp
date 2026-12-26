@@ -1,6 +1,6 @@
-//@flags: fpreg
 //! 0x00352194 sub_main_00352194
 #include "types.h"
+#include "Vec3.h"
 #include "InlineCopy.h"
 #include "proto/sub_main_0013FA78.h"
 #include "proto/sub_main_001390E4.h"
@@ -90,7 +90,7 @@ extern "C" s32 **sub_main_00356514(s32 **, s32 *, int, int, s32 *, s32, s32);
 extern s32 data_0057B460;
 extern s32 data_005DD42C;
 
-extern "C" void sub_main_00352194(u8 *arg0, s32 arg1, s8 arg2, s32 arg3) {
+static __forceinline void Step1(u8 *arg0, s32 arg1, s8 arg2, s32 arg3) {
     s32 frame[3];
     // sp+0: outgoing stack args of sub_001390E4, then a zero float vector
     s32 sp8;
@@ -114,11 +114,7 @@ extern "C" void sub_main_00352194(u8 *arg0, s32 arg1, s8 arg2, s32 arg3) {
     sp8 = M2C_FIELD(arg0, s32 *, 0x10);
     temp_r7 = M2C_FIELD(arg0, s32 *, 8);
     temp_r0 = (s32)sub_main_0013FA78(0x78, (void *)temp_r5, 1);
-    if (temp_r0 == 0) {
-        var_r5 = 0;
-    } else {
-        var_r5 = sub_main_0011CA2C(temp_r0, temp_r5, 0x5E, 1);
-    }
+    var_r5 = (temp_r0 == 0) ? 0 : sub_main_0011CA2C(temp_r0, temp_r5, 0x5E, 1);
     frame[0] = 1;
     frame[1] = 0;
     s8 arg2_in = arg2;
@@ -130,23 +126,22 @@ extern "C" void sub_main_00352194(u8 *arg0, s32 arg1, s8 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x5C) = result_r7;
     M2C_FIELD(arg0, s8 *, 0x19) = 1;
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s8, s32), 0x20)(arg0, arg2_in, arg3);
-    M2C_FIELD(spC, f32 *, 0x0) = 0.0f;
-    M2C_FIELD(spC, f32 *, 0x4) = 0.0f;
-    M2C_FIELD(spC, f32 *, 0x8) = 0.0f;
-    M2C_FIELD(spC, f32 *, 0xC) = 1.0f;
-    M2C_FIELD(spC, f32 *, 0x10) = 1.0f;
-    M2C_FIELD(spC, s32 *, 0x14) = 0;
-    M2C_FIELD(spC, s32 *, 0x18) = 0;
-    M2C_FIELD(spC, s32 *, 0x1C) = 0;
+    M2C_FIELD(spC, Vec3 *, 0) = Vec3Init(0.0f, 0.0f, 0.0f);
+    M2C_FIELD(spC, Vec3 *, 0xC) = Vec3Init(1.0f, 1.0f, 0.0f);
+    *(s64 *)((u8 *)(spC) + 0x18) = 0;
     sp2C = 0;
     frame[0] = 0;
     frame[1] = 0;
     frame[2] = 0;
-    sp30[0] = M2C_FIELD(arg0, s32 *, 0xC);
+    {
+        s32 arg4_2 = 0xC;
+        sp30[0] = M2C_FIELD(arg0, s32 *, arg4_2);
+    }
     sp30[1] = M2C_FIELD(arg0, s32 *, 0x10);
+    s32 ahead = M2C_FIELD(arg0, s32 *, 0xC);
     CopyBlockTo<M2C_UNK32, 8>((M2C_UNK32 *)&sp30[2], (const M2C_UNK32 *)&spC[0]);
     sp30[10] = sp2C;
-    sp30[14] = M2C_FIELD(arg0, s32 *, 0xC);
+    sp30[14] = ahead;
     sp30[15] = arg1;
     sp30[16] = M2C_FIELD(arg0, s32 *, 0x2C);
     sp30[17] = 0x10;
@@ -156,7 +151,8 @@ extern "C" void sub_main_00352194(u8 *arg0, s32 arg1, s8 arg2, s32 arg3) {
     sp7C = -1;
     sp80 = 1;
     u8 * arg0_in = arg0;
-    sub_main_0034DA50(&sp84[0], (u8 *)arg0_in + 0x20, 0);
+    s32 kept = 0;
+    sub_main_0034DA50(&sp84[0], (u8 *)arg0_in + 0x20, kept);
     CopyBlockTo<s32, 3>(&sp30[11], (const s32 *)&sp84[0]);
     sp80 = arg2_in;
     var_r0 = _Z12sub_001235A8jPv(0x80, (void *)M2C_FIELD(arg0_in, s32 *, 4));
@@ -167,4 +163,7 @@ extern "C" void sub_main_00352194(u8 *arg0, s32 arg1, s8 arg2, s32 arg3) {
         *var_r0 = &data_005DD42C;
     }
     M2C_FIELD(arg0_in, s32 ***, 0x6C) = var_r0;
+}
+extern "C" void sub_main_00352194(u8 *arg0, s32 arg1, s8 arg2, s32 arg3) {
+    Step1(arg0, arg1, arg2, arg3);
 }

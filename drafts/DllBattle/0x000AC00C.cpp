@@ -122,50 +122,58 @@ static __forceinline void Step2(u8 *arg0, u8 *temp_r0_2, u8 *temp_r0_3, u8 *temp
     }
 }
 extern "C" s32 sub_DllBattle_000AC00C(u8 *arg0, Unk_DllBattle_Obj1B *arg1) {
-    s32 var_r0;
+    u8 *p_data;
     u32 var_r4;
     u32 var_r6;
-    u8 temp_r0_5;
     u8 temp_r8;
     u8 temp_r8_c;
-    u8 **temp_r0;
-    u8 **temp_r0_6;
+    u8 temp_r0_5;
+    u8 *temp_r5;
+    u8 *temp_r4;
+    u8 *temp_r1;
     u8 *temp_r0_2;
     u8 *temp_r0_3;
     u8 *temp_r0_4;
     u8 *temp_r0_7;
-    u8 *temp_r1;
-    u8 *temp_r4;
-    u8 *temp_r5;
+    u8 **temp_r0_6;
     temp_r4 = arg0 + 0x144;
     Step2(arg0, temp_r0_2, temp_r0_3, temp_r0_4, temp_r4);
     if (M2C_FIELD(arg0, u8 *, 0x1B7) != 0) {
-        var_r0 = 0;
-        /* Duplicate return node #12. Try simplifying control flow for better match */
-        return var_r0;
+        return 0;
     }
     if (M2C_FIELD(arg0, u8 *, 0x1C6) != 0) {
         if (arg1 != 0) {
             arg1->Set1B(1);
         }
-        var_r0 = 2;
-        return var_r0;
+        return 2;
     }
     arg1->Set1B(0);
+    p_data = (u8 *)&data_DllBattle_000E0BBB;
+    var_r6 = 0;
     var_r4 = 0;
     do {
+        bool hit = true;
         temp_r5 = arg0 + 0x144;
-        u8 *p_data_DllBattle_000E0BBB = (u8 *)&data_DllBattle_000E0BBB;
-        temp_r0_5 = M2C_FIELD((p_data_DllBattle_000E0BBB + var_r4), u8 *, 0);
+        temp_r0_5 = M2C_FIELD((p_data + var_r4), u8 *, 0);
         switch (temp_r0_5) {
-            /* irregular */
         case 0:
             var_r6 = 0;
-block_21:
+            break;
+        case 2:
+            var_r6 = 1;
+            break;
+        case 4:
+            var_r6 = 2;
+            break;
+        default:
+            hit = false;
+            break;
+        }
+        if (hit) {
             temp_r8 = Step1(var_r6, temp_r8_c, temp_r5);
             if (M2C_FIELD((temp_r5 + var_r6), u8 *, 0x7C) != 0) {
                 temp_r0_6 = M2C_FIELD(arg0, u8 ***, 0);
-                sub_DllBattle_0002E47C(arg1, M2C_FIELD(*temp_r0_6, s32 (**)(u8 **, u8), 0x94)(temp_r0_6, M2C_FIELD((p_data_DllBattle_000E0BBB + var_r4), u8 *, 0)), temp_r8_c);
+                sub_DllBattle_0002E47C(arg1, M2C_FIELD(*temp_r0_6, s32 (**)(u8 **, u8), 0x94)(temp_r0_6, M2C_FIELD((p_data + var_r4), u8 *, 0)), temp_r8_c);
                 temp_r0_7 = arg0 + 0x5C;
                 if (var_r4 >= 3U) {
                     sub_DllBattle_000003A8(0, 0, 0);
@@ -176,13 +184,6 @@ block_21:
                     M2C_FIELD(temp_r1, s8 *, 0x34) = 0;
                 }
             }
-            break;
-        case 2:
-            var_r6 = 1;
-            goto block_21;
-        case 4:
-            var_r6 = 2;
-            goto block_21;
         }
         var_r4 = (u32) (u8) (var_r4 + 1);
     } while (var_r4 < 3U);

@@ -4,7 +4,6 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-typedef double f64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -49,8 +48,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -94,21 +91,25 @@ extern "C" void sub_DllBattle_00033140(u8 *arg0, s32 arg1) {
     u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r0_3;
-
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s8 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0x96;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    u8 *part = arg0 + 0x8;
+    M2C_FIELD(part, s32 *, 0x0) = 0;
+    M2C_FIELD(part, s32 *, 0x8) = 0;
+    M2C_FIELD(part, s32 *, 0xC) = 0x96;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
     M2C_FIELD(arg0, s8 *, 0x88) = 1;
     M2C_FIELD(arg0, s32 **, 0x58) = &data_DllBattle_000E6178;
-    { s32 *rt_7 = &M2C_FIELD(arg0, s32 *, 0x8c); rt_7[0] = 0; rt_7[1] = 0; rt_7[2] = 0; }
+    {
+        s32 *rt_4 = &M2C_FIELD(arg0, s32 *, 0x8c);
+        rt_4[0] = 0;
+        rt_4[1] = 0;
+        rt_4[2] = 0;
+    }
     M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     M2C_FIELD(arg0, s8 *, 0xC8) = 1;
     M2C_FIELD(arg0, s32 **, 0x98) = &data_DllBattle_000E6178;
@@ -116,8 +117,9 @@ extern "C" void sub_DllBattle_00033140(u8 *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xD0) = 0;
     M2C_FIELD(arg0, s32 *, 0xD4) = 0;
     temp_r0 = arg0 + 0xD4 + 4;
-    M2C_FIELD(temp_r0, s32 *, 4) = 0xFFFF;
-    M2C_FIELD((temp_r0 + 4), s32 *, 4) = 0;
+    u8 *base1 = temp_r0 + 4;
+    M2C_FIELD(base1, s32 *, 0) = 0xFFFF;
+    M2C_FIELD(base1, s32 *, 4) = 0;
     temp_r0_2 = (u8 *) (sub_DllBattle_00000568(temp_r0 + 0x2C, &sub_DllBattle_00002168, 0x14, 6) - 0x2C);
     M2C_FIELD(temp_r0_2, s32 *, 0xAC) = -1;
     temp_r0_3 = temp_r0_2 - 0xD8;

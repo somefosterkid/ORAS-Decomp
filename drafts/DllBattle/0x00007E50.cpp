@@ -107,7 +107,7 @@ extern "C" s32 sub_DllBattle_00007E50(u8 *arg0, s32 *arg1) {
     s32 sp8;
     u8 flags[4];
     s32 *sp14;
-    s32 sp20[5];
+    __align(8) s32 sp20[5];
     s32 *temp_r0_4;
     s32 temp_r0;
     s32 temp_r1;
@@ -297,7 +297,10 @@ loop_38:
             }
         }
         M2C_FIELD(arg0, u8 **, 0xA8) = (u8 *) (arg0 + 0xF4);
-        { s32 *at_3 = &M2C_FIELD(arg0, s32 *, 0xAC); *at_3 = (s32) (temp_r0_6 * 4); }
+        {
+            s32 *at_3 = &M2C_FIELD(arg0, s32 *, 0xAC);
+            *at_3 = (s32) (temp_r0_6 * 4);
+        }
         s32 w164 = M2C_FIELD(&data_DllBattle_000DB258, s32 *, 0x164);
         u8 * arg0_in_2 = arg0;
         M2C_FIELD(arg0_in_2, s32 *, 0x1EC) = (s32) M2C_FIELD(&data_DllBattle_000DB258, s32 *, 0x160);

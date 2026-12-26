@@ -97,17 +97,18 @@ extern "C" bool sub_main_004E8194(Unk_QuadTable100 *p, u32 idx, Unk_sub_main_003
 extern "C" s32 sub_main_0019C500(u16 index, u32 *out);
 
 static __forceinline void Clear(Unk_sub_main_003EB5D4_Data *d) {
+    Unk_sub_main_003EB5D4_Data *d_s = d;
     d->m_0.m_word = 0;
-    d->m_4.m_word[0] = 0;
-    d->m_4.m_word[1] = 0;
-    d->m_4.m_word[2] = 0;
-    d->m_4.m_word[3] = 0;
-    d->m_14 = 0;
-    d->m_18 = 0;
-    d->m_1C.m_word = 0;
-    d->m_20 = 0;
-    d->m_24 = 0;
-    d->m_0.m_byte[0] = 0;
+    d_s->m_4.m_word[0] = 0;
+    d_s->m_4.m_word[1] = 0;
+    d_s->m_4.m_word[2] = 0;
+    d_s->m_4.m_word[3] = 0;
+    d_s->m_14 = 0;
+    d_s->m_18 = 0;
+    d_s->m_1C.m_word = 0;
+    d_s->m_20 = 0;
+    d_s->m_24 = 0;
+    d_s->m_0.m_byte[0] = 0;
 }
 
 static __forceinline void Start(Unk_main_vtable_005DEE24 *event, u8 state, Unk_sub_main_003EB5D4_Data *data,

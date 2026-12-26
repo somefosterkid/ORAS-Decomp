@@ -107,8 +107,8 @@ extern "C" void sub_main_00396A58(Unk_main_00396A58_Self *self, Unk_main_00396A5
         const Unk_main_00396A58_Commands *c = state->m_Id != id ? &shader->m_8 : ((b == -1) != (state->m_6 == -1) ? &shader->m_18 : &shader->m_10);
         const Unk_main_00396A58_Commands * c_in = c;
         Run(w, c_in->m_Data, c_in->m_Num * 4);
-        state->Set(shader->m_Id, shader->m_20, shader->m_22);
-    }
+        { s16 *g_20 = &shader->m_20; state->Set(shader->m_Id, (*g_20), shader->m_22); }
+}
     SetMatrix(w, uni->m_u[1], &self->m_b4);
     if (!(self->m_28->m_0 & 2)) {
         SetMatrix(w, uni->m_u[4], &self->m_84);

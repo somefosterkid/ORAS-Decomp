@@ -124,7 +124,7 @@ extern "C" void sub_DllField_0002C304(u8 *arg0) {
 block_3:
                 var_s16 = 1.0f;
             } else {
-                if (!(var_s0 > 0.0f)) {
+                if (!(var_s0 > var_s16)) {
                     goto block_8;
                 }
                 if (var_s0 > temp_s1) {

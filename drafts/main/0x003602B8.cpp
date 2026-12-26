@@ -157,7 +157,7 @@ extern "C" void sub_main_003602B8(u8 *arg0, s32 arg1) {
     spC = 0;
     M2C_FIELD(&sp18, Vec3 *, 0).Set(0.0f, 0.0f, 0.0f);
     var_r5 = 0;
-    if ((s32) M2C_FIELD(arg0, u16 *, 0x1D8) <= 0) {
+    if ((s32) M2C_FIELD(arg0, s16 *, 0x1D8) <= 0) {
         goto block_24;
     }
 loop_3:

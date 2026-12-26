@@ -88,15 +88,15 @@ extern "C" s32 sub_main_004CD168(...);
 
 //! 0x004889A4 sub_main_004889A4
 extern "C" void sub_main_004889A4(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 arg2_c2 = arg2;
-    s32 arg2_c = arg2_c2;
+    s32 arg2_c = arg2;
     u8 *arg0_s = arg0;
-    s32 var_r3;
-    s32 var_r4;
+    
+    
 
     if (arg2_c != -1) {
         int k37 = 0x20;
-        var_r3 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x190) + ((arg2_c * 0x24) + k37)) - arg1;
+        u8* a_11 = arg0;
+        s32 var_r3 = *(s32 *)(M2C_FIELD(a_11, s32 *, 0x190) + ((arg2_c * 0x24) + k37)) - arg1;
         if (var_r3 > 0xFF) {
             var_r3 = 0xFF;
         } else if (var_r3 < 0) {
@@ -105,10 +105,11 @@ extern "C" void sub_main_004889A4(u8 *arg0, s32 arg1, s32 arg2) {
         sub_main_003990BC(arg0, arg1, (u8) var_r3);
         return;
     }
-    var_r4 = 0;
+    s32 var_r4 = 0;
     if (sub_main_004CD168(arg0_s) > 0) {
         do {
-            sub_main_004889A4(arg0_s, arg1, var_r4);
+            u8* a_97 = arg0_s;
+            sub_main_004889A4(a_97, arg1, var_r4);
             var_r4 += 1;
         } while (sub_main_004CD168(arg0_s) > var_r4);
     }

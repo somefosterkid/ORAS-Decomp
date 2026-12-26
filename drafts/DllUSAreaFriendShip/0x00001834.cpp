@@ -9,7 +9,7 @@
 extern "C" Unk_DllUSAreaFriendShip_Scene *sub_DllUSAreaFriendShip_00000248(Unk_DllUSAreaFriendShip_vtable_00004CBC_8 *field);
 extern "C" u32 sub_DllUSAreaFriendShip_00000198(u32 *rng, u32 max);
 
-extern "C" void sub_DllUSAreaFriendShip_00001834(Unk_DllUSAreaFriendShip_vtable_00004CBC_C *self, Unk_Rec24_Group *list) {
+extern "C" void sub_DllUSAreaFriendShip_00001834(Unk_Rec24_Group * list, Unk_DllUSAreaFriendShip_vtable_00004CBC_C * self) {
     if (list->m_e < 10) {
         Unk_DllUSAreaFriendShip_Flags flags;
         flags = *self->m_30;

@@ -116,6 +116,7 @@ extern s32 data_DllPoke3Select_000078BC;
 extern s32 data_DllPoke3Select_00007978;
 extern u8 data_DllPoke3Select_000079FC;
 
+static __forceinline void Part1(u8 *temp_r0_3_1, Unk_DllPoke3SelectVtable_00007A4C *obj1, Unk_DllField_vtable_00107604 *arg1_1) { if ( temp_r0_3_1 != 0 ) { u8 * base1 = temp_r0_3_1 + 8 ; M2C_FIELD ( base1 , s32 * , 0 ) = ( s32 ) M2C_FIELD ( obj1 -> m_78 , s32 * , 8 ) ; M2C_FIELD ( base1 , s32 * , 4 ) = 0 ; M2C_FIELD ( temp_r0_3_1 , s32 * * , 0 ) = & data_DllPoke3Select_000078BC ; M2C_FIELD ( temp_r0_3_1 , Unk_DllField_vtable_00107604 * * , 4 ) = arg1_1 ; M2C_FIELD ( base1 , s8 * , 0xC ) = 0 ; M2C_FIELD ( base1 , s32 * , 0x30 ) = 0 ; } }
 extern "C" Unk_DllPoke3SelectVtable_00007A4C *sub_DllPoke3Select_000037B4(Unk_DllPoke3SelectVtable_00007898 *self, Unk_DllField_vtable_00107604 *arg1, Unk_iface_app_poke3select_upper_PokeModel_Listener *arg2, Unk_main_vtable_005E1930 *arg3) {
     s32 sp0;
     s32 *sp0_p;
@@ -179,14 +180,7 @@ extern "C" Unk_DllPoke3SelectVtable_00007A4C *sub_DllPoke3Select_000037B4(Unk_Dl
         }
         M2C_FIELD(temp_r0_c_c, u8 **, 0xF0) = var_r0;
         temp_r0_3 = sub_DllPoke3Select_000001F4(0x3CU, M2C_FIELD(arg1, u8 **, 4));
-        if (temp_r0_3 != 0) {
-            M2C_FIELD(temp_r0_3, s32 *, 8) = (s32) M2C_FIELD(temp_r0_c_c->m_78, s32 *, 8);
-            M2C_FIELD((temp_r0_3 + 8), s32 *, 4) = 0;
-            M2C_FIELD(temp_r0_3, s32 **, 0) = &data_DllPoke3Select_000078BC;
-            M2C_FIELD(temp_r0_3, Unk_DllField_vtable_00107604 **, 4) = arg1;
-            M2C_FIELD(temp_r0_3, s8 *, 0x14) = 0;
-            M2C_FIELD(temp_r0_3, s32 *, 0x38) = 0;
-        }
+        Part1(temp_r0_3, temp_r0_c_c, arg1);
         M2C_FIELD(temp_r0_c_c, u8 **, 0x90) = temp_r0_3;
         temp_r0_4 = (s32 **) (sub_DllPoke3Select_000001F4(0x10U, M2C_FIELD(arg1, u8 **, 4)));
         if (temp_r0_4 != 0) {

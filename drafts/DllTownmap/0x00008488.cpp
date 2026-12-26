@@ -67,7 +67,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
 #define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
 #define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
+#define BSWAP16(x) ((u16) M2C_rev16((u32) (x)))
 #define BSWAP16X2(x) M2C_rev16((u32) (x))
 
 /* Carry/overflow bits from partially-implemented instructions */
@@ -231,14 +231,14 @@ loop_14:
                     temp_r1_2 = arg0 + (var_r5_2 * 4);
                     *(s32 *)(temp_fp_c + (temp_r0_4 * 4)) = temp_r2 | temp_r1;
                     sp4 = temp_r1_2 + 0x3000;
-                    M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), u16 *, 0xB0) = (u16) M2C_FIELD(M2C_FIELD(temp_r1_2, u8 **, 0x32D4), u16 *, 0x12);
+                    { u16 *at_4 = &M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), u16 *, 0xB0); *at_4 = (u16) M2C_FIELD(M2C_FIELD(temp_r1_2, u8 **, 0x32D4), u16 *, 0x12); }
                     {
                         s32 *at_5 = &M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), s32 *, 0xB8);
                         *at_5 = (s32) M2C_FIELD(temp_r7, s32 *, 4);
                     }
                     M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), u16 *, 0xB2) = (u16) M2C_FIELD(temp_r7, u16 *, 8);
-                    M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), s16 *, 0xB4) = (s16) spC;
-                    M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), s16 *, 0xB6) = (s16) *sp8;
+                    M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), u16 *, 0xB4) = (u16) spC;
+                    M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), u16 *, 0xB6) = (u16) *sp8;
                     M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), u16 *, 0x148) = (u16) M2C_FIELD(temp_r7, u16 *, 0xA);
                     M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), u16 *, 0x14A) = (u16) M2C_FIELD(temp_r7, u16 *, 0xC);
                     M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), u16 *, 0x14C) = (u16) M2C_FIELD(temp_r7, u16 *, 0xE);

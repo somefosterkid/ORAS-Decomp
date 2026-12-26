@@ -1,3 +1,4 @@
+//@flags: O2
 //! DllBag:0x0000618C sub_DllBag_0000618C
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -48,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -106,31 +105,35 @@ extern "C" s32 sub_DllBag_0000618C(u8 *arg0) {
     s32 sp0[10];
     s32 sp28;
     s32 temp_r3;
-    s32 var_r0;
+    s32 ret;
     u8 *temp_r4;
-
     temp_r4 = M2C_FIELD(arg0, u8 **, 0x58);
     sp28 = sub_DllBag_00000470(M2C_FIELD(temp_r4, s32 *, 0x58));
     temp_r3 = sub_DllBag_000005B8(M2C_FIELD(temp_r4, s32 *, 0x58));
     sp0[0] = (s32) M2C_FIELD(temp_r4, s8 *, 0x5E);
     if (sub_DllBag_00011AD8(arg0, temp_r4 + 0xC0, sp28, temp_r3) == 0) {
-        var_r0 = 0x1D;
-        /* Duplicate return node #4. Try simplifying control flow for better match */
-        return var_r0;
+        return 0x1D;
     }
     sub_DllBag_00000430(sp0, 0);
     sub_DllBag_00000438(M2C_FIELD(temp_r4, s32 *, 0x10), M2C_FIELD(temp_r4, u16 *, 0x4C), sp0);
     sp28 -= M2C_FIELD(temp_r4, s32 *, 0xBC);
     sub_DllBag_00009628(M2C_FIELD(temp_r4, s32 *, 0), sub_DllBag_00000440(sp0), M2C_FIELD(temp_r4, s32 *, 0x58), &sp28);
-    if (sub_DllBag_000029B4(arg0, M2C_FIELD(temp_r4, u16 *, 0x4C)) != 0) {
+    s32 hit = sub_DllBag_000029B4(arg0, M2C_FIELD(temp_r4, u16 *, 0x4C));
+    ret = 4;
+    if (hit != 0) {
         M2C_FIELD(arg0, s32 *, 0x44) = 0xF;
-        { u8 * c22_0 = M2C_FIELD(arg0, u8 **, 0x58); M2C_FIELD(c22_0, s8 *, 0x2C) = 0; }
-        var_r0 = 4;
+        {
+            u8 * c22_0 = M2C_FIELD(arg0, u8 **, 0x58);
+            M2C_FIELD(c22_0, s8 *, 0x2C) = 0;
+        }
         sub_DllBag_00000468(sp0);
-        return var_r0;
+        return ret;
     }
     M2C_FIELD(arg0, s32 *, 0x44) = 0x10;
-    { u8 * c28_0 = M2C_FIELD(arg0, u8 **, 0x58); M2C_FIELD(c28_0, s8 *, 0x2C) = 1; }
+    {
+        u8 * c28_0 = M2C_FIELD(arg0, u8 **, 0x58);
+        M2C_FIELD(c28_0, s8 *, 0x2C) = 1;
+    }
     sub_DllBag_00000468(sp0);
-    return 4;
+    return ret;
 }

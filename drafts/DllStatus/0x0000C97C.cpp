@@ -129,26 +129,25 @@ extern "C" s32 sub_DllStatus_000031D0(...);
 
 
 
-extern s32 data_DllStatus_00010050;
 extern s32 data_DllStatus_00015530;
 
 static __forceinline void Call1(const s32 &a0, const s32 &a1) { sub_DllStatus_00000500(a0, a1, 0x71); }
+extern const Unk_DllStatus_PageNext data_DllStatus_00010050;
 extern "C" s32 sub_DllStatus_0000C97C(u8 *arg0) {
     s32 temp_r0;
     s32 temp_r0_2;
-    s32 temp_r5;
-    s32 temp_r5_c;
-    s32 temp_r5_2;
-    s32 temp_r5_2_c;
     s32 temp_r6;
     s32 temp_r6_2;
-    u8 *temp_ip;
     u8 *temp_r0_3;
     u8 *temp_r6_3;
     u8 *temp_r6_4;
+    s32 afret0;
+    s32 v;
+    s32 v_in;
+    u8 *c63_0;
+    u8 *c67_0;
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x34);
     switch (temp_r0) {
-        /* irregular */
     default:
         sub_DllStatus_00000190(0, 0, 0);
         return 1;
@@ -171,20 +170,19 @@ extern "C" s32 sub_DllStatus_0000C97C(u8 *arg0) {
         sub_DllStatus_000001C8(M2C_FIELD(arg0, s32 *, 0x28), 1);
         sub_DllStatus_000001D0(M2C_FIELD(arg0, s32 *, 0x28));
         M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
-        /* fallthrough */
     case 1:
-        s32 afret0 = sub_DllStatus_00000210(arg0 + 0x10);
+        afret0 = sub_DllStatus_00000210(arg0 + 0x10);
         if (sub_DllStatus_00000218(afret0) != 0) {
-            temp_r5 = sub_DllStatus_00000210(arg0 + 0x10);
-            temp_r5_c = temp_r5;
+            s32 temp_r5 = sub_DllStatus_00000210(arg0 + 0x10);
+            s32 temp_r5_c = temp_r5;
             temp_r6_2 = sub_DllStatus_00000220(temp_r5_c);
             sub_DllStatus_000031D0((M2C_FIELD(arg0, u8 **, 0x1C)), temp_r6_2, sub_DllStatus_00000228(temp_r5_c), M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x1C)), s32 *, 0x8C));
         } else {
             temp_r6_3 = M2C_FIELD(arg0, u8 **, 0x1C);
-            temp_r5_2 = M2C_FIELD(temp_r6_3, s32 *, 0x8C);
-            temp_r5_2_c = temp_r5_2;
-            s32 v = sub_DllStatus_00000458(M2C_FIELD(temp_r6_3, s32 *, 0x1C), temp_r5_2_c);
-            s32 v_in = v;
+            s32 temp_r5_2 = M2C_FIELD(temp_r6_3, s32 *, 0x8C);
+            s32 temp_r5_2_c = temp_r5_2;
+            v = sub_DllStatus_00000458(M2C_FIELD(temp_r6_3, s32 *, 0x1C), temp_r5_2_c);
+            v_in = v;
             {
                 sub_DllStatus_00000520(M2C_FIELD(temp_r6_3, s32 *, 0x1C), v_in);
             }
@@ -194,27 +192,37 @@ extern "C" s32 sub_DllStatus_0000C97C(u8 *arg0) {
             temp_r0_3 = M2C_FIELD(arg0, u8 **, 0x1C);
             if (M2C_FIELD(temp_r0_3, s32 *, 0x88) != temp_r5_2_c) {
                 M2C_FIELD(temp_r0_3, s32 *, 0x88) = temp_r5_2_c;
-            }
-            {
-                { u8 * c63_0 = M2C_FIELD(arg0, u8 **, 0x1C); M2C_FIELD(c63_0, s8 *, 0x9C) = 1; }
+                {
+                    {
+                        c63_0 = M2C_FIELD(arg0, u8 **, 0x1C);
+                        M2C_FIELD(c63_0, s8 *, 0x9C) = 1;
+                    }
+                }
+            } else {
+                {
+                    {
+                        c63_0 = M2C_FIELD(arg0, u8 **, 0x1C);
+                        M2C_FIELD(c63_0, s8 *, 0x9C) = 1;
+                    }
+                }
             }
             temp_r6_4 = M2C_FIELD(arg0, u8 **, 0x1C);
             sub_DllStatus_00000200(temp_r6_4, 0);
             sub_DllStatus_00000350(sub_DllStatus_00000348(temp_r6_4), 0, 0x4C, 0);
             {
-                { u8 * c67_0 = M2C_FIELD(arg0, u8 **, 0x1C); M2C_FIELD(arg0, u16 *, 0x22) = (u16) M2C_FIELD((c67_0 + (temp_r5_2_c * 2)), u16 *, 0x80); }
+                {
+                    c67_0 = M2C_FIELD(arg0, u8 **, 0x1C);
+                    M2C_FIELD(arg0, u16 *, 0x22) = (u16) M2C_FIELD((c67_0 + (temp_r5_2_c * 2)), u16 *, 0x80);
+                }
             }
             M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
         }
         return 0;
     case 2:
         if (sub_DllStatus_00000530(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), s32 *, 0x1C)) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x34) = 0;
-            u8 *arg0_2c = arg0 + 0x2C;
-            M2C_FIELD(arg0_2c, Unk_DllStatus_PageNext *, 0x0) = M2C_FIELD(&data_DllStatus_00010050, Unk_DllStatus_PageNext *, 0);
-            M2C_FIELD((arg0_2c), s32 *, 4) = (s32) M2C_FIELD(&data_DllStatus_00010050, s32 *, 4);
+            const Unk_DllStatus_PageNext*arg0_2c = &data_DllStatus_00010050;
+            ((Unk_DllStatus_Page *)arg0)->SetNext((*arg0_2c));
         }
-        /* Duplicate return node #12. Try simplifying control flow for better match */
         return 0;
     }
 }

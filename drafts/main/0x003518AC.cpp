@@ -100,7 +100,7 @@ extern "C" s32 sub_main_00350674(u8 *);
 
 
 
-extern "C" void sub_main_003518AC(u8 *arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_main_003518AC(s32 arg2, u8 * arg0, s32 arg1) {
     u8 *temp_r7_2_in;
     s32 uninit_r10;
     s32 temp_r1_4;
@@ -181,8 +181,8 @@ extern "C" void sub_main_003518AC(u8 *arg0, s32 arg1, s32 arg2) {
                         break;
                     }
                 }
-                var_r4_2 = 0;
                 M2C_FIELD(temp_r7_2, u8 **, 8) = temp_r1_2;
+                var_r4_2 = 0;
                 do {
                     temp_r0_4 = M2C_FIELD(M2C_FIELD(temp_r7_2, u8 **, 0), u8 *(**)(u8 *, u32), 0x1C)(temp_r7_2, var_r4_2);
                     var_r4_2 += 1;

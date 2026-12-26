@@ -87,35 +87,34 @@ extern "C" float sub_003C9D40(u32 n, float k, float x);
 extern "C" f32 _Z12sub_003C9D40jff(u16, f32, M2C_UNK32);
 
 extern "C" s32 sub_main_004D65EC(u8 **arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 arg_s0, u8 *arg4) {
-    f32 arg_s0_c = arg_s0;
     M2C_UNK32 sp4;
     M2C_UNK32 sp8;
     M2C_UNK32 temp_s16;
     M2C_UNK32 temp_s20;
-    f32 temp_s0;
     f32 temp_s0_c2;
     f32 temp_s0_c;
     f32 temp_s17;
     f32 temp_s19;
     s32 temp_s21;
-
     temp_s17 = M2C_FIELD(arg3, f32 *, 0xC);
     temp_s20 = M2C_FIELD(arg3, M2C_UNK32 *, 0);
     temp_s21 = M2C_FIELD(arg3, s32 *, 4);
     temp_s16 = M2C_FIELD(arg3, f32 *, 8);
     M2C_FIELD(*arg0, s32 (**)(u8 **, M2C_UNK32 *, M2C_UNK32 *, u8, f32, s32), 0x18)(arg0, &sp4, &sp8, (u8) M2C_FIELD(arg2, s32 *, 0x10), temp_s17, (s32) (u8) M2C_FIELD(arg1, s32 *, 0x10));
-    temp_s19 = sub_003C9D40(M2C_FIELD(arg2, u16 *, 0x3C), arg_s0_c, M2C_BITWISE(f32, sp8));
-    temp_s0 = _Z12sub_003C9D40jff(M2C_FIELD(arg2, u16 *, 0x3E), arg_s0_c * 0.5f, sp4);
-    temp_s0_c2 = temp_s0;
+    temp_s19 = sub_003C9D40(M2C_FIELD(arg2, u16 *, 0x3C), arg_s0, M2C_BITWISE(f32, sp8));
+    f32 temp_s19_in = temp_s19;
+    f32 arg_s0_in1 = arg_s0;
+    temp_s0_c2 = _Z12sub_003C9D40jff(M2C_FIELD(arg2, u16 *, 0x3E), arg_s0_in1 * 0.5f, sp4);
     temp_s0_c = temp_s0_c2;
-    if (!(temp_s19 < 0.0f) && (M2C_BITWISE(s32, fabsf(temp_s0_c)) < 0x3F800000)) {
-        M2C_FIELD(arg4, M2C_UNK32 *, 8) = temp_s16;
-        M2C_FIELD((arg4 + 8), f32 *, 4) = temp_s17;
+    if (!(temp_s19_in < 0.0f) && (M2C_BITWISE(s32, fabsf(temp_s0_c)) < 0x3F800000)) {
+        u8 *base1 = arg4 + 8;
+        M2C_FIELD(base1, M2C_UNK32 *, 0) = temp_s16;
+        M2C_FIELD(base1, f32 *, 4) = temp_s17;
         M2C_FIELD(arg4, M2C_UNK32 *, 0) = temp_s20;
         M2C_FIELD(arg4, s32 *, 4) = temp_s21;
         M2C_FIELD(arg4, M2C_UNK32 *, 0) = (M2C_UNK32) M2C_FIELD(arg2, M2C_UNK32 *, 0);
         M2C_FIELD(arg4, s32 *, 4) = (s32) M2C_FIELD(arg2, s32 *, 0x10);
-        M2C_FIELD(arg4, M2C_UNK32 *, 8) = sp8;
+        M2C_FIELD(base1, M2C_UNK32 *, 0) = sp8;
         M2C_FIELD(arg4, M2C_UNK32 *, 0xC) = sp4;
         return 1;
     }

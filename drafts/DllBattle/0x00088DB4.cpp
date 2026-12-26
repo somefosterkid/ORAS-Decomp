@@ -160,7 +160,7 @@ block_16:
 block_20:
     return 0;
 block_21:
-    temp_r0_3 = sub_DllBattle_00077808(arg1);
+    { s32 rc = sub_DllBattle_00077808(arg1); temp_r0_3 = rc; }
     temp_r1 = M2C_FIELD(arg4, s16 *, 2);
     if (!((u32) ((u32) (temp_r1 << 0x12) >> 0x19) >= 8U)) {
         M2C_FIELD(arg4, s16 *, 2) = ROTATE_RIGHT(ROTATE_RIGHT(temp_r1, 0xE) + 0x02000000, 0x12);

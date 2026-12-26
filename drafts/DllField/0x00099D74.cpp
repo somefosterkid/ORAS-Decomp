@@ -22,7 +22,10 @@ extern "C" int sub_DllField_00004950(...);
 extern "C" int sub_DllField_00004958(...);
 extern "C" void sub_DllField_0007B044(...);
 static __forceinline undefined4 Item(undefined4 *p, u8 i) { return ((undefined4 *)p[0x5a])[i]; }
-static __forceinline void Drop(undefined4 *p, u8 i, undefined4 zero) { if (p[i + 0x5e] != 0) { sub_DllField_00000EB8(p[0x1f], p[i + 0x57]); p[i + 0x5e] = zero; } }
+static __forceinline void Drop(undefined4 *p, u8 i, const undefined4 &zero) {
+ if (p[i + 0x5e] != 0) { undefined4 * p_in = p;
+sub_DllField_00000EB8(p_in[0x1f], p_in[i + 0x57]); p_in[i + 0x5e] = zero; } 
+}
 extern "C" undefined4 sub_DllField_00099D74(undefined4 *param_1)
 {
     int iVar1;
@@ -41,7 +44,7 @@ extern "C" undefined4 sub_DllField_00099D74(undefined4 *param_1)
             }
             uVar4 = uVar4 + 1;
         } while (uVar4 < 3);
-        iVar1 = sub_DllField_00004930();
+        { int rc = sub_DllField_00004930(); iVar1 = rc; }
         if (iVar1 == 0) {
             return 0;
         }

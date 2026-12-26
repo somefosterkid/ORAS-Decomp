@@ -14,10 +14,12 @@ extern "C" u8 sub_main_0036C9F8(Unk_main_FileTask_0036CCE4 *, s16 *, u8 *);
 
 static __forceinline void Read(Unk_main_struct_001EA198 *file, s32 i, u8 &used)
 {
+    Unk_main_struct_001EA198 *file_s = file;
     sub_main_001EA688(file, file->m_10, 0, i);
-    file->m_e = sub_main_0036C9F8(file->m_0, file->m_10, &used);
-    if (sub_main_00117FF0(file->m_e) != 0) {
-        ((Unk_main_ExtArc *)file)->m_00->GetM468();
+    s16 * arg1_1 = file->m_10;
+    file_s->m_e = sub_main_0036C9F8(file_s->m_0, arg1_1, &used);
+    if (sub_main_00117FF0(file_s->m_e) != 0) {
+        ((Unk_main_ExtArc *)file_s)->m_00->GetM468();
     }
 }
 
@@ -45,14 +47,14 @@ extern "C" s32 sub_main_001EC9A0(u8 *self, u32 kind, s32 check)
                 s32 count = M2C_FIELD(self, s32 *, 0x14);
                 if (count == -1) {
                     Unk_main_struct_001EA198 *file = sub_main_0010E090(M2C_FIELD(self, s32 *, 4));
-            count = 0;
-            for (s32 i = 0; i < 100; i++) {
-                u8 used;
-                Read(file, i, used);
-                if (used != 0) {
-                    count++;
-                }
-            }
+                    count = 0;
+                    for (s32 i = 0; i < 100; i++) {
+                        u8 used;
+                        Read(file, i, used);
+                        if (used != 0) {
+                            count++;
+                        }
+                    }
                     M2C_FIELD(self, s32 *, 0x14) = count;
                 }
                 if (count >= 100) {

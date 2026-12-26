@@ -145,7 +145,7 @@ extern s32 data_005A6B40;
 extern s32 data_005A6BAC;
 
 static __forceinline void Call1(void* const &a0, const void* a1) { sub_00145334(a0, a1, 0x6CU); }
-extern "C" void sub_main_003B1784(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3) {
+extern "C" void sub_main_003B1784(s32 arg3, u8 * arg1, u8 * arg2, s32 arg0) {
     u8 **sp94;
     s32 spA0;
     u8 *sp4;

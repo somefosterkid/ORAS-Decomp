@@ -35,11 +35,12 @@ extern "C" void sub_DllField_000B7A7C(u8 *param_1,undefined4 param_2)
     (**(code **)**(undefined4 **)(param_1 + 8))(auStack_78, *(undefined4 **)(param_1 + 8));
     sub_DllField_00000878(param_2,auStack_78);
     uVar5 = 0;
-    uStack_4c[0] = *(undefined4 *)(data_000FC760 + 4);
+    u8 *table1 = data_000FC760;
+    uStack_4c[0] = *(undefined4 *)(table1 + 4);
     do {
         iVar1 = sub_DllField_000007D0(param_2,*(undefined1 *)((int)&uStack_4c[0] + uVar5));
         piVar4 = *(int **)(iVar1 + 4);
-        if (piVar4 != (int *)(iVar1 + 4)) {
+        if (nw::ut::LinkIter<int>((int *)(iVar1 + 4)) != nw::ut::LinkIter<int>(piVar4)) {
             do {
                 iVar2 = sub_DllField_000005C0(piVar4 + -0x35);
                 puVar3 = (undefined4 *)sub_DllField_00003DC0(piVar4 + -0x35);
@@ -52,9 +53,9 @@ extern "C" void sub_DllField_000B7A7C(u8 *param_1,undefined4 param_2)
                     iVar2 = sub_DllField_000006D8(auStack_60_at,auStack_78);
                     if ((iVar2 != 0) && (iVar2 = (**(code **)(**(int **)(param_1 + 8) + 0x20)) (*(int **)(param_1 + 8),auStack_78,*puVar3_c), iVar2 != 0)) {
                         sub_DllField_000005A0(auStack_38,piVar4 + -0x35);
+                        sub_DllField_00005260(*(undefined4 *)(param_1 + 8),auStack_48);
                         auStack_38[0] = auStack_48[0];
                         auStack_38[3] = auStack_48[3];
-                        sub_DllField_00005260(*(undefined4 *)(param_1 + 8),auStack_48);
                         return;
                     }
                 }

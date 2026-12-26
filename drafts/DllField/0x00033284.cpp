@@ -78,7 +78,7 @@ extern "C" s32 sub_DllField_00033284(Unk_DllField_this_00033284 *self)
         switch (self->m_50) {
         case 0:
             Vec3 out;
-            Vec3 dir;
+            __align(8) Vec3 dir;
             {
                 self->m_60++;
                 Vec3 pos;

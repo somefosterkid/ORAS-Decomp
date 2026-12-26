@@ -15,7 +15,7 @@ extern "C" u32 sub_DllField_00001178(Unk_DllField_00034B24_Params *p, int id);
 extern "C" s32 *sub_DllField_000017E8(Unk_DllField_Heap *heap, u32 size);
 extern "C" __softfp void sub_DllField_00086C80(Unk_DllField_00034B24_Work *work, s32 a1, Unk_sub_00374E7C *models, u32 res,
                                                  const Unk_DllField_00034B24_Entry *entry, f32 px, f32 py, f32 pz);
-extern "C" const Unk_DllField_00034B24_Entry data_DllField_000F30D4[];
+
 
 static __forceinline u16 GetId(const Unk_DllField_00034B24_Params *p, u32 i)
 {
@@ -51,14 +51,14 @@ extern "C" __softfp void sub_DllField_00034B24(Unk_DllField_00034B24_Work *work,
         s32 count = 0;
         sub_DllField_00000F68(&work->m_2c, work->m_c);
         work->m_20 = sub_DllField_00000F70(&work->m_2c);
-        work->m_18 = new (heap) Unk_sub_00374E7C *[work->m_20];
+        work->m_18 = (Unk_main_vtable_005DDA20 **) (new (heap) Unk_sub_00374E7C *[work->m_20]);
         work->m_1c = sub_DllField_000017E8(heap, work->m_20 * sizeof(s32));
         for (u32 i = 0; i < 15; i++) {
             const Unk_DllField_00034B24_Entry &entry = data_DllField_000F30D4[i];
             if (entry.m_2 == work->m_0) {
-                work->m_18[entry.m_3] = new (heap) Unk_sub_00374E7C[entry.m_0 + 1];
+                work->m_18[entry.m_3] = reinterpret_cast<Unk_main_vtable_005DDA20 *>(new (heap) Unk_sub_00374E7C[entry.m_0 + 1]);
                 work->m_1c[entry.m_3] = i;
-                sub_DllField_00086C80(work, a2, work->m_18[entry.m_3], sub_DllField_00000F80(&work->m_2c, entry.m_3),
+                sub_DllField_00086C80(work, a2, reinterpret_cast<Unk_sub_00374E7C *>(work->m_18[entry.m_3]), sub_DllField_00000F80(&work->m_2c, entry.m_3),
                                         &entry, p.x, p.y, p.z);
                 count++;
             }
@@ -71,8 +71,8 @@ extern "C" __softfp void sub_DllField_00034B24(Unk_DllField_00034B24_Work *work,
         if (work->m_10[i] == 0) {
             work->m_24[i] = 0;
         } else {
-            work->m_24[i] = new (heap) Unk_sub_00374E7C[data_DllField_000F30D4[work->m_4[i]].m_0 + 1];
-            sub_DllField_00086C80(work, a2, work->m_24[i], work->m_10[i], &data_DllField_000F30D4[i], p.x, p.y, p.z);
+            work->m_24[i] = reinterpret_cast<Unk_main_vtable_005DDA20 *>(new (heap) Unk_sub_00374E7C[data_DllField_000F30D4[work->m_4[i]].m_0 + 1]);
+            sub_DllField_00086C80(work, a2, reinterpret_cast<Unk_sub_00374E7C *>(work->m_24[i]), work->m_10[i], &data_DllField_000F30D4[i], p.x, p.y, p.z);
         }
     }
 }

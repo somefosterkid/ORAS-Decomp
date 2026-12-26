@@ -59,6 +59,7 @@ Unk_RelocResult Unk_sub_0031F9F0_Arg0::Relocate(const u32 *entries, u32 count, c
         }
         u32 value = *word;
         u8 *address = bases->m_base[GetBaseIndex(type)] + value;
+    u8 *address_s = address;
 
         switch (type) {
         case 0:
@@ -69,38 +70,38 @@ Unk_RelocResult Unk_sub_0031F9F0_Arg0::Relocate(const u32 *entries, u32 count, c
             *word = static_cast<u32>(reinterpret_cast<uintptr_t>(address));
             break;
         case 3:
-              *word = static_cast<u32>(reinterpret_cast<uintptr_t>(alternate != 0 ? alternate + value : address));
+              *word = static_cast<u32>(reinterpret_cast<uintptr_t>(alternate != 0 ? alternate + value : address_s));
             break;
         case 5:
         case 10:
-            *word = sub_main_00164A34(address) >> 3;
+            *word = sub_main_00164A34(address_s) >> 3;
             if (record) {
                 recorded++;
-                PushAddress(work, address);
+                PushAddress(work, address_s);
             }
             break;
         case 6:
         case 11:
-            *word = sub_main_00164A34(address) - origin;
+            *word = sub_main_00164A34(address_s) - origin;
             if (record) {
                 recorded++;
-                PushAddress(work, address);
+                PushAddress(work, address_s);
             }
             break;
         case 7:
         case 12:
-            *word = (sub_main_00164A34(address) - origin) | 0x80000000;
+            *word = (sub_main_00164A34(address_s) - origin) | 0x80000000;
             if (record) {
                 recorded++;
-                PushAddress(work, address);
+                PushAddress(work, address_s);
             }
             break;
         case 8:
         case 13:
-            *word = sub_main_00164A34(address) - origin;
+            *word = sub_main_00164A34(address_s) - origin;
             if (record) {
                 recorded++;
-                PushAddress(work, address);
+                PushAddress(work, address_s);
             }
             break;
         case 14:

@@ -17,6 +17,7 @@ static __forceinline u8 MakePos(u32 pos, u8 index)
 static __forceinline u32 Value1(u32 client_1, u32 num1, u32 num2) { return ( client_1 & num1 ) ^ num2; }
 extern "C" u8 sub_DllBattle_000D150C(Unk_sub_DllBattle_000D150C_Arg0 *obj, u32 kind, u32 pos, u8 *out)
 {
+    Unk_sub_DllBattle_000D150C_Arg0 *obj_s = obj;
     if (pos >= 10) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
@@ -58,7 +59,7 @@ extern "C" u8 sub_DllBattle_000D150C(Unk_sub_DllBattle_000D150C_Arg0 *obj, u32 k
         }
     case 3:
         {
-            u32 own = obj->m_828[client]->m_bc;
+            u32 own = obj_s->m_828[client]->m_bc;
             for (u32 j = 0; j < own; j++) {
                 out[count] = MakePos(pos, j);
                 count++;
@@ -68,7 +69,7 @@ extern "C" u8 sub_DllBattle_000D150C(Unk_sub_DllBattle_000D150C_Arg0 *obj, u32 k
     case 4:
     case 7:
         {
-            u32 own = obj->m_828[client]->m_bc;
+            u32 own = obj_s->m_828[client]->m_bc;
             for (u32 j = 0; j < own; j++) {
                 if (j == half) {
                     continue;
@@ -81,12 +82,12 @@ extern "C" u8 sub_DllBattle_000D150C(Unk_sub_DllBattle_000D150C_Arg0 *obj, u32 k
     case 5:
     case 8:
         {
-            u32 num = obj->m_828[enemy]->m_bc;
+            u32 num = obj_s->m_828[enemy]->m_bc;
             for (u32 i = 0; num > i; i++) {
                 out[count] = sub_DllBattle_00073F0C(4, pos, i);
                 count++;
             }
-            u32 own = obj->m_828[client]->m_bc;
+            u32 own = obj_s->m_828[client]->m_bc;
             for (u32 j = 0; j < own; j++) {
                 out[count] = MakePos(pos, j);
                 count++;
@@ -95,7 +96,7 @@ extern "C" u8 sub_DllBattle_000D150C(Unk_sub_DllBattle_000D150C_Arg0 *obj, u32 k
         }
     case 9:
         {
-            u32 own = obj->m_828[client]->m_bc;
+            u32 own = obj_s->m_828[client]->m_bc;
             for (u32 j = 0; j < own; j++) {
                 if (j == half + 1 || j == half - 1) {
                     out[count] = MakePos(pos, j);

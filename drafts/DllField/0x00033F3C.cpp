@@ -2,13 +2,14 @@
 #include "types.h"
 #include "MathTypes.h"
 #include "DllField/Unk_DllField_Script00033F3C.h"
+#include "DllField/Unk_DllField_CamLook.h"
 
 extern "C" Unk_DllField_33F3C_Heap *sub_DllField_00000278(s32 id);
 extern "C" Unk_DllField_33F3C_EvActor *sub_DllField_00000BD0(Unk_DllField_33F3C_Actor *actor);
 extern "C" u32 sub_DllField_00000C30(Unk_DllField_33F3C_Actor *actor);
 extern "C" void sub_DllField_00000D98(Unk_DllField_33F3C_Actor *actor, Vec3 *pos);
 extern "C" void sub_DllField_00000DD0(Unk_DllField_33F3C_Actor *actor, s32 a, Unk_DllField_33F3C_Move *move, s32 b);
-extern "C" void sub_DllField_00001568(Unk_DllField_CamCtl_00033430 *ctl, u32 a);
+extern "C" void sub_DllField_00001568(Unk_CamController *ctl, u32 a);
 extern "C" void sub_DllField_00001868(Unk_DllField_33F3C_Actor *actor, s32 a, s32 b, f32 c);
 extern "C" s32 sub_DllField_00001880(Unk_DllField_33F3C_Actor *actor);
 extern "C" void sub_DllField_00001898(Unk_DllField_33F3C_Item *item, s32 a);
@@ -20,7 +21,7 @@ extern "C" void sub_DllField_00001A98(Unk_DllField_33F3C_Actor *actor, Unk_DllFi
 extern "C" void sub_DllField_00001AA0(Unk_DllField_33F3C_Actor *actor, s32 flag);
 extern "C" void sub_DllField_00001AB0(Unk_DllField_33F3C_Actor *actor, Unk_DllField_33F3C_Move *move);
 extern "C" void sub_DllField_00001AB8(Unk_DllField_33F3C_Actor *actor);
-extern "C" s32 sub_DllField_00001C28(Unk_DllField_CamCtl_00033430 *ctl);
+extern "C" s32 sub_DllField_00001C28(Unk_CamController *ctl);
 extern "C" void sub_DllField_00001D30(Unk_DllField_33F3C_Actor *actor, u32 flag);
 extern "C" void sub_DllField_00001D48(Unk_DllField_33F3C_Actor *actor, s32 flag);
 extern "C" void sub_DllField_00001D50(Unk_DllField_33F3C_Actor *actor, u32 a);
@@ -152,7 +153,7 @@ extern "C" s32 sub_DllField_00033F3C(Unk_DllField_33F3C_Script *self)
         }
     case 2:
         {
-            Unk_DllField_CamCtl_00033430 *ctl = &self->m_1c->Get100()->m_aa0->m_1a4;
+            Unk_CamController *ctl = &self->m_1c->Get100()->m_aa0->m_1a4;
             if (sub_DllField_000018A0(item) && sub_DllField_00001C28(ctl)) {
                 sub_DllField_000018A8(item, sub_DllField_00000278(9));
                 Step2(self, actor);

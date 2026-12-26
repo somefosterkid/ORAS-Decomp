@@ -101,7 +101,8 @@ extern "C" s32 sub_main_00401114(u8 *arg0) {
     var_r0 = 0;
     temp_r2 = M2C_FIELD(mgr, s32 *, 8);
     do {
-    if (!(M2C_FIELD((temp_r2 + (var_r0 * 0x10)), s32 *, 4) != id)) {
+    s32 h0 = id;
+if (!(M2C_FIELD((temp_r2 + (var_r0 * 0x10)), s32 *, 4) != h0)) {
       if (var_r0 == 0xC) goto block_10;
       temp_r0 = (u8 *) (temp_r2 + (var_r0 * 0x10));
       if (M2C_FIELD(temp_r0, u8 *, 0) == 0) goto block_9;

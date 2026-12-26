@@ -153,7 +153,7 @@ extern "C" void sub_DllField_000D7870(Unk_DllField_this_0006895C *self, s32 arg1
     s32 sp8;
     s32 spC;
     s32 sp10;
-    Unk_Rec20_DllField_00000290 rec_20;
+    __align(8) Unk_Rec20_DllField_00000290 rec_20;
     s32 *var_r0;
     s32 *var_r4_4;
     Unk_main_vtable_005DE89C *temp_r0;

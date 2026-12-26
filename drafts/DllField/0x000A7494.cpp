@@ -51,7 +51,8 @@ extern "C" void sub_DllField_000A7494(Unk_DllField_000A7494 *self) {
         u32 row = FindRow(id);
         f32 half = 0.5f;
         f32 end = begin + length;
-        if (data_005A4310 + half > length && length != 0.0f) {
+        f32* p_data_005A431010 = &data_005A4310;
+        if ((*p_data_005A431010) + half > length && length != 0.0f) {
             f32 whole;
             f32 frac = sub_DllField_00004E20(end, &whole);
             if (fabsf(1.0f - frac) <= length * 0.5f) {

@@ -33,30 +33,32 @@ static __forceinline void TellItem(BtlServerFlow *flow, Unk_DllBattle_PokeParam 
 //softfp-evidence: DllBattle:0x0006872C reads its float argument from the stack (vldr s16,[sp,#0x48]), not from s0
 extern "C" __softfp s32 sub_DllBattle_0006872C(BtlServerFlow *flow, Unk_DllBattle_PokeParam *attacker, Unk_DllBattle_PokeParam *poke, s32 a3, u32 item, BtlHitOption a5, float rate)
 {
+  u32 item_l = item;
+  Unk_DllBattle_PokeParam * poke_l = poke;
     flow->m_record.clear();
     BtlHandRecord *record = &flow->m_record;
-    if (item == 0xFFFF) {
-        item = AskItem(flow, attacker, poke, record);
-        if (item == 0 || item == 0xFFFF) {
+    if (item_l == 0xFFFF) {
+        item_l = AskItem(flow, attacker, poke_l, record);
+        if (item_l == 0 || item_l == 0xFFFF) {
             return 0;
         }
     } else {
-        TellItem(flow, attacker, poke, record, item);
+        TellItem(flow, attacker, poke_l, record, item_l);
     }
     sub_DllBattle_000718D0();
     BtlEventVar_SetPoke(3, attacker);
-    BtlEventVar_SetPoke(4, poke);
-    sub_DllBattle_0007180C(0x1E, item);
+    BtlEventVar_SetPoke(4, poke_l);
+    sub_DllBattle_0007180C(0x1E, item_l);
     sub_DllBattle_0007126C(0x1F, a5.m_raw);
     sub_DllBattle_000716F0(flow, 0x6B);
     BtlHitOption v;
     v.m_raw = sub_DllBattle_00071668(0x1F);
     sub_DllBattle_000715CC();
     bool noCount = flow->m_record.m_count == 0;
-    if (sub_DllBattle_00067FC0(flow, poke, attacker, item, v, 0, rate) != 0) {
+    if (sub_DllBattle_00067FC0(flow, poke_l, attacker, item_l, v, 0, rate) != 0) {
         return 0;
     }
-    sub_DllBattle_00068120(flow, poke, attacker, item, v, noCount, 0, 0);
+    sub_DllBattle_00068120(flow, poke_l, attacker, item_l, v, noCount, 0, 0);
     if (!noCount) {
         sub_DllBattle_00071934(flow, record);
         record->clear();

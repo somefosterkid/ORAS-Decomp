@@ -98,20 +98,19 @@ extern "C" s32 sub_DllSkyTrip_0000704C(u8 *, f32 *);
 
 
 extern "C" void sub_DllSkyTrip_00006F0C(u8 *arg0, u8 *arg1) {
-    u8 *arg1_c = arg1;
     s32 sp8;
     f32 sp0[3];
     f32 temp_s16;
     f32 temp_s2;
     f32 var_s0;
 
-    if (M2C_FIELD(arg1_c, u8 *, 0x84) == 0xD) {
-        temp_s16 = sub_DllSkyTrip_000002C8(M2C_FIELD(arg1_c, f32 *, 0xA4) * 40.743664f);
-        var_s0 = sub_DllSkyTrip_000004E0(M2C_FIELD(arg1_c, f32 *, 0xA4) * 40.743664f);
+    if (M2C_FIELD(arg1, u8 *, 0x84) == 0xD) {
+        temp_s16 = sub_DllSkyTrip_000002C8(M2C_FIELD(arg1, f32 *, 0xA4) * 40.743664f);
+        var_s0 = sub_DllSkyTrip_000004E0(M2C_FIELD(arg1, f32 *, 0xA4) * 40.743664f);
         M2C_FIELD(arg0, f32 *, 0) = temp_s16;
     } else {
         M2C_FIELD(sp0, Vec3 *, 0).Set(0.0f, 0.0f, 1.0f);
-        sub_DllSkyTrip_0000704C(arg1_c, sp0);
+        sub_DllSkyTrip_0000704C(arg1, sp0);
         temp_s2 = 1.0f / sqrtf((sp0[0] * sp0[0]) + (sp0[2] * sp0[2]));
         var_s0 = sp0[2] * temp_s2;
         { f32 *at_1 = &M2C_FIELD(arg0, f32 *, 0); *at_1 = (f32) (sp0[0] * temp_s2); }
@@ -137,7 +136,8 @@ static __forceinline Vec3InitCopy RotateZ(f32 angle)
     return Vec3InitCopy(0.0f, 0.0f, angle);
 }
 
-static __forceinline Vec2Ret Call1(f32 a2, f32 a1, const Unk_DllSkyTrip_AreaMap *const &a0) { return sub_DllSkyTrip_00006FC0(a0, a1, a2); }
+static __forceinline Vec2Ret Call1(f32 a2, f32 a1, const Unk_DllSkyTrip_AreaMap *a0) { return sub_DllSkyTrip_00006FC0(a0, a1, a2); }
+static __forceinline void Part1(f32 yaw_1, Unk_DllSkyTrip_MapPane *pane_1) { Vec3Init rotate ( 0.0f , 0.0f , yaw_1 ) ; pane_1 -> SetRotate ( rotate ) ; }
 extern "C" void sub_DllSkyTrip_0000691C(Unk_DllSkyTrip_MapScreen *self)
 {
     Vec2Ret uv = Call1(self->m_b0->m_c.z, self->m_b0->m_c.x, self->m_b0->m_164);
@@ -157,6 +157,5 @@ extern "C" void sub_DllSkyTrip_0000691C(Unk_DllSkyTrip_MapScreen *self)
     f32 arg1_0 = dir.y;
     f32 yaw = sub_DllSkyTrip_000004C8(arg1_0, dir.x) * -1.40625f - 90.0f;
     Unk_DllSkyTrip_MapPane *pane = sub_DllSkyTrip_000004D8(sub_DllSkyTrip_000004D0(self->m_13c, 1), 4);
-    Vec3Init rotate(0.0f, 0.0f, yaw);
-    pane->SetRotate(rotate);
+    Part1(yaw, pane);
 }

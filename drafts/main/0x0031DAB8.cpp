@@ -102,7 +102,8 @@ extern "C" s32 sub_main_0031DAB8(u8 *arg0) {
     }
     var_r0 = ((M2C_FIELD(arg0_c46, u16 *, 0) + 1) * 0x6C) + (temp_r1 * 0x278) + (M2C_FIELD(arg0_c46, u16 *, 4) * 0x218) + var_r2;
     var_r0_c = var_r0;
-    if (M2C_FIELD(arg0_c46, u8 *, 8) != 0) {
+    u8 held1 = M2C_FIELD(arg0_c46, u8 *, 8);
+    if (held1 != 0) {
         var_r0_c += 0x1D0;
     }
     return var_r0_c;

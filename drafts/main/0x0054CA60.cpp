@@ -23,7 +23,7 @@ static __forceinline f32 CalcLineWidth(const TextWriter *self, const u16 *str, i
     return rect.GetWidth();
 }
 
-extern "C" f32 sub_main_0054CA60(TextWriter *self, const u16 *str, int length) {
+extern "C" f32 sub_main_0054CA60(const u16 * str, TextWriter * self, int length) {
     const u16 *prStreamPos = str;
     const u16 *prevNewLinePos = prStreamPos;
     f32 xOrigin = self->GetCursorX();

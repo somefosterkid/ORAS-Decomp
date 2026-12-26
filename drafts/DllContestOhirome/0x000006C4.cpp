@@ -123,7 +123,8 @@ static inline s32 **NewLeafObject(void *heap, u8 *parent) {
     if (leaf != 0) {
         M2C_FIELD(leaf, u8 **, 4) = 0;
         M2C_FIELD(leaf, s32 **, 0) = &data_DllContestOhirome_000034D0;
-        M2C_FIELD(leaf, s32 *, 8) = 0;
+        s32 kept = 0;
+M2C_FIELD(leaf, s32 *, 8) =  kept;
         M2C_FIELD(leaf, s8 *, 0xC) = 0;
     }
     M2C_FIELD(parent, s32 ***, 0x10) = leaf;
@@ -132,17 +133,15 @@ static inline s32 **NewLeafObject(void *heap, u8 *parent) {
 }
 
 extern "C" u8 *sub_DllContestOhirome_000006C4(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
-    u8 *arg0_s = arg0;
-    u8 *arg0_s_s = arg0_s;
+    u8 *arg0_s_s = arg0;
     s32 **temp_r0_2;
     s32 **temp_r0_3;
     s32 **var_r0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     u8 * arg0_in = arg0;
-    void * arg1_in = arg1;
     M2C_FIELD(arg0_in, s32 **, 0) = &data_DllContestOhirome_000032E4;
-    M2C_FIELD(arg0_in, void **, 0x14) = arg1_in;
+    M2C_FIELD(arg0_in, void **, 0x14) = arg1;
     M2C_FIELD(((u8 *) (arg0_in + 0x14)), s32 *, 4) = arg2;
     M2C_FIELD(((u8 *) (arg0_in + 0x14)), s32 *, 8) = 0;
     M2C_FIELD(arg0_in, s8 *, 0x20) = 0;
@@ -151,15 +150,15 @@ extern "C" u8 *sub_DllContestOhirome_000006C4(u8 *arg0, void *arg1, s32 arg2, s3
     M2C_FIELD(arg0_in, s32 *, 0x28) = 0;
     M2C_FIELD(arg0_in, s32 *, 0x2C) = arg3;
     M2C_FIELD((arg0_in + 0x2C), s32 *, 4) = 0;
-    var_r0 = sub_DllContestOhirome_00000190(0xCF8, arg1_in);
+    var_r0 = sub_DllContestOhirome_00000190(0xCF8, arg1);
     if (var_r0 != 0) {
         var_r0 = InitMainObject(var_r0, arg0_in);
     }
     M2C_FIELD(arg0_in, s32 ***, 0x1C) = var_r0;
-    M2C_FIELD(var_r0, s32 *, 0xCF4) = (s32) M2C_FIELD(arg0_s, s32 *, 0x2C);
-    temp_r0_2 = M2C_FIELD(arg0_s, s32 ***, 0x1C);
-    M2C_FIELD(*temp_r0_2, s32 (**)(s32 **, s32, s32), 0x28)(temp_r0_2, M2C_FIELD(arg0_s, s32 *, 0x14), M2C_FIELD((arg0_s + 0x14), s32 *, 4));
-    temp_r0_3 = sub_DllContestOhirome_00000190(0x24, M2C_FIELD(arg0_s, void **, 0x14));
+    M2C_FIELD(var_r0, s32 *, 0xCF4) = (s32) M2C_FIELD(arg0, s32 *, 0x2C);
+    temp_r0_2 = M2C_FIELD(arg0, s32 ***, 0x1C);
+    M2C_FIELD(*temp_r0_2, s32 (**)(s32 **, s32, s32), 0x28)(temp_r0_2, M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD((arg0 + 0x14), s32 *, 4));
+    temp_r0_3 = sub_DllContestOhirome_00000190(0x24, M2C_FIELD(arg0, void **, 0x14));
     if (temp_r0_3 != 0) {
         M2C_FIELD(temp_r0_3, s32 **, 0) = 0;
         M2C_FIELD(temp_r0_3, s32 *, 4) = 0;
@@ -171,7 +170,7 @@ extern "C" u8 *sub_DllContestOhirome_000006C4(u8 *arg0, void *arg1, s32 arg2, s3
         M2C_FIELD(temp_r0_3, s32 *, 0x1C) = 0;
         M2C_FIELD(temp_r0_3, s8 *, 0x20) = 0;
     }
-    M2C_FIELD(arg0_s, s32 ***, 0x24) = temp_r0_3;
-    NewLeafObject(M2C_FIELD(arg0_s, void **, 0x14), arg0_s_s);
+    M2C_FIELD(arg0, s32 ***, 0x24) = temp_r0_3;
+    NewLeafObject(M2C_FIELD(arg0, void **, 0x14), arg0_s_s);
     return arg0_s_s;
 }

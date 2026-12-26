@@ -66,10 +66,11 @@ static __forceinline bool IsGreyed(Unk_DllBoxDispatch *dispatch, Unk_main_CueRea
 {
     if (sub_DllBox_00000180(reader) == 0) {
         const Unk_DllBoxListCondition * cond_in = cond;
-        if (cond_in->m_0 != 0 && sub_DllBox_0000DE94(dispatch, reader, cond_in->m_0) == 0) {
+    const Unk_DllBoxListCondition *cond_in_s = cond_in;
+        if (cond_in->m_0 != 0 && sub_DllBox_0000DE94(dispatch, reader, cond_in_s->m_0) == 0) {
             return true;
         }
-        if (cond_in->m_4 == 1 && sub_DllBox_00000198(reader) == 0) {
+        if (cond_in_s->m_4 == 1 && sub_DllBox_00000198(reader) == 0) {
             return true;
         }
     }

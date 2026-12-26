@@ -50,8 +50,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -101,42 +99,43 @@ extern "C" s32 sub_DllDendouDemo_000004D8(s32);
 extern "C" void sub_DllDendouDemo_000022C0(Unk_DllDendouDemo_flow_000007CC_A0 *self, Unk_main_vtable_005DE89C *arg1) {
     s32 uninit_r7;
     s32 uninit_r8;
-    s32 temp_r0;
-    u8 *temp_r4;
-    s32 temp_r7;
-    s32 temp_r7_2;
+    
+    
+    
+    
     s32 temp_r7_3;
     s32 temp_r8;
-    s32 temp_sb;
-    u8 *temp_r1;
+    
+    
     Unk_main_vtable_005DE89C *temp_r3;
-    u8 *temp_r5;
-    u8 *temp_r6;
-    temp_r4 = (u8 *)(self->m_28);
+    
+    
+    u8 * temp_r4 = (u8 *)(self->m_28);
     if (((u32) M2C_FIELD(temp_r4, u8 *, 0x20) > (u32) arg1) && ((arg1 == 0) || (M2C_FIELD((M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), s32 *, 0x10) + ((((int) &M2C_FIELD(arg1, u8 *, -1))) * 0x34)), u8 *, 0x29) != 0))) {
-        temp_r5 = M2C_FIELD(temp_r4, u8 **, 0);
-        temp_sb = M2C_FIELD((temp_r4 + ((s32) arg1 * 4)), s32 *, 8);
+        u8 * temp_r5 = M2C_FIELD(temp_r4, u8 **, 0);
+        s32 temp_sb = M2C_FIELD((temp_r4 + ((s32) arg1 * 4)), s32 *, 8);
         {
             Unk_main_vtable_005DE89C * arg1_in = arg1;
-            temp_r7 = (uninit_r7 & 0xFF0000) | sub_DllDendouDemo_000004B8(temp_sb);
-            temp_r7_2 = (temp_r7 & ~0xFF0000) | ((sub_DllDendouDemo_000004C0(temp_sb) << 0x10) & 0xFF0000);
-            temp_r7_3 = (temp_r7_2 & ~0xFF000000) | (sub_DllDendouDemo_000004C8(temp_sb) << 0x18);
-            temp_r8 = ((sub_DllDendouDemo_000004D0(temp_sb) | (uninit_r8 & ~0xFF)) & ~0xFF00) | (0 & 0xFF00);
+            s32 temp_r7 = (uninit_r7 & 0xFF0000) | sub_DllDendouDemo_000004B8(temp_sb);
+            s32 temp_r7_2 = (temp_r7 & ~0xFF0000) | ((sub_DllDendouDemo_000004C0(temp_sb) << 0x10) & 0xFF0000);
+            { s32 rc = (temp_r7_2 & ~0xFF000000) | (sub_DllDendouDemo_000004C8(temp_sb) << 0x18); temp_r7_3 = rc; }
+            { s32 rc = ((sub_DllDendouDemo_000004D0(temp_sb) | (uninit_r8 & ~0xFF)) & ~0xFF00) | (0 & 0xFF00); temp_r8 = rc; }
             temp_r3 = ((Unk_main_vtable_005DE89C *) &M2C_FIELD(arg1_in, u8 *, ((s32) arg1_in * 4) + ((s32) arg1_in * 8)));
         }
-        temp_r1 = (u8 *)(M2C_FIELD(temp_r5, s32 *, 0x10) + ((int)temp_r3 * 4));
+        Unk_main_vtable_005DE89C * temp_r3_t70 = temp_r3;
+        u8 * temp_r1 = (u8 *)(M2C_FIELD(temp_r5, s32 *, 0x10) + ((int)temp_r3_t70 * 4));
         
         M2C_FIELD(temp_r1, s32 *, 0x20) = sub_DllDendouDemo_000004D8(temp_sb);
         M2C_FIELD(temp_r1, s32 *, 0x18) = temp_r7_3;
         M2C_FIELD((temp_r1 + 0x18), s32 *, 4) = temp_r8;
         M2C_FIELD(temp_r1, s8 *, 0x29) = 0;
         M2C_FIELD(temp_r1, s8 *, 0x2B) = 1;
-        temp_r6 = (u8 *)(M2C_FIELD(temp_r5, s32 *, 0x10) + ((int)temp_r3 * 4));
-        temp_r0 = M2C_FIELD(temp_r6, s32 *, 0x24);
+        { s32 *g_10 = &M2C_FIELD(temp_r5, s32 *, 0x10); u8 * temp_r6 = (u8 *)((*g_10) + ((int)temp_r3 * 4));
+        s32 temp_r0 = M2C_FIELD(temp_r6, s32 *, 0x24);
         if (temp_r0 != 0) {
             sub_DllDendouDemo_00000228(temp_r0, 0, 1);
         }
         M2C_FIELD(temp_r6, s8 *, 0x28) = 0;
-        M2C_FIELD(temp_r4, s32 *, 0x5C) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x5C) + 1);
-    }
+        M2C_FIELD(temp_r4, s32 *, 0x5C) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x5C) + 1); }
+}
 }

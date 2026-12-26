@@ -116,8 +116,9 @@ static __forceinline void CalcTexture(Mtx44 *mtx, const ModelTextureCoord &coord
     }
 }
 
+static __forceinline f32 Value1(f32 far_1, f32 near_1) { return 1.0f / ( far_1 - near_1 ); }
 static __forceinline void ScaleTexture(Mtx34 *m, const Unk_main_004BA5AC_Camera &camera) {
-    f32 range = 1.0f / (camera.m_Far - camera.m_Near);
+    f32 range = Value1(camera.m_Far, camera.m_Near);
     Vec3 v;
     v.x = range;
     v.y = range;

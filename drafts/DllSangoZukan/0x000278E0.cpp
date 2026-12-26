@@ -125,7 +125,7 @@ extern "C" s32 sub_DllSangoZukan_000278E0(Unk_DllSangoZukan_vtable_00031150 *sel
     if (obj != 0) {
         M2C_FIELD(obj, u8 *, 4) = 0;
         M2C_FIELD(obj, Unk_main_Heap **, 8) = 0;
-        M2C_FIELD(obj, s32 *, 0xC) = 0;
+        { s32 *g_c = &M2C_FIELD(obj, s32 *, 0xC); (*g_c) = 0;
         M2C_FIELD(obj, u8 *, 0x10) = 0;
         M2C_FIELD(obj, void **, 0x14) = 0;
         new (obj) Unk_DllSangoZukan_vtable_00031288;
@@ -137,8 +137,8 @@ extern "C" s32 sub_DllSangoZukan_000278E0(Unk_DllSangoZukan_vtable_00031150 *sel
             g_18[3] = 0;
             g_18[4] = 0;
             g_18[5] = 0;
-        }
-    }
+        } }
+}
     {
         Unk_DllSangoZukan_vtable_00031288 * *g_10 = &M2C_FIELD(self, Unk_DllSangoZukan_vtable_00031288 **, 0x10);
         (*g_10) = obj;

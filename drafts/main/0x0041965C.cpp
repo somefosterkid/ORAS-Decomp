@@ -1,7 +1,32 @@
-//@flags: fpreg
+//@flags: fpregNoai
 //! 0x0041965C sub_main_0041965C
 #include "types.h"
 #include "main/Unk_main_ObjE0.h"
+
+// kept for its caller
+namespace u_0041942C {
+extern "C" u8 *sub_main_00322A74(void *, const void *);
+extern "C" const u8 data_0058BA14[];
+extern "C" const u8 data_0058BA1C[];
+extern "C" s32 sub_main_0041942C(void *node, s32 type)
+{
+    const u8 *name = data_0058BA14;
+    if (node) {
+        for (u8 *p = sub_main_00322A74(node, name); p || (p = sub_main_00322A74(node, data_0058BA1C)) != 0;) {
+            if (*(const s32 *)(p + *(const s32 *)(p + 4)) != 0)
+                return 0;
+            break;
+        }
+    }
+    if (type == 2 || type == 3)
+        return 1;
+    if (type == 4 || type == 5 || type == 6)
+        return 1;
+    return 0;
+}
+}
+using ::u_0041942C::sub_main_0041942C;
+
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -87,7 +112,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" u32 sub_main_0014E13C(s32 *);
 extern "C" u8 *sub_main_00322A74(...);
 extern "C" s32 sub_main_00419290(s32 *, s32, s32, f32);
-extern "C" s32 sub_main_0041942C(u8 *, u8);
 extern "C" u32 sub_main_004BE870(u8 *);
 
 
@@ -97,7 +121,8 @@ extern "C" u32 sub_main_004BE870(u8 *);
 extern s32 data_005F4F00;
 extern s32 data_00630D80;
 
-extern "C" void sub_main_0041965C(u8 *arg0, s32 *arg1, s32 **arg2, u8 arg3) {
+static __forceinline void Piece1(s32 temp_r0_2, u8 *arg0, f32 var_s16, f32 temp_s0) { if ( temp_r0_2 != 0 ) { ( * ( & M2C_FIELD ( arg0 , f32 * , 0xE4 ) ) ) = var_s16 ; M2C_FIELD ( arg0 , s32 * , 0xE8 ) = temp_s0 ; } }
+extern "C" void sub_main_0041965C(u8 *arg0, s32 *arg1, s32 **arg2, s8 arg3) {
     s32 *var_r0;
     f32 temp_s0;
     f32 temp_s1;
@@ -107,7 +132,7 @@ extern "C" void sub_main_0041965C(u8 *arg0, s32 *arg1, s32 **arg2, u8 arg3) {
     s32 var_r0_3;
     s32 var_r1;
     u32 temp_r5;
-    u8 var_r5;
+    u32 var_r5;
     u8 *var_r0_2;
     if (arg2 != 0) {
         var_r0 = *arg2;
@@ -152,8 +177,9 @@ extern "C" void sub_main_0041965C(u8 *arg0, s32 *arg1, s32 **arg2, u8 arg3) {
                 var_s16 = (fma0) - 0.05f;
             }
         }
-        temp_s0 = M2C_FIELD(arg0, f32 *, 0xE8);
-        f32 *count = &M2C_FIELD(arg0, f32 *, 0xE4);
+        u8 * arg0_in = arg0;
+        temp_s0 = M2C_FIELD(arg0_in, f32 *, 0xE8);
+        f32 *count = &M2C_FIELD(arg0_in, f32 *, 0xE4);
         if (((*count) == var_s16) && (temp_s0 == temp_s0)) {
             var_r0_3 = 1;
         } else {
@@ -161,12 +187,9 @@ extern "C" void sub_main_0041965C(u8 *arg0, s32 *arg1, s32 **arg2, u8 arg3) {
         }
         temp_r0_2 = var_r0_3 ^ 1;
         s32 temp_r0_2_in = temp_r0_2;
-        u8 *part = arg0 + 0xFE;
+        u8 *part = arg0_in + 0xFE;
         M2C_FIELD(part, u8 *, 0x0) = (u8) (M2C_FIELD(part, u8 *, 0x0) | temp_r0_2_in);
-        if (temp_r0_2 != 0) {
-            (*(&M2C_FIELD(arg0, f32 *, 0xE4))) = var_s16;
-            M2C_FIELD(arg0, s32 *, 0xE8) = temp_s0;
-        }
+        Piece1(temp_r0_2, arg0_in, var_s16, temp_s0);
     }
     {
         u32 rc = sub_main_0014E13C(arg1);

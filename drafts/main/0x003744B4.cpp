@@ -117,7 +117,7 @@ extern "C" s32 sub_main_003744B4(u8 *arg0) {
     u8 *var_r0;
     u8 *var_r7;
     int kHeld6;
-    s32 sp8[3];
+    __align(8) s32 sp8[3];
     kHeld6 = 6;
     if (!(!(M2C_FIELD(data_0062F82C, s32 *, 0x3C) & 0x20))) {
         var_r7 = M2C_FIELD(data_0062F82C, u8 **, 0x60);
@@ -271,8 +271,7 @@ loop_46:
                 if (1 == 0) {
                     break;
                 }
-                var_r1 = (u8 **)((u8 *)(var_r1) + 0x2C);
-                if (var_r1 != temp_r5) {
+                if ((var_r1 = (u8 **)((u8 *)(var_r1) + 0x2C)) != temp_r5) {
                     goto loop_37;
                 }
                 goto block_53;

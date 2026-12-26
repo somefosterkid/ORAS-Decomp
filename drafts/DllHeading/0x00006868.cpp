@@ -19,7 +19,7 @@ template <class T> static __forceinline const T &Min(const T &a, const T &b) {
 
 
 static __forceinline const s32 &Max(const s32 &a, const s32 &b) {
-    return b > a ? b : a;
+    return a < b ? b : a;
 }
 
 static __forceinline void AddScore(Unk_DllHeading_vtable_000152B0 *self, s32 add) {

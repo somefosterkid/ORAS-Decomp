@@ -23,16 +23,17 @@ static __forceinline void Show(Unk_DllTitle_this_00016288 *self, Unk_DllTitle_16
     void *owner = self->m_4;
     if (self->m_C) {
         view->Set(self->m_C, first, second);
-        if (first) {
-            if (!sub_DllTitle_0001335C(view, owner, first, view->m_10, view->m_34, view->m_1C)) {
+        Unk_DllTitle_16288_View * view_in = view;
+if (first) {
+            if (!sub_DllTitle_0001335C(view_in, owner, first, view_in->m_10, view_in->m_34, view_in->m_1C)) {
                 return;
             }
         } else if (!second) {
             return;
         }
-        if (view->m_C && view->m_C->m_8 == 6) {
-            if (sub_DllTitle_0001335C(view, owner, view->m_C, view->m_18, view->m_23C, view->m_24)) {
-                view->m_30 = 0x401;
+        if (view_in->m_C && view_in->m_C->m_8 == 6) {
+            if (sub_DllTitle_0001335C(view_in, owner, view_in->m_C, view_in->m_18, view_in->m_23C, view_in->m_24)) {
+                view_in->m_30 = 0x401;
             }
         }
     }

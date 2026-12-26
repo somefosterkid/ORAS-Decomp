@@ -84,7 +84,7 @@ extern "C" u8 * sub_main_00364258(const void *);
 
 
 extern "C" u8 *sub_main_0012BA8C(void);
-extern "C" void *sub_main_0012BAFC(s32, int, s32);
+extern "C" void *sub_main_0012BAFC(s32, int);
 extern "C" s32 sub_main_0012C924(void);
 extern "C" s32 sub_main_00139C3C(void);
 extern "C" s32 sub_main_00139DA4(void* allocation);
@@ -236,13 +236,19 @@ sw0_6:
         *(s64 *)((u8 *)(arg0) + 0x58) = *(s64 *)((u8 *)(temp_r6) + 0x48);
         M2C_FIELD(arg0, u8 *, 0x164) = (u8) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u8 *, 4);
         M2C_FIELD(arg0, s8 *, 0x165) = 1;
-        { u8 *at_14 = &M2C_FIELD(arg0, u8 *, 0x166); *at_14 = (u8) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), u8 *, 0x71); }
+        {
+            u8 *at_14 = &M2C_FIELD(arg0, u8 *, 0x166);
+            *at_14 = (u8) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), u8 *, 0x71);
+        }
         {
             u8 * arg1_in = arg1;
-    kept = M2C_FIELD(*M2C_FIELD(arg1_in, s32 **, 0x1C), Unk_main_ObjF *, 0x129A0).GetF();
-            { u8 *at_14 = &M2C_FIELD(arg0, u8 *, 0x167); *at_14 = (u8) kept; }
+            kept = M2C_FIELD(*M2C_FIELD(arg1_in, s32 **, 0x1C), Unk_main_ObjF *, 0x129A0).GetF();
+            {
+                u8 *at_14 = &M2C_FIELD(arg0, u8 *, 0x167);
+                *at_14 = (u8) kept;
+            }
         }
-        temp_r0_4 = sub_main_0012BAFC(M2C_FIELD(arg0, s32 *, 0xC), 0x104, 1);
+        temp_r0_4 = sub_main_0012BAFC(M2C_FIELD(arg0, s32 *, 0xC), 0x104);
         sub_main_004D094C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), s32 *, 0x30), temp_r0_4);
         sub_main_00300CDC(arg0 + 0x60, temp_r0_4, 0x104);
         if (temp_r0_4 != 0) {
@@ -279,7 +285,10 @@ sw0_8:
         return var_r7;
 sw0_9:
         sub_main_00421D74(temp_r6, 4);
-        { u32 *at_18 = &M2C_FIELD(arg0_c, u32 *, 0x30); *at_18 = (u32) (M2C_FIELD(arg0_c, u32 *, 0x30) + 1); }
+        {
+            u32 *at_18 = &M2C_FIELD(arg0_c, u32 *, 0x30);
+            *at_18 = (u32) (M2C_FIELD(arg0_c, u32 *, 0x30) + 1);
+        }
         return var_r7;
 sw0_10:
         if (!(sub_main_00438D88(temp_r6, 4) == 0)) {

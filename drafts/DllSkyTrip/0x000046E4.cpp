@@ -194,6 +194,7 @@ static __forceinline void Mtx34Slerp(Mtx34 *out, const Mtx34 *a, const Mtx34 *b,
 
 extern "C" void sub_DllSkyTrip_000046E4(Unk_DllSkyTrip_Flyer *self)
 {
+                Mtx34 *pLocal;
     if (!self->m_79[0] && !self->m_79[1]) {
         return;
     }
@@ -223,7 +224,7 @@ extern "C" void sub_DllSkyTrip_000046E4(Unk_DllSkyTrip_Flyer *self)
             for (s32 j = 0; j < num; j++) {
                 const Mtx34 &src = from[j];
                 Mtx34 local;
-                Mtx34 *pLocal = &local;
+                pLocal = &local;
                 sub_DllSkyTrip_00000358(pLocal, model->GetNodeMtx(j));
                 sub_DllSkyTrip_00000318(pLocal, &inv, pLocal);
                 Mtx34 res;

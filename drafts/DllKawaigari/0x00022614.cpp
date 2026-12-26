@@ -6,7 +6,7 @@ extern "C" void sub_DllKawaigari_00022614(const u8 *src, s32 srcStride, s32 unus
 {
     u8 *dst_c = dst;
     u32 v = 0;
-    s32 skip = dstStride - w;
+    s32 skip = dstStride - dstStride;
     
     s32 h_in = h;
     for (s16 j = 0; j < h_in; j++) {

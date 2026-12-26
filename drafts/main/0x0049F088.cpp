@@ -1,11 +1,32 @@
+//@flags: fpregNoai
 //! 0x0049F088 sub_main_0049F088
 #include "types.h"
 #include "Unk_main_vtable_005E1930.h"
 #include "main/Unk_main_0049F088.h"
 #include "main/Unk_main_0049A658_File.h"
+#include "main/Unk_main_KeyCache_004A053C.h"
+
+// kept for its caller
+extern "C" s32 sub_main_004A053C(void *obj, u64 key, s32 *id)
+{
+  void * obj_l = obj;
+  s32 * id_l = id;
+    Unk_main_KeyCache_004A053C *cache = static_cast<Unk_main_KeyCache_004A053C *>(obj_l);
+    bool found = false;
+    Unk_main_KeyBlock_004A053C *b = cache->m_blocks;
+    if (b != 0) {
+        do {
+            found = b->FindId(key, id_l);
+            if (found) break;
+            b = b->m_next;
+        } while (b != 0);
+    }
+    return found;
+}
 
 extern void *data_0062F81C;
 extern "C" const s16 data_00580B6C[2][2];
+
 extern "C" {
 void *sub_main_00495278(Unk_main_vtable_005E1930 *self, s32 slot);
 s32 sub_main_0011CA10(void *a0, s32 index);
@@ -16,17 +37,18 @@ void sub_main_0036ED10(void *a0, Unk_main_Heap *heap, s32 index, void *buffer, s
 s32 sub_main_0036ECC4(void *a0);
 void sub_main_004A03C8(void *obj, void *buffer, u64 key, s32 size, s32 flag, void *buffer2);
 void sub_0036B7BC(Unk_main_0049A658_File *file);
-void sub_main_0036B674(Unk_main_0049A658_File *file, Unk_main_Heap *heap, void *buffer, s32 size, void **dest);
+void sub_main_0036B674(Unk_main_0049A658_File *file, void *heap, void *buffer, s32 id, void **dest);
 s32 sub_main_0014B904(Unk_main_0049A658_File *file);
-void sub_main_0036B7D8(Unk_main_0049A658_File *file);
 void sub_main_0011F074(u32 a, u32 b, u32 c);
 void sub_main_00139DA4(void *p);
-void *sub_main_0012FC88(Unk_main_StringTable *table, u32 index);
-void sub_main_00495344(Unk_main_vtable_005E1930 *self, s32 slot, s32 kind, const void *a3, const void *a4, const void *a5,
-                       const void *a6, const void *a7, const void *a8, const void *a9, const void *a10, s32 a11, s32 a12,
+Unk_main_0049A658_File *sub_main_0036B7D8(Unk_main_0049A658_File *file);
+s32 sub_main_0012FC88(void *a0, u32 a1);
+void sub_main_00495344(Unk_main_vtable_005E1930 *self, s32 slot, s32 kind, s32 a3, s32 a4, s32 a5,
+                       s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11, s32 a12,
                        s32 a13, s32 a14);
 }
 
+static __forceinline void Step1(Unk_main_DressUpLoader *self, void *model, s16 index, Unk_main_vtable_005DE60C *bufferHeap, Unk_main_vtable_005DE60C *fileHeap) { self -> m_5c = sub_main_0011CA10 ( model , index ) ; self -> m_60 [ self -> m_56 ] [ self -> m_57 ] = sub_main_0012BB4C ( bufferHeap -> m_childHeap , self -> m_5c , - 4 ) ; sub_main_0036ED10 ( model , fileHeap -> m_heap13 -> vf13 ( ) , index , self -> m_60 [ self -> m_56 ] [ self -> m_57 ] , 0x11 , 0 , 0 ) ; }
 extern "C" s32 sub_main_0049F088(Unk_main_DressUpLoader *self) {
     s32 done;
     Unk_main_vtable_005DE60C *fileHeap = data_0062F818->m_4;
@@ -46,16 +68,13 @@ extern "C" s32 sub_main_0049F088(Unk_main_DressUpLoader *self) {
                 s8 v_57 = self->m_57;
                 s16 index = data_00580B6C[self->m_56][v_57];
                 u64 key = Unk_main_DressUpKey(data_0062F818->m_c, self->m_56, index);
-                Unk_main_vtable_005DE60C * bufferHeap_in = bufferHeap;
                 if (sub_main_004A053C(data_0062F81C, key, &self->m_5c)) {
-                    self->m_60[self->m_56][self->m_57] = sub_main_0012BB4C(bufferHeap_in->m_childHeap, self->m_5c, -4);
+                    self->m_60[self->m_56][self->m_57] = sub_main_0012BB4C(bufferHeap->m_childHeap, self->m_5c, -4);
                     sub_main_004A0304(data_0062F81C, &self->m_60[self->m_56][self->m_57], key, &self->m_5c, &self->m_60[self->m_56][self->m_57]);
                     self->m_55 += 2;
                     continue;
                 }
-                self->m_5c = sub_main_0011CA10(model, index);
-                self->m_60[self->m_56][self->m_57] = sub_main_0012BB4C(bufferHeap_in->m_childHeap, self->m_5c, -4);
-                sub_main_0036ED10(model, fileHeap->m_heap13->vf13(), index, self->m_60[self->m_56][self->m_57], 0x11, 0, 0);
+                Step1(self, model, index, bufferHeap, fileHeap);
                 self->m_55++;
             }
         case 2:

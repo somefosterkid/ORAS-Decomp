@@ -205,7 +205,7 @@ block_26:
     return;
 sw0_1:
     temp_r0_3 = M2C_FIELD(arg0, u8 **, 0x90);
-    if ((u32) M2C_FIELD(temp_r0_3, u32 *, 0x68) > (u32) M2C_FIELD(temp_r0_3, u32 *, 0x6C)) {
+    if ((u32) M2C_FIELD(temp_r0_3, u32 *, 0x6C) < (u32) M2C_FIELD(temp_r0_3, u32 *, 0x68)) {
         return;
     }
     if (sub_DllSangoStaffroll_00000390() != 0) {
@@ -233,7 +233,7 @@ sw0_3:
         return;
     }
     temp_r0_4 = M2C_FIELD(arg0, u8 **, 0x90);
-    if ((u32) M2C_FIELD(temp_r0_4, u32 *, 0x68) > (u32) M2C_FIELD(temp_r0_4, u32 *, 0x6C)) {
+    if ((u32) M2C_FIELD(temp_r0_4, u32 *, 0x6C) < (u32) M2C_FIELD(temp_r0_4, u32 *, 0x68)) {
         return;
     }
     temp_r1 = M2C_FIELD(arg0, u8 **, 0x94);

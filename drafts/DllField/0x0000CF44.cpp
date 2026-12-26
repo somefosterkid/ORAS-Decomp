@@ -17,13 +17,13 @@ extern u32 data_DllField_000FD5F8[][10];
 //! DllField:0x0000CF44 sub_DllField_0000CF44
 extern "C" undefined4 sub_DllField_0000CF44(float param_1,float param_2,u8 *param_3,u8 *param_4)
 {
-    float param_1_c26 = param_1;
-    float k8 = 0.0f;
-    f32 y = param_1_c26 - 7.0f;
-    f32 x = param_1_c26 + 15.0f;
+    f32 c15 = 15.0f;
+    f32 c7 = 7.0f;
     f32 v[3];
-    u8 *pb = param_3 + 0x391c;
     v[2] = 0.0f;
+    f32 y = param_2 - c7;
+    f32 x = param_1 + c15;
+    u8 *pb = param_3 + 0x391c;
     u32 flags = *(u32 *)(param_4 + 0x38);
     if ((flags & 0x100000) != 0) {
         v[0] = x;

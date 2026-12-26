@@ -91,9 +91,16 @@ extern "C" s32 sub_DllField_0006C158(u8 *);
 extern "C" s32 sub_DllField_0006C224(u8 *, int);
 extern "C" s32 sub_DllField_0006D1EC(Unk_DllField_vtable_0010B094 *self, Unk_main_vtable_005DE89C *, s32, s32);
 extern "C" u32 data_DllField_000FAB48;
+static __forceinline bool Ask1(u8 *list, u32 i, u8 *target) {
+    if (M2C_FIELD(list + i * 8, u8 **, 4) == target) {
+        return true;
+    }
+    return false;
+}
+
 static __forceinline void SetActive(u8 *list, s32 v, u8 *target) {
     for (u32 i = 0; i < 8; i++) {
-        if (M2C_FIELD(list + i * 8, u8 **, 4) == target) {
+        if (Ask1(list, i, target)) {
             M2C_FIELD(list + i * 8, s8 *, 9) = v;
             return;
         }
@@ -102,9 +109,7 @@ static __forceinline void SetActive(u8 *list, s32 v, u8 *target) {
 }
 extern "C" s32 sub_DllField_000CCF98(u8 *arg0) {
     Unk_DllField_vtable_0010B094 *arg0_t = (Unk_DllField_vtable_0010B094 *)arg0;
-    u32 var_r0;
     u32 var_r4;
-    u8 *temp_r1;
     u8 *temp_r4;
     s32 zero;
     Unk_main_vtable_005DE89C *arg1_126;

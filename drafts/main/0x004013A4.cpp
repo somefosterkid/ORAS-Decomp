@@ -319,8 +319,8 @@ loop_53:
 loop_59:
         temp_r2_8 = (u16 *)(&(&sp0[0])[var_r4]);
         temp_r1_9 = M2C_FIELD((arg0 + (var_r0_8 * 4)), u16 *, 0x6E);
-        temp_r3_9 = *temp_r2_8;
         var_r4 += 1;
+        temp_r3_9 = *temp_r2_8;
         *temp_r2_8 = (((temp_r3_9 & 0xF800) | (temp_r1_9 & ~0xF800)) & ~0xF800) | (temp_r1_9 & 0xF800);
         if (!(var_r4 < 0x200U)) {
             sub_00126174(0, 0, 0);

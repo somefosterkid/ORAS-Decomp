@@ -117,9 +117,9 @@ extern "C" s32 *sub_DllHologramMail_000039CC(Unk_main_vtable_005DCC80 *self, s32
     u8 *temp_r5;
     temp_r0 = sub_DllHologramMail_00000568();
     M2C_FIELD(temp_r0, u8 **, 0x74) = (u8 *) ((u8 *)&data_DllHologramMail_0000EE90 + 0x4C);
+    s32 * temp_r0_in = temp_r0;
     M2C_FIELD(temp_r0, u8 **, 0x84) = (u8 *) ((u8 *)&data_DllHologramMail_0000EE90 + 0x70);
     s32* a_27 = temp_r0;
-    s32 * temp_r0_in = temp_r0;
     M2C_FIELD(a_27, s32 *, 0) = (s32) &data_DllHologramMail_0000EE90;
     M2C_FIELD(temp_r0_in, s32 *, 0x88) = 0;
     M2C_FIELD(((s32 *)((u8 *)(temp_r0_in) + 0x88)), s32 *, 4) = 4;

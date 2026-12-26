@@ -57,7 +57,13 @@ static __forceinline void UpdateTransform(Unk_Obj3035F4 *obj, const Unk_Evaluato
     sub_main_003035F4(obj);
 }
 
-extern "C" void sub_main_003065D8(Unk_Evaluator3065D8 *self, Unk_Pose3065D8 *pose, const Unk_ResAnim3065D8 *anim) {
+static __forceinline const Unk_ResMember3065D8 * Step1(s32 index_in, const Unk_ResDic3065D8 * &dic, const Unk_ResMember3065D8 *member) {
+    if (dic != 0) {
+            member = static_cast<const Unk_ResMember3065D8 *>(ResolveOffset(&dic->nodes[index_in].ofsData));
+        }
+    return member;
+}
+extern "C" void sub_main_003065D8(const Unk_ResAnim3065D8 * anim, Unk_Pose3065D8 * pose, Unk_Evaluator3065D8 * self, s32 arg0) {
     for (s32 i = 0; i < pose->info->count; i++) {
         s32 index = self->memberIndices[i];
         s32 index_in = index;
@@ -66,23 +72,21 @@ extern "C" void sub_main_003065D8(Unk_Evaluator3065D8 *self, Unk_Pose3065D8 *pos
         }
         const Unk_ResDic3065D8 *dic = static_cast<const Unk_ResDic3065D8 *>(ResolveOffset(&anim->ofsMemberDic));
         const Unk_ResMember3065D8 *member = 0;
-        if (dic != 0) {
-            member = static_cast<const Unk_ResMember3065D8 *>(ResolveOffset(&dic->nodes[index_in].ofsData));
-        }
+        member = Step1(index_in, dic, member);
         s32 type = member->type;
         if (type != 5 && type != 8) {
             continue;
         }
-        Unk_Evaluator3065D8 * self_in = self;
         u32 flags = member->flags;
         const Unk_AnimValue3065D8 *value = pose->values[i];
         Unk_Obj3035F4 *obj = pose->transforms[i];
+        Unk_Obj3035F4 *obj_s = obj;
         u32 rotateMask;
         u32 scaleMask;
         PickMasks(type, rotateMask, scaleMask);
         bool updated = false;
         if (flags & rotateMask) {
-            sub_main_003038CC(obj, &value->rotate, &value->translate);
+            sub_main_003038CC(obj_s, &value->rotate, &value->translate);
             updated = true;
         }
         if (flags & scaleMask) {
@@ -93,9 +97,9 @@ extern "C" void sub_main_003065D8(Unk_Evaluator3065D8 *self, Unk_Pose3065D8 *pos
                 continue;
             }
         }
-        UpdateTransform(obj, self_in);
-        if (self_in->cacheBegin != self_in->cacheEnd) {
-            self_in->cacheBegin[index_in] = *obj;
+        UpdateTransform(obj, self);
+        if (self->cacheBegin != self->cacheEnd) {
+            self->cacheBegin[index_in] = *obj;
         }
     }
 }

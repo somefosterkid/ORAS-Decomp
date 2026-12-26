@@ -105,7 +105,7 @@ extern "C" u8 *sub_main_003BF7E8(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg
     temp_r7 = *arg1;
     M2C_FIELD(arg0, u8 **, 0) = arg2;
     M2C_FIELD(arg0, u8 *, 0x18) = temp_r7;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg2, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -135,8 +135,7 @@ loop_6:
         M2C_FIELD(var_r0, f32 *, 0x28) = (f32) ((f32) M2C_FIELD(((u8 *) (var_r5 + 1)), u8 *, 1) * 0.01f);
         M2C_FIELD(var_r0, f32 *, 0x2C) = (f32) ((f32) M2C_FIELD((((u8 *) (var_r5 + 1)) + 1), u8 *, 1) * 0.1f);
         temp_r5_3 = (((u8 *) (var_r5 + 1)) + 1) + 1;
-        u8 ahead = M2C_FIELD(temp_r5_3, u8 *, 1);
-        var_r5 = temp_r5_3 + 1 + 1;
+        u8 ahead = M2C_FIELD(temp_r5_3, u8 *, 1) ; void * var_r5 = temp_r5_3 + 1 + 1;
         M2C_FIELD(var_r0, f32 *, 0x30) = (f32) ((f32) ahead * 0.1f * 0.27240694f);
         if (((s8) (*M2C_FIELD(var_r1, s8 **, 0xC0))) == 0x4C) {
             goto block_12;

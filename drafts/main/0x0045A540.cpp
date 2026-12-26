@@ -35,6 +35,8 @@ extern "C" void sub_main_0045A540(u8 *self) {
         entry[0xC] = 0;
         entry += 0x10;
     } while (n < 0x64);
+    const int kHeld5 = 5;
+    const int kHeld1 = 1;
     for (u32 i = 0; i < 0x5A; i++) {
         {
             const u16 *row = data_0058C84C[i];
@@ -50,10 +52,10 @@ extern "C" void sub_main_0045A540(u8 *self) {
                 s16 *at_8 = (s16 *)(entry + 4);
                 *at_8 = kHeld0;
             }
-            entry[0] = 5;
+            entry[0] = kHeld5;
             *(u16 *)(entry + 6) = id;
             *(f32 *)(entry + 8) = (f32) value;
-            entry[0xC] = 1;
+            entry[0xC] = kHeld1;
         }
     }
 }

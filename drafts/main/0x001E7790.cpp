@@ -117,12 +117,12 @@ extern "C" s32 sub_main_001E7790(Unk_sub_main_001E7790_Self *self) {
     {
         Unk_sub_main_001E7790_Block &d = arg1_0->m_120;
         const Unk_sub_main_001E7790_Block &s = owner->m_fe4;
-    sub_main_00145334(d.m_4, s.m_4, sizeof(d.m_4));
+        sub_main_00145334(d.m_4, s.m_4, sizeof(d.m_4));
     }
     const Unk_sub_main_001E7790_Pair &pair = self->m_0->m_3418.m_44;
     SetPair(self->m_178, pair);
     if (sub_main_004E8F50(self->m_0->m_1eb28)) {
-        u32 data[5];
+        __align(8) u32 data[5];
         sub_main_004EAA5C(window, data);
         sub_main_004421F8(self->m_1a4, sub_main_004E8F3C(self->m_0->m_1eb28), 0xc80, data, 1);
     }

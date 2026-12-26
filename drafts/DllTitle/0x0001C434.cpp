@@ -94,53 +94,55 @@ extern "C" u8 *sub_DllTitle_0001C434(u8 **arg0, s32 arg1, s32 arg2) {
     s32 temp_r8;
     s32 var_r0_2;
     s32 var_r1;
-    u8 *temp_r0;
     u8 *var_r0;
-    if ((M2C_FIELD(&data_DllTitle_00022D78, u8 *(**)(s32), 0) != 0) && (M2C_FIELD(&data_DllTitle_00022D78, s32 (**)(u8 *), 4) != 0)) {
-        var_r0 = M2C_FIELD(&data_DllTitle_00022D78, u8 *(**)(s32), 0)(0x18);
-        if (var_r0 != 0) {
-            temp_r8 = arg2 * 0x1D0;
-            temp_r0 = M2C_FIELD(&data_DllTitle_00022D78, u8 *(**)(s32), 0)(temp_r8);
-            M2C_FIELD(var_r0, u8 **, 0) = temp_r0;
-            if (temp_r0 == 0) {
-                M2C_FIELD(&data_DllTitle_00022D78, s32 (**)(u8 *), 4)(var_r0);
-                var_r0 = 0;
-                /* Duplicate return node #10. Try simplifying control flow for better match */
-                return var_r0;
-            }
-            sub_DllTitle_000001C0(temp_r0, temp_r8);
-            if (arg2 > 0) {
-                var_r0_2 = arg2 & 1;
-                var_r1 = 0;
-                temp_r2 = arg2 * 2;
-                if (var_r0_2 == 1) {
-                    var_r1 = 1;
-                    M2C_FIELD(M2C_FIELD(var_r0, u8 **, 0), s32 *, 0x1CC) = temp_r2;
-                }
-                if (var_r0_2 < arg2) {
-                    do {
-                        M2C_FIELD((M2C_FIELD(var_r0, u8 **, 0) + ((var_r1 * 0x1D0) + 0x1CC)), s32 *, 0) = temp_r2;
-                        temp_r1 = var_r1 + 1;
-                        var_r0_2 += 2;
-                        M2C_FIELD((M2C_FIELD(var_r0, u8 **, 0) + ((s32) ((temp_r1 * 0x1D0) + 0x1CC))), s32 *, 0) = temp_r2;
-                        var_r1 = temp_r1 + 1;
-                    } while (var_r0_2 < arg2);
-                }
-            }
-            M2C_FIELD(var_r0, s32 *, 4) = 0;
-            M2C_FIELD(var_r0, s32 *, 8) = 0;
-            M2C_FIELD(var_r0, s32 *, 0x14) = arg2;
-            M2C_FIELD(var_r0, s32 *, 0x10) = arg1_c;
-            {
-                s32 *at_8 = &M2C_FIELD(var_r0, s32 *, 0xC);
-                *at_8 = 0;
-            }
-            *arg0 = var_r0;
-            return (u8 *)1;
-        }
-        /* Duplicate return node #10. Try simplifying control flow for better match */
+    s32 zero;
+    if (M2C_FIELD(&data_DllTitle_00022D78, u8 *(**)(s32), 0) == 0 || M2C_FIELD(&data_DllTitle_00022D78, s32 (**)(u8 *), 4) == 0) {
+        var_r0 = 0;
         return var_r0;
     }
-    var_r0 = 0;
+    var_r0 = M2C_FIELD(&data_DllTitle_00022D78, u8 *(**)(s32), 0)(0x18);
+    if (var_r0 != 0) {
+        temp_r8 = arg2 * 0x1D0;
+        u8 *temp_r0 = M2C_FIELD(&data_DllTitle_00022D78, u8 *(**)(s32), 0)(temp_r8);
+        M2C_FIELD(var_r0, u8 **, 0) = temp_r0;
+        if (temp_r0 == 0) {
+            M2C_FIELD(&data_DllTitle_00022D78, s32 (**)(u8 *), 4)(var_r0);
+            var_r0 = 0;
+            return var_r0;
+        }
+        sub_DllTitle_000001C0(temp_r0, temp_r8);
+        zero = 0;
+        if (arg2 > 0) {
+            var_r0_2 = arg2 & 1;
+            var_r1 = 0;
+            s32 off = 0x1CC;
+            temp_r2 = arg2 * 2;
+            if (var_r0_2 == 1) {
+                var_r1 = 1;
+                M2C_FIELD(M2C_FIELD(var_r0, u8 **, 0), s32 *, 0x1CC) = temp_r2;
+            }
+            if (var_r0_2 < arg2) {
+                do {
+                    M2C_FIELD((M2C_FIELD(var_r0, u8 **, 0) + ((var_r1 * 0x1D0) + off)), s32 *, 0) = temp_r2;
+                    temp_r1 = var_r1 + 1;
+                    var_r0_2 += 2;
+                    M2C_FIELD((M2C_FIELD(var_r0, u8 **, 0) + ((s32) ((temp_r1 * 0x1D0) + off))), s32 *, 0) = temp_r2;
+                    var_r1 = temp_r1 + 1;
+                } while (var_r0_2 < arg2);
+            }
+            M2C_FIELD(var_r0, s32 *, 4) = zero;
+        } else {
+            M2C_FIELD(var_r0, s32 *, 4) = zero;
+        }
+        M2C_FIELD(var_r0, s32 *, 8) = zero;
+        M2C_FIELD(var_r0, s32 *, 0x14) = arg2;
+        M2C_FIELD(var_r0, s32 *, 0x10) = arg1_c;
+        {
+            s32 *at_8 = &M2C_FIELD(var_r0, s32 *, 0xC);
+            *at_8 = zero;
+        }
+        *arg0 = var_r0;
+        return (u8 *)1;
+    }
     return var_r0;
 }

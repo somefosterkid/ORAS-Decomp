@@ -3,7 +3,6 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-typedef double f64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -26,8 +25,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -88,51 +86,55 @@ extern "C" s32 sub_DllContest_00000250(...);
 extern "C" s32 sub_DllContest_00000258(u8 *, int);
 
 
-//! DllContest:0x0000AFE0 sub_DllContest_0000AFE0
 extern "C" s32 sub_DllContest_0000AFE0(u8 *arg0, s32 arg1) {
+    s32 c8_0;
     s32 temp_r0_2;
     s32 var_r0;
     u8 *temp_r0;
-    u8 *temp_r0_c;
     u8 *temp_r4;
-
     temp_r0 = M2C_FIELD(arg0, u8 **, 4);
-    temp_r0_c = temp_r0;
-    u8* a_58 = temp_r0_c;
-    temp_r4 = M2C_FIELD(a_58, u8 **, 0x1C);
-    { u8 * temp_r0_t12 = temp_r0_c; s32 c8_0 = M2C_FIELD((temp_r0_t12 + 0x1C), s32 *, 0xC); temp_r0_2 = M2C_FIELD((c8_0 + (arg1 * 0x18)), s32 *, 0xC); }
-    if (temp_r0_2 == 2) goto block_11;
-    if (!(temp_r0_2 == 0xE)) {
-      if (temp_r0_2 == 0xF) goto block_4;
-      goto block_5;
+    temp_r4 = M2C_FIELD(temp_r0, u8 **, 0x1C);
+    {
+        c8_0 = M2C_FIELD((temp_r0 + 0x1C), s32 *, 0xC);
+        temp_r0_2 = M2C_FIELD((c8_0 + (arg1 * 0x18)), s32 *, 0xC);
     }
-block_4:
-    goto block_12;
-block_5:
-    if (temp_r0_2 == 0x10) goto block_13;
-    if (temp_r0_2 == 0x11) goto block_14;
-    if (!(temp_r0_2 == 0x12)) {
-      var_r0 = 0;
-      goto block_10;
+    switch (temp_r0_2) {
+    case 2:
+        {
+            sub_DllContest_00000250(M2C_FIELD(temp_r4, s32 *, 0xCBC), (u8) (1 - M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), u8 *(**)(u8 *, s32), 0x40)(temp_r4, 1), u8 *, 0x153)));
+        }
+        sub_DllContest_00000258(temp_r4, 1);
+        return 1;
+    default:
+        break;
     }
-    sub_DllContest_00000250(M2C_FIELD(temp_r4, s32 *, 0xCBC), 0U);
-    sub_DllContest_00000258(temp_r4, 1);
-    var_r0 = 1;
-block_10:
-    return var_r0;
-block_11:
-    sub_DllContest_00000250(M2C_FIELD(temp_r4, s32 *, 0xCBC), (u8) (1 - M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), u8 *(**)(u8 *, s32), 0x40)(temp_r4, 1), u8 *, 0x153)));
-    sub_DllContest_00000258(temp_r4, 1);
-    return 1;
-block_12:
-    sub_DllContest_00000250(M2C_FIELD(temp_r4, s32 *, 0xCBC), 1U);
-    sub_DllContest_00000258(temp_r4, 1);
-    return 1;
-block_13:
-    sub_DllContest_00000250(M2C_FIELD(temp_r4, s32 *, 0xCBC), 2U);
-    sub_DllContest_00000258(temp_r4, 1);
-    return 1;
-block_14:
+    if (temp_r0_2 != 0xE && temp_r0_2 == 0xF) {
+        sub_DllContest_00000250(M2C_FIELD(temp_r4, s32 *, 0xCBC), 1U);
+        sub_DllContest_00000258(temp_r4, 1);
+        return 1;
+    } else if (temp_r0_2 != 0xE) {
+    } else {
+        sub_DllContest_00000250(M2C_FIELD(temp_r4, s32 *, 0xCBC), 1U);
+        sub_DllContest_00000258(temp_r4, 1);
+        return 1;
+    }
+    if (temp_r0_2 != 16) {
+        if (temp_r0_2 == 17) {
+        } else {
+            if (!(temp_r0_2 == 0x12)) {
+                var_r0 = 0;
+            } else {
+                sub_DllContest_00000250(M2C_FIELD(temp_r4, s32 *, 0xCBC), 0U);
+                sub_DllContest_00000258(temp_r4, 1);
+                var_r0 = 1;
+            }
+            return var_r0;
+        }
+    } else {
+        sub_DllContest_00000250(M2C_FIELD(temp_r4, s32 *, 0xCBC), 2U);
+        sub_DllContest_00000258(temp_r4, 1);
+        return 1;
+    }
     sub_DllContest_00000250(M2C_FIELD(temp_r4, s32 *, 0xCBC), 3U);
     sub_DllContest_00000258(temp_r4, 1);
     return 1;

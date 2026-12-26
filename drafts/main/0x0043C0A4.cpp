@@ -37,12 +37,13 @@ static __forceinline u8 ReadEntries(Unk_sub_0043C0A4_Entry *entries, const u8 *p
 
 extern "C" s32 sub_main_0043C0A4(Unk_main_vtable_005E0348 *self, const Unk_sub_0043C0A4_Info *info, const u8 *data, u32 size)
 {
+    Unk_main_vtable_005E0348 *self_s = self;
     if (info->m_4 == size) {
-        switch (self->m_2078) {
+        switch (self_s->m_2078) {
         case 0:
             break;
         case 1:
-            static_cast<Unk_sub_0043C0A4_Listener *>(self->m_b50)->vf00();
+            static_cast<Unk_sub_0043C0A4_Listener *>(self_s->m_b50)->vf00();
             return 1;
         case 2:
         case 3:
@@ -51,15 +52,15 @@ extern "C" s32 sub_main_0043C0A4(Unk_main_vtable_005E0348 *self, const Unk_sub_0
                 if (size >= 4) {
                     Unk_sub_0043C0A4_Entry entries[20];
                     s8 valid = ReadEntries(entries, data + 1, size - 1);
-                    static_cast<Unk_sub_0043C0A4_Listener *>(self->m_b50)->vf04(flag, valid, entries);
+                    static_cast<Unk_sub_0043C0A4_Listener *>(self_s->m_b50)->vf04(flag, valid, entries);
                 } else {
-                    static_cast<Unk_sub_0043C0A4_Listener *>(self->m_b50)->vf04(flag, 0, 0);
+                    static_cast<Unk_sub_0043C0A4_Listener *>(self_s->m_b50)->vf04(flag, 0, 0);
                 }
                 return 1;
             }
             break;
         case 4:
-            static_cast<Unk_sub_0043C0A4_Listener *>(self->m_b50)->vf08();
+            static_cast<Unk_sub_0043C0A4_Listener *>(self_s->m_b50)->vf08();
             return 1;
         case 5:
             if (size >= 5) {
@@ -67,7 +68,7 @@ extern "C" s32 sub_main_0043C0A4(Unk_main_vtable_005E0348 *self, const Unk_sub_0
                 u32 value;
                 sub_main_00300CDC(&value, data + 1, sizeof(value));
                 u8 kind_in = kind;
-                static_cast<Unk_sub_0043C0A4_Listener *>(self->m_b50)->vf28(data + 5, value, kind_in - '0');
+                static_cast<Unk_sub_0043C0A4_Listener *>(self_s->m_b50)->vf28(data + 5, value, kind_in - '0');
                 return 1;
             }
             break;
@@ -78,7 +79,7 @@ extern "C" s32 sub_main_0043C0A4(Unk_main_vtable_005E0348 *self, const Unk_sub_0
                 u16 time;
                 memcpy(&time, data + 2, sizeof(time));
                 data_005F4930 = time >= 300 ? 300 : (time <= 30 ? 30 : time);
-                static_cast<Unk_sub_0043C0A4_Listener *>(self->m_b50)->vf0C(flag != 0);
+                static_cast<Unk_sub_0043C0A4_Listener *>(self_s->m_b50)->vf0C(flag != 0);
                 return 1;
             }
             break;
@@ -90,7 +91,8 @@ extern "C" s32 sub_main_0043C0A4(Unk_main_vtable_005E0348 *self, const Unk_sub_0
                 memcpy(&c, data + 6, sizeof(c));
                 u16 d;
                 memcpy(&d, data + 8, sizeof(d));
-                static_cast<Unk_sub_0043C0A4_Listener *>(self->m_b50)->vf10(ReadU32(data), b, c, d != 0, data[0xA]);
+                const u8 held1 = data[0xA];
+                static_cast<Unk_sub_0043C0A4_Listener *>(self_s->m_b50)->vf10(ReadU32(data), b, c, d != 0, held1);
                 return 1;
             }
             break;

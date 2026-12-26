@@ -259,7 +259,7 @@ loop_24:
                 goto loop_24;
             }
 block_32:
-            u8 * arg0_in = arg0;
+            u8 * arg0_in = arg2;
             u8 val_5 = M2C_FIELD(temp_r6_2, u8 *, 0x19);
             sub_DllBattle_0007132C(M2C_FIELD(arg0_in, s32 *, 0xC), 0x6A, 0xD2, val_5, (u8 *)-0x10000);
             sub_DllBattle_0006F4C8(arg3, temp_r6_2);

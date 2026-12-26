@@ -48,12 +48,12 @@ namespace lyt {
 
 static inline u32 Min(u8 a, const u32 &b) { return a > b ? b : a; }
 
-static inline u32 GetBits(u32 value, s32 pos, u32 num) {
+static inline u32 GetBits(u32 value, s32 pos, s32 num) {
     const u32 mask = (1 << num) - 1;
     return (value >> pos) & mask;
 }
 
-static inline bool IsBitOn(u32 value, s32 pos) {
+static inline bool IsBitOn(u32 value, u32 pos) {
     if (value & (1 << pos)) {
         return true;
     }
@@ -79,7 +79,10 @@ static __forceinline void SetStage(Drawer *d, u32 stage, u32 combine, u32 srcA, 
 
 static __forceinline void SetBlendOp(const BlendMode &blend) {
     if (blend.blendOp == 0) {
-        sub_main_005097B8(0xBE2);
+        {
+            s32 arg1_0 = 0xBE2;
+            sub_main_005097B8(arg1_0);
+        }
         return;
     }
     sub_main_0050BEBC(0xBE2);
@@ -89,6 +92,7 @@ static __forceinline void SetBlendOp(const BlendMode &blend) {
 
 void Material::Slot28(Drawer *drawer, u32 alpha, u32 clearVertexColor) {
     Drawer *d = drawer->m_state;
+    Drawer * d_self = d;
     s32 kept = 1;
     if (!(m_flags4D & 2)) {
         sub_main_00141FC8(d->m_program);
@@ -164,7 +168,7 @@ void Material::Slot28(Drawer *drawer, u32 alpha, u32 clearVertexColor) {
                     const ColorRgba a = m_colors[(tev.konst & 0xF0) >> 4];
                     sub_main_0032A190(d, stage, &rgb, &a);
                     if (stage - 1 <= 3) {
-                        sub_main_0032A328(d, stage, IsBitOn(tev.color, 30), IsBitOn(tev.alpha, 30));
+                        sub_main_0032A328(d_self, stage, IsBitOn(tev.color, 30), IsBitOn(tev.alpha, 30));
                     }
                     ++stage;
                 } while (stage < Min(m_memNum.tevStage, 6));

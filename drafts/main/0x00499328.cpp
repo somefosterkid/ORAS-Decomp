@@ -4,8 +4,9 @@
 #include "main/Unk_main_00499328.h"
 void sub_00499328(Unk_00499328_Obj* self, s32 code, s16* count, const s8** list, s16* a, s16* b) {
     s16 i = code - 7;
+    u16 end = self->m_28[i + 1];
     s16 start = self->m_28[i];
-    s16 len = self->m_28[i + 1] - start;
+    s16 len = end - start;
     if (len > 2) {
         *count = (len - 2) / 2;
         *list = reinterpret_cast<const s8*>(self->m_28) + start;

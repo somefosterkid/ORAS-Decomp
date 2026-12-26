@@ -12,9 +12,10 @@ static inline Vec3 MakeVec3(f32 x, f32 y, f32 z) {
     return r;
 }
 static inline void Scale(Vec3* out, const Vec3* in, f32 s) {
+    f32 s_s = s;
     f32 x = in->x * s;
-    f32 y = in->y * s;
-    f32 z = in->z * s;
+    f32 y = in->y * s_s;
+    f32 z = in->z * s_s;
     out->x = x;
     out->y = y;
     out->z = z;
@@ -72,7 +73,7 @@ extern "C" void sub_DllField_00032D74(Unk_CamLookEvent* self) {
     key.m_target10 = at;
     key.m_fov1C = (f32)self->m_fov3C;
     Unk_CamKey next;
-    sub_DllField_00001858(&next);
+    sub_DllField_00001858((FieldRec *)(&next));
     next.m_flag25 = 1;
     Unk_CamBlend blend;
     blend.m_flagC = 0;

@@ -48,8 +48,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -85,9 +83,16 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 
-extern "C" s32 sub_main_00415DDC(u8 *arg0, s32 *arg1) {
+static __forceinline bool Ask1(u8 temp_ip) {
+    if ((u32) (temp_ip - 0x30) < 0xAU) {
+        return true;
+    }
+    return false;
+}
+
+extern "C" s32 sub_main_00415DDC(u8 *arg0, s32 arg2, s32 arg3, s32 *arg1) {
     s32 temp_r2_2;
-    u16 temp_ip;
+    u8 temp_ip;
     u16 temp_r0_4;
     u16 temp_r1;
     u16 temp_r1_2;
@@ -100,15 +105,16 @@ extern "C" s32 sub_main_00415DDC(u8 *arg0, s32 *arg1) {
     u8 *temp_r0_3;
     temp_r4 = M2C_FIELD(arg0, u16 *, 0);
     if ((u32) (temp_r4 - 0x30) < 0xAU) {
-        temp_ip = M2C_FIELD(arg0, u16 *, 2);
-        if ((u32) (temp_ip - 0x30) < 0xAU) {
-            temp_r2 = M2C_FIELD((arg0 + 2), u16 *, 2);
+        u8 *base1 = arg0 + 2;
+        temp_ip = M2C_FIELD(base1, u16 *, 0);
+        if (Ask1(temp_ip)) {
+            { { u16 *g_2 = &M2C_FIELD(base1, u16 *, 2); s8 rc = (*g_2); temp_r2 = rc; }
+}
             if ((u32) (temp_r2 - 0x30) < 0xAU) {
-                s32 val = 0xA;
                 s32 val_2 = 0xA;
-                temp_r2_2 = ((((((temp_r4 - 0x30) * val) - 0x30) + temp_ip) * val_2) - 0x30) + temp_r2;
+                temp_r2_2 = (((temp_ip + (((temp_r4 - 0x30) * 0xA) - 0x30)) * val_2) - 0x30) + temp_r2;
                 if ((u32) (temp_r2_2 - 0x64) < 0x384U) {
-                    if (arg1 != 0) {
+                    if (arg2 != 0) {
                         *arg1 = temp_r2_2;
                     }
                     temp_r0 = arg0 + 6;
@@ -141,7 +147,8 @@ block_18:
                         return 0;
                     }
 block_24:
-                    temp_r1_4 = M2C_FIELD(temp_r0_3, u16 *, 2);
+                    u8 *base2 = temp_r0_3 + 2;
+                    temp_r1_4 = M2C_FIELD(base2, u16 *, 0);
                     if (((u32) (temp_r1_4 - 0x30) > 9U) && ((u32) (temp_r1_4 - 0x41) > 0x19U) && ((u32) (temp_r1_4 - 0x61) > 0x19U)) {
                         if (temp_r1_4 == 0x5F) {
                             goto block_30;
@@ -150,7 +157,7 @@ block_24:
                         return 0;
                     }
 block_30:
-                    temp_r0_4 = M2C_FIELD((temp_r0_3 + 2), u16 *, 2);
+                    temp_r0_4 = M2C_FIELD(base2, u16 *, 2);
                     if (((u32) (temp_r0_4 - 0x30) > 9U) && ((u32) (temp_r0_4 - 0x41) > 0x19U) && ((u32) (temp_r0_4 - 0x61) > 0x19U)) {
                         if (temp_r0_4 != 0x5F) {
                             /* Duplicate return node #36. Try simplifying control flow for better match */

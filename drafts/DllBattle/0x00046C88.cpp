@@ -1,9 +1,6 @@
+//@flags: fpreg
 //! DllBattle:0x00046C88 sub_DllBattle_00046C88
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-typedef double f64;
 #include "Unk_DllBattle_vtable_000E57E0.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
@@ -27,8 +24,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -50,17 +46,17 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH_STORE(addr) (0)
 
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -82,33 +78,32 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+extern "C" s32 sub_DllBattle_00001260(u8 index);
 
-extern "C" s32 sub_DllBattle_00001260(u8);
+static __forceinline s32 ProbeSlot(u8 index)
+{
+    return sub_DllBattle_00001260(index);
+}
 
-extern "C" s32 sub_DllBattle_00046C88(Unk_DllBattle_vtable_000E57E0 *self) {
-    s32 var_r0;
-    int var_r4;
-    Unk_DllBattle_vtable_000E57E0 *temp_r5;
-    var_r4 = 0;
-    do {
-        temp_r5 = ((Unk_DllBattle_vtable_000E57E0 *) &M2C_FIELD(self, u8 *, var_r4));
-        u8 *slot = &M2C_FIELD(temp_r5, u8 *, 0x400);
+extern "C" s32 sub_DllBattle_00046C88(Unk_DllBattle_vtable_000E57E0 *self)
+{
+    for (s32 i = 0; i < 3; i++) {
+        Unk_DllBattle_vtable_000E57E0 *temp = (Unk_DllBattle_vtable_000E57E0 *)&M2C_FIELD(self, u8 *, i);
+        u8 *slot = &M2C_FIELD(temp, u8 *, 0x400);
         if (slot[0xBC] != 0) {
             if (slot[0xB8] != 0) {
-                var_r0 = sub_DllBattle_00001260(var_r4);
-                if (var_r0 == 0) {
-                    return var_r0;
+                s32 r = ProbeSlot((u8) i);
+                if (r == 0) {
+                    return r;
                 }
             } else {
-                var_r0 = sub_DllBattle_00001260(var_r4);
-                if (var_r0 == 0) {
-                    return var_r0;
+                s32 r = sub_DllBattle_00001260((u8) i);
+                if (r == 0) {
+                    return r;
                 }
             }
-            M2C_FIELD(temp_r5, u8 *, 0x4BC) = 0U;
+            M2C_FIELD(temp, u8 *, 0x4BC) = 0U;
         }
-        var_r4 += 1;
-    } while ((s32) var_r4 < 3);
-    var_r0 = 1;
-    return var_r0;
+    }
+    return 1;
 }

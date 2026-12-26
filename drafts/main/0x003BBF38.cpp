@@ -105,24 +105,27 @@ extern "C" u8 *sub_main_003BBF38(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *var_r0;
     u8 *var_r4;
     u8 *var_r6;
-    var_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *(**)(u8 *), 0x40)(arg0);
     s32 *count = &M2C_FIELD(temp_r5, s32 *, 8);
+    {
+        u8 * rc = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *(**)(u8 *), 0x40)(arg0);
+        var_r0 = rc;
+    }
     if (var_r0 != 0) {
         var_r6 = 0;
         {
-            u8 *arg0_50 = arg0 + 0x50;
-            var_r1 = M2C_FIELD(arg0_50, s32 *, 0x1C) & 1;
-            u8 * arg0_50_in = arg0_50;
+            {
+                s32 rc = M2C_FIELD(((u8 *) (arg0 + 0x50)), s32 *, 0x1C) & 1;
+                var_r1 = rc;
+            }
             if (var_r1 != 0) {
                 var_r1 = 1;
             }
-            var_r6 = Step1(var_r1, var_r6, arg0_50_in);
+            var_r6 = Step1(var_r1, var_r6, ((u8 *) (arg0 + 0x50)));
             var_r0_2 = M2C_FIELD(arg0, s32 *, 0x88);
-            temp_r1 = M2C_FIELD(arg0_50_in, s32 *, 0x40);
+            temp_r1 = M2C_FIELD(((u8 *) (arg0 + 0x50)), s32 *, 0x40);
         }
 loop_6:
-        temp_r5 = (u8 *) (var_r0_2 - temp_r1);
-        if (temp_r5 != ((arg0 + 0x84) - M2C_FIELD(arg0, s32 *, 0x90))) {
+        if ((temp_r5 = (u8 *) (var_r0_2 - temp_r1)) != ((arg0 + 0x84) - M2C_FIELD(arg0, s32 *, 0x90))) {
             if ((M2C_FIELD(temp_r5, u8 **, 0xC) + 0x10 + ((int)temp_r5)) != arg1) {
                 var_r0_2 = M2C_FIELD((temp_r5 + temp_r1), s32 *, 4);
                 goto loop_6;

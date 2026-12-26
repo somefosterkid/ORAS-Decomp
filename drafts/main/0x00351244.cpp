@@ -89,6 +89,27 @@ extern "C" s32 sub_main_0012FA94(s32, int);
 extern "C" s32 sub_main_0014D098(...);
 
 
+static inline void TwinHeld(s32 var_r2, s32 temp_r4, s32 temp_r6_2, s32 var_r3, u8 * temp_r5_2, u8 * temp_r6, u8 * arg0_l, int kHeld)
+{
+    if ((M2C_FIELD(arg0_l, u8 *, 0x1A4) != 0)) {
+        temp_r4 = M2C_FIELD(arg0_l, s32 *, 4);
+        if (M2C_FIELD(temp_r5_2, s32 *, 0x10) != 0) {
+            if (M2C_FIELD(temp_r6, s32 *, 4) == 0) {
+                temp_r6_2 = sub_main_0012FA94(temp_r4, 0);
+                sub_main_0012FA94(temp_r4, 2);
+                var_r3 = temp_r6_2;
+                var_r2 = 0;
+            } else {
+                var_r3 = sub_main_0012FA94(temp_r4, kHeld);
+                var_r2 = kHeld;
+            }
+            s32 v_10 = M2C_FIELD(temp_r5_2, s32 *, 0x10);
+            s32 var_r3_in = var_r3;
+            sub_main_0014D098(v_10, temp_r4, var_r2, var_r3_in);
+        }
+    }
+}
+
 extern "C" void sub_main_00351244(u8 *arg0) {
     s32 var_r2;
     s32 temp_r0;
@@ -110,27 +131,15 @@ extern "C" void sub_main_00351244(u8 *arg0) {
         const s32 &k = 0;
         temp_r5 = sub_main_0012FA94(temp_r0, 0);
         temp_r5_c = temp_r5;
-        sub_main_0014D098(temp_r7, M2C_FIELD(arg0, s32 *, 4), 0, temp_r5_c, sub_main_0012FA94(M2C_FIELD(arg0, s32 *, 4), 2));
+        {
+            s32 arg1_2 = 0;
+            sub_main_0014D098(temp_r7, M2C_FIELD(arg0, s32 *, 4), 0, temp_r5_c, sub_main_0012FA94(M2C_FIELD(arg0, s32 *, 4), 2));
+        }
     } else {
         sub_main_0014D098(temp_r7, M2C_FIELD(arg0, s32 *, 4), 1, sub_main_0012FA94(temp_r0, 1), 0);
     }
     temp_r5_2 = M2C_FIELD(arg0, u8 **, 0x1A0);
-    if ((temp_r5_2 != 0) && (M2C_FIELD(arg0, u8 *, 0x1A4) != 0)) {
-        temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-        if (M2C_FIELD(temp_r5_2, s32 *, 0x10) != 0) {
-            if (M2C_FIELD(temp_r6, s32 *, 4) == 0) {
-                temp_r6_2 = sub_main_0012FA94(temp_r4, 0);
-                sub_main_0012FA94(temp_r4, 2);
-                var_r3 = temp_r6_2;
-                var_r2 = 0;
-            } else {
-                var_r3 = sub_main_0012FA94(temp_r4, 1);
-                var_r2 = 1;
-            }
-            s32 v_10 = M2C_FIELD(temp_r5_2, s32 *, 0x10);
-            s32 var_r3_in = var_r3;
-            s32 temp_r4_in = temp_r4;
-            sub_main_0014D098(v_10, temp_r4_in, var_r2, var_r3_in);
-        }
+    if ((temp_r5_2 != 0)) {
+        TwinHeld(var_r2, temp_r4, temp_r6_2, var_r3, temp_r5_2, temp_r6, arg0, 1);
     }
 }

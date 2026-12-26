@@ -77,7 +77,7 @@ extern "C" f32 sub_DllSkyTrip_00006A38(const Unk_DllSkyTrip_HeightGrid *self, f3
             RailVec3 e2 = SubE(static_cast<const RailVec3 &>(tri.m_v[2]), static_cast<const RailVec3 &>(tri.m_v[0]));
             f32 nx = e1.y * e2.z - e1.z * e2.y;
             f32 ny = e1.z * e2.x - e1.x * e2.z;
-            f32 nz = e1.x * e2.y - e1.y * e2.x;
+            f32 nz = e1.x * e2.y - e1.y * e2.z;
             RailVec3 n;
             n.x = nx;
             n.y = ny;

@@ -31,7 +31,7 @@ extern "C" int sub_main_0047CF00(u8 *param_1,int *param_2,undefined4 param_3,und
           piVar2[1] = 0;
           *(undefined2 *)(piVar2 + 2) = 0xffff;
           *(undefined1 *)((int)piVar2 + 10) = 0;
-          *(undefined1 *)((int)piVar2 + 0xb) = 0;
+          { undefined1 *at_2 = (undefined1 *)((int)piVar2 + 0xb); *at_2 = 0; }
           piVar2[3] = 0;
           piVar2[4] = 0;
           piVar2[5] = 0;

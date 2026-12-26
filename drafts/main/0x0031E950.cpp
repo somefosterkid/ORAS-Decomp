@@ -1,3 +1,4 @@
+//@flags: fpreg
 #include <math.h>
 //! 0x0031E950 sub_main_0031E950
 #include "types.h"
@@ -105,14 +106,14 @@ extern "C" void sub_main_0031E950(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 * arg1_in = arg1;
     {
         f32 fma0 = M2C_FIELD(arg1_in, f32 *, 0x24) * temp_s3;
+        f32 temp_s3_in = temp_s3;
         f32 v_8 = M2C_FIELD(arg1_in, f32 *, 8);
-        M2C_FIELD(&sp24, Vec3 *, 0).Set((M2C_FIELD(arg1_in, f32 *, 0) * temp_s2) + (fma0) + (v_8 * temp_s4), (f32) ((M2C_FIELD(arg1_in, f32 *, 0x10) * temp_s2) + (M2C_FIELD(arg1_in, f32 *, 0x14) * temp_s3) + (M2C_FIELD((arg1_in + 0x14), f32 *, 4) * temp_s4)), (f32) ((M2C_FIELD(arg1_in, f32 *, 0x20) * temp_s2) + (M2C_FIELD(((u8 *) (arg1_in + 0x20)), f32 *, 4) * temp_s3) + (M2C_FIELD(((u8 *) (arg1_in + 0x10)), f32 *, 8) * temp_s4)));
+        M2C_FIELD(&sp24, Vec3 *, 0).Set((M2C_FIELD(arg1_in, f32 *, 0) * temp_s2) + (fma0) + (v_8 * temp_s4), (f32) ((M2C_FIELD(arg1_in, f32 *, 0x10) * temp_s2) + (M2C_FIELD(arg1_in, f32 *, 0x14) * temp_s3_in) + (M2C_FIELD((arg1_in + 0x8), f32 *, 4) * temp_s4)), (f32) ((M2C_FIELD(arg1_in, f32 *, 0x20) * temp_s2) + (M2C_FIELD(((u8 *) (arg1_in + 0x20)), f32 *, 4) * temp_s3_in) + (M2C_FIELD(((u8 *) (arg1_in + 0x10)), f32 *, 8) * temp_s4)));
     }
     sp10.z = -M2C_FIELD(arg0, f32 *, 0x2C);
     M2C_FIELD(&sp10, f32 *, 0) = -M2C_FIELD(arg0, f32 *, 0xC);
     f32 v_1C_2 = M2C_FIELD(arg0, f32 *, 0x1C);
-    f32 v_1C = v_1C_2;
-    M2C_FIELD(&sp10, f32 *, 4) = (f32) -v_1C;
+    M2C_FIELD(&sp10, f32 *, 4) = (f32) -v_1C_2;
     if (!(sub_main_0031F22C(&sp10, &sp10) != 0)) {
         sp10.x = 0.0f;
         M2C_FIELD(&sp10.y, f32 *, 0) = 0.0f;
@@ -142,19 +143,18 @@ block_6:
     sp24.z = -sp10.y;
 block_7:
     f32 vs0 = sp10.x;
-    f32 vs3 = (f32) M2C_FIELD(&sp24, f32 *, 0);
     f32 vs2 = sp0.x;
+    f32 vs3 = (f32) M2C_FIELD(&sp24, f32 *, 0);
     f32 vs1 = sp0.y;
     temp_r4 = arg0 + 0x20;
     f32 vs4 = (f32) M2C_FIELD(&sp24, f32 *, 4);
-    f32 vs2_in = vs2;
     M2C_FIELD((arg0 + 0x14), f32 *, 4) = sp10.y;
     M2C_FIELD(arg0, f32 *, 0x20) = sp0.z;
     f32 vs5 = sp24.z;
     vs6 = sp10.z;
     M2C_FIELD(arg0, f32 *, 8) = vs0;
     M2C_FIELD(arg0, f32 *, 0x10) = vs1;
-    M2C_FIELD(arg0, f32 *, 0) = vs2_in;
+    M2C_FIELD(arg0, f32 *, 0) = vs2;
     M2C_FIELD(arg0, f32 *, 4) = vs3;
     M2C_FIELD(arg0, f32 *, 0x14) = vs4;
     M2C_FIELD(temp_r4, f32 *, 4) = vs5;

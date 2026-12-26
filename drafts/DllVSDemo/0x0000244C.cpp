@@ -26,9 +26,9 @@ static __forceinline void SetupSlot(Unk_DllVSDemo_244C *self, const s32 &id, s32
     sub_DllVSDemo_000002C0(sub_DllVSDemo_00000230(self->m_4), slot, side, 1, 1);
 }
 
-static __forceinline void SetRange(void *camera, f32 angle)
+static __forceinline void SetRange(void *camera, f32 nearZ, f32 farZ, f32 angle)
 {
-    sub_DllVSDemo_00000290(camera, 1.0f, 500.0f, angle);
+    sub_DllVSDemo_00000290(camera, nearZ, farZ, angle);
 }
 
 extern "C" void sub_DllVSDemo_0000244C(Unk_DllVSDemo_244C *self) {
@@ -44,7 +44,6 @@ extern "C" void sub_DllVSDemo_0000244C(Unk_DllVSDemo_244C *self) {
     u32 num_c;
     void *src;
     void *layout;
-    f32 angle;
     sub_DllVSDemo_00000230(self->m_4);
     switch (self->m_28->m_1) {
     case 0:
@@ -121,9 +120,9 @@ extern "C" void sub_DllVSDemo_0000244C(Unk_DllVSDemo_244C *self) {
     sub_DllVSDemo_00001654(self, sub_DllVSDemo_000002F8(self->m_4, 4), self->m_34);
     const f32 nearZ = 1.0f;
     const f32 farZ = 500.0f;
-    angle = 30.0f;
-    SetRange(self->m_2c, 90.0f);
-    SetRange(self->m_30, 30.0f);
-    SetRange(self->m_34, 0.0f);
+    const f32 a30 = 30.0f;
+    SetRange(self->m_2c, nearZ, farZ, 90.0f);
+    SetRange(self->m_30, nearZ, farZ, a30);
+    SetRange(self->m_34, nearZ, farZ, 0.0f);
     self->m_18 = 1;
 }

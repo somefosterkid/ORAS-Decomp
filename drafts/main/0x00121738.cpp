@@ -99,10 +99,9 @@ extern s32 data_005F4528;
 extern s32 data_005F4548;
 extern s32 sub_main_0012877C;
 
+static __forceinline void Piece1(u8 *temp_r5, u8 *temp_r5_2, s32 val1, s32 val1_1) { M2C_FIELD ( temp_r5 , s16 * , 0xD8 ) = val1 ; M2C_FIELD ( temp_r5_2 , s8 * , 2 ) = val1_1 ; }
 extern "C" void sub_main_00121738(u8 *arg0) {
-    s8 sp0;
-    s8 sp1;
-    s8 sp2;
+    s8 twinVec[3];
     s8 sp3;
     s8 sp4;
     s8 sp5;
@@ -135,8 +134,7 @@ extern "C" void sub_main_00121738(u8 *arg0) {
     M2C_FIELD(temp_r5_2, s8 *, 0xD) = 0;
     M2C_FIELD(temp_r5_2, s8 *, 0x16) = 0;
     sub_main_0012FF68(arg0 + 0x400 + 0xE6);
-    M2C_FIELD(temp_r5, s16 *, 0xD8) = 0;
-    M2C_FIELD(temp_r5_2, s8 *, 2) = 0;
+    Piece1(temp_r5, temp_r5_2, 0, 0);
     M2C_FIELD(temp_r5_2, s8 *, 3) = 0;
     M2C_FIELD(temp_r5_2, s8 *, 4) = 0;
     M2C_FIELD(temp_r5_2, s8 *, 5) = 0;
@@ -153,12 +151,12 @@ extern "C" void sub_main_00121738(u8 *arg0) {
         temp_r0 = arg0 + (var_r7 * 0x19C);
         temp_r6 = temp_r0 + 4;
         do {
-            sp0 = -1;
+            twinVec[0] = -1;
             sp4 = -1;
-            sp1 = -1;
+            twinVec[1] = -1;
             sp5 = -1;
             sp8 = -1;
-            sp2 = -1;
+            twinVec[2] = -1;
             sp6 = -1;
             sp9 = -1;
             spC = -1;
@@ -166,8 +164,8 @@ extern "C" void sub_main_00121738(u8 *arg0) {
             sp7 = -1;
             spA = -1;
             spE = -1;
-            sub_main_0010018C(&sp0 + 0x10, &sub_main_0012877C, 6, 2);
-            sub_main_00300CDC(temp_r6 + (var_r5 * 0x1C), &sp0, 0x1C);
+            sub_main_0010018C(&twinVec[0] + 0x10, &sub_main_0012877C, 6, 2);
+            sub_main_00300CDC(temp_r6 + (var_r5 * 0x1C), &twinVec[0], 0x1C);
             var_r5 += 1;
         } while (var_r5 < 0xB);
         M2C_FIELD(temp_r6, s8 *, 0x0) = 1;
@@ -202,8 +200,11 @@ extern "C" void sub_main_00121738(u8 *arg0) {
         M2C_FIELD(temp_r6, s32 *, 0x138) = 0;
         M2C_FIELD(temp_r6, s32 *, 0x13C) = 0;
         var_r7 += 1;
-        M2C_FIELD(temp_r6, s32 *, 0x140) = 0;
-        M2C_FIELD(temp_r6, s32 *, 0x144) = 0;
+        {
+            s32 *rt_1 = &M2C_FIELD(temp_r6, s32 *, 0x140);
+            rt_1[0] = 0;
+            rt_1[1] = 0;
+        }
     } while (var_r7 < 3);
     var_r1 = 0;
     var_r0 = 0;

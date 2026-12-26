@@ -28,7 +28,7 @@ extern "C" int sub_DllTitle_000003D0(...);
 extern "C" int sub_DllTitle_000003D8(...);
 extern "C" int sub_DllTitle_000003E0(...);
 extern "C" s32 sub_DllTitle_0001C6CC(...);
-extern u32 data_00012B44[];
+extern u32 data_DllTitle_00022DDC[];
 //! DllTitle:0x00012820 sub_DllTitle_00012820
 extern "C" undefined4 sub_DllTitle_00012820(undefined4 *param_1)
 {
@@ -61,7 +61,7 @@ extern "C" undefined4 sub_DllTitle_00012820(undefined4 *param_1)
     if (iVar4 == iVar7) {
         return 1;
     }
-    sub_DllTitle_00000320(iVar4);
+    sub_DllTitle_00000320();
     dVar16 = (double)sub_DllTitle_00000358(iVar4);
     uVar11 = 0;
     undefined4 uStack_5c;
@@ -110,7 +110,7 @@ extern "C" undefined4 sub_DllTitle_00012820(undefined4 *param_1)
                     do {
                         iVar4 = sub_DllTitle_00000368(auStack_c8[11]);
                     } while (iVar4 != 0);
-                    iVar4 = sub_DllTitle_00000370(*data_00012B44);
+                    iVar4 = sub_DllTitle_00000370(*data_DllTitle_00022DDC);
                     if (iVar4 < 0) {
                         sub_DllTitle_00000198(iVar4);
                     }
@@ -144,7 +144,7 @@ extern "C" undefined4 sub_DllTitle_00012820(undefined4 *param_1)
             uVar11 = uVar11 + 1;
         } while (uVar11 < (uint)(iVar4 - iVar7));
     }
-    sub_DllTitle_00000320(uVar11);
+    sub_DllTitle_00000320();
     dVar15 = (double)sub_DllTitle_00000358(uVar11);
     *(double *)(param_1 + 0x18) = dVar15 - dVar16;
     return 1;

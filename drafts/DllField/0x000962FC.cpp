@@ -64,12 +64,12 @@ extern "C" undefined4 sub_DllField_000962FC(undefined4 param_1, FieldCellRequest
     Unk_F36Pair34 UStack_78;
     sub_DllField_0008F6EC(&UStack_78,uVar7,iVar8);
     sub_DllField_00000DC0(iVar4,&UStack_78);
-    int out[2];
-    sub_DllField_0008A7D8(&UStack_78,&out[0],&out[1]);
+    int out0; int out1;
+    sub_DllField_0008A7D8(&UStack_78,&out0,&out1);
     size = FieldPoint(3, 3);
     size_c = size;
-    int o0 = out[0];
-    int o1 = out[1];
+    int o0 = out0;
+    int o1 = out1;
     FieldPoint last(o0 - 1, o1 - 1);
     if ((**(code **)(*piVar3 + 0x18))(piVar3) == 0) {
       sub_DllField_00000330(0,0, 0);

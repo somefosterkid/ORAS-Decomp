@@ -63,6 +63,11 @@ static __forceinline void SetClearColor(Unk_View *view, const Unk_DllSkyTrip_Col
     sub_DllSkyTrip_000004A0(view, c.m_r * (1.0f / 255.0f), c.m_g * (1.0f / 255.0f), c.m_b * (1.0f / 255.0f), a);
 }
 
+static inline void TwinHeld(Unk_DllSkyTrip_MaterialDesc material, int kHeld)
+{
+    material.m_4 = kHeld;
+}
+
 extern "C" void sub_DllSkyTrip_000062A4(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
     Unk_DllSkyTrip_ViewDesc viewDesc;
     Unk_DllSkyTrip_HeapDesc heapDesc;
@@ -100,7 +105,7 @@ extern "C" void sub_DllSkyTrip_000062A4(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
     target.Init();
     Unk_Rec64Table *table = sub_DllSkyTrip_000003F8(self->m_144);
     target.m_20 = sub_DllSkyTrip_00000470(sub_DllSkyTrip_00000408(table, sub_DllSkyTrip_00000400(self->m_144, 0)));
-    target.m_18 = 0x30000;
+    target.m_18 = 0x1;
     target.m_44 = 0;
     sub_DllSkyTrip_00000478(self->m_d4, self->m_c4, self->m_c8, 1, &target, 0, 0x30000);
     sub_DllSkyTrip_00000288(offsets, data_DllSkyTrip_0000DB90, sizeof(offsets));
@@ -120,7 +125,7 @@ extern "C" void sub_DllSkyTrip_000062A4(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
     color.w = 1.0f;
     sub_DllSkyTrip_00000480(&pass, 0x200, 0x100, 0, 0.3f, 0x30000, 0, 4, &color, 2, 0, 5, 9, offsets, 0, 1, 0x30000);
     sub_DllSkyTrip_00000488(&material);
-    material.m_4 = 1;
+    TwinHeld(material, 1);
     material.m_0 = 2;
     material.m_8 = 4;
     material.m_c = 1;

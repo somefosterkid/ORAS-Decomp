@@ -100,14 +100,13 @@ extern "C" void sub_main_00443374(u32 arg0, s32 arg1) {
     s32 temp_r1;
     u8 temp_r7;
   u32 arg0_l = arg0;
-    temp_r7 = M2C_FIELD(*M2C_FIELD(sub_main_0014E380(), s32 **, 0x1C), Unk_main_Obj34 *, 0x12268).Get34();
+    temp_r7 = M2C_FIELD(*M2C_FIELD(sub_main_0014E380(), s32 **, 0x1C), Unk_main_Obj34 *, 0x129A0).Get34();
     temp_r1 = M2C_FIELD(*sub_main_00305EC0(sub_main_0014E380()), Unk_main_Obj35 *, 0x129A0).Get35();
     if (arg0_l >= 8U) {
         goto block_58;
     }
-    var_r4 = 0;
-    var_r5 = 0;
-    s32 *tbl = (s32 *)((u8 *)(&data_005F48D4) - 0x3C);
+    var_r4 = 0; var_r5 = 0;
+s32 * tbl = (s32 *)((u8 *)(&data_005F48D4) - 0x3C);
     temp_r6 = tbl[arg0_l];
     switch (temp_r7) {
     case 0:
@@ -253,3 +252,4 @@ block_57:
 block_58:
     return;
 }
+

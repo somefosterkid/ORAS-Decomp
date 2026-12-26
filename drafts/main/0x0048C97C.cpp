@@ -57,5 +57,5 @@ extern "C" void sub_main_0048C97C(Unk_sub_main_0048C97C_Arg0 *self, const Mtx34 
     s32 a3_in = a3;
     void * a7_in = a7;
     sub_main_0048DCD4(self_in->m_c, &pair, view_in);
-    sub_main_0048C684(self_in, &mtx, a3_in, a4, a7_in, a8);
+    sub_main_0048C684(self_in, &mtx, a3_in, a2, a7_in, a8);
 }

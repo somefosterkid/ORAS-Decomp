@@ -12,9 +12,8 @@ extern "C" s32 sub_DllKawaigari_0000E464(const Unk_DllKawaigari_GreyImage *img, 
     s32 stride = img->m_stride1C;
     s32 top = height - 1;
     s32 ox = img->m_originX20;
-    s16 back = ~before;
-    s32 fx = Value1(back, dx, x0);
-    s32 fy = back * dy + (y0 << 7);
+    s32 fx = Value1(((s16) (~before)), dx, x0);
+    s32 fy = ((s16) (~before)) * dy + (y0 << 7);
     fx += ox << 14;
     fy += ((s32) (img->m_originY24 << 14));
     s32 status = 0;

@@ -18,9 +18,12 @@ static __forceinline void ClearList(Unk_main_DressUpPartList *out)
 extern "C" void sub_main_00498444(Unk_main_DressUpPartTable *table, const u8 *data, s32 start, s32 end,
                                   Unk_main_DressUpPartList *out)
 {
-    ClearList(out);
+  Unk_main_DressUpPartTable *table_s = table;
+  Unk_main_DressUpPartList * out_l = out;
+  s32 end_l = end;
+    ClearList(out_l);
     {
-        s16 size = end - start;
+        s16 size = end_l - start;
         if (size - 2 >= 0) {
             const u16 *p = (const u16 *)(data + start);
             s16 count = 0;
@@ -38,33 +41,33 @@ extern "C" void sub_main_00498444(Unk_main_DressUpPartTable *table, const u8 *da
                     s16 id = ids[i];
                     if (table->m_4 == 0) {
                         id += 0x1B2;
-                        out->m_12[count] = id;
+                        out_l->m_12[count] = id;
                     } else {
                         id += 0x1EF;
-                        out->m_12[count] = id;
+                        out_l->m_12[count] = id;
                     }
                     if (!third) {
                         count++;
                     }
                 } else if (third) {
                     s16 id = ids[i];
-                    if (table->m_4 == 0) {
+                    if (table_s->m_4 == 0) {
                         id += 0x1B2;
                     } else {
                         id += 0x1EF;
                     }
-                    out->m_22[count] = id;
+                    out_l->m_22[count] = id;
                     count++;
                     third = 0;
                 } else {
                     s32 id = ids[i];
-                    if (table->m_4 != 0) {
+                    if (table_s->m_4 != 0) {
                         id += 0x1EF;
                     } else {
                         id += 0x1B2;
                     }
                     s32 kind = (kinds >> (i * 2)) & 3;
-                    out->m_2[count] = id;
+                    out_l->m_2[count] = id;
                     if (kind != 1) {
                         if (kind == 2) {
                             third = 1;
@@ -72,8 +75,8 @@ extern "C" void sub_main_00498444(Unk_main_DressUpPartTable *table, const u8 *da
                             second = 1;
                             third = second;
                         } else {
-                            out->m_12[count] = -1;
-                            out->m_22[count] = -1;
+                            out_l->m_12[count] = -1;
+                            out_l->m_22[count] = -1;
                             count++;
                         }
                     } else {
@@ -81,10 +84,10 @@ extern "C" void sub_main_00498444(Unk_main_DressUpPartTable *table, const u8 *da
                     }
                 }
             }
-            out->m_0 = count;
+            out_l->m_0 = count;
             return;
         }
     }
     sub_00126174(0, 0, 0);
-    ClearList(out);
+    ClearList(out_l);
 }

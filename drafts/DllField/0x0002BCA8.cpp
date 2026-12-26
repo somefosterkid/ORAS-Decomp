@@ -2,6 +2,15 @@
 //! DllField:0x0002BCA8 sub_DllField_0002BCA8
 #include "types.h"
 #include "DllField/Unk_DllField_2B940.h"
+#include "Vec3.h"
+
+static inline Vec3 MakeVec3(f32 x, f32 y, f32 z) {
+    Vec3 r;
+    r.x = x;
+    r.y = y;
+    r.z = z;
+    return r;
+}
 
 extern "C" f32 sub_DllField_00001728(f32 idx);
 extern "C" bool sub_DllField_00001810(s32 area, const Unk_DllField_2B940_Box *box);
@@ -45,11 +54,8 @@ static __forceinline f32 Dot(const Vec3 &a, const Vec3 &b)
 
 static __forceinline Vec3 Sub(const Vec3 &a, const Vec3 &b)
 {
-    Vec3 v;
-    v.x = a.x - b.x;
-    v.y = a.y - b.y;
-    v.z = a.z - b.z;
-    return v;
+    f32 vy;
+f32 vx = a.x - b.x; vy = a.y - b.y; f32 vz = a.z - b.z; return MakeVec3(vx, vy, vz);
 }
 
 extern "C" void sub_DllField_0002BCA8(Unk_DllField_2B940 *self, Unk_DllField_2B940_Obj *model, const Vec3 *eye,

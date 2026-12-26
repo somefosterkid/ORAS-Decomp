@@ -47,7 +47,7 @@ extern "C" bool sub_DllTitle_00013D98(u8 *param_1,undefined4 param_2,uint param_
             if (iVar7 != 0) {
                 uVar1 = *(uint *)(param_1_in + 0x18);
                 *(uint *)(param_1_in + 0x18) = uVar1 + param_3_s;
-                *(uint *)(param_1_in + 0x1c) = *(int *)(param_1_in + 0x1c) + (uint)CARRY4(uVar1,param_3_s);
+                *(uint *)(param_1_in + 0x1c) = *(int *)(param_1_in + 0x1c) + (uint)(u32)(((u64)(u32)(uVar1) + (u32)(param_3_s)) >> 32);
                 *(uint *)(param_1_in + 0x20) = (iVar5 - *(int *)(param_1_in + 0x10)) + param_3_s;
             }
             if (iVar7 == 0) {

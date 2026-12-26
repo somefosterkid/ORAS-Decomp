@@ -119,7 +119,6 @@ static __forceinline void Step1(s32 temp_r0_3, u8 *const &temp_r4) {
 }
 static __forceinline void Piece1(u8 *arg0_in1, s32 val1) { { s32 * at = & M2C_FIELD ( M2C_FIELD ( arg0_in1 , u8 * * , 0x50 ) , s32 * , 0x558 ) ; * at = val1 ; } }
 extern "C" s32 sub_DllBox_00009FB0(u8 *arg0) {
-    u8 *arg0_c = arg0;
     u16 sp8;
     u16 spC;
     s32 var_r3;
@@ -131,8 +130,8 @@ extern "C" s32 sub_DllBox_00009FB0(u8 *arg0) {
     u8 *temp_r4_2;
     u8 *temp_r5;
     u8 *temp_r7_3;
-    temp_r5 = arg0_c + 4;
-    u8 *arg0_in1 = arg0_c;
+    temp_r5 = arg0 + 4;
+    u8 *arg0_in1 = arg0;
     {
         u8 * rc = M2C_FIELD(arg0_in1, u8 **, 0x50);
         temp_r4 = rc;
@@ -160,9 +159,9 @@ extern "C" s32 sub_DllBox_00009FB0(u8 *arg0) {
             goto done;
         }
         {
-            s16 ld0 = (s16) M2C_FIELD(temp_r5, u16 *, 0x20);
-            sub_DllBox_000132B4(temp_r0_2 + 0x400 + 0x104, M2C_FIELD(temp_r0_2, s32 *, 0x520), ld0, M2C_FIELD(temp_r5, u8 *, 0x1E));
-        }
+            { u16 *g_20 = &M2C_FIELD(temp_r5, u16 *, 0x20); s16 ld0 = (s16) (*g_20);
+            sub_DllBox_000132B4(temp_r0_2 + 0x400 + 0x104, M2C_FIELD(temp_r0_2, s32 *, 0x520), ld0, M2C_FIELD(temp_r5, u8 *, 0x1E)); }
+}
         temp_r0_3 = sub_DllBox_00000198(M2C_FIELD(temp_r4, const void **, 0x520));
         if (!(temp_r0_3 != 0)) {
             M2C_FIELD(temp_r4, s32 *, 0x558) = 2;
@@ -183,8 +182,8 @@ extern "C" s32 sub_DllBox_00009FB0(u8 *arg0) {
         M2C_FIELD(temp_r4, u16 *, 0x52E) = spC;
         {
             s8 *at_6 = &M2C_FIELD(temp_r4, s8 *, 0x530);
-            *at_6 = (s8) M2C_FIELD(temp_r5, u16 *, 0x20);
-        }
+            { u16 *g_20 = &M2C_FIELD(temp_r5, u16 *, 0x20); *at_6 = (s8) (*g_20); }
+}
         {
             u8 *at_7 = &M2C_FIELD(temp_r4, u8 *, 0x531);
             *at_7 = (u8) M2C_FIELD(temp_r5, u8 *, 0x1E);

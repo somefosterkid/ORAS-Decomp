@@ -99,21 +99,22 @@ extern "C" void sub_DllKawaigariArrange_0000471C(u8 *arg0, s32 arg1, u8 *arg2)
 {
     Vec3 table[3];
     sub_DllKawaigariArrange_000004C0(arg2, 0x1E, 0x1E);
-    u16 sb = 0;
+    int kHeld0 = 0;
+    u16 sb = kHeld0;
     u32 i;
-    s16 kept = 0;
+    s16 kept = kHeld0;
     kept = Step1(arg0, arg2, i, kept);
     sub_DllKawaigariArrange_00000498(table, sub_DllKawaigariArrange_00007A9C, sizeof(Vec3), 3);
-    for (u32 k = 0; k < 3; k++) {
+    for (u32 k = kHeld0; k < 3; k++) {
         Vec3 tmp;
-        sub_DllKawaigariArrange_00000430(&tmp, M2C_FIELD(arg0, s32 *, 4), 0, data_DllKawaigariArrange_00008424[k]);
+        sub_DllKawaigariArrange_00000430(&tmp, M2C_FIELD(arg0, s32 *, 4), kHeld0, data_DllKawaigariArrange_00008424[k]);
         table[k] = tmp;
     }
-    for (s32 n = 0; n < (s32) kept; n++) {
+    for (s32 n = kHeld0; n < (s32) kept; n++) {
         u8 *p = sub_DllKawaigariArrange_00000370(arg1, (M2C_FIELD(arg2, u8 **, 0x2C))[arg2[n] + 8]);
-        for (s32 k = 0; k < 3; k++) {
+        for (s32 k = kHeld0; k < 3; k++) {
             if (M2C_FIELD(p, f32 *, 4) == table[k].x && M2C_FIELD(p, f32 *, 8) == table[k].y) {
-                for (s32 m = n; m > 0; m--) {
+                for (s32 m = n; m > kHeld0; m--) {
                     arg2[m] = arg2[m - 1];
                 }
                 arg2[0] = (arg2[n]);
@@ -126,7 +127,7 @@ extern "C" void sub_DllKawaigariArrange_0000471C(u8 *arg0, s32 arg1, u8 *arg2)
         }
     }
     for (; sb < kept; sb++) {
-        u8 *bestp = sub_DllKawaigariArrange_00000370(arg1, (M2C_FIELD(arg0, u8 **, 0x2C))[arg2[sb] + 8]);
+        u8 *bestp = sub_DllKawaigariArrange_00000370(arg1, (M2C_FIELD(arg0, u8 **, 0x2C))[arg0[sb] + 8]);
         s32 best = sb;
         for (s32 j = sb + 1; j < (s32) kept; j++) {
             u8 *q = sub_DllKawaigariArrange_00000370(arg1, (M2C_FIELD(arg0, u8 **, 0x2C))[arg2[j] + 8]);

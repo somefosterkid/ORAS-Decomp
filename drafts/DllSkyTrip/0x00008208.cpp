@@ -22,33 +22,33 @@ static __forceinline const Unk_DllSkyTrip_Vec2 &GetOffset() {
 
 // the centre of the largest area that names id; the default position when there is none
 extern "C" u32 sub_DllSkyTrip_00008208(const Unk_DllSkyTrip_AreaMap *self, Vec3 *pos, s32 id) {
-    Vec3 *pos_c = pos;
     f32 best = -1.0f;
     const Unk_DllSkyTrip_AreaFile *file = self->m_file;
+    Vec3 *pos_c = pos;
     const Unk_DllSkyTrip_Area *areas = file->GetAreas();
     {
         u32 count = file->m_count;
         for (u32 i = 0; i < count; i++) {
             const Unk_DllSkyTrip_Area &area = areas[i];
             if (area.m_ids[0] == id || area.m_ids[1] == id || area.m_ids[2] == id || area.m_ids[3] == id) {
+                f32 d;
                 const Unk_DllSkyTrip_Vec2 &scale = GetScale();
                 const Unk_DllSkyTrip_Vec2 &offset = GetOffset();
                 f32 w = area.m_w * scale.x;
-                f32 d = area.m_d * scale.y;
-                f32 size = w * d;
-                if (!(best <= size)) {
+                f32 h0 = scale.y;
+                d = area.m_d * h0;
+                if (!(best <= w * d)) {
                 } else {
-                    best = size;
+                    best = w * d;
                     if (pos_c != 0) {
                         f32 x = offset.x;
                         f32 z = offset.y;
-                        f32 ax = area.m_x;
-                        x += ax * scale.x;
-                        z += ((f32) (area.m_z)) * scale.y;
+                        x += area.m_x * scale.x;
+                        z += ((f32) (area.m_z)) * h0;
                         x += w * 0.5f;
-                        z += d * 0.5f;
                         pos_c->x = x;
                         pos_c->y = data_DllSkyTrip_00000144.y;
+                        z += d * 0.5f;
                         pos_c->z = z;
                     }
                 }

@@ -50,11 +50,13 @@ extern "C" undefined4 sub_DllField_0004BE20(void)
     int iVar4;
     FieldMgr48 *iVar5;
     FieldMgr100 *a100;
+    FieldMgr100 *a100_c;
     bool bVar6;
     iVar1 = sub_DllField_00001048();
     iVar4 = *(int *)(iVar1 + 0xc);
     iVar5 = *(FieldMgr48 **)(iVar4 + 0x48);
     a100 = Field_GetSubA(iVar5);
+    a100_c = a100;
     {
         int rc = sub_DllField_00000BD0(Field_GetSubB(iVar5)->m_c);
         iVar2 = rc;
@@ -69,11 +71,11 @@ extern "C" undefined4 sub_DllField_0004BE20(void)
         return 0;
     }
     if (*(char *)(iVar2 + 4) != '\x02') {
-        sub_DllField_0007F300((int)(*(Unk_DllField_this_0007F258 **)((u8 *)a100 + 0xb7c)),*(int *)(iVar2 + 8));
+        sub_DllField_0007F300((int)(*(Unk_DllField_this_0007F258 **)((u8 *)a100_c + 0xb7c)),*(int *)(iVar2 + 8));
     }
     FieldMgr48 *iVar5_in = iVar5;
     for (uVar3 = 0; uVar3 < sub_DllField_0007F2E8(Field_GetSubB(iVar5_in)); uVar3++) {
-        uVar4 = Step1(uVar3, a100, iVar5_in);
+        uVar4 = Step1(uVar3, a100_c, iVar5_in);
     }
     iVar1 = sub_DllField_00001C38(*(undefined4 *)(*(int *)(iVar4 + 0x1c) + 0x28));
     if (iVar1 == 3) {

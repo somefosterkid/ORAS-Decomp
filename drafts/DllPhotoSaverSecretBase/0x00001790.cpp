@@ -48,8 +48,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -94,38 +92,44 @@ extern s32 data_DllPhotoSaverSecretBase_000032D0;
 extern s32 data_DllPhotoSaverSecretBase_000033DC;
 
 //! DllPhotoSaverSecretBase:0x00001790 sub_DllPhotoSaverSecretBase_00001790
+static __forceinline u8 * Value1(u8 *arg1_1) { u8 *r = arg1_1 + 0x10; return r; }
 extern "C" u8 *sub_DllPhotoSaverSecretBase_00001790(s32 arg0, u8 *arg1) {
     s32 var_r0;
     s32 var_r0_2;
     u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r4;
-
     temp_r0 = sub_DllPhotoSaverSecretBase_000003B0(arg0);
     M2C_FIELD(temp_r0, const void **, 0) = ((u8 *)&data_DllPhotoSaverSecretBase_000032D0);
-    { const void * *g_20 = &M2C_FIELD(temp_r0, const void **, 0x20); (*g_20) = (((u8 *)&data_DllPhotoSaverSecretBase_000032D0) + 0x3C);
-    temp_r0_2 = sub_DllPhotoSaverSecretBase_000003B8(temp_r0 + 0x20 + 8);
-    M2C_FIELD(temp_r0_2, s32 *, 0x30) = 0;
-    temp_r4 = temp_r0_2 - 0x28;
-    M2C_FIELD(temp_r0_2, s32 *, 0x34) = 0;
-    M2C_FIELD(temp_r4, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    var_r0 = M2C_FIELD(arg1, s32 *, 4);
-    if (var_r0 == 0) {
-        var_r0 = sub_DllPhotoSaverSecretBase_000003C0(0x16);
+    {
+        const void * *g_20 = &M2C_FIELD(temp_r0, const void **, 0x20);
+        (*g_20) = (((u8 *)&data_DllPhotoSaverSecretBase_000032D0) + 0x3C);
+        temp_r0_2 = sub_DllPhotoSaverSecretBase_000003B8(temp_r0 + 0x20 + 8);
+        M2C_FIELD(temp_r0_2, s32 *, 0x30) = 0;
+        temp_r4 = temp_r0_2 - 0x28;
+        M2C_FIELD(temp_r0_2, s32 *, 0x34) = 0;
+        M2C_FIELD(temp_r4, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0);
+        var_r0 = M2C_FIELD(arg1, s32 *, 4);
+        if (var_r0 == 0) {
+            var_r0 = sub_DllPhotoSaverSecretBase_000003C0(0x16);
+        }
+        M2C_FIELD(temp_r4, s32 *, 0x40) = var_r0;
+        var_r0_2 = M2C_FIELD(arg1, s32 *, 8);
+        if (var_r0_2 == 0) {
+            var_r0_2 = sub_DllPhotoSaverSecretBase_000003C0(0x17);
+        }
+        {
+            s32 *at_5 = &M2C_FIELD(temp_r4, s32 *, 0x44);
+            *at_5 = var_r0_2;
+        }
+        u8 *pp = Value1(arg1);
+        M2C_FIELD(temp_r4, u8 **, 0x64) = pp;
+        s32 *vt_a = &data_DllPhotoSaverSecretBase_000033DC;
+        {
+            M2C_FIELD(temp_r4, s32 **, 0) = vt_a;
+            M2C_FIELD(temp_r4, u8 **, 0x20) = ((u8 *) ((u8 *)vt_a + 0x3C));
+        }
+        M2C_FIELD(temp_r4, s32 *, 0x60) = 0;
+        return temp_r4;
     }
-    M2C_FIELD(temp_r4, s32 *, 0x40) = var_r0;
-    var_r0_2 = M2C_FIELD(arg1, s32 *, 8);
-    if (var_r0_2 == 0) {
-        var_r0_2 = sub_DllPhotoSaverSecretBase_000003C0(0x17);
-    }
-    M2C_FIELD(temp_r4, s32 *, 0x44) = var_r0_2;
-    u8 *pp = arg1 + 0x10;
-    u8 * pp_t74 = pp;
-    M2C_FIELD(temp_r4, u8 **, 0x64) = pp_t74;
-    s32 *vt_a = &data_DllPhotoSaverSecretBase_000033DC;
-    u8 *vt_b = (u8 *)vt_a + 0x3C;
-    M2C_FIELD(temp_r4, s32 **, 0) = vt_a;
-    M2C_FIELD(temp_r4, u8 **, 0x20) = vt_b;
-    M2C_FIELD(temp_r4, s32 *, 0x60) = 0;
-    return temp_r4; }
 }

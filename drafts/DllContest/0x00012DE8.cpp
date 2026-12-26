@@ -56,13 +56,15 @@ extern f32 data_DllContest_0000018C[4];
 
 extern "C" void sub_DllContest_00012DE8(void)
 {
+        float k3;
+        float k2;
     (*(Vec4 *)&data_DllContest_0000018C[0]).Set(0.7f, 0.7f, 1.0f, 1.0f);
     data_DllContest_00019C24.Set(110.0f, -10.0f, -20.0f);
     data_DllContest_00019C34.Set(110.0f, -10.0f, 0.0f);
     {
         float k0 = 60.0f;
         float k1 = -10.0f;
-        float k2 = 0.0f;
+        k2 = 0.0f;
         data_DllContest_00019C44.Set(k0, k1, k2);
     }
     f32 kept1 = 60.0f;
@@ -80,7 +82,7 @@ extern "C" void sub_DllContest_00012DE8(void)
     f32 kept3 = 40.0f;
     {
         float k4 = -10.0f;
-        float k3 = kept2;
+        k3 = kept2;
         float k5 = kept3;
         data_DllContest_00019C94.Set(k3, k4, k5);
     }

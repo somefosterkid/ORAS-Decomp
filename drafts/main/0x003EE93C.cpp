@@ -82,7 +82,8 @@ extern "C" s32 sub_main_003EE93C(Unk_003EE93C_Self *self) {
     switch (self->m_18) {
     case 0:
         if (self->m_28 != 0) {
-            SetHead(src->m_48, self->m_30[0]);
+            Unk_003EE93C_Rec *list1 = self->m_30;
+            SetHead(src->m_48, list1[0]);
             self->m_30[0].m_08.w = src->m_48;
             SetHead(src->m_48, self->m_30[1]);
             u32 count = self->m_24;
@@ -167,9 +168,10 @@ extern "C" s32 sub_main_003EE93C(Unk_003EE93C_Self *self) {
     case 4:
         {
             Unk_003EE93C_Rec *rec = &self->m_90[self->m_f0];
+            Unk_003EE93C_Rec * rec_in_2 = rec;
             u16 size = 0;
             for (s32 i = 0; (u32)i < 4; i++) {
-                if (sub_main_0042D3FC(sub_main_00438D64(src), i, rec, sizeof(Unk_003EE93C_Rec), &size) != 0) {
+                if (sub_main_0042D3FC(sub_main_00438D64(src), i, rec_in_2, sizeof(Unk_003EE93C_Rec), &size) != 0) {
                     CheckOwn(self, src);
                     if (++self->m_f0 >= 4) {
                         self->m_18++;

@@ -126,7 +126,7 @@ extern "C" s32 sub_main_004A96B0(s32 *, s32);
 extern s32 sub_main_0031E0E0;
 extern s32 sub_main_0031F288;
 
-extern "C" void sub_main_0031D5FC(u8 *arg0, u8 *arg1, u8 *arg2) {
+extern "C" void sub_main_0031D5FC(u8 * arg0, u8 * arg1, s32 arg3, u8 * arg2) {
     s32 sp0;
     /* compiler-managed */
     s8 sp5C;

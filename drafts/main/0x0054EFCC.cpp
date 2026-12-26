@@ -68,8 +68,9 @@ adv:
                             break;
                         }
                         if (f1 > frame) {
-                            k = c + 1;
-                            t->cursor = c;
+                            s32 h0 = c + 1;
+                            k = h0;
+                            t->cursor = (s16)c;
                             goto found6;
                         }
                         f0 = f1;
@@ -94,7 +95,7 @@ found6:
                     f32 x = dt / span;
                     f32 v0 = t->values[k - 1];
                     {
-                        *out_l = v0 + ((f32) (x * x * ((x + x) - 3.0f) * (v0 - t->values[k])));
+                        *out_l = v0 + ((f32) (((x + x) - 3.0f) * (x * x) * (v0 - t->values[k])));
                     }
                 }
             } else if (t->type == 7) {
@@ -135,10 +136,11 @@ found7:
                     f32 b = f0 * (1.0f / 30.0f);
                     int j = k * 2;
                     f32 span = a - b;
-                    f32 dt = frame * (1.0f / 30.0f) - b;
+                    f32 h1 = frame * (1.0f / 30.0f);
+                    f32 dt = h1 - b;
                     f32 x = dt / span;
                     f32 v0 = t->values[j - 2];
-                    *out_l = ((f32) (t->values[j + 1] * x + ((f32) (((f32) (x - 1.0f)) * t->values[j - 1])))) * ((f32) (x - 1.0f)) * dt + x * x * ((((f32) (x - 1.0f)) + ((f32) (x - 1.0f))) - 1.0f) * (v0 - t->values[j]) + v0;
+                    *out_l = ((f32) (t->values[j + 1] * x + ((f32) (t->values[j - 1] * ((f32) (x - 1.0f)))))) * ((f32) (x - 1.0f)) * dt + x * x * ((((f32) (x - 1.0f)) + ((f32) (x - 1.0f))) - 1.0f) * (v0 - t->values[j]) + v0;
                 }
             } else {
                 *out_l = t->values[0];

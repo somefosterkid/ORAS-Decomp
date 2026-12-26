@@ -81,7 +81,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_00126174(s32 *);
-extern "C" u8 ***sub_main_0040B000(s32);
+extern "C" u8 ***sub_main_0040B000(void);
 extern "C" s32 sub_main_0040F510(s32 *);
 extern "C" s32 sub_main_0040F594(s32 *, s32, s32, s32 *);
 extern "C" s32 sub_main_004107F0(s32);
@@ -140,7 +140,7 @@ extern "C" s32 sub_main_004128E4(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
             sub_00126174(&sp64);
         }
         if (sp88 != 0) {
-            temp_r0_2 = *sub_main_0040B000(arg0);
+            temp_r0_2 = *sub_main_0040B000();
             M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32), 0x88)(temp_r0_2, sp88);
         }
     }

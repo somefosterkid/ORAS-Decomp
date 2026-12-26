@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllField:0x00087088 sub_DllField_00087088
 #include "types.h"
 
@@ -99,22 +98,24 @@ extern "C" u32 sub_DllField_00087088(u8 *arg0, s32 arg1, s32 arg2) {
     s32 slot_arg = 0;
     f32 var_s16;
     s32 temp_r3;
+    s32 temp_r3_c;
     u32 temp_r4;
     u32 var_r5;
     u8 *var_r4;
     s32 zero_a;
     s32 one_v;
     s32 zero_b;
-    s32 *count = &M2C_FIELD(var_r4, s32 *, 0);
+    s32 *count = 0;
     var_r5 = 0;
     temp_r4 = M2C_FIELD(arg0, u32 *, 0xDC);
     if (!(!IsIndexValid(0, temp_r4))) {
         temp_r3 = M2C_FIELD(arg0, s32 *, 0xD8);
+        temp_r3_c = temp_r3;
         goto loop_3;
     }
     goto block_5;
 loop_3:
-    if (M2C_FIELD((temp_r3 + (var_r5 * 0x15C)), s32 *, 0) == 0) goto block_14;
+    if (M2C_FIELD((temp_r3_c + (var_r5 * 0x15C)), s32 *, 0) == 0) goto block_14;
     var_r5 += 1;
     if (temp_r4 > var_r5) goto loop_3;
 block_5:
@@ -128,7 +129,7 @@ block_5:
             sub_DllField_00000330(0, 0, 0);
             return 0xFFFFU;
 block_14:
-            var_r4 = (u8 *) (temp_r3 + (var_r5 * 0x15C));
+            var_r4 = (u8 *) (temp_r3_c + (var_r5 * 0x15C));
             continue;
 block_15:
             if (!(arg1 == 0x27)) {
@@ -144,6 +145,7 @@ block_15:
         }
 block_18:
         if (var_r4 == 0) goto block_22;
+        { s32 * rc = &M2C_FIELD(var_r4, s32 *, 0); count = rc; }
         zero_a = 0;
         one_v = 1;
         if ((u32) arg1 >= 0x29U) goto block_23;
@@ -156,7 +158,7 @@ block_18:
             (*count) = one_v;
             M2C_FIELD(var_r4, s32 *, 0x18) = slot_arg;
             M2C_FIELD(var_r4, s32 *, 0x14) = zero_b;
-            { s32 *at_4 = &M2C_FIELD(var_r4, s32 *, 8); *at_4 = zero_a; }
+            M2C_FIELD(var_r4, s32 *, 8) = zero_a;
             M2C_FIELD(var_r4, f32 *, 0xC) = var_s16;
 block_22:
             return var_r5;

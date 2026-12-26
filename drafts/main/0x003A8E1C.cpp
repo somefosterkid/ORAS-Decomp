@@ -51,23 +51,21 @@ extern "C" void sub_main_003A8E1C(Mtx34 *m, f32 *lens)
         Normalize(c1);
         Normalize(c2);
     } else {
-        f32 l0;
-        f32 l1;
-        f32 l2;
-        NormalizeColumn(&c0, &l0);
+        f32 twinVec[3];
+        NormalizeColumn(&c0, &twinVec[2]);
         {
             Vec3 *c = &c1;
-            f32 *len = &l1;
+            f32 *len = &twinVec[1];
             *len = SQRT(c->x * c->x + c->y * c->y + c->z * c->z);
             f32 inv = 1.0f / *len;
             c->x = c->x * inv;
             c->y = c->y * inv;
             c->z = c->z * inv;
         }
-        NormalizeColumn(&c2, &l2);
-        lens[0] = l0;
-        lens[1] = l1;
-        lens[2] = l2;
+        NormalizeColumn(&c2, &twinVec[0]);
+        lens[0] = twinVec[2];
+        lens[1] = twinVec[1];
+        lens[2] = twinVec[0];
     }
     m->m[0][0] = c0.x;
     m->m[1][0] = c0.y;

@@ -114,7 +114,7 @@ extern "C" void sub_main_003C3DE8(Unk_main_flow_003AD7E4_A0 *self, const Vec3 *s
             channel->m_21 = 0;
             if (!Ask1(channel)) {
                 channel->m_18 = 0.0f;
-                channel->m_1c = 8.0f;
+                float const &c0 = 8.0f; channel->m_1c = c0;
             }
             channel->m_c = 0;
             channel->m_22 = 0;
@@ -124,8 +124,9 @@ extern "C" void sub_main_003C3DE8(Unk_main_flow_003AD7E4_A0 *self, const Vec3 *s
         if (target == 0) {
             if (self->m_14a) {
                 continue;
+            } else {
+                frames = self->m_20 * t;
             }
-            frames = self->m_20 * t;
             frame = channel->m_18;
             end = channel->m_1c;
             if (frame < end) {
@@ -189,7 +190,6 @@ extern "C" void sub_main_003C3DE8(Unk_main_flow_003AD7E4_A0 *self, const Vec3 *s
                 case 7:
                 default:
                     Look4CFC68(&joint->m_30, target, &dir[1], &dir[0], 1, useB);
-                    break;
                 }
                 yaw = Angle(dir[1]);
                 if (channel->m_22 || fabsf(yaw) < data_005A4314 - data_005A5714) {

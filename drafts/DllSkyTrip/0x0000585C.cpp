@@ -210,7 +210,7 @@ block_11:
         temp_r1 = M2C_FIELD(arg0, s32 *, 0xA8) - 1;
         var_r2 = M2C_FIELD(temp_r0_7, u8 *, 0xA4);
         M2C_FIELD(arg0, s32 *, 0xA8) = temp_r1;
-        M2C_FIELD(temp_r0_7, u8 *, 0xA4) = (u8) M2C_FIELD((temp_r1 + sp0), u8 *, 0);
+        { s32 arg3_4 = 0; M2C_FIELD(temp_r0_7, u8 *, 0xA4) = (u8) M2C_FIELD((temp_r1 + sp0), u8 *, arg3_4); }
     } else {
         temp_r0_8 = sub_DllSkyTrip_000003A8(M2C_FIELD(arg0, s32 *, 0xB0));
         temp_r2_2 = M2C_FIELD((arg0 + 0xAC), s32 *, 4) - 1;
@@ -242,7 +242,6 @@ block_24:
         temp_r2_3 = M2C_FIELD((arg0 + 0xB8), s32 *, 4) - 1;
         temp_r3_2 = M2C_FIELD((temp_r1_4 + (temp_r0_11 * 4)), s32 *, 0);
         M2C_FIELD(arg0, s32 *, 0xBC) = temp_r2_3;
-        s32 temp_r0_11_in = temp_r0_11;
         M2C_FIELD((temp_r1_4 + (temp_r0_11 * 4)), s32 *, 0) = M2C_FIELD((temp_r1_4 + (temp_r2_3 * 4)), s32 *, 0);
         temp_r4_2 = temp_sb + (temp_r3_2 * 0xC);
         if (Ask1(arg0)) {

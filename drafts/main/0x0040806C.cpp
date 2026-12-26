@@ -51,8 +51,8 @@ extern "C" void sub_main_0040806C(Unk_sub_main_0040806C_Arg0 *self) {
         }
         if (sub_main_00407FA8(self, 6, 6, 6)) {
             sub_main_00407EF0(self, 6, 6);
-            self->m_138 = 1;
-        }
+            { u8 *g_138 = &self->m_138; (*g_138) = 1; }
+}
         if (sub_main_00407FA8(self, 7, 7, 7) && !sub_main_0043B8AC()) {
             sub_main_00407EF0(self, 7, 7);
         }

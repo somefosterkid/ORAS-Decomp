@@ -41,7 +41,8 @@ extern "C" void sub_DllField_000814B4(void *model, const Vec3 *to, Vec3 *a, Vec3
     Vec3 speed;
     Vec3 step;
     sub_DllField_00002200(model, &step, speed);
-    if (step.x != data_005A573C) {
+    f32* p_data_005A573C5 = &data_005A573C;
+    if (step.x != (*p_data_005A573C5)) {
         if (sub_DllField_00000E80(model, 0x04000000)) {
             pos.x = step.x;
             speed.z = 0.0f;
@@ -50,7 +51,7 @@ extern "C" void sub_DllField_000814B4(void *model, const Vec3 *to, Vec3 *a, Vec3
         }
         moved = true;
     }
-    if (step.z != data_005A573C) {
+    if (step.z != (*p_data_005A573C5)) {
         if (sub_DllField_00000E80(model, 0x04000000)) {
             pos.z = step.z;
             speed.z = 0.0f;

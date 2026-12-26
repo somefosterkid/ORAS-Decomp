@@ -246,11 +246,7 @@ block_31:
     goto block_48;
 block_32:
     if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), u8 *, 0x14) != 0) {
-        if (!(sub_DllField_000C3AC8(arg0, 1) == 0)) {
-            var_r6 = 5;
-        } else {
-            var_r6 = 0xA;
-        }
+        var_r6 = (!(sub_DllField_000C3AC8(arg0, 1) == 0)) ? 5 : 0xA;
         goto block_31;
     }
     if (!(sub_DllField_00003A90(arg0 + 0x70) != 0)) {

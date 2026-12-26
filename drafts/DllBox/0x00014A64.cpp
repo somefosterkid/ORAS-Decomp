@@ -86,36 +86,40 @@ extern "C" s32 sub_DllBox_00014A64(Unk_DllBox_00014A64_Menu *self) {
                 sub_DllBox_000001B8(host->m_04, 2, data_DllBox_000204F8[i].m_0, 0);
             }
             host = view_self_self->m_000;
-            for (s32 i = 0; i < 3; i++) {
+            s32 i = 0;
+            for (;;) {
+                if (i >= 3) {
+                    break;
+                }
                 sub_DllBox_000001B8(host->m_04, 2, data_DllBox_000208D0[i].m_0, 0);
+                i++;
             }
             view_self_self->m_558 = 1;
             break;
         }
     case 1:
         {
-            if (!GetTouch(view_self_self, &x, &y)) {
+            if (GetTouch(view_self_self, &x, &y)) {
+                Unk_DllBox_00014A64_View *v = self->m_50;
+                Unk_DllBox_00014A64_View * v_in = v;
+                if (Ask1(v_in, x, y)) {
+                    return 0x59;
+                }
+                UpdateItem(self, cursor);
+                if (!sub_DllBox_00000198(view_self_self->m_520)) {
+                    view_self_self->m_558 = 3;
+                    break;
+                }
+                if (cursor->m_1e >= 0x1e) {
+                    sub_DllBox_00010600(view_self_self->m_000, view_self_self->m_008, 3);
+                    view_self_self->m_558 = 5;
+                    return 0x59;
+                }
+            } else {
                 view_self_self->m_558 = 4;
                 return 0x59;
             }
-            Unk_DllBox_00014A64_View *v = self->m_50;
-            Unk_DllBox_00014A64_View * v_in = v;
-            if (Ask1(v_in, x, y)) {
-                break;
-            }
-            
-            UpdateItem(self, cursor);
-            if (!sub_DllBox_00000198(view_self_self->m_520)) {
-                view_self_self->m_558 = 3;
-                break;
-            }
-            if (cursor->m_1e >= 0x1e) {
-                sub_DllBox_00010600(view_self_self->m_000, view_self_self->m_008, 3);
-                view_self_self->m_558 = 5;
-                break;
-            }
         }
-        /* fall through */
     case 2:
         {
             UpdateItem(self, cursor);
@@ -125,10 +129,12 @@ extern "C" s32 sub_DllBox_00014A64(Unk_DllBox_00014A64_Menu *self) {
             break;
         }
     case 3:
-        if (!GetTouch(view_self_self, &x, &y)) {
-            view_self_self->m_558 = 4;
+        if (!(GetTouch(view_self_self, &x, &y))) {
+        } else {
+            break;
         }
-        break;
+        view_self_self->m_558 = 4;
+        return 0x59;
     case 4:
         {
             view_self_self->m_558 = 0;
@@ -136,7 +142,6 @@ extern "C" s32 sub_DllBox_00014A64(Unk_DllBox_00014A64_Menu *self) {
             Vec3 pos;
             if (!(cursor->m_1e < 0x1e)) {
             } else {
-                s32 ret = 0x2b;
                 s32 ret_2 = 0x2b;
                 s32 zero = 0;
                 self->m_50->m_558 = zero;
@@ -147,22 +152,27 @@ extern "C" s32 sub_DllBox_00014A64(Unk_DllBox_00014A64_Menu *self) {
                 s32 zero = 1;
                 self->m_50->m_558 = zero;
                 return 0x2b;
+            } else {
+                view_self_self->m_558 = 0;
+                return 0x2b;
             }
-            view_self_self->m_558 = 0;
-            return 0x2b;
         }
     case 5:
         if (sub_DllBox_00000328(view_self_self->m_000->m_04, 2, 3)) {
             Step2(view, view_self);
         }
-        if (GetTouch(view_self_self, &x, &y)) {
+        if (!(GetTouch(view_self_self, &x, &y))) {
+        } else {
             view_self_self->m_528 = x;
             view_self_self->m_52a = y;
         }
         sub_DllBox_0000E880(view_self_self->m_000, view_self_self->m_528, view_self_self->m_52a);
         break;
+    default:
+        break;
     case 6:
-        if (!GetTouch(view_self_self, &x, &y)) {
+        if (GetTouch(view_self_self, &x, &y)) {
+        } else {
             view_self_self->m_558 = 4;
             return 0x59;
         }
@@ -184,8 +194,6 @@ extern "C" s32 sub_DllBox_00014A64(Unk_DllBox_00014A64_Menu *self) {
         view_self_self->m_558 = 0;
         PlaySe(0x60009);
         return 0x5a;
-    default:
-        break;
     }
     return 0x59;
 }

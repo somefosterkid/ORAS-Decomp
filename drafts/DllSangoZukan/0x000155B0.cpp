@@ -15,6 +15,7 @@ extern "C" u32 sub_DllSangoZukan_00000B48(void *zones, u32 group, u32 n);
 // the panes of the three encounter kinds, off and on
 extern "C" const u32 data_DllSangoZukan_0002CAF0[3][2];
 
+static __forceinline void Part1(Unk_ZukanLink *obj1, Unk_ZukanLinkList *list_1, Unk_DllSangoZukan_vtable_00030F04 *obj2) { Unk_ZukanLinkTarget * target = obj1 -> m_target ; Unk_ZukanLinkMsg * msg = list_1 -> Msg ( ) ; sub_DllSangoZukan_00000B40 ( target -> m_54 , obj2 -> m_2c , msg , list_1 -> m_dc , 0xc , 0x18 ) ; }
 extern "C" void sub_DllSangoZukan_000155B0(Unk_DllSangoZukan_vtable_00030F04 *self) {
     u32 count = 0;
     if (self->m_141) {
@@ -34,12 +35,7 @@ extern "C" void sub_DllSangoZukan_000155B0(Unk_DllSangoZukan_vtable_00030F04 *se
     sub_DllSangoZukan_00000B38(self->m_18->m_34->m_dc, 0, name);
     {
         Unk_ZukanLinkList *list = self->m_18->m_34;
-        Unk_ZukanLinkTarget *target = self->m_18->m_target;
-        Unk_ZukanLinkMsg *msg = (self->m_18->m_34)->Msg();
-        {
-            void * *g_54 = &target->m_54;
-            sub_DllSangoZukan_00000B40((*g_54), self->m_2c, msg, list->m_dc, 0xc, 0x18);
-        }
+        Part1(self->m_18, list, self);
     }
     for (s32 i = 0; i < 3; i++) {
         sub_DllSangoZukan_00000318(self->m_2c, data_DllSangoZukan_0002CAF0[i][self->m_150[i]]);

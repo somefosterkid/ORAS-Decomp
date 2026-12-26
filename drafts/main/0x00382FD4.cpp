@@ -46,7 +46,7 @@ extern "C" void sub_main_00382FD4(Unk_QuadSource *self, u32 index, Unk_QuadScene
         clear[1] = 0.0f;
         clear[2] = 0.0f;
         clear[3] = 0.0f;
-        sub_main_0011CEB0(image, 1, clear, 1, 0, 0, 1.0f);
+        { s32 arg1_4 = 0; sub_main_0011CEB0(image, 1, clear, 1, arg1_4, 0, 1.0f); }
     }
     for (s32 i = 0; i < 4; i++) {
         vertices[i].m_color.x = 1.0f;

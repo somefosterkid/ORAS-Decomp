@@ -145,7 +145,7 @@ extern s32 sub_DllNuts_000037E4;
 
 //! DllNuts:0x00007780 sub_DllNuts_00007780
 static __forceinline void Piece1(s32 * var_r0_9, s32 temp_sb, s32 temp_sl, s32 v1_1) { sub_DllNuts_000006E0(var_r0_9, temp_sb, ( v1_1 ), temp_sl, 0); }
-extern "C" s32 sub_DllNuts_00007780(s32 unused1, s32 unused, u8 *arg0) {
+extern "C" s32 sub_DllNuts_00007780(u8 * arg0) {
     s32 *temp_r0;
     s32 *temp_r0_3;
     s32 *temp_r0_6;

@@ -119,7 +119,7 @@ extern "C" void sub_main_004A1E6C(Unk_main_vtable_005E1C5C *self, Unk_main_vtabl
                     if (kind != 2) {
                         goto block_23;
                     }
-                    var4 = sub_main_00499080(table_s, var5, -1, -1, -1, 2);
+                    { s32 arg1_5 = 2; var4 = sub_main_00499080(table_s, var5, -1, -1, -1, arg1_5); }
                 }
                 var_r4 = var4;
             }

@@ -85,25 +85,23 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" void sub_main_004C26FC(int unused_g6, u8 * arg1, s32 arg2, s32 arg3) {
-  u8 * arg1_l = arg1;
-  s32 arg3_l = arg3;
-    u8 *arg1_s = arg1_l;
+    u8 *arg1_s = arg1;
     s32 *temp_r8;
     s32 temp_r4;
     s32 var_ip;
     s32 var_r0;
-
     var_ip = 1;
-    M2C_FIELD(arg1_l, s32 *, 4) = (s32) (M2C_FIELD(arg1_l, s32 *, 4) & ~0xF);
+    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) & ~0xF);
     var_r0 = 0;
-    if (arg3_l > 0) {
+    if (arg3 > 0) {
         do {
-            M2C_FIELD(arg1_l, s32 *, 4) = (s32) (var_ip | M2C_FIELD(arg1_l, s32 *, 4));
+            M2C_FIELD(arg1, s32 *, 4) = (s32) (var_ip | M2C_FIELD(arg1, s32 *, 4));
             temp_r4 = M2C_FIELD((arg2 + (var_r0 * 4)), s32 *, 0);
-            temp_r8 = (s32 *)(arg1_s + 8 + (var_r0 * 4));
+            s32 val = 8;
+            temp_r8 = (s32 *)(arg1_s + val + (var_r0 * 4));
             var_r0 += 1;
             var_ip *= 2;
             *temp_r8 = temp_r4;
-        } while (arg3_l > var_r0);
+        } while (arg3 > var_r0);
     }
 }

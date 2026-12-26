@@ -48,7 +48,7 @@ static __forceinline f32 Length(const Vec3 &v)
     return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
 }
 
-static __forceinline void Part1(Unk_main_003C15A0 *obj1, const u8 *data_1) { obj1 -> m_140 = 0 ; obj1 -> m_144 = 0 ; sub_main_0010FBC4 ( & obj1 -> m_8c , data_1 ) ; }
+static __forceinline void Part1(Unk_main_003C15A0 *obj1, const u8 *const &data_1) { obj1 -> m_140 = 0 ; obj1 -> m_144 = 0 ; sub_main_0010FBC4 ( & obj1 -> m_8c , data_1 ) ; }
 extern "C" s32 sub_main_003C15A0(Unk_main_003C15A0 *self, const u32 *res, s32 arg2,
                                  Unk_main_003C15A0_Query *query0, Unk_main_003C15A0_Query *query1)
 {

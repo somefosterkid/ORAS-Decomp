@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpregO2
 //! DllField:0x0009FA74 sub_DllField_0009FA74
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -89,40 +89,32 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" u8 *sub_DllField_000001F8(u32 size, void* heap);
 extern "C" u32 sub_DllField_00000420(u32 a, u32 b, u32 c);
-extern "C" void sub_DllField_0009FA74(Unk_main_vtable_005E1930 * arg3, Unk_main_vtable_005DDC08 * arg1, Unk_main_vtable_005E1930 * arg2, Unk_DllField_vtable_001072CC * self) {
+static __forceinline void Part1(Unk_DllField_vtable_001072CC *obj1, u8 *const &temp_r0_1) {
+ s8 temp_r3; u32 var_r0; u8 *temp_r1; M2C_FIELD ( obj1 , u8 * * , 0xB7C ) = temp_r0_1 ; var_r0 = 0 ; do { temp_r3 = var_r0 ; temp_r1 = temp_r0_1 + ( var_r0 * 0x14 ) ; var_r0 += 1 ; { s32 *at = &M2C_FIELD ( temp_r1 , s32 * , 0x8C ); *at  = 0 ;  }M2C_FIELD ( temp_r1 , s32 * , 0x90 ) = 0 ; u8 * temp_r1_in = temp_r1;
+M2C_FIELD ( temp_r1_in , s8 * , 0x94 ) = - 1 ; M2C_FIELD ( temp_r1_in , s8 * , 0x95 ) = temp_r3 ; M2C_FIELD ( temp_r1_in , s32 * , 0x98 ) = 0 ; M2C_FIELD ( temp_r1_in , s32 * , 0x9C ) = 0 ; } while ( ( s32 ) var_r0 < 0x18 ) ; 
+}
+extern "C" void sub_DllField_0009FA74(Unk_DllField_vtable_001072CC *self, Unk_main_vtable_005DDC08 *arg1, Unk_main_vtable_005E1930 *arg2, Unk_main_vtable_005E1930 *arg3) {
+    Unk_main_vtable_005E1930 *arg3_c = arg3;
     s32 temp_r1_2;
     s32 var_r2;
     s8 temp_r3;
-    s32 var_r0;
+    u32 var_r0;
     u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r1;
     u8 *temp_r1_3;
     u8 *temp_r3_2;
-
     temp_r0 = sub_DllField_000001F8(0x280U, arg1);
-    self->m_b7c = temp_r0;
-    var_r0 = 0;
-    do {
-        temp_r3 = var_r0;
-        temp_r1 = temp_r0 + (var_r0 * 0x14);
-        var_r0 += 1;
-        M2C_FIELD(temp_r1, s32 *, 0x8C) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x90) = 0;
-        M2C_FIELD(temp_r1, s8 *, 0x94) = -1;
-        M2C_FIELD(temp_r1, s8 *, 0x95) = temp_r3;
-        M2C_FIELD(temp_r1, s32 *, 0x98) = 0;
-        M2C_FIELD(temp_r1, s32 *, 0x9C) = 0;
-    } while ((s32) var_r0 < 0x18);
+    Part1(self, temp_r0);
     if (arg2 == 0) {
         sub_DllField_00000420(0U, 0U, 0U);
     }
-    if (arg3 == 0) {
+    if (arg3_c == 0) {
         sub_DllField_00000420(0U, 0U, 0U);
     }
-    M2C_FIELD(temp_r0, Unk_main_vtable_005E1930 **, 0x278) = arg2;
-    M2C_FIELD(temp_r0, u8 **, 0x270) = (u8 *) (temp_r0 + 0x8C);
+    M2C_FIELD(temp_r0, Unk_main_vtable_005E1930 **, 0x278) = arg3_c;
     M2C_FIELD(temp_r0, s32 *, 0x26C) = 0;
+    M2C_FIELD(temp_r0, u8 **, 0x270) = (u8 *) (temp_r0 + 0x8C);
     M2C_FIELD((temp_r0 + 0x270), Unk_main_vtable_005E1930 **, 4) = arg2;
     var_r2 = 1;
     do {

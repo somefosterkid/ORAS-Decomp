@@ -114,7 +114,8 @@ extern "C" void sub_DllPuzzle_00007E08(PuzzleWidget *arg0) {
         }
     }
     u8 *temp_r7_38 = temp_r7 + 0x38;
-    var_r0 = (s32 *)(temp_r7_38);
+    u8 *temp_r7_38_s = temp_r7_38;
+    var_r0 = (s32 *)(temp_r7_38_s);
     var_r3 = var_r0[1];
     var_r1 = var_r0[0];
     var_r2 = 0;
@@ -134,7 +135,8 @@ extern "C" void sub_DllPuzzle_00007E08(PuzzleWidget *arg0) {
             do {
                 s32 var_r5_in = var_r5;
                 *(Unk_main_V3 *)sp0 = *(const Unk_main_V3 *)(temp_r8 + (var_r5_in * 0xC) - 0x48);
-                sub_DllPuzzle_000003F0(((u8 *)arg0_in) + 4, arg0_in->m_14, ((const u32 (*)[2])&data_DllPuzzle_0000ED34)[var_r4 + var_r7 * 2 - 1][0], sp0);
+                PuzzleWidget *arg0_in_in1 = arg0_in;
+                sub_DllPuzzle_000003F0(((u8 *)arg0_in) + 4, arg0_in_in1->m_14, ((const u32 (*)[2])&data_DllPuzzle_0000ED34)[var_r4 + var_r7 * 2 - 1][0], sp0);
                 var_r4 -= 1;
                 var_r5 += 1;
             } while (var_r4 != 0);

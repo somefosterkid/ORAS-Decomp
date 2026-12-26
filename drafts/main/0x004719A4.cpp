@@ -127,6 +127,7 @@ extern "C" void sub_main_004719A4(u8 *arg0, s32 arg1, u32 arg2) {
     u8 **temp_r0_7;
     u8 **temp_r0_8;
     u8 **temp_r0_9;
+    u8 **temp_r0_9_c;
     u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r0_3;
@@ -256,7 +257,8 @@ block_32:
             M2C_FIELD(*temp_r0_8, s32 (**)(u8 **, s32, s32), 0xC0)(temp_r0_8, sp8, entry);
         }
         temp_r0_9 = M2C_FIELD(arg0, u8 ***, 0x1D0);
-        if ((reinterpret_cast<Unk_main_ToggleIface *>(temp_r0_9)->vf50(spC) == 0) && ((entry = M2C_FIELD(arg0, s32 **, 0x5C)[arg2]) != 0)) {
+        temp_r0_9_c = temp_r0_9;
+        if ((reinterpret_cast<Unk_main_ToggleIface *>(temp_r0_9_c)->vf50(spC) == 0) && ((entry = M2C_FIELD(arg0, s32 **, 0x5C)[arg2]) != 0)) {
             temp_r0_10 = M2C_FIELD(arg0, u8 ***, 0x1D0);
             M2C_FIELD(*temp_r0_10, s32 (**)(u8 **, s32, s32), 0xC0)(temp_r0_10, spC, entry);
         }

@@ -19,19 +19,21 @@ static __forceinline T *AddViewTask(BtlTaskMgr *mgr, BtlTaskFunc func, Unk_main_
     if (task == 0) {
         sub_DllBattle_000003B8(0, 0, 0);
     }
-    mgr->m_count++;
-    heap = mgr->m_view->m_heap;
+    BtlTaskMgr *mgr_s = mgr;
+    mgr_s->m_count++;
+    heap = mgr_s->m_view->m_heap;
     T *work = static_cast<T *>(task->m_work);
-    work->m_mgr = mgr;
-    work->m_view = mgr->m_view;
+    work->m_mgr = mgr_s;
+    work->m_view = mgr_s->m_view;
     return work;
 }
 extern "C" void sub_DllBattle_0005D0E8(BtlTaskMgr *mgr, s32 a1, const Vec3 *from, const Vec3 *to, s32 duration,
                                        f32 start, f32 end) {
+    s32 a1_c = a1;
     Unk_main_Heap *heap;
     BtlMoveValueWork *work = AddViewTask<BtlMoveValueWork>(mgr, sub_DllBattle_00080254, heap);
-    work->m_8 = a1;
-    BtlBallMotion *motion = NewBtlFlight(from, to, duration, heap);
-    work->m_motion = motion;
+    work->m_8 = a1_c;
+    
+    work->m_motion = (NewBtlFlight(from, to, duration, heap));
     work->m_track = NewFloatTrack(heap, start, end, duration);
 }

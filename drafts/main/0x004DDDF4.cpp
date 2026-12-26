@@ -49,8 +49,24 @@ extern "C" void sub_main_004DDDF4(MoveModelBase *self, const Vec3 *moveDir, Vec3
         GetPos(self, &pos);
     }
     sub_004DF91C(self, moveDir, &dir);
-    if (useDot != 0) { if (dir.x * pos.x + dir.y * pos.y + dir.z * pos.z < -0.5f) { limit = rate = 1.0f; } }
-    if (useDot != 0) { if (rate < 1.0f) { sub_003F3D0C(&pos, &dir, outStep, rate, data_00581C14[2], 1.0f, 0.000029f); } else { *outStep = dir; } } else { sub_004E324C(self, &pos, &dir, outStep); }
+    if (useDot != 0) {
+        if (dir.x * pos.x + dir.y * pos.y + dir.z * pos.z < -0.5f) {
+            limit = rate = 1.0f;
+        }
+    }
+    if (useDot != 0) {
+        if (rate < 1.0f) {
+            {
+                float k1 = 0.000029f;
+                float k0 = 1.0f;
+                sub_003F3D0C(&pos, &dir, outStep, rate, data_00581C14[2], k0, k1);
+            }
+        } else {
+            *outStep = dir;
+        }
+    } else {
+        sub_004E324C(self, &pos, &dir, outStep);
+    }
     if (outDir != 0) {
         Vec3 prev;
         Vec3 turned;
@@ -59,7 +75,13 @@ extern "C" void sub_main_004DDDF4(MoveModelBase *self, const Vec3 *moveDir, Vec3
         } else {
             prev = self->vec_28;
         }
-        if (useDot == 0) { Turn(self, &prev, &dir, &turned); } else if (limit < 1.0f) { sub_003F3D0C(&prev, &dir, &turned, limit, data_00581C14[2], 1.0f, 0.000029f); } else { turned = dir; }
+        if (useDot == 0) {
+            Turn(self, &prev, &dir, &turned);
+        } else if (limit < 1.0f) {
+            sub_003F3D0C(&prev, &dir, &turned, limit, data_00581C14[2], 1.0f, 0.000029f);
+        } else {
+            turned = dir;
+        }
         *outDir = turned;
         outDir->x *= speed;
         outDir->y *= speed;

@@ -102,7 +102,7 @@ extern "C" void sub_main_003C8CE4(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 *temp_r1;
     u8 *var_r8;
     u8 *var_r8_2;
-    count = M2C_FIELD(arg0, u32 *, 4);
+    count = M2C_FIELD(arg2, u32 *, 4);
     var_r0 = 0;
     if (var_r0 < count) {
         ents = M2C_FIELD(arg0, u8 **, 8);

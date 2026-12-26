@@ -90,7 +90,7 @@ extern "C" s32 sub_main_001F21B8(u8 *arg0, u8 *arg1, u32 arg2) {
     s32 temp_r0_6;
     s32 temp_r1_5;
     s32 temp_r1_7;
-    s32 temp_r7;
+    s8 temp_r7;
     s32 var_r0;
     s32 var_r1;
     u32 var_r6;

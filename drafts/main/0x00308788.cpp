@@ -1,8 +1,8 @@
 //! 0x00308788 sub_main_00308788
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include <new>
+#include "nw_gfx_SceneNode_g6t888.h"
+#include "Unk_main_vtable_005DBA88.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -47,17 +47,17 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH_STORE(addr) (0)
 
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -79,20 +79,10 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-
-
-extern s32 data_005DBA88;
-
-extern s32 data_005DB898;
-extern "C" void sub_main_00308788(u8 **arg0) {
-    u8 *temp_r0;
-    u8 *temp_r0_c;
-
-    temp_r0 = M2C_FIELD(*arg0, u8 *(**)(u8 **, s32, s32), 8)(arg0, 8, 4);
-    temp_r0_c = temp_r0;
-    u8 *temp_r0_c_s = temp_r0_c;
-    if (temp_r0_c != 0) {
-        M2C_FIELD(temp_r0_c, s32 **, 0) = &data_005DBA88;
-        M2C_FIELD(temp_r0_c_s, u8 ***, 4) = arg0;
+extern "C" void sub_main_00308788(nw::os::IAllocator *allocator) {
+    void *memory = allocator->Alloc(8, 4);
+    if (memory != 0) {
+        new (memory) Unk_main_vtable_005DBA88;
+        M2C_FIELD(memory, nw::os::IAllocator **, 4) = allocator;
     }
 }

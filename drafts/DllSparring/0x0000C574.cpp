@@ -3,19 +3,16 @@
 #include "types.h"
 #include "DllSparring/Unk_DllSparring_PlaceCmd_0000C574.h"
 //softfp-evidence: 0x0000C574 loads its five float arguments from the caller stack (vldmia sp+0x98, s18-s22)
-extern "C" __softfp void sub_DllSparring_0000C574(void *self, s32 id, const Vec3 *pos, const Vec3 *rot, const Vec3 *scale,
-                                                  const Unk_DllSparring_Quat *quat, f32 t0, f32 t1, f32 t2, f32 t3,
-                                                  f32 t4, u8 flag)
-{
+static __softfp void sub_DllSparring_0000C574_body(void *self, s32 id, const Vec3 *pos, const Vec3 *rot, const Vec3 *scale, const Unk_DllSparring_Quat *quat, f32 t0, f32 t1, f32 t2, f32 t3, f32 t4, u8 flag, u8 k0) {
     const Vec3 *pos_c = pos;
     Unk_DllSparring_PlaceCmd cmd;
     cmd.m_quat28.x = 0.0f;
+    u8 k0_in = k0;
     cmd.m_quat28.y = 0.0f;
     cmd.m_quat28.z = 0.0f;
     cmd.m_quat28.w = 1.0f;
     if (id == -1 && pos_c == 0) {
-        s32 kept = 0;
-sub_DllSparring_00000238(kept, kept, kept);
+        sub_DllSparring_00000238(((s32) k0_in), ((s32) k0_in), ((s32) k0_in));
     }
     cmd.m_id0 = id;
     if (pos_c != 0) {
@@ -39,7 +36,7 @@ sub_DllSparring_00000238(kept, kept, kept);
         cmd.m_scale1C.x = 1.0f;
         cmd.m_scale1C.y = 1.0f;
         cmd.m_scale1C.z = 1.0f;
-        cmd.m_hasScale4D = 0;
+        cmd.m_hasScale4D = k0_in;
     }
     if (quat != 0) {
         cmd.m_quat28 = *quat;
@@ -49,7 +46,7 @@ sub_DllSparring_00000238(kept, kept, kept);
         cmd.m_quat28.y = 0.0f;
         cmd.m_quat28.z = 0.0f;
         cmd.m_quat28.w = 1.0f;
-        cmd.m_hasQuat4E = 0;
+        cmd.m_hasQuat4E = k0_in;
     }
     cmd.m_effect38 = t0;
     cmd.m_3c = t1;
@@ -58,4 +55,10 @@ sub_DllSparring_00000238(kept, kept, kept);
     cmd.m_joint48 = t4;
     cmd.m_flag4C = flag;
     sub_DllSparring_0000C260(self, 0xd, &cmd);
+}
+
+extern "C" __softfp void sub_DllSparring_0000C574(void *self, s32 id, const Vec3 *pos, const Vec3 *rot, const Vec3 *scale,
+                                                  const Unk_DllSparring_Quat *quat, f32 t0, f32 t1, f32 t2, f32 t3,
+                                                  f32 t4, u8 flag) {
+    return sub_DllSparring_0000C574_body(self, id, pos, rot, scale, quat, t0, t1, t2, t3, t4, flag, 0);
 }

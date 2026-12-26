@@ -51,13 +51,13 @@ extern "C" s32 sub_DllContestResult_000021C0(Unk_sub_DllContestResult_00001B18_A
             f32 total = (f32)scores->m_78[data->m_cf0[3]] + bonus;
             for (u32 i = 0; i < 4; i++) {
                 f32 a, b;
-                f32 total_in = total;
                 b = a = 0.0f;
                 u32 no = data->m_cf0[i];
                 f32 second = (f32)scores->m_88[no] * 2.0f;
-                if (total_in > 0.0f) {
-                    a = ((f32)scores->m_78[no]) / total_in;
-                    b = second / total_in;
+                if (total > 0.0f) {
+                    Unk_ContestResultScores *scores_in1 = scores;
+                    a = ((f32)scores_in1->m_78[no]) / total;
+                    b = second / total;
                 }
                 self->m_3c[no].m_0 = a * 100.0f;
                 self->m_3c[no].m_8 = b * 100.0f;

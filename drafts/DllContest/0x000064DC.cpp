@@ -108,8 +108,8 @@ extern "C" Unk_DllContestVtable_000150B0 *sub_DllContest_000064DC(Unk_DllContest
     self->m_14[13] = 0;
     self->m_14[14] = 0;
     self->m_14[15] = 0;
-    self->m_14[17] = 0;
     self->m_14[16] = reinterpret_cast<ContestApParticle *>(M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x1C), u32 *, 0x194));
+    self->m_14[17] = 0;
     self->m_14[18] = 0;
     self->m_14[19] = 0;
     self->m_14[20] = 0;
@@ -136,8 +136,8 @@ extern "C" Unk_DllContestVtable_000150B0 *sub_DllContest_000064DC(Unk_DllContest
     self->m_b8 = 0;
     self->m_bc = 8;
     self->m_c8 = 0.0f;
-    self->m_c0 = 25.8f;
     self->m_c4 = 2.85f;
+    self->m_c0 = 25.8f;
     self->m_cc = 1;
     self->m_d0 = 0;
     self->m_d4 = 0;

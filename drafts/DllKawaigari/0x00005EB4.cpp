@@ -13,9 +13,12 @@ s32 sub_DllKawaigari_00005C20(KgCorners *corners);
 s32 sub_DllKawaigari_00023228(KgWork *work, u8 *pixels, s32 width, s32 height, s32 flags, KgShape *shape);
 }
 
+static inline bool Part_ub_DllKawaigari_00005EB4(u8 *image, s32 width, s32 height, s32 max, KgResultList *out) {
+    return image == 0 || width <= 0 || height <= 0 || max < 0 || out == 0;
+}
 extern "C" s32 sub_DllKawaigari_00005EB4(u8 *image, s32 width, s32 height, s32 mode, s32 max, KgResultList *out) {
     s32 kept_2 = 0;
-    if (image == 0 || width <= 0 || height <= 0 || max < 0 || out == 0) {
+    if (Part_ub_DllKawaigari_00005EB4(image, width, height, max, out)) {
         return -1;
     }
     s32 ret = sub_DllKawaigari_00007BB0(image, width, height, mode);
@@ -23,8 +26,10 @@ extern "C" s32 sub_DllKawaigari_00005EB4(u8 *image, s32 width, s32 height, s32 m
         s32 err = -1;
         if (ret == -2) {
             err = -2;
+            out->m_count = 0;
+        } else {
+            out->m_count = 0;
         }
-        out->m_count = 0;
         return err;
     }
     s32 n = sub_DllKawaigari_0000C5A4();

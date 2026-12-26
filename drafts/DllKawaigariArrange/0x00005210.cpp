@@ -36,7 +36,8 @@ static __forceinline bool IsChanged(Unk_DllKawaigariArrange_00005210_Self *self)
 
 extern "C" s32 sub_DllKawaigariArrange_00005210(Unk_DllKawaigariArrange_00005210_Self *self)
 {
-    Unk_DllKawaigariArrange_00005210_Work *w = self->m_34;
+    Unk_DllKawaigariArrange_00005210_Self *self_s = self;
+    Unk_DllKawaigariArrange_00005210_Work *w = self_s->m_34;
     s32 state = sub_DllKawaigariArrange_00000470(w->m_40);
     s32 ret;
     if (state != 0) {
@@ -47,7 +48,7 @@ extern "C" s32 sub_DllKawaigariArrange_00005210(Unk_DllKawaigariArrange_00005210
         ret = 0x14;
     } else {
         Close(w);
-        if (IsChanged(self)) {
+        if (IsChanged(self_s)) {
             sub_DllKawaigariArrange_00000220(self->m_18, 1);
         }
         self->m_2c = 0x15;

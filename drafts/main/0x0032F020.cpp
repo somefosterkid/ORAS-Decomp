@@ -114,7 +114,7 @@ extern "C" void sub_main_0032F020(u8 *arg0) {
 
     temp_r0 = M2C_FIELD(arg0_c, u8 *, 0x9B);
     if ((temp_r0 != 0) && ((u32) temp_r0 < 2U)) {
-        { s32 *at_0 = &M2C_FIELD(arg0_c, s32 *, 0xAC); *at_0 = -1; }
+        { s32 neg_ = -1; M2C_FIELD(arg0_c, s32 *, 0xAC) = neg_; }
         if (M2C_FIELD(arg0_c, s32 *, 8) != 0) {
             sub_main_0032A904();
         }

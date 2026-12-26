@@ -1,4 +1,4 @@
-//@flags: fpregO2
+//@flags: fpreg
 //! DllTitle:0x0001CB70 sub_DllTitle_0001CB70
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -105,7 +105,7 @@ extern "C" s32 sub_DllTitle_0001CB70(Unk_DllTitle_this_0000E560 **arg0, s32 arg1
     u64 temp_ret;
     s32 var_r0;
     u32 temp_r0_3;
-    u8 temp_r0_4;
+    s8 temp_r0_4;
     if (!(M2C_FIELD(&data_DllTitle_00022D94, Unk_DllTitle_this_0000E560 *(**)(s32), 4) == 0)) {
         if (M2C_FIELD(&data_DllTitle_00022D94, s32 (**)(u32), 8) == 0) {
             var_r0 = 0x12;
@@ -123,14 +123,16 @@ block_3:
             new (temp_r0_2) Unk_DllTitle_vtable_0001F0B4;
         }
         temp_r0->m_0 = (u32) (temp_r0_2);
-        if (!(temp_r0_2 == 0)) {
+        Unk_DllTitle_this_0000E560 * const &jt_2 = temp_r0_2;
+        if (!(jt_2 == 0)) {
             var_r0_2 = M2C_FIELD(&data_DllTitle_00022D94, Unk_DllTitle_this_0000E560 *(**)(s32), 4)(0x14D0);
             if (!(var_r0_2 == 0)) {
                 var_r0_2 = sub_DllTitle_0001B618(var_r0_2, temp_r0->m_0, 0);
                 M2C_FIELD(var_r0_2, s32 **, 0x14C0) = &data_DllTitle_0001F078;
             }
             temp_r0->m_4 = (u32) var_r0_2;
-            if (var_r0_2 == 0) {
+            Unk_DllTitle_this_0000E560 * const &jt = var_r0_2;
+            if (jt == 0) {
                 goto block_28;
             }
             M2C_FIELD((((Unk_DllTitle_this_0000E560 *) &M2C_FIELD(var_r0_2, u8 *, 0x1400))), s32 *, 0xC8) = arg1;
@@ -204,10 +206,12 @@ block_34:
             return var_r0;
         }
         if (var_r0 != 0x43) {
-            if (var_r0 == 0x44) {
+            switch (var_r0) {
+            case 68:
                 return 0xF;
-            }
-            if (var_r0 != 0x45) {
+            case 69:
+                break;
+            default:
                 return 4;
             }
             return 0xE;

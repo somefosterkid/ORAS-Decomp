@@ -124,7 +124,7 @@ extern "C" void sub_DllBattle_0007B45C(u8 *arg0) {
         if ((s32) M2C_FIELD(arg0, s32 *, 0x2C8) > 0) {
             do {
                 temp_r5 = M2C_FIELD((arg0 + (var_r4 * 4)), u8 **, 0x100);
-                M2C_FIELD(temp_r5, s8 *, 0x190) = 0U;
+                { u8 zero = 0; M2C_FIELD(temp_r5, u8 *, 0x190) = zero; }
                 if ((M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0), s32 (**)(u8 *), 0x98)(temp_r5) != 0) && !(M2C_FIELD(temp_r5, s32 *, 0xC0) & 0xFF) && (M2C_FIELD(temp_r5, s8 *, 0x190) == 1)) {
                     if ((M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0x164), s32 *, 0x348) == 0x3F800000) && (M2C_FIELD(temp_r5, u8 *, 0x17E) == 0)) {
                         M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0), s32 (**)(u8 *, s32), 0xDC)(temp_r5, 0);

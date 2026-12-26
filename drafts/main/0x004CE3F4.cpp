@@ -86,39 +86,31 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern s32 data_0062B10C;
 
 extern "C" s8 sub_main_004CE3F4(u8 *arg0) {
-    s32 *var_r0;
-    u8 **temp_r6;
-    s8 var_sb;
-    u8 **var_r4;
-    u8 **var_r4_c;
-    u8 *temp_r0;
-    u8 *temp_r5;
-
-    var_sb = 0;
-    temp_r0 = M2C_FIELD(arg0, u8 **, 0x84);
-    var_r4 = M2C_FIELD(temp_r0, u8 ***, 4);
-    var_r4_c = var_r4;
-    temp_r6 = M2C_FIELD((temp_r0 + 4), u8 ***, 4);
-    goto loop_9;
-block_1:
-    temp_r5 = *var_r4_c;
-    if (!(temp_r5 == 0)) {
-      var_r0 = M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0), s32 *(**)(u8 *), 8)(temp_r5);
-      do {
-      s32* p_data_0062B10C5 = &data_0062B10C;
-      if (!(var_r0 != &(*p_data_0062B10C5))) {
-        if (temp_r5 == 0) goto block_8;
-        var_sb = M2C_FIELD(temp_r5, s8 *, 0x1F6);
-        if (0 != 0) goto loop_9;
-        goto block_10;
-      }
-      var_r0 = *(s32 * *)var_r0;
-      } while (var_r0 != 0);
+    s8 var_sb = 0;
+    u8 **temp_r0 = M2C_FIELD(arg0, u8 ***, 0x84);
+    u8 **var_r4 = M2C_FIELD(temp_r0, u8 ***, 4);
+    u8 **temp_r6 = M2C_FIELD(temp_r0, u8 ***, 8);
+    while (var_r4 != temp_r6) {
+        u8 *temp_r5 = *var_r4;
+        bool var_r8 = false;
+        if (temp_r5 != 0) {
+            s32 *p_data_0062B10C = &data_0062B10C;
+            s32 *var_r0 = M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0), s32 *(**)(u8 *), 8)(temp_r5);
+            do {
+                if (var_r0 == p_data_0062B10C) {
+                    if (temp_r5 == 0) {
+                        break;
+                    }
+                    var_sb = M2C_FIELD(temp_r5, s8 *, 0x1F6);
+                    if (var_r8) {
+                        break;
+                    }
+                    return var_sb;
+                }
+                var_r0 = *(s32 **)var_r0;
+            } while (var_r0 != 0);
+        }
+        var_r4++;
     }
-block_8:
-    var_r4_c = (u8 **)((u8 *)(var_r4_c) + 4);
-loop_9:
-    if (var_r4_c != temp_r6) goto block_1;
-block_10:
     return var_sb;
 }

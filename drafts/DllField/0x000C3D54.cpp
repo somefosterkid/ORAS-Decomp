@@ -97,47 +97,51 @@ extern "C" s32 sub_DllField_00070CA8(Unk_DllField_vtable_0010AAF0 *self, s32, s3
 
 
 extern "C" s32 sub_DllField_000C3D54(Unk_DllField_vtable_0010AFBC *self, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u32 arg8, u32 arg9, s32 argA) {
-    Unk_DllField_vtable_0010AFBC *self_s = self;
+    Unk_DllField_vtable_0010AFBC *self_c = self;
+    Unk_DllField_vtable_0010AFBC *self_s = self_c;
     u64 temp_ret;
-    s32 var_r1;
     u32 temp_r0;
     u8 var_r0;
     u8 *temp_ip;
     u8 *temp_r5;
-    sub_DllField_00070CA8((Unk_DllField_vtable_0010AAF0 *) self, (s32) arg1, arg2, arg3, argA);
-    temp_r0 = self->m_10[2];
-    self->m_40 = M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0x1C), Unk_DllField_vtable_0010AFBC_Poly **, 0x198);
-    M2C_FIELD(self, Vec4 *, 0x70) = M2C_FIELD(arg7, Vec4 *, 0x0);
-    self->m_68 = M2C_BITWISE(f32, arg5);
-    M2C_FIELD(self, s32 *, 0x54) = arg4;
-    self->m_60 = arg8;
-    self->m_64 = arg9;
-    self->m_5c = M2C_BITWISE(f32, arg6);
-    self->m_58 = M2C_FIELD(temp_r0, u8 **, 0x38);
-    temp_ret = sub_DllField_00003A70(1);
-    var_r1 = (u32) (temp_ret >> 32);
-    if ((u32) temp_ret == 0) {
-        var_r1 = (u32) (sub_DllField_00003A78(1) >> 32);
+    sub_DllField_00070CA8((Unk_DllField_vtable_0010AAF0 *) self_c, (s32) arg1, arg2, arg3, argA);
+    temp_r0 = self_c->m_10[2];
+    {
+        s32 var_r1;
+        Unk_DllField_vtable_0010AFBC_Poly * ahead = M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0x1C), Unk_DllField_vtable_0010AFBC_Poly **, 0x198);
+        (*(reinterpret_cast<Unk_DllField_vtable_0010AFBC_Poly **>(&self_c->m_40))) = ahead;
+        M2C_FIELD(self_c, Vec4 *, 0x70) = M2C_FIELD(arg7, Vec4 *, 0x0);
+        self_c->m_68 = M2C_BITWISE(f32, arg5);
+        M2C_FIELD(self_c, s32 *, 0x54) = arg4;
+        self_c->m_60 = arg8;
+        self_c->m_64 = arg9;
+        self_c->m_5c = M2C_BITWISE(f32, arg6);
+        self_c->m_58 = M2C_FIELD(temp_r0, u8 **, 0x38);
+        temp_ret = sub_DllField_00003A70(1);
+        var_r1 = (u32) (temp_ret >> 32);
+        if ((u32) temp_ret == 0) {
+var_r1 = (u32) (sub_DllField_00003A78(1) >> 32);
+        }
+        if (sub_DllField_0006F4BC(self_c, var_r1) != 0) {
+            var_r0 = 0;
+        } else {
+            u8 *temp_r0_2;
+            temp_r5 = M2C_FIELD(self_c, u8 **, 0x28);
+            sub_DllField_00000520(temp_r5, 0x58);
+            temp_ip = temp_r5 + 0x18;
+            M2C_FIELD(temp_r5, s32 *, 8) = (s32) M2C_FIELD(self_c, s32 *, 0x2C);
+            M2C_FIELD(temp_r5, u32 *, 0xC) = (u32) self_c->m_60;
+            M2C_FIELD(temp_r5, u32 *, 0x10) = (u32) self_c->m_64;
+            M2C_FIELD(temp_r5, s32 *, 0x14) = (s32) M2C_FIELD(self_s, s32 *, 0x54);
+            M2C_FIELD(temp_r5, u32 *, 0x48) = (u32) self_s->m_90;
+            M2C_FIELD(temp_r5, s8 *, 0x50) = 8;
+            M2C_FIELD(temp_ip, Vec4 *, 0) = M2C_FIELD(self_s, Vec4 *, 0x80);
+            temp_r0_2 = sub_DllField_00003CC8(self_s->m_10[3], temp_r5);
+            self_s->m_20 = temp_r0_2;
+            M2C_FIELD(M2C_FIELD(temp_r0_2, u8 **, 0), s32 (**)(u8 *, u32), 8)(temp_r0_2, self_s->m_10[3]);
+            var_r0 = 1;
+        }
+        self_s->m_50 = var_r0;
+        return (s32) self_s;
     }
-    if (sub_DllField_0006F4BC(self, var_r1) != 0) {
-        var_r0 = 0;
-    } else {
-        u8 *temp_r0_2;
-        temp_r5 = M2C_FIELD(self, u8 **, 0x28);
-        sub_DllField_00000520(temp_r5, 0x58);
-        temp_ip = temp_r5 + 0x18;
-        M2C_FIELD(temp_r5, s32 *, 8) = (s32) M2C_FIELD(self, s32 *, 0x2C);
-        M2C_FIELD(temp_r5, u32 *, 0xC) = (u32) self->m_60;
-        M2C_FIELD(temp_r5, u32 *, 0x10) = (u32) self->m_64;
-        M2C_FIELD(temp_r5, s32 *, 0x14) = (s32) M2C_FIELD(self_s, s32 *, 0x54);
-        M2C_FIELD(temp_r5, u32 *, 0x48) = (u32) self_s->m_90;
-        M2C_FIELD(temp_r5, s8 *, 0x50) = 8;
-        M2C_FIELD(temp_ip, Vec4 *, 0) = M2C_FIELD(self_s, Vec4 *, 0x80);
-        temp_r0_2 = sub_DllField_00003CC8(self_s->m_10[3], temp_r5);
-        self_s->m_20 = temp_r0_2;
-        M2C_FIELD(M2C_FIELD(temp_r0_2, u8 **, 0), s32 (**)(u8 *, u32), 8)(temp_r0_2, self_s->m_10[3]);
-        var_r0 = 1;
-    }
-    self_s->m_50 = var_r0;
-    return (s32) self_s;
 }

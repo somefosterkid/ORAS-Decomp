@@ -108,6 +108,7 @@ extern "C" s32 sub_DllBox_000132B4(...);
 
 extern s32 data_DllBox_000204F8;
 
+static __forceinline void Part1(u8 *val_1) { M2C_FIELD ( val_1 , s32 * , 0x558 ) = 0 ; }
 extern "C" s32 sub_DllBox_0000D168(u8 *arg0, u32 arg1) {
     s32 var_r4;
     u8 *temp_r4;
@@ -162,11 +163,13 @@ sw0_12:
 block_17:
     return 0x2C;
 sw0_1:
-    sub_DllBox_000001B8(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), void **, 4), 2, 0x24F, 0);
+    void * held1 = M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), void **, 4);
+    sub_DllBox_000001B8(held1, 2, 0x24F, 0);
     sub_DllBox_00010FFC(M2C_FIELD(temp_r4, u8 **, 0), temp_r4 + 8, M2C_FIELD(temp_r6, u8 *, 0x1E), 0);
+    u8 * arg2_0 = M2C_FIELD(arg0, u8 **, 0x50);
     s32 ret = 0xC;
     M2C_FIELD(arg0, s32 *, 0x40) = 0x2A;
-    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), s32 *, 0x558) = 0;
+    Part1(arg2_0);
     return ret;
 sw0_2:
     if (!((u32) M2C_FIELD(temp_r6, u8 *, 0x1E) < 0x1EU)) {

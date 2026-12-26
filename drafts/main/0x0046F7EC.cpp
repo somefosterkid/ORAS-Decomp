@@ -102,19 +102,18 @@ extern "C" s32 sub_main_004D3024(...);
 //! 0x0046F7EC sub_main_0046F7EC
 extern "C" void sub_main_0046F7EC(s32 arg0) {
     s32 arg0_c2 = arg0;
-    s32 arg0_c = arg0_c2;
+    
     s32 temp_r5;
-
-    if (sub_main_004D3024(arg0_c, 2) != 0) {
+    if (sub_main_004D3024(arg0_c2, 2) != 0) {
         sub_main_0014EA9C(0, 0, 0);
         return;
     }
-    temp_r5 = sub_main_0012FE30(arg0_c);
-    s32 a_60 = arg0_c;
-    sub_main_0046F43C(a_60, 0, 0, 0, 0, 0);
-    sub_main_0046F3B4(arg0_c, 0x7531, 1);
-    sub_main_003B42A0(arg0_c, 9, sub_main_0014FD54(arg0_c));
-    sub_main_00168D68(arg0_c, 0x1A);
+    temp_r5 = sub_main_0012FE30(arg0_c2);
+    s32 a_60 = arg0_c2;
+    { s32 arg1_5 = 0; sub_main_0046F43C(a_60, 0, 0, 0, 0, arg1_5); }
+    sub_main_0046F3B4(arg0_c2, 0x7531, 1);
+    sub_main_003B42A0(arg0_c2, 9, sub_main_0014FD54(arg0_c2));
+    sub_main_00168D68(arg0_c2, 0x1A);
     s32 temp_r5_t66 = temp_r5;
-    sub_main_0012FE04(arg0_c, (u32)temp_r5_t66);
+    sub_main_0012FE04(arg0_c2, (u32)temp_r5_t66);
 }

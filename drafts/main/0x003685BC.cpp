@@ -13,9 +13,11 @@ extern "C" void sub_main_0019C010(CroScene* scene, u32 a);
 static __forceinline u32 Call1(const void * a2, s32 a1, const void * a0) { return sub_main_0036F518(a0, a1, a2); }
 extern "C" void sub_main_003685BC(CroSceneOwner* owner, u32 a, u32 b)
 {
+    u32 a_c = a;
     CroSceneOwner* self = owner;
-    u32 a_in = a;
-    u32 cro = Call1(((const void *) "..."), 0, ((const void *) (((const void *) "..."))));
+    u32 a_in = a_c;
+    const void* name = "...";
+    u32 cro = Call1(name, 0, name);
     void* mem = sub_001235A8(0x70, self->m_heap);
     CroScene* scene = mem ? sub_main_0019BFE8(mem) : 0;
     scene->m_owner = self;

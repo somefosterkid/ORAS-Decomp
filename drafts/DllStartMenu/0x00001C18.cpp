@@ -95,7 +95,7 @@ extern "C" s32 sub_DllStartMenu_00001C18(u8 *arg0, s32 arg1) {
     u8 **temp_r0_3;
     u8 *temp_r4;
     temp_r4 = arg0_c - 0x74;
-    temp_r0 = M2C_FIELD(arg0_c, u8 *, 4);
+    { s32 arg2_2 = 4; temp_r0 = M2C_FIELD(arg0_c, u8 *, arg2_2); }
     if (temp_r0 == 0) {
         return sub_DllStartMenu_00000FC4(temp_r4);
     }

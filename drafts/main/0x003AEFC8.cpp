@@ -1,4 +1,4 @@
-//@flags: fpreg
+//@flags: O2
 //! 0x003A8A64 sub_main_003A8A64
 //! 0x003AEFC8 sub_main_003AEFC8
 #include "types.h"
@@ -193,16 +193,14 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_main_003A8A64(u8 *, int, u8 *);
 extern "C" void sub_main_003AEFC8(Unk_main_flow_003AD7E4_A0 *param_1,u8 *param_2,undefined4 param_3,int param_4)
 {
-  int xo_r3;
   int iVar1;
-  
   iVar1 = 0;
   if (0 < param_4) {
     do {
       sub_main_003A8A64(param_2 + 0x30,param_3,param_2);
       iVar1 = iVar1 + 1;
       param_2 = param_2 + (uint)param_1->m_4c;
-    } while (iVar1 < xo_r3);
+    } while (iVar1 < param_4);
   }
   return;
 }

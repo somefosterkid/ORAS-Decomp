@@ -90,7 +90,7 @@ extern s32 data_DllNuts_0000D440;
 extern "C" void sub_DllNuts_00004DA0(u8 *arg0) {
     s32 temp_r0;
     u32 var_r1;
-    u32 var_r4;
+    u8 var_r4;
     u8 *temp_r0_2;
     u8 *temp_r0_3;
     u8 *temp_r0_3_c;

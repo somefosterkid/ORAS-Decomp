@@ -14,26 +14,28 @@ extern "C" void sub_main_003D223C(const Unk_main_003D223C_Src *src, Unk_main_003
         sub_00126174(0, 0, 0);
     }
     const Unk_main_003D223C_Entry *e = &src->m_0C;
+    const Unk_main_003D223C_Entry *e_s = e;
+    const Unk_main_003D223C_Entry *e_s_s = e_s;
     out->m_00 = e->m_00;
     out->m_04 = 9;
     f32 x0 = e->m_04 * 18.0f;
     f32 x1 = (e->m_08 / 2) * 18.0f;
     f32 x = x0 + x1;
     out->m_08 = x;
-    f32 y0 = e->m_06 * 18.0f;
-    f32 y1 = (e->m_0A / 2) * 18.0f;
+    f32 y0 = e_s->m_06 * 18.0f;
+    f32 y1 = (e_s->m_0A / 2) * 18.0f;
     f32 y = y0 + y1;
     out->m_0C = y;
-    if (e->m_08 / 2 * 2 == e->m_08) {
-        if (e->m_08 >= 0) {
+    if (e_s->m_08 / 2 * 2 == e_s->m_08) {
+        if (e_s->m_08 >= 0) {
             x -= 9.0f;
         } else {
             x += 9.0f;
         }
         out->m_08 = x;
     }
-    if (e->m_0A / 2 * 2 == e->m_0A) {
-        if (e->m_0A >= 0) {
+    if (e_s->m_0A / 2 * 2 == e_s_s->m_0A) {
+        if (e_s_s->m_0A >= 0) {
             y -= 9.0f;
         } else {
             y += 9.0f;

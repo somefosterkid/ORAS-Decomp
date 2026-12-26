@@ -91,42 +91,43 @@ extern "C" s8 sub_DllHeading_00000570(...);
 
 extern s32 data_DllHeading_0000B038;
 
+static __forceinline void Part1(u8 *obj1, s32 kept1_1) { M2C_FIELD ( obj1 , s32 * , 0x68 ) = 3 ; M2C_FIELD ( obj1 , s8 * , 0x8A ) = kept1_1 ; }
 extern "C" void sub_DllHeading_000042E4(u8 *arg0) {
     s32 temp_r1;
     u32 var_r0;
-    const int kHeld708 = 0x708;
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x94);
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    s32 *at1 = &M2C_FIELD(arg0, s32 *, 0x94);
+    temp_r1 = *at1;
+    s32 kept1 = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = kept1;
+    M2C_FIELD(arg0, s32 *, 0x40) = kept1;
+    M2C_FIELD(arg0, s32 *, 0x44) = kept1;
+    M2C_FIELD(arg0, s32 *, 0x48) = kept1;
     M2C_FIELD(arg0, s32 *, 0x34) = temp_r1;
-    M2C_FIELD(arg0, s32 *, 0x4C) = kHeld708;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0x708;
     M2C_FIELD((arg0 + 0x34), s32 *, 4) = -1;
     M2C_FIELD(arg0, f32 *, 0x50) = (f32) M2C_FIELD((((s32 *)((u8 *)&data_DllHeading_0000B038 + (temp_r1 * 0x9D8)))), s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 3;
-    M2C_FIELD(arg0, s8 *, 0x8A) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = kept1;
+    M2C_FIELD(arg0, s32 *, 0x58) = kept1;
+    M2C_FIELD(arg0, s32 *, 0x5C) = kept1;
+    M2C_FIELD(arg0, s32 *, 0x60) = kept1;
+    M2C_FIELD(arg0, s32 *, 0x64) = kept1;
+    Part1(arg0, kept1);
+    M2C_FIELD(arg0, s32 *, 0x7C) = kept1;
     var_r0 = sub_DllHeading_00000568(*M2C_FIELD(arg0, s32 **, 0x2C) + 0x1000 + 0x228, temp_r1);
     if (var_r0 <= 0U) {
-        var_r0 = 0;
+        var_r0 = kept1;
     }
     M2C_FIELD(arg0, s16 *, 0x78) = (s16) var_r0;
-    M2C_FIELD(arg0, s8 *, 0x7A) = sub_DllHeading_00000570(*M2C_FIELD(arg0, s32 **, 0x2C) + 0x1000 + 0x228, M2C_FIELD(arg0, s32 *, 0x94));
-    M2C_FIELD(arg0, s8 *, 0x8D) = 0;
-    M2C_FIELD(arg0, s8 *, 0x8E) = 0;
+    M2C_FIELD(arg0, s8 *, 0x7A) = sub_DllHeading_00000570(*M2C_FIELD(arg0, s32 **, 0x2C) + 0x1000 + 0x228, *at1);
+    M2C_FIELD(arg0, s8 *, 0x8D) = kept1;
+    M2C_FIELD(arg0, s8 *, 0x8E) = kept1;
     M2C_FIELD(arg0, s32 *, 0x6C) = -1;
-    M2C_FIELD(arg0, s8 *, 0x84) = 0;
-    M2C_FIELD(arg0, s8 *, 0x87) = 0;
+    M2C_FIELD(arg0, s8 *, 0x84) = kept1;
+    M2C_FIELD(arg0, s8 *, 0x87) = kept1;
     M2C_FIELD(arg0, s32 *, 0x70) = -1;
-    M2C_FIELD(arg0, s8 *, 0x85) = 0;
-    M2C_FIELD(arg0, s8 *, 0x88) = 0;
+    M2C_FIELD(arg0, s8 *, 0x85) = kept1;
+    M2C_FIELD(arg0, s8 *, 0x88) = kept1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
-    M2C_FIELD(arg0, s8 *, 0x86) = 0;
-    M2C_FIELD(arg0, s8 *, 0x89) = 0;
+    M2C_FIELD(arg0, s8 *, 0x86) = kept1;
+    M2C_FIELD(arg0, s8 *, 0x89) = kept1;
 }

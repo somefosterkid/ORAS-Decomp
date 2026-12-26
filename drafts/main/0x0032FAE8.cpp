@@ -97,6 +97,7 @@ static __forceinline u32 Step1(u32 temp_r0_3, s32 temp_r1) {
     return var_r5;
 }
 extern "C" u32 sub_main_0032FAE8(u8 *arg0, s32 arg1) {
+    u8 *arg0_s = arg0;
     s32 (*temp_r2_2)(s32, s32);
     s32 temp_r0;
     s32 temp_r0_c;
@@ -128,7 +129,7 @@ extern "C" u32 sub_main_0032FAE8(u8 *arg0, s32 arg1) {
 block_6:
     temp_r2_2 = M2C_FIELD(arg0, s32 (**)(s32, s32), 0x48);
     if (!(temp_r2_2 == 0)) {
-        temp_r2_2(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x4C));
+        temp_r2_2(M2C_FIELD(M2C_FIELD(arg0_s, u8 **, 0x34), s32 *, 0x18), M2C_FIELD(arg0_s, s32 *, 0x4C));
     }
 block_8:
     return var_r5;

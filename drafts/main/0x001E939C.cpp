@@ -19,11 +19,16 @@ extern "C" u32 sub_main_001E939C(Unk_main_00345B98_Checker *self, Unk_ActorHandl
     void *mon2_in;
     u32 j;
     u32 year;
-    Unk_ActorHandle *list_in1;
+    void *mon;
     u32 k;
     u32 number;
     if (self->m_8 == 0) {
-        sub_00126174(0, 0, 0);
+        {
+            s32 arg1_2 = 0;
+            s32 arg1_1 = 0;
+            s32 arg1_0 = 0;
+            sub_00126174(arg1_0, arg1_1, arg1_2);
+        }
         return 6;
     }
     u8 indices[6] = {0};
@@ -41,12 +46,13 @@ extern "C" u32 sub_main_001E939C(Unk_main_00345B98_Checker *self, Unk_ActorHandl
         }
     }
     sub_main_001E8F4C(self, list, enabled, indices, &result);
-    void *mon;
+    Unk_ActorHandle *list_in1;
     year = sub_main_001E87F8(self->m_8, 0x1c) - 0x76d;
     if (year >= 100) {
         result &= ~2;
     }
-    if (hasEgg) {
+    bool hasEgg_in = hasEgg;
+    if (hasEgg_in) {
         result |= 0x200;
     }
     list_in1 = list;
@@ -66,7 +72,9 @@ step:
         u16 species[42];
         sub_00145334(species, data_0057A94C, sizeof(species));
         for (k = 0; k < list_in1->GetCount(); k++) {
-            mon = sub_003B63DC(list_in1, k);
+            Unk_ActorHandle * arg1_0 = list_in1;
+            u32 arg1_1 = k;
+            mon = sub_003B63DC(arg1_0, arg1_1);
             number = sub_00153310(mon);
             for (j = 0; j < 42; j++) {
                 if (species[j] == number) {

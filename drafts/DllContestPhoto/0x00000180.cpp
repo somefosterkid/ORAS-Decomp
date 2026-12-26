@@ -122,7 +122,8 @@ extern "C" void sub_DllContestPhoto_00000180(u8 *arg0, u32 *pix) {
     void *heapA = M2C_FIELD(res, void **, 8);
     const u32 fmt = 0xE000;
     void * heapB_in = heapB;
-    u32 * pix_in = pix;
+    u32 *pix_s = pix;
+    u32 * pix_in = pix_s;
     void *buf0 = sub_DllContestPhoto_00000598(heapA, fmt, 0x80);
     u8 *p1 = sub_DllContestPhoto_00000410(0x100, heapB_in);
     u8 *tex;

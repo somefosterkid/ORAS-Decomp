@@ -96,7 +96,7 @@ static inline void TwinHeld(u8 * temp_r0, int kHeld)
 }
 
 extern "C" void sub_DllUSAreaBridge_000023A0(void) {
-    u16 fld_1;
+    u8 *temp_r0_2;
     s32 sp0;
     u8 *sp18;
     s32 sp1C;
@@ -119,7 +119,7 @@ extern "C" void sub_DllUSAreaBridge_000023A0(void) {
     s32 temp_r5;
     u8 *temp_ip;
     u8 *temp_r0;
-    u8 *temp_r0_2;
+    u16 fld_1;
     u8 *temp_r0_3;
     u8 *temp_r0_4;
     u8 *temp_r0_5;
@@ -141,7 +141,7 @@ extern "C" void sub_DllUSAreaBridge_000023A0(void) {
     TwinHeld(temp_r0, 3);
     M2C_FIELD(temp_r0, s16 *, 0xA) = -1;
     M2C_FIELD(temp_r0, s16 *, 0xC) = -1;
-    M2C_FIELD(temp_r0, s16 *, 0xE) = 0x11;
+    M2C_FIELD(temp_r0_2, s16 *, 0) = 0x11;
     M2C_FIELD(temp_r0_2, s16 *, 2) = 4;
     M2C_FIELD(temp_r0_2, s16 *, 4) = 5;
     M2C_FIELD(temp_r0_2, s16 *, 6) = 6;
@@ -334,16 +334,16 @@ extern "C" void sub_DllUSAreaBridge_000023A0(void) {
     M2C_FIELD(temp_r4, s32 *, 0x2FC) = sp38_in;
     M2C_FIELD((temp_r4 + 0x2FC), s32 *, 4) = (s32) M2C_FIELD(&data_DllUSAreaBridge_00000000, s32 *, 0x18);
     M2C_FIELD((temp_r4 + 0x2F8), u16 *, 0xC) = (u16) M2C_FIELD(&data_DllUSAreaBridge_00000000, u16 *, 0x1C);
-    M2C_FIELD(temp_r4, s32 *, 0x306) = temp_r1;
-    M2C_FIELD(temp_r4, s32 *, 0x30A) = temp_r2;
+    M2C_FIELD(temp_ip, s32 *, 6) = temp_r1;
+    M2C_FIELD(temp_ip, s32 *, 0xA) = temp_r2;
     M2C_FIELD(temp_ip, s32 *, 0x16) = (s32) M2C_FIELD(&data_DllUSAreaBridge_00000000, s16 *, 0x10);
-    M2C_FIELD(temp_r4, s32 *, 0x31A) = sp38_in;
-    M2C_FIELD(temp_r4, s32 *, 0x31E) = (s32) M2C_FIELD(&data_DllUSAreaBridge_00000000, s32 *, 0x18);
-    M2C_FIELD(temp_r4, u16 *, 0x322) = (u16) M2C_FIELD(&data_DllUSAreaBridge_00000000, u16 *, 0x1C);
+    M2C_FIELD(temp_ip, s32 *, 0x1A) = sp38_in;
+    M2C_FIELD(temp_ip, s32 *, 0x1E) = (s32) M2C_FIELD(&data_DllUSAreaBridge_00000000, s32 *, 0x18);
+    M2C_FIELD(temp_ip, u16 *, 0x22) = (u16) M2C_FIELD(&data_DllUSAreaBridge_00000000, u16 *, 0x1C);
     M2C_FIELD(temp_ip, s32 *, 0x24) = temp_r1;
     M2C_FIELD((temp_ip + 0x24), s32 *, 4) = temp_r2;
     M2C_FIELD(temp_r4, s32 **, 0x10) = &data_DllUSAreaBridge_00003060;
-    M2C_FIELD((temp_r4 + 0x10), s32 *, 4) = 4;
-    M2C_FIELD(temp_r4, u8 **, 0x18) = (u8 *) (temp_r4 + 0x20);
-    M2C_FIELD((temp_r4 + 0x18), s32 *, 4) = 0x1A;
+    { s32 *at = &M2C_FIELD((temp_r4 + 0x10), s32 *, 4); *at  = 4;
+     }{ u8 * *at_2 = &M2C_FIELD(temp_r4, u8 **, 0x18); *at_2  = (u8 *) (temp_r4 + 0x20);
+     }M2C_FIELD((temp_r4 + 0x18), s32 *, 4) = 0x1A;
 }

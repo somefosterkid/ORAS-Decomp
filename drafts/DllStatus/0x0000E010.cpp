@@ -117,9 +117,10 @@ extern "C" u8 *sub_DllStatus_0000E010(Unk_DllStatus_vtable_00011478 *arg0, void 
     M2C_FIELD(temp_r4, s8 *, 0x20) = 0;
     M2C_FIELD(temp_r4, s16 *, 0x22) = 0;
     M2C_FIELD(temp_r4, s8 *, 0x24) = 0;
-    s32 ahead = M2C_FIELD(&data_DllStatus_0000F0AC, s32 *, 4);
-    M2C_FIELD(temp_r4, s32 *, 0x2C) = (s32) M2C_FIELD(&data_DllStatus_0000F0AC, s32 *, 0);
-    M2C_FIELD(temp_r2, s32 *, 4) = (s32) ahead;
+    s32 first1 = (s32) M2C_FIELD(&data_DllStatus_0000F0AC, s32 *, 0);
+    s32 first2 = (s32) M2C_FIELD(&data_DllStatus_0000F0AC, s32 *, 4);
+    M2C_FIELD(temp_r2, s32 *, 0) = first1;
+    M2C_FIELD(temp_r2, s32 *, 4) = first2;
     M2C_FIELD(temp_r2, s32 *, 8) = 0;
     temp_r5 = sub_DllStatus_000002E8(temp_r4 + 0x10);
     temp_r6 = M2C_FIELD(&data_DllStatus_00015530, s32 *, 8);

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x004DD798 sub_main_004DD798
 #include <math.h>
 #include "types.h"
@@ -19,7 +20,7 @@ extern "C" s32 sub_main_0019C3E0(Unk_Rec56_0019C2C8 *self, f32 x, f32 y);
 extern "C" void sub_main_0019CA10(Unk_Rec56_0019C2C8 *self, Unk_Rec56_0019C2C8 *src);
 extern "C" void sub_main_0019CA20(Unk_Rec56_0019C2C8 *self, f32 *x, f32 *y);
 
-static __forceinline Vec3 MakeVec3(f32 x, f32 y, f32 z)
+static __forceinline Vec3 MakeVec3(f32 x, const f32 &y, f32 z)
 {
     Vec3 v;
     v.x = x;
@@ -38,14 +39,17 @@ static __forceinline f32 AbsF(f32 v)
 }
 static __forceinline void SubVec3(Vec3 &a, const Vec3 &b)
 {
-    f32 x = a.x - b.x;
     f32 y = a.y - b.y;
     f32 z = a.z - b.z;
-    a.x = x;
+    a.x = ((f32) (a.x - b.x));
     a.y = y;
     a.z = z;
 }
 static __forceinline void Call1(Unk_Rec56_0019C2C8 * const &a0, const u32 &a1, Unk_main_struct_004DD3EC_8A0 * const &a2) { sub_main_0019C2C8(a0, a1, a2); }
+static __forceinline s32 Step1(Unk_main_004DD798_Area *area) {
+    s32 id = area->m_0;
+    return id;
+}
 extern "C" s32 sub_main_004DD798(Unk_main_struct_004DD3EC *self, Unk_main_004DD798_Area *area,                                  Unk_Rec56_0019C2C8 *target, f32 range) {
     u32 i;
     f32 ax;
@@ -53,7 +57,7 @@ extern "C" s32 sub_main_004DD798(Unk_main_struct_004DD3EC *self, Unk_main_004DD7
     f32 bx;
     f32 bz;
     Unk_main_003EE874 frame;
-    s32 id = area->m_0;
+    s32 id = Step1(area);
     if (id != -1) {
         s32 arg1_1 = id;
         sub_main_003EE874(&frame, arg1_1, 9, area->m_C, area->m_8);
@@ -75,15 +79,16 @@ extern "C" s32 sub_main_004DD798(Unk_main_struct_004DD3EC *self, Unk_main_004DD7
         for (i = 0; i < (u32)(area->m_10 * area->m_12); i++) {
             u64 qr = sub_main_0015EC24(i, area->m_10);
             s32 row = (s32)qr;
+            f32 kept1 = 0.0f;
             if ((u32)(qr >> 32) == 0) {
                 sub_main_0019CA10(&cell, &origin);
                 if (row > 0) {
-                    if (!sub_main_0019C3E0(&cell, 0.0f, (f32)(row * 18))) {
+                    if (!sub_main_0019C3E0(&cell, kept1, (f32)(row * 18))) {
                         continue;
                     }
                 }
             } else {
-                if (!sub_main_0019C3E0(&cell, 18.0f, 0.0f)) {
+                if (!sub_main_0019C3E0(&cell, 18.0f, kept1)) {
                     continue;
                 }
             }

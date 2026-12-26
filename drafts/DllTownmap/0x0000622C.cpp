@@ -86,7 +86,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" s32 sub_DllTownmap_00000198(u8 *);
 extern "C" s32 sub_DllTownmap_000001C0(s32, s32, s32 *);
-extern "C" s32 sub_DllTownmap_000001F8(s32, int);
+extern "C" s32 sub_DllTownmap_000001F8(s32);
 extern "C" s32 sub_DllTownmap_00000278(void* a, u32 b, u32 c, u32 d);
 extern "C" u8 *sub_DllTownmap_000002D0(s32, s32, int);
 extern "C" s32 sub_DllTownmap_000002D8(s32, int, int);
@@ -99,7 +99,7 @@ extern "C" s32 sub_DllTownmap_00002190(u8 *, s32);
 extern "C" s32 sub_DllTownmap_00003080(u8 *, s32);
 extern "C" s32 sub_DllTownmap_00003208(u8 *, s32, s32, f32);
 extern "C" s32 sub_DllTownmap_00005D98(...);
-extern "C" void sub_DllTownmap_00006A9C(void);
+extern "C" void sub_DllTownmap_00006A9C(u8 *, u32);
 extern "C" s32 sub_DllTownmap_0000781C(u8 *, int, int, int);
 
 
@@ -156,7 +156,7 @@ temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xA4), s32 *, 0xEC);
 block_5:
     M2C_FIELD(arg0, s8 *, 0xE9) = var_r1;
     if (!(var_r1 != 1)) {
-        sub_DllTownmap_00006A9C();
+        sub_DllTownmap_00006A9C(temp_r0_2, var_r1);
     }
     temp_r0_3 = M2C_FIELD(arg0, u8 *, 0xCC);
     if (!(temp_r0_3 == 2)) {
@@ -204,7 +204,7 @@ block_16:
         goto block_23;
     }
 block_19:
-    sub_DllTownmap_000001F8(var_r0, 0);
+    sub_DllTownmap_000001F8(var_r0);
     goto block_23;
 block_20:
     sub_DllTownmap_00003080(arg0, temp_r5);

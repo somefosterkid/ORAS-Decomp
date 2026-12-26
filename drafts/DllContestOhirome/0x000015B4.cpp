@@ -127,7 +127,7 @@ extern "C" s32 sub_DllContestOhirome_000015B4(u8 *arg0) {
                 temp_r0 = sub_DllContestOhirome_00000190(0x18, M2C_FIELD(temp_r5, s32 *, 0x14));
                 if (temp_r0 != 0) {
                     M2C_FIELD(temp_r0, u8 **, 4) = 0;
-                    M2C_FIELD(temp_r0, s32 **, 0) = &data_DllContestOhirome_000034F0;
+                    M2C_FIELD(temp_r0, s32 **, 0) = ((s32 *)data_DllContestOhirome_000034F0);
                     M2C_FIELD(temp_r0, s32 *, 8) = 0;
                     u8 *temp_r0_sC = temp_r0 + 0xC;
                     M2C_FIELD(temp_r0, s8 *, 0xC) = 0;

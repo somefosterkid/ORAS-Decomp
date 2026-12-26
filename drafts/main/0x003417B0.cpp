@@ -108,7 +108,7 @@ extern "C" s32 sub_main_003417B0(u8 *arg0, s32 arg1) {
 s32 sp0[4];
     s32 var_r0;
     u32 temp_r1;
-    u8 var_r0_2;
+    s8 var_r0_2;
     u8 **temp_r2;
     u8 **temp_r5;
     u8 *temp_ip;

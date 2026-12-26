@@ -29,7 +29,8 @@ static __forceinline void SetTranslation(Mtx34 *m, const Vec3 &pos) {
 }
 
 static __forceinline void ToView(const s32 &k, Mtx34 *out, const Mtx34 *in) {
-    sub_DllKawaigari_000003A8(out, in);
+    Mtx34 *out_s = out;
+    sub_DllKawaigari_000003A8(out_s, in);
     sub_DllKawaigari_000003B0(out, k);
 }
 

@@ -116,6 +116,9 @@ static inline void TwinHeld(u8 * temp_r1_2, u8 * temp_r1_3, int kHeld)
 }
 
 extern "C" void sub_main_003A1E5C(u8 *arg0, s32 arg1, s32 arg2, s8 arg3) {
+    u8 * h10 = arg0;
+    f32 zero;
+    u8 * h1 = arg0;
     s32 arg2_c = arg2;
     s32 *temp_r0;
     s32 *temp_r0_5;
@@ -133,35 +136,42 @@ extern "C" void sub_main_003A1E5C(u8 *arg0, s32 arg1, s32 arg2, s8 arg3) {
     u8 *temp_r5_2;
     temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u8 ***, 4);
     {
-        s32 size_c = 8;
-        temp_r0 = sub_main_0012BB30(temp_r5, size_c, M2C_FIELD(*temp_r5, s32 (**)(u8 **), 0x1C)(temp_r5), 1);
+        s32 h8 = 1;
+        u16 size_c = 8;
+        temp_r0 = sub_main_0012BB30(temp_r5, size_c, M2C_FIELD(*temp_r5, s32 (**)(u8 **), 0x1C)(temp_r5), h8);
     }
     M2C_FIELD(arg0, s32 **, 0x20) = temp_r0;
     M2C_FIELD((arg0 + 0x20), s32 *, 4) = 1;
     *temp_r0 = 0;
-    var_r6 = 1;
+    var_r6 = 0;
+    s32 h6 = arg1;
     var_r0 = 1;
+    u8 * h7 = arg0;
+    u8 * h9 = arg0;
     if ((u32) M2C_FIELD(arg0, u32 *, 0x24) > 1U) {
         do {
             var_r6 += 2;
-              M2C_FIELD((M2C_FIELD(arg0, s32 **, 0x20) + (var_r0 * 8)), s32 *, 0) = 0;
-              temp_r0_2 = var_r0 + 1;
-              var_r0 = temp_r0_2;
-temp_r1 = (s32 *)(M2C_FIELD(arg0, u8 **, 0x20) + (var_r0 * 8));
-              *temp_r1 = 0;
-              var_r0 = temp_r0_2 + 1;
+            s32 h4 = var_r0 + 1;
+            M2C_FIELD((M2C_FIELD(h9, s32 **, 0x20) + (var_r0 * 8)), s32 *, 0) = 0;
+            temp_r0_2 = h4;
+            var_r0 = (s8)temp_r0_2;
+            u8 * h5 = arg0;
+            temp_r1 = (s32 *)(M2C_FIELD(h5, u8 **, 0x20) + (var_r0 * 8));
+            *temp_r1 = 0;
+            var_r0 = temp_r0_2 + 1;
         } while ((u32) M2C_FIELD(arg0, u32 *, 0x24) > var_r6);
     }
+    s32 h2 = h6;
+    s32 arg1_in = h2;
     M2C_FIELD(arg0, s32 *, 0x28) = 0xFFFF;
-    s32 arg1_in = arg1;
-    temp_r0_3 = sub_main_00138F88(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0x30), arg1_in, 1, 0);
+    temp_r0_3 = sub_main_00138F88(M2C_FIELD(h1, s32 *, 4), M2C_FIELD(h1, s32 *, 0x30), arg1_in, 1, 0);
     M2C_FIELD(arg0, s32 *, 0x28) = temp_r0_3;
     sub_main_0012AAA0(M2C_FIELD(arg0, s32 *, 4), temp_r0_3, 0x10000);
-    sub_main_003A2188(arg0, arg2_c);
+    sub_main_003A2188(h7, arg2_c);
     temp_r0_4 = M2C_FIELD(arg0, u8 **, 0x38);
     M2C_FIELD(temp_r0_4, s8 *, 0x45) = arg3;
     M2C_FIELD(temp_r0_4, s8 *, 0) = 0xC;
-    M2C_FIELD(temp_r0_4, s32 *, 0x10) = 0;
+    M2C_FIELD(temp_r0_4, s32 *, 0x10) = 1;
     M2C_FIELD(temp_r0_4, s8 *, 0x48) = 1;
     temp_r0_5 = M2C_FIELD(arg0, s32 **, 0x20);
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 **, 0x60) = temp_r0_5;
@@ -169,17 +179,20 @@ temp_r1 = (s32 *)(M2C_FIELD(arg0, u8 **, 0x20) + (var_r0 * 8));
     if (sub_main_0016B670((Unk_DllBattle_Obj8 *)(*temp_r0_5), 0) == 0) {
         sub_main_0011DA9C((Unk_DllBattle_Obj8 *)(*M2C_FIELD(temp_r5_2, u8 ***, 0x60)), 0, 1);
     }
-    temp_r1_2 = M2C_FIELD(*M2C_FIELD(temp_r5_2, u8 ***, 0x60), u8 **, 4);
+    u8 ** h3 = M2C_FIELD(temp_r5_2, u8 ***, 0x60);
+    temp_r1_2 = M2C_FIELD(*h3, u8 **, 4);
     TwinHeld(temp_r1_2, temp_r1_3, 0);
-      f32 zero = 0.0f;
-      temp_r0_6 = M2C_FIELD(*M2C_FIELD(temp_r5_2, u8 ***, 0x60), u8 **, 4);
-      if (IsIndexValid(0, (u32) M2C_FIELD(temp_r0_6, u32 *, 0xAC))) {
-          temp_r0_7 = M2C_FIELD(temp_r0_6, u8 **, 0xA8);
-          if (M2C_FIELD(temp_r0_7, u8 *, 0) != 0) {
-              M2C_FIELD(M2C_FIELD(temp_r0_7, u8 **, 8), f32 *, 0x10) = zero;
-          }
-      }
-    M2C_FIELD(arg0, s8 *, 0x1C) = 1;
+    zero = 0.0f;
+    u8 * h11 = *M2C_FIELD(temp_r5_2, u8 ***, 0x60);
+    temp_r0_6 = M2C_FIELD(h11, u8 **, 4);
+    u32 h0 = (u32) M2C_FIELD(temp_r0_6, u32 *, 0xAC);
+    if (IsIndexValid(0, h0)) {
+        temp_r0_7 = M2C_FIELD(temp_r0_6, u8 **, 0xA8);
+        if (M2C_FIELD(temp_r0_7, u8 *, 0) != 0) {
+            M2C_FIELD(M2C_FIELD(temp_r0_7, u8 **, 8), f32 *, 0x10) = zero;
+        }
+    }
+    M2C_FIELD(h10, s8 *, 0x1C) = 1;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
 }

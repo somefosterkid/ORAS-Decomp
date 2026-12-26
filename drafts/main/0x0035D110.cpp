@@ -35,7 +35,6 @@ extern s32 data_0057B4B0;
 
 extern "C" void sub_main_0035D110(u8 **arg0, s32 arg1, s32 *arg2, s32 arg3) {
     SoundReq req;
-    s32 arg1_c = arg1;
     const int kHeldB2 = 0xB2;
     for (s32 i = 0; i < 4; i++) {
         s32 *tbl;
@@ -58,7 +57,7 @@ extern "C" void sub_main_0035D110(u8 **arg0, s32 arg1, s32 *arg2, s32 arg3) {
         req.f18 = M2C_FIELD(*arg0, s32 (**)(u8 **), 0x34)(arg0);
         req.f1c = 0x80;
         req.dst = out;
-        if (sub_main_0036DC68(arg1_c, &req) == 0) {
+        if (sub_main_0036DC68(arg1, &req) == 0) {
             sub_main_0011F074(0, 0, 0);
         }
     }

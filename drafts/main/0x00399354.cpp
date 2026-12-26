@@ -42,9 +42,9 @@ struct Owner {
     Slot *slots;
 };
 
-extern "C" void sub_main_00399354(Owner *arg0, s32 arg1, s32 arg2, SlotSrc *arg3) {
+extern "C" void sub_main_00399354(s32 arg2, Owner * arg0, s32 arg1, SlotSrc * arg3) {
     Dest *d = &arg0->dests[arg1];
-    switch (arg2) {
+    switch (arg1) {
     case 0:
         {
             bool b = arg3->kind == 0xC;

@@ -49,7 +49,7 @@ static __forceinline bool Both(const u8 *state, u8 far, s32 a)
     return state[a] && state[a + 1];
 }
 
-static __forceinline void Send(Unk_P2180_Self *self, Unk_P2180_Field *field, u16 id)
+static __forceinline void Send(Unk_P2180_Self *self, u16 id, Unk_P2180_Field *field)
 {
     self->m_128.m_0 = id;
     self->m_128.m_2 = self->m_b8;
@@ -205,22 +205,22 @@ extern "C" s32 sub_DllFieldEventPlayer_00002180(Unk_P2180_Self *self, Unk_P2180_
             self->m_f0 = sub_DllFieldEventPlayer_00000250(field);
         }
     }
-    self->m_b8 = dir;
     field_in_2 = field;
+    self->m_b8 = dir;
     field_in = field_in_2;
     if (self->m_138 != 5) {
         if (self->m_138 == 7) {
             if (self->m_b8 == sub_DllFieldEventPlayer_000002F8(field)) {
-                Send(self, field_in, 0x70);
+                Send(self, 0x70, field_in);
             } else {
-                Send(self, field_in, 0x73);
+                Send(self, 0x73, field_in);
             }
         } else {
             if (self->m_b8 == sub_DllFieldEventPlayer_000002F8(field)) {
                 if (sub_DllFieldEventPlayer_000002F0(field_in, data_005A4310)) {
-                    Send(self, field_in, 1);
+                    Send(self, 1, field_in);
                 } else {
-                    Send(self, field_in, 0xef);
+                    Send(self, 0xef, field_in);
                 }
             } else {
                 self->m_128.m_0 = 0xef;

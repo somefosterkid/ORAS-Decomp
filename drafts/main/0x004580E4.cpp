@@ -90,8 +90,9 @@ extern "C" s32 sub_main_003024B4(s32, s32);
 extern s32 data_005F4690;
 
 static __forceinline u8 Num(const u8 *p) { return M2C_FIELD(p, const u8 *, 0x48); }
+static __forceinline u8 * Value1(u8 *val_1, s32 i_1, u16 val_2) { u8 *r = val_1 + i_1 * val_2; return r; }
 static __forceinline u8 *Entry(u8 *const &p, s32 i) {
-    return (Num(p) <= i) ? M2C_FIELD(p, u8 **, 0x40) : M2C_FIELD(p, u8 **, 0x40) + i * M2C_FIELD(p, u16 *, 0x4C);
+    if ((Num(p) <= i)) return M2C_FIELD(p, u8 **, 0x40); return Value1(M2C_FIELD(p, u8 **, 0x40), i, M2C_FIELD(p, u16 *, 0x4C));
 }
 static __forceinline u8 *Find(u8 *res, s32 key) {
     for (s32 i = 1; i < Num(res); i++) {
@@ -103,11 +104,12 @@ static __forceinline u8 *Find(u8 *res, s32 key) {
     return 0;
 }
 extern "C" u8 *sub_main_004580E4(u8 *arg0, u32 arg1) {
-    u8 *obj = M2C_FIELD(arg0, u8 **, 0x8C);
+    u8 *arg0_c = arg0;
+    u8 *obj = M2C_FIELD(arg0_c, u8 **, 0x8C);
     if (obj == 0 || M2C_FIELD(obj, u8 *, 0x18) != 6) {
-        sub_00126174(0, 0, 0);
+        { s32 arg2_2 = 0; s32 arg2_1 = 0; s32 arg2_0 = 0; sub_00126174(arg2_0, arg2_1, arg2_2); }
     }
-    u8 *res = M2C_FIELD(arg0, u8 **, 0x1C);
+    u8 *res = M2C_FIELD(arg0_c, u8 **, 0x1C);
     if (res == 0) {
         return 0;
     }
@@ -115,5 +117,5 @@ extern "C" u8 *sub_main_004580E4(u8 *arg0, u32 arg1) {
         return Find(res, (&data_005F4690)[arg1]);
     }
     sub_00126174(0, 0, 0);
-    return Find(M2C_FIELD(arg0, u8 **, 0x1C), data_005F4690);
+    return Find(M2C_FIELD(arg0_c, u8 **, 0x1C), data_005F4690);
 }

@@ -81,7 +81,8 @@ extern "C" s32 sub_main_00139DA4(void* allocation);
 
 
 
-extern "C" s32 sub_main_00374A40(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" s32 sub_main_00374A40(u8 *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    u8 * h7 = arg0;
     u8 *arg0_s = arg0;
     // separate frame slots (an array made armcc hoist a shared base register):
     // w0=sp8, w1=spC, rec[3]=sp10..sp18, w6=sp20
@@ -98,41 +99,57 @@ extern "C" s32 sub_main_00374A40(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     if (var_r0 == 0) {
         goto block_5;
     }
-    if (!(M2C_FIELD(arg0, s32 *, 0x3C) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x3C) = var_r0;
+    bool h0 = !(M2C_FIELD(arg0, s32 *, 0x3C) != 0);
+    u8 * h2 = h7;
+    if (h0) {
+        M2C_FIELD(h2, s32 *, 0x3C) = var_r0;
     }
 block_4:
     {
-        s32 *at_1 = &M2C_FIELD(arg0, s32 *, 0x44);
-        *at_1 = (s32) (M2C_FIELD(arg0, s32 *, 0x44) | 8);
+        h7 = arg0;
+        s32 *at_1 = &M2C_FIELD(h7, s32 *, 0x44);
+        u32 h8 = M2C_FIELD(h7, s32 *, 0x44);
+        *at_1 = (s32) (h8 | 8);
     }
     int kHeld1 = 1;
     var_r0 = kHeld1;
 block_5:
     return var_r0;
 block_6:
-    
-    
     s32 arg3_in_2 = arg3;
     s32 arg4_in_3 = arg4;
     sub_main_0012894C(arg3_in_2, arg4_in_3, &w1);
+    kHeld1 = kHeld1;
     int kHeld1_in = kHeld1;
     w0 = w1;
     {
         void * rc = sub_main_0012BB30(arg1, w1, 0x80, kHeld1_in);
-        temp_r5 = rc;
+        void * h10 = rc;
+        temp_r5 = h10;
     }
     s32 arg4_in_2 = arg4;
     void * temp_r5_in = temp_r5;
     w6 = 0;
     sub_main_0012894C(arg4_in_2, arg4_in_2, &rec[0]);
-    sub_main_001288DC(arg3, rec[2], rec[0], temp_r5_in, &w6);
+    arg3 = arg3;
+    void * h5 = temp_r5_in;
+    s32 h9 = rec[2];
+    sub_main_001288DC(arg3, h9, rec[0], h5, &w6);
     if (!(w6 >= 0)) {
-        sub_main_00139DA4(temp_r5_in);
+        void * h4 = temp_r5_in;
+        void * h6 = h4;
+        h4 = h6;
+        sub_main_00139DA4(h4);
         return 0;
     }
-    if (!(M2C_FIELD(arg0_s, s32 *, 0x3C) != 0)) {
-        M2C_FIELD(arg0_s, void **, 0x3C) = temp_r5_in;
+    u8 * h1 = arg0_s;
+    arg0 = h1;
+    bool h3 = !(M2C_FIELD(arg0, s32 *, 0x3C) != 0);
+    arg0_s = arg0;
+    if (h3) {
+        arg0_s = arg0_s;
+        arg0 = arg0_s;
+        M2C_FIELD(arg0, void **, 0x3C) = temp_r5_in;
     }
     goto block_4;
 }

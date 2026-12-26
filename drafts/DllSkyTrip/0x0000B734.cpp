@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllSkyTrip:0x0000B734 sub_DllSkyTrip_0000B734
 #include "types.h"
 
@@ -118,6 +117,7 @@ extern s32 data_DllSkyTrip_0000D748;
 
 static s32 sub_DllSkyTrip_0000B734_body(u8 *arg0, s32 arg1, s32 arg2, s32 k0) {
     u8 *arg0_s = arg0;
+    u8 *arg0_s_s = arg0_s;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r4;
@@ -157,7 +157,7 @@ static s32 sub_DllSkyTrip_0000B734_body(u8 *arg0, s32 arg1, s32 arg2, s32 k0) {
         do {
             temp_r5 = M2C_FIELD(((s32 *)((u8 *)(&data_DllSkyTrip_0000D748) + (var_r7_2 * 4))), u32 *, 0);
             var_r4_2 = 0;
-            if (!(!(!(temp_r5 <= 0U)))) {
+            if (IsIndexValid(0, temp_r5)) {
                 do {
                     sub_DllSkyTrip_00000800((var_r4_2 * 0xC) + 8 + M2C_FIELD((arg0_s + (var_r7_2 * 4)), s32 *, 0x90), M2C_FIELD((M2C_FIELD((arg0_s + (var_r7_2 * 4)), s32 *, 0x90) + (var_r4_2 * 0xC)), s32 *, 0));
                     var_r4_2 += 1;
@@ -169,16 +169,16 @@ static s32 sub_DllSkyTrip_0000B734_body(u8 *arg0, s32 arg1, s32 arg2, s32 k0) {
         temp_r4 = sub_DllSkyTrip_00000220(arg0_s + 0x5C, 0);
         temp_r0_2 = sub_DllSkyTrip_00000190(0x48, M2C_FIELD(arg0_s, void **, 0xBC));
         M2C_FIELD(arg0_s, s32 *, 0x154) = temp_r0_2;
-        if (!(sub_DllSkyTrip_0000109C(temp_r0_2, temp_r5_2, temp_r4, M2C_FIELD(arg0_s, s32 *, 0xBC)) != 0)) {
+        if (!(sub_DllSkyTrip_0000109C(temp_r0_2, temp_r5_2, temp_r4, M2C_FIELD(arg0_s_s, s32 *, 0xBC)) != 0)) {
             sub_DllSkyTrip_00000188(0, 0, 0);
         }
-        M2C_FIELD(arg0_s, s32 *, 4) = 2;
+        M2C_FIELD(arg0_s_s, s32 *, 4) = 2;
     default:
 block_22:
         return 0;
     case 2:
-        sub_DllSkyTrip_0000AF6C(arg0_s);
-        M2C_FIELD(arg0_s, s32 *, 4) = 3;
+        sub_DllSkyTrip_0000AF6C(arg0_s_s);
+        M2C_FIELD(arg0_s_s, s32 *, 4) = 3;
     case 3:
         return 1;
     }

@@ -42,7 +42,8 @@ extern "C" bool sub_DllBattle_00067C90(Unk_main_vtable_005DF560 *param_1,undefin
   *(ushort *)((int)param_7 + 2) = *(ushort *)((int)param_7 + 2) & 0xff80;
   sub_DllBattle_000718D0();
   sub_DllBattle_0007180C(3,*(undefined1 *)(param_4_c + 0x19));
-  u8 *param_5_c_s = param_5_c;
+  u8 *param_5_c_s2 = param_5_c;
+  u8 *param_5_c_s = param_5_c_s2;
   sub_DllBattle_0007180C(4,*(undefined1 *)(param_5_c_s + 0x19));
   sub_DllBattle_0007180C(0x12,*param_2);
   sub_DllBattle_0007180C(0x16,*(undefined1 *)(param_2 + 3));

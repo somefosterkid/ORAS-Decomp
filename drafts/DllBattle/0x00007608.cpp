@@ -42,9 +42,10 @@ static inline void Reset(Unk_DllBattle_Cmd *cmd) {
 }
 
 static inline void ResetAll(Unk_DllBattle_Ctx *ctx) {
+    Unk_DllBattle_Ctx *ctx_s = ctx;
     for (u32 i = 0; i < 4; i++) {
         if (HasViewer(ctx, i)) {
-            Reset(ctx->m_828[i]);
+            Reset(ctx_s->m_828[i]);
         }
     }
 }

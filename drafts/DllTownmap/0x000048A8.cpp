@@ -4,7 +4,7 @@
 #include "DllTownmap/Unk_DllTownmap_000048A8.h"
 
 extern "C" void _ZdlPv(void *p);
-extern "C" void sub_DllTownmap_00000210(u32 a, u32 b, u32 c);
+extern "C" void sub_DllTownmap_00000210(u32 a);
 extern "C" u32 sub_DllTownmap_00000258(void *list, u32 id);
 extern "C" u32 sub_DllTownmap_000003B0(void *list);
 extern "C" u16 *sub_DllTownmap_000003B8(void *list, u32 index);
@@ -56,7 +56,7 @@ extern "C" void sub_DllTownmap_000048A8(Unk_DllTownmap_000048A8_Self *self) {
                             sub_DllTownmap_00000668(self->m_b8[self->m_590].m_e, record->m_21a, sizeof(record->m_21a));
                             if (type != 1) {
                                 if (!(sub_DllTownmap_00000670(self->m_a8, j, info))) {
-                                    sub_DllTownmap_00000210(0, 0, 0);
+                                    sub_DllTownmap_00000210(0);
                                     self->m_b8[self->m_590].m_c = 2;
                                 } else {
                                     self->m_b8[self->m_590].m_c = info->m_321;

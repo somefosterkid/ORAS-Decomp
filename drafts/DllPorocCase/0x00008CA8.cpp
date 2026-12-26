@@ -17,13 +17,13 @@ extern "C" int sub_DllPorocCase_000009EC(int, int);
 extern "C" void sub_DllPorocCase_00009474(int param_1,uint param_2);
 extern "C" int sub_DllPorocCase_000095D0(u8 *);
 extern code * data_000009F0;
-extern "C" void sub_DllPorocCase_00008CA8(Unk_DllPorocCase_vtable_00010ADC *param_1,int param_2)
+extern "C" void sub_DllPorocCase_00008CA8(Unk_DllPorocCase_vtable_00010ADC *param_1, s32 arg0, s32 arg1, int param_2)
 {
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
   
-  if (((*(char *)&param_1->m_7c) == param_2) &&
+  if (((*(char *)&param_1->m_7c) == arg1) &&
      (iVar1 = sub_DllPorocCase_000095D0(((u8 *)param_1)), iVar1 == 0)) {
     return;
   }

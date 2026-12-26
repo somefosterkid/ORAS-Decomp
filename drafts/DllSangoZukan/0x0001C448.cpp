@@ -254,7 +254,7 @@ extern "C" s32 sub_DllSangoZukan_0001C448(u8 *arg0, s32 arg1, s32 arg2, s32 arg3
             M2C_FIELD(arg0, s32 *, 0x354) = 0;
         case 4:
             temp_r0_11 = M2C_FIELD(arg0, u8 *, 4) + 1;
-            M2C_FIELD(arg0, u8 *, 4) = (u8) (temp_r0_11 + (((u32) MULTU_HI(0xAAAAAAAB, temp_r0_11) >> 3) * -0xC));
+            M2C_FIELD(arg0, u8 *, 4) = (u8) (((u32) temp_r0_11 % 12U));
             return 0;
         }
         /* Duplicate return node #56. Try simplifying control flow for better match */

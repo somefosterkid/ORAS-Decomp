@@ -6,6 +6,7 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
+extern u8 data_DllField_001423B0[];
 extern "C" undefined4 sub_DllField_00001300(...);
 extern "C" int sub_DllField_00003B00(...);
 extern "C" int sub_DllField_00003B10(...);
@@ -15,7 +16,6 @@ extern "C" int sub_DllField_000735FC(...);
 extern "C" void sub_DllField_00073FD0(...);
 extern "C" void sub_DllField_0007412C(...);
 extern "C" void sub_DllField_00074630(...);
-extern u8 data_00072EC4[];
 //! DllField:0x00072D98 sub_DllField_00072D98
 static __forceinline void SetOn(int p, const bool &a, const bool &b) {
     *(u8 *)(p + 0x1b0) = a;
@@ -32,7 +32,7 @@ extern "C" undefined4 sub_DllField_00072D98(int param_1,int param_2)
     if (iVar1 == 1) {
         sub_DllField_0007274C(param_1,*(undefined2 *)(param_1 + 0xf0));
     }
-    sub_DllField_00073FD0(auStack_1c,param_1,0,**(undefined4 **)(data_00072EC4 + param_2 * 4));
+    sub_DllField_00073FD0(auStack_1c,param_1,0,**(undefined4 **)(data_DllField_001423B0 + param_2 * 4));
     sub_DllField_00073FD0(auStack_28,param_1,0,0xf9);
     auStack_28[1] = auStack_1c[1];
     u32 *auStack_28_at = auStack_28;

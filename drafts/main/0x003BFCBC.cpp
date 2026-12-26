@@ -10,7 +10,7 @@ extern "C" void sub_main_003C05D0(Unk_main_003BFCBC_Obj *self);
 extern "C" void sub_main_003AE880(Unk_main_003BFCBC_Obj *self);
 extern "C" f32 data_005A4310;
 
-static __forceinline void ScaleElem(Vec3 &v, f32 k)
+static __forceinline void ScaleElem(Vec3 &v, const f32 &k)
 {
     v.x *= k;
     v.y *= k;
@@ -20,7 +20,8 @@ static __forceinline void ScaleElem(Vec3 &v, f32 k)
 static __forceinline void ScaleAll(Unk_main_003BFCBC_Set *set, f32 k)
 {
     for (s32 i = 0; i < set->m_18; i++) {
-        ScaleElem(set->m_4[i].m_18, k);
+        Unk_main_003BFCBC_Elem *list2 = set->m_4;
+ScaleElem(list2[i].m_18, k);
     }
 }
 
@@ -59,9 +60,11 @@ extern "C" void sub_main_003BFCBC(Unk_main_003BFCBC_Obj *self, f32 t)
                     ScaleAll(set, 4.0f);
                 }
             }
-            for (s32 i = 0; i < set->m_18; i++) {
-                Unk_main_003BFCBC_Set * set_in = set;
-                set_in->m_4[i].m_34 = value;
+            Unk_main_003BFCBC_Set *set_in1 = set;
+            for (s32 i = 0; i < set_in1->m_18; i++) {
+                Unk_main_003BFCBC_Set * set_in = set_in1;
+                Unk_main_003BFCBC_Elem *list1 = set_in->m_4;
+                list1[i].m_34 = value;
             }
         }
     }

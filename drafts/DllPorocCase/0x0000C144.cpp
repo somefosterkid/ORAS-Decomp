@@ -87,7 +87,7 @@ extern "C" s32 sub_DllPorocCase_000003E4(...);
 extern "C" void *sub_DllPorocCase_000004DC(u8 *);
 extern "C" s32 sub_DllPorocCase_00000504(u8 *, int);
 extern "C" s32 sub_DllPorocCase_00000574(...);
-extern "C" s32 sub_DllPorocCase_00000584(void);
+extern "C" s32 sub_DllPorocCase_00000584(void *);
 extern "C" s32 sub_DllPorocCase_00000594(void* a, u32 b, u32 c, u32 d);
 extern "C" s32 sub_DllPorocCase_0000059C(...);
 extern "C" s32 sub_DllPorocCase_000008CC(s32, s32, s32, int, int);
@@ -104,26 +104,25 @@ extern s32 data_DllPorocCase_0000F6B4;
 extern s32 data_DllPorocCase_0000FC50;
 
 extern "C" void sub_DllPorocCase_0000C144(u8 *arg0, s32 arg1, s32 arg2) {
+    u8 *arg0_c = arg0;
     s32 temp_r2;
     s32 var_r1;
     u16 temp_r6;
     u16 temp_r7;
     u8 *temp_r0;
-    u8 * arg0_l = arg0;
     s32 arg1_l = arg1;
-    s32 arg2_l = arg2;
-    if (M2C_FIELD(arg0_l, u8 *, 0x428) != arg2_l) {
-        temp_r0 = arg0_l + (arg2_l * 6);
+    if (M2C_FIELD(arg0_c, u8 *, 0x428) != arg2) {
+        temp_r0 = arg0_c + (arg2 * 6);
         temp_r6 = M2C_FIELD(temp_r0, u16 *, 0x128);
         {
             u16 rc = M2C_FIELD(temp_r0, u16 *, 0x12A);
             temp_r7 = rc;
         }
-        sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0_l), 0, M2C_FIELD(((s32 *)((u8 *)(&data_DllPorocCase_0000F6B4) + (arg1_l * 4))), s32 *, 0), 1);
-        sub_DllPorocCase_000004DC(arg0_l);
-        sub_DllPorocCase_0000059C(sub_DllPorocCase_00000584(), 0, temp_r7, 3, 0, 1);
-        sub_DllPorocCase_00000224(arg0_l, 0, M2C_FIELD(((s32 *)((u8 *)(&data_DllPorocCase_0000F6B4) + (arg1_l * 4))), s32 *, 0), 8);
-        temp_r2 = sub_DllPorocCase_00000574(sub_DllPorocCase_00000504(arg0_l, 0), M2C_FIELD(((u8 *)(&data_DllPorocCase_0000F6B4) - 0x3F0) + (arg1_l * 0x18), s32 *, 4));
+        sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0_c), 0, M2C_FIELD(((s32 *)((u8 *)(&data_DllPorocCase_0000F6B4) + (arg1_l * 4))), s32 *, 0), 1);
+        void * afret0 = sub_DllPorocCase_000004DC(arg0_c);
+        sub_DllPorocCase_0000059C(sub_DllPorocCase_00000584(afret0), 0, temp_r7, 3, 0, 1);
+        sub_DllPorocCase_00000224(arg0_c, 0, M2C_FIELD(((s32 *)((u8 *)(&data_DllPorocCase_0000F6B4) + (arg1_l * 4))), s32 *, 0), 8);
+        temp_r2 = sub_DllPorocCase_00000574(sub_DllPorocCase_00000504(arg0_c, 0), M2C_FIELD(((u8 *)(&data_DllPorocCase_0000F6B4) - 0x3F0) + (arg1_l * 0x18), s32 *, 4));
         var_r1 = 0;
         if (data_DllPorocCase_0000FC50 != temp_r6) {
             var_r1 = 1;
@@ -131,7 +130,8 @@ extern "C" void sub_DllPorocCase_0000C144(u8 *arg0, s32 arg1, s32 arg2) {
                 if (M2C_FIELD(&(&data_DllPorocCase_0000FC50)[var_r1], s32 *, 0) == temp_r6) {
                     break;
                 }
-                if (M2C_FIELD(&(&data_DllPorocCase_0000FC50)[var_r1], s32 *, 4) == temp_r6) {
+                s32 held1 = M2C_FIELD(&(&data_DllPorocCase_0000FC50)[var_r1], s32 *, 4);
+                if (held1 == temp_r6) {
                     var_r1 += 1;
                     break;
                 }
@@ -142,8 +142,8 @@ extern "C" void sub_DllPorocCase_0000C144(u8 *arg0, s32 arg1, s32 arg2) {
                 }
             }
         }
-        sub_DllPorocCase_000008CC(M2C_FIELD(arg0_l, s32 *, 0xA0), var_r1, temp_r2, 0, 0);
-        sub_DllPorocCase_000003E4(sub_DllPorocCase_000004DC(arg0_l));
+        sub_DllPorocCase_000008CC(M2C_FIELD(arg0_c, s32 *, 0xA0), var_r1, temp_r2, 0, 0);
+        sub_DllPorocCase_000003E4(sub_DllPorocCase_000004DC(arg0_c));
         return;
     }
     return;

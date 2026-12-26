@@ -58,7 +58,8 @@ extern "C" s32 sub_DllUSSecretBase_0000DDB4(Unk_DllUSSecretBase_0000DDB4_This *s
         f32 value = sub_DllUSSecretBase_00000848(sub_DllUSSecretBase_000002A8(self_l->m_1C4)->m_C);
         Unk_Rec56_DllUSSecretBase_00000348 a;
         sub_DllUSSecretBase_00000348(&a, MakePair(self_l->m_1C4->m_10C));
-        sub_DllUSSecretBase_00000850(sub_DllUSSecretBase_000002A8(self_l->m_1C4)->m_C, id, &a, 1);
+        s32 a_11 = id;
+        sub_DllUSSecretBase_00000850(sub_DllUSSecretBase_000002A8(self_l->m_1C4)->m_C, a_11, &a, 1);
         Unk_Rec44_DllUSSecretBase_00000858 c;
         sub_DllUSSecretBase_00000858(&a, &c);
         Unk_Rec56_DllUSSecretBase_00000348 b;

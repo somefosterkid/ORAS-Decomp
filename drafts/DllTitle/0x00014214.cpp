@@ -19,23 +19,23 @@ extern "C" void sub_DllTitle_0001269C(Unk_DllTitle_struct_00012608 *handle, s32 
 static __forceinline bool IsFinished(Unk_DllTitle_play_00014214 *self, const s32 &j)
 {
     Unk_DllTitle_entry_00014214 *entry = &self->m_314[self->m_474[j]];
-    if (!(entry == 0 || (entry->m_8 != 0 && entry->m_8 != 1))) {
-        s32 &read = self->m_484[j];
+    if (entry == 0 || (entry->m_8 != 0 && entry->m_8 != 1)) { return true;
+}
+s32 &read = self->m_484[j];
         if (self->m_47c[j] - self->m_484[j] == 2) {
             if (self->m_30[j][self->m_484[j] % 16].bits != (self->m_30[j][(read + 1) % 16].bits)) {
                 self->m_2f4[self->m_474[j]]->v_1c();
                 read = self->m_484[j] + 1;
                 {
                     if (self->m_550 >= 0) {
-                        sub_DllTitle_00012608(*self->m_18, self->m_530[self->m_550]);
+                        s32 arg1_1 = self->m_530[self->m_550];
+                        sub_DllTitle_00012608(*self->m_18, arg1_1);
                     }
                 }
             }
             return true;
         }
         return false;
-    }
-    return true;
 }
 extern "C" void sub_DllTitle_00014214(Unk_DllTitle_play_00014214 *self) {
     s32 avail;

@@ -13,6 +13,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_main_00133948(byte *, int);
 extern "C" int sub_main_0017F058(int, Unk_main_vtable_005DAC48 *, Unk_main_vtable_005D66D0 *);
 static __forceinline void Call1(Unk_Mutex_0017E9BC * const &a0) { sub_main_0017E9BC(a0); }
+static __forceinline void Piece1(byte *const &a0, Unk_main_vtable_005DAC48 *param_2, Unk_main_vtable_005D66D0 *param_3, Unk_main_vtable_005DAC48 *param_4, s32 val1) { if ( a0 [ 0x22 ] == 2 ) { byte * a0_in = a0 ; byte * a0_in_in1 = a0_in ; ( * * ( code * * ) ( * ( int * ) a0_in + 0x34 ) ) ( a0_in_in1 , * ( code * * ) ( * ( int * ) a0_in_in1 + 0x34 ) , * ( undefined4 * ) ( a0_in_in1 + 0x60 ) , * ( undefined4 * ) ( a0_in_in1 + 100 ) ) ; { byte * sb0 = a0_in_in1 + 0x7C ; * ( Unk_main_vtable_005DAC48 * * ) ( sb0 + 0x0 ) = param_2 ; * ( Unk_main_vtable_005D66D0 * * ) ( sb0 + 0x4 ) = param_3 ; * ( Unk_main_vtable_005DAC48 * * ) ( sb0 + 0x8 ) = param_4 ; } sub_main_00133948 ( a0_in_in1 , 3 ) ; byte * a0_c = a0_in_in1 ; if ( AtomicDec ( ( s32 * ) ( a0_c + 4 ) ) == 0 && a0_c [ 8 ] == 0 ) { a0_c [ 8 ] = val1 ; ( * * ( code * * ) ( * ( int * ) a0_c + 4 ) ) ( ( int * ) a0_c ) ; } } }
 extern "C" void sub_main_001F0848(undefined4 param_1,Unk_main_vtable_005DAC48 *param_2, Unk_main_vtable_005D66D0 *param_3,Unk_main_vtable_005DAC48 *param_4, undefined4 *param_5)
 {
     int iVar1;
@@ -28,22 +29,7 @@ extern "C" void sub_main_001F0848(undefined4 param_1,Unk_main_vtable_005DAC48 *p
     }
     Call1((Unk_Mutex_0017E9BC *)(iVar2 + 0x58));
     a0 = (byte *)*param_5;
-    if (a0[0x22] == 2) {
-        byte * a0_in = a0;
-        (**(code **)(*(int *)a0_in + 0x34)) (a0_in,*(code **)(*(int *)a0_in + 0x34),*(undefined4 *)(a0_in + 0x60),*(undefined4 *)(a0_in + 100) );
-        {
-            byte *sb0 = a0_in + 0x7C;
-            *(Unk_main_vtable_005DAC48 **)(sb0 + 0x0) = param_2;
-            *(Unk_main_vtable_005D66D0 **)(sb0 + 0x4) = param_3;
-            *(Unk_main_vtable_005DAC48 **)(sb0 + 0x8) = param_4;
-        }
-        sub_main_00133948(a0_in,3);
-        byte * a0_c = a0_in;
-        if (AtomicDec((s32 *)(a0_c + 4)) == 0 && a0_c[8] == 0) {
-            a0_c[8] = 1;
-            (**(code **)(*(int *)a0_c + 4))((int *)a0_c);
-        }
-    }
+    Piece1(a0, param_2, param_3, param_4, 1);
     sub_main_0017EA10((Unk_Mutex_0017E9BC *)(s8)(iVar2 + 0x58));
     return;
 }

@@ -43,6 +43,8 @@ static __forceinline Vec3 * Step1(Unk_DllField_vtable_00107218 *self, Vec3 &tgt,
     return a_97;
 }
 extern "C" void sub_DllField_00090728(Unk_DllField_vtable_00107218 *self) {
+    Unk_DllField_vtable_00107218 *self_s2 = self;
+    Unk_DllField_vtable_00107218 *self_s = self_s2;
     Vec3 tgt;
     if (sub_DllField_00090854(self, &tgt) >= 4) {
         return;
@@ -50,6 +52,6 @@ extern "C" void sub_DllField_00090728(Unk_DllField_vtable_00107218 *self) {
     Vec3 pl;
     sub_DllField_00004708(self->m_20, &pl);
     Vec3 out;
-    Vec3 *a_97 = Step1(self, tgt, pl, out);
-    sub_DllField_00004710(self->m_20, a_97);
+    Vec3 *a_97 = Step1(self_s, tgt, pl, out);
+    sub_DllField_00004710(self_s->m_20, a_97);
 }

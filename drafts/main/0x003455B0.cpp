@@ -108,7 +108,8 @@ static void sub_main_003455B0_body(u8 *arg0, s8 arg1, s16 arg2, s32 k0) {
     M2C_FIELD(arg0, s16 *, 8) = arg2;
 }
 
-extern "C" void sub_main_003455B0(u8 *arg0, s8 arg1, s16 arg2) {
+extern "C" u8 * sub_main_003455B0(u8 *arg0, s8 arg1, s16 arg2) {
     u8 *arg0_c = arg0;
     sub_main_003455B0_body(arg0_c, arg1, arg2, 2);
+    return arg0;
 }

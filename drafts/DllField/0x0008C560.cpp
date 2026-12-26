@@ -82,7 +82,7 @@ static __forceinline bool InRange(const Vec2f &d, f32 limit, f32 *out)
 }
 static __forceinline bool StepHit(Unk_DllField_GridAreaSet *set, s32 x, s32 z, s32 y, u8 index, s32 prev, const Unk_DllField_GridArea *area, const Unk_DllField_GridAreaArg *arg)
 {
-    s32 step = (s32)arg->m_range / 18;
+    u16 step = (s32)arg->m_range / 18;
     x -= area->m_slope.m_xStep * step;
     z -= area->m_slope.m_zStep * step;
     Unk_DllField_GridAreaRect rect;

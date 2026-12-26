@@ -1,5 +1,6 @@
 //@flags: O2
 //! 0x003A385C sub_main_003A385C
+//! 0x003A385C sub_main_003A385C
 #include "types.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -74,7 +75,9 @@ extern "C" void sub_main_003A385C(int param_1,u8 *param_2,int param_3,int param_
   undefined1 *puVar2;
   int iVar5;
   
-    if (((param_1 - 0x1900) - 7) != 0) {
+    param_3 = param_3 - 0x1900;
+    param_3 = param_3 - 7;
+    if (param_3 != 0) {
     iVar4 = 0;
     if (0 < param_5_c) {
       do {

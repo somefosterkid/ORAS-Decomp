@@ -11,8 +11,7 @@ extern "C" void _ZN12Unk_RingBodyC1Ev(...);
 extern "C" int *sub_main_002B829C(int, int);
 extern "C" int sub_main_0053FE48(int *, int, int);
 //! 0x002B7038 sub_main_002B7038
-extern "C" undefined4 sub_main_002B7038(undefined4 *param_1,int *param_2)
-{
+extern "C" undefined4 sub_main_002B7038(int * param_2, undefined4 * param_1) {
   undefined4 * param_1_l = param_1;
   int *param_2_s = param_2;
   int iVar1;
@@ -26,7 +25,7 @@ extern "C" undefined4 sub_main_002B7038(undefined4 *param_1,int *param_2)
   for (uVar6 = 0; uVar6 < (uint)param_1_l[4]; uVar6 = uVar6 + 1) {
       if (*(char *)(*(int *)(*param_2 + 0x24) + uVar6) != '\0') {
         iVar1 = *(int *)(param_1_l[5] + uVar6 * 4);
-        for (iVar5 = *(int *)(iVar1 + 0xc); iVar5 != iVar1 + 8; iVar5 = *(int *)(iVar5 + 4)) {
+        for (iVar5 = *(int *)(iVar1 + 0xc); iVar1 + 8 != iVar5; iVar5 = *(int *)(iVar5 + 4)) {
           if (*(char *)(iVar5 + 0xc) != '\x01') {
             piVar4 = (int *)(*param_2_s + 0x14);
             piVar2 = (int *)sub_main_002B829C(*(undefined4 *)(*param_2_s + 0x1c),2);

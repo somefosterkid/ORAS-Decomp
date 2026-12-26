@@ -9,6 +9,7 @@ extern "C" nw::gfx::Material *sub_main_00318B74(nw::gfx::ResMaterialData *res, b
                                                 nw::os::IAllocator *allocator);
 
 extern "C" u32 sub_main_00313468(nw::gfx::Model *model, nw::os::IAllocator *allocator) {
+    nw::os::IAllocator *allocator_s = allocator;
     s32 count;
     nw::gfx::Material **buffer;
     s32 i;
@@ -22,7 +23,7 @@ extern "C" u32 sub_main_00313468(nw::gfx::Model *model, nw::os::IAllocator *allo
             result |= kHeld80000000;
         }
         if ((s32)(result & kHeld80000000) >= 0) {
-            model->m_Materials.Reset(buffer, count, allocator);
+            model->m_Materials.Reset(buffer, count, allocator_s);
             for (i = 0; i < count; i++) {
                 model->m_Materials.PushBackFast(model->m_Share->m_Original->m_Materials[i]);
             }
@@ -31,11 +32,11 @@ extern "C" u32 sub_main_00313468(nw::gfx::Model *model, nw::os::IAllocator *allo
         nw::gfx::ResModelData *res = model->m_Res;
         count = res->m_MaterialsCount;
         if (count != 0) {
-            buffer = static_cast<nw::gfx::Material **>(allocator->Alloc(sizeof(nw::gfx::Material *) * count, 4));
+            buffer = static_cast<nw::gfx::Material **>(allocator_s->Alloc(sizeof(nw::gfx::Material *) * count, 4));
             if (buffer == 0) {
                 result |= kHeld80000000;
             }
-            nw::os::IAllocator * allocator_in = allocator;
+            nw::os::IAllocator * allocator_in = allocator_s;
             if ((s32)(result & kHeld80000000) >= 0) {
                 model->m_Materials.Reset(buffer, count, allocator_in);
                 bool buffered = model->m_BufferOption != 0;

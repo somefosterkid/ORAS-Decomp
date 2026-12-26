@@ -29,8 +29,8 @@ static __forceinline s32 MakeClusters(const KawaigariPoint *pts, const s32 &poin
     StartCluster(&data_DllKawaigari_00055A80[0], seed);
     const s16 * half_in = half;
     s32 count = 1;
-    s32 r = *half_in * 2;
     s32 num = points;
+    s32 r = *half_in * 2;
     for (s32 i = 0; i < num; i++) {
         s32 y = pts_in[i].y;
         s32 x = pts_in[i].x;
@@ -82,13 +82,16 @@ extern "C" void sub_DllKawaigari_00002140(KawaigariStroke *strokes, s32 scale, c
         info = &stroke->info;
         pts = stroke->points;
         sub_DllKawaigari_000001A8(data_DllKawaigari_00055A80, 0x2800);
-        seed = &data_DllKawaigari_000E0288[k];
         info_in = &stroke->info;
+        seed = &data_DllKawaigari_000E0288[k];
         half = &data_DllKawaigari_000E0224[k];
         {
             const KawaigariPoint * arg1_0 = pts;
             const KawaigariPoint * arg1_2 = seed;
-            s32 rc = MakeClusters(arg1_0, (&stroke->info)->numPoints, arg1_2, half);
+            const KawaigariPoint * arg2_2 = arg1_2;
+            const KawaigariPoint * arg3_0 = arg1_0;
+            const KawaigariPoint * arg3_2 = arg2_2;
+            s32 rc = MakeClusters(arg3_0, (&stroke->info)->numPoints, arg3_2, half);
             count = rc;
         }
         strokes->info.numClusters = count;

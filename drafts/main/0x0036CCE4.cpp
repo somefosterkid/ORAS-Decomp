@@ -140,7 +140,7 @@ extern "C" u8 sub_main_0036D954(Unk_main_FileTask_0036CCE4 *self, const u16 *pat
 extern "C" u8 sub_main_0036DAA8(Unk_main_FileTask_0036CCE4 *self, const u16 *path, void *buffer, u32 size);
 extern "C" s32 sub_main_0054010C(u32 result);
 static __forceinline bool IsFailure(u32 result) {
-    return (s32)(result & 0x80000000) < 0;
+    if ((s32)(result & 0x80000000) < 0) return 1; return 0;
 }
 static __forceinline u8 Remove(Unk_main_FileTask_0036CCE4 *self, const u16 *path) {
     sub_main_001F7AD4();

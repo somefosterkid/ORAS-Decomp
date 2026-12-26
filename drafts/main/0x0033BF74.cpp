@@ -87,13 +87,14 @@ extern "C" s32 sub_main_00441E7C(...);
 
 
 extern "C" void sub_main_0033BF74(u8 *arg0, s32 arg1) {
+    s32 f = M2C_FIELD(arg0, s32 *, 0x2C);
     u8 *arg0_s = arg0;
     s32 temp_r5;
-    if (M2C_FIELD(arg0, s32 *, 0x2C) == arg1) {
+    if (f == arg1) {
         temp_r5 = M2C_FIELD(arg0_s, s32 *, 0x10);
         if (temp_r5 != 0) {
             u8 * val = arg0_s + 0x18;
-            sub_main_00441E7C(M2C_FIELD(M2C_FIELD(_Z12sub_0014E380v(arg0_s), u8 **, 0x1C), s32 *, 0x1A8), temp_r5, 0x2000, val);
+            sub_main_00441E7C(M2C_FIELD(M2C_FIELD(_Z12sub_0014E380v(), u8 **, 0x1C), s32 *, 0x1A8), temp_r5, 0x2000, val);
         }
         M2C_FIELD(arg0_s, s32 *, 0x2C) = -1;
     }

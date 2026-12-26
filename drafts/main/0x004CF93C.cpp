@@ -11,7 +11,6 @@ extern "C" void sub_main_004CF93C(f32 *m, f32 *q) {
     f32 m11 = m[5];
     f32 m22 = m[10];
     f32 trace = m00 + m11 + m22;
-
     if (trace >= 0.0f) {
         f32 s = sqrtf(trace + 1.0f);
         q[3] = s * 0.5f;
@@ -21,20 +20,14 @@ extern "C" void sub_main_004CF93C(f32 *m, f32 *q) {
         q[2] = (m[1] - m[4]) * k;
         return;
     }
-
     f32 mx = m00;
     s32 idx = 0;
-    if (mx < m11) {
-        mx = m11;
-        idx = 1;
-    }
-    if (m22 > mx) goto case2;
-    if (idx == 0) goto case0;
-    if (idx == 1) goto case1;
-    if (idx != 2) return;
-case2:
-    {
-        f32 s = sqrtf(((m22 - m00) - m11) + 1.0f);
+    if (mx < m11) { mx = m11; idx = 1; }
+    f32 m22v = m22;
+    if (m22v > mx) idx = 2;
+    switch (idx) {
+    case 2: {
+        f32 s = sqrtf(((m22v - m00) - m11) + 1.0f);
         q[2] = s * 0.5f;
         f32 k = 0.5f / s;
         q[0] = (m[2] + m[8]) * k;
@@ -42,9 +35,8 @@ case2:
         q[3] = (m[4] - m[1]) * k;
         return;
     }
-case0:
-    {
-        f32 s = sqrtf(((m00 - m11) - m22) + 1.0f);
+    case 0: {
+        f32 s = sqrtf(((m00 - m11) - m22v) + 1.0f);
         q[0] = s * 0.5f;
         f32 k = 0.5f / s;
         q[1] = (m[4] + m[1]) * k;
@@ -52,14 +44,14 @@ case0:
         q[3] = (m[9] - m[6]) * k;
         return;
     }
-case1:
-    {
-        f32 s = sqrtf(((m11 - m00) - m22) + 1.0f);
+    case 1: {
+        f32 s = sqrtf(((m11 - m00) - m22v) + 1.0f);
         q[1] = s * 0.5f;
         f32 k = 0.5f / s;
         q[2] = (m[9] + m[6]) * k;
         q[0] = (m[4] + m[1]) * k;
         q[3] = (m[2] - m[8]) * k;
         return;
+    }
     }
 }

@@ -33,9 +33,10 @@ static __forceinline s32 Step1(Unk_Allocator0030FCC4 *alloc, Unk_Res0030FCC4 *sr
         res->m_38 = buf;
         for (s32 i = 0; i < res->m_28; i++) {
             s32 c = res->Elem(i).m_data->m_c;
-            Unk_Res0030FCC4 *second = 0;
-            Unk_Res0030FCC4 * res_in = res;
-            Unk_Res0030FCC4 *first = res->Table()[c];
+            Unk_Res0030FCC4 * res_in_3 = res;
+Unk_Res0030FCC4 *second = 0;
+            Unk_Res0030FCC4 * res_in = res_in_3;
+            Unk_Res0030FCC4 *first = res_in_3->Table()[c];
             s32 index = res_in->Elem(i).m_data->m_10;
             if (index >= 0 && index < res_in->m_30) {
                 second = res_in->Table()[index];

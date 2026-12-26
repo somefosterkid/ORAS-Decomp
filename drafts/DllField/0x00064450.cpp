@@ -91,23 +91,21 @@ struct Vec2f {
 extern "C" s32 sub_DllField_00064284(...);
 extern u8 data_DllField_00141690[];
 extern u8 data_DllField_000F1000[];
-static __forceinline void Call1(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) { sub_DllField_0007468C(a0, a1, a2, a3, a4); }
+static __forceinline void Call1(s32 a1, s32 a0, s32 a2, s32 a3, s32 a4) { sub_DllField_0007468C(a0, a1, a2, a3, a4); }
 extern "C" void sub_DllField_00064450(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r3;
-    s32 arg0_s2 = arg0;
-    s32 arg0_s = arg0_s2;
-    temp_r3 = sub_DllField_00064284(arg0_s, arg1, arg2, 0);
+    temp_r3 = sub_DllField_00064284(arg0, arg1, arg2, 0);
     const Vec2f *srcB = &M2C_FIELD(data_DllField_000F1000, Vec2f *, 0x38);
     const Vec2f *srcB_in = srcB;
     Vec2f *dstB = &M2C_FIELD(data_DllField_00141690, Vec2f *, 0x2C);
     const Vec2f *srcA = &M2C_FIELD(data_DllField_000F1000, Vec2f *, 0xB8);
     s32 arg1_in = arg1;
-    Vec2f *dstA = &M2C_FIELD(data_DllField_00141690, Vec2f *, 0x34);
     Vec2f a = *srcA;
     Vec2f b = *srcB_in;
+    Vec2f *dstA = &M2C_FIELD(data_DllField_00141690, Vec2f *, 0x34);
     *dstA = a;
     *dstB = b;
-    s32 arg3_0 = arg0;
     s32 arg3_3 = temp_r3;
-    Call1(arg3_0, arg1_in, arg2, arg3_3, 1);
+    s32 arg3_0 = arg0;
+    Call1(arg1_in, arg3_0, arg2, arg3_3, 1);
 }

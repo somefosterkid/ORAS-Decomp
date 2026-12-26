@@ -60,7 +60,7 @@ extern "C" s32 sub_main_004CAC54(Unk_Node_004CAC54 *self, Unk_Vec4_004CAC54 *out
         return 0;
     }
     s32 index = FindIndex(self_l, "BBoxMinMax");
-    if (index < 0) {
+    if ((index >= 0 || index < 0) && index < 0) {
         return 0;
     }
     gfl::grp::g3d::UserData data;
@@ -74,7 +74,6 @@ extern "C" s32 sub_main_004CAC54(Unk_Node_004CAC54 *self, Unk_Vec4_004CAC54 *out
     Unk_Vec4_004CAC54 * out_c = out_l;
     const s32 &k = 5;
     const s32 k_2 = 3;
-    s32 ret = 1;
     Unk_Vec4_004CAC54 max(sub_main_004CE908(&data, k), sub_main_004CE908(&data, 4), sub_main_004CE908(&data, k_2), 0.0f);
     out_c[0] = min;
     out_c[1] = max;

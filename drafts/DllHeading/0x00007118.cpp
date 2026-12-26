@@ -4,7 +4,7 @@
 #include "DllHeading/Unk_DllHeading_vtable_000152B0.h"
 #include "DllHeading/Unk_DllHeading_this_000043D0.h"
 
-extern "C" void sub_DllHeading_00000520(Unk_main_LytUtil* lyt, Unk_0014D580* handle, s32 pane, Vec3* pos);
+extern "C" void sub_DllHeading_00000520(app::util::LytUtil* lyt, Unk_0014D580* handle, s32 pane, Vec3* pos);
 extern "C" void sub_DllHeading_000005C0(Unk_0014D580* handle);
 extern "C" u32 sub_DllHeading_00000668(u8* data);
 extern "C" void sub_DllHeading_000045A8(Unk_DllHeading_vtable_000152A0* reward);

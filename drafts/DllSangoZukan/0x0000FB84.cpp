@@ -209,7 +209,7 @@ extern "C" void sub_DllSangoZukan_0000FB84(Unk_ZukanSaveOwner *self, s32 caughtO
                     continue;
                 }
             }
-            ShowForm(zukan, spec, i, true, 0, count, shapes, anyType, type1, type2, color, shape);
+            ShowForm(zukan, spec, i, true, 0, count, shapes, anyType, type1, type1, color, shape);
         }
         break;
     default:

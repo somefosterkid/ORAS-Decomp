@@ -19,22 +19,23 @@ extern "C" void sub_DllSkyTrip_0000B8F0(Unk_DllSkyTrip_struct_0000B8F0 *self)
 {
     s32 birds[2];
     s32 dragons[2];
-    s32 count2 = 0;
-    birds[1] = 0;
-    birds[0] = 0;
-    s32 uxie = 0;
-    s32 azelf = 0;
-    s32 palkia = 0;
-    s32 tornadus = 0;
-    s32 kind15F = 0;
+    s32 kept1 = 0;
+    s32 count2 = kept1;
+    s32 uxie = kept1;
+    s32 azelf = kept1;
+    s32 palkia = kept1;
+    birds[1] = kept1;
+    birds[0] = kept1;
+    s32 tornadus = kept1;
+    s32 kind15F = kept1;
     Unk_DllSkyTrip_Party_0000B8F0 *party = self->m_140->m_1c->m_14;
-    s32 mesprit = 0;
-    s32 dialga = 0;
-    s32 thundurus = 0;
-    dragons[0] = 0;
-    s32 count1 = 0;
-    s32 found = 0;
-    dragons[1] = 0;
+    s32 mesprit = kept1;
+    s32 dialga = kept1;
+    s32 thundurus = kept1;
+    dragons[0] = kept1;
+    s32 count1 = kept1;
+    s32 found = kept1;
+    dragons[1] = kept1;
     u32 num = sub_DllSkyTrip_00000818(party);
     for (u32 i = 0; i < num; i++) {
         Unk_DllSkyTrip_Member_0000B8F0 *member = sub_DllSkyTrip_00000820(party, i);
@@ -93,7 +94,7 @@ extern "C" void sub_DllSkyTrip_0000B8F0(Unk_DllSkyTrip_struct_0000B8F0 *self)
         }
     }
     u8 *record = &self->m_140->m_1c->m_00->m_13140;
-    self->m_164 = 0;
+    self->m_164 = kept1;
     for (u32 i = 0; i < 5; i++) {
         sub_DllSkyTrip_00000850(record, data_DllSkyTrip_0000DC20[i]);
     }

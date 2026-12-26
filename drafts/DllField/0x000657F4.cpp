@@ -33,8 +33,7 @@ static __forceinline u32 Remap(u32 kind, const u8 *table)
 }
 
 static __forceinline u32 Call1(const s32 &a0) { return sub_DllField_00000BF8(a0); }
-extern "C" void sub_DllField_000657F4(Unk_DllField_Turn_000657F4 *self, u32 kind, s32 canFlip)
-{
+extern "C" void sub_DllField_000657F4(s32 arg0, u32 kind, s32 canFlip, Unk_DllField_Turn_000657F4 * self) {
     if (kind != 3 && kind != 2) {
         sub_DllField_00000330(0, 0, 0);
         return;
@@ -51,25 +50,29 @@ extern "C" void sub_DllField_000657F4(Unk_DllField_Turn_000657F4 *self, u32 kind
         if (state.m_04 != 0) {
             kind = Remap(kind, table);
         }
-        if (sub_DllField_0008201C(actor, state.m_00, kind, 0, 0, &next, &flags) != 0) {
+        const u8 * h0 = table;
+        FieldMoveActor * h1 = actor;
+        FieldMoveActor * h3 = h1;
+        if (sub_DllField_0008201C(h3, state.m_00, kind, 0, 0, &next, &flags) != 0) {
             if (flags == 0) {
                 u8 nextByte = next;
                 state.m_00 = nextByte;
-                sub_DllField_00001380(actor, 0xD, nextByte);
+                sub_DllField_00001380(h3, 0xD, nextByte);
                 return;
             }
             if (canFlip != 0 && (flags & 1)) {
                 state.m_04 = !state.m_04;
-                state.m_00 = Remap(next, table);
+                state.m_00 = Remap(next, h0);
             } else if (flags == 4) {
                 u32 dir = next;
-                if (sub_DllField_00000C30(actor) != dir) {
-                    sub_DllField_00001380(actor, 0x1D, dir);
+                if (sub_DllField_00000C30(h3) != dir) {
+                    sub_DllField_00001380(h3, 0x1D, dir);
                     return;
                 }
             }
         }
     }
-    sub_DllField_00001380(actor, 1, sub_DllField_00000C30(actor));
+    FieldMoveActor * h2 = actor;
+    sub_DllField_00001380(h2, 1, sub_DllField_00000C30(h2));
     return;
 }

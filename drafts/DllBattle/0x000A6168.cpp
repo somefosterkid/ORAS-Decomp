@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBattle:0x000A6168 sub_DllBattle_000A6168
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -106,6 +107,7 @@ extern "C" u16 sub_DllBattle_000A663C(...);
 
 extern s32 data_DllBattle_0000F474;
 
+static __forceinline void Part1(u8 *obj1, const u16 &arg1_1) { sub_DllBattle_00000188 ( M2C_FIELD ( & data_DllBattle_0000F474 , s32 * , 0x18 ) , sub_DllBattle_000A663C ( ( u8 ) M2C_FIELD ( obj1 , s32 * , 0 ) , ( u8 ) M2C_FIELD ( obj1 , s32 * , 4 ) , arg1_1 ) , M2C_FIELD ( & data_DllBattle_0000F474 , s32 * , 0xC ) ) ; sub_DllBattle_000528BC ( M2C_FIELD ( & data_DllBattle_0000F474 , s32 * , 0xC ) , obj1 ) ; }
 extern "C" void sub_DllBattle_000A6168(s32 arg0, u16 arg1, u8 *arg2) {
     u8 sp0;
     u16 sp4;
@@ -175,8 +177,7 @@ block_20:
     if (M2C_FIELD(&data_DllBattle_0000F474, u16 *, 0x7C) == 0) {
         goto block_24;
 block_23:
-        sub_DllBattle_00000188(M2C_FIELD(&data_DllBattle_0000F474, s32 *, 0x18), sub_DllBattle_000A663C((u8) M2C_FIELD(arg2, s32 *, 0), (u8) M2C_FIELD(arg2, s32 *, 4), arg1), M2C_FIELD(&data_DllBattle_0000F474, s32 *, 0xC));
-        sub_DllBattle_000528BC(M2C_FIELD(&data_DllBattle_0000F474, s32 *, 0xC), arg2);
+        Part1(arg2, arg1);
         sub_DllBattle_000001A8(M2C_FIELD(&data_DllBattle_0000F474, s32 *, 8), arg0, M2C_FIELD(((s32 *)((u8 *)(&data_DllBattle_0000F474) + 8)), s32 *, 4));
         return;
 block_24:
@@ -194,6 +195,7 @@ block_30:
     u16 val = (u16) (var_r0_2 + arg1);
     sub_DllBattle_00000188(M2C_FIELD(&data_DllBattle_0000F474, s32 *, 0x18), val, M2C_FIELD(&data_DllBattle_0000F474, s32 *, 0xC));
     sub_DllBattle_000528BC(M2C_FIELD(&data_DllBattle_0000F474, s32 *, 0xC), arg2);
-    sub_DllBattle_000001A8(M2C_FIELD(&data_DllBattle_0000F474, s32 *, 8), arg0, M2C_FIELD(((s32 *)((u8 *)(&data_DllBattle_0000F474) + 8)), s32 *, 4));
+    s32 arg0_in1 = arg0;
+    sub_DllBattle_000001A8(M2C_FIELD(&data_DllBattle_0000F474, s32 *, 8), arg0_in1, M2C_FIELD(((s32 *)((u8 *)(&data_DllBattle_0000F474) + 8)), s32 *, 4));
     return;
 }

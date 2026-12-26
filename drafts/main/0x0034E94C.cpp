@@ -115,7 +115,8 @@ extern "C" void sub_main_0034E94C(u8 *arg0) {
     temp_r0_2 = sub_main_004C8CE0(M2C_FIELD(arg0, s32 *, 8), 0x52);
     temp_r0_2_c = temp_r0_2;
     temp_r1_2 = M2C_FIELD(temp_r0_2_c, u8 *, 0xFC);
-    if ((u8) (temp_r1_2 + (((u32) MULTU_HI(0xAAAAAAAB, temp_r1_2) >> 1) * -3)) != 1) {
+    const s32 &k2 = 0xAAAAAAAB;
+    if ((u8) (temp_r1_2 + (((u32) MULTU_HI(k2, temp_r1_2) >> 1) * -3)) != 1) {
         var_r1_2 = 1;
     } else {
         var_r1_2 = 0;

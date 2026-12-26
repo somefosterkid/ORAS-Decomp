@@ -73,8 +73,8 @@ extern "C" void sub_DllField_000DD3D0(void *unused, void *work, void *param, voi
     setup.m_08 = 4;
     setup.m_0c = 0;
     sub_DllField_00068484(ctx->m_14, &setup);
-    setup.m_00 = 0x14;
     setup.m_04 = 0;
+    setup.m_00 = 0x14;
     for (u32 i = 0; i < 2; i++) {
         bodyIds[i] = sub_DllField_00068450(ctx->m_1c, data_DllField_000F49D0[i]);
         Unk_DllField_000DD3D0_Model *made = (Unk_DllField_000DD3D0_Model *)sub_DllField_000001F8(sizeof(Unk_DllField_000DD3D0_Model), heap->m_04);

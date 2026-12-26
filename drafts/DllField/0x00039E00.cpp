@@ -69,7 +69,7 @@ extern "C" s32 sub_DllField_00039E00(Unk_DllField_00039E00_Obj *obj, u32 dir, u3
             if (ok) {
                 if (dir >= 4) {
                     side = TurnDir(dir, turn);
-                    sideAttr = sub_DllField_00000DF8(obj_in, side, 0);
+                    { s32 rc = sub_DllField_00000DF8(obj_in, side, 0); sideAttr = rc; }
                     Unk_DllField_00039E00_Cells sideCells;
                     sub_DllField_00001F08(obj_in, side, &sideCells);
                     if (IsClear(sideCells)) {

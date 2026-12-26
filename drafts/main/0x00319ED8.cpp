@@ -11,12 +11,14 @@ using namespace nw::gfx;
 extern "C" void sub_main_003192B8(Mtx34 *out, u8 mode, f32 scaleX, f32 scaleY, f32 rotate, f32 x, f32 y);
 
 // set up the texture coordinate units and their matrix uniforms for one material
+static __forceinline void Piece1(u32 *cmd, s32 val1) { cmd [ 1 ] = val1 ; }
+static __forceinline void Call1(Mtx34 * a0, u8 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6) { sub_main_003192B8(a0, a1, a2, a3, a4, a5, a6); }
 extern "C" void sub_main_00319ED8(RenderContext *context, ShaderUniformState *state, ResMaterialData *material) {
     TextureUnitConfigTable config = data_005B9CB0;
-    u32 *cmd = data_0061E0BC;
     u32 *list1 = config.m_Value;
+    u32 *cmd = data_0061E0BC;
     cmd[0] = list1[material->m_CoordinatorHash & 0xff] | 0x1000;
-    cmd[1] = 0x000a0080;
+    Piece1(cmd, 0x000a0080);
     u32 * cmd_in = cmd;
     data_0061E0BC = cmd_in + 2;
     f32 source[3] = { 0.0f, 0.0f, 0.0f };
@@ -43,7 +45,7 @@ extern "C" void sub_main_00319ED8(RenderContext *context, ShaderUniformState *st
         Mtx34 mtx;
         Mtx34 made;
         if (coord.m_IsDirty) {
-            sub_main_003192B8(&made, coord.m_MatrixMode, coord.m_Scale.x, coord.m_Scale.y, coord.m_Rotate, coord.m_Translate.x, coord.m_Translate.y);
+            Call1(&made, coord.m_MatrixMode, coord.m_Scale.x, coord.m_Scale.y, coord.m_Rotate, coord.m_Translate.x, coord.m_Translate.y);
             for (s32 row = 0; row < 3; row++) {
                 reinterpret_cast<Vec4 &>(mtx.m[row]) = reinterpret_cast<const Vec4 &>(made.m[row]);
             }
@@ -61,8 +63,8 @@ extern "C" void sub_main_00319ED8(RenderContext *context, ShaderUniformState *st
             break;
         case 3:
             {
-                s32 index = coord.m_ReferenceCamera;
                 SceneContext &scene = context->m_SceneContext;
+                s32 index = coord.m_ReferenceCamera;
                 CameraNode *camera = index < 0 ? context->m_SceneContext.m_ActiveCamera : scene.m_Cameras[index];
                 if (i == 0) {
                     translate[0] = mtx.m[0][3];

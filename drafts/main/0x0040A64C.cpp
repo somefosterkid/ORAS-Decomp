@@ -9,6 +9,7 @@ Unk_main_vtable_005DF6A8::Unk_main_vtable_005DF6A8(const void *a, u32 b)
 {
     int kHeld78;
     int kHeldA0 = 0xA0;
+    int kHeld140 = 0x140;
     kHeld78 = 0x78;
     m_8.m_4 = 0;
     m_18 = 0;
@@ -20,11 +21,11 @@ Unk_main_vtable_005DF6A8::Unk_main_vtable_005DF6A8(const void *a, u32 b)
     m_2c = kHeldA0;
     m_30 = 0x300;
     m_34 = 0;
-    m_48 = 0x140;
+    m_48 = kHeld140;
     m_44 = 0xF0;
     m_40 = 0;
     m_4c = 0;
-    m_38 = 0x140;
+    m_38 = kHeld140;
     m_3c = 0xf0;
     m_50 = 1;
     m_51 = 1;

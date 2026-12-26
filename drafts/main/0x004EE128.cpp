@@ -4,7 +4,7 @@
 #include "NwMathCamera.h"
 #include "Vec3.h"
 
-static inline Vec3 MakeVec3(f32 x, f32 y, f32 z) {
+static inline Vec3 MakeVec3(f32 x, f32 z, f32 y) {
     Vec3 r;
     r.x = x;
     r.y = y;
@@ -17,7 +17,7 @@ inline void MinMax(Vec3 *mn, Vec3 *mx, const V &a, const V &b, const V &c)
     mx->x = a.x;
     mx->y = a.y;
     mx->z = a.z;
-    *mn = MakeVec3(a.x, a.y, a.z);
+    *mn = MakeVec3(a.x, a.z, a.y);
     Unk_MinMax_004EE128(mn->x, mx->x, b.x);
     Unk_MinMax_004EE128(mn->x, mx->x, c.x);
     Unk_MinMax_004EE128(mn->y, mx->y, b.y);
@@ -26,10 +26,12 @@ inline void MinMax(Vec3 *mn, Vec3 *mx, const V &a, const V &b, const V &c)
     Unk_MinMax_004EE128(mn->z, mx->z, c.z);
 }
 inline f32 AbsP(const Vec3 *h, const Vec3 *n) { return fabsf(h->x * n->x) + fabsf(h->y * n->y) + fabsf(h->z * n->z); }
+static __forceinline s32 Value1(s32 start_1, s32 num_1) { s32 r = start_1 + num_1; return r; }
 extern "C" s32 sub_main_004EE128(const Unk_TriMesh_004EE128<V> *this_, Unk_TriHit_004EE128<V> *out, s32 max,
                                  const BBox3 *box)
 {
-    s32 num = 0;
+    s32 kept1 = 0;
+    s32 num = kept1;
     if (this_->nodes == 0) {
         return num;
     }
@@ -51,9 +53,9 @@ extern "C" s32 sub_main_004EE128(const Unk_TriMesh_004EE128<V> *this_, Unk_TriHi
     if (!(this_->bounds.max.y >= local.min.y && local.max.y >= this_->bounds.min.y)) {
         return num;
     }
-    s32 cellNum = 0;
+    s32 cellNum = kept1;
     s32 cells[10];
-    sub_main_004EE654(this_, cells, &cellNum, &local, 1, 0, 0);
+    sub_main_004EE654(this_, cells, &cellNum, &local, 1, kept1, kept1);
     Vec3 center;
     nw::math::VEC3Add(&center, &local.min, &local.max);
     nw::math::VEC3Scale(&center, &center, 0.5f);
@@ -61,7 +63,7 @@ extern "C" s32 sub_main_004EE128(const Unk_TriMesh_004EE128<V> *this_, Unk_TriHi
     nw::math::VEC3Sub(&half, &local.max, &center);
     for (s32 i = 0; cellNum > i; i++) {
         const Unk_TriCell_004EE128 *cell = &this_->cells[cells[i]];
-        s32 end = cell->start + cell->num;
+        s32 end = Value1(cell->start, cell->num);
         for (s32 t = cell->start; end > t; t += 3) {
             const V *v0 = &this_->verts[t];
             const V *v2 = &this_->verts[t + 2];
@@ -71,7 +73,8 @@ extern "C" s32 sub_main_004EE128(const Unk_TriMesh_004EE128<V> *this_, Unk_TriHi
             if (!Unk_HitTri_004EE128(local, tri.min, tri.max)) {
                 continue;
             }
-            if (!(Unk_HasTri_004EE128(out, num, v0, v1, v2))) {
+            Unk_TriHit_004EE128<V> * arg1_0 = out;
+            if (!(Unk_HasTri_004EE128(arg1_0, num, v0, v1, v2))) {
                 Unk_TriHit_004EE128<V> *hit = out;
                 hit += num;
                 Unk_Edge_004EE128(&hit->e1, *v1, *v0);

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/Unk_main_Build_003904B8.h"
 #include "Unk_main_vtable_005DB550.h"
+#include "Unk_main_vtable_005DDC90.h"
 #include "nw_gfx_ParticleContext_002FA0B8.h"
 
 extern "C" {
@@ -12,7 +13,7 @@ nw::gfx::ParticleContext *sub_main_002FA0B8(nw::gfx::ParticleContext::Descriptio
 }
 
 Unk_main_vtable_005DDC90::Unk_main_vtable_005DDC90(nw::os::IAllocator *allocator,
-                                                                const Unk_main_Build_003904B8_Rec *rec)
+                                                  const Unk_main_Build_003904B8_Rec *rec)
     : m_4(0), m_8(0xf0), m_scene(0), m_displayList(0), m_particle(0), m_18(true), m_1a(-1), m_1c(0) {
     Unk_main_Build_003904B8_Rec settings;
     if (rec) {
@@ -34,8 +35,8 @@ Unk_main_vtable_005DDC90::Unk_main_vtable_005DDC90(nw::os::IAllocator *allocator
     scene.m_Max34 = settings.m_30[1];
     scene.m_Max38 = settings.m_30[2];
     scene.m_Max3C = settings.m_30[3];
-    m_scene = sub_main_002EDD0C(&scene, allocator);
     scene.m_IsFixedSizeMemory = 1;
+    m_scene = sub_main_002EDD0C(&scene, allocator);
 
     Unk_main_vtable_005DB6A0_Description list;
     list.m_4 = settings.m_44;
@@ -50,4 +51,3 @@ Unk_main_vtable_005DDC90::Unk_main_vtable_005DDC90(nw::os::IAllocator *allocator
     particle.m_HasSecond = settings.m_58 != 0;
     m_particle = sub_main_002FA0B8(&particle, allocator);
 }
-

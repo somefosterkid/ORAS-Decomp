@@ -120,12 +120,13 @@ extern "C" s32 sub_DllBattlePartySelect_00000E8C(u8 *);
 extern s32 data_DllBattlePartySelect_00002214;
 extern s32 data_DllBattlePartySelect_000023C0;
 
+static __forceinline u8 *Step1(u8 *temp_r0_c, u8 *arg1, s32 kept) { u8 *temp_r5; temp_r5 = ( u8 * ) ( ( s32 * ) ( ( u8 * ) ( & data_DllBattlePartySelect_00002214 ) - 0x3C ) ) ; sub_DllBattlePartySelect_00000360 ( temp_r0_c , arg1 , 0 , 2 , temp_r5 , 3 , & data_DllBattlePartySelect_00002214 , 2 , kept , 0 , 0 , 8 ) ; sub_DllBattlePartySelect_00000368 ( sub_DllBattlePartySelect_000001D8 ( temp_r0_c ) , 1 , temp_r5 - 0x1D8 , 5 ) ; return temp_r5; }
 extern "C" u8 *sub_DllBattlePartySelect_0000121C(s32 arg0, u8 *arg1) {
     u8 *temp_r5;
     u8 *temp_r0;
     u8 *temp_r0_c;
     s32 kept = 0xA1;
-temp_r0 = sub_DllBattlePartySelect_00000340(arg0, arg1, M2C_FIELD(arg1, s32 *, 0x10), M2C_FIELD(arg1, s32 *, 0x10));
+    temp_r0 = sub_DllBattlePartySelect_00000340(arg0, arg1, M2C_FIELD(arg1, s32 *, 0x10), M2C_FIELD(arg1, s32 *, 0x10));
     temp_r0_c = temp_r0;
     M2C_FIELD(temp_r0_c, s32 **, 0) = &data_DllBattlePartySelect_000023C0;
     M2C_FIELD(temp_r0_c, u8 **, 0x74) = (u8 *) ((s32 *)((u8 *)(&data_DllBattlePartySelect_000023C0) + 0x48));
@@ -136,9 +137,7 @@ temp_r0 = sub_DllBattlePartySelect_00000340(arg0, arg1, M2C_FIELD(arg1, s32 *, 0
     sub_DllBattlePartySelect_00000348(temp_r0_c, arg1, 1);
     sub_DllBattlePartySelect_00000350(M2C_FIELD(arg1, s32 *, 4), M2C_FIELD(arg1, s32 *, 8));
     sub_DllBattlePartySelect_00000358();
-    temp_r5 = (u8 *)((s32 *)((u8 *)(&data_DllBattlePartySelect_00002214) - 0x3C));
-    sub_DllBattlePartySelect_00000360(temp_r0_c, arg1, 0, 2, temp_r5, 3, &data_DllBattlePartySelect_00002214, 2, kept, 0, 0, 8);
-    sub_DllBattlePartySelect_00000368(sub_DllBattlePartySelect_000001D8(temp_r0_c), 1, temp_r5 - 0x1D8, 5);
+    temp_r5 = Step1(temp_r0_c, arg1, kept);
     sub_DllBattlePartySelect_00000370(temp_r0_c, M2C_FIELD(temp_r0_c, s32 *, 0x78), sub_DllBattlePartySelect_000001E8(temp_r0_c, 1), temp_r5 - 0x174, 3);
     sub_DllBattlePartySelect_00000378(sub_DllBattlePartySelect_00000270(temp_r0_c), 0x12, 0x60001);
     sub_DllBattlePartySelect_00000378(sub_DllBattlePartySelect_00000270(temp_r0_c), 0x15, 0x60001);

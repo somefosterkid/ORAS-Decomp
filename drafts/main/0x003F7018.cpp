@@ -137,7 +137,8 @@ extern "C" u32 sub_main_003F7018(u8 *arg0, s32 arg1) {
             return sub_main_0019C6C8(M2C_FIELD(temp_r6_s2BC, s32 *, 0x0), arg1);
         }
         for (;;) {
-            temp_r1_2 = M2C_FIELD((arg0_s + 0x3400), u8 * *, 0x29C) + (var_r0 * 0xAB0);
+            u8 * held1 = M2C_FIELD((arg0_s + 0x3400), u8 * *, 0x29C);
+            temp_r1_2 = held1 + (var_r0 * 0xAB0);
             var_ip = (nw::ut::CheckFlag<u32>(M2C_FIELD(temp_r1_2, u32 *, 4), 1U)) ? 1 : 0;
             if ((teq = (var_ip) ^ 1, teq != 0) || !Eq(M2C_FIELD(temp_r1_2, u16 *, 0x884), arg1)) {
                 var_r0 += 1;

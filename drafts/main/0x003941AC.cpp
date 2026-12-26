@@ -28,10 +28,13 @@ static inline Unk_CameraViewUpdater *CreateAim(nw::os::IAllocator *allocator, co
 static inline Unk_CameraViewUpdater *CreateLookAt(nw::os::IAllocator *allocator, const Vec3 &target,
                                                   const Vec3 &upward) {
     Unk_CameraLookAtUpdater *p = sub_00306FDC(allocator);
-    Unk_CameraLookAtData *data = p->GetData();
+    {
+Unk_CameraLookAtData *data = p->GetData();
     data->target = target;
     data->upward = upward;
-    return p;
+    
+}
+return p;
 }
 static inline Unk_CameraViewUpdater *CreateRotate(nw::os::IAllocator *allocator, const Vec3 &rotate) {
     Unk_CameraRotateUpdater *p = sub_002FFF8C(allocator);
@@ -78,21 +81,22 @@ extern "C" void sub_main_003941AC(Unk_main_vtable_005DDF5C *self, nw::os::IAlloc
         break;
     case 2:
         view = CreateRotate(allocator, desc.rotate);
-        break;
     }
     Unk_CameraProjUpdater *proj;
-    switch (desc.projType) {
-    case 0:
+    if (desc.projType == 0) {
         proj = CreatePersp(allocator, desc.persp.x, desc.persp.y);
-        break;
-    case 1:
-        proj = CreateFrustum(allocator, desc.persp.y, desc.persp.z, desc.center);
-        break;
-    case 2:
-        proj = CreateOrtho(allocator, desc.persp.y, desc.persp.z, desc.center);
-        break;
-    default:
-        Unk_RenderHalt();
+    } else {
+        switch (desc.projType) {
+        case 1:
+            proj = CreateFrustum(allocator, desc.persp.y, desc.persp.z, desc.center);
+            break;
+        case 2:
+            proj = CreateOrtho(allocator, desc.persp.y, desc.persp.z, desc.center);
+            break;
+        default:
+            Unk_RenderHalt();
+            break;
+        }
     }
     if (proj == 0) {
         Unk_RenderHalt();
@@ -102,21 +106,21 @@ extern "C" void sub_main_003941AC(Unk_main_vtable_005DDF5C *self, nw::os::IAlloc
     proj->GetData()->far = desc.far;
     Unk_CameraBuilder builder;
     Unk_CameraBuilder *b = sub_00315A9C(&builder);
-    
     b->m_isDynamic = desc.m_68 != 0;
     Unk_CameraBuilder *b_in_in1 = b;
     b_in_in1->m_8 = desc.m_64;
     b_in_in1->m_4 = desc.m_60;
-    b_in_in1->m_view.Reset(view);
-    b_in_in1->m_proj.Reset(proj);
-    Unk_main_vtable_005DBCA8 *camera = sub_003156BC(b_in_in1, allocator);
-    Unk_main_vtable_005DBCA8 * camera_in = camera;
+    Unk_CameraBuilder *b_in_in1_in1 = b_in_in1;
+    b_in_in1_in1->m_view.Reset(view);
+    b_in_in1_in1->m_proj.Reset(proj);
+    Unk_main_vtable_005DBCA8 *camera = sub_003156BC(b_in_in1_in1, allocator);
     sub_00315AD4(&builder);
+    Unk_main_vtable_005DBCA8 * camera_in = camera;
     camera_in->m_294 = desc.m_38;
-    camera_in->SetTranslate(desc.position);
+    camera->SetTranslate(desc.position);
     self->m_80 = desc.m_6c != 0;
     self->m_84 = desc.m_70;
     u32 m74 = desc.m_74;
-    self->m_20 = camera_in;
+    self->m_20 = camera;
     self->m_88 = m74;
 }

@@ -65,9 +65,9 @@ extern "C" s32 sub_DllFieldEventEntranceIn_00000F10(Unk_DllFieldEventEntranceIn_
         {
             self->m_64++;
             Vec3 offset;
-            Vec3 dir;
-            Mtx33f rot;
-            Vec3 turned;
+            __align(8) Vec3 dir;
+            __align(8) Mtx33f rot;
+            __align(8) Vec3 turned;
             sub_DllFieldEventEntranceIn_00000270(model, &offset);
             Add(offset, Scaled(data_00672DB8, 3.125f));
             sub_DllFieldEventEntranceIn_00000278(model, &offset);

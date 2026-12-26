@@ -105,12 +105,12 @@ s32 out0;
                     if (sub_DllBag_000004D8(work->m_58, work->m_DC, arg1_2, &out0, arg1_4)) {
                         UseItem(self, work->m_4C);
                         sub_DllBag_0000F648(self, 0);
-                        self->m_44 = 0x26;
+                        { s32 *g_44 = &self->m_44; (*g_44) = 0x26;
                         self->m_4C = 0;
                         sub_DllBag_00000270(2, 0, 8, 0);
                         self->m_48 = 1;
-                        return 2;
-                    }
+                        return 2; }
+}
                     if (UseItem(self, work->m_4C)) {
                         return 0xF;
                     }

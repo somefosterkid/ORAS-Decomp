@@ -44,13 +44,13 @@ extern "C" s32 sub_main_004DC430(Unk_main_Owner_004DC430 *self, s32 id, u8 *out)
         Unk_main_Item_004DC430 *items = (Unk_main_Item_004DC430 *)out;
         slots[self->m_824].m_0 = info;
         r = sub_main_0019C358(self->m_8a0, id, out, 1);
-        items->m_c = items[pick.m_0].m_c;
+        { u32 *g_c = &items->m_c; (*g_c) = items[pick.m_0].m_c;
         items->m_10 = extra;
         items->m_14 = pick.m_0;
         items->m_0 = pt;
         slots[self->m_824].m_1b0 = r;
         sub_00145334(slots[self->m_824].m_2c, out, sizeof(slots[self->m_824].m_2c));
-        self->m_824 = (self->m_824 + 1) % n;
-    }
+        self->m_824 = (self->m_824 + 1) % n; }
+}
     return r;
 }

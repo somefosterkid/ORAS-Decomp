@@ -30,16 +30,17 @@ static __forceinline bool TestBit(const u8 *bits, u16 bit) {
 
 extern "C" s32 sub_main_004EB7C8(Unk_main_004EB7C8_Flags *flags, u32 id, u32 kind, s32 side, s32 form) {
     s32 form_c = form;
+    u32 id_s = id;
     if (flags->m_4 != 0x2F120F17) {
         sub_main_0011F074(0, 0, 0);
     }
-    if (id == 0 || id > 0x2D1) {
+    if (id_s == 0 || id_s > 0x2D1) {
         s32 ret = 0;
         s32 arg1_2 = 0;
         sub_00126174(0, 0, arg1_2);
         return ret;
     }
-    s32 base = sub_main_004EB37C(flags, id);
+    s32 base = sub_main_004EB37C(flags, id_s);
     if (!IsBaseOnly(id, base, form_c)) {
         return TestBit(flags->m_36c[side], base + form_c);
     }

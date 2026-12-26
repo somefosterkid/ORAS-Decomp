@@ -83,23 +83,25 @@ typedef s64 M2C_UNK64;
 
 //! DllUSSecretBase:0x0000E5C0 sub_DllUSSecretBase_0000E5C0
 extern "C" s32 sub_DllUSSecretBase_0000E5C0(s32 arg0, u32 arg1, u32 arg2, s16 *arg3) {
+    u32 arg2_c49 = arg2;
     u32 arg2_c4_t71;
     s32 v4;
     u32 arg1_s = arg1;
     u32 arg2_c4;
     s32 temp_r0;
-    u32 temp_r4;
     u8 *temp_r0_2;
+    u32 temp_r4;
     u8 *temp_r4_2;
     s32 var_ip;
     var_ip = 3;
     for (;;) {
         temp_r0_2 = M2C_FIELD((arg0 + (var_ip * 4)), u8 **, 0x14);
         temp_r4 = M2C_FIELD(temp_r0_2, u32 *, 4);
-        arg2_c4 = arg2;
+        arg2_c4 = arg2_c49;
         if (temp_r4 > arg1 && (u32) M2C_FIELD(temp_r0_2, u32 *, 8) > arg2_c4) {
             arg2_c4_t71 = arg2_c4;
-            temp_r4_2 = (u8 *) (M2C_FIELD(temp_r0_2, s32 *, 0) + ((((temp_r4 - 1) * arg2_c4_t71) + arg1_s) * 8));
+            u32 arg1_s_t32 = arg1_s;
+            temp_r4_2 = (u8 *) (M2C_FIELD(temp_r0_2, s32 *, 0) + ((((temp_r4 - 1) * arg2_c4_t71) + arg1_s_t32) * 8));
             v4 = M2C_FIELD(temp_r4_2, s32 *, 4);
             temp_r0 = M2C_FIELD(temp_r4_2, s32 *, 0);
             if (temp_r0 != 0) {

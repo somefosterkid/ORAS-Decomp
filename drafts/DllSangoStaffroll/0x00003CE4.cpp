@@ -16,9 +16,10 @@ static inline Vec3InitCopy GetGlobalPos(const nw::lyt::PaneImpl *pane)
     return pos;
 }
 
-static __forceinline bool IsOut(const StaffrollTextBox *text)
+static __forceinline bool IsOut(const StaffrollTextBox *const &text)
 {
-    Vec3InitCopy pos = GetGlobalPos(text->m_upper);
+    {
+Vec3InitCopy pos = GetGlobalPos(text->m_upper);
     f32 height = text->m_upper->m_paneSize.y;
     if (pos.y + height * 0.5f < -120.0f || pos.y - height * 0.5f > 120.0f) {
         pos.x += 1.0f;
@@ -27,7 +28,9 @@ static __forceinline bool IsOut(const StaffrollTextBox *text)
             return true;
         }
     }
-    return false;
+    
+}
+return false;
 }
 
 static __forceinline void CheckAllOut(Unk_DllSangoStaffroll_vtable_00006650 *self)

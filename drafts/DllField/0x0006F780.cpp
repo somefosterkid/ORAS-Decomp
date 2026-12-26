@@ -1,9 +1,9 @@
-//@flags: fpreg
 //! DllField:0x0006F780 sub_DllField_0006F780
 #include "types.h"
 #include <string.h>
 #include "Unk_Key16_0016BD7C.h"
 #include "Unk_FieldUnit_0016BD7C.h"
+#include "nw_ut_LinkIter.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -94,7 +94,7 @@ extern "C" s32 sub_DllField_00003D28(Unk_FieldUnit_0016BD7C *unit, Unk_Key16_001
 extern "C" s32 sub_DllField_00003D30(Unk_FieldUnit_0016BD7C *unit, Unk_Key16_0016BD7C *key);
 
 // list link sits at +0xD4 of the unit (game: sub r0,r4,#0xd4)
-static __forceinline Unk_FieldUnit_0016BD7C *UnitOfLink(u8 *link) {
+static __forceinline Unk_FieldUnit_0016BD7C *UnitOfLink(u8 *const &link) {
     return (Unk_FieldUnit_0016BD7C *)(link - 0xD4);
 }
 
@@ -111,9 +111,11 @@ static __forceinline bool ArmTail(u8 *arg0, Unk_FieldUnit_0016BD7C *unit) {
     return sub_DllField_00003D18(M2C_FIELD(arg0, s32 *, 0x14), &sp20) != 0;
 }
 
+static __forceinline u8 * Call1(s32 a0, const s32 &a1) { return sub_DllField_000007D0(a0, a1); }
 extern "C" s32 sub_DllField_0006F780(u8 *arg0, s32 arg1) {
     u8 *head;
     Unk_Key16_0016BD7C sp0;
+    Unk_Key16_0016BD7C sp0_c;
     Unk_Key16_0016BD7C sp10;
     u8 sel[3];
     s32 word = M2C_FIELD(&data_DllField_000FC760, s32 *, 8);
@@ -121,40 +123,47 @@ extern "C" s32 sub_DllField_0006F780(u8 *arg0, s32 arg1) {
     {
         s32 arg1_in = arg1;
         sp0 = sub_DllField_000005A0(sub_DllField_000005C8((Unk_FieldUnitSet_00441A7C *)(arg1)));
+        sp0_c = sp0;
         for (u32 i = 0; i < 3; i++) {
-            u8 *temp = sub_DllField_000007D0(arg1_in, sel[i]);
+            u8 *temp = Call1(arg1_in, sel[i]);
             head = temp + 4;
-            u8 *link = NextLink(head);
-            while (link != head) {
-                Unk_FieldUnit_0016BD7C *unit = UnitOfLink(link);
-                if (sub_DllField_000005B0(unit)) {
+            nw::ut::LinkIter<u8> link(NextLink(head));
+            while (link != nw::ut::LinkIter<u8>(temp + 4)) {
+                Unk_FieldUnit_0016BD7C *unit = UnitOfLink(link.Get());
+                Unk_FieldUnit_0016BD7C * arg2_0 = unit;
+                if (sub_DllField_000005B0(arg2_0)) {
                     sp10 = sub_DllField_000005A0(unit);
-                    if (sub_DllField_00003D00(&sp10, &sp0) != 0) {
-                        u32 kind = sub_DllField_000005C0(unit);
+                    Unk_FieldUnit_0016BD7C * unit_in = unit;
+                    if (sub_DllField_00003D00(&sp10, &sp0_c) != 0) {
+                        u32 kind = sub_DllField_000005C0(unit_in);
                         if (kind == 0xC) {
-                            Unk_FieldUnit_Group_004E73AC *grp = sub_DllField_00003D08(unit);
+                            Unk_FieldUnit_Group_004E73AC *grp = sub_DllField_00003D08(unit_in);
                             u32 t = M2C_FIELD(grp, u32 *, 0x1C);
-                            if (((t << 0x1A) >> 0x1D) == 1 && ((t << 0x11) >> 0x18) != 4) {
-                                if (sub_DllField_00003D10(unit, &sp0, 0) != 0 && ArmTail(arg0, unit)) {
-                                    return 1;
-                                }
+                            if (((t << 0x1A) >> 0x1D) != 1 || ((t << 0x11) >> 0x18) == 4) {
+                            } else if (sub_DllField_00003D10(unit_in, &sp0_c, 0) != 0 && ArmTail(arg0, unit_in)) {
+                                return 1;
                             }
                         } else if (kind == 0x16) {
-                            if (sub_DllField_00003D20(unit, &sp0) != 0 && ArmTail(arg0, unit)) {
+                            if (sub_DllField_00003D20(unit_in, &sp0_c) != 0 && ArmTail(arg0, unit_in)) {
                                 return 1;
                             }
-                        } else if (kind == 0x27) {
-                            if (sub_DllField_00003D28(unit, &sp0) != 0 && ArmTail(arg0, unit)) {
-                                return 1;
-                            }
-                        } else if (kind == 0x2E) {
-                            if (sub_DllField_00003D30(unit, &sp0) != 0 && ArmTail(arg0, unit)) {
-                                return 1;
+                        } else {
+                            switch (kind) {
+                            case 0x27:
+                                if (sub_DllField_00003D28(unit_in, &sp0_c) != 0 && ArmTail(arg0, unit_in)) {
+                                    return 1;
+                                }
+                                break;
+                            case 0x2E:
+                                if (sub_DllField_00003D30(unit_in, &sp0_c) != 0 && ArmTail(arg0, unit_in)) {
+                                    return 1;
+                                }
+                                break;
                             }
                         }
                     }
                 }
-                link = NextLink(link);
+                link = nw::ut::LinkIter<u8>(NextLink ( link.Get() ));
             }
         }
     }

@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -103,6 +101,8 @@ extern "C" void sub_DllBoxSearch_0000073C(u8 *arg0, s32 arg1, s32 arg2) {
     u8 temp_r0_5;
     u8 temp_r0_6;
     u8 *temp_r6;
+    u8 *arg0_s4 = arg0 + 0x4;
+    u8 *arg0_s4_s = arg0_s4;
     temp_r6 = M2C_FIELD(arg0, u8 **, 0x28);
     var_r4 = 0;
     temp_r0 = M2C_FIELD(temp_r6, u8 *, 0xD1);
@@ -137,12 +137,12 @@ extern "C" void sub_DllBoxSearch_0000073C(u8 *arg0, s32 arg1, s32 arg2) {
 block_2:
     goto block_57;
 sw0_0:
-    if (sub_DllBoxSearch_000001B0(M2C_FIELD(temp_r6, s32 *, 0x48), arg2) != **M2C_FIELD(arg0, u16 ***, 4)) {
+    if (sub_DllBoxSearch_000001B0(M2C_FIELD(temp_r6, s32 *, 0x48), arg2) != **M2C_FIELD(arg0_s4, u16 ***, 0x0)) {
         goto block_57;
     }
     goto block_46;
 sw0_1:
-    temp_r0_2 = M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u8 *, 4);
+    temp_r0_2 = M2C_FIELD(*M2C_FIELD(arg0_s4, u16 ***, 0x0), u8 *, 4);
     if (temp_r0_2 == 0x12) {
         goto block_20;
     }
@@ -156,7 +156,7 @@ block_20:
     }
     goto block_46;
 sw0_2:
-    temp_r0_3 = M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u8 *, 5);
+    temp_r0_3 = M2C_FIELD(*M2C_FIELD(arg0_s4, u16 ***, 0x0), u8 *, 5);
     if (temp_r0_3 == 0x12) {
         goto block_25;
     }
@@ -170,22 +170,22 @@ block_25:
     }
     goto block_46;
 sw0_3:
-    if (M2C_FIELD((M2C_FIELD(temp_r6, s32 *, 0x5C) + (arg2 * 2)), u16 *, 0) != M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u16 *, 2)) {
+    if (M2C_FIELD((M2C_FIELD(temp_r6, s32 *, 0x5C) + (arg2 * 2)), u16 *, 0) != M2C_FIELD(*M2C_FIELD(arg0_s4, u16 ***, 0x0), u16 *, 2)) {
         goto block_57;
     }
     goto block_46;
 sw0_4:
-    if (M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u8 *, 7) != arg2) {
+    if (M2C_FIELD(*M2C_FIELD(arg0_s4, u16 ***, 0x0), u8 *, 7) != arg2) {
         goto block_57;
     }
     goto block_46;
 sw0_5:
-    if (M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u8 *, 0xB) != M2C_FIELD((M2C_FIELD(temp_r6, s32 *, 0x50) + arg2), u8 *, 0)) {
+    if (M2C_FIELD(*M2C_FIELD(arg0_s4_s, u16 ***, 0x0), u8 *, 0xB) != M2C_FIELD((M2C_FIELD(temp_r6, s32 *, 0x50) + arg2), u8 *, 0)) {
         goto block_57;
     }
     goto block_46;
 sw0_6:
-    temp_r0_4 = M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u8 *, 0xA);
+    temp_r0_4 = M2C_FIELD(*M2C_FIELD(arg0_s4_s, u16 ***, 0x0), u8 *, 0xA);
     if (temp_r0_4 == 0x19) {
         goto block_36;
     }
@@ -199,7 +199,7 @@ block_36:
     }
     goto block_46;
 sw0_7:
-    temp_r0_5 = M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u8 *, 8);
+    temp_r0_5 = M2C_FIELD(*M2C_FIELD(arg0_s4_s, u16 ***, 0x0), u8 *, 8);
     if (temp_r0_5 == 3) {
         goto block_41;
     }
@@ -213,12 +213,12 @@ block_41:
     }
     goto block_46;
 sw0_8:
-    if (M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u8 *, 6) != arg2) {
+    if (M2C_FIELD(*M2C_FIELD(arg0_s4_s, u16 ***, 0x0), u8 *, 6) != arg2) {
         goto block_57;
     }
     goto block_46;
 sw0_9:
-    if (!(M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u8 *, 9) & (1 << arg2))) {
+    if (!(M2C_FIELD(*M2C_FIELD(arg0_s4_s, u16 ***, 0x0), u8 *, 9) & (1 << arg2))) {
         goto block_57;
     }
 block_46:
@@ -241,17 +241,17 @@ sw0_11:
     sub_DllBoxSearch_000001B8(0, 0, 0);
     return;
 block_52:
-    if (**M2C_FIELD(arg0, u16 ***, 4) != 0) {
+    if (**M2C_FIELD(arg0_s4_s, u16 ***, 0x0) != 0) {
         goto block_57;
     }
     goto block_46;
 block_54:
-    if (M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u16 *, 2) != 0) {
+    if (M2C_FIELD(*M2C_FIELD(arg0_s4_s, u16 ***, 0x0), u16 *, 2) != 0) {
         goto block_57;
     }
     goto block_46;
 block_56:
-    if (M2C_FIELD(*M2C_FIELD(arg0, u16 ***, 4), u8 *, 0xB) == 0) {
+    if (M2C_FIELD(*M2C_FIELD(arg0_s4_s, u16 ***, 0x0), u8 *, 0xB) == 0) {
         goto block_46;
     }
 sw0_10:

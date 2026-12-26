@@ -23,21 +23,24 @@ static __forceinline const Mtx34 *GetInverseWorld(const Unk_00309958_Context *ct
     return CastRes(ctx->m_8)->m_50 ? sub_main_0017A428() : sub_main_004B4164(ctx->m_c);
 }
 
-static __forceinline void Rotate(Vec3 *out, const Mtx34 *m, Vec3 v) {
+static __forceinline void Rotate(Vec3 *out, const Mtx34 *const &m, Vec3 v) {
     f32 x = m->m[0][0] * v.x + m->m[0][1] * v.y + m->m[0][2] * v.z;
-    f32 y = m->m[1][0] * v.x + m->m[1][1] * v.y + m->m[1][2] * v.z;
+    Vec3 * out_in_2 = out;
+Vec3 * out_in = out_in_2;
+f32 y = m->m[1][0] * v.x + m->m[1][1] * v.y + m->m[1][2] * v.z;
     f32 z = m->m[2][0] * v.x + m->m[2][1] * v.y + m->m[2][2] * v.z;
-    out->x = x;
-    out->y = y;
-    out->z = z;
+    out_in->x = x;
+    out_in->y = y;
+    out_in->z = z;
 }
 
 extern "C" void sub_main_00309958(Vec3 *pos, Vec3 *vel, const Unk_00309958_Plane *plane,
                                   Unk_00309958_Collection *col, f32 time, const Unk_00309958_Context *ctx) {
+  f32 time_c = time;
   Vec3 * pos_l = pos;
   Vec3 * vel_l = vel;
   Unk_00309958_Collection * col_l = col;
-  f32 time_l = time;
+  f32 time_l = time_c;
     Unk_00309958_Streams &streams = col_l->m_78;
     f32 rest = 1.0f - time_l;
     f32 height = plane->m_14;

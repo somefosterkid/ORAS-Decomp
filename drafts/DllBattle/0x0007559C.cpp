@@ -154,6 +154,7 @@ static __forceinline void SetBuf(Unk_DllBattle_0007559C_Buf *buf, u32 *data, u32
 }
 
 static __forceinline void Part1(bool flag_1, Unk_DllBattle_0007559C_240 *obj1) { if ( flag_1 ) { obj1-> m_5 = 1 ; } }
+static __forceinline void Part2(Unk_DllBattle_0007559C *obj2, u8 kind_1, u32 *buf_in_1) { sub_DllBattle_000768C8 ( obj2 -> m_f4 , 0 , kind_1 ) ; SetBuf ( & obj2 -> m_a8 , buf_in_1 , 4 ) ; }
 extern "C" bool sub_DllBattle_0007559C(Unk_DllBattle_0007559C *self, u32 *step, bool flag) {
     u32 count;
     switch (*step) {
@@ -176,12 +177,9 @@ extern "C" bool sub_DllBattle_0007559C(Unk_DllBattle_0007559C *self, u32 *step, 
                 u32 max = sub_DllBattle_000793D4(self, &kind);
                 if (max != 0) {
                     u32 n = self->m_a0;
-                    if (n > max) {
-                        n = max;
-                    }
+                    n = (n > max) ? max : n;
                     if (!(self->m_0->m_10->m_1 != 3 || sub_DllBattle_0007A934(GetMember(self->m_b8, 0), 0xD) != 0 || IsAllowed(GetMember(self->m_b8, 0), max))) {
-                        sub_DllBattle_000768C8(self->m_f4, 0, kind);
-                        SetBuf(&self->m_a8, buf_in, 4);
+                        Part2(self, kind, buf_in);
                         *step = 4;
                     } else {
                         u8 arg;
@@ -215,7 +213,8 @@ extern "C" bool sub_DllBattle_0007559C(Unk_DllBattle_0007559C *self, u32 *step, 
                     *step = 4;
                 }
             } else {
-                self->m_f4[0] = 0;
+                u32 *list1 = self->m_f4;
+                list1[0] = 0;
                 SetBuf(&self->m_a8, buf, 4);
                 *step = 4;
             }
@@ -236,20 +235,18 @@ extern "C" bool sub_DllBattle_0007559C(Unk_DllBattle_0007559C *self, u32 *step, 
         }
         if (sub_DllBattle_00077604(self->m_c8)) {
             Unk_DllBattle_0007559C_24C *sel = &self->m_24c;
-            
             if (sel->m_19 > self->m_a0) {
                 sub_DllBattle_000003A8(0, 0, 0);
             }
             for (u32 i = 0; i < sel->m_19; ++i) {
-                
                 s32 val = 3;
                 self->m_f4[i] = ((sel->m_5[i] << 4) & 0x70) | val | ((sel->m_0[i] << 7) & 0x380);
             }
             {
                 u32 *data = self->m_f4;
-                u32 size = sel->m_19 * 4;
                 Unk_DllBattle_0007559C_Buf *buf = &self->m_a8;
                 buf->m_data = data;
+                u32 size = sel->m_19 * 4;
                 buf->m_size = size;
             }
             *step = 3;

@@ -125,14 +125,15 @@ extern "C" void sub_main_00305994(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 ar
     u8 *temp_r4_2;
     u8 *temp_r4_3;
     u8 *temp_r4_4;
+  u8 * arg3_l = arg3;
 
-    temp_r2 = M2C_FIELD(arg3, u16 *, 0x1A6) + 1;
+    temp_r2 = M2C_FIELD(arg3_l, u16 *, 0x1A6) + 1;
     temp_ip = arg2 & 7;
     switch (temp_ip) {
     default:
         return;
     case 2:
-        var_r3 = M2C_FIELD(arg3, u16 *, 0x1A4);
+        var_r3 = M2C_FIELD(arg3_l, u16 *, 0x1A4);
         if (var_r3 < temp_r2) {
             do {
                 temp_ip_2 = var_r3 * 3;
@@ -144,7 +145,7 @@ extern "C" void sub_main_00305994(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 ar
         }
         break;
     case 4:
-        var_r3_2 = M2C_FIELD(arg3, u16 *, 0x1A4);
+        var_r3_2 = M2C_FIELD(arg3_l, u16 *, 0x1A4);
         if (var_r3_2 < temp_r2) {
             do {
                 temp_ip_4 = var_r3_2 * 3;
@@ -157,7 +158,7 @@ extern "C" void sub_main_00305994(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 ar
         }
         break;
     case 6:
-        var_r3_3 = M2C_FIELD(arg3, u16 *, 0x1A4);
+        var_r3_3 = M2C_FIELD(arg3_l, u16 *, 0x1A4);
         if (var_r3_3 < temp_r2) {
             do {
                 temp_ip_6 = var_r3_3 * 3;
@@ -173,7 +174,7 @@ extern "C" void sub_main_00305994(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 ar
         }
         break;
     case 1:
-        var_ip = M2C_FIELD(arg3, u16 *, 0x1A4);
+        var_ip = M2C_FIELD(arg3_l, u16 *, 0x1A4);
         if (var_ip < temp_r2) {
             do {
                 temp_r3 = var_ip * 3;
@@ -186,7 +187,7 @@ extern "C" void sub_main_00305994(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 ar
         }
         break;
     case 3:
-        var_r3_4 = M2C_FIELD(arg3, u16 *, 0x1A4);
+        var_r3_4 = M2C_FIELD(arg3_l, u16 *, 0x1A4);
         if (var_r3_4 < temp_r2) {
             do {
                 temp_ip_8 = var_r3_4 * 3;
@@ -202,7 +203,7 @@ extern "C" void sub_main_00305994(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 ar
         }
         break;
     case 5:
-        var_r3_5 = M2C_FIELD(arg3, u16 *, 0x1A4);
+        var_r3_5 = M2C_FIELD(arg3_l, u16 *, 0x1A4);
         if (var_r3_5 < temp_r2) {
             do {
                 temp_ip_10 = var_r3_5 * 3;
@@ -218,7 +219,7 @@ extern "C" void sub_main_00305994(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 ar
         }
         break;
     case 7:
-        var_ip_2 = M2C_FIELD(arg3, u16 *, 0x1A4);
+        var_ip_2 = M2C_FIELD(arg3_l, u16 *, 0x1A4);
         if (var_ip_2 < temp_r2) {
             do {
                 temp_r3_3 = var_ip_2 * 3;

@@ -91,7 +91,10 @@ extern "C" undefined4 sub_DllField_000B8CA8(byte *param_1)
                 }
                 break;
             }
-            { undefined2 *at_0 = (undefined2 *)(param_1_c + 0x3a); *at_0 = *(undefined2 *)(puVar3 + 4); }
+            {
+                undefined2 *at_0 = (undefined2 *)(param_1_c + 0x3a);
+                *at_0 = *(undefined2 *)(puVar3 + 4);
+            }
             uVar9 = puVar3[8];
             uVar10 = puVar3[9];
             uVar8 = *puVar3;
@@ -163,7 +166,8 @@ extern "C" undefined4 sub_DllField_000B8CA8(byte *param_1)
             piVar2 = (int *)sub_DllField_00003B90(*(undefined4 *)(param_1_c + 0x1c));
             *(int **)(param_1_c + 0x20) = piVar2;
             int * piVar2_in = piVar2;
-            (**(code **)(*piVar2_in + 8))(piVar2_in,*(undefined4 *)(param_1_c + 0x1c));
+            code * held1 = *(code **)(*piVar2_in + 8);
+            (*held1)(piVar2_in,*(undefined4 *)(param_1_c + 0x1c));
             param_1_c[0x38] = 0;
         }
     }

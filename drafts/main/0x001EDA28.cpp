@@ -105,47 +105,44 @@ static __forceinline bool HasId(Unk_main_flow_001ED6C0_A0 *self, const u64 &id) 
 
 static __forceinline void Piece1(wchar_t *dir) { sub_main_002E7078(dir, 0x105, 0x104, data_00581BEC, data_0061796C, data_00581B58[3].m_0); }
 extern "C" s32 sub_main_001EDA28(Unk_main_flow_001ED6C0_A0 *self, u32 arg1, const Unk_Key16_0016BD7C *key) {
-    const Unk_Key16_0016BD7C *key_c = key;
     s32 val;
     s32 result;
-    Unk_main_flow_001ED6C0_A0 * self_l = self;
-    u32 arg1_l = arg1;
     {
         Unk_Key16_0016BD7C current;
         sub_main_004EAA5C(M2C_FIELD(sub_0014E380(), u8 ***, 0x1c)[0] + 0x129a0, &current);
-        if (sub_001760D4(key_c, &current) != 0) {
+        if (sub_001760D4(key, &current) != 0) {
             return 0;
         }
     }
-    self_l->m_358 = arg1_l;
-    self_l->m_6 = 0;
-    M2C_FIELD(self_l, Unk_Key16_0016BD7C *, 0x330) = *key_c;
-    if (self_l->m_4 == 0) {
-        result = sub_main_001ED96C(self_l);
+    self->m_358 = arg1;
+    self->m_6 = 0;
+    M2C_FIELD(self, Unk_Key16_0016BD7C *, 0x330) = *key;
+    if (self->m_4 == 0) {
+        result = sub_main_001ED96C(self);
         if (result != 0) {
-            self_l->m_5 = 1;
+            self->m_5 = 1;
         }
         return result;
     }
-    Unk_main_flow_001ED6C0_A0 * self_in = self_l;
+    Unk_main_flow_001ED6C0_A0 * self_in = self;
     wchar_t *dir = &M2C_FIELD(self_in, wchar_t *, 0xdf24);
     wchar_t * dir_in = dir;
-    wchar_t *path = &M2C_FIELD(self_l, wchar_t *, 0xdb0c);
+    wchar_t *path = &M2C_FIELD(self, wchar_t *, 0xdb0c);
     Piece1(dir_in);
-    sub_main_00102868(path, 0x105, data_00581C00, dir_in, key_c->m_8);
-    if (HasId(self_l, key_c->m_8)) {
+    sub_main_00102868(path, 0x105, data_00581C00, dir_in, key->m_8);
+    if (HasId(self, key->m_8)) {
         void * v_360;
         val = 0xf;
-        v_360 = self_l->m_360;
-        void * v_350 = self_l->m_350;
-        if (sub_main_0036D4BC(*(void **)v_360, v_350, val, path, self_l->m_358, 0xc80) != 0) {
+        v_360 = self->m_360;
+        void * v_350 = self->m_350;
+        if (sub_main_0036D4BC(*(void **)v_360, v_350, val, path, self->m_358, 0xc80) != 0) {
             sub_main_0033A2A8(2);
-            self_l->m_354 = 6;
+            self->m_354 = 6;
             return 1;
         }
-    } else if (sub_main_0036D7AC(*(void **)self_l->m_360, self_l->m_350, 0xf, path) != 0) {
+    } else if (sub_main_0036D7AC(*(void **)self->m_360, self->m_350, 0xf, path) != 0) {
         sub_main_0033A2A8(2);
-        self_l->m_354 = 2;
+        self->m_354 = 2;
         return 1;
     }
     return 0;

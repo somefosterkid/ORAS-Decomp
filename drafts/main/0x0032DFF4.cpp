@@ -86,10 +86,12 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" s32 sub_main_0032E37C(u8 *);
 
+static __forceinline void Piece1(u8 *arg0, u32 temp_s0, s32 temp_r0, s32 temp_r1) { M2C_FIELD ( arg0 , u32 * , 0xFC ) = temp_s0 ; M2C_FIELD ( arg0 , s32 * , 0x108 ) = temp_r0 ; M2C_FIELD ( arg0 , s32 * , 0x104 ) = temp_r1 ; }
 extern "C" void sub_main_0032DFF4(u8 *arg0) {
     f32 var_s1;
     f32 var_s2;
     s32 temp_r0;
+    s32 temp_r0_c;
     s32 temp_r1;
     s32 temp_r2;
     s32 var_r0;
@@ -107,26 +109,25 @@ extern "C" void sub_main_0032DFF4(u8 *arg0) {
     temp_r2 = M2C_FIELD(arg0, s32 *, 0x38);
     temp_s0 = M2C_FIELD(arg0, u32 *, 0x14);
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x40);
+    temp_r0_c = temp_r0;
     M2C_FIELD(arg0, u8 *, 0x10C) = (u8) M2C_FIELD(arg0, u8 *, 0x2C);
     M2C_FIELD(arg0, s32 *, 0x100) = temp_r2;
-    M2C_FIELD(arg0, u32 *, 0xFC) = temp_s0;
-    M2C_FIELD(arg0, s32 *, 0x108) = temp_r0;
-    u8 * arg0_in = arg0;
-    s32 temp_r1_in = temp_r1;
-    M2C_FIELD(arg0_in, s32 *, 0x104) = temp_r1_in;
-    M2C_FIELD(arg0_in, u32 *, 0xF8) = temp_s1;
-    var_s2 = 4.888f;
+    Piece1(arg0, temp_s0, temp_r0_c, temp_r1);
+    M2C_FIELD(arg0, u32 *, 0xF8) = temp_s1;
+    f32 kept1 = 4.888f;
+    var_s2 = kept1;
     const int kHeld409C6A7F = 0x409C6A7F;
+    s32 v_30 = M2C_FIELD(arg0, s32 *, 0x30);
     if (M2C_BITWISE(s32, (f32) temp_s1) > kHeld409C6A7F) {
         var_s1 = (f32) temp_s1;
     } else {
-        var_s1 = 4.888f;
+        var_s1 = kept1;
     }
-    off40 = temp_r0 * 4;
+    off40 = temp_r0_c * 4;
     off3c = temp_r1 * 4;
     off38 = temp_r2 * 4;
-    var_r1 = (M2C_FIELD(arg0_in, s32 *, 0x30) + 0x1F) & ~0x1F;
-    count = (s32) M2C_FIELD(arg0_in, u8 *, 0x10D);
+    var_r1 = (v_30 + 0x1F) & ~0x1F;
+    count = (s32) M2C_FIELD(arg0, u8 *, 0x10D);
     span1 = (u32) (var_s1 * 0.20458265f) * 0x280;
     if (M2C_BITWISE(s32, (f32) temp_s0) > kHeld409C6A7F) {
         var_s2 = (f32) temp_s0;
@@ -140,12 +141,12 @@ extern "C" void sub_main_0032DFF4(u8 *arg0) {
             s32 b;
             s32 c;
             s32 d;
-            u8 *p4 = arg0_in + (var_r0 * 4);
+            u8 *p4 = arg0 + (var_r0 * 4);
             a = var_r1 + span1;
             M2C_FIELD(p4, s32 *, 0x44) = var_r1;
             b = a + span2;
             M2C_FIELD(p4, s32 *, 0x54) = a;
-            q = (s32 *) (arg0_in + (var_r0 * 8) + 0x64);
+            q = (s32 *) (arg0 + (var_r0 * 8) + 0x64);
             c = b + off38;
             q[0] = b;
             q[1] = c;
@@ -153,8 +154,8 @@ extern "C" void sub_main_0032DFF4(u8 *arg0) {
             M2C_FIELD(p4, s32 *, 0x84) = d;
             var_r0 += 1;
             var_r1 = d + off40;
-        } while ((s32) M2C_FIELD(arg0_in, u8 *, 0x10D) > var_r0);
+        } while ((s32) M2C_FIELD(arg0, u8 *, 0x10D) > var_r0);
     }
-    sub_main_0032E37C(arg0_in);
-    M2C_FIELD(arg0_in, s8 *, 0x10E) = 1;
+    sub_main_0032E37C(arg0);
+    M2C_FIELD(arg0, s8 *, 0x10E) = 1;
 }

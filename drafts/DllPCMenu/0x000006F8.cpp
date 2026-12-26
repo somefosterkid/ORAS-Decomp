@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllPCMenu:0x000006F8 sub_DllPCMenu_000006F8
 #include "types.h"
 
@@ -241,7 +242,7 @@ sw2_2:
     }
     var_r0 = temp_ip & 1;
     var_r1 = 0;
-    if (var_r0 <= 0U) {
+    if ((s32)var_r0 <= (s32)0U) {
         goto block_30;
     }
 loop_27:
@@ -387,7 +388,7 @@ sw2_4:
     M2C_FIELD(temp_r5, s32 *, 0x14) = (s32) M2C_FIELD((temp_r0_4 + (M2C_FIELD(temp_r0_4, u32 *, 0x70) * 8)), s32 *, 0x1C);
     temp_r4_7 = M2C_FIELD(temp_r5, u8 **, 0);
     temp_r4_7_c = temp_r4_7;
-    temp_r1_3 = M2C_FIELD((temp_r0_4 + (M2C_FIELD(temp_r0_4, u32 *, 0x70) * 8)), s32 *, 0x18);
+    { u32 c262_0 = M2C_FIELD(temp_r0_4, u32 *, 0x70); temp_r1_3 = M2C_FIELD((temp_r0_4 + (c262_0 * 8)), s32 *, 0x18); }
     var_r0_5 = 0;
 loop_67:
     if (M2C_FIELD(((s32 *)((u8 *)(&data_DllPCMenu_00003088) + (var_r0_5 * 4))), s32 *, 0) == temp_r1_3) {

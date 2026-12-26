@@ -238,7 +238,7 @@ extern "C" s32 sub_DllBattle_0000572C(u8 *arg0, u32 *arg1) {
             }
             temp_r6 = sp0 + (var_r8_2 * 8);
             M2C_FIELD(temp_r6, u8 **, 0) = var_r5;
-            M2C_FIELD(temp_r6, s32 *, 4) = 0;
+            s32 const &c0 = 0; M2C_FIELD(temp_r6, s32 *, 4) = c0;
             if (!(sub_DllBattle_0007A934(var_r5, 0xD) == 0)) {
                 temp_r7 = M2C_FIELD(var_r5, u8 *, 0x152);
                 temp_r7_c = temp_r7;

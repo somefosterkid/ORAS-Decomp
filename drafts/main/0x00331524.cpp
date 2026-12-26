@@ -26,11 +26,6 @@ extern "C" int * sub_main_001752C0(...);
 extern "C" uint sub_main_004BFF8C(...);
 typedef long long s64;
 typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-typedef s8  M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_LWL(expr) (expr)
@@ -73,14 +68,13 @@ typedef s64 M2C_UNK64;
 #define M2C_STORE_VBR(a)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
-static __forceinline bool Has(const Unk_Rec13_001752C0 &rec, uint id) {
-    return rec.m_C != '\0' && sub_main_0016B1A8(&rec, id) != 0;
+static __forceinline bool Has(const Unk_Rec13_001752C0 *rec, uint id) {
+    return rec->m_C != '\0' && sub_main_0016B1A8(rec, id) != 0;
 }
 extern "C" undefined4 sub_main_00331524(uint *param_1,char *param_2,undefined4 param_3,undefined4 param_4, undefined4 param_5)
 {
     uint *puVar1;
     uint uVar3;
-    int iVar4;
     uint *puVar5;
     uint i;
     Unk_Rec9_0016AEAC rec_50;
@@ -117,7 +111,7 @@ extern "C" undefined4 sub_main_00331524(uint *param_1,char *param_2,undefined4 p
     if (rec_50.m_8 != '\0') {
             sub_main_001752C0(&rec_40, uVar3, 1);
         for (i = 0; i < *puVar1; i = i + 1) {
-            if (!Has(rec_40, puVar5[1])) {
+            if (!Has(&rec_40, puVar5[1])) {
                 return 2;
             }
         }

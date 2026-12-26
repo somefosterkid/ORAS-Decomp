@@ -195,6 +195,13 @@ static __forceinline bool InsertAt(StreamPtrVector *v, StreamPtr *at, const Stre
     return true;
 }
 
+static __forceinline bool Ask1(u32 *pos, u32 end) {
+    if (*pos <= end) {
+        return true;
+    }
+    return false;
+}
+
 // reads one chunk header at *pos: finds or makes the stream of its id, lets it read, and files it by its index
 extern "C" int sub_DllTitle_00019A7C(Unk_DllTitle_this_000108B8 *self, const u8 *data, u32 *pos, u32 end)
 {
@@ -206,8 +213,9 @@ extern "C" int sub_DllTitle_00019A7C(Unk_DllTitle_this_000108B8 *self, const u8 
         Stream *made;
         if (sub_DllTitle_0000F8EC(data + *pos, &size, pos, end)) {
             if (id == 0) {
+                int ret = 0x100;
                 *pos += size;
-                return 0x100;
+                return ret;
             }
             StreamTree *chunks = &self->m_chunks;
             StreamTree::Node *chunk = chunks->Find(id);
@@ -217,7 +225,8 @@ extern "C" int sub_DllTitle_00019A7C(Unk_DllTitle_this_000108B8 *self, const u8 
                     return error;
                 }
                 chunk = Insert(chunks, MakePair(id, StreamPtr(self->m_1474, made))).first.m_node;
-                if (chunk == chunks->End()) {
+                if (chunk != chunks->End()) {
+                } else {
                     return 0x44;
                 }
             }
@@ -246,7 +255,10 @@ extern "C" int sub_DllTitle_00019A7C(Unk_DllTitle_this_000108B8 *self, const u8 
                     for (StreamMap::Iter it = range.first; it.m_node != range.second.m_node; ++it) {
                         if (it.m_node->m_value.second.m_ptr->m_buffer->m_68) {
                             if (self->m_message != 0) {
-                                self->m_message(data_DllTitle_0001E2D0, stream->m_index);
+                                const char *table3 = data_DllTitle_0001E2D0;
+                                const char *table2 = table3;
+                                const char *table1 = table2;
+                                self->m_message(table1, stream->m_index);
                             }
                             return 0x53;
                         }
@@ -279,14 +291,19 @@ extern "C" int sub_DllTitle_00019A7C(Unk_DllTitle_this_000108B8 *self, const u8 
                 if (!InsertAt(list_in, list_in->m_data + list_in->m_size, chunk->m_value.second)) {
                     return 0x44;
                 }
-                Erase(chunks, chunk);
+                StreamTree *chunks_in1 = chunks;
+                Erase(chunks_in1, chunk);
             }
             *pos += size;
-            if (*pos <= end) {
+            if (Ask1(pos, end)) {
                 return 0;
             }
+            Reset(self);
+        } else {
+            Reset(self);
         }
+    } else {
+        Reset(self);
     }
-    Reset(self);
     return 0x43;
 }

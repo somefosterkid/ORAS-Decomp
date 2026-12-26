@@ -48,8 +48,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -95,9 +93,8 @@ extern "C" s32 sub_DllPssMainMenu_000012C8(u8 *, int, int);
 
 
 extern "C" void sub_DllPssMainMenu_00000700(u8 *arg0) {
-    int kHeld4;
     if (sub_DllPssMainMenu_00000180() == 0) {
-        kHeld4 = 4;
+        s8 kHeld4 = 4;
         M2C_FIELD(arg0, s8 *, 0x24) = kHeld4;
         sub_DllPssMainMenu_000012C8(arg0, 0x14F, 3);
     } else if (sub_DllPssMainMenu_000001F8(M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), u8 **, 0x14), u8 **, 0x1C), s32 *, 0x14)) != 0) {
@@ -107,6 +104,7 @@ extern "C" void sub_DllPssMainMenu_00000700(u8 *arg0) {
         sub_DllPssMainMenu_000001C8(M2C_FIELD(arg0, s32 *, 4), 0);
         sub_DllPssMainMenu_000001E8(M2C_FIELD(arg0, s32 *, 0xB4), 8);
     } else {
+        u8 kHeld4 = 4;
         M2C_FIELD(arg0, s8 *, 0x24) = kHeld4;
         sub_DllPssMainMenu_000012C8(arg0, 0xD3, 3);
     }

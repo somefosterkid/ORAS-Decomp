@@ -103,6 +103,7 @@ extern s32 data_DllField_000FCF74;
 extern s32 data_DllField_000FCFC4;
 extern s32 data_DllField_00106EC4;
 
+static __forceinline void Part1(u8 *obj1, u8 *arg1_1) { M2C_FIELD ( obj1 , u8 * * , 0x74 ) = ( u8 * ) ( ( s32 * ) ( ( u8 * ) ( & data_DllField_00106EC4 ) + 0x44 ) ) ; M2C_FIELD ( ( obj1 + 0x74 ) , u8 * * , 4 ) = arg1_1 ; }
 extern "C" u8 *sub_DllField_00012820(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     int kHeld46;
     s32 *temp_ip;
@@ -111,21 +112,23 @@ extern "C" u8 *sub_DllField_00012820(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32
     temp_r2 = M2C_FIELD(arg1, s32 *, 0x10);
     temp_r0 = sub_DllField_00000298(arg0, arg1, temp_r2, temp_r2);
     M2C_FIELD(temp_r0, s32 **, 0) = &data_DllField_00106EC4;
-    M2C_FIELD(temp_r0, u8 **, 0x74) = (u8 *) ((s32 *)((u8 *)(&data_DllField_00106EC4) + 0x44));
-    M2C_FIELD((temp_r0 + 0x74), u8 **, 4) = arg1;
+    Part1(temp_r0, arg1);
     sub_DllField_000002A0(temp_r0, arg1, 0);
     s32 arg2_c = arg2;
     temp_ip = (s32 *)((u8 *)(&data_DllField_000FCFC4) - 0x14);
-    s32 * temp_ip_c = temp_ip;
-    if (arg3 == 0 || arg4 == 0) {
-        {
-            int k1 = 1;
-            const s32 &k = 1;
-            sub_DllField_000001F0(temp_r0, arg1, arg2_c, k1, temp_ip_c, k, &data_DllField_000FCFC4, 1, kHeld46, 1, 0, 8);
-        }
-    } else {
-        {
-            sub_DllField_00000848(temp_r0, arg1, arg2_c, 1, temp_ip_c, 1, &data_DllField_000FCFC4, 1, arg3, arg4, 1, 0);
+    {
+        u8 * arg1_in = arg1;
+        if (arg3 == 0 || arg4 == 0) {
+            {
+                int k1 = 1;
+                const s32 &k = 1;
+                u8 * temp_r0_in = temp_r0;
+                sub_DllField_000001F0(temp_r0_in, arg1_in, arg2_c, k1, temp_ip, k, &data_DllField_000FCFC4, 1, kHeld46, 1, 0, 8);
+            }
+        } else {
+            {
+                sub_DllField_00000848(temp_r0, arg1_in, arg2_c, 1, temp_ip, 1, &data_DllField_000FCFC4, 1, arg3, arg4, 1, 0);
+            }
         }
     }
     sub_DllField_000126CC(temp_r0);

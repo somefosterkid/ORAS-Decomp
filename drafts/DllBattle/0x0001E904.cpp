@@ -113,6 +113,11 @@ extern "C" s32 sub_DllBattle_000B521C(u8 *, u16);
 
 extern s32 data_DllBattle_001092B0;
 
+static inline bool Part_sub_DllBattle_0001E904(s32 temp_r0_4) {
+    if (!(temp_r0_4 & 0x40000000)) return false;
+    if (!(nw::ut::IsFlagBitOn<u32>(temp_r0_4, 0x20000000, 0x1D))) return false;
+    return true;
+}
 extern "C" s32 sub_DllBattle_0001E904(u8 *arg0, u8 *arg1) {
     s32 sp4;
     s32 sp8;
@@ -149,9 +154,10 @@ extern "C" s32 sub_DllBattle_0001E904(u8 *arg0, u8 *arg1) {
             }
             temp_r0_2 = arg0 + 0x4000;
             u8 *slot = temp_r0_2 + 0x37C;
-            temp_sb = sub_DllBattle_00070FD0(slot);
+    u8 *slot_s = slot;
+            { s32 rc = sub_DllBattle_00070FD0(slot); temp_sb = rc; }
             temp_sb_c = temp_sb;
-            temp_r0_3 = M2C_FIELD(arg1, s32 *, 0) << 0x13;
+            { u32 rc = M2C_FIELD(arg1, s32 *, 0) << 0x13; temp_r0_3 = rc; }
             u32 sl = temp_r0_3 >> 0x1B;
             sub_DllBattle_000718D0(temp_r0_3);
             sub_DllBattle_0007126C(2, M2C_FIELD(temp_r6_3, u8 *, 0x19));
@@ -175,11 +181,14 @@ extern "C" s32 sub_DllBattle_0001E904(u8 *arg0, u8 *arg1) {
             }
             sub_DllBattle_000715CC(var_r0);
             temp_r0_4 = M2C_FIELD(arg0, s32 *, 0x437C);
-            if ((temp_r0_4 & 0x40000000) && (nw::ut::IsFlagBitOn<u32>(temp_r0_4, 0x20000000, 0x1D))) {
+            if (Part_sub_DllBattle_0001E904(temp_r0_4)) {
                 var_r7 = 1;
                 sub_DllBattle_0006B6FC(M2C_FIELD(arg0, s32 *, 0xC), sp8_in, 0x49, M2C_FIELD(arg1, u8 *, 4), sub_DllBattle_00000810(M2C_FIELD(arg1, u16 *, 6)));
             }
-            { s32 *at_3 = &M2C_FIELD(slot, s32 *, 0); *at_3 = temp_sb_c; }
+            {
+                s32 *at_3 = &M2C_FIELD(slot_s, s32 *, 0);
+                *at_3 = temp_sb_c;
+            }
             sub_DllBattle_000AED50(sp4);
             if ((M2C_FIELD(arg1, u8 *, 5) != 0) && (sub_DllBattle_00000810(M2C_FIELD(arg1, u16 *, 6)) != 0)) {
                 {

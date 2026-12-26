@@ -111,35 +111,34 @@ static __forceinline void Step1(u8 *arg0, void *arg1, s32 var_r0, u32 temp_r6) {
         M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x20) + ((temp_r2 * 4) + 0x14)), s32 *, 0) = var_r0;
     }
 }
-extern "C" u8 *sub_main_00347AEC(u8 *arg0, void *arg1, u8 *arg2) {
+extern "C" u8 *sub_main_00347AEC(u8 *arg0, s32 arg3, void *arg1, u8 *arg2) {
+    u8 * h0 = arg0;
     s32 temp_ip;
     void *temp_r0;
     s32 temp_r3;
     s32 var_r0;
-    u32 temp_r6;
     u32 var_r4;
     M2C_FIELD(arg0, s32 **, 0) = &data_005DD064;
     temp_r3 = M2C_FIELD(arg2, s32 *, 0x10);
     temp_ip = M2C_FIELD((arg2 + 0x10), s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg2, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    u8 *arg0_s10 = arg0 + 0x10;
-    M2C_FIELD(arg0_s10, s32 *, 0x0) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg2, s32 *, 4);
-    s32 v_0 = M2C_FIELD(arg2, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) v_0;
+    { s32 *g_18 = &M2C_FIELD(arg2, s32 *, 0x18); { s32 *g_1c = &M2C_FIELD(arg0, s32 *, 0x1C); (*g_1c) = (s32) g_18[0];
+    g_18[2] = 0;
+    M2C_FIELD(arg0 + 0x10, s32 *, 0x0) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
+    s32 h1 = (s32) M2C_FIELD(arg2, s32 *, 12);
+    M2C_FIELD(h0, s32 *, 0xC) = h1;
+    M2C_FIELD(arg0, s32 *, 8) = h1;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg2, s32 *, 0);
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
     M2C_FIELD((arg0 + 0x24), s32 *, 4) = -1;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, s32 *, 0x14) = temp_r3;
     M2C_FIELD((arg0 + 0x14), s32 *, 4) = temp_ip;
-    temp_r6 = temp_r3 * temp_ip;
     M2C_FIELD(arg0, s8 *, 0x30) = 0;
     M2C_FIELD(arg0, s8 *, 0x31) = 0;
     M2C_FIELD(arg0, s8 *, 0x33) = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    Step1(arg0, arg1, var_r0, temp_r6);
-    return arg0;
+    Step1(arg0, arg1, var_r0, ((u32) (temp_r3 * temp_ip)));
+    return arg0; }
+}
 }

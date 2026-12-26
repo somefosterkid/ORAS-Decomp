@@ -42,7 +42,8 @@ extern "C" void sub_DllCommendation_00000AE4(u8 *param_1,int param_2,undefined4 
     iStack_34 = param_1;
     auStack_48[7] = param_3;
     auStack_48[8] = param_4;
-    sub_DllCommendation_000001F8 (*(undefined4 *)(param_1 + 0x5c),0,*(undefined4 *)(iVar6 + param_2 * 0x14),1);
+    undefined4 held1 = *(undefined4 *)(param_1 + 0x5c);
+    sub_DllCommendation_000001F8 (held1,0,*(undefined4 *)(iVar6 + param_2 * 0x14),1);
     iVar1 = sub_DllCommendation_000002A0(auStack_48[7]);
     auStack_50[0] = 1;
     if (!(iVar1 != 0)) {

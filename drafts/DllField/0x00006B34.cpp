@@ -117,7 +117,6 @@ extern "C" s32 sub_DllField_00006B34(u8 *arg0) {
     s8 var_r1;
     s8 var_r2;
     u8 *temp_r0;
-    u8 *temp_sb;
     u8 *var_r0;
     u8 *var_r0_2;
     u8 *var_r0_3;
@@ -144,7 +143,7 @@ extern "C" s32 sub_DllField_00006B34(u8 *arg0) {
     M2C_FIELD(arg0, u8 **, 0x5C) = var_r0_3;
     var_r0_4 = sub_DllField_000001F8(0x98, M2C_FIELD(arg0, s32 *, 0x28));
     if (var_r0_4 != 0) {
-        temp_sb = arg0 + 0x24;
+        u8 * temp_sb = arg0 + 0x24;
         {
             u8 * *g_1c = &M2C_FIELD(arg0, u8 **, 0x1C);
             u8 *cfg = (*g_1c);
@@ -171,8 +170,7 @@ extern "C" s32 sub_DllField_00006B34(u8 *arg0) {
             M2C_FIELD(temp_r0, u8 *, 0x8D) = 0;
             M2C_FIELD(temp_r0, u8 *, 0x8E) = 1;
             M2C_FIELD(temp_r0, s32 *, 0x90) = 0;
-            s32 temp_r7 = (s32) (pair >> 32);
-            if (temp_r7 == 0) {
+            if ((s32) (pair >> 32) == 0) {
                 var_r2 = 1;
             } else {
                 var_r2 = 0;

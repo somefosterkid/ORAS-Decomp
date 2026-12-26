@@ -197,14 +197,15 @@ loop_18:
         var_r4_2 = (var_r4_2 + (var_r3 * 6)) - 6;
     }
     temp_r3 = M2C_FIELD(arg0, s32 *, 8);
+    s32 temp_r3_s = temp_r3;
     temp_r2 = var_r4_2 * 4;
     if (temp_r3 != 0) {
-        if ((u32) (temp_r3 + temp_r2) > (u32) M2C_FIELD(arg0, u32 *, 4)) {
+        if ((u32) (temp_r3_s + temp_r2) > (u32) M2C_FIELD(arg0, u32 *, 4)) {
             return temp_r2;
         }
 block_22:
-        if (temp_r3 != 0) {
-            M2C_FIELD(arg0, s32 *, 8) = (s32) (temp_r2 + temp_r3);
+        if (temp_r3_s != 0) {
+            M2C_FIELD(arg0, s32 *, 8) = (s32) (temp_r2 + temp_r3_s);
             return temp_r2;
         }
     } else {

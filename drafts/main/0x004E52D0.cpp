@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x004E52D0 sub_main_004E52D0
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -103,7 +104,7 @@ extern "C" s32 sub_main_004E52D0(u8 *arg0) {
     u16 temp_r0;
     u16 temp_r4_2;
     u16 temp_r5;
-    u32 temp_r1;
+    s8 temp_r1;
     u8 *temp_r4;
     u8 *temp_r5_2;
     temp_r4 = M2C_FIELD(arg0, u8 **, 0);

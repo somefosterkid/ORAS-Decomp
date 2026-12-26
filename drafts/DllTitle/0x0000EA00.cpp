@@ -58,11 +58,14 @@ extern "C" s32 sub_DllTitle_0000EA00(Unk_DllTitle_0000EA00_Ring* ring, u32 fallb
     }
     if (((u32) (ring->m_countC)) != 0) {
         u8* data = ring->m_data4;
-        u32 oldCapacity = ring->m_capacity8;
+        u32* p_capacity832 = &ring->m_capacity8;
+        u32 oldCapacity = (*p_capacity832);
         u8* first = data + ((u32) (ring->m_start10));
         u8 *first_in1 = first;
+        u8 * first_in = first;
         if (((u32) (ring->m_start10)) + ((u32) (ring->m_countC)) <= oldCapacity) {
-            CopyRange(buffer + offset, first, first_in1 + ((u32) (ring->m_countC)));
+            u32 val = ((u32) (ring->m_countC));
+            CopyRange(buffer + offset, first_in, first_in1 + val);
         } else {
             u32 head = oldCapacity - ((u32) (ring->m_start10));
             u32 tail = ((u32) (ring->m_countC)) - head;

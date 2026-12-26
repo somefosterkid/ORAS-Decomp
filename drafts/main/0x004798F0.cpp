@@ -82,7 +82,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_00126174(u8 **, s32 b, s32 c);
+extern "C" s32 sub_00126174(...);
 extern "C" s32 sub_main_0010018C(...);
 extern "C" u8 **sub_main_001235A8(u32 size, void* heap);
 extern "C" s32 sub_main_0012FC88(...);
@@ -150,6 +150,7 @@ extern "C" s32 sub_main_004798F0(u8 *arg0) {
     u8 *temp_r5_3;
     u8 *temp_r5_4;
     u8 *temp_r5_5;
+    u8 *arg0_s108 = arg0 + 0x108;
     if (!(M2C_FIELD(arg0, u8 **, 0) == 0)) {
         var_r0 = sub_main_004C7224(M2C_FIELD(arg0, s32 *, 0x10), arg0 + 0x104);
         if (var_r0 == 0) {
@@ -165,7 +166,7 @@ extern "C" s32 sub_main_004798F0(u8 *arg0) {
     goto block_29;
 block_5:
     {
-        s32 *at_0 = &M2C_FIELD(arg0, s32 *, 0x108);
+        s32 *at_0 = &M2C_FIELD(arg0_s108, s32 *, 0x0);
         *at_0 = (s32) M2C_FIELD(arg0, s32 *, 0x104);
     }
     var_r0_2 = sub_main_001235A8(0x4C, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), void **, 4));
@@ -296,15 +297,15 @@ block_29:
         var_r0 = 1;
         return var_r0;
 block_31:
-        sub_00126174(M2C_FIELD(arg0, u8 ***, 0x110), 0, 0);
+        sub_00126174(M2C_FIELD(arg0, u8 ***, 0x110));
         sub_00126174(0, 0, 0);
         continue;
 block_32:
-        sub_00126174(M2C_FIELD(temp_r5, u8 ***, 0x118), 0, 0);
+        sub_00126174(M2C_FIELD(temp_r5, u8 ***, 0x118));
         sub_00126174(0, 0, 0);
         goto block_17;
 block_33:
-        sub_00126174(M2C_FIELD(temp_r5_2, u8 ***, 0x128), 0, 0);
+        sub_00126174(M2C_FIELD(temp_r5_2, u8 ***, 0x128));
         sub_00126174(0, 0, 0);
         goto block_25;
     }

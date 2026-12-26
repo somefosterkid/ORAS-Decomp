@@ -17,6 +17,15 @@ template <class T, class U> static inline T M2C_bitcast(U x) {
 
 //! 0x0056B238 sub_main_0056B238
 static __forceinline f32 Value1(f32 val_1, f32 m0_1) { f32 r = val_1 + m0_1; return r; }
+static inline void Part_sub_main_0056B238(u8 *arg1_l, u8 *arg0_l, f32 *at1, f32 m0, f32 m1, f32 m2) {
+    f32 r0 = Value1(M2C_FIELD(arg1_l, f32 *, 0), m0);
+    f32 r1 = *at1 + m1;
+    f32 r2 = M2C_FIELD(arg1_l, f32 *, 8) + m2;
+    f32 r0_t98 = r0;
+    M2C_FIELD(arg0_l, f32 *, 0) = r0_t98;
+    M2C_FIELD(arg0_l, f32 *, 4) = r1;
+    M2C_FIELD(arg0_l, f32 *, 8) = r2;
+}
 extern "C" void sub_main_0056B238(u8 *arg0, u8 *arg1, u8 *arg2, f32 arg_s0) {
     f32 arg_s0_l = arg_s0;
     u8 * arg2_l = arg2;
@@ -37,11 +46,5 @@ extern "C" void sub_main_0056B238(u8 *arg0, u8 *arg1, u8 *arg2, f32 arg_s0) {
     f32 m0 = d0 * arg_s0_l;
     f32 m1 = d1 * arg_s0_l;
     f32 m2 = d2 * arg_s0_l;
-    f32 r0 = Value1(M2C_FIELD(arg1_l, f32 *, 0), m0);
-    f32 r1 = *at1 + m1;
-    f32 r2 = M2C_FIELD(arg1_l, f32 *, 8) + m2;
-    f32 r0_t98 = r0;
-    M2C_FIELD(arg0_l, f32 *, 0) = r0_t98;
-    M2C_FIELD(arg0_l, f32 *, 4) = r1;
-    M2C_FIELD(arg0_l, f32 *, 8) = r2;
+    Part_sub_main_0056B238(arg1_l, arg0_l, at1, m0, m1, m2);
 }

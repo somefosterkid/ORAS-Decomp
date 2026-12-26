@@ -2,7 +2,7 @@
 //! DllStatus:0x0000D8BC _ZN18Unk_DllStatus_Page10UpdateD8BCEv
 #include "DllStatus/Unk_DllStatus_PageItems.h"
 
-static inline void SetState(Unk_DllStatus_Page* p, Unk_DllStatus_PageNext n)
+static inline void SetState(Unk_DllStatus_PageNext n, Unk_DllStatus_Page* p)
 {
     p->m_34 = 0;
     p->m_2C = n;
@@ -11,15 +11,15 @@ static inline void SetState(Unk_DllStatus_Page* p, Unk_DllStatus_PageNext n)
 s32 Unk_DllStatus_Page::UpdateD8BC()
 {
     s32 a;
-            s32 pos;
+    s32 pos;
     switch (m_34) {
     case 0:
         sub_0033CC94(m_28, sub_004C6594(m_1C, 0), 0x71);
         {
             void* m = data_DllStatus_00015530[3];
             s32 r_ = sub_004C6944(sub_004C6588(m_1C), 0);
-            s32 value = r_;
             sub_00139A34(m, 0x34, r_);
+            s32 value = r_;
             sub_00362AEC(m_28, value);
         }
         sub_0033CC58(m_28, m_24);
@@ -91,7 +91,7 @@ s32 Unk_DllStatus_Page::UpdateD8BC()
             if (m_1C->m_80[item] != 0) {
                 s32 item_in = item;
                 if (cur == item_in && m_24 != 0) {
-                    SetState(this, data_DllStatus_00010000[12]);
+                    SetState(data_DllStatus_00010000[12], this);
                     ShowItems(m_1C, 1, 0x4C);
                     SetHeld(m_1C, m_1C->m_88);
                 } else {
@@ -103,8 +103,7 @@ s32 Unk_DllStatus_Page::UpdateD8BC()
         }
         if (sub_004C5464(m_1C->m_18) && m_24 != 0) {
             s32 item = ReleasedItem(m_1C);
-            s32 rhs = m_1C->m_88;
-            if (item == rhs) {
+            if (item == ((s32) (m_1C->m_88))) {
                 SetHeld(m_1C, item);
                 ShowItems(m_1C, 1, 0x4C);
                 m_1C->m_9C = 0;
@@ -127,7 +126,7 @@ s32 Unk_DllStatus_Page::UpdateD8BC()
             m_22 = m_1C->m_80[cur];
             sub_0034B2E8(m_1C->m_18, cur);
             if (m_24 != 0) {
-                SetState(this, data_DllStatus_00010000[12]);
+                SetState(data_DllStatus_00010000[12], this);
                 ShowItems(m_1C, 1, 0x4C);
                 SetHeld(m_1C, cur);
             }

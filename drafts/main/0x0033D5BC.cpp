@@ -88,7 +88,7 @@ extern "C" u8 *sub_main_0033E184(s32, s32, int, int);
 extern s32 data_005DCC80;
 
 static __forceinline void SetPair(u8 **d, u8 *a, u8 *b) { d[0] = a; d[1] = b; }
-extern "C" void sub_main_0033D5BC(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" u8 *sub_main_0033D5BC(s32 arg0, s32 arg1, s32 arg2) {
     u8 *temp_r0;
 
     temp_r0 = sub_main_0033E184(arg0, arg1, 0, 0);
@@ -97,4 +97,5 @@ extern "C" void sub_main_0033D5BC(s32 arg0, s32 arg1, s32 arg2) {
   SetPair((u8 **)(temp_r0 + 0x74), (u8 *)((u8 *)(&data_005DCC80) + 0x44), 0);
     { s32 *at_3 = &M2C_FIELD((temp_r0 + 0x74), s32 *, 4); *at_3 = 0; }
     M2C_FIELD(temp_r0, u8 **, 0x14) = (u8 *) (temp_r0 + 0x74);
+    return temp_r0;
 }

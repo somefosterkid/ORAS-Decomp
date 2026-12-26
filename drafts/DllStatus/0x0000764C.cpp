@@ -120,13 +120,14 @@ extern "C" void sub_DllStatus_0000764C(u8 *arg0) {
     u8 *temp_r4;
     var_r5 = 0;
     M2C_FIELD(arg0, u8 *, 0x40) = 0U;
+    int kHeld2 = 2;
     do {
         temp_r4 = M2C_FIELD((arg0 + (var_r5 * 4)), u8 **, 0x28);
         temp_r0 = M2C_FIELD(temp_r4, u8 *, 0xD);
         switch (temp_r0) {
             case 0:
             if (M2C_FIELD(temp_r4, u8 *, 0xC) != true) break;
-            SetState(temp_r4, 2);
+            SetState(temp_r4, kHeld2);
             sub_DllStatus_000007C0(M2C_FIELD(temp_r4, s32 *, 4), M2C_FIELD(temp_r4, s32 *, 8), M2C_FIELD(temp_r4, s32 *, 0x10), 1, 1);
             break;
             case 2:
@@ -170,7 +171,7 @@ block_21:
                 temp_r0_3 = 1 << var_r4;
                 M2C_FIELD(arg0, s32 *, 0x44) = (s32) ((temp_r1 & ~temp_r0_3) | (temp_r0_3 & ~(temp_r1 & temp_r0_3)));
                 sub_DllStatus_000006A8((u8) M2C_FIELD(arg0, s32 *, 0x44), sub_DllStatus_00000200(arg0 + 8, 0), &data_DllStatus_00010C04);
-                M2C_FIELD(arg0, u8 *, 0x40) = 2U;
+                M2C_FIELD(arg0, u8 *, 0x40) = kHeld2;
                 s32 afret0 = sub_DllStatus_00000200(arg0 + 8, 0);
                 sub_DllStatus_000002B8(afret0);
                 return;

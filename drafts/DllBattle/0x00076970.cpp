@@ -142,7 +142,7 @@ loop_10:
         var_r3 += 1;
     }
     var_r0 += 2;
-    var_r2 = Step1(arg2, var_r2, var_r0);
+    if (M2C_FIELD(var_r0, u8 *, 0) == arg2) { var_r2 += 1; }
     var_r1 -= 1;
     if (var_r1 != 0) {
         goto loop_10;
@@ -164,7 +164,7 @@ loop_19:
     if (!(var_r5 <= var_r4_2)) {
         u32 rhs = (u32) (u8) var_r5;
         if (!((u32) M2C_FIELD(arg1, u8 *, 0x18) <= rhs)) {
-            var_r0_2 = M2C_FIELD((arg1 + ((u8) var_r5 * 4)), s32 **, 0);
+            var_r0_2 = M2C_FIELD((arg1 + (rhs * 4)), s32 **, 0);
         } else {
             var_r0_2 = 0;
         }
@@ -179,7 +179,8 @@ loop_19:
         }
         var_r0_4 = M2C_FIELD(var_r7, s32 *, 0);
 block_31:
-        if (var_r0_4 == M2C_FIELD(arg0, s32 *, 0x7C8)) {
+        s32 c7c8 = M2C_FIELD(arg0, s32 *, 0x7C8);
+        if (var_r0_4 == c7c8) {
             goto block_34;
         }
         s32 const &c0 = 0;
@@ -194,7 +195,8 @@ block_34:
     }
 block_35:
     var_r0_5 = 0;
-    if (!((s32) M2C_FIELD(arg1, u8 *, 0x18) <= 0)) {
+    s32 held1 = M2C_FIELD(arg1, u8 *, 0x18);
+    if (!((s32) held1 <= 0)) {
 loop_36:
         var_r0_5 += 1;
         if ((s32) M2C_FIELD(arg1, u8 *, 0x18) > var_r0_5) {

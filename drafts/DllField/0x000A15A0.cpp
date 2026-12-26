@@ -89,7 +89,7 @@ extern "C" void sub_DllField_000A15A0(int *param_1,undefined4 param_2,Unk_main_v
   *(void * *)param_1 = obj;
   uVar4 = 0;
   do {
-    uVar3 = sub_DllField_00000F80(param_5,*(undefined4 *)(uVar4 * 4 + 0x400F283C));
+    uVar3 = sub_DllField_00000F80(param_5,((undefined4 *)&data_DllField_000F283C)[uVar4]);
     
     
     iVar2 = sub_DllField_00001A40((int)((Unk_DllField_Elem4C *)*param_1 + uVar4),param_3,param_4,uVar3,0,1);

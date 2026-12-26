@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllSequence:0x00013770 sub_DllSequence_00013770
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -93,52 +94,49 @@ extern "C" s32 sub_DllSequence_00000BF8(s32);
 
 
 extern "C" s32 sub_DllSequence_00013770(Unk_DllSequence_flow_00013770_A0 *self) {
-    Unk_DllSequence_flow_00013770_A0 *self_s = self;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r7;
-    s32 var_r5;
-    Unk_DllSequence_flow_00013770_A0 *temp_r6;
-    void *temp_r8;
-
-    var_r5 = 0;
+    s32 var_r5 = 0;
     sub_DllSequence_00000BD0();
-    temp_r8 = sub_DllSequence_00000BE0(sub_DllSequence_00000BD8(), 0U);
+    void *temp_r8 = sub_DllSequence_00000BE0(sub_DllSequence_00000BD8(), 0U);
     sub_DllSequence_00000BD0();
-    temp_r7 = sub_DllSequence_00000BE8(sub_DllSequence_00000BD8(), 0);
+    s32 temp_r7 = sub_DllSequence_00000BE8(sub_DllSequence_00000BD8(), 0);
     s32 *count = &M2C_FIELD(((Unk_DllSequence_flow_00013770_A0 *)((u8 *)(self) + 0x1800)), s32 *, 0x2C);
-    temp_r0 = (*count);
-    switch (temp_r0) {                              /* irregular */
+    s32 temp_r0 = (*count);
+    switch (temp_r0) {
     case 1:
         if (sub_DllSequence_00000BF0((u8 *)temp_r8, 0x10, 0) == 0) {
-            goto block_19;
+            var_r5 = 1;
+        } else {
+            (*count) = -1;
         }
-        goto block_18;
+        break;
     case 2:
         if (sub_DllSequence_00000BF0((u8 *)temp_r8, 0x20, 0) == 0) {
-            goto block_19;
+            var_r5 = 1;
+        } else {
+            (*count) = -1;
         }
-        goto block_18;
+        break;
     case 3:
-        if ((sub_DllSequence_00000BF0((u8 *)temp_r8, 0x10, 0) == 0) && (sub_DllSequence_00000BF0((u8 *)temp_r8, 0x20, 0) == 0) && (sub_DllSequence_00000BF8(temp_r7) == 0)) {
-            goto block_19;
+        if (sub_DllSequence_00000BF0((u8 *)temp_r8, 0x10, 0) == 0 && sub_DllSequence_00000BF0((u8 *)temp_r8, 0x20, 0) == 0 && sub_DllSequence_00000BF8(temp_r7) == 0) {
+            var_r5 = 1;
+        } else {
+            (*count) = -1;
         }
-        goto block_18;
-    case 4:
-        temp_r6 = (Unk_DllSequence_flow_00013770_A0 *)((u8 *)(self_s) + 0x1000);
-        temp_r0_2 = M2C_FIELD(temp_r6, s32 *, 0x830) + 1;
+        break;
+    case 4: {
+        Unk_DllSequence_flow_00013770_A0 *temp_r6 = (Unk_DllSequence_flow_00013770_A0 *)((u8 *)(self) + 0x1000);
+        s32 temp_r0_2 = M2C_FIELD(temp_r6, s32 *, 0x830) + 1;
         M2C_FIELD(temp_r6, s32 *, 0x830) = temp_r0_2;
         if (temp_r0_2 > 0xE10) {
             (*count) = -1;
         }
-        if ((sub_DllSequence_00000BF0((u8 *)temp_r8, 0x10, 0) != 0) || (sub_DllSequence_00000BF0((u8 *)temp_r8, 0x20, 0) != 0) || (sub_DllSequence_00000BF8(temp_r7) != 0)) {
-block_18:
+        if (sub_DllSequence_00000BF0((u8 *)temp_r8, 0x10, 0) != 0 || sub_DllSequence_00000BF0((u8 *)temp_r8, 0x20, 0) != 0 || sub_DllSequence_00000BF8(temp_r7) != 0) {
             (*count) = -1;
         } else {
-block_19:
             var_r5 = 1;
         }
         break;
+    }
     }
     return var_r5;
 }

@@ -30,8 +30,8 @@ extern "C" undefined4 sub_DllBattle_0007FA48(int param_1,int param_2,int param_3
     int iVar5;
     uint uVar6;
     uVar2 = sub_DllBattle_00062210(param_1, param_2);
-    pUVar3 = (Unk_DllBattle_PokeParam *)sub_DllBattle_00076BF0(*(undefined4 *)(param_1 + 8),uVar2);
-    uVar4 = sub_DllBattle_0007A934(pUVar3,0xd);
+    { Unk_DllBattle_PokeParam * rc = (Unk_DllBattle_PokeParam *)sub_DllBattle_00076BF0(*(undefined4 *)(param_1 + 8),uVar2); pUVar3 = rc; }
+    { uint rc = sub_DllBattle_0007A934(pUVar3,0xd); uVar4 = rc; }
     if (uVar4 != 0) {
         uVar4 = (uint)pUVar3->m_152;
         switch (param_2) {
@@ -41,7 +41,7 @@ extern "C" undefined4 sub_DllBattle_0007FA48(int param_1,int param_2,int param_3
                 if ((uint)pUVar3->m_152 <= (uVar6 & 0xff)) {
                     sub_DllBattle_000003A8(0, 0, 0);
                 }
-                iVar5 = sub_DllBattle_000004A0 (pUVar3->m_116[uVar6].m_6,0x1c);
+                { int rc = sub_DllBattle_000004A0 (pUVar3->m_116[uVar6].m_6,0x1c); iVar5 = rc; }
                 if (iVar5 == param_3) {
                     return 1;
                 }

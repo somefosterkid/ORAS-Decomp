@@ -49,7 +49,7 @@ extern "C" s32 sub_DllBag_0000D590(Unk_DllBag_D590_Self *self) {
                 item = sub_DllBag_0000A7BC(self);
                 if (item == 0) {
                     s32 kept = 0;
-sub_DllBag_00000218(0, 0, kept);
+                    sub_DllBag_00000218(0, 0, kept);
                     p->m_0->m_40 = 0;
                     p->m_0->m_42 = 0;
                     p->m_3c = 0x4d;
@@ -68,7 +68,6 @@ sub_DllBag_00000218(0, 0, kept);
                 rec.m_0 = flow->m_4c.m_0;
                 rec.m_2 = flow->m_4c.m_2;
                 sub_DllBag_0000C178(flow->m_0, flow->m_10, &rec, self->m_5c, part->m_30 != 0, 1);
-                return 0x4a;
             }
         case 1:
         case 2:

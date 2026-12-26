@@ -54,6 +54,8 @@ static __forceinline void InitRequest(Unk_TakiRequest *request)
 
 extern "C" s32 sub_DllFieldEventTakinobori_000003A8(Unk_TakinoboriClimb *self)
 {
+    f32 h3 = 1.0f;
+    f32 h0 = 0.0f;
     switch (self->m_1c) {
     case 0:
         if (sub_DllFieldEventTakinobori_00001A84(self) == 1) {
@@ -87,9 +89,10 @@ extern "C" s32 sub_DllFieldEventTakinobori_000003A8(Unk_TakinoboriClimb *self)
         }
         break;
     case 2:
+        s32 h4 = sub_DllFieldEventTakinobori_000001B8(self->m_18)->m_10;
         {
             s32 kept = 1;
-            sub_DllFieldEventTakinobori_000001C0(self->m_20, MotionA(sub_DllFieldEventTakinobori_000001B8(self->m_18)->m_10, kept, self->m_a2), kept, 0.0f);
+            sub_DllFieldEventTakinobori_000001C0(self->m_20, MotionA(h4, kept, self->m_a2), kept, 0.0f);
             sub_DllFieldEventTakinobori_000001C0(self->m_24, data_DllFieldEventTakinobori_0000303D[1][self->m_a2], kept, 0.0f);
             Unk_TakiVec3 pos;
             sub_DllFieldEventTakinobori_00000198(&self->m_54->m_6c0, &pos);
@@ -97,7 +100,7 @@ extern "C" s32 sub_DllFieldEventTakinobori_000003A8(Unk_TakinoboriClimb *self)
             self->m_98->m_38 = pos;
             self->m_74[0]->vf18(kept);
             self->m_74[0]->vf53(0, 1.0f);
-            self->m_74[0]->vf53(1, 1.0f);
+            self->m_74[0]->vf53(1, h3);
             sub_DllFieldEventTakinobori_000001D0(0xA001A, 0, -1, 0);
             self->m_1c++;
             break;
@@ -111,16 +114,18 @@ extern "C" s32 sub_DllFieldEventTakinobori_000003A8(Unk_TakinoboriClimb *self)
             sub_DllFieldEventTakinobori_00000198(&self->m_54->m_6c0, arg1_1);
             {
                 Unk_TakiHit hit;
-                Unk_TakiVec3 * r_ = sub_DllFieldEventTakinobori_000001D8(&hit, self->m_18->m_10c->m_7c, self->m_18->m_10c);
+                Unk_TakiHeap * h1 = self->m_18->m_10c;
+                Unk_TakiVec3 * r_ = sub_DllFieldEventTakinobori_000001D8(&hit, h1->m_7c, h1);
                 pos.y += offset;
                 sub_DllFieldEventTakinobori_000001E0(&hit, r_);
                 sub_DllFieldEventTakinobori_000001E8(self->m_50, &hit);
                 sub_DllFieldEventTakinobori_000001F0(self->m_50);
             }
             {
+                f32 h2 = 30.0f;
                 Unk_TakiVec3 actorPos;
                 sub_DllFieldEventTakinobori_00000198(&self->m_54->m_6c0, &actorPos);
-                actorPos.y += 30.0f;
+                actorPos.y += h2;
                 self->m_98->m_38 = actorPos;
             }
             Unk_TakiVec3 end;
@@ -142,7 +147,7 @@ extern "C" s32 sub_DllFieldEventTakinobori_000003A8(Unk_TakinoboriClimb *self)
     case 4:
         sub_DllFieldEventTakinobori_000014E8(self);
         sub_DllFieldEventTakinobori_000001C0(self->m_20, MotionA(sub_DllFieldEventTakinobori_000001B8(self->m_18)->m_10, 3, self->m_a2), 0, 0.0f);
-        sub_DllFieldEventTakinobori_000001C0(self->m_24, data_DllFieldEventTakinobori_0000303D[3][self->m_a2], 0, 0.0f);
+        sub_DllFieldEventTakinobori_000001C0(self->m_24, data_DllFieldEventTakinobori_0000303D[3][self->m_a2], 0, h0);
         sub_DllFieldEventTakinobori_00000200(data_DllFieldEventTakinobori_00003054[self->m_a2]);
         sub_DllFieldEventTakinobori_00000208(self->m_98, 0x19);
         self->m_1c++;
@@ -163,7 +168,7 @@ extern "C" s32 sub_DllFieldEventTakinobori_000003A8(Unk_TakinoboriClimb *self)
                 Unk_TakiVec3 pos;
                 pos.x = self->m_44.x + t * (self->m_2c.x - self->m_44.x);
                 pos.y = self->m_44.y + t * (self->m_2c.y - self->m_44.y);
-                pos.z = self->m_44.z + t * (self->m_2c.z - self->m_44.z);
+                pos.z = self->m_44.z + (self->m_2c.z - self->m_44.z) * t;
                 sub_DllFieldEventTakinobori_000001E0(&hit, &pos);
                 sub_DllFieldEventTakinobori_000001E8(self->m_50, &hit);
                 sub_DllFieldEventTakinobori_000001F0(self->m_50);

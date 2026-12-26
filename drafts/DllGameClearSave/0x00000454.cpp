@@ -111,7 +111,8 @@ static __forceinline s32 Result(Unk_DllGameClearSave_vtable_000010C4 *arg0, u8 *
         return 1;
     case 1:
         sub_DllGameClearSave_000001D0(M2C_FIELD(q, s32 *, 0x18));
-        return 0;
+s32 kept = 0;
+        return  kept;
     default:
         return 2;
     }
@@ -120,36 +121,39 @@ extern "C" s32 sub_DllGameClearSave_00000454(Unk_DllGameClearSave_vtable_000010C
     switch (arg0->m_40) {
     case 0:
         arg0->m_40 = 1U;
-    case 1: {
-        sub_DllGameClearSave_0000085C(M2C_FIELD(((u8 *)arg0), u8 **, 0x38), 0x10, 0);
-        u8 *p = M2C_FIELD(sub_DllGameClearSave_000001A0(((u8 *)arg0)), u8 **, 0x1C);
-        sub_DllGameClearSave_000001A8(M2C_FIELD(p, s32 *, 0) + 0x1C800 + 0xD4, 1);
-        sub_DllGameClearSave_000001B0(M2C_FIELD(p, s32 *, 0x18));
-        sub_DllGameClearSave_000001B8(M2C_FIELD(p, s32 *, 0x18), M2C_FIELD(p, s32 *, 0) + 0xEB0);
-        sub_DllGameClearSave_000001C0(p, M2C_FIELD(*M2C_FIELD(((u8 *)arg0), u8 ***, 0x24), s32 (**)(...), 0x34)(M2C_FIELD(((u8 *)arg0), u8 ***, 0x24)));
-        arg0->m_41 = 1U;
-        arg0->m_40 = 2U;
-    }
-    case 2: {
-        s8 temp_r6 = M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0x38), s8 *, 0x79);
-        u8 *q = M2C_FIELD(sub_DllGameClearSave_000001A0(((u8 *)arg0)), u8 **, 0x1C);
-        if (arg0->m_41 == 1) {
-            arg0->m_41 = sub_DllGameClearSave_000001C8(q);
+    case 1:
+        {
+            sub_DllGameClearSave_0000085C(M2C_FIELD(((u8 *)arg0), u8 **, 0x38), 0x10, 0);
+            u8 *p = M2C_FIELD(sub_DllGameClearSave_000001A0(((u8 *)arg0)), u8 **, 0x1C);
+            sub_DllGameClearSave_000001A8(M2C_FIELD(p, s32 *, 0) + 0x1C800 + 0xD4, 1);
+            sub_DllGameClearSave_000001B0(M2C_FIELD(p, s32 *, 0x18));
+            sub_DllGameClearSave_000001B8(M2C_FIELD(p, s32 *, 0x18), M2C_FIELD(p, s32 *, 0) + 0xEB0);
+            sub_DllGameClearSave_000001C0(p, M2C_FIELD(*M2C_FIELD(((u8 *)arg0), u8 ***, 0x24), s32 (**)(...), 0x34)(M2C_FIELD(((u8 *)arg0), u8 ***, 0x24)));
+            arg0->m_41 = 1U;
+            arg0->m_40 = 2U;
         }
-        s32 r = Result(arg0, q);
-        if (temp_r6 != 0 && r != 0) {
-            arg0->m_40 = r == 1 ? 3 : 4;
+    case 2:
+        {
+            s8 temp_r6 = M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0x38), s8 *, 0x79);
+            u8 *q = M2C_FIELD(sub_DllGameClearSave_000001A0(((u8 *)arg0)), u8 **, 0x1C);
+            if (arg0->m_41 == 1) {
+                arg0->m_41 = sub_DllGameClearSave_000001C8(q);
+            }
+            s32 r = Result(arg0, q);
+            if (temp_r6 != 0 && r != 0) {
+                arg0->m_40 = r == 1 ? 3 : 4;
+            }
+            break;
         }
-        break;
-    }
-    case 3: {
-        s32 t = *M2C_FIELD(sub_DllGameClearSave_000001A0(((u8 *)arg0)), s32 **, 0x1C) + 0x12000 + 0x9A0;
-        sub_DllGameClearSave_000001D8(M2C_FIELD(((u8 *)arg0), u8 **, 0x38));
-        sub_DllGameClearSave_000001E8(sub_DllGameClearSave_000001E0(), 0, t);
-        sub_DllGameClearSave_0000085C(M2C_FIELD(((u8 *)arg0), u8 **, 0x38), 0x11, 2);
-        arg0->m_40 = 5U;
-        break;
-    }
+    case 3:
+        {
+            s32 t = *M2C_FIELD(sub_DllGameClearSave_000001A0(((u8 *)arg0)), s32 **, 0x1C) + 0x12000 + 0x9A0;
+            sub_DllGameClearSave_000001D8(M2C_FIELD(((u8 *)arg0), u8 **, 0x38));
+            sub_DllGameClearSave_000001E8(sub_DllGameClearSave_000001E0(), 0, t);
+            sub_DllGameClearSave_0000085C(M2C_FIELD(((u8 *)arg0), u8 **, 0x38), 0x11, 2);
+            arg0->m_40 = 5U;
+            break;
+        }
     case 4:
         sub_DllGameClearSave_0000085C(M2C_FIELD(((u8 *)arg0), u8 **, 0x38), 0x13, 2);
         arg0->m_40 = 5U;

@@ -211,11 +211,9 @@ extern "C" u8 *sub_main_0047DAF8(u8 *);
 
 static __forceinline void Part1(u8 *val_1, u8 *val_2) { u8 *temp_r0_6; temp_r0_6 = M2C_FIELD ( val_1 , u8 * * , 0x1094 ) ; if ( ! ( temp_r0_6 == 0 ) ) { sub_main_00361A10 ( M2C_FIELD ( temp_r0_6 , void * * , 0x5C ) , 0 , 0x2A , M2C_FIELD ( val_2 , s8 * , 0x24 ) ) ; } }
 extern "C" void sub_main_0033F538(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u8 *sp0;
     s32 sp4;
     s32 sp8;
     s32 spC;
-    Unk_Rec16_0016BE00 sp10;
     s32 *temp_r6;
     s32 temp_r0_2;
     s32 temp_r0_4;
@@ -274,6 +272,8 @@ block_4:
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x158), u8 **, 0) = var_r0;
         sub_main_0047D6C0(var_r0, temp_r7_2, M2C_FIELD(arg0, s32 *, 0x144), 1, (u8 *)0x40, 0);
     } else {
+        Unk_Rec16_0016BE00 sp10;
+        u8 *sp0;
         temp_r1 = M2C_FIELD(temp_r0, u8 *, 0x24);
         if (!(temp_r1 == 0)) {
             temp_r0_3 = sub_00126174(temp_sb, temp_r1, temp_r2);

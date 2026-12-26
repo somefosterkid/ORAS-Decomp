@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllField:0x00037E64 sub_DllField_00037E64
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -124,22 +123,24 @@ loop_3:
         if (var_r4 < 6) {
             goto loop_3;
         }
-        sub_DllField_00001E08(M2C_FIELD(arg0, s32 *, 0x34), 0);
+        s32 held1 = M2C_FIELD(arg0, s32 *, 0x34);
+        sub_DllField_00001E08(held1, 0);
         return;
     }
 loop_7:
     temp_r5 = arg0 + (var_r4_2 * 0xF4);
     {
-        u8 * ha = temp_r5 + 0x15C;
-        var_r0 = sub_DllField_00000AE8(ha);
+        var_r0 = sub_DllField_00000AE8((temp_r5 + 0x15C));
     }
     var_gt = var_r0 > 0;
     if (!(var_r0 == 0)) {
-        var_gt = (M2C_FIELD(temp_r5, s32 *, 0x1DC)) > var_r7;
+        s32 held1 = M2C_FIELD(temp_r5, s32 *, 0x1DC);
+        var_gt = (held1) > var_r7;
     }
     if (!(!var_gt)) {
         var_r8 = var_r4_2;
-        var_r7 = (M2C_FIELD(temp_r5, s32 *, 0x1DC));
+        s32 held1 = M2C_FIELD(temp_r5, s32 *, 0x1DC);
+        var_r7 = (held1);
     }
     var_r4_2 += 1;
     if (var_r4_2 < 5) {

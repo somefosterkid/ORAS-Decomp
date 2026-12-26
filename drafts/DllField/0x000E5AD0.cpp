@@ -16,10 +16,14 @@ extern "C" void sub_DllField_00002E20(Unk_main_vtable_005DE89C *poke, u32 item);
 extern "C" void sub_DllField_000037F0(Unk_main_vtable_005DE89C *poke, u32 a);
 extern "C" const u8 data_DllField_00141F68[][3];
 
+static __forceinline void Piece1(u16 *cand, s32 i) { cand[i] = sub_DllField_000025F8((u8)(i + 0x11)); }
+//! DllField:0x000E5AD0 sub_DllField_000E5AD0
 extern "C" void sub_DllField_000E5AD0(Unk_DllField_PokeMaker *self, Unk_main_Heap *heap, const Unk_DllField_PokeRec *rec, Unk_DllField_PokeSink *sink)
 {
+    Unk_DllField_PokeSink*sink_c = sink;
+    
     Unk_DllField_PokeSpec spec;
-        spec.m_species = rec->m_species;
+    spec.m_species = rec->m_species;
     spec.m_level = rec->m_level;
     spec.m_form = rec->m_form;
     spec.m_rand = self->m_98;
@@ -39,7 +43,7 @@ extern "C" void sub_DllField_000E5AD0(Unk_DllField_PokeMaker *self, Unk_main_Hea
             spec.m_23 += self->m_9e * 2;
         }
     }
-    spec.m_34 = (self->m_flags & 0x200) ? 3 : rec->m_11;
+    if ((self->m_flags & 0x200)) spec.m_34 = 3; else spec.m_34 = rec->m_11;
     if (rec->m_7 == 1 || rec->m_7 == 2 || rec->m_7 == 3) {
         spec.m_22 = rec->m_7 - 1;
     }
@@ -55,14 +59,14 @@ extern "C" void sub_DllField_000E5AD0(Unk_DllField_PokeMaker *self, Unk_main_Hea
         } else {
             u16 cand[3] = { 0 };
             for (s32 i = 0; i < 3; i++) {
-                cand[i] = sub_DllField_000025F8((u8)(i + 0x11));
+                Piece1(cand, i);
             }
             if (cand[0] == cand[1]) {
                 item = cand[0];
             } else {
                 u8 r = sub_DllField_00000BF8(100);
                 const u8 *pct = data_DllField_00141F68[(self->m_flags >> 13) & 1];
-                u8 sum = pct[0];
+                u32 sum = pct[0];
                 if (sum > r) {
                     item = cand[0];
                 } else if ((sum = (u8)(sum + pct[1])) > r) {
@@ -73,12 +77,12 @@ extern "C" void sub_DllField_000E5AD0(Unk_DllField_PokeMaker *self, Unk_main_Hea
                     item = cand[2];
                 }
             }
-                    sub_DllField_00002E20(poke, item);
+            sub_DllField_00002E20(poke, item);
         }
     }
     if ((self->m_flags & 0x200) && spec.m_species == 0x182) {
         sub_DllField_000037F0(poke, 1);
     }
-    sub_DllField_00001008(sink, poke);
+    sub_DllField_00001008(sink_c, poke);
     delete poke;
 }

@@ -1,4 +1,3 @@
-//@flags: fpic
 //! 0x003939CC sub_main_003939CC
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later

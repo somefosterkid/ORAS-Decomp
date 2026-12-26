@@ -88,6 +88,7 @@ extern "C" s32 sub_DllDendouPC_00001A6C(...);
 
 
 extern "C" void sub_DllDendouPC_00001DDC(Unk_DllDendouPC_this_00001A6C *arg0, s32 arg1) {
+    s32 arg1_c = arg1;
     s32 temp_r0_3;
     s32 temp_r0_4;
     s32 temp_r1;
@@ -115,7 +116,7 @@ block_2:
     return;
 sw0_0:
     if (M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0x8C), u8 *, 0x29) != 0) {
-        (*(s32 *)&arg0->m_C0) = 0x82;
+        int const &c0 = 0x82; (*(s32 *)&arg0->m_C0) = c0;
         {
             int k0 = 0x82;
             sub_DllDendouPC_00000318((*(s32 *)&arg0->m_B4), k0, 0x1E, 0x10E, 0xAA);
@@ -128,11 +129,11 @@ sw0_1:
             return;
         }
         temp_r2 = arg0->m_B2;
-        arg0->m_B1 = 0U;
+        unsigned int const &c1 = 0U; arg0->m_B1 = c1;
         var_r0 = temp_r2 + 1;
         if (!(var_r0 >= 6)) {
 loop_13:
-              if (*(u16 *)(arg1 + (var_r0 * 0x48)) != 0) {
+              if (*(u16 *)(arg1_c + (var_r0 * 0x48)) != 0) {
                 arg0->m_B3 = (u8) var_r0;
                 goto block_16;
             }
@@ -149,7 +150,7 @@ block_16:
             var_r0_2 = 5;
             arg0->m_B0 = var_r0_2;
         } else {
-            arg0->m_B3 = 0U;
+            unsigned int const &c2 = 0U; arg0->m_B3 = c2;
 block_21:
             var_r0_2 = arg0->m_B0 + 1;
             arg0->m_B0 = var_r0_2;
@@ -161,8 +162,8 @@ sw0_2:
     temp_r0_3 = (*(s32 *)&arg0->m_C0) - 0x14;
     (*(s32 *)&arg0->m_C0) = temp_r0_3;
     if (!(temp_r0_3 > -0x8C)) {
-        sub_DllDendouPC_00001A6C(((u8 *)arg0), arg1 + (arg0->m_B3 * 0x48));
-        (*(s32 *)&arg0->m_C0) = 0x190;
+        sub_DllDendouPC_00001A6C(((u8 *)arg0), arg1_c + (arg0->m_B3 * 0x48));
+        int const &c3 = 0x190; (*(s32 *)&arg0->m_C0) = c3;
         arg0->m_B0 = (u8) (arg0->m_B0 + 1);
     }
 block_26:
@@ -171,7 +172,7 @@ block_26:
     return;
 sw0_3:
     if (M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0x8C), u8 *, 0x29) != 0) {
-        arg0->m_B0 = 4U;
+        unsigned int const &c4 = 4U; arg0->m_B0 = c4;
     } else {
         return;
 sw0_4: ;
@@ -181,8 +182,8 @@ sw0_4: ;
     if (temp_r0_4 > 0x82) {
         goto block_26;
     }
-    (*(s32 *)&arg0->m_C0) = 0x82;
-    arg0->m_B0 = 0U;
+    int const &c5 = 0x82; (*(s32 *)&arg0->m_C0) = c5;
+    unsigned int const &c6 = 0U; arg0->m_B0 = c6;
     arg0->m_B2 = (u8) arg0->m_B3;
     goto block_26;
 }

@@ -17,7 +17,14 @@ bool Unk_1EF894::sub_001EF8B0(u16 id, u16* out, s32 flag) {
         sub_003CBD8C(0, 0, 0);
     }
     bool kHeld1 = Step1(id);
-    if (m_1c != 0) {
+    switch (m_1c) {
+    case 0:
+        m_04[0] = id;
+        m_10[0] = id;
+        m_1c = kHeld1;
+        *out = 0;
+        break;
+    default:
         u16 a, b, c;
         sub_001EF3B4(this, m_04[m_1c - 1], id, &a, &b, &c);
         if (b == 0) {
@@ -32,30 +39,30 @@ bool Unk_1EF894::sub_001EF8B0(u16 id, u16* out, s32 flag) {
             m_10[n] = id_c;
             m_1c = n + 1;
             *out = 0;
-            return true;
-        }
-        if (flag != 0) {
+            break;
+        } else if (flag == 0) {
+            if (c == 0) {
+                m_04[0] = b;
+                m_10[0] = id;
+                m_1c = kHeld1;
+                *out = a;
+                return true;
+            } else {
+                m_04[0] = c;
+                m_10[0] = c;
+                m_04[1] = b;
+                m_10[1] = id;
+                m_1c = 2;
+                *out = a;
+            }
+            m_04[0] = id;
+            m_10[0] = id;
+            m_1c = kHeld1;
+            *out = 0;
+        } else {
             *out = 0;
             return false;
         }
-        if (c != 0) {
-            m_04[0] = c;
-            m_10[0] = c;
-            m_04[1] = b;
-            m_10[1] = id;
-            m_1c = 2;
-            *out = a;
-        } else {
-            m_04[0] = b;
-            m_10[0] = id;
-            m_1c = kHeld1;
-            *out = a;
-            return true;
-        }
     }
-    m_04[0] = id;
-    m_10[0] = id;
-    m_1c = kHeld1;
-    *out = 0;
     return true;
 }

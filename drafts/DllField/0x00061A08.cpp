@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x00061A08 sub_DllField_00061A08
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -102,7 +103,7 @@ extern "C" u16 sub_DllField_000035A8(u8 *);
 
 
 
-extern "C" u16 sub_DllField_00061A08(u8 *arg1) {
+extern "C" u16 sub_DllField_00061A08(s32 a0, u8 *arg1) {
     s32 sp0;
     s32 *temp_r6;
     s32 temp_r6_2;
@@ -120,8 +121,9 @@ extern "C" u16 sub_DllField_00061A08(u8 *arg1) {
     u8 *temp_r0_3;
     u8 *temp_r1;
     u8 *temp_r4_8;
-    temp_r5 = (u8) M2C_FIELD(arg1, s32 *, 8);
-    temp_r7 = (u16) M2C_FIELD(arg1, s32 *, 4);
+    u64 pr = M2C_FIELD(arg1, u64 *, 4);
+    temp_r5 = (u8) (pr >> 32);
+    temp_r7 = (u16) pr;
     temp_r0 = M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC);
     temp_r6 = M2C_FIELD(temp_r0, s32 **, 0x1C);
     temp_r4_8 = M2C_FIELD(M2C_FIELD((temp_r0 + 0x1C), u8 **, 0x2C), u8 **, 0x1A0);

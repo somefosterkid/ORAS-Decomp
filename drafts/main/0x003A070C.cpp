@@ -96,12 +96,11 @@ extern "C" Unk_main_Globals006173F0 data_006173F0;
 
 static __forceinline void Call1(const s32 &a2, Unk_main_vtable_005DDF40 * const &a0, Unk_main_vtable_005DE1FC * const &a1) { sub_main_00391AAC(a0, a1, a2); }
 static __forceinline s32 Call2(Unk_main_vtable_005DE154 * a0, Unk_main_vtable_005DDA20 * a1, s32 a2, u8 * a3, const s32 &a4) { return sub_main_0039D3A8(a0, a1, a2, a3, a4); }
+static __forceinline void Part1(s32 arg3_l_1, Unk_main_vtable_005DE230 *obj1, u8 *arg4_l_1, Unk_main_vtable_005DDA20 *arg1_l_1) { Unk_main_vtable_005DE230_Poly *temp_sl; if ( arg3_l_1 != 0 ) { temp_sl = obj1 -> m_50 ; Unk_main_vtable_005DE230 * self_in = obj1 ; u8 * arg7_3 = arg4_l_1 ; { s32 arg7_2 = arg3_l_1 ; s32 arg8_4 = 0 ; if ( Call2 ( ( Unk_main_vtable_005DE154 * ) temp_sl , arg1_l_1 , arg7_2 , arg7_3 , arg8_4 ) != 0 ) { const s32 & k = 0 ; const u32 & k_2 = 0U ; sub_main_0039DBC4 ( temp_sl , arg1_l_1 , 0 , k_2 ) ; } } sub_main_0039DBC4 ( self_in -> m_4c , arg1_l_1 , self_in -> m_50 , 0U ) ; } }
 extern "C" void sub_main_003A070C(Unk_main_vtable_005DE230 *self, Unk_main_vtable_005DDA20 *arg1, s32 arg2, s32 arg3, u8 *arg4, u32 arg5, u32 arg6) {
     Unk_main_vtable_005DDA20 * arg1_l = arg1;
-    s32 arg2_l = arg2;
     s32 arg3_l = arg3;
     u8 * arg4_l = arg4;
-    u32 arg6_l = arg6;
     Unk_main_vtable_005DE230_Poly *temp_r0;
     Unk_main_vtable_005DE230_Poly *temp_r2;
     Unk_main_vtable_005DE230_Poly *temp_sl;
@@ -117,21 +116,9 @@ loop_1:
     if (M2C_FIELD(self->m_4c, u8 *, 0x29) != 0) {
         M2C_FIELD(M2C_FIELD(self, u8 **, 0), s32 (**)(Unk_main_vtable_005DE230 *), 0x30)(self);
     }
-    sub_main_0039D3A8((Unk_main_vtable_005DE154 *) self->m_4c, arg1_l, arg2_l, arg4_l, 0);
+    sub_main_0039D3A8((Unk_main_vtable_005DE154 *) self->m_4c, arg1_l, arg2, arg4_l, 0);
     if (arg3_l != 0) {
-        temp_sl = self->m_50;
-        Unk_main_vtable_005DE230 * self_in = self;
-        u8 * arg7_3 = arg4_l;
-        {
-            s32 arg7_2 = arg3_l;
-            s32 arg8_4 = 0;
-            if (Call2((Unk_main_vtable_005DE154 *) temp_sl, arg1_l, arg7_2, arg7_3, arg8_4) != 0) {
-                const s32 &k = 0;
-                const u32 &k_2 = 0U;
-                sub_main_0039DBC4(temp_sl, arg1_l, 0, k_2);
-            }
-        }
-        sub_main_0039DBC4(self_in->m_4c, arg1_l, self_in->m_50, 0U);
+        Part1(arg3_l, self, arg4_l, arg1_l);
     }
     var_r4 = 0;
     do {
@@ -141,7 +128,7 @@ loop_1:
         }
         var_r4 += 1;
     } while (var_r4 < 8U);
-    if (sub_main_0039DBC4(self->m_4c, arg1_l, 0, arg6_l) != 0) {
+    if (sub_main_0039DBC4(self->m_4c, arg1_l, 0, arg6) != 0) {
         M2C_FIELD(M2C_FIELD((self->m_48), u8 **, 0), s32 (**)(Unk_main_vtable_005DE230_Poly *, Unk_main_vtable_005DDA20 *, Unk_main_vtable_005DDA20 *, Unk_main_vtable_005DE230_Poly *, s32, u32), 0x2C)((self->m_48), arg1_l, arg1_l, self->m_4c, 0, arg5);
         self->m_5 = 1;
         temp_r0_2 = M2C_FIELD(M2C_FIELD(self->m_48, u8 **, 0), u8 *(**)(...), 0x28)(self->m_48);

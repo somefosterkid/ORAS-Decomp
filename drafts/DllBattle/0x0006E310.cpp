@@ -94,9 +94,10 @@ extern "C" void sub_DllBattle_0006E310(u8 * arg1, u8 * arg0) {
     u32 temp_r1_2;
     u32 var_r0;
     u8 *temp_r5;
+  u8 * arg0_l = arg0;
     int kHeld1 = 1;
-    if (M2C_FIELD(arg0, s32 *, 0x84) & 7) {
-        sub_DllBattle_0006F304(arg0, arg1, 0x1A, 0);
+    if (M2C_FIELD(arg0_l, s32 *, 0x84) & 7) {
+        sub_DllBattle_0006F304(arg0_l, arg1, 0x1A, 0);
         u8 *count = &M2C_FIELD(arg1, u8 *, 0x167);
         (*count) = (u8) ((*count) | 8);
     }
@@ -108,7 +109,7 @@ loop_5:
         u8 * temp_r5_in = temp_r5;
         *(temp_r5_in + temp_r1) = *(temp_r5_in + temp_r1) & ~(kHeld1 << (var_r0 & 7));
         u32 var_r0_t59 = var_r0;
-        s32 arg2_0 = M2C_FIELD(arg0, s32 *, 0xC);
+        s32 arg2_0 = M2C_FIELD(arg0_l, s32 *, 0xC);
         sub_DllBattle_00071F78(arg2_0, 0x1C, M2C_FIELD(arg1, u8 *, 0x19), var_r0_t59);
         var_r0_2 = 0;
 loop_6:

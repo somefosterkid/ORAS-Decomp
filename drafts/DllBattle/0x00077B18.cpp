@@ -19,15 +19,16 @@ static __forceinline void Add_77B18(u8 *d, u16 v) {
     }
 }
 static __forceinline u16 Init_77B18(u8 *s) {
+    u8 *s_s = s;
     if (F(s, u8, 0x14) == 0) {
-        u32 n = F(s, u32, 0);
-        F(s, u8, 0x14) = 1;
-        F(s, u16, 0x16) = n;
-        for (u32 i = 0; i < F(s, u16, 0x16); i++) {
-            F(s, U16x1, 0x18)[i] = F(F(s, u8 *, 4), u16, 0xA);
+        u32 n = F(s_s, u32, 0);
+        F(s_s, u8, 0x14) = 1;
+        F(s_s, u16, 0x16) = n;
+        for (u32 i = 0; i < F(s_s, u16, 0x16); i++) {
+            F(s_s, U16x1, 0x18)[i] = F(F(s_s, u8 *, 4), u16, 0xA);
         }
     }
-    return F(s, u16, 0x16);
+    return F(s_s, u16, 0x16);
 }
 
 static __forceinline void All_77B18(u8 *self, u32 count) {

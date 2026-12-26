@@ -98,21 +98,21 @@ extern "C" void sub_main_003CE2CC(u8 *arg0, u8 *arg1, s16 *arg2, u16 *arg3, s16 
   s16 * arg2_l = arg2;
   u8 * arg1_l = arg1;
     s16 *arg2_c = arg2_l;
-    s16 temp_r2;
-    s16 temp_r2_2;
-    s16 var_r5;
-    s32 temp_r6;
-    s32 temp_r6_2;
-    u8 temp_r0;
-    u8 *temp_r4;
+    
+    
+    
+    
+    
+    
+    
     if (!(arg0 != 0)) {
         sub_00126174(0, 0, 0);
     }
     if (!(M2C_FIELD(arg0, u16 *, 6) == 0)) {
         sub_00126174(0, 0, 0);
     }
-    temp_r0 = M2C_FIELD(arg0, u8 *, 4);
-    var_r5 = 0;
+    u8 temp_r0 = M2C_FIELD(arg0, u8 *, 4);
+    s16 var_r5 = 0;
     if (temp_r0 != 0) {
         if (temp_r0 != 1) {
             if (temp_r0 == 2) {
@@ -126,10 +126,10 @@ extern "C" void sub_main_003CE2CC(u8 *arg0, u8 *arg1, s16 *arg2, u16 *arg3, s16 
             var_r5 = 1;
         }
     }
-    temp_r4 = arg0 + 8;
+    u8 * temp_r4 = arg0 + 8;
     if (!((u32) ihget_ub_main_003CE2CC_0_c(temp_r4) <= 1U)) {
-        temp_r2 = ihget_ub_main_003CE2CC_1_c(arg1_l);
-        temp_r6 = ((((s32) ihget_ub_main_003CE2CC_2_c(arg1_l)) - temp_r2) / 18);
+        
+        s32 temp_r6 = ((((s32) ihget_ub_main_003CE2CC_2_c(arg1_l)) - (ihget_ub_main_003CE2CC_1_c(arg1_l))) / 18);
         if (!(temp_r6 >= 0)) {
             sub_00126174(0, 0, 0);
         }
@@ -142,8 +142,8 @@ extern "C" void sub_main_003CE2CC(u8 *arg0, u8 *arg1, s16 *arg2, u16 *arg3, s16 
         return;
     }
     if (!((u32) ihget_ub_main_003CE2CC_3_c(temp_r4) <= 1U)) {
-        temp_r2_2 = ihget_ub_main_003CE2CC_4_c(temp_r4);
-        temp_r6_2 = ((((s32) ihget_ub_main_003CE2CC_5_c(arg1_l)) - temp_r2_2) / 18);
+        
+        s32 temp_r6_2 = ((((s32) ihget_ub_main_003CE2CC_5_c(arg1_l)) - (ihget_ub_main_003CE2CC_4_c(temp_r4))) / 18);
         if (!(temp_r6_2 >= 0)) {
             sub_00126174(0, 0, 0);
         }

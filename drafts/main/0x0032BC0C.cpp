@@ -133,8 +133,8 @@ extern "C" void sub_main_0032BC0C(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 ar
         temp_s6_2 = M2C_FIELD((arg1 + 0x40), f32 *, 4);
         var_s5_2 = sqrtf((temp_s4_2 * temp_s4_2) + (temp_s5_2 * temp_s5_2) + (temp_s6_2 * temp_s6_2));
     }
-    temp_s4_3 = var_s5_2 * temp_s0;
     temp_s0_2 = var_s3_2 * temp_s0;
+    temp_s4_3 = var_s5_2 * temp_s0;
     if (temp_s4_3 > temp_s2) {
     } else {
         if (temp_s0_2 >= temp_s2) {

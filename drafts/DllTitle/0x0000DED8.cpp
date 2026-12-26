@@ -14,28 +14,29 @@ extern "C" void sub_DllTitle_00000200(void *handle, Unk_DllTitle_ReadRequest *re
 
 extern nn::nex::RecursiveMutex data_DllTitle_000000EC;
 extern Unk_DllTitle_ReadQueueEntry data_DllTitle_000000F8[0x40];
-
 extern "C" void sub_DllTitle_0000DED8(void) {
+    u32 i;
+    Unk_DllTitle_FileSlot_0000DED8 *slot;
     sub_DllTitle_00000180(&data_DllTitle_000000EC);
     if (data_DllTitle_00022DA0.m_4) {
         sub_DllTitle_000001E8();
     }
-    Unk_DllTitle_FileSlot_0000DED8 *slots = data_DllTitle_00022DA0.m_slots;
+    Unk_DllTitle_FileSlot_0000DED8 *slots = 0;
     u32 count = data_DllTitle_00022DA0.m_count;
-    for (u32 i = 0; i < count; i++) {
-        Unk_DllTitle_FileSlot_0000DED8 *slot = &slots[i];
+    for (i = 0; i < count; i++) {
+        slot = &slots[i];
         if (slot->m_0 != 0 && slot->m_4c != 0 && slot->m_4[slot->m_48].m_11 == 3) {
             slot->m_60 += slot->m_4[slot->m_48].m_4;
             slot->m_4c--;
             slot->m_48++;
-            s32 rhs = slot->m_48;
+            { u32 *g_48 = &slot->m_48; s32 rhs = (*g_48);
             if (slot->m_38 == rhs) {
                 slot->m_48 = 0;
-            }
-        }
+            } }
+}
     }
     for (; data_DllTitle_00022DA0.m_34 > data_DllTitle_00022DA0.m_38; data_DllTitle_00022DA0.m_38++) {
-        Unk_DllTitle_FileSlot_0000DED8 *slot = data_DllTitle_000000F8[data_DllTitle_00022DA0.m_38 & 0x3F].m_slot;
+        slot = data_DllTitle_000000F8[data_DllTitle_00022DA0.m_38 & 0x3F].m_slot;
         if (slot != 0) {
             if (slot->m_4c >= slot->m_38) {
                 break;
@@ -43,13 +44,13 @@ extern "C" void sub_DllTitle_0000DED8(void) {
             void *source = data_DllTitle_000000F8[data_DllTitle_00022DA0.m_38 & 0x3F].m_8;
             f32 value = data_DllTitle_000000F8[data_DllTitle_00022DA0.m_38 & 0x3F].m_4;
             sub_DllTitle_000001F0(&slot->m_4[slot->m_44]);
-            void * source_in = source;
+            void *source_in = source;
             slot->m_4[slot->m_44].m_0 = value;
             u32 size = sub_DllTitle_000001F8(source_in, 1, slot->m_40);
             slot->m_58 += size;
             slot->m_4[slot->m_44].m_4 = size;
             slot->m_4[slot->m_44].m_10 = 0;
-            void * arg1_0 = slot->m_0;
+            void *arg1_0 = slot->m_0;
             sub_DllTitle_00000200(arg1_0, &slot->m_4[slot->m_44]);
             slot->m_4c++;
             slot->m_44++;

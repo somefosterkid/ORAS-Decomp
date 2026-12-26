@@ -31,7 +31,7 @@ extern "C" s32 sub_main_0049ADEC(Unk_main_0049A658_Player *player, Unk_main_0049
                     }
                 }
                 {
-                    { void * *g_c = &work->m_C; work->m_28 = sub_main_0011CA10((*g_c), work->m_10);
+                    { void * *g_c = &work->m_C; s16 idx = work->m_10; work->m_28 = sub_main_0011CA10((*g_c), idx);
                     void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_28, -kAlign);
                     {
                         void * buffer_in = buffer;

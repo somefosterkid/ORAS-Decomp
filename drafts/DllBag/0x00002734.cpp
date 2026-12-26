@@ -4,11 +4,12 @@
 #include "DllBag/DllBagLists.h"
 extern s32 data_DllBag_0001564C[];
 extern "C" s32 sub_DllBag_00000300(s32, s32);
-extern "C" s32 sub_DllBag_000003C0(s32, s8, s32);
-extern "C" s32 sub_DllBag_000003C8(s32, DllBagMenuRec *, s8);
+extern "C" s32 sub_DllBag_000003C0(s32, s32, s32);
+extern "C" s32 sub_DllBag_000003C8(s32, DllBagMenuRec *, s32);
 extern "C" s32 sub_DllBag_000003D0(s32, s32);
 extern "C" s32 sub_DllBag_000003D8(s32, s32, s32);
 extern "C" void sub_DllBag_00000CFC(DllBagMenuSelf *, s16, s16, s32);
+static __forceinline s32 Piece1(DllBagMenuList *list) { return sub_DllBag_00000300(list->m_8, 0); }
 extern "C" void sub_DllBag_00002734(DllBagMenuSelf *self, s32 *items, u32 count) {
     DllBagMenuCtx *menu = self->m_58;
     DllBagMenuCtx *menu_s = menu;
@@ -27,8 +28,8 @@ extern "C" void sub_DllBag_00002734(DllBagMenuSelf *self, s32 *items, u32 count)
         }
         s32 item = items[i];
         DllBagMenuList *list = menu_s->m_0;
-        s8 r_ = sub_DllBag_00000300(list->m_8, 0);
-        s8 h = r_;
+        s32 r_ = Piece1(list);
+        s32 h = r_;
         sub_DllBag_000003C0(list->m_8, h, data_DllBag_0001564C[item]);
         sub_DllBag_000003C8(menu_s->m_20, &rec, r_);
     }

@@ -87,7 +87,8 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" s32 sub_DllField_00000EB8(...);
 
-extern "C" s32 sub_DllField_000E0404(u8 * arg2, u8 * arg1) {
+static __forceinline s32 Value1(u8 *val_1) { s32 r = M2C_FIELD ( val_1 , s32 * , 0x34 ); return r; }
+extern "C" s32 sub_DllField_000E0404(s32 arg0, u8 *arg1, u8 *arg2) {
     s32 temp_r6;
     u16 temp_r1;
     u32 var_r4;
@@ -96,10 +97,10 @@ extern "C" s32 sub_DllField_000E0404(u8 * arg2, u8 * arg1) {
     u8 **temp_r0;
     u8 **temp_r0_2;
     u8 *temp_r6_2;
-
     temp_r1 = M2C_FIELD(arg1, u16 *, 0x16);
-    { u8 * c11_0 = M2C_FIELD(arg2, u8 **, 0x14); temp_r6 = M2C_FIELD(c11_0, s32 *, 0x34); }
-    switch (temp_r1) {                              /* irregular */
+    temp_r6 = Value1(M2C_FIELD(arg2, u8 **, 0x14));
+    switch (temp_r1) {
+        /* irregular */
     case 0:
         var_r4 = 0;
         do {

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllContestPhoto:0x000015D4 sub_DllContestPhoto_000015D4
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -116,7 +117,9 @@ extern s32 data_DllContestPhoto_00003328;
 extern s32 data_DllContestPhoto_00003360;
 extern s32 data_DllContestPhoto_00005270;
 
+static __forceinline void Part1(u8 *temp_r0_2_1, s32 arg2_1, u8 *arg1_1, s32 arg3_1, u8 *obj1) { u8 temp_r0_4; u8 temp_r8; u8 *temp_r0_3; u8 *var_r1; if ( temp_r0_2_1 == 0 ) { var_r1 = 0 ; } else { temp_r8 = M2C_FIELD ( ( ( ( s32 * ) ( ( ( u8 * ) data_DllContestPhoto_00003000 ) + arg2_1 ) ) ) , u8 * , 0 ) ; temp_r0_3 = sub_DllContestPhoto_000005D8 ( temp_r0_2_1 , arg1_1 , 0 , 0 ) ; M2C_FIELD ( temp_r0_3 , s32 * * , 0 ) = & data_DllContestPhoto_00003328 ; M2C_FIELD ( temp_r0_3 , u8 * , 0x74 ) = temp_r8 ; M2C_FIELD ( temp_r0_3 , u8 * * , 0x78 ) = arg1_1 ; sub_DllContestPhoto_000005E0 ( temp_r0_3 , arg1_1 , 0 ) ; if ( ! ( M2C_FIELD ( ( ( s32 * ) ( ( u8 * ) ( & data_DllContestPhoto_00005270 ) - 0xC ) ) , s32 * , 0 ) & 1 ) && ( sub_DllContestPhoto_000003B8 ( ( s32 * ) ( ( u8 * ) ( & data_DllContestPhoto_00005270 ) - 0xC ) ) != 0 ) ) { M2C_FIELD ( & data_DllContestPhoto_00005270 , s32 * , 8 ) = 0 ; sub_DllContestPhoto_000003C0 ( ( s32 * ) ( ( u8 * ) ( & data_DllContestPhoto_00005270 ) - 0xC ) ) ; } { int k0 = 0 ; sub_DllContestPhoto_000003C8 ( temp_r0_3 , arg1_1 , k0 , 1 , & data_DllContestPhoto_00005270 , 1 , & data_DllContestPhoto_00003070 , 1 , 0x8B , 1 , 0 , 8 ) ; } temp_r0_4 = M2C_FIELD ( temp_r0_3 , u8 * , 0x74 ) ; if ( ( temp_r0_4 != 0 ) && ( temp_r0_4 == 1 ) ) { sub_DllContestPhoto_00000408 ( sub_DllContestPhoto_000003D0 ( temp_r0_3 ) , 0 , 0x26 , 0 ) ; } sub_DllContestPhoto_00000180 ( temp_r0_3 , arg3_1 ) ; var_r1 = temp_r0_3 ; } M2C_FIELD ( obj1 , u8 * * , 0x74 ) = var_r1 ; sub_DllContestPhoto_000005E8 ( obj1 , var_r1 ) ; }
 extern "C" u8 *sub_DllContestPhoto_000015D4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, f32 arg4) {
+    u8 *arg0_c = arg0;
     u8 temp_r0_4;
     u8 temp_r7;
     u8 temp_r8;
@@ -126,39 +129,19 @@ extern "C" u8 *sub_DllContestPhoto_000015D4(u8 *arg0, u8 *arg1, s32 arg2, s32 ar
     u8 *temp_r0_5;
     u8 *var_r0;
     u8 *var_r1;
-
-    temp_r0 = sub_DllContestPhoto_000005D8(arg0, arg1, 0, 0);
+    temp_r0 = sub_DllContestPhoto_000005D8(arg0_c, arg1, 0, 0);
     M2C_FIELD(temp_r0, s32 **, 0) = &data_DllContestPhoto_00003360;
-    sub_DllContestPhoto_000005E0(temp_r0, arg0, 1);
+    sub_DllContestPhoto_000005E0(temp_r0, arg0_c, 1);
     temp_r0_2 = sub_DllContestPhoto_00000410(0x7C, M2C_FIELD(arg1, void **, 4));
-    if (temp_r0_2 == 0) {
-        var_r1 = 0;
-    } else {
-        temp_r8 = M2C_FIELD((((s32 *)(((u8 *)data_DllContestPhoto_00003000) + arg2))), u8 *, 0);
-        temp_r0_3 = sub_DllContestPhoto_000005D8(temp_r0_2, arg1, 0, 0);
-        M2C_FIELD(temp_r0_3, s32 **, 0) = &data_DllContestPhoto_00003328;
-        M2C_FIELD(temp_r0_3, u8 *, 0x74) = temp_r8;
-        M2C_FIELD(temp_r0_3, u8 **, 0x78) = arg1;
-        sub_DllContestPhoto_000005E0(temp_r0_3, arg1, 0);
-        if (!(M2C_FIELD(((s32 *)((u8 *)(&data_DllContestPhoto_00005270) - 0xC)), s32 *, 0) & 1) && (sub_DllContestPhoto_000003B8((s32 *)((u8 *)(&data_DllContestPhoto_00005270) - 0xC)) != 0)) {
-            M2C_FIELD(&data_DllContestPhoto_00005270, s32 *, 8) = 0;
-            sub_DllContestPhoto_000003C0((s32 *)((u8 *)(&data_DllContestPhoto_00005270) - 0xC));
-        }
-        { int k0 = 0; sub_DllContestPhoto_000003C8(temp_r0_3, arg1, k0, 1, &data_DllContestPhoto_00005270, 1, &data_DllContestPhoto_00003070, 1, 0x8B, 1, 0, 8);
-         }temp_r0_4 = M2C_FIELD(temp_r0_3, u8 *, 0x74);
-        if ((temp_r0_4 != 0) && (temp_r0_4 == 1)) {
-            sub_DllContestPhoto_00000408(sub_DllContestPhoto_000003D0(temp_r0_3), 0, 0x26, 0);
-        }
-        sub_DllContestPhoto_00000180(temp_r0_3, arg3);
-        var_r1 = temp_r0_3;
-    }
-    M2C_FIELD(temp_r0, u8 **, 0x74) = var_r1;
-    sub_DllContestPhoto_000005E8(temp_r0, var_r1);
+    Part1(temp_r0_2, arg2, arg1, arg3, temp_r0);
     var_r0 = sub_DllContestPhoto_00000410(0x94, M2C_FIELD(arg1, void **, 4));
     if (var_r0 != 0) {
         temp_r7 = M2C_FIELD((data_DllContestPhoto_00003002 + arg2), u8 *, 0);
-        { u8 * rc = sub_DllContestPhoto_000005D8(var_r0, arg1, 0, 0); temp_r0_5 = rc; }
-        { s32 **at_6 = &M2C_FIELD(temp_r0_5, s32 **, 0); *at_6 = &data_DllContestPhoto_000032C8; }
+        temp_r0_5 = sub_DllContestPhoto_000005D8(var_r0, arg1, 0, 0);
+        {
+            s32 **at_6 = &M2C_FIELD(temp_r0_5, s32 **, 0);
+            *at_6 = &data_DllContestPhoto_000032C8;
+        }
         M2C_FIELD(temp_r0_5, u8 *, 0x7C) = temp_r7;
         M2C_FIELD(temp_r0_5, u8 **, 0x74) = (u8 *) ((s32 *)((u8 *)(&data_DllContestPhoto_000032C8) + 0x48));
         M2C_FIELD(temp_r0_5, s8 *, 0x8C) = 0;

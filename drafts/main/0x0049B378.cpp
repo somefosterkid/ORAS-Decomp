@@ -8,9 +8,7 @@
 #include "proto/sub_0014EA9C.h"
 
 extern "C" void sub_main_00498444(Unk_main_DressUpPartTable *table, const s16 *offsets, s32 start, s32 end, Unk_main_DressUpPartList *out);
-extern "C" void sub_main_00498870(Unk_main_DressUpPartTable *table, s32 idx, s32 id, s16 *count, s16 *a0, s16 *b0, s16 *a1,
-                                  s16 *b1, s16 *a2, s16 *b2, s16 *a3, s16 *b3, s16 *a4, s16 *b4, s16 *a5, s16 *b5, s16 *a6,
-                                  s16 *b6, s16 *a7, s16 *b7);
+extern "C" void sub_main_00498870(Unk_main_DressUpPartTable *table, s16 idx, s32 id, s16 *count, s16 *a0, s16 *b0, s16 *a1, s16 *b1, s16 *a2, s16 *b2, s16 *a3, s16 *b3, s16 *a4, s16 *b4, s16 *a5, s16 *b5, s16 *a6, s16 *b6, s16 *a7);
 extern "C" void sub_main_0049B284(Unk_main_vtable_005E1BAC *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2,
                                   Unk_main_vtable_005DD6F8 *arc, s16 model, void **m0, Unk_main_005E1C5C_Owned **m1,
                                   Unk_main_005E1C5C_Owned **m2, s16 anim, void **a0, Unk_main_005E1C5C_Owned **a1p,
@@ -100,7 +98,7 @@ static inline bool FindTint(const Unk_main_DressUpPartTable *table, u16 id, s16 
     return false;
 }
 
-static inline bool FindExtra(const Unk_main_DressUpPartTable *table, s16 key, s16 *value, s16 *file) {
+static inline bool FindExtra(const Unk_main_DressUpPartTable *table, u8 key, s16 *value, s16 *file) {
     if (table->m_5 != 1) {
         return false;
     }
@@ -230,7 +228,7 @@ extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, Unk_main_vtabl
     s16 count;
     s16 groups[8];
     s16 kinds[8];
-    sub_main_00498870(r_, id, part, &count, &kinds[0], &groups[0], &kinds[1], &groups[1], &kinds[2], &groups[2], &kinds[3], &groups[3], &kinds[4], &groups[4], &kinds[5], &groups[5], &kinds[6], &groups[6], &kinds[7], &groups[7]);
+    sub_main_00498870(r_, id, part, &count, &kinds[0], &groups[0], &kinds[1], &groups[1], &kinds[2], &groups[2], &kinds[3], &groups[3], &kinds[4], &groups[4], &kinds[5], &groups[5], &kinds[6], &groups[6], &kinds[7]);
     memcpy(slot->m_88, kinds, sizeof(kinds));
     memcpy(slot->m_98, groups, sizeof(groups));
     if (entry >= 0) {

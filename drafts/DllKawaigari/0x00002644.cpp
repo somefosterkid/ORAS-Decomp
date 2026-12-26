@@ -94,7 +94,7 @@ extern "C" void sub_DllKawaigari_00002644(u8 *arg0, s32 arg1) {
     s32 sp8;
     u8 *spC;
     s32 sp14;
-    s32 sp18;
+    u8 sp18;
     s16 temp_fp;
     s16 temp_lr;
     s16 temp_lr_2;
@@ -117,8 +117,8 @@ extern "C" void sub_DllKawaigari_00002644(u8 *arg0, s32 arg1) {
     s32 var_r2;
     s32 var_r3_2;
     s32 var_r8;
-    s8 *var_r0;
-    s8 *var_sb;
+    u8 *var_r0;
+    u8 *var_sb;
     u8 *temp_r1_2;
     u8 *var_ip_2;
     u8 *var_lr;
@@ -183,7 +183,7 @@ extern "C" void sub_DllKawaigari_00002644(u8 *arg0, s32 arg1) {
     s32 val_2 = 0x24;
     temp_r2 = ((var_r5 + (sp0 * 0x24)) - val_2) - var_r5;
     u8 * arg0_in_2 = arg0;
-    var_sb = M2C_FIELD(arg0_in_2, s8 **, 0xCA8);
+    var_sb = M2C_FIELD(arg0_in_2, u8 **, 0xCA8);
     if ((s32) ((((s32) (temp_r2 + 0x23) / 36)) + 1) > 1) {
         do {
             var_r0 = var_sb;
@@ -206,7 +206,7 @@ extern "C" void sub_DllKawaigari_00002644(u8 *arg0, s32 arg1) {
                     var_r7 = temp_r2_2;
                     temp_r2_3 = temp_fp_2 + var_r6;
                     var_r6 = temp_r1_3;
-                    *var_r0 = (s8) ((u32) (temp_r2_3 + var_r6) >> 2);
+                    *var_r0 = (u8) ((u32) (temp_r2_3 + var_r6) >> 2);
                     var_r0 += 1;
                 } while (var_r3_2 != 0);
             }

@@ -89,6 +89,7 @@ static __forceinline const s32 & Step1(void *heap, Unk_main_arg2_0038AF04 *src, 
 }
 extern "C" void sub_main_0038AF04(Unk_main_map_0038AF04 *self, void *heap, Unk_main_arg2_0038AF04 *src, Unk_main_arg3_0038AF04 *param)
 {
+    Unk_main_map_0038AF04 *self_s = self;
     if (self->m_4c != 0 && self->m_4c->m_4 != 0) {
         if (self->m_48 != 0) {
             self->m_4c->m_4->m_1c8 = GetHandle(self->m_48->m_10f0);
@@ -101,11 +102,11 @@ extern "C" void sub_main_0038AF04(Unk_main_map_0038AF04 *self, void *heap, Unk_m
         }
         for (s32 i = 0; i < 6; i++) {
             for (u32 j = 0; j < 3; j++) {
-                Unk_main_obj_0038AF04 * v_4 = self->m_4c->m_4;
+                Unk_main_obj_0038AF04 * v_4 = self_s->m_4c->m_4;
                 u32 key = v_4->m_180[i][j];
                 if (key != 0) {
                     const s32 &k = 0;
-                    Unk_main_map_0038AF04 * arg1_0 = self;
+                    Unk_main_map_0038AF04 * arg1_0 = self_s;
                     u32 arg1_1 = key;
                     sub_main_00391AAC(arg1_0, arg1_1, 0);
                     u32 key_in1 = key;
@@ -113,21 +114,21 @@ extern "C" void sub_main_0038AF04(Unk_main_map_0038AF04 *self, void *heap, Unk_m
                         s32 idx = -1;
                         u8 flag = 0;
                         s32 zero = 0;
-                        if (sub_main_0038AB6C(self, key_in1, &idx, &flag) != 0) {
-                            sub_main_0038C230(self, key_in1, zero);
+                        if (sub_main_0038AB6C(self_s, key_in1, &idx, &flag) != 0) {
+                            sub_main_0038C230(self_s, key_in1, zero);
                         }
                     }
                     {
-                        s32 value = self->m_4c->m_8;
+                        s32 value = self_s->m_4c->m_8;
                         u32 key_in1_in1 = key_in1;
-                        if (!FindKey(self, key_in1)) {
-                            _ZN10Unk_KeyMap6InsertEji(self, key_in1_in1, 0);
+                        if (!FindKey(self_s, key_in1)) {
+                            _ZN10Unk_KeyMap6InsertEji(self_s, key_in1_in1, 0);
                         }
-                        _ZN10Unk_KeyMap8SetValueEji(self, key_in1_in1, value);
+                        _ZN10Unk_KeyMap8SetValueEji(self_s, key_in1_in1, value);
                     }
                 }
             }
         }
-        sub_main_00379A90(self->m_4c->m_4, param->m_8);
+        sub_main_00379A90(self_s->m_4c->m_4, param->m_8);
     }
 }

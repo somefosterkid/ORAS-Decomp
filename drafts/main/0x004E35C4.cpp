@@ -4,7 +4,7 @@
 #include "nw_ut_Flag_g6t897.h"
 
 // true if entry i exists
-static __forceinline bool IsIndexValid(u32 i, u32 n) {
+static __forceinline bool IsIndexValid(u32 i, s32 n) {
     if (i >= n) {
         return false;
     }
@@ -97,7 +97,7 @@ extern "C" s32 sub_main_0019C2D8(s32 *, f32 *);
 extern "C" s32 sub_main_0019C2E0(s32 *);
 extern "C" s32 sub_main_0019C830(s32 *);
 extern "C" s32 sub_main_0019CA10(s32 *, u8 *);
-extern "C" s32 sub_main_004DC198(s32, s32 *, s32, f32);
+extern "C" s32 sub_main_004DC198(s32, s32 *, s8, f32);
 extern "C" u8 *sub_main_004E3F90(void);
 
 
@@ -107,6 +107,7 @@ extern "C" u8 *sub_main_004E3F90(void);
 
 
 static s32 sub_main_004E35C4_body(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, f32 uninit_s16, f32 uninit_s17, f32 arg_s2, s32 k0) {
+    s32 arg3_s = arg3;
     u8 *arg0_s = arg0;
     f32 sp38;
     s32 arg2_s = arg2;
@@ -116,7 +117,7 @@ static s32 sub_main_004E35C4_body(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, f32 un
     f32 temp_s1;
     f32 temp_s2;
     f32 var_s0;
-    s32 temp_r1;
+    u32 temp_r1;
     s32 var_r0;
     s32 var_r2;
     s32 var_r7;
@@ -156,14 +157,14 @@ loop_7:
                 var_r7 = 0;
             }
 block_14:
-            if (!(!(arg3 & 4))) {
+            if (!(!(arg3_s & 4))) {
                 if (!nw::ut::CheckFlag<u32>(temp_r1, 0x400U)) {
                     goto block_17;
                 }
                 var_r7 = 0;
             }
 block_17:
-            if (!(!(arg3 & 6))) {
+            if (!(!(arg3_s & 6))) {
                 temp_r0 = sub_main_004E3F90();
                 if (temp_r0 == 0) {
                     goto block_21;
@@ -194,10 +195,11 @@ block_21:
                 goto block_29;
             }
             f32 arg_s2_in = arg_s2;
-            if (sub_main_004DC198(M2C_FIELD(temp_r5_s, s32 *, 0x29C) + (var_r4 * 0xAB0), sp0, arg2_s, arg_s2_in) == 0) {
+            u8 *temp_r5_s_29c = temp_r5_s + 0x29C;
+            if (sub_main_004DC198(M2C_FIELD(temp_r5_s_29c, s32 *, 0x0) + (var_r4 * 0xAB0), sp0, arg2_s, arg_s2_in) == 0) {
                 goto block_29;
             }
-            var_r0 = M2C_FIELD(temp_r5_s, s32 *, 0x29C) + (var_r4 * 0xAB0);
+            var_r0 = M2C_FIELD(temp_r5_s_29c, s32 *, 0x0) + (var_r4 * 0xAB0);
 block_28:
             return var_r0;
         }

@@ -64,11 +64,11 @@ extern "C" s32 sub_main_004D4B18(Unk_main_vtable_005DEDE0 *self, const Vec4 *sta
             s8 from = rec1->GetKind();
             self_in->vf6(&pos.w, &pos.z, from, kept, pos.w, pos.z);
             do {
-                result = sub_main_004D5054(self_in, rec1, &pos, out, StepTowardZero(step.v[0], range), StepTowardZero(step.v[1], range), range);
+                { s32 rc = sub_main_004D5054(self_in, rec1, &pos, out, StepTowardZero(step.v[0], range), StepTowardZero(step.v[1], range), range); result = rc; }
                 pos.x = out->x;
                 pos.y = out->y;
-                pos.z = out->z;
                 pos.w = out->w;
+                pos.z = out->z;
             } while (result && rec1->m_0 == pos.x && (fabsf(step.v[0]) > data_005A4310 || fabsf(step.v[1]) > data_005A4310));
             kind = RailKindAt(self_in, out);
         } else {

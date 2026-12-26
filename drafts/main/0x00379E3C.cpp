@@ -20,7 +20,7 @@ static __forceinline void Piece2(ResTextureCoordinator *coords, f32 width, f32 s
 static __forceinline void Piece3(ResTextureCoordinator *coords, f32 height, f32 scale) { coords[2].SetTranslate(MakeVec2(-1.0f / height * scale, 0.0f)); }
 extern "C" void sub_main_00379E3C(Unk_main_00379E3C *self, f32 width, f32 height, f32 scale) {
     self->m_1d4 = scale;
-    const nw::lyt::Vec2 texScale = MakeVec2(height / 256.0f, width / 512.0f);
+    const nw::lyt::Vec2 texScale = MakeVec2(width / 256.0f, width / 512.0f);
     for (s32 i = 0; i < 6; i++) {
         for (u32 j = 0; j < 3; j++) {
             Unk_SceneHolder *holder = self->m_180[i][j];

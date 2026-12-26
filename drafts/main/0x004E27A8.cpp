@@ -114,10 +114,7 @@ extern "C" void sub_main_004E27A8(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, u8 *ar
     u8 sp18;
     u8 sp1C;
     f32 temp_r0_c;
-    f32 temp_r1;
     f32 temp_r1_c;
-    f32 temp_r2;
-    f32 temp_r2_c2;
     f32 temp_r2_c;
     s32 var_r1;
     u32 var_r2;
@@ -152,20 +149,12 @@ loop_1:
         spC.y = 0.0f;
         spC.z = -sp0.x;
     }
-    Vec3* a_51 = &spC;
-    sub_main_001484D4(a_51, &spC);
+    sub_main_001484D4((&spC), &spC);
     M2C_FIELD(arg2, Vec3 *, 0x0) = M2C_FIELD(&spC, Vec3 *, 0x0);
     if (arg3 != 0) {
-        f32 temp_r0;
-        f32 temp_r0_c2;
-        temp_r0 = M2C_FIELD(&spC, f32 *, 0);
-        temp_r0_c2 = temp_r0;
-        temp_r0_c = temp_r0_c2;
-        temp_r1 = M2C_FIELD(&spC, f32 *, 4);
-        temp_r1_c = temp_r1;
-        temp_r2 = M2C_FIELD(&spC, f32 *, 8);
-        temp_r2_c2 = temp_r2;
-        temp_r2_c = temp_r2_c2;
+        temp_r0_c = ((M2C_FIELD(&spC, f32 *, 0)));
+        temp_r1_c = (M2C_FIELD(&spC, f32 *, 4));
+        temp_r2_c = ((M2C_FIELD(&spC, f32 *, 8)));
         M2C_FIELD(arg3, Vec3 *, 0) = M2C_FIELD(&spC, Vec3 *, 0);
         f32 first1 = (f32) (temp_r2_c * 18.0f);
         {

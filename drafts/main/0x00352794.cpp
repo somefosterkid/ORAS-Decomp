@@ -33,9 +33,10 @@ static __forceinline bool Contains(const Unk_sub_main_00352794_Arg0 *self, s16 x
 }
 
 static __forceinline void SelectAt(Unk_sub_main_00352794_Arg0 *self, s32 x, s32 y) {
+    Unk_sub_main_00352794_Arg0 *self_s = self;
     for (u32 i = 0; i < self->m_count; i++) {
         if (sub_main_004C89BC(self->m_hit, x, y, self->m_entries[i].m_id)) {
-            sub_main_00354144(self, i);
+            sub_main_00354144(self_s, i);
             return;
         }
     }
@@ -47,33 +48,34 @@ extern "C" s32 sub_main_00352794(Unk_sub_main_00352794_Arg0 *self, Unk_InputTouc
         return 1;
     }
     s32 check_l = check;
-    if (!(check_l == 0 || sub_main_004C77AC(input_l))) {
-        if (sub_main_004C77D4(input_l)) {
-            {
-                s32 touchX = sub_main_004C794C(input_l);
-                s16 touchY = sub_main_004C7974(input_l);
-                if (!Contains(self, touchX - 160, 120 - touchY)) {
-                    return 1;
-                }
-            }
-            s16 x = sub_main_004C794C(input_l);
-            s16 y = sub_main_004C7974(input_l);
-            SelectAt(self, x, y);
-            self->m_state.m_held = true;
-            sub_main_00354274(self, 0, 0, 1);
-        } else {
-            if (!self->m_state.m_held) {
+    if (check_l == 0 || sub_main_004C77AC(input_l)) {
+    } else if (sub_main_004C77D4(input_l)) {
+        {
+            s32 touchX = sub_main_004C794C(input_l);
+            s16 touchY = sub_main_004C7974(input_l);
+            if (!Contains(self, touchX - 160, 120 - touchY)) {
                 return 1;
             }
+        }
+        s16 x = sub_main_004C794C(input_l);
+        s16 y = sub_main_004C7974(input_l);
+        SelectAt(self, x, y);
+        self->m_state.m_held = true;
+        sub_main_00354274(self, 0, 0, 1);
+        return 0;
+    } else {
+        if (!(!self->m_state.m_held)) {
             s16 dy = -sub_main_004C7A50(input_l);
             sub_main_00354274(self, sub_main_004C7A20(input_l), dy, 0);
+            return 0;
         }
+        return 1;
+    }
+    if (!self->m_state.m_held) {
+        return 1;
     } else {
-        if (!self->m_state.m_held) {
-            return 1;
-        }
         self->m_scroll.Set(data_0057B454.m_x, data_0057B454.m_y, 0);
         self->m_state.m_held = false;
+        return 0;
     }
-    return 0;
 }

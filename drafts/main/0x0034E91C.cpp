@@ -1,4 +1,3 @@
-//@flags: fpic
 //! 0x0034E91C sub_main_0034E91C
 #include "types.h"
 #include "InlineCopy.h"

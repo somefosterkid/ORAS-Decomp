@@ -119,17 +119,18 @@ static __forceinline u8 *New() {
         temp_r0_4 = (u8 *) (temp_r0_3 + 0x3C);
         {
             s32 *at = &M2C_FIELD(temp_r0_4, s32 *, 4);
-            at[0] = -1;
-            at[1] = -1;
-            at[2] = -1;
-            at[3] = -1;
-            at[4] = -1;
-            at[5] = -1;
-            at[6] = -1;
-            at[7] = -1;
-            at[8] = -1;
-            at[9] = -1;
-            at[10] = -1;
+            s32 lit0 = -1;
+            at[0] = lit0;
+            at[1] = lit0;
+            at[2] = lit0;
+            at[3] = lit0;
+            at[4] = lit0;
+            at[5] = lit0;
+            at[6] = lit0;
+            at[7] = lit0;
+            at[8] = lit0;
+            at[9] = lit0;
+            at[10] = lit0;
         }
         M2C_FIELD(temp_r0_4, s8 *, 0x30) = 0;
         M2C_FIELD(temp_r0_4, s8 *, 0x31) = 0;
@@ -143,6 +144,7 @@ static __forceinline u8 *New() {
 }
 extern "C" u8 *sub_main_0046C338(s32 arg0) {
     u8 *p = New();
-    Link((Unk_DListHead *)(arg0 + 0x3C), (Unk_DListItem *)p);
+    Unk_DListItem * arg1_1 = (Unk_DListItem *)p;
+    Link((Unk_DListHead *)(arg0 + 0x3C), arg1_1);
     return p;
 }

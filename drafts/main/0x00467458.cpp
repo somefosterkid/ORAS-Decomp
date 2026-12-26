@@ -100,8 +100,9 @@ extern "C" void sub_main_00467458(u8 *arg0, u8 *arg1) {
     s32 temp_r6;
     s8 temp_r1_2;
     u16 temp_r1;
-    u8 temp_r3;
+    u16 temp_r3;
     u8 temp_r2;
+    u8 temp_ip;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) == 0x2F120F17)) {
       sub_main_0011F074(0, 0, 0);
@@ -126,8 +127,9 @@ block_11:
     temp_r3 = M2C_FIELD(arg1, u16 *, 0);
     temp_r2 = M2C_FIELD(arg1, u8 *, 3);
     temp_r1_2 = M2C_FIELD(arg1, s8 *, 4);
+    temp_ip = M2C_FIELD(arg1, u8 *, 2);
     if (!(temp_r3 != 0x19)) {
-      if (M2C_FIELD(arg1, u8 *, 2) != 0) goto block_19;
+      if (temp_ip != 0) goto block_19;
     }
     if (temp_r2 == 0) goto block_17;
     if (temp_r2 == 1) goto block_21;

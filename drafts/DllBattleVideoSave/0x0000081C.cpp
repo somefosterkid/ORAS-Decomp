@@ -140,10 +140,12 @@ extern "C" u8 *sub_DllBattleVideoSave_0000081C(s32 arg0, u8 *arg1) {
     M2C_FIELD(temp_r0, u32 *, 0x80) = (u32) (pair >> 32);
     M2C_FIELD(temp_r0, s32 *, 0x84) = 0;
     M2C_FIELD(temp_r0, u64 *, 0x88) = 0;
-    s8 const &c0 = 0; M2C_FIELD(temp_r0, s8 *, 0x90) = c0;
+    s8 const &c0 = 0;
+    M2C_FIELD(temp_r0, s8 *, 0x90) = c0;
     M2C_FIELD(temp_r0, s32 *, 0x94) = 0;
     M2C_FIELD(temp_r0, s8 *, 0xA4) = 0;
-    M2C_FIELD(temp_r0, s32 **, 0xA8) = &data_DllBattleVideoSave_000032BC;
+    u8 * h0 = temp_r0;
+    M2C_FIELD(h0, s32 **, 0xA8) = &data_DllBattleVideoSave_000032BC;
     M2C_FIELD((temp_r0 + 0xA8), u8 **, 4) = temp_r0;
     int kHeld1 = 1;
     sub_DllBattleVideoSave_00000248(temp_r0, arg1, kHeld1);

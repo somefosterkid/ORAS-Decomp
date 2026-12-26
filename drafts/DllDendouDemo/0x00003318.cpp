@@ -71,15 +71,13 @@ typedef s64 M2C_UNK64;
 #define M2C_STORE_VBR(a)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
-extern "C" void sub_DllDendouDemo_00003318(u8 *param_1,undefined4 param_2,undefined4 param_3) {
+extern "C" void sub_DllDendouDemo_00003318(u8 * param_1, undefined4 param_2, undefined4 param_3, s32 arg0) {
     undefined4 uVar1;
     int iVar2;
     undefined2 uVar3;
     undefined1 uStack_188;
     undefined1 uStack_187;
     undefined1 *puStack_180;
-    undefined1 uStack_17a;
-    undefined1 uStack_179;
     undefined1 *puStack_178;
     undefined4 uStack_174;
     undefined2 uStack_17c[9];
@@ -193,9 +191,9 @@ extern "C" void sub_DllDendouDemo_00003318(u8 *param_1,undefined4 param_2,undefi
         }
         puStack_180 = auStack_170;
     }
-    uStack_17a = 0;
+    (*(undefined1 *)&uStack_17c[1]) = 0;
     uStack_174 = 0;
-    uStack_179 = 1;
+    ((undefined1 *)&uStack_17c[1])[1] = 1;
     uStack_17c[6] = uVar3;
     puStack_178 = &uStack_188;
     uVar1 = sub_DllDendouDemo_000006E8 (*(undefined4 *)(param_1 + 0xc),*(undefined4 *)(*(int *)(param_1 + 4) + 0xc), *(undefined4 *)(*(int *)(param_1 + 4) + 0x10),&uStack_17c[6]);

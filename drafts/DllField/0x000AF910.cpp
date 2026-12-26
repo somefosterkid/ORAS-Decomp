@@ -1,13 +1,10 @@
 //@flags: fpreg
 //! DllField:0x000AF910 sub_DllField_000AF910
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
 #include "DllField/Unk_DllField_vtable_0010A954.h"
-#include "DllField/Unk_DllField_this_000D634C.h"
 #include "DllField/Unk_DllField_vtable_0010A998.h"
-#include "DllField/Unk_Field36.h"
+#include "DllField/sub_DllField_000008A0.h"
+#include "proto/sub_DllField_0007412C.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -30,8 +27,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -53,17 +49,17 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH_STORE(addr) (0)
 
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -85,195 +81,152 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+extern "C" {
+extern const u32 data_DllField_000FA8B8[];
+s32 sub_DllField_00000328(s32 a0, s32 a1, s32 a2, s32 a3);
+void sub_DllField_00000330(u32 a, u32 b, u32 c);
+u32 sub_DllField_00000BF8(u32 range);
+int sub_DllField_000016F0(void *layout, int id);
+void sub_DllField_00003990(void *layout, int id);
+u8 sub_DllField_00003A40(Unk_main_00407A74 *state);
+void sub_DllField_00003E78(Unk_main_00407A74 *state, s32 on);
+void sub_DllField_00003EB0(void *view);
+void sub_DllField_00003EB8(void *view);
+void sub_DllField_00003EC0(void *view);
+s32 sub_DllField_00004950(void *data);
+void sub_DllField_00071AFC(Unk_DllField_vtable_0010A998 *self, s32 a1);
+void sub_DllField_00071B88(Unk_DllField_vtable_0010A998 *self, s32 a1);
+void sub_DllField_000721C8(Unk_DllField_vtable_0010A998 *self, s32 keep);
+void sub_DllField_0007228C(Unk_DllField_vtable_0010A998 *self);
+u8 sub_DllField_00073094(Unk_DllField_vtable_0010A954 *navi, s32 a1);
+void sub_DllField_00074630(void *self, s32 layout, s32 anim, s32 on);
+}
 
-extern "C" s32 sub_DllField_00000328(int, int, int, int);
-extern "C" extern void sub_DllField_00000330(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllField_000008A0(void* p, u32 a, u32 b);
-extern "C" s32 sub_DllField_00000BF8(int);
-extern "C" s32 sub_DllField_000016F0(...);
-extern "C" s32 sub_DllField_00003990(...);
-extern "C" s32 sub_DllField_00003A40(...);
-extern "C" s32 sub_DllField_00003E78(...);
-extern "C" s32 sub_DllField_00003EB0(...);
-extern "C" s32 sub_DllField_00003EB8(...);
-extern "C" s32 sub_DllField_00003EC0(...);
-extern "C" s32 sub_DllField_00004950(s32);
-extern "C" s32 sub_DllField_00071AFC(Unk_DllField_vtable_0010A998 *self, s32);
-extern "C" s32 sub_DllField_00071B88(Unk_DllField_vtable_0010A998 *self, s32);
-extern "C" s32 sub_DllField_000721C8(Unk_DllField_vtable_0010A998 *self, s32);
-extern "C" s32 sub_DllField_0007228C(Unk_DllField_vtable_0010A998 *self);
-extern "C" u8 sub_DllField_00073094(Unk_DllField_vtable_0010A954 *self, s32);
-extern "C" s32 sub_DllField_0007412C(Unk_F57Arr98 *, u32, u32, u8);
-extern "C" s32 sub_DllField_00074630(Unk_DllField_vtable_0010A998 *, int, int, int);
-
-
-
-
-
-
-
-
-
-
-
-extern s32 data_DllField_000FA8B8[6];
-
-static inline void SetFlag98(Unk_DllField_vtable_0010A998 *const &p, u32 id) {
-    if (sub_DllField_000016F0(p->m_98, id) != 0) {
-        sub_DllField_00003990(p->m_98, id);
+// stops an animation of the first layout when it runs
+static inline void StopIfPlaying(Unk_DllField_vtable_0010A998 *self, s32 id) {
+    if (sub_DllField_000016F0(self->m_98[0].m_0, id) != 0) {
+        sub_DllField_00003990(self->m_98[0].m_0, id);
     }
 }
 
-static inline void TwinHeld(Unk_DllField_vtable_0010A998 * self, int kHeld)
-{
-    {
-        int k14 = 6;
-        int k13 = 0;
-        int k15 = kHeld;
-        sub_DllField_00074630(self, k13, k14, k15);
+static inline void StopIfPlayingRef(Unk_DllField_vtable_0010A998 *const &self, s32 id) {
+    if (sub_DllField_000016F0(self->m_98[0].m_0, id) != 0) {
+        sub_DllField_00003990(self->m_98[0].m_0, id);
     }
-    sub_DllField_000721C8(self, 0);
 }
 
-static __forceinline void Step1(Unk_DllField_vtable_0010A998 *self) {
-    {
-        u8 z = 0;
-        SetFlag98(self, 0xB);
-        sub_DllField_0007412C((Unk_F57Arr98 *) self, 0U, 0xE5U, z);
-    }
+static __forceinline Unk_DllField_vtable_0010A998 * HidePicture(Unk_DllField_vtable_0010A998 *self) {
+    u8 off = 0;
+    StopIfPlayingRef(self, 0xB);
+    sub_DllField_0007412C(self, 0, 0xE5, off);
 }
-static __forceinline void Step2(Unk_DllField_vtable_0010A998 *self_self, s32 i) {
+
+// the registered listener, 0 when it is not in the list
+static __forceinline Unk_DllField_PMN_UiListener *FindListener(u8 *list, Unk_DllField_PMN_UiListener *target) {
+    u32 i = 0;
     do {
-        SetFlag98(self_self, (u32) data_DllField_000FA8B8[(u32) i]);
+        if (M2C_FIELD(list + i * 8, Unk_DllField_PMN_UiListener **, 4) == target) {
+            return M2C_FIELD(list + i * 8, Unk_DllField_PMN_UiListener **, 4);
+        }
         i += 1;
-    } while ((u32) i < 6U);
+    } while (i < 8);
+    return 0;
 }
-extern "C" void sub_DllField_000AF910(Unk_DllField_vtable_0010A998 *self, s32 arg1, s32 arg2, s32 arg3) {
-    Unk_DllField_vtable_0010A998 * self_self = self;
-    Unk_DllField_vtable_0010A954 *temp_r4;
-    Unk_DllField_vtable_0010A954 *var_r2;
-    u32 var_r0;
-    u32 var_r0_2;
-    s32 i;
-    u8 *temp_r1;
-    u8 *var_r3;
-    if (self_self->m_134 == 0) {
-        goto block_15;
-    }
-    if (sub_DllField_00004950(M2C_FIELD(self_self->m_100, s32 *, 0x18C)) != 1) {
-        if (sub_DllField_00003A40(self_self->m_110) != 0xD) {
+
+static __forceinline void SetActive(u8 *list, Unk_DllField_PMN_UiListener *target, s32 on) {
+    u32 i = 0;
+    do {
+        if (M2C_FIELD(list + i * 8, Unk_DllField_PMN_UiListener **, 4) == target) {
+            M2C_FIELD(list + i * 8, u8 *, 9) = on;
             return;
         }
-        {
-            u32 k0 = 4U;
-            u32 k1 = 0U;
-            sub_DllField_000008A0(self_self->m_c0, k0, k1);
-        }
-        {
-            u32 k2 = 5U;
-            u32 k3 = 0U;
-            sub_DllField_000008A0(self_self->m_c0, k2, k3);
-        }
-        {
-            u32 k4 = 6U;
-            u32 k5 = 0U;
-            sub_DllField_000008A0(self_self->m_c0, k4, k5);
-        }
-        {
-            u32 k6 = 8U;
-            u32 k7 = 0U;
-            sub_DllField_000008A0(self_self->m_c0, k6, k7);
-        }
-        i = 0;
-        do {
-            s32 i_in = i;
-            sub_DllField_000008A0(self_self->m_c0, (u32) i_in, 1U);
-            i += 1;
-        } while (i <= 3);
-        {
-            u32 k8 = 7U;
-            u32 k9 = 0U;
-            sub_DllField_000008A0(self_self->m_c0, k8, k9);
-        }
-        Step1(self);
-        sub_DllField_00071B88(self_self, 0);
-        sub_DllField_00071AFC(self_self, sub_DllField_00000BF8(3) + 1);
-        TwinHeld(self_self, 1);
-        sub_DllField_0007228C(self_self);
-        {
-            int k16 = 0x6006C;
-            int k17 = 0;
-            int k18 = -1;
-            int k19 = 0;
-            sub_DllField_00000328(k16, k17, k18, k19);
-        }
-        i = 0;
-        Step2(self_self, i);
-        sub_DllField_0007412C((Unk_F57Arr98 *) self_self, 0U, 0xF6U, 0U);
-        sub_DllField_0007412C((Unk_F57Arr98 *) self_self, 0U, 0x107U, 0U);
-        self_self->m_1c0 = 0xFF;
-        self_self->m_1c4 = 0;
-        var_r2 = self_self->m_134;
-        temp_r1 = (u8 *)&self_self->m_148;
-        if (!(var_r2 == 0)) {
-            var_r3 = (u8 *)var_r2 + 8;
-        } else {
-            var_r3 = 0;
-        }
-        var_r0 = 0;
-        goto loop_16;
-block_15:
-        sub_DllField_00000330(0U, 0U, 0U);
-        return;
-loop_16:
-        if (M2C_FIELD((temp_r1 + (var_r0 * 8)), u8 **, 4) == var_r3) {
-            if (M2C_FIELD((temp_r1 + (var_r0 * 8)), s32 *, 4) == 0) {
-                goto block_27;
-            }
-            var_r0_2 = 0;
-            if (!(var_r2 == 0)) {
-                var_r2 = (Unk_DllField_vtable_0010A954 *)((u8 *)(var_r2) + 8);
-            }
-loop_21:
-            if (M2C_FIELD((temp_r1 + (var_r0_2 * 8)), Unk_DllField_vtable_0010A954 **, 4) != var_r2) {
-                goto block_25;
-            }
-            M2C_FIELD((temp_r1 + (var_r0_2 * 8)), s8 *, 9) = 0;
-        } else {
-            var_r0 += 1;
-            if (var_r0 < 8U) {
-                goto loop_16;
-            }
-            goto block_27;
-block_25:
-            var_r0_2 += 1;
-            if (var_r0_2 < 8U) {
-                goto loop_21;
-            }
-            sub_DllField_00000330(0U, 0U, 0U);
-        }
-block_27:
-        self_self->m_134->m_50 = 0;
-        if (!(self_self->m_1b9 != 0)) {
-            temp_r4 = self_self->m_134;
-            if (temp_r4->m_4c == 0) {
-                goto block_31;
-            }
-            if (sub_DllField_00073094(temp_r4, 1) == 0) {
-                goto block_31;
-            }
-            sub_DllField_00003EB0(temp_r4->m_4c);
-            sub_DllField_00003EB8(temp_r4->m_4c);
-            sub_DllField_00003EC0(temp_r4->m_4c);
-        }
-block_31:
-        sub_DllField_00003E78(self_self->m_110, 1);
-        {
-            s8 *at_1 = &M2C_FIELD(M2C_FIELD(self_self->m_e8, u8 **, 0x1D4), s8 *, 0x65);
-            *at_1 = 0;
-        }
-        self_self->m_1bc = 3;
+        i += 1;
+    } while (i < 8);
+    sub_DllField_00000330(0, 0, 0);
+}
+
+static __forceinline void CloseView(Unk_DllField_vtable_0010A954 *navi) {
+    if (navi->m_4c != 0 && sub_DllField_00073094(navi, 1) != 0) {
+        sub_DllField_00003EB0(navi->m_4c);
+        sub_DllField_00003EB8(navi->m_4c);
+        sub_DllField_00003EC0(navi->m_4c);
     }
-block_32:
-    return;
+}
+
+static __forceinline u32 Step1(Unk_DllField_vtable_0010A998 *self, u32 n) {
+    StopIfPlaying(self, data_DllField_000FA8B8[n]);
+        n += 1;
+    return n;
+}
+extern "C" void sub_DllField_000AF910(Unk_DllField_vtable_0010A998 *self) {
+    Unk_DllField_vtable_0010A998 * self_self = self;
+    { Unk_DllField_vtable_0010A954 * *g_134 = &self_self->m_134; if ((*g_134) == 0) {
+        sub_DllField_00000330(0, 0, 0);
+        return;
+    }
+    if (sub_DllField_00004950(M2C_FIELD(self_self->m_100, void **, 0x18C)) == 1) {
+        return;
+    }
+    if (sub_DllField_00003A40(self_self->m_110) != 0xD) {
+        return;
+    }
+    {
+        int id = 4;
+        int on = 0;
+        sub_DllField_000008A0(self_self->m_c0, id, on);
+    }
+    {
+        int id = 5;
+        int on = 0;
+        sub_DllField_000008A0(self_self->m_c0, id, on);
+    }
+    {
+        int id = 6;
+        int on = 0;
+        sub_DllField_000008A0(self_self->m_c0, id, on);
+    }
+    {
+        int id = 8;
+        int on = 0;
+        sub_DllField_000008A0(self_self->m_c0, id, on);
+    }
+    s32 button = 0;
+    do {
+        s32 id = button;
+        sub_DllField_000008A0(self_self->m_c0, id, 1);
+        button += 1;
+    } while (button <= 3);
+    {
+        int id = 7;
+        int on = 0;
+        sub_DllField_000008A0(self_self->m_c0, id, on);
+    }
+    Unk_DllField_vtable_0010A998 * r_ = HidePicture(self_self);
+    sub_DllField_00071B88(self_self, 0);
+    sub_DllField_00071AFC(r_, sub_DllField_00000BF8(3) + 1);
+    sub_DllField_00074630(self_self, 0, 6, 1);
+    sub_DllField_000721C8(self_self, 0);
+    sub_DllField_0007228C(self_self);
+    sub_DllField_00000328(0x6006C, 0, -1, 0);
+    u32 n = 0;
+    do {
+        n = Step1(self, n);
+    } while (n < 6);
+    sub_DllField_0007412C(self_self, 0, 0xF6, 0);
+    sub_DllField_0007412C(self_self, 0, 0x107, 0);
+    self_self->m_1c0 = 0xFF;
+    self_self->m_1c4 = 0;
+    if (FindListener((u8 *)&self_self->m_148, self_self->m_134) != 0) {
+        { Unk_DllField_vtable_0010A954 * *g_134 = &self_self->m_134; SetActive((u8 *)&self_self->m_148, (*g_134), 0); }
+}
+    self_self->m_134->Set50(0);
+    if (self_self->m_1b9 == 0) {
+        { Unk_DllField_vtable_0010A954 * *g_134 = &self_self->m_134; CloseView((*g_134)); }
+}
+    sub_DllField_00003E78(self_self->m_110, 1);
+    {
+        u8 *at = &M2C_FIELD(self_self->m_e8->m_1d4, u8 *, 0x65);
+        *at = 0;
+    }
+    self_self->m_1bc = 3; }
 }

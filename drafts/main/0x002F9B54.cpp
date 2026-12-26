@@ -105,7 +105,7 @@ static __forceinline s32 Step2(s32 temp_r0_2, s32 var_r7) {
             }
     return var_r7;
 }
-extern "C" u8 *sub_main_002F9B54(u8 *arg0, s32 *arg1, s32 arg2, u8 **arg3) {
+extern "C" u8 *sub_main_002F9B54(u8 * arg0, s32 * arg1, u8 ** arg3, s32 arg2) {
     s32 *var_r6;
     u8 *temp_r0;
     u8 *var_r0;

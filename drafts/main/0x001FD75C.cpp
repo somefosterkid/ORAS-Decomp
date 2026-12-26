@@ -127,23 +127,7 @@ extern "C" s32 sub_main_001FD75C(Unk_001FD75C_Owner *self, Unk_001FD75C_Msg *msg
     u32 usedSize;
     u32 maxCount;
     u32 count;
-    if (kind != 0) {
-        if (!self->m_b) {
-            maxSize = self->m_blocks[1].m_info.m_maxSize;
-            usedSize = self->m_blocks[1].m_info.m_usedSize;
-            maxCount = self->m_blocks[1].m_info.m_maxCount;
-            count = self->m_blocks[1].m_info.m_count;
-        } else {
-            maxSize = self->m_new[1].m_maxSize;
-            usedSize = self->m_new[1].m_usedSize;
-            maxCount = self->m_new[1].m_maxCount;
-            count = self->m_new[1].m_count;
-        }
-        if (!Ask1(self) && msg->m_size > self->m_blocks[1].m_info.m_maxEntrySize) {
-            const s32 err4 = 0xC8E10869;
-            return err4;
-        }
-    } else {
+    if (kind == 0) {
         if (!self->m_a) {
             maxSize = self->m_blocks[0].m_info.m_maxSize;
             usedSize = self->m_blocks[0].m_info.m_usedSize;
@@ -158,6 +142,22 @@ extern "C" s32 sub_main_001FD75C(Unk_001FD75C_Owner *self, Unk_001FD75C_Msg *msg
         if (self->m_blocks[0].m_info.m_maxEntrySize != 0 && msg->m_size > self->m_blocks[0].m_info.m_maxEntrySize) {
             const s32 err5 = 0xC8E10869;
             return err5;
+        }
+    } else {
+        if (!self->m_b) {
+            maxSize = self->m_blocks[1].m_info.m_maxSize;
+            usedSize = self->m_blocks[1].m_info.m_usedSize;
+            maxCount = self->m_blocks[1].m_info.m_maxCount;
+            count = self->m_blocks[1].m_info.m_count;
+        } else {
+            maxSize = self->m_new[1].m_maxSize;
+            usedSize = self->m_new[1].m_usedSize;
+            maxCount = self->m_new[1].m_maxCount;
+            count = self->m_new[1].m_count;
+        }
+        if (!Ask1(self) && msg->m_size > self->m_blocks[1].m_info.m_maxEntrySize) {
+            const s32 err4 = 0xC8E10869;
+            return err4;
         }
     }
     if (!(found)) {
@@ -224,7 +224,7 @@ extern "C" s32 sub_main_001FD75C(Unk_001FD75C_Owner *self, Unk_001FD75C_Msg *msg
     if ((s32)(result & 0x80000000) >= 0) {
         if (sub_main_004A9FBC(&handle)) {
             handle = Unk_001FD75C_MessageId(id);
-        *out = handle;
+            *out = handle;
         }
         if (kind == 1 && !found) {
             if ((s32)(self->vf10(self->m_4, &handle, 8, 2) & 0x80000000) >= 0) {

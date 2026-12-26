@@ -30,7 +30,7 @@ extern "C" const SparringDigitPanes data_DllSparring_00018624;
 extern "C" const SparringDigitPanes data_DllSparring_000186C4;
 extern "C" const SparringDigitPanes data_DllSparring_000186D4;
 
-static __forceinline void SetVec(Vec3 &v, f32 x, f32 y, f32 z) {
+static __forceinline void SetVec(Vec3 &v, f32 x, const f32 &y, f32 z) {
     v.Set(x, y, z);
 }
 
@@ -56,7 +56,8 @@ static __forceinline SparringHeader *GetHeader(SparringSave *save) {
 static __forceinline void PlayAnim(SparringScreen_00004D34 *screen, const s32 &group, const s32 &anim) {
     sub_DllSparring_00000228(screen->m_4, group, anim, 0);
     SparringScreen_00004D34 * screen_in = screen;
-    sub_DllSparring_00000230(screen_in->m_4, group, anim, 1, 1);
+    const s32 &k = 1;
+    sub_DllSparring_00000230(screen_in->m_4, group, anim, k, 1);
 }
 
 static __forceinline void SetSpecies(SparringScreen_00004D34 *screen, u16 species, s32 pane, const s32 &msg) {
@@ -69,6 +70,7 @@ static __forceinline void SetText(SparringScreen_00004D34 *screen, u32 text, s32
     sub_DllSparring_000002F0(screen->m_4, 0, pane, msg);
 }
 
+static __forceinline void Part1(Vec3 &pos_1, SparringModel *val_1, SparringResultSeq *obj1) { val_1 -> vf14 ( pos_1 ) ; obj1 -> m_209 = 0 ; }
 extern "C" s32 sub_DllSparring_00004D34(SparringResultSeq *self) {
     s32 result = 7;
     s32 nameId = self->m_0->m_0[self->m_e4];
@@ -119,7 +121,7 @@ extern "C" s32 sub_DllSparring_00004D34(SparringResultSeq *self) {
         if (sub_DllSparring_00000298(self->m_18->m_0->m_4, 0, 0x11)) {
             self->m_10++;
         }
-        break;
+        return result;
     case 2:
         if (record->m_e0 >= 3) {
             sub_DllSparring_00000238(0, 0, 0);
@@ -180,7 +182,8 @@ extern "C" s32 sub_DllSparring_00004D34(SparringResultSeq *self) {
         SparringResultSeq * self_in_2 = self;
         self->m_10++;
         SetText(self_in_2->m_18->m_0, self_in_2->m_0->m_20[self_in_2->m_268], 0x3e, 0x34);
-        PlayAnim(self->m_18->m_0, 0, 0x27);
+        s32 kept = 0;
+        PlayAnim(self->m_18->m_0, kept, 0x27);
         self->m_150->vf38(1);
         break;
     case 11:
@@ -211,8 +214,7 @@ extern "C" s32 sub_DllSparring_00004D34(SparringResultSeq *self) {
         {
             Vec3 pos;
             SetVec(pos, 0.0f, 35.0f, 0.0f);
-            self->m_18->m_0->m_8->m_8->vf14(pos);
-            self->m_209 = 0;
+            Part1(pos, self->m_18->m_0->m_8->m_8, self);
             self->m_1b4 = 0.0f;
             self->m_158->vf38(1);
             self->m_150->m_4 = 1;
@@ -243,7 +245,7 @@ extern "C" s32 sub_DllSparring_00004D34(SparringResultSeq *self) {
         }
     case 19:
         const s32 &k = 0;
-        if (!sub_DllSparring_00000298(self->m_18->m_0->m_4, k, 2)) {
+        if (!(sub_DllSparring_00000298(self->m_18->m_0->m_4, k, 2))) {
             break;
         }
         self->m_10++;
@@ -274,23 +276,20 @@ extern "C" s32 sub_DllSparring_00004D34(SparringResultSeq *self) {
         }
         break;
     case 22:
-        if (self->m_18->m_0->m_14 == 0) {
-            if (sub_DllSparring_00000350(self->m_18->m_4->m_c, 0x30, 0) || sub_DllSparring_00000280(self->m_18->m_4->m_10)) {
-                self->m_2b0 = 0;
-                PlayAnim(self->m_18->m_0, 0, 0x23);
-                PlayAnim(self->m_18->m_0, 2, 0);
-                
-                self->m_10++;
-            }
+        if (self->m_18->m_0->m_14 != 0) {
+        } else if (sub_DllSparring_00000350(self->m_18->m_4->m_c, 0x30, 0) || sub_DllSparring_00000280(self->m_18->m_4->m_10)) {
+            self->m_2b0 = 0;
+            PlayAnim(self->m_18->m_0, 0, 0x23);
+            PlayAnim(self->m_18->m_0, 2, 0);
+            self->m_10++;
         }
-        break;
+        return result;
     case 23:
         self->m_200 = sub_DllSparring_000003C0();
         self->m_208 = 1;
         self->m_f8 = 1;
         sub_DllSparring_000002E8(self->m_18->m_0->m_4, 1, 0x3f, 0);
         result = 8;
-        break;
     }
     return result;
 }

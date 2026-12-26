@@ -90,13 +90,15 @@ extern "C" void sub_main_0034EA44(Unk_main_flow_0034DC58_A0 *self, s32 arg1, s32
     s32 temp_r0_2;
     temp_r0 = &data_005F3DC0[self->m_1c];
     temp_r2 = M2C_FIELD(temp_r0, s32 *, 0x20);
-    temp_r0_2 = M2C_FIELD(temp_r0, s32 *, 0x24);
-    
     f32 ahead = M2C_FIELD(temp_r0, f32 *, 8);
+    temp_r0_2 = M2C_FIELD(temp_r0, s32 *, 0x24);
     sp0.y = 0.0f;
-    sp0.x = (f32) ((((u32) (15.0f + ((f32) arg1 + (ahead * 2.0f)) + 1.0f) + temp_r2) - 1) & ~(temp_r2 - 1));
+    f32 val = (f32) arg1;
+    f32 k = 15.0f;
+    Unk_main_flow_0034DC58_A0 * self_in = self;
+    sp0.x = (f32) ((((u32) (k + (val + (ahead * 2.0f)) + 1.0f) + temp_r2) - 1) & ~(temp_r2 - 1));
     u32 mask_y = temp_r0_2 - 1;
-    sp0.y = (f32) (((temp_r0_2 + (u32) data_005F3DC0[self->m_1c].m_10.y) - 1) & ~mask_y);
-    sub_main_0034DE90(self, &sp0);
-    sub_main_0034E028(self);
+    sp0.y = (f32) (((temp_r0_2 + (u32) data_005F3DC0[self_in->m_1c].m_10.y) - 1) & ~mask_y);
+    sub_main_0034DE90(self_in, &sp0);
+    sub_main_0034E028(self_in);
 }

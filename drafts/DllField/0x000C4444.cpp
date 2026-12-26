@@ -36,7 +36,7 @@ static __forceinline bool CanStart(Work *self)
     return true;
 }
 
-static __forceinline void CloseScreen(Work *self)
+static __forceinline void CloseScreen(Work *const &self)
 {
     if (self->m_70)
         sub_DllField_00070EEC(self->m_70, self->m_58);
@@ -75,10 +75,12 @@ static __forceinline void SetupParam(Param *param, const Work *self)
     param->m_08 = self->m_6c;
 }
 
+static __forceinline void Piece1(Work *self, Param *param) { self -> m_points . m_v [ 1 ] = param -> m_points . m_v [ 1 ] ; }
 extern "C" s32 sub_DllField_000C4444(Work *self)
 {
-    if (self->m_70)
+    if (self->m_70) {
         self->m_70->vf3(self->m_heap);
+    }
     if (CanStart(self)) {
         if (sub_DllField_00070880(self) == 0) {
         } else {
@@ -89,26 +91,32 @@ extern "C" s32 sub_DllField_000C4444(Work *self)
         return 0xE;
     }
     Param *param = self->m_param;
-    CloseScreen(self);
-    switch (param->m_mode) {
-    default:
-        return 1;
-    case 1:
+    {
+    if (self->m_70)
+        sub_DllField_00070EEC(self->m_70, self->m_58);
+    }
+    if (param->m_mode == 1) {
         sub_DllField_0006F3E4(self, self->m_5c);
         return 0;
-    case 2:
+    } else if (param->m_mode == 2) {
         sub_DllField_00000810(1);
         return 0xE;
-    case 3:
-        CopyPoints(self, param);
+    } else if (param->m_mode == 3) {
+        {
+            self->m_points.m_v[0] = param->m_points.m_v[0];
+            {
+            }
+            self->m_points.m_v[2] = param->m_points.m_v[2];
+        }
         self->m_count = param->m_count;
         if (HasSpecial(self) && !sub_DllField_00003CD0()) {
             Param *next = self->m_param;
             SetupParam(next, self);
-            if (self->m_count == 1)
+            if (self->m_count == 1) {
                 next->m_18_kind = 5;
-            else
+            } else {
                 next->m_18_kind = 6;
+            }
             sub_DllField_00000810(1);
             self->m_20 = sub_DllField_00003A98(self->m_heap, next);
             self->m_20->vf2(self->m_heap);
@@ -116,8 +124,9 @@ extern "C" s32 sub_DllField_000C4444(Work *self)
         }
         sub_DllField_0006F33C(self);
         return 2;
-    case 4:
-        CopyPoints(self, param);
+    } else if (param->m_mode == 4) {
+        Param * arg1_1 = param;
+        CopyPoints(self, arg1_1);
         self->m_count = param->m_count;
         self->m_c0 = 0;
         if (self->m_5c[0] != 4 && sub_DllField_00005460(sub_DllField_000005C8(self->m_64))) {
@@ -126,10 +135,12 @@ extern "C" s32 sub_DllField_000C4444(Work *self)
             const u32 message = 0x151;
             next->m_0c = message;
             sub_DllField_00000810(1);
-              Screen *screen = sub_DllField_00003A98(self->m_heap, next);
-              screen->vf2(self->m_heap);
+            Screen *screen = sub_DllField_00003A98(self->m_heap, next);
+            screen->vf2(self->m_heap);
             return 3;
         }
         return sub_DllField_0006F284(self);
+    } else {
+        return 1;
     }
 }

@@ -42,7 +42,9 @@ extern "C" s32 sub_main_00484DE8(f32 radius, Unk_sub_main_00484DE8_Hit *out, s32
     f32 radiusSq = radius_in * radius_in;
     const Unk_sub_main_00484DE8_Owner *last = 0;
     f32 radiusSq_in = radiusSq;
-    extent.Set(radius_in, radius_in, radius_in);
+    f32 radius_in_in1 = radius_in;
+    f32 radius_in_in2 = radius_in;
+    extent.Set(radius_in_in2, radius_in_in1, radius_in_in1);
     Vec3 hit;
     Vec3 lo, hi;
     lo.x = data_00672DA0.x;

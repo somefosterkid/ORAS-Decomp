@@ -1,6 +1,15 @@
 //@flags: fpreg
 //! 0x00360B68 sub_main_00360B68
 #include "types.h"
+
+// whether entry i of n exists
+static __forceinline bool IsIndexValid(u32 i, u32 n) {
+    if (i >= n) {
+        return false;
+    }
+    return true;
+}
+
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -114,10 +123,9 @@ extern "C" void sub_main_00360B68(u8 *arg0, M2C_UNK32 arg1, M2C_UNK32 arg2, s32 
     u8 *sp0;
     M2C_UNK32 sp8;
     s32 spC;
-    M2C_UNK32 temp_fp;
     s32 *var_r0_4;
     s32 temp_r1;
-    s8 temp_r3;
+    s32 temp_r3;
     s32 temp_r5_2;
     s32 temp_sb;
     s32 var_r4_2;
@@ -142,7 +150,8 @@ extern "C" void sub_main_00360B68(u8 *arg0, M2C_UNK32 arg1, M2C_UNK32 arg2, s32 
     sp0 = arg0;
     sp8 = arg2;
     spC = arg3;
-    temp_sb = M2C_FIELD(&arg5, s32 *, 0);
+    s32 h0 = M2C_FIELD(&arg5, s32 *, 0);
+    temp_sb = h0;
     temp_sl = M2C_FIELD(&arg5, u32 *, 4);
     var_r0 = sub_main_001235A8(0xC, arg1);
     if (var_r0 != 0) {
@@ -183,7 +192,7 @@ extern "C" void sub_main_00360B68(u8 *arg0, M2C_UNK32 arg1, M2C_UNK32 arg2, s32 
         if (temp_r0_3 == 0) {
             var_r5 = 0;
         } else {
-            temp_fp = M2C_FIELD(temp_r4, M2C_UNK32 *, 4);
+            M2C_UNK32 temp_fp = M2C_FIELD(temp_r4, M2C_UNK32 *, 4);
             M2C_FIELD(temp_r0_3, s32 *, 0) = 0;
             var_r5 = temp_r0_3;
             var_r1 = 0;
@@ -214,7 +223,7 @@ extern "C" void sub_main_00360B68(u8 *arg0, M2C_UNK32 arg1, M2C_UNK32 arg2, s32 
     sp0 = M2C_FIELD(arg0, u8 **, 0xC);
     arg1 = 1;
     sp8 = 0x10000;
-    sub_main_0036205C(M2C_FIELD(arg0, u8 **, 0x10), M2C_FIELD(&arg5, s32 *, 0), temp_sl, r_, ahead_2, 1, 0x10000);
+    sub_main_0036205C(M2C_FIELD(arg0, u8 **, 0x10), h0, temp_sl, r_, ahead_2, 1, 0x10000);
     temp_r5 = M2C_FIELD(arg0, u8 **, 0x10);
     var_r7 = 0;
     if (temp_sl >= 0x14U) {
@@ -226,13 +235,13 @@ extern "C" void sub_main_00360B68(u8 *arg0, M2C_UNK32 arg1, M2C_UNK32 arg2, s32 
         var_r0_4 = (s32 *) (temp_sb + 0xC);
         for (;;) {
             temp_r3 = *var_r0_4;
-            var_r0_4 += 0x14;
             if (temp_r3 == -1) {
                 (&sp0)[var_r7] = var_r1_2;
                 var_r7 += 1;
             }
             var_r2 -= 1;
             var_r1_2 += 1;
+            var_r0_4 = (s32 *)((u8 *)(var_r0_4) + 0x14);
             if (var_r2 == 0) {
                 break;
             }
@@ -261,12 +270,12 @@ extern "C" void sub_main_00360B68(u8 *arg0, M2C_UNK32 arg1, M2C_UNK32 arg2, s32 
     spC = 0;
     s32 arg9_in = arg9;
     sub_main_0036183C(M2C_FIELD(arg0, u8 **, 0x10), M2C_FIELD(arg0, u8 **, 4), M2C_FIELD((arg0 + 4), s32 *, 4), arg7, arg8);
-    u32 argA_in = argA;
+    var_r2 = argA;
     if (arg9_in != 0) {
         var_r4_3 = 0;
         ptr0 = M2C_FIELD(arg0, u8 **, 0x10);
         temp_r5_2 = *M2C_FIELD(ptr0, s32 **, 0x1C);
-        if (argA_in <= 0U) {
+        if (!IsIndexValid(0, var_r2)) {
             return;
         }
         for (;;) {
@@ -275,7 +284,7 @@ extern "C" void sub_main_00360B68(u8 *arg0, M2C_UNK32 arg1, M2C_UNK32 arg2, s32 
             arg1 = M2C_FIELD(temp_r0_4, M2C_UNK32 *, 0x10);
             sub_main_00371EB4(temp_r5_2, M2C_FIELD((arg9_in + (var_r4_3 * 0x14)), s32 *, 0), M2C_FIELD((temp_r0_4 + 4), s32 *, 4), M2C_FIELD(temp_r0_4, s32 *, 4));
             var_r4_3 += 1;
-            if (argA_in <= var_r4_3) {
+            if (var_r2 <= var_r4_3) {
                 return;
             }
         }

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllPssFavorite:0x000008F4 sub_DllPssFavorite_000008F4
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -109,8 +110,8 @@ extern "C" void sub_DllPssFavorite_000008F4(s32 arg0) {
     u32 var_r4;
     u32 var_r4_3;
     u32 var_sl;
-    var_r5 = 0;
     sp8 = sub_DllPssFavorite_00000208(arg0, 0);
+    var_r5 = 0;
     var_r6 = 0;
     var_r7 = 0;
     var_r8 = 0;
@@ -119,7 +120,8 @@ extern "C" void sub_DllPssFavorite_000008F4(s32 arg0) {
     spC = 0;
     do {
         temp_sl = M2C_FIELD(((s32 *)((u8 *)(&data_DllPssFavorite_00003018) + (var_r4 * 0x1C))), M2C_UNK32 *, 0);
-        if (M2C_FIELD(((s32 *)((u8 *)(&data_DllPssFavorite_00003018) + (var_r4 * 0x1C))), s32 *, 8) == -1) {
+        s32 held1 = M2C_FIELD(((s32 *)((u8 *)(&data_DllPssFavorite_00003018) + (var_r4 * 0x1C))), s32 *, 8);
+        if (held1 == -1) {
             var_r5 += 1;
             var_r6 += 1;
             var_r7 += 1;
@@ -137,14 +139,16 @@ extern "C" void sub_DllPssFavorite_000008F4(s32 arg0) {
     var_r4_2 = 2;
     var_sl = 0;
     do {
-        u8 * val = (u8 *)(&data_DllPssFavorite_00003050);
-        temp_s16 = M2C_FIELD(((s32 *)(val + (var_sl * 0x1C))), M2C_UNK32 *, 0);
-        s32 var_r4_2_in = var_r4_2;
-        var_r5 += sub_DllPssFavorite_00000210(sp8, var_r4_2_in + 6, 3, 1, 0xC2, temp_s16);
+        {
+            s32 arg1_2 = 0;
+            temp_s16 = M2C_FIELD(((s32 *)(((u8 *)(&data_DllPssFavorite_00003050)) + (var_sl * 0x1C))), M2C_UNK32 *, arg1_2);
+        }
+        var_r5 += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 6, 3, 1, 0xC2, temp_s16);
         var_r6 += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x10, 1, 1, 0xC2, temp_s16);
-        var_r7 += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x1A, 5, 1, 0xC2, temp_s16);
-        var_r8 += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x24, 0, 1, 0xC2, temp_s16);
-        var_sb += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x2E, 2, 1, 0xC2, temp_s16);
+        s32 sp8_in = sp8;
+        var_r7 += sub_DllPssFavorite_00000210(sp8_in, var_r4_2 + 0x1A, 5, 1, 0xC2);
+        var_r8 += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x24, 0, 1, 0xC2);
+        var_sb += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x2E, 2, 1, 0xC2);
         var_sl += 1;
         var_r4_2 += 1;
     } while (var_sl < 8U);

@@ -14,7 +14,7 @@ extern "C" void sub_main_004173E8(undefined4 *param_1)
   *(undefined1 *)(param_1 + 1) = 0;
   *(undefined1 *)(param_1 + 2) = 2;
   param_1[4] = 0;
-  ((int * *)param_1)[3] = &data_005D4A24;
+  ((int * *)param_1)[3] = (int *)((u8 *)&data_005D4A24 + 0x1F0);
   param_1[5] = 0;
   param_1[6] = 0;
   param_1[7] = 0;

@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -108,8 +106,8 @@ extern "C" void sub_DllField_00083FE8(u8 *arg0, u8 *arg1) {
     }
     arg1_c = arg1;
     temp_r4 = arg0 + 0x1F4;
-    arg0_1f4 = arg1 + 0x1F4;
-    temp_r0 = M2C_FIELD(arg0_1f4, u8 *, 0x4);
+    arg0_1f4 = arg0 + 0x1F8;
+    temp_r0 = *arg0_1f4;
     if (temp_r0 == 1) {
         sub_DllField_000017A0(M2C_FIELD(temp_r4, s32 *, 8));
     } else if (temp_r0 == 2) {

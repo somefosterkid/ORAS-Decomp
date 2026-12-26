@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBattle:0x000503FC sub_DllBattle_000503FC
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -100,15 +101,13 @@ extern "C" s32 sub_DllBattle_0007399C(s32);
 
 extern "C" void sub_DllBattle_000503FC(s32 rc_q0, s32 arg1, s8 arg2, s8 arg3) {
     s32 temp_r0;
-    s32 temp_r7;
     u8 *temp_r0_2;
     if (sub_DllBattle_00071668(2) == arg2) {
-        { s32 rc = sub_DllBattle_00058C4C(arg1, arg2); temp_r0 = rc; }
-        temp_r7 = temp_r0;
+        temp_r0 = sub_DllBattle_00058C4C(arg1, arg2);
         switch (arg3) {
         case 39:
             {
-                if ((sub_DllBattle_00050780(temp_r0) == 0) && (sub_DllBattle_0005BCEC(temp_r7, 6) == 0)) {
+                if ((sub_DllBattle_00050780(temp_r0) == 0) && (sub_DllBattle_0005BCEC(temp_r0, 6) == 0)) {
                 } else {
                     /* Duplicate return node #5. Try simplifying control flow for better match */
                     temp_r0_2 = sub_DllBattle_0006FCC0(arg1, 0xA, arg2);

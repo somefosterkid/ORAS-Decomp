@@ -116,7 +116,7 @@ static __forceinline bool Ask1(s32 arg1) {
     return false;
 }
 
-extern "C" s32 sub_DllPssRuleSelect_0000123C(u8 *arg0, s32 arg1) {
+extern "C" s32 sub_DllPssRuleSelect_0000123C(u8 * arg0, s32 arg1, int unused_g6, s32 arg2) {
     s32 var_r1;
     s32 var_r5;
     s32 var_r0;
@@ -128,7 +128,7 @@ extern "C" s32 sub_DllPssRuleSelect_0000123C(u8 *arg0, s32 arg1) {
     if (sub_DllPssRuleSelect_000001F0(M2C_FIELD(arg0, s32 *, 0x5C), 1, M2C_FIELD(arg0, s32 *, 0x288)) == 0) {
         goto block_76;
     }
-    if (!(arg1 == 0)) {
+    if (!(arg2 == 0)) {
         if (M2C_FIELD(arg0, s32 *, 0x27C) == 0) {
             goto block_76;
         }

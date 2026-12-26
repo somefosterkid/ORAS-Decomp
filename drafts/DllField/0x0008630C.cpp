@@ -16,15 +16,15 @@ void sub_DllField_000009C0(BBox3 *out, Unk_main_vtable_005E118C *obj);
 void sub_DllField_00091F5C(BBox3 *box, const Mtx34 *m);
 }
 
-extern "C" void sub_DllField_0008630C(Unk_sub_DllField_0008630C_Arg0 *self) {
+extern "C" void sub_DllField_0008630C(Unk_sub_DllField_0008630C_Arg0 * self) {
     Vec3 scale;
     Vec3 rotate;
-    Mtx34 rot;
+    Vec3 pos;
     Mtx33f r;
     Mtx33f sr;
-    Vec3 pos;
-    Mtx34 world;
     BBox3 box;
+    Mtx34 world;
+    Mtx34 rot;
     if (self->m_30 == 0) {
         s32 kept = 0;
         sub_DllField_00000330(0, 0, kept);

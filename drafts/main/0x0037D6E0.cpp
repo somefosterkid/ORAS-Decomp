@@ -93,7 +93,8 @@ extern "C" void sub_main_0037D6E0(Unk_main_AnimSlots *slots, s32 index, s32 use)
                                 Unk_main_AnimSlot *slot = &slots->slots[index];
                                 s32 column = slot->m_c;
                                 if (model->m_150) {
-                                    model->m_BindTable->Set(model->m_154, column, object);
+                                    s32* p_15432 = &model->m_154;
+                                    model->m_BindTable->Set((*p_15432), column, object);
                                 }
                             }
                             break;

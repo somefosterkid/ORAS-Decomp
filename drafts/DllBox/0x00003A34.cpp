@@ -183,8 +183,8 @@ kept = 0x32;
     case 8:
         sub_DllBox_000177F0(arg0, M2C_FIELD(temp_r5, s16 *, 0x20), sub_DllBox_000001E0(M2C_FIELD(M2C_FIELD(temp_r4_3, u8 **, 4), s32 *, 0x1C)));
         temp_r4_7 = M2C_FIELD(temp_r4_3, u8 **, 4);
-kept = 0x32;
-        sub_DllBox_000111F8(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), s32 *, 0), sub_DllBox_00012334(temp_r4_7, sub_DllBox_000001E0(M2C_FIELD(temp_r4_7, s32 *, 0x1C))));
+sub_DllBox_000111F8(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), s32 *, 0), sub_DllBox_00012334(temp_r4_7, sub_DllBox_000001E0(M2C_FIELD(temp_r4_7, s32 *, 0x1C))));
+        kept = 0x32;
         sub_DllBox_000001D0(0x60004, 0, -1, 0);
         var_r0 = 0x53;
         break;

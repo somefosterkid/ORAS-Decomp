@@ -43,8 +43,9 @@ void sub_DllField_000004C8(View *self, Unk_DllField_Interface74 *p);
 
 __forceinline void Unk_DllField_vtable_00106D68::SetAnim(u32 n)
 {
-    sub_DllField_00000508(m_5c, 0, n, 0);
-    sub_DllField_00000510(m_5c, 0, n, 1, 1);
+    u32 n_s = n;
+    { s32 arg1_1 = 0; s32 arg1_3 = 0; sub_DllField_00000508(m_5c, arg1_1, n, arg1_3); }
+    sub_DllField_00000510(m_5c, 0, n_s, 1, 1);
 }
 
 __forceinline void Unk_DllField_vtable_00106D68::LoadLayout(Unk_main_vtable_005DD490 *res, s32 a2, s32 a3, s32 a4)

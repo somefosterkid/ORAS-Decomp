@@ -84,7 +84,7 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_main_001452D4(s32 *, s32 *, s32 *);
 extern "C" s32 sub_main_00195D50(s32 *, s32);
-extern "C" s32 sub_main_004BCD80(float *, s32);
+extern "C" void sub_main_004BCD80(float *, s32);
 
 
 

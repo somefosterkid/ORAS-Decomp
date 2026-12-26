@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBattle:0x000797F8 sub_DllBattle_000797F8
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -93,6 +94,7 @@ extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_struct_00005E64_A1 *self, u3
 
 
 extern "C" s32 sub_DllBattle_000797F8(Unk_DllBattle_this_0000CBE0 * self, Unk_main_vtable_005DF560 * arg3, Unk_main_vtable_005DF560 * arg1, u8 * arg2) {
+    Unk_main_vtable_005DF560 *arg1_s = arg3;
     Unk_DllBattle_this_0000CBE0 *self_c = self;
     u8 sp0[8];
     s32 sp8;
@@ -109,7 +111,7 @@ extern "C" s32 sub_DllBattle_000797F8(Unk_DllBattle_this_0000CBE0 * self, Unk_ma
     u8 temp_r4;
     u8 *temp_r4_2;
     u8 *var_r1;
-    if (sub_DllBattle_00075DB4((Unk_DllBattle_struct_00005E64_A1 *) arg1, 7U) != 0) {
+    if (sub_DllBattle_00075DB4((Unk_DllBattle_struct_00005E64_A1 *) arg1_s, 7U) != 0) {
         {
             return 5;
         }
@@ -127,7 +129,7 @@ extern "C" s32 sub_DllBattle_000797F8(Unk_DllBattle_this_0000CBE0 * self, Unk_ma
         goto block_8;
     }
 block_3:
-    temp_r0_2 = sub_DllBattle_000795DC(self_c->m_0, M2C_FIELD(self_c, s32 *, 8), sub_DllBattle_0007969C(self_c->m_0, M2C_FIELD(self_c, s32 *, 8), arg1->m_19) | 0x100, sp0);
+    temp_r0_2 = sub_DllBattle_000795DC(self_c->m_0, M2C_FIELD(self_c, s32 *, 8), sub_DllBattle_0007969C(self_c->m_0, M2C_FIELD(self_c, s32 *, 8), arg1_s->m_19) | 0x100, sp0);
     var_r5 = 0;
     if (!((s32)temp_r0_2 <= (s32)0)) {
 loop_4:
@@ -177,7 +179,7 @@ block_15:
             }
             goto block_34;
 block_20:
-            Unk_DllBattle_struct_00005E64_A1 * val = (Unk_DllBattle_struct_00005E64_A1 *) arg1;
+            Unk_DllBattle_struct_00005E64_A1 * val = (Unk_DllBattle_struct_00005E64_A1 *) arg1_s;
             if (sub_DllBattle_0007A934(val, 0x11U) == 0x17) {
                 goto block_34;
             }
@@ -187,7 +189,7 @@ block_20:
                 return 0;
             }
         }
-        { s32 rc = (s32) sub_DllBattle_00079A5C((Unk_DllBattle_struct_00005E64_A1 *) arg1, (s32) M2C_FIELD(self_c, u8 **, 0x40)); sp8 = rc; }
+        { Unk_DllBattle_struct_00005E64_A1 * ld0 = (Unk_DllBattle_struct_00005E64_A1 *) arg1_s; s32 ld1 = (s32) M2C_FIELD(self_c, u8 **, 0x40); s32 rc = (s32) sub_DllBattle_00079A5C(ld0, ld1); sp8 = rc; }
         if (M2C_FIELD(M2C_FIELD(self_c, u8 **, 0x40), s32 *, 0x27C) != 0) {
             {
                 *arg2 = temp_r7_2_c->m_19;
@@ -195,14 +197,14 @@ block_20:
                 return 0;
             }
         }
-        if (M2C_FIELD(arg1, s32 *, 0x98) & 7) {
+        if (M2C_FIELD(arg1_s, s32 *, 0x98) & 7) {
             {
                 *arg2 = temp_r7_2_c->m_19;
                 M2C_FIELD(arg3, u16 *, 0) = temp_r4_3;
                 return 0;
             }
         }
-        if (M2C_FIELD(arg1, s32 *, 0x70) & 7) {
+        if (M2C_FIELD(arg1_s, s32 *, 0x70) & 7) {
             {
                 *arg2 = temp_r7_2_c->m_19;
                 M2C_FIELD(arg3, u16 *, 0) = temp_r4_3;
@@ -216,14 +218,14 @@ block_20:
                 return 0;
             }
         }
-        if (sub_DllBattle_0007A934((Unk_DllBattle_struct_00005E64_A1 *) arg1, 0x11U) != 0x1A) {
-            if (sub_DllBattle_00075DB4((Unk_DllBattle_struct_00005E64_A1 *) arg1, 2U) != 0) {
+        if (sub_DllBattle_0007A934((Unk_DllBattle_struct_00005E64_A1 *) arg1_s, 0x11U) != 0x1A) {
+            if (sub_DllBattle_00075DB4((Unk_DllBattle_struct_00005E64_A1 *) arg1_s, 2U) != 0) {
                 goto block_34;
             }
-            if (M2C_FIELD(arg1, s32 *, 0x94) & 7) {
+            if (M2C_FIELD(arg1_s, s32 *, 0x94) & 7) {
                 goto block_34;
             }
-            if (M2C_FIELD(arg1, s32 *, 0x9C) & 7) {
+            if (M2C_FIELD(arg1_s, s32 *, 0x9C) & 7) {
                 goto block_34;
             }
             if (((sp8 - 0x200) - 0x1D) != 0) {
@@ -236,7 +238,7 @@ block_20:
             goto block_34;
             int kHeld8 = 8;
 block_32:
-            Unk_main_vtable_005DF560 * arg1_in = arg1;
+            Unk_main_vtable_005DF560 * arg1_in = arg3;
             if (sub_DllBattle_00075DB4((Unk_DllBattle_struct_00005E64_A1 *) arg1_in, 8U) == 0) {
                 goto block_34;
             }

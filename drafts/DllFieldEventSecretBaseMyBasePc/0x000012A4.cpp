@@ -88,7 +88,6 @@ extern "C" StateFactory sub_DllFieldEventSecretBaseMyBasePc_000012A4(Unk_SecretB
             return 0;
         }
         self->m_8 = 1;
-        // fall through
     case 1:
         {
             decided = sub_DllFieldEventSecretBaseMyBasePc_00000270(layout);
@@ -96,72 +95,72 @@ extern "C" StateFactory sub_DllFieldEventSecretBaseMyBasePc_000012A4(Unk_SecretB
             s32 num = Rest(stock);
             if (decided != 0) {
                 if (self->m_C == 0xae) {
-                    self->m_4->m_60 = 0xff;
+                    { Unk_SecretBaseMyBasePc_PcWork * *g_4 = &self->m_4; (*g_4)->m_60 = 0xff;
                     if (shown) {
                         sub_DllFieldEventSecretBaseMyBasePc_000002A8(kept, 0, 0);
                         Release(shown->m_4);
                     }
-                    self->m_8 = 4;
-                } else if (item == 0xae) {
-                    self->m_4->m_60 = self->m_C;
-                    if (shown && shown->m_4->m_4c != 0) {
-                        sub_DllFieldEventSecretBaseMyBasePc_00000320(shown->m_4);
-                    }
-                    self->m_8 = 4;
-                } else if (num == 0) {
-                    sub_DllFieldEventSecretBaseMyBasePc_00000340(layout, self->m_20);
-                    sub_DllFieldEventSecretBaseMyBasePc_00000348(layout);
-                } else {
+                    self->m_8 = 4; }
+} else if (item != 0xae && num != 0) {
                     self->m_4->m_60 = self->m_C;
                     Unk_PcEvent_Actor *actor = shown->m_4;
                     if (actor->m_4c != 0) {
                         sub_DllFieldEventSecretBaseMyBasePc_00000320(actor);
+                        sub_DllFieldEventSecretBaseMyBasePc_00000328(actor, sub_DllFieldEventSecretBaseMyBasePc_000001F0(field)->m_34, 0, 0);
+                    } else {
+                        sub_DllFieldEventSecretBaseMyBasePc_00000328(actor, sub_DllFieldEventSecretBaseMyBasePc_000001F0(field)->m_34, 0, 0);
                     }
-                    sub_DllFieldEventSecretBaseMyBasePc_00000328(actor, sub_DllFieldEventSecretBaseMyBasePc_000001F0(field)->m_34, 0, 0);
                     sub_DllFieldEventSecretBaseMyBasePc_00000330(actor, 0.0f);
                     sub_DllFieldEventSecretBaseMyBasePc_00000338(self->m_4->m_48, shown, 0, 0);
                     sub_DllFieldEventSecretBaseMyBasePc_00003C04(self->m_4);
                     shown = 0;
                     return sub_DllFieldEventSecretBaseMyBasePc_000046F4;
-                }
-            } else {
-                if (item == 0xae) {
-                    CloseHelp(self);
-                    if (!shown) {
-                        layout->m_F8 = 1;
-                        self->m_C = item;
-                    } else {
-                        layout->m_F8 = 0;
-                        if (shown) {
-                            Release(shown->m_4);
-                        }
-                        self->m_8 = 2;
-                    }
-                } else if (!shown) {
-                    layout->m_F8 = 0;
-                    self->m_9 = sub_DllFieldEventSecretBaseMyBasePc_00000358(goods, item);
-                    self->m_8 = 3;
-                } else if (shown->m_4->m_4 != item) {
-                    layout->m_F8 = 0;
-                    Release(shown->m_4);
-                    self->m_8 = 2;
+                } else if (item != 0xae) {
+                    sub_DllFieldEventSecretBaseMyBasePc_00000340(layout, self->m_20);
+                    sub_DllFieldEventSecretBaseMyBasePc_00000348(layout);
                 } else {
+                    self->m_4->m_60 = self->m_C;
+                    if (shown && shown->m_4->m_4c != 0) {
+                        sub_DllFieldEventSecretBaseMyBasePc_00000320(shown->m_4);
+                    }
+                    self->m_8 = 4;
+                }
+            } else if (item == 0xae) {
+                CloseHelp(self);
+                if (!shown) {
                     layout->m_F8 = 1;
                     self->m_C = item;
-                    CloseHelp(self);
-                    Unk_PcEvent_Actor *actor = shown->m_4;
-                    sub_DllFieldEventSecretBaseMyBasePc_00000318(actor, 1);
-                    f32 slow = 4.0f;
-                    if (sub_DllFieldEventSecretBaseMyBasePc_00000360(actor) == 0) {
-                        self->m_10 = 0.0f;
-                    } else {
-                        self->m_10 -= 0.06666667f * data_005A5730[0] / slow;
-                        if (self->m_10 < data_005A5730[0] * -2.0f) {
-                            self->m_10 += data_005A5730[0] * 2.0f;
-                        }
+                } else {
+                    layout->m_F8 = 0;
+                    if (shown) {
+                        Release(shown->m_4);
                     }
-                    sub_DllFieldEventSecretBaseMyBasePc_00000330(actor, self->m_10);
+                    self->m_8 = 2;
                 }
+            } else if (!shown) {
+                layout->m_F8 = 0;
+                self->m_9 = sub_DllFieldEventSecretBaseMyBasePc_00000358(goods, item);
+                self->m_8 = 3;
+            } else if (shown->m_4->m_4 != item) {
+                layout->m_F8 = 0;
+                Release(shown->m_4);
+                self->m_8 = 2;
+            } else {
+                layout->m_F8 = 1;
+                self->m_C = item;
+                CloseHelp(self);
+                Unk_PcEvent_Actor *actor = shown->m_4;
+                sub_DllFieldEventSecretBaseMyBasePc_00000318(actor, 1);
+                f32 slow = 4.0f;
+                if (sub_DllFieldEventSecretBaseMyBasePc_00000360(actor) != 0) {
+                    self->m_10 -= 0.06666667f * data_005A5730[0] / slow;
+                    if (self->m_10 < data_005A5730[0] * -2.0f) {
+                        self->m_10 += data_005A5730[0] * 2.0f;
+                    }
+                } else {
+                    self->m_10 = 0.0f;
+                }
+                sub_DllFieldEventSecretBaseMyBasePc_00000330(actor, self->m_10);
             }
             break;
         }
@@ -181,49 +180,50 @@ extern "C" StateFactory sub_DllFieldEventSecretBaseMyBasePc_000012A4(Unk_SecretB
     case 3:
         self->m_14 = true;
         sub_DllFieldEventSecretBaseMyBasePc_00000370(goods);
-        if (sub_DllFieldEventSecretBaseMyBasePc_00000378(goods, self->m_9) != 0) {
-            shown = sub_DllFieldEventSecretBaseMyBasePc_00000380(goods, self->m_9);
-            Unk_PcEvent_Actor *actor = shown->m_4;
-            Unk_SecretBaseMyBasePc_Field *owner = self->m_4->m_6C;
-            actor->vf15(&owner, 1);
-            sub_DllFieldEventSecretBaseMyBasePc_00000328(actor, sub_DllFieldEventSecretBaseMyBasePc_00000388(layout), 0, 0);
-            Vec3 pos;
-            pos.Set(0.0f, 0.0f, 0.0f);
-            sub_DllFieldEventSecretBaseMyBasePc_00000390(actor, pos);
-            if (sub_DllFieldEventSecretBaseMyBasePc_00000360(actor) == 0) {
-                self->m_10 = 0.0f;
-            }
-            sub_DllFieldEventSecretBaseMyBasePc_00000330(actor, self->m_10);
-            Unk_PcEvent_ActorSize size;
-            sub_DllFieldEventSecretBaseMyBasePc_00000398(actor, &size);
-            f32 width = size.m_0;
-            f32 depth = size.m_8;
-            height = size.m_4 * 0.083333336f;
-            category = self->m_4->m_20;
-            width = MaxRef(width, depth);
-            width = MaxRef(width, height);
-            width = MaxRef(width, 2.0f);
-            f32 rate;
-            f32 lift;
-            switch (category) {
-            case 5:
-                rate = 0.0f;
-                lift = 10.0f;
-                break;
-            case 6:
-                rate = 0.0f;
-                lift = 5.0f;
-                break;
-            default:
-                rate = 1.0f;
-                lift = 0.0f;
-                break;
-            }
-            sub_DllFieldEventSecretBaseMyBasePc_000003A0(layout, width, rate, lift);
-            sub_DllFieldEventSecretBaseMyBasePc_00000318(actor, 0);
-            self->m_9 = 0xff;
-            self->m_8 = 1;
+        if (sub_DllFieldEventSecretBaseMyBasePc_00000378(goods, self->m_9) == 0) {
+            break;
         }
+        shown = sub_DllFieldEventSecretBaseMyBasePc_00000380(goods, self->m_9);
+        Unk_PcEvent_Actor *actor = shown->m_4;
+        Unk_SecretBaseMyBasePc_Field *owner = self->m_4->m_6C;
+        actor->vf15(&owner, 1);
+        sub_DllFieldEventSecretBaseMyBasePc_00000328(actor, sub_DllFieldEventSecretBaseMyBasePc_00000388(layout), 0, 0);
+        Vec3 pos;
+        pos.Set(0.0f, 0.0f, 0.0f);
+        sub_DllFieldEventSecretBaseMyBasePc_00000390(actor, pos);
+        if (sub_DllFieldEventSecretBaseMyBasePc_00000360(actor) == 0) {
+            self->m_10 = 0.0f;
+        }
+        sub_DllFieldEventSecretBaseMyBasePc_00000330(actor, self->m_10);
+        Unk_PcEvent_ActorSize size;
+        sub_DllFieldEventSecretBaseMyBasePc_00000398(actor, &size);
+        f32 width = size.m_0;
+        f32 depth = size.m_8;
+        height = size.m_4 * 0.083333336f;
+        category = self->m_4->m_20;
+        width = MaxRef(width, depth);
+        width = MaxRef(width, height);
+        width = MaxRef(width, 2.0f);
+        f32 rate;
+        f32 lift;
+        switch (category) {
+        case 5:
+            rate = 0.0f;
+            lift = 10.0f;
+            break;
+        case 6:
+            rate = 0.0f;
+            lift = 5.0f;
+            break;
+        default:
+            rate = 1.0f;
+            lift = 0.0f;
+            break;
+        }
+        sub_DllFieldEventSecretBaseMyBasePc_000003A0(layout, width, rate, lift);
+        sub_DllFieldEventSecretBaseMyBasePc_00000318(actor, 0);
+        self->m_9 = 0xff;
+        self->m_8 = 1;
         break;
     }
     if (sub_DllFieldEventSecretBaseMyBasePc_00000278(layout) != 0xae) {

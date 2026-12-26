@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x00089DA8 sub_DllField_00089DA8
 #include "types.h"
 #include "DllSparring/Unk_DllSparring_vtable_00019638.h"
@@ -112,8 +113,7 @@ extern "C" undefined4 sub_DllField_00089DA8(u8 *param_1,Unk_DllSparring_vtable_0
     iVar7 = sub_DllField_00000BB0((uint)param_2 & 0xff,0);
     if (iVar7 + 1U <= 2) {
         undefined2 auStack_6c [2];
-        int* a_10 = &iStack_110;
-        sub_DllField_0008F6EC(a_10,*(undefined4 *)(*(int *)(iVar6 + 0x10c) + 0x7c), *(int *)(iVar6 + 0x10c));
+        sub_DllField_0008F6EC((&iStack_110),*(undefined4 *)(*(int *)(iVar6 + 0x10c) + 0x7c), *(int *)(iVar6 + 0x10c));
         iVar6 = sub_DllField_0008A710(auStack_148_at,&iStack_110);
         if (iVar6 != 0) {
             sub_DllField_000013F8(auStack_68[11]);

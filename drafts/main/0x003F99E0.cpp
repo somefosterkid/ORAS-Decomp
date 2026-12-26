@@ -36,8 +36,8 @@ extern "C" void sub_main_003F99E0(Unk_main_003F99E0_Obj *o, s32 kind, s8 a, s8 b
         { float k0 = 0.0f; o->m_864 = Vec3Init(k0, 0.0f, 0.0f);
          }{
             Unk_main_003F99E0_Obj * o_in = o;
-            o_in->m_870 = Vec3Init(0.0f, 0.0f, 0.0f);
-        }
+            { float k1 = 0.0f; o_in->m_870 = Vec3Init(k1, 0.0f, 0.0f);
+         }}
         o->m_a04 = Vec3Init(x, y, z_in);
         o->m_a00 = a_in;
         o->m_a01 = b;

@@ -6,8 +6,8 @@
 // the key page shown now, read from the table in either arm
 static inline StrInputPage *ShownPage(StrInputScreen *self, StrInputTables *t)
 {
-    StrInputInner *in = &self->m_in;
     u32 page;
+    StrInputInner *in = &self->m_in;
     if (in->m_48 == 0) {
         page = in->m_4c;
     } else if (in->m_5c == 0) {

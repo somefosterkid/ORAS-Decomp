@@ -30,20 +30,23 @@ static __forceinline void RotAxisTrans(Mtx34 *m, const Vec3 axis, f32 fidx, cons
     f32 zz = z * z;
     f32 sx = s * x;
     f32 txy = t * x * y;
-    f32 txz = t * x * z;
-    f32 tyz = t * y * z;
-    f32 txy_in = txy;
-    m->m[0][0] = c + t * xx;
+    
+    f32 t_in = t;
+f32 tyz = t_in * y * z;
+    
+f32 txz = t * x * z;
+f32 txy_in = txy;
+    m->m[0][0] = c + t_in * xx;
     m->m[0][1] = txy_in - sz;
     m->m[0][2] = txz + sy;
     m->m[0][3] = trans.x;
     m->m[1][0] = txy_in + sz;
-    m->m[1][1] = c + t * yy;
+    m->m[1][1] = c + t_in * yy;
     m->m[1][2] = tyz - sx;
     m->m[1][3] = trans.y;
     m->m[2][0] = txz - sy;
     m->m[2][1] = tyz + sx;
-    m->m[2][2] = c + t * zz;
+    m->m[2][2] = c + t_in * zz;
     m->m[2][3] = trans.z;
 }
 
@@ -64,7 +67,14 @@ extern "C" void sub_main_004856E8(Unk_main_flow_004852EC_A0 *self, const Vec3 *p
         sub_main_003F0848(&rec, angle, 0.29670596f);
         sub_main_00471EF0(static_cast<Unk_main_Model_004856E8 *>(self->m_1c), &rec);
         Mtx33f dir;
-        sub_main_003F0AA4(&dir, 0, &Vec3Init(angle, 0.0f, 0.0f), 1, &data_00672DEC);
+        Mtx33f *dir_at = &dir;
+        {
+            s32 arg1_1 = 0;
+            s32 arg1_3 = 1;
+            s32 arg2_3 = arg1_3;
+            s32 arg2_1 = arg1_1;
+            sub_main_003F0AA4(dir_at, arg2_1, &Vec3Init(angle, 0.0f, 0.0f), arg2_3, &data_00672DEC);
+        }
         Vec3 axis;
         axis.x = dir.m[0][0];
         axis.y = dir.m[1][0];
@@ -73,10 +83,12 @@ extern "C" void sub_main_004856E8(Unk_main_flow_004852EC_A0 *self, const Vec3 *p
         RotAxisTrans(&mtx, axis, -1.4222221f, data_00672DA0);
         Vec3 up;
         up.x = mtx.m[0][1];
-        up.y = mtx.m[1][1];
-        up.z = mtx.m[2][1];
+        Vec3 up_in1 = up;
+        up_in1.y = mtx.m[1][1];
+        up_in1.z = mtx.m[2][1];
         sub_main_004759A4(static_cast<Unk_main_Model_004856E8 *>(self->m_1c), &mtx);
-        f32 d = -Dot(up, Vec3Init(0.0f, value, 0.0f));
-        static_cast<Unk_main_Model_004856E8 *>(self->m_1c)->m_1dc->SetVisible(Dot(up, *pos) - d > 0.0f);
+        f32 value_in1 = value;
+        f32 d = -Dot(up_in1, Vec3Init(0.0f, value_in1, 0.0f));
+        static_cast<Unk_main_Model_004856E8 *>(self->m_1c)->m_1dc->SetVisible(Dot(up_in1, *pos) - d > 0.0f);
     }
 }

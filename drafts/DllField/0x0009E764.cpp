@@ -67,12 +67,12 @@ typedef s64 M2C_UNK64;
 extern s32 data_DllField_000F325C[5];
 extern "C" void sub_DllField_0009E764(int param_1)
 {
-    int iVar1;
-    int iVar3;
-    uint uVar4;
-    sub_DllField_00004C70(*(int *)(param_1 + 0x34), ((*(int *)(param_1 + 0xb70) == 0) || (*(char *)(param_1 + 0xab8) != '\0')) ? 0 : 1);
-    iVar3 = *(int *)(*(int *)(param_1 + 0xaa4) + 0x94);
-    iVar1 = *(int *)(param_1 + 0xaa4);
+    
+    
+    
+    { int ld0 = *(int *)(param_1 + 0x34); sub_DllField_00004C70(ld0, ((*(int *)(param_1 + 0xb70) == 0) || (*(char *)(param_1 + 0xab8) != '\0')) ? 0 : 1);
+     }int iVar3 = *(int *)(*(int *)(param_1 + 0xaa4) + 0x94);
+    int iVar1 = *(int *)(param_1 + 0xaa4);
     if (iVar3 != 0) {
         iVar1 = iVar3;
     }
@@ -84,7 +84,7 @@ sub_DllField_000040B8(*(int *)(param_1 + 0x34));
     if (*(char *)(param_1 + 0xab8) != '\0') {
         sub_DllField_00004C80(*(int *)(param_1 + 0x34),*(int *)(param_1 + 0xaac),1,-1);
     }
-    uVar4 = 0;
+    uint uVar4 = 0;
     do {
         sub_DllField_00004C60(*(int *)(param_1 + 0x34),data_DllField_000F325C[uVar4],0);
         uVar4 = uVar4 + 1;

@@ -112,8 +112,8 @@ extern "C" s32 sub_DllBox_0000F5E0(Unk_DllBoxBrowse *self, u16 px, u16 py) {
     Unk_DllBoxBrowseWork *work = self->m_50;
     work->m_535 = 0;
     if (work->m_534 == 0) {
-        s32 moved = 0;
         u32 sel;
+        s32 moved = 0;
         if ((u16)c->m_20 == 0xFF) {
             sel = sub_DllBox_000131F4(work->m_00, px, py, 1);
         } else {
@@ -180,10 +180,8 @@ extern "C" s32 sub_DllBox_0000F5E0(Unk_DllBoxBrowse *self, u16 px, u16 py) {
             if (count_in > Call1(work->m_504.m_04, dst, work->m_520)) {
                 return Revert(work, c, origTray, origSlot);
             }
-        } else {
-            if (sub_DllBox_00000510(work->m_504.m_08, work->m_520) < count_in) {
-                return Revert(work, c, origTray, origSlot);
-            }
+        } else if (sub_DllBox_00000510(work->m_504.m_08, work->m_520) < count_in) {
+            return Revert(work, c, origTray, origSlot);
         }
         u32 w_in = w;
         if ((dst == 0xFF || tray == 0xFF) && sub_DllBox_00000190(c->m_00->m_08, 3) != 0) {
@@ -196,12 +194,12 @@ extern "C" s32 sub_DllBox_0000F5E0(Unk_DllBoxBrowse *self, u16 px, u16 py) {
         if (why != 0) {
             work->m_535 = why;
             return Revert(work, c, origTray, origSlot);
+        } else {
+            work->m_532 = dst;
         }
-        work->m_532 = dst;
         work->m_533 = 0xFF;
         sub_DllBox_0001B40C(work->m_00, &work->m_504, work->m_520, &work->m_08, dst, name, c->m_20);
         sub_DllBox_0001F1C4(&work->m_504, work->m_520, tray, pos, w, h, dst, 0xFF);
-        return 0;
     }
     return 0;
 }

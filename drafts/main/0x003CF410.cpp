@@ -107,10 +107,11 @@ extern "C" void sub_main_003CF410(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
     if (fabsf((f32) temp_ip) >= (f32) temp_r5) {
         M2C_FIELD(arg2, s32 *, 0) = (s32) (((temp_r5 - 1) * (s32) ((f32) temp_ip / fabsf((f32) temp_ip))) + temp_r4_c);
     }
+    temp_ip_2 = M2C_FIELD(arg2, s32 *, 4);
     temp_r4_2 = M2C_FIELD(arg1, s32 *, 4);
     temp_r4_2_c = temp_r4_2;
     temp_r5_2 = M2C_FIELD(arg0, s32 *, 4);
-    temp_ip_2 = M2C_FIELD(arg2, s32 *, 4) - temp_r4_2_c;
+    temp_ip_2 = temp_ip_2 - temp_r4_2_c;
     if (fabsf((f32) temp_ip_2) >= (f32) temp_r5_2) {
         M2C_FIELD(arg2, s32 *, 4) = (s32) (((temp_r5_2 - 1) * (s32) ((f32) temp_ip_2 / fabsf((f32) temp_ip_2))) + temp_r4_2_c);
     }

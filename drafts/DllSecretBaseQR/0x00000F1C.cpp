@@ -108,8 +108,8 @@ extern "C" u32 sub_DllSecretBaseQR_00000F1C(Unk_DllSecretBaseQR_vtable_000054D8 
     in.m_8 = 0x10;
     in.m_c = 1;
     in.m_10 = 2;
-    in.m_14 = 0;
     in.size = sizeof(SecretBaseQRSource);
+    in.m_14 = 0;
     in.data = packed;
     if (!sub_DllSecretBaseQR_000002C8(encoder, &in)) {
         self->m_c4 = 0x10;

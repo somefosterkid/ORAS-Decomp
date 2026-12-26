@@ -49,6 +49,7 @@ static __forceinline void Step1(Unk_DllBattle_00006380_Work *w) {
             }
 }
 extern "C" s32 sub_DllBattle_00006380(Unk_DllBattle_00006380_Work *w, s32 *seq) {
+    s32 *seq_s = seq;
     switch (*seq) {
     case 0:
         if (w->m_94 == 0) {
@@ -57,18 +58,18 @@ extern "C" s32 sub_DllBattle_00006380(Unk_DllBattle_00006380_Work *w, s32 *seq) 
         if (w->m_0->m_10->m_48 != 0) {
             w->m_93 = 1;
             sub_DllBattle_0003DA0C(w->m_c8);
-            ++*seq;
+            ++*seq_s;
         } else {
-            *seq += 2;
+            *seq_s += 2;
         }
         break;
     case 1:
         if (sub_DllBattle_0003C060(w->m_c8)) {
-            ++*seq;
+            ++*seq_s;
         }
         break;
     case 2:
-        if (Finish(w, seq)) {
+        if (Finish(w, seq_s)) {
             return 1;
         }
         break;

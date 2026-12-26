@@ -11,7 +11,7 @@ extern "C" void sub_main_004B2AFC(u8 *dst, const f32 *src) {
     u32 r = Unk_ToByte(src[0]);
     u32 g = Unk_ToByte(src[1]);
     u32 b = Unk_ToByte(src[2]);
-    u32 a = Unk_ToByte(src[3]);
+    s8 a = Unk_ToByte(src[3]);
     dst_l[0] = r;
     dst_l[1] = g;
     dst_l[2] = b;

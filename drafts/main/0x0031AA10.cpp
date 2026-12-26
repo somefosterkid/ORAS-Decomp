@@ -111,7 +111,7 @@ extern "C" void sub_main_0031AA10(s32 /* r0: not read, overwritten by the data p
     data_0061E0BC = cmd + 2;
     {
         u8 *tex = arg2 + 0x16C;
-        u32 coord[3];
+        __align(8) u32 coord[3];
         coord[0] = 0;
         coord[1] = 0;
         coord[2] = 0;

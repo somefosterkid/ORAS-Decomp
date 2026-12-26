@@ -64,7 +64,8 @@ extern "C" s32 sub_DllSparring_00015900(SparringOrbit *self, SparringShotArg *ar
                     if (sub_DllSparring_0000AEC4(target->m_actors, 0, i)) {
                         {
                             SparringShotActor * rc = sub_DllSparring_0000A828(target->m_actors, 0, i);
-                            actor = rc;
+                            SparringShotActor * h0 = rc;
+actor = h0;
                         }
                         Vec3Ret pos = actor->GetPosition();
                         Vec3 dir = Sub(self->m_position, pos);

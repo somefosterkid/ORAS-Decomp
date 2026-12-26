@@ -147,9 +147,9 @@ extern "C" void sub_DllBattle_00079030(u8 *arg0, s32 arg1, u32 arg2, s32 arg3, u
 loop_2:
         (&arg0)[var_r8] = 0;
         temp_r0 = M2C_FIELD(arg0, u8 **, 0xB8);
-        temp_r1 = M2C_FIELD((arg1 + var_r8), u8 *, 0);
+        temp_r1 = M2C_FIELD((arg3 + var_r8), u8 *, 0);
         if (!((u32) M2C_FIELD(temp_r0, u8 *, 0x18) <= (u32) temp_r1)) {
-            var_r5 = M2C_FIELD((temp_r0 + (temp_r1 * 4)), u8 **, 0);
+            { u8 * rc = M2C_FIELD((temp_r0 + (temp_r1 * 4)), u8 **, 0); var_r5 = rc; }
         } else {
             var_r5 = 0;
         }

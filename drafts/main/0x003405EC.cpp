@@ -94,6 +94,10 @@ extern "C" s32 sub_main_004C7A50(s32);
 
 
 extern "C" s32 sub_main_003405EC(u8 *arg0, s32 handle, u32 arg2) {
+  u8 * arg0_l = arg0;
+  s32 handle_l = handle;
+  u32 arg2_l = arg2;
+    u8 *arg0_s = arg0_l;
     s16 temp_r0_6;
     s16 temp_r0_7;
     s32 var_r0;
@@ -107,42 +111,42 @@ extern "C" s32 sub_main_003405EC(u8 *arg0, s32 handle, u32 arg2) {
     u8 *temp_r5;
 
     s32 kept = 0;
-temp_r0 = M2C_FIELD(arg0, u8 **, 0x1094);
+temp_r0 = M2C_FIELD(arg0_l, u8 **, 0x1094);
     if (temp_r0 != 0) {
-        M2C_FIELD(temp_r0, u8 *, 0x2D) = (u8) (arg2 ^ 1);
+        M2C_FIELD(temp_r0, u8 *, 0x2D) = (u8) (arg2_l ^ 1);
     }
-    if (!((arg2 == 0) || (sub_main_004C77AC(handle) != 0))) {
-      if (sub_main_004C77D4(handle) != 0) {
+    if (!((arg2_l == 0) || (sub_main_004C77AC(handle_l) != 0))) {
+      if (sub_main_004C77D4(handle_l) != 0) {
           // the parameter variable is reused for the width (one register across the calls)
-          arg2 = sub_main_004C794C(handle);
-          h = sub_main_004C7974(handle);
-          u32 lim = (u16) (0xF0 - M2C_FIELD(arg0, s32 *, 0x10A4));
-          if (arg2 <= 0x140U && h < lim) {
+          arg2_l = sub_main_004C794C(handle_l);
+          h = sub_main_004C7974(handle_l);
+          u32 lim = (u16) (0xF0 - M2C_FIELD(arg0_l, s32 *, 0x10A4));
+          if (arg2_l <= 0x140U && h < lim) {
               s16 zero = 0;
-              M2C_FIELD(arg0, u8 *, 0x10A0) = 1U;
-              temp_r0_4 = M2C_FIELD(arg0, u8 **, 0x7C);
+              M2C_FIELD(arg0_l, u8 *, 0x10A0) = 1U;
+              temp_r0_4 = M2C_FIELD(arg0_l, u8 **, 0x7C);
               if (M2C_FIELD(temp_r0_4, u8 *, 0x10) != 0) {
                   M2C_FIELD(temp_r0_4, s16 *, 0x1E) = zero;
                   M2C_FIELD(temp_r0_4, u8 *, 0x24) =  kept;
               }
-              temp_r0_5 = M2C_FIELD(arg0, u8 **, 0x80);
+              temp_r0_5 = M2C_FIELD(arg0_l, u8 **, 0x80);
               if (M2C_FIELD(temp_r0_5, u8 *, 0x30) != 0) {
                   M2C_FIELD(temp_r0_5, s16 *, 0x28) = zero;
                   M2C_FIELD(temp_r0_5, u8 *, 0x2E) =  kept;
               }
           }
-      } else if (M2C_FIELD(arg0, u8 *, 0x10A0) != 0) {
-          temp_r5 = M2C_FIELD(arg0, u8 **, 0x7C);
-          sub_main_004C7A20(handle);
-          temp_r0_6 = sub_main_004C7A50(handle);
+      } else if (M2C_FIELD(arg0_l, u8 *, 0x10A0) != 0) {
+          temp_r5 = M2C_FIELD(arg0_l, u8 **, 0x7C);
+          sub_main_004C7A20(handle_l);
+          temp_r0_6 = sub_main_004C7A50(handle_l);
           if (M2C_FIELD(temp_r5, u8 *, 0x10) != 0) {
               M2C_FIELD(temp_r5, s16 *, 0x1E) = temp_r0_6;
               M2C_FIELD(temp_r5, u16 *, 0x1C) = (u16) (temp_r0_6 + M2C_FIELD(temp_r5, u16 *, 0x1C));
               M2C_FIELD(temp_r5, u8 *, 0x24) =  kept;
           }
-          temp_r4 = M2C_FIELD(arg0, u8 **, 0x80);
-          sub_main_004C7A20(handle);
-          temp_r0_7 = sub_main_004C7A50(handle);
+          temp_r4 = M2C_FIELD(arg0_s, u8 **, 0x80);
+          sub_main_004C7A20(handle_l);
+          temp_r0_7 = sub_main_004C7A50(handle_l);
           if (M2C_FIELD(temp_r4, u8 *, 0x30) != 0) {
               M2C_FIELD(temp_r4, u8 *, 0x2E) =  kept;
               M2C_FIELD(temp_r4, s16 *, 0x28) = temp_r0_7;
@@ -152,19 +156,19 @@ temp_r0 = M2C_FIELD(arg0, u8 **, 0x1094);
       return  kept;
     }
     else {
-        if (M2C_FIELD(arg0, u8 *, 0x10A0) == 0) {
+        if (M2C_FIELD(arg0_s, u8 *, 0x10A0) == 0) {
             var_r0 = 1;
         } else {
-            temp_r0_2 = M2C_FIELD(arg0, u8 **, 0x7C);
+            temp_r0_2 = M2C_FIELD(arg0_s, u8 **, 0x7C);
             if (M2C_FIELD(temp_r0_2, u8 *, 0x10) != 0) {
                 M2C_FIELD(temp_r0_2, u8 *, 0x24) = 1;
             }
-            temp_r0_3 = M2C_FIELD(arg0, u8 **, 0x80);
+            temp_r0_3 = M2C_FIELD(arg0_s, u8 **, 0x80);
             if (M2C_FIELD(temp_r0_3, u8 *, 0x30) != 0) {
                 M2C_FIELD(temp_r0_3, u8 *, 0x2E) = 1;
             }
             var_r0 = 0;
-            M2C_FIELD(arg0, u8 *, 0x10A0) = 0U;
+            M2C_FIELD(arg0_s, u8 *, 0x10A0) = 0U;
         }
         return var_r0;
     }

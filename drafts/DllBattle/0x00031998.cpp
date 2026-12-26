@@ -32,8 +32,8 @@ static __forceinline void SetExp(Unk_DllBattle_317C8_Setup *setup, BtlExpParty *
         const Unk_DllBattle_PokeParam *mon = party->Get(i);
         u32 hp = sub_DllBattle_0007A934(mon, 0xD);
         if (hp != 0) {
-            u32 exp = 0;
             bool shared = false;
+            u32 exp = 0;
             bool met = HasMet(target, mon->m_19);
             if (met) {
                 exp = base;
@@ -53,7 +53,7 @@ static __forceinline void SetExp(Unk_DllBattle_317C8_Setup *setup, BtlExpParty *
     }
 }
 
-static __forceinline bool Ask1(u32 base) {
+static __forceinline bool Ask1(const u32 &base) {
     if (base == 0) {
         return true;
     }
@@ -86,7 +86,8 @@ extern "C" bool sub_DllBattle_00031998(void *self, Unk_DllBattle_317C8_Setup *se
         if (g->m_exp != 0) {
             const Unk_DllBattle_PokeParam *mon;
             BtlExpGain *gain = &gains[i];
-            mon = party->Get(i);
+            BtlExpParty *party_in1 = party;
+            mon = party_in1->Get(i);
             u8 value[6];
             const BtlEffortRow rows[6] = {{10, 0, 0x126}, {11, 1, 0x121}, {12, 2, 0x122}, {13, 5, 0x125}, {14, 3, 0x123}, {15, 4, 0x124}};
             const u16 species = target->m_c;

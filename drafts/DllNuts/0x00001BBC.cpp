@@ -63,9 +63,7 @@ static inline bool AtFrame(const f32 &now, f32 at, const f32 &margin) {
 }
 
 extern "C" void sub_DllNuts_00001BBC(Unk_f_DllNuts_00004F8C_Arg0 *self, Unk_DllNuts_vtable_0000E6C4 *models) {
-    Unk_f_DllNuts_00004F8C_Arg0 * self_l = self;
-    Unk_DllNuts_vtable_0000E6C4 * models_l = models;
-    Unk_f_DllNuts_00004F8C_Arg0 *self_c = self_l;
+    Unk_f_DllNuts_00004F8C_Arg0 *self_c = self;
     const f32 margin = 0.01f;
     u8 anim = data_DllNuts_00009000[self_c->m_18->m_4c->m_value];
     if (self_c->m_18->IsFirst()) {
@@ -73,9 +71,9 @@ extern "C" void sub_DllNuts_00001BBC(Unk_f_DllNuts_00004F8C_Arg0 *self, Unk_DllN
         sub_DllNuts_00000230(self_in->m_4, self_in->m_c, 0x2a);
         self_c->m_20++;
         if (self_c->m_20 == 10) {
-            sub_DllNuts_0000506C(models_l, 1);
-            sub_DllNuts_0000506C(models_l, 0);
-            sub_DllNuts_0000506C(models_l, 2);
+            sub_DllNuts_0000506C(models, 1);
+            sub_DllNuts_0000506C(models, 0);
+            sub_DllNuts_0000506C(models, 2);
         } else if (self_c->m_20 >= 30) {
             if (!sub_DllNuts_00000248(self_c->m_c, 0)) {
                 sub_DllNuts_000002C8(self_c->m_c, 0, 0.0f);
@@ -85,7 +83,7 @@ extern "C" void sub_DllNuts_00001BBC(Unk_f_DllNuts_00004F8C_Arg0 *self, Unk_DllN
                 f32 frame = sub_DllNuts_000002D0(self_c->m_4, self_c->m_c, 0);
                 for (u8 i = 0; i < 3; i++) {
                     f32 start = starts.v[i];
-                    Vec3 pos = models_l->m_c[i].m_obj->m_228;
+                    Vec3 pos = models->m_c[i].m_obj->m_228;
                     if (start >= frame) {
                         continue;
                     }
@@ -108,25 +106,25 @@ extern "C" void sub_DllNuts_00001BBC(Unk_f_DllNuts_00004F8C_Arg0 *self, Unk_DllN
                     switch (phase) {
                     case 1:
                         pos.y += 1.5f;
-                        models_l->m_c[i].m_14.x = pos.x;
-                        models_l->m_c[i].m_14.y = pos.y;
+                        models->m_c[i].m_14.x = pos.x;
+                        models->m_c[i].m_14.y = pos.y;
                         break;
                     case 2:
                         pos.y -= 1.5f;
-                        models_l->m_c[i].m_14.x = pos.x;
-                        models_l->m_c[i].m_14.y = pos.y;
-                        models_l->m_c[i].m_14.z = pos.z;
+                        models->m_c[i].m_14.x = pos.x;
+                        models->m_c[i].m_14.y = pos.y;
+                        models->m_c[i].m_14.z = pos.z;
                         break;
                     case 3:
                         pos.y -= 1.5f;
                         {
                             f32 start_in = start;
-                            models_l->m_c[i].m_14.x = pos.x;
-                            models_l->m_c[i].m_14.y = pos.y;
-                            models_l->m_c[i].m_14.z = pos.z;
+                            models->m_c[i].m_14.x = pos.x;
+                            models->m_c[i].m_14.y = pos.y;
+                            models->m_c[i].m_14.z = pos.z;
                             f32 frame_in = frame;
-                            if (start_in + 48.0f == frame_in && models_l->m_c[i].m_24 == -1) {
-                                models_l->m_c[i].m_24 = 0;
+                            if (start_in + 48.0f == frame_in && models->m_c[i].m_24 == -1) {
+                                models->m_c[i].m_24 = 0;
                                 sub_DllNuts_000002D8(0x100035, 0, -1, 0);
                             }
                         }

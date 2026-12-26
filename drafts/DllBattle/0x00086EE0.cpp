@@ -74,10 +74,11 @@ extern "C" void sub_DllBattle_00086EE0(void *reader, void *work) {
             break;
         case 1:
             if (view->vf29()) {
-                if (side != 0) {
-                    sub_DllBattle_00064200(Text(view), 15, 2, view->vf33(1), view->vf16(view->vf35(view->vf33(1), 0))->GetM19());
-                } else {
+                if (!(side != 0)) {
                     sub_DllBattle_00064200(Text(view), 15, 2, view->vf33(0), view->vf16(view->vf35(view->vf33(0), 0))->GetM19());
+                }
+                else {
+                    sub_DllBattle_00064200(Text(view), 15, 2, view->vf33(1), view->vf16(view->vf35(view->vf33(1), 0))->GetM19());
                 }
             } else {
                 pos0 = view->vf35(view->vf33(0), 0);

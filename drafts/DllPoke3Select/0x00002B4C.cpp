@@ -28,9 +28,10 @@ static __forceinline Vec3 Add(const Vec3 &a, const Vec3 &b) {
 }
 
 extern "C" void sub_DllPoke3Select_00002B4C(Unk_DllPoke3SelectVtable_000079FC *view, u32 index) {
+            Unk_DllPoke3SelectVtable_00007A4C *starter;
     for (s32 i = 0; i < 3; i++) {
         if (i == index) {
-            Unk_DllPoke3SelectVtable_00007A4C *starter = view->m_84[index];
+            starter = view->m_84[index];
             u32 frames = data_DllPoke3Select_00007354[1];
             Vec3 position = starter->m_6c->m_228;
             Vec3 rotation = starter->m_6c->m_240;
@@ -40,8 +41,8 @@ extern "C" void sub_DllPoke3Select_00002B4C(Unk_DllPoke3SelectVtable_000079FC *v
             sub_DllPoke3Select_00002814(&starter->m_80[2], &starter->m_134, &goal, frames);
             starter->m_7c = 1;
         } else {
-            Unk_DllPoke3SelectVtable_00007A4C *starter = view->m_84[i];
             u32 frames = data_DllPoke3Select_00007354[2];
+            Unk_DllPoke3SelectVtable_00007A4C *starter = view->m_84[i];
             Vec3 position = starter->m_6c->m_228;
             Vec3 rotation = starter->m_6c->m_240;
             sub_DllPoke3Select_00002814(&starter->m_80[0], &position, &starter->m_starter.m_c, frames);
@@ -54,16 +55,17 @@ extern "C" void sub_DllPoke3Select_00002B4C(Unk_DllPoke3SelectVtable_000079FC *v
     }
     {
         f32 x1 = data_DllPoke3Select_00007388[1];
-        Vec3Init from(0.0f, 0.0f, 0.0f);
-        Vec3Init to(0.0f, 0.0f, 0.0f);
+        f32 kept1 = 0.0f;
+        Vec3Init from(kept1, kept1, kept1);
+        Vec3Init to(kept1, kept1, kept1);
         from.x = view->m_e8;
         to.x = x1;
         sub_DllPoke3Select_00002814(&view->m_a4, &from, &to, (u32)data_DllPoke3Select_00007354[1]);
     }
     const Unk_DllTitle_CameraParam *camera = sub_DllPoke3Select_00002858(view->m_7c, index);
     Poke3SelectCameraAnim *anim = view->m_a0;
-    const Vec3 *target = &camera->m_target;
     u32 index_in = index;
+    const Vec3 *target = &camera->m_target;
     u32 cameraFrames = data_DllPoke3Select_00007354[0];
     sub_DllPoke3Select_0000036C(anim->m_4, &anim->m_8);
     sub_DllPoke3Select_00000374(anim->m_4, &anim->m_14);

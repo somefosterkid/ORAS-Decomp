@@ -8,6 +8,7 @@ typedef unsigned long long u64;
 typedef double f64;
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFA0.h"
 #include "Unk_main_vtable_005E1930.h"
+#include "Vec2f.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -115,12 +116,12 @@ extern "C" s32 sub_DllSkyTrip_000062A4(Unk_DllSkyTrip_vtable_0000DFA0 *self);
 
 
 extern "C" void sub_DllSkyTrip_00009C28(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
+    u8 *self_t = (u8 *)self;
     void *temp_r0_8;
     s8 var_r1;
     void *temp_r5;
     void *temp_r5_2;
     u8 *var_r0;
-    u8 temp_r0;
     u8 var_r0_2;
     u8 **temp_r0_2;
     u8 **temp_r0_2_c;
@@ -129,35 +130,47 @@ extern "C" void sub_DllSkyTrip_00009C28(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
     u8 **temp_r0_5;
     u8 **temp_r0_6;
     u8 **temp_r0_7;
-    temp_r0 = self->m_a5;
-    switch (temp_r0) {
+    f32 first1;
+    f32 first2;
+    Unk_DllSkyTrip_vtable_0000DFA0 *self_in;
+    f32 first3;
+    f32 first4;
+    f32 first5;
+    s32 *at;
+    f32 cx;
+    f32 cy;
+    f32 cz;
+    switch (((u8) (self->m_a5))) {
     default:
         return;
     case 0:
         sub_DllSkyTrip_000060B0(self);
         sub_DllSkyTrip_000062A4(self);
-        var_r0 = (u8 *)(self->m_150);
+        var_r0 = M2C_FIELD(self_t, u8 **, 0x150);
         if (var_r0 == 0) {
             var_r0 = sub_DllSkyTrip_00000190(0x30U, self->m_bc);
             if (var_r0 != 0) {
-                f32 first1 = M2C_FIELD(self, f32 *, 0xBC);
-                f32 first2 = M2C_FIELD(self, f32 *, 0xD0);
-                Unk_DllSkyTrip_vtable_0000DFA0 * self_in = self;
-                f32 first3 = M2C_FIELD(self_in, f32 *, 0xD4);
-                f32 first4 = M2C_FIELD(self_in->m_b4, f32 *, 0x14);
-                f32 first5 = M2C_FIELD(self_in, f32 *, 0x144);
+                first1 = M2C_FIELD(self, f32 *, 0xBC);
+                first2 = M2C_FIELD(self, f32 *, 0xD0);
+                self_in = self;
+                first3 = M2C_FIELD(self_in, f32 *, 0xD4);
+                first4 = M2C_FIELD(self_in->m_b4, f32 *, 0x14);
+                first5 = M2C_FIELD(self_in, f32 *, 0x144);
                 M2C_FIELD(var_r0, s32 *, 0x24) = 0;
-                { s32 *at = &M2C_FIELD(var_r0, s32 *, 0x28); *at  = 0;
-                 }M2C_FIELD(var_r0, s32 *, 0x2C) = 0;
+                {
+                    at = &M2C_FIELD(var_r0, s32 *, 0x28);
+                    *at = 0;
+                }
+                M2C_FIELD(var_r0, s32 *, 0x2C) = 0;
                 M2C_FIELD(var_r0, f32 *, 0) = first1;
                 M2C_FIELD(var_r0, f32 *, 0x10) = first2;
                 M2C_FIELD(var_r0, f32 *, 0x14) = first3;
                 M2C_FIELD(var_r0, f32 *, 0x18) = first4;
                 M2C_FIELD(var_r0, f32 *, 0x1C) = first5;
                 {
-                    f32 cx = M2C_FIELD(self_in, f32 *, 0xC0);
-                    f32 cy = M2C_FIELD(self_in, f32 *, 0xC4);
-                    f32 cz = M2C_FIELD(self_in, f32 *, 0xC8);
+                    cx = M2C_FIELD(self_in, f32 *, 0xC0);
+                    cy = M2C_FIELD(self_in, f32 *, 0xC4);
+                    cz = M2C_FIELD(self_in, f32 *, 0xC8);
                     M2C_FIELD(var_r0, f32 *, 4) = cx;
                     M2C_FIELD(var_r0, f32 *, 8) = cy;
                     M2C_FIELD(var_r0, f32 *, 0xC) = cz;
@@ -183,7 +196,6 @@ extern "C" void sub_DllSkyTrip_00009C28(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
             if (temp_r0_3 != 0) {
                 sub_DllSkyTrip_00000630(temp_r0_3);
             }
-            /* Duplicate return node #20. Try simplifying control flow for better match */
             self->m_a5 += 1;
             return;
         }
@@ -216,13 +228,18 @@ extern "C" void sub_DllSkyTrip_00009C28(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
             temp_r0_7 = M2C_FIELD(temp_r5_2, u8 ***, 0x24);
             if (temp_r0_7 != 0) {
                 M2C_FIELD(*temp_r0_7, s32 (**)(u8 **), 4)(temp_r0_7);
-                M2C_FIELD(temp_r5_2, u8 ***, 0x24) = 0;
+                {
+                    u8 ***at_11 = &M2C_FIELD(temp_r5_2, u8 ***, 0x24);
+                    *at_11 = 0;
+                }
             }
             sub_DllSkyTrip_00000668(M2C_FIELD(temp_r5_2, s32 *, 0x2C));
-            temp_r0_8 = M2C_FIELD(temp_r5_2, void **, 0x2C);
-            if (temp_r0_8 != 0) {
+            if ((temp_r0_8 = M2C_FIELD(temp_r5_2, void **, 0x2C)) != 0) {
                 operator delete(sub_DllSkyTrip_00000670(temp_r0_8));
-                M2C_FIELD(temp_r5_2, s32 *, 0x2C) = 0;
+                {
+                    s32 *at_12 = &M2C_FIELD(temp_r5_2, s32 *, 0x2C);
+                    *at_12 = 0;
+                }
             }
         }
         if (self->m_150 != 0) {
@@ -231,7 +248,6 @@ extern "C" void sub_DllSkyTrip_00009C28(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
         }
         self->m_168 = 2;
         var_r0_2 = self->m_a5 + 1;
-        /* Duplicate return node #36. Try simplifying control flow for better match */
         self->m_a5 = var_r0_2;
         return;
     case 4:

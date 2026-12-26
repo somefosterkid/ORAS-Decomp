@@ -45,26 +45,32 @@ extern "C" s32 sub_DllNuts_00003394(Unk_DllNuts_00003394_Self *self) {
         u8 index = i;
         Unk_DllNuts_00003394_Key key;
         key.m_4 = arc;
-        key.m_0 = self->m_c[i].m_4;
+        {
+            Unk_DllNuts_00003394_Item *list1 = self->m_c;
+            key.m_0 = (self->m_c)[i].m_4;
+        }
         static Unk_DllNuts_00003394_Param param;
         Setup(param, index);
         Unk_DllNuts_00003394_Model *model = sub_DllNuts_00000490(self->m_8, key, extra, &param);
+    Unk_DllNuts_00003394_Model *model_s = model;
+    Unk_DllNuts_00003394_Model *model_s_s = model_s;
         self->m_c[i].m_obj = model;
         s32 id = self->m_c[i].m_4;
         if (model->m_20) {
             model->m_20->m_140 |= 0x10;
         }
-        sub_DllNuts_00000420(model, 0, 0);
-        sub_DllNuts_00000498(model);
-        sub_DllNuts_00000428(model, 1);
-        sub_DllNuts_000004A0(model, 1.0f);
-        sub_DllNuts_000003F0(model);
-        sub_DllNuts_000003F8(model);
+        sub_DllNuts_00000420(model_s_s, 0, 0);
+        sub_DllNuts_00000498(model_s_s);
+        sub_DllNuts_00000428(model_s_s, 1);
+        const f32 kept1 = 1.0f;
+        sub_DllNuts_000004A0(model_s_s, kept1);
+        sub_DllNuts_000003F0(model_s_s);
+        sub_DllNuts_000003F8(model_s_s);
         Unk_DllNuts_00003394_Vec3 pos(data_DllNuts_00000060[i]);
         self->m_c[i].m_8 = pos;
-        model->SetPos(pos);
+        model_s_s->SetPos(pos);
         {
-    self->m_c[i].m_14 = pos;
+            self->m_c[i].m_14 = pos;
         }
         s32 no = sub_DllNuts_00000400(id);
         s32 form = sub_DllNuts_00000408(id);
@@ -108,12 +114,12 @@ extern "C" s32 sub_DllNuts_00003394(Unk_DllNuts_00003394_Self *self) {
             self->m_c[i].m_28 = 0.8f;
             break;
         default:
-            self->m_c[i].m_28 = 1.0f;
+            self->m_c[i].m_28 = kept1;
             break;
         }
-        sub_DllNuts_000004A8(model);
-        sub_DllNuts_00000458(model);
-        sub_DllNuts_000003E8(model, 0, 1);
+        sub_DllNuts_000004A8(model_s);
+        sub_DllNuts_00000458(model_s);
+        sub_DllNuts_000003E8(model_s, 0, 1);
         Unk_DllNuts_00003394_Model *obj = self->m_c[i].m_obj;
         void *target = self->m_94;
         sub_DllNuts_000004B0(obj, target, 0, 0, -1, 0);

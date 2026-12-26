@@ -94,20 +94,24 @@ extern "C" s32 sub_DllUSR113_000001D0(s32, int);
 
 
 extern "C" void sub_DllUSR113_00000FF0(u8 *arg0, u8 *arg1, s32 arg2) {
+    s32 h3;
     f32 sp0[2];
     f32 sp8;
     s32 spC[2];
     s32 temp_r0;
     s32 temp_r5;
+    s32 h2 = (s32) (M2C_FIELD(arg1, f32 *, 0) * 0.055555556f);
     s32 temp_r6;
-    temp_r5 = (s32) (M2C_FIELD(arg1, f32 *, 0) * 0.055555556f);
-    temp_r6 = (s32) (M2C_FIELD(arg1, f32 *, 8) * 0.055555556f);
+    h3 = (s32) (M2C_FIELD(arg1, f32 *, 8) * 0.055555556f);
+    temp_r5 = h2;
+    temp_r6 = h3;
     spC[0] = 0;
     while ((temp_r0 = sub_DllUSR113_00000180(M2C_FIELD(arg0, s32 *, 0x34), spC, 0)) != 0) {
         if ((sub_DllUSR113_00000188() == 0x2000) || (sub_DllUSR113_00000188(temp_r0) == 0x2001)) {
-            s32 temp_r5_in = temp_r5;
             sub_DllUSR113_00000190(temp_r0, sp0);
-            if ((temp_r5_in == (s32) (sp0[0] * 0.055555556f)) && (temp_r6 == (s32) (sp8 * 0.055555556f))) {
+            u8 h1 = (s32) (sp0[0] * 0.055555556f);
+            s32 h0 = (s32) (sp8 * 0.055555556f);
+            if ((temp_r5 == h1) && (temp_r6 == h0)) {
                 if (arg2 != 0) {
                     sub_DllUSR113_000001D0(temp_r0, 4);
                     sub_DllUSR113_000001D0(temp_r0, 0x100);

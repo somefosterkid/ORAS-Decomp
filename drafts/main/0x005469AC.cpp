@@ -1,4 +1,3 @@
-//@flags: fpic
 //! 0x005469AC sub_main_005469AC
 #include "types.h"
 #include "Unk_FloatCurve.h"

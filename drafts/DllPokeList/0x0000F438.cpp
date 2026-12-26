@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllPokeList:0x0000F438 sub_DllPokeList_0000F438
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -101,7 +100,7 @@ extern s32 data_DllPokeList_00012A84;
 extern s32 data_DllPokeList_00012AB0;
 extern s32 data_DllPokeList_00012ADC;
 
-extern "C" void sub_DllPokeList_0000F438(void *arg1, u8 *arg2) {
+extern "C" void sub_DllPokeList_0000F438(u8 * arg2, s32 arg3, s32 arg0, void * arg1) {
     s32 temp_r0_10;
     s32 temp_r0_12;
     s32 temp_r0_2;
@@ -118,34 +117,33 @@ extern "C" void sub_DllPokeList_0000F438(void *arg1, u8 *arg2) {
     u8 *temp_r0_7;
     u8 *temp_r0_9;
     u8 *var_r3;
-    int kHeld0 = 0;
-    temp_r0 = M2C_FIELD(arg2, u8 *, 0);
+    temp_r0 = M2C_FIELD(arg0, u8 *, 0);
     switch (temp_r0) {
     default:
-        sub_DllPokeList_00000264(kHeld0, kHeld0, kHeld0);
+        sub_DllPokeList_00000264(0, 0, 0);
     case 0:
     case 6:
         temp_r0_2 = sub_DllPokeList_000001AC(0x60, arg1);
-        if (temp_r0_2 == kHeld0) {
+        if (temp_r0_2 == 0) {
             return;
         }
-        temp_r0_3 = sub_DllPokeList_0000662C(temp_r0_2, M2C_FIELD(arg2, s32 *, 0x50));
+        temp_r0_3 = sub_DllPokeList_0000662C(temp_r0_2, M2C_FIELD(arg3, s32 *, 0x50));
         M2C_FIELD(temp_r0_3, s32 **, 0) = &data_DllPokeList_00012A58;
-        M2C_FIELD(temp_r0_3, s8 *, 0x36) = kHeld0;
+        M2C_FIELD(temp_r0_3, s8 *, 0x36) = 0;
         return;
     case 1:
         temp_r0_4 = sub_DllPokeList_000001AC(0x48, arg1);
-        if (temp_r0_4 == kHeld0) {
+        if (temp_r0_4 == 0) {
             return;
         }
         temp_r0_5 = sub_DllPokeList_0000662C(temp_r0_4, M2C_FIELD(arg2, s32 *, 0x50));
         M2C_FIELD(temp_r0_5, s32 **, 0) = &data_DllPokeList_000129D4;
-        M2C_FIELD(temp_r0_5, s8 *, 0x36) = kHeld0;
-        M2C_FIELD(temp_r0_5, s32 *, 0x38) = kHeld0;
+        M2C_FIELD(temp_r0_5, s8 *, 0x36) = 0;
+        M2C_FIELD(temp_r0_5, s32 *, 0x38) = 0;
         return;
     case 2:
         temp_r0_6 = sub_DllPokeList_000001AC(0x44, arg1);
-        if (temp_r0_6 == kHeld0) {
+        if (temp_r0_6 == 0) {
             return;
         }
         temp_r0_7 = sub_DllPokeList_0000662C(temp_r0_6, M2C_FIELD(arg2, s32 *, 0x50));
@@ -153,33 +151,33 @@ extern "C" void sub_DllPokeList_0000F438(void *arg1, u8 *arg2) {
             s32 * *at = &M2C_FIELD(temp_r0_7, s32 **, 0);
             *at = &data_DllPokeList_00012A84;
         }
-        M2C_FIELD(temp_r0_7, s8 *, 0x36) = kHeld0;
+        M2C_FIELD(temp_r0_7, s8 *, 0x36) = 0;
         M2C_FIELD(temp_r0_7, s32 *, 0x38) = (s32) M2C_FIELD(&data_DllPokeList_00011000, s32 *, 0x320);
         M2C_FIELD(temp_r0_7, s32 *, 0x3C) = (s32) M2C_FIELD(&data_DllPokeList_00011000, s32 *, 0x324);
-        M2C_FIELD((temp_r0_7 + 0x3C), s32 *, 4) = kHeld0;
+        M2C_FIELD((temp_r0_7 + 0x3C), s32 *, 4) = 0;
         return;
     case 3:
         temp_r0_8 = sub_DllPokeList_000001AC(0x44, arg1);
-        if (temp_r0_8 == kHeld0) {
+        if (temp_r0_8 == 0) {
             return;
         }
         temp_r0_9 = sub_DllPokeList_0000662C(temp_r0_8, M2C_FIELD(arg2, s32 *, 0x50));
         s32 first1 = (s32) M2C_FIELD(&data_DllPokeList_00011338, s32 *, 0);
         s32 first2 = (s32) M2C_FIELD(&data_DllPokeList_00011338, s32 *, 4);
         M2C_FIELD(temp_r0_9, s32 **, 0) = &data_DllPokeList_00012AB0;
-        M2C_FIELD(temp_r0_9, s8 *, 0x36) = kHeld0;
+        M2C_FIELD(temp_r0_9, s8 *, 0x36) = 0;
         M2C_FIELD(temp_r0_9, s32 *, 0x38) = first1;
         M2C_FIELD(((u8 *) (temp_r0_9 + 0x38)), s32 *, 4) = first2;
-        M2C_FIELD(((u8 *) (temp_r0_9 + 0x38)), s32 *, 8) = kHeld0;
+        M2C_FIELD(((u8 *) (temp_r0_9 + 0x38)), s32 *, 8) = 0;
         return;
     case 4:
         temp_r0_10 = sub_DllPokeList_000001AC(0x4C, arg1);
-        if (temp_r0_10 == kHeld0) {
+        if (temp_r0_10 == 0) {
             return;
         }
         temp_r0_11 = sub_DllPokeList_0000662C(temp_r0_10, M2C_FIELD(arg2, s32 *, 0x50));
         M2C_FIELD(temp_r0_11, s32 **, 0) = &data_DllPokeList_00012A2C;
-        s8 const &c0 = kHeld0;
+        s8 const &c0 = 0;
         M2C_FIELD(temp_r0_11, s8 *, 0x36) = c0;
         {
             s32 ahead = M2C_FIELD(&data_DllPokeList_00011328, s32 *, 4);
@@ -192,19 +190,19 @@ extern "C" void sub_DllPokeList_0000F438(void *arg1, u8 *arg2) {
         break;
     case 5:
         temp_r0_12 = sub_DllPokeList_000001AC(0x44, arg1);
-        if (temp_r0_12 == kHeld0) {
+        if (temp_r0_12 == 0) {
             return;
         }
         temp_r0_13 = sub_DllPokeList_0000662C(temp_r0_12, M2C_FIELD(arg2, s32 *, 0x50));
         var_r3 = temp_r0_13 + 0x38;
         M2C_FIELD(temp_r0_13, s32 **, 0) = &data_DllPokeList_00012ADC;
-        M2C_FIELD(temp_r0_13, s8 *, 0x36) = kHeld0;
+        M2C_FIELD(temp_r0_13, s8 *, 0x36) = 0;
         var_r1 = M2C_FIELD(&data_DllPokeList_00011340, s32 *, 0);
         var_r2 = M2C_FIELD(&data_DllPokeList_00011340, s32 *, 4);
         break;
     }
     M2C_FIELD(var_r3, s32 *, 0) = var_r1;
     M2C_FIELD(var_r3, s32 *, 4) = var_r2;
-    M2C_FIELD(var_r3, s32 *, 8) = kHeld0;
+    M2C_FIELD(var_r3, s32 *, 8) = 0;
     return;
 }

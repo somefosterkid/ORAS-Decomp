@@ -31,11 +31,13 @@ extern "C" u32 sub_main_002F74A4(Unk_main_002F74A4_Owner *self, Unk_main_002F74A
     u32 result;
     Unk_main_002F74A4_Table *table;
     nw::gfx::Result result_n;
+  Unk_main_002F74A4_Owner * self_l = self;
+  Unk_main_002F74A4_Allocator * allocator_l = allocator;
     result = 0;
-    table = (self->m_138) ? CreateGrowable(allocator, self->m_13c) : CreateFixed(allocator, 1);
+    table = (self_l->m_138) ? CreateGrowable(allocator_l, self_l->m_13c) : CreateFixed(allocator_l, 1);
     if (!table) {
         result |= 0x80000000;
     }
-    self->m_130 = table;
+    self_l->m_130 = table;
     return result;
 }

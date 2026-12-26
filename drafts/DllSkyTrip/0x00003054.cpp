@@ -61,6 +61,9 @@ static __forceinline void Approach(Vec3 &cur, const Vec3 &to, const f32 &rate)
     cur.z += d.z;
 }
 
+static __forceinline void Piece1(Vec3 *dir) { sub_DllSkyTrip_000081C8( dir , dir ); }
+static __forceinline f32 Value1(f32 dy_in_1, f32 num1) { return data_DllSkyTrip_00000120 . y - dy_in_1 * num1; }
+static __forceinline f32 Value2(f32 y_1, f32 y_2) { f32 r = y_1 - y_2; return r; }
 extern "C" void sub_DllSkyTrip_00003054(Unk_DllSkyTrip_FlyerCamera *self)
 {
     Unk_DllSkyTrip_FlyerCamera *self_c = self;
@@ -85,11 +88,11 @@ extern "C" void sub_DllSkyTrip_00003054(Unk_DllSkyTrip_FlyerCamera *self)
     Vec3 diff = Sub(sum, from);
     Vec3 dir = diff;
     dir.y = 0.0f;
-    sub_DllSkyTrip_000081C8(&dir, &dir);
+    Piece1(&dir);
     {
         Vec3 up;
         up.Set(0.0f, 1.0f, 0.0f);
-        f32 dy = sum.y - from.y;
+        f32 dy = Value2(sum.y, from.y);
         f32 side = data_DllSkyTrip_00000120.x;
         s32 rhs = dir.y;
         s32 rhs_in = rhs;
@@ -98,7 +101,7 @@ extern "C" void sub_DllSkyTrip_00003054(Unk_DllSkyTrip_FlyerCamera *self)
         Vec3 offset;
         Vec2f behind;
         f32 dy_in = dy;
-        f32 height = data_DllSkyTrip_00000120.y - dy_in * 0.07f;
+        f32 height = Value1(dy_in, 0.07f);
         f32 back = data_DllSkyTrip_00000120.z - (!((sum.y - from.y) < 0.0f) ? (sum.y - from.y) : -(sum.y - from.y)) * 0.038f;
         behind.x = dir.x;
         behind.y = dir.z;

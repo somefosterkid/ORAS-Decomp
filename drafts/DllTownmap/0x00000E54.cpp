@@ -66,26 +66,28 @@ static __forceinline void Step1(Self *self, u32 &item) {
     u32 a;
     u16 b;
     sub_DllTownmap_00000260(self->m_1c, sub_DllTownmap_00000258(self->m_1c, self->m_62), &item);
-            ShowCurrent(self->m_18->m_a4, item);
-            sub_DllTownmap_000076AC(self->m_18, item);
-            sub_DllTownmap_000075D4(self->m_18, item);
-            info = self->m_4;
-            target = self->m_18;
-            a = info->m_14;
-            b = info->m_1c;
-            Refresh(self->m_18, info->m_14, info->m_1c, info->m_18, info->m_1e);
-            sub_DllTownmap_00001D68(self->m_18, self->m_61);
-            sub_DllTownmap_000027D4(self->m_18, self->m_64, self->m_68);
-            self->m_c++;
-            {
-                Vec4 color;
-                color.x = 0.0f;
-                color.y = 0.0f;
-                color.z = 0.0f;
-                color.w = 1.0f;
-                const s32 &k = 6;
-                sub_DllTownmap_00000288(k, &color);
-            }
+    ShowCurrent(self->m_18->m_a4, item);
+    View * arg1_0 = self->m_18;
+    sub_DllTownmap_000076AC(arg1_0, item);
+    View * arg2_0 = self->m_18;
+    sub_DllTownmap_000075D4(arg2_0, item);
+    info = self->m_4;
+    target = self->m_18;
+    a = info->m_14;
+    b = info->m_1c;
+    Refresh(self->m_18, info->m_14, info->m_1c, info->m_18, info->m_1e);
+    sub_DllTownmap_00001D68(self->m_18, self->m_61);
+    sub_DllTownmap_000027D4(self->m_18, self->m_64, self->m_68);
+    self->m_c++;
+    {
+        Vec4 color;
+        color.x = 0.0f;
+        color.y = 0.0f;
+        color.z = 0.0f;
+        color.w = 1.0f;
+        const s32 &k = 6;
+        sub_DllTownmap_00000288(k, &color);
+    }
 }
 extern "C" s32 sub_DllTownmap_00000E54(Self *self) {
     Self * self_self = self;

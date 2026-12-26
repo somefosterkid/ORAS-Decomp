@@ -25,12 +25,12 @@ static __forceinline bool CanFight(Unk_DllBattle_PokeParam *const &mon)
     if (sub_DllBattle_00000828(mon->m_0, 2) != 0) {
         return false;
     }
-    return sub_DllBattle_0007A934(mon, 0xD) != 0;
+    if (sub_DllBattle_0007A934(mon, 0xD) != 0) return 1; return 0;
 }
 static __forceinline bool IsPpFull(const Unk_DllBattle_PokeParam *mon, u8 index, bool own)
 {
     const Unk_DllBattle_MoveData *data = own ? &mon->m_116[index].m_own : &mon->m_116[index].m_shown;
-    return data->m_0 != 0 && data->m_2 == data->m_3;
+    if (data->m_0 != 0 && data->m_2 == data->m_3) return 1; return 0;
 }
 
 static __forceinline void PutPp(struct CmdPacketBuf *buf, u32 cmd, u8 monId, u8 index, u8 amount)

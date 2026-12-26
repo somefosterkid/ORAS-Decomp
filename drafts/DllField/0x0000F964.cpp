@@ -159,7 +159,7 @@ extern "C" s32 *sub_DllField_0000F964(Unk_DllField_vtable_00106CE0 *self, Unk_Dl
         temp_r0->m_94 = 0;
         temp_r0->m_98 = M2C_BITWISE(f32, arg7);
         temp_r0->m_a0 = (u8 *) arg1_c;
-        temp_r0->m_9c = (u32) arg6;
+        temp_r0->m_9c = (Unk_FieldUnitSet_00441A7C *) arg6;
         sub_DllField_000002A0(temp_r0, arg1_c, 0);
         M2C_FIELD(&sp0, s32 *, 0x0) = arg3;
         M2C_FIELD(&M2C_FIELD(&sp0, s32 *, 0x4), s32 *, 0) = arg4;

@@ -331,10 +331,7 @@ block_14:
         sp10[0] = 0;
         M2C_FIELD(sp10, s32 *, 0x14) = 0;
         sp10[0] = 0x190;
-        M2C_FIELD(sp10, s32 *, 0x4) = 0;
-        M2C_FIELD(sp10, s32 *, 0x8) = 0;
-        M2C_FIELD(sp10, s32 *, 0xC) = 0;
-        M2C_FIELD(sp10, s32 *, 0x10) = 0;
+        { s32 *rt_0 = &M2C_FIELD(sp10, s32 *, 4); rt_0[0] = 0; rt_0[1] = 0; rt_0[2] = 0; rt_0[3] = 0; }
         sp10[2] = 0xF0;
         M2C_FIELD(sp10, s32 *, 0x4) = sub_DllSecretBaseQR_00000340(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x40), s32 *, 0x208));
         M2C_FIELD(sp10, s32 *, 0x8) = 0;
@@ -345,9 +342,8 @@ block_14:
         u8 ** var_sb_in = var_sb_in_2;
         temp_r0_6 = sub_DllSecretBaseQR_00000348(var_sb_in, temp_r0_5, &sp10[0]);
         sp130 = temp_r0_6;
-        var_sl = 0;
-        var_r8 = 0;
         sp134 = 0;
+        var_sl = var_r8 = 0;
         sp138 = 0;
         sp13C = 0;
         sp140 = 0;
@@ -396,9 +392,9 @@ block_14:
             }
             s32 first1 = (s32) M2C_FIELD(temp_r0_7, s32 *, 0);
             s32 first2 = (s32) M2C_FIELD(temp_r0_7, s32 *, 4);
-            s32 first3 = (s32) M2C_FIELD(temp_r0_7, s32 *, 8);
             M2C_FIELD(temp_r0_8, s32 *, 0) = first1;
             M2C_FIELD(temp_r0_8, s32 *, 4) = first2;
+            s32 first3 = (s32) M2C_FIELD(temp_r0_7, s32 *, 8);
             M2C_FIELD(temp_r0_8, s32 *, 8) = first3;
             M2C_FIELD(temp_r0_8, s32 *, 0x10) = (s32) M2C_FIELD(temp_r0_7, s32 *, 0xC);
             M2C_FIELD(temp_r0_8, s32 *, 0xC0) = (s32) M2C_FIELD(temp_r0_7, s32 *, 0x10);

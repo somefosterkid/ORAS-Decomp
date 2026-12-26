@@ -16,7 +16,8 @@ extern "C" u64 sub_main_0012FBDC(Unk_Src121380 *src);
 #include "Unk_Rec8_0011871C.h"
 extern "C" void sub_main_0011871C(u64 *out);
 static inline void Unk_FillHead121380(Unk_Data121380 *d, Unk_Src121380 *src) {
-    d->m_4 = sub_main_0016AC24(src);
+    Unk_Data121380 *d_s = d;
+    d_s->m_4 = sub_main_0016AC24(src);
     d->m_8 = sub_main_0013E9F0(src);
     d->m_9 = sub_main_0013E928(src);
     d->m_B = sub_main_0013E984(src);

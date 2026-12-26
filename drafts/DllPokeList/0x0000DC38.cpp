@@ -142,14 +142,14 @@ extern "C" s32 sub_DllPokeList_0000DC38(u8 *arg0, u8 *arg1, s32 arg2) {
         u8 *arg0_100 = arg0 + 0x100;
         if (M2C_FIELD(arg0_100, u8 *, 0x15) != 0) {
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x8C), s8 *, 0) = 3;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x8C), s8 *, 1) = (s8) M2C_FIELD(arg0, s32 *, 0x110);
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x8C), s16 *, 4) = 0x13;
-            M2C_FIELD(arg0, s8 *, 0x114) = 1;
+            { u8 * *g_8c = &M2C_FIELD(arg0, u8 **, 0x8C); M2C_FIELD((*g_8c), s8 *, 1) = (s8) M2C_FIELD(arg0, s32 *, 0x110);
+            M2C_FIELD((*g_8c), s16 *, 4) = 0x13;
+            { s8 *g_114 = &M2C_FIELD(arg0, s8 *, 0x114); (*g_114) = 1;
             M2C_FIELD(arg0, u8 *, 0x115) = 0U;
-            goto block_20;
-        }
-        temp_r3 = M2C_FIELD(arg0, u8 *, 0x108);
-        if (temp_r3 != 2) {
+            goto block_20; }
+}
+}
+        if ((temp_r3 = M2C_FIELD(arg0, u8 *, 0x108)) != 2) {
             if (temp_r3 == 1) {
                 M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x8C), s8 *, 0) = 1;
                 goto block_19;
@@ -160,8 +160,7 @@ extern "C" s32 sub_DllPokeList_0000DC38(u8 *arg0, u8 *arg1, s32 arg2) {
         } else {
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x8C), s8 *, 0) = 3;
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x8C), s8 *, 1) = (s8) M2C_FIELD(arg0, s32 *, 0x110);
-            u8 * arg0_100_in = arg0_100;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x8C), u16 *, 2) = (u16) M2C_FIELD(arg0_100_in, u16 *, 0xA);
+            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x8C), u16 *, 2) = (u16) M2C_FIELD(arg0_100, u16 *, 0xA);
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x8C), s16 *, 4) = 0x13;
 block_19:
             M2C_FIELD(arg0, s8 *, 0x114) = 1;

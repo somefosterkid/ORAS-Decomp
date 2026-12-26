@@ -88,9 +88,7 @@ extern "C" s32 sub_00126174(s32 a, s32 b, s32 c);
 
 extern s32 data_0057B454[];
 
-static inline bool Match(const u8 *arg0, s32 key, const s32 *e) {
-    s32 a = e[0];
-    s32 b = e[1];
+static inline bool Match(const u8 *arg0, s32 key, s32 a, s32 b) {
     if (key != a) {
         return false;
     }
@@ -100,28 +98,28 @@ static inline bool Match(const u8 *arg0, s32 key, const s32 *e) {
     return M2C_FIELD(arg0, s32 *, 0xC0) == b;
 }
 
-extern "C" s32 sub_main_004C60F4(u8 *arg0) {
+extern "C" s32 sub_main_004C60F4(u8 * arg0, s32 arg1, s32 arg2) {
     s32 temp_r1;
     s32 *d;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0xBC);
+    temp_r1 = M2C_FIELD(arg2, s32 *, 0xBC);
     d = data_0057B454;
-    if (Match(arg0, temp_r1, &d[9])) {
+    if (Match(arg0, temp_r1, d[9], d[10])) {
         return 5;
     }
-    if (Match(arg0, temp_r1, &d[7])) {
+    if (Match(arg0, temp_r1, d[7], d[8])) {
         return 0;
     }
-    if (Match(arg0, temp_r1, &d[11])) {
+    if (Match(arg0, temp_r1, d[11], d[12])) {
         return 1;
     }
-    if (Match(arg0, temp_r1, &d[13])) {
+    if (Match(arg0, temp_r1, d[13], d[14])) {
         return 2;
     }
-    if (Match(arg0, temp_r1, &d[15])) {
+    if (Match(arg0, temp_r1, d[15], d[16])) {
         return 3;
     }
-    if (Match(arg0, temp_r1, &d[17])) {
+    if (Match(arg0, temp_r1, d[17], d[18])) {
         return 4;
     }
     sub_00126174(0, 0, 0);

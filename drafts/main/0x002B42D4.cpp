@@ -11,7 +11,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 static __forceinline s8 Value1(s8 ivar5_1, uint uvar4_t20_1, s32 num1, s32 num2) { s8 r = ivar5_1 * num1 + - num2 + uvar4_t20_1; return r; }
 extern "C" undefined4 sub_main_002B42D4(u8 *param_1,int *param_2)
 {
-    uint uVar4_t20;
     u8*param_1_c = param_1;
     u16 sVar1;
     uint uVar4;
@@ -64,8 +63,7 @@ extern "C" undefined4 sub_main_002B42D4(u8 *param_1,int *param_2)
                 if (iVar7 == iVar6 || !(uVar4 = (uint)*(ushort *)(iVar8 + iVar7 * 2), 0x30 <= uVar4) || uVar4 > 0x39) {
                     break;
                 }
-                uVar4_t20 = uVar4;
-                iVar5 = Value1(iVar5, uVar4_t20, 10, 0x30);
+                iVar5 = Value1(iVar5, uVar4, 10, 0x30);
                 if (!(0x10000 <= iVar5)) {
                     iVar7 = iVar7 + 1;
                     *(int *)(param_1 + 0x10) = iVar7;

@@ -99,9 +99,10 @@ extern "C" s32 sub_main_00415C90(u8 *arg0, s32 *arg1) {
     u8 *temp_r0_3;
     temp_r4 = M2C_FIELD(arg0, s8 *, 0);
     if ((u32) (temp_r4 - 0x30) < 0xAU) {
-        temp_ip = M2C_FIELD(arg0, s8 *, 1);
+        u8 *base1 = arg0 + 1;
+        temp_ip = M2C_FIELD(base1, s8 *, 0);
         if ((u32) (temp_ip - 0x30) < 0xAU) {
-            temp_r2 = M2C_FIELD((arg0 + 1), s8 *, 1);
+            temp_r2 = M2C_FIELD(base1, s8 *, 1);
             temp_r2_c = temp_r2;
             if ((u32) (temp_r2_c - 0x30) < 0xAU) {
                 s32 val = 0xA;
@@ -141,7 +142,8 @@ block_18:
                         return 0;
                     }
 block_24:
-                    temp_r1_4 = M2C_FIELD(temp_r0_3, s8 *, 1);
+                    u8 *base2 = temp_r0_3 + 1;
+                    temp_r1_4 = M2C_FIELD(base2, s8 *, 0);
                     if (((u32) (temp_r1_4 - 0x30) > 9U) && ((u32) (temp_r1_4 - 0x41) > 0x19U) && ((u32) (temp_r1_4 - 0x61) > 0x19U)) {
                         if (temp_r1_4 == 0x5F) {
                             goto block_30;
@@ -150,7 +152,7 @@ block_24:
                         return 0;
                     }
 block_30:
-                    temp_r0_4 = M2C_FIELD((temp_r0_3 + 1), s8 *, 1);
+                    temp_r0_4 = M2C_FIELD(base2, s8 *, 1);
                     if (((u32) (temp_r0_4 - 0x30) > 9U) && ((u32) (temp_r0_4 - 0x41) > 0x19U) && ((u32) (temp_r0_4 - 0x61) > 0x19U)) {
                         if (temp_r0_4 != 0x5F) {
                             /* Duplicate return node #36. Try simplifying control flow for better match */
