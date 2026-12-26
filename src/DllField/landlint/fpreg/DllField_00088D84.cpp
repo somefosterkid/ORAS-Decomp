@@ -13,9 +13,6 @@ typedef unsigned long long u64;
  * that the output is compilable without human intervention.
  */
 
-
-
-
 /* Unknown types */
 typedef s32 M2C_UNK;
 typedef s8  M2C_UNK8;
@@ -83,30 +80,25 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-
 extern "C" s32 sub_DllField_000019F0(s32, u16, u8 *);
 extern "C" s32 sub_DllField_00004570(s32, u16);
 extern "C" s32 sub_DllField_00035200(u8);
 extern "C" s32 sub_DllField_00035214(u16, s32, u16, u16 *, float);
 extern "C" s32 sub_DllField_00088F00(u32, u16 *);
 
-
-
-
-
 //! DllField:0x00088D84 sub_DllField_00088D84
-extern "C" s32 sub_DllField_00088D84(Unk_DllField_vtable_001076DC *self, s32 *arg1, u32 arg2, s32 arg3, u16 *arg4, s8 *arg5) {
+extern "C" s32 sub_DllField_00088D84(Unk_DllField_vtable_001076DC *self, s32 *ptr, u32 value, s32 value2, u16 *ptr2, s8 *ptr3) {
     u16 rec[8];
-    u16 sp0[4];
-    u8 sp8[16];
+    u16 value3[1];
+    u8 value4[16];
     s32 step;
     s32 base;
     s32 idx;
     u16 n;
     u16 first;
-    step = !((!(arg3 == 3))) ? 1 : -1;
-    base = *arg1 + 0x19C00 + 0x1DC;
-    sub_DllField_00088F00(arg2, rec);
+    step = !((!(value2 == 3))) ? 1 : -1;
+    base = *ptr + 0x19C00 + 0x1DC;
+    sub_DllField_00088F00(value, rec);
     n = 0;
     first = rec[0];
     idx = first;
@@ -115,16 +107,16 @@ extern "C" s32 sub_DllField_00088D84(Unk_DllField_vtable_001076DC *self, s32 *ar
         if ((u32)idx >= 0x10000U) {
             return 0;
         }
-        if (sub_DllField_00035214(rec[3], idx, rec[1], sp0, (f32)(s16)rec[2]) == 0) {
+        if (sub_DllField_00035214(rec[3], idx, rec[1], value3, (f32)(s16)rec[2]) == 0) {
             return 0;
         }
-        sub_DllField_000019F0(base, sp0[0], sp8);
-        if (sub_DllField_00035200(sp8[0]) == 0 || sub_DllField_00004570(base, sp0[0]) != 0) {
+        sub_DllField_000019F0(base, value3[0], value4);
+        if (sub_DllField_00035200(value4[0]) == 0 || sub_DllField_00004570(base, value3[0]) != 0) {
             n = n + 1;
             continue;
         }
-        *arg4 = sp0[0];
-        *arg5 = idx - first;
+        *ptr2 = value3[0];
+        *ptr3 = idx - first;
         return 1;
     } while ((u32)(n + 1) < 6U);
     return 0;

@@ -12,9 +12,6 @@ typedef unsigned long long u64;
  * that the output is compilable without human intervention.
  */
 
-
-
-
 /* Unknown types */
 typedef s32 M2C_UNK;
 typedef s8  M2C_UNK8;
@@ -80,27 +77,25 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-
 extern "C" f32 sub_DllSangoZukan_000009E0(float *, float);
 extern "C" f32 sub_DllSangoZukan_000009E8(float);
 
+extern "C" s32 sub_DllSangoZukan_000118E0(s32 arg_q0, f32 *ptr, f32 arg_s0) {
+    f32 value[1];
+    f32 value2;
+    f32 value3;
+    s32 result;
 
-extern "C" s32 sub_DllSangoZukan_000118E0(s32 arg_q0, f32 *arg1, f32 arg_s0) {
-    f32 sp0[2];
-    f32 temp_s0;
-    f32 temp_s17;
-    s32 var_r0;
-
-    temp_s17 = arg_s0 + 1.0f;
-    sp0[0] = 0.0f;
-    temp_s0 = sub_DllSangoZukan_000009E0(sp0, temp_s17);
-    if (temp_s0 < 0.5f) {
-        var_r0 = (s32) sub_DllSangoZukan_000009E8(temp_s17 + 0.0001f) - 1;
+    value3 = arg_s0 + 1.0f;
+    value[0] = 0.0f;
+    value2 = sub_DllSangoZukan_000009E0(value, value3);
+    if (value2 < 0.5f) {
+        result = (s32) sub_DllSangoZukan_000009E8(value3 + 0.0001f) - 1;
     } else {
-        var_r0 = (s32) sub_DllSangoZukan_000009E8(temp_s17 + 0.5f + 0.0001f) - 1;
+        result = (s32) sub_DllSangoZukan_000009E8(value3 + 0.5f + 0.0001f) - 1;
     }
-    if (arg1 != 0) {
-        *arg1 = temp_s0;
+    if (ptr != 0) {
+        *ptr = value2;
     }
-    return var_r0;
+    return result;
 }
