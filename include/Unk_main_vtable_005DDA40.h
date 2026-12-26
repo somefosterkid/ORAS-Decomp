@@ -17,6 +17,7 @@ struct Unk_Rec5_0016C00C;
 class Unk_main_vtable_005DDA40 {
 public:
     Unk_main_vtable_005DDA40(nw::os::IAllocator *allocator, const Unk_Rec5_0016C00C *desc);  // code.bin:003754BC
+    Unk_main_vtable_005DDA40();
     virtual ~Unk_main_vtable_005DDA40();  // slots 0,1
     Unk_main_vtable_005DDA40_Poly *m_4;  // +0x4, 2 fn, slots called 0x0
     nw::gfx::GfxObject *m_8;  // fieldinfer: +0x8, 1 fn (asm)
