@@ -2,6 +2,7 @@
 #define UNK_PANEBOUNDS_H
 
 #include "types.h"
+#include "Vec3.h"
 
 // The classes, their fields and names are guesses: only the offsets are the game's.
 
@@ -15,7 +16,9 @@ struct Unk_PaneBounds {
 
 // a layout pane (only the touched fields): size at +0x48, alignment nibble at +0xb6
 struct Unk_PaneSize {
-    u8 unk_0[0x48];
+    u8 unk_0[0x28];
+    Vec3 m_28;
+    u8 unk_34[0x48 - 0x34];
     float m_48;
     float m_4c;
     u8 unk_50[0xb6 - 0x50];
