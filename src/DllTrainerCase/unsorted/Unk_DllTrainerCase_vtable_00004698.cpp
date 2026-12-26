@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "DllTrainerCase/Unk_DllTrainerCase_vtable_00004698.h"
 
-void sub_003630E8(u32 a, u32 b, u32 c);
+void sub_003630E8(void *a, u32 b, u32 c);
 void sub_0034763C(u32 a, u32 b, u32 c);
 u32 sub_0038A100(void* a, u32 b, u32 c, s32 d);
 void sub_00389C38(void* a, u32 b, u32 c, u32 d, s32 e, u32 f);
