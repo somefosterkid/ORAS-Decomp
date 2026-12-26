@@ -4603,7 +4603,7 @@ DllField,00000C78,DllFieldEventPlayer,000036C0,000036C0,_ZN39Unk_DllFieldEventPl
 DllField,00000C80,DllFieldEventPlayer,00003618,00003618,f_DllFieldEventPlayer_00003618,anon,same
 DllField,00000C88,DllFieldEventPlayer,00003814,00003814,_ZN39Unk_DllFieldEventPlayer_vtable_00004440C1EPv,anon,same
 DllField,00000C90,DllFieldEventPlayer,00003700,00003700,sub_DllFieldEventPlayer_00003700,anon,same
-DllField,00000C98,code.bin,0040303C,004033A8,sub_004033A8,anon,moved
+DllField,00000C98,code.bin,0040303C,004033A8,sub_main_004033A8,anon,moved
 DllField,00000CA0,code.bin,004DC6D0,004DC8D4,sub_main_004DC8D4,anon,moved
 DllField,00000CA8,code.bin,004DCAEC,004DCCF0,sub_main_004DCCF0,anon,moved
 DllField,00000CB0,code.bin,00402D00,0040306C,sub_main_0040306C,anon,moved
