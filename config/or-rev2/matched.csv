@@ -13150,6 +13150,7 @@ where,symbol,source,key
 0x0054B438,sub_main_0054B438,src/main/g6t5042/main_0054B438.cpp,6d8c67794585f8f4
 0x0054B668,sub_main_0054B668,src/main/landlint/fpreg/main_0054B668.cpp,5ae8c3dce4b185c0
 0x0054B924,sub_main_0054B924,src/main/landlint/main_0054B924.cpp,f323980ba91aad2f
+0x0054BBE4,sub_main_0054BBE4,src/main/landlint/fpreg/main_0054BBE4.cpp,fd98226fc574187d
 0x0054C4B8,sub_main_0054C4B8,src/main/landlint/main_0054C4B8.cpp,89ac783e7fb3bf3a
 0x0054C91C,sub_main_0054C91C,src/main/landlint/main_0054C91C.cpp,f4d886ae1a8a8eb3
 0x0054CA04,sub_main_0054CA04,src/main/g6t5042/main_0054CA04.cpp,2fc069065e85e391
@@ -26369,6 +26370,7 @@ DllSequence:0x00008CC0,sub_DllSequence_00008CC0,src/DllSequence/landlint/DllSequ
 DllSequence:0x00008DB0,f_DllSequence_00008DB0,src/DllSequence/unsorted/f_DllSequence_00008DB0.cpp,686fc4d2026c9cc3
 DllSequence:0x00008DC0,sub_DllSequence_00008DC0,src/DllSequence/landlint/DllSequence_00008DC0.cpp,fde935b3b26e2919
 DllSequence:0x00008E1C,sub_DllSequence_00008E1C,src/DllSequence/landlint/DllSequence_00008E1C.cpp,14cdce5c82eb34c3
+DllSequence:0x00008F24,sub_DllSequence_00008F24,src/DllSequence/landlint/fpreg/DllSequence_00008F24.cpp,02785ec31d2a98d3
 DllSequence:0x00008F94,f_DllSequence_00008F94,src/DllSequence/generated/tiny_000.cpp,e7d083b0abf8bb6d
 DllSequence:0x00008F98,f_DllSequence_00008F98,src/DllSequence/generated/tiny_000.cpp,eabb64bedac4a516
 DllSequence:0x00008F9C,f_DllSequence_00008F9C,src/DllSequence/unsorted/f_DllSequence_00008F9C.cpp,7b081cb43f55040b
@@ -28365,6 +28367,7 @@ DllUSGymElec:0x0000308C,sub_DllUSGymElec_0000308C,src/DllUSGymElec/landlint/DllU
 DllUSGymElec:0x000032A0,sub_DllUSGymElec_000032A0,src/DllUSGymElec/landlint/DllUSGymElec_000032A0.cpp,830514ca1f5b9bf7
 DllUSGymElec:0x00003554,sub_DllUSGymElec_00003554,src/DllUSGymElec/landlint/DllUSGymElec_00003554.cpp,438b124899759bbf
 DllUSGymElec:0x000037BC,sub_DllUSGymElec_000037BC,src/DllUSGymElec/landlint/DllUSGymElec_000037BC.cpp,f346e8b44f8c6ec5
+DllUSGymElec:0x00003AF4,sub_DllUSGymElec_00003AF4,src/DllUSGymElec/landlint/DllUSGymElec_00003AF4.cpp,ada59fc4e85756fd
 DllUSGymElec:0x00003C28,sub_DllUSGymElec_00003C28,src/DllUSGymElec/landlint/DllUSGymElec_00003C28.cpp,9e6a0cde7d46ee75
 DllUSGymElec:0x00003DCC,sub_DllUSGymElec_00003DCC,src/DllUSGymElec/landlint/fpreg/DllUSGymElec_00003DCC.cpp,900db28913e97bfd
 DllUSGymElec:0x00003FBC,_ZN32Unk_DllUSGymElec_vtable_00005198D0Ev,src/DllUSGymElec/unsorted/Unk_DllUSGymElec_vtable_00005198.cpp,69d0a91efccfd3b5
