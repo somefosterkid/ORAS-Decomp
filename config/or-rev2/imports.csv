@@ -18389,7 +18389,7 @@ DllUSSecretBase,00000820,code.bin,001120B4,001120AC,_Z12sub_001120ACP13Unk_main_
 DllUSSecretBase,00000828,code.bin,00112098,00112090,Unk_main_vtable_005DE60CC2Ej,anon,moved
 DllUSSecretBase,00000830,code.bin,0011C94C,0011CA2C,sub_0011CA2C,anon,moved
 DllUSSecretBase,00000838,code.bin,0011C764,0011C844,sub_0011C844,anon,moved
-DllUSSecretBase,00000840,code.bin,003CC70C,003CC9CC,sub_003CC9CC,anon,moved
+DllUSSecretBase,00000840,code.bin,003CC70C,003CC9CC,sub_main_003CC9CC,anon,moved
 DllUSSecretBase,00000848,code.bin,004DC788,004DC984,sub_004DC984,anon,moved
 DllUSSecretBase,00000850,code.bin,004DEB4C,004DED48,sub_main_004DED48,anon,moved
 DllUSSecretBase,00000858,DllField,0008AD44,0008ADEC,sub_DllField_0008ADEC,anon,moved
