@@ -78,7 +78,8 @@ def trim(path, keep=KEEP, limit_mb=LIMIT_MB):
 
 def main(argv):
     root = os.environ.get("G6_ROOT", f"{_G6_ROOT}")
-    caches = argv or sorted(glob.glob(os.path.join(root, "cache/build/*/check_cache.sqlite")))
+    caches = argv or sorted(glob.glob(os.path.join(root, "cache/build/*/check_cache.sqlite"))
+                             + glob.glob("/dev/shm/g6/cache/build+*+check_cache_ram.sqlite"))
     for p in caches + ([] if argv else [os.path.join(root, f) for f in STATE]):
         mb = fold(p)
         if mb is not None:

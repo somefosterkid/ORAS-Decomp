@@ -166,6 +166,9 @@ def main(argv):
     if not AGENT or not (R / ".git").is_file():
         raise SystemExit("landround: set G6_AGENT and run it from your own worktree")
     cmds[argv[0]](*argv[1:])
+    if argv[0] in ("run", "land"):     # g6t2963: broken kept drafts go to the next landing agent
+        import hdrmend
+        hdrmend.show()
     return 0
 
 if __name__ == "__main__":

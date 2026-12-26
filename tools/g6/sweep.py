@@ -579,6 +579,16 @@ def st_symfix(a):
     return 1, "symfix scan/fix/thumb (cache/sweep/last_symfix.log)"
 
 
+def st_openrefs(a):
+    """g6t2961: 'match?' rows whose open reference the game names (tools/g6/openrefs.py): bind the proven names in the
+    sweep's worktree and re-offer the rows that then match (stale ones too)."""
+    r = sh(["nice", "-n", "19"] + PY + ["tools/g6/openrefs.py", "--apply", "--offer"], cwd=WT, env=pool_env(a))
+    (SW / "last_openrefs.log").write_text(r.stdout + r.stderr)
+    m = re.search(r"openrefs: \d+ match\? rows, (\d+) names added", r.stdout)
+    n = int(m.group(1)) if m else 0
+    return n, "rc=%d, %d names bound (cache/sweep/last_openrefs.log)" % (r.returncode, n)
+
+
 def hard_wall(a):
     """g6t610: beam.py --max-minutes is a soft budget (one run took 56k s and starved landing): the stage's subprocess
     is killed at 1.25 x the budget + 5 min"""
@@ -1260,6 +1270,11 @@ def run(a):
             if n:
                 ok, why = gate_commit("sweep %s: %d lint-blocked matches from variants/beam (tools/g6/landlint.py)" % (runid, n))
                 print("[sweep] landlint2 commit:", why)
+    if not a.no_land:     # g6t2961: names the game proves close 'match?' rows
+        n, _ = stage("openrefs", st_openrefs, a)
+        if n:
+            ok, why = gate_commit("sweep %s: %d names proven by the game (tools/g6/openrefs.py)" % (runid, n))
+            print("[sweep] openrefs commit:", why)
     stage("nearmiss", st_nearmiss, a)
     if not a.no_land:
         stage("flagprobe", st_flagprobe, a)

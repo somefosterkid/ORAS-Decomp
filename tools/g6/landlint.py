@@ -140,7 +140,7 @@ def candidates(prefer=None):
         if flags:
             text, _ = flagprobe.toggled(text, flags)
         text, fs = flagfirst(text)
-        out[w] = dict(where=w, sym=sym or ms, text=text, origin=origin, flags=fs)
+        out[w] = dict(where=w, sym=sym or ms, text=text, origin=origin, flags=fs, path=str(path))
         if old:
             out[w]["replaces"] = sorted(f for f in tracked[w] if "/landlint/" not in f)
     for p in sorted(Path(prefer).glob("*.cpp")) if prefer else ():

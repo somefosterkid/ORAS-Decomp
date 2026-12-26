@@ -124,6 +124,11 @@ def main():
     if not seen_p.exists() or time.time() - seen_p.stat().st_mtime > 86400:
         ledgers.atomic(seen_p, json.dumps(seen).encode())
     line = " ".join(f"{k.upper()} {v[0]} {v[1]}" for k, v in b.items()) + " " + pct_line(matched, seen)
+    try:        # g6t7753: a number of its own, in no other count: rows, bytes, how many of them typed
+        import samecode
+        line += " " + samecode.line()
+    except Exception as e:      # noqa: the old fields never wait for the new one
+        print("closeness: samecode:", e, file=sys.stderr)
     if "--append" in sys.argv:       # --append FILE: add the fields to FILE's one line (status line, old fields first)
         p = Path(sys.argv[sys.argv.index("--append") + 1])
         old = p.read_text().strip()

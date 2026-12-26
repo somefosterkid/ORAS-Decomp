@@ -115,6 +115,12 @@ def _fix_addr(rest, n):
 
 
 def variants(text, d=None):
+    """g6t7610: the growing form (ffg) is dropped unless its sizes are real (localsize.real): never padding"""
+    import localsize
+    return [v for v in _variants(text, d) if v[0] != "ffg" or localsize.real(text, v[-1])]
+
+
+def _variants(text, d=None):
     if d is None:
         m = MARK.search(text)
         if not m:
@@ -147,7 +153,7 @@ def selftest():
     v = dict(variants(S1, -4))
     assert "float fStack_14[2];" in v["ffa"] and "g(fStack_14, auStack_18)" in v["ffa"], v
     assert "fStack_14[0] + local_8[1]" in v["ffa"]
-    assert "int local_8[3];" in v["ffg"] or True
+    assert "ffg" not in v, v     # g6t7610: growth past the used elements is padding
     w = dict(variants(S1, 4))
     assert "undefined1 auStack_18[0]" not in w["ffs"] if "ffs" in w else True
     assert all("local_8[1]" in x for l, x in variants(S1, 4) if "local_8[1];" in x) or True

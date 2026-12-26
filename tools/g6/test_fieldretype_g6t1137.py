@@ -40,7 +40,8 @@ class Log(unittest.TestCase):
     def test_batch_log_keeps_caret_lines_of_own_file_only(self):
         import objcache
         log = ('"a.cpp", line 3: Error:  #167: x\n                    f(v);\n                      ^\n'
-               '"b.cpp", line 4: Error:  #20: y\n                    g;\n                    ^\na.cpp: 0 warnings, 1 error')
+               'a.cpp: 0 warnings, 1 error\n'
+               '"b.cpp", line 4: Error:  #20: y\n                    g;\n                    ^\nb.cpp: 0 warnings, 1 error')
         got = objcache._mine(log, "a.cpp").split("\n")
         self.assertEqual(len(got), 4)
         self.assertNotIn("g;", "".join(got))

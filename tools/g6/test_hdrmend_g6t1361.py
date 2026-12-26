@@ -37,6 +37,15 @@ def main():
     assert fix("p->m_8 = 2;", 513, 'a value of type "int" cannot be assigned to an entity of type "void *"') is None      # no integer -> pointer cast
     assert fix("a[0] = p->m_8;", 513, 'a value of type "X *" cannot be assigned to an entity of type "uint"') is None     # nor pointer -> integer
     assert hdrmend.errors('"/a.cpp", line 3: Error:  #135: x\n"/b.h", line 9: Error:  #20: y', "/a.cpp") == [(3, 135, "x")]
+    # g6t2963: rules that read the new declaration
+    assert fix("v = q->m_c[i].m_c;", 135, no("C", "m_c")) == "v = q->m_c[i].m_8.m_4;"              # the array of that name stays
+    assert fix('extern "C" void sub_1(u32 h);', 337, "linkage specification is incompatible") == ""
+    assert fix("t = static_cast<const T *>(p->m_c);", 171, "invalid type conversion") == "t = reinterpret_cast<const T *>(p->m_c);"
+    assert fix("f(r, (s32)(s + 4));", 167, 'argument of type "s32" is incompatible with parameter of type "void *"') == "f(r, (s + 4));"
+    assert hdrmend.permutation(["void*", "float", "float", "float"], ["float", "float", "float", "void*"]) == [1, 2, 3, 0]
+    assert hdrmend.permutation(["u32", "float"], ["u32", "u32"]) is None
+    assert hdrmend.reorder("v = o->m_fn(o->ctx, a, f(b, c), t);", "m_fn", [1, 2, 3, 0]) == "v = o->m_fn(a, f(b, c), t, o->ctx);"
+    assert hdrmend.params_of("typedef float (*Fn)(float a, void *ctx);\n    Fn m_fn; // 0x4c\n", "m_fn", "") == ["float", "void*"]
     print("ok")
 
 

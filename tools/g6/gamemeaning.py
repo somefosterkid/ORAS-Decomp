@@ -2986,6 +2986,49 @@ def _calltax_writes(w, r):
     return calltax._writes(w, r)
 
 
+def ptrcut(code):
+    """g6t4972: loads and stores through a value cut to 8 or 16 bits (and #0xff, uxtb, uxth, sxtb, sxth, also copied or moved on by a
+    constant): nothing is mapped below 0x00100000, so the source cut a pointer. Only bases with a constant offset: an index is no base"""
+    words = _words(code)
+    at, todo, hits = {0: {}}, [0], set()
+    while todo:
+        i = todo.pop()
+        w, st = words[i], dict(at[i])
+        cls, rn, rd, cond = (w >> 25) & 7, (w >> 16) & 0xF, (w >> 12) & 0xF, w >> 28
+        if cond != 15 and rn in st and (cls in (2, 4) or cls == 6 and (w >> 9) & 7 == 5 or cls == 0 and (w & 0x00400090) == 0x00400090 and (w >> 5) & 3):
+            hits.add(i)
+        new = None
+        if (w & 0x0FE00FFF) == 0x020000FF:
+            new = 0xFF
+        elif (w & 0x0FFF03F0) in (0x06EF0070, 0x06AF0070):
+            new = 0xFF
+        elif (w & 0x0FFF03F0) in (0x06FF0070, 0x06BF0070):
+            new = 0xFFFF
+        elif (w & 0x0FEF0FF0) == 0x01A00000:
+            new = st.get(w & 0xF)
+        elif (w & 0x0FE00000) == 0x02800000 and rn in st and st[rn] + _imm(w) < 0x100000:
+            new = st[rn] + _imm(w)
+        if cls == 3 and w & 0x10:       # uxtab, sxtab, pkhbt, usat, sel, rev .. write bits 12-15, smlad, usad8 .. (0x07) bits 16-19;
+            gone = {rn if (w >> 24) & 1 else rd}       # _rdest() reads all of them as a store (DllField:0x00083690: uxtab r1, r8, r4)
+        elif (w & 0x0F000000) == 0x0B000000 or (w >> 25) == 0x7D or (w & 0x0FFFFFF0) == 0x012FFF30:
+            gone = {0, 1, 2, 3, 12, 14}
+        else:
+            gone = set(_rdest(w)) | ({rd, rd + 1} if cls == 0 and (w & 0x001000F0) == 0xD0 else set()) | ({rn, rd} if (w & 0x0F8000F0) == 0x00800090 else set())
+        keep = st.get(rd) if cond != 14 else 0
+        for r in gone:
+            st.pop(r, None)
+        if new is not None and keep is not None and cond != 15:
+            st[rd] = max(new, keep)
+        for t in _flow_succ(words, i):
+            if 0 <= t < len(words):
+                s = st if t not in at else {r: max(v, st[r]) for r, v in at[t].items() if r in st}
+                if t not in at or s != at[t]:
+                    at[t] = s
+                    todo.append(t)
+                    hits.discard(t)
+    return len(hits)
+
+
 def oscale(gcode, code):
     """g6t1095: draft address constants that are the game's scaled by an element size: an 'add rD, rN, #K' the game lacks
     whose K / 2, 4 or 8 is a game address offset (or chained sum) the draft lacks. A typed-pointer slip: s32 *p; p + 0xC + 0x60
@@ -3381,6 +3424,7 @@ def features(where, text, tmp, repair=False, decl=None):
     d["nops"] = len(nops)
     d["linl"] = len(subst)
     d["fconv"] = fconv(gcode, code)
+    d["ptrcut"] = max(0, ptrcut(code) - ptrcut(gcode))
     d["oscale"] = oscale(gcode, code)       # g6t1095: wrong pointer scaling (meaning-wrong kind, census + rule D)
     d["cwrong"], d["owrong"] = cwrong(gcode, code, relocs if isinstance(relocs, dict) else set(relocs), gpools=gp, mpools=mp)
     import regfix           # g6t1026: a filler parameter on an argument register the game reads (arguments one register off)
@@ -3507,6 +3551,8 @@ def text_verdict(do, dn):
     rr = rerouted(do, dn)
     if rr:
         return "cases: %d switch cases run another case's code (case distance %d > %d)" % (rr, dn["case_d"], do.get("case_d", 0))
+    if dn.get("ptrcut", 0) > do.get("ptrcut", 0):
+        return "ptrcut %d > %d (a pointer cut to 8 or 16 bits)" % (dn["ptrcut"], do.get("ptrcut", 0))
     if dn.get("narrowcmp", 0) > do.get("narrowcmp", 0):
         return "narrowcmp %d > %d" % (dn["narrowcmp"], do.get("narrowcmp", 0))      # a dead compare of a narrow local
     return None
@@ -3558,7 +3604,7 @@ def short_kind(gwords, mwords, gwork, mwork):
 def wrongkinds(d):
     """g6t654: the meaning-wrong kinds of one draft's distance dict D to the game: float/VFP argument registers set before a call
     that differ from the game's, and a this-offset stored with another width than the game's (a byte where the game stores a word)"""
-    return [k for k in ("farity", "width", "fconv", "cwrong", "owrong", "oscale", "narrowcmp", "dropped", "argshift", "short", "psym", "pnum", "cases") if d.get(k, 0)]
+    return [k for k in ("farity", "width", "fconv", "cwrong", "owrong", "oscale", "ptrcut", "narrowcmp", "dropped", "argshift", "short", "psym", "pnum", "cases") if d.get(k, 0)]
 
 
 def newkinds(d):
@@ -3582,7 +3628,7 @@ def wrong_check(jobs):
         else:
             if TEXT_CHECKS:
                 _text_facts(f[0], j["text"])
-            out.append({"id": j["id"], "wrong": wrongkinds(f[0]), "soft": newkinds(f[0]), "soft_at": list(f[0].get("field_at", ()))[:4] + list(f[0].get("argstk_at", ()))[:4], "d": {k: f[0].get(k, 0) for k in ("farity", "width", "stores", "calls", "fconv", "cwrong", "owrong", "oscale", "narrowcmp", "dropped", "argshift", "short", "psym", "psym_x", "pnum", "cases", "gwords", "mwords", "gwork", "mwork")}})
+            out.append({"id": j["id"], "wrong": wrongkinds(f[0]), "soft": newkinds(f[0]), "soft_at": list(f[0].get("field_at", ()))[:4] + list(f[0].get("argstk_at", ()))[:4], "d": {k: f[0].get(k, 0) for k in ("farity", "width", "stores", "calls", "fconv", "cwrong", "owrong", "oscale", "ptrcut", "narrowcmp", "dropped", "argshift", "short", "psym", "psym_x", "pnum", "cases", "gwords", "mwords", "gwork", "mwork")}})
     return out
 
 
@@ -3797,6 +3843,18 @@ def _judge_both(do, dn, j):
     return why
 
 
+# g6t3468: kinds at 0 in all of 294 sampled matched functions (consts, dropped and pnum are not: 7, 13 and 3 of them)
+ALONE = tuple(k for k in KINDS if k != "consts") + ("oscale", "ptrcut", "narrowcmp", "short", "psym", "cases", "brneg", "uninit", "field", "argsrc", "argstk")
+
+
+def alone(d):
+    """g6t3468: the verdict on a draft whose kept draft does not compile (nor after the mechanical repairs): there is nothing to be nearer
+    than, so any difference of ALONE to the game refuses it. It used to pass with every call right, whatever it stored or passed"""
+    n = {k: sum(v.values()) if isinstance(v, dict) else len(v) if isinstance(v, (list, tuple)) else v for k, v in ((k, d.get(k) or 0) for k in ALONE)}
+    bad = ["%s %d%s" % (k, n[k], _at(d, k) if k in KINDS else "") for k in ALONE if n[k]]
+    return "%s %s" % (", ".join(bad[:4]), OLD_COMPILE) if bad else None
+
+
 def check(jobs):
     out = []
     for j in jobs:
@@ -3808,9 +3866,10 @@ def check(jobs):
             except BaseException as e:      # noqa
                 out.append({"id": j["id"], "err": "%s: %s" % (type(e).__name__, str(e)[:80])})
                 continue
-        if fo == "compile" and not isinstance(fn, str):     # the old draft no longer compiles against the headers (g6t516): the new one must agree with the game's calls
-            out.append({"id": j["id"], "old": None, "new": fn[0], "n": [0, fn[1], fn[2]],
-                        "why": None if fn[0]["calls"] == 0 else "calls %d (old draft does not compile)" % fn[0]["calls"]})
+        if fo == "compile" and not isinstance(fn, str):     # the old draft no longer compiles against the headers (g6t516)
+            if TEXT_CHECKS:
+                _text_facts(fn[0], j["new"])
+            out.append({"id": j["id"], "old": None, "new": fn[0], "n": [0, fn[1], fn[2]], "why": alone(fn[0])})
             continue
         if isinstance(fo, str) or isinstance(fn, str):
             out.append({"id": j["id"], "err": fo if isinstance(fo, str) else fn})
@@ -3888,6 +3947,7 @@ def _accept(where, old, new, reasons, tag="gm", slack=0):
         return why
 
 
+OLD_COMPILE = "against the game (the kept draft does not compile: repair it first)"
 NEW_COMPILE = "the new draft does not compile in the check"
 
 
@@ -3895,14 +3955,12 @@ def accept_fresh(where, old, new, slack=0):
     """g6t758: a FRESH-origin offer (re-derived from the binary, so no source comparison with the kept draft) must still not be
     FARTHER from the game than the kept draft on any feature (the same verdict thresholds as accept(); an equal distance passes,
     since a re-derived draft owes the kept one nothing but not losing game meaning). None = ok, else the reason.
-    g6t1482: a check without a result passed here; it is NOT JUDGED now. A kept draft that no longer compiles (the compiler
-    blames its source) still holds the new one to nothing."""
+    g6t1482: a check without a result passed here; it is NOT JUDGED now. g6t3468: a kept draft that no longer compiles held the new
+    one to nothing; now the game does (alone())."""
     why = accept(where, old, new, "", tag="gmf", slack=slack)
     if why is None or not_judged(why):
         return why
-    if "no refused kind nearer" in why or "(old draft does not compile)" in why:
-        return None
-    return why
+    return None if "no refused kind nearer" in why else why
 
 
 def fresh_batch(jobs, shards=8):

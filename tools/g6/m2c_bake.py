@@ -41,7 +41,8 @@ typedef long long s64;
 """
 
 
-MACROS_OLD = re.sub(r"(?m)^#(?:ifndef|endif|define M2C_MACROS_H).*$", "", Path(M2C, "m2c_macros.h").read_text())
+_MACROS_H = Path(M2C, "m2c_macros.h")     # empty without m2c: the keep rule imports this module too
+MACROS_OLD = re.sub(r"(?m)^#(?:ifndef|endif|define M2C_MACROS_H).*$", "", _MACROS_H.read_text() if _MACROS_H.is_file() else "")
 # g6t215: m2c's header defines its ARM instruction macros as dummies ((0)), so a draft using one silently compiled
 # to 0 (g6t209: every magic division). Real definitions, probed with armcc 4.1 (farm/g6t215/probe_macros.txt):
 # MULTU_HI/MULT_HI -> umull/smull, ROTATE_RIGHT (an inline function: the macro form duplicated its argument and lost

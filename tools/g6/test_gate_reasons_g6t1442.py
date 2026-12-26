@@ -204,6 +204,7 @@ class Reasons(unittest.TestCase):
         done = types.SimpleNamespace(returncode=0, stdout="ok\n", stderr="")
         child = types.SimpleNamespace(returncode=0, communicate=lambda: ("carry ok\n", None))
         with contextlib.ExitStack() as st:
+            st.enter_context(mock.patch.object(gate, "same_code", lambda *a: ([], [])))     # test_samesrc_g6t7755.py
             for name, v in dict(ROOT=self.root, git=lambda *a: "src/DllX/New.cpp" if "--name-only" in a else "", rows_of=lambda p: rows, judge=judge,
                                 symbol_conflicts=lambda: [], case_collisions=lambda: [], untracked_includes=lambda *a: [], includes_graph=dict,
                                 header_checks=lambda *a, **k: ([], [], []), leak_scan=lambda *a: [], tool_tests=lambda *a, **k: [],

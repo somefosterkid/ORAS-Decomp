@@ -114,7 +114,7 @@ class Game(unittest.TestCase):
 
     def test_an_unreadable_callee_name_is_no_pass(self):
         image = config.Image("code.bin", "as-rev2")
-        a, b = "_ZN4pead14SafeStringBaseIcE8iteratorD1Ev", "_ZN4pead14SafeStringBaseIwE8iteratorD1Ev"
+        a, b = "_ZN4pead14SafeStringBaseIwE8iteratorD1Ev", "_ZN4pead14SafeStringBaseIDsE8iteratorD1Ev"      # g6t2961: <char> has a symbols line now
         for n in (a, b, "_ZN3FooIiED0Ev", "_ZN99FooD1Ev", "_ZN3FooI3BarED2Ev"):
             at, known = behave.canon_name(image, n)
             self.assertFalse(known, n)

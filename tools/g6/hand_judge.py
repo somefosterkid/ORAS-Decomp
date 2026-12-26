@@ -156,7 +156,7 @@ def notes(where):
     for r in rows:
         print("%s  %-10s words=%-5s aligned=%-5s kept=%s  %s" % (time.strftime("%m-%d %H:%M", time.localtime(float(r["time"]))), r["agent"],
                                                               r["words"], r["aligned"], r["kept"], r["note"]))
-    old = bestof.table().get(where)
+    old = bestof.get(where)
     if old:
         print("kept row: words %s aligned %s origin %s\nbest draft: %s" % (old["diffs"], old.get("aligned"), old["origin"], old["path"]))
     for h in history_drafts(where):
@@ -203,7 +203,7 @@ def refusal_reason(where, text):
                 return "REFUSED by the meaning guard (%s words %s): %s%s" % (r[2], r[4], r[6], guard_hint(r[6]))
     except OSError:
         pass
-    old = bestof.table().get(where)
+    old = bestof.get(where)
     if where in bestof.matched():       # g6t882: offer() drops every non-match draft of a function that already matched (0x00398E20)
         return "SKIPPED: %s is already matched (config/*/matched.csv); the stale best.tsv row stays, nothing can replace it" % where
     if old:
@@ -265,9 +265,10 @@ def allowed_sets(where, text):
     """g6t1047: the //@flags sets an offer of TEXT may use: keep rule A (bestof._nop_verdict) refuses a low-flag (O2) draft of a
     row whose game body has the -O3 NOPs, and bestof.flags_gap refuses a set main does not define; judging those only
     offered the refused O2 set as 'best' (DllField:0xE5FC8: fpregO2 43 words, never kept, while fpreg 68 was)"""
-    old = bestof.table().get(where)
+    old = bestof.get(where)
     out = [None]
-    for n in FLAGSETS:
+    own = re.search(r"^//@flags:[ \t]*(noai|fpregNoai)[ \t]*$", text, re.M)       # g6t4972: only when the file itself asks for it
+    for n in FLAGSETS + ((own.group(1),) if own else ()):
         t = with_flags(text, n)
         if bestof.flags_gap(t):
             continue
@@ -382,7 +383,7 @@ def sym_problem(text, where, sym):
     import subprocess
     if sym == "__sti__":
         return ""
-    old = bestof.table().get(where)
+    old = bestof.get(where)
     try:
         om = pick_header(Path(old["path"]).read_text(), where) if old and old.get("path") else None
     except OSError:
@@ -405,7 +406,7 @@ def sym_problem(text, where, sym):
 
 def kept_symbol(where):
     """g6t1293 (g6t1259): the symbol the row's kept draft names, for the missing-header message"""
-    old = bestof.table().get(where)
+    old = bestof.get(where)
     try:
         m = pick_header(Path(old["path"]).read_text(), where) if old and old.get("path") else None
     except OSError:
@@ -494,7 +495,8 @@ def variant_note(where, agent, aligned, path=None, keys=None):
     with open(path, "a", encoding="utf-8") as f:
         f.write("".join("%s\t%s\t%s\t%d%s\n" % (where, agent, a, now, "\t" + k if k else "")
                         for a, k in zip(aligned, keys or [""] * len(aligned)) if a is not None))
-    mine = [c for c in (l.split("\t") for l in path.read_text(encoding="utf-8").splitlines()) if c[:2] == [where, agent]]
+    own = where + "\t" + agent + "\t"
+    mine = [l.split("\t") for l in path.read_text(encoding="utf-8").splitlines() if l.startswith(own)]
     got = [a for a in (num(c[2]) for c in mine) if a is not None]
     # g6t2418: rows with "-" are files only looked at with fm_show (note_probe); one judged too counts once
     probes = {c[4] for c in mine if c[2] == "-" and len(c) > 4} - {c[4] for c in mine if c[2] != "-" and len(c) > 4}
@@ -519,7 +521,7 @@ def note_probe(where, agent, draft, path=None):
 
 def refusal(where, g, agent, old=None):
     """g6t1734: what bestof.guard says about judged row G (None = accepted or nothing to compare with); read only"""
-    old = old or bestof.table().get(where)
+    old = old or bestof.get(where)
     if not old or not g or g[1] in ("error", "hack"):
         return None
     try:
@@ -608,7 +610,7 @@ def screen(where, paths, argv=()):
             no = refusal(where, g, os.environ.get("G6_AGENT", "?"))
             print("    GUARD %s" % ("refuses (flags=%s): %s" % (n, no[:200]) if no else "accepts (flags=%s)" % n))
         type_warnings(Path(path).read_text(encoding="utf-8", errors="replace"), "    ")
-    old = bestof.table().get(where)
+    old = bestof.get(where)
     print("rows are sorted by score, not argument order: the best is LAST")
     print("kept: words %s aligned %s. Offer the best: hand_judge.py %s %s %s--offer (its compiler log prints there too)" % (
         old["diffs"] if old else None, old.get("aligned") if old else None, where, order[-1],
@@ -657,7 +659,7 @@ def main():
         for n, g in zip(sets, rows):
             print("FLAGS %-8s %s" % (n or "default", g[1:4] if g else None))
         if "--offer" in argv:
-            old0 = bestof.table().get(where)
+            old0 = bestof.get(where)
             bi = accepted_set(rows, old0, lambda g: refusal(where, g, agent_id(argv), old0))
         else:
             bi = min(range(len(sets)), key=lambda i: score(rows[i]) if rows[i] else (3, 0, 0))
@@ -672,7 +674,7 @@ def main():
         if s_ != m.group(2):
             print("MISSING MARKER: %s %s names no function in the object (fix or delete that //! line; the other rows were judged)" % (w_, s_))
     al = bestof.ALIGNED.get((g[0], bestof._key(g[4]))) if g else None
-    old = bestof.table().get(where)
+    old = bestof.get(where)
     tried = variant_note(where, agent_id(argv), [al])
     if tried:
         print(tried)

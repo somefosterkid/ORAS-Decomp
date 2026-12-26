@@ -73,7 +73,7 @@ def scan(words, base, image):
         op = w & 0x0FFFFFFF
         if (op & 0x0F000000) in (0x0A000000, 0x0B000000) or (op & 0x0FFFFFF0) == 0x012FFF30:   # b/bl/blx
             if (op & 0x0F000000) != 0x0A000000:
-                for r in (0, 1, 2, 3, 12, 14):
+                for r in (0, 1, 2, 3, 12, 14) + tuple("s%d" % k for k in range(16)):
                     regs.pop(r, None)
             else:
                 regs.clear()
@@ -165,6 +165,30 @@ def scan(words, base, image):
                             order.append(off)
                         stores[off] = v[1]
             continue
+        if (op & 0x0F800F00) == 0x0C800A00:                                        # vldmia/vstmia of sN..: 8-word blocks (g6t3863)
+            rn, n = (op >> 16) & 15, op & 0xFF
+            s0 = "s%d", ((op >> 12) & 15) * 2 + ((op >> 22) & 1)
+            src = ("sp", 0) if rn == SP else regs.get(rn)
+            wb = (op >> 21) & 1
+            for j in range(n):
+                r = s0[0] % (s0[1] + j)
+                if (op >> 20) & 1:
+                    regs.pop(r, None)
+                    if src and src[0] == "lit":
+                        regs[r] = ("val", src[1] + 4 * j)
+                elif src and src[0] == "sp" and not (rn == SP and wb) and regs.get(r, " ")[0] == "val":
+                    off = src[1] + 4 * j
+                    if off not in stores:
+                        order.append(off)
+                    stores[off] = regs[r][1]
+            if wb:
+                if src and rn != SP:
+                    regs[rn] = (src[0], src[1] + 4 * n)
+                else:
+                    regs.pop(rn, None)
+            continue
+        if (op & 0x0C000E00) == 0x0C000A00:                                        # other VFP: its first register is written
+            regs.pop("s%d" % (((op >> 12) & 15) * 2 + ((op >> 22) & 1)), None)
         if (op & 0x0C000000) == 0x04000000 and (op >> 20) & 1:                      # ldr*: rt written
             regs.pop((op >> 12) & 15, None)
             if (op >> 21) & 1 or not (op >> 24) & 1:

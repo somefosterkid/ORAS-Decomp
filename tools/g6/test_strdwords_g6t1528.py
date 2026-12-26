@@ -80,7 +80,7 @@ class Real(unittest.TestCase):
     def test_refused(self):
         if not (R / "best.tsv").exists():
             self.skipTest("no shared sweep data")
-        best = {c[0]: c[6] for c in (l.rstrip("\n").split("\t") for l in open(R / "best.tsv", errors="replace")) if len(c) > 7}
+        best = {c[0]: c[6] for c in (l.rstrip("\n").split("\t") for l in open(R / "best.tsv", errors="replace")) if len(c) > 7 and c[2] != "error"}      # g6t2976: a kept draft that does not compile is no baseline
         reasons = {}
         for l in open(R / "best_refused.tsv", errors="replace"):
             c = l.rstrip("\n").split("\t")

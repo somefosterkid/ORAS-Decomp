@@ -52,8 +52,16 @@ class Kinds(unittest.TestCase):
 
 class Disk(unittest.TestCase):      # g6t2749: what the offer writes
     def test_goto_equal_is_not_offered(self):
+        import formclean
         items = [("a", "s", "x: goto x;"), ("b", "s", "return;"), ("c", "s", "goto c;")]
-        self.assertEqual([w for w, _, _ in wordsearch.tidied(items, {"a", "b"}, 1)], ["b", "c"])
+        real, seen = formclean.clean, []
+        formclean.clean = lambda its, jobs: seen.extend(w for w, _, _ in its) or {"b": "clean"}
+        try:
+            got = wordsearch.tidied(items, {"a", "b"}, 1)
+        finally:
+            formclean.clean = real
+        self.assertEqual([(w, t) for w, _, t in got], [("b", "clean"), ("c", "goto c;")])
+        self.assertEqual(seen, ["b"])
 
     def test_offer_keeps_objects_in_memory(self):
         import objcache
@@ -67,6 +75,23 @@ class Disk(unittest.TestCase):      # g6t2749: what the offer writes
         self.assertTrue(seen[0][0].startswith("/dev/shm/"))
         self.assertEqual(objcache.CACHE, before)
         self.assertFalse(Path(seen[0][0]).exists())
+
+
+class NewMoves(unittest.TestCase):
+    def test_new_moves_by_version_seen(self):
+        """g6t6741: a draft seen at version 3 or 4 gets the moves of version 5 too"""
+        import passrecord
+        import wordforms
+        old = passrecord.tried
+        try:
+            for seen, has_reflag in ((4, False), (3, True)):
+                passrecord.tried = lambda done, r, tool, v: v == seen
+                got = wordsearch.new_moves({}, {})
+                assert set(wordforms.KINDS) <= set(got) and ("reflag" in got) == has_reflag
+            passrecord.tried = lambda *_: False
+            assert wordsearch.new_moves({}, {}) is None
+        finally:
+            passrecord.tried = old
 
 
 if __name__ == "__main__":

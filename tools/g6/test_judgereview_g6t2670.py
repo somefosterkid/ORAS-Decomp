@@ -139,7 +139,8 @@ def main():
 
         branch("other", "src/a.cpp", "int a;\n")
         assert jr.check(repo, "oras") is None
-        for p in ("config/scope.tsv", "config/as-rev2/functions.csv", "config/or-rev2/datamap.csv", "tools/match.py", "tools/g6/judgereview.py"):
+        for p in ("config/scope.tsv", "config/as-rev2/functions.csv", "config/or-rev2/datamap.csv", "tools/match.py",
+                  "tools/g6/regequal.py", "tools/g6/regcallers.py", "tools/g6/samesrc.py", "tools/g6/judgereview.py"):
             assert jr.JUDGING.match(p), p
         assert not jr.JUDGING.match("config/as-rev2/matched.csv") and not jr.JUDGING.match("config/as-rev2/carry.tsv")
 

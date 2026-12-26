@@ -680,6 +680,8 @@ class RegFix(unittest.TestCase):
         self.assertEqual(meaning.compare(src, get, "0x00100000")[0], "same")   # the guard expands the helpers
         self.assertIn("return p; }", vs["ihid.arg0"])
         gr = dict(regfix2.grow(src, "sub_main_00100000", 8))
+        self.assertNotIn("stkgrow.auStack_10", gr)     # g6t7610: no callee reaches 16 bytes: padding
+        gr = dict(regfix2.grow(src.replace("    g(", "    auStack_10[3] = 0;\n    g("), "sub_main_00100000", 8))
         self.assertIn("undefined4 auStack_10[4];", gr["stkgrow.auStack_10"])     # Ghidra's 'T n [N];' array
 
     def test_argfill(self):
@@ -2142,7 +2144,8 @@ class FreshGameGuardTests(unittest.TestCase):
     def test_accepts_equal_and_nearer_only(self):
         self.assertIsNone(self._fresh(None))
         self.assertIsNone(self._fresh("gamecheck as-rev2: no refused kind nearer"))
-        self.assertIsNone(self._fresh("gamecheck as-rev2: calls 2 (old draft does not compile)"))
+        why = "gamecheck as-rev2: calls 2 against the game (the kept draft does not compile: repair it first)"      # g6t3468: passed before
+        self.assertEqual(self._fresh(why), why)
         why = "NOT JUDGED: gamecheck as-rev2: the new draft does not compile in the check"      # g6t1482: passed before
         self.assertEqual(self._fresh(why), why)
 
@@ -2630,7 +2633,8 @@ class NwNames810(unittest.TestCase):
         nn = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(nn)
         text, rows, why = nn.render()
-        self.assertIn("typedef ::Unk_main_vtable_005DC048 TextBox;", text)     # RTTI nw::lyt::TextBox
+        self.assertIn("typedef ::Unk_main_vtable_005DBFBC Picture;", text)     # RTTI nw::lyt::Picture
+        self.assertEqual(why.get("nw::lyt::TextBox"), "hand header")           # include/nw/lyt/TextBox.h defines it
         self.assertEqual(why.get("nw::lyt::Pane"), "hand header")              # include/nw/lyt/Pane.h defines it
         self.assertNotIn(" Pane;", text)
         self.assertTrue(all(w in ("hand header", "nested class", "no header", "name") for w in why.values()))

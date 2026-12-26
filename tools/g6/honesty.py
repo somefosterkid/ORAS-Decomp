@@ -29,6 +29,23 @@ def strip(text):
     return re.sub(r"//[^\n]*", "", text)
 
 
+EXTERN_C = re.compile(r'extern[ \t]+"C"[ \t\r\n]*(?=\{)')
+
+
+def opened(text):
+    """g6t4972: TEXT with the braces of its extern "C" { } blocks blanked: a declaration in one is at file level"""
+    out = list(text)
+    for m in EXTERN_C.finditer(text):
+        depth = 0
+        for i in range(m.end(), len(text)):
+            depth += (text[i] == "{") - (text[i] == "}")
+            if not depth:
+                out[m.start():m.end()] = [c if c == "\n" else " " for c in text[m.start():m.end()]]
+                out[m.end()] = out[i] = " "
+                break
+    return "".join(out)
+
+
 def toplevel(text):
     """the text with everything inside braces blanked (prototypes only count at file/namespace level; class bodies too)."""
     out, depth = [], 0
@@ -315,7 +332,7 @@ def _check_text(text, rel):
         other = class_files(name, rel)
         if other:
             why.append(f"class/struct {name} is already defined in {other[0]}: include that header, do not redefine it")
-    for m in PROTO.finditer(toplevel(code)):
+    for m in PROTO.finditer(toplevel(opened(code) if rel.endswith((".h", ".hpp")) else code)):
         name, args = m.group(1), m.group(2)
         head = m.group(0).split()[0]
         if head in SKIP_FIRST or name in ("if", "while", "for", "switch", "sizeof"):

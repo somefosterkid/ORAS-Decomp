@@ -118,7 +118,12 @@ def change(tree, head, text, more=None):
         for h, t in hb.items():
             snap.setdefault(h, t.encode() if t is not None else None); moved[h] = t
         varext.HEADS = {}; varext.FREE = True
-        ed = varext.repair(bad)
+        try:
+            ed = varext.repair(bad)
+        except IndexError as e:         # g6t4259: a message about a header line; the half-made change stayed in the tree
+            for h, x in varext.HEADS.items():
+                snap.setdefault(h, x.encode() if x is not None else None)
+            return back("varext.repair %r" % e)
         for h, t in varext.HEADS.items():
             snap.setdefault(h, t.encode() if t is not None else None); moved.setdefault(h, t)
         if moved:       # a second header moved: its users are in the round too, against their code before this header
@@ -140,7 +145,8 @@ def change(tree, head, text, more=None):
     bad = [f for f in src + kept if before[f][0] is not None and now[f][0] != before[f][0]]
     if bad:
         e = now[bad[0]][1]; m = re.search(r"line (\d+)", e)
-        ln = (ROOT / bad[0]).read_text(errors="replace").split("\n")[int(m.group(1)) - 1].strip() if m else ""
+        ls = (ROOT / bad[0]).read_text(errors="replace").split("\n")
+        ln = ls[int(m.group(1)) - 1].strip() if m and int(m.group(1)) <= len(ls) else ""       # the line may be one of a header (g6t4259)
         return back("%d of %d users lost: %s << %s >> %s" % (len(bad), len(src) + len(kept), Path(bad[0]).name, ln[:120], re.sub(r'"[^"]*", (?=line)', "", e)[:130] or "code changed"))
     fails = host64.ratchet(src)[0] if src else []
     if fails:

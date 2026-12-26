@@ -153,15 +153,30 @@ def refresh(versions=("as-rev2", "or-rev2")):
     return out
 
 
+_modules = {}
+
+
+def _by_module(version):
+    """{module: {stub: (tmodule, target, main, name)}} of config/<version>/imports.csv, from the table store (g6t4057: every judge
+    child read the 19k lines for a few stubs of one module)"""
+    if version not in _modules:
+        path = config.ROOT / "config" / version / "imports.csv"
+
+        def make():
+            table = {}
+            for r in tablestore.table_rows(path):
+                if r["tmodule"]:
+                    table.setdefault(r["module"], {})[int(r["stub"], 16)] = (
+                        r["tmodule"], int(r["target"], 16), int(r["main"], 16) if r["main"] else None, r["name"])
+            return table
+        _modules[version] = tablestore.by_module("imports", [("imports.csv", tablestore.data(path))], make, [__file__])
+    return _modules[version]
+
+
 def load(version):
     """{(module, stub): (tmodule, target, main, name)} of config/<version>/imports.csv; {} when absent."""
     if version not in _loaded:
-        table = {}
-        for r in tablestore.table_rows(config.ROOT / "config" / version / "imports.csv"):
-            if r["tmodule"]:
-                table[(r["module"], int(r["stub"], 16))] = (
-                    r["tmodule"], int(r["target"], 16), int(r["main"], 16) if r["main"] else None, r["name"])
-        _loaded[version] = table
+        _loaded[version] = {(m, s): e for m, stubs in _by_module(version).items() for s, e in stubs.items()}
     return _loaded[version]
 
 
@@ -170,7 +185,9 @@ def resolve(image, stub):
     if image.name == "code.bin":
         return None
     name = image.name[:-4] if image.name.endswith(".cro") else image.name
-    return load(image.version).get((name, stub))
+    if image.version in _loaded:
+        return _loaded[image.version].get((name, stub))
+    return _by_module(image.version).get(name, {}).get(stub)
 
 
 _bymain = {}

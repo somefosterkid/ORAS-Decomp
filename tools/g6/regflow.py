@@ -1043,7 +1043,7 @@ def fixwork(job):
 
 
 def fix(a):
-    import multiprocessing as mp
+    import poolsize
     import random
     opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d
     rs = load(opt("--rows"))
@@ -1056,8 +1056,7 @@ def fix(a):
         rs = rs[:int(opt("--sample"))]
     out = Path(opt("--outdir", str(G6 / "tmp" / "regflow_fix")))
     out.mkdir(parents=True, exist_ok=True)
-    with mp.Pool(int(opt("--jobs", "12")), maxtasksperchild=40) as pool:
-        got = list(pool.imap_unordered(fixwork, [(r["where"], r["path"]) for r in rs]))
+    got = list(poolsize.imap(fixwork, [(r["where"], r["path"]) for r in rs], int(opt("--jobs", "12")), 40))
     tab = collections.defaultdict(lambda: [0, 0, 0, 0, 0, 0, 0.0, 0])
     lst = []
     for r in sorted(got, key=lambda r: r["where"]):
@@ -1115,10 +1114,9 @@ def main():
         for w in a[1:]:
             print(w, *work((w, b[w]["path"]))[1:])
         return
-    import multiprocessing as mp
+    import poolsize
     rs = load(opt("--rows"))
-    with mp.Pool(int(opt("--jobs", "12"))) as pool:
-        out = pool.map(work, [(r["where"], r["path"]) for r in rs], chunksize=8)
+    out = poolsize.pmap(work, [(r["where"], r["path"]) for r in rs], int(opt("--jobs", "12")))
     f = Path(opt("--out", str(G6 / "tmp" / "regflow.tsv")))
     f.write_text("".join("%s\t%s\t%s\n" % x for x in out))
     c = collections.Counter(x[1] for x in out)

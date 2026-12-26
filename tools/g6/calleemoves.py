@@ -176,7 +176,8 @@ def parts(text):
 
 
 def defines(text, sym):
-    return bool(re.search(r"\b%s\s*\([^;{}]*\)\s*(?:const\s*)?\{" % re.escape(sym), text))
+    # g6t7615: at the head of a line only; "if (f(a) != 0) {" is a call, not a definition
+    return bool(re.search(r"(?m)^[^\n;=(){}]*[\s*&]%s\s*\([^;{}]*\)\s*(?:const\s*)?\{" % re.escape(sym), text))
 
 
 def undeclare(text, sym):

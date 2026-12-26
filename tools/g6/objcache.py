@@ -31,6 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ccserver
 import config
 import match
 import ramdir
@@ -55,6 +56,7 @@ except (ImportError, ValueError, OSError):
 _stamp = {}
 # what makes a source depend on the game: the define or the two names include/version.h gives it
 _VERSION_TOKEN = re.compile(r"\b(?:GAME_VERSION|VERSION_ALPHA_SAPPHIRE|VERSION_OMEGA_RUBY)\b")
+_SUMMARY = re.compile(r"(\S.*): \d+ warnings?, \d+ errors?\b")      # the last line armcc prints for a file with messages
 _ANY_INCLUDE = re.compile(r'^\s*#\s*include\s*[<"]([^">]+)[">]', re.M)
 _VERSION_H = os.path.normcase(os.path.normpath(str(config.ROOT / "include" / "version.h")))
 _uses = {}
@@ -237,8 +239,18 @@ def _compile_locked(cc, flags, batch, version=None):
 
 
 def _mine(log, name):
-    """the lines of a shared batch log that are about one file: those naming it, each with the source line and the
+    """the lines of a shared batch log that are about one file, as its own start prints them. armcc ends the messages of a file
+    that has some with "PATH: n warnings, m errors": what stands between two such lines is one file's, warnings in headers too
+    (g6t4056). without that line: those naming the file, each with the source line and the
     caret armcc prints below a diagnostic (g6t1137: they were dropped, so no repair pass could see the column)"""
+    block = []
+    for l in log.splitlines():
+        block.append(l)
+        end = _SUMMARY.match(l)
+        if end:
+            if end[1].rpartition("/")[2] == name:
+                return "\n".join(block)
+            block = []
     out, keep = [], False
     for l in log.splitlines():
         if name in l:
@@ -255,12 +267,17 @@ def _compile_batch(cc, flags, batch, version=None):
     same = lambda s, k: disk_key(s, memo, cc, flags, version) == k      # asked after the compile: what the compiler read
     with tempfile.TemporaryDirectory(prefix="g6oc") as tmp:
         cmd, env = _cmd(cc, flags, [s for s, _ in batch], tmp, version)
-        r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+        try:
+            r = ccserver.run(cmd, env, 600 + 10 * len(batch))
+        except subprocess.TimeoutExpired:
+            if len(batch) == 1:
+                raise           # never an answer about the source: nothing may keep it
+            return [x for item in batch for x in _compile_batch(cc, flags, [item], version)]
         log = (r.stdout + r.stderr).strip()
         if r.returncode != 0 and len(batch) > 1:
             # armcc goes on after a file with errors: keep the objects of the files the log
             # does not blame, fail the blamed ones, compile again only those with no object
-            blamed = {Path(s).name for s, _ in batch if re.search(rf'"[^"]*{re.escape(Path(s).name)}", line \d+: (?:Error|Fatal)', log)}
+            blamed = {Path(s).name for s, _ in batch if re.search(rf'"(?:[^"]*/)?{re.escape(Path(s).name)}", line \d+: (?:Error|Fatal)', log)}
             res, again = [], []
             for s, k in batch:
                 o = os.path.join(tmp, Path(s).stem + ".o")

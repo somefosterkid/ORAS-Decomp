@@ -153,8 +153,17 @@ def _unjudged(why):
     return bool(why) and str(why[0]).startswith(NOT_JUDGED)
 
 
+def _off_game(text):
+    """g6t7757: the guard's reason list for a draft with //@flags: fpic (no tail calls under it: a false match), else None"""
+    import gate
+    return ["the game was not built with //@flags: fpic (IDIOMS.md g6t7757)"] if gate.off_game_source(text) else None
+
+
 def guard(old, where, text, origin, status, slack=0):
     """memoised _guard: offer() pre-computes the (slow, compiling) verdicts outside best.lock"""
+    why = _off_game(text)           # g6t7834: also for a row with no kept draft
+    if why:
+        return why
     if old is None:
         return None
     k = (where, old.get("key"), hashlib.sha1(text.encode()).hexdigest()[:16], origin, status, slack)
@@ -198,6 +207,9 @@ def _guard(old, where, text, origin, status, slack=0):
 
 def _guard_source(old, where, text, origin, status, slack=0):
     """None if the offer may replace OLD, else the meaning guard's reasons"""
+    why = _off_game(text)           # the reoffer path calls _guard, not guard
+    if why:
+        return why
     if old is None or status == "match" or os.environ.get("BESTOF_GUARD", "1") == "0":
         return None
     if origin in FRESH:     # g6t758: re-derived drafts skip the source comparison but are held to the GAME: never farther than the kept draft
@@ -320,7 +332,9 @@ def table():
         return {}
 
 
-_GET = [None, None]
+_GET = [None, None, 0]
+_TABLE = table
+GET_ROWS = 8        # so many rows of one table are read alone (besttable.row), then the whole table is parsed
 
 
 def get(where):
@@ -332,7 +346,12 @@ def get(where):
     except OSError:
         key = (None, table)
     if _GET[0] != key:
-        _GET[0], _GET[1] = key, table()
+        _GET[:] = key, None, 0
+    if _GET[1] is None:
+        if _GET[2] < GET_ROWS and table is _TABLE and ROWS_TABLE[0] is None:
+            _GET[2] += 1
+            return besttable.row(TSV, where)        # g6t4057
+        _GET[1] = table()
     r = _GET[1].get(where)
     return dict(r) if r is not None else None
 
@@ -386,11 +405,53 @@ MISSING = []     # g6t780: (where, sym) markers the last judge calls found missi
 JUDGE_MISSING = {}      # g6t1482: (where, text key) -> what judge() was missing for its None
 
 
-def judge(items, workers_tag="bestof"):
-    """items [(where, sym, text)] -> [(where, status, diffs, size, text) or None]: each judged on BOTH games
-    (one match.py _table child per game); the worse game counts (status differ if either differs, larger diffs)."""
+JUDGE_FILES = 40        # drafts one judge child takes
+
+
+def _children(root, srcs):
+    """the answers of one match.py _table child per game: [(game, [its json per file, None without one], exit code)]"""
     import json
     import subprocess
+    env = dict(os.environ, MATCH_ALIGNED="1")
+    env.setdefault("G6_COMPILE_JOBS", "4")
+    procs = [(v, subprocess.Popen(["nice", "-n", "19", sys.executable, "-I", str(root / "tools" / "match.py"), "_table", *map(str, srcs)],
+                                  env=dict(env, MATCH_VERSION=v), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                  text=True, cwd=str(root))) for v in ("as-rev2", "or-rev2")]
+    out = []
+    for v, pr in procs:
+        o, _ = pr.communicate()
+        try:
+            g = json.loads(o.strip().splitlines()[-1])
+        except (ValueError, IndexError):
+            g = None
+        if len(srcs) == 1:
+            g = [g]
+        out.append((v, g if isinstance(g, list) and len(g) == len(srcs) else [None] * len(srcs), pr.returncode))
+    return out
+
+
+def _judge_children(files):
+    """[(root, file)] -> per file [(json or None, exit code)] of both games. g6t4057: one child per game takes the drafts of one
+    checkout together (a child per draft and game was 0.2 s of imports and tables each). A file without an answer (another draft
+    broke the child, or an older checkout whose child takes one file) is asked again alone, as every file was before."""
+    out, by = [None] * len(files), {}
+    for n, (root, _) in enumerate(files):
+        by.setdefault(root, []).append(n)
+    for root, all_ in by.items():
+        for i in range(0, len(all_), JUDGE_FILES):
+            part = all_[i:i + JUDGE_FILES]
+            got = _children(root, [files[n][1] for n in part])
+            for k, n in enumerate(part):
+                out[n] = [(g[k], rc) for _, g, rc in got]
+                if len(part) > 1 and any(g is None for g, _ in out[n]):
+                    out[n] = [(g[0], rc) for _, g, rc in _children(root, [files[n][1]])]
+    return out
+
+
+def judge(items, workers_tag="bestof"):
+    """items [(where, sym, text)] -> [(where, status, diffs, size, text) or None]: each judged on BOTH games
+    (one match.py _table child per game for up to JUDGE_FILES drafts); the worse game counts (status differ if either differs,
+    larger diffs)."""
     import tempfile
     out = []
     canon = None
@@ -398,39 +459,39 @@ def judge(items, workers_tag="bestof"):
     tmpd = G6 / "tmp"
     tmpd.mkdir(parents=True, exist_ok=True)
     tools = Path(__file__).resolve().parents[1]
-    for it in items:
+    items = list(items)
+    roots = [Path(it[3]) if len(it) > 3 and it[3] else tools.parent for it in items]      # a worker worktree: its headers
+    with tempfile.TemporaryDirectory(dir=tmpd, prefix=workers_tag + "-") as td:
+        files = []
+        for n, it in enumerate(items):
+            src = Path(td) / str(n) / "near.cpp"
+            src.parent.mkdir()
+            src.write_text(it[2], encoding="utf-8", newline="\n")
+            files.append((roots[n], src))
+        answers = _judge_children(files)
+    for it, root, answer in zip(items, roots, answers):
         where, sym, text = it[:3]
-        root = Path(it[3]) if len(it) > 3 and it[3] else tools.parent      # a worker worktree: its headers
-        with tempfile.TemporaryDirectory(dir=tmpd, prefix=workers_tag + "-") as td:
-            src = Path(td) / "near.cpp"
-            src.write_text(text, encoding="utf-8", newline="\n")
-            procs = [subprocess.Popen(["nice", "-n", "19", sys.executable, "-I", str(root / "tools" / "match.py"), "_table", str(src)],
-                                      env=dict(os.environ, MATCH_VERSION=v, MATCH_ALIGNED="1"), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                                      text=True, cwd=str(root)) for v in ("as-rev2", "or-rev2")]
-            res, al, ml = [], [], []
-            for pr in procs:
-                o, _ = pr.communicate()
-                try:
-                    g = json.loads(o.strip().splitlines()[-1])
-                except (ValueError, IndexError):
-                    JUDGE_MISSING[(where, _key(text))] = "a judge child gave no result (exit code %s)" % pr.returncode
-                    res.append(None)
-                    continue
-                # g6t267: combine --offer-dir rows carry no symbol (sym == where): match those by the function's address
-                if g.get("al_v") != _alm().VERSION:        # g6t2874: a worktree with another scorer: its number is unknown here
-                    g["aligned"] = None
-                    OLD_SCORER.add((where, _key(text)))
-                r = [(i[0], x, a) for i, x, a in zip(g["items"], g["results"], g.get("aligned") or [-1] * len(g["items"]))
-                     if i[1] == sym or (sym == where and i[0] == where)]
-                res.append(r[0][1] if r else None)
-                al.append(r[0][2] if r else -1)
-                ml.append(next((m for i, m in zip(g["items"], g.get("mlen") or [-1] * len(g["items"])) if i[1] == sym or (sym == where and i[0] == where)), -1))
-                if r and r[0][1][0] == "error" and g.get("tricks"):
-                    LAST_ERR[0] = "\n".join(str(t) for t in g["tricks"])[:8000]      # g6t190: the compile error, for offer_giveup to print
-                canon = r[0][0] if r else where
-                for w_, s_ in g.get("missing") or []:      # g6t780: a marker whose symbol the object lacks: the row is judged, the marker named
-                    if (w_, s_) not in MISSING:
-                        MISSING.append((w_, s_))
+        res, al, ml = [], [], []
+        for g, code in answer:
+            if g is None:
+                JUDGE_MISSING[(where, _key(text))] = "a judge child gave no result (exit code %s)" % code
+                res.append(None)
+                continue
+            # g6t267: combine --offer-dir rows carry no symbol (sym == where): match those by the function's address
+            if g.get("al_v") != _alm().VERSION:        # g6t2874: a worktree with another scorer: its number is unknown here
+                g["aligned"] = None
+                OLD_SCORER.add((where, _key(text)))
+            r = [(i[0], x, a) for i, x, a in zip(g["items"], g["results"], g.get("aligned") or [-1] * len(g["items"]))
+                 if i[1] == sym or (sym == where and i[0] == where)]
+            res.append(r[0][1] if r else None)
+            al.append(r[0][2] if r else -1)
+            ml.append(next((m for i, m in zip(g["items"], g.get("mlen") or [-1] * len(g["items"])) if i[1] == sym or (sym == where and i[0] == where)), -1))
+            if r and r[0][1][0] == "error" and g.get("tricks"):
+                LAST_ERR[0] = "\n".join(str(t) for t in g["tricks"])[:8000]      # g6t190: the compile error, for offer_giveup to print
+            canon = r[0][0] if r else where
+            for w_, s_ in g.get("missing") or []:      # g6t780: a marker whose symbol the object lacks: the row is judged, the marker named
+                if (w_, s_) not in MISSING:
+                    MISSING.append((w_, s_))
         if not all(res):
             JUDGE_MISSING.setdefault((where, _key(text)), "symbol %s not found in the judged object" % sym)
             out.append(None)
@@ -712,12 +773,12 @@ def keeps(old, origin, status, diffs, aligned, rule=None):
     return not (new_r > old_r or (new_r == old_r and old["origin"] != origin))
 
 
-def _d_window(old, status, aligned):
+def _d_window(old, status, aligned, text=None):
     """g6t1059 rule D precheck (cheap, no meaning check): a meaning-wrong kept row and a draft within d_margin aligned;
     offer() decides with gamemeaning"""
     a_o, a_n = _al(old.get("aligned")), _al(aligned)
     return status in ("differ", "match?") and a_o is not None and a_n is not None and a_n - a_o <= d_margin(a_o) \
-        and bool(_mw_kinds(old.get("where"), old))
+        and bool(_mw_kinds(old.get("where"), old) or _voidret(old, old.get("where"), status, text))
 
 
 def pick_close(old, cands, origin):
@@ -727,7 +788,7 @@ def pick_close(old, cands, origin):
           or (isinstance(c[3], tuple) and len(c[3]) > 4 and isinstance(c[3][4], str) and _pool_tie(old, c[3][0], origin, c[0], c[1], c[2], c[3][4]))
           or (isinstance(c[3], tuple) and len(c[3]) > 4 and isinstance(c[3][4], str) and _clean_tie(old, c[3][0], origin, c[0], c[1], c[2], c[3][4]))
           or (isinstance(c[3], tuple) and len(c[3]) > 4 and isinstance(c[3][4], str) and _ref_tie(old, c[3][0], origin, c[0], c[1], c[2], c[3][4], count=False))
-          or _d_window(old, c[0], c[2])]
+          or _d_window(old, c[0], c[2], c[3][4] if isinstance(c[3], tuple) and len(c[3]) > 4 and isinstance(c[3][4], str) else None)]
     if not ok:
         return None
     import rankkey      # g6t715: aligned first, words the tiebreaker
@@ -1148,7 +1209,8 @@ def prewarm_aligned(rows, origin):
         key = hashlib.sha1(text.encode()).hexdigest()[:16]
         if old["key"] == key or (len(row) > 5 and row[5] is not None) or ALIGNED.get((where, key)) is not None:
             continue
-        if (where, key) in OLD_SCORER or keeps(old, origin, status, diffs, None) or _mw_kinds(where, old):     # g6t787: meaning-replace rows too (g6t1109: + live argshift)
+        if (where, key) in OLD_SCORER or keeps(old, origin, status, diffs, None) or _mw_kinds(where, old) \
+                or _voidret(old, where, status, text):     # g6t787: meaning-replace rows too (g6t1109: + live argshift)
             todo.append((where, where, text))
     if not todo:
         return 0
@@ -1221,6 +1283,16 @@ def prewarm_guard(rows, origin):
                 GUARD_MEMO[(a[1], a[0].get("key"), hashlib.sha1(a[2].encode()).hexdigest()[:16], a[3], a[4], a[5])] = r
     for a in todo:
         guard(*a)
+
+
+def prewarm_voidret(rows):
+    """g6t7748: the proofs _voidret / _voidret_back will ask for, made before best.lock (a compile and an emulator run each)"""
+    t = table()
+    for row in rows:
+        old = t.get(row[0]) if row else None
+        if old is not None:
+            _voidret(old, row[0], row[1], row[4])
+            _voidret_back(old, row[0], row[1], row[4])
 
 
 def _guard_call(a):
@@ -1296,6 +1368,85 @@ def _mw_kinds(where, old):
     return _MW_LIVE[(where, key)]
 
 
+_VOIDRET = {}           # g6t7748: (where, key of the void draft, key of the value draft) -> the proof or ""
+
+
+def _marked(where, text):
+    m = re.search(r"^[ \t]*(?://|/\*)![ \t]*%s[ \t]+(\S+)" % re.escape(where), text, re.M)
+    return m.group(1) if m else None
+
+
+def _result_type(where, text):
+    """"void", "int" (an integer or a pointer, returned in r0) or another kind: the type the draft gives the row's function"""
+    import regequal
+    return regequal.return_kind(text, _marked(where, text))
+
+
+def _own_result(name):
+    """g6t7754: the kind of result (behave.result_type) the kept draft of the function NAME has, "void" for none; None = no such draft"""
+    import behave
+    m = re.match(r"sub_(?:(Dll\w+)_|main_)?([0-9A-F]{8})$", name)
+    old = m and table().get("%s0x%s" % (m.group(1) + ":" if m.group(1) else "", m.group(2)))
+    text = _kept_text(old) if old else None
+    if text is None:
+        return None
+    if behave.is_void(text, name):
+        return "void"
+    r = behave.result_type(text, name)
+    return r and (r[0] or "other")
+
+
+def _lost_result(where, void, vkey, value, key, only=True):
+    """g6t7748: why the draft VOID (declared void) is wrong where VALUE (an integer or pointer result) is right, or "": a caller in the
+    game uses r0 after a plain call on every path before writing it (behave.result_read), the game's function gives r0 a value on every
+    path, and r0 at every return of VALUE is the game's (behave.same_result). In work scope only. ONLY (g6t7754): VALUE must be VOID with
+    nothing changed but the return (behave.only_return): what may replace a kept draft; without it the proof only keeps a value draft."""
+    k = (where, vkey, key, only)
+    if k not in _VOIDRET:
+        out = ""
+        import workscope
+        if workscope.in_work_scope(where) and _result_type(where, void) == "void" and _result_type(where, value) == "int":
+            import behave
+            import match
+            try:
+                image, addr, _ = match.locate(where)
+                why = behave.only_return(_marked(where, value), void, value, _own_result) if only else ""
+                site = "" if addr & 1 or why else behave.result_read(image, addr)
+                if site:
+                    ok, how = behave.same_result(where, value)
+                    out = "voidret (%s uses the result; %s)" % (site, how) if ok else ""
+            except (Exception, SystemExit) as e:        # noqa: no proof, never a keep
+                print("bestof: voidret %s: %s: %s" % (where, type(e).__name__, str(e)[:100]), file=sys.stderr)
+        _VOIDRET[k] = out
+    return _VOIDRET[k]
+
+
+def _kept_text(old):
+    """the kept draft's text, or None when the file is not the draft of the row's key"""
+    try:
+        text = Path(old["path"]).read_text(encoding="utf-8")
+    except (OSError, KeyError, TypeError, UnicodeDecodeError):
+        return None
+    return text if _key(text) == old.get("key") else None
+
+
+def _voidret(old, where, status, text):
+    """g6t7748: the proof that the kept draft loses its result (declared void, a caller reads it) and the new one returns the right one, or
+    "". Only among differ / match? rows"""
+    if text is None or status not in ("differ", "match?") or old.get("status") not in ("differ", "match?") or _key(text) == old.get("key"):
+        return ""
+    kept = _kept_text(old)
+    return _lost_result(where, kept, old["key"], text, _key(text)) if kept is not None else ""
+
+
+def _voidret_back(old, where, status, text):
+    """g6t7748: one way: would the offer bring a void draft back over a kept one that is proven to return the game's value?"""
+    if text is None or status not in ("differ", "match?") or old.get("status") not in ("differ", "match?") or _key(text) == old.get("key"):
+        return ""
+    kept = _kept_text(old)
+    return _lost_result(where, text, _key(text), kept, old["key"], only=False) if kept is not None else ""
+
+
 def _mw_flagged():
     """g6t654: {(where, key): kinds} of kept drafts mwcensus found meaning-wrong against the game (VFP args, store widths)"""
     try:
@@ -1327,6 +1478,55 @@ def _behave_block(old, where, status, aligned, text):
         return behaverule.block(old, where, status, aligned, text)
     except Exception as e:      # noqa
         return "%sbehaviour check broke (%s: %s)" % (NOT_JUDGED, type(e).__name__, str(e)[:100])
+
+
+_PROOF = {}     # (where, key) -> does regequal.py (strict) prove the draft to be the game's code? (one process)
+
+
+def typed_draft(text):
+    """nothing raw, unnamed or untyped left (samesrc.needs), and no vtable stored by hand"""
+    import samesrc
+    return not any(samesrc.needs(text, strict="#include" in text, quick=True).values()) and not vtable_trick(text)
+
+
+def _same_code(where, text):
+    k = (where, hashlib.sha1(text.encode()).hexdigest()[:16])
+    if k not in _PROOF:
+        import samesrc
+        _PROOF[k] = samesrc.proved([(where, text)])[where] in samesrc.PROVED       # a tool error goes up: _same_code_rule refuses
+    return _PROOF[k]
+
+
+def _open_texts(old, status, text):
+    """the kept text when both drafts are open rows with different texts, else None"""
+    if status not in ("differ", "match?") or old["status"] not in ("differ", "match?"):
+        return None
+    kept = Path(old["path"]).read_text(encoding="utf-8", errors="replace")      # missing or unreadable: up to _same_code_rule
+    return kept if kept != text else None
+
+
+def _typed_proof(old, where, status, text):
+    """g6t7755 (types are what counts on same-code rows): the kept draft is raw, the new one typed, and both are proved
+    to be the game's code with other registers or order. Then the words do not decide"""
+    kept = _open_texts(old, status, text)
+    return kept is not None and typed_draft(text) and not typed_draft(kept) and _same_code(where, text) and _same_code(where, kept)
+
+
+def _raw_over_proof(old, where, status, text):
+    """g6t7755: the kept draft is typed and proved to be the game's code, the new one is raw (an exact match is not asked here)"""
+    kept = _open_texts(old, status, text)
+    return kept is not None and typed_draft(kept) and not typed_draft(text) and _same_code(where, kept)
+
+
+def _same_code_rule(rule, old, where, status, text):
+    """a replacement is allowed only if the proof returned yes or a real no: rule's answer, or None for anything else that
+    happened (any exception at all), and the caller then refuses the replacement"""
+    try:
+        return rule(old, where, status, text)
+    except (Exception, SystemExit) as e:      # noqa: any tool error is a refusal
+        print("bestof: same-code proof of %s: %s: %s" % (where, type(e).__name__, str(e)[:100]), file=sys.stderr)
+        REASONS["same-code-tool-error"] = REASONS.get("same-code-tool-error", 0) + 1
+        return None
 
 
 def _reg_tie(old, where, origin, status, diffs, aligned, text):
@@ -1457,12 +1657,15 @@ HONEST = []
 def clean_issues(text, hdr=None):
     """g6t1059 keep rule E: honesty measures of a draft text, (issues lower-is-better..., shared-header types used).
     pun = honest.py type_puns; raw = M2C_FIELD accesses + '*(T *)(p + K)' raw offsets; undef = Ghidra undefinedN types;
-    cast = pointer casts + int<->pointer style casts; hdr = distinct shared-header class names the text uses"""
+    cast = pointer casts + int<->pointer style casts; hdr = distinct shared-header class names the text uses;
+    flow = gotoclean.facts, the goto count and the text, for the proof of a goto tie (g6t2964)"""
     if not HONEST:
         HONEST.append(_honest_mod())
     hdr = header_types() if hdr is None else hdr
+    import gotoclean
     import localtype
-    return {"pun": len(HONEST[0].type_puns(text)),
+    return {"flow": gotoclean.facts(text),
+            "pun": len(HONEST[0].type_puns(text)),
             "raw": text.count("M2C_FIELD(") + len(_RAW_OFF.findall(text)),
             "undef": len(_UNDEF.findall(text)),
             "cast": len(_PTR_CAST.findall(text)) + len(_INT_PTR.findall(text)),
@@ -1472,19 +1675,27 @@ def clean_issues(text, hdr=None):
 
 
 def cleaner(a, b):
-    """True when clean_issues A dominates B: no issue count higher, no fewer header types, and one strictly better"""
+    """True when clean_issues A dominates B: no issue count higher, no fewer header types, and one strictly better. When all
+    of them are equal (g6t2964), fewer gotos is better if gotoclean proves A the same program as B and finds no trick. The same
+    question refuses the reverse (_clean_tie dirtier): a goto rewrite of the kept text; another program is not refused for its gotos"""
     ks = ("pun", "raw", "undef", "cast", "local")
     if any(a[k] > b[k] for k in ks) or a["hdr"] < b["hdr"]:
         return False
     if a["local"] < b["local"] and a["hdr"] <= b["hdr"]:      # g6t2675: the type must have gone to a shared header, not away
         return False
-    return any(a[k] < b[k] for k in ks) or a["hdr"] > b["hdr"]
+    if any(a[k] < b[k] for k in ks) or a["hdr"] > b["hdr"]:
+        return True
+    x, y = a.get("flow"), b.get("flow")
+    if not x or not y or x["goto"] >= y["goto"]:
+        return False
+    import gotoclean
+    return not gotoclean.why_not(x, y)
 
 
 def _clean_tie(old, where, origin, status, diffs, aligned, text, dirtier=False, count=True):
     """g6t1059 keep rule E (): aligned AND words exactly equal to the kept row (both measured; two matches tie too):
     the draft with fewer honesty issues wins (cleaner(): puns, raw offsets/M2C_FIELD, undefined types, casts; more shared-header
-    types). dirtier=True asks the reverse (a same-origin refresh that keeps() allowed at a tie is refused when the kept text
+    types); all equal: fewer honest gotos (g6t2964). dirtier=True asks the reverse (a same-origin refresh that keeps() allowed at a tie is refused when the kept text
     is cleaner). Rule A (behaverule.block) and the meaning guard still run after a True."""
     if text is None or status not in ("differ", "match?", "match") or status != old.get("status") \
             or old.get("key") == hashlib.sha1(text.encode()).hexdigest()[:16]:
@@ -1544,7 +1755,7 @@ def refs_better(o, n):
     g = lambda d, k: d.get(k) or 0
     if any(g(n, k) > g(o, k) for k in REFS) or not any(g(n, k) < g(o, k) for k in REFS):
         return False
-    if any(g(n, k) > g(o, k) for k in gamemeaning.KINDS + ("argshift", "narrowcmp", "oscale", "case_d", "r0d")) or g(n, "smatch") < g(o, "smatch"):
+    if any(g(n, k) > g(o, k) for k in gamemeaning.KINDS + ("argshift", "narrowcmp", "oscale", "ptrcut", "case_d", "r0d")) or g(n, "smatch") < g(o, "smatch"):
         return False
     if (o.get("arity_known") and not n.get("arity_known")) or set(n.get("dropped") or ()) - set(o.get("dropped") or ()):
         return False
@@ -1671,11 +1882,14 @@ def _meaning_replace(old, where, origin, status, diffs, key, text, aligned=None,
     (meaning_wrong.tsv: dropped, argshift, narrow, fconv...) and this one is not (gamemeaning.wrong_new empty: the flagged
     problem is gone, no new one): it replaces it when its aligned is worse by at most d_margin(kept aligned), both measured;
     words may be worse. The same rule for every origin (argfix/fconv were unbounded before). Rule A and the guard still run
-    after this. Records (where, key) in MREP so offer() treats the keep as a booked correction. Logged."""
+    after this. Records (where, key) in MREP so offer() treats the keep as a booked correction. Logged.
+    g6t7748: a kept draft declared void whose result a caller of the game reads is wrong as well when the new one returns the game's
+    value (_voidret: both facts are proven from the game's code, no census file); everything else of the rule is the same."""
     if status not in ("differ", "match?") or text is None or old["key"] == key:
         return False
     kinds = _mw_kinds(where, old)
-    if not kinds:
+    lost = "" if kinds else _voidret(old, where, status, text)
+    if not kinds and not lost:
         return False
     a_o, a_n = _al(old.get("aligned")), _al(aligned)
     if a_o is not None and a_n is None and os.environ.get("G6_OFFER_ALIGNED") != "0":
@@ -1708,15 +1922,17 @@ def _meaning_replace(old, where, origin, status, diffs, key, text, aligned=None,
         REASONS["meaning-replace-same-program"] = REASONS.get("meaning-replace-same-program", 0) + 1
         return False            # one program in two spellings: a flag on one of them proves nothing
     k = (where, old["key"])
-    if _MW_OLD.get(k) is None:
+    if not lost and _MW_OLD.get(k) is None:
         _MW_OLD[k] = gamemeaning.wrong_new(where, otext)
         if _MW_OLD[k] is None and getattr(gamemeaning, "WRONG_MISSING", [""])[0]:
             _no_result(where, text, "rule D, kept draft: %s" % gamemeaning.WRONG_MISSING[0])
-    if not _MW_OLD[k]:
+    if not lost and not _MW_OLD[k]:
+        lost = _voidret(old, where, status, text)
+    if not lost and not _MW_OLD[k]:
         r = "meaning-replace-old-unmeasured" if _MW_OLD[k] is None else "meaning-replace-old-not-wrong"
         REASONS[r] = REASONS.get(r, 0) + 1
         return False
-    _MR_WHY[(where, key)] = ",".join(_MW_OLD[k])
+    _MR_WHY[(where, key)] = lost or ",".join(_MW_OLD[k])
     REASONS["meaning-replace"] = REASONS.get("meaning-replace", 0) + 1
     if mrep is not None:
         mrep.append((where, key))
@@ -1751,6 +1967,7 @@ def offer(rows, origin):
     prewarm_aligned(rows, origin)
     t1 = _t.time()
     prewarm_guard(rows, origin)
+    prewarm_voidret(rows)
     try:
         import behaverule       # rule A's verdicts before best.lock, not under it
         behaverule.prewarm([(r[0], r[1], r[2], r[5] if len(r) > 5 and r[5] is not None else ALIGNED.get((r[0], _key(r[4]))), r[4])
@@ -1849,6 +2066,14 @@ def _offer_locked(rows, origin):
             if why:
                 REASONS[why] = REASONS.get(why, 0) + 1
                 continue                    # g6t1393: a kept draft names headers under include/ only
+            off = _off_game(text)
+            if off:
+                key = hashlib.sha1(text.encode()).hexdigest()[:16]
+                REASONS["off-game-flags"] = REASONS.get("off-game-flags", 0) + 1
+                text_by_key[key] = text
+                refused.append((where, origin, status, diffs, key, off[0]))
+                print("REFUSED %s: %s" % (where, off[0]), file=sys.stderr)
+                continue                    # g6t7834: a row with no kept draft never reaches guard()
             local = local_type(text, old)
             if local:
                 import localtype
@@ -1939,6 +2164,14 @@ def _offer_locked(rows, origin):
                 elif status != "match" and stub(where, key, nsize) and not stub(where, old["key"], _osize(old)) and old["status"] in ("differ", "match?", "match"):
                     REASONS["stub-never"] = REASONS.get("stub-never", 0) + 1
                     continue                    # g6t409: a stub never replaces a fuller kept draft
+                elif (typed := _same_code_rule(_typed_proof, old, where, status, text)) is None:
+                    try:
+                        Path(old["path"]).read_text(encoding="utf-8", errors="replace")
+                    except OSError as e:                # g6t7974: still refused, and written down as not judged (g6t1482)
+                        unjudged("%sthe kept draft's file cannot be read (%s)" % (NOT_JUDGED, e))
+                    continue
+                elif typed:
+                    structural = True           # g6t7755: typed and proved to be the game's code replaces the raw kept draft (guard and rule A still run)
                 elif not keeps(old, origin, status, diffs, aligned) and not _behave_promote(old, where, key, status, aligned, text, bprom, diffs) \
                         and not _meaning_replace(old, where, origin, status, diffs, key, text, aligned, mrep) \
                         and not _reg_tie(old, where, origin, status, diffs, aligned, text) \
@@ -1958,6 +2191,9 @@ def _offer_locked(rows, origin):
                 if old["key"] == key and new_r == old_r:
                     REASONS["same-draft"] = REASONS.get("same-draft", 0) + 1
                     continue
+                if _voidret_back(old, where, status, text):
+                    REASONS["voidret-back"] = REASONS.get("voidret-back", 0) + 1
+                    continue                # g6t7748: the kept draft returns the value a caller reads; a void one never replaces it
                 if not structural and _ref_tie(old, where, origin, status, diffs, aligned, text, worse=True):
                     continue                # g6t1165 rule E: no tie rule brings a wrong symbol / number for an address back
                 if not structural and not mrep and not bprom and _clean_tie(old, where, origin, status, diffs, aligned, text, dirtier=True) \
@@ -1981,6 +2217,12 @@ def _offer_locked(rows, origin):
                         continue                # g6t930 keep rule A (a/c): an unequal draft never replaces an equal/weak kept one
                 if mrep and mrep[-1] == (where, key):
                     structural = True           # g6t1059 rule D: a booked correction within the margin (rule A above and the guard still run)
+                over = _same_code_rule(_raw_over_proof, old, where, status, text)
+                if over is None:
+                    continue
+                if over:
+                    REASONS["raw-over-typed-proof"] = REASONS.get("raw-over-typed-proof", 0) + 1
+                    continue                    # g6t7755: a raw draft never replaces a typed one proved to be the game's code
                 if not structural and not _aligned_first_ok(old, where, origin, status, diffs, key, text, aligned):
                     REASONS["aligned-unmeasured-farther"] = REASONS.get("aligned-unmeasured-farther", 0) + 1
                     continue

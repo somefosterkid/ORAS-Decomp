@@ -45,6 +45,13 @@ class T(unittest.TestCase):
         img2 = Img({0x118: 0x1010})
         self.assertEqual(rt.scan(ws2, 0x100, img2)[0], [])
 
+    def test_scan_float_registers(self):
+        # g6t3863: ldr r0, =table; sub sp, #0x20; vldmia r0, {s0-s7}; vstmia sp, {s0-s7}
+        ws = [0xE59F0010, 0xE24DD020, 0xEC900A08, 0xEC8D0A08]
+        self.assertEqual(rt.scan(ws, 0x100, Img({0x118: 0x1010}))[0], [(0, 0x1010, 8)])
+        call = ws[:3] + [0xEB000000] + ws[3:]             # a call between them: s0-s7 are lost
+        self.assertEqual(rt.scan(call, 0x100, Img({0x118: 0x1010}))[0], [])
+
     def test_rewrite_m2c(self):
         text = ("//! 0x00100000 f\nextern \"C\" void f(void) {\n    s32 sp10;\n    s32 *temp_r1;\n"
                 "    temp_r1 = &data_00001010;\n"

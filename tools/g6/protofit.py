@@ -22,6 +22,7 @@ R = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(R / "tools"), str(R / "scripts")]
 ORD = {"%d%s" % (i, {1: "st", 2: "nd", 3: "rd"}.get(i, "th")): i - 1 for i in range(1, 20)}
 INT = re.compile(r"^(?:const )?(?:s32|u32|int|uint|unsigned int)$")
+BYTES = re.compile(r"^(?:const )?(?:u8|s8|char|u32|s32|int|undefined4) ?\*$")     # g6t4259: where every caller hands on an object
 MIS = re.compile(r"(?:no known conversion from|cannot convert argument of incomplete type) '([^']+)'(?: \(aka '[^']+'\))? to '([^']+)'(?: \(aka '[^']+'\))? for (\w+) argument")
 KEPT = {}               # {file name in cache/sweep/best: text} of the kept drafts a header change respelled
 ABI = re.compile(r"^(?:_Z(?:d[la]Pv|n[wa][jm])|__aeabi_|__cxa_)")
@@ -84,7 +85,7 @@ def retyped(text, name, idx, ptr):
         return None
     m = re.match(r"^(.*?)\s*\b(\w+)$", ps[idx])
     ty, var = (m.group(1), m.group(2)) if m and m.group(1) else (ps[idx], "")
-    if not INT.match(ty):
+    if not INT.match(ty) and not BYTES.match(ty):
         return None
     ps[idx] = ptr + var
     t = text[:ms[0].start(2)] + ", ".join(ps) + text[ms[0].end(2):]
@@ -116,7 +117,7 @@ def headers(logs, dry=False):
     by = collections.defaultdict(list); done = {}
     for w, log in logs.items():
         for c in misfits(w, log):
-            if c.idx is not None and c.header and "*" in c.have and INT.match(c.want):
+            if c.idx is not None and c.header and "*" in c.have and (INT.match(c.want) or BYTES.match(c.want) and re.match(r"^(?:const )?[A-Z]\w+ \*$", c.have)):
                 by[c.header, c.name, c.idx].append(c)
     if not by:
         return done
@@ -197,6 +198,67 @@ def respell(text, errs):
             return new
     return None
 
+PTR = re.compile(r"^(?:const )?\w+ \*+$")
+
+def call_args(line, name):
+    """[(start, end)] of the arguments of the one call of name in line, or []"""
+    ms = list(re.finditer(r"(?<![\w>.])%s\(" % re.escape(name), line))
+    if len(ms) != 1:
+        return []
+    out, d, a = [], 0, ms[0].end()
+    for j in range(a, len(line)):
+        d += line[j] in "([{"; d -= line[j] in ")]}"
+        if d < 0 or line[j] == "," and d == 0:
+            out.append((a, j)); a = j + 1
+        if d < 0:
+            return out
+    return []
+
+def pointers(text, log):
+    """g6t4259: a draft that holds a pointer in an integer although the shared prototype (or the member) it goes to or comes from is
+    a pointer: the variable, the parameter, the read or the own return type takes the pointer type; a void * that becomes a class pointer
+    gets the cast C++ asks for. Never a cast between integer and pointer, never one from class to class: those stay errors."""
+    for f, n, msg, notes in errors(log):
+        L = text.split("\n")
+        if f.startswith("include/") or "/include/" in f or n > len(L):
+            continue
+        line = L[n - 1]; new = None
+        m = re.match(r"no matching function for call to '(\w+)'", msg); d = [x for x in notes if "candidate function" in x]
+        a = MIS.search(d[0]) if m and len(d) == 1 else None
+        if a:
+            have, want, i = a[1], a[2], ORD.get(a[3]); at = call_args(line, m[1])
+            if i is None or i >= len(at) or not PTR.match(want):
+                continue
+            s, e = at[i]; x = line[s:e].strip(); p = want.replace("const ", "")
+            if INT.match(have) or have in ("undefined4", "uint"):
+                if re.fullmatch(r"[A-Za-z_]\w*", x):
+                    new = retype_name(text, x, p)
+                else:
+                    y = re.sub(r"^(M2C_FIELD\((?:[^(),]|\([^()]*\))*, )%s \*(, \w+\))$" % IT, lambda q: q[1] + p + "*" + q[2], x)
+                    y = re.sub(r"^\*\(%s \*\)(?=\w+$|\((?:[^()]|\([^()]*\))*\)$)" % IT, "*(%s*)" % p, y)
+                    if y != x:
+                        L[n - 1] = line[:s] + line[s:e].replace(x, y, 1) + line[e:]; new = "\n".join(L)
+            elif have == "void *" and p != "void *":
+                L[n - 1] = line[:s] + line[s:e].replace(x, "(%s)%s" % (want, x if re.fullmatch(r"[\w>.\[\]-]+|\w+\(.*\)", x) else "(%s)" % x), 1) + line[e:]; new = "\n".join(L)
+        else:
+            a = re.match(r"(?:incompatible (?:pointer to integer conversion|pointer types|integer to pointer conversion) assigning to|assigning to|"
+                         r"cannot initialize a variable of type) '([^']+)'(?: \(aka '[^']+'\))? (?:from|with an? [lr]value of type)(?: incompatible type)? '([^']+)'", msg)
+            r = re.match(r"cannot initialize return object of type '([^']+)'(?: \(aka '[^']+'\))? with an? [lr]value of type '([^']+)'", msg)
+            if a:
+                want, have = a[1], a[2]; q = re.match(r"^(.*?(?<![=!<>])=)(?!=) ?(.*)$", line); v = q and re.search(r"(?:^|[\s*])(\w+)\s*=$", q[1])
+                if q and INT.match(want) and PTR.match(have) and v and not re.search(r"(?:->|\.)\w+\s*=$|\]\s*=$", q[1]):
+                    new = retype_name(text, v[1], have.replace("const ", ""))
+                elif q and have == "void *" and PTR.match(want) and q[2].count(";") == 1 and " ? " not in q[2]:
+                    x = q[2].rstrip(); L[n - 1] = q[1] + " (%s)%s" % (want, x if re.fullmatch(r"[\w>.\[\]-]+;|\w+\(.*\);", x) else "(%s);" % x[:-1]); new = "\n".join(L)
+                elif q and INT.match(have) and PTR.match(want) and re.fullmatch(r"\w+;", q[2].strip()):
+                    new = retype_name(text, q[2].strip()[:-1], want.replace("const ", ""))
+            elif r and INT.match(r[1]) and PTR.match(r[2]) and (k := re.search(r"^//! \S+ (\w+)", text, re.M)):
+                h = re.compile(r'^((?:extern "C" )?)%s (?=%s\([^;{}]*\)\s*\{)' % (IT, re.escape(k[1])), re.M)
+                new = h.sub(lambda q: q[1] + r[2], text, count=1) if text.count(k[1] + "(") == 1 else None
+        if new and new != text:
+            text = new
+    return text
+
 def respell_files(files):
     """respell() on files of the tree; -> number of files it changed (hdrusers.change calls it after its own repairs)"""
     import hdrfresh, hdrmend, objcache
@@ -242,6 +304,9 @@ def count_of(name):
 def draft(text, rel, log):
     """the draft with the repairs its own messages ask for (surplus arguments, second declarations, missing includes)"""
     import landlint_proto as P
+    x = pointers(text, log)
+    if x != text:           # the line numbers of the log stay true only for text: the next round has the rest
+        return x
     L = text.split("\n"); add = []; have = set(re.findall(r'^#include "([^"]+)"', text, re.M))
     for c in misfits("", log):
         if c.takes is not None and c.given > c.takes == count_of(c.name) and c.line <= len(L):

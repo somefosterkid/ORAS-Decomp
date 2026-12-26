@@ -863,6 +863,144 @@ def constant_words(image, at, obj, section, start, data):
     return ("open", unknown) if unknown else None
 
 
+CONST_SECTIONS = (".constdata", ".conststring", ".rodata")
+
+
+def object_span(obj, sym, ref):
+    """g6t7618: (start, end) in sym's section of the constant object a reference to offset ref is for: the symbol's
+    own size, else the sized object that covers ref, else up to the next place this object names or refers to (less
+    the padding before it)."""
+    section = sym["section"]
+    if sym["kind"] == 1 and sym["size"]:
+        return sym["value"], sym["value"] + sym["size"]
+    cover = [(s["value"], s["value"] + s["size"]) for s in obj.symbols
+             if s["section"] == section and s["kind"] == 1 and s["value"] <= ref < s["value"] + s["size"]]
+    if cover:
+        return min(a for a, _ in cover), max(b for _, b in cover)
+    size = obj.sections[section]["size"]
+    ends = [size] + [s["value"] for s in obj.symbols if s["section"] == section and s["kind"] == 1 and s["value"] > ref]
+    for index, table in obj.relocs.items():
+        body = obj.content(index)
+        for off, (kind, other) in table.items():
+            if kind == R_ARM_ABS32 and other["section"] == section and off + 4 <= len(body):
+                to = other["value"] + struct.unpack_from("<I", body, off)[0]
+                if ref < to < size:
+                    ends.append(to)
+    end = min(ends)
+    data = obj.content(section)[ref:end]
+    zeros = len(data) - len(data.rstrip(b"\0"))
+    if 0 < zeros < 4 and end % 4 == 0:
+        text = len(data) - zeros
+        end = ref + max(text + -(ref + text) % 4, 1)
+    return ref, end
+
+
+def typeinfo_slots(image, at, obj, section, start, data):
+    """g6t7618: a vtable's header is [offset to top][typeinfo][virtual functions...].  With --no_rtti our typeinfo word
+    is 0 with no relocation while the game's holds its typeinfo's address: the game's word is taken for it.  Every other
+    word (offset to top, the functions) is still compared."""
+    rel = {o - start for o in obj.relocs.get(section, {})}
+    out, theirs = bytearray(data), image.bytes(at, len(data))
+    for o in range(4, len(data) - 3, 4):
+        if (o - 4 not in rel and o not in rel and (o + 4 in rel or o + 4 == len(data))
+                and data[o:o + 4] == bytes(4) and len(theirs) >= o + 4):
+            out[o:o + 4] = theirs[o:o + 4]
+    return bytes(out)
+
+
+def whole_constant(image, at, obj, sym, mine):
+    """g6t7618: the WHOLE constant object a reference (sym + mine, the game's address at) is for, compared by its size:
+    up to the first zero byte or 16 bytes hardly read a table that starts with 0.  As constant_words; None = equal."""
+    section = sym["section"]
+    if not 0 < section < len(obj.sections) or not obj.sections[section]["name"].startswith(CONST_SECTIONS):
+        return None
+    ref = sym["value"] + mine
+    if not 0 <= sym["value"] <= obj.sections[section]["size"]:
+        return None
+    start, end = object_span(obj, sym, ref)
+    data = obj.content(section)[start:end]
+    if not data:
+        return None
+    where = at - (ref - start)
+    if any(s["section"] == section and s["value"] == start and s["name"].startswith("_ZTV") for s in obj.symbols):
+        data = typeinfo_slots(image, where, obj, section, start, data)
+    bad = constant_words(image, where, obj, section, start, data)
+    return (bad[0], f"all {len(data):#x} bytes of the object: {bad[1]}") if bad else None
+
+
+def stricter(bad, image, at, obj, sym, mine):
+    """g6t7618: the short comparison's result, made stricter by the whole object's (never weaker)."""
+    if bad and bad[0] == "diff":
+        return bad
+    whole = whole_constant(image, at, obj, sym, mine)
+    return whole if whole and (not bad or whole[0] == "diff") else bad
+
+
+def far_symbol(name, image, source):
+    """g6t2965: a name's proven address (this version's) in module source: a symbols line of that module, or the game's
+    own vtable / destructor tables for it. never a //! marker of the judged file, a code.bin symbol or export, or a number
+    in the name (it does not say which module). None when unknown."""
+    global _symbols
+    if _symbols is None:
+        _symbols = read_symbols(now=False)
+    main = _symbols.get((source, name))
+    if main is None and name.startswith("_ZTV"):
+        at = vtable_address(name[4:], source)
+        main = None if at is None else at - 8
+    if main is None:
+        main = destructor_address(name, source)
+    if main is None:
+        return None
+    if (source, image.version) not in _images:
+        _images[source, image.version] = config.Image(source, image.version)
+    return _images[source, image.version].translate(main)
+
+
+def far_target(image, source, tag, addend):
+    """g6t2965: (file offset in module source that the loader's (segment tag, addend) points to, that segment's start,
+    its end).  None when source is no module here, the segment does not exist, the address is outside it, or it is .bss
+    (its offsets start at 0, so a number there is also an address of the code or header: it cannot be compared)."""
+    if (source, image.version) not in _images:
+        try:
+            _images[source, image.version] = config.Image(source, image.version)
+        except OSError:
+            return None
+    other = _images[source, image.version]
+    other.reloc(0)          # reads the module's tables
+    segments = other._cro.segments
+    segment, offset = tag & 0xF, (tag >> 4) + addend
+    if segment >= len(segments):
+        return None
+    start, size, kind = segments[segment]
+    return (start + offset, start, start + size) if kind != 3 and 0 <= offset < size else None
+
+
+def own_bss_address(sym, mine, obj, image):
+    """g6t2965: what a reference to this object's own .bss must hold.  The code loads one base and reaches every object of
+    the section from it, so all of them must give ONE (proven address - offset).  -> (address, None), (None, why the game
+    cannot have this layout), or (None, None) when too little is known: an object of the section is file-local or has no
+    address, or no global covers the place."""
+    if not 0 < sym["section"] < len(obj.sections) or not obj.sections[sym["section"]]["name"].startswith(".bss"):
+        return None, None
+    at = (sym["value"] + mine) & 0xFFFFFFFF
+    bases, unknown, covered = {}, False, False
+    for g in obj.symbols:
+        if g["section"] != sym["section"] or g["kind"] != 1:        # STT_OBJECT: not the section or a mapping symbol
+            continue
+        where = symbol_address(g["name"], image) if g["bind"] and g["name"] and g["name"] not in _marks else None
+        if where is None or where[0] not in (None, "code.bin"):
+            unknown = True
+            continue
+        bases.setdefault((where[1] - g["value"]) & 0xFFFFFFFF, g["name"])
+        covered = covered or g["value"] <= at < g["value"] + g["size"]
+    if len(bases) > 1:
+        (one, first), (two, second) = sorted(bases.items())[:2]
+        return None, f"its globals cannot lie so: {first} puts its start at {one:08X}, {second} at {two:08X}"
+    if unknown or not covered:
+        return None, None
+    return (next(iter(bases)) + at) & 0xFFFFFFFF, None
+
+
 def _compare(image, addr, code, relocs, obj):
     out = []
     for off in range(0, len(code) & ~3, 4):
@@ -967,6 +1105,7 @@ def _compare(image, addr, code, relocs, obj):
                         near = [o for o in obj.relocs.get(sym["section"], {}) if base <= o < base + 16]
                         data = data[:16] if near else data[:end + 1] if 0 <= end < 256 else data[:16]
                         bad = constant_words(image, loaded[1], obj, sym["section"], base, data)
+                        bad = stricter(bad, image, loaded[1], obj, sym, mine)
                         if bad:
                             out.append((off, bad[0], f"constant data of this file differs from the game's at {loaded[1]:08X} ({bad[1]})"))
                 elif where is None:
@@ -986,7 +1125,17 @@ def _compare(image, addr, code, relocs, obj):
                 if (sym["name"], mine) != loaded[1]:
                     out.append((off, "diff", f"address of {name}+{mine:#x}, the game imports {loaded[1][0]}+{loaded[1][1]:#x}"))
             else:
-                out.append((off, "open", f"address of {name}: the game takes it from module {loaded[1][0]}"))
+                source, tag, addend = loaded[1]
+                # g6t2965: a named (not file-local) symbol with a proven address in that module is checked
+                there = target = None
+                if sym["name"] and source != "|static|" and (sym["bind"] or not 0 < sym["section"] < len(obj.sections)):
+                    there = far_symbol(sym["name"], image, source)
+                    target = None if there is None else far_target(image, source, tag, addend)
+                if target is None:
+                    out.append((off, "open", f"address of {name}: the game takes it from module {source}"))
+                elif (there + mine) & 0xFFFFFFFF != target[0] or not target[1] <= there < target[2]:
+                    out.append((off, "diff", f"address of {name}+{mine:#x} = {(there + mine) & 0xFFFFFFFF:08X}, "
+                                f"the game's is {target[0]:08X} of module {source}"))
         elif kind == R_ARM_ABS32:
             if where is not None:
                 if (where[1] + mine) & 0xFFFFFFFF != theirs:
@@ -995,10 +1144,17 @@ def _compare(image, addr, code, relocs, obj):
                 # data of this object (a string, a constant): the game's bytes there must be the same
                 data = obj.content(sym["section"])[sym["value"] + mine:][:16]
                 bad = constant_words(image, theirs, obj, sym["section"], sym["value"] + mine, data)
+                bad = stricter(bad, image, theirs, obj, sym, mine)
                 if bad:
                     out.append((off, bad[0], f"data of {name} differs from the game's at {theirs:08X} ({bad[1]})"))
             else:
-                out.append((off, "open", f"address of {name}: the game's is {theirs:08X}"))
+                mine_at, clash = own_bss_address(sym, mine, obj, image) if image.name == "code.bin" else (None, None)
+                if clash:
+                    out.append((off, "diff", f"address of {name}+{mine:#x}: {clash}; the game's is {theirs:08X}"))
+                elif mine_at is None:
+                    out.append((off, "open", f"address of {name}: the game's is {theirs:08X}"))
+                elif mine_at != theirs:
+                    out.append((off, "diff", f"address of {name}+{mine:#x} = {mine_at:08X}, the game's is {theirs:08X}"))
         else:
             out.append((off, "open", f"relocation {kind} to {name}"))
     return out
@@ -1606,8 +1762,15 @@ def cache_db():
         # and the log only grows (35 MB: 33 MB written per put). Fold it while it is short.
         sys.path.insert(0, str(Path(__file__).resolve().parent / "g6"))
         import checkcache_trim
-        checkcache_trim.fold(str(config.BUILD / "check_cache.sqlite"), 2, 0)
-        _db = sqlite3.connect(str(config.BUILD / "check_cache.sqlite"), timeout=60)
+        import ramdir
+        # g6t8091: in RAM (every symbol change gives every result a new key: about 140 MB of disk writes per game and merge). After a
+        # reboot the results are judged again. The disk file when RAM is full or short, or a test has its own G6_ROOT.
+        want = Path(os.path.realpath(config.BUILD)) / "check_cache_ram.sqlite"
+        path = ramdir.cache(want)
+        if path == want:
+            path = config.BUILD / "check_cache.sqlite"
+        checkcache_trim.fold(str(path), 2, 0)
+        _db = sqlite3.connect(str(path), timeout=60)
         _db.execute("PRAGMA journal_mode=WAL")
         # g6t1377: a cache. Every process of a judge run (13 a second on a busy day) synced the log, copied it into the file, synced
         # that and removed the log when it closed: 30 forced journal commits a second. Now the log stays and is copied back every
@@ -2017,21 +2180,25 @@ def missing_markers(source, items, results):
     return [[w, y] for w, y in bad if o is not None and o.find(y) is None]
 
 
-def _table(source):
-    """(child of check_file) one version's results of every marker of a source, as json."""
+def _table(*sources):
+    """(child of check_file, bestof.judge) one version's results of every marker of a source, as json; of several sources
+    (g6t4057: start-up and tables are most of the CPU of one) a json list in their order."""
     import json
     tablestore.ONE_CHECK = True
     functable.keep_map(config.VERSION)
-    items = [(canon_where(w), y) for w, y in markers(source) if y]
-    (results, tricks), = check_parallel([(Path(source), items)], workers=1)
-    got = {"items": items, "results": results, "tricks": tricks, "missing": missing_markers(source, items, results)}
-    if os.environ.get("MATCH_ALIGNED") == "1":     # g6t316: + the aligned distance per item (bestof's keep rule)
-        sys.path.insert(0, str(Path(__file__).resolve().parent / "g6"))
-        import aligned
-        got["aligned"] = aligned.of_items(source, items)
-        got["al_v"] = aligned.VERSION       # g6t2874: numbers of two versions are never compared
-        got["mlen"] = list(aligned.LENS)
-    print(json.dumps(got))
+    jobs = [(Path(s), [(canon_where(w), y) for w, y in markers(s) if y]) for s in sources]
+    out = []
+    for source, (_, items), (results, tricks) in zip(sources, jobs, check_parallel(jobs, workers=1)):
+        got = {"items": items, "results": results, "tricks": tricks, "missing": missing_markers(source, items, results)}
+        if os.environ.get("MATCH_ALIGNED") == "1":     # g6t316: + the aligned distance per item (bestof's keep rule)
+            sys.path.insert(0, str(Path(__file__).resolve().parent / "g6"))
+            import aligned
+            set_marks(source)       # g6t4057: this file's names, not those of the last one checked (none at all after a cache hit)
+            got["aligned"] = aligned.of_items(source, items)
+            got["al_v"] = aligned.VERSION       # g6t2874: numbers of two versions are never compared
+            got["mlen"] = list(aligned.LENS)
+        out.append(got)
+    print(json.dumps(out if len(sources) > 1 else out[0]))
 
 
 def explain_missing(source, items):
@@ -2134,7 +2301,7 @@ def main():
             s.add_argument("--keep", help="write the object here")
             s.add_argument("--asm", action="store_true", help="print our disassembly next to the target's (* = differing word)")
     if sys.argv[1:2] == ["_table"]:
-        return _table(sys.argv[2])
+        return _table(*sys.argv[2:])
     a = p.parse_args()
     if a.cmd in ("check", "sweep"):
         a.where = where_for(a.source, a.where)

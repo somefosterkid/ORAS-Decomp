@@ -115,8 +115,17 @@ DEFAULT_FLAGS = PROJECT["compiler"]["flags"]
 # with the text, so copies (permute, variants, autoport) keep it; every compile path resolves
 # it through source_flags (objcache key and batches, match.compile_source).
 FLAGSETS = dict(PROJECT.get("flagsets", {}))
+# g6t7757: /fpic sets the game modules were not built with: no search hands them out (docs/g6/IDIOMS.md g6t846)
+NOT_IN_GAME = ("fpic", "fpicO2")
 _FLAGS_LINE = re.compile(rb"^//@flags:[ \t]*([\w.-]+)", re.M)
 _flagset_seen = {}
+
+
+def flags_line(data):
+    """the name on the //@flags: line of a source's raw bytes, or None. the one reader of that line: the compile
+    paths (flagset_of) and the gate's fpic refusal both use it, so the two cannot differ (g6t7836)."""
+    m = _FLAGS_LINE.search(data[:1024])
+    return m.group(1).decode() if m else None
 
 
 def flagset_of(source):
@@ -131,8 +140,7 @@ def flagset_of(source):
     if hit and hit[0] == stamp:
         return hit[1]
     with open(path, "rb") as f:
-        m = _FLAGS_LINE.search(f.read(1024))
-    name = m.group(1).decode() if m else None
+        name = flags_line(f.read(1024))
     if name == "default" and name not in FLAGSETS:     # g6t1187: "//@flags: default" says what no line says
         name = None
     if name is not None and name not in FLAGSETS:
@@ -176,6 +184,8 @@ def program_dir(module):
 def compiler(cc):
     """(path of armcc.exe, environment) of a compiler of the set: '<version>/<build>'."""
     env = dict(os.environ)
+    # a loader with wibo_exactdirs.patch: no reading of include/ for a header asked for in the wrong folder (g6t4223)
+    env.setdefault("WIBO_EXACT_DIRS", str(ROOT / "include"))
     # the compiler's own headers (its C++ library is headers): ARMCC41INC for 4.1, ARMCC5INC for 5.x
     include = ARMCC_SET / cc / "include"
     if include.exists():

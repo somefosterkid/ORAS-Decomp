@@ -560,7 +560,7 @@ def cmd_flagsets(a):
     import bestof
     import config
     t0 = time.time()
-    sets = [s for s in (a.sets.split(",") if a.sets else config.FLAGSETS) if not s.startswith("thumb")]
+    sets = [s for s in (a.sets.split(",") if a.sets else config.FLAGSETS) if not s.startswith("thumb") and s not in config.NOT_IN_GAME]
     items = []
     for r in tsv(a.classes):
         if r["class"] not in a.only.split(","):

@@ -26,6 +26,7 @@ _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.joi
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import csv
 import fcntl
+import gc
 import hashlib
 import io
 import json
@@ -120,7 +121,36 @@ def _read(path):
 
 
 def _dicts(text):
+    """{where: row}, the rows csv.DictReader gives. g6t4057: a text without quotes, \r and odd rows (all since best.db) is split by
+    hand with the garbage collector off, a third of the CPU: every tool that asks for one row reads the 31k"""
+    lines = text[:-1].split("\n")
+    cols = lines[0].split("\t")
+    if '"' not in text and "\r" not in text and text[-1:] == "\n" and len(set(cols)) == len(cols) and "where" in cols:
+        n, at, out, on = len(cols), cols.index("where"), {}, gc.isenabled()
+        gc.disable()        # it looks at all the new dicts again and again
+        try:
+            for l in lines[1:]:
+                r = l.split("\t")
+                if len(r) != n:
+                    break
+                out[r[at]] = dict(zip(cols, r))
+            else:
+                return out
+        finally:
+            if on:
+                gc.enable()
     return {r["where"]: r for r in csv.DictReader(io.StringIO(text, newline=""), delimiter="\t")}
+
+
+def _one(text, where):
+    """the row of WHERE in the table's text or None, without making the others. The text as _dicts() splits it, else by _dicts()"""
+    if '"' in text or "\r" in text or text[-1:] != "\n" or not text.startswith("where\t"):
+        return _dicts(text).get(where)
+    i = text.rfind("\n" + where + "\t") + 1        # the last one counts, as in a dict
+    if not i:
+        return _dicts(text).get(where) if "\n" + where + "\n" in text else None        # a row of one column
+    cols, r = text[:text.index("\n")].split("\t"), text[i:text.index("\n", i)].split("\t")
+    return dict(zip(cols, r)) if len(r) == len(cols) else _dicts(text).get(where)
 
 
 # ---- the database
@@ -342,6 +372,22 @@ def table(tsv):
         if active(tsv):
             raise
         return _dicts(_read(tsv))       # off() ran meanwhile: best.tsv is the plain file again
+
+
+def peek(tsv, where):
+    """the row of WHERE as the file at tsv has it now (a reader that opened best.tsv by itself), None when there is none"""
+    return _one(_read(str(tsv)), where)
+
+
+def row(tsv, where):
+    """table(tsv).get(where) at a tenth of its cost: the plain file, or the copy in RAM while it is clean (g6t4057)"""
+    tsv = str(tsv)
+    try:
+        if not active(tsv) or _state(tsv) == "clean":
+            return peek(tsv, where)
+    except OSError:             # off() or a reboot just now
+        pass
+    return table(tsv).get(where) if active(tsv) else None
 
 
 def _table(tsv):

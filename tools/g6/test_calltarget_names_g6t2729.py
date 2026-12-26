@@ -67,7 +67,8 @@ def test_wrong_names_and_addresses_are_refused():
         assert not accepted, (v, accepted)
 
 
-UNREADABLE = ["_ZN4pead14SafeStringBaseIcE8iteratorD%dEv" % i for i in (0, 1, 2)] + [
+# g6t2961: the <wchar_t> iterator: the <char> one has a proven symbols line now, an address by name, not by reading it
+UNREADABLE = ["_ZN4pead14SafeStringBaseIwE8iteratorD%dEv" % i for i in (0, 1, 2)] + [
     "_ZN4pead10FixedArrayIiLi4EED1Ev", "_ZN3sead6BufferIiE4nodeD2Ev", "_ZN2nn3fnd4ListIvE8IteratorD1Ev",
     "_ZN3FooIiE3BarD1Ev", "_ZN1AIbE1BD0Ev", "_ZN9ShortD1Ev", "_ZN99FooD1Ev", "_ZN3FooXD1Ev", "_ZN0D1Ev",
     "_ZN3Foo0D2Ev", "_ZN5A<B>CD1Ev", "_ZN12Outer_vectorIjE5InnerD1Ev", "_ZN3VecIfLi3EE4ItemD2Ev"]

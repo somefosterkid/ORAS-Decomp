@@ -17,7 +17,8 @@ what is looked for (the list ALBW ended with, plus what armcc itself reports):
   noinline    __declspec(noinline), __attribute__((noinline))
   goto        goto                                           (forces block order)
   do-while-0  do { } while (0) outside a macro
-  same-arms   if / else with the same code in both arms
+  same-arms   if / else, ?: or switch with the same code in every arm, braced or not, also behind a macro
+              or a one-statement inline helper
   dummy       a local never used or only set (armcc's #177-D, #550-D)
   ifdef       #if / #ifdef / #elif in a source (not a header) on anything but GAME_VERSION,
               the one switch the game had (include/version.h)
@@ -98,6 +99,309 @@ def same_arms(text):
         second = text[m.end() - 1:block(text, m.end() - 1)]
         if len(first) > 4 and re.sub(r"\s+", "", first) == re.sub(r"\s+", "", second):
             return True
+    return False
+
+
+# g6t7538: same_arms() above only sees "} else {". The forms below say the same thing without both braces: if/else with
+# unbraced arms, ?: and switch with equal arms, and arms equal once a macro or a one-statement inline helper is opened.
+TOKEN = re.compile(r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\.?\d(?:[eEpP][+-]|[\w.])*|\w+|::|->|\+\+|--|<<=|>>=|<<|>>|<=|>=|==|!=|&&|\|\||[-+*/%&|^]=|\S""")
+OPEN, CLOSE = ("(", "[", "{"), (")", "]", "}")
+CALLEE = re.compile(r"[\w)\]>]")
+LABEL = "\0label"
+UNSTABLE = re.compile(r"__(?:LINE|FILE|func|FUNCTION|PRETTY_FUNCTION|COUNTER)(?:__)?")
+_NOTNAME = {"void", "char", "short", "int", "long", "float", "double", "signed", "unsigned", "bool", "const", "volatile"}
+
+
+def _cpp(raw):
+    """(code tokens, [(name, params or None, body tokens, signature or None)] of its macros and inline helpers).
+    g6t7611: every #if/#else/#endif line is a token of its own kind (__ppN), so text that spans one never looks equal."""
+    def blank(m):
+        return m.group(0) if m.group(0)[0] in "\"'" else " "
+    text = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', blank, raw, flags=re.S)
+    text = re.sub(r"\\\r?\n", " ", text)
+    count = [0]
+
+    def mark(m):
+        count[0] += 1
+        return " __pp%d " % count[0]
+    text = re.sub(r"^[ \t]*#[ \t]*(?:if|ifdef|ifndef|elif|else|endif)\b[^\n]*", mark, text, flags=re.M)
+    helpers = []
+    for m in re.finditer(r"^[ \t]*#[ \t]*define[ \t]+(\w+)(\(([^)\n]*)\))?([^\n]*)", text, re.M):
+        params = None if m.group(2) is None else [a.strip() for a in m.group(3).split(",") if a.strip()]
+        if params and any("..." in a for a in params) or UNSTABLE.search(m.group(4)):
+            continue
+        helpers.append((m.group(1), params, TOKEN.findall(m.group(4)), None))
+    toks = TOKEN.findall(re.sub(r"^[ \t]*#[^\n]*", "", text, flags=re.M))
+    scopes, opened = [], -1
+    for i, t in enumerate(toks):
+        if t == "{":
+            head = i - 1
+            while head >= 0 and toks[head] not in (";", "{", "}", ")"):
+                head -= 1
+            scopes.append(any(x in ("class", "struct", "union") for x in toks[head + 1:i]))
+        elif t == "}" and scopes:
+            scopes.pop()
+        if t not in ("inline", "__inline", "__forceinline", "static") or any(scopes):
+            continue        # a member helper is not opened: which one a name means depends on the class
+        j = i + 1
+        while j < len(toks) and toks[j] not in ("(", ";", "{", "=", "}"):
+            j += 1
+        if j >= len(toks) or toks[j] != "(" or j == opened:
+            continue
+        opened = j
+        k = _group(toks, j)
+        if k >= len(toks) or toks[k] != "{":
+            continue
+        body = toks[k + 1:_group(toks, k) - 1]
+        if not body or body[-1] != ";" or body.count(";") != 1 or "{" in body or any(map(UNSTABLE.fullmatch, body)):
+            continue
+        start = i
+        while start and toks[start - 1] not in (";", "{", "}") and not toks[start - 1].startswith("__pp"):
+            start -= 1
+        ret = [x for x in toks[start:j - 1] if x not in ("static", "inline", "__inline", "__forceinline", "extern")]
+        decls = [a for a in _split(toks[j + 1:k - 1]) if a and a != ["void"]]
+        if "template" in ret or not all(_named(a) for a in decls):
+            continue
+        sig = (*ret, *[x for a in decls for x in (",", *a[:-1])])
+        helpers.append((toks[j - 1], [a[-1] for a in decls], body[1:-1] if body[0] == "return" else body[:-1], sig))
+    return toks, helpers
+
+
+def _named(a):
+    """is this parameter declaration a type followed by a name (no default, no array, not a bare type)?"""
+    return (len(a) > 1 and "=" not in a and (a[-1][0].isalpha() or a[-1][0] == "_") and a[-1] not in _NOTNAME
+            and a[-2] not in ("const", "volatile", "struct", "class", "enum", "union", "::"))
+
+
+def _group(t, i):
+    """the index after the bracket group opening at t[i]."""
+    depth = 0
+    while i < len(t):
+        depth += (t[i] in OPEN) - (t[i] in CLOSE)
+        i += 1
+        if depth == 0:
+            break
+    return i
+
+
+def _split(t):
+    parts, depth = [[]], 0
+    for x in t:
+        depth += (x in OPEN) - (x in CLOSE)
+        if x == "," and depth == 0:
+            parts.append([])
+        else:
+            parts[-1].append(x)
+    return parts
+
+
+def _expand(t, helpers, seen=()):
+    """the tokens with macros and inline helpers opened. An opened helper keeps its return and parameter types and the
+    arguments its body does not use (their side effects) in one token in front, so only true twins read the same."""
+    out, i = [], 0
+    while i < len(t):
+        h = helpers.get(t[i])
+        if h is None or t[i] in seen or (i and t[i - 1] in (".", "->", "::")):
+            out.append(t[i])
+            i += 1
+            continue
+        params, body, sig = h
+        args, j = [], i + 1
+        if params is not None:
+            if j >= len(t) or t[j] != "(":
+                out.append(t[i])
+                i += 1
+                continue
+            j = _group(t, j)
+            args = [_expand(a, helpers, seen) for a in _split(t[i + 2:j - 1])]
+            args = [] if args == [[]] and not params else args
+            if sig is not None and len(args) != len(params):
+                out.append(t[i])
+                i += 1
+                continue
+        sub = dict(zip(params or (), (a if len(a) == 1 else ["(", *a, ")"] for a in args)))
+        used, opened = set(), []
+        for n, x in enumerate(body):
+            if x in sub and not (n and body[n - 1] in (".", "->", "::")):
+                used.add(x)
+                opened += sub[x]
+            else:
+                opened.append(x)
+        opened = _expand(opened, helpers, seen + (t[i],))
+        if sig is not None and not (sig == ("int",) and len(opened) == 1 and opened[0].isdigit()):
+            unused = [" ".join(a) for p, a in zip(params, args) if p not in used]
+            opened = ["\0" + " ".join(sig) + "\0" + "\0".join(unused) + "\0", "(", *opened, ")"]
+        out += opened
+        i = j
+    return out
+
+
+def _norm(t):
+    """tokens of an expression without the parentheses that change nothing: (x) and a pair around all of it."""
+    t = list(t)
+    i = 0
+    while i + 2 < len(t):
+        if t[i] == "(" and t[i + 2] == ")" and not (i and CALLEE.match(t[i - 1][-1])):
+            t[i:i + 3] = [t[i + 1]]
+            i = max(i - 2, 0)
+        else:
+            i += 1
+    while t and t[0] == "(" and _group(t, 0) == len(t):
+        t = t[1:-1]
+    return tuple(t)
+
+
+def _stmt(t, i):
+    """(comparable form of the statement at t[i], the index after it); a block of one statement is that statement."""
+    if i >= len(t):
+        return (), i
+    x = t[i]
+    if x == "{":
+        items, i = [], i + 1
+        while i < len(t) and t[i] != "}":
+            s, j = _stmt(t, i)
+            i = max(j, i + 1)
+            if s:
+                items.append(s)
+        return (items[0] if len(items) == 1 else ("{", *items)), i + 1
+    if x == "if":
+        chain, _, k = _chain(t, i)
+        return chain, k
+    if x in ("for", "while", "switch"):
+        k = _group(t, i + 1)
+        head = _norm(t[i + 2:k - 1])
+        body, k = _stmt(t, k)
+        return (x, head, body), k
+    if x == "do":
+        body, j = _stmt(t, i + 1)
+        k = _group(t, j + 1)
+        return (x, body, _norm(t[j + 2:k - 1])), k + 1
+    depth, j, ask = 0, i, 0
+    while j < len(t):
+        y = t[j]
+        if depth == 0 and (y == ";" or y == "}"):
+            break
+        if depth == 0 and y == ":" and x in ("case", "default") and not ask:
+            return (LABEL, x == "default", *t[i + 1:j]), j + 1
+        ask += (y == "?") - (y == ":" and ask > 0)
+        depth += (y in OPEN) - (y in CLOSE)
+        if depth < 0:
+            break
+        j += 1
+    return _norm(t[i:j]), j + (t[j:j + 1] == [";"])
+
+
+def _chain(t, i):
+    """the if / else-if chain at t[i]: (flat form ('if', head, body, head, body, ..., ('else', arm)?), the positions of its
+    'if' tokens, the index after it). Flat: 1,500 links neither recurse nor nest."""
+    flat, ifs = ["if"], []
+    while True:
+        ifs.append(i)
+        j = i + 1 + (t[i + 1:i + 2] == ["constexpr"])
+        k = _group(t, j)
+        body, k = _stmt(t, k)
+        flat += [_norm(t[j + 1:_group(t, j) - 1]), body]
+        if t[k:k + 1] != ["else"]:
+            return tuple(flat), ifs, k
+        if t[k + 1:k + 2] == ["if"]:
+            i = k + 1
+            continue
+        other, k = _stmt(t, k + 1)
+        return (*flat, ("else", other)), ifs, k
+
+
+def _equal_if(chain):
+    """has any link of the chain the same statement in both arms?"""
+    links, other = chain[1:], None
+    if links[-1][:1] == ("else",) and len(links) % 2:
+        links, other = links[:-1], links[-1][1]
+    bodies = links[1::2]
+    if other is not None and bodies[-1] == other and other not in ((), ("{",)):
+        return True
+    for n, body in enumerate(bodies[:-1]):      # the else arm of link n is the rest of the chain
+        if body[:1] == ("if",) and len(body) == len(chain) - 2 * (n + 1) and body[1:] == chain[2 * n + 3:]:
+            return True
+    return False
+
+
+def _ternary(t, q):
+    """is t[q] a '?' whose two arms are the same?"""
+    colon = q + 1
+    depth = ask = 0
+    while colon < len(t) and not (depth == 0 and t[colon] == ":" and not ask):
+        ask += (t[colon] == "?") - (t[colon] == ":" and ask > 0)
+        depth += (t[colon] in OPEN) - (t[colon] in CLOSE)
+        colon += 1
+    first = t[q + 1:colon]      # the last arm repeats the first to the letter: also with a template comma, g<1, 2>()
+    end = colon + 1 + len(first)
+    if first and t[colon + 1:end] == first and t[end:end + 1] in ([], [","], [";"], [")"], ["]"], ["}"]):
+        return True
+    arms, i = [], q + 1
+    for last in (False, True):
+        depth, ask, start = 0, 0, i
+        while i < len(t):
+            y = t[i]
+            if depth == 0 and ((y == ":" and not ask) or (last and y in (",", ";", ")", "]", "}"))):
+                break
+            ask += (y == "?") - (y == ":" and ask > 0)
+            depth += (y in OPEN) - (y in CLOSE)
+            i += 1
+        arms.append(_norm(t[start:i]))
+        i += 1
+    return bool(arms[0]) and arms[0] == arms[1]
+
+
+def _switch(t, i):
+    """a switch with a default whose arms (two or more, none falling through) all do the same."""
+    k = _group(t, i + 1)
+    if t[k:k + 1] != ["{"]:
+        return False
+    items, j = [], k + 1
+    while j < len(t) and t[j] != "}":
+        s, n = _stmt(t, j)
+        j = max(n, j + 1)
+        if s:
+            items.append(s)
+    arms, default = [], False
+    for s in items:
+        if s[0] == LABEL:
+            default = default or s[1]
+            if not arms or arms[-1]:
+                arms.append([])
+        elif arms:
+            arms[-1] += s[1:] if s[0] == "{" else (s,)
+    if not default or len(arms) < 2:
+        return False
+    if any(not a or a[-1][0] not in ("break", "return", "continue") for a in arms[:-1]):
+        return False
+    bodies = [tuple(a[:-1] if a and a[-1] == ("break",) else a) for a in arms]
+    return bool(bodies[0]) and len(set(bodies)) == 1
+
+
+def same_arm_forms(raws):
+    """the source and its local headers, unstripped (strings tell arms apart): equal arms in any of the forms above."""
+    parsed = [_cpp(raw) for raw in raws]
+    defs = {}
+    for _, helpers in parsed:
+        for name, params, body, sig in helpers:
+            defs.setdefault(name, []).append((params, body, sig))
+    helpers = {n: d[0] for n, d in defs.items() if all(x == d[0] for x in d)}      # overloads: not opened
+    for toks, _ in parsed:
+        streams = [toks]
+        if any(x in helpers for x in toks):
+            streams.append(_expand(toks, helpers))
+        for t in streams:
+            done = set()
+            for i, x in enumerate(t):
+                if x == "if" and i not in done:
+                    chain, ifs, _ = _chain(t, i)
+                    done.update(ifs)
+                    if _equal_if(chain):
+                        return True
+                elif x == "?" and _ternary(t, i):
+                    return True
+                elif x == "switch" and _switch(t, i):
+                    return True
     return False
 
 
@@ -278,8 +582,8 @@ CRO_VPTR = re.compile(r"(?:M2C_FIELD\(\w+, \w+ \*+, 0\)|\*\s*(?:\([^()=;]*\)\s*)
 
 
 def where_modules(raw):
-    """the CRO modules named by a source's //! lines (raw text, before strip())"""
-    return sorted(set(re.findall(r"^//!\s*([A-Za-z]\w*):0x[0-9A-Fa-f]+", raw, re.M)))
+    """the CRO modules named by a source's //! and //~ lines (raw text, before strip())"""
+    return sorted(set(re.findall(r"^//[!~]\s*([A-Za-z]\w*):0x[0-9A-Fa-f]+", raw, re.M)))
 
 
 _PUN = re.compile(r"\*\s*\(\s*((?:const\s+|unsigned\s+|signed\s+)*[A-Za-z_]\w*(?:::\w+)*(?:\s+(?:int|short|long|char))?)"
@@ -380,11 +684,13 @@ def reasons(source, log="", cc=None, flags=None):
     """the tricks a source uses, its local headers included."""
     source = Path(source)
     found = set()
-    texts = [strip(source.read_text(encoding="utf-8", errors="replace"))]
+    raws = [source.read_text(encoding="utf-8", errors="replace")]
+    texts = [strip(raws[0])]
     for name in re.findall(r'#\s*include\s*"([^"\n]+)"', source.read_text(encoding="utf-8", errors="replace")):
         for folder in (source.parent, config.ROOT / "include"):
             if (folder / name).is_file():
-                texts.append(strip((folder / name).read_text(encoding="utf-8", errors="replace")))
+                raws.append((folder / name).read_text(encoding="utf-8", errors="replace"))
+                texts.append(strip(raws[-1]))
                 break
     if source.suffix in (".c", ".cpp") and conditional(texts[0]):
         found.add("ifdef")
@@ -400,6 +706,13 @@ def reasons(source, log="", cc=None, flags=None):
             found.add("same-arms")
         if do_while_0(text):
             found.add("do-while-0")
+    try:
+        # g6t7611: a tag of its own, so a draft that brings in the braced form ('same-arms') is still new against a kept
+        # row that only has another form (hand_judge.honest_refusal and every other new-minus-kept caller).
+        if same_arm_forms(raws):
+            found.add("equal-arms")
+    except RecursionError:      # absurd nesting: leave it alone rather than lose every other finding
+        pass
     # g6t867: the m2c prelude helpers (M2C_ror / M2C_rev16) are unused static inlines in most drafts: not a dummy local
     if any(re.search(r"#(?:177|550)-D", l) and not re.search(r"\bM2C_\w+", l) for l in log.splitlines()):
         found.add("dummy")

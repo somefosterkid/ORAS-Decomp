@@ -9,22 +9,18 @@ file of sections "//== prelude" / "//== NAME". Every variant x flag set is writt
 $G6_ROOT/cache/probe/src/<sha>.cpp (the set as a //@flags: line) and built through objcache
 (content-hashed, batched, parallel: an unchanged variant is never recompiled). Each function of
 the object is disassembled (literal pool skipped) and fingerprinted with shapeclust.markers;
-results are cached in $G6_ROOT/cache/probe/results.pkl by source hash. Prints one row per
+objects come from the object cache (keyed by source and headers); nothing else is stored. Prints one row per
 variant/set/function: size, markers, and with --grep whether a disassembly line matches REGEX
 (e.g. 'ldrlo pc' for a jump table); --dis prints the disassembly; --game WHERE sorts the rows by
 d = differing instruction lines against that game function (branch targets and pool offsets
 masked, so a probe needs no headers or symbols: shape only). Probe specs of the IDIOMS.md
 g6t74 rules live in tools/g6/probe_specs/.
 """
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import argparse
 import hashlib
-import os
-import pickle
 import re
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -37,8 +33,6 @@ import objcache
 import shapeclust
 import timing
 
-G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
-PDIR = G6 / "cache" / "probe"
 
 
 def load_spec(path):
@@ -101,20 +95,22 @@ def xset(spec):
 def run(prelude, variants, sets):
     """{(variant, set): rows or the compile log (str)}"""
     t0, c0 = time.time(), time.process_time()
-    (PDIR / "src").mkdir(parents=True, exist_ok=True)
-    rp = PDIR / "results.pkl"
-    try:
-        cache = pickle.loads(rp.read_bytes())
-    except (OSError, EOFError, pickle.UnpicklingError):
-        cache = {}
-    srcs = {}
+    cache, srcs = {}, {}
+    ram = Path("/dev/shm/g6/tmp")
+    if ram.parent.is_dir():
+        ram.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="probe-", dir=ram if ram.is_dir() else None) as tmpd:
+        return _run(prelude, variants, sets, Path(tmpd), cache, srcs, t0, c0)
+
+
+def _run(prelude, variants, sets, sdir, cache, srcs, t0, c0):
     for name, body in variants.items():
         for s in sets:
             text = (f"//@flags: {s}\n" if s != "default" and s not in XSETS else "") + prelude + "\n" + body
             if s in XSETS:   # the flags are part of the key; the file itself has no //@flags line
                 text = f"// xset {XSETS[s]}\n" + text
             h = hashlib.sha1(text.encode()).hexdigest()[:20]
-            src = PDIR / "src" / f"p{h}.cpp"
+            src = sdir / f"p{h}.cpp"
             if not src.exists():
                 src.write_text(text, encoding="utf-8")
             srcs[(name, s)] = (h, src, XSETS.get(s))
@@ -130,9 +126,6 @@ def run(prelude, variants, sets):
             continue
         obj, log = built[str(src)]
         cache[h] = analyse(obj) if obj else (log or "compile failed")
-    tmp = rp.with_suffix(f".{os.getpid()}.tmp")
-    tmp.write_bytes(pickle.dumps(cache, protocol=5))
-    os.replace(tmp, rp)
     n = sum(len(v) for v in need.values())
     timing.log("probe", time.time() - t0, time.process_time() - c0, len(srcs), f"compiled={n}")
     run.compiled = n

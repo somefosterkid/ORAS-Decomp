@@ -47,4 +47,12 @@ assert any("s32 Piece1(s32 n) { return f_x(n, 3); }" in g[2][0] for g in got), g
 # the bit test
 got = one(L.boolbit(src("if (((n & 4) >> 2) == 0) { f_x(n, 1); }", [("n", "u32")]), ALL, SRC))
 assert got and got[0][1][1][2] == "!on1", got
+
+# neighbouring words as one value that an inline function returns (g6t3705); no pointer goes into a word
+M = "M2C_FIELD(%s, %s *, %s) = %s;"
+got = one(L.wordval(src(M % ("p", "s32", "0x34", "M2C_FIELD(q, s32 *, 0x60)") + M % ("p", "s32", "0x38", "M2C_FIELD(q, s32 *, 0x64)"), [("p", "u8 *"), ("q", "u8 *")]), ALL, SRC))
+assert got and got[0][1][0][2] == "M2C_FIELD(p, Unk_Words<2> *, 0x34) = WordsAt1(M2C_FIELD(q, Unk_Words<2> *, 0x60));", got
+got = one(L.wordval(src(M % ("p", "s32", "0x34", "n") + M % ("p", "s32", "0x38", "0"), [("p", "u8 *"), ("n", "s32")]), ALL, SRC))
+assert got and got[0][1][0][2].endswith("= MakeWords1(n, 0);"), got
+assert not one(L.wordval(src(M % ("p", "u8 *", "0x34", "q") + M % ("p", "s32", "0x38", "0"), [("p", "u8 *"), ("q", "u8 *")]), ALL, SRC))
 print("ok")

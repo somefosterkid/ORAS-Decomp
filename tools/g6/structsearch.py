@@ -25,22 +25,25 @@ import hashlib
 import json
 import os
 import re
-import resource
 import struct
-import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ccbatch       # noqa: E402
+import formmoves     # noqa: E402
 import heldmoves     # noqa: E402
 import nearmoves     # noqa: E402
+import helpersig     # noqa: E402
+import rhsfirst      # noqa: E402
 import setflow       # noqa: E402
 import sourcemoves   # noqa: E402
 import unsetcheck     # noqa: E402
+import moveset       # noqa: E402
 
-PASS_VERSION = 17     # passrecord.py: raise only when this tool can find something new (not for speed/log/disk fixes)
+PASS_VERSION = 30     # passrecord.py: raise only when this tool can find something new (not for speed/log/disk fixes)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -48,10 +51,24 @@ sys.path.insert(0, str(HERE.parent))
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
 ORIGIN = "structsearch"
 PASS = "structsearch"     # passrecord name (lookahead.py reuses this search)
+# FROZEN: a new move is a file of its own in moves.d (moveset.py), no line here and no PASS_VERSION raise.
 # moves each PASS_VERSION added: a draft searched at version v gets only those of the versions after v. A raise that widens old
 # moves has no line here: such a draft gets all moves again
 NEW_BY_VERSION = {
-    17: sourcemoves.KINDS,                                                  # g6t2877, sourcemoves.py
+    30: ("setvec",),                                                          # g6t3863, sourcemoves.py
+    29: ("localsn", "wordval"),                                                 # g6t3705, sourcemoves.py
+    28: ("linkget", "kept"),                                                  # g6t3703, linkget.py; "kept" did not run in 26 (a merge lost it in widths())
+    27: ("resref",),                                                          # g6t3696, resref.py
+    26: ("kept",),                                                            # g6t3697, keptconst.py (its signarm is gone: no programmer writes it)
+    25: ("zeroguard",),                                                       # g6t3698, zeroguard.py
+    24: helpersig.KINDS,                                                      # g6t3695, helpersig.py
+    23: ("loopfor",),                                                         # g6t3693, sourcemoves.py
+    22: ("locals3",),                                                         # g6t3467, sourcemoves.py
+    21: ("rhsfirst",),                                                        # g6t2979, rhsfirst.py
+    20: ("rejoin",),                                                          # g6t2969, sourcemoves.py
+    19: formmoves.KINDS,                                                     # g6t2972, formmoves.py
+    18: ("teqxor", "boolif"),                                                # g6t2927, sourcemoves.py
+    17: ("retlocal", "retone", "floatk", "ucvt", "emptyarm"),                                                  # g6t2877, sourcemoves.py
     16: tuple(heldmoves.WEIGHT) + heldmoves.TEXTS + ("hold",),               # g6t2798, heldmoves.py; hold: ordermoves._before
     15: ("lpos", "swfield", "signzero"),                                     # g6t2796, loopguard.positive, typedforms.py, widthmoves.py
     14: ("width", "passon"),                                                 # g6t2731, widthmoves.py
@@ -172,6 +189,10 @@ class Lines(list):
     words, cost, raw = 0, (), ()
 
 
+class Joined(list):
+    """lines of a draft that threads a test the game repeats (.unthreaded)"""
+
+
 WORDS = 100000        # one instruction out of place outweighs every wrong register: the key (aligned, words) as one number
 
 
@@ -275,6 +296,7 @@ class Judge:
         self.where, self.sym, self.ram = where, sym, ram
         self.m, self.al, self.cfg = match, aligned, config
         self.n = self.compiles = 0
+        self.memo, self.codes, self.ways = {}, {}, {}      # text -> what it gave; code -> its lines; lines -> align()
         p = Path(ram) / "flags.cpp"
         p.write_text(text, encoding="utf-8")
         self.flags = config.source_flags(str(p), None) + " -g"
@@ -285,47 +307,38 @@ class Judge:
         self.err = ""
 
     def many(self, texts, unset=True):
-        """[Result or None] of whole sources, one armcc run"""
-        import objcache
-        if not texts:
-            return []
-        out = []
-        with tempfile.TemporaryDirectory(dir=self.ram) as td:
-            ps = []
-            for t in texts:
-                self.n += 1
-                p = Path(td) / ("v%d.cpp" % self.n)
-                p.write_text(t, encoding="utf-8", newline="\n")
-                ps.append(str(p))
-            self.compiles += len(ps)
-            said, groups = {}, {}
-            for p in ps:        # g6t2697: the move "callee" changes //@flags, each text is compiled with its own
-                groups.setdefault(self.cfg.source_flags(p, None) + " -g", []).append(p)
-            for flags, left in groups.items():
-                while left:         # g6t2565: armcc stops at the first file that fails; the ones behind it need a run of their own
-                    cmd, env = objcache._cmd(self.cfg.DEFAULT_CC, flags, left, td, "as-rev2")
-                    r = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
-                    bad = next((k for k, p in enumerate(left) if not os.path.exists(p[:-4] + ".o")), len(left) - 1)
-                    said.update((p, r.stdout + r.stderr) for p in left[:bad + 1])
-                    left = left[bad + 1:]
-            self.logs = [said[p] for p in ps]
-            for p, t in zip(ps, texts):
-                o = p[:-4] + ".o"
-                res = None
-                if os.path.exists(o):
-                    try:
-                        res = self.result(o, os.path.basename(p))
-                    except (Exception, SystemExit) as e:        # noqa: a broken object is a failed candidate
-                        self.err = repr(e)
-                    if res and unset:       # g6t2697: not for "callee", the caller's body stays and the callee's is its kept draft
-                        bad = unsetcheck.jumped(t) | unsetcheck.warned(said[p], os.path.basename(p))
-                        if self.unset is None:
-                            self.unset = bad
-                        elif bad - self.unset:
-                            self.err, res = "may read before it is set", None
-                else:
-                    self.err = "\n".join(l for l in said[p].split("\n") if "Error" in l and os.path.basename(p) in l)[:400]
-                out.append(res)
+        """[Result or None] of whole sources, one armcc run (ccbatch.py); a text this judge has seen is not compiled again (g6t4113)"""
+        memo = self.__dict__.setdefault("memo", {})
+        new = [t for t in dict.fromkeys(texts) if t not in memo]
+        if new:
+            self.compiles += len(new)
+            with ccbatch.compiled(new, self.ram) as done:
+                for t, (name, obj, log) in zip(new, done):
+                    res = err = None
+                    if obj:
+                        try:
+                            res = self.result(obj, name)
+                        except (Exception, SystemExit) as e:        # noqa: a broken object is a failed candidate
+                            err = repr(e)
+                    else:
+                        err = "\n".join(l for l in log.split("\n") if "Error" in l and name in l)[:400]
+                    memo[t] = res, err, log, name
+        out, self.logs = [], []
+        for t in texts:
+            res, err, log, name = memo[t]
+            self.n += 1
+            now = "v%d.cpp" % self.n        # what the callers look for in the log
+            log = log.replace(name, now)
+            self.logs.append(log)
+            if err is not None:
+                self.err = err.replace(name, now)
+            if res and unset:       # g6t2697: not for "callee", the caller's body stays and the callee's is its kept draft
+                bad = unsetcheck.jumped(t) | unsetcheck.warned(log, now)
+                if self.unset is None:
+                    self.unset = bad
+                elif bad - self.unset:
+                    self.err, res = "may read before it is set", None
+            out.append(res)
         return out
 
     def result(self, path, name):
@@ -336,12 +349,12 @@ class Judge:
         code, rel, th = o.body(f)
         found = self.m.compare(self.image, self.addr, code, rel, o) if self.words and not th else []
         size = len(code)
-        code, _ = self.al.linked(self.image, self.addr, code, rel, th)
-        if self.game is None:
-            g = self.al.game_lines(self.where, th)
-            self.game = g[1]
-            self.raw = list(self.m.disasm(self.image.bytes(self.addr, len(code) + 64), self.addr, th, skipdata=True).values())
-        offs, lines, d = self.al.our_lines(self.image, self.addr, code, rel, th, self.game)     # g6t2874: they know their wrong references
+        seen = None if self.words else (bytes(code), th, tuple((x, k, *sy.items()) for x, (k, sy) in rel.items()))
+        offs, lines = self.codes.get(seen, (None, None))        # most changes give code that was seen before (g6t4113)
+        if offs is None:
+            offs, lines = self.lines(code, rel, th, size, found)
+            if seen:
+                self.codes[seen] = offs, lines
         tab = line_table(o, f["section"], name)
         base = f["value"] & ~1
         src, k, cur = [], 0, 0
@@ -350,13 +363,36 @@ class Judge:
                 cur = tab[k][1] or cur
                 k += 1
             src.append(cur)
+        return lines, src
+
+    def lines(self, code, rel, th, size, found):
+        """-> (offsets, lines) of our code as the scorer sees it"""
+        code, _ = self.al.linked(self.image, self.addr, code, rel, th)
+        if self.game is None:
+            g = self.al.game_lines(self.where, th)
+            self.game = g[1]
+            self.raw = list(self.m.disasm(self.image.bytes(self.addr, len(code) + 64), self.addr, th, skipdata=True).values())
+            self.gd = self.m.disasm(self.image.bytes(self.addr, len(code)), self.addr, th, skipdata=True)   # g6t2969: with offsets
+        offs, lines, d = self.al.our_lines(self.image, self.addr, code, rel, th, self.game)     # g6t2874: they know their wrong references
         if self.words:
             found += self.m.size_check(self.image, self.addr, size)
             lines, hit = Lines(lines), {x for x, k, _ in found if k == "diff"}
             lines.words = sum(k == "diff" for _, k, _ in found) + self.m.short_words(found, size, th)
             lines.cost = [1.0 if x in hit else 0.0 for x in offs]
             lines.raw = tuple(d[x] for x in offs)
-        return lines, src
+            lines.swapped = any(rhsfirst.exchanged(self.gd.get(x), d[x]) for x in offs)     # g6t2979: the move "rhsfirst"
+        if sourcemoves.threaded(d, self.addr) < sourcemoves.threaded(self.gd, self.addr):    # g6t2969: the move "rejoin"
+            lines = lines if isinstance(lines, Lines) else Joined(lines)
+            lines.unthreaded = True
+        return offs, lines
+
+    def align(self, m):
+        """align() with the game, once per code; for every caller lists of its own"""
+        k = id(m)
+        if k not in self.ways or self.ways[k][0] is not m:
+            self.ways[k] = m, align(self.game, m)
+        D, to, cost = self.ways[k][1]
+        return D, list(to), list(cost)
 
 
 # ---------------------------------------------------------------- one row
@@ -366,7 +402,7 @@ class State:
         self.S = srctree.Src(body, row.params)
         self.S.line = [n + row.base for n in self.S.line]
         self.body, (self.m, self.src) = body, res
-        self.D, self.to, self.cost = align(row.J.game, self.m)
+        self.D, self.to, self.cost = row.J.align(self.m)
         self.gotos = sum(map(len, self.S.refs.values()))
         self.heat = {}
         for c, l in zip(self.cost, self.src):
@@ -388,7 +424,7 @@ WEIGHT = {"loopform": 0.3, "fold": 0.15, "split": 0.15, "ifgoto": 0.12, "dead": 
           "if2sw": 0.2, "sw2if": 0.2, "swfield": 0.2, "vecinit": 0.15, "declpos": 0.08, "declin": 0.1, "declout": 0.06, "declup": 0.06, "wrap": 0.08,
           "armtail": 0.15, "armhoist": 0.15,
           "earlyx": 0.15, "commute": 0.2, "argfirst": 0.2, "pcopy": 0.15, "vcopy": 0.12, "hold": 0.15, "base": 0.15, "intocond": 0.15,
-          **nearmoves.WEIGHT, **heldmoves.WEIGHT, **sourcemoves.WEIGHT}
+          **nearmoves.WEIGHT, **heldmoves.WEIGHT, **sourcemoves.WEIGHT, **formmoves.WEIGHT, **rhsfirst.WEIGHT, **moveset.WEIGHT}
 LANDS = 48           # whole-text variants of landmoves.py per function (g6t2674)
 FORMS = 40           # whole-text variants of the inline helpers per function
 
@@ -449,7 +485,7 @@ class Row:
 
     @staticmethod
     def cpu():
-        return time.process_time() + sum(resource.getrusage(resource.RUSAGE_CHILDREN)[:2])
+        return ccbatch.cpu()
 
     def whole(self, body):
         return self.fn.text(body.rstrip("\n").split("\n"))
@@ -556,8 +592,12 @@ class Row:
             add(mv, mv.pred)
         for held in heldmoves.moves(S, g, m, st.to, st.src):                 # g6t2798: one instruction in another place
             add(held)
-        for mv in sourcemoves.moves(S, g, m, st.heat, self.fn.header()):    # g6t2877: changes landed by hand in two or more rows
+        for mv in sourcemoves.moves(S, g, m, st.heat, self.fn.header(), st.to, st.src):    # g6t2877: changes landed by hand in two or more rows
             add(mv)
+        for one in formmoves.moves(S, g, m):                                 # g6t2972: instruction forms only the game has
+            add(one)
+        for one in rhsfirst.moves(S, g, m):                                  # g6t2979: operands exchanged
+            add(one)
         for fam in (M.swap(S), M.loopform(S), M.ifgoto(S), M.dead(S), M.tail(S), M.armtail(S), M.armhoist(S), M.earlyx(S), M.fold(S, self.protos), M.split(S), typedforms.moves(S, M.groups, self.text)):
             for mv in fam:
                 add(mv)
@@ -595,6 +635,8 @@ class Row:
                     best = (p, mv)
             if best:
                 add(best[1], best[0])
+        for one in moveset.moves(self, st):
+            add(one)
         out.sort(key=lambda q: -q.score)
         return out
 
@@ -761,8 +803,9 @@ class Row:
         import listend
         import srctree
         import widthmoves
+        st = self.resrefs(st, path)
         st = self.widths(self.listends(self.callees(st, path), path), path)
-        if self.only and self.only <= set(calleemoves.KINDS + listend.KINDS + widthmoves.KINDS):
+        if self.only and self.only <= set(("resref",) + calleemoves.KINDS + listend.KINDS + tuple(k for k, _ in moveset.TEXTS)):
             return st
         if self.only and self.only <= set(landmoves.KINDS):
             return self.lands(st, path)
@@ -802,7 +845,7 @@ class Row:
                 if r is None:
                     self.note("callee does not compile: " + (self.J.err or "")[:80])
                     continue
-                D, to = align(self.J.game, r[0])[:2]
+                D, to = self.J.align(r[0])[:2]
                 if D < st.D and not self.drops(r[0], to):
                     s[2] += 1
                     s[3] += st.D - D
@@ -818,6 +861,45 @@ class Row:
         except (ValueError, IndexError, KeyError) as e:
             self.note("callee: %r" % e)
         self.unit(st.text, None)
+        return st
+
+    def resrefs(self, st, path):
+        """resref.py: self-relative lookups through nw::gfx::ResRef: all of the draft, each alone, then the closer ones together"""
+        import resref
+        if "resref" in self.skip or self.only and "resref" not in self.only or not st.D or not resref.wanted(gamelines(self.where)):
+            return st
+        todo = resref.sites(st.text)[:resref.MAX_SITES]
+        done, best = set(), None
+        sets = [tuple(range(len(todo)))] + [(k,) for k in range(len(todo))]
+        for turn in (0, 1):
+            new = [c for c in dict.fromkeys(sets) if c and c not in done and "resref:%s" % (c,) not in self.barred]
+            done.update(new)
+            alone = []
+            texts = [resref.write(st.text, [todo[k] for k in c]) for c in new]
+            for c, t, r in zip(new, texts, self.J.many(texts) if texts else []):
+                self.tries += 1
+                s = self.stat.setdefault("resref", [0, 0, 0, 0, 0])
+                s[0] += 1
+                s[1] += r is None
+                if r is None:
+                    continue
+                D, to = self.J.align(r[0])[:2]
+                if D < st.D and not self.drops(r[0], to):
+                    if len(c) == 1:
+                        alone.append((D, c[0]))
+                    if best is None or D < best[0]:
+                        best = (D, c, t, r)
+            sets = [tuple(sorted(k for _, k in sorted(alone)[:n])) for n in range(2, len(alone) + 1)]
+        if best:
+            D, c, t, r = best
+            s = self.stat["resref"]
+            s[2] += 1
+            s[3] += st.D - D
+            self.unit(t, None)
+            new = State(self, "\n".join(self.fn.body), r)
+            new.text = t
+            path.append((new, [Step("resref", "resref:%s" % (c,))], st.D - D))
+            return new
         return st
 
     def listends(self, st, path):
@@ -850,7 +932,7 @@ class Row:
                 if r is None:
                     self.note("%s does not compile: %s" % (key.replace(self.fn.header()[:60], ""), (self.J.err or "")[:160]))
                     continue
-                D, to = align(self.J.game, r[0])[:2]
+                D, to = self.J.align(r[0])[:2]
                 self.note("%s %d" % (key.rpartition(":")[2], D - st.D))
                 if D < st.D and not self.drops(r[0], to):
                     s[2] += 1
@@ -867,19 +949,15 @@ class Row:
         return st
 
     def widths(self, st, path):
-        """widthmoves.py: another width of a local, parameter or return type; a call's result passed on; one change at a time,
-        then on top of the taken one"""
-        import widthmoves
-        for kind in widthmoves.KINDS + heldmoves.TEXTS:
-            mod = heldmoves if kind in heldmoves.TEXTS else widthmoves
+        """the whole-text moves of moves.d, in file order; one change at a time, then on top of the taken one"""
+        for kind, entry in moveset.TEXTS:
             if kind in self.skip or self.only and kind not in self.only:
                 continue
             for _ in range(4):
                 if not st.D or self.cpu() - self.t0 >= self.a.cpu:
                     break
                 try:
-                    vs = [(label, t) for label, t in mod.variants(kind, st.text, self.J.game, st.m, self.J.raw)
-                          if t not in self.tried and t not in self.barred]
+                    vs = [(label, t) for label, t in entry.texts(kind, self, st) if t not in self.tried and t not in self.barred]
                 except (ValueError, IndexError, KeyError) as e:
                     self.note("%s: %r" % (kind, e))
                     break
@@ -894,7 +972,7 @@ class Row:
                         if r is None:
                             self.note("%s does not compile: %s" % (kind, (self.J.err or "")[:120]))
                             continue
-                        D, to = align(self.J.game, r[0])[:2]
+                        D, to = self.J.align(r[0])[:2]
                         if D < st.D and not self.drops(r[0], to):
                             s[2] += 1
                             s[3] += st.D - D
@@ -935,7 +1013,7 @@ class Row:
                     if r is None:
                         self.note("%s does not compile: %s" % (k, (self.J.err or "")[:80]))
                         continue
-                    D, to = align(self.J.game, r[0])[:2]
+                    D, to = self.J.align(r[0])[:2]
                     if D < st.D and not self.drops(r[0], to):
                         s[2] += 1
                         s[3] += st.D - D
@@ -978,7 +1056,7 @@ class Row:
                 s[1] += r is None
                 if r is None:
                     continue
-                D, to = align(self.J.game, r[0])[:2]
+                D, to = self.J.align(r[0])[:2]
                 if D < st.D and not self.drops(r[0], to):
                     s[2] += 1
                     s[3] += st.D - D
@@ -1061,7 +1139,7 @@ class Row:
         p.write_text(self.text, encoding="utf-8")
         old = dict(self.item["row"], path=str(p))
         try:
-            return bestof._guard(old, self.where, st.text, ORIGIN, "differ")
+            return ccbatch.in_main(lambda: bestof._guard(old, self.where, st.text, ORIGIN, "differ"))
         except Exception as e:      # noqa: the offer decides
             self.J.err = "guard: %r" % e
             return None
@@ -1086,6 +1164,9 @@ def one(job):
             return dict(where=item["where"], error=repr(e) + traceback.format_exc()[-600:])
 
 
+one.shared = True       # its rows may share compiler starts (ccbatch.py); wordsearch.py and detoursearch.py put their own in place of one(): one row at a time
+
+
 # ---------------------------------------------------------------- commands
 def pending_drafts(tree=None):
     """where -> the best-scored PENDING offer of this tree's branch ({} on oras)"""
@@ -1100,14 +1181,17 @@ def pending_drafts(tree=None):
 def reached(moves, r):
     """without the moves of version 15 that have no place in this draft (signzero: in the game's code)"""
     import loopguard
+    import resref
     import widthmoves
-    if not {"lpos", "swfield", "signzero"} & set(moves):
+    if not {"lpos", "swfield", "signzero", "resref"} & set(moves):
         return moves
     try:
         text = Path(r["path"]).read_text(encoding="utf-8", errors="replace")
     except (OSError, KeyError):
         return moves
     no = set()
+    if "resref" in moves and not (resref.wanted(gamelines(r["where"])) and resref.sites(text)):
+        no.add("resref")
     if loopguard.positive(text) == text:
         no.add("lpos")
     if not re.search(r"\bswitch \(+(?:static_cast<\w+>\()?(?:M2C_FIELD\(|\*\()", text):
@@ -1125,6 +1209,16 @@ def gamelines(where):
         return []
 
 
+def named():
+    """the moves of moves.d that no PASS_VERSION stands for: a draft has seen one when its record names it"""
+    return tuple(n for n in moveset.NAMES if not any(n in ms for ms in NEW_BY_VERSION.values()))
+
+
+def moves_id():
+    """changes whenever there is a new move"""
+    return "moves v%d" % PASS_VERSION + "".join("+" + n for n in named())
+
+
 def new_moves(done, r):
     """the moves this draft has not seen: None = all, () = none"""
     import listend
@@ -1132,6 +1226,8 @@ def new_moves(done, r):
     out = []
     for v in range(PASS_VERSION, 0, -1):
         if passrecord.tried(done, r, PASS, v):
+            if PASS == "structsearch":
+                out = [n for n in named() if not passrecord.tried(done, r, PASS + ":move", n)] + out
             return reached(tuple(m for m in out if m != "listend" or r["where"] in listend.listed()), r)
         if v not in NEW_BY_VERSION or PASS != "structsearch":
             return None
@@ -1139,7 +1235,14 @@ def new_moves(done, r):
     return None
 
 
+def current(done, r, tool, ver):
+    """has this draft been searched by this tool at its newest version and with every named move?"""
+    import passrecord
+    return passrecord.tried(done, r, tool, ver) and (tool not in passrecord.NAMED or all(passrecord.tried(done, r, tool + ":move", n) for n in named()))
+
+
 def pack(a):
+    import pendoffer
     import bestof
     import match
     import passrecord
@@ -1174,7 +1277,7 @@ def pack(a):
             out.append(dict(where=w, sym=e["sym"], aligned=e["aligned"], text=e["text"],
                             row={k: r[k] for k in r if isinstance(k, str)}))
             continue
-        if not a.all and passrecord.tried(done, r, PASS, PASS_VERSION):
+        if not a.all and current(done, r, PASS, PASS_VERSION):
             continue
         try:
             text = Path(r["path"]).read_text(encoding="utf-8", errors="replace")
@@ -1225,7 +1328,6 @@ def prime(items):
 
 
 def run(a):
-    import multiprocessing
     import poolsize
     items = json.loads(Path(a.pack).read_text())
     if a.where:
@@ -1234,9 +1336,9 @@ def run(a):
     out.mkdir(parents=True, exist_ok=True)
     t0, recs, stat = time.time(), [], {}
     prime(items)
-    with multiprocessing.get_context("fork").Pool(poolsize.cap(a.jobs, RSS_MB, len(items) or 1), maxtasksperchild=4) as pool, \
-            open(out / "rows.jsonl", "a", encoding="utf-8") as f:
-        for r in pool.imap_unordered(poolsize.gated(one, RSS_MB), [(i, a) for i in items]):
+    with open(out / "rows.jsonl", "a", encoding="utf-8") as f:
+        for r in poolsize.imap(poolsize.gated(one, RSS_MB), [(i, a) for i in items], poolsize.cap(a.jobs, RSS_MB, len(items) or 1), 4,
+                               dead=lambda j, why: dict(where=j[0]["where"], error=why), live=ccbatch.LIVE if getattr(one, "shared", False) else 1):
             t = r.pop("text", None)
             if t:
                 (out / (r["where"].replace(":", "_") + ".cpp")).write_text(t, encoding="utf-8")
@@ -1255,6 +1357,8 @@ def run(a):
                 print("    0 tries: " + r["why"][:300], flush=True)
     ok = [r for r in recs if "error" not in r]
     s, e, c = (sum(r[k] for r in ok) for k in ("start", "end", "cpu"))
+    import failrate
+    failrate.line([stat])
     print("%d rows (%d errors) aligned %d -> %d (-%.1f %%), %d closer, CPU %.1f min, wall %.0f s" % (
         len(recs), len(recs) - len(ok), s, e, 100.0 * (s - e) / max(s, 1), sum(r["end"] < r["start"] for r in ok), c / 60, time.time() - t0))
     print("move      tried failed closer  gain foretold-right")
@@ -1292,7 +1396,10 @@ def offer(a):
             items.append((w, match.marker_symbol(str(p), w), p.read_text(encoding="utf-8")))
     equal = {w for w in recs if recs[w].get("end") == 0}
     before = {w: dict(r) for w, r in bestof.table().items() if w in recs}
-    passrecord.add([before[w] for w in recs if w in before and "error" not in recs[w]], PASS)
+    import gotoforms                    # g6t4413: tidied() may drop or lose an equal draft with goto; the goto step reads them
+    gotoforms.keep([it for it in items if it[0] in equal])
+    if PASS:                            # None: oneedit.py
+        passrecord.add([before[w] for w in recs if w in before and "error" not in recs[w]], PASS)
     items = tidied(items, equal, a.jobs)
     bestof.offer([r for r in bestof.judge_pool(items, ORIGIN, workers=a.jobs) if r], ORIGIN)
     after = bestof.table()

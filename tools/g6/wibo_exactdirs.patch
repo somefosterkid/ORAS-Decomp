@@ -1,0 +1,123 @@
+g6t4223: wibo 1.2.0 (MIT) reads a whole folder each time armcc asks for a header that is not there, to look for another spelling of
+the name: include/main has 5,800 files. With this patch a folder is read once per process, and never below the folders of
+$WIBO_EXACT_DIRS (tools/config.py compiler() sets include/). The compiler's own folders keep the search: <map> asks for
+rw/_tree.cc in another spelling and compiles to other code without it. Goes on top of or without wibo_server.patch (g6t4056).
+
+--- a/src/files.cpp
++++ b/src/files.cpp
+@@ -10,13 +10,18 @@
+ #include <csignal>
+ #include <cstddef>
+ #include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <dirent.h>
+ #include <mutex>
+ #include <optional>
+ #include <string>
+ #include <strings.h>
+ #include <system_error>
+ #include <unistd.h>
++#include <unordered_map>
+ #include <utility>
++#include <vector>
+ 
+ kernel32::FsObject::~FsObject() {
+ 	int fd = std::exchange(this->fd, -1);
+@@ -115,6 +120,50 @@
+ 	return out;
+ }
+ 
++// WIBO_EXACT_DIRS=<folder>[:<folder>...]: in and below these folders a name is found only as it is written; they are never read
++// to look for another spelling (a compiler asks for each header in several folders, some with thousands of files).
++static bool exactOnly(const std::string &directory) {
++	static const std::vector<std::string> exact = [] {
++		const char *value = getenv("WIBO_EXACT_DIRS");
++		return splitList(value ? value : "", ':');
++	}();
++	for (const auto &top : exact) {
++		if (!top.empty() && directory.compare(0, top.size(), top) == 0 &&
++			(directory.size() == top.size() || directory[top.size()] == '/')) {
++			return true;
++		}
++	}
++	return false;
++}
++
++// The name in the folder that equals this one but for upper and lower case. A folder is read once per process: exact names are
++// always looked up directly before this, so a file that appears later is missed only if its case differs from the request.
++static std::optional<std::string> otherSpelling(const std::filesystem::path &directory, const std::string &name) {
++	if (exactOnly(directory.string())) {
++		return std::nullopt;
++	}
++	static std::mutex mutex;
++	static std::unordered_map<std::string, std::vector<std::string>> listings;
++	std::lock_guard lk(mutex);
++	auto [it, isNew] = listings.try_emplace(directory.string());
++	if (isNew) {
++		if (DIR *dir = opendir(it->first.c_str())) {
++			while (const dirent *entry = readdir(dir)) {
++				if (strcmp(entry->d_name, ".") != 0 && strcmp(entry->d_name, "..") != 0) {
++					it->second.emplace_back(entry->d_name);
++				}
++			}
++			closedir(dir);
++		}
++	}
++	for (const auto &candidate : it->second) {
++		if (candidate.size() == name.size() && strcasecmp(candidate.c_str(), name.c_str()) == 0) {
++			return candidate;
++		}
++	}
++	return std::nullopt;
++}
++
+ std::filesystem::path pathFromWindows(const char *inStr) {
+ 	// Convert to forward slashes
+ 	std::string str = inStr;
+@@ -147,16 +196,9 @@
+ 		if (followingExisting && !std::filesystem::exists(newPath2) &&
+ 			(component != ".." && component != "." && component != "")) {
+ 			followingExisting = false;
+-			std::error_code ec;
+-			std::filesystem::directory_iterator iter{newPath, ec};
+-			if (!ec) {
+-				for (std::filesystem::path entry : iter) {
+-					if (strcasecmp(entry.filename().c_str(), component.c_str()) == 0) {
+-						followingExisting = true;
+-						newPath2 = entry;
+-						break;
+-					}
+-				}
++			if (const auto found = otherSpelling(newPath, component.string())) {
++				followingExisting = true;
++				newPath2 = newPath / *found;
+ 			}
+ 		}
+ 		newPath = newPath2;
+@@ -398,22 +440,13 @@
+ 	if (!std::filesystem::exists(directory, ec) || !std::filesystem::is_directory(directory, ec)) {
+ 		return std::nullopt;
+ 	}
+-	std::string needle = filename;
+-	toLowerInPlace(needle);
+-	for (const auto &entry : std::filesystem::directory_iterator(directory, ec)) {
+-		if (ec) {
+-			break;
+-		}
+-		std::string candidate = entry.path().filename().string();
+-		toLowerInPlace(candidate);
+-		if (candidate == needle) {
+-			return canonicalPath(entry.path());
+-		}
+-	}
+ 	auto direct = directory / filename;
+ 	if (std::filesystem::exists(direct, ec)) {
+ 		return canonicalPath(direct);
+ 	}
++	if (const auto found = otherSpelling(directory, filename)) {
++		return canonicalPath(directory / *found);
++	}
+ 	return std::nullopt;
+ }
+ 

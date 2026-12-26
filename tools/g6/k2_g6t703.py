@@ -1,4 +1,4 @@
-"""k2_g6t703: residual-signature miner (Fable plan K2) for a best.tsv band.
+"""k2_g6t703: residual-signature miner (plan K2) for a best.tsv band.
 
   python3 -I tools/g6/k2_g6t703.py mine [--lo 101 --hi 300 --group code.bin --n 300 --seed 703] [--out FILE]
   python3 -I tools/g6/k2_g6t703.py show SIGNATURE-REGEX [--max 5]      exemplar rows + hunk text from the last mine

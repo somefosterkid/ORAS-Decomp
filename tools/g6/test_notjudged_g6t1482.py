@@ -72,7 +72,7 @@ class Game(unittest.TestCase):
     def test_verdicts_stay(self):
         for row, a, f in (("dict(id=x['id'],why='calls 4 > 0',old={},new={},n=[0,0,0])", "gamecheck as-rev2: calls 4 > 0", True),
                           ("dict(id=x['id'],why='no refused kind nearer',old={},new={},n=[0,0,0])", "no refused kind", False),
-                          ("dict(id=x['id'],why='calls 2 (old draft does not compile)',old=None,new={},n=[0,0,0])", "old draft does not", False),
+                          ("dict(id=x['id'],why='calls 2 against the game (the kept draft does not compile)',old=None,new={},n=[0,0,0])", "kept draft does not", True),
                           ("dict(id=x['id'],err='thumb')", "gamecheck as-rev2: thumb", True)):
             with mock.patch.object(gm, "_spawn", child(ROWS % row)):
                 self.assertIn(a, gm.accept("w", "a", "b", ""))

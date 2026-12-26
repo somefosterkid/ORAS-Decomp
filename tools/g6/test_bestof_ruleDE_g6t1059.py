@@ -102,6 +102,55 @@ class Base(unittest.TestCase):
         return bestof.offer([("w", status, diffs, 400, text, aligned)], origin)
 
 
+class RuleDVoid(Base):
+    """g6t7748: a kept void draft that loses the result a caller reads; the proof itself is test_behave_voidret_g6t7748.py"""
+    VOID, VALUE = "void f(Foo *p) { p->m_4 = 0; }\n", "Foo *f(Foo *p) { p->m_4 = 0; return p; }\n"
+
+    def setUp(self):
+        super().setUp()
+        self.proof = "voidret (x)"
+        p = mock.patch.object(bestof, "_lost_result", lambda where, void, vkey, value, key, only=True: self.proof if (void, value) == (self.VOID, self.VALUE) else "")
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_tie_and_margin(self):
+        for al, want in ((100, 1), (110, 1), (111, 0)):
+            self.row(50, 100, text=self.VOID)
+            self.assertEqual(self.offer(50, al, text=self.VALUE), want, al)
+
+    def test_no_proof(self):
+        self.proof = ""
+        self.row(50, 100, text=self.VOID)
+        self.assertEqual(self.offer(50, 100, text=self.VALUE), 0)
+
+    def test_new_wrong_or_worse_behaviour(self):
+        self.row(50, 100, text=self.VOID)
+        self.wrong = ["pnum"]
+        self.assertEqual(self.offer(50, 100, text=self.VALUE), 0)
+        self.wrong, self.bv = [], {"old": "equal", "new": "unequal"}
+        self.assertEqual(self.offer(50, 100, text=self.VALUE), 0)
+
+    def test_guard_still_runs(self):
+        bestof.guard = lambda *a, **k: ["GAME VERDICT: no"]
+        self.row(50, 100, text=self.VOID)
+        self.assertEqual(self.offer(50, 100, text=self.VALUE), 0)
+
+    def test_other_status(self):
+        self.row(0, 0, text=self.VOID)
+        self.t["w"]["status"] = "match"
+        self.assertEqual(self.offer(1, 0, text=self.VALUE), 0)
+        self.row(50, 100, text=self.VOID)
+        self.assertEqual(self.offer(50, 100, text=self.VALUE, status="hack"), 0)
+
+    def test_one_way(self):
+        for diffs, al in ((50, 100), (40, 90)):         # a tie, and closer on both
+            self.row(50, 100, text=self.VALUE)
+            self.assertEqual(self.offer(diffs, al, text=self.VOID), 0, al)
+        self.assertGreater(bestof.REASONS.get("voidret-back", 0), 0)
+        self.proof = ""
+        self.assertEqual(self.offer(40, 90, text=self.VOID), 1)     # without the proof nothing changes
+
+
 class RuleD(Base):
     def test_margin_edge_large(self):
         for al, want in ((110, 1), (111, 0)):          # kept 100: margin max(5, 10) = 10

@@ -5,12 +5,13 @@ landround.py converts drafts (typed structs, minted headers) and takes long; sin
 matching rows need no conversion. Here nothing is minted and no header changes. A draft is tried in at most three forms:
   as it is; every local declaration of a function that has a shared prototype replaced by the #include of its header
   (honesty.py names it); the same with the other header, when two declare the function.
-A form counts when portlint, honesty and host64 are clean and it matches in both games. Everything else is refused with its
+A form counts when portlint, honesty and host64 are clean, it matches in both games and landcheck.py refuses none of its types. Everything else is refused with its
 reason in cache/landready.tsv (where, hash of the draft, reason, detail) and not tried again until the draft changes.
 
   landready.py due [N]        rows not in src and not tried yet; exit 0 when there are at least N (default 50). Compiles nothing
-  landready.py run [--all] [--no-commit] [WHEREFILE]
+  landready.py run [--all] [--members] [--no-commit] [WHEREFILE]
                               in the own worktree (G6_AGENT): try the new rows (--all: the refused ones too), record.py, one commit
+                              a draft whose callee is declared f(...) gets the typed prototype typedproto.py can prove
   landready.py auto           the whole step without an agent: when START new rows wait, tree wt-landready at the tip of the main
                               branch, run, merge.sh (its gate decides). A row the gate names is refused with the reason "gate"; when it names
                               none, the whole batch is. One at a time (locks/landready.lock); off switch: the file locks/landready.pause; log logs/landready.log
@@ -78,8 +79,23 @@ DEFLINE = re.compile(r"^(?:#define (\w+)[^\n]*(?<!\\)|typedef [\w ]+?\b(\w+);|te
 LEFT = (("placeholder type", re.compile(r"\b(?:undefined\d?|M2C_\w+|UNK_TYPE|code \*)")), ("goto", re.compile(r"\bgoto\b")),
         ("raw access", re.compile(r"\*\s*\((?:const |volatile |unsigned |struct )*\w+ ?\*+\)\s*(?:&\w+(?!\w*(?:->|\.))|\()")))
 
+GHIDRA = {"undefined": "u8", "undefined1": "u8", "byte": "u8", "sbyte": "s8", "undefined2": "u16", "ushort": "u16", "undefined4": "u32",
+          "uint": "u32", "ulong": "u32", "undefined8": "u64", "ulonglong": "u64", "longlong": "s64"}
+def plain(text):
+    """g6t4543: Ghidra's type names as u8 .. u64, its typedef block dropped (a name the draft still needs keeps its line)"""
+    text = re.sub(r"typedef [\w ]+? (\w+);[ \t]*", lambda m: "" if m[1] in GHIDRA else m[0], text)
+    text = re.sub(r"\b(%s)\b" % "|".join(GHIDRA), lambda m: GHIDRA[m[1]], text)
+    for m in re.findall(r"^typedef [\w ]+? undefined\d;[^\n]*\n", text, re.M):     # g6t7756: undefined3 has no u-type; unused, the line goes
+        if not re.search(r"\b%s\b" % re.search(r"undefined\d", m)[0], re.sub(r"//[^\n]*", "", text.replace(m, ""))):
+            text = text.replace(m, "")
+    for m in re.findall(r"^typedef int code\(\.\.\.\);[^\n]*\n", text, re.M):
+        if not re.search(r"\bcode\b", re.sub(r"//[^\n]*", "", text.replace(m, ""))):
+            text = text.replace(m, "")
+    return text
+
 def tidy(text):
     """text without the block of macros and typedefs m2c writes above a draft, as far as the draft does not use them."""
+    text = plain(text)
     if "m2c" not in text and "M2C" not in text:
         return text
     text = PROLOGUE.sub("", re.sub(r"^//m2c-draft:[^\n]*\n", "", text, flags=re.M))
@@ -142,6 +158,39 @@ def put(c, text):
 def git(*a):
     return subprocess.run(["git", *a], cwd=R, capture_output=True, text=True, check=True).stdout
 
+def typecheck(good, why, moved, check=None):
+    """g6t4543: landcheck.py on every file that is about to land: a row with a refused finding in its source, or in a header of this
+    batch that it includes, stays out. -> (rows left, changed files left); a new header no row left includes is not committed"""
+    import landcheck as K
+    import srctidy       # g6t5766: take out what leaves the code as it is, comment the needed forms, before the refusals
+    paths = [str(R / c["path"]) for c in good if (R / c["path"]).is_file()]
+    if paths and check is None:
+        srctidy.main(["--write", "--jobs", "6", *paths])
+    t = time.time(); files = K.of_files([c["path"] for c in good] + [h for h in moved if (R / h).is_file()])
+    bad = {}
+    for f, l, rule, msg, note in (check or K.check)(K.Batch(files)):
+        if not note:
+            bad.setdefault(f, (rule, "%s:%d %s %s" % (f, l, rule, msg)))
+    def reach(f):
+        seen, todo = set(), [f]
+        while todo:
+            incs = {"include/" + i for i in re.findall(r'^#include "([^"]+)"', (R / todo.pop()).read_text(errors="replace"), re.M)}
+            new = (incs & set(files)) - seen
+            seen |= new; todo += new
+        return seen
+    left, used = [], set()
+    for c in good:
+        r = reach(c["path"]); hit = next((bad[f] for f in [c["path"], *sorted(r)] if f in bad), None)
+        if hit:
+            why[c["where"]] = ("landcheck " + hit[0], hit[1]); c.pop("second", None)
+        else:
+            left.append(c); used |= r
+    loose = set(git("ls-files", "--others", "--exclude-standard", "--", "include").split())
+    idle = [h for h in dict.fromkeys(moved) if h in loose and h not in used]
+    print("landready: landcheck %d rows, %d refused, %.0f s%s" % (len(good), len(good) - len(left), time.time() - t,
+          "; new headers not committed: " + " ".join(idle) if idle else ""), flush=True)
+    return left, [h for h in dict.fromkeys(moved) if h not in idle]
+
 def run(argv):
     import honesty
     agent = os.environ.get("G6_AGENT") or ""
@@ -164,6 +213,10 @@ def run(argv):
     refuse([(c["where"], "", "", c["key"]) for c in taken], "file exists in src", "")
     print("landready: %d wait, %d to try" % (n, len(cs)), flush=True)
     honesty.GREP_CACHE = {}
+    if "--members" in argv:     # g6t4256: only the drafts whose raw reads all become members of shared classes
+        import rawmember
+        got, _ = rawmember.scan(cs); cs = [dict(c, text=got[c["where"]]) for c in cs if c["where"] in got]
+        print("landready: %d converted to members" % len(cs), flush=True)
     for c in cs:
         c["text"] = tidy(c["text"]); put(c, c["text"])
     good = attempt(cs); why = {c["where"]: c["why"] for c in cs}; seen = {c["where"]: {c["text"]} for c in cs}
@@ -179,18 +232,47 @@ def run(argv):
         for c in again:
             if c["why"][0] and nth == 0:
                 c["second"] = c["why"]
-    fits, moved = refit(cs, {c["where"] for c in good}, seen, why, "--no-headers" not in argv)
+    before = changed()
+    try:
+        fits, moved = refit(cs, {c["where"] for c in good}, seen, why, "--no-headers" not in argv)
+    except Exception as e:       # g6t2590: the repair is an extra; its crash threw away 378 rows that had passed already
+        print("landready: refit failed, its rows wait: %r" % e, flush=True)
+        back = sorted(changed() - before); fits, moved = [], []
+        if back:
+            git("checkout", "-q", "HEAD", "--", *back)
     good += fits
+    done = {c["where"] for c in good}           # g6t4259: only a callee declared f(...) is in the way
+    rest = [dict(c) for c in cs if c["where"] not in done and why[c["where"]][0] == "honesty" and "variadic prototype" in why[c["where"]][1]]
+    if rest:
+        import typedproto
+        typed, heads = typedproto.land(rest, attempt, put); good += typed; moved = [*moved, *heads]
     honesty.GREP_CACHE = None
+    if good:
+        good, moved = typecheck(good, why, moved)
     ok = {c["where"] for c in good}
     for c in cs:
         if c["where"] not in ok:
             (R / c["path"]).unlink()
     if good:
-        r = subprocess.run([sys.executable, "-I", "tools/g6/record.py", *[c["path"] for c in good]], cwd=R, capture_output=True, text=True)
-        print("\n".join(l for l in r.stdout.split("\n") if l.startswith("record:")), r.stderr[-300:])
-        if r.returncode:
-            raise SystemExit("landready: record.py refuses, nothing committed")
+        # g6t2590 (12-25): one draft that record.py's own judge refused stopped every landing for 11 hours: only that row is refused now
+        while good:
+            r = subprocess.run([sys.executable, "-I", "tools/g6/record.py", *[c["path"] for c in good]], cwd=R, capture_output=True, text=True)
+            print("\n".join(l for l in r.stdout.split("\n") if l.startswith("record:")), r.stderr[-300:])
+            if not r.returncode:
+                break
+            own = {}         # g6t2590: a draft may carry the marker of a second function (0x003A7DDC, a D0 beside its D1)
+            for c in good:
+                for w in re.findall(r"^//! (\S+) \S+", (R / c["path"]).read_text(errors="replace"), re.M):
+                    own[w] = c["where"]
+            bad = {own[w]: l for w, l in badrows(r.stdout, own).items()}
+            if not bad:
+                raise SystemExit("landready: record.py refuses and names no row, nothing committed: " + r.stdout[-300:])
+            git("checkout", "-q", "HEAD", "--", "config")
+            for c in [c for c in good if c["where"] in bad]:
+                (R / c["path"]).unlink(); ok.discard(c["where"]); c.pop("second", None); why[c["where"]] = ("record", bad[c["where"]])
+            good = [c for c in good if c["where"] in ok]
+        if good and "ledgermoves.py --write" in r.stdout:
+            subprocess.run([sys.executable, "-I", "tools/g6/ledgermoves.py", "--write"], cwd=R, stdout=subprocess.DEVNULL)
     old = refused()
     for c in cs:
         old.pop(c["where"], None)
@@ -206,6 +288,15 @@ def run(argv):
             "land %d matching drafts that meet the rules as they are\n\nWorker: %s" % (len(good), agent))
         print("committed", git("log", "--oneline", "-1").strip())
     return 0
+
+def badrows(out, names):
+    """{where: line} of the rows of names that record.py did not accept, from its output"""
+    bad = {}
+    for l in out.split("\n"):
+        w = l.split()[:1]
+        if w and w[0] in names and (" REFUSED:" in l or re.search(r" as-rev2 (?!match\b)", l)):
+            bad[w[0]] = " ".join(l.split())[:200]
+    return bad
 
 def refit(cs, done, seen, why, fix_headers):
     """the include forms that do not compile, against prototypes the game's callers prove (protofit.py): the shared headers are
@@ -255,6 +346,43 @@ def refuse(rows, reason, detail):
         old[w] = [k, reason, " ".join(detail.split())[:300]]
     STATE.write_text("".join("\t".join([w, *old[w]]) + "\n" for w in sorted(old)))
 
+def fill():
+    """g6t2590 (12-25): functions whose source is in src and whose kept draft is a match, but whose ledger row nobody wrote (117 on 12-25,
+    among them two merges of one night): record.py judges their files, and the rows it proves are committed. Files with an honesty note wait."""
+    led = {ledger_key(r["where"]) for r in csv.DictReader(open(R / "config/as-v1.4/matched.csv", encoding="utf-8"))}
+    hit = {ledger_key(r["where"]) for r in csv.DictReader(open(landlint.G6 / "cache/sweep/best.tsv", encoding="utf-8"), delimiter="\t") if r["status"] == "match"}
+    files = set()
+    for l in git("grep", "-E", r"^//! (Dll[A-Za-z0-9_]+:)?0x[0-9A-Fa-f]+ [^ ]+", "--", "src").splitlines():
+        f, _, m = l.partition("://! ")
+        k = ledger_key(m.split()[0])
+        if k in hit and k not in led and f.endswith((".cpp", ".c")):
+            files.add(f)
+    if not files:
+        print("landready: no ledger row missing"); return 0
+    r = subprocess.run([sys.executable, "-I", "tools/g6/record.py", *sorted(files)], cwd=R, capture_output=True, text=True)
+    import honesty       # record.py notes only the lines a branch touched
+    noted = {f for f in files if honesty.check_text((R / f).read_text(encoding="utf-8", errors="replace"), f)}
+    p = R / "config/as-v1.4/matched.csv"
+    old = git("show", "HEAD:config/as-v1.4/matched.csv").splitlines()
+    have = {ledger_key(l.split(",")[0]) for l in old[1:]}
+    full = p.read_text(encoding="utf-8").splitlines()
+    new = [l for l in full[1:] if ledger_key(l.split(",")[0]) not in have]
+    new = [l for l in new if not any("," + f + "," in l for f in noted)]
+    git("checkout", "-q", "HEAD", "--", "config")
+    print("landready: %d files without a row, %d rows proved, files with honesty notes: %d" % (len(files), len(new), len(noted)))
+    if new:
+        keep, was = {ledger_key(l.split(",")[0]) for l in new}, {ledger_key(l.split(",")[0]): l for l in old[1:]}
+        out = [l if ledger_key(l.split(",")[0]) in keep else was.get(ledger_key(l.split(",")[0])) for l in full[1:]]     # record.py's order
+        with open(p, "w", encoding="utf-8", newline="\n") as h:
+            h.write("\n".join([old[0]] + [l for l in out if l]) + "\n")
+        subprocess.run([sys.executable, "-I", "tools/g6/ledgermoves.py", "--write"], cwd=R, stdout=subprocess.DEVNULL)
+        git("add", "config"); git("commit", "-q", "-m", "ledger: %d matching functions of src that had no row\n\nWorker: landready" % len(new))
+    return 0
+
+def ledger_key(w):
+    m = re.match(r"(?:(Dll\w+):)?0x0*([0-9A-Fa-f]+)$", w)
+    return (m[1] or "main", int(m[2], 16)) if m else w
+
 def auto():
     import fcntl
     root = landlint.G6; repo = Path(os.environ.get("G6_REPO", str(root / "oras"))); name = "landready"; wt = root / ("wt-" + name)
@@ -273,12 +401,16 @@ def auto():
         def g(*a):
             return subprocess.run(["git", "-C", str(wt), *a], capture_output=True, text=True)
         main_tip = g("rev-parse", "oras").stdout.strip()
+        if g("status", "--porcelain").stdout.strip():       # this tree is the step's own: what a stopped run left there is no one's work
+            print("landready: leftovers of a stopped run cleared"); g("reset", "-q", "--hard"); g("clean", "-fdq", "--", "src", "include", "config")
         if g("status", "--porcelain", "-uno").stdout.strip() or g("checkout", "-q", "-B", name, main_tip).returncode:
             print("landready: wt-landready is not clean, nothing done"); return 1
         r = subprocess.run([sys.executable, "-I", "tools/g6/landready.py", "run", "--all"], cwd=wt, env=env, capture_output=True, text=True)
         print(r.stdout[-1500:], r.stderr[-800:], flush=True)
         if r.returncode:
             return 1
+        f = subprocess.run([sys.executable, "-I", "tools/g6/landready.py", "fill"], cwd=wt, env=env, capture_output=True, text=True)
+        print(f.stdout[-600:], f.stderr[-300:], flush=True)
         if g("rev-parse", "HEAD").stdout.strip() == main_tip:
             continue        # all refused: they are noted, so they no longer count
         m = subprocess.run(["bash", str(repo / "tools/g6/merge.sh"), name], cwd=repo, env=env, capture_output=True, text=True)
@@ -309,7 +441,7 @@ def due(argv):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    f = {"run": run, "due": due, "auto": lambda x: auto(), "table": lambda x: table()}.get(a[0] if a else "")
+    f = {"run": run, "due": due, "auto": lambda x: auto(), "table": lambda x: table(), "fill": lambda x: fill()}.get(a[0] if a else "")
     if not f:
         print(__doc__); sys.exit(2)
     sys.exit(f(a[1:]))

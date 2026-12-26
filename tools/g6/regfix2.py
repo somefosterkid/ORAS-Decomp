@@ -208,6 +208,17 @@ def grow(text, sym, gap):
 
 
 def grow_body(b, gap):
+    """g6t7610: only REAL sizes; a local made larger than the source uses is padding and is never offered to a search"""
+    import localsize
+    return [(lab, nb) for lab, nb in _grow_all(b, gap) if _honest_size(localsize, "{\n" + b, "{\n" + nb)]
+
+
+def _honest_size(localsize, old, new):
+    """no padded local (unless a game callee that gets it whole reaches its size) and no cut one"""
+    return not localsize.shrunk(old, new) and all(localsize.reached(new, x[0]) + 3 >= x[3] for x in localsize.padded(old, new))
+
+
+def _grow_all(b, gap):
     """[(label, new body)] of stkgrow on the body b (see grow)"""
     if gap <= 0 or gap % 4:
         return []

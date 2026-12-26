@@ -26,4 +26,6 @@ assert L.leftovers("u32 f(P *p) { return p->m_4 * (p->m_8 + 2); }  // goto") == 
 rows = [("0x00100000", "sub_a", "src/a.cpp", "k"), ("0x00100004", "sub_b", "src/b.cpp", "k")]
 assert L.named("DROP x: gate failed\n  FAIL 0x00100004 differs", rows) == rows[1:]
 assert L.named("DROP x: gate failed\n  FAIL something", rows) == rows
+o = "record: 3\n  0x00100000 sub as-rev2 differ  or-rev2 differ\n  0x00100004 s as-rev2 match   or-rev2 match\n  0x00100008      REFUSED: the ledger row"
+assert set(L.badrows(o, {"0x00100000", "0x00100004", "0x00100008"})) == {"0x00100000", "0x00100008"}
 print("test_landready ok")

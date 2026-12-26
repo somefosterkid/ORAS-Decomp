@@ -260,7 +260,8 @@ def build_row(where, b, mw, att, game, text=None, al=None):
 
 def candidates(best, skip):
     import workscope
-    ws = workscope.work_set()
+    import samecode
+    ws = workscope.work_set() - set(samecode.rows())
     return [w for w, b in best.items() if b["status"] == "differ" and w in ws and w not in skip]
 
 

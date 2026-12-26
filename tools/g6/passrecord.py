@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 VERSION_FILE = {
     "aligned0fix": "aligned0fix.py",
+    "editseek": "editseek.py",
     "permbest": "permute.py",
     "regflow": "regflow.py",
     "regtrace": "regtrace.py",
@@ -29,12 +30,18 @@ VERSION_FILE = {
     "variants": "beam.py",
 }
 # the tools that write drafts and record their runs here
+NAMED = ("structsearch", "detour")     # their records name the moves of moves.d they ran with (moveset.py)
 DRAFT_FILE = {
+    "detour": "structsearch.py",      # detoursearch.py: once per draft and structsearch move version (g6t2976)
     "armorder": "armorder.py",
+    "cleansearch": "cleansearch.py",
     "callargs": "callargs.py",
     "callargs-values": "callargs.py",
     "framesearch": "framesearch.py",
     "frontsearch": "frontsearch.py",
+    "gotofree": "gotofree.py",
+    "gotoforms": "gotoforms.py",
+    "allforms": "allforms.py",
     "lookahead": "lookahead.py",
     "m2cgoto": "m2c_draft.py",
     "m2credraft": "m2c_draft.py",
@@ -87,6 +94,8 @@ def load():
         c = l.split("\t")
         if len(c) >= 6 and c[3].isdigit():
             done.setdefault((c[0], c[1], c[2], int(c[3])), set()).add(c[5])
+            for n in c[4].split(" +")[1:] if c[2] in NAMED else ():
+                done.setdefault((c[0], c[1], c[2] + ":move", n), set()).add(c[5])
     for l in lines(g6() / "cache" / "sweep" / "permbest_state.tsv"):
         c = l.split("\t")
         if len(c) >= 4:
@@ -103,12 +112,22 @@ def add(rows, tool, result="ran", path=None):
     p = Path(path) if path else central()
     p.parent.mkdir(parents=True, exist_ok=True)
     ver, t = version(tool), time.strftime("%FT%T")
+    result = re.sub(r"\s", " ", result)
+    if tool in NAMED:
+        import moveset
+        result += "".join(" +" + n for n in moveset.NAMES)
     with open(p, "a", encoding="utf-8") as f:
         f.write("".join("%s\t%s\t%s\t%d\t%s\t%s\t%s\n" % (
-            r["where"], r["key"].split("/")[0], tool, ver, re.sub(r"\s", " ", result), sig(r), t) for r in rows))
+            r["where"], r["key"].split("/")[0], tool, ver, result, sig(r), t) for r in rows))
 
 
 def best_rows():
     ls = lines(g6() / "cache" / "sweep" / "best.tsv")
     cols = ls[0].split("\t") if ls else []
     return [dict(zip(cols, l.split("\t"))) for l in ls[1:]]
+
+
+def handasm(path=None):
+    """rows config/g6/handasm.txt lists as hand-written assembly"""
+    return {l.split("\t")[0] for l in lines(path or HERE.parent.parent / "config" / "g6" / "handasm.txt")
+            if l and not l.startswith("#")}

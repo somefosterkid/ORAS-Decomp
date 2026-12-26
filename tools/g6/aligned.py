@@ -189,9 +189,10 @@ _WRONG = {}
 
 def _wrong(image, ours, games):
     """the subset of the game's references that ours provably is not"""
-    out = []
+    import match
+    out, marks = [], tuple(sorted(match._marks.items()))        # g6t4972: a "//!" marker gives a name its address, for its own file only
     for g in games:
-        k = (image.name, getattr(image, "version", None), ours, g)
+        k = (image.name, getattr(image, "version", None), marks, ours, g)
         if k not in _WRONG:
             _WRONG[k] = is_wrong(image, ours, g)
         if _WRONG[k]:

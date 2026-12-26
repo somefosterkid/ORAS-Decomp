@@ -411,6 +411,8 @@ def tried_marks():
     import passrecord
     ever, now = collections.defaultdict(set), collections.defaultdict(set)
     for where, key, tool, _ in passrecord.load():
+        if ":" in tool:     # the names of moves a search ran with (passrecord.NAMED)
+            continue
         ever[where].add(tool)
         now[(where, key)].add(tool)
     state = passrecord.g6() / "cache" / "beam" / "variants_state.tsv"      # idiompass.HOOKED passes run through beam

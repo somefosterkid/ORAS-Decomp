@@ -526,7 +526,7 @@ class Explain:
 
 
 SHOWN = ("dropped", "uninit", "brneg", "argsrc", "argstk", "field", "calls", "arity", "farity", "consts", "stores", "width", "order", "immarg", "fconv", "cwrong", "owrong")
-PLAIN = {"psym": "a pool symbol is another one than the game's", "cases": "switch cases run another case's code", "argshift": "the parameter list is one register off",
+PLAIN = {"ptrcut": "a pointer is cut to 8 or 16 bits", "psym": "a pool symbol is another one than the game's", "cases": "switch cases run another case's code", "argshift": "the parameter list is one register off",
          "narrowcmp": "a narrow local is compared with a value it can never hold", "short": "the draft is much shorter than the game", "pnum": "an address is written as a number"}
 
 

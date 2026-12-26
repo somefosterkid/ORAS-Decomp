@@ -27,7 +27,7 @@ def _git(root, *a):
 
 IMPORT = re.compile(r"^[ \t]*(?:import|from)[ \t]+([A-Za-z_]\w*)", re.M)
 JUDGE_ROOTS = ("tools/match.py",)     # match.py _table: the compile + compare; bestof.judge itself goes in by its source text (judge_text)
-JUDGE_FUNCS = ("judge", "rank", "_short", "_words2", "_key")       # bestof.py functions a verdict row depends on
+JUDGE_FUNCS = ("judge", "_children", "_judge_children", "rank", "_short", "_words2", "_key")       # bestof.py functions a verdict row depends on
 
 
 def judge_modules(root, tracked):

@@ -283,6 +283,14 @@ def owners(fn, body, pnames, protos=None):
     return out
 
 
+_WORD = r"(?:unsigned|signed|short|long|int|char|double|float|bool|const|struct|class|enum)"
+def ptype(q):
+    """the type of one parameter declaration: "C *name", "C* name", "C *" -> "C *"; "unsigned int" keeps both words"""
+    q = re.sub(r"\s*\b\w+\s*\[\w*\]$", " *", q.strip())
+    m = re.fullmatch(r"(.*?[*&])\s*(?:const\s+)?\w*", q, re.S) or re.fullmatch(r"(.*\w)\s+(?!%s$)\w+" % _WORD, q, re.S)
+    return q if not m or re.fullmatch(r"(?:(?:const|volatile|struct|class|enum|unsigned|signed)\s*)+", m[1]) else m[1].strip()
+
+
 _PT = {}
 def protos(name):
     """parameter types of the tracked prototype of name (landlint_proto's index of include/), or None"""
@@ -296,7 +304,7 @@ def protos(name):
             m = re.search(r"\b%s\(([^()]*)\)\s*;" % re.escape(name), line)
             if m:
                 ps = [q.strip() for q in m.group(1).split(",")] if m.group(1).strip() not in ("", "void") else []
-                res = [re.sub(r"\s*\b\w+$", "", q) if re.search(r"[\w*]\s+\w+$", q) else q for q in ps]
+                res = [ptype(q) for q in ps]
                 break
         if res is not None:
             break

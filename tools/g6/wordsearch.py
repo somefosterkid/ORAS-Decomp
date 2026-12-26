@@ -7,7 +7,8 @@
 
 structsearch.py stopped at aligned 0; its moves never met these drafts. armcc numbers registers by the variables the front end makes and their
 order, so the search tries, from the best state on, every move of
-  struct   structsearch's moves (statement and declaration order, copies, holds, base pointers, operand order, branch forms), wherever they lie
+  struct   structsearch's moves (statement and declaration order, copies, holds, base pointers, operand order, branch forms), wherever they lie;
+           among them rhsfirst.py (version 2) and helpersig.py (version 3), callforms.py (version 4); a draft seen before gets only the newer ones, sweepfix.py
   text     regtrace (declarations, commutes, chains, parameters), regfix2 (copies of parameters and results), landmoves, typedforms
 Best first: a state with other registers and few words more than the best stays in the queue and is expanded later, so two moves that only pay
 together are found. A state with aligned above 0 is never kept. The first result the meaning guard accepts, fewest words first, is offered."""
@@ -25,7 +26,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import structsearch as SS  # noqa: E402
 
-PASS_VERSION = 1     # passrecord.py: raise only when this tool can find something new
+PASS_VERSION = 10     # passrecord.py: raise only when this tool can find something new
 PASS = "wordsearch"
 ORIGIN = "wordsearch"
 BATCH = 8
@@ -51,6 +52,7 @@ class Words(SS.Row):
         self.unit(text, None)
         try:
             cur = SS.State(self, srctree.Src("\n".join(self.fn.body), self.params).pretty(), st.res)
+            cur.text = text         # moves.d reads it
             for mv in self.moves(cur):
                 body = self.compose(cur, [mv])
                 if body:
@@ -59,7 +61,26 @@ class Words(SS.Row):
             self.note("moves: %r" % e)
             cur = None
         more = []
-        for name, f in (("regtrace", lambda: regtrace.candidates(text, sym, 80)), ("param", lambda: regtrace.param_candidates(text, sym)),
+        if not self.only or "hsig" in self.only:    # g6t3695: the signature of an inline helper
+            import helpersig
+            more.append([("hsig", t) for _, t in helpersig.variants("hsig", text)])
+        import callforms
+        kinds = [k for k in callforms.KINDS if not self.only or k in self.only]     # g6t3707: arguments and calls; the text under other //@flags
+        if kinds and cur:
+            try:
+                more.append([(k, t) for k, _, t in callforms.texts(self, cur, [k for k in kinds if k != "reflag"])][:64])
+            except (ValueError, IndexError, KeyError, StopIteration) as e:
+                self.note("callforms: %r" % e)
+        if "reflag" in kinds:
+            more.append([("reflag", t) for _, t in callforms.reflagged(text)])
+        import moveset
+        for k, e in moveset.TEXTS if cur else ():       # g6t6731: the files of moves.d that say WORDS
+            if getattr(e, "WORDS", False) and (not self.only or k in self.only):
+                try:
+                    more.append([(k, t) for _, t in e.texts(k, self, cur)])
+                except (ValueError, IndexError, KeyError) as x:
+                    self.note("%s: %r" % (k, x))
+        for name, f in () if self.only else (("regtrace", lambda: regtrace.candidates(text, sym, 80)), ("param", lambda: regtrace.param_candidates(text, sym)),
                         ("chain", lambda: regtrace.chain_candidates(text, sym)), ("regfix2", lambda: regfix2.variants(text)),
                         ("land", lambda: [(k, t) for _, k, _, t in landmoves.texts(self, cur, self.only, self.item.get("helpers"), self.skip)][:24] if cur else []),
                         ("forms", lambda: [(k, t) for k, _, t in typedforms.texts(text, regtrace.col0_blocks(text.split("\n")))][:24])):
@@ -67,7 +88,7 @@ class Words(SS.Row):
                 more.append([("%s.%s" % (name, re.split(r"[^A-Za-z]", k)[0]), t) for k, t in f()])
             except Exception as e:      # noqa: one generator that cannot read the text
                 self.note("%s: %s" % (name, type(e).__name__))
-        if len(st.path) < 2:        # one compile more: the cause of each wrong register from the game's dataflow
+        if len(st.path) < 2 and not self.only:      # one compile more: the cause of each wrong register from the game's dataflow
             import regflow
             try:
                 info = regflow.causes(self.where, text, self.J.ram)
@@ -160,6 +181,23 @@ class Words(SS.Row):
         return out
 
 
+def new_moves(done, r):
+    """the moves a draft seen at an older version has not had (g6t2979, g6t3695, g6t3707, g6t6741); None = all. A raise of
+    PASS_VERSION adds its moves as the first pair here: without them the draft counts as seen and never gets them"""
+    import callforms
+    import finishforms
+    import helpforms
+    import loadforms
+    import passrecord
+    import wordforms
+    out = []
+    for v, added in ((9, finishforms.KINDS[6:]), (8, finishforms.KINDS[:6]), (7, loadforms.KINDS), (6, ("inhelper", "litname", "reusev", "xoval", "atchain", "vecsum")), (5, helpforms.KINDS), (4, wordforms.KINDS), (3, callforms.KINDS), (2, ("hsig",)), (1, ("rhsfirst",))):
+        out += added                # everything after version v
+        if passrecord.tried(done, r, PASS, v):
+            return out
+    return None
+
+
 def one(job):
     item, a = job
     try:
@@ -176,11 +214,14 @@ def one(job):
 
 
 def tidied(items, equal, jobs):
-    """no gototidy/formclean here: on the goto drafts they gave 0 rows and 790 MB of compile objects (g6t2749). An equal draft that holds
-    a goto would be refused (honest.py), so it is not judged at all"""
+    """no gototidy here: on the goto drafts it and formclean gave 0 rows and 790 MB of compile objects (g6t2749). An equal draft that holds
+    a goto would be refused (honest.py), so it is not judged at all. formclean only for the equal drafts without one: an unused local of
+    the kept draft makes the match a HACK (g6t2979: 5 matches refused)"""
     keep = [it for it in items if it[0] not in equal or not re.search(r"\bgoto\b", it[2])]
     print("equal drafts with a goto, not offered: %d" % (len(items) - len(keep)))
-    return keep
+    import formclean
+    honest = formclean.clean([it for it in keep if it[0] in equal], jobs) if equal else {}
+    return [(w, s, honest.get(w, t)) for w, s, t in keep]
 
 
 def offer(a):
@@ -224,6 +265,7 @@ def main():
     o.set_defaults(f=offer)
     a = ap.parse_args()
     SS.PASS, SS.ORIGIN, SS.PASS_VERSION, SS.one, SS.tidied = PASS, ORIGIN, PASS_VERSION, one, tidied
+    SS.new_moves = new_moves
     a.f(a)
 
 

@@ -9,6 +9,7 @@ workers on different modules never touch the same lines. rows of other sources a
 they are; a listed row that no longer matches is reported (the gate fails it), never dropped.
 or-rev2 is reported only (the games may differ: see CONTRIBUTING.md on GAME_VERSION).
 exit 0 when every marker matches on as-rev2, 1 otherwise.
+a "//~ WHERE SYMBOL" function (samesrc.py) gets no row; when it matches on both games its marker is turned into //! first.
 
 only the rows of the markers the branch touched are written (g6w250): a new or moved marker, or a marker whose
 lines (its //! line up to the next marker) a hunk of the diff against the merge-base changed. A row of an untouched
@@ -69,6 +70,36 @@ def touched_lines(src, base):
     return lines
 
 
+def same_code(srcs, root=ROOT):
+    """g6t7755: the //~ functions of the sources (samesrc.py: the game's code with other registers or order, no matches, no ledger row).
+    One that matches on both games gets the marker of a match and is recorded below like any other; the others must still be proved.
+    -> how many are neither"""
+    import honesty
+    import samesrc
+    texts = {s: (root / s).read_text(encoding="utf-8", errors="replace") for s in srcs}
+    rs = [r for r in samesrc.rows(texts) if r["where"]]
+    if not rs:
+        return 0
+    got, left = gate.judge_all(rs), []
+    for r in rs:
+        if any(got[v].get((r["where"], r["symbol"])) != "match" for v in gate.VERSIONS):
+            left.append(r)
+            continue
+        why = honesty.check_text(texts[r["source"]], r["source"])
+        if why:
+            left.append(r)
+            print(f"  {r['where']:24} matches, but honesty.py: {str(why[0])[:160]}: the marker stays //~")
+            continue
+        texts[r["source"]] = samesrc.turned(texts[r["source"]], r["where"])
+        (root / r["source"]).write_text(texts[r["source"]], encoding="utf-8")
+        print(f"  {r['where']:24} {r['symbol'][:40]:40} matches now: //~ turned into //! in {r['source']}")
+    bad = samesrc.unproved(left, samesrc.judge(left))
+    for l in bad:
+        print("  NOT PROVED", l)
+    print(f"record: {len(rs)} same-code functions (//~, no matches): {len(rs) - len(left)} turned into matches, {len(bad)} results without a proof")
+    return len(bad)
+
+
 def main():
     t0, c0 = time.time(), time.process_time()
     all_rows = "--all-rows" in sys.argv
@@ -98,6 +129,7 @@ def main():
                     srcs.append(new[2])
     except (OSError, ValueError, KeyError):
         pass
+    unproved = same_code(srcs)
     marks = []
     base = os.environ.get("G6_BASE") or gate.git("merge-base", "HEAD", "oras").strip() or "HEAD"
     for s in srcs:
@@ -114,10 +146,17 @@ def main():
                               "touched": tl is None or any(x in tl for x in range(a, b + 1))})
     if not marks:
         print("record: no //! markers in", " ".join(srcs) or "(no changed sources)")
-        return 0
+        return 1 if unproved else 0
     for s, why in honesty_notes(marks, ROOT)[:20]:
         print(f"HONESTY {s}: {str(why)[:200]} -- fix before counting this row (rows are still recorded)")
     got = gate.judge_all(marks)
+    import srctidy       # g6t5766: a new or changed source with draft forms gets no ledger row
+    forms = {}
+    for s in srcs:
+        tl = touched_lines(s, base)
+        for f, line, rule, msg in srctidy.faults({s: ((ROOT / s).read_text(encoding="utf-8", errors="replace"), tl)}):
+            print(f"record: {f}:{line}: {rule}: {msg}")
+            forms.setdefault(f, f"{f}:{line} {rule}: {msg}")
     ledger = report.LEDGER
     rows = {report.parse_where(r["where"]): r for r in ledgers.read(ledger)}
     keys = report.Keys(report.read_table())
@@ -127,6 +166,10 @@ def main():
         a, o = got["as-rev2"].get(k, "?"), got["or-rev2"].get(k, "?")
         place = report.parse_where(m["where"])
         old = rows.get(place)
+        if m["source"] in forms:
+            bad += 1
+            print(f"  {m['where']:24} REFUSED: {forms[m['source']]}")
+            continue
         if a == "match" and old and not m["touched"] and old["source"] == m["source"] and old["symbol"] == m["symbol"]:
             kept += 1                     # the marker's lines are as in the base: the row stays as it is
             stale_left += old["key"] != keys.of(m["where"], m["source"])
@@ -152,6 +195,12 @@ def main():
         else:
             bad += 1
         print(f"  {m['where']:24} {m['symbol'][:40]:40} as-rev2 {a:7} or-rev2 {o:7}{'  LISTED, now ' + a if old and a != 'match' else ''}")
+    if forms:    # g6t7613: 8+ agents ran record, srctidy, record one refusal at a time
+        print("record: draft forms: python3 -I tools/g6/srctidy.py --write %s (renames, adds the needed comments), "
+              "then record.py again" % " ".join(forms))
+    if bad:      # g6t4548: hand_judge picks a flag set of its own, record builds the file as written
+        print("record: each file is built with its own //@flags: line (none = default flags); if hand_judge matched under "
+              "another set, write that set as the file's //@flags: line (or delete the line for default)")
     ledgers.write(ledger, rows.values())
     try:
         import importmap
@@ -167,7 +216,7 @@ def main():
     if added and any(m["symbol"].endswith(("D0Ev", "D1Ev")) for m in marks):
         print("record: a destructor marker added rows; if it replaced a thunk row the gate fails until you run "
               "tools/g6/ledgermoves.py --write before the commit")
-    return 1 if bad else 0
+    return 1 if bad or unproved else 0
 
 
 if __name__ == "__main__":

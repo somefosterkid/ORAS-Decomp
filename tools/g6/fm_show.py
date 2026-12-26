@@ -22,8 +22,8 @@ if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 import ramdir  # noqa: E402  first: .pyc files to RAM
-import csv, itertools  # noqa
-import farclass, match, functable, objcache, aligned  # noqa
+import itertools  # noqa
+import besttable, farclass, match, functable, objcache, aligned  # noqa
 import _needs  # noqa
 _needs.oneline("fm_show")
 
@@ -100,6 +100,31 @@ def reffix():
     return _reffix
 
 
+def ref_only(where, image, addr, code, relocs, obj):
+    """g6t7612: lines when every difference of the comparison is a pool word or jump table entry (no instruction):
+    'only a reference differs: game X, ours Y'"""
+    try:
+        res = match.compare(image, addr, code, relocs, obj)
+        if not res:
+            return []
+        import poolref
+        pool = {d["pool"] - addr: d for d in poolref.rows(where)}
+        out = []
+        for off, kind, text in res:
+            if off in pool:
+                d = pool[off]
+                game = d["target"] or "0x%08X" % d["word"]
+                ours = relocs[off][1].get("name") or "local data" if off in relocs else "0x%08X" % int.from_bytes(code[off:off + 4], "little")
+            elif text.startswith("jump table"):
+                game, ours = text.rsplit("the game's is ", 1)[-1], text.split(",")[0]
+            else:
+                return []
+            out.append("only a reference differs: game %s, ours %s  (+0x%X %s)" % (game, ours, off, kind))
+        return out[:4]
+    except Exception:   # noqa: a hint, never a failure
+        return []
+
+
 def literal(image, addr, size, off, text):
     """'  ; =0x... data_X' for a load from the literal pool: the word, and the v1.4 name a draft declares for it
     (g6t1451: agents declared the Rev 2 value, and module pool words are relocated, so the raw word says nothing)"""
@@ -162,7 +187,20 @@ def resolve_branches(image, addr, code, relocs, thumb):
     return bytes(out)
 
 
-best = {r["where"]: r for r in csv.DictReader(open(f"{_G6_ROOT}/cache/sweep/best.tsv"), delimiter="\t")}
+class Rows(dict):
+    """best.tsv, one row at a time (g6t4057: all 31k were made into dicts for the one shown)"""
+    def __contains__(self, where):
+        if not dict.__contains__(self, where):
+            r = besttable.peek(f"{_G6_ROOT}/cache/sweep/best.tsv", where)
+            if r is None:
+                return False
+            self[where] = r
+        return True
+
+
+best = Rows()
+functable.tablestore.ONE_CHECK = True           # tables by module: one row is shown
+functable.keep_map(match.config.VERSION)        # the version map from the table store, not from its 33k csv lines
 args = []
 DIFF = None     # g6t1050: --diff[=K] shows only differing lines (+K context); --nosrc drops the draft tail
 NOSRC = False
@@ -196,6 +234,17 @@ for where in args:
     where, _, path = where.partition("=")      # WHERE=FILE shows another draft of the row
     if where not in best:
         where = match.canon_where(where)        # g6t1109: DllBag:0x104D4 (short form) is the row DllBag:0x000104D4
+    if where not in best:       # g6t7613: a bare address that one module row has
+        import rowid
+        with open(f"{_G6_ROOT}/cache/sweep/best.tsv", errors="replace") as f:
+            cols = f.readline().rstrip("\n").split("\t")
+            keys = [l.split("\t")[cols.index("where")] for l in f] if "where" in cols else []
+        found, many = rowid.resolve(where, keys)
+        if found != where:
+            print("fm_show: %s -> %s" % (where, found))
+            where = found
+        elif many:
+            sys.exit("fm_show: %s is in several modules, name one: %s" % (where, " ".join(many)))
     if where not in best and not path:      # g6t1263 (g6t1241): a callee without a draft: show the game's code only
         try:
             image, addr, main = match.locate(where)
@@ -213,6 +262,10 @@ for where in args:
         best[where] = {"path": path, "origin": "no row"}
     if where not in best:
         sys.exit("fm_show: %s is not a row of best.tsv (use the where column, e.g. DllBattle:0x00013308)" % where)
+    if "status" in best[where]:
+        import samecode         # g6t7753: the first line of a row nobody has to match any more
+        if samecode.said(where, best[where]):
+            print("%s: %s" % (where, samecode.said(where, best[where])))
     if path and os.environ.get("G6_AGENT"):      # g6t2418: a looked-at draft is a variant too
         import hand_judge
         note = hand_judge.note_probe(where, os.environ["G6_AGENT"], path)
@@ -254,6 +307,8 @@ for where in args:
     lc = resolve_branches(image, addr, lc, relocs, thumb)
     ml = farclass.items(match.disasm(lc, addr, thumb, skipdata=True), addr, thumb)
     used = re.search(r"^//@flags:\s*(.*?)\s*$", Path(path).read_text(), re.M)
+    for line in ref_only(where, image, addr, code, relocs, o):
+        print(line)
     print("OURS from", "a temporary copy (--flags) of the draft" if FLAGS else path)      # g6t2070: (g6t1979) a kept draft was read as ours
     print("=====", where, best[where]["origin"], "game words", len(gl), "ours", len(ml),
           "flags", used.group(1) if used else "default", "" if FLAGS else "(as written; --flags=NAME tries another set)")

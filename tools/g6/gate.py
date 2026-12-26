@@ -8,10 +8,11 @@ reach through #include (cached include graph); every matched.csv row of those so
 every row new in config/as-v1.4/matched.csv) judged on as-rev2 and or-rev2 (objects from the
 shared cache, batched). FAIL when a row listed in config/<v>/matched.csv no longer matches, a
 new row does not match on as-rev2 or on or-rev2 (a lost match fails on both games), honest.py finds a
-trick in a changed source, leakscan.py finds game bytes in a changed file, or portlint counts rise in a changed file.
+trick in a changed source, leakscan.py finds game bytes in a changed file, or portlint counts rise in a changed file, or a //~ function
+(samesrc.py: typed, the game's code with other registers or order) of those sources is not proved on both games any more.
 full: tools/g6/carry.py on both versions (rewrites config/<v>/matched.csv): FAIL when a row
 falls out of a list (vs --base, default HEAD), or a ledger row new since the base does not match
-on either game; honest.py over src/; host64 ratchet (host clang -m64, tools/g6/host64.py); portlint reported.
+on either game, or a //~ function is not proved on both; honest.py over src/; host64 ratchet (host clang -m64, tools/g6/host64.py); portlint reported.
 """
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
@@ -65,14 +66,43 @@ def table_spans(text):
     return out
 
 
+def off_game_source(source):
+    """g6t7757: a //@flags: set no module of the game was built with (/fpic forbids the tail calls the game has).
+    g6t7837: config.flags_line, the compiler step's own reader, on the raw bytes: pass a file's read_bytes(), never a
+    decoded copy (a str is a draft not yet written, read as the UTF-8 it will be). any spelling of fpic* counts."""
+    tools = str(HERE.parent)
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    import config
+    data = source if isinstance(source, bytes) else (source or "").encode("utf-8", "replace")
+    return (config.flags_line(data) or "").lower().startswith("fpic")
+
+
+def blob(spec):
+    """a committed file's raw bytes (git() decodes and turns a lone CR into a newline the compiler never sees)."""
+    return subprocess.run(["git", "-C", str(ROOT), "show", spec], capture_output=True).stdout
+
+
+def off_game_rows(base, gone):
+    """g6t7757: removed matched rows whose source AT BASE was built with such flags: never a match, so not a lost one."""
+    if not gone:
+        return set()
+    import ledger
+    src = {(ledger.canon_where(r["where"]), r["symbol"]): r["source"]
+           for r in csv.DictReader(git("show", f"{base}:config/as-v1.4/matched.csv").splitlines()) if r.get("source")}
+    return {k for k in gone if k in src and off_game_source(blob(f"{base}:{src[k]}"))}
+
+
 def merged_away(base, gone):
     """g6t992: removed matched rows allowed by config/as-v1.4/ledger_merges.tsv ('where symbol head # why'): fnmerge
     --unmatch merged a switch-case piece (or the matched head of a cut function) into its whole function. A listed
     row passes only when the table really changed under it: its as-rev2 row is gone (merged into the head) or its
     span grew (the head took the pieces)."""
+    ok_flags = off_game_rows(base, gone)
+    gone = gone - ok_flags
     path = ROOT / "config" / "as-v1.4" / "ledger_merges.tsv"
     if not gone or not path.exists():
-        return set()
+        return ok_flags
     import ledger
     listed = set()
     for line in path.read_text().splitlines():
@@ -81,14 +111,14 @@ def merged_away(base, gone):
             listed.add((ledger.canon_where(p[0]), p[1]))
     cand = gone & listed
     if not cand:
-        return set()
+        return ok_flags
     now = table_spans((ROOT / "config" / "as-rev2" / "functions.csv").read_text())
     old = table_spans(git("show", f"{base}:config/as-rev2/functions.csv"))
     ok = set()
     for w, y in cand:
         if w not in now or (w in old and now[w][0] > old[w][0]):
             ok.add((w, y))
-    return ok
+    return ok | ok_flags
 
 
 def git(*a):
@@ -644,6 +674,29 @@ def header_checks(base, changed, strict):
     return fails, warns, lines
 
 
+def same_code(base, only):
+    """(fails, warns) of the //~ functions (samesrc.py: typed, the game's code with other registers or order, no matches). only: the
+    sources whose functions are proved again on both games (None = all)"""
+    try:
+        import samesrc
+        texts = samesrc.tree(ROOT)
+        matched = {r["where"] for r in rows_of("config/as-v1.4/matched.csv")}
+        fails, line = samesrc.faults(texts, matched, samesrc.at_base(base, ROOT), only)
+        print(line)
+        again = [r for r in samesrc.rows(texts) if r["where"] and (only is None or r["source"] in only)]
+        got = judge_all(again) if again else {}
+        return fails, ["%s %s matches now: python3 -I tools/g6/record.py %s turns its marker" % (r["where"], r["symbol"], r["source"])
+                       for r in again if all(got[v].get((r["where"], r["symbol"])) == "match" for v in VERSIONS)]
+    except (Exception, SystemExit) as e:        # noqa
+        return [crashed("samesrc", e)], []
+
+
+def proof_changed(changed):
+    """does the branch change what a proof rests on besides the sources: a judging file, the game's tables, the names of functions?"""
+    import judgereview
+    return any(judgereview.JUDGING.match(f) or f.startswith("config/as-v1.4/symbols") for f in changed)
+
+
 def moves_precheck(base):
     """g6t1285: every matched row of the base is still listed, or config/as-v1.4/ledger_moves.tsv leads to its new
     address/name (g6t571, g6t794), or ledger_merges.tsv excuses it (g6t992). Prints and returns True on failure;
@@ -666,6 +719,11 @@ def quick(base):
     if moves_precheck(base):    # g6t1285: a lost/renamed row or a bad ledger_moves line costs seconds, not the whole gate
         return False
     changed = changed_files(base)
+    bad = sorted(f for f in changed if f.startswith("src/") and (ROOT / f).is_file() and off_game_source((ROOT / f).read_bytes()))
+    if bad:     # g6t7757
+        print_fails(["%s: //@flags: fpic, the game was not built with it" % f for f in bad])
+        print("GATE quick FAIL")
+        return False
     graph = includes_graph()
     hit = {s for s, inc in graph.items() if s in changed or inc & changed}
     fails, warns = [], []
@@ -697,6 +755,9 @@ def quick(base):
                 fails.append(f"{v}: {k[0]} {k[1]} was a match, now {st}" + (error_hint(v, *k) if st == "error" else "") + f" [{BADSRC.get((v, *k), '?')}]")
             elif k in newk:
                 fails.append(f"{v}: new {k[0]} {k[1]} is {st}" + (error_hint(v, *k) if st == "error" else "") + f" [{BADSRC.get((v, *k), '?')}]")
+    s_fails, s_warns = same_code(base, None if proof_changed(changed) else hit)
+    fails += s_fails
+    warns += s_warns
     fails += leak_scan(sorted(f for f in changed if (ROOT / f).is_file()))
     fails += compiler_guard()
     if any(f.startswith("config/as-v1.4/symbols") for f in changed):
@@ -824,6 +885,11 @@ def full(base="HEAD"):
     fails += case_collisions()
     t1 = time.time()
     changed = changed_files(base)
+    bad = sorted(f for f in changed if f.startswith("src/") and (ROOT / f).is_file() and off_game_source((ROOT / f).read_bytes()))
+    if bad:     # g6t7757
+        print_fails(["%s: //@flags: fpic, the game was not built with it" % f for f in bad])
+        print("GATE quick FAIL")
+        return False
     graph = includes_graph()
     fails += untracked_includes(graph, {s for s, inc in graph.items() if s in changed or inc & changed})
     f2, w2, lines = header_checks(base, changed, strict=base == "HEAD")
@@ -837,6 +903,11 @@ def full(base="HEAD"):
     for v, got in judge_all(extra).items():
         fails += [f"{v}: new {k[0]} {k[1]} is {st}" + (error_hint(v, *k) if st == "error" else "") + f" [{BADSRC.get((v, *k), '?')}]" for k, st in got.items() if st != "match" and k in newk]
     print(f"added-source rows: {len(extra)}, {time.time() - t1:.1f} s")
+    t1 = time.time()
+    s_fails, s_warns = same_code(base, None)
+    fails += s_fails
+    warns += s_warns
+    print(f"same code: {time.time() - t1:.1f} s")
     t1 = time.time()
     fails += leak_scan()
     print(f"leakscan: {time.time() - t1:.1f} s")

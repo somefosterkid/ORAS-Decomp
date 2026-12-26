@@ -838,7 +838,6 @@ def one(job):
 
 def pool(items, jobs, cpu, log=print, keep=False):
     """[result of one()] of the items; prints a line per 100 rows"""
-    import multiprocessing
     import poolsize
     import structsearch
     a, out, t0 = argparse.Namespace(cpu=cpu, keep=keep), [], time.time()
@@ -847,11 +846,11 @@ def pool(items, jobs, cpu, log=print, keep=False):
     if not items:
         return out
     structsearch.prime(items)
-    with multiprocessing.get_context("fork").Pool(poolsize.cap(jobs, RSS_MB, len(items)), maxtasksperchild=6) as p:
-        for r in p.imap_unordered(poolsize.gated(one, RSS_MB), [(i, a) for i in items]):
-            out.append(r)
-            if len(out) % 100 == 0:
-                log("%d of %d rows, %d points, %.0f s" % (len(out), len(items), sum(x["start"] - x["end"] for x in out if "end" in x), time.time() - t0), flush=True)
+    for r in poolsize.imap(poolsize.gated(one, RSS_MB), [(i, a) for i in items], poolsize.cap(jobs, RSS_MB, len(items)), 6,
+                           dead=lambda j, why: dict(where=j[0]["where"], error=why)):
+        out.append(r)
+        if len(out) % 100 == 0:
+            log("%d of %d rows, %d points, %.0f s" % (len(out), len(items), sum(x["start"] - x["end"] for x in out if "end" in x), time.time() - t0), flush=True)
     return out
 
 

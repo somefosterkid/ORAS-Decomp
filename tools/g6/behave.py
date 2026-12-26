@@ -60,7 +60,8 @@ LIMIT = 20000           # instructions per run and side
 MAXPAGES = 3000
 JUNK = 0xDEAD0000
 NOP = 0xE1A00000
-VERSION = 7             # g6t2779: a data_<addr> the draft defines stands at its address (section_place)
+VERSION = 8             # g6t3803: our call of a one-instruction function the linker inlines is that instruction (inlined_calls)
+                        # v7: g6t2779: a data_<addr> the draft defines stands at its address (section_place)
                         # v6: g6t1000: a call to a __declspec(noreturn) callee ends the run on both sides; a (void) one compares
                         # no argument registers (v4: no void rule; v2: g6t993 Arity)
 
@@ -237,8 +238,81 @@ def section_place(image, obj, index):
     return (base, spans) if spans else None
 
 
-def our_side(image, base, code, relocs, obj, canon=None):
-    """our body linked at base: calls go to slots (base + 0x200000 + 4*i) that stand for the symbol"""
+def one_access(w):
+    """is the word one load or store of a register (ldr, str, their byte / halfword / signed / double forms, single-precision VFP)"""
+    kind = (w >> 25) & 7
+    return kind == 2 or (kind == 3 and not w & 0x10) or (kind == 0 and (w & 0x90) == 0x90 and bool(w & 0x60)) or (kind == 6 and (w >> 8) & 0xF == 0xA)
+
+
+def place_keys(base, code, canon, callee=None):
+    """one key per word of a body, to line two bodies up: a literal pool word None, a call its callee, a branch inside the body or a
+    pool load without its distance, else the instruction word. callee: {offset: canonical address} of our unlinked calls"""
+    pw, out = pool_words(code), []
+    for off in range(0, len(code) & ~3, 4):
+        w, = struct.unpack_from("<I", code, off)
+        if off in pw:
+            out.append(None)
+        elif (w & 0x0E000000) == 0x0A000000:
+            t = callee.get(off) if callee is not None else None
+            if t is None:
+                t = base + off + 8 + (((w & 0xFFFFFF) ^ 0x800000) - 0x800000) * 4
+            inside = not w & 0x01000000 and base <= t < base + len(code)       # a bl to itself is a call
+            out.append((w >> 24, None if inside else canon(t)[0] if canon else t))
+        elif (w & 0x0F7F0000) == 0x051F0000:
+            out.append((w >> 24, w & 0xF000))
+        else:
+            out.append(w)
+    return out
+
+
+INDIRECT = 0x012FFF10       # bx / blx of a register, not bx lr
+
+
+def call_list(keys):
+    """how often a body calls what, from its place_keys: direct calls and tail calls by callee, calls through a register by number"""
+    import collections
+    out = collections.Counter(k[1] for k in keys if isinstance(k, tuple) and k[0] & 0x0E == 0x0A and k[1] is not None)
+    out["indirect"] = sum(isinstance(k, int) and (k & 0x0FFFFFD0) == INDIRECT and k & 0xF != 14 for k in keys)
+    return out
+
+
+def inlined_calls(image, code, relocs, game, skip):
+    """g6t3803: {offset: word} of our bl to a live function that is one load or store and a return, where the game holds what
+    armlink writes there. Only when match's own test says the linker inlines this callee in this program (calltax.live_inline_words:
+    match.inlined, under the bl's condition) and the game has exactly that word, as an instruction, at the matching place (the
+    two bodies lined up), and only when the two bodies then make the same calls: one wrong getter, one call lost or added
+    anywhere, also in code no run reaches, and every call stays. The instruction then runs in the emulator: r0 or the store it
+    leaves is compared like the game's (0x0012FE30: ldr r0, [r0, #0xc] for bl 002FFC60)."""
+    import calltax
+    live = {o: w for o, w in calltax.live_inline_words(image, code, relocs).items() if o not in skip and one_access(w)}
+    if not live:
+        return {}
+    n = len(game.code) // 4
+    have = set(struct.unpack_from("<%dI" % n, game.code))
+    live = {o: w for o, w in live.items() if w in have}
+    if not live:
+        return {}
+    import difflib
+    import match
+    gk = place_keys(game.base, game.code, game.canon)
+    mk = place_keys(game.base, code, game.canon, {o: canon_name(image, sym["name"])[0] for o, (kind, sym) in relocs.items()
+                                                  if kind in match.BRANCHES and sym["name"]})
+    calls = {o: mk[o // 4] for o in live}
+    for o, w in list(live.items()) + list(skip.items()):
+        mk[o // 4] = w
+    placed = set()
+    for _, b, size in difflib.SequenceMatcher(None, gk, [("ours", i) if k is None else k for i, k in enumerate(mk)],
+                                              autojunk=False).get_matching_blocks():      # a pool word lines up with nothing
+        placed.update(range(b, b + size))
+    for o in [o for o in live if o // 4 not in placed]:
+        mk[o // 4] = calls[o]
+        del live[o]
+    return live if live and call_list(gk) == call_list(mk) else {}
+
+
+def our_side(image, base, code, relocs, obj, canon=None, game=None):
+    """our body linked at base: calls go to slots (base + 0x200000 + 4*i) that stand for the symbol. game: the game's Side, for
+    inlined_calls (without it a call of a live one-instruction function stays a call)"""
     import match
     import calltax
     code = bytearray(code)
@@ -248,6 +322,8 @@ def our_side(image, base, code, relocs, obj, canon=None):
     subst = calltax.inline_words(image, bytes(code), relocs)
     for off in calltax.nop_offsets(image, bytes(code), relocs):
         subst.setdefault(off, (int.from_bytes(code[off:off + 4], "little") & 0xF0000000) | (NOP & 0x0FFFFFFF))
+    if game is not None:
+        subst.update(inlined_calls(image, bytes(code), relocs, game, subst))
 
     def local(sym):
         s = sym["section"]
@@ -1137,7 +1213,8 @@ def game_len(image, addr, main, clen):
     return glen
 
 
-def check_text(where, text, tmp, runs=32, verbose=False):
+def check_text(where, text, tmp, runs=32, verbose=False, sides=None):
+    """SIDES (g6t7748): a dict that gets the linked bodies, the draft's symbol and the compile log (same_result)"""
     import match
     import difftax
     t0 = time.time()
@@ -1167,9 +1244,11 @@ def check_text(where, text, tmp, runs=32, verbose=False):
     try:
         gs = game_side(image, addr, game_len(image, addr, main, len(code)))
         obj = match.Object(out)
-        os_ = our_side(image, gs.base, code, relocs, obj, gs.canon)
+        os_ = our_side(image, gs.base, code, relocs, obj, gs.canon, gs)
         sym = match.marker_symbol(str(src), where)
         res = compare_sides(image, gs, os_, runs=runs, void=is_void(text, sym), verbose=verbose)
+        if sides is not None:
+            sides.update(game=gs, ours=os_, sym=sym, log=log)
     except Unknown as e:
         return dict(base, kind="link", detail=str(e), t=round(tc, 2))
     except Exception as e:       # noqa
@@ -1182,6 +1261,580 @@ def check_text(where, text, tmp, runs=32, verbose=False):
     if verbose:
         print("unresolved:", sorted(set(os_.unresolved))[:8])
     return res
+
+
+# ---------------------------------------------------------------- g6t7748: does the game return a value, and does a draft return the same one
+
+_STARTS = {}        # image name -> ([function addresses], {address: function table entry})
+
+
+def _starts(S, n):
+    """the functions of image N as (sorted addresses, {address: functable entry})"""
+    if n not in _STARTS:
+        import match
+        prog, at = prog_of(S.progs[n]), {}
+        for m, entry in S.tab.get(prog, {}).items():
+            try:
+                at[match.locate(("0x%08X" % m) if n == "code.bin" else "%s:0x%08X" % (prog, m))[1] & ~1] = entry
+            except (Exception, SystemExit):     # noqa: a function this version does not have
+                continue
+        _STARTS[n] = (sorted(at), at)
+    return _STARTS[n]
+
+
+def _span(S, n, pc):
+    """(start, end) of the ARM function of image N that holds PC, or None"""
+    import bisect
+    starts, at = _starts(S, n)
+    k = bisect.bisect_right(starts, pc) - 1
+    if k < 0 or at[starts[k]][2] != "arm":
+        return None
+    end = S.progs[n].translate_end(at[starts[k]][0])
+    if k + 1 < len(starts):
+        end = min(end, starts[k + 1])
+    return (starts[k], end) if starts[k] <= pc < end else None
+
+
+def _reads_after(S, n, pc, span):
+    """the place where the code at PC (just after a call, inside SPAN) uses r0, when it does so on EVERY path before anything
+    writes r0; None = a path writes it, leaves the function, or cannot be followed"""
+    import regequal as q
+    seen, work, first = set(), [(pc, q.FULL)], None
+    while work:
+        pc, m = work.pop()
+        while m and (pc, m) not in seen:
+            seen.add((pc, m))
+            if len(seen) > 4000 or not span[0] <= pc < span[1]:
+                return None
+            i = S.word(n, pc)
+            if i is None:
+                return None
+            c = q.CONDMASK[min(i.cond, 14)]
+            on, off = m & c, m & ~c
+            if not on:
+                pc += 4
+                continue
+            if i.copy and i.uses == i.defs:     # mov r0, r0: the linker's NOP uses nothing
+                pc += 4
+                continue
+            if i.kind == "b" and span[0] <= q.branch_to(pc, i.w) < span[1]:
+                work.append((q.branch_to(pc, i.w), on))
+                m, pc = off, pc + 4
+                continue
+            if i.kind in ("b", "bl"):       # a call: r0 is its first argument when the callee provably reads it
+                t = S.target(n, pc, i.w)
+                S.needs(n, t)               # makes S.arity[n]
+                if t is None or "r0" not in S.arity[n].a.reads(t)[0]:
+                    return None
+            elif i.kind in ("bx", "blxr") or i.saves and 0 in i.uses:
+                return None                 # returned or jumped to, a call through a pointer, a push: not a plain use of a result
+            elif 0 not in i.uses:
+                if 0 in i.defs or q.PC in i.defs:
+                    return None             # written before any use, or the caller returns
+                if i.fw or i.fmaybe:
+                    m = q.FULL
+                pc += 4
+                continue
+            first = pc if first is None else min(first, pc)
+            m, pc = off, pc + 4
+    return first
+
+
+def result_read(image, addr):
+    """'image:call>use' of a direct, unconditional ARM call of the function at ADDR after which the caller uses r0 on every path before
+    writing it, or ''. The ABI lets a callee change r0, so such a caller proves that the function returns a value. Conditional calls, tail
+    calls, Thumb callers and calls through a pointer say nothing."""
+    import regcallers
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), 20000))
+    S = regcallers.build()
+    for n, pc, link in sorted(S.sites.get((image.name, addr), ())):
+        if not link or S.progs[n].word(pc) >> 24 != 0xEB:
+            continue
+        span = _span(S, n, pc)
+        if span is None or pc - span[0] in pool_words(S.progs[n].bytes(span[0], span[1] - span[0])):
+            continue
+        at = _reads_after(S, n, pc + 4, span)
+        if at is not None:
+            return "%s:%X>%X" % (n, pc, at)
+    return ""
+
+
+def result_is_address(where):
+    """does a caller load or store through the result of the game's function at WHERE (g6t7754)? Then it is a pointer, never an integer"""
+    import match
+    import regcallers
+    import regequal as q
+    image, addr, _ = match.locate(where)
+    S = regcallers.build()
+    for n, pc, link in S.sites.get((image.name, addr), ()):
+        span = _span(S, n, pc) if link else None
+        if span is None:
+            continue
+        seen, work = set(), [(pc + 4, frozenset([0]))]
+        while work:
+            pc, held = work.pop()
+            while held and (pc, held) not in seen and span[0] <= pc < span[1] and len(seen) < 4000:
+                seen.add((pc, held))
+                i = S.word(n, pc)
+                if i is None:
+                    break
+                if i.mem and i.uses and i.uses[0] in held:
+                    return True
+                if i.kind == "b":
+                    if span[0] <= q.branch_to(pc, i.w) < span[1]:
+                        work.append((q.branch_to(pc, i.w), held))
+                    if i.cond == q.AL:
+                        break
+                elif i.kind in ("bl", "blxr"):
+                    held -= {0, 1, 2, 3, 12, 14}
+                elif i.kind == "bx" or q.PC in i.defs:
+                    if i.cond == q.AL:
+                        break
+                elif i.copy and i.uses[0] in held:
+                    held |= set(i.defs)
+                elif i.cond == q.AL:
+                    held -= set(i.defs)
+                pc += 4
+    return False
+
+
+class Returns:
+    """r0 at every return of one linked body: exits = {offset: (what r0 may be, may it be the untouched entry value)}. What: ('arg', n) the
+    entry value of rn, ('const', v), ('ret', offset) the result of the call there, ('val', offset) anything computed or loaded there,
+    ('junk',) a register a call has destroyed. A join is the union, so one single value is that value on every path. Raises regequal.No"""
+
+    def __init__(self, side, noreturn=frozenset()):
+        import regequal as q
+        self.side = side
+        n = len(side.code) // 4
+        words = struct.unpack_from("<%dI" % n, side.code)
+        body = self.body = q.Body(words, lambda o: not 0 <= q.branch_to(o, words[o // 4]) < 4 * n,
+                                  lambda o: (words[o // 4] - side.base) & 0xFFFFFFFF, side.name)
+        self.calls, self.args, self.based = {}, {}, set()
+        for off, i in body.ins.items():
+            if i.kind == "bl" or i.kind == "b" and body.external(off):
+                # a NOP that ends the game's body is the tail call into the next function (Body made it a branch)
+                self.calls[off] = side.target(side.base + (4 * n if words[off // 4] == NOP else q.branch_to(off, words[off // 4])))
+        self.exits = {}
+        start = {r: frozenset([("arg", r)]) if r < 4 else frozenset([("val", -1)]) for r in range(15)}
+        start["entry"] = frozenset([True])
+        start["float"] = frozenset([("entry",)])        # s0-s15 as one: untouched, as a call left them, or set here
+        states, work = {0: start}, [0]
+        while work:
+            lead = work.pop()
+            st = dict(states[lead])
+            offs, kind, succ, nxt = body.blocks[lead]
+            for off in offs:
+                i = body.ins[off]
+                if off in self.calls:
+                    self.args[off] = tuple(st[r] for r in (0, 1, 2, 3, "float"))     # the last visit sees the union of all paths
+                if i.mem and i.uses and i.uses[0] in st:
+                    self.based |= {v for v in st[i.uses[0]] if v[0] == "arg"}
+                if i.kind == "bl" and i.cond == q.AL and set(self.calls[off]) & noreturn:
+                    kind, succ, nxt = "noreturn", (), None
+                    break
+                for r, v in self.step(q, off, i, st).items():
+                    st[r] = v if i.cond == q.AL else st[r] | v
+            if kind in ("tail", "bxr"):
+                self.exits[offs[-1]] = (frozenset([("ret", offs[-1])]), False)
+            elif kind == "ret":
+                self.exits[offs[-1]] = (st[0], True in st["entry"])
+            for t in tuple(succ) + ((nxt,) if nxt is not None else ()):
+                old = states.get(t)
+                new = st if old is None else {r: old[r] | st[r] for r in st}
+                if new != old:
+                    states[t] = dict(new)
+                    work.append(t)
+
+    @staticmethod
+    def step(q, off, i, st):
+        out = {}
+        if i.kind in ("bl", "blxr"):
+            out = {r: frozenset([("junk",)]) for r in (1, 2, 3, 12, 14)}
+            out[0] = frozenset([("ret", off)])
+            out["float"] = frozenset([("left", off)])
+        elif i.kind not in ("b", "bx") and not (i.copy and i.uses == i.defs):
+            for d in i.defs:
+                if d in st and d != q.SP:
+                    out[d] = frozenset([("val", off)])
+            if i.copy and i.defs[0] in out and i.uses[0] in st and i.uses[0] != q.SP:
+                out[i.defs[0]] = st[i.uses[0]]
+            elif (i.w >> 25) & 7 == 1 and (i.w >> 21) & 15 in (13, 15) and i.defs and i.defs[0] in out:
+                v = ror(i.w & 0xFF, 2 * (i.w >> 8 & 15))
+                out[i.defs[0]] = frozenset([("const", v if (i.w >> 21) & 15 == 13 else ~v & 0xFFFFFFFF)])
+            if any(q.S0 <= d < q.S0 + 16 for d in i.defs):
+                out["float"] = frozenset([("set",)])
+        if 0 in out:
+            out["entry"] = frozenset([False])
+        return out
+
+    def returned(self):
+        return frozenset().union(*(v for v, _ in self.exits.values()))
+
+    def one(self):
+        """the one value every return has, or None"""
+        v = self.returned()
+        return next(iter(v)) if len(v) == 1 else None
+
+    def gives(self):
+        """does every return carry a value the function made: r0 set or a callee's result passed on; r0 never written on some path only
+        when the first argument is what every return has"""
+        v = self.returned()
+        return bool(self.exits) and ("junk",) not in v and (v == {("arg", 0)} or not any(e for _, e in self.exits.values()))
+
+    def same(self, other, reads=None):
+        """is the value of every return of self and of OTHER provably the same: one argument, one constant, or the result of one direct call
+        of the same function, called at one place only on each side with the same arguments. READS(callee) = the argument registers it may
+        read, None = not known or it may read the stack"""
+        return self.equal(self.one(), other, other.one(), reads)
+
+    def equal(self, a, other, b, reads, depth=0):
+        if a is None or b is None or a[0] != b[0] or depth > 4:
+            return False
+        if a[0] in ("arg", "const"):
+            return a == b
+        if a[0] != "ret" or a[1] not in self.calls or b[1] not in other.calls:
+            return False
+        t = set(self.calls[a[1]]) & set(other.calls[b[1]])
+        if not t or not all(sum(bool(t & set(x)) for x in s.calls.values()) == 1 for s in (self, other)):
+            return False
+        need = reads(sorted(t, key=str)[0]) if reads else None
+        if need is None:
+            return False
+        if any(r > 3 for r in need):        # perhaps a float: proven only when neither side sets one and the same functions were called last
+            x, y = ([set(s.calls.get(v[1], ())) if v[0] == "left" else {v[0]} for v in s.args[c[1]][4]] for s, c in ((self, a), (other, b)))
+            if {"set"} in x + y or not all(any(u & v for v in y) for u in x) or not all(any(u & v for u in x) for v in y):
+                return False
+        for r in (r for r in need if r < 4):
+            x, y = self.args[a[1]][r], other.args[b[1]][r]
+            if len(x) != 1 or len(y) != 1 or not self.equal(next(iter(x)), other, next(iter(y)), reads, depth + 1):
+                return False
+        return True
+
+
+NO_VALUE = re.compile(r"C3017W|#(?:117|549|940)(?:-D)?\b|missing return statement|should return a value|used before its value is set")
+
+
+# g6t7754: the only text change the void -> value rule takes: the function's return type, its return statements, and a local that holds the
+# result of the call that is returned. Everything else, comments (flags), directives and whole declarations of others too, is the same.
+_TOKEN = re.compile(r"""(?m:^)[ \t]*\#(?:\\\n|[^\n])*|//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\.?\d(?:[eEpP][+-]|[\w.])*|\w+"""
+                    r"""|<<=|>>=|->\*|\.\.\.|::|->|\+\+|--|&&|\|\||[-+*/%&|^<>=!]=|<<|>>|\S""", re.S)
+_SPEC = {"extern", '"C"', "static", "inline", "virtual", "__inline", "__forceinline", "__softfp"}
+_NOHEAD = {"return", "else", "do", "goto", "case", "new", "delete", "throw", "typedef", "using", "=", "(", ")", ",", "?", "."}
+_WORD32 = {"s32", "u32", "int", "uint", "undefined4", "unsigned", "signed", "unsigned int", "signed int"}
+
+
+def _tokens(text):
+    """the tokens of a draft, white space normalised; None when a line splice outside a directive could hide code"""
+    out = [" ".join(t.split()) if t[0] in "#/ \t" and len(t) > 1 else t for t in _TOKEN.findall(text)]
+    if any(t[0] == "#" and "/*" in t and "*/" not in t for t in out) or re.search(r"\\\n", re.sub(r"(?m)^[ \t]*#(?:\\\n|[^\n])*", "", text)):
+        return None
+    return out
+
+
+def _close(t, k):
+    """the index of the bracket that closes t[k], or None"""
+    a, d = t[k], 0
+    b = {"(": ")", "{": "}"}[a]
+    for n in range(k, len(t)):
+        d += (t[n] == a) - (t[n] == b)
+        if not d:
+            return n
+    return None
+
+
+def _heads(t, name):
+    """every declaration and definition of the function NAME in the tokens: (start of its head, specifiers, type, '(', ')', is it a definition)"""
+    out = []
+    for k in range(1, len(t) - 1):
+        if t[k] != name or t[k + 1] != "(":
+            continue
+        end = _close(t, k + 1)
+        if end is None or end + 1 >= len(t) or t[end + 1] not in "{;":
+            continue
+        a = k
+        while a and t[a - 1] not in ("{", "}", ";", ":") and t[a - 1][0] != "#" and t[a - 1][:2] not in ("//", "/*"):
+            a -= 1
+        head = t[a:k]
+        while len(head) > 1 and head[-1] == "::":
+            head = head[:-2]
+        if any(x not in _SPEC for x in head) and not _NOHEAD & set(head):
+            out.append((a, [x for x in head if x in _SPEC], [x for x in head if x not in _SPEC], k + 1, end, t[end + 1] == "{"))
+    return out
+
+
+def _plain(sym):
+    """the name a function has in the source, from its symbol"""
+    last, k = sym, 2
+    while (sym or "").startswith("_Z"):
+        m = re.match(r"[NK]*(\d+)", sym[k:])
+        if not m:
+            break
+        k += m.end()
+        last = sym[k:k + int(m.group(1))]
+        k += int(m.group(1))
+        if sym[2] != "N":
+            break
+    return last
+
+
+_SHARED = []
+
+
+def _shared():
+    """the tokens of the shared headers, one list"""
+    if not _SHARED:
+        _SHARED.append([x for f in sorted((HERE.parent.parent / "include").rglob("*.h")) for x in _tokens(f.read_text(encoding="utf-8", errors="replace")) or ()])
+    return _SHARED[0]
+
+
+def _typedefs(t, name):
+    out = []
+    for k in range(len(t)):
+        if t[k] == name and t[k + 1:k + 2] == [";"]:
+            a = k
+            while a and t[a - 1] not in ("{", "}", ";"):
+                a -= 1
+            if t[a:a + 1] == ["typedef"]:
+                out.append(t[a + 1:k])
+    return out
+
+
+def _resolve(ty, t, depth=0):
+    """(type with its typedefs resolved, 'ptr' / 'word' (a 32-bit integer) / None = narrower, wider, by value or not known)"""
+    if depth > 8 or any(re.match(r"#\s*define\s+%s\b" % re.escape(x), d) for d in t if d[0] == "#" for x in ty if x[0] not in "*&"):
+        return ty, None
+    base = [x for x in ty if x not in ("*", "&", "const", "volatile")]
+    if len(base) == 1:
+        td = _typedefs(t, base[0])
+        if not td and base[0] not in _WORD32 and not {"*", "&"} & set(ty):
+            td = _typedefs(_shared(), base[0])
+        if td:
+            if any(x != td[0] for x in td) or "(" in td[0]:
+                return ty, None
+            k = ty.index(base[0])
+            return _resolve(ty[:k] + td[0] + ty[k + 1:], t, depth + 1)
+    if {"*", "&"} & set(ty):
+        return ty, "ptr"
+    return ty, "word" if " ".join(base) in _WORD32 else None
+
+
+def _params(t, a, b):
+    """{name: (index, type)} of the parameter list t[a] = '(' .. t[b] = ')'"""
+    out, cur, d, n = {}, [], 0, 0
+    for x in t[a + 1:b] + [","]:
+        d += (x in "(<[") - (x in ")>]")
+        if x == "," and not d:
+            if len(cur) > 1 and re.match(r"[A-Za-z_]\w*$", cur[-1]) and not {"(", "[", "="} & set(cur):
+                out[cur[-1]] = (n, cur[:-1])
+            cur, n = [], n + 1
+        else:
+            cur.append(x)
+    return out
+
+
+def result_type(text, sym):
+    """(kind, resolved type, {parameter: (index, kind)}) of the draft's one definition of SYM, or None; kinds as in _resolve"""
+    t = _tokens(text)
+    d = [h for h in _heads(t or [], _plain(sym)) if h[5]]
+    if len(d) != 1:
+        return None
+    ty, kind = _resolve(d[0][2], t)
+    return kind, ty, {n: (k, _resolve(p, t)[1]) for n, (k, p) in _params(t, d[0][3], d[0][4]).items()}
+
+
+_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]|\?\?/|//[^\n]*\\[ \t]*(?:\n|$)")
+_NOTE = re.compile(r"(?m:^)[ \t]*\#(?:\\\n|[^\n])*|//[^\n]*|/\*.*?\*/", re.S)
+
+
+def _raw_rest(text, name, ty, held):
+    """g6t7833: the raw lines of TEXT without the return statements, the return type at NAME's heads (read as void) and the holding of the
+    returned result; all else, indentation and blank lines too, stays as it is written"""
+    t = r"\s*".join(map(re.escape, ty))
+    out = []
+    for line in text.split("\n"):
+        if line.lstrip()[:1] == "#" or line.lstrip()[:2] in ("//", "/*"):
+            out.append(line)
+            continue
+        m = re.search(r"//|/\*", line)
+        code, note = (line[:m.start()], line[m.start():]) if m else (line, "")
+        c = re.sub(r"(?<!\w)%s\s*(?=(?:\w+::)*%s\s*\()" % (t, re.escape(name)), "void ", code)
+        c = re.sub(r"\bvoid\s+(?=(?:\w+::)*%s\s*\()" % re.escape(name), "void ", c)
+        if held:
+            c = re.sub(r"(?<!\w)%s\s*%s\s*=\s*" % (t, re.escape(held)), "", c)
+        r = re.sub(r"\breturn(?:\s+\w+)?\s*;", "", c)
+        r = re.sub(r"\breturn\s+", "", r)
+        if r != c and not (r + note).strip():
+            continue
+        out.append(r + note)
+    return out
+
+
+def only_return(sym, kept, text, own=None):
+    """"" when TEXT is the void draft KEPT with nothing changed but SYM's return type, its return statements and the holding of the returned
+    call's result, else what differs. What is returned: a parameter, or the result of a direct call the kept draft makes there, declared
+    with exactly the type returned (typedefs resolved): a pointer or a 32-bit integer, never a cast. OWN(callee's name) gives the kind
+    of the callee's own draft ('ptr' / 'word' / other) or None when there is none."""
+    if _CONTROL.search(text):
+        return "a control character, trigraph or spliced comment"
+    K, N, name = _tokens(kept), _tokens(text), _plain(sym)
+    if K is None or N is None or not name:
+        return "a line splice"
+    hk, hn = _heads(K, name), _heads(N, name)
+    if len(hk) != len(hn) or sum(h[5] for h in hk) != 1 or [h[5] for h in hk] != [h[5] for h in hn]:
+        return "declarations of the function"
+    ty = hn[0][2]
+    if any(h[2] != ["void"] for h in hk) or any(h[2] != ty for h in hn) or any(a[1] != b[1] for a, b in zip(hk, hn)):
+        return "the function's declaration"
+    rty, kind = _resolve(ty, N)
+    if kind is None:
+        return "the result is no pointer and no 32-bit integer: %s" % " ".join(ty)
+
+    def parts(t, heads):
+        """the text around the return types and the body: [token lists], body"""
+        out, at, body = [], 0, None
+        for a, spec, _, p, q, isdef in heads:
+            out.append(t[at:a] + spec + t[p - 1:q + 1])
+            at = q + 1
+            if isdef:
+                end = _close(t, at)
+                if end is None:
+                    return None, None
+                body, at = t[at + 1:end], end
+        return out + [t[at:]], body
+    (ak, k), (an, n) = parts(K, hk), parts(N, hn)
+    if k is None or n is None or ak != an:
+        return "text outside the function's body"
+    d = next(h for h in hn if h[5])
+    params, held, i, j, returns = _params(N, d[3], d[4]), None, 0, 0, []
+
+    def call(e):
+        """is E one direct call of a function whose own result has the type returned?"""
+        if len(e) < 3 or not re.match(r"[A-Za-z_]\w*$", e[0]) or e[1] != "(" or _close(e, 1) != len(e) - 1:
+            return "no direct call is returned"
+        heads = _heads(N, e[0]) or _heads(_shared(), e[0])
+        if not heads or any(_resolve(h[2], N)[0] != rty for h in heads):
+            return "the result of %s has another type" % e[0]
+        o = own(e[0]) if own else None
+        return "the own draft of %s has another result" % e[0] if o is not None and o != kind else ""
+
+    def holds(x):
+        """is X a local of the kept draft, of the type returned, that is set once, to the result of a direct call?"""
+        decl = []
+        for m in range(1, len(k) - 1):
+            if k[m] == x and k[m + 1] in (";", "=", ","):
+                a = m
+                while a and k[a - 1] not in ("{", "}", ";", ")"):
+                    a -= 1
+                if m > a and all(re.match(r"\w+$|[*&]$|::$", y) for y in k[a:m]) and k[a] not in ("*", "&", "return"):
+                    decl.append(k[a:m])
+        through = {m for m in range(2, len(k)) if k[m - 1] == "*" and k[m - 2] in ("{", "}", ";", ")")}        # *x = ..: a store through it
+        sets = [m for m in range(len(k) - 1) if k[m] == x and m not in through and (re.match(r"[^=!<>]*=$|<<=|>>=|\+\+|--", k[m + 1]) or m and k[m - 1] in ("++", "--", "&"))]
+        if len(decl) != 1 or _resolve(decl[0], N)[0] != rty or len(sets) != 1 or k[sets[0] + 1] != "=" or k[sets[0] - 1] == "&" or ";" not in k[sets[0]:]:
+            return "%s is no parameter and no held result" % x
+        return call(k[sets[0] + 2:k.index(";", sets[0])])
+
+    def leaves(i):
+        """the index after the 'return;' at k[i], or the end of the body; None = the kept draft goes on there"""
+        return i + 2 if k[i:i + 2] == ["return", ";"] else i if i == len(k) else None
+    while j < len(n):
+        if n[j] == "return":
+            if ";" not in n[j:]:
+                return "a return statement"
+            e = n[j + 1:n.index(";", j)]
+            j += len(e) + 2
+            if len(e) == 1 and e[0] in params and e[0] != held:
+                if _resolve(params[e[0]][1], N)[0] != rty:
+                    return "%s has another type" % e[0]
+            elif len(e) == 1 and e[0] != held:
+                why = holds(e[0])
+                if why:
+                    return why
+            elif len(e) != 1:
+                why = call(e)
+                if why:
+                    return why
+                if k[i:i + len(e) + 1] != e + [";"]:
+                    return "another call"
+                i += len(e) + 1
+            i = leaves(i)
+            if i is None or i == len(k) and j != len(n):
+                return "the kept draft does not return there"
+            returns.append(e)
+        elif i < len(k) and k[i] == n[j]:
+            if k[i] == "return":
+                return "a return statement"
+            i, j = i + 1, j + 1
+        else:
+            m = j + len(ty)
+            if held or n[j:m] != ty or n[m + 1:m + 2] != ["="] or not re.match(r"[A-Za-z_]\w*$", n[m]) or n[m] in K or ";" not in n[m:]:
+                return "the body: %s" % " ".join(n[max(0, j - 3):j + 6])
+            held, e = n[m], n[m + 2:n.index(";", m)]
+            why = call(e)
+            if why or k[i:i + len(e) + 1] != e + [";"]:
+                return why or "another call"
+            i, j = i + len(e) + 1, m + len(e) + 3
+    if i != len(k) or not returns or held and [held] not in returns:
+        return "the body's end"
+    if _NOTE.findall(kept) != _NOTE.findall(text):
+        return "a comment or directive is written differently"
+    if _raw_rest(kept, name, ty, held) != _raw_rest(text, name, ty, held):
+        return "a line outside the return statements is written differently"
+    return ""
+
+
+def _callee_reads(where):
+    """at -> the argument registers the function at AT, called in the image of WHERE, may read; None = not known, or perhaps the stack too"""
+    import match
+    import regcallers
+    import regequal as q
+    image, S = match.locate(where)[0], regcallers.build()
+    C = q.Callees(image)
+
+    def reads(at):
+        need, p = C(at), S.place(image.name, at) if isinstance(at, int) else None
+        if need is None or p is None or C.stack(at):
+            return None
+        return {r for r in need if S.may_read(p, r)}
+    return reads
+
+
+def same_result(where, text, runs=32):
+    """(is r0 at every return of the draft TEXT the game's, how it was shown or why not). Shown = one and the same value at every return
+    (Returns.same), or a whole-body run that is equal or weak with r0 compared (check_text). A draft of which the compiler says that a
+    path returns nothing or an unset local has no result, whatever is left in r0."""
+    import regequal as q
+    with tempfile.TemporaryDirectory(prefix="bh-") as td:
+        sides = {}
+        res = check_text(where, text, td, runs=runs, sides=sides)
+    if not sides:
+        return False, "%s %s" % (res["kind"], res["detail"])
+    m = NO_VALUE.search(sides["log"] or "")
+    if m:
+        return False, "the compiler warns: %s" % m.group(0)
+    if is_void(text, sides["sym"]):
+        return False, "void"
+    ty = result_type(text, sides["sym"])
+    if ty is None or ty[0] is None:
+        return False, "the result is no pointer and no 32-bit integer"
+    try:
+        g = Returns(sides["game"], sides["game"].noreturn)
+        if not g.gives():
+            return False, "the game does not set r0 on every path"
+        o = Returns(sides["ours"], sides["game"].noreturn)
+        if ty[0] == "word":
+            back = {v[1] for v in g.returned() if v[0] == "arg"}
+            if any(("arg", n) in g.based for n in back) or any(k in back and p != "word" for k, p in ty[2].values()) or result_is_address(where):
+                return False, "a pointer returned as an integer"
+        if g.same(o, _callee_reads(where)):
+            return True, "r0 is %s" % g.one()[0]
+        why = "returns %s / %s" % (sorted(g.returned()), sorted(o.returned()))
+    except q.No as e:
+        return False, "%s %s" % (e.reason, e.detail)
+    # weak = something was not comparable, for a call its arguments on the stack: no proof for a call's result (g6t7754: 0 for 1 there passed)
+    if res["status"] == "equal" or res["status"] == "weak" and not any(v[0] == "ret" for v in g.returned()):
+        return True, "behave %s" % res["status"]
+    return False, "behave %s %s; %s" % (res["status"], res["kind"], why[:160])
 
 
 COLS = ["where", "status", "kind", "run", "detail", "cov_g", "cov_o", "flags", "runs", "aborted", "t", "key", "v", "at"]

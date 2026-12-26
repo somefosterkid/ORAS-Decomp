@@ -10,7 +10,8 @@ class NwNames810(unittest.TestCase):
         nn = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(nn)
         text, rows, why = nn.render()
-        self.assertIn("typedef ::Unk_main_vtable_005DC048 TextBox;", text)     # RTTI nw::lyt::TextBox
+        self.assertIn("typedef ::Unk_main_vtable_005DBFBC Picture;", text)     # RTTI nw::lyt::Picture
+        self.assertEqual(why.get("nw::lyt::TextBox"), "hand header")           # include/nw/lyt/TextBox.h defines it
         self.assertEqual(why.get("nw::lyt::Pane"), "hand header")              # include/nw/lyt/Pane.h defines it
         self.assertNotIn(" Pane;", text)
         self.assertTrue(all(w in ("hand header", "nested class", "no header", "name") for w in why.values()))

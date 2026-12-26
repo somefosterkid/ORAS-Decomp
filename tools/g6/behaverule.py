@@ -113,7 +113,9 @@ def lookup(where, text):
                                        # callee, and a stack object in a register the callee never reads was compared
                                        or (_v(r) < 6 and r.get("status") == "unequal" and r.get("kind") in ("callargs", "stackobj"))
                                        # before behave v7 the globals a draft of the executable defines had no address
-                                       or (_v(r) < 7 and r.get("status") == "unequal" and ":" not in where and defines_data(text))) else r
+                                       or (_v(r) < 7 and r.get("status") == "unequal" and ":" not in where and defines_data(text))
+                                       # before behave v8 our call of a one-instruction getter the linker inlines was an extra call
+                                       or (_v(r) < 8 and r.get("status") == "unequal" and r.get("kind") in ("calltarget", "calls"))) else r
             for r in (a, b)]
     if a is not None and b is not None and _v(b) > _v(a):
         return b        # g6t993: a re-check under a newer behave VERSION wins over the bulk run's older row

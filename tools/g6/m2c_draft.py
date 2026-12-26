@@ -1385,7 +1385,7 @@ def _m2c_job(job):
         try:
             with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                 rc = mm.run(mm.parse_flags(argv + [str(p)]))
-        except (Exception, RecursionError) as e:      # m2c's own failures: counted, not fatal
+        except (Exception, SystemExit) as e:      # m2c's own failures: counted, not fatal (g6t2906: argparse's exit ended the worker and the pool waited for ever)
             return key, 1, "m2c exception: %s" % (str(e).splitlines()[0][:80] if str(e) else type(e).__name__)
         return key, rc, out.getvalue() if rc == 0 else (err.getvalue() + out.getvalue())
     finally:

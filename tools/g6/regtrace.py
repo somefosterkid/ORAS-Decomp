@@ -440,7 +440,8 @@ def candidates(text, sym, cap=80, seed=0):
         nb = lines[k:e]
         for ty, nm, alias in sel:
             nb = [re.sub(r"\b%s\b" % re.escape(nm), alias, b) for b in nb]
-        add("alias2", lines[:k] + ["  %s %s = %s;" % (ty, alias, nm) for ty, nm, alias in sel] + nb + lines[e:])
+        if not any(re.search(r"\b%s\b" % re.escape(al), text) for _, _, al in sel):   # g6t8106: declared twice
+            add("alias2", lines[:k] + ["  %s %s = %s;" % (ty, alias, nm) for ty, nm, alias in sel] + nb + lines[e:])
     # a second local that takes over a local after its first assignment: v = e;  ->  v = e; T v_l = v; (later uses read v_l)
     for d in decls[:10]:
         m = re.match(r"^([ \t]+)(.*?[\s\*])([A-Za-z_]\w*);[ \t]*$", d)
@@ -958,7 +959,6 @@ COLS = ["where", "base", "regonly", "consistent", "cls", "ncand", "best", "kind"
 
 
 def run_pool(jobs, njobs):
-    import multiprocessing as mp
     import poolsize
     try:
         cap = poolsize.workers(300, items=len(jobs))
@@ -966,9 +966,8 @@ def run_pool(jobs, njobs):
     except Exception:       # noqa
         njobs = min(njobs, 4)
     out = []
-    with mp.Pool(max(1, njobs), maxtasksperchild=40) as pool:
-        for r in pool.imap_unordered(work, jobs):
-            out.append(r)
+    for r in poolsize.imap(work, jobs, max(1, njobs), 40):
+        out.append(r)
     return sorted(out, key=lambda r: r["where"])
 
 

@@ -794,6 +794,8 @@ def repair(fs, rounds=6, log=None):
                 if c:
                     ed += _retype_return("\n".join(lines), lines, c.group(1), "void *")
             for m in re.finditer(r'^"[^"]+", line (\d+): Error:\s+#(167|513|144|42): ([^\n]*)', lg, re.M) if FREE else ():
+                if int(m.group(1)) > len(lines):      # g6t2590: the message names a line of a header
+                    continue
                 s = lines[int(m.group(1)) - 1]     # g6t1319: the landed source's own word access holds the pointer; an int * null
                 if m.group(2) == "42":
                     new = re.sub(r"\((?:int|s32|u32|uint) \*\)0x0\b", "0", s)

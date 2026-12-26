@@ -3,7 +3,7 @@ drafters (autoport.py flow pass, m2c_draft.py): each edit is text -> text; varia
 a draft, to be judged next to the plain draft (the best verdict wins, so a matched draft stays matched)."""
 import re
 
-RET_CMP = re.compile(r"\breturn\s+(\(?[^;?]*?(?:==|!=|<=|>=|<|>)[^;?]*?\)?)\s*;")
+RET_CMP = re.compile(r"\breturn\s+(\(?[^;?]*?(?:==|!=|<=|>=|(?<!<)<(?!<)|(?<![->])>(?!>))[^;?]*?\)?)\s*;")
 
 
 INVERSE = {"==": "!=", "!=": "==", "<": ">=", ">=": "<", ">": "<=", "<=": ">"}

@@ -4,14 +4,14 @@
 A caller drops a request (its branch list) in $G6_LOGS/mergeq/ and blocks for its own verdict. Whoever
 gets logs/merge.lock becomes the leader: it takes ALL pending requests, merges every branch onto oras one
 by one (3-way, conflicts DROP), runs the full gate ONCE on the combined result and, on failure, bisects
-(halves; the first half is settled before the second goes on top) down to the bad branch. Each branch gets
+(suspects() last, else halves; the first part is settled before the second goes on top) down to the bad branch. Each branch gets
 a KEEP/DROP line, same format as the old merge.sh (the caller prints the lines of its own request, exit 0
 when all kept). The redraft runs once per batch. --dry-run (or G6_NO_BATCH=1) uses merge_serial.sh.
 Env: G6_ROOT G6_REPO G6_LOGS, G6_GATE (gate command, default tools/g6/gate.sh), G6_NO_REDRAFT."""
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
-import fcntl, os, subprocess, sys, time, glob, uuid, shlex, importlib.util
+import fcntl, os, re, subprocess, sys, time, glob, uuid, shlex, importlib.util
 
 R = os.environ.get("G6_ROOT", f"{_G6_ROOT}")
 REPO = os.environ.get("G6_REPO", R + "/oras")
@@ -86,6 +86,102 @@ def judge_review(b):
         return "judge review check failed: %s: %s" % (type(e).__name__, str(e)[-300:])
 
 
+INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.M)
+NAMED = re.compile(r"(?<![\w./-])(?:src|include|tools|config)/[\w./+-]*?\.(?:cpp|c|h|hpp|inc|py|sh|csv|tsv|json|txt)(?![\w/])")
+EVERY_LANDING = {"matched.csv", "carry.tsv", "carry_fail.tsv", "carry_why.tsv", "imports.csv", "scope.tsv", "scope.key"}   # config/: names no suspect
+
+
+def read(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def row_sources(rows, base):
+    """the sources of the ledger rows {(version, where)}: matched.csv at the base and merged, plus the carry_fail.tsv the gate just wrote"""
+    out = set()
+    for v in {v for v, _ in rows}:
+        places = {w for x, w in rows if x == v}
+        rel = "config/%s/matched.csv" % v
+        for text in (git("show", "%s:%s" % (base, rel)).stdout, git("show", "HEAD:" + rel).stdout):
+            out |= {c[2] for c in (l.split(",") for l in text.splitlines()) if len(c) > 2 and c[0] in places}
+        out |= {c[2] for c in (l.split("\t") for l in read("%s/config/%s/carry_fail.tsv" % (WORK, v)).splitlines()) if len(c) > 2 and c[0] in places}
+    return out
+
+
+def stale_rows(base):
+    """matched.csv rows (as-v1.4, the hand-kept ledger) at HEAD whose source HEAD deleted since base and that no other row of the
+    same place replaces: the full gate would lose each. Any trouble here = none: the full gate decides, as without this check"""
+    try:
+        gone = set(git("diff", "--no-renames", "--diff-filter=D", "--name-only", base, "HEAD", "--", "src").stdout.splitlines())
+        if not gone:
+            return []
+        rows = [c for c in (l.split(",") for l in git("show", "HEAD:config/as-v1.4/matched.csv").stdout.splitlines()) if len(c) > 2]
+        held = {c[0] for c in rows if c[2] not in gone}
+        return ["%s %s" % (c[0], c[2]) for c in rows if c[2] in gone and c[0] not in held]
+    except Exception:
+        return []
+
+
+def test_files(name):
+    """a failed tool test: the test and the tool modules it loads (gate.tool_refs)"""
+    spec = importlib.util.spec_from_file_location("mergeq_gate", HERE + "/gate.py")
+    g = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(g)
+    tools = {f[len(WORK) + 1:] for d in ("tools", "tools/g6") for f in glob.glob("%s/%s/*.py" % (WORK, d))}
+    stem = {os.path.basename(f)[:-3] for f in tools}
+    out = set()
+    for t in tools:
+        if os.path.basename(t) == name:
+            refs = g.tool_refs(g.Path(WORK) / t, stem, True)
+            out |= {t} | {f for f in tools if os.path.basename(f)[:-3] in refs}
+    return out
+
+
+def with_includes(files):
+    """files plus every header they include, directly or not, in the merged tree"""
+    seen, todo = set(), list(files)
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.add(f)
+        for inc in INCLUDE.findall(read("%s/%s" % (WORK, f))):
+            for d in (os.path.dirname(f), "include"):
+                c = os.path.normpath(os.path.join(d, inc))
+                if os.path.isfile("%s/%s" % (WORK, c)):
+                    todo.append(c)
+                    break
+    return seen
+
+
+def suspects(names, base, out):
+    """g6t3988: the branches to gate LAST after a failed batch: their diff touches a file the FAIL lines name, or a header of it.
+    Only the order of the splits depends on this (every KEEP still needs its own passing gate), so [] (= halves) when nothing or
+    everything is suspect, or on any error. Call it while HEAD is still the merged tree."""
+    try:
+        files, tests, rows = set(), set(), set()
+        for line in out.splitlines():
+            if not line.startswith("FAIL "):
+                continue
+            line = line.replace(WORK + "/", "")
+            files |= {p for p in NAMED.findall(line) if not (p.startswith("config/") and os.path.basename(p) in EVERY_LANDING)}
+            m = re.match(r"FAIL (as-rev2|or-rev2): (?:lost ([^,]+),|new row (\S+) |new (\S+) )", line)
+            if m:
+                rows.add((m[1], m[2] or m[3] or m[4]))
+            m = re.match(r"FAIL tool test (\w+\.py):", line)
+            if m:
+                tests |= test_files(m[1])
+        named = with_includes(files | row_sources(rows, base)) | tests
+        sus = [b for b in names if named & set(git("diff", "--name-only", "--no-renames", "%s...%s" % (base, b)).stdout.splitlines())]
+        return sus if len(sus) < len(names) else []
+    except Exception as e:
+        print("mergeq: no suspects (%s: %s)" % (type(e).__name__, str(e)[-200:]), flush=True)
+        return []
+
+
 class Batch:
     def __init__(self, log):
         self.log = log; self.verdict = {}
@@ -100,8 +196,14 @@ class Batch:
         why = judge_review(b)
         if why:
             return why
+        base = head()
         if git("merge", "-q", "--no-ff", "--no-edit", "-m", "Merge %s into oras" % b, b).returncode:
             git("merge", "--abort"); return "conflicts"
+        stale = stale_rows(base)
+        if stale:
+            git(*UNDO, base)
+            return ("%d ledger row(s) name a source this branch deleted (%s): run tools/g6/record.py on the files that hold them now, "
+                    "tools/g6/ledgermoves.py --write, commit config, queue again" % (len(stale), "; ".join(stale[:4])))
         return None
 
     def settle(self, bs):
@@ -128,13 +230,18 @@ class Batch:
             return
         self.say("\n".join(out.splitlines()[-8:]))
         why = [l[:200] for l in out.splitlines() if l.startswith(("FAIL ", "Traceback"))][:4] or out.splitlines()[-3:]
+        sus = suspects([b for b, _ in merged], base, out) if len(merged) > 1 else []
         git(*UNDO, base)
         if len(merged) == 1:
             b = merged[0][0]; self.verdict[b] = "\n".join(["DROP %s: gate failed (%.1f s)" % (b, w)] + ["  " + l for l in why])
             self.say(self.verdict[b]); return
         names = [b for b, _ in merged]; h = len(names) // 2
-        self.say("bisect: %s | %s" % (" ".join(names[:h]), " ".join(names[h:])))
-        self.settle(names[:h]); self.settle(names[h:])
+        first, last = names[:h], names[h:]
+        if sus:
+            first, last = [b for b in names if b not in sus], sus
+            self.say("suspects (the failure names their files): %s" % " ".join(sus))
+        self.say("bisect: %s | %s" % (" ".join(first), " ".join(last)))
+        self.settle(first); self.settle(last)
 
 
 def pending():

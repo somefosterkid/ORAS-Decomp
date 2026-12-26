@@ -8,6 +8,8 @@
             or the loads, it uses (DllBattle:0x00078968, 0x0044F360)
   vectemp   Vec3 v; v = (a, b, c); f(.., &v)                       -> f(.., Vec3Init(a, b, c)), the parameter const Vec3 & (DllField:0x000E36F4)
   boolbit   if (((x & K) >> N) == 0)                               -> bool on = (x & K) >> N; if (!on)  (0x003B2C1C and 12 alike)
+  wordval   two to four neighbouring words of one object, stored one by one -> one value of Unk_Words<N> that an inline function returns
+            (built from the values, or copied from the words of another object): the pair comes in r0, r1 (DllWazaOmoidashi:0x00001230)
 
 Each variant is (score, kind, label, new text of the draft); structsearch.Row.lands compiles the best ones. pool() reads the helpers of a tree once."""
 import re
@@ -19,7 +21,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import srctree      # noqa: E402
 
-KINDS = ("helper", "outline", "vectemp", "boolbit")
+KINDS = ("helper", "outline", "vectemp", "boolbit", "wordval")
 FUNC = re.compile(r"(?:^|(?<=[\n;}:]))[ \t]*((?:(?:static|inline|__forceinline)\s+)*)((?:const\s+)?[A-Za-z_][\w:]*(?:\s*<[^<>;{}]*>)?(?:\s*[*&]+\s*|\s+))"
                   r"([A-Za-z_]\w*)\s*\(([^(){};]*)\)\s*(?:const\s*)?\{([^{}]*)\}")
 CLASS = re.compile(r"\b(?:class|struct)\s+([A-Za-z_]\w*)\s*(?::[^;{}()]*)?\{")
@@ -491,6 +493,37 @@ def vectemp(S, hot, text):
             yield 0.4, "%s@%s" % (v, f), edits + [(n, n + 1, new)], []
 
 
+M2CWORD = re.compile(r"(?:\((?:s32|u32|f32|int|uint|undefined4)\)\s*)*M2C_FIELD\((.+),\s*(?:s32|u32|f32|int|uint|undefined4)\s*\*,\s*(0x[0-9A-Fa-f]+|\d+)\)$")
+
+
+def wordval(S, hot, text):
+    """a run of word stores -> one struct value, made or copied by an inline function that returns it"""
+    import sourcemoves
+    for run in sourcemoves.wordruns(S):
+        a, b, n = run[0][0].a, run[-1][0].b, len(run)
+        if n > 4 or not hot(a, b):
+            continue
+        row = sorted(run, key=lambda q: q[3][1])
+        to, frm = [M2CWORD.match(q[1]) for q in row], [M2CWORD.match(q[2]) for q in row]
+        if not all(to):
+            continue
+        t = "Unk_Words<%d>" % n
+        dest = "M2C_FIELD(%s, %s *, 0x%X)" % (to[0].group(1), t, int(to[0].group(2), 0))
+        inc = ['#include "Unk_Words.h"']
+        if all(frm) and len({x.group(1) for x in frm}) == 1 and [int(x.group(2), 0) - int(frm[0].group(2), 0) for x in frm] == list(range(0, 4 * n, 4)):
+            src = "M2C_FIELD(%s, %s *, 0x%X)" % (frm[0].group(1), t, int(frm[0].group(2), 0))
+            name = fresh(text, "WordsAt")
+            yield 0.3, "copied:%d" % n, [(a, b, "%s = %s(%s);" % (dest, name, src))], inc + ["static __forceinline %s %s(const %s &from) { return from; }" % (t, name, t)]
+            yield 0.3, "assigned:%d" % n, [(a, b, "%s = %s;" % (dest, src))], inc
+            continue
+        ts = [q[3][2] for q in row]
+        if any(x not in ("s32", "u32", "int", "uint", "undefined4") for x in ts):
+            continue
+        name = fresh(text, "MakeWords")
+        yield 0.3, "made:%d" % n, [(a, b, "%s = %s(%s);" % (dest, name, ", ".join(q[2] for q in row)))], inc + [
+            "static __forceinline %s %s(%s) { %s made; %s return made; }" % (t, name, ", ".join("s32 v%d" % k for k in range(n)), t, " ".join("made.w[%d] = v%d;" % (k, k) for k in range(n)))]
+
+
 def place(text, head, add):
     """text with the lines added: includes behind the last include, prototypes changed where they stand, helpers before the function"""
     line = text.split("\n")
@@ -516,7 +549,7 @@ def texts(row, st, only=(), ids=None, skip=()):
     have = {h.defn for h in hs}
     hs += [h for d in ids or () if "{" in d and d not in have for h in read(d, None)] if "helper" in use else []
     out = []
-    find = dict(helper=lambda: calls(S, hs, hot, text), outline=lambda: outline(S, hot, text), vectemp=lambda: vectemp(S, hot, text), boolbit=lambda: boolbit(S, hot, text))
+    find = dict(helper=lambda: calls(S, hs, hot, text), outline=lambda: outline(S, hot, text), vectemp=lambda: vectemp(S, hot, text), boolbit=lambda: boolbit(S, hot, text), wordval=lambda: wordval(S, hot, text))
     for kind in use:
         for score, label, edits, add in find[kind]():
             body = S.edits_(edits)

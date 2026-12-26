@@ -320,7 +320,7 @@ def flag_check(where, brow):
     items = [(w, m.group(2))]
     cur = config.flagset_of(src) or "default"
     jobs, names = [], []
-    for name in ["default", *config.FLAGSETS]:     # g6t294: "default" too, for a draft that carries a //@flags line
+    for name in ["default", *(n for n in config.FLAGSETS if n not in config.NOT_IN_GAME)]:     # g6t294: "default" too, for a draft that carries a //@flags line
         if name == cur:
             continue
         if name == "default":

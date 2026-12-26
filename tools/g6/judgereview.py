@@ -25,7 +25,8 @@ import hashlib, os, re, subprocess, sys
 JUDGING = re.compile(r"""^(?:
       tools/(?:g6/)?(?:gamemeaning|bestof|honest|honesty|calltax|regfix|aligned|match|functable|tablestore|behave|behaverule
                       |rankkey|keptbroke|gate|mergeq|hand_judge|datamap|remap|judgereview
-                      |carry|regrule|nopkeep|meaning|setflow|difftax|objcache|leakscan|tablecheck|localtype)\.py
+                      |gotoclean|flowast|carry|regrule|nopkeep|meaning|setflow|difftax|objcache|leakscan|tablecheck|localtype
+                      |importmap|ccserver|ccbatch|regequal|regcallers|samesrc)\.py
     | tools/g6/(?:gate\.sh|merge\.sh|merge_serial\.sh|gate_tests_skip\.txt)
     | config/(?:[^/]+/)?scope\.tsv
     | config/[^/]+/(?:functions\.csv|datamap\.csv|map\.csv|remap[^/]*)
