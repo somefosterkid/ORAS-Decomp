@@ -31,7 +31,9 @@ struct Unk_main_IdObject {
     u32 m_70;
     u8 m_74[0x14];
     u32 m_88;
-    u8 m_8c[0x40];
+    u8 m_8c[0xc3 - 0x8c];
+    u8 m_c3;            // 0x00440310: 0 = in use (guess)
+    u8 m_c4[0xcc - 0xc4];
     u8 *m_link;         // +0xcc
 };
 struct Unk_main_IdBucket {
