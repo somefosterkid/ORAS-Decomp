@@ -19,8 +19,9 @@ struct Unk_main_Heap;
 extern "C" void *sub_DllPCMenu_000002F8(u32 size, Unk_main_Heap *heap);
 extern "C" void sub_DllPCMenu_00000330(Unk_DllPCMenu_vtable_00003438 *self);
 extern "C" u32 sub_DllPCMenu_00000338();
-extern "C" void sub_DllPCMenu_00000340(u32 a0, s32 a1);
-extern "C" void sub_DllPCMenu_00000348(s32 a0, s32 a1);
+struct Unk_main_vtable_005DE60C;
+extern "C" void sub_DllPCMenu_00000340(u32 a0, Unk_main_vtable_005DE60C *a1);
+extern "C" void sub_DllPCMenu_00000348(Unk_main_vtable_005DE60C *a0, Unk_main_vtable_005DE60C *a1);
 extern "C" void sub_DllPCMenu_00002424(Unk_DllPCMenu_vtable_00003438 *self, Unk_main_vtable_005DD490 *heaps);
 class Unk_DllPCMenu_vtable_00003438 {
 public:

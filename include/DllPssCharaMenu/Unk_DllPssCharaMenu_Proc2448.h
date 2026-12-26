@@ -25,7 +25,7 @@ struct Unk_DllPssCharaMenu_Proc2448 : public Unk_DllPssCharaMenu_vtable_000042F4
     Unk_DllPssCharaMenu_Param2448 *m_param;       // +0x4
     u32 m_8;
     Unk_DllPssCharaMenu_vtable_000042F4 *m_view;  // +0xc
-    Unk_Obj361208 m_10;                           // +0x10
+    Unk_main_vtable_005DD490 m_10;                           // +0x10
     u32 m_28;
     void *m_2c;                                   // +0x2c
     u32 m_30;
