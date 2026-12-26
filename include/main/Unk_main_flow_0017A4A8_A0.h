@@ -5,10 +5,23 @@
 
 // g6t272 typeclus.py: the argument class of 4 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 39B740/0 17A4A8/0 39E9E4/0 4B9B70/0
+struct Mtx34;
+
+// what m_C points at: slot 5 gives its matrix
+class Unk_main_MtxSource_004B9D74 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual const Mtx34 *vf5();
+};
+
 struct Unk_main_flow_0017A4A8_A0 {
     u8 m_pad0[0x8];
     s32 m_8;
-    u8 m_pad1[0x4];
+    Unk_main_MtxSource_004B9D74 *m_C;
     s32 m_10;
     s32 m_14;
     u8 m_pad2[0x8];
