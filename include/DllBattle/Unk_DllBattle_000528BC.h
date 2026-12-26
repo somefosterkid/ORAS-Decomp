@@ -59,7 +59,7 @@ struct Unk_DllBattle_528BC_Data {
     Unk_main_vtable_005DE3BC *m_c;
     void *m_10;
     Unk_main_vtable_005DE400 *m_14[8];
-    u32 m_34[8];  // g6t4614
+    Unk_main_Res_005DE400 *m_34[8];  // g6t4614: the message file records (ctor argument)
     u8 unk_54[0x24];
     s32 m_78;
     u16 m_7c;
