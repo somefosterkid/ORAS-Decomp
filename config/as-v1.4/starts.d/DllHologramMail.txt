@@ -1,6 +1,7 @@
 DllHologramMail 00001210  # scope g6t893 as:prev,push or:prev,push
 DllHologramMail 000012F4  # scope g6t893 as:prev,push or:prev,push
 DllHologramMail 0000658C  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllHologramMail 000068E4
 DllHologramMail 000069E4  # scope g6t893 as:prev,push or:prev,push
 DllHologramMail 00007504  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 DllHologramMail 0000A9D4  # scope g6t893 as:btail,prev,push or:btail,prev,push
