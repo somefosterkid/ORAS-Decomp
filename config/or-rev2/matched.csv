@@ -3733,6 +3733,7 @@ where,symbol,source,key
 0x003290E8,_ZN2nw3lyt8Material23SetAnimationEnableByResEPvb,src/main/nw/lyt/Material.cpp,862adc4329c292ec
 0x0032910C,_ZN2nw3lyt8Material18UnbindAllAnimationEv,src/main/nw/lyt/Material.cpp,644854a88863e12a
 0x00329154,sub_main_00329154,src/main/landlint/fpreg/main_00329154.cpp,c23e2b7284bbea63
+0x003298B4,_ZN24Unk_main_vtable_005DC170D0Ev,src/main/Unk_main_vtable_005DC170.cpp,b4175c5fbed6f1b3
 0x003298F8,_ZN24Unk_main_vtable_005DC170D1Ev,src/main/landlint/O2/main_003298F8.cpp,23decb0ffdf9d8d0
 0x003299D8,_ZN2nw3lyt13TexCoordArray4FreeEv,src/main/nw/lyt/Material.cpp,426304b4891b2b91
 0x00329C48,_ZN2nw3lyt13TexCoordArrayC1Ev,src/main/nw/lyt/Material.cpp,5dbc4fd4c31af36e
