@@ -10,6 +10,7 @@
 // Object freed through the hook in front of it (see Unk_HookedBlock); nn::nex::RefCountedObject (RTTI): vptr and the count.
 class Unk_main_vtable_005D6B90 : public Unk_main_RootObject {
 public:
+    Unk_main_vtable_005D6B90();  // code.bin:0x001792E0
     virtual ~Unk_main_vtable_005D6B90();
 
     static void operator delete(void *p) {
