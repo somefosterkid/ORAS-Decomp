@@ -2662,9 +2662,9 @@ void sub_003F068C()
 }
 
 //! 0x003F0DD0 sub_003F0DD0
-void sub_003F0DD0(Unk_sub_003F0DD0_Arg0 *a0)
+u32 sub_003F0DD0(Unk_sub_003F0DD0_Arg0 *a0)
 {
-    sub_0012FE90(((a0->m_0 + 65536) + 12608), (u32)0xAC4);
+    return sub_0012FE90(((a0->m_0 + 65536) + 12608), (u32)0xAC4);
 }
 
 //! 0x003F1138 sub_003F1138

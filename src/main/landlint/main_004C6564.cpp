@@ -7,12 +7,9 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
-
 extern "C" s32 sub_main_00117550(...);
 
-
-
-extern "C" void sub_main_004C6564(Unk_sub_main_004C6564_Arg0 *arg0) {
+extern "C" s32 sub_main_004C6564(Unk_sub_main_004C6564_Arg0 *value) {
     sub_main_0014E380();
-    sub_main_00117550(sub_main_0010E080(), arg0->m_4);
+    return sub_main_00117550(sub_main_0010E080(), value->m_4);
 }

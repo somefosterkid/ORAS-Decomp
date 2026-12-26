@@ -235,7 +235,7 @@ void FieldXform28::Clear()
 }
 
 //! DllField:0x00088874 f_DllField_00088874
-void f_DllField_00088874(FieldInit40* o)
+FieldInit40* f_DllField_00088874(FieldInit40* o)
 {
     o->m_00 = 0;
     o->m_02 = 0;
@@ -255,6 +255,7 @@ void f_DllField_00088874(FieldInit40* o)
     o->m_38 = 0xf;
     o->m_3c = 0;
     o->m_40 = 0;
+    return o;
 }
 
 //! DllField:0x00081040 f_DllField_00081040

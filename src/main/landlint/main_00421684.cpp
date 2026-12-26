@@ -87,7 +87,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern "C" s32 sub_main_00421694(void);
 
 
-extern "C" void sub_main_00421684(void) {
+extern "C" s32 sub_main_00421684(void) {
     sub_main_00139C4C();
-    sub_main_00421694();
+    return sub_main_00421694();
 }

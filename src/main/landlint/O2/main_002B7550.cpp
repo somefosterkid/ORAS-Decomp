@@ -6,16 +6,15 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
+extern "C" Unk_main_struct_002B7550 * sub_main_002B7550(Unk_main_struct_002B7550 *object) {
+    u8 *ptr;
 
-
-extern "C" void sub_main_002B7550(Unk_main_struct_002B7550 *arg0) {
-    u8 *temp_r1;
-
-    arg0->m_0 = 0;
-    temp_r1 = (u8 *)(&arg0->m_4);
-    arg0->m_4 = temp_r1;
-    { s32 *at_2 = (s32 *)(&arg0->m_c); *at_2 = 0; }
-    arg0->m_8 = temp_r1;
-    arg0->m_10 = 0;
-    arg0->m_14 = 0;
+    object->m_0 = 0;
+    ptr = (u8 *)(&object->m_4);
+    object->m_4 = ptr;
+    s32 *at_2 = (s32 *)(&object->m_c); *at_2 = 0;
+    object->m_8 = ptr;
+    object->m_10 = 0;
+    object->m_14 = 0;
+    return object;
 }

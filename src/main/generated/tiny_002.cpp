@@ -3463,10 +3463,11 @@ void sub_003651DC()
 }
 
 //! 0x003666C8 sub_003666C8
-void sub_003666C8(Unk_sub_003666C8_Arg0 *a0, u32 a1)
+Unk_sub_003666C8_Arg0 * sub_003666C8(Unk_sub_003666C8_Arg0 *a0, u32 a1)
 {
     a0->m_0 = a1;
     a0->m_4 = 0;
+    return a0;
 }
 
 //! 0x003666D4 sub_003666D4

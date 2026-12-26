@@ -6,19 +6,18 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
-
-
 //! 0x002B66B4 sub_main_002B66B4
-extern "C" void sub_main_002B66B4(Unk_main_struct_002B66B4 *arg0) {
-    arg0->m_0 = 0;
-    u8 *temp_r1;
+extern "C" Unk_main_struct_002B66B4 * sub_main_002B66B4(Unk_main_struct_002B66B4 *object) {
+    object->m_0 = 0;
+    u8 *ptr;
 
-    temp_r1 = (u8 *)(&arg0->m_4);
-    arg0->m_0 = 0;
-    arg0->m_4 = temp_r1;
-    { s32 *at_3 = (s32 *)(&arg0->m_c); *at_3 = 0; }
-    arg0->m_8 = temp_r1;
-    arg0->m_10 = 0;
-    arg0->m_14 = 0;
-    arg0->m_18 = 0;
+    ptr = (u8 *)(&object->m_4);
+    object->m_0 = 0;
+    object->m_4 = ptr;
+    s32 *at_3 = (s32 *)(&object->m_c); *at_3 = 0;
+    object->m_8 = ptr;
+    object->m_10 = 0;
+    object->m_14 = 0;
+    object->m_18 = 0;
+    return object;
 }
