@@ -229,7 +229,7 @@ DllBag,00000530,code.bin,004EA24C,004EA450,sub_main_004EA450,anon,moved
 DllBag,00000538,code.bin,004EA024,004EA228,sub_004EA228,anon,moved
 DllBag,00000540,code.bin,00362998,00362BD0,sub_00362BD0,anon,moved
 DllBag,00000548,code.bin,0036277C,003629B4,sub_003629B4,anon,moved
-DllBag,00000550,code.bin,00463110,00463314,sub_00463314,anon,moved
+DllBag,00000550,code.bin,00463110,00463314,sub_main_00463314,anon,moved
 DllBag,00000558,code.bin,004633A4,004635A8,sub_main_004635A8,anon,moved
 DllBag,00000560,code.bin,00463778,0046397C,sub_main_0046397C,anon,moved
 DllBag,00000568,code.bin,004C77F4,004C79F8,sub_main_004C79F8,anon,moved
