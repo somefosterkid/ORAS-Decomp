@@ -10,7 +10,7 @@ struct Unk_DllBattle_FxParamVec {
 };
 // the FxEntity kind that takes five words and five vectors from the script
 struct Unk_DllBattle_FxParamEntity : public Unk_DllBattle_FxEntity {
-    u8 m_padf8[0x184 - 0xf8];
+    u8 m_padf8[0x184 - 0x168];
     u32 m_184[5];
     Unk_DllBattle_FxParamVec m_198[5];
 };
