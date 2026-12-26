@@ -12,7 +12,7 @@ extern "C" void* sub_DllField_00000BE0(void* camera);
 extern "C" void sub_DllField_00000FE0(Mtx33f* out, Vec3* dir, Vec3* up);
 extern "C" void sub_DllField_00001B18(u32 sys, u32 a, u32 b);
 extern "C" int sub_DllField_00001B20(u32 sys);
-extern "C" void sub_DllField_00001B28(u32 sys, u32 a, Unk_DllField_vtable_00107898_Poly* b, s32 c, s32 d);
+extern "C" void sub_DllField_00001B28(u32 sys, const char *name, Unk_DllField_vtable_00107898_Poly* b, s32 c, s32 d);
 extern "C" void sub_DllField_00001B40(void* obj, Vec3* dir);
 extern "C" void sub_DllField_00001B48(void* item, void* obj);
 extern "C" void sub_DllField_00001BF8(u32 sys, u32 a, Unk_main_vtable_005DDFBC* win, u32 b);
