@@ -9689,7 +9689,7 @@ DllKawaigari,00000328,code.bin,003AADFC,003AB088,sub_main_003AB088,anon,moved
 DllKawaigari,00000330,code.bin,003C0DFC,003C10F4,sub_main_003C10F4,anon,moved
 DllKawaigari,00000338,code.bin,003C0F28,003C1220,sub_main_003C1220,anon,moved
 DllKawaigari,00000340,code.bin,0038792C,00387BB8,sub_main_00387BB8,anon,moved
-DllKawaigari,00000348,code.bin,003878C0,00387B4C,sub_00387B4C,anon,moved
+DllKawaigari,00000348,code.bin,003878C0,00387B4C,sub_main_00387B4C,anon,moved
 DllKawaigari,00000350,code.bin,004CBBD0,004CBDD4,sub_004CBDD4,anon,moved
 DllKawaigari,00000358,code.bin,004CB850,004CBA54,sub_main_004CBA54,anon,moved
 DllKawaigari,00000360,code.bin,0010018D,0010018C,sub_0010018C,anon,same
