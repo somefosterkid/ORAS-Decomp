@@ -5362,6 +5362,7 @@ where,symbol,source,key
 0x00385FC8,sub_00385FC8,src/main/generated/tiny_002.cpp,d2c2dd840c9bc476
 0x00385FCC,sub_00385FCC,src/main/generated/tiny_002.cpp,a3198f2f8c3bffe4
 0x00386948,_ZN24Unk_main_vtable_005DDDB85ResetEv,src/main/unsorted/Unk_main_vtable_005DDDB8.cpp,a32c0183cbd39807
+0x003869A4,_ZN24Unk_main_vtable_005DDDB810SetEnabledEb,src/main/gfl/grp/g3d/Fog.cpp,bac5c237d3c7e663
 0x00386B00,_ZN24Unk_main_vtable_005DDDB8C1Ev,src/main/landlint/fpreg/main_00386B00.cpp,d98a77bf719c1f6a
 0x00386B70,_ZN24Unk_main_vtable_005DDDB8D0Ev,src/main/landlint/main_00386B70.cpp,208839b331bafbd1
 0x00386C0C,_ZN24Unk_main_vtable_005DDDB8D1Ev,src/main/landlint/main_00386C0C.cpp,d3ee68ea0b329d4f
