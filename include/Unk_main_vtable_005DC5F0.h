@@ -39,9 +39,11 @@ public:
     }
     // what the destructor does before the bases go: once
     void Finalize() {
-        if (!m_261) {
-            SetFinished(0, 1);
+        // the early return, not "if (!m_261) {...}": the deleting destructor and the thunk differ (g6t8198)
+        if (m_261) {
+            return;
         }
+        SetFinished(0, 1);
     }
 };
 
