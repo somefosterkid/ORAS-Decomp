@@ -12,8 +12,7 @@ class ActionCmdBase {
 public:
     typedef u32 (*Fn)(FieldEventState*);
 
-    ActionCmdBase() {}
-    explicit ActionCmdBase(u32 count) : m_count(count) {}
+    ActionCmdBase() : m_count(0) {}
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
