@@ -11,8 +11,14 @@
 // Names guessed; only the offsets are the game's.
 class Unk_DllField_vtable_00107794 : public Unk_main_vtable_005D47C0 {
 public:
+    Unk_DllField_vtable_00107794(void *heap);  // DllField:0x0002E868
     virtual ~Unk_DllField_vtable_00107794();
-    u8 m_unk18[0x28];
+    u32 m_18;
+    u32 m_1c;
+    u32 m_20;
+    const char *m_24;
+    u32 m_28;
+    u8 unk_2C[0x14];
     Unk_main_vtable_005DDC4C m_slot40;
     Unk_main_vtable_005DDC24 m_slot50;
     Unk_main_vtable_005DDCA0 m_slot6C;
