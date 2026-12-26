@@ -1,30 +1,11 @@
 #ifndef MAIN_UNK_SUB_MAIN_00188828_H
 #define MAIN_UNK_SUB_MAIN_00188828_H
 #include "types.h"
+#include "main/Unk_NexMutex.h"
 
 // A per-thread value: a lock at +0x10 and a tree map from thread id to value at +0x40. The names are guesses.
-struct Unk_sub_main_00188828_Lock {
-    u8 m_0[0x30];
-};
-
-extern "C" void sub_main_0017E9BC(Unk_sub_main_00188828_Lock *lock);
-extern "C" void sub_main_0017EA10(Unk_sub_main_00188828_Lock *lock);
-
-class Unk_sub_main_00188828_ScopedLock {
-public:
-    Unk_sub_main_00188828_ScopedLock(Unk_sub_main_00188828_Lock &lock) : m_lock(&lock), m_locked(1) {
-        sub_main_0017E9BC(m_lock);
-    }
-    ~Unk_sub_main_00188828_ScopedLock() {
-        if (m_locked) {
-            sub_main_0017EA10(m_lock);
-        }
-    }
-
-private:
-    Unk_sub_main_00188828_Lock *m_lock;
-    s8 m_locked;
-};
+typedef Unk_NexMutex Unk_sub_main_00188828_Lock;
+typedef Unk_NexMutexLock Unk_sub_main_00188828_ScopedLock;
 
 struct Unk_sub_main_00188828_Node {
     u32 m_0;
