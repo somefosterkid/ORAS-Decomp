@@ -12025,7 +12025,7 @@ DllPssConfig,00000298,code.bin,00200BD8,00200DC4,sub_00200DC4,anon,moved
 DllPssConfig,000002A0,code.bin,0012437C,0012450C,sub_0012450C,anon,moved
 DllPssConfig,000002A8,code.bin,0012439C,0012452C,sub_0012452C,anon,moved
 DllPssConfig,000002B0,code.bin,00464C14,00464E18,sub_main_00464E18,anon,moved
-DllPssConfig,000002B8,code.bin,00464C04,00464E08,sub_00464E08,anon,moved
+DllPssConfig,000002B8,code.bin,00464C04,00464E08,sub_main_00464E08,anon,moved
 DllPssConfig,000002C0,code.bin,003610B0,003612E8,Unk_main_vtable_005DD490D1Ev,anon,moved
 DllPssConfig,000002C8,code.bin,004C84E8,004C86EC,sub_main_004C86EC,anon,moved
 DllPssConfig,000002D0,code.bin,0034B0B0,0034B2E8,_ZN22Unk_main_Owner0034B2E810CallTargetEj,anon,moved
