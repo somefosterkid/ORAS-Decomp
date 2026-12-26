@@ -35,10 +35,18 @@ struct Unk_004D8484_Out {
     u32 m_c;
 };
 
+struct Unk_004D9304_Pos {
+    s16 m_0;
+    s16 m_2;
+    s16 m_4;
+    u16 m_6;
+    u16 m_8;
+};
 struct Unk_004D9304_Entry {
     u8 unk_0[6];
     u16 m_6;
-    u8 unk_8[0x10];
+    Unk_004D9304_Pos m_8;
+    u8 unk_12[6];
 };
 struct Unk_004D9304_Table {
     u8 unk_0[6];

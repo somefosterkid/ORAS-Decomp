@@ -1,4 +1,4 @@
-//! main:0x00324D90 sub_main_00324D90
+//! 0x00324D90 sub_main_00324D90
 #include "types.h"
 #include "MathTypes.h"
 #include "Unk_main_vtable_005DBEB4.h"

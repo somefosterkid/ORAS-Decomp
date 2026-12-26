@@ -14,7 +14,7 @@ struct Unk_DllBattle_RosterHolder {
 // An object whose +0x8 member points at the 4-slot table (names guessed).
 struct Unk_DllBattle_SlotHolder {
     u8 m_pad00[8];
-    Unk_DllBattle_SlotTable *m_08;
+    Unk_DllBattle_Unit517D0_SlotTable *m_08;
 
     Unk_DllBattle_Slot28 *f_DllBattle_0004F878(u32 a) const;
 };

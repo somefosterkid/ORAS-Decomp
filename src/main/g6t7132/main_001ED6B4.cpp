@@ -1,5 +1,5 @@
 //@flags: fpregO2
-//! main:0x001ED6B4 sub_main_001ED6B4
+//! 0x001ED6B4 sub_main_001ED6B4
 #include "types.h"
 #include "main/sub_main_001ED6B4.h"
 #include "main/Unk_main_struct_001ED4D4.h"

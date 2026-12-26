@@ -118,7 +118,8 @@ struct FieldRecSrc {
 // read through Unk_DllField_EffectWork::m_1c: two saved records
 struct FieldRecWork {
     struct Unk_DllField_MsgFont_00054308 *m_0;  // the font of the script message windows (DllField 00059510)
-    u8 m_unk04[0x28 - 0x04];
+    u8 m_unk04[0x20 - 0x04];
+    s64 m_20;                    // the start time, read by DllField 0005FB68 (elapsed time)
     FieldRec m_28;
     FieldRec m_50;
     u8 m_unk78[0xA4 - 0x78];

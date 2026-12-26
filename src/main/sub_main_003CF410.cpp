@@ -1,5 +1,5 @@
 //@flags: fpreg
-//! main:0x003CF410 sub_main_003CF410
+//! 0x003CF410 sub_main_003CF410
 #include <math.h>
 #include "types.h"
 #include "main/Unk_g6t7208_batch.h"

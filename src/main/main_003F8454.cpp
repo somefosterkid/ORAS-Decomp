@@ -1,4 +1,4 @@
-//! main:0x003F8454 sub_main_003F8454
+//! 0x003F8454 sub_main_003F8454
 #include "types.h"
 #include "main/sub_main_004E3F90.h"
 #include "main/sub_main_0019C728.h"

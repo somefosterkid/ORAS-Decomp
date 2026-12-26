@@ -1,4 +1,4 @@
-//! main:0x004EC988 sub_main_004EC988
+//! 0x004EC988 sub_main_004EC988
 //@flags: fpreg
 #include "types.h"
 #include "DllPorocCase/PorocScroll.h"

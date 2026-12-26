@@ -1,5 +1,5 @@
 //@flags: fpreg
-//! main:0x004ED318 sub_main_004ED318
+//! 0x004ED318 sub_main_004ED318
 #include "types.h"
 #include "Unk_TriMesh_004EE128.h"
 

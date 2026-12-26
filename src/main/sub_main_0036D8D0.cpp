@@ -1,5 +1,5 @@
 //@flags: O2
-//! main:0x0036D8D0 sub_main_0036D8D0
+//! 0x0036D8D0 sub_main_0036D8D0
 #include "types.h"
 #include "Unk_main_small_00353EDC.h"
 #include "main/sub_main_001F46D8.h"

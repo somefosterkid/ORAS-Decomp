@@ -1,4 +1,4 @@
-//! main:0x0031DAB8 sub_main_0031DAB8
+//! 0x0031DAB8 sub_main_0031DAB8
 #include "types.h"
 #include "main/Unk_main_0031DAB8.h"
 static __forceinline s32 MulK(const s32 &k, s32 a) { return k * a; }

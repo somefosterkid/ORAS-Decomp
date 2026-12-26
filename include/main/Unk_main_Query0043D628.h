@@ -15,7 +15,10 @@ struct Unk_main_Query0043D628 {
 struct Unk_main_Holder004D84A8 {
     s32 m_0;
     u32 m_4;
-    nw::lyt::Vec2 m_8;
+    union {            // m_0 == 0xFFFF: a position; else the upper half of the key is an id
+        f32 m_pos[2];
+        u64 m_id;
+    };
 };
 
 #endif
