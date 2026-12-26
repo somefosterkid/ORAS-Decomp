@@ -18,15 +18,37 @@ struct Unk_main_vtable_005DDF40_Set {
     void *m_1c;
 };
 class Unk_main_vtable_005DECDC;
+class Unk_main_vtable_005DDA8C;
+struct Unk_QuadImage;
 
 // the 0x115c-byte object at +0x48 (built by 0x0037FF18, set up by 0x0037F550)
 struct Unk_main_vtable_005DDF40_Work {
-    Unk_main_vtable_005DECDC *m_0;
+    s32 m_0;  // the camera index used when a caller passes -1
     u8 m_4[0x10EC];
     s32 m_10F0;
     u8 m_10F4[0x4];
     s32 m_10F8;
-    u8 m_10FC[0x60];
+    Unk_QuadImage *m_10FC;  // a copy of the source image (0x00389DA8)
+    u8 m_1100[0x40];
+    s32 m_1140;
+    u8 m_1144[0x14];
+    s32 m_1158;
+};
+
+// the state one camera keeps (made by 0x0038F0D8)
+struct Unk_main_vtable_005DDF40_CameraState {
+    u8 m_0;  // 3 once the camera's frame has been issued
+    u8 m_1[3];
+    void *m_4;
+    s32 m_8;  // the camera's index
+    s32 m_c;
+
+    void SetState(u8 state) { m_0 = state; }
+};
+struct Unk_main_vtable_005DDF40_Camera {
+    Unk_main_vtable_005DDF40_CameraState *m_0;
+    u32 m_4;
+    u32 m_8;
 };
 
 // a set of flags, one bit each
@@ -181,11 +203,11 @@ struct Unk_main_vtable_005DDF40 : Unk_main_vtable_005DDF40_Base {
     void sub_003922EC();
     u32 m_28;
     u32 m_2c;
-    void *m_30;  // +0x30, classgrow: game access sites  // fieldinfer: was u32, 4 fn (asm)
+    Unk_main_vtable_005DDF40_Camera *m_30;  // +0x30: one record per camera, m_20 of them
     u32 m_34;  // +0x34, classgrow: game access sites
     void *m_38;  // fieldinfer: +0x38, 5 fn (asm)
     u32 m_3c;  // +0x3c, classgrow: game access sites
-    void *m_40;  // fieldinfer: +0x40, 5 fn (asm)
+    Unk_main_vtable_005DDA8C *m_40;  // +0x40: the render system (0x00376898 builds it)
     void *m_44;  // +0x44, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
     Unk_main_vtable_005DDF40_Work *m_48;  // +0x48
     Unk_main_vtable_005DDC74 *m_4c;  // +0x4c, classgrow: game access sites
