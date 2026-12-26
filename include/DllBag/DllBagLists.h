@@ -41,13 +41,16 @@ struct DllBagSelectCtx {
     u32 m_48;
     u16 m_4c;
     u16 m_4e;
-    u8 pad4[0xec];
+    u8 pad4[8];
+    s32 m_58;  // 0x00008144
+    u8 pad4b[0xe0];
     u32 m_13c[400];
 };
 
 struct DllBagFlagObj {
     u8 m_0;
-    u8 pad[0x2b];
+    u8 m_1;  // low 4 bits: argument of 0x0000B43C (0x00008144)
+    u8 pad[0x2a];
     s32 m_2c;
     s32 m_30;
     s32 m_34;

@@ -21,7 +21,8 @@ struct Unk_main_struct_0034D768 {
     u16 m_1c;  // +0x1c, classgrow: game access sites
     u16 m_1e;  // +0x1e, classgrow: game access sites
     u16 m_20;  // +0x20, classgrow: game access sites
-    u8 unk_22[0x2];
+    u8 m_22;   // +0x22, set to 1 by 0x00351C54, 0x00351D68
+    u8 unk_23;
     f32 m_24;  // +0x24, classgrow: game access sites
     f32 m_28;  // +0x28, classgrow: game access sites
     f32 m_2c;  // +0x2c, classgrow: game access sites
