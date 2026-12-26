@@ -11,6 +11,7 @@
 //   base app::tool::Cursor at +0x0 (Unk_main_vtable_005DD3F4)
 class Unk_main_vtable_005DD418 : public Unk_main_vtable_005DD3F4 {
 public:
+    Unk_main_vtable_005DD418(Unk_main_Heap *heap);  // code.bin:0x0035C680
     virtual ~Unk_main_vtable_005DD418();  // slots 0,1
     virtual void vf2();  // slot 2
 };

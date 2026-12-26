@@ -24,8 +24,7 @@ public:
     virtual void vf5();  // slot 5, DllHologramMail:00008F4C
     virtual void vf6();  // slot 6, DllHologramMail:00008F58
     virtual void vf7();  // slot 7, DllHologramMail:0000BC24
-    virtual void vf8();  // slot 8, DllHologramMail:0000BD50
-    virtual void vf9();  // slot 9, DllHologramMail:0000BD4C
+    virtual ~Unk_DllHologramMail_vtable_0000F370();  // slots 8,9
 
     u32 m_4;
     u32 m_8;

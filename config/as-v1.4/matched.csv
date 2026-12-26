@@ -3671,6 +3671,7 @@ where,symbol,source,key
 0x00323310,sub_main_00323310,src/main/landlint/main_00323310.cpp,7b52f2f43ad73102
 0x003235A4,_ZN24Unk_main_vtable_005DBEA4D1Ev,src/main/landlint/fpreg/main_003235A4.cpp,46eb79634668aa3d
 0x00324CE8,sub_main_00324CE8,src/main/landlint/fpreg/main_00324CE8.cpp,7ae1774487f71ddd
+0x00324E08,_ZN24Unk_main_vtable_005DBEB4C1Ev,src/main/main_00324E08.cpp,dd4b751f43b63b31
 0x00324E20,_ZN2nw3lyt12DeleteDrawerEPv,src/main/nw/lyt/Layout.cpp,d03552315efac74e
 0x00324FF4,_ZN2nw3lyt6Layout4DrawEPv,src/main/nw/lyt/Layout.cpp,22210571df42b182
 0x00325010,_ZN2nw3lyt6Layout13BindAnimationEPv,src/main/nw/lyt/Layout.cpp,071bca537d1135e4
@@ -4693,6 +4694,7 @@ where,symbol,source,key
 0x0035C3F8,sub_main_0035C3F8,src/main/landlint/main_0035C3F8.cpp,1ebc894a03e47f1f
 0x0035C558,_ZN21Unk_main_sub_0035C558D1Ev,src/main/main_0035C558.cpp,41d7bad08eb4fdc2
 0x0035C5C0,sub_main_0035C5C0,src/main/main_0035C5C0.cpp,3e77db4ca64254ae
+0x0035C680,_ZN24Unk_main_vtable_005DD418C1EP13Unk_main_Heap,src/main/main_0035C680.cpp,a9ca04cc4be9d800
 0x0035C6B8,sub_0035C6B8,src/main/generated/tiny_002.cpp,5090897ef2acbe4f
 0x0035C6BC,sub_0035C6BC,src/main/generated/tiny_002.cpp,b8ebda0bea534fe3
 0x0035C72C,sub_main_0035C72C,src/main/landlint/main_0035C72C.cpp,f313dda189fdf4a3
@@ -6177,6 +6179,7 @@ where,symbol,source,key
 0x003B58CC,sub_main_003B58CC,src/main/landlint/main_003B58CC.cpp,5366188839728a35
 0x003B5958,sub_main_003B5958,src/main/m2c/main_003B56CC.cpp,33a874e90b4da1b7
 0x003B5994,sub_main_003B5994,src/main/landlint/fpreg/main_003B5994.cpp,a6bbd31a83341072
+0x003B59E4,_ZN24Unk_main_vtable_005DE8D4C1EPv,src/main/main_003B59E4.cpp,f8963cc831d1eee1
 0x003B5A44,_ZN24Unk_main_vtable_005DE8D4C1EPvPKS_,src/main/landlint/main_003B5A44.cpp,703e7387fc62ea01
 0x003B5ACC,Unk_main_vtable_005DE8D4::~Unk_main_vtable_005DE8D4@D0,src/main/Unk_main_vtable_005DE8D4.cpp,880731aa666a1b4f
 0x003B5B34,sub_003B5B34,src/main/generated/tiny_003.cpp,94e06d3794e564f8
@@ -6638,6 +6641,7 @@ where,symbol,source,key
 0x003D495C,sub_main_003D495C,src/main/landlint/main_003D495C.cpp,bfa95513a370c846
 0x003D4AAC,sub_003D4AAC,src/main/unsorted/sub_003D4AAC.cpp,cc22422670569724
 0x003D4ABC,sub_003D4ABC,src/main/generated/tiny_003.cpp,e0cfdbd0d4c99c76
+0x003D4D30,sub_main_003D4D30,src/main/main_003D4D30.cpp,26fb457309ac3bcf
 0x003D4DAC,sub_003D4DAC,src/main/unsorted/sub_003D4DAC.cpp,135f9088e3723ac1
 0x003D4DB4,sub_003D4DB4,src/main/generated/tiny_003.cpp,fb27d5116b523840
 0x003D4DB8,sub_main_003D4DB8,src/main/landlint/main_003D4DB8.cpp,0244f13fa8068dba
@@ -23615,6 +23619,8 @@ DllHologramMail:0x00009344,sub_DllHologramMail_00009344,src/DllHologramMail/DllH
 DllHologramMail:0x00009410,f_DllHologramMail_00009410,src/DllHologramMail/generated/tiny_000.cpp,adab531a8c43eed2
 DllHologramMail:0x00009600,f_DllHologramMail_00009600,src/DllHologramMail/generated/tiny_000.cpp,49dffcb1595edf0e
 DllHologramMail:0x000096D4,sub_DllHologramMail_000096D4,src/DllHologramMail/landlint/DllHologramMail_000096D4.cpp,aa96c7fc61515b7b
+DllHologramMail:0x000097B4,_ZN35Unk_DllHologramMail_vtable_0000F184D0Ev,src/DllHologramMail/DllHologramMail_000097B4.cpp,30280e83463b5edc
+DllHologramMail:0x000097E4,_ZN35Unk_DllHologramMail_vtable_0000F184D1Ev,src/DllHologramMail/DllHologramMail_000097B4.cpp,952e4598bb5a75b5
 DllHologramMail:0x0000999C,sub_DllHologramMail_0000999C,src/DllHologramMail/landlint/DllHologramMail_0000999C.cpp,e4f0b8d8a66b96ca
 DllHologramMail:0x000099D4,f_DllHologramMail_000099D4,src/DllHologramMail/generated/tiny_000.cpp,e79b76ad5f98d608
 DllHologramMail:0x0000A008,f_DllHologramMail_0000A008,src/DllHologramMail/generated/tiny_000.cpp,b784ccaaeb3c7977
