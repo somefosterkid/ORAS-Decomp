@@ -53,7 +53,9 @@ struct Unk_main_vtable_005E1C5C : Unk_main_vtable_005E1BF4 {
     u8 unk_1F5E[0x2];
     Unk_main_005E1C5C_Tint m_1F60[6];    // +0x1f60: one per tinted colour of the parameters
     Unk_main_005E1C5C_Extra m_21A0[2];   // +0x21a0
-    u8 unk_21C0[0x21cc - 0x21c0];  // typeinfer: object size from the allocation sites
+    s8 m_21C0;                           // +0x21c0: -1 after a teardown (code.bin 0x004A07F8 / 0x004A55D4)
+    u8 unk_21C1[0x3];
+    void *m_21C4[2];                     // +0x21c4: heap blocks freed by code.bin 0x00139DA4; object size 0x21cc
 };
 
 class Unk_main_vtable_005E1930;
