@@ -10,8 +10,7 @@ struct Unk_SeqPlayerSys;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_00019558_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllSequence_vtable_00019558_Poly();  // slots 0 and 1
     virtual void vf2(u32 a1, u32 a2);
 };
 
@@ -20,8 +19,7 @@ struct Unk_DllSequence_vtable_00019558_Poly {
 //   base ...::SeqFileCallback at +0x0
 class Unk_DllSequence_vtable_00019558 : public Unk_iface_tool_seqeditor_SeqFileCallback {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllSequence_vtable_00019558();  // slots 0 and 1
     virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
     Unk_main_Heap *m_4;  // +0x4, classgrow: game access sites
     Unk_SeqPlayerSys *m_8;  // +0x8, classgrow: game access sites
@@ -33,7 +31,8 @@ public:
     void * m_20;  // +0x20, 1 fn
     u8 unk_24[0x4];
     u8 m_28;  // +0x28, 1 fn
-    u8 unk_29[0x17f4];
+    u8 unk_29[0x17f3];
+    u8 m_181c;  // m_18 is owned
     u8 m_181d;  // +0x181d, classgrow: game access sites
     u8 unk_181E[0x6];
     u8 m_1824;  // +0x1824, classgrow: game access sites

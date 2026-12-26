@@ -5,3 +5,6 @@ _ZnwjP13Unk_main_Heap = DllSequence:0x00000248
 __aeabi_memclr4 = DllSequence:0x000002E8
 _ZN24Unk_main_vtable_005DDB28C1Ev = DllSequence:0x000002F0
 _ZN24Unk_main_vtable_005DDB28D1Ev = DllSequence:0x000009C8
+_ZN25Unk_DllSequence_Member2e0D1Ev = DllSequence:0x00000CF0
+_ZN25Unk_DllSequence_Member188D1Ev = DllSequence:0x00000CF8
+_ZTV31Unk_DllSequence_vtable_00019558 = DllSequence:0x00019550
