@@ -21,10 +21,10 @@ Everything is in whatever state it is in: some functions match the game exactly,
 partial drafts (they compile but differ), and the rest is not yet written (the matching
 tools disassemble those from your own dump; no assembly is committed here).
 
-Matching the game exactly as of 2026-12-25 (Rev 2):
+Matching the game exactly as of 2026-12-26 (Rev 2):
 
-- Alpha Sapphire: 28,877 functions, 2,067,456 bytes of code
-- Omega Ruby: 28,871 functions, 2,067,408 bytes of code
+- Alpha Sapphire: 29,225 functions, 2,167,568 bytes of code
+- Omega Ruby: 29,219 functions, 2,167,520 bytes of code
 
 That is about 35% of the game's own code, and 22% of all code in the game when the system
 libraries, middleware and online parts are counted too.
