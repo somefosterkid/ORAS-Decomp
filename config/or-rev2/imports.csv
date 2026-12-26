@@ -14604,7 +14604,7 @@ DllSequence,00000A90,code.bin,0044C6F4,0044C8F0,sub_0044C8F0,anon,moved
 DllSequence,00000A98,code.bin,0044DCAC,0044DEA8,sub_main_0044DEA8,anon,moved
 DllSequence,00000AA0,code.bin,004CB934,004CBB30,sub_main_004CBB30,anon,moved
 DllSequence,00000AA8,code.bin,003AEB0C,003AED98,sub_003AED98,anon,moved
-DllSequence,00000AB0,code.bin,004720F4,004722F0,sub_004722F0,anon,moved
+DllSequence,00000AB0,code.bin,004720F4,004722F0,sub_main_004722F0,anon,moved
 DllSequence,00000AB8,code.bin,00457108,00457304,sub_00457304,anon,moved
 DllSequence,00000AC0,code.bin,004C91C4,004C93C0,sub_main_004C93C0,anon,moved
 DllSequence,00000AC8,code.bin,004C9450,004C964C,sub_004C964C,anon,moved
