@@ -17,8 +17,7 @@ public:
     virtual void vf5() = 0;  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7() = 0;  // slot 7
-    virtual void vf8() = 0;  // slot 8
-    virtual void vf9() = 0;  // slot 9
+    virtual ~Unk_iface_app_hologrammail_NetworkParentViewListener() {}  // slots 8,9
 };
 
 #endif

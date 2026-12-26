@@ -22,7 +22,15 @@ struct Unk_UniformLoad_005DBEB4 {
 // module code.bin; vtable of 7 slots
 // RTTI: nw::lyt::Drawer
 //   base nw::font::RectDrawer at +0x0
-class Unk_main_vtable_005DBEB4 {
+// nw::font::RectDrawer, the base at +0.  Its members are not split from the derived class's here; only its
+// constructor (code.bin:0x00128650) is known.
+class Unk_sub_main_00128650 {
+public:
+    Unk_sub_main_00128650();
+    virtual ~Unk_sub_main_00128650();
+};
+
+class Unk_main_vtable_005DBEB4 : public Unk_sub_main_00128650 {
 public:
     Unk_main_vtable_005DBEB4();  // ctor code.bin:00324C20
     virtual ~Unk_main_vtable_005DBEB4();  // slots 0,1
