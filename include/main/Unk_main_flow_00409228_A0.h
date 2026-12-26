@@ -9,7 +9,7 @@ struct Unk_main_flow_00409228_A0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3(u8 a1, const void *a2, int a3, u64 a4, int a5);
+    virtual void vf3(u8 a1, const void *a2, u64 a3, int a4);
     u32 m_4;
     s32 m_8;
     u32 m_c;

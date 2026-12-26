@@ -75,6 +75,7 @@ class Unk_main_vtable_005E0374 : public Unk_main_005E0374_P0,
                                  public Unk_main_005E0374_P3 {
 public:
     virtual ~Unk_main_vtable_005E0374();
+    Unk_main_005E0374_P2 *AsP2() { return this; }
     s8 m_10;  // +0x10, classgrow: game access sites
     u8 unk_11[0x3];
     Unk_main_005E0374_Owner *m_owner;  // +0x14

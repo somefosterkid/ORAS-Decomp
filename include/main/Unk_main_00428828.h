@@ -41,8 +41,12 @@ struct Unk_main_004397D0 {
     s8 m_c;
     s8 m_d;
     s8 m_e;
-    u8 unk_f[0x37d];
+    u8 unk_f[0x32d];
+    u32 m_33c;      // set by Set33C, a one-instruction function armlink put in place of its calls (0x004405D4)
+    u8 unk_340[0x4c];
     s8 m_38c;
+
+    void Set33C(u32 value);
 };
 
 #endif
