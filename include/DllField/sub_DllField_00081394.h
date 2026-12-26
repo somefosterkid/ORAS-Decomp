@@ -5,6 +5,7 @@
 #define INCLUDE_DLLFIELD_SUB_DLLFIELD_00081394_H
 #include "types.h"
 #include "Vec3.h"
+#include "DllField/FieldEvActor.h"
 #include "proto/sub_DllField_00000330.h"
 #include "proto/sub_DllField_00000BD0.h"
 
@@ -13,16 +14,6 @@ struct FieldTurnRecord {
     u8 unk_4[0xc];
     u8 m_10;       // direction before
     u8 m_11;       // direction wanted
-};
-
-// the actor (its other users only pass it on)
-struct FieldEvActor {
-    u8 unk_0[0x1d8];
-    u8 m_1d8;      // shown
-    u8 unk_1d9[0x57];
-    Vec3 m_230;    // target position
-    u8 unk_23c[8];
-    f32 m_244;
 };
 
 extern const u8 data_DllField_000F49F0[];    // direction at each position on the circle
@@ -54,7 +45,7 @@ template <class T> void sub_DllField_00081394(T *record, u8 dir, u32 turn, s32 k
         pos.y += step.y * 320.0f;
         pos.z += step.z * 320.0f;
         actor->m_230 = pos;
-        if (actor->m_1d8 != 0) {
+        if (actor->m_1d8) {
             sub_DllField_00002198(actor, &actor->m_230, actor->m_244);
         }
         sub_DllField_0008EBE0(actor, kind, 0);
