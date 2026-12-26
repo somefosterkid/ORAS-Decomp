@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	37	37	7716	0	0	0	0
 DllBag	136	136	21508	0	0	0	0
-DllBattle	3249	3249	289680	0	0	0	0
+DllBattle	3250	3250	289820	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	32	32	2316	0	0	0	0
@@ -49,7 +49,7 @@ DllGift	53	53	1408	0	0	0	0
 DllGts	319	319	12060	0	0	0	0
 DllHeading	62	62	9396	0	0	0	0
 DllHologramMail	234	234	19096	0	0	0	0
-DllKawaigari	305	305	138248	0	0	0	0
+DllKawaigari	306	306	138544	0	0	0	0
 DllKawaigariArrange	44	44	7660	0	0	0	0
 DllLangSelect	24	24	2632	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
@@ -60,7 +60,7 @@ DllPhotoSaver	3	3	360	0	0	0	0
 DllPhotoSaverSecretBase	52	52	3324	0	0	0	0
 DllPhotoViewer	56	56	2816	0	0	0	0
 DllPoke3Select	68	68	11864	0	0	0	0
-DllPokeList	173	173	17824	0	0	0	0
+DllPokeList	174	174	17916	0	0	0	0
 DllPokeViewer	1	1	172	0	0	0	0
 DllPorocCase	142	142	12864	0	0	0	0
 DllPssAssistPower	57	57	4000	0	0	0	0
@@ -79,14 +79,14 @@ DllSangoIntro	69	69	8848	0	0	0	0
 DllSangoStaffroll	56	56	5044	0	0	0	0
 DllSangoZukan	380	380	41188	0	0	0	0
 DllSecretBaseQR	66	66	3476	0	0	0	0
-DllSequence	833	833	35768	0	0	0	0
+DllSequence	834	834	35896	0	0	0	0
 DllShinkaDemo	28	28	2912	0	0	0	0
 DllSkyTrip	86	86	8152	0	0	0	0
 DllSparring	223	223	15460	0	0	0	0
 DllSparringMenu	42	42	3700	0	0	0	0
 DllStartMenu	45	45	2576	0	0	0	0
 DllStatus	116	116	10060	0	0	0	0
-DllStrInput	38	38	6436	0	0	0	0
+DllStrInput	40	40	7036	0	0	0	0
 DllSubScreenTutorial	28	28	1880	0	0	0	0
 DllTestAriizumi	1	1	172	0	0	0	0
 DllTestHosaka	1	1	172	0	0	0	0
@@ -114,7 +114,7 @@ DllTestTamada	1	1	172	0	0	0	0
 DllTestTaya	1	1	172	0	0	0	0
 DllTestTomoya	1	1	172	0	0	0	0
 DllTitle	225	225	13224	0	0	0	0
-DllTownmap	160	160	15440	0	0	0	0
+DllTownmap	161	161	15652	0	0	0	0
 DllTradeDemo	22	22	2456	0	0	0	0
 DllTradelist	48	48	1876	0	0	0	0
 DllTrainerCase	68	68	4240	0	0	0	0
@@ -137,7 +137,7 @@ DllUSGymWater	22	22	1212	0	0	0	0
 DllUSMirror	16	16	524	0	0	0	0
 DllUSPassage	45	45	2556	0	0	0	0
 DllUSPokecen	17	17	1192	0	0	0	0
-DllUSR113	14	14	776	0	0	0	0
+DllUSR113	15	15	864	0	0	0	0
 DllUSSecretBase	370	370	22808	0	0	0	0
 DllUSShrine	16	16	708	0	0	0	0
 DllVSDemo	63	63	4348	0	0	0	0
