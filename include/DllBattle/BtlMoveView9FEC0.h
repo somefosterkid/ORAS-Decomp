@@ -1,6 +1,7 @@
 #ifndef DLLBATTLE_BTLMOVEVIEW9FEC0_H
 #define DLLBATTLE_BTLMOVEVIEW9FEC0_H
 #include "types.h"
+#include "DllBattle/Unk_sub_DllBattle_000960E0.h"
 #include "Unk_Tiny65.h"
 #include "gfl/grp/RenderTargetController.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5BC8.h"
@@ -31,7 +32,7 @@ struct Btl_MoveRec9FEC0 {
 };
 struct Btl_MoveView9FEC0 {
     u8 unk_0[0x20];
-    Btl_KeySource9FEC0 *m_20;
+    Unk_DllBattle_000960E0_Child *m_20;
     u8 m_24;
     u8 unk_25[0xAF];
     u8 m_d4;
