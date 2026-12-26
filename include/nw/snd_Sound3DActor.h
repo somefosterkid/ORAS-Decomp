@@ -11,7 +11,9 @@ namespace internal {
 namespace BasicSound {
 class AmbientArgUpdateCallback {
 public:
-    virtual void Invoke();  // slot 0 (parameters unknown)
+    // slots 0,1: the destructor; slot 2: what Sound3DActor::vf6 overrides (name and parameters unknown)
+    virtual ~AmbientArgUpdateCallback() {}
+    virtual void vf6();
 };
 }
 }
@@ -19,7 +21,8 @@ public:
 class Sound3DActor : public Unk_main_vtable_005DC1A4, public internal::BasicSound::AmbientArgUpdateCallback {
 public:
     virtual ~Sound3DActor();
-    virtual void vf6();  // slot 6 (parameters unknown)
+    virtual void vf4();  // slot 4: own override
+    virtual void vf6();  // slot 6, and slot 2 of the callback (parameters unknown)
 };
 }
 }
