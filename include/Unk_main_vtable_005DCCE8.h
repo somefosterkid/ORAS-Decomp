@@ -27,9 +27,10 @@ struct Unk_main_vtable_005DCC80_Target {
 // RTTI: app::ui::UIView
 //   base app::ui::UIResponder at +0x0 (Unk_main_vtable_005DCC40)
 // Constructor code.bin:0x0033E184, destructors 0x0033E2D8 (D1) and 0x0033E290 (D0): slots 5,6 of its vtable.
+struct Unk_main_vtable_005DE60C;
 class Unk_main_vtable_005DCCE8 : public Unk_main_vtable_005DCC40 {
 public:
-    Unk_main_vtable_005DCCE8(void* a1, u32 a2, u32 a3);
+    Unk_main_vtable_005DCCE8(void* a1, Unk_main_vtable_005DE60C *a2, Unk_main_vtable_005DE60C *a3);
     // slots 0-4 and 7 hold the base's functions; listed because the class tools count the slots in this text
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

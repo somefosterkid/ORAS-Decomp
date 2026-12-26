@@ -77,7 +77,9 @@ struct Unk_main_Hooks {
     Unk_main_Fn m_14;
     u8 m_pad2[0x2C - 0x18];
     Unk_main_Fn m_2c;
-    u8 m_pad3[0xAC - 0x30];
+    u8 m_pad3[0x88 - 0x30];
+    Unk_main_Fn m_88;
+    u8 m_pad4[0xAC - 0x8C];
     Unk_main_Fn m_ac;
 };
 
