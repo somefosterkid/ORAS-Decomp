@@ -4728,6 +4728,7 @@ where,symbol,source,key
 0x0035E840,sub_main_0035E840,src/main/landlint/main_0035E840.cpp,56cb552d9f78edc1
 0x0035E938,sub_0035E938,src/main/generated/tiny_002.cpp,25552b2965196846
 0x0035E94C,sub_main_0035E94C,src/main/autoport/main_0035E714.cpp,b9b636de0106d1cd
+0x0035E97C,sub_main_0035E97C,src/main/main_0035E97C.cpp,07722aa2abb5e4f2
 0x0035EFF8,sub_main_0035EFF8,src/main/landlint/main_0035EFF8.cpp,9614f7896910929a
 0x0035F07C,sub_main_0035F07C,src/main/landlint/O2/main_0035F07C.cpp,7c19fa1595a317e4
 0x0035F0C4,sub_main_0035F0C4,src/main/landlint/fpreg/main_0035F0C4.cpp,9004365dde47e53d
@@ -4751,7 +4752,7 @@ where,symbol,source,key
 0x00360658,sub_00360658,src/main/unsorted/sub_00360658.cpp,872b9c03b751b903
 0x00360660,sub_main_00360660,src/main/g6t4855/main_00360660.cpp,4f13eac3fd7a9ee6
 0x003606D0,sub_003606D0,src/main/unsorted/Unk_main_small_00353EDC.cpp,8b36043727dfbf32
-0x00360714,sub_main_00360714,src/main/g6t6820/main_00360714.cpp,1de5b8343497b485
+0x00360714,sub_main_00360714,src/main/g6t6820/main_00360714.cpp,ff3a433541f9268e
 0x00360848,sub_main_00360848,src/main/landlint/main_00360848.cpp,bc19bda6c3d1c799
 0x00360904,sub_main_00360904,src/main/g6t4855/main_00360904.cpp,a25e4a247bad170c
 0x00360AB0,_ZN24Unk_main_vtable_005DD460D0Ev,src/main/dtors/Unk_main_vtable_005DD460.cpp,93f78ae9c479e1e3
@@ -24095,10 +24096,11 @@ DllKawaigari:0x00041538,f_DllKawaigari_00041538,src/DllKawaigari/unsorted/f_DllK
 DllKawaigari:0x00041584,f_DllKawaigari_00041584,src/DllKawaigari/unsorted/f_DllKawaigari_00041584.cpp,7e1cee3edebf8094
 DllKawaigari:0x00041594,f_DllKawaigari_00041594,src/DllKawaigari/generated/tiny_000.cpp,e2339a43e7a97e8d
 DllKawaigari:0x000416A8,sub_DllKawaigari_000416A8,src/DllKawaigari/landlint/DllKawaigari_000416A8.cpp,7faa1372ae66d852
+DllKawaigari:0x000422D0,sub_DllKawaigari_000422D0,src/DllKawaigari/DllKawaigari_000422D0.cpp,76ea7fad2db81ed9
 DllKawaigari:0x000429EC,sub_DllKawaigari_000429EC,src/DllKawaigari/landlint/DllKawaigari_000429EC.cpp,c720884abd36b502
 DllKawaigari:0x00042F30,sub_DllKawaigari_00042F30,src/DllKawaigari/landlint/fpreg/DllKawaigari_00042F30.cpp,a2f8380b86a0e963
 DllKawaigari:0x00043060,sub_DllKawaigari_00043060,src/DllKawaigari/TouchScroll.cpp,981e0100bbacfae4
-DllKawaigari:0x00043658,sub_DllKawaigari_00043658,src/DllKawaigari/landlint/DllKawaigari_00043658.cpp,a3bfa4b447d21d1d
+DllKawaigari:0x00043658,sub_DllKawaigari_00043658,src/DllKawaigari/landlint/DllKawaigari_00043658.cpp,4d67d31a7594e6cb
 DllKawaigari:0x00043B9C,sub_DllKawaigari_00043B9C,src/DllKawaigari/landlint/DllKawaigari_00043B9C.cpp,4f36a873fa09dd77
 DllKawaigari:0x00043DBC,f_DllKawaigari_00043DBC,src/DllKawaigari/generated/tiny_000.cpp,6e8ee76c1c342bac
 DllKawaigari:0x00043DC0,f_DllKawaigari_00043DC0,src/DllKawaigari/generated/tiny_000.cpp,2fa422f1014e4b28
