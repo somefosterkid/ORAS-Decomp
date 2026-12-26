@@ -19,6 +19,9 @@ struct SparringBoxVec {
     s32 m_d;
 };
 
+// opaque handle (no members known): the m_8 object passed to sub_DllSparring_00000748 and 00000750
+class SparringSoundSink;
+
 class SparringCellSink {
 public:
     virtual void v00();
@@ -36,7 +39,7 @@ class SparringEntryTable {
 public:
     SparringFlagCell *m_0;  // +0
     SparringFlagCell *m_4;  // +4
-    void *m_8;              // +8 sound/effect sink
+    SparringSoundSink *m_8;  // +8 sound/effect sink
     u32 m_C;                // +0xC
     SparringEntry *m_entries;  // +0x10
     s32 m_count;               // +0x14
