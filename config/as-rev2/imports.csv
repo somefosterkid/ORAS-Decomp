@@ -15055,7 +15055,7 @@ DllSkyTrip,00000698,code.bin,00387670,003878FC,sub_main_003878FC,anon,moved
 DllSkyTrip,000006A0,code.bin,0039181C,00391AA8,sub_00391AA8,anon,moved
 DllSkyTrip,000006A8,code.bin,004CE470,004CE674,sub_004CE674,anon,moved
 DllSkyTrip,000006B0,code.bin,00386874,00386B00,_ZN24Unk_main_vtable_005DDDB8C1Ev,anon,moved
-DllSkyTrip,000006B8,code.bin,00386718,003869A4,sub_003869A4,anon,moved
+DllSkyTrip,000006B8,code.bin,00386718,003869A4,_ZN24Unk_main_vtable_005DDDB810SetEnabledEb,anon,moved
 DllSkyTrip,000006C0,code.bin,00389300,0038958C,_ZN24Unk_main_vtable_005DDF4011ForEachItemEi,anon,moved
 DllSkyTrip,000006C8,code.bin,004CE6B8,004CE8BC,sub_004CE8BC,anon,moved
 DllSkyTrip,000006D0,code.bin,00383CC4,00383F50,_ZN24Unk_main_vtable_005DDCC8C1Ev,anon,moved
