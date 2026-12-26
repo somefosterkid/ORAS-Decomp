@@ -7389,6 +7389,7 @@ where,symbol,source,key
 0x00406064,sub_main_00406064,src/main/landlint/fpreg/main_00406064.cpp,4d5214f34f75991d
 0x00406E88,sub_00406E88,src/main/unsorted/sub_00406E88.cpp,a83a2a7758bcedfc
 0x00406E94,sub_main_00406E94,src/main/landlint/O2/main_00406E94.cpp,78198e8628be13b3
+0x00406F0C,sub_main_00406F0C,src/main/g6t8103/main_00406F0C.cpp,a55a312b81052799
 0x00406FC0,sub_main_00406FC0,src/main/landlint/main_00406FC0.cpp,9d89a7e02974da62
 0x00407034,sub_main_00407034,src/main/landlint/fpreg/main_00407034.cpp,e75b15d45bdcf759
 0x00407100,sub_main_00407100,src/main/landlint/O2/main_00407100.cpp,19ad3c353d94a575
