@@ -79,9 +79,9 @@ DllSangoIntro	69	69	8848	0	0	0	0
 DllSangoStaffroll	57	57	5344	0	0	0	0
 DllSangoZukan	382	382	41532	0	0	0	0
 DllSecretBaseQR	66	66	3476	0	0	0	0
-DllSequence	844	844	36996	0	0	0	0
+DllSequence	845	845	37144	0	0	0	0
 DllShinkaDemo	28	28	2912	0	0	0	0
-DllSkyTrip	86	86	8152	0	0	0	0
+DllSkyTrip	87	87	8408	0	0	0	0
 DllSparring	224	224	15580	0	0	0	0
 DllSparringMenu	42	41	3696	0	1	0	0
 DllStartMenu	45	45	2576	0	0	0	0
@@ -138,7 +138,7 @@ DllUSMirror	16	16	524	0	0	0	0
 DllUSPassage	45	45	2556	0	0	0	0
 DllUSPokecen	17	17	1192	0	0	0	0
 DllUSR113	15	15	864	0	0	0	0
-DllUSSecretBase	371	371	23192	0	0	0	0
+DllUSSecretBase	372	372	23336	0	0	0	0
 DllUSShrine	16	16	708	0	0	0	0
 DllVSDemo	64	64	4628	0	0	0	0
 DllWazaOboe	64	64	7908	0	0	0	0
