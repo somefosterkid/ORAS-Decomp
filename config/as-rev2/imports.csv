@@ -5167,7 +5167,7 @@ DllField,00001E18,code.bin,0034D7D8,0034DA10,sub_main_0034DA10,anon,moved
 DllField,00001E20,code.bin,003560EC,00356324,sub_00356324,anon,moved
 DllField,00001E28,code.bin,00355DA0,00355FD8,sub_main_00355FD8,anon,moved
 DllField,00001E30,code.bin,0034D814,0034DA4C,sub_0034DA4C,anon,moved
-DllField,00001E38,code.bin,00356270,003564A8,sub_main_003564A8,anon,moved
+DllField,00001E38,code.bin,00356270,003564A8,sub_003564A8,anon,moved
 DllField,00001E40,code.bin,004C4E14,004C5018,sub_004C5018,anon,moved
 DllField,00001E48,code.bin,004C4E0C,004C5010,sub_004C5010,anon,moved
 DllField,00001E50,code.bin,0034D818,0034DA50,sub_0034DA50,anon,moved
@@ -9488,7 +9488,7 @@ DllHologramMail,00000910,code.bin,001EB638,001EB824,sub_main_001EB824,anon,moved
 DllHologramMail,00000918,code.bin,001EAF58,001EB144,sub_main_001EB144,anon,moved
 DllHologramMail,00000920,code.bin,003AB55C,003AB7E8,sub_003AB7E8,anon,moved
 DllHologramMail,00000928,code.bin,003ACBC8,003ACE54,sub_main_003ACE54,anon,moved
-DllHologramMail,00000930,code.bin,00356270,003564A8,sub_main_003564A8,anon,moved
+DllHologramMail,00000930,code.bin,00356270,003564A8,sub_003564A8,anon,moved
 DllHologramMail,00000938,code.bin,00443158,00443340,sub_main_00443340,anon,aligned
 DllHologramMail,00000940,code.bin,003A6500,003A678C,sub_003A678C,anon,moved
 DllHologramMail,00000948,code.bin,0035C320,0035C558,_ZN21Unk_main_sub_0035C558D1Ev,anon,moved
@@ -9689,7 +9689,7 @@ DllKawaigari,00000328,code.bin,003AADFC,003AB088,sub_main_003AB088,anon,moved
 DllKawaigari,00000330,code.bin,003C0DFC,003C10F4,sub_main_003C10F4,anon,moved
 DllKawaigari,00000338,code.bin,003C0F28,003C1220,sub_main_003C1220,anon,moved
 DllKawaigari,00000340,code.bin,0038792C,00387BB8,sub_main_00387BB8,anon,moved
-DllKawaigari,00000348,code.bin,003878C0,00387B4C,sub_main_00387B4C,anon,moved
+DllKawaigari,00000348,code.bin,003878C0,00387B4C,sub_00387B4C,anon,moved
 DllKawaigari,00000350,code.bin,004CBBD0,004CBDD4,sub_004CBDD4,anon,moved
 DllKawaigari,00000358,code.bin,004CB850,004CBA54,sub_main_004CBA54,anon,moved
 DllKawaigari,00000360,code.bin,0010018D,0010018C,sub_0010018C,anon,same
@@ -9806,7 +9806,7 @@ DllKawaigari,000006D0,code.bin,0012BB4C,0012BCDC,sub_0012BCDC,anon,aligned
 DllKawaigari,000006D8,code.bin,0036EA84,0036ED10,sub_0036ED10,anon,moved
 DllKawaigari,000006E0,code.bin,004CACDC,004CAEE0,sub_main_004CAEE0,anon,moved
 DllKawaigari,000006E8,code.bin,003878F8,00387B84,_ZN3gfl3grp3g3d5Light7SetVec2EPK9LightVec3,anon,moved
-DllKawaigari,000006F0,code.bin,0038789C,00387B28,sub_main_00387B28,anon,moved
+DllKawaigari,000006F0,code.bin,0038789C,00387B28,sub_00387B28,anon,moved
 DllKawaigari,000006F8,code.bin,0039D6E8,0039D974,sub_main_0039D974,anon,moved
 DllKawaigari,00000700,code.bin,00176CFC,00176C84,sub_00176C84,anon,moved
 DllKawaigari,00000708,code.bin,00387F60,003881EC,sub_main_003881EC,anon,moved
@@ -11221,7 +11221,7 @@ DllPokeList,0000041C,code.bin,004D2E74,004D3078,sub_004D3078,anon,moved
 DllPokeList,00000424,code.bin,0034D068,0034D2A0,sub_0034D2A0,anon,moved
 DllPokeList,0000042C,code.bin,00355D00,00355F38,sub_00355F38,anon,moved
 DllPokeList,00000434,code.bin,004C6708,004C690C,sub_main_004C690C,anon,moved
-DllPokeList,0000043C,code.bin,00356270,003564A8,sub_main_003564A8,anon,moved
+DllPokeList,0000043C,code.bin,00356270,003564A8,sub_003564A8,anon,moved
 DllPokeList,00000444,code.bin,004C5074,004C5278,sub_004C5278,anon,moved
 DllPokeList,0000044C,code.bin,004C520C,004C5410,sub_004C5410,anon,moved
 DllPokeList,00000454,code.bin,004C67D0,004C69D4,sub_004C69D4,anon,moved
@@ -16601,7 +16601,7 @@ DllTownmap,00000798,code.bin,0034D0CC,0034D304,sub_0034D304,anon,moved
 DllTownmap,000007A0,code.bin,0033C864,0033CA4C,sub_main_0033CA4C,anon,moved
 DllTownmap,000007A8,code.bin,004C8F34,004C9138,sub_004C9138,anon,moved
 DllTownmap,000007B0,code.bin,004C8A20,004C8C24,sub_004C8C24,anon,moved
-DllTownmap,000007B8,code.bin,00347488,003476C0,sub_main_003476C0,anon,moved
+DllTownmap,000007B8,code.bin,00347488,003476C0,sub_003476C0,anon,moved
 DllTownmap,000007C0,code.bin,003474C4,003476FC,sub_003476FC,anon,moved
 DllTownmap,000007C8,code.bin,0012FD48,0012FE90,sub_main_0012FE90,anon,moved
 DllTownmap,000007D0,code.bin,004C650C,004C6710,sub_main_004C6710,anon,moved
