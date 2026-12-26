@@ -3,11 +3,12 @@
 #include "main/Layout.h"
 
 extern nw::os::IAllocator *data_006173B4;
+extern "C" void sub_00165F10(nw::lyt::AnimList *list, nw::lyt::PaneNode *node);
 extern "C" void sub_main_00320A88(nw::lyt::GroupContainer *);
 static void FreeMemory(void *p) { data_006173B4->Free(p); }
 static void DeleteGroup(nw::lyt::GroupContainer *p) { if (p != 0) { sub_main_00320A88(p); FreeMemory(p); } }
 
-  // needed for the match
+
 namespace nw { namespace lyt {
 Layout::~Layout() {
     DeleteGroup(m_groupContainer);
