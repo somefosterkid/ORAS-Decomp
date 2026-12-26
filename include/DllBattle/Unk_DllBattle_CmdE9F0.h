@@ -29,10 +29,23 @@ struct Unk_DllBattle_E9F0Self {
 };
 
 // a node of the list at +0x60 of the work (sub_DllBattle_00086870)
+struct Unk_BattleActCtx;
+
+// the command of the E9F0 list (sub_DllBattle_000CF3A0 reads it)
+struct Unk_DllBattle_E9F0Cmd {
+    u8 unk_0[0x10];
+    u8 m_10;        // kind of the command
+    u8 unk_11[0x27];
+    u16 m_38;
+    u8 m_3a;
+    u8 m_3b;        // slot of the pokemon
+};
+
 struct Unk_DllBattle_E9F0Node {
     u32 unk_0;
     Unk_DllBattle_E9F0Node *m_4;
-    u8 unk_8[0x8];
+    u8 unk_8[4];
+    s32 (*m_c)(Unk_DllBattle_E9F0Node *node, Unk_BattleActCtx *ctx, u8 kind, s32 arg, u16 id, u8 slot);
     u8 m_10;
     u8 unk_11[0x7];
     s32 m_18;  // flags
