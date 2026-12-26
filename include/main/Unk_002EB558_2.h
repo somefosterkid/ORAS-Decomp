@@ -13,15 +13,17 @@ inline Unk_Ref<Unk_ResVertexLight_002EB558> Unk_AsResVertexLight(Unk_Block0D0 *b
     }
     return Unk_Ref<Unk_ResVertexLight_002EB558>(0);
 }
-class Unk_main_vtable_005DB4C8_002EB558 : public Unk_Obj17CLight {
+extern "C" const nw::ut::RuntimeTypeInfo data_0062B148;
+class Unk_main_vtable_005DB4C8 : public Unk_Obj17CLight {
 public:
+    static const nw::ut::RuntimeTypeInfo *GetTypeInfo() { return &data_0062B148; }
     Unk_HeapPtr<Unk_ResVertexLight_002EB558> m_174;  // the resource, when the light owns it
     Unk_Float3_002EB558 m_17c;
-    Unk_main_vtable_005DB4C8_002EB558(Unk_Heap *heap, Unk_ResVertexLight_002EB558 *res, u32 arg)
+    Unk_main_vtable_005DB4C8(Unk_Heap *heap, Unk_ResVertexLight_002EB558 *res, u32 arg)
         : Unk_Obj17CLight(heap, res, arg), m_174(0, 0) {
         m_17c = res->m_dc;
     }
-    Unk_main_vtable_005DB4C8_002EB558(Unk_Heap *heap, Unk_HeapPtr<Unk_ResVertexLight_002EB558> res, u32 arg)
+    Unk_main_vtable_005DB4C8(Unk_Heap *heap, Unk_HeapPtr<Unk_ResVertexLight_002EB558> res, u32 arg)
         : Unk_Obj17CLight(heap, res.Get(), arg), m_174(res) {
         m_17c = Resource()->m_dc;
     }
