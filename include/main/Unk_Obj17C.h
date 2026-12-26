@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Unk_Words.h"
 #include "main/Unk_Heap.h"
+#include "nw_gfx_SceneObject.h"
 #include <new>
 
 // 3x4 float matrix (12 words); the game assigns it through an out-of-line operator= (0x001452B4).
@@ -81,11 +82,8 @@ struct Unk_NodeArray {
 };
 
 // Scene node base (sizeof 0x148); constructor is sub_002F7D04. Names are guesses.
-struct Unk_Obj17CBase {
+struct Unk_Obj17CBase : nw::gfx::SceneObject {
     Unk_Obj17CBase(Unk_Heap* heap, Unk_Block0D0* src, u32 arg);
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -118,8 +116,12 @@ struct Unk_Obj17C : Unk_Obj17CLight {
     virtual u32 CloneSource(Unk_Heap* heap);
     Unk_HeapPtr<Unk_Block0D0> m_174;           // the block the light was made from
 };
-struct Unk_main_vtable_005DB740_002F9680 : Unk_Obj17CLight {
-    Unk_main_vtable_005DB740_002F9680(Unk_Heap* heap, Unk_HeapPtr<Unk_Block0D0> block, u32 arg)
+// nw::gfx::HemiSphereLight by its vtable; made by 0x002F9680
+extern "C" const nw::ut::RuntimeTypeInfo data_0062B0E4;
+class Unk_main_vtable_005DB740 : public Unk_Obj17CLight {
+public:
+    static const nw::ut::RuntimeTypeInfo* GetTypeInfo() { return &data_0062B0E4; }
+    Unk_main_vtable_005DB740(Unk_Heap* heap, Unk_HeapPtr<Unk_Block0D0> block, u32 arg)
         : Unk_Obj17CLight(heap, block.Get(), arg), m_174(block) {}
     virtual u32 CloneSource(Unk_Heap* heap);
     Unk_HeapPtr<Unk_Block0D0> m_174;           // the block the light was made from

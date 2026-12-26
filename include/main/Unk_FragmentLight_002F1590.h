@@ -21,15 +21,17 @@ inline void Unk_DestroyBlock(Unk_ResFragmentLight_002F1590 *res, Unk_Heap *heap)
     sub_main_002F148C(heap, res);
 }
 // the 0x188 byte scene node made by 0x002F1590 (nw::gfx::FragmentLight by its vtable)
-class Unk_main_vtable_005DB5C8_002F1590 : public Unk_Obj17CLight {
+extern "C" const nw::ut::RuntimeTypeInfo data_0062B06C;
+class Unk_main_vtable_005DB5C8 : public Unk_Obj17CLight {
 public:
+    static const nw::ut::RuntimeTypeInfo *GetTypeInfo() { return &data_0062B06C; }
     Unk_HeapPtr<Unk_ResFragmentLight_002F1590> m_174;  // the resource, when the light owns it
     Unk_Float3_002EB558 m_17c;
-    Unk_main_vtable_005DB5C8_002F1590(Unk_Heap *heap, Unk_ResFragmentLight_002F1590 *res, u32 arg)
+    Unk_main_vtable_005DB5C8(Unk_Heap *heap, Unk_ResFragmentLight_002F1590 *res, u32 arg)
         : Unk_Obj17CLight(heap, res, arg), m_174(0, 0) {
         m_17c = res->m_10c;
     }
-    Unk_main_vtable_005DB5C8_002F1590(Unk_Heap *heap, Unk_HeapPtr<Unk_ResFragmentLight_002F1590> res, u32 arg)
+    Unk_main_vtable_005DB5C8(Unk_Heap *heap, Unk_HeapPtr<Unk_ResFragmentLight_002F1590> res, u32 arg)
         : Unk_Obj17CLight(heap, res.Get(), arg), m_174(res) {
         m_17c = Resource()->m_10c;
     }
