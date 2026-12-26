@@ -5,5 +5,5 @@
 #include "main/Unk_0014D580.h"
 #include "DllField/Unk_DllField_00001300_Obj.h"
 
-extern "C" Unk_DllField_00001300_Obj *sub_DllBattle_00000518(gfl::grp::RenderTargetController *lyt, u32 pane);
+extern "C" Unk_DllField_00001300_Obj *sub_DllBattle_00000518(Unk_0014D580 *lyt, u32 pane);
 #endif
