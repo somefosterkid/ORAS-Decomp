@@ -8,23 +8,23 @@
 struct Unk_DllTitle_flow_00011778_A0 {
     u8 m_pad0[0x4];
     struct Unk_main_Heap *m_4;
-    u32 m_8;
-    u32 m_c;
-    u32 m_10;
-    u32 m_14;
-    u32 m_18;
-    u32 m_1c;
+    struct Unk_main_Heap *m_8;
+    s32 m_c;                                // 18184: device handle (0x005B0)
+    s32 m_10;
+    s32 m_14;
+    s32 m_18;                               // 18184: input handle (0x005B8)
+    s32 m_1c;
     struct Unk_DllTitle_Source *m_20;       // 175D8: the record source (code.bin 0x004C8860 / 0x004C886C)
-    class Unk_main_vtable_005DDA20 *m_24;   // 175D8: passed to 0x0046C0C4
-    class Unk_main_vtable_005DDA20 *m_28;
+    class Unk_DllTitle_Archive *m_24;       // 175D8: passed to 0x0046C0C4; 18184 deletes both
+    class Unk_DllTitle_Archive *m_28;
     u32 m_2c;                               // 175D8: handle, passed by address to the scene calls
     struct Unk_main_Heap *m_30;
     struct Unk_main_Heap *m_34;
     void *m_38;                             // 175D8: copied into the sequence setup
     void *m_3c;  // the gfx object the cameras are set up with
     u8 m_pad3[0x4];
-    void *m_44;  // fieldinfer: was u32, 2 fn (asm)
-    void *m_48;  // fieldinfer: was u32, 5 fn (asm)
+    class Unk_DllTitle_Menu *m_44;          // 18184: 0x40 bytes
+    class Unk_DllTitle_Scene48 *m_48;       // 18184: 0x4C bytes
     s32 m_4c;
     s32 m_50;
     void *m_54;  // fieldinfer: was s32, 3 fn (asm)
@@ -34,7 +34,7 @@ struct Unk_DllTitle_flow_00011778_A0 {
     void *m_64;  // fieldinfer: was u32, 4 fn (asm)
     u8 m_pad4[0x8];
     s32 m_70;
-    u32 m_74;
+    s32 m_74;                               // 18184: the result
     u8 m_78;
     u8 m_pad5[0x17];
     u32 m_90;
