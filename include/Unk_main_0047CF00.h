@@ -80,12 +80,12 @@ class Unk_47D044_Item : public Unk_47CF00_ItemBase {
 public:
     Unk_47D044_Item() {}
 };
-// one row of the table at 0x00589B6B
+// one row of the table at 0x00589BE3 (rev2: 0x00589B6B)
 struct Unk_47D044_Row {
     u8 m_id;
     u8 m_value;
 };
-extern "C" const Unk_47D044_Row data_00589B6B[0x4A];
+extern "C" const Unk_47D044_Row data_00589BE3[0x4A];
 extern "C" u8 data_005F4548[];
 extern "C" void *sub_main_001235A8(u32 size, Unk_main_Heap *heap);
 //softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
