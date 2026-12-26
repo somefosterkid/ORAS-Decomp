@@ -5476,6 +5476,7 @@ where,symbol,source,key
 0x00391FA8,sub_main_00391FA8,src/main/landlint/main_00391FA8.cpp,93f5d65fbc89772b
 0x00392B60,_ZN24Unk_main_vtable_005DDF403vf2Ev,src/main/Unk_main_vtable_005DDF40.cpp,42f4c27b911c5039
 0x00392BA4,sub_main_00392BA4,src/main/landlint/main_00392BA4.cpp,96c885c9a8e8424b
+0x00392D40,_ZN24Unk_main_vtable_005DDF40C1EP29Unk_main_vtable_005DDF40_ArgAiP29Unk_main_vtable_005DDF40_ArgC,src/main/main_00392D40.cpp,1ff383ed971b536e
 0x00392DF4,_ZN24Unk_main_vtable_005DDF40C1Ev,src/main/landlint/main_00392DF4.cpp,390ccd0c3de18fd9
 0x00392E88,24Unk_main_vtable_005DDF40D0Ev,src/main/fpreg/Unk_main_vtable_005DDF40.cpp,1715adf682d86371
 0x00392EC4,_ZN24Unk_main_vtable_005DDF40D1Ev,src/main/fpreg/Unk_main_vtable_005DDF40.cpp,536fba2a9eb451f9
@@ -5582,6 +5583,7 @@ where,symbol,source,key
 0x0039904C,sub_0039904C,src/main/unsorted/sub_0039904C.cpp,2c78054235987f0d
 0x003990BC,_ZN3gfl3grp3g3d8H3dModel13SetMatFieldDFEjh,src/main/gfl/grp/g3d/H3dModel.cpp,a88b08104a348f3e
 0x00399450,sub_main_00399450,src/main/landlint/main_00399450.cpp,8440f452b4a293f0
+0x00399484,sub_main_00399484,src/main/main_00399484.cpp,ad03d22acfde6ec0
 0x003995D4,sub_main_003995D4,src/main/g6t4870/main_003995D4.cpp,bbc6ca0408224a12
 0x00399610,sub_main_00399610,src/main/autoport/main_00399610.cpp,16bd9e8a84b31bd9
 0x003996C0,sub_main_003996C0,src/main/landlint/main_003996C0.cpp,d26f9c0a1be6b88b
