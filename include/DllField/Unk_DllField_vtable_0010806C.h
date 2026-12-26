@@ -17,6 +17,7 @@ extern s32 data_DllField_000F6FB8;
 class Unk_DllField_Move3DModel {
 public:
     Unk_DllField_Move3DModel();  // code.bin:0x00482458 (H3dShaderModel)
+    ~Unk_DllField_Move3DModel();  // code.bin:0x004824C0
     virtual void vf00();
     virtual void vf04();
     virtual void vf08();
@@ -78,6 +79,13 @@ struct Unk_DllField_Move3DFollow {
     Unk_DllField_Move3DFollow() : m_joint(0) {}
 };
 
+// a pointer the destructor clears (as in Move3DModel, Unk_DllField_vtable_00107C30.h)
+struct Unk_DllField_Move3DSubObject_Ref {
+    const void *m_0;
+    Unk_DllField_Move3DSubObject_Ref(const void *p) : m_0(p) {}
+    ~Unk_DllField_Move3DSubObject_Ref() { m_0 = 0; }
+};
+
 // module DllField; vtable of 10 slots
 // RTTI: ...::Move3DSubObject
 //   base ...::BaseMotionCharacter at +0x0 (Unk_main_vtable_005DED60)
@@ -90,7 +98,7 @@ public:
     {
         m_525 = -1;
         m_526 = -1;
-        m_1b8 = &data_DllField_000F6FB8;
+        m_1b8.m_0 = &data_DllField_000F6FB8;
         m_51c = 0;
         m_520 = 0;
         m_524 = false;
@@ -111,7 +119,7 @@ public:
     bool m_1b4;  // m_1b0 is in use
     bool m_1b5;  // m_1b0 loops
     u8 unk_1B6[0x2];
-    const void *m_1b8;
+    Unk_DllField_Move3DSubObject_Ref m_1b8;
     void * m_1bc;  // +0x1bc, 1 fn
     void * m_1c0;  // +0x1c0, 1 fn
     u32 m_1c4;  // +0x1c4, 1 fn
