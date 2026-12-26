@@ -5,7 +5,6 @@
 #include "types.h"
 
 struct Unk_main_0012F9EC;
-class Unk_main_Heap;
-extern "C" s32 sub_main_0011C844(Unk_main_0012F9EC *sys, Unk_main_Heap *heap, s32 res, s32 flag);
+extern "C" s32 sub_main_0011C844(Unk_main_0012F9EC *sys, s32 heap, s32 res, s32 flag);
 
 #endif
