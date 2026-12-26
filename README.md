@@ -26,9 +26,9 @@ Matching the game exactly as of 2026-12-26 (Rev 2):
 - Alpha Sapphire: 29,225 functions, 2,167,568 bytes of code
 - Omega Ruby: 29,219 functions, 2,167,520 bytes of code
 
-That is about 35% of the game's own code, and 22% of all code in the game when the system
+That is about 36% of the game's own code, and 23% of all code in the game when the system
 libraries, middleware and online parts are counted too.
-tools/progress.py prints that 22% figure.
+tools/progress.py prints that 23% figure.
 
 Want to help? [drafts/](drafts/README.md) holds our best attempt at every function not yet in src/.
 

@@ -4,6 +4,8 @@ The best current attempt at every function that is not yet in src/. They are her
 anybody who wants to help can start from them instead of from nothing. They are not part of
 the build and count in no progress number.
 
+A draft of a function that is in src/ by now is outdated: src/ counts.
+
 One file per function: drafts/<module>/<address>.cpp (main is code.bin). INDEX.tsv lists
 them, sorted by module and address:
 
