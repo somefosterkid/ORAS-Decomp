@@ -5724,6 +5724,7 @@ where,symbol,source,key
 0x003A3618,sub_main_003A3618,src/main/twins/main_003A3618.cpp,8c3b3cfd13e14f75
 0x003A378C,sub_main_003A378C,src/main/autoport/main_003A378C.cpp,3658b74b399c1ab0
 0x003A3834,sub_003A3834,src/main/generated/tiny_003.cpp,1e0ae108749359d4
+0x003A3B30,sub_main_003A3B30,src/main/Unk_main_Obj_003A3B30.cpp,a556fbed16003e73
 0x003A4734,sub_003A4734,src/main/generated/tiny_003.cpp,40002ecc797c42ad
 0x003A4738,sub_003A4738,src/main/generated/tiny_003.cpp,5c35c6eafa5a1f42
 0x003A473C,Unk_main_vtable_005DE33CD0Ev,src/main/unsorted/Structors.cpp,434f705bcc016d90
