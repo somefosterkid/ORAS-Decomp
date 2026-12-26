@@ -11,12 +11,12 @@
 class Unk_DllBattle_vtable_000E625C;
 class Unk_main_vtable_005DD6AC;
 class Unk_main_vtable_005E1930;
+struct Unk_DllBattle_ActorB8;
 
 class Unk_DllBattle_vtable_000E5FC0 {
 public:
-    Unk_DllBattle_vtable_000E5FC0();  // constructor, DllBattle:00063B34
-    virtual void vf0();  // slot 0, DllBattle:000CFCD8
-    virtual void vf1();  // slot 1, DllBattle:000CFCD4
+    Unk_DllBattle_vtable_000E5FC0(u32 a1, u32 a2);  // constructor, DllBattle:00063B34
+    virtual ~Unk_DllBattle_vtable_000E5FC0() {}  // slots 0 and 1, DllBattle:000CFCD8/000CFCD4
     virtual const Vec3 *vf2();  // slot 2, DllBattle:000D0F10
     virtual void vf3(const Vec3 *pos);  // slot 3, DllBattle:00012ED4
     virtual void vf4(f32 f0, f32 f1, f32 f2);  // slot 4, DllBattle:00012EEC
@@ -35,7 +35,7 @@ public:
     virtual void vf17(u32 a1, u32 a2);  // slot 17, DllBattle:000CF71C
     virtual void vf18(u32 a1);  // slot 18, DllBattle:00012F00
     virtual void vf19();  // slot 19, DllBattle:000D0F40
-    virtual void vf20();  // slot 20, DllBattle:000D0F00
+    virtual f32 vf20();  // slot 20, DllBattle:000D0F00
     virtual void vf21(f32 f0, f32 f1, f32 f2);  // slot 21, DllBattle:000135F4
     virtual void vf22(const Vec3 *pos);  // slot 22, DllBattle:000135DC
     virtual void vf23(f32 f0);  // slot 23, DllBattle:00012EAC
@@ -53,8 +53,8 @@ public:
     virtual void vf35();  // slot 35, DllBattle:000D0F28
     virtual void vf36(u32 a1);  // slot 36, DllBattle:00012ECC
     virtual void vf37();  // slot 37, DllBattle:000134C0
-    virtual void vf38();  // slot 38, DllBattle:000D0F20
-    virtual void vf39(u32 a1, u32 a2, u32 a3);  // slot 39, DllBattle:000CF830
+    virtual bool vf38();  // slot 38, DllBattle:000D0F20
+    virtual s32 vf39(const s32* table, Vec3* out, s32 a3);  // slot 39, DllBattle:000CF830
     virtual void vf40(u32 a1, u32 a2);  // slot 40, DllBattle:000131A0
     virtual void vf41();  // slot 41, DllBattle:000133CC
     virtual void vf42(u32 a1);  // slot 42, DllBattle:000131BC
@@ -70,8 +70,8 @@ public:
     virtual void vf52();  // slot 52, DllBattle:000CF9A0
     virtual void vf53();  // slot 53, DllBattle:000CF6C0
     virtual void vf54();  // slot 54, DllBattle:000CF7EC
-    virtual void vf55();  // slot 55, DllBattle:000CF99C
-    virtual void vf56();  // slot 56, DllBattle:000CF6A8
+    virtual void vf55(u32 a1);  // slot 55, DllBattle:000CF99C
+    virtual void vf56(s32 a1);  // slot 56, DllBattle:000CF6A8
     virtual void vf57();  // slot 57, DllBattle:000CF714
     virtual void vf58();  // slot 58, DllBattle:000CF70C
     f32 m_4;  // typeinfer: +0x4, 3 fn  // fieldinfer: was u32, 1 fn (asm)
@@ -115,10 +115,10 @@ public:
     u8 unk_AD[0x7];
     u8 m_b4;  // +0xb4, 2 fn
     u8 unk_B5[0x3];
-    void *m_b8;  // +0xb8, 3 fn
+    Unk_DllBattle_ActorB8 *m_b8;  // +0xb8, 3 fn
     u32 m_bc;  // typeinfer: +0xbc, 1 fn
-    u8 unk_C0[0x4];
-    u32 m_c4;  // typeinfer: +0xc4, 1 fn
+    u32 m_c0;
+    s32 m_c4;  // typeinfer: +0xc4, 1 fn
     void * m_c8;  // typeinfer: +0xc8, 1 fn
     Unk_main_vtable_005E1930 *m_cc;  // fieldinfer: +0xcc, 2 fn (asm)
     u32 m_d0;  // fieldinfer: +0xd0, 1 fn (asm)
@@ -149,6 +149,7 @@ public:
     u8 unk_138[0xd];
     u8 m_145;  // typeinfer: +0x145, 1 fn
     u8 m_146;  // typeinfer: +0x146, 1 fn
+    u8 unk_147[0x1d];
 };
 
 // 32-bit build: the object is at least 0x130 bytes (highest member seen).
