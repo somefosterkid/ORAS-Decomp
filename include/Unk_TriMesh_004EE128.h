@@ -25,6 +25,11 @@ template <class V> struct Unk_TriHit_004EE128 {
     const Unk_TriMesh_004EE128<V> *owner;
 };
 
+struct Unk_Box4_004ECDB8;
+// the box type of a mesh node table: Vec4 meshes keep Unk_Box4 boxes (second stride), others BBox3
+template <class V> struct Unk_TriNode_004EE128 { typedef BBox3 type; };
+template <> struct Unk_TriNode_004EE128<Vec4> { typedef Unk_Box4_004ECDB8 type; };
+
 template <class V> struct Unk_TriMesh_004EE128 {
     u32 m_0;
     u32 m_4;
@@ -33,7 +38,7 @@ template <class V> struct Unk_TriMesh_004EE128 {
     u32 m_10; // depth of the box tree
     BBox3 bounds;
     Vec3 pos;
-    const BBox3 *nodes;
+    const typename Unk_TriNode_004EE128<V>::type *nodes;
     const Unk_TriCell_004EE128 *cells;
     const V *verts;
 };
