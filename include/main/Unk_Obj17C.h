@@ -47,24 +47,26 @@ struct Unk_ResBlock {
     Unk_ResBlock(Unk_Block0D0* p) : m_p(p) {}
 };
 
-// Frees the block (and its string) unless released.
-struct Unk_BlockOwner {
-    Unk_Block0D0* m_p;
+// Handle of one pointer: how resources are handed around by value, and a light's pointer to its own copy.
+template <typename T> struct Unk_Ref { T* m_p; Unk_Ref(T* p) : m_p(p) {} };
+// Gives a block (and its string) back to the heap.
+inline void Unk_DestroyBlock(Unk_Block0D0* p, Unk_Heap* heap) {
+    if (p->Name()) heap->Free(p->Name());
+    heap->Free(p);
+}
+// Owning pointer with the heap the object came from. A copy takes the object over (as std::auto_ptr does), and the
+// lights take it BY VALUE in their constructors.
+template <typename T>
+struct Unk_HeapPtr {
+    T* m_p;
     Unk_Heap* m_heap;
-    Unk_BlockOwner(Unk_Block0D0* p, Unk_Heap* heap) : m_p(p), m_heap(heap) {}
-    Unk_ResBlock Release() {
-        Unk_Block0D0* p = m_p;
-        m_p = 0;
-        return p;
+    Unk_HeapPtr(T* p, Unk_Heap* heap) : m_p(p), m_heap(heap) {}
+    Unk_HeapPtr(Unk_HeapPtr& o) : m_p(o.m_p), m_heap(o.m_heap) { o.m_p = 0; }
+    ~Unk_HeapPtr() {
+        if (m_p) Unk_DestroyBlock(m_p, m_heap);
     }
-    ~Unk_BlockOwner() {
-        if (m_p) {
-            if (m_p->Name()) m_heap->Free(m_p->Name());
-            m_heap->Free(m_p);
-        }
-    }
+    T* Get() const { return m_p; }
 };
-
 struct Unk_Obj17CBase;
 
 struct Unk_Obj17CBase;
@@ -100,42 +102,28 @@ struct Unk_Obj17CBase {
 
 };
 
-template <typename T> struct Unk_Ref { T* m_p; Unk_Ref(T* p) : m_p(p) {} };
 
-// Holds the copy of the source block; its store comes before the derived vtable store.
-struct Unk_Obj17CCopy : Unk_Obj17CBase {
-    Unk_Obj17CCopy(Unk_Heap* heap, Unk_Block0D0* src, u32 arg) : Unk_Obj17CBase(heap, src, arg), m_copy(0) {}
-    Unk_Block0D0* m_copy;                      // +0x148
-};
-
-struct Unk_Obj17C : Unk_Obj17CCopy {
-    Unk_Obj17C(Unk_Heap* heap, Unk_ResBlock blk, u32 arg)
-        : Unk_Obj17CCopy(heap, blk.m_p, arg), m_174(blk.m_p), m_178(heap) {
-        m_170 = 0;
-    }
+// Scene light base (0x174 bytes): what every light adds to the node.
+struct Unk_Obj17CLight : Unk_Obj17CBase {
+    Unk_Obj17CLight(Unk_Heap* heap, Unk_Block0D0* src, u32 arg) : Unk_Obj17CBase(heap, src, arg), m_copy(0), m_170(0) {}
     virtual u32 CloneSource(Unk_Heap* heap);
+    Unk_Ref<Unk_Block0D0> m_copy;              // +0x148
     Unk_Words<8> m_14c;
     u32 m_16c;
     u32 m_170;
-    Unk_Ref<Unk_Block0D0> m_174;
-    Unk_Ref<Unk_Heap> m_178;
 };
-
-
-struct Unk_Obj17CB : Unk_Obj17CCopy {
-    Unk_Obj17CB(Unk_Heap* heap, Unk_ResBlock blk, u32 arg)
-        : Unk_Obj17CCopy(heap, blk.m_p, arg), m_174(blk.m_p), m_178(heap) {
-        m_170 = 0;
-    }
+struct Unk_Obj17C : Unk_Obj17CLight {
+    Unk_Obj17C(Unk_Heap* heap, Unk_HeapPtr<Unk_Block0D0> block, u32 arg)
+        : Unk_Obj17CLight(heap, block.Get(), arg), m_174(block) {}
     virtual u32 CloneSource(Unk_Heap* heap);
-    Unk_Words<8> m_14c;
-    u32 m_16c;
-    u32 m_170;
-    Unk_Ref<Unk_Block0D0> m_174;
-    Unk_Ref<Unk_Heap> m_178;
+    Unk_HeapPtr<Unk_Block0D0> m_174;           // the block the light was made from
 };
-
-
+struct Unk_main_vtable_005DB740_002F9680 : Unk_Obj17CLight {
+    Unk_main_vtable_005DB740_002F9680(Unk_Heap* heap, Unk_HeapPtr<Unk_Block0D0> block, u32 arg)
+        : Unk_Obj17CLight(heap, block.Get(), arg), m_174(block) {}
+    virtual u32 CloneSource(Unk_Heap* heap);
+    Unk_HeapPtr<Unk_Block0D0> m_174;           // the block the light was made from
+};
 Unk_Block0D0* sub_002F9940(Unk_Heap* heap, const char* name);
 
 Unk_Obj17C* Unk_Obj17C_Create(u32 arg, Unk_Heap* heap);

@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "main/Unk_Obj17C.h"
 
-//! 0x002EBBF0 Unk_Obj17C::CloneSource
+// 0x002EBBF0, not matched yet (typed version: CloneOwner_002EBBF0.cpp)
 u32 Unk_Obj17C::CloneSource(Unk_Heap* heap) {
     u32 result = 0;
     Unk_Block0D0* p = static_cast<Unk_Block0D0*>(heap->Alloc(sizeof(Unk_Block0D0), 4));
@@ -17,8 +17,9 @@ u32 Unk_Obj17C::CloneSource(Unk_Heap* heap) {
 
 //! 0x002EBB18 Unk_Obj17C_Create
 Unk_Obj17C* Unk_Obj17C_Create(u32 arg, Unk_Heap* heap) {
-    Unk_BlockOwner owner(sub_002EBCD8(heap, 0), heap);
-    Unk_Obj17C* o = new (heap->Alloc(sizeof(Unk_Obj17C), 4)) Unk_Obj17C(heap, owner.Release(), arg);
-    o->CloneSource(heap);
-    return o;
+    Unk_HeapPtr<Unk_Block0D0> block(sub_002EBCD8(heap, 0), heap);
+    void* mem = heap->Alloc(sizeof(Unk_Obj17C), 4);
+    Unk_Obj17C* light = new (mem) Unk_Obj17C(heap, block, arg);
+    light->CloneSource(heap);
+    return light;
 }
