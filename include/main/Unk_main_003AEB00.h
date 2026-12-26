@@ -31,7 +31,7 @@ struct Unk_WorldUpdater3AE {
 
 extern "C" const Unk_Mtx34 *sub_main_0017A428();
 extern "C" void sub_main_004CFFF4(const Unk_Mtx34 *m, Vec3 *out, const Vec3 *v);
-extern "C" void sub_main_003A8C88(Unk_Mtx34 *m, Unk_SinCosPair r);
+extern "C" void sub_main_003A8C88(Unk_Mtx34 *m, f32 s, f32 c);
 extern "C" void sub_main_003A8C24(Unk_Mtx34 *m, Unk_SinCosPair r);
 extern "C" void sub_main_003A8BC0(Unk_Mtx34 *m, Unk_SinCosPair r);
 
