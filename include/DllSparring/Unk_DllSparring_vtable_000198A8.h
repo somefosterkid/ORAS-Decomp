@@ -9,8 +9,8 @@ struct SparringQuat;
 class Unk_DllSparring_Owned {
 public:
     virtual ~Unk_DllSparring_Owned();  // slots 0,1
-    virtual void vf2();
-    virtual void vf3();
+    virtual void vf2(Vec3 *a, Vec3 *b, Vec3 *c);
+    virtual void vf3(Vec3 *a, Vec3 *b, Vec3 *c);
     virtual void vf4(u32 a1, u32 a2);  // +0x10, DllSparring:000170AC
     virtual void vf5();
     virtual void vf6();
@@ -82,13 +82,17 @@ public:
     Unk_DllSparring_Owned* m_owned0C;
     Vec3 m_10;  // +0x10, DllSparring:000172B4
     Vec3 m_1c;  // +0x1c, offset added to m_10 and m_98
-    u8 unk_28[0x18];
+    Vec3 m_28;  // +0x28
+    Vec3 m_34;  // +0x34
     f32 m_40;  // +0x40, DllSparring:00013D24
     f32 m_44;  // +0x44, DllSparring:00013D24
     f32 m_48;  // +0x48, DllSparring:00013D24
-    u8 unk_4c[0x4];
+    s8 m_4c;  // +0x4c
+    u8 unk_4d[0x3];
     f32 m_50;  // +0x50, DllSparring:000142E8
-    u8 unk_54[0x3c];
+    u8 unk_54[0xc];
+    Vec3 m_60;  // +0x60
+    u8 unk_6c[0x24];
     u32 m_90;  // +0x90, DllSparring:000170AC
     u8 m_94;   // +0x94
     u8 unk_95[0x3];
