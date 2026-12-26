@@ -6726,6 +6726,7 @@ where,symbol,source,key
 0x003DC7EC,sub_003DC7EC,src/main/generated/tiny_003.cpp,b2c012fc936ab719
 0x003DC7F0,sub_003DC7F0,src/main/generated/tiny_003.cpp,2539bc8ab3cf758c
 0x003DC8FC,sub_main_003DC8FC,src/main/g6t4880/main_003DC8FC.cpp,0e474dc1921f6d9b
+0x003DC97C,sub_main_003DC97C,src/main/g6t7227/main_003DC97C.cpp,c637e8f70ced1fbc
 0x003DCADC,sub_main_003DCADC,src/main/landlint/main_003DCADC.cpp,81d46ee50c051582
 0x003DCBDC,_ZN24Unk_main_vtable_005DF0583vf4Ev,src/main/Unk_main_vtable_005DF058.cpp,8dd474f42e64d93f
 0x003DCEB4,_ZN24Unk_main_vtable_005DF058D0Ev,src/main/generated/family_015.cpp,b6a6ddbcac205439
