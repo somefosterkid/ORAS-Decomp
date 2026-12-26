@@ -3311,15 +3311,15 @@ u32 sub_004E6D38(Unk_sub_004E6D38_Arg0 *a0, Unk_sub_004E6D38_Arg1 *a1)
 }
 
 //! 0x004E6E70 sub_004E6E70
-void sub_004E6E70(u8 *a0)
+u32 sub_004E6E70(u8 *a0)
 {
-    sub_004B2848((a0 + 8));
+    return sub_004B2848((a0 + 8));
 }
 
 //! 0x004E6E78 sub_004E6E78
-void sub_004E6E78(u8 *a0)
+u32 sub_004E6E78(u8 *a0)
 {
-    sub_004B2878((a0 + 8));
+    return sub_004B2878((a0 + 8));
 }
 
 //! 0x004E6F20 sub_004E6F20

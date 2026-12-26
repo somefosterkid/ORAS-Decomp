@@ -86,6 +86,6 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" s32 sub_main_004D0954(s32 a0);
 
-extern "C" void sub_DllBattle_0001E644(s32 arg0) {
-    sub_main_004D0954(arg0 + 0x4000 + 0x338);
+extern "C" s32 sub_DllBattle_0001E644(s32 arg0) {
+    return sub_main_004D0954(arg0 + 0x4000 + 0x338);
 }

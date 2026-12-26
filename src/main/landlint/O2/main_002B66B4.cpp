@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 
 
 //! 0x002B66B4 sub_main_002B66B4
-extern "C" void sub_main_002B66B4(Unk_main_struct_002B66B4 *arg0) {
+extern "C" Unk_main_struct_002B66B4 * sub_main_002B66B4(Unk_main_struct_002B66B4 *arg0) {
     arg0->m_0 = 0;
     u8 *temp_r1;
 
@@ -21,4 +21,5 @@ extern "C" void sub_main_002B66B4(Unk_main_struct_002B66B4 *arg0) {
     arg0->m_10 = 0;
     arg0->m_14 = 0;
     arg0->m_18 = 0;
+    return arg0;
 }
