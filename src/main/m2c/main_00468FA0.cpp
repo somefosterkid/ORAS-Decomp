@@ -82,6 +82,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_main_004C7224(...);
 
-extern "C" s32 sub_main_00468FA0(s32 *arg0) {
-    return sub_main_004C7224(*arg0, arg0 + 1);
+extern "C" void sub_main_00468FA0(s32 *arg0) {
+    sub_main_004C7224(*arg0, arg0 + 1);
 }
