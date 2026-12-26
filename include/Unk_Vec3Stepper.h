@@ -52,6 +52,15 @@ struct Unk_Vec3LinearTrack : Unk_Vec3LinearTrackBase {
     virtual const Unk_StepValue* Step();
 };
 
+// the same track with the vtable at DllBattle:0x000E60A0 (rev2), used by the stepper at DllBattle:0x000D736C
+struct Unk_Vec3LinearTrack_000E60C4 : Unk_Vec3LinearTrackBase {
+    Unk_Vec3LinearTrack_000E60C4(const Unk_StepValue& start, const Unk_StepValue& end, s32 duration)
+        : Unk_Vec3LinearTrackBase(start, end, duration) {}
+    virtual ~Unk_Vec3LinearTrack_000E60C4();
+    virtual const Unk_StepValue* Step();
+};
+
+
 
 // What the three stepper classes of DllBattle share (gfl::math::TransBase by RTTI): the points, the time and the flag.
 // Each constructor writes +0x28 and +0x30 before its own vtable and tracks (DllBattle:0x00061554, 0x000616C4).
