@@ -16,6 +16,15 @@ public:
     virtual void *v34();
 };
 
+struct Unk_47CF00_Pair {
+    s32 m_0;
+    s32 m_4;
+    void Init() {
+        m_0 = 0;
+        m_4 = -1;
+    }
+};
+
 struct Unk_47CF00_Set {
     u32 m_0[2];
     s16 m_8;
