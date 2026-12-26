@@ -3,12 +3,14 @@
 #define INCLUDE_UNK_DLLKAWAIGARIARRANGE_STRUCT_00000648_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD490.h"
 
 struct Unk_main_vtable_005E0DA8;
 struct Unk_DllKawaigariArrange_struct_00000648_34;
 
 struct Unk_DllKawaigariArrange_struct_00000648 {
-    u8 pad_0[0xc];
+    u8 pad_0[0x8];
+    void *m_8;   // +0x8: handed to the object at m_34->m_10 (0x000013B0)
     u32 m_c;
     void *m_10;
     Unk_main_vtable_005E0DA8 *m_14;
@@ -22,8 +24,7 @@ struct Unk_DllKawaigariArrange_struct_00000648 {
     s32 m_2c;
     s32 m_30;
     Unk_DllKawaigariArrange_struct_00000648_34 *m_34;
-    u8 pad_38[0x4];
-    u32 m_3c;
+    Unk_main_vtable_005DD490 m_38;   // +0x38: the module's heaps, made by 0x000013B0
 };
 
 #endif
