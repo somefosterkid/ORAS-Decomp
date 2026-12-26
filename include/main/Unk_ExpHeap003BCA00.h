@@ -56,6 +56,31 @@ struct Unk_MemBlock003BCA00 {
 
 extern "C" void sub_main_003BD15C(Unk_DLink *head, Unk_DLink *node);
 
+// walks an offset list: the element pointer and the list's link offset
+template <typename T>
+struct Unk_OffsetIter003BCA00 {
+    T *m_ptr;
+    s32 m_offset;
+
+    __forceinline Unk_OffsetIter003BCA00(T *ptr, s32 offset) : m_ptr(ptr), m_offset(offset) {}
+    __forceinline Unk_OffsetIter003BCA00(const Unk_OffsetIter003BCA00 &o) : m_ptr(o.m_ptr), m_offset(o.m_offset) {}
+    static __forceinline T *FromLink(const Unk_DLink *link, s32 offset) {
+        return reinterpret_cast<T *>(reinterpret_cast<u8 *>(const_cast<Unk_DLink *>(link)) - offset);
+    }
+    __forceinline Unk_DLink *Link() const {
+        return reinterpret_cast<Unk_DLink *>(reinterpret_cast<u8 *>(m_ptr) + m_offset);
+    }
+    // the whole iterator is assigned: the game reads the list's offset again on every round
+    __forceinline Unk_OffsetIter003BCA00 &operator++() {
+        *this = Unk_OffsetIter003BCA00(FromLink(Link()->m_prev, m_offset), m_offset);
+        return *this;
+    }
+    __forceinline T *operator->() const { return m_ptr; }
+    friend __forceinline bool operator!=(const Unk_OffsetIter003BCA00 &a, const Unk_OffsetIter003BCA00 &b) {
+        return a.m_ptr != b.m_ptr;
+    }
+};
+
 struct Unk_OffsetList003BCA00 {
     Unk_DLink m_head;
     s32 m_count;
@@ -68,6 +93,14 @@ struct Unk_OffsetList003BCA00 {
     __forceinline void PushBack(u8 *object) {
         sub_main_003BD15C(&m_head, reinterpret_cast<Unk_DLink *>(object + m_offset));
         m_count++;
+    }
+    template <typename T>
+    __forceinline Unk_OffsetIter003BCA00<T> Begin() const {
+        return Unk_OffsetIter003BCA00<T>(Unk_OffsetIter003BCA00<T>::FromLink(m_head.m_prev, m_offset), m_offset);
+    }
+    template <typename T>
+    __forceinline Unk_OffsetIter003BCA00<T> End() const {
+        return Unk_OffsetIter003BCA00<T>(Unk_OffsetIter003BCA00<T>::FromLink(&m_head, m_offset), m_offset);
     }
     // the link of an element lies m_offset bytes into it
     void erase(void *element) {

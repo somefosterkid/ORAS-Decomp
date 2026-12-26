@@ -23,6 +23,9 @@ struct Unk_DllField_AEB8_Owned {
     virtual ~Unk_DllField_AEB8_Owned();
 };
 
+struct Unk_main_Heap;
+extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);  // import stub of the allocating new
+
 // module DllField; vtable of 10 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
@@ -35,6 +38,8 @@ class Unk_DllField_vtable_0010AEB8 : public Unk_DllField_vtable_0010AA50, public
     public Unk_DllField_AEB8_Base40, public Unk_iface_netapp_ir_IrConnectListener,
     public Unk_iface_app_pss_pss_ir_menu_PssIrMenuUIListener {
 public:
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_DllField_000001F8(size, heap); }
+    Unk_DllField_vtable_0010AEB8() : m_a0(0) {}
     virtual ~Unk_DllField_vtable_0010AEB8();  // slots 0,1
     void Terminate();  // the cleanup, inlined into the destructor
     virtual void vf3();  // slot 3 (overrides the base)

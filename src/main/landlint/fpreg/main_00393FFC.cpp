@@ -20,10 +20,10 @@ extern "C" void sub_main_00393FFC(Unk_DemoCameraDesc *d, const Vec3 &position, c
     d->m_54 = v54;
     d->m_58 = v58;
     d->m_5c = v5c;
-    d->m_60 = 0;
-    d->m_64 = 0;
-    d->m_68 = 0;
-    d->m_6c = 0;
-    d->m_70 = 0;
-    d->m_74 = 0;
+    d->m_60[0] = 0;
+    d->m_60[1] = 0;
+    d->m_60[2] = 0;
+    d->m_60[3] = 0;
+    d->m_60[4] = 0;
+    d->m_60[5] = 0;
 }
