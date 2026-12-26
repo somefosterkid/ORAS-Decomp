@@ -10030,6 +10030,7 @@ where,symbol,source,key
 0x004A0234,sub_main_004A0234,src/main/m2c/main_004A0234.cpp,f544d68c21956e85
 0x004A0284,sub_main_004A0284,src/main/landlint/main_004A0284.cpp,1c6804ad0db24dec
 0x004A02CC,sub_main_004A02CC,src/main/landlint/main_004A02CC.cpp,784477fb9db96c23
+0x004A06D0,_ZN24Unk_main_vtable_005E1C2CD1Ev,src/main/main_004A06D0.cpp,a19229f0736b6fa0
 0x004A07E8,sub_004A07E8,src/main/generated/family_007.cpp,de9eb014dd78752f
 0x004A0BD8,sub_main_004A0BD8,src/main/Unk_main_vtable_005E1C5C_Teardown.cpp,68e47afa8344a801
 0x004A0EE0,sub_main_004A0EE0,src/main/Unk_main_vtable_005E1C5C_Queue.cpp,13f0d275b5e0b1bd

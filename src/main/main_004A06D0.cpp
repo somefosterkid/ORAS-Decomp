@@ -22,6 +22,6 @@ Unk_main_vtable_005E1C2C::~Unk_main_vtable_005E1C2C() {
     sub_00139DA4(m_8);
     m_5 = -1;
     m_8 = 0;
-    Unk_main_005E1C2C_BitSet** p_1032 = &m_10;
+    Unk_main_005E1C2C_BitSet** p_1032 = &m_10;  // needed for the match
     Del((*p_1032));
 }
