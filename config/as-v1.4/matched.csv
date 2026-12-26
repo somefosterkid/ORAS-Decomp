@@ -400,6 +400,7 @@ where,symbol,source,key
 0x00128B34,sub_main_00128B34,src/main/main_00128B34.cpp,68a1c14c05f4ef64
 0x00128E4C,sub_main_00128E4C,src/main/landlint/fpreg/main_00128E4C.cpp,cc5fb2a682700ef3
 0x001290F0,sub_main_001290F0,src/main/landlint/main_001290F0.cpp,87b889bf0c0d763d
+0x00129654,sub_main_00129654,src/main/landlint/main_00129654.cpp,d0580cca1aa516ec
 0x0012A10C,sub_main_0012A10C,src/main/landlint/main_0012A10C.cpp,9b8d6ea8b338c3f3
 0x0012A1B0,sub_main_0012A1B0,src/main/landlint/main_0012A1B0.cpp,0efc09bd02e0c4ad
 0x0012A1D8,sub_0012A1D8,src/main/generated/tiny_000.cpp,bd7253744647e94b
