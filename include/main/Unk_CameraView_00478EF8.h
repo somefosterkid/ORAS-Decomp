@@ -6,6 +6,8 @@
 #include "Unk_StructorLayouts.h"
 #include "main/Unk_main_0037858C.h"
 
+struct Unk_main_0012F9EC;
+
 // Three floats and a fourth word, cleared together. Name is a guess.
 struct Unk_Vec3W_00478EF8 {
     Vec3 v;
@@ -19,7 +21,7 @@ struct Unk_CameraView_00478EF8 {
     Unk_main_vtable_005DE60C *m_4;
     Unk_main_Heap *m_8;
     void *m_c;    // renderer: code.bin 0x00391AA8 posts the camera to it
-    s32 m_10;     // resource loader handle
+    Unk_main_0012F9EC *m_10; // resource loader handle
     Unk_main_0037858C *m_14;
     u32 m_18;
     u32 m_1c;

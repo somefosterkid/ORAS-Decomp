@@ -9,7 +9,7 @@
 #include "DllBattle/Land4614.h"
 #include "Unk_GroupLists_004416FC.h"
 
-extern "C" void sub_main_00366A64(Unk_main_00366A64 *self, Unk_main_0012F9EC *sys, s32 heap, Unk_main_Heap_Slot13 *fileHeap) {
+extern "C" void sub_main_00366A64(Unk_main_00366A64 *self, Unk_main_0012F9EC *sys, Unk_main_Heap *heap, Unk_main_Heap_Slot13 *fileHeap) {
     Unk_DllBattle_4614_EffectReq req;
     if (sub_main_001234B0(sys, 0x42) == 0) {
         sub_main_0011C844(sys, heap, 0x42, 0);
