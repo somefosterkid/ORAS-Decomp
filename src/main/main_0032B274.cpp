@@ -1,5 +1,5 @@
 //@flags: O2
-//! main:0x0032B274 _ZN24Unk_main_vtable_005DC21CC2Ev
+//! 0x0032B274 _ZN24Unk_main_vtable_005DC21CC2Ev
 #include "types.h"
 #include "Unk_main_vtable_005DC21C.h"
 // ctorgen (g6t135): the vptr store is the compiler's, from the class declaration

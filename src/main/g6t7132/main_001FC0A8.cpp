@@ -1,4 +1,4 @@
-//! main:0x001FC0A8 sub_main_001FC0A8
+//! 0x001FC0A8 sub_main_001FC0A8
 #include <new>
 #include "Unk_main_vtable_005DE440.h"
 

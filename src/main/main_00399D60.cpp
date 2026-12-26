@@ -1,4 +1,4 @@
-//! main:0x00399D60 sub_main_00399D60
+//! 0x00399D60 sub_main_00399D60
 #include "types.h"
 #include "main/Unk_main_00399Group.h"
 

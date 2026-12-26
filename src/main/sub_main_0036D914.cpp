@@ -1,4 +1,4 @@
-//! main:0x0036D914 sub_main_0036D914
+//! 0x0036D914 sub_main_0036D914
 #include "types.h"
 #include "Unk_main_small_00353EDC.h"
 #include "main/sub_main_0010EC9C.h"

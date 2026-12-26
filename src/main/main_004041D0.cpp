@@ -1,5 +1,5 @@
 //@flags: fpregO2
-//! main:0x004041D0 sub_main_004041D0
+//! 0x004041D0 sub_main_004041D0
 #include "types.h"
 #include "InlineCopy.h"
 #include "main/Unk_main_004041D0.h"

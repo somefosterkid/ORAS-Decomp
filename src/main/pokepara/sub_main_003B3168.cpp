@@ -1,5 +1,5 @@
 //@flags: fpreg
-//! main:0x003B3168 sub_main_003B3168
+//! 0x003B3168 sub_main_003B3168
 #include "types.h"
 #include "Unk_main_vtable_005DE8C4.h"
 #include "main/PokeParaCoreData.h"

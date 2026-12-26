@@ -1,4 +1,4 @@
-//! main:0x0043E8EC sub_main_0043E8EC
+//! 0x0043E8EC sub_main_0043E8EC
 #include "types.h"
 #include "Unk_Time64.h"
 #include "Unk_g6t8160_Batch.h"

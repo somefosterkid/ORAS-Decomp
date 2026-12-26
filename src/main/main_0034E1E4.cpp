@@ -1,4 +1,4 @@
-//! main:0x0034E1E4 sub_main_0034E1E4
+//! 0x0034E1E4 sub_main_0034E1E4
 #include "types.h"
 #include "Vec3.h"
 #include "Unk_PaneBounds.h"

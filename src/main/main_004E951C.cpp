@@ -1,5 +1,5 @@
 //@flags: fpregO2
-//! main:0x004E951C sub_main_004E951C
+//! 0x004E951C sub_main_004E951C
 #include "types.h"
 #include "proto/sub_main_0011F074.h"
 #include "main/Unk_main_004E951C.h"

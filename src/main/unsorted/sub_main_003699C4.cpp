@@ -1,10 +1,9 @@
-//! main:0x003699C4 sub_main_003699C4
 #include "types.h"
 #include "HeapNew.h"
 #include "CroSceneTypes.h"
 #include "CroScene.h"
 #include "main/sub_main_0019C0C8.h"
-//! main:0x003699C4 sub_main_003699C4
+//! 0x003699C4 sub_main_003699C4
 extern "C" CroScene* sub_main_003699C4(CroSceneOwner* self, s32 arg)
 {
     CroSceneOwner* self2 = self;  // needed for the match
