@@ -5,6 +5,6 @@
 #include "Unk_main_LytUtil.h"
 namespace gfl { namespace grp { class RenderTargetController; } }
 
-extern "C" void sub_DllBattle_00001658(Unk_main_LytUtil &lyt, gfl::grp::RenderTargetController *ctrl, u32 pane, void *text);
+extern "C" void sub_DllBattle_00001658(app::util::LytUtil &lyt, gfl::grp::RenderTargetController *ctrl, u32 pane, void *text);
 
 #endif

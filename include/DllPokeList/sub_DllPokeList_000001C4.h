@@ -6,6 +6,6 @@
 #include "DllPokeList/PokeListWork.h"
 #include "main/Unk_sub_004C6588_Arg0.h"
 
-extern "C" Unk_main_LytUtil *sub_DllPokeList_000001C4(Unk_sub_004C6588_Arg0 *part);
+extern "C" app::util::LytUtil *sub_DllPokeList_000001C4(Unk_sub_004C6588_Arg0 *part);
 
 #endif

@@ -5,7 +5,7 @@
 extern "C" void sub_DllStatus_000004F0(Unk_DllStatus_vtable_000112BC_Poly *p);
 extern "C" void sub_DllStatus_000004F8(Unk_DllStatus_vtable_000112BC_Poly *p);
 extern "C" void sub_DllStatus_00000410(Unk_main_vtable_005DD480 *o);
-extern "C" void sub_DllStatus_00000310(Unk_main_LytUtil *o);
+extern "C" void sub_DllStatus_00000310(app::util::LytUtil *o);
 Unk_DllStatus_vtable_000112BC::~Unk_DllStatus_vtable_000112BC()
 {
     sub_DllStatus_000004F0(m_1cc);

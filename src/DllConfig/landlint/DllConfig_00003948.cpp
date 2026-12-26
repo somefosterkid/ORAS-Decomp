@@ -1,7 +1,7 @@
 //! DllConfig:0x00003948 _ZThn16_N29Unk_DllConfig_vtable_000045E4D1Ev
 #include "types.h"
 #include "DllConfig/Unk_DllConfig_vtable_000045E4.h"
-extern "C" void sub_DllConfig_000002C0(Unk_main_LytUtil *o);
+extern "C" void sub_DllConfig_000002C0(app::util::LytUtil *o);
 Unk_DllConfig_vtable_000045E4::~Unk_DllConfig_vtable_000045E4()
 {
     if (m_1c != 0) {

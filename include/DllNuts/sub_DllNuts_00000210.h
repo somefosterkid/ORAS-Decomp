@@ -3,5 +3,5 @@
 #include "types.h"
 #include "Unk_main_LytUtil.h"
 struct Unk_main_LytHolder;
-extern "C" s32 sub_DllNuts_00000210(Unk_main_LytUtil *lyt, Unk_main_LytHolder *layout, u8 a2);
+extern "C" s32 sub_DllNuts_00000210(app::util::LytUtil *lyt, Unk_main_LytHolder *layout, u8 a2);
 #endif

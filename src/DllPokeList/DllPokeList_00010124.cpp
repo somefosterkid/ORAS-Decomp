@@ -15,7 +15,7 @@ extern "C" void sub_DllPokeList_00010124(PokeListSlotInfoView *view)
 {
     PokeListSlotInfo *info = view->m_4;
     gfl::grp::RenderTargetController *layout = sub_DllPokeList_000001A4(&view->m_c, 0);
-    Unk_main_LytUtil *panes = sub_DllPokeList_000001C4(&view->m_c);
+    app::util::LytUtil *panes = sub_DllPokeList_000001C4(&view->m_c);
     sub_DllPokeList_000002BC(panes, layout, 1, 1, 1);
     sub_DllPokeList_000062F0(view, info->m_c, 0);
     sub_DllPokeList_0000627C(view, info->m_1c, 0x48);

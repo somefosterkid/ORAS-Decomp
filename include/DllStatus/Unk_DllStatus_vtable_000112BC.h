@@ -16,7 +16,7 @@ struct Unk_DllStatus_vtable_000112BC_Poly {
 // RTTI: ...::RibbonListLayout
 //   base ...::G2dLayoutContainer at +0x0 (Unk_main_vtable_005DD480)
 //   base app::util::LytUtil at +0x14
-class Unk_DllStatus_vtable_000112BC : public Unk_main_vtable_005DD480, public Unk_main_LytUtil {  // g6t1200: hand-edited bases
+class Unk_DllStatus_vtable_000112BC : public Unk_main_vtable_005DD480, public app::util::LytUtil {  // g6t1200: hand-edited bases
 public:
     virtual ~Unk_DllStatus_vtable_000112BC();  // slots 0,1
     u8 unk_1C[0x4];

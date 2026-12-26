@@ -19,7 +19,7 @@ struct Btl_SlotPanel94E68Row {
 // the panel that sub_DllBattle_00094E68 fills; only the members it touches are known
 struct Btl_SlotPanel94E68 {
     u8 unk_0[4];
-    Unk_main_LytUtil m_lytUtil;
+    app::util::LytUtil m_lytUtil;
     u8 unk_C[0xd0];
     Btl_SlotPanel94E68Mon *m_selected;
     Btl_SlotPanel94E68Mon *m_mons[12];

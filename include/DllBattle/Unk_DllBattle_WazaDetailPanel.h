@@ -11,7 +11,7 @@ struct Unk_DllBattle_WazaDetailPanel {
     virtual void v3();
     virtual void v4();
     virtual void v5(void *lyt, u32 pane, u32 value, u32 digits, u32 a, u32 b);  // shows a number
-    Unk_main_LytUtil m_4;
+    app::util::LytUtil m_4;
     u8 unk_C[0x10];
     void *m_1c;
     u8 unk_20[8];

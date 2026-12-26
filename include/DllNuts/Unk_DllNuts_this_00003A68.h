@@ -24,7 +24,7 @@ struct Unk_DllNuts_3A68_Owner {
 // the object: vtable word, the app::util::LytUtil part, then its own fields
 struct Unk_DllNuts_this_00003A68 {
     u32 m_0;
-    Unk_main_LytUtil m_lyt;             // +0x4
+    app::util::LytUtil m_lyt;             // +0x4
     Unk_DllNuts_3A68_Owner *m_c;        // +0xc
     Unk_main_flow_00111AFC_A0 *m_10;    // +0x10
     u8 unk_14[8];

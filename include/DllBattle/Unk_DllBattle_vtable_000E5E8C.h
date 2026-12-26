@@ -45,7 +45,7 @@ struct Unk_DllBattle_ScreenPos {
     f32 m_y;
 };
 
-class Unk_DllBattle_vtable_000E5E8C : public Unk_main_LytUtil {
+class Unk_DllBattle_vtable_000E5E8C : public app::util::LytUtil {
 public:
     // DllBattle:00057FA8: two child heaps (id, size) and the screen position
     //softfp-evidence: the callers move the position in r3 and stack words; DllBattle:00057FA8 loads it with vldmia

@@ -104,7 +104,7 @@ struct PuzzlePartD8 : Unk_DllPuzzle_vtable_0000F530_Poly {
 
 // part at +0xdc
 struct PuzzlePartDC : Unk_DllPuzzle_vtable_0000F530_Poly {
-    Unk_main_LytUtil m_4;
+    app::util::LytUtil m_4;
     PuzzlePartLayout *m_c;
     u8 unk_10[0x2c];
     gfl::grp::RenderTargetController *m_3c;

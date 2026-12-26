@@ -18,7 +18,7 @@ struct KgObj {
 
 struct Unk_DllBattle_vtable_000E5E8C_Part;
 class Unk_DllField_LytSys;
-class Unk_main_LytUtil;
+namespace app { namespace util { class LytUtil; } }
 class Unk_main_Sheet0034CE9C;
 class Unk_main_vtable_005E0DA8;
 namespace gfl { namespace grp { struct RenderTargetController; } }
@@ -41,7 +41,7 @@ struct KgHost {
     Unk_main_Heap *m_10;   // 0x10
     u8 m_unk14[8];
     Unk_DllBattle_vtable_000E5E8C_Part *m_1c;
-    Unk_main_LytUtil *m_obj20;   // 0x20
+    app::util::LytUtil *m_obj20;   // 0x20
     Unk_DllField_LytSys *m_24;
     u32 m_28;     // handles of the two archives' layouts
     u32 m_2c;

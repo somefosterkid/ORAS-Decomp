@@ -15,7 +15,7 @@ struct Unk_DllConfig_vtable_00004618_Poly {
     virtual ~Unk_DllConfig_vtable_00004618_Poly();
 };
 
-class Unk_DllConfig_vtable_00004618 : public Unk_DllConfig_vtable_0000463C, public Unk_main_vtable_005DD480, public Unk_main_LytUtil {  // g6t1200: hand-edited bases
+class Unk_DllConfig_vtable_00004618 : public Unk_DllConfig_vtable_0000463C, public Unk_main_vtable_005DD480, public app::util::LytUtil {  // g6t1200: hand-edited bases
 public:
     Unk_DllConfig_vtable_00004618();  // constructor, DllConfig:00002DD0
     virtual ~Unk_DllConfig_vtable_00004618();  // slots 0,1 (D1,D0), DllConfig:00002FBC

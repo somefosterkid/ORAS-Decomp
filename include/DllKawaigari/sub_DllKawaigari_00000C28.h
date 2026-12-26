@@ -3,9 +3,9 @@
 
 #include "types.h"
 
-class Unk_main_LytUtil;
+namespace app { namespace util { class LytUtil; } }
 namespace gfl { namespace grp { struct RenderTargetController; } }
 
-extern "C" s32 sub_DllKawaigari_00000C28(Unk_main_LytUtil *lyt, gfl::grp::RenderTargetController *ctrl, u32 a2);
+extern "C" s32 sub_DllKawaigari_00000C28(app::util::LytUtil *lyt, gfl::grp::RenderTargetController *ctrl, u32 a2);
 
 #endif

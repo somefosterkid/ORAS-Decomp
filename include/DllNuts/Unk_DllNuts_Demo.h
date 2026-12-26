@@ -29,7 +29,7 @@ struct Unk_DllNuts_DemoCtx {
 
 struct Unk_DllNuts_Demo4B10 {
     u32 m_0;
-    Unk_main_LytUtil m_lyt;                 // +0x4
+    app::util::LytUtil m_lyt;                 // +0x4
     Unk_main_LytHolder *m_c;                // +0xc
     u8 unk_10[4];
     Unk_DllNuts_DemoCtx *m_14;
@@ -44,7 +44,7 @@ struct Unk_DllNuts_Demo4B10 {
 
 struct Unk_DllNuts_Demo7CC4 {
     u32 m_0;
-    Unk_main_LytUtil m_lyt;                 // +0x4
+    app::util::LytUtil m_lyt;                 // +0x4
     Unk_main_LytHolder *m_c;                // +0xc
     u8 unk_10[8];
     Unk_DllNuts_DemoCtx *m_18;

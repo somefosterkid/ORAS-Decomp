@@ -6,6 +6,6 @@
 #include "proto/sub_DllPokeList_000001A4.h"
 
 // the game reads argument 1
-extern "C" void sub_DllPokeList_000002C4(Unk_main_LytUtil *lyt, gfl::grp::RenderTargetController *part, u32 a, u32 b);
+extern "C" void sub_DllPokeList_000002C4(app::util::LytUtil *lyt, gfl::grp::RenderTargetController *part, u32 a, u32 b);
 
 #endif

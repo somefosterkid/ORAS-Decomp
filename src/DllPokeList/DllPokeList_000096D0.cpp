@@ -19,7 +19,7 @@ extern "C" void sub_DllPokeList_000096D0(PokeListLayoutView *view, u32 page)
 {
     Unk_main_vtable_005DE8D4 *poke = sub_DllPokeList_00009A10(view->m_4, page);
     gfl::grp::RenderTargetController *layout = sub_DllPokeList_000001A4(&view->m_c, 0);
-    Unk_main_LytUtil *panes = sub_DllPokeList_000001C4(&view->m_c);
+    app::util::LytUtil *panes = sub_DllPokeList_000001C4(&view->m_c);
     if (6 <= page) {
         sub_DllPokeList_00000264(0, 0, 0);
         page = 0;
