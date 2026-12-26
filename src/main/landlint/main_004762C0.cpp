@@ -13,10 +13,10 @@ extern "C" void sub_main_004762C0(Unk_main_vtable_005E0EF0 *param_1,int param_2,
   if (param_1->m_20 == 0) {
     return;
   }
-  sub_main_00472A18(param_1,param_2,*(int *)(param_1->m_28 + param_2 * 4),
-                    *(int *)(param_1->m_30 + param_2 * 4),
-                    *(int *)(param_1->m_38 + param_2 * 4),
-                    *(int *)(param_1->m_424 + param_2 * 4),param_3);
+  sub_main_00472A18(param_1,param_2,param_1->m_28[param_2],
+                    param_1->m_30[param_2],
+                    param_1->m_38[param_2],
+                    param_1->m_424[param_2],param_3);
   return;
 }
 

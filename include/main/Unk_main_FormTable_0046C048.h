@@ -16,6 +16,8 @@ struct Unk_main_FormTable_0046C048 {
     Unk_main_0012F9EC *m_8;  // +0x8, the effect system (0x0047171C)
     u8 unk_C[0x24];
     Unk_main_FormEntry_0046C048 *m_30;
+    u8 unk_34[0x4];
+    void *m_38;  // +0x38, owner of the scripts (0x00475000)
 };
 
 #endif

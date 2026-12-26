@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" void sub_main_00472A18(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+struct Unk_main_SlotPart;
+extern "C" void sub_main_00472A18(void *a0, s32 a1, Unk_main_SlotPart *a2, Unk_main_SlotPart *a3, Unk_main_SlotPart *a4, void *a5, s32 a6);
 
 #endif

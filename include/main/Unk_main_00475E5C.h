@@ -55,6 +55,7 @@ struct Unk_main_00475E5C_Item {
 };
 
 struct Unk_main_00475E5C_Buf;
+struct Unk_main_SlotPart;
 
 struct Unk_main_00475E5C_BufRef {
     Unk_main_00475E5C_Buf *m_0;
@@ -73,11 +74,11 @@ struct Unk_main_00475E5C {
     u8 unk_0[0x20];
     s32 *m_20;
     u8 unk_24[0x4];
-    s32 *m_28;
+    Unk_main_SlotPart **m_28;
     u8 unk_2c[0x4];
-    s32 *m_30;
+    Unk_main_SlotPart **m_30;
     u8 unk_34[0x4];
-    s32 *m_38;
+    Unk_main_SlotPart **m_38;
     u8 unk_3c[0x194];
     Unk_main_00475E5C_Item *m_1d0;
     u8 unk_1d4[0x8];
@@ -95,6 +96,6 @@ struct Unk_main_00475E5C {
     Unk_main_00475E5C_398 m_398;
     s32 m_3e0;
     u8 unk_3e4[0x40];
-    s32 *m_424;
+    void **m_424;
 };
 #endif
