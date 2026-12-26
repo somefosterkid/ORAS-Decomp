@@ -16,7 +16,8 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x490];
+    u8 unk_4[0x2F0];
+    u8 m_2F4[0xD00 / 8];  // +0x2F4: flag bits 0..0xCFF (sub_main_00406F0C)
     u8 m_494;  // +0x494, 1 fn
 };
 
