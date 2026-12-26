@@ -21,6 +21,16 @@ struct Unk_ResBlock_002F0A40 {
     Unk_RelPtr m_table;     // +0x1c
 };
 
+// the object that keeps where each entry's data starts (code.bin 0x002F09AC fills m_68)
+struct Unk_ResBlockOwner_002F09AC {
+    u8 pad_0[0x54];
+    Unk_ResBlock_002F0A40 *m_block;  // +0x54
+    u8 pad_58[4];
+    s32 m_5c;                        // +0x5c, the first offset
+    u8 pad_60[8];
+    s32 *m_68;                       // +0x68, one offset per entry
+};
+
 struct Unk_ResRef_002F0A40 {
     Unk_ResBlock_002F0A40 *m_block;
 };
