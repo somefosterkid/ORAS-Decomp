@@ -6,17 +6,17 @@
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 //! 0x0013EE84 sub_main_0013EE84
-extern "C" int sub_main_0013EE84(u32 param_1, u32 param_2)
+extern "C" int sub_main_0013EE84(u32 value, u32 value2)
 {
-  int iVar1;
-  int iVar2;
-  int auStack_28 [8];
+  int value3;
+  int value4;
+  int value5 [7];
   
-  iVar2 = 0;
-  iVar1 = sub_main_00152B40(param_2,auStack_28);
-  if (iVar1 != 0) {
-    iVar2 = auStack_28[4];
+  value4 = 0;
+  value3 = sub_main_00152B40(value2,value5);
+  if (value3 != 0) {
+    value4 = value5[4];
   }
-  return iVar2 * 0xa000;
+  return value4 * 0xa000;
 }
 

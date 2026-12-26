@@ -14,42 +14,32 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
+extern "C" s32 sub_DllBattle_00047AF4(Unk_sub_DllBattle_00047AF4_Arg0 *value) {
+    s32 value2[5];
+    s32 value3;
+    s32 value4;
+    s32 value5;
+    s32 value6;
 
-
-
-
-
-
-
-
-
-
-extern "C" s32 sub_DllBattle_00047AF4(Unk_sub_DllBattle_00047AF4_Arg0 *arg0) {
-    s32 sp0[6];
-    s32 temp_r0;
-    s32 temp_r6;
-    s32 temp_r7;
-    s32 var_r6;
-
-    temp_r6 = arg0->m_0->m_9c((u8 *)arg0, arg0->m_0->m_84((u8 *)arg0, 0));
-    temp_r7 = arg0->m_0->m_a0((u8 *)arg0, arg0->m_0->m_84((u8 *)arg0, 0));
-    temp_r0 = arg0->m_0->m_100((u8 *)arg0, arg0->m_0->m_84((u8 *)arg0, 0));
-    if (temp_r0 != -1) {
-        if (arg0->m_0->m_74((u8 *)arg0) != 0) {
-            arg0->m_0->m_9c((u8 *)arg0, arg0->m_0->m_84((u8 *)arg0, 1));
-            arg0->m_0->m_a0((u8 *)arg0, arg0->m_0->m_84((u8 *)arg0, 1));
-            arg0->m_0->m_100((u8 *)arg0, arg0->m_0->m_84((u8 *)arg0, 1));
+    value4 = value->m_0->m_9c((u8 *)value, value->m_0->m_84((u8 *)value, 0));
+    value5 = value->m_0->m_a0((u8 *)value, value->m_0->m_84((u8 *)value, 0));
+    value3 = value->m_0->m_100((u8 *)value, value->m_0->m_84((u8 *)value, 0));
+    if (value3 != -1) {
+        if (value->m_0->m_74((u8 *)value) != 0) {
+            value->m_0->m_9c((u8 *)value, value->m_0->m_84((u8 *)value, 1));
+            value->m_0->m_a0((u8 *)value, value->m_0->m_84((u8 *)value, 1));
+            value->m_0->m_100((u8 *)value, value->m_0->m_84((u8 *)value, 1));
             sub_DllBattle_000003A8(0, 0, 0);
         }
-        var_r6 = 0;
-        if (temp_r6 != 0) {
-            sub_DllBattle_00001108(sp0);
-            sub_DllBattle_00001110(sp0, arg0->m_1c->m_0->m_34(arg0->m_1c), temp_r7);
-            if (sub_DllBattle_00001280(sp0) == 1) {
-                var_r6 = 1;
+        value6 = 0;
+        if (value4 != 0) {
+            sub_DllBattle_00001108(value2);
+            sub_DllBattle_00001110(value2, value->m_1c->m_0->m_34(value->m_1c), value5);
+            if (sub_DllBattle_00001280(value2) == 1) {
+                value6 = 1;
             }
         }
-        return *(s32 *)((u8 *)&data_DllBattle_00109444 + (temp_r0 * 0x10) + (var_r6 * 4));
+        return *(s32 *)((u8 *)&data_DllBattle_00109444 + (value3 * 0x10) + (value6 * 4));
     }
     sub_DllBattle_000003A8(0, 0, 0);
     return data_DllBattle_00109444[0][0];
