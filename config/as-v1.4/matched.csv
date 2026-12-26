@@ -5685,6 +5685,8 @@ where,symbol,source,key
 0x0039BF0C,Unk_main_vtable_005DE108C2Ev,src/main/unsorted/Structors.cpp,202018622043f8f3
 0x0039BF20,_ZN24Unk_main_vtable_005DE108D0Ev,src/main/landlint/O2/main_0039BF20.cpp,cc2bc2d614a35228
 0x0039BF78,_ZN24Unk_main_vtable_005DE108D1Ev,src/main/landlint/O2/main_0039BF78.cpp,c94f5a401c2fd24d
+0x0039BFCC,sub_main_0039BFCC,src/main/main_0039BFCC.cpp,187fef3f94a2dfca
+0x0039C048,sub_main_0039C048,src/main/main_0039C048.cpp,fc443c5c56e630a8
 0x0039C0CC,_ZN24Unk_main_vtable_005DE1209SetRotateERK4Vec3,src/main/gfl/grp/g3d/SceneNode.cpp,267f4ea2b7c0a279
 0x0039C104,_ZN24Unk_main_vtable_005DE1209SetRotateEfff,src/main/gfl/grp/g3d/SceneNode.cpp,ef0952c30ab647bd
 0x0039C1E8,sub_main_0039C1E8,src/main/autoport/main_0039BF5C.cpp,094396c28fc2e76d
