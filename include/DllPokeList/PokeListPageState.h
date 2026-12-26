@@ -11,12 +11,16 @@ struct PokeListPageState {
         struct {
             u8 m_00[0x28];
             s8 m_28;  // +0x28: what slot 7 shows (0x2B08)
-            u8 m_29[0x17];
+            u8 m_29[0x3];
+            u16 m_2c;  // +0x2c: an item number (0x8AB8)
+            u8 m_2e[0x12];
             u8 m_slotPage[3];  // +0x40
             u8 m_page[8];      // +0x43: the page of each party slot
         };
     };
-    u8 unk_4b[0x15];
+    u16 m_4c;  // +0x4c: an item number (0x8AB8)
+    u8 unk_4e[0xe];
+    struct PokeListTimer *m_5c;  // +0x5c: the time left (0xE4FC)
     void *m_60;  // +0x60: what a changed form is reported to (0x5314)
     // the page of party slot i (+0x43); an out-of-range slot asserts and reads slot 0
     u8 &Page(u32 i)
