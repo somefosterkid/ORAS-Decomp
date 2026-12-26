@@ -12657,7 +12657,7 @@ DllPuzzle,000005C8,code.bin,00175D08,00175C90,sub_00175C90,anon,moved
 DllPuzzle,000005D0,code.bin,0038BBA8,0038BE34,sub_0038BE34,anon,moved
 DllPuzzle,000005D8,code.bin,00389D8C,0038A018,sub_0038A018,anon,moved
 DllPuzzle,000005E0,code.bin,00371554,003717E0,sub_003717E0,anon,moved
-DllPuzzle,000005E8,code.bin,0048CED4,0048D0D0,sub_0048D0D0,anon,moved
+DllPuzzle,000005E8,code.bin,0048CED4,0048D0D0,sub_main_0048D0D0,anon,moved
 DllPuzzle,000005F0,code.bin,0011CDD0,0011CEB0,sub_0011CEB0,anon,moved
 DllPuzzle,000005F8,code.bin,00464854,00464A50,sub_00464A50,anon,moved
 DllPuzzle,00000600,code.bin,004EA6D8,004EA8D4,sub_004EA8D4,anon,moved
