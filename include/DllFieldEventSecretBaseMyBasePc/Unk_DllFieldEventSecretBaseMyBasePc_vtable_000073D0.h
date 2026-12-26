@@ -12,6 +12,8 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073D0_4;
 //   base ...::IState at +0x0
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073D0 : public Unk_iface_field_secretBase_layout_IState {
 public:
+    Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073D0(Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC *owner)
+        : Unk_iface_field_secretBase_layout_IState(owner), m_8(0) {}
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

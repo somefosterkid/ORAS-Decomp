@@ -11135,7 +11135,7 @@ DllPoke3Select,00000624,code.bin,003A30A8,003A3334,sub_003A3334,anon,moved
 DllPoke3Select,0000062C,code.bin,003715D8,00371864,sub_main_00371864,anon,moved
 DllPoke3Select,00000634,code.bin,0041E0A8,0041E418,sub_main_0041E418,anon,moved
 DllPokeList,00000184,code.bin,002FF8C0,002FFAAC,_ZdlPv,anon,moved
-DllPokeList,0000018C,code.bin,00360D30,00360F68,sub_00360F68,anon,moved
+DllPokeList,0000018C,code.bin,00360D30,00360F68,_ZN24Unk_main_vtable_005DD480C1EP13Unk_main_HeapS1_Pv23Unk_main_G2dLayoutSetup,anon,moved
 DllPokeList,00000194,code.bin,00360914,00360B4C,Unk_main_vtable_005DD470C2Eh,anon,moved
 DllPokeList,0000019C,code.bin,0010E078,0010E070,sub_0010E070,anon,moved
 DllPokeList,000001A4,code.bin,004C6390,004C6594,sub_004C6594,anon,moved
