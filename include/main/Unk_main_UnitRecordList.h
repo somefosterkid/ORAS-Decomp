@@ -20,9 +20,16 @@ struct Unk_main_UnitRecordBody {
     Unk_Key16_0016BD7C GetKey() const { Unk_Key16_0016BD7C key; key.Set(m_3C, m_40); return key; }
 };
 
+// the first eight bytes of a record; sub_0043EF70 and sub_0043EFFC clear them as a unit
+struct Unk_main_UnitRecordHead {
+    u32 m_id : 24;    // 0xC70539 in a cleared record
+    u32 m_kind : 7;
+    u32 m_flag : 1;
+    u32 m_4;
+};
+
 struct Unk_main_UnitRecord {
-    u32 m_00;
-    u32 m_04;
+    Unk_main_UnitRecordHead m_00;
     Unk_main_UnitRecordBody m_08;
     u8 m_70[0x58];
 };

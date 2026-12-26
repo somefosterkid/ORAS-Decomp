@@ -8,6 +8,8 @@ struct Unk_00347DA4 {
     s8 m_18;
     void *m_1C;
     Unk_main_struct_0034D768 m_20;
+    u8 unk_58[0xC];
+    s32 m_64;  // 0x00351D68
 };
 
 #endif

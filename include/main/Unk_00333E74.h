@@ -18,10 +18,22 @@ struct Unk_WaveHandle {
 };
 
 // A 'CWSD' file and the reader over it (0x0014AD80).
+// one 0xC-byte entry of the table at +0x14 (its key is the u16 at 0x0, its offset the s32 at 0x4)
+struct Unk_WaveFile8Entry {
+    u16 m_0;
+    u8 pad_2[2];
+    s32 m_4;
+    u8 pad_8[4];
+};
+
 struct Unk_WaveFile8 {
     u32 m_magic;
     u32 m_4;
     u32 m_version;
+    u8 pad_C[4];
+    u16 m_10;       // number of entries
+    u8 pad_12[2];
+    Unk_WaveFile8Entry m_14[1];  // the entries, 0xC bytes each
 };
 
 struct Unk_WaveReader8 {

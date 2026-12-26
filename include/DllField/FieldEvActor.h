@@ -25,15 +25,15 @@ struct FieldEvActor
     u8 m_1e1[3];
     s32 m_1e4;          // the requested state
     u8 m_1e8[0x230 - 0x1e8];
-    Vec3 m_230;         // where the actor is moved to (DllField 0x00081394)
+    Vec3 m_230;         // target position (DllField 0x00081394)
     union {
         u8 m_23c;       // motion kind; 7 takes no frame
         u16 m_23cw;     // the kind with the byte above it: 1 = the frame below was set
     };
     u16 m_23e;          // motion frame
-    u8 m_240[0x244 - 0x240];
-    f32 m_244;          // goes with m_230 to sub_DllField_00002198
-    u8 m_248[0x24c - 0x248];
+    u8 m_240[4];
+    f32 m_244;          // speed handed to 0x00002198 with it
+    u8 m_248[4];
     u32 m_24c;          // the models attached to the actor are drawn (DllField 0x0003B7B4)
     u8 m_250[0x2ec - 0x250];
     u8 m_2ec;          // the state the 0x0008EBE0 switch reads (1 = Spine2 joint)

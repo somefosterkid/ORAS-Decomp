@@ -5,7 +5,7 @@
 #include "proto/sub_002FF2F8.h"
 #include "main/Unk_sub_main_003E9CE4.h"
 
-extern "C" s32 sub_main_0036CC10(u8 *arg0, s32 arg1, s32 arg2);
+extern "C" s32 sub_main_0036CC10(u8 *arg0, void *arg1, u32 arg2);
 extern "C" s32 sub_main_0036CBD0(u8 *arg0, s32 *arg1, s32 *arg2);
 extern "C" s32 sub_main_0036CAC8(u8 *arg0);
 extern "C" void sub_main_0036D914(u8 *arg0);
