@@ -32,6 +32,12 @@ struct Unk_SeqResRec {
     u8 m_6[6];
 };
 
+// The record at +0x60 of the context: its byte 1 says whether the command starts ahead (DllSequence:0x000100A0)
+struct Unk_SeqContext_60 {
+    u8 m_0;
+    u8 m_1;
+};
+
 // Shared state of a running sequence. Names are guesses; only the offsets are the game's.
 struct Unk_SeqContext {
     Unk_main_Heap *m_0;  // the models of the commands come from it
@@ -53,7 +59,8 @@ struct Unk_SeqContext {
     Unk_SeqContext_4C *m_4c;  // +0x4c, landlint_m2c owner fold
     u8 m_pad50[0x4];
     Vec3* m_positions;
-    u8 m_pad58[0x64 - 0x58];
+    u8 m_pad58[0x8];
+    Unk_SeqContext_60 *m_60;  // +0x60, see Unk_SeqContext_60
     const u32 *m_64;  // table of values (DllSequence:0x0000CB30)
     s32 m_68;         // its length
     void* m_6c;
