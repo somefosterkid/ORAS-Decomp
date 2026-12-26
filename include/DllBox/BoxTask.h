@@ -13,7 +13,11 @@ struct BoxModeHolder {
 };
 
 struct BoxRequest {
-    u8 unk_00[0x10];
+    u8 unk_00[0x4];
+    s32 m_4;     // +0x04
+    u16 m_08;    // +0x08
+    u16 m_0A;    // +0x0A
+    u8 unk_0C[0x4];
     Unk_003B62C8 *m_buffer;  // +0x10
     u8 unk_14[0x14];
     s32 m_box;       // +0x28
@@ -28,7 +32,9 @@ struct BoxState {
     BoxModeHolder *m_holder;  // +0x00
     u8 unk_04[0x1A];
     u8 m_box;                 // +0x1E
-    u8 unk_1F[0x29];
+    u8 unk_1F[0x15];
+    s32 m_34;                 // +0x34
+    u8 unk_38[0x10];
     BoxRequest *m_request;    // +0x48
 };
 
