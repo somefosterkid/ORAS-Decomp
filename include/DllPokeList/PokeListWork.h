@@ -15,6 +15,7 @@ struct Unk_sub_main_0035123C_Arg0;
 struct PokeListWorkOwner {
     u32 unk_0;
     PokeListMsgData *m_4;
+    PokeListWordSet *m_8;  // +0x8: the word set the time is written into (0xE4FC)
 };
 
 // the pane set at +0x14 of the work (sub_DllPokeList_0000029C / 000001CC / 000003E4 / 000006CC take its address)
