@@ -22,10 +22,22 @@ struct Unk_DllPuzzle_vtable_0000F4A8_Env {
 
 // module DllPuzzle; vtable of 8 slots
 // RTTI: ...::ContingencyObject
+void *sub_0010E060(void *handle);
+void sub_0010A350(void *object, u32 id);
+void sub_0046C400(void *object);
+
 class Unk_DllPuzzle_vtable_0000F4A8 {
 public:
     Unk_DllPuzzle_vtable_0000F4A8();  // ctor DllPuzzle:00001754
+#ifdef UNK_DLLPUZZLE_VTABLE_0000F4A8_DTOR_INLINE  // the derived destructor DllPuzzle:00000F9C has this body inlined
+    virtual ~Unk_DllPuzzle_vtable_0000F4A8() {
+        sub_00007154();
+        sub_0010A350(sub_0010E060(m_4->m_14), 0x12);
+    }
+#else
     virtual ~Unk_DllPuzzle_vtable_0000F4A8();  // slots 0,1
+#endif
+    void sub_00007154();
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
