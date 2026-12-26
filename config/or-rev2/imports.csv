@@ -882,7 +882,7 @@ DllBattle,00000E48,code.bin,0011C764,0011C844,sub_0011C844,anon,moved
 DllBattle,00000E50,code.bin,0036DF4C,0036E1D8,sub_main_0036E1D8,anon,moved
 DllBattle,00000E58,code.bin,0036D9DC,0036DC68,sub_0036DC68,anon,moved
 DllBattle,00000E60,code.bin,0045382C,00453A28,sub_00453A28,anon,moved
-DllBattle,00000E68,DllContest,00000AA0,00000AA0,_ZN29Unk_DllContestVtable_00014F34C1Ev,anon,same
+DllBattle,00000E68,DllContest,00000AA0,00000AA0,_ZN29Unk_DllContestVtable_00014F34C1Ejj,anon,same
 DllBattle,00000E70,code.bin,00371610,0037189C,sub_0037189C,anon,moved
 DllBattle,00000E78,code.bin,0037152C,003717B8,sub_main_003717B8,anon,moved
 DllBattle,00000E80,code.bin,0037169C,00371928,sub_main_00371928,anon,moved
@@ -3091,7 +3091,7 @@ DllContest,00000198,code.bin,001397B8,00139DA4,sub_00139DA4,anon,moved
 DllContest,000001A0,code.bin,002FF8C0,002FFAAC,_ZdlPv,anon,moved
 DllContest,000001A8,code.bin,0046FB08,0046FD04,sub_0046FD04,anon,moved
 DllContest,000001B0,DllBattle,0002E1C8,0002D68C,f_DllBattle_0002D68C,anon,moved
-DllContest,000001B8,DllBattle,0002E908,0002DDCC,f_DllBattle_0002DDCC,anon,moved
+DllContest,000001B8,DllBattle,0002E908,0002DDCC,_ZN29Unk_DllBattle_vtable_000E5474C1Ejj,anon,moved
 DllContest,000001C0,code.bin,00123480,001235A8,_Z12sub_001235A8jP13Unk_main_Heap,anon,moved
 DllContest,000001C8,code.bin,00112098,00112090,Unk_main_vtable_005DE60CC2Ej,anon,moved
 DllContest,000001D0,DllBattle,0002E9F4,0002DEB8,_ZN29Unk_DllBattle_vtable_000E5474D1Ev,anon,moved
