@@ -5,7 +5,7 @@
 #include "Unk_main_vtable_005DBC74.h"   // nw::gfx::Model
 extern "C" s32 sub_main_00176C84(gfl::grp::g3d::SceneNode *self);
 #include "Unk_ResDic004CE69C.h"
-extern "C" s32 sub_main_004CB380(gfl::grp::g3d::SceneNode *self, s32 index, s32 key) {
+extern "C" s32 sub_main_004CB380(gfl::grp::g3d::SceneNode *self, s32 index, const char *key) {
     s32 count = sub_main_00176C84(self);
     if (index < count) {
         Unk_main_vtable_005DBC74 *model = nw::ut::DynamicCastOrNull<Unk_main_vtable_005DBC74>(self->GetSceneObject());
