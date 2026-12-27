@@ -128,7 +128,7 @@ public:
     u32 m_1bc;  // +0x1bc, step (3 after DllField:0x000AF910)
     u16 m_1c0;  // +0x1c0, classgrow: game access sites
     u16 m_1c2;  // fieldinfer: +0x1c2, 2 fn (asm)
-    u8 m_1c4;  // +0x1c4, classgrow: game access sites
+    s8 m_1c4;  // +0x1c4, tested with ldrb, set to 1 (0x000AEFD0)
     u8 unk_1C5[0x3];
     u32 m_1c8;  // fieldinfer: +0x1c8, 6 fn (asm)
     u32 m_1cc;  // fieldinfer: +0x1cc, 5 fn (asm)

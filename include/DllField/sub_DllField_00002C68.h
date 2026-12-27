@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-struct Unk_DllField_0006AA48_Str;
-extern "C" void sub_DllField_00002C68(void *handle, s32 id, Unk_DllField_0006AA48_Str *str, s32 a3, s32 a4);
+class Unk_main_vtable_005DE3BC;
+extern "C" void sub_DllField_00002C68(void *handle, s32 id, const Unk_main_vtable_005DE3BC *str, s32 a3, s32 a4);
 
 #endif

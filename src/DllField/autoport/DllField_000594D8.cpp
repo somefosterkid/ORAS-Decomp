@@ -25,7 +25,7 @@ extern "C" undefined4 sub_DllField_000594D8(undefined4 param_1, Unk_sub_DllField
   iVar1 = sub_DllField_00001048();
   uVar2 = sub_DllField_00002F58(uVar4 & 0xffff);
   undefined4 a_97 = uVar2;
-  sub_DllField_00002BE8(**(undefined4 **)(iVar1 + 0x1c),uVar3,a_97);
+  sub_DllField_00002BE8(**(Unk_DllField_MsgFont_00054308 ***)(iVar1 + 0x1c),uVar3,a_97);
   return 0;
 }
 

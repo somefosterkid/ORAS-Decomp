@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllField:0x0006A1D8 sub_DllField_0006A1D8
 #include "types.h"
+#include "proto/sub_DllField_00000BC8.h"
 #include "DllField/Unk_DllField_PmnStateCalls.h"
 #include "DllField/Unk_DllField_vtable_0010A998.h"
 #include "DllField/Unk_DllField_00001300_Obj.h"
@@ -9,7 +10,6 @@
 #include "DllField/sub_DllField_00000328.h"
 #include "DllField/sub_DllField_00002380.h"
 
-extern "C" s32 sub_DllField_00000BC8(u32 a0, s32 a1);
 extern "C" void sub_DllField_00071DC8(Unk_DllField_vtable_0010A998 *self, s32 mode);
 extern "C" s32 sub_DllField_00071E78(Unk_DllField_vtable_0010A998 *self, s32 a1);
 extern "C" void sub_DllField_00072348(Unk_DllField_vtable_0010A998 *self, s32 a1);

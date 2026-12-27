@@ -1,6 +1,8 @@
 //@flags: fpreg
 //! DllField:0x000A9D34 sub_DllField_000A9D34
 #include "types.h"
+#include "DllField/Unk_DllField_vtable_0010A878.h"
+#include "DllField/FieldAACA8.h"
 #include "DllField/sub_DllField_00073D18.h"
 #include "DllField/sub_DllField_00001030.h"
 #include "DllField/FieldMonMessage.h"
@@ -14,7 +16,7 @@ static __forceinline s32 *Slot(s32 *cur, s32 *end, s32 value) {
     return cur;
 }
 
-extern "C" void sub_DllField_000A9D34(Unk_DllField_AACA8_Self *self, Unk_DllField_AACA8_Args *args) {
+extern "C" void sub_DllField_000A9D34(Unk_DllField_vtable_0010A878 *self, Unk_DllField_AACA8_Args *args) {
     Unk_DllField_MsgFont_00054308 *world = self->m_10->m_d0;
     Unk_DllField_AACA8_Trainer *row = &args->m_30trainer;
     s32 *cur;

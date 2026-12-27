@@ -4,23 +4,6 @@
 struct Unk_DllField_MsgFont_00054308;
 #include "DllField/Unk_DllField_vtable_0010A998_4.h"
 
-struct Unk_DllField_AACA8_Owner {
-    u8 unk_00[4];
-    Unk_DllField_vtable_0010A998_4 *m_4;
-    u8 unk_08[0xc8];
-    Unk_DllField_MsgFont_00054308 *m_d0;  // the word set
-};
-
-struct Unk_DllField_AACA8_Self {
-    u8 unk_00[0x10];
-    Unk_DllField_AACA8_Owner *m_10;
-    u8 unk_14[0xc];
-    u8 *m_20;  // handed to sub_DllField_00000418 (DllField:0x000AA9E8)
-    u8 unk_24[0x44];
-    s32 *m_68;
-    s32 m_6c[32];
-};
-
 struct Unk_DllField_AACA8_Values {
     u16 m_00;
     u16 m_02;
