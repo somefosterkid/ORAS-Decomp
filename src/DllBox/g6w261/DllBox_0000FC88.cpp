@@ -1,14 +1,17 @@
 //@flags: fpreg
 #include "types.h"
 #include "proto/sub_DllBox_000001F8.h"
+#include "DllBox/sub_DllBox_0000FC88.h"
+#include "DllBox/Unk_DllBoxMenu.h"
 #include "DllBox/Unk_DllBoxTriple.h"
 #include "gdata/DllBox/DllBox_Unk_DllBoxTriple.h"
 
-extern "C" Unk_DllBoxTriple sub_DllBox_00000390(u32, u32, u32);
+extern "C" Unk_DllBoxTriple sub_DllBox_00000390(void *, u32, u32);
 
 //! DllBox:0x0000FC88 sub_DllBox_0000FC88
-extern "C" u32 sub_DllBox_0000FC88(Unk_DllBoxBase *a0, u32 id, Unk_DllBoxTriple *out, u32 flag)
+extern "C" u32 sub_DllBox_0000FC88(Unk_DllBoxUiCtx *a0, u32 id, Vec3 *pos, u32 flag)
 {
+    Unk_DllBoxTriple *out = reinterpret_cast<Unk_DllBoxTriple *>(pos);
     if (id == 0xFFFFFFFD) {
         sub_DllBox_000001F8(0, 0, 0);
         return 0;

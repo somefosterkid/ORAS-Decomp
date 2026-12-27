@@ -23,6 +23,6 @@ extern "C" void sub_DllBox_000102D8(Unk_DllBoxMenu *a0, s32 delta)
     sub_DllBox_000122D0(a0, 1, 0, r);
     s32 pos = c->m_20;
     sub_DllBox_000132B4(&a0->m_50->m_504, a0->m_50->m_520, pos, c->m_1e);
-    sub_DllBox_00010FFC(view->m_00, view->m_08, c->m_1e, 1);
+    sub_DllBox_00010FFC(view->m_00, reinterpret_cast<Unk_main_vtable_005DF560 *>(view->m_08), c->m_1e, 1);
     sub_DllBox_00011A14(view->m_00, 0, &a0->m_54, view->m_520, 0);
 }
