@@ -10,6 +10,8 @@ struct Unk_DllSangoZukan_MotionEntry {
     u16 m_id;
     u16 m_flags;
 };
+class Unk_main_Heap;
+class Unk_DllSangoZukan_vtable_000312C8;
 typedef nw::lyt::Pane Unk_DllSangoZukan_MotionResSet;   // what 1177C is handed is the window's pane (26CF0)
 struct Unk_DllSangoZukan_MotionReq {
     u16 m_id;
@@ -55,7 +57,12 @@ public:
 struct Unk_DllSangoZukan_MotionSys {
     u8 m_pad0[0x28];
     u32 m_28;
-    u8 m_pad2c[0xbcc];
+    u8 m_pad2c[0x3a];
+    s16 m_66;       // +0x66, the number of motion entries
+    Unk_DllSangoZukan_MotionEntry m_68[1];  // +0x68, the first of them
+    u8 m_pad6c[0xb64];
+    s16 m_bd0;      // +0xbd0
+    u8 m_padbd2[0x26];
     u32 m_heap;     // +0xbf8
 };
 // one of the three panes that show the entry at m_pos on the reel (26CF0)
@@ -68,13 +75,15 @@ struct Unk_DllSangoZukan_MotionWindow {
     s32 m_slot;                 // +0x14
 };
 struct Unk_DllSangoZukan_MotionOwner {
-    u8 m_pad0[0x8];
-    Unk_DllSangoZukan_MotionSource *m_source;   // +0x8
+    u8 m_pad0[0x4];
+    u8 m_4;                                     // +0x4, a frame count modulo 12
+    u8 m_pad5[0x3];
+    Unk_main_Heap *m_heap;                      // +0x8
     u32 m_0c;
-    u8 m_pad10[0x4];
+    u32 m_10;
     Unk_DllSangoZukan_MotionSys *m_sys;         // +0x14
     u32 m_anim;                                 // +0x18
-    u32 m_queue;                                // +0x1c
+    Unk_DllSangoZukan_vtable_000312C8 *m_queue;  // +0x1c, built by 0x00028414
     Unk_DllSangoZukan_MotionWindow m_windows[3];    // +0x20
     Unk_DllSangoZukan_MotionSlot m_slots[6];    // +0x68
     f32 m_scroll;                               // +0x128
@@ -86,5 +95,5 @@ struct Unk_DllSangoZukan_MotionOwner {
 };
 extern "C" void sub_DllSangoZukan_0002A5E8(u32 anim, u32 player, u32 model, Unk_DllSangoZukan_MotionReq *req, void **out0,
                                            u32 *out1, Unk_DllSangoZukan_MotionResSet *res, int index, int frame);
-extern "C" void sub_DllSangoZukan_00012914(u32 queue, Unk_DllSangoZukan_MotionQueueReq *req);
+extern "C" void sub_DllSangoZukan_00012914(Unk_DllSangoZukan_vtable_000312C8 *queue, Unk_DllSangoZukan_MotionQueueReq *req);
 #endif

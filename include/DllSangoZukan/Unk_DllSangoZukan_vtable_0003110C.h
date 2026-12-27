@@ -13,7 +13,7 @@ public:
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual f32 *vf4();  // slot 4: the address of m_c (DllSangoZukan:0x0002B8FC)
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     f32 m_4;  // +0x4, 1 fn
