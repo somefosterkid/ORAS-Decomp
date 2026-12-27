@@ -9,6 +9,8 @@
 #include "DllSangoZukan/Unk_DllSangoZukan_00020288.h"
 #include "nw/lyt/Pane.h"
 
+class Unk_WidgetList;
+
 // three words at +0x674: a state and its step
 struct Unk_DllSangoZukan_State674 {
     s32 m_0;
@@ -133,7 +135,8 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     s32 m_68c;
     u8 unk_690[0x8];
     Unk_DllSangoZukan_00020288_Screen *m_698;
-    u8 unk_69c[0x10];
+    Unk_WidgetList *m_69c;  // +0x69c, the widgets 0x00021F2C sets the modes of
+    u8 unk_6a0[0xc];
     Unk_DllSangoZukan_Obj6AC *m_6ac;
 };
 

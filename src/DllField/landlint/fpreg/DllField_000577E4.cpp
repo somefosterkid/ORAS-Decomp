@@ -19,7 +19,7 @@ extern "C" cell sub_DllField_000577E4(FieldScriptVm *vm, const cell *params)
     u16 a = pos->m_0c;
     u16 d = pos->m_10;
     u16 b = pos->m_0e;
-    Unk_main_vtable_005DE3BC *name = sub_DllField_000011E0(work);
+    s32 name = sub_DllField_000011E0(work);
     sub_DllField_00002D80(zone, a, b, sub_DllField_00000438(target->m_134text), name, flag, d);
     return 0;
 }

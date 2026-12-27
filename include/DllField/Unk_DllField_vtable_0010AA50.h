@@ -44,7 +44,10 @@ struct Unk_DllField_AA50Req {
             u8 m_13;
         };
     };
-    u32 m_14;
+    union {
+        u32 m_14;
+        u8 m_14done;  // tested as a byte by DllField:0x000BDC34
+    };
     Unk_Key16_0016BD7C m_18;
     u32 m_28;
     u8 m_2c;
@@ -98,7 +101,7 @@ public:
     virtual void v0();
     virtual void v4();
     virtual void v8(void *arg);
-    virtual void vC(void *arg);
+    virtual s32 vC(void *arg);  // non-zero once the job is done (DllField:0x000C1AB4)
 };
 
 // Unknown class: a virtual destructor that releases m_20 through f_DllField_000708C4.
@@ -120,9 +123,13 @@ public:
     Unk_DllField_AA50Member08 m_08;
     u32 m_10[2];
     Unk_DllField_AA50Owner *m_18;
-    void *m_1c;
+    union {
+        void *m_1c;
+        struct Unk_000C3168_Src *m_1csrc;  // the same object, as DllField:0x00003C78 takes it
+    };
     union {
         void *m_20;
+        class Unk_DllField_AA50Sub *m_20sub;
         struct Unk_000C3168_Obj *m_20obj;  // the same object, made by a factory
     };
     union {

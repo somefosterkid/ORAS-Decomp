@@ -2,6 +2,7 @@
 // the box browse screen of DllBox (the object whose work area hangs at +0x50).
 // Same object as Unk_DllBoxMenu (DllBox/Unk_DllBoxMenu.h): fold the two together.
 #include "types.h"
+#include "Vec3.h"
 #include "DllBox/Unk_DllBoxMenu.h"
 #include "DllBox/Unk_DllBoxMenuRename.h"
 #include "Unk_main_vtable_005DD490.h"
@@ -30,17 +31,18 @@ struct Unk_DllBoxBrowseMove {
     u32 m_00;       // place (>= 30: the party table; -1, -2: the held one)
     u16 m_04;       // table of the other end
     u16 m_06;       // its record (0xFFFF: unused)
-    u8 pad_08[0x18];
+    Vec3 m_08;      // step added each frame
+    Vec3 m_14;      // position
 };
 
 struct Unk_DllBoxBrowseUi : Unk_DllBoxUiCtx {
-    u8 pad_08[0xC];
-    void *m_14;     // layout the panes are set on
-    u8 pad_18[0x1C];
+    u8 pad_1c[0x18];
     void *m_34;
     Unk_DllBoxBrowseMove m_38[30];
     u32 m_3f8;      // moves queued
-    u8 pad_3fc[0xA38];
+    u8 pad_3fc[0x1C];
+    u16 m_418;
+    u8 pad_41a[0xA1A];
     u8 m_e34;
 };
 

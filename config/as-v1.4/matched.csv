@@ -8983,6 +8983,7 @@ where,symbol,source,key
 0x0045F118,sub_0045F118,src/main/generated/tiny_004.cpp,64a7f8f34919d02e
 0x0045F11C,sub_0045F11C,src/main/generated/tiny_004.cpp,a0a2a9f7b449095e
 0x0045F1F8,sub_0045F1F8,src/main/unsorted/sub_0045F1F8.cpp,259d3085f98a3f17
+0x0045F5DC,sub_main_0045F5DC,src/main/Unk_main_Entry0045F5DCAlloc.cpp,46c32a65f62b2b3b
 0x0045F6C8,sub_0045F6C8,src/main/unsorted/sub_0045F6C8.cpp,a9fa89c075e0ccc9
 0x0045F6F0,sub_0045F6F0,src/main/unsorted/sub_0045F6F0.cpp,9c3597e87c3a3492
 0x0045F6F8,sub_0045F6F8,src/main/generated/tiny_004.cpp,bcf61dde6e0562b0
@@ -21362,6 +21363,7 @@ DllField:0x000BBBF8,_ZN15Unk_FieldHold20ILi16EED1Ev,src/DllField/field/Hold20.cp
 DllField:0x000BC270,_ZN15Unk_FieldHold20ILi17EED0Ev,src/DllField/field/Hold20.cpp,82555cdd79b93624
 DllField:0x000BC2A8,_ZN15Unk_FieldHold20ILi17EED1Ev,src/DllField/field/Hold20.cpp,3b6a66a3c06fc6dc
 DllField:0x000BD5B8,sub_DllField_000BD5B8,src/DllField/DllField_000BD5B8.cpp,defecfc7194c0680
+DllField:0x000BDC34,sub_DllField_000BDC34,src/DllField/Unk_DllField_vtable_0010AE18Pick.cpp,36ad15ac0fe6a2a2
 DllField:0x000BDD80,_ZN15Unk_FieldHold20ILi18EED0Ev,src/DllField/field/Hold20.cpp,0b88461492b8c6b8
 DllField:0x000BDDB8,_ZN15Unk_FieldHold20ILi18EED1Ev,src/DllField/field/Hold20.cpp,e1f23b619c67b93e
 DllField:0x000BF048,f_DllField_000BF048,src/DllField/unsorted/f_DllField_000BF048.cpp,8e87cd53175fd1ca

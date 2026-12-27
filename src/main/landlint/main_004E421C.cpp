@@ -87,7 +87,7 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" u16 sub_main_004E421C(s32 *arg0, u32 arg1) {
+extern "C" u16 sub_main_004E421C(EventWorkBlock **arg0, u32 arg1) {
     if (arg1 >= 8U) {
         sub_00126174(0, 0, 0);
     }

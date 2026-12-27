@@ -19,7 +19,7 @@ struct Unk_Table3C_Data {
     Unk_Table3C_Rec m_recs[1];    // +0x4
 };
 struct Unk_Work_003D5CC8;
-struct Unk_00407034;
+struct EventWorkBlock;
 class Unk_main_vtable_005DE3BC;
 // per record: the two strings looked up through m_work (names guessed)
 struct Unk_Table3C_Text {
@@ -33,6 +33,6 @@ struct Unk_Table3C {
     Unk_Work_003D5CC8 *m_work;    // +0xc
     Unk_Table3C_Text *m_texts;    // +0x10
     u8 unk_14[8];
-    Unk_00407034 *m_flags;        // +0x1c: tested by 0x0012FE90
+    EventWorkBlock *m_flags;        // +0x1c: tested by 0x0012FE90
 };
 #endif

@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_DLLFIELD_00002C80_H
 
 #include "types.h"
+struct Unk_DllField_MsgFont_00054308;  // the word set
 
-extern "C" int sub_DllField_00002C80(s32 a0, s32 a1, s32 a2);
+extern "C" int sub_DllField_00002C80(Unk_DllField_MsgFont_00054308 *words, s32 a1, s32 a2);
 
 #endif

@@ -62,6 +62,6 @@ extern "C" s32 sub_DllBox_00013384(Unk_DllBoxMenu *self) {
     }
     Unk_DllBoxSlot *slot = view->m_04;
     sub_DllBox_000122D0(self, 1, 0, sub_DllBox_00012334(slot, sub_DllBox_000001E0(slot->m_1c)));
-    sub_DllBox_00010FFC(view->m_00, view->m_08, cur->m_1e, 1);
+    sub_DllBox_00010FFC(view->m_00, reinterpret_cast<Unk_main_vtable_005DF560 *>(view->m_08), cur->m_1e, 1);
     return result;
 }

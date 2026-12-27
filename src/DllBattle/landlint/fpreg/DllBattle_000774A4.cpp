@@ -5,7 +5,6 @@
 #include "DllBattle/sub_DllBattle_0007A934.h"
 
 extern "C" s32 sub_DllBattle_0007224C(Btl_PartyOwner *);
-extern "C" void sub_DllBattle_0007262C(Btl_MainEnv *, void *);
 extern "C" void sub_DllBattle_0007274C(Btl_PartyOwner *, u8, u8, u8);
 extern "C" s32 sub_DllBattle_000729B4(Btl_PartyOwner *, u8, int);
 
@@ -37,7 +36,7 @@ extern "C" s32 sub_DllBattle_000774A4(Btl_PartyOwner *self) {
                 for (u32 k = 0; k < 3; k++) {
                     void *mon = slot->m_party->get(k);
                     if (mon && !IsDead(mon)) {
-                        sub_DllBattle_0007262C(self_l->m_env, mon);
+                        sub_DllBattle_0007262C(self_l->m_env, static_cast<Unk_DllBattle_PokeParam *>(mon));
                     }
                 }
             }

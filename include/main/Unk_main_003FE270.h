@@ -2,10 +2,11 @@
 #define INCLUDE_MAIN_UNK_MAIN_003FE270_H
 
 #include "types.h"
+#include "main/Unk_00407034.h"
 
 struct Unk_003FE270_Table {
     u8 m_pad0[0x13140];
-    u8 m_13140[4];
+    EventWorkBlock m_13140;
 };
 
 struct Unk_003FE270_Res {
@@ -21,7 +22,6 @@ struct Unk_003FE270_Obj {
     u16 m_74[0x5F];
 };
 
-extern "C" u16* sub_main_0011FBB8(u8* table, u32 id);
-void sub_00126174(s32 a, s32 b, s32 c);   // return-only (inlined by the linker)
+extern "C" u16* sub_main_0011FBB8(EventWorkBlock* table, u32 id);
 
 #endif

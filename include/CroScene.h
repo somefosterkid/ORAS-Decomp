@@ -11,6 +11,11 @@ void* CroSceneHeapAlloc(void* heap, u32 size);
 
 extern "C" void sub_main_003AB610(CroSceneOwner* owner, CroScene* scene);
 extern "C" u32 sub_main_0036F518(const void* path, s32 a);
+extern "C" CroScene* sub_main_0019BFE8(void* mem);
+extern "C" CroScene* sub_main_0019C058(void* mem);
+extern "C" void sub_main_0019BFF0(CroScene* scene, u32 arg);
+extern "C" void sub_main_0019BFF8(CroScene* scene, u32 arg);
+extern "C" void sub_main_0019C010(CroScene* scene, u32 arg);
 extern "C" CroScene* sub_main_0019C1A8(void* mem, u32 arg);
 extern "C" CroScene* sub_main_0019C220(void* mem);
 extern "C" CroScene* sub_main_0019C2B0(void* mem, u32 arg);

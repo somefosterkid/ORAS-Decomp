@@ -72,10 +72,10 @@ public:
     Unk_DllField_vtable_0010AF24_Poly *m_d8;  // +0xd8, 3 fn, slots called 0x4,0xc,0x14
     u8 unk_DC[0x3c];
     u32 m_118;  // +0x118, classgrow: game access sites
-    u8 m_11c;  // +0x11c, classgrow: game access sites
+    s8 m_11c;  // +0x11c, classgrow: game access sites
     u8 m_11d;  // +0x11d, classgrow: game access sites
     u8 m_11e;  // +0x11e, 1 fn
-    u8 m_11f;  // +0x11f, 2 fn
+    s8 m_11f;  // +0x11f, 2 fn
     u8 m_120;  // +0x120, 2 fn
     u8 m_121;  // +0x121, classgrow: game access sites
     u8 m_122;  // +0x122, classgrow: game access sites
