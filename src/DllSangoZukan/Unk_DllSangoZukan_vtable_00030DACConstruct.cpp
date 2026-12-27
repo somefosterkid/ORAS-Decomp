@@ -1,5 +1,5 @@
 //@flags: fpreg
-//~ DllSangoZukan:0x0000C208 _ZN33Unk_DllSangoZukan_vtable_00030DACC1ERK25Unk_DllSangoZukan_CtorArg
+//! DllSangoZukan:0x0000C208 _ZN33Unk_DllSangoZukan_vtable_00030DACC1ERK25Unk_DllSangoZukan_CtorArg
 #include "types.h"
 #include "DllSangoZukan/Unk_DllSangoZukan_vtable_00030DAC.h"
 
