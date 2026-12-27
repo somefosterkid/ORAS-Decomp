@@ -11,10 +11,8 @@ struct Unk_DllPorocCase_Entry {
     u16 m_2;
     u8 m_4;   // DllPorocCase:000096C4 of m_0
 };
-struct Unk_DllPorocCase_Menu {
-    u8 unk_0[0x124];
-    Unk_DllPorocCase_Entry *m_124;
-};
+#include "DllPorocCase/Unk_DllPorocCase_vtable_00010B74.h"
+#include "DllPorocCase/Unk_DllPorocCase_vtable_00010C1C.h"
 
 // what code.bin:0014E380 returns, as far as the poroc case reads it
 struct Unk_DllPorocCase_SaveData {
@@ -34,10 +32,21 @@ struct Unk_DllPorocCase_Global {
 //   base ...::Callback at +0x0
 class Unk_DllPorocCase_vtable_00010C64 {
 public:
+    // inlined in the owner's destructor (DllPorocCase:0x0000B7E8)
+    ~Unk_DllPorocCase_vtable_00010C64() {
+        if (m_8) {
+            delete m_8;
+            m_8 = 0;
+        }
+        if (m_4) {
+            delete m_4;
+            m_4 = 0;
+        }
+    }
     virtual void vf0();  // slot 0
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
-    void * m_4;  // +0x4, 1 fn
-    Unk_DllPorocCase_Menu *m_8;  // +0x8, 2 fn
+    Unk_DllPorocCase_vtable_00010C1C *m_4;  // the upper view
+    Unk_DllPorocCase_vtable_00010B74 *m_8;  // the lower view  // +0x8, 2 fn
     s8 m_c;  // +0xc, 1 fn
     u8 m_d;  // +0xd, 1 fn
     Unk_DllPorocCase_Entry m_entries[128];  // +0xe
