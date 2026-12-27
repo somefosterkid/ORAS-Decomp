@@ -164,4 +164,9 @@ struct Unk_DllSkyTrip_Color8 {
     u8 m_a;
 };
 
+// a render target description that starts out initialised
+struct Unk_DllSkyTrip_TargetDescInit : public Unk_DllSkyTrip_TargetDesc {
+    Unk_DllSkyTrip_TargetDescInit() { Init(); }
+};
+
 #endif

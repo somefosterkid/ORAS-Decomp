@@ -4,3 +4,6 @@
 
 //!removed _ZNK27Unk_DllBattle_Input000D02886Get114Ev
 u8 Unk_DllBattle_Input000D0288::Get114() const { return m_114; }
+
+//!removed _ZNK27Unk_DllBattle_Input000D02886Get115Ev
+u8 Unk_DllBattle_Input000D0288::Get115() const { return m_115; }

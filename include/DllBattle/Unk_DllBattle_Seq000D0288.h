@@ -44,6 +44,7 @@ struct Unk_DllBattle_Input000D0288 {
     u8 m_114;
     u8 Get114() const;  // removed getter of m_114
     u8 m_115;
+    u8 Get115() const;  // removed getter of m_115
 };
 
 // the stack record built by sub_DllBattle_00000CB8 and destroyed by sub_DllBattle_00000CC8
