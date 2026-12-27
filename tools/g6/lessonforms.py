@@ -1,4 +1,4 @@
-"""lessonforms.py (g6t8328): the source changes that 16 agents found on 16 open functions (lessons g6t9539), as whole-text moves of
+"""lessonforms.py (g6t8328): source changes that brought 16 open functions nearer, as whole-text moves of
 structsearch.py (moves.d/85_lessonforms.py). Every form keeps the meaning, or, for onederef and varfloat, takes what the game's code
 shows (the offer's guards judge it). texts(kind, row, st) -> [(label, whole text)]; the single changes come first, then all of them at once.
 

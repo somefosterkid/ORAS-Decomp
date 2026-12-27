@@ -1,4 +1,4 @@
-"""85_lessonforms: lessonforms.py (g6t8328), the fixes of lessons g6t9539 (16 functions, 16 agents)"""
+"""85_lessonforms: lessonforms.py (g6t8328), source changes that brought 16 open functions nearer"""
 WORDS = True
 KINDS = ("newres", "paramref", "outline", "topdecl", "owncopy", "newthrow", "bytemask", "recall", "unwrap", "zerofwd", "castnull",
          "onederef", "varfloat", "sumorder", "flagstep")

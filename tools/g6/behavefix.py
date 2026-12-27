@@ -7,7 +7,7 @@ that first difference is gone and nothing earlier differs; then on to the next o
                                             {where, text} (.json); OUT: a folder, gets results.jsonl (repairs, no offers)
   behavefix.py offer DIR..                  judge every repair of DIR/**/results.jsonl, offer through bestof's guard, write
                                             DIR/refused_correct.tsv, print the table per cause, record the rows as tried
-The sweep (sweepfix.py) runs it once per draft text whose stored behave verdict is unequal: due(), items_of()."""
+It is meant to run once per draft text whose stored behave verdict is unequal: due(), items_of()."""
 import collections
 import json
 import os
