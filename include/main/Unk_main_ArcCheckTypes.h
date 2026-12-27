@@ -36,6 +36,7 @@ extern "C" void sub_main_00102A56(wchar_t *out, const wchar_t *text, u32 n);
 extern "C" void sub_main_00102868(wchar_t *out, u32 n, const wchar_t *format, u32 value);
 extern "C" void sub_00126174(u32 level, const wchar_t *text);
 extern "C" const wchar_t data_0057A9A0[];
+extern "C" const wchar_t data_00581BCC[];
 extern "C" const wchar_t data_0057A9AC[];
 
 static __forceinline void PrintText(wchar_t *buf, const wchar_t *text) {
