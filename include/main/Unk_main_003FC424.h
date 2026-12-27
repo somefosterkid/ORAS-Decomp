@@ -17,10 +17,10 @@ struct Unk_main_003FC424_Slots {
     s32 m_40[8];
     u16 m_60[8];
     u8 m_70[8];
-    u16 m_78[8];
+    s16 m_78[8];
     s32 m_88[8];
     u8 m_a8[8];
-    u16 m_b0[8];
+    s16 m_b0[8];
     s8 m_c0[8];
 };
 // 6-byte records searched by id

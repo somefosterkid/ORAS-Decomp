@@ -4,6 +4,7 @@
 // The global game data block, as far as its parts are used. Names are guesses; offsets are from the binary.
 // Each member runs up to the next one known; only its start is meaningful.
 #include "types.h"
+#include "main/EventWorkBlock.h"
 #include "main/Unk_FieldRockData.h"
 #include "game/Unk_GameLockedByte17788.h"
 #include "Unk_main_vtable_005E079C.h"
@@ -29,7 +30,10 @@ struct Unk_GameData3F0E34 {
     u8 m_after12EC[0x3418 - 0x12EC - sizeof(Unk_main_vtable_005E079C)];
     u8 m_3418[0x129A0 - 0x3418];
     u8 m_129A0[0x13140 - 0x129A0];
-    u8 m_13140[0x14F68 - 0x13140];
+    union {
+        u8 m_13140[0x14F68 - 0x13140];
+        EventWorkBlock m_13140Work;           // its head: the event work values and flags
+    };
     u8 m_14F68[0x15400 - 0x14F68];
     Unk_FieldRockData m_15400;               // savedata::FieldRockData (RTTI, vtable 0x005E081C); index bound 0x54 at 0x0045C1FC
     u8 m_157F4[0x16AB8 - 0x157F4];

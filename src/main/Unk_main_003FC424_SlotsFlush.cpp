@@ -39,7 +39,7 @@ extern "C" void sub_main_003FBE6C(Unk_main_003FC424_Slots *slots) {
         }
         if (self->m_70[var_r5] != 0) {
             {
-                u16 rc = self->m_78[var_r5];
+                u16 rc = (u16) self->m_78[var_r5];
                 temp_r7_2 = rc;
             }
             temp_r8 = self->m_88[var_r5];
@@ -53,7 +53,7 @@ extern "C" void sub_main_003FBE6C(Unk_main_003FC424_Slots *slots) {
             }
             *sub_main_0011FBB8(*temp_sb, temp_r7_2) = (u16) temp_r8_c;
             {
-                u16 *g_78 = &self->m_78[var_r5];
+                s16 *g_78 = &self->m_78[var_r5];
                 (*g_78) = 0U;
                 self->m_88[var_r5] = 0;
                 self->m_70[var_r5] = 0U;
@@ -62,7 +62,7 @@ extern "C" void sub_main_003FBE6C(Unk_main_003FC424_Slots *slots) {
         if (self->m_a8[var_r5] != 0) {
             temp_r7_3 = self->m_4;
             {
-                u16 rc = self->m_b0[var_r5];
+                u16 rc = (u16) self->m_b0[var_r5];
                 temp_r8_2 = rc;
             }
             {
