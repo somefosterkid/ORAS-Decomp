@@ -6876,6 +6876,7 @@ where,symbol,source,key
 0x003E0C08,sub_003E0C08,src/main/unsorted/sub_003E0C08.cpp,5d031452490d79fe
 0x003E0C18,sub_003E0C18,src/main/generated/tiny_003.cpp,b4962a2a3859877d
 0x003E0F68,sub_main_003E0F68,src/main/landlint/main_003E0F68.cpp,6a01dc6cefc0d3d3
+0x003E0FE0,sub_main_003E0FE0,src/main/landlint/fpregO2/main_003E0FE0.cpp,2030a02546bf58dd
 0x003E1C00,sub_003E1C00,src/main/generated/tiny_003.cpp,bb9f60c6a77ec51e
 0x003E1C2C,sub_003E1C2C,src/main/generated/tiny_003.cpp,0740dea0287e15db
 0x003E1C58,sub_003E1C58,src/main/generated/tiny_003.cpp,3f6408b04b20c314
