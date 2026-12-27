@@ -31,7 +31,7 @@ extern "C" void sub_DllBattle_00086588(u32 param_1, Unk_DllBattle_struct_0008658
   piVar2 = param_2_c->m_118[iStack_24[0]];
   if (iVar3 != 0) {
     uVar1 = piVar2->m_0->m_4c((void *)piVar2);
-    sub_DllBattle_0005907C(param_2_c->m_194,piVar2,uVar1,&fStack_20.x,iVar3);
+    sub_DllBattle_0005907C(reinterpret_cast<BtlTaskMgr *>(param_2_c->m_194),reinterpret_cast<Unk_DllBattle_ActorBase *>(piVar2),reinterpret_cast<Vec3 *>(uVar1),reinterpret_cast<Vec3 *>(&fStack_20.x),iVar3);
     return;
   }
   piVar2->m_0->m_58((void *)piVar2, &fStack_20.x);
