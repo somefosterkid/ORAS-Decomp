@@ -12,9 +12,10 @@ struct Unk_DllSangoZukan_vtable_00030DAC_Poly {
 };
 
 // the objects behind m_1c and m_20 (only the words read here)
+struct Unk_DllSangoZukan_Model;  // held by m_1c, handed to imports only
 struct Unk_DllSangoZukan_Obj1c {
     u8 unk_00[0x38];
-    void* m_38;
+    Unk_DllSangoZukan_Model* m_38;
     u32 m_3c;  // +0x3c, classgrow: game access sites
     u32 m_40;  // +0x40, classgrow: game access sites
     bool m_44;
@@ -48,8 +49,28 @@ struct Unk_DllSangoZukan_Req {
 };
 
 // module DllSangoZukan; vtable of 17 slots
-class Unk_DllSangoZukan_vtable_00030DAC {
+// the block the constructor (0xC208) copies into +0x8..+0x20
+struct Unk_DllSangoZukan_CtorArg {
+    Unk_main_Heap* m_0;
+    u32 m_4;
+    f32 m_8;
+    f32 m_c;
+    void* m_10;
+    Unk_DllSangoZukan_Obj1c* m_14;
+    Unk_DllSangoZukan_Obj20* m_18;
+};
+
+// base of the 30DAC object: its inlined constructor clears m_4 before the derived vptr store (0xC208)
+struct Unk_DllSangoZukan_Base30DAC {
+    Unk_DllSangoZukan_Base30DAC() : m_4(0) {}
+    virtual ~Unk_DllSangoZukan_Base30DAC() {}
+    u8 m_4;  // +0x4, 13 fn
+    u8 unk_5[0x3];
+};
+
+class Unk_DllSangoZukan_vtable_00030DAC : public Unk_DllSangoZukan_Base30DAC {
 public:
+    Unk_DllSangoZukan_vtable_00030DAC(const Unk_DllSangoZukan_CtorArg& arg);  // 0xC208
     virtual ~Unk_DllSangoZukan_vtable_00030DAC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -66,8 +87,6 @@ public:
     virtual int vf14();  // slot 14
     virtual void vf15();  // slot 15
     virtual void vf16();  // slot 16
-    u8 m_4;  // +0x4, 13 fn
-    u8 unk_5[0x3];
     Unk_main_Heap* m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 3 fn
     f32 m_10;  // +0x10, 2 fn
