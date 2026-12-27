@@ -7,10 +7,10 @@ struct Unk_DllBattle_PokeParam;
 
 // g6t1142: the battle-side structures sub_DllBattle_000774A4 walks (from its own accesses; names are guesses).
 struct Btl_PokeParty {
-    Unk_DllBattle_PokeParam *m_mon[6];  // +0x0
+    void *m_mon[6];  // +0x0
     u8 m_count;      // +0x18
 
-    Unk_DllBattle_PokeParam *get(u8 i) {
+    void *get(u8 i) {
         if (i < m_count) {
             return m_mon[i];
         }

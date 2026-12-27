@@ -27,16 +27,16 @@ extern "C" s32 sub_DllBattle_000774A4(Btl_PartyOwner *self) {
         Btl_PartySlot *slot = self_l->m_table->get(i);
         if (slot) {
             for (u32 j = 0; j < slot->m_num; j++) {
-                Unk_DllBattle_PokeParam *mon = slot->m_party->get(j);
+                void *mon = slot->m_party->get(j);
                 if (mon && sub_DllBattle_0007A934(mon, 0xD)) {
                     sub_DllBattle_0007274C(self_l, i, j, j);
                 }
             }
             if (self_l->m_env->m_info->m_rule == 3) {
                 for (u32 k = 0; k < 3; k++) {
-                    Unk_DllBattle_PokeParam *mon = slot->m_party->get(k);
+                    void *mon = slot->m_party->get(k);
                     if (mon && !IsDead(mon)) {
-                        sub_DllBattle_0007262C(self_l->m_env, mon);
+                        sub_DllBattle_0007262C(self_l->m_env, static_cast<Unk_DllBattle_PokeParam *>(mon));
                     }
                 }
             }
