@@ -3,7 +3,7 @@
 #include "types.h"
 // 8-bit image view and inclusive pixel rectangle (names guessed from use)
 struct KgGrayImage {
-    const u8 *m_pixels;
+    u8 *m_pixels;
     s32 m_stride;
     s32 m_8;
     s32 m_c;
