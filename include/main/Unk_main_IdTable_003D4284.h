@@ -8,6 +8,6 @@ struct Unk_main_IdEntry_003D4284 {
     u32 Count() const { return 4; }
 };
 extern const Unk_main_IdEntry_003D4284 data_005865F0[];
-struct Unk_00407034;
-extern "C" void sub_main_00406E94(Unk_00407034 *self, u32 id);
+struct EventWorkBlock;
+extern "C" void sub_main_00406E94(EventWorkBlock *self, u32 id);
 #endif

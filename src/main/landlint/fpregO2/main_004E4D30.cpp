@@ -5,7 +5,7 @@
 #include "main/Unk_main_struct_004E4D30.h"
 #include "main/Unk_main_struct_004E4D30_8.h"
 
-extern "C" void sub_main_004E4D30(Unk_main_struct_004E4D30 *param_1, Unk_00407034 *param_2) {
+extern "C" void sub_main_004E4D30(Unk_main_struct_004E4D30 *param_1, EventWorkBlock *param_2) {
   u32 uVar1;
   
   for (uVar1 = 0; uVar1 < param_1->m_0; uVar1 = uVar1 + 1) {

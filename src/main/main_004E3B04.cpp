@@ -3,7 +3,7 @@
 #include "main/Unk_main_004E3B04.h"
 #include "main/Unk_main_003FE270.h"
 
-static __forceinline u8 * Value1(Unk_003FE270_Table **table2) { u8 *r = (*table2)->m_13140; return r; }
+static __forceinline EventWorkBlock * Value1(Unk_003FE270_Table **table2) { EventWorkBlock *r = &(*table2)->m_13140; return r; }
 u32 DrawCodeGetHandle(void *work, u32 id) {
     Unk_main_004E3B04 *self = (Unk_main_004E3B04 *)work;
     u8 *table = Value1(self->m_04);

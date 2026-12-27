@@ -2,7 +2,7 @@
 //! 0x004071E4 sub_main_004071E4 //@flags: fpreg
 #include "types.h"
 #include "main/Unk_00407034.h"
-static __forceinline void Reset(Unk_00407034 *w, u16 flag) {
+static __forceinline void Reset(EventWorkBlock *w, u16 flag) {
     u16 flag_s = flag;
     if (flag == 0) {
         return;
@@ -25,12 +25,12 @@ static __forceinline void Reset(Unk_00407034 *w, u16 flag) {
         *p &= (1 << (flag_s & 7)) ^ 0xFF;
     }
 }
-static __forceinline void ResetRange(Unk_00407034 *w, s32 first, s32 last) {
+static __forceinline void ResetRange(EventWorkBlock *w, s32 first, s32 last) {
     for (s32 i = first; i <= last; i++) {
         Reset(w, i);
     }
 }
-extern "C" void sub_main_004071E4(Unk_00407034 *self) {
-    Unk_00407034 *self_c = self;
+extern "C" void sub_main_004071E4(EventWorkBlock *self) {
+    EventWorkBlock *self_c = self;
     ResetRange(self_c, 0xC30, 0xC4F);
 }

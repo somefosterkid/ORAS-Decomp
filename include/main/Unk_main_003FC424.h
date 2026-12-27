@@ -6,17 +6,21 @@
 extern u8 data_005885BC[][4];
 
 // objects of unnamed classes around 0x003FC000; only the members the code reads
+struct EventWorkBlock;
 struct Unk_main_003FC424_Slots {
-    u8 unk_0[8];
+    EventWorkBlock *m_0;
+    EventWorkBlock **m_4;
     u8 m_8[8];
     s32 m_10[8];
     s8 m_30[8];
-    u8 unk_38[0x38];
+    u8 m_38[8];
+    s32 m_40[8];
+    u16 m_60[8];
     u8 m_70[8];
-    s16 m_78[8];
+    u16 m_78[8];
     s32 m_88[8];
     u8 m_a8[8];
-    s16 m_b0[8];
+    u16 m_b0[8];
     s8 m_c0[8];
 };
 // 6-byte records searched by id
