@@ -197,9 +197,11 @@ def cmd_collect(*args):
         cs = [c for c in cs if c["origin"] in want]
         if not cs:
             print("collect: no candidate with origin in %s (unlanded 'match' rows of best.tsv only; a row already in matched.csv is skipped)" % sorted(want))
+    cs = not_same_code(cs)
     for c in cs:
         d = ROOT / dest(c); d.parent.mkdir(parents=True, exist_ok=True)
         d.write_text(c["text"], encoding="utf-8", newline="\n"); n[c["origin"]] += 1
+    cs = tidy_staged(cs, n)
     json.dump([dict(where=c["where"], sym=c["sym"], origin=c["origin"], path=str(dest(c)), flags=c["flags"],
                     **({"replaces": c["replaces"]} if c.get("replaces") else {})) for c in cs],
               open(ROOT / "landlint_cands.json", "w"))
@@ -209,6 +211,39 @@ def cmd_collect(*args):
         print("collect: %d matching drafts skipped: a tracked source already carries the marker (unrecorded; "
               "record.py that source or replace its body) -> landlint_tracked.tsv" % len(TRACKED))
     print("collect: %d candidates %s, %.1f s" % (len(cs), dict(n), time.time() - t))
+
+def not_same_code(cs):
+    """g6t8153: a //~ function is landready.py's: it replaces the source that holds it, a second file beside it is refused by the gate"""
+    import landready
+    held = landready.same_code(ROOT)
+    out = []
+    for c in cs:
+        got = held.get(landready.ledger_key(c["where"]))
+        if got:
+            print("collect: %s is a //~ function of %s: left to landready.py" % (c["where"], got[0]))
+        else:
+            out.append(c)
+    return out
+
+def tidy_staged(cs, n):
+    """g6t8153: srctidy --write on the staged files; a file with game bytes is left out of the candidates (only that row)"""
+    import landready, srctidy
+    paths = [str(dest(c)) for c in cs]
+    if paths:
+        try:
+            srctidy.main(["--write", "--jobs", "6", *[str(ROOT / p) for p in paths]])
+        except Exception as e:
+            print("collect: srctidy failed: %r" % e)
+    bad = landready.precheck(ROOT, paths)
+    out = []
+    for c in cs:
+        rule, msg = bad.get(str(dest(c)), ("", ""))
+        if rule == "data leak":        # variadic: the proto pass types those, land refuses what is left
+            n[c["origin"]] -= 1
+            print("collect: %s dropped: %s" % (c["where"], msg[:160]))
+        else:
+            out.append(c)
+    return out
 
 def cmd_lint(*files):
     """lint [FILE ..]: portlint rules of the given draft files (g6t645: it crashed with TypeError on paths), else of the staged candidates"""
@@ -909,6 +944,16 @@ def cmd_land(branch=None, *opt):
                 keep3.append(c)
         print("land: --perfunc lone-object check: %d of %d kept" % (len(keep3), len(keep2)))
         keep2 = keep3
+    import landready      # g6t8153: what the gate would refuse the whole batch for drops only its row
+    bad = landready.precheck(ROOT, sorted({f for c in keep2 for f in [c["path"]] + c.get("heads", []) if (ROOT / f).is_file()}))
+    passed = []
+    for c in keep2:
+        hit = next((bad[f][0] for f in [c["path"]] + c.get("heads", []) if f in bad), None)
+        if hit:
+            skip(c, hit)
+        else:
+            passed.append(c)
+    keep2 = passed
     import tablecheck     # g6t1486 (project rule): a draft or new header that carries a table of the game's data does not land
     keep3 = []
     for c in keep2:

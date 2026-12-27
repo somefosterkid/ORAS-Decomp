@@ -23,11 +23,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import flowast as F  # noqa: E402
-import gotoforms as GF  # noqa: E402
+import gotoforms as GF
+import normforms  # noqa: E402
 
 GOTO = re.compile(r"\bgoto\b")
 PASS = ORIGIN = "allforms"
-PASS_VERSION = 1        # passrecord.py: raise only when this tool can find something new
+PASS_VERSION = 2        # passrecord.py: raise only when this tool can find something new
 BATCH = 32
 
 
@@ -66,6 +67,17 @@ def locate(text, sym):
         ret = re.sub(r'\bextern\s*"C"|\bstatic\b|\binline\b|\bextern\b', " ", ret).strip()
         return head, a, i - 1, ret, text[m.end():j]
     raise F.Refuse("no function " + sym)
+
+
+def locate_sym(text, sym):
+    """(locate() of the definition of SYM, the source name it has there): a mangled symbol is looked up as Class::method"""
+    err = None
+    for name in normforms.source_names(sym):
+        try:
+            return locate(text, name), name
+        except F.Refuse as e:
+            err = e
+    raise err
 
 
 # ---------------------------------------------------------------- more moves, all proved by flowast.same
@@ -312,7 +324,7 @@ def repeated(nodes, ds, name):
                 continue
             args = [q for q in range(len(types)) if q not in private]
             order = at[0][2]
-            if any(writes(canon.replace("@%d@" % q, "formsW"), "formsW") for q in args):
+            if any(writes(canon.replace("@%d@" % q, "written"), "written") for q in args):
                 continue
             body = canon
             for q, v in enumerate(order):
@@ -489,7 +501,7 @@ def helper(nodes, params, ret, sym):
         return      # a local's address is taken: a copy in a parameter is another object
     if re.search(r"\bthis\b", render(nodes)):
         return
-    name = "Forms_" + re.sub(r"\W", "", sym)[-24:]
+    name = "Part_" + re.sub(r"\W", "", sym)[-24:]
     yield from repeated(nodes, ds, name)
     decl = {i for v, (ty, i) in ds.items() if i >= 0 and "=" not in nodes[i][1]}
     top = [i for i in range(len(nodes)) if i not in decl]
@@ -569,6 +581,8 @@ def helper(nodes, params, ret, sym):
 
 def result(nodes, ret):
     """(name, body): a switch or if chain that returns, then "return LITERAL;", with a result variable instead of the returns"""
+    body = "\n".join(render(nodes))
+    rv = next(n for n in ("res", "ret", "res_2", "res_3", "res_4") if not re.search(r"\b%s\b" % n, body))
     if ret == "void" or "&" in ret:
         return
     for l, up in GF.walk(nodes):
@@ -583,7 +597,7 @@ def result(nodes, ret):
                 head = x
                 if x and x[-1][0] == "s" and x[-1][1].startswith("return "):
                     head = x[:-1]
-                    x = head + [("s", "formsRes = %s;" % x[-1][1][7:-1])]
+                    x = head + [("s", "%s = %s;" % (rv, x[-1][1][7:-1]))]
                 elif x and x[-1][0] == "if":
                     head = x[:-1]
                     x = head + [("if", x[-1][1], tail_if(x[-1][2]), None if x[-1][3] is None else tail_if(x[-1][3]))]
@@ -595,7 +609,7 @@ def result(nodes, ret):
                 out = []
                 for y in x:
                     if y[0] == "s" and y[1].startswith("return "):
-                        out += [("s", "formsRes = %s;" % y[1][7:-1]), ("s", "break;")]
+                        out += [("s", "%s = %s;" % (rv, y[1][7:-1])), ("s", "break;")]
                     elif y[0] in ("if", "block"):
                         for q in range(len(GF.lists(y))):
                             make, sub = GF.lists(y)[q]
@@ -615,7 +629,7 @@ def result(nodes, ret):
             for name, ty in (("result", ret), ("resultint", "int")):
                 if name == "resultint" and ret == "int":
                     continue
-                yield name, up(l[:i] + [("s", "%s formsRes = %s;" % (ty, m.group(1))), new, ("s", "return formsRes;")] + l[i + 2:])
+                yield name, up(l[:i] + [("s", "%s %s = %s;" % (ty, rv, m.group(1))), new, ("s", "return %s;" % rv)] + l[i + 2:])
 
 
 def interesting(nodes):
@@ -641,19 +655,36 @@ class Row:
         import structsearch as S
         self.S, self.tries, self.cpu, self.t0 = S, tries, cpu, sum(os.times()[:4])
         self.text, self.sym = item["kept"], item["sym"]
-        if GOTO.search(blank(self.text)):
-            (head, a, b, self.ret, self.params), self.sym = locate_goto(self.text)
-        else:
-            head, a, b, self.ret, self.params = locate(self.text, self.sym)
-        self.head, self.open, self.tail = self.text[:head], self.text[head:a], self.text[b:]
-        self.src = self.text[a:b]
-        self.nodes = F.parse(self.src)
-        self.ty = F.Types(self.open, self.src)
-        self.mv = GF.Moves(self.ty)
+        self.item_sym = item["sym"]
+        self.parse(self.text)
         self.J = S.Judge(item["where"], item["sym"], self.text, ram)
         self.J.words = True
         self.seen, self.unproved = set(), 0
         self.rng = random.Random(item["where"])
+
+    def parse(self, text):
+        if GOTO.search(blank(text)):
+            (head, a, b, self.ret, self.params), self.sym = locate_goto(text)
+        else:
+            (head, a, b, self.ret, self.params), self.sym = locate_sym(text, self.item_sym)
+        self.text = text
+        self.head, self.open, self.tail = text[:head], text[head:a], text[b:]
+        self.src = text[a:b]
+        self.nodes = F.parse(self.src)
+        self.ty = F.Types(self.open, self.src)
+        self.mv = GF.Moves(self.ty)
+
+    def readable(self, code):
+        """the draft rewritten by normforms.py so that flowast can read it, taken only when it compiles to CODE; else None"""
+        try:
+            tree, what = normforms.nodes(self.nodes, self.text)
+            if not what:
+                return None
+            self.parse(self.head + self.open.rstrip() + "\n" + "\n".join(F.render(tree)) + "\n" + self.tail)
+            r = self.J.many([self.text], unset=False)[0]
+            return self.fresh(self.nodes) if r and r[0].raw == code else None
+        except BROKEN:
+            return None
 
     def spent(self):
         return sum(os.times()[:4]) - self.t0
@@ -720,7 +751,7 @@ class Row:
             return dict(why="does not compile: " + self.J.err[:200])
         start = self.S.align(self.J.game, r[0])[0]
         out = dict(kept=start, gotos=len(GOTO.findall(self.src)), form=interesting(self.nodes))
-        n0 = self.fresh(self.nodes)
+        n0 = self.fresh(self.nodes) or self.readable(r[0].raw)
         if n0 is None:
             return dict(out, why="draft not proved equal to itself")
         root = dict(nodes=n0, path=[], d=start, g=out["gotos"], base=self.nodes, help="")
@@ -733,12 +764,13 @@ class Row:
             pass
         try:        # a repeated run of statements as a helper: a root too, so every other form is tried on the shorter body
             for c in list(roots):
-                for _, h, x in repeated(c["nodes"], declared(c["nodes"], self.params), "Forms_" + self.sym[-24:]):
+                for _, h, x in repeated(c["nodes"], declared(c["nodes"], self.params), "Part_" + re.sub(r"\W", "", self.sym)[-24:]):
                     x = GF.clean(x)
                     roots.append(dict(c, nodes=x, base=x, help=h, path=c["path"] + ["repeat"]))
         except BROKEN:
             pass
-        pool, texts, found = list(roots), {self.text}, []       # found: (distance, gotos, length, text, path)
+        pool, texts, found = list(roots), {self.text}, []
+        self.found, self.codeof = found, {}       # found: (distance, gotos, length, text, path)
         codes = set()
 
         def judge(batch):
@@ -748,7 +780,8 @@ class Row:
                     continue
                 d, g = self.S.align(self.J.game, r[0])[0], len(GOTO.findall(t))
                 found.append((d, g, len(t), t, path))
-                codes.add(hash(str(list(r[0]))))
+                self.codeof[t] = hash(r[0].raw)
+                codes.add(self.codeof[t])
                 if nodes is not None:
                     pool.append(dict(nodes=nodes, path=path, d=d, g=g, base=c["base"], help=c["help"]))
             return any(not f[0] and not f[1] for f in found)
@@ -837,7 +870,29 @@ def one(job):
         except (Exception, SystemExit):        # noqa: one row must not stop the pool
             import traceback
             r = dict(why="error " + traceback.format_exc()[-400:])
+        r = vectors(item, r, cpu, ram)
     return dict(r, where=item["where"], sym=item["sym"], cpu=sum(os.times()[:4]) - t0)
+
+
+def vectors(item, r, cpu, ram):
+    """g6t8188: the spellings of a draft's vector statements (vecforms.py), when the structure forms finished nothing"""
+    import composeforms
+    import vecforms
+    best = (r.get("best") or [None])[0]
+    if not vecforms.VECTORS.search(item["kept"]) or best and not best[0]:
+        return r
+    try:
+        M = composeforms.Meter(item, ram)
+        d0 = M.many([item["kept"]])[0]
+        if not d0:
+            return r
+        d, text, how = vecforms.search(M.many, item["kept"], d0, cpu / 2, only=vecforms.proven(HERE.parents[1]))
+        if d < d0 and (not best or d < best[0]):
+            text = vecforms.shared(text, HERE.parents[1])
+            return dict(r, best=[(d, text, ["vec:" + how])] + list(r.get("best") or []), why="")
+    except (Exception, SystemExit):     # noqa: the structure forms' result stays
+        pass
+    return r
 
 
 # ---------------------------------------------------------------- jobs
@@ -886,8 +941,8 @@ def due(rows, done):
             m = re.search(r"//! %s (\S+)" % re.escape(r["where"]), t)
             if not m:
                 continue
-            if not GOTO.search(blank(t)):
-                a, b = locate(t, m.group(1))[1:3]
+            if not GOTO.search(blank(t)) and not re.search(r"\bVec3\w*\b", t):
+                a, b = locate_sym(t, m.group(1))[0][1:3]
                 if not interesting(F.parse(t[a:b])):
                     continue
         except (OSError, *BROKEN):

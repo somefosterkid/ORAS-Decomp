@@ -57,7 +57,20 @@ STK_HI = 0x7E100000
 RET = 0xFFFF0000
 HEAP = 0x10000000
 LIMIT = 20000           # instructions per run and side
-MAXPAGES = 3000
+GUIDE = 200             # g6t8301: most run pairs on guided inputs per row (0 = random inputs only)
+# g6t8305: a row's work is bounded by what was executed, not by time, so that every machine gets the same verdict. One unit is
+# about one instruction (3 us); a run costs its instructions + PAGE_WORK for each page it mapped + RUN_WORK to set up
+PAGE_WORK, RUN_WORK = 40, 800
+BOUND = 300             # g6t8318: most run pairs on compare boundaries per row, on top of the GUIDE ones
+BOUND_WORK = 500000     # and the work they may cost
+BOUND_PROBES = 40
+DIST = (1000001, 1000002, 1000003, 1000004)     # g6t8318: input profiles where every memory word and argument differs
+EQ, UP, DOWN = 1, 2, 4  # g6t8318: compare relations seen at a site: a == b, a == b + 1, a == b - 1 (tst/teq/float: see relation)
+RAND_RUNS = 32          # random runs every row gets; the ones asked for beyond these stop at RAND_WORK
+RAND_WORK = 400000
+GUIDE_WORK = 500000     # probe and guided runs of one row
+MAXPAGES = 768          # g6t8305: pages one run may map on demand: a run that returns was seen to map at most 488, and unicorn's time grows
+                        # with the square of the mapped regions (3000 pages: 7 s for one run of a loop that walks memory)
 JUNK = 0xDEAD0000
 NOP = 0xE1A00000
 VERSION = 8             # g6t3803: our call of a one-instruction function the linker inlines is that instruction (inlined_calls)
@@ -470,8 +483,9 @@ FLOATS = [struct.unpack("<I", struct.pack("<f", f))[0] for f in (0.0, 1.0, -1.0,
 class Inputs:
     """every fresh value of a run, as a function of (seed, what): the same for both sides"""
 
-    def __init__(self, seed, consts, cmps=()):
+    def __init__(self, seed, consts, cmps=(), over=None):
         self.seed, self.consts, self.cmps = seed, consts or [0], list(cmps)
+        self.over = over or {}          # g6t8301: guided values by source key (see Probe); the same for both sides
         # profile: seed 0 = all zero / null-heavy, seed 1 = pointer-heavy, then mixed
         self.zero = (0.9, 0.05, 0.3, 0.15, 0.5, 0.2)[seed % 6] if seed else 1.0
         self.small = seed % 4 == 3      # a small-number run: counts, flags and the compared constants (loop and boundary cases)
@@ -484,6 +498,9 @@ class Inputs:
         x = r.random()
         if self.seed == 0:
             return 0
+        if self.seed in DIST:       # g6t8318: nonzero and different everywhere, so a wrong member or swapped value shows
+            v = r.getrandbits(32) | 0x01010101
+            return HEAP | (v & 0x0FFFFF00) | (v & 0xFF) if self.seed & 1 else v & 0x7FFFFFFF
         if x < self.zero * 0.5:
             return 0
         if self.cmps and r.random() < 0.25:
@@ -502,9 +519,26 @@ class Inputs:
         return r.getrandbits(32)
 
     def page(self, page):
+        buf = self._seeded(page)
+        hits = [(k[1], k[2], v) for k, v in self.over.items() if k[0] == "mem" and k[1] & ~0xFFF == page]
+        if hits:
+            buf = bytearray(buf)
+            for a, n, v in hits:
+                o = a - page
+                buf[o:o + n] = (v & ((1 << 8 * n) - 1)).to_bytes(n, "little")[:0x1000 - o]
+            buf = bytes(buf)
+        return buf
+
+    def stackargs(self):
+        r = self.rng("stackargs")
+        return [self.over.get(("stk", 4 * i), v) for i, v in enumerate([self.value(r, 0.4) for _ in range(16)])]
+
+    def _seeded(self, page):
         r = self.rng("page", page)
         if self.seed == 0:
             return bytes(0x1000)
+        if self.seed in DIST:
+            return b"".join(struct.pack("<I", self.value(r)) for _ in range(0x400))
         if self.small:
             return b"".join(struct.pack("<I", self.value(r, 0.15)) for _ in range(0x400))
         if r.random() < 0.3:
@@ -513,15 +547,18 @@ class Inputs:
 
     def args(self):
         r = self.rng("args")
-        return [self.value(r, 0.85 if i == 0 else 0.45) for i in range(4)]
+        got = [self.value(r, 0.85 if i == 0 else 0.45) for i in range(4)]
+        return [self.over.get(("arg", i), v) for i, v in enumerate(got)]
 
     def fargs(self):
         r = self.rng("fargs")
-        return [r.choice(FLOATS) if r.random() < 0.6 else r.getrandbits(32) for _ in range(16)]
+        got = [r.choice(FLOATS) if r.random() < 0.6 else r.getrandbits(32) for _ in range(16)]
+        return [self.over.get(("farg", i), v) for i, v in enumerate(got)]
 
     def ret(self, n):
         r = self.rng("ret", n)
-        return self.value(r, 0.3), self.value(r, 0.1), r.choice(FLOATS)
+        got = self.value(r, 0.3), self.value(r, 0.1), r.choice(FLOATS)
+        return tuple(self.over.get(("ret", n, i), v) for i, v in enumerate(got))
 
 
 # ---------------------------------------------------------------- emulation
@@ -532,6 +569,7 @@ class Memory:
     def __init__(self, image, inputs):
         self.image, self.inputs = image, inputs
         self.cache = {}
+        self.work = 0       # g6t8305: units spent by the runs on this model, both sides
 
     def page(self, page, local=b""):
         if LOCAL <= page < LOCAL + len(local):
@@ -589,7 +627,67 @@ def need_unicorn():
     import unicorn  # noqa
 
 
-def run_side(side, mem, inputs, limit=LIMIT):
+def cmp_sites(code, offs):
+    """g6t8318: {offset: word} of the instructions that compare two values: cmp/cmn/tst/teq, subs/rsbs/adds/ands/movs, vcmp"""
+    out = {}
+    for o in offs:
+        if o + 4 > len(code):
+            continue
+        w, = struct.unpack_from("<I", code, o)
+        if w >> 28 == 15:
+            continue
+        if (w & 0x0FBE0F50) == 0x0EB40A40:          # vcmp{e}.f32, against a register or 0.0
+            out[o] = w
+        elif (w & 0x0C000000) == 0 and not ((w & 0x02000000) == 0 and (w & 0x90) == 0x90) and w & 0x00100000:
+            if (w >> 21) & 15 in (0, 2, 3, 4, 8, 9, 10, 11, 13) and ((w >> 12) & 15 != 15 or (w >> 21) & 15 in (8, 9, 10, 11)):
+                out[o] = w
+    return out
+
+
+def operands(uc, base, off, w):
+    """g6t8318: (kind, a, b) that the compare instruction W is about to compare"""
+    def reg(i):
+        return base + off + 8 if i == 15 else uc.reg_read(_REGS()[i])
+
+    def vreg(i):
+        d = uc.reg_read(_A().UC_ARM_REG_D0 + i // 2)
+        return (d >> 32) if i & 1 else d & 0xFFFFFFFF
+    rn, rd, rm = (w >> 16) & 15, (w >> 12) & 15, w & 15
+    if (w & 0x0FBE0F50) == 0x0EB40A40:
+        return "fcmp", vreg((rd << 1) | ((w >> 22) & 1)), 0 if w & 0x10000 else vreg((rm << 1) | ((w >> 5) & 1))
+    code = (w >> 21) & 15
+    if w & 0x02000000:
+        v2 = ror(w & 0xFF, 2 * ((w >> 8) & 15))
+    else:
+        amount = reg((w >> 8) & 15) & 0xFF if w & 0x10 else (w >> 7) & 31
+        v2 = 0 if w & 0x10 and amount > 31 else Probe.shifted(reg(rm), (w >> 5) & 3, amount)
+    if code == 13:
+        return "cmp", v2, 0
+    if code == 3:
+        return "cmp", v2, reg(rn)
+    return {0: "tst", 2: "cmp", 4: "cmn", 8: "tst", 9: "teq", 10: "cmp", 11: "cmn"}[code], reg(rn), v2
+
+
+def relation(kind, a, b):
+    """g6t8318: which side of the boundary one execution was on. tst/teq know only equal (zero) and not"""
+    if kind == "fcmp":
+        x, y = _f(a), _f(b)
+        return EQ if x == y else UP if x > y else DOWN if x < y else 0
+    if kind == "tst":
+        return EQ if not a & b else UP | DOWN
+    if kind == "teq":
+        return EQ if a == b else UP | DOWN
+    d = (a + b if kind == "cmn" else a - b) & 0xFFFFFFFF
+    return EQ if d == 0 else UP if d == 1 else DOWN if d == 0xFFFFFFFF else 0
+
+
+def at_boundary(seen):
+    """g6t8318: a compare counts as tried at its boundary when it ran with equal values and with values one apart (a chain of
+    compares can rule out one of the two neighbours, so one is enough)"""
+    return bool(seen & EQ and seen & (UP | DOWN))
+
+
+def run_side(side, mem, inputs, limit=LIMIT, probe=None, sites=None, seen=None, wrote=None):
     """-> (events, covered offsets). events: ('call', targets, [r0-r3], [s0-s15 bits], stores, stackobjs, stackargs),
     ('ret', r0, s0 bits, stores) or ('abort', why)"""
     from unicorn import Uc, UcError, UC_ARCH_ARM, UC_MODE_ARM, UC_HOOK_MEM_READ_UNMAPPED, UC_HOOK_MEM_WRITE_UNMAPPED, \
@@ -600,7 +698,7 @@ def run_side(side, mem, inputs, limit=LIMIT):
     base, code = side.base, side.code
     end = base + len(code)
     p0, p1 = base & ~0xFFF, (end + 0xFFF) & ~0xFFF
-    st = {"fetch": None, "pages": 0, "entered": False, "abort": None}
+    st = {"fetch": None, "pages": 0, "entered": False, "abort": None, "ran": 0}
     mapped = set()
     for p in range(p0, p1, 0x1000):
         uc.mem_map(p, 0x1000, UC_PROT_ALL)
@@ -612,8 +710,9 @@ def run_side(side, mem, inputs, limit=LIMIT):
         # block would run on into the neighbour; an undefined word traps at the body's end
         uc.mem_write(end, struct.pack("<I", 0xE7F000F0))
     uc.mem_map(STK_LO, STK_HI - STK_LO, UC_PROT_READ | UC_PROT_WRITE)
-    r = inputs.rng("stackargs")
-    uc.mem_write(SP0, b"".join(struct.pack("<I", inputs.value(r, 0.4)) for _ in range(16)))
+    uc.mem_write(SP0, b"".join(struct.pack("<I", v) for v in inputs.stackargs()))
+    outs = [(k, v) for k, v in inputs.over.items() if k[0] == "out"]
+    frame_top = SP0 - saved_bytes(code)
     uc.reg_write(A.UC_ARM_REG_C1_C0_2, uc.reg_read(A.UC_ARM_REG_C1_C0_2) | (0xF << 20))
     uc.reg_write(A.UC_ARM_REG_FPEXC, 0x40000000)
     cov = set()
@@ -668,8 +767,13 @@ def run_side(side, mem, inputs, limit=LIMIT):
         off = address - base
         c = conds.get(off)
         st["last"] = off
+        st["ran"] += 1
         if c is None or cond_holds(c, uc.reg_read(CPSR)):
             cov.add(off)
+            if sites and off in sites and seen.get(off) != 7:
+                seen[off] = seen.get(off, 0) | relation(*operands(uc, base, off, sites[off]))
+        if probe:
+            probe.step(uc, off)
 
     uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED, on_unmapped)
     uc.hook_add(UC_HOOK_MEM_FETCH_UNMAPPED | UC_HOOK_MEM_FETCH_PROT, on_fetch)
@@ -745,6 +849,17 @@ def run_side(side, mem, inputs, limit=LIMIT):
             events.append(("abort", "noreturn"))
             break
         r0, r1, f0 = inputs.ret(ncall)
+        for k, v in outs:       # g6t8301: a guided out value: the callee writes it through the stack pointer it was given
+            if k[1] == ncall:
+                a = regs[k[2]] + k[3]
+                # g6t8318: another pointer of this call lying between is another local: what is at this offset from the first one
+                # is this side's frame layout, not the callee's object (0x004D572C)
+                if is_stack(regs[k[2]]) and sp <= a and a + k[4] <= frame_top and not any(regs[k[2]] < v <= a for v in regs):
+                    uc.mem_write(a, (v & ((1 << 8 * k[4]) - 1)).to_bytes(k[4], "little"))
+                    if wrote is not None:
+                        wrote.add(k)
+        if probe:
+            probe.call(ncall, regs, events[-1][1], (r0, r1, f0))
         uc.reg_write(A.UC_ARM_REG_R0, r0)
         uc.reg_write(A.UC_ARM_REG_R1, r1)
         for i, reg in enumerate((A.UC_ARM_REG_R2, A.UC_ARM_REG_R3, A.UC_ARM_REG_R12)):
@@ -760,6 +875,9 @@ def run_side(side, mem, inputs, limit=LIMIT):
         if pc == RET:
             events.append(("ret", r0, f0, take_stores(), r1))
             break
+    mem.work += st["ran"] + PAGE_WORK * st["pages"] + RUN_WORK
+    # g6t8305: the hook thunks are cyclic garbage that keeps the engine (and all it mapped) alive until a collection: close it now
+    uc._Uc__finalizer()
     return events, cov
 
 
@@ -1086,13 +1204,31 @@ def _ev(e):
     return "ret %08X" % e[1] if e[0] == "ret" else "abort %s" % e[1]
 
 
+def switch_words(words):
+    """offsets of the address words of armcc's switch tables (cmp rN, #k; ldr{ls,lo} pc, [pc, rN, lsl #2]; b default;
+    table): data, never run (g6t8301)"""
+    out = set()
+    for i, w in enumerate(words):
+        if (w & 0x0FFFFFF0) != 0x079FF100 or w >> 28 not in (3, 9):
+            continue
+        for back in (1, 2, 3):
+            c = words[i - back] if i >= back else 0
+            if (c & 0x0FF00000) == 0x03500000 and (c >> 16) & 15 == w & 15:
+                k = ror(c & 0xFF, 2 * ((c >> 8) & 15)) + (w >> 28 == 9)
+                if k <= 4096 and i + 2 + k <= len(words):
+                    out.update(4 * j for j in range(i + 2, i + 2 + k))
+                break
+    return out
+
+
 def instr_offsets(code):
     """offsets of the instruction words of a body: not the literal pool, not the padding after the last one"""
     pw = pool_words(code)
     n = len(code) & ~3
     words = [struct.unpack_from("<I", code, o)[0] for o in range(0, n, 4)]
     # words after a pool start up to the next instruction reached are data: taken as pool when between two pool words
-    offs = [o for o in range(0, n, 4) if o not in pw]
+    table = switch_words(words)
+    offs = [o for o in range(0, n, 4) if o not in pw and o not in table]
     while offs and (words[offs[-1] // 4] in (0, NOP) or (pw and offs[-1] > max(pw))):
         if pw and offs[-1] > max(pw) and words[offs[-1] // 4] not in (0, NOP):
             break
@@ -1100,7 +1236,8 @@ def instr_offsets(code):
     return offs
 
 
-def compare_sides(image, gside, oside, runs=32, void=False, verbose=False, limit=LIMIT, noreturn=None, noreturn_void_set=None):
+def compare_sides(image, gside, oside, runs=32, void=False, verbose=False, limit=LIMIT, noreturn=None, noreturn_void_set=None,
+                  guide=0, types=None):
     """-> dict(status, kind, detail, run, cov_g, cov_o, flags, runs, aborted)"""
     consts = harvest([gside.code, oside.code])
     cmps = cmp_consts([gside.code, oside.code])
@@ -1111,6 +1248,7 @@ def compare_sides(image, gside, oside, runs=32, void=False, verbose=False, limit
     first = None
     arity = Arity(image)
     gfault = None
+    seen = []           # g6t8301: (seed, game coverage, our coverage) of each judged run: the bases of the guided phase
     def expand(nr):
         nr = set(nr)
         if gside.canon:
@@ -1124,11 +1262,39 @@ def compare_sides(image, gside, oside, runs=32, void=False, verbose=False, limit
     gside.noreturn = oside.noreturn = expand(noreturn_targets(image) if noreturn is None else noreturn)
     gside.noreturn_void = oside.noreturn_void = expand(noreturn_targets(image, noreturn_void()) if noreturn is None
                                                        else (noreturn_void_set or ()))
+    guided, grun = 0, None
+    sites = [cmp_sites(gside.code, gi), cmp_sites(oside.code, oi)]
+    rel = [{}, {}]
+
+    def explore():
+        # the guided phase: after the first RAND_RUNS random runs, so a longer run count cannot change what it starts from
+        nonlocal guided, grun, first, soft, flags
+        if not (guide and first is None and done):
+            return
+        g = Guide(image, (gside, oside), (gi, oi), seen, lambda seed, over: Inputs(seed, consts, cmps, over), void, arity, limit, types)
+        g.cov, g.sites, g.rel = [gcov, ocov], sites, rel
+        if not g.done():
+            g.explore(guide)
+        if not g.first:
+            g.boundary()
+        guided, flags = g.tried, flags | g.flags
+        soft = soft or g.soft
+        if g.first:
+            first, grun = g.first[0], g.first[1]
+
+    work = 0
     for seed in range(runs):
+        if seed == RAND_RUNS:
+            explore()
+            if first is not None:
+                break
+        if seed >= RAND_RUNS and work >= RAND_WORK:
+            break
         inputs = Inputs(seed, consts, cmps)
         mem = Memory(image, inputs)
-        ge, gc = run_side(gside, mem, inputs, limit)
-        oe, oc = run_side(oside, mem, inputs, limit)
+        ge, gc = run_side(gside, mem, inputs, limit, sites=sites[0], seen=rel[0])
+        oe, oc = run_side(oside, mem, inputs, limit, sites=sites[1], seen=rel[1])
+        work += mem.work
         gcov |= gc
         ocov |= oc
         c = Compare(mem, gside, oside, void, arity)
@@ -1139,6 +1305,7 @@ def compare_sides(image, gside, oside, runs=32, void=False, verbose=False, limit
             gfault = gfault or ge[-1][1]      # the emulator could not run the GAME's code on this input: no verdict from it
             aborted += 1
             continue
+        seen.append((seed, gc, oc))         # g6t8301: a run that ran out of steps is a base too (its loop bound can be set)
         if ge[-1][0] == "abort" and oe[-1][0] == "abort" and d is None and not (ge[-1][1] == oe[-1][1] == "noreturn"):
             aborted += 1
             continue
@@ -1150,11 +1317,14 @@ def compare_sides(image, gside, oside, runs=32, void=False, verbose=False, limit
                 continue
             first = (seed,) + d + (c.at if d[1] in ("callargs", "calltarget", "stackobj") else "",)
             break
+    if runs <= RAND_RUNS:
+        explore()
     cg = len(gcov & set(gi)) / max(1, len(gi))
     co = len(ocov & set(oi)) / max(1, len(oi))
-    res = dict(cov_g=round(cg, 3), cov_o=round(co, 3), flags=",".join(sorted(flags)), runs=done, aborted=aborted, kind="", detail="", run="")
+    res = dict(cov_g=round(cg, 3), cov_o=round(co, 3), flags=",".join(sorted(flags)), runs=done, aborted=aborted, kind="", detail="", run="",
+               guided=guided, bound="%d/%d" % (sum(at_boundary(rel[n].get(o, 0)) for n in (0, 1) for o in sites[n]), len(sites[0]) + len(sites[1])))
     if first is not None:
-        res.update(status="unequal", run=first[0], kind=first[2], detail="ev%d %s" % (first[1], first[3]), at=first[4])
+        res.update(status="unequal", run=first[0], kind=first[2], detail="ev%d %s%s" % (first[1], first[3], grun or ""), at=first[4])
     elif soft is not None:
         res.update(status="unknown", kind="unresolved", detail="run %d %s: %s" % (soft[0], soft[1][1], soft[2]))
     elif done == 0:
@@ -1166,6 +1336,933 @@ def compare_sides(image, gside, oside, runs=32, void=False, verbose=False, limit
     else:
         res.update(status="equal")
     return res
+
+
+# ---------------------------------------------------------------- g6t8301: inputs guided to the unreached branches
+# A probe run follows where each register / stored byte came from (a source: an argument, a seeded memory word, a callee's
+# result or out value, a stack argument) and, at each condition whose other outcome has not run, solves the compare for the
+# source. The new value goes into Inputs.over, which both sides read, and both are run and compared like any random run.
+
+PTR = HEAP + 0x4200
+
+
+def saved_bytes(code):
+    """bytes the prologue pushes: a guided out value never lands on them"""
+    n = 0
+    for off in range(0, min(len(code) & ~3, 24), 4):
+        w, = struct.unpack_from("<I", code, off)
+        if (w & 0xFFFF0000) == 0xE92D0000:
+            n += 4 * bin(w & 0xFFFF).count("1")
+        elif (w & 0x0FBF0F00) == 0x0D2D0B00 or (w & 0x0FBF0F00) == 0x0D2D0A00:
+            n += 4 * (w & 0xFF)
+        elif (w & 0xFFFF0FFF) == 0xE52D0004:
+            n += 4
+    return n
+
+
+def is_ptr(v):
+    return HEAP <= v < HEAP + 0x10000000
+
+
+def _s32(v):
+    return v - 0x100000000 if v & 0x80000000 else v
+
+
+def _f(v):
+    return struct.unpack("<f", struct.pack("<I", v & 0xFFFFFFFF))[0]
+
+
+def _fb(x):
+    try:
+        return struct.unpack("<I", struct.pack("<f", x))[0]
+    except (OverflowError, ValueError):
+        return 0x7F800000
+
+
+def apply_op(op, k, v):
+    M = 0xFFFFFFFF
+    if op == "add":
+        return (v + k) & M
+    if op == "sub":
+        return (v - k) & M
+    if op == "rsb":
+        return (k - v) & M
+    if op == "and":
+        return v & k
+    if op == "orr":
+        return v | k
+    if op == "eor":
+        return v ^ k
+    if op == "bic":
+        return v & ~k & M
+    if op == "lsl":
+        return (v << k) & M
+    if op == "lsr":
+        return v >> k
+    if op == "asr":
+        return (_s32(v) >> k) & M
+    if op == "sxt":
+        v &= (1 << k) - 1
+        return (v - (1 << k)) & M if v >> (k - 1) else v
+    if op == "fadd":
+        return _fb(_f(v) + _f(k))
+    if op == "fsub":
+        return _fb(_f(v) - _f(k))
+    if op == "frsb":
+        return _fb(_f(k) - _f(v))
+    if op == "fmul":
+        return _fb(_f(v) * _f(k))
+    if op == "fdiv":
+        return _fb(_f(v) / _f(k)) if _f(k) else 0x7F800000
+    if op == "fneg":
+        return v ^ 0x80000000
+    if op == "fabs":
+        return v & 0x7FFFFFFF
+    if op == "itof":
+        return _fb(float(_s32(v) if k else v))
+    if op == "ftoi":
+        x = _f(v)
+        if x != x:
+            return 0
+        return int(max(-2 ** 31 if k else 0, min(2 ** 31 - 1 if k else M, x))) & M
+    raise ValueError(op)
+
+
+def forward(ops, v):
+    for op, k in ops:
+        v = apply_op(op, k, v)
+    return v
+
+
+def invert(ops, d):
+    """a source value v with forward(ops, v) == d (nearly, for float steps), or None"""
+    M = 0xFFFFFFFF
+    v = d
+    for op, k in reversed(ops):
+        if op == "add":
+            v = (v - k) & M
+        elif op in ("sub",):
+            v = (v + k) & M
+        elif op == "rsb":
+            v = (k - v) & M
+        elif op == "eor":
+            v ^= k
+        elif op == "orr":
+            v &= ~k & M
+        elif op == "lsl":
+            v >>= k
+        elif op in ("lsr", "asr"):
+            v = (v << k) & M
+        elif op == "sxt":
+            v &= (1 << k) - 1
+        elif op == "fadd":
+            v = _fb(_f(v) - _f(k))
+        elif op == "fsub":
+            v = _fb(_f(v) + _f(k))
+        elif op == "frsb":
+            v = _fb(_f(k) - _f(v))
+        elif op == "fmul":
+            if not _f(k):
+                return None
+            v = _fb(_f(v) / _f(k))
+        elif op == "fdiv":
+            v = _fb(_f(v) * _f(k))
+        elif op == "fneg":
+            v ^= 0x80000000
+        elif op == "itof":
+            x = _f(v)
+            if x != x or abs(x) > 2 ** 31:
+                return None
+            v = int(x) & M
+        elif op == "ftoi":
+            v = _fb(float(_s32(v) if k else v))
+    if any(op[0] == "f" for op, _ in ops):
+        return v        # float rounding: the caller tests the condition on forward(ops, v)
+    return v if forward(ops, v) == d else None
+
+
+def flags_of(kind, a, b):
+    """the NZCV an instruction of this kind sets for operand values a, b (at CPSR's bit positions)"""
+    M = 0xFFFFFFFF
+    if kind == "cmp":
+        r = (a - b) & M
+        c, v = a >= b, ((a ^ b) & (a ^ r)) >> 31
+    elif kind == "cmn":
+        r = (a + b) & M
+        c, v = a + b > M, (~(a ^ b) & (a ^ r) & M) >> 31
+    elif kind == "fcmp":
+        x, y = _f(a), _f(b)
+        if x != x or y != y:
+            return 0x30000000
+        return 0x60000000 if x == y else 0x80000000 if x < y else 0x20000000
+    else:       # tst / teq: carry from the shifter is taken as clear
+        r = a & b if kind == "tst" else a ^ b
+        c, v = 0, 0
+    return (r >> 31) << 31 | (r == 0) << 30 | bool(c) << 29 | bool(v) << 28
+
+
+def wanted_values(kind, side, va, vb, cond):
+    """values for operand SIDE (0 = a, 1 = b) that make COND hold, the natural ones first"""
+    mine, other = (va, vb) if side == 0 else (vb, va)
+    M = 0xFFFFFFFF
+    if kind == "fcmp":
+        y = _f(other)
+        cands = [other, _fb(y + 1.0), _fb(y - 1.0), _fb(y * 2 + 0.5), _fb(-y - 0.5), 0, _fb(1.0), _fb(-1.0)]
+    elif kind == "tst":
+        low = other & -other
+        cands = [mine | low, mine & ~other & M, mine | other, low, 0, other]
+    elif is_ptr(mine) or is_ptr(other):
+        cands = [other, 0, PTR, (other + 4) & M, (other - 4) & M, (other + 1) & M]
+    else:
+        if kind == "cmn":
+            other = -other & M
+        cands = ([other, PTR] if other == 0 else [other]) + [(other + 1) & M, (other - 1) & M, 0, 1, 2, 0xFFFFFFFF, 0x80000000]
+    out = []
+    for d in cands:
+        if d != mine and d not in out:
+            f = flags_of(kind, d, vb) if side == 0 else flags_of(kind, va, d)
+            if cond_holds(cond, f):
+                out.append(d)
+                if len(out) == 3:
+                    break
+    return out
+
+
+class Probe:
+    """one side's run with provenance: an expression is (source key, ops)"""
+
+    def __init__(self, side, mem, inputs, want):
+        self.side, self.mem, self.inputs = side, mem, inputs
+        self.want = want            # want(off) -> True when offset OFF has not run yet
+        self.r = {i: (("arg", i), ()) for i in range(4)}
+        self.s = {i: (("farg", i), ()) for i in range(16)}
+        self.m = {}                 # byte address -> (expr, byte index, size) of what the body stored there
+        self.flags = None           # (kind, expr a, a, expr b, b)
+        self.fflags = None
+        self.goals = {}             # goal offset -> {(key, value): base value}
+        self.blocked = {}           # goal offset -> why no value could be derived
+        self.calls = []             # (ncall, regs)
+        self.sites, self.bound = {}, {}     # g6t8318: compare sites wanted -> the flags tuples seen at them
+
+    def call(self, n, regs, target, ret):
+        self.calls.append((n, regs, target))
+        for v in regs:          # the word a callee is handed a pointer to may have been rewritten by it (x = 0; f(&x); if (x))
+            if is_stack(v):
+                for i in range(4):
+                    self.m.pop(v + i, None)
+        for i in (0, 1):
+            self.r[i] = (("ret", n, i), ())
+        for i in (2, 3, 12, 14):
+            self.r.pop(i, None)
+        for i in range(16):
+            self.s.pop(i, None)
+        self.s[0] = (("ret", n, 2), ())
+        self.flags = self.fflags = None
+
+    # ---- values
+    def reg(self, uc, i, off):
+        if i == 15:
+            return self.side.base + off + 8
+        return uc.reg_read(_REGS()[i])
+
+    def vreg(self, uc, i):
+        d = uc.reg_read(_A().UC_ARM_REG_D0 + i // 2)
+        return (d >> 32) if i & 1 else d & 0xFFFFFFFF
+
+    @staticmethod
+    def add(e, op, k):
+        if e is None or len(e[1]) > 8:
+            return None
+        return (e[0], e[1] + ((op, k),))
+
+    @staticmethod
+    def put(table, i, e):
+        if e is None:
+            table.pop(i, None)
+        else:
+            table[i] = e
+
+    def store(self, addr, n, e):
+        for i in range(n):
+            self.m[addr + i] = (e, i, n)
+
+    def load(self, addr, n):
+        got = [self.m.get(addr + i) for i in range(n)]
+        if any(g is not None for g in got):
+            g = got[0]
+            if g is None or g[0] is None:
+                return None
+            for i, h in enumerate(got):
+                if h is None or h[0] != g[0] or h[1] != g[1] + i:
+                    return None
+            e = g[0]
+            if g[1]:
+                e = self.add(e, "lsr", 8 * g[1])
+            if n < g[2]:
+                e = self.add(e, "and", (1 << 8 * n) - 1)
+            return e
+        if addr >= SP0:
+            if addr < SP0 + 64 and not addr & 3 and n == 4:
+                return (("stk", addr - SP0), ())
+            return None
+        if addr >= STK_LO:
+            # g6t8305: the pointer closest below the address over all calls (the later call on a tie): a later call handed a
+            # neighbouring local must not claim this one's object, which lies elsewhere in the other body's frame
+            hits = [(addr - v, -k, i, num) for k, (num, regs, _) in enumerate(self.calls)
+                    for i, v in enumerate(regs) if STK_LO <= v <= addr < v + 256]
+            if hits:
+                off, _, i, num = min(hits)
+                return (("out", num, i, off, n), ())
+            return None
+        if LOCAL <= addr < LOCAL + len(self.side.local) or self.mem.const(addr, n) is not None:
+            return None
+        if (addr & 0xFFF) + n > 0x1000:
+            return None
+        return (("mem", addr, n), ())
+
+    # ---- goals
+    def aim(self, off, cond, goal, fl):
+        """at OFF the condition COND should hold so that GOAL runs"""
+        if fl is None:
+            self.blocked.setdefault(goal, "noflags")
+            return
+        kind, ea, va, eb, vb = fl
+        got = self.goals.setdefault(goal, {})
+        n0 = len(got)
+        for side, e, mine in ((0, ea, va), (1, eb, vb)):
+            if e is None:
+                continue
+            for d in wanted_values(kind, side, va, vb, cond):
+                v = invert(e[1], d)
+                if v is None:
+                    continue
+                got_d = forward(e[1], v)
+                if not cond_holds(cond, flags_of(kind, got_d, vb) if side == 0 else flags_of(kind, va, got_d)):
+                    continue
+                key = e[0]
+                if key[0] in ("mem", "out") and v >> 8 * key[-1 if key[0] == "out" else 2]:
+                    continue
+                got.setdefault((key, v), kind)
+        if len(got) == n0 and not got:
+            del self.goals[goal]
+            self.blocked.setdefault(goal, "const" if ea is None and eb is None else "nosolution")
+
+    def step(self, uc, off):
+        code = self.side.code
+        if off < 0 or off + 4 > len(code):
+            return
+        w, = struct.unpack_from("<I", code, off)
+        cond = w >> 28
+        if cond == 15:
+            return
+        holds = True
+        if cond < 14:
+            holds = cond_holds(cond, uc.reg_read(_A().UC_ARM_REG_CPSR))
+            self.branch(uc, off, w, cond, holds)
+        if holds:
+            self.flow(uc, off, w)
+            if off in self.sites:
+                fl = self.fflags if (w & 0x0E000000) == 0x0E000000 else self.flags
+                got = self.bound.setdefault(off, [])
+                if fl and len(got) < 3 and all((fl[2], fl[4]) != (g[2], g[4]) for g in got):
+                    got.append(fl)
+
+    def branch(self, uc, off, w, cond, holds):
+        inv = cond ^ 1
+        is_b = (w & 0x0F000000) == 0x0A000000
+        # a switch: cmp rN, #max; addls pc, pc, rN, lsl #2 / ldrls pc, [pc, rN, lsl #2]
+        if (w & 0x0FFFFFF0) == 0x008FF100 or (w & 0x0FFFFFF0) == 0x079FF100:
+            rn = w & 15
+            fl = self.flags
+            if fl and fl[0] == "cmp":
+                e = self.r.get(rn)
+                if e is not None:
+                    for k in range(min(fl[4] + 1, 64)):
+                        if (w & 0x0FFFFFF0) == 0x008FF100:
+                            goal = off + 8 + 4 * k
+                        else:
+                            at = off + 8 + 4 * k
+                            if at + 4 > len(self.side.code):
+                                continue
+                            goal = struct.unpack_from("<I", self.side.code, at)[0] - self.side.base
+                        if 0 <= goal < len(self.side.code) and self.want(goal):
+                            v = invert(e[1], k)
+                            if v is not None:
+                                self.goals.setdefault(goal, {}).setdefault((e[0], v), "switch")
+        leaves = is_b or (w & 0x0FFFFFF0) == 0x012FFF10 or ((w & 0x0E108000) == 0x08108000) or ((w & 0x0C10F000) == 0x0410F000) \
+            or (w & 0x0FFFF000) == 0x008FF000
+        if holds:
+            if leaves and self.want(off + 4):
+                self.aim(off, inv, off + 4, self.flags)
+            return
+        if is_b:
+            d = w & 0xFFFFFF
+            t = off + 8 + 4 * (d - 0x1000000 if d & 0x800000 else d)
+            if 0 <= t < len(self.side.code) and self.want(t):
+                self.aim(off, cond, t, self.flags)
+        if self.want(off):
+            self.aim(off, cond, off, self.flags)
+
+    def flow(self, uc, off, w):
+        r = self.r
+        rn, rd, rm = (w >> 16) & 15, (w >> 12) & 15, w & 15
+        op = (w >> 25) & 7
+        ex = lambda i: None if i == 15 else r.get(i)
+        # multiplies, swaps, extra loads/stores
+        if op == 0 and (w & 0x90) == 0x90:
+            sh = (w >> 5) & 3
+            if sh == 0:
+                if (w & 0x0F000000) == 0:       # mul family
+                    self.put(r, rn, None)
+                    self.put(r, rd, None)
+                else:                           # ldrex and friends
+                    self.put(r, rd, None)
+                return
+            p, u, i, wb, l = (w >> 24) & 1, (w >> 23) & 1, (w >> 22) & 1, (w >> 21) & 1, (w >> 20) & 1
+            offs = (((w >> 4) & 0xF0) | (w & 15)) if i else self.reg(uc, rm, off)
+            base = self.reg(uc, rn, off)
+            moved = (base + (offs if u else -offs)) & 0xFFFFFFFF
+            a = moved if p else base
+            if l:
+                n = 2 if sh & 1 else 1
+                e = None if rn == 15 else self.load(a, n)
+                if sh == 2:
+                    e = self.add(e, "sxt", 8)
+                elif sh == 3:
+                    e = self.add(e, "sxt", 16)
+                self.put(r, rd, e)
+            elif sh == 1:
+                self.store(a, 2, ex(rd))
+            elif sh == 2:       # ldrd
+                for k in (0, 1):
+                    self.put(r, rd + k, None if rn == 15 else self.load(a + 4 * k, 4))
+            else:               # strd
+                for k in (0, 1):
+                    self.store(a + 4 * k, 4, ex(rd + k))
+            if wb or not p:
+                self.put(r, rn, self.add(ex(rn), "add" if u else "sub", offs))
+            return
+        if (w & 0x0FB00000) == 0x03000000:      # movw / movt
+            self.put(r, rd, None)
+            return
+        if (w & 0x0FFFFFD0) == 0x012FFF10:      # bx / blx
+            return
+        if (w & 0x0F900000) == 0x01000000 and not (w & 0x90) == 0x90:     # misc: clz, mrs...
+            self.put(r, rd, None)
+            return
+        if op in (0, 1):
+            self.alu(uc, off, w, rn, rd, rm)
+            return
+        if op == 3 and (w & 0x10):              # media: extends, bit fields
+            top = (w >> 20) & 0xFF
+            if top in (0x6A, 0x6B, 0x6E, 0x6F) and (w & 0x3F0) == 0x070:
+                n = 8 if top in (0x6A, 0x6E) else 16
+                e = ex(rm)
+                if (w >> 10) & 3:
+                    e = self.add(e, "lsr", 8 * ((w >> 10) & 3))
+                e = self.add(e, "and", (1 << n) - 1)
+                if top in (0x6A, 0x6B):
+                    e = self.add(e, "sxt", n)
+                if rn != 15:
+                    e = self.add(e, "add", self.reg(uc, rn, off))
+                self.put(r, rd, e)
+                return
+            if top & 0xFA == 0x7A and (w & 0x70) == 0x50:       # ubfx / sbfx
+                lsb, width = (w >> 7) & 31, ((w >> 16) & 31) + 1
+                e = self.add(self.add(ex(rm), "lsr", lsb), "and", (1 << width) - 1)
+                if not top & 0x04:
+                    e = self.add(e, "sxt", width)
+                self.put(r, rd, e)
+                return
+            self.put(r, rd, None)
+            self.put(r, rn, None)
+            return
+        if op in (2, 3):                        # ldr / str
+            p, u, b, wb, l = (w >> 24) & 1, (w >> 23) & 1, (w >> 22) & 1, (w >> 21) & 1, (w >> 20) & 1
+            if op == 2:
+                offs = w & 0xFFF
+            else:
+                offs = self.shifted(self.reg(uc, rm, off), (w >> 5) & 3, (w >> 7) & 31)
+            base = self.reg(uc, rn, off)
+            moved = (base + (offs if u else -offs)) & 0xFFFFFFFF
+            a = moved if p else base
+            n = 1 if b else 4
+            wback = wb or not p
+            if l:
+                e = None if rn == 15 else self.load(a, n)
+                if wback:
+                    self.put(r, rn, self.add(ex(rn), "add" if u else "sub", offs))
+                if rd != 15:
+                    self.put(r, rd, e)
+            else:
+                self.store(a, n, ex(rd))
+                if wback:
+                    self.put(r, rn, self.add(ex(rn), "add" if u else "sub", offs))
+            return
+        if op == 4:                             # ldm / stm
+            p, u, wb, l = (w >> 24) & 1, (w >> 23) & 1, (w >> 21) & 1, (w >> 20) & 1
+            regs = [i for i in range(16) if w >> i & 1]
+            base = self.reg(uc, rn, off)
+            a = base + (4 * p if u else -4 * len(regs) + (0 if p else 4))
+            loaded = []
+            for i in regs:
+                if l:
+                    loaded.append((i, self.load(a, 4)))
+                else:
+                    self.store(a, 4, ex(i))
+                a += 4
+            if wb:
+                self.put(r, rn, self.add(ex(rn), "add" if u else "sub", 4 * len(regs)))
+            for i, e in loaded:
+                if i != 15:
+                    self.put(r, i, e)
+            return
+        if op in (6, 7):
+            self.vfp(uc, off, w, rn, rd, rm)
+
+    @staticmethod
+    def shifted(v, kind, amount):
+        if kind == 0:
+            return (v << amount) & 0xFFFFFFFF
+        if kind == 1:
+            return v >> amount if amount else 0
+        if kind == 2:
+            return (_s32(v) >> (amount or 31)) & 0xFFFFFFFF
+        return ror(v, amount) if amount else v >> 1
+
+    def alu(self, uc, off, w, rn, rd, rm):
+        r = self.r
+        code, s = (w >> 21) & 15, (w >> 20) & 1
+        if w & 0x02000000:
+            v2, e2 = ror(w & 0xFF, 2 * ((w >> 8) & 15)), None
+        else:
+            kind = (w >> 5) & 3
+            byreg = w & 0x10
+            amount = self.reg(uc, (w >> 8) & 15, off) & 0xFF if byreg else (w >> 7) & 31
+            vm = self.reg(uc, rm, off)
+            e2 = None if rm == 15 else r.get(rm)
+            if byreg and amount > 31:
+                v2, e2 = 0, None
+            else:
+                v2 = self.shifted(vm, kind, amount)
+                if amount or kind in (1, 2):
+                    name = ("lsl", "lsr", "asr", None)[kind]
+                    e2 = self.add(e2, name, amount or 31) if name and (amount or kind == 2) else None
+        v1 = self.reg(uc, rn, off)
+        e1 = None if rn == 15 else r.get(rn)
+        names = {0: "and", 1: "eor", 2: "sub", 3: "rsb", 4: "add", 12: "orr", 14: "bic"}
+        if code in (8, 9, 10, 11):
+            self.flags = ({8: "tst", 9: "teq", 10: "cmp", 11: "cmn"}[code], e1, v1, e2, v2)
+            return
+        e = None
+        if code == 13:
+            e = e2
+        elif code == 15:
+            e = self.add(e2, "eor", 0xFFFFFFFF)
+        elif code in names:
+            if e1 is not None:
+                e = self.add(e1, names[code], v2)
+            elif e2 is not None and code not in (14,):
+                e = self.add(e2, {2: "rsb", 3: "sub"}.get(code, names[code]), v1)
+        if s and rd != 15:
+            if code == 2:
+                self.flags = ("cmp", e1, v1, e2, v2)
+            elif code == 3:
+                self.flags = ("cmp", e2, v2, e1, v1)
+            elif code == 4:
+                self.flags = ("cmn", e1, v1, e2, v2)
+            elif code in (13, 15):
+                val = v2 if code == 13 else v2 ^ 0xFFFFFFFF
+                self.flags = ("cmp", e, val, None, 0)
+            elif code == 0:
+                self.flags = ("tst", e1, v1, e2, v2)
+            elif code == 1:
+                self.flags = ("teq", e1, v1, e2, v2)
+            elif code in names:
+                self.flags = ("cmp", e, apply_op(names[code], v2, v1), None, 0)
+            else:
+                self.flags = None
+        elif s:
+            self.flags = None
+        if rd != 15:
+            self.put(r, rd, e)
+
+    def vfp(self, uc, off, w, rn, rd, rm):
+        r, s = self.r, self.s
+        if (w & 0x0E000E00) == 0x0C000A00 or (w & 0x0F000E00) == 0x0D000A00:     # vldr/vstr/vldm/vstm/vmov 2 regs
+            dbl = (w >> 8) & 1
+            p, u, d, wb, l = (w >> 24) & 1, (w >> 23) & 1, (w >> 22) & 1, (w >> 21) & 1, (w >> 20) & 1
+            first = ((d << 4) | rd) * 2 if dbl else (rd << 1) | d
+            if (w & 0x0FE00000) == 0x0C400000:      # vmov two core registers
+                sm = (((w >> 5) & 1) << 4 | rm) * 2 if dbl else (rm << 1) | ((w >> 5) & 1)
+                for k, c in enumerate((rd, rn)):
+                    if l:
+                        self.put(r, c, s.get(sm + k))
+                    else:
+                        self.put(s, sm + k, r.get(c))
+                return
+            imm = (w & 0xFF) * 4
+            base = self.reg(uc, rn, off)
+            if p and not wb:
+                a, count = base + (imm if u else -imm), 2 if dbl else 1
+            else:
+                count = w & 0xFF
+                a = base - imm if p else base
+                if wb:
+                    self.put(r, rn, self.add(r.get(rn), "add" if u else "sub", imm))
+            for k in range(count):
+                if l:
+                    self.put(s, first + k, None if rn == 15 else self.load(a + 4 * k, 4))
+                else:
+                    self.store(a + 4 * k, 4, s.get(first + k))
+            return
+        if (w & 0x0F000E10) == 0x0E000A10:          # vmov core <-> s, vmrs, vmsr
+            sn = (rn << 1) | ((w >> 7) & 1)
+            if (w & 0x0FF00FFF) == 0x0EF00A10:
+                if rd == 15:
+                    self.flags = self.fflags
+                else:
+                    self.put(r, rd, None)
+            elif (w & 0x0FE00000) == 0x0E000000 and not (w >> 8) & 1:
+                if w & 0x00100000:
+                    self.put(r, rd, s.get(sn))
+                else:
+                    self.put(s, sn, r.get(rd))
+            elif w & 0x00100000:
+                self.put(r, rd, None)
+            return
+        if (w & 0x0F000E10) != 0x0E000A00:
+            return
+        dbl = (w >> 8) & 1
+        n7 = (w >> 7) & 1
+        d, m = (w >> 22) & 1, (w >> 5) & 1
+        sd = ((d << 4) | rd) * 2 if dbl else (rd << 1) | d
+        sm = ((m << 4) | rm) * 2 if dbl else (rm << 1) | m
+        if (w & 0x00B00040) == 0x00B00040:          # the "other" group: vmov, vabs, vneg, vcmp, vcvt
+            top, o7 = (w >> 16) & 15, (w >> 7) & 1
+            if top in (4, 5):
+                if dbl:
+                    self.fflags = None
+                else:
+                    self.fflags = ("fcmp", s.get(sd), self.vreg(uc, sd), s.get(sm) if top == 4 else None,
+                                   self.vreg(uc, sm) if top == 4 else 0)
+                return
+            if top == 0 and not o7:
+                for k in range(2 if dbl else 1):
+                    self.put(s, sd + k, s.get(sm + k))
+                return
+            if top in (0, 1) and not dbl:       # vabs / vneg
+                if top == 0 or not o7:
+                    self.put(s, sd, self.add(s.get(sm), "fabs" if top == 0 else "fneg", 0))
+                    return
+            if top == 8 and not dbl:
+                self.put(s, sd, self.add(s.get(sm), "itof", o7))
+                return
+            if top in (12, 13) and not dbl:
+                self.put(s, sd, self.add(s.get(sm), "ftoi", top & 1))
+                return
+        opc, sub = ((w >> 20) & 0xB), (w >> 6) & 1
+        if not dbl and opc in (0, 2, 3, 8):     # vmla/vmls, vmul, vadd/vsub, vdiv
+            sn = (rn << 1) | n7
+            a, b = self.vreg(uc, sn), self.vreg(uc, sm)
+            ea, eb = s.get(sn), s.get(sm)
+            e = None
+            if opc == 3:
+                if ea is not None:
+                    e = self.add(ea, "fsub" if sub else "fadd", b)
+                elif eb is not None:
+                    e = self.add(eb, "frsb" if sub else "fadd", a)
+            elif opc == 2 and not sub:
+                if ea is not None:
+                    e = self.add(ea, "fmul", b)
+                elif eb is not None:
+                    e = self.add(eb, "fmul", a)
+            elif opc == 8:
+                e = self.add(ea, "fdiv", b)
+            elif opc == 0:
+                ed = s.get(sd)
+                prod = apply_op("fmul", b, a)
+                if ed is not None:
+                    e = self.add(ed, "fsub" if sub else "fadd", prod)
+                elif ea is not None:
+                    e = self.add(self.add(ea, "fmul", b), "frsb" if sub else "fadd", self.vreg(uc, sd))
+                elif eb is not None:
+                    e = self.add(self.add(eb, "fmul", a), "frsb" if sub else "fadd", self.vreg(uc, sd))
+            self.put(s, sd, e)
+            return
+        for k in range(2 if dbl else 1):
+            self.put(s, sd + k, None)
+
+
+_REGIDS = []
+
+
+def _A():
+    import unicorn.arm_const as A
+    return A
+
+
+def _REGS():
+    if not _REGIDS:
+        A = _A()
+        _REGIDS.extend([getattr(A, "UC_ARM_REG_R%d" % i) for i in range(13)] +
+                       [A.UC_ARM_REG_SP, A.UC_ARM_REG_LR, A.UC_ARM_REG_PC])
+    return _REGIDS
+
+
+def boundary_cands(fl):
+    """g6t8318: [(key, value, relation wanted or 0)] that put one compare on, next to and far past its boundary"""
+    kind, ea, va, eb, vb = fl
+    M = 0xFFFFFFFF
+    out = []
+    for side, e, mine, other in ((0, ea, va, vb), (1, eb, vb, va)):
+        if e is None:
+            continue
+        key, ops = e
+        if kind == "fcmp":
+            y = _f(other)
+            step = 1 if other & 0x7FFFFFFF else 0x00800000
+            up, down = (other + step) & M, (other - step) & M
+            if other >> 31:
+                up, down = down, up
+            want = [(other, EQ), (up if other else 0x3F800000, UP), (down if other else 0xBF800000, DOWN),
+                    (_fb(y + 1.0), 0), (_fb(-y - 0.5), 0)]
+        elif kind == "tst":
+            low = other & -other
+            high = 1 << other.bit_length() - 1 if other else 0
+            want = [(0, EQ), (low, UP), (high, 0), (low << 1 & M, 0), (~other & M, 0), (other, 0)]
+        else:
+            if kind == "cmn":
+                other = -other & M
+            want = [(other, EQ), ((other + 1) & M, UP if side == 0 else DOWN), ((other - 1) & M, DOWN if side == 0 else UP),
+                    (other ^ 0x80000000, 0), ((other + 2) & M, 0)]
+            if other <= 2:
+                want += [(3, 0), (7, 0)]
+        width = 0
+        for op, k in ops:
+            if op == "sxt" and k in (8, 16):
+                width = width or k
+            elif op == "and" and k in (0xFF, 0xFFFF):
+                width = width or k.bit_length()
+        if key[0] == "mem" and key[2] < 4:
+            width = width or 8 * key[2]
+        elif key[0] == "out" and key[4] < 4:
+            width = width or 8 * key[4]
+        n = key[2] if key[0] == "mem" else key[4] if key[0] == "out" else 4
+        for d, rel in want:
+            v = invert(ops, d)
+            if v is None or v >> 8 * n:
+                continue
+            got = forward(ops, v)
+            if got != d:
+                continue
+            out.append((key, v, rel))
+        if width and kind != "fcmp":
+            top = 1 << width
+            for v in (top // 2, top - 1, top // 2 - 1):
+                if not v >> 8 * n:
+                    out.append((key, v, 0))
+            if 8 * n > width:           # the source is wider than what the body keeps: bits past the width
+                base = invert(ops, other)
+                for v in ([(base + top) & M] if base is not None else []) + [top, top + 1]:
+                    out.append((key, v, 0))
+    return out
+
+
+class Guide:
+    """the worklist of one row: probe an input, try the solved values, keep the inputs that reach something new"""
+    TRIES = 10          # values tried per goal
+    PROBES = 60         # probe runs per row
+
+    def __init__(self, image, sides, instrs, seen, inputs, void, arity, limit, types=None):
+        self.image, self.sides, self.instrs = image, sides, [set(x) for x in instrs]
+        self.seen, self.inputs, self.void, self.arity, self.limit = seen, inputs, void, arity, limit
+        self.types = types or {}        # canonical callee address -> (bits, signed) of a declared narrow result
+        self.cov = [set(), set()]
+        self.tried = self.probes = self.work = 0
+        self.flags, self.soft, self.first = set(), None, None
+        self.sites, self.rel = [{}, {}], [{}, {}]      # g6t8318: compare sites and the relations seen at them
+        self.kept = []
+
+    def bases(self):
+        """a few judged random runs that together cover what the runs covered"""
+        out, have = [], [set(), set()]
+        pool = list(self.seen)
+        while pool and len(out) < 6:
+            best = max(pool, key=lambda x: len(x[1] - have[0]) + len(x[2] - have[1]))
+            if not (best[1] - have[0] or best[2] - have[1]):
+                break
+            pool.remove(best)
+            have[0] |= best[1]
+            have[1] |= best[2]
+            out.append((best[0], {}))
+        # and two of other profiles: a different value of the same source can open a different path
+        out += [(x[0], {}) for x in pool[:2]]
+        self.spare = [(x[0], {}) for x in pool[2:]]
+        return out
+
+    def fits(self, probe, key, v):
+        """a value its source can have"""
+        if key[0] == "ret" and key[2] == 0:
+            for n, _, target in probe.calls:
+                if n == key[1]:
+                    for t in target:
+                        if t in self.types:
+                            bits, signed = self.types[t]
+                            if bits == 1:
+                                return v in (0, 1)
+                            low = v & ((1 << bits) - 1)
+                            return v == (apply_op("sxt", bits, low) if signed else low)
+        return True
+
+    def pair(self, seed, over):
+        inputs = self.inputs(seed, over)
+        mem = Memory(self.image, inputs)
+        wg, wo = set(), set()
+        rel = [dict(self.rel[0]), dict(self.rel[1])]
+        ge, gc = run_side(self.sides[0], mem, inputs, self.limit, sites=self.sites[0], seen=rel[0], wrote=wg)
+        oe, oc = run_side(self.sides[1], mem, inputs, self.limit, sites=self.sites[1], seen=rel[1], wrote=wo)
+        self.work += mem.work
+        self.tried += 1
+        if wg != wo:            # g6t8318: a guided out value that only one side was given (a leftover stack address): no verdict
+            return False
+        if ("abort", "limit") in (ge[-1], oe[-1]):
+            self.tried += 7         # a run to the step limit costs as much as many short ones: the budget is per row
+        c = Compare(mem, self.sides[0], self.sides[1], self.void, self.arity)
+        d = c.run(ge, oe)
+        ended = ge[-1][0] == "ret" or ge[-1][0] == "abort" and ge[-1][1] == "noreturn"
+        if ge[-1][0] == "abort" and ge[-1][1].startswith(("fault", "map")):
+            return False
+        if d is not None:
+            if c.soft and d[1] in ("calltarget", "callargs", "stores", "ret", "stackobj"):
+                self.soft = self.soft or (seed, d, c.soft)
+                return False
+            what = " [guided seed %d %s]" % (seed, " ".join("%s=%X" % (":".join(str(x) for x in k), v) for k, v in over.items()))
+            self.first = ((seed,) + d + (c.at if d[1] in ("callargs", "calltarget", "stackobj") else "",), what)
+            return False
+        if not ended:           # an input that ran to the step limit or faulted was not compared to the end: covers nothing
+            return False
+        self.flags |= c.flags
+        for n in (0, 1):
+            self.rel[n].update(rel[n])
+        new = bool((gc & self.instrs[0]) - self.cov[0] or (oc & self.instrs[1]) - self.cov[1])
+        self.cov[0] |= gc
+        self.cov[1] |= oc
+        return new
+
+    def probe(self, n, seed, over, sites=None):
+        side = self.sides[n]
+        cov, instrs = self.cov[n], self.instrs[n]
+        inputs = self.inputs(seed, over)
+        mem = Memory(self.image, inputs)
+        p = Probe(side, mem, inputs, lambda off: off in instrs and off not in cov)
+        p.sites = sites or {}
+        run_side(side, mem, inputs, min(self.limit, 4000), probe=p)
+        self.work += mem.work
+        self.probes += 1
+        return p
+
+    def done(self):
+        return self.instrs[0] <= self.cov[0] and self.instrs[1] <= self.cov[1]
+
+    def explore(self, budget):
+        queue = self.bases()
+        count = {}
+        def spent():
+            return self.tried >= budget or self.work >= GUIDE_WORK
+
+        while (queue or self.spare) and not spent() and self.probes < self.PROBES and not self.done() and not self.first:
+            seed, over = queue.pop(0) if queue else self.spare.pop(0)
+            for n in (0, 1):
+                if self.instrs[n] <= self.cov[n] or spent() or self.first:
+                    continue
+                p = self.probe(n, seed, over)
+                # one value of each goal in turn, so one hopeless goal does not eat the budget
+                lists = [(g, list(c)) for g, c in sorted(p.goals.items())]
+                for k in range(8):
+                    for goal, cands in lists:
+                        if k >= len(cands) or goal in self.cov[n] or count.get((n, goal), 0) >= self.TRIES:
+                            continue
+                        key, v = cands[k]
+                        if over.get(key) == v or not self.fits(p, key, v) or not self.shared(key):
+                            continue
+                        if spent() or self.first:
+                            break
+                        count[n, goal] = count.get((n, goal), 0) + 1
+                        new = dict(over)
+                        new[key] = v
+                        if self.pair(seed, new):
+                            queue.insert(0, (seed, new))
+                            self.kept.append((seed, new))
+
+    def boundary(self):
+        """g6t8318: runs on distinct values, then every compare of either body put on and next to its boundary, whether or
+        not both of its ways have run; inputs that reached new code are bases too"""
+        start, work = self.tried, self.work
+
+        def spent():
+            return self.first or self.tried - start >= BOUND or self.work - work >= BOUND_WORK
+
+        for seed in DIST:
+            if spent():
+                return
+            self.pair(seed, {})
+        for i, (seed, over) in enumerate(self.kept[::-1][:12]):    # every path the guided inputs opened, on distinct values
+            if spent():
+                return
+            self.pair(DIST[i % len(DIST)], over)
+        queue = [(DIST[0], {})] + self.kept[::-1][:6] + [(DIST[1], {})] + self.bases()
+        tried, probes = {}, 0
+        while queue and not spent() and probes < BOUND_PROBES:
+            seed, over = queue.pop(0)
+            for n in (0, 1):
+                left = {o: w for o, w in self.sites[n].items() if self.rel[n].get(o) != 7}
+                if not left or spent():
+                    continue
+                p = self.probe(n, seed, over, left)
+                probes += 1
+                lists = [(o, [c for fl in got for c in boundary_cands(fl)]) for o, got in sorted(p.bound.items())]
+                for k in range(max((len(c) for _, c in lists), default=0)):
+                    for off, cands in lists:
+                        if k >= len(cands) or spent() or tried.get((n, off), 0) >= 24:
+                            continue
+                        key, v, rel = cands[k]
+                        # seen already: skip, but the equal case is always run once on distinct values (the path behind it)
+                        if rel and self.rel[n].get(off, 0) & rel and not (rel == EQ and seed == DIST[0] and not over):
+                            continue
+                        if over.get(key) == v or (seed, key, v, len(over)) in tried or not self.fits(p, key, v) or not self.shared(key):
+                            continue
+                        tried[seed, key, v, len(over)] = 1
+                        tried[n, off] = tried.get((n, off), 0) + 1
+                        new = dict(over)
+                        new[key] = v
+                        if self.pair(seed, new):
+                            queue.insert(0, (seed, new))
+
+    def shared(self, key):
+        """a module's own data word is left alone when our object keeps data of its own: its static (and its guard) is then at
+        another address than the game's, and setting one of the two would be a difference the draft does not have"""
+        if key[0] != "mem" or not self.sides[1].local:
+            return True
+        return self.mem_const_region(key[1])
+
+    def mem_const_region(self, a):
+        im = self.image
+        if im.name == "code.bin":
+            return not (im.base <= a < im.base + len(im.data) + 0x200000)
+        return not (OWN <= a < OWN + len(im.data) + 0x200000)
+
+
+def narrow_types(image, text):
+    """{canonical address of a callee: (bits, signed)} for the callees the draft declares with a narrow result"""
+    kinds = {"bool": (1, False), "u8": (8, False), "s8": (8, True), "u16": (16, False), "s16": (16, True), "char": (8, False)}
+    out = {}
+    for ty, name in re.findall(r'extern\s+"C"\s+(bool|u8|s8|u16|s16|char)\s+(\w+)\s*\(', text):
+        try:
+            out[canon_name(image, name)[0]] = kinds[ty]
+        except Exception:       # noqa
+            pass
+    return out
 
 
 # ---------------------------------------------------------------- rows
@@ -1213,7 +2310,7 @@ def game_len(image, addr, main, clen):
     return glen
 
 
-def check_text(where, text, tmp, runs=32, verbose=False, sides=None):
+def check_text(where, text, tmp, runs=32, verbose=False, sides=None, guide=GUIDE):
     """SIDES (g6t7748): a dict that gets the linked bodies, the draft's symbol and the compile log (same_result)"""
     import match
     import difftax
@@ -1246,7 +2343,8 @@ def check_text(where, text, tmp, runs=32, verbose=False, sides=None):
         obj = match.Object(out)
         os_ = our_side(image, gs.base, code, relocs, obj, gs.canon, gs)
         sym = match.marker_symbol(str(src), where)
-        res = compare_sides(image, gs, os_, runs=runs, void=is_void(text, sym), verbose=verbose)
+        res = compare_sides(image, gs, os_, runs=runs, void=is_void(text, sym), verbose=verbose,
+                            guide=guide, types=narrow_types(image, text))
         if sides is not None:
             sides.update(game=gs, ours=os_, sym=sym, log=log)
     except Unknown as e:
@@ -1837,14 +2935,15 @@ def same_result(where, text, runs=32):
     return False, "behave %s %s; %s" % (res["status"], res["kind"], why[:160])
 
 
-COLS = ["where", "status", "kind", "run", "detail", "cov_g", "cov_o", "flags", "runs", "aborted", "t", "key", "v", "at"]
+COLS = ["where", "status", "kind", "run", "detail", "cov_g", "cov_o", "flags", "runs", "aborted", "t", "key", "v", "at", "bound"]
 
 
 def _row_job(job):
-    where, text, key, runs = job
+    where, text, key, runs = job[:4]
+    guide = job[4] if len(job) > 4 else GUIDE
     with tempfile.TemporaryDirectory(prefix="behave_") as tmp:
         try:
-            r = check_text(where, text, tmp, runs=runs)
+            r = check_text(where, text, tmp, runs=runs, guide=guide)
         except BaseException as e:      # noqa
             r = dict(where=where, status="unknown", kind="error", detail="%s: %s" % (type(e).__name__, str(e)[:80]))
     r["key"] = key
@@ -1865,7 +2964,7 @@ def pool_map(fn, jobs, n):
         return [fn(j) for j in jobs]
     import multiprocessing
     with multiprocessing.Pool(n) as p:
-        return list(p.imap_unordered(fn, jobs, chunksize=4))
+        return list(p.imap_unordered(fn, jobs, chunksize=1))      # g6t8305: rows differ a lot: none waits for another
 
 
 def njobs(asked, items):
@@ -2024,7 +3123,8 @@ def mutants(code, per, rng):
 
 
 def _mut_job(job):
-    where, per, runs = job
+    where, per, runs = job[:3]
+    guide = job[3] if len(job) > 3 else GUIDE
     import match
     import functable
     out = []
@@ -2034,11 +3134,11 @@ def _mut_job(job):
         if entry is None or entry[2] != "arm":
             return out
         gs = game_side(image, addr, game_len(image, addr, main, entry[1]))
-        base = compare_sides(image, gs, Side(gs.base, gs.code, canon=gs.canon, name="ours"), runs=runs, void=False)
+        base = compare_sides(image, gs, Side(gs.base, gs.code, canon=gs.canon, name="ours"), runs=runs, void=False, guide=guide)
         full = base["cov_g"] == 1.0
         for kind, off, code in mutants(gs.code, per, random.Random(zlib.crc32(where.encode()))):
             ms = Side(gs.base, code, canon=gs.canon, name="ours")
-            r = compare_sides(image, gs, ms, runs=runs, void=False)
+            r = compare_sides(image, gs, ms, runs=runs, void=False, guide=guide)
             out.append(dict(where=where, status=r["status"], kind=kind, run=r["run"], detail="%s@%X self=%s %s %s" % (kind, off, base["status"], r["kind"], r["detail"]),
                             cov_g=r["cov_g"], cov_o=r["cov_o"], flags=r["flags"], runs=r["runs"], aborted=r["aborted"], t="", key="full" if full else "part"))
     except BaseException as e:      # noqa
@@ -2079,6 +3179,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=0)
     ap.add_argument("--runs", type=int, default=32)
     ap.add_argument("--per", type=int, default=3)
+    ap.add_argument("--guide", type=int, default=GUIDE, help="most guided run pairs per row (0 = off)")
     ap.add_argument("--file")
     ap.add_argument("-v", action="store_true")
     args = ap.parse_args()
@@ -2098,13 +3199,13 @@ def main():
         r = bestof.table().get(args.list)
         text = Path(args.file or r["path"]).read_text(encoding="utf-8", errors="replace")
         with tempfile.TemporaryDirectory(prefix="behave_") as tmp:
-            res = check_text(args.list, text, tmp, runs=args.runs, verbose=args.v)
+            res = check_text(args.list, text, tmp, runs=args.runs, verbose=args.v, guide=args.guide)
         print("\t".join("%s=%s" % (c, res.get(c, "")) for c in COLS if c != "key"))
         return
     if args.cmd == "mutants":
         wh = [l.split("\t")[0] for l in open(args.list, encoding="utf-8").read().splitlines()[1:] if l.strip()]
         n = njobs(args.jobs, len(wh))
-        rows = [r for part in pool_map(_mut_job, [(w, args.per, args.runs) for w in wh], n) for r in part]
+        rows = [r for part in pool_map(_mut_job, [(w, args.per, args.runs, args.guide) for w in wh], n) for r in part]
         write_rows(args.out, rows)
         import collections
         c = collections.Counter((r["kind"], r.get("key", ""), r["status"]) for r in rows)
@@ -2114,7 +3215,7 @@ def main():
         return
     rows = load_rows(args)
     n = njobs(args.jobs, len(rows))
-    res = pool_map(_row_job, [(w, t, k, args.runs) for w, t, k in rows], n)
+    res = pool_map(_row_job, [(w, t, k, args.runs, args.guide) for w, t, k in rows], n)
     res.sort(key=lambda r: r["where"])
     out = args.out or str(Path(args.offer_dir) / "behave" / "behave.tsv")
     write_rows(out, res)

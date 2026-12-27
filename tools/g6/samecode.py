@@ -16,6 +16,8 @@ import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the d
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import argparse
+import re
+import subprocess
 import collections
 import fcntl
 import hashlib
@@ -27,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 SWEEP = Path(f"{_G6_ROOT}/cache/sweep")
 LIST, SEEN = SWEEP / "samecode.tsv", SWEEP / "samecode_seen.tsv"
+GROUPS = SWEEP / "samecode_groups.tsv"
 READY = SWEEP / "samecode_ready.tsv"
 CLASSES = ("game", "lib-nw")
 SAY = "same code: types only"
@@ -140,6 +143,7 @@ def renew(jobs):
                 o = dict(n, unnamed=len(samesrc.unnamed(t)), typed="raw" if any(n.values()) else "typed", words=int(b["size"]) // 4)
             out.append([w, c, level, o["typed"], o["words"], o["raw"], o["placeholder"], o["unnamed"], o["callees"], b["key"], proof])
     put(LIST, COLS, out)
+    write_groups(GROUPS)
     put(SEEN, SEEN_COLS, new_seen)
     print("samecode: %d typed rows ready for src/ (%s)" % (ready(out), READY))
     print("samecode: %d open rows, %d looked at, %d proved (%d new, %d gone), keys %.1f s, proofs %.1f s" % (
@@ -156,6 +160,78 @@ def ready(out):
     return len(rs)
 
 
+def object_class(where, text):
+    """the class of the object the row works on, from its draft: the class of a mangled method, else the class of the first
+    parameter; "" for none or a plain type"""
+    m = re.search(r"(?m)^//[!~] %s (\S+)" % re.escape(where), text)
+    if not m:
+        return ""
+    if m[1].startswith("_Z"):
+        d = subprocess.run(["c++filt", m[1]], capture_output=True, text=True).stdout.split("(")[0].split("::")
+        return d[-2] if len(d) > 1 else ""
+    f = re.search(r"\b%s\s*\(\s*(?:const\s+)?(?:(?:struct|class)\s+)?((?:\w+::)*\w+)\s*[*&]" % re.escape(m[1].split("::")[-1]),
+                  text[m.end():])
+    c = f[1] if f else m[1].split("::")[-2] if "::" in m[1] else ""
+    return "" if re.fullmatch(r"void|char|short|int|long|float|double|u8|u16|u32|u64|s8|s16|s32|s64|f32|f64|bool|undefined\d?", c) else c
+
+
+def groups(rs, best, size=6):
+    """[(program, [(where, class)])]: the raw rows of rs in the game's scope, 4 to size per group where a program has them: the rows
+    of one object class side by side, the others by address"""
+    out_of = set()
+    for line in (Path(__file__).resolve().parents[2] / "config" / "scope.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+        f = line.split("\t")
+        if f[5] != "game":
+            out_of.add(f[0])
+    progs = collections.defaultdict(list)
+    for w, r in rs.items():
+        if r["typed"] == "typed" or w in out_of:
+            continue
+        try:
+            text = Path(best[w]["path"]).read_text(encoding="utf-8", errors="replace")
+        except (KeyError, OSError):
+            continue
+        prog, addr = w.split(":") if ":" in w else ("main", w)
+        progs[prog].append((int(addr, 16), w, object_class(w, text)))
+    out = []
+    for prog, items in sorted(progs.items()):
+        units = collections.OrderedDict()
+        for a, w, c in sorted(items):
+            units.setdefault(c or w, []).append((w, c))
+        flat = [x for u in units.values() for x in u]
+        k = -(-len(flat) // size)
+        at = [round(i * len(flat) / k) for i in range(k + 1)]
+        out += [(prog, flat[a:b]) for a, b in zip(at, at[1:])]
+    return out
+
+
+def mates(where, path=None):
+    """the line of the written group list that holds the row: the other rows for the same agent, or ''"""
+    try:
+        lines = Path(path or GROUPS).read_text(encoding="utf-8").splitlines()[1:]
+    except OSError:
+        return ""
+    for l in lines:
+        g, prog, cls, rows_ = l.split("\t")
+        if where in rows_.split():
+            return "group %s of %s (classes %s): %s" % (g, GROUPS.name, cls or "none named", " ".join(x for x in rows_.split() if x != where))
+    return ""
+
+
+def write_groups(path):
+    import bestof
+    import samesrc
+    best = bestof.table()
+    have = {r["where"] for r in samesrc.rows(samesrc.tree()) if r["where"]}
+    gs = groups({w: r for w, r in rows(best).items() if w not in have}, best)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("group\tprogram\tclasses\trows\n" + "".join("%d\t%s\t%s\t%s\n" % (
+        i, p, " ".join(sorted({c for _, c in g if c})), " ".join(w for w, _ in g)) for i, (p, g) in enumerate(gs, 1)), encoding="utf-8")
+    print("%d raw rows in %d groups (%d with 4 or more) -> %s" % (
+        sum(len(g) for _, g in gs), len(gs), sum(len(g) >= 4 for _, g in gs), path))
+    return 0
+
+
 def line():
     rs = rows().values()
     import samesrc
@@ -164,11 +240,14 @@ def line():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices="renew table line".split())
+    ap.add_argument("cmd", choices="renew table line groups".split())
+    ap.add_argument("--out", default=str(GROUPS), help="groups: the list to write")
     ap.add_argument("--jobs", type=int, default=8)
     a = ap.parse_args()
     if a.cmd == "renew":
         return renew(a.jobs)
+    if a.cmd == "groups":
+        return write_groups(Path(a.out))
     if a.cmd == "line":
         print(line())
         return 0

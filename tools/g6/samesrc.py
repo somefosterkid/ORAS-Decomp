@@ -378,6 +378,18 @@ def unnamed(text):
     return sorted(set(UNNAMED.findall(re.sub(r"^#(?:[^\n]*\\\n)*[^\n]*", "", code, flags=re.M))))
 
 
+_PLAIN = {}
+
+
+def _plain(symbols):
+    """{symbol: what c++filt calls it}, for every symbol asked so far: one c++filt run for those not seen yet"""
+    todo = sorted(set(symbols) - _PLAIN.keys())
+    if todo:
+        r = subprocess.run(["c++filt"], input="\n".join(todo) + "\n", capture_output=True, text=True, check=True, timeout=TIMEOUT)
+        _PLAIN.update(zip(todo, r.stdout.splitlines()))
+    return _PLAIN
+
+
 def _trees(text, names):
     """(the unit, clang's trees of the functions NAMES of the text, its error lines); a clang that cannot run, hangs or dies raises"""
     import tempfile
@@ -393,14 +405,23 @@ def _trees(text, names):
     tree = json.loads(r.stdout)
     import landcheck
     functions, found = [], set()
+    symbols = {x for x in names if x.startswith("_Z")}       # a //~ symbol: clang mangles as armcc does, or "no body"
+    plain = [x for x in names if not x.startswith("_Z")]
+    # the variants of a constructor or destructor (C1/C2, D0-D2) are one body in the source, and c++filt calls them alike
+    special = ("CXXConstructorDecl", "CXXDestructorDecl")
+    called = _plain(symbols | {n["mangledName"] for n in landcheck.walk(tree)
+                               if n.get("kind") in special and n.get("mangledName")}) if symbols else {}
 
     def visit(n, scope):
         name = n.get("name", "")
         if n.get("kind") in FUNCTIONS:
-            hit = {x for x in names if x in scope + name}
+            hit = {x for x in plain if x in scope + name}
+            m = n.get("mangledName", "")
+            hit |= {x for x in symbols if x == m or m and n.get("kind") in special and called[x] == called[m]}
             if hit:
                 functions.append(n)
-                if any(x.get("kind") == "CompoundStmt" for x in landcheck.walk(n)):
+                # a member the compiler makes by itself (implicit destructor, copy constructor) has no body in the text
+                if not n.get("isImplicit") and any(x.get("kind") == "CompoundStmt" for x in landcheck.walk(n)):
                     found.update(hit)
                 return
         if n.get("kind") in ("NamespaceDecl", "CXXRecordDecl", "ClassTemplateSpecializationDecl") and name:

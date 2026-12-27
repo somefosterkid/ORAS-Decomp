@@ -369,8 +369,10 @@ def main():
         cs = [json.loads(ln) for ln in open(a.judge, encoding="utf-8")]
         judge_list(cs, a.jobs, shm)
         with open(a.out, "w", encoding="utf-8") as f:
-            for c in cs:
-                c.pop("text")
+            db = DbTexts({})
+            for c in cs:        # the text goes only when --offer finds it again by key (a --list file may bring new drafts)
+                if text_of(c["key"], {}, db):
+                    c.pop("text")
                 f.write(json.dumps(c) + "\n")
         print("judged %d in %.0fs" % (len(cs), time.time() - t0))
         return
@@ -380,6 +382,9 @@ def main():
         for c in cs:        # --judge drops the text: fetched again by key
             if "text" not in c:
                 c["text"] = text_of(c["key"], {}, DbTexts(db)) or ""
+        gone = sum(not c["text"] for c in cs)
+        if gone:
+            print("reoffer_refused: %d of %d drafts have no text and are NOT offered" % (gone, len(cs)))
         report(offer_rounds([c for c in cs if c["text"]], st), t0)
         return
     if a.changed:

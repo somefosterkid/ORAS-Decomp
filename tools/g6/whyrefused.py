@@ -490,6 +490,9 @@ class Explain:
     def argstk(self):
         return self._args("argstk")
 
+    def argflt(self):
+        return self._args("argflt")
+
     def field(self):
         return [Item("field", t, "place in an argument's object: " + t) for t in self.d.get("field_at", ())]
 
@@ -525,7 +528,7 @@ class Explain:
             return [Item(kind, "err", "no detail: %s: %s" % (type(e).__name__, str(e)[:80]))]
 
 
-SHOWN = ("dropped", "uninit", "brneg", "argsrc", "argstk", "field", "calls", "arity", "farity", "consts", "stores", "width", "order", "immarg", "fconv", "cwrong", "owrong")
+SHOWN = ("dropped", "uninit", "brneg", "argsrc", "argstk", "argflt", "field", "calls", "arity", "farity", "consts", "stores", "width", "order", "immarg", "fconv", "cwrong", "owrong")
 PLAIN = {"ptrcut": "a pointer is cut to 8 or 16 bits", "psym": "a pool symbol is another one than the game's", "cases": "switch cases run another case's code", "argshift": "the parameter list is one register off",
          "narrowcmp": "a narrow local is compared with a value it can never hold", "short": "the draft is much shorter than the game", "pnum": "an address is written as a number"}
 
@@ -536,7 +539,7 @@ def num(d, k):
 
 
 def farther(do, dn):
-    """the kinds in which the new draft's distance is larger than the kept one's, argsrc / argstk on common callees as text_verdict does"""
+    """the kinds in which the new draft's distance is larger than the kept one's, argsrc / argstk / argflt on common callees as text_verdict does"""
     out = {}
     for k in SHOWN + tuple(PLAIN):
         a, b = num(do, k), num(dn, k)

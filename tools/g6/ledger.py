@@ -16,7 +16,7 @@ def canon_where(where):
     if module.endswith(".cro"):
         module = module[:-4]
     n = int(addr, 16)
-    return f"0x{n:08X}" if module in ("", "code.bin") else f"{module}:0x{n:08X}"
+    return f"0x{n:08X}" if module in ("", "code.bin", "main") else f"{module}:0x{n:08X}"
 
 
 def place(where):

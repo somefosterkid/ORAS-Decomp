@@ -3,20 +3,19 @@ Every form keeps the meaning or is read off the game's own instructions; nothing
   ifn       one to three statements with an if, a loop or two calls -> an inline that takes the locals they read by value; a local they set and
             the rest still reads comes back as the value (helpforms.partfn takes members only and stops at such a local)
   comma     if (p != 0) { t = ..; p = E; } [X = p;] -> [X =] p == 0 ? 0 : (t = .., E): what new T(..) makes
-  align8    a struct or array on the stack that goes out by address -> 8-byte aligned
   argnum    the game sets rN before the call and the draft passes N arguments -> one more; the draft sets rN, the game does not -> one less
             (only when calleeargs.proves the callee takes that many)
   joinarr   f(&a) fills a scalar nobody reads and an array is read that nobody fills -> f(array)
   absform   if (d < 0) d = -d; -> ?: in both senses
   cmpswap   a < b -> b > a, no literal on either side
   fsign     (f32) of an integer sum: the signedness the game's vcvt has
-Old drafts (394 not reached by the searches before) these bring to aligned 0: 17, nearer 25. Dropped, no row: s32 parameter -> u8 *."""
+Old drafts (394 not reached by the searches before) these bring to aligned 0: 17, nearer 25. Dropped, no row: s32 parameter -> u8 *. align8 (__align(8) on a local) went out: honest.py refuses it."""
 import re
 
 from helpforms import close, commas, fresh, heads, param
 from wordforms import written
 
-KINDS = ("ifn", "comma", "align8", "argnum", "joinarr", "absform", "cmpswap", "fsign")
+KINDS = ("ifn", "comma", "argnum", "joinarr", "absform", "cmpswap", "fsign")
 LIMIT = 24
 TREE = ("ifn", "comma")
 
@@ -73,7 +72,7 @@ def ifn(S, hot, text):
                     yield "%d %s" % (size, S.text(a, b)[:50]), [r[0]], [r[1]]
 
 
-def carried(S, run, name):
+def carried(S, run, name, most=6):
     """(edit, definition) of RUN as an inline that takes locals by value, or None"""
     a, b, s = run[0].a, run[-1].b, S.s
     if any(s[n] in ("return", "goto", "this", "static") for n in range(a, b)) or S.free(a, b) or S.haslabel(a, b):
@@ -102,7 +101,7 @@ def carried(S, run, name):
             own.append("%s;" % param(t, v))
         if how == "out":
             back.append((v, t))
-    if len(back) > 1 or not args or len(args) > 6 or any("&" in t for _, _, t in args):
+    if len(back) > 1 or not args or len(args) > most or any("&" in t for _, _, t in args):
         return None
     args.sort()
     ret = back[0] if back else None
@@ -137,14 +136,6 @@ def comma(S, hot, text):
             yield "chain " + p, [(a, nx.b, "%s %s = %s;" % (left, v, form))], []
             if not any(n >= nx.b for n in S.uses[v]):
                 yield "store " + p, [(a, nx.b, "%s %s;" % (left, form))], []
-
-
-def align8(text):
-    ms = [m for m in re.finditer(r"(?m)^( +)((?:struct )?[A-Za-z_]\w* \w+(?: ?\[\w+\])?;)", text) if m[2].split()[0] not in ("return", "goto", "typedef", "delete", "__align")]
-    for m in ms:
-        t, v = re.match(r"(?:struct )?(\w+) (\w+)", m[2]).groups()
-        if (re.search(r"&\s*%s\b" % v, text) or "[" in m[2]) and ("[" in m[2] or not re.match(r"(?:[usf]\d+|int|uint|float|bool|char|undefined\d?)$", t)):
-            yield v, text[:m.start(2)] + "__align(8) " + text[m.start(2):]
 
 
 def sites(text, name):

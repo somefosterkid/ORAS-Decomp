@@ -100,6 +100,10 @@ def same_code(srcs, root=ROOT):
     return len(bad)
 
 
+def plain_main(text):
+    return re.sub(r"(?m)^(//[!~] )main:(?=0x[0-9A-Fa-f]+\b)", r"\1", text)
+
+
 def main():
     t0, c0 = time.time(), time.process_time()
     all_rows = "--all-rows" in sys.argv
@@ -129,6 +133,12 @@ def main():
                     srcs.append(new[2])
     except (OSError, ValueError, KeyError):
         pass
+    for s in srcs:       # g6t8176: one spelling of an address of the main module; "main:0x.." hid 27 landed functions from every lookup by "0x.."
+        text = (ROOT / s).read_text(encoding="utf-8", errors="replace")
+        plain = plain_main(text)
+        if plain != text:
+            (ROOT / s).write_text(plain, encoding="utf-8", newline="\n")
+            print(f"record: {s}: marker main:0x.. written as 0x..")
     unproved = same_code(srcs)
     marks = []
     base = os.environ.get("G6_BASE") or gate.git("merge-base", "HEAD", "oras").strip() or "HEAD"

@@ -155,6 +155,57 @@ def put(c, text):
     (R / c["path"]).parent.mkdir(parents=True, exist_ok=True)
     (R / c["path"]).write_text(text, encoding="utf-8", newline="\n")
 
+def same_code(root):
+    """g6t8153: {where: (source, sole)} of the //~ functions of the tracked sources; sole = the source holds only that function
+    and no ledger row names it, so a match may replace its text"""
+    r = subprocess.run(["git", "grep", "-l", "-E", "^//~ ", "--", "src"], cwd=root, capture_output=True, text=True)
+    try:
+        used = {l.split(",")[2] for l in (root / "config/as-v1.4/matched.csv").read_text().split("\n") if l.count(",") >= 3}
+    except OSError:
+        used = set()
+    out = {}
+    for f in r.stdout.split():
+        marks = re.findall(r"^//([!~]) (\S+) \S+", (root / f).read_text(encoding="utf-8", errors="replace"), re.M)
+        for m, w in marks:
+            if m == "~":
+                out[ledger_key(w)] = (f, len(marks) == 1 and f not in used)
+    return out
+
+def place(cs, held):
+    """g6t8153: a row that is a //~ function goes into its source (c["old"] = the text to put back); -> the rows refused"""
+    out = []
+    for c in cs:
+        got = held.get(ledger_key(c["where"]))
+        if got:
+            if got[1]:
+                c["path"], c["old"] = got[0], (R / got[0]).read_text(encoding="utf-8")
+            else:
+                out.append(c)
+    return out
+
+def restore(cs, ok):
+    """g6t8153: the //~ sources of the rows that did not land get their old text back"""
+    for c in cs:
+        if "old" in c and c["where"] not in ok:
+            put(c, c["old"])
+
+def precheck(root, files):
+    """g6t8153: {file: (rule, message)} of what the gate would refuse a whole batch for: game bytes, variadic externs"""
+    import gate, varext
+    bad = {}
+    for l in gate.leak_scan(files) if files else []:
+        m = re.match(r"(?:FAIL leak )?([^\s:]+): (.*)", l)
+        if not m or m[1] not in files:
+            raise SystemExit("landready: leak scan failed: " + l[:200])
+        bad.setdefault(m[1], ("data leak", l))
+    base = varext.load()
+    for f in files:
+        text = (root / f).read_text(encoding="utf-8", errors="replace")
+        n = len(varext.decls_of(text)) if "..." in text else 0
+        if n > base.get(f, 0):
+            bad.setdefault(f, ("variadic extern", "%s: %d variadic externs" % (f, n)))
+    return bad
+
 def git(*a):
     return subprocess.run(["git", *a], cwd=R, capture_output=True, text=True, check=True).stdout
 
@@ -167,7 +218,7 @@ def typecheck(good, why, moved, check=None):
     if paths and check is None:
         srctidy.main(["--write", "--jobs", "6", *paths])
     t = time.time(); files = K.of_files([c["path"] for c in good] + [h for h in moved if (R / h).is_file()])
-    bad = {}
+    bad = precheck(R, [f for f in files if (R / f).is_file()]) if check is None else {}
     for f, l, rule, msg, note in (check or K.check)(K.Batch(files)):
         if not note:
             bad.setdefault(f, (rule, "%s:%d %s %s" % (f, l, rule, msg)))
@@ -191,14 +242,17 @@ def typecheck(good, why, moved, check=None):
           "; new headers not committed: " + " ".join(idle) if idle else ""), flush=True)
     return left, [h for h in dict.fromkeys(moved) if h not in idle]
 
-def run(argv):
+def run(argv, extra=None, heads=()):
+    """extra: candidates of their own instead of the waiting kept drafts (types()), heads: new headers they include"""
     import honesty
     agent = os.environ.get("G6_AGENT") or ""
     if not agent or not (R / ".git").is_file():
         raise SystemExit("landready: set G6_AGENT and run it from your own worktree")
     files = [a for a in argv if not a.startswith("--")]
-    cs = waiting(); n = len(cs)
-    if files:
+    cs = waiting() if extra is None else extra; n = len(cs)
+    if extra is not None:
+        pass
+    elif files:
         only = set(Path(files[0]).read_text().split()); cs = [c for c in cs if c["where"] in only]
     elif "--all" in argv:       # a header that came since may let a refused row pass; what a gate refused waits for a new draft
         gate = {w for w, r in refused().items() if r[1] == "gate"}; new = {c["where"] for c in fresh(cs)}
@@ -208,9 +262,12 @@ def run(argv):
     tracked = set(git("ls-files", "src").split())
     for c in cs:
         c["path"] = str(landlint.dest(c)); c["key"] = key(c["text"])
-    taken = [c for c in cs if c["path"] in tracked or (R / c["path"]).exists()]; names = {c["where"] for c in taken}
+    more = place(cs, same_code(R))
+    taken = [c for c in cs if "old" not in c and c not in more and (c["path"] in tracked or (R / c["path"]).exists())]
+    names = {c["where"] for c in taken + more}
     cs = [c for c in cs if c["where"] not in names]
     refuse([(c["where"], "", "", c["key"]) for c in taken], "file exists in src", "")
+    refuse([(c["where"], "", "", c["key"]) for c in more], "same-code source holds other functions", "")
     print("landready: %d wait, %d to try" % (n, len(cs)), flush=True)
     honesty.GREP_CACHE = {}
     if "--members" in argv:     # g6t4256: only the drafts whose raw reads all become members of shared classes
@@ -223,7 +280,7 @@ def run(argv):
     for nth in (0, 1):
         done = {c["where"] for c in good}; again = []
         for c in cs:
-            if c["where"] in done or not (why[c["where"]][0] == "honesty"):
+            if c["where"] in done or not why[c["where"]][0].startswith(("honesty", "host64")):    # g6t8179: a doubled prototype is a host64 error
                 continue
             x = includes(c["text"], c["path"], nth)
             if x not in seen[c["where"]]:
@@ -241,18 +298,21 @@ def run(argv):
         if back:
             git("checkout", "-q", "HEAD", "--", *back)
     good += fits
+    made = list(heads)          # g6t8179: new headers of this run; the ones no landed row includes are removed below
     done = {c["where"] for c in good}           # g6t4259: only a callee declared f(...) is in the way
     rest = [dict(c) for c in cs if c["where"] not in done and why[c["where"]][0] == "honesty" and "variadic prototype" in why[c["where"]][1]]
     if rest:
         import typedproto
-        typed, heads = typedproto.land(rest, attempt, put); good += typed; moved = [*moved, *heads]
+        typed, new_heads = typedproto.land(rest, attempt, put); good += typed; moved = [*moved, *new_heads]; made += new_heads
     honesty.GREP_CACHE = None
+    moved = [*moved, *heads]
     if good:
         good, moved = typecheck(good, why, moved)
     ok = {c["where"] for c in good}
     for c in cs:
         if c["where"] not in ok:
             (R / c["path"]).unlink()
+    restore(cs, ok)
     if good:
         # g6t2590 (12-25): one draft that record.py's own judge refused stopped every landing for 11 hours: only that row is refused now
         while good:
@@ -271,8 +331,11 @@ def run(argv):
             for c in [c for c in good if c["where"] in bad]:
                 (R / c["path"]).unlink(); ok.discard(c["where"]); c.pop("second", None); why[c["where"]] = ("record", bad[c["where"]])
             good = [c for c in good if c["where"] in ok]
+            restore(cs, ok)
         if good and "ledgermoves.py --write" in r.stdout:
             subprocess.run([sys.executable, "-I", "tools/g6/ledgermoves.py", "--write"], cwd=R, stdout=subprocess.DEVNULL)
+    idle = drop_unused(made, [c["path"] for c in good])
+    moved = [h for h in moved if h not in idle]
     old = refused()
     for c in cs:
         old.pop(c["where"], None)
@@ -288,6 +351,21 @@ def run(argv):
             "land %d matching drafts that meet the rules as they are\n\nWorker: %s" % (len(good), agent))
         print("committed", git("log", "--oneline", "-1").strip())
     return 0
+
+def drop_unused(heads, files):
+    """g6t8153: a new header no landed file includes, directly or through headers, would stay untracked and the gate refuses the
+    worktree. heads: only headers this run was given or made; tracked ones are never touched. -> the removed ones"""
+    used, todo = set(), list(files)
+    while todo:
+        f = R / todo.pop()
+        if f.is_file():
+            new = {"include/" + i for i in re.findall(r'^#include "([^"]+)"', f.read_text(errors="replace"), re.M)} - used
+            used |= new; todo += new
+    loose = set(git("ls-files", "--others", "--exclude-standard", "--", "include").split())
+    idle = [h for h in dict.fromkeys(heads) if h in loose and h not in used]
+    for h in idle:
+        (R / h).unlink()
+    return set(idle)
 
 def badrows(out, names):
     """{where: line} of the rows of names that record.py did not accept, from its output"""
@@ -383,6 +461,25 @@ def ledger_key(w):
     m = re.match(r"(?:(Dll\w+):)?0x0*([0-9A-Fa-f]+)$", w)
     return (m[1] or "main", int(m[2], 16)) if m else w
 
+def types():
+    """g6t8153: the types pasted into refused equal texts (unlanded.py recheck) go into include/ and the rows are landed"""
+    import unlanded
+    got, heads, looked, why_not = unlanded.typed_rows(R)
+    cs = []
+    for w, sym, text in got:
+        text, flags = landlint.flagfirst(text)
+        cs.append(dict(where=w, sym=sym, text=text, origin="types", flags=flags))
+    print("landready: types: %d refused equal texts looked at, %d rows moved, %d new headers, not moved %s"
+          % (len(looked), len(cs), len(heads), dict(why_not.most_common(5))))
+    if cs:
+        run([], extra=cs, heads=heads)
+    unlanded.typed_done(looked)
+    return 0
+
+def include_state(repo):
+    r = subprocess.run(["git", "-C", str(repo), "rev-parse", "oras:include"], capture_output=True, text=True)
+    return r.stdout.strip()
+
 def auto():
     import fcntl
     root = landlint.G6; repo = Path(os.environ.get("G6_REPO", str(root / "oras"))); name = "landready"; wt = root / ("wt-" + name)
@@ -393,7 +490,10 @@ def auto():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         return 0
-    while len(fresh(waiting())) >= START:
+    mark = root / "cache" / "unlanded" / "include"
+    now = include_state(repo)
+    stale = bool(now) and (not mark.is_file() or mark.read_text() != now)       # g6t8153: a merge changed headers since the last recheck
+    while stale or len(fresh(waiting())) >= START:
         t = time.time(); print(time.strftime("== %F %T"), flush=True)
         env = dict(os.environ, G6_AGENT=name)
         if not wt.is_dir():
@@ -405,10 +505,17 @@ def auto():
             print("landready: leftovers of a stopped run cleared"); g("reset", "-q", "--hard"); g("clean", "-fdq", "--", "src", "include", "config")
         if g("status", "--porcelain", "-uno").stdout.strip() or g("checkout", "-q", "-B", name, main_tip).returncode:
             print("landready: wt-landready is not clean, nothing done"); return 1
-        r = subprocess.run([sys.executable, "-I", "tools/g6/landready.py", "run", "--all"], cwd=wt, env=env, capture_output=True, text=True)
-        print(r.stdout[-1500:], r.stderr[-800:], flush=True)
-        if r.returncode:
-            return 1
+        if stale:
+            for tool_, cmd in (("unlanded.py", "recheck"), ("landready.py", "types")):
+                r = subprocess.run([sys.executable, "-I", "tools/g6/" + tool_, cmd], cwd=wt, env=env, capture_output=True, text=True)
+                print(r.stdout[-1500:], r.stderr[-800:], flush=True)
+            mark.parent.mkdir(parents=True, exist_ok=True)
+            mark.write_text(now); stale = False
+        if len(fresh(waiting())) >= START:
+            r = subprocess.run([sys.executable, "-I", "tools/g6/landready.py", "run", "--all"], cwd=wt, env=env, capture_output=True, text=True)
+            print(r.stdout[-1500:], r.stderr[-800:], flush=True)
+            if r.returncode:
+                return 1
         f = subprocess.run([sys.executable, "-I", "tools/g6/landready.py", "fill"], cwd=wt, env=env, capture_output=True, text=True)
         print(f.stdout[-600:], f.stderr[-300:], flush=True)
         if g("rev-parse", "HEAD").stdout.strip() == main_tip:
@@ -417,7 +524,7 @@ def auto():
         print(m.stdout[-2500:], m.stderr[-500:], "landready: %.0f s" % (time.time() - t), flush=True)
         if m.returncode:
             rows = []
-            for f in g("diff", "--name-only", "--diff-filter=A", main_tip, "HEAD", "--", "src").stdout.split():
+            for f in g("diff", "--name-only", "--diff-filter=AM", main_tip, "HEAD", "--", "src").stdout.split():
                 w, sym = landlint.marker_of((wt / f).read_text())
                 rows.append((w, sym, f, ""))
             keys = {c["where"]: key(c["text"]) for c in waiting()}
@@ -441,7 +548,8 @@ def due(argv):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    f = {"run": run, "due": due, "auto": lambda x: auto(), "table": lambda x: table(), "fill": lambda x: fill()}.get(a[0] if a else "")
-    if not f:
+    f = {"run": run, "due": due, "auto": lambda x: auto(), "table": lambda x: table(), "fill": lambda x: fill(), "types": lambda x: types()}.get(a[0] if a else "")
+    bad = [x for x in a[1:] if x.startswith("-") and x not in ("--all", "--members", "--no-commit", "--no-headers")]
+    if not f or bad:          # g6t8239: "run --help" ran on all due rows
         print(__doc__); sys.exit(2)
     sys.exit(f(a[1:]))

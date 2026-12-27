@@ -42,6 +42,7 @@ DRAFT_FILE = {
     "gotofree": "gotofree.py",
     "gotoforms": "gotoforms.py",
     "allforms": "allforms.py",
+    "behavefix": "behavefix.py",
     "lookahead": "lookahead.py",
     "m2cgoto": "m2c_draft.py",
     "m2credraft": "m2c_draft.py",

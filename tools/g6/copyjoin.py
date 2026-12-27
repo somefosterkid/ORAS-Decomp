@@ -393,6 +393,27 @@ class Row(SS.Row):
     def forms(self, st, path):
         return st
 
+    def passes(self, st, path):
+        # g6t8285: only the copy moves. The shared passes (structsearch.Row.passes) ran first and used up the patience, so
+        # that no join was ever compiled (0x0045CAB0: 96 tries, none of them a join)
+        import srctree
+        for n in self.units(st):
+            if self.cpu() - self.t0 >= self.a.cpu:
+                break
+            self.unit(st.text, n)
+            try:
+                body = srctree.Src("\n".join(self.fn.body), self.params).pretty()
+            except (ValueError, IndexError, KeyError) as e:
+                self.note("function not read (%s): %s" % (self.fn.header()[:50], e))
+                continue
+            now = self.judge([body])[0]
+            if now is None or now.D > st.D:
+                self.note("function not re-written as read: " + self.fn.header()[:50])
+                continue
+            self.idle = 0
+            st = self.search(now, path)
+        return st
+
     def whole(self, body):
         text = super().whole(body)
         for w, h in ((r"\bCopyBlockTo<", "InlineCopy.h"), (r"\bVec3\b", "Vec3.h"), (r"\bVec4\b", "MathTypes.h"), (r"\bVec2f\b", "Vec2f.h")):

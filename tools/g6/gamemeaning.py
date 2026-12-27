@@ -3193,7 +3193,84 @@ def argpool(code, pools, relocs=()):
             out[t] = ("g", pools[t])
         elif t not in relocs and v:
             out[t] = ("g" if 0x00100000 <= v < 0x10000000 else "k", v)
+    for i, w in enumerate(_words(code)):        # g6t8223: the float literals, by their bits
+        if (w & 0x0F3F0E00) == 0x0D1F0A00 and w >> 28 != 15:
+            for t in range(4 * i + 8 + (w & 0xFF) * (4 if (w >> 23) & 1 else -4), len(code) - 3, 4)[:1 + ((w >> 8) & 1)]:
+                if t >= 0 and t not in relocs:
+                    out["f", t] = ("k", int.from_bytes(code[t:t + 4], "little"))
     return out
+
+
+_facts, _bodies = {}, {}
+
+
+def _body(image, addr):
+    """g6t8223: argsrc.callee() of the game's function at ADDR of IMAGE; None where no ARM function of the table starts"""
+    key = (image.name, image.version, addr)
+    if key not in _bodies:
+        import argsrc
+        import functable
+        import match
+        got = None
+        main = match.untranslate(image, addr) if not addr & 3 else None
+        e = functable.table().get(image.name[:-4] if image.name.endswith(".cro") else image.name, {}).get(main)
+        if e and e[2] == "arm":
+            n = image.translate_end(e[0]) - addr
+            if 0 < n <= 0x4000:
+                code = image.bytes(addr, n)
+                got = argsrc.callee(_words(code), jt_game(image, addr, code))
+        _bodies[key] = got
+    return _bodies[key]
+
+
+ALLS = frozenset(range(16))
+
+
+def _clobbers(image, addr, depth=3, seen=None):
+    """g6t8223: the s0-s15 the function at ADDR certainly leaves changed as far as any compiler knows: what it and the functions
+    it calls write (DEPTH down), all of them where it calls through a register or out of its module. One that puts some back: none"""
+    seen = set() if seen is None else seen
+    b = None if addr in seen or len(seen) > 24 else _body(image, addr)
+    seen.add(addr)
+    if b is None or b[2] is None:
+        return frozenset()
+    if None in b[3]:
+        return ALLS
+    out = b[2]
+    for o in b[3]:
+        t = addr + o
+        if out == ALLS:
+            break
+        if image.name != "code.bin" and image.bytes(t, 4) == b"\x04\xf0\x1f\xe5":       # ldr pc, [pc, #-4]: an import stub
+            return ALLS
+        if depth:
+            out = out | _clobbers(image, t, depth - 1, seen)
+    return out
+
+
+def callee_facts(image, addr):
+    """g6t8223: (the s0-s15 the game's function at ADDR takes, True when it does not hand its first argument back, _clobbers())"""
+    key = (image.name, image.version, addr)
+    if key not in _facts:
+        b = _body(image, addr)
+        _facts[key] = (b[0], b[1], _clobbers(image, addr)) if b else (frozenset(), False, frozenset())
+    return _facts[key]
+
+
+def import_facts(version, name):
+    """g6t8223: callee_facts() of the function of code.bin a module imports as NAME; a call out of the module keeps nothing"""
+    import config
+    import match
+    if re.search(r"(?:sub|f)_[A-Za-z]\w*_[0-9A-Fa-f]{8}", name):        # another module's
+        return frozenset(), False, ALLS
+    key = ("import", version, name)
+    if key not in _facts:
+        if ("code.bin", version) not in match._images:
+            match._images["code.bin", version] = config.Image("code.bin", version)
+        image = match._images["code.bin", version]
+        at = match.symbol_address(name, image)
+        _facts[key] = (callee_facts(image, at[1])[:2] if at else (frozenset(), False)) + (ALLS,)
+    return _facts[key]
 
 
 def _br_tokens(toks, words):
@@ -3318,7 +3395,10 @@ def features(where, text, tmp, repair=False, decl=None):
     if rows and rows[0][0] in ("error", "thumb"):
         return "calltax"
     gl = calltax.game_calls(image, gcode, addr, True)
-    ml = calltax.our_calls(image, code, relocs, None, True, gcode)
+    # g6t8204: a weak function of our object (a header template out of line) whose address the game's own function calls is a
+    # call of the game's too, not an inlined one (0x0054C1EC: bl 002DB430). Any other weak callee stays dropped (g6t657)
+    called = {symbol_at(image, k)[0] for _, k in gl}
+    ml = calltax.our_calls(image, code, relocs, lambda n: symbol_at(image, ("i", n))[0] in called - {None} and own_name(image, n), True, gcode)
     nops = calltax.nop_offsets(image, code, relocs) if isinstance(relocs, dict) else set()
     # g6t808: a bl to a removed one-instruction function (Vec3::Set, the pair setters) is that instruction in the linked
     # code, as in the game: decoded as the instruction, not as a call with arguments (a removed return-only one is a NOP)
@@ -3360,8 +3440,19 @@ def features(where, text, tmp, repair=False, decl=None):
     grg, mrg = ({o: frozenset(r for r in (getattr(a, "regs", None) or ()) if r < 16) for o, a in zip(offs, d_[2])} if len(offs) == len(d_[2]) else {}
                 for offs, d_ in ((goffs, dg), (moffs, dm)))
     gjt, mjt = jt_game(image, addr, gcode), jt_ours(code, relocs)
-    gside = argsrc.side(gwl, argpool(gcode, gp), gkey, gjt)
-    mside = argsrc.side(mwl, argpool(code, mp, relocs), {o: k for o, k in mkey.items() if o not in nops and o not in subst}, mjt)
+    gext, mext = outside_calls(image, gl0, ml0)
+    stubs = {k[2]: k[1] for _, k in gl0 if k[0] == "i"} if image.name != "code.bin" else {}
+
+    def facts(k):       # g6t8223: what the callee's own game words say about its floats and its result
+        return (frozenset(), False, frozenset()) if not isinstance(k, int) else import_facts(image.version, stubs[k]) if k in stubs else callee_facts(image, k)
+    for ext, key in ((gext, gkey), (mext, mkey)):
+        for o, k in key.items():
+            f = facts(k)
+            ext.update({("live", o): f[0], ("clob", o): f[2]})
+            if f[1]:
+                ext["own", o] = True
+    gside = argsrc.side(gwl, argpool(gcode, gp), gkey, gjt, gext)
+    mside = argsrc.side(mwl, argpool(code, mp, relocs), {o: k for o, k in mkey.items() if o not in nops and o not in subst}, mjt, mext)
     srcs = argsrc.compare(gside, mside, words_of, grg, mrg)
     # g6t1211: a bl to a live one-instruction function is that instruction in the linked code (for the two new counts only: argsrc
     # and the lists above keep reading it as a call)
@@ -3371,7 +3462,7 @@ def features(where, text, tmp, repair=False, decl=None):
         lwl = list(mwl)
         for o, w in live.items():
             lwl[o // 4] = w
-        lside = argsrc.side(lwl, argpool(code, mp, relocs), {o: k for o, k in mkey.items() if o not in nops and o not in subst and o not in live}, mjt)
+        lside = argsrc.side(lwl, argpool(code, mp, relocs), {o: k for o, k in mkey.items() if o not in nops and o not in subst and o not in live}, mjt, mext)
     stk = argsrc.stackargs(gside, lside, words_of, grg, mrg, argsrc.compare(gside, lside, words_of, grg, mrg) if live else srcs)
     dg, gks = _expand_dec(dg, goffs, greps, gkey)
     dm, mks = _expand_dec(dm, moffs, mreps, mkey)
@@ -3380,9 +3471,10 @@ def features(where, text, tmp, repair=False, decl=None):
     d = dist(dg, dm)
     d["argsrc"], d["argsrc_at"] = srcs
     d["argstk"], d["argstk_at"] = stk
+    d["argflt"], d["argflt_at"] = argsrc.floatargs(gside, mside, words_of, grg, mrg, lambda k: facts(k)[0])
     d["field"], d["field_at"] = argsrc.field_text(argsrc.wrong_fields(gside[4], lside[4], True, gside[0], lside[0], gside[5]))
     if addr & 3:        # Thumb code / data at a table entry: these are no ARM words
-        d["field"], d["field_at"], d["argstk"], d["argstk_at"] = 0, [], {}, []
+        d["field"], d["field_at"], d["argstk"], d["argstk_at"], d["argflt"], d["argflt_at"] = 0, [], {}, [], {}, []
     d["uninit"] = uninit
     d["brneg"], d["brneg_at"] = branches(gcode, code, gp, mp, relocs)
     d["twin"] = twin_warnings(dg[1], dm[1], gcode, code)     # g6t1037: warnings only (verdict never reads them)
@@ -3537,7 +3629,8 @@ def text_verdict(do, dn):
         return "uninit: reads %s before it is set" % ", ".join(dn["uninit"][:3])
     if dn.get("brneg", 0) > do.get("brneg", 0):
         return "brneg %d > %d (%s)" % (dn["brneg"], do.get("brneg", 0), "; ".join(dn.get("brneg_at", ())[:3]))
-    for kind in ("argsrc", "argstk"):       # argstk (g6t1211): a stack argument the callee's header does not name
+    # argstk (g6t1211): a stack argument the callee's header does not name; argflt (g6t8223): a float argument
+    for kind in ("argsrc", "argstk", "argflt"):
         so, sn = do.get(kind), dn.get(kind)
         if so is not None and sn is not None:
             ks = [k for k in sn if k in so]
@@ -3556,6 +3649,64 @@ def text_verdict(do, dn):
     if dn.get("narrowcmp", 0) > do.get("narrowcmp", 0):
         return "narrowcmp %d > %d" % (dn["narrowcmp"], do.get("narrowcmp", 0))      # a dead compare of a narrow local
     return None
+
+
+def named_address(name):
+    """g6t8223: the function's OWN name when that is an address name (sub_<module>_XXXXXXXX, plain or as the whole of a mangled
+    _Z<length> name), else None: an address in a longer name, in a template argument or in an argument's type is not the function's"""
+    m = re.match(r"_Z(\d+)", name)
+    own = name[m.end():m.end() + int(m.group(1))] if m else name
+    return own if re.fullmatch(r"(?:sub|f)_(?:[A-Za-z]\w*?_)?[0-9A-Fa-f]{8}", own) else None
+
+
+def in_tables(image, name):
+    """g6t8223: whether the project's tables give NAME its address (symbols, stubs, marks, exports: match.symbol_address)"""
+    import match
+    prog = image.name.removesuffix(".cro")
+    return ((prog, name) in (match._symbols or {}) or (None, name) in (match._symbols or {}) or name in match._marks
+            or name in (match._exports or {}) or (image.name, name) in match.rev2_stubs(image))
+
+
+def own_name(image, name):
+    """the address of a weak function of the draft is its own: not one inside a longer name, a template argument or a type"""
+    return named_address(name) is not None or not re.search(r"(?:sub|data|f|t)_(?:[A-Za-z]\w*?_)?[0-9A-Fa-f]{8}", name) or in_tables(image, name)
+
+
+def symbol_at(image, key):
+    """g6t8204: (address the call KEY reaches in IMAGE's terms, True when that is outside the image's own code: code.bin seen
+    from a module); (None, False) when the symbol has no address. KEY: ("a", address) or ("i", symbol name)"""
+    import match
+    if key[0] == "a":
+        return key[1], False
+    at = match.symbol_address(key[1], image)
+    if at is None:
+        return None, False
+    own = named_address(key[1])
+    out = at[0] is None and image.name != "code.bin"
+    if out and own and re.fullmatch(r"(?:sub|f)_%s_[0-9A-Fa-f]{8}" % re.escape(image.name.removesuffix(".cro")), own):
+        out = False         # g6t8223: the module's own function, its address read off the name (a header template, DllField:0x000E12EC)
+    return (("code", at[1] & ~1) if out else at[1] & ~1), out
+
+
+def outside_calls(image, gl, ml):
+    """g6t8204: ({game call offset: tag}, {draft call offset: tag}) of the calls that leave the module. The game calls an import
+    stub, the draft names the target (or the stub): all three get the target's tag, so that what they return is one source.
+    A function of the module itself gets none."""
+    gext, stubs = {}, {}
+    for o, k in gl:
+        if k[0] == "i":
+            at, out = symbol_at(image, k)
+            gext[o] = stubs[k[2]] = "ext:%08X" % at[1] if out else "ext:" + k[1]
+    mext = {}
+    for o, n, a in ml:
+        if a in stubs:
+            mext[o] = stubs[a]
+            continue
+        at, out = symbol_at(image, ("i", n))
+        tag = "ext:%08X" % at[1] if out else "ext:" + n
+        if tag in stubs.values():
+            mext[o] = tag
+    return gext, mext
 
 
 def verdict(do, dn, kinds, slack=0):
@@ -3844,7 +3995,7 @@ def _judge_both(do, dn, j):
 
 
 # g6t3468: kinds at 0 in all of 294 sampled matched functions (consts, dropped and pnum are not: 7, 13 and 3 of them)
-ALONE = tuple(k for k in KINDS if k != "consts") + ("oscale", "ptrcut", "narrowcmp", "short", "psym", "cases", "brneg", "uninit", "field", "argsrc", "argstk")
+ALONE = tuple(k for k in KINDS if k != "consts") + ("oscale", "ptrcut", "narrowcmp", "short", "psym", "cases", "brneg", "uninit", "field", "argsrc", "argstk", "argflt")
 
 
 def alone(d):

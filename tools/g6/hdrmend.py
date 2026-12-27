@@ -566,6 +566,31 @@ def moved(text, path, log):
     return None
 
 
+def word_params(text, errs):
+    """a draft's own prototype still takes a word where the value is a typed pointer now (heaps and devices, g6t8299):
+    retype it when the line's call has exactly as many such words as there are errors on the line"""
+    want = {}
+    for n, k, msg in errs:
+        m = re.search(r'argument of type "(\w+) (\*+)" is incompatible with parameter of type "u32"', msg) if k == 167 else None
+        if m:
+            want.setdefault(n, []).append("%s %s" % m.groups())
+    L, hit = text.split("\n"), False
+    for n, types in sorted(want.items()):
+        for call in re.finditer(r"\b(sub_\w+)\(", L[n - 1]):
+            for i, line in enumerate(L):
+                d = re.match(r'((?:extern "C" )?[\w \*]+?\b%s\()([^()]*)(\);.*)$' % call.group(1), line)
+                if not d or i == n - 1:
+                    continue
+                ps = [p.strip() for p in d.group(2).split(",")]
+                words = [j for j, p in enumerate(ps) if re.match(r"u32\b", p)]
+                if len(words) != len(types):
+                    continue
+                for j, t in zip(words, types):
+                    ps[j] = t + ps[j][3:].strip()
+                L[i], hit = d.group(1) + ", ".join(ps) + d.group(3), True
+    return "\n".join(L) if hit else None
+
+
 def mend(text, errs, mode, layouts):
     """one round: TEXT with the errors a rule covers fixed, or None when no rule applies. MODE 'u8' | 'cls': the type a
     retyped local takes."""
@@ -576,6 +601,9 @@ def mend(text, errs, mode, layouts):
             return re.sub(r"\b%s\b(?!\.h)" % s[0], s[1], text.replace('"%s"' % m.group(1), '"%s"' % s[2])) if s else None
     if any(k == 135 and 'AllocMoveArray<' in m and '"m_SizeWord"' in m for _, k, m in errs):
         return re.sub(r"(->|\.)m_SizeWord\b", r"\1m_Size.m_Word", text)     # the word moved into the ArraySize member (g6t4944)
+    new = word_params(text, errs)
+    if new is not None:
+        return new
     new = declared(text, errs, layouts)
     if new is not None:
         return new

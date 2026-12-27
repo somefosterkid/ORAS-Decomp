@@ -1,8 +1,8 @@
 """blockforms.py (g6t6754). argnum proves the count by calleeargs (g6t6838)."""
-KINDS = ("ifn", "comma", "align8", "argnum", "joinarr", "absform", "cmpswap", "fsign")
+KINDS = ("ifn", "comma", "argnum", "joinarr", "absform", "cmpswap", "fsign")
 _F = 'extern "C" s32 sub_1(...);\nextern "C" s32 f(s32 p, s32 n) {\n    s32 t;\n    f32 d;\n    f32 q[3];\n    f32 a;\n%s    return q[0];\n}\n'
 PROBE = {k: dict(text=_F % b, game=[], ours=[]) for k, b in dict(
-    align8="    sub_1(q);\n", joinarr="    sub_1(&a);\n",
+    joinarr="    sub_1(&a);\n",
     absform="    if (d < 0.0f) {\n        d = -d;\n    }\n", cmpswap="    if (t < n) {\n        t = n;\n    }\n",
     argnum="    sub_1(p);\n", fsign="    d = (f32) (t + n);\n").items()}
 _P = [("p", "s32"), ("n", "s32"), ("t", "s32")]

@@ -1398,7 +1398,7 @@ def offer(a):
     before = {w: dict(r) for w, r in bestof.table().items() if w in recs}
     import gotoforms                    # g6t4413: tidied() may drop or lose an equal draft with goto; the goto step reads them
     gotoforms.keep([it for it in items if it[0] in equal])
-    if PASS:                            # None: oneedit.py
+    if PASS and not ONLY:               # a STRUCT_ONLY run searched only those moves; PASS None: oneedit.py
         passrecord.add([before[w] for w in recs if w in before and "error" not in recs[w]], PASS)
     items = tidied(items, equal, a.jobs)
     bestof.offer([r for r in bestof.judge_pool(items, ORIGIN, workers=a.jobs) if r], ORIGIN)
