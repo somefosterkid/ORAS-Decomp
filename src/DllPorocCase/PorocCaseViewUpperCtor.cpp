@@ -1,5 +1,5 @@
 //@flags: fpreg
-//~ DllPorocCase:0x0000D4D4 Unk_DllPorocCase_vtable_00010C1C::Unk_DllPorocCase_vtable_00010C1C
+//~ DllPorocCase:0x0000D4D4 _ZN32Unk_DllPorocCase_vtable_00010C1CC1EP12PorocCaseAppjj
 #include "types.h"
 #include "DllPorocCase/Unk_DllPorocCase_vtable_00010C1C.h"
 #include "DllPorocCase/PorocCaseView.h"
