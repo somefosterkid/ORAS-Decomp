@@ -15,7 +15,7 @@ public:
 
 class Unk_DllField_SubProcListener50 {
 public:
-    virtual void vf0() = 0;
+    virtual void vf5(s32 phase) = 0;  // the sub-processes override it (their primary slot 5)
 };
 
 #endif
