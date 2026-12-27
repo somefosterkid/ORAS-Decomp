@@ -154,6 +154,12 @@ __forceinline T *AddBtlTask(BtlTaskMgr *mgr, BtlTaskFunc func) {
     return work;
 }
 
+// AddBtlTask for a step function declared with its own work record.
+template <class T>
+__forceinline T *AddBtlTask(BtlTaskMgr *mgr, void (*func)(BtlTask *, T *)) {
+    return AddBtlTask<T>(mgr, reinterpret_cast<BtlTaskFunc>(func));
+}
+
 // AddBtlTask with another priority.
 template <class T>
 __forceinline T *AddBtlTask(BtlTaskMgr *mgr, BtlTaskFunc func, s32 priority) {

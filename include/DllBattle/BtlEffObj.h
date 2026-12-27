@@ -2,6 +2,8 @@
 #define DLLBATTLE_BTLEFFOBJ_H
 
 #include "types.h"
+#include "Vec3.h"
+struct BtlTaskMgr;
 
 struct Unk_DllBattle_EffRot {
     u32 m_w[3];
@@ -12,7 +14,7 @@ class Unk_DllBattle_EffObj {
 public:
     virtual void v00();
     virtual void v01();
-    virtual u32 GetKind();
+    virtual Vec3 *GetKind();  // the position
     virtual void SetPos(const f32 *pos);
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -30,7 +32,7 @@ public:
 
 struct Unk_DllBattle_EffHost {
     u8 m_pad[0x194];
-    void *m_194;
+    BtlTaskMgr *m_194;  // the running tasks
     u8 m_pad2[0x261 - 0x198];
     u8 m_261;
 };
