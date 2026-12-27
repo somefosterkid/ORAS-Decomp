@@ -8,6 +8,7 @@
 #include "main/ModelInstanceData.h"
 #include "Unk_main_vtable_005DDFEC.h"
 
+struct Unk_main_ModelLoadRequest_00480DC8;
 struct Unk_main_vtable_005DDF40;
 struct Unk_Env_00488A38;
 struct Unk_Gfx_00488A38;
@@ -99,7 +100,7 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     virtual void vf43(u32 a1);
     virtual void vf44(u32 a1);
     virtual void vf45(u32 a1, u32 a2);
-    virtual void vf46(u32 a1, u32 a2, u32 a3);
+    virtual void vf46(void *a1, s32 a2, Unk_main_ModelLoadRequest_00480DC8 *a3);
     virtual s32 vf47(s32 a1);
     virtual void vf48(u32 a1, void *a2);
     virtual void vf49(u32 a1, u32 a2);
