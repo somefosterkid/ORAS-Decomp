@@ -1,5 +1,7 @@
 #ifndef INCLUDE_DLLSPARRING_SUB_DLLSPARRING_0000AA5C_H
 #define INCLUDE_DLLSPARRING_SUB_DLLSPARRING_0000AA5C_H
 #include "types.h"
-extern "C" void sub_DllSparring_0000AA5C(void *actors, s32 kind, s32 a, s32 index);
+struct Unk_SparringTable;
+
+extern "C" void sub_DllSparring_0000AA5C(Unk_SparringTable *actors, u32 key, u32 a, u32 b);
 #endif

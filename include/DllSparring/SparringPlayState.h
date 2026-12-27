@@ -9,6 +9,8 @@
 #include "DllSparring/Unk_SparringRoster.h"
 
 // The play state of the sparring mini game (DllSparring:0x1AA0 is its per-frame step): offsets are the game's, names are guesses.
+struct SparIntroPendingList;
+
 struct SparringRect {
     u16 left;
     u16 top;
@@ -304,12 +306,6 @@ struct SparringPlayer {
     __forceinline bool IsOver() const { return m_lost || m_won; }
 };
 
-struct SparringShotCounts {
-    u8 unk_0[0xC];
-    s32 *m_capacity;  // +0xC
-    s32 *m_used;      // +0x10
-};
-
 struct SparringDamageCount {
     s32 m_count[5];
 
@@ -341,10 +337,9 @@ struct SparringShotCmd {
 };
 
 struct Unk_SparringScene;
-struct SparringShotCounts;
 struct SparringEffectQueue {
     u8 unk_0[0xC];
-    SparringShotCounts *m_actors;  // +0xC
+    Unk_SparringTable *m_actors;  // +0xC
     u8 unk_10[0x4];
     s32 m_14;       // +0x14
     u8 unk_18[0x8];
@@ -400,7 +395,7 @@ struct SparringPlayState {
     SparringUi *m_ui;          // +0x18
     SparringPlayer m_player;   // +0x1C
     u8 unk_100[0x40];
-    SparringShotCounts *m_counts;  // +0x140
+    Unk_SparringTable *m_counts;  // +0x140
     u8 unk_144[0xC];
     SparringActor *m_actor;    // +0x150
     SparringActor *m_guard;    // +0x154
@@ -410,7 +405,7 @@ struct SparringPlayState {
     u8 unk_164[0xC];
     SparringEffectQueue *m_effects;  // +0x170
     u8 unk_174[0x14];
-    void *m_188;               // +0x188
+    SparIntroPendingList *m_188;  // +0x188
     u8 unk_18C[0x8];
     f32 m_pitch;               // +0x194
     f32 m_yaw;                 // +0x198
@@ -498,7 +493,7 @@ class Unk_DllSparring_vtable_00019188;
 extern "C" void sub_DllSparring_0000C6B0(Unk_DllSparring_vtable_00019188 *self);
 extern "C" void sub_DllSparring_0000C738(SparringScreen *screen, s32 visible, f32 time);
 extern "C" void sub_DllSparring_0000CAF0(SparringPlayState *self, f32 x, f32 y);
-extern "C" void sub_DllSparring_0000CF5C(void *gauges, s32 index, u32 value, s32 max, void *owner);
+extern "C" void sub_DllSparring_0000CF5C(SparringHpGaugeTable *gauges, s32 index, u32 value, s32 max, void *owner);
 
 extern const SparringRect data_DllSparring_00018010[1];
 extern const SparringRect data_DllSparring_00018018[1];

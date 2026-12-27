@@ -1,5 +1,6 @@
 #ifndef DLLSPARRING_SPARRINGINTROSCENE_H
 #define DLLSPARRING_SPARRINGINTROSCENE_H
+#include "DllSparring/SparIntroPendingList.h"
 #include "types.h"
 #include "Vec3.h"
 
@@ -106,18 +107,6 @@ struct SparIntroBoard {
     u32 m_8;
     u32 m_c;
     s32 *left;
-};
-
-struct SparIntroPending {
-    s32 id;
-    u32 m_4;
-};
-
-struct SparIntroPendingList {
-    SparIntroPending *items;
-    u32 m_4;
-    u32 m_8;
-    s32 count;
 };
 
 struct SparIntroResEntry {
